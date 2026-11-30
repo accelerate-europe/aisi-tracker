@@ -5734,6 +5734,10 @@
           {
             "date": "2026-11-10",
             "scope": "News search from 17 October 2026 in English and Icelandic, with the Government Offices pages of the finance ministry (newest 4 November) and the front-page news (newest 10 November). Left for review: the announcement of 4 November that Umbra and CERT-IS received access to a specialist OpenAI cybersecurity model for authorised defensive tasks, with humans taking the decisions. The announcement gives no model name, funding or frontier-evaluation mandate, and no new AI Act incorporation or designation was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-11-30",
+            "scope": "Re-read of the French presidency's Paris Call for AI Safety and Security page. Left for review: Iceland's place on its endorsement list, published on 9 November and since updated. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -5775,7 +5779,8 @@
         "is-ai-implementation-review-2026",
         "ai-act-tracker",
         "eu-ai-act-authorities-2026",
-        "is-umbra-cert-openai-2026"
+        "is-umbra-cert-openai-2026",
+        "fr-elysee-paris-call-2026"
       ],
       "related_bodies": [],
       "region": {
@@ -53202,7 +53207,7 @@
       "type": "secondary",
       "accessed": "2026-10-17",
       "language": "en",
-      "access_note": "The live site failed during the earlier review. On 2026-10-17 the declared Wayback capture was retrieved in full and read, including its mission, research and contact text. The private copy and published checksum refer to that capture. The earlier private non-profit characterisation was not substantiated by the retained capture. The published snapshot hash identifies the retained archive capture at https://web.archive.org/web/20260608151050/https://www.kaisi.kz/. In a separate status review, live home and about pages failed direct retrieval and their single fallback requests for text copies. The archived page also failed a fresh web request and one text-only fallback. The previously retained 8 June 2026 capture was read locally; it describes research on the safety of advanced models, but does not itself substantiate the private non-profit label or staff count. The original saved capture and checksum remain unchanged. On 21 October 2026 kaisi.kz did not resolve, directly or through one text-copy attempt; the KazNIC registry record shows the domain expired on 1 October 2026 and is on server hold. The 8 June 2026 capture remains the latest copy of the site read. The domain still does not resolve as of 23 October 2026. On 16 November 2026 the host no longer resolved; the archived copy is cited.",
+      "access_note": "The live site failed during the earlier review. On 2026-10-17 the declared Wayback capture was retrieved in full and read, including its mission, research and contact text. The private copy and published checksum refer to that capture. The earlier private non-profit characterisation was not substantiated by the retained capture. The published snapshot hash identifies the retained archive capture at https://web.archive.org/web/20260608151050/https://www.kaisi.kz/. In a separate status review, live home and about pages failed direct retrieval and their single fallback requests for text copies. The archived page also failed a fresh web request and one text-only fallback. The previously retained 8 June 2026 capture was read locally; it describes research on the safety of advanced models, but does not itself substantiate the private non-profit label or staff count. The original saved capture and checksum remain unchanged. On 21 October 2026 kaisi.kz did not resolve, directly or through one text-copy attempt; the KazNIC registry record shows the domain expired on 1 October 2026 and is on server hold. The 8 June 2026 capture remains the latest copy of the site read. The domain still does not resolve as of 23 October 2026. On 16 November 2026 the host no longer resolved; the archived copy is cited. On 30 November 2026 the host still did not resolve and no new address for the institute was found; the archived copy is cited.",
       "archive_url": "https://web.archive.org/web/20260608151050/https://www.kaisi.kz/",
       "origin": "KZ",
       "snapshot": {
@@ -64548,7 +64553,7 @@
       "accessed": "2026-10-17",
       "language": "en",
       "archive_url": "https://web.archive.org/web/20260508044139/https://www.nist.gov/news-events/news/2026/05/caisi-signs-agreements-regarding-frontier-ai-national-security-testing",
-      "access_note": "A substantive archived source copy was retrieved and retained on 17 October 2026 and read for the attached excerpts. Direct inspection of the saved HTML confirms the article body. This supersedes the earlier note that the archive contents could not be retrieved; the private copy preserves the archived HTML, not a claim of current live availability. The published snapshot hash identifies the retained archive capture at https://web.archive.org/web/20260508044139/https://www.nist.gov/news-events/news/2026/05/caisi-signs-agreements-regarding-frontier-ai-national-security-testing. The original NIST page returns HTTP 404 as of 21 October 2026 and no relocated NIST page was found, so the archived copy is retained. The live NIST page returned HTTP 404 on 24 October 2026 and no moved copy was found on nist.gov; the archived copy of 8 May 2026 and the retained private copy remain the evidence. On 16 November 2026 the live page returned HTTP 404; the archived copy is cited.",
+      "access_note": "A substantive archived source copy was retrieved and retained on 17 October 2026 and read for the attached excerpts. Direct inspection of the saved HTML confirms the article body. This supersedes the earlier note that the archive contents could not be retrieved; the private copy preserves the archived HTML, not a claim of current live availability. The published snapshot hash identifies the retained archive capture at https://web.archive.org/web/20260508044139/https://www.nist.gov/news-events/news/2026/05/caisi-signs-agreements-regarding-frontier-ai-national-security-testing. The original NIST page returns HTTP 404 as of 21 October 2026 and no relocated NIST page was found, so the archived copy is retained. The live NIST page returned HTTP 404 on 24 October 2026 and no moved copy was found on nist.gov; the archived copy of 8 May 2026 and the retained private copy remain the evidence. On 16 November 2026 the live page returned HTTP 404; the archived copy is cited. On 30 November 2026 the live page still returned HTTP 404. NIST's email bulletin of 5 May 2026 reproduces only the title and opening paragraphs, so the archived copy is cited.",
       "excerpts": [
         {
           "text": "CAISI Signs Agreements Regarding Frontier AI National Security Testing With Google DeepMind, Microsoft and xAI",
@@ -65147,7 +65152,7 @@
       "accessed": "2026-10-17",
       "language": "ja",
       "archive_url": "https://web.archive.org/web/20260125033104/https://www.kantei.go.jp/jp/101_kishida/actions/202312/21ai.html",
-      "access_note": "A substantive archived source copy was retrieved and retained on 17 October 2026 and read for the attached excerpts. Direct inspection of the saved HTML confirms the article body. This supersedes the earlier note that the archive contents could not be retrieved; the private copy preserves the archived HTML, not a claim of current live availability. The published snapshot hash identifies the retained archive capture at https://web.archive.org/web/20260125033104/https://www.kantei.go.jp/jp/101_kishida/actions/202312/21ai.html. The original Prime Minister's Office page returns HTTP 404 as of 21 October 2026; the office no longer publishes this cabinet's activity pages and no relocated official copy was found, so the archived copy is retained. The live URL returned HTTP 404 on 24 October 2026; the archived copy and the retained private copy remain the evidence. On 16 November 2026 the live page returned HTTP 404; the archived copy is cited.",
+      "access_note": "A substantive archived source copy was retrieved and retained on 17 October 2026 and read for the attached excerpts. Direct inspection of the saved HTML confirms the article body. This supersedes the earlier note that the archive contents could not be retrieved; the private copy preserves the archived HTML, not a claim of current live availability. The published snapshot hash identifies the retained archive capture at https://web.archive.org/web/20260125033104/https://www.kantei.go.jp/jp/101_kishida/actions/202312/21ai.html. The original Prime Minister's Office page returns HTTP 404 as of 21 October 2026; the office no longer publishes this cabinet's activity pages and no relocated official copy was found, so the archived copy is retained. The live URL returned HTTP 404 on 24 October 2026; the archived copy and the retained private copy remain the evidence. On 16 November 2026 the live page returned HTTP 404; the archived copy is cited. On 30 November 2026 the live page still returned HTTP 404 and no relocated copy from the Prime Minister's Office was found; the archived copy is cited.",
       "excerpts": [
         {
           "text": "ＡＩセーフティ・インスティテュートを来年１月めどで設立することとします。",
@@ -68302,7 +68307,7 @@
         "text_sha256": "4fde16f0e29ae6adf1fc525490f513e8b1dec4db23eabdafb5c87112aed121c3",
         "text_scheme": 1
       },
-      "access_note": "On 16 November 2026 the live page returned HTTP 404; the archived copy is cited."
+      "access_note": "On 16 November 2026 the live page returned HTTP 404; the archived copy is cited. On 30 November 2026 the live page still returned HTTP 404. The state daily Le Sahel republishes the same communiqué, with the quoted passage, at https://www.lesahel.org/communique-du-conseil-des-ministres/; the archived copy of the government's page is cited."
     },
     {
       "id": "tg-government-ai-strategy-2024",
@@ -98203,7 +98208,7 @@
         "text_scheme": 1
       },
       "published": "2026-02-27",
-      "access_note": "The displayed page date is 2026-02-27, despite 20260225 in the URL. Original speech date and speaker are not identified on the retrieved page; its reference to a March earthquake also makes the chronology unclear. Used only for the explicitly attributed government-support claim, not as a designation act or a foundation date.",
+      "access_note": "The displayed page date is 2026-02-27, despite 20260225 in the URL. Original speech date and speaker are not identified on the retrieved page; its reference to a March earthquake also makes the chronology unclear. Used only for the explicitly attributed government-support claim, not as a designation act or a foundation date. On 30 November 2026 the page returned HTTP 404; no archived capture or relocated copy was found, and the copy read on 17 October 2026 remains the evidence.",
       "title_en": "Coordinating development and safety to create a new future for artificial intelligence",
       "excerpts": [
         {
@@ -98952,7 +98957,7 @@
       "accessed": "2026-10-21",
       "language": "en",
       "origin": "KZ",
-      "access_note": "Registry data retrieved on 21 October 2026. It records registration on 1 October 2025, expiration on 1 October 2026 and the status server hold; on the same day kaisi.kz did not resolve. A fresh lookup on 2 November 2026 returned HTTP 404 with the registry message \"The domain kaisi.kz does not exist in the registry.\" The snapshot tool does not preserve HTTP error bodies; the cited snapshot remains the valid 21 October registration record, not a copy of the later response. On 2 November www.kaisi.kz also returned DNS NXDOMAIN. Domain removal does not establish that the organisation has closed. A further lookup on 10 November 2026 returned the same HTTP 404 registry message. On 16 November 2026 the registry returned HTTP 404 for this record.",
+      "access_note": "Registry data retrieved on 21 October 2026. It records registration on 1 October 2025, expiration on 1 October 2026 and the status server hold; on the same day kaisi.kz did not resolve. A fresh lookup on 2 November 2026 returned HTTP 404 with the registry message \"The domain kaisi.kz does not exist in the registry.\" The snapshot tool does not preserve HTTP error bodies; the cited snapshot remains the valid 21 October registration record, not a copy of the later response. On 2 November www.kaisi.kz also returned DNS NXDOMAIN. Domain removal does not establish that the organisation has closed. A further lookup on 10 November 2026 returned the same HTTP 404 registry message. On 16 November 2026 the registry returned HTTP 404 for this record. On 30 November 2026 the registry again returned HTTP 404 with the same message.",
       "excerpts": [
         {
           "text": "server hold",
@@ -125301,7 +125306,7 @@
       "origin": "FR",
       "excerpts": [
         {
-          "text": "Heads of States and Governments: Austria, Bahrain, Canada, Croatia, Cyprus, Denmark, Estonia, Finland, France, Germany, Ireland, Kenya, Latvia, Liechtenstein, Luxembourg, Netherlands, Norway, Portugal, Spain.",
+          "text": "Heads of States and Governments: Austria, Bahrain, Canada, Croatia, Cyprus, Denmark, Estonia, Finland, France, Germany, Iceland, Ireland, Kenya, Latvia, Liechtenstein, Luxembourg, Netherlands, Norway, Portugal, Spain.",
           "supports": [
             [
               "jurisdictions",
@@ -125315,7 +125320,7 @@
               "text"
             ]
           ],
-          "accessed": "2026-11-24",
+          "accessed": "2026-11-30",
           "anchors": [
             {
               "text": "The declaration has been signed on Monday 9 November 2026 by the following Heads of States and Governments and CEOs:",
@@ -125325,9 +125330,9 @@
         }
       ],
       "snapshot": {
-        "retrieved": "2026-11-24T16:31:21Z",
-        "sha256": "f8c8c8a349a01b7a42c56e195d786b3949bba7dbfefdde6c8ebaf65bb31fa650",
-        "text_sha256": "e50bd38e0327c9ff2fcebea0854a18bb09828f48bb839c4225e8d492f2ebc36a",
+        "retrieved": "2026-11-30T16:39:43Z",
+        "sha256": "47eb94571b12b42688ada8273f5d8112ddf4ead91b7233daf3a9d33cdd95f909",
+        "text_sha256": "e161c3e3e445eaf1d85f280f483a17c4a02d4922543f1c88a70370fa32eebce8",
         "text_scheme": 1
       }
     },

@@ -9,7 +9,8 @@
   "20261124T162557Z-bb2774",
   "20261124T163604Z-3d98c5",
   "20261124T164037Z-f95096",
-  "20261130T040007Z-f50f90"
+  "20261130T040007Z-f50f90",
+  "20261130T164929Z-14dd78"
  ],
  "sources": {
   "gb-rename": {
@@ -14411,10 +14412,10 @@
     "since": null,
     "last_attempt": "2026-11-30"
    },
-   "sha256:96d0df934343d17fc9274bf835a108c6b0b7a7a7419713db84c772f4fe5ab375": {
-    "state": "quote_gone",
-    "last_found": "2026-11-24",
-    "since": "2026-11-30",
+   "sha256:9c1915714cead3e6c3131a3706ec57636daadd88a1b945adb992d73fbdf00615": {
+    "state": "confirmed",
+    "last_found": "2026-11-30",
+    "since": null,
     "last_attempt": "2026-11-30"
    }
   },
