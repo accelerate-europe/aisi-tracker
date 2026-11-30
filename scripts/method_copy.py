@@ -108,6 +108,12 @@ METHOD_TITLE = "Full method | AI Security Institutes tracker"
 METHOD_DESCRIPTION = "The full editorial rules behind the AI Security Institutes tracker: what counts as an institute, how status, dates, funding and sources are recorded and checked."
 
 
+def page_heading(page: str) -> str | None:
+    """The page's visible h1, which the social preview image shows (the title in the head may be longer)."""
+    found = re.search(r"<h1>([^<]+)</h1>", page)
+    return html.unescape(found[1]) if found else None
+
+
 def full_method_page(dataset: dict, site: str, share: str = "") -> str:
     """Static, escaped full rules. Reuse the main page's style rather than fork it. share: the page's Open Graph and Twitter tags."""
     style = re.search(r"<style>.*?</style>", site, re.S)

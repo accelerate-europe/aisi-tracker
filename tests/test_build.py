@@ -112,7 +112,7 @@ def test_related_body_plan_uses_the_declared_vocabulary(dataset):
     code = "related_body_planned"
     dataset["dataset"]["vocabularies"]["timeline_event"][code] = "Non-status related-body plan."
     dataset["jurisdictions"][0]["timeline"].append(event(code, "2026-08-11", "body-plan"))
-    assert list(Draft202012Validator(json.loads(build.SCHEMA.read_text())).iter_errors(dataset)) == []
+    assert list(Draft202012Validator(build.authored_schema(json.loads(build.SCHEMA.read_text()), strict=False)).iter_errors(dataset)) == []
     assert build.check_consistency(dataset) == []
     del dataset["dataset"]["vocabularies"]["timeline_event"][code]
     assert any("related_body_planned' is not in dataset.vocabularies.timeline_event" in e
@@ -544,7 +544,7 @@ def test_excerpt_gloss(dataset):
 def test_excerpt_length_and_missing_nested_citation(dataset):
     from jsonschema import Draft202012Validator
 
-    validator = Draft202012Validator(json.loads(build.SCHEMA.read_text()))
+    validator = Draft202012Validator(build.authored_schema(json.loads(build.SCHEMA.read_text()), strict=False))
     dataset["sources"][0]["excerpts"][0]["text"] = "x" * 301
     assert any("too long" in e.message for e in validator.iter_errors(dataset))
     dataset["sources"][0]["excerpts"][0]["text"] = "Synthetic"
@@ -557,7 +557,7 @@ def test_old_agreement_schema_rejected(dataset):
 
     institute = dataset["institutes"][0]
     institute["access_agreements"] = institute.pop("agreements")
-    validator = Draft202012Validator(json.loads(build.SCHEMA.read_text()))
+    validator = Draft202012Validator(build.authored_schema(json.loads(build.SCHEMA.read_text()), strict=False))
     assert any("access_agreements" in e.message for e in validator.iter_errors(dataset))
 
 
@@ -567,7 +567,7 @@ def test_new_milestone_does_not_change_status(dataset):
     timeline = dataset["jurisdictions"][0]["timeline"]
     timeline.append(event("mandate_changed", "2025", "mandate"))
     bind_timeline(dataset)
-    Draft202012Validator(json.loads(build.SCHEMA.read_text())).validate(dataset)
+    Draft202012Validator(build.authored_schema(json.loads(build.SCHEMA.read_text()), strict=False)).validate(dataset)
     assert build.timeline_status(timeline) == ("established", "2024")
     assert build.check_consistency(dataset) == []
 
@@ -623,7 +623,7 @@ def test_source_language_does_not_accept_three_letter_code(dataset):
     from jsonschema import Draft202012Validator
 
     dataset["sources"][0]["language"] = "cnr"
-    validator = Draft202012Validator(json.loads(build.SCHEMA.read_text()))
+    validator = Draft202012Validator(build.authored_schema(json.loads(build.SCHEMA.read_text()), strict=False))
     assert any(list(e.path) == ["sources", 0, "language"] for e in validator.iter_errors(dataset))
 
 
@@ -656,7 +656,7 @@ def test_related_body_excerpt_needs_own_citation(dataset):
 def test_authority_designation_requires_explicit_exclusion_and_citations(dataset, fields):
     from jsonschema import Draft202012Validator
 
-    validator = Draft202012Validator(json.loads(build.SCHEMA.read_text()))
+    validator = Draft202012Validator(build.authored_schema(json.loads(build.SCHEMA.read_text()), strict=False))
     body = dataset["jurisdictions"][0]["related_bodies"][0]
     body.update(kind="ai_act_authority", designation_state="designated", designation_basis="law")
     body.update(fields)
@@ -776,7 +776,7 @@ def test_authority_kind_requires_designation_contract(dataset, missing):
 
     body = dataset["jurisdictions"][0]["related_bodies"][0]
     body.update(kind="ai_act_authority", designation_state="designated", designation_basis="law")
-    validator = Draft202012Validator(json.loads(build.SCHEMA.read_text()))
+    validator = Draft202012Validator(build.authored_schema(json.loads(build.SCHEMA.read_text()), strict=False))
     assert not list(validator.iter_errors(dataset))
     body.pop(missing)
     assert any(e.validator == "required" and missing in e.message for e in validator.iter_errors(dataset))
@@ -785,7 +785,7 @@ def test_authority_kind_requires_designation_contract(dataset, missing):
 def test_changelog_requires_reader_summary(dataset):
     from jsonschema import Draft202012Validator
 
-    validator = Draft202012Validator(json.loads(build.SCHEMA.read_text()))
+    validator = Draft202012Validator(build.authored_schema(json.loads(build.SCHEMA.read_text()), strict=False))
     dataset["changelog"][0].pop("summary")
     assert any("summary" in e.message for e in validator.iter_errors(dataset))
 
@@ -819,7 +819,7 @@ def test_dataset_doi_schema(dataset, doi, valid):
     from jsonschema import Draft202012Validator
 
     dataset["dataset"]["doi"] = doi
-    errors = list(Draft202012Validator(json.loads(build.SCHEMA.read_text())).iter_errors(dataset))
+    errors = list(Draft202012Validator(build.authored_schema(json.loads(build.SCHEMA.read_text()), strict=False)).iter_errors(dataset))
     assert (not any(list(e.path) == ["dataset", "doi"] for e in errors)) == valid
 
 
