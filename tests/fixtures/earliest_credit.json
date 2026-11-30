@@ -149,6 +149,14 @@
       "source_ids": [
         "au-best-practice-guidance-2026"
       ]
+    },
+    {
+      "institute_id": "de-aisi",
+      "lineage": "hoher-reifegrad-von-agentic-offensive-frameworks",
+      "source_ids": [
+        "de-bsi-agentic-offensive-2026",
+        "de-bsi-agentic-release-2026"
+      ]
     }
   ]
 }

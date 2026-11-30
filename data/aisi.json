@@ -76,7 +76,7 @@
       },
       {
         "id": "outputs",
-        "text": "Outputs: a publication, tool or dataset counts when it is written by the institute or credited to it as its own work, including named organisational contributions. Publishing or hosting alone does not count when the institute acts only as a regulator or facilitator for work drafted by others. Commissioned work published as the institute's own publication counts, with the research author identified. Staff co-authorship or a link in a staff bibliography alone does not count. Host-agency and government documents count only when the institute is named as author. Translations of other bodies' documents do not count. Drafts, versions, summaries and translations within one document lineage form one item, with the latest title and the earliest public date. Documented former names and institutional predecessors follow the same credit rule; their inclusion does not backdate government designation. Every catalogue output records an explicit institutional credit identity and date. The catalogue date is shared across a document lineage; the credit date records the earliest public version for which the institute’s credit is supported. If institute credit first appears in a later version, its credit date is later than the lineage date. An institute's own later post does not backdate that credit to an earlier staff-only paper. An explicit later official statement that names the institute as author of the earlier version, or credits it as the institute's own work, can establish credit for that version; a statement that it only published or hosted the work cannot. For arXiv papers, the recorded first-submission date is used as the bibliographic version date; it does not show the exact day the paper became publicly available. Cite the artefact itself where it can be retrieved."
+        "text": "Outputs: a publication, tool or dataset counts when it is written by the institute or credited to it as its own work, including named organisational contributions. Publishing or hosting alone does not count when the institute acts only as a regulator or facilitator for work drafted by others. Commissioned work published as the institute's own publication counts, with the research author identified. Staff co-authorship or a link in a staff bibliography alone does not count. Host-agency and government documents count only when the institute is named as author; a document of a member body of a federated institute counts when the document itself says it was made within the institute. Translations of other bodies' documents do not count. Drafts, versions, summaries and translations within one document lineage form one item, with the latest title and the earliest public date. Documented former names and institutional predecessors follow the same credit rule; their inclusion does not backdate government designation. Every catalogue output records an explicit institutional credit identity and date. The catalogue date is shared across a document lineage; the credit date records the earliest public version for which the institute’s credit is supported. If institute credit first appears in a later version, its credit date is later than the lineage date. An institute's own later post does not backdate that credit to an earlier staff-only paper. An explicit later official statement that names the institute as author of the earlier version, or credits it as the institute's own work, can establish credit for that version; a statement that it only published or hosted the work cannot. For arXiv papers, the recorded first-submission date is used as the bibliographic version date; it does not show the exact day the paper became publicly available. Cite the artefact itself where it can be retrieved."
       },
       {
         "id": "first-output",
@@ -2067,7 +2067,7 @@
         "title": "Outputs",
         "summary": "An output counts when the institute wrote it or is credited with it as its own work, with versions of one document counted once. Its first output is the earliest item credited to it, including network reports that name it.",
         "rules": {
-          "outputs": "c54ce27329cf800ef6c130fb143d362429fc160f18235972f3a7705dccba90cf",
+          "outputs": "791148228e7f8b93b49d6410875a9ab1cbcfcc82d5b55dd55a72d1031a2c12aa",
           "first-output": "3d71eec4a11ddf1f64093976b485217992c9eb63b8c524c3ab5b58941a03b7d9"
         }
       },
@@ -15917,6 +15917,10 @@
           {
             "date": "2026-10-24",
             "scope": "Re-ran searches in English for a government-designated institute that evaluates advanced models, or a commitment, proposal or study naming one. No qualifying institute or commitment was identified; results described the innovation ministry's 2026 budget and digital plan, the Prime Minister's reported statement that AI regulation is coming, and CARICOM's Caribbean AI Policy Roadmap. Kept low: the only government information page found refused automated access (HTTP 403), so no primary governance source is cited. Partial check; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-11-30",
+            "scope": "Re-check of 30 November 2026: the Bridgetown Special Summit on AI Safety, which Barbados co-hosted with the United Nations on 23 November 2026, issued a Call to Action for an international framework for AI risk management; it plans no Barbados body to test or evaluate AI models. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -29199,6 +29203,10 @@
           {
             "date": "2026-10-17",
             "scope": "Attempted preservation of cited source copies and checked saved-copy hashes; failures remain in source access notes. This source-evidence work is not a full factual recheck of the record."
+          },
+          {
+            "date": "2026-11-30",
+            "scope": "Re-check of 30 November 2026: the ICT ministry's article of 18 November 2026 says Cabinet approved a National AI Charter that provides for oversight, coordination and complaints handling; it names no body to test or evaluate AI models. POTRAZ's post of 8 August 2026 reports planning for a proposed Zimbabwe AI Institute focused on innovation; no government designation or evaluation remit was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -29867,8 +29875,9 @@
         },
         {
           "name": "Nate Burnikell",
-          "role": "Chief Strategy Officer",
+          "role": "Director of Research",
           "source_ids": [
+            "gb-pm-letter-2026",
             "gb-about"
           ],
           "confidence": "high",
@@ -31347,8 +31356,10 @@
         "state": "stated",
         "person_id": "people-79b0cf38817c5246bc06d819ffb9ba02",
         "source_ids": [
-          "gb-about"
-        ]
+          "gb-about",
+          "gb-pm-letter-2026"
+        ],
+        "notes": "The institute is led by two directors: Henry de Zoete, Director, and Nate Burnikell, Director of Research."
       },
       "reports_to": {
         "state": "stated",
@@ -32893,7 +32904,12 @@
         "de-bt-8727-2026",
         "de-bsi-ki-themen-2026-09",
         "de-bsi-ki-themen-2026-10",
-        "de-ki-taskforce-2030"
+        "de-ki-taskforce-2030",
+        "de-bsi-agentic-offensive-2026",
+        "de-bsi-agentic-release-2026",
+        "de-bsi-llm-benchmarking-2026",
+        "de-bsi-llm-benchmarking-news-2026",
+        "de-bmftr-ai-cyber-competition-2026"
       ],
       "notes": "Intends to take an active part in the international network. The BSI institute page describes AISI Deutschland as still being set up. BSI publishes a digest, 'Aktuelle KI-Sicherheitsthemen' (issues 08, 09 and 10/2026), as part of setting up the institute; the August issue names AISI Deutschland as recommending in-depth investigation of frontier models but not their broad deployment. The digests are BSI's, not counted as institute outputs. The government's answer of 19 October 2026 leaves the institute's further design, remit, organisational and legal form, staffing, technical equipment and budget under discussion. Parliamentary scrutiny runs through the responsible ministries. The federal government's AI taskforce report of 2 November 2026 calls the current stage an initiation phase and plans to expand the institute step by step into an independent national competence and evaluation institute (build-up phase II).",
       "name_local": "AI Safety and Security Institute Deutschland",
@@ -32960,7 +32976,51 @@
           "news": "The leaders of Japan and Germany say they will explore cooperation on AI safety and security through their two institutes, with particular attention to the misuse of AI against critical infrastructure."
         }
       ],
-      "outputs": [],
+      "outputs": [
+        {
+          "date": "2026-11-26",
+          "type": "report",
+          "title": "Hoher Reifegrad von Agentic Offensive Frameworks verschärft Bedrohungslage",
+          "source_ids": [
+            "de-bsi-agentic-offensive-2026",
+            "de-bsi-agentic-release-2026"
+          ],
+          "lineage": "hoher-reifegrad-von-agentic-offensive-frameworks",
+          "attribution": "named_contributor",
+          "attribution_note": "The paper calls itself a contribution by BSI, a member of the institute, made within AISI Deutschland.",
+          "qualifies_as": "none",
+          "qualification_note": "A two-page threat advisory with recommendations; it reports no evaluation, test result or method.",
+          "credit": {
+            "institute_id": "de-aisi",
+            "date": "2026-11-26"
+          },
+          "functions": [
+            "research"
+          ]
+        },
+        {
+          "date": "2026-11-27",
+          "type": "guidance",
+          "title": "Grundlagen für das Benchmarking von LLMs im Kontext der Cybersicherheit",
+          "source_ids": [
+            "de-bsi-llm-benchmarking-2026",
+            "de-bsi-llm-benchmarking-news-2026"
+          ],
+          "lineage": "grundlagen-benchmarking-llms-cybersicherheit",
+          "attribution": "named_contributor",
+          "attribution_note": "The guide calls itself a contribution by BSI, a member of the institute, made within AISI Deutschland; BSI published it on 27 November 2026.",
+          "qualifies_as": "none",
+          "qualification_note": "Guidance on assessing, choosing and running cyber security benchmarks for language models; it reports no evaluation result of its own.",
+          "credit": {
+            "institute_id": "de-aisi",
+            "date": "2026-11-27"
+          },
+          "functions": [
+            "evaluation_methods",
+            "standards_guidance"
+          ]
+        }
+      ],
       "head": {
         "state": "not_published",
         "notes": "Searched BSI’s current AISI page, the BMDS founding release, the June 2026 National Security Council decision and German and English leadership queries on 19 October 2026 for a named top executive of the institute."
@@ -33003,6 +33063,18 @@
             "source_ids": [
               "de-bmds",
               "de-bsi-aisi"
+            ]
+          },
+          {
+            "id": "np-de-bmftr",
+            "name": "Bundesministerium für Forschung, Technologie und Raumfahrt",
+            "name_en": "Federal Ministry of Research, Technology and Space",
+            "acronym": "BMFTR",
+            "what": "federal research ministry",
+            "relation": "planned",
+            "how": "Is holding an AI cyber security competition in cooperation with the institute.",
+            "source_ids": [
+              "de-bmftr-ai-cyber-competition-2026"
             ]
           }
         ]
@@ -33158,6 +33230,36 @@
           "text": "Is to act as the central interface for analysing and countering the new security risks that rapid progress in AI brings.",
           "source_ids": [
             "de-breg"
+          ]
+        },
+        {
+          "id": "claims-1933866165d84629b22567e9116d6c0c",
+          "kind": "function",
+          "code": "research",
+          "basis": "activity",
+          "text": "Within the institute, its member BSI confirmed from its own findings that agentic offensive AI frameworks have reached a high level of maturity.",
+          "source_ids": [
+            "de-bsi-agentic-offensive-2026"
+          ]
+        },
+        {
+          "id": "claims-fd0f10990e8c412eb8e6ffb038be2706",
+          "kind": "function",
+          "code": "evaluation_methods",
+          "basis": "activity",
+          "text": "Its member BSI published, within the institute, an introduction to benchmarking language models for cyber security, to guide how such benchmarks are assessed, chosen and run.",
+          "source_ids": [
+            "de-bsi-llm-benchmarking-2026"
+          ]
+        },
+        {
+          "id": "claims-39b783607b124d098a0bffa855e162a9",
+          "kind": "function",
+          "code": "standards_guidance",
+          "basis": "activity",
+          "text": "Its member BSI's guide to benchmarking language models for cyber security, published within the institute, is also addressed to companies and public authorities that use or plan to use them.",
+          "source_ids": [
+            "de-bsi-llm-benchmarking-2026"
           ]
         }
       ]
@@ -42247,17 +42349,6 @@
                 "id": "people-4a2d171617065be09ebccb2dfe369a8c"
               },
               "name"
-            ],
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "people",
-              {
-                "id": "people-4a2d171617065be09ebccb2dfe369a8c"
-              },
-              "role"
             ]
           ],
           "accessed": "2026-10-17"
@@ -130609,6 +130700,56 @@
             ]
           ],
           "accessed": "2026-11-30"
+        },
+        {
+          "text": "Nate Burnikell Director of Research",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "people",
+              {
+                "id": "people-4a2d171617065be09ebccb2dfe369a8c"
+              },
+              "name"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "people",
+              {
+                "id": "people-4a2d171617065be09ebccb2dfe369a8c"
+              },
+              "role"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "head",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-11-30"
+        },
+        {
+          "text": "As the directors of the AI Security Institute",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "head",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-11-30"
         }
       ],
       "snapshot": {
@@ -131028,6 +131169,370 @@
         "retrieved": "2026-11-30T21:18:30Z",
         "sha256": "1a8c297949534b859ff9d581ed1f5fc876dd40077c8729a64a245c3217546de0",
         "text_sha256": "d264624be657a8f2957e03ab8a5ee02dfba940f9ee00b608e58fb04cc481ef3b",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "de-bsi-agentic-offensive-2026",
+      "url": "https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/KI/Offensive-agentische-KI_261115.pdf?__blob=publicationFile&v=6",
+      "title": "Hoher Reifegrad von Agentic Offensive Frameworks verschärft Bedrohungslage",
+      "title_en": "High maturity of agentic offensive frameworks worsens the threat situation",
+      "publisher": "Bundesamt für Sicherheit in der Informationstechnik (BSI)",
+      "type": "primary",
+      "published": "2026-11-26",
+      "accessed": "2026-11-30",
+      "language": "de",
+      "origin": "DE",
+      "output_role": "document",
+      "output_lineage": "hoher-reifegrad-von-agentic-offensive-frameworks",
+      "excerpts": [
+        {
+          "text": "Ein Beitrag des BSI im Rahmen des AISI Deutschland",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "hoher-reifegrad-von-agentic-offensive-frameworks"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "hoher-reifegrad-von-agentic-offensive-frameworks"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-11-30",
+          "gloss": "A contribution by BSI within AISI Deutschland"
+        },
+        {
+          "text": "Aufgrund eigener Erkenntnisse, kann das BSI den hohen Reifegrad von Agentic Offensive Frameworks bestätigen.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-1933866165d84629b22567e9116d6c0c"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-11-30",
+          "gloss": "From its own findings, BSI can confirm the high maturity of agentic offensive frameworks.",
+          "anchors": [
+            {
+              "text": "Ein Beitrag des BSI im Rahmen des AISI Deutschland",
+              "kind": "membership",
+              "gloss": "A contribution by BSI within AISI Deutschland"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-11-30T21:46:33Z",
+        "sha256": "f6e418c43f8eca809d0068649f362aafc12fd3650d379a9bb6d282d5baafc447",
+        "text_sha256": "2d987ef767d8de941e18e2053f5fd9a63d78f87a10daff1146356e80c907691a",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "de-bsi-agentic-release-2026",
+      "url": "https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261126_agentische-KI.html",
+      "title": "Offensive agentische KI verschärft Bedrohungslage",
+      "title_en": "Offensive agentic AI worsens the threat situation",
+      "publisher": "Bundesamt für Sicherheit in der Informationstechnik (BSI)",
+      "type": "primary",
+      "published": "2026-11-26",
+      "accessed": "2026-11-30",
+      "language": "de",
+      "origin": "DE",
+      "output_role": "context",
+      "excerpts": [
+        {
+          "text": "26.11.2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "hoher-reifegrad-von-agentic-offensive-frameworks"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "hoher-reifegrad-von-agentic-offensive-frameworks"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-11-30",
+          "gloss": "26 November 2026"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-11-30T21:46:32Z",
+        "sha256": "5aa063949c002fe481eedadb93b5991baaf44c3a164d16df41ffa5c7e6446f31",
+        "text_sha256": "99e32b8dabaf334e1ff201d5e635337814492b703b7a8c0d2d438409edcddd70",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "de-bsi-llm-benchmarking-2026",
+      "url": "https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/KI/Grundlagen-LLM-Benchmarking.pdf?__blob=publicationFile&v=5",
+      "title": "Grundlagen für das Benchmarking von LLMs im Kontext der Cybersicherheit",
+      "title_en": "Fundamentals of benchmarking LLMs in the context of cyber security",
+      "publisher": "Bundesamt für Sicherheit in der Informationstechnik (BSI)",
+      "type": "primary",
+      "published": "2026-11-27",
+      "accessed": "2026-11-30",
+      "language": "de",
+      "origin": "DE",
+      "access_note": "The document's version history dates version 1.0 to 30 September 2026; BSI published it on 27 November 2026.",
+      "output_role": "document",
+      "output_lineage": "grundlagen-benchmarking-llms-cybersicherheit",
+      "excerpts": [
+        {
+          "text": "Ein Beitrag des BSI im Rahmen des AISI Deutschland",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "grundlagen-benchmarking-llms-cybersicherheit"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "grundlagen-benchmarking-llms-cybersicherheit"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-11-30",
+          "gloss": "A contribution by BSI within AISI Deutschland"
+        },
+        {
+          "text": "Die vorliegende Publikation bietet eine grundlegende Einführung in das Benchmarking von LLMs im Cybersicherheitskontext und soll Orientierung für die fundierte Bewertung, Auswahl und Durchführung von LLM-Benchmarks im Cybersicherheitskontext geben.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-fd0f10990e8c412eb8e6ffb038be2706"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-11-30",
+          "gloss": "This publication gives a basic introduction to benchmarking LLMs in the cyber security context and is meant to guide the sound assessment, selection and running of LLM benchmarks in that context.",
+          "anchors": [
+            {
+              "text": "Ein Beitrag des BSI im Rahmen des AISI Deutschland",
+              "kind": "membership",
+              "gloss": "A contribution by BSI within AISI Deutschland"
+            }
+          ]
+        },
+        {
+          "text": "Dazu gehören im weiteren Sinne auch Unternehmen und Behörden, die LLMs einsetzen wollen oder bereits einsetzen.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-39b783607b124d098a0bffa855e162a9"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-11-30",
+          "gloss": "In a wider sense, these also include companies and public authorities that want to use LLMs or already use them.",
+          "anchors": [
+            {
+              "text": "Ein Beitrag des BSI im Rahmen des AISI Deutschland",
+              "kind": "membership",
+              "gloss": "A contribution by BSI within AISI Deutschland"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-11-30T21:46:34Z",
+        "sha256": "e2952856e80b625a4d64856145ca130f27b3c4962dc4caf4f1b95a5c1d15189a",
+        "text_sha256": "64bff8afc4ba534eedfb2137353c8bd32e3e07991d24da8adf895b49706a959d",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "de-bsi-llm-benchmarking-news-2026",
+      "url": "https://www.bsi.bund.de/DE/Service-Navi/Presse/Alle-Meldungen-News/Meldungen/2026/Grundlagen-Benchmarking-LLMs_261127.html",
+      "title": "BSI formuliert Grundlagen für das Benchmarking von LLMs in der Cybersicherheit",
+      "title_en": "BSI sets out fundamentals for benchmarking LLMs in cyber security",
+      "publisher": "Bundesamt für Sicherheit in der Informationstechnik (BSI)",
+      "type": "primary",
+      "published": "2026-11-27",
+      "accessed": "2026-11-30",
+      "language": "de",
+      "origin": "DE",
+      "output_role": "context",
+      "excerpts": [
+        {
+          "text": "27.11.2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "grundlagen-benchmarking-llms-cybersicherheit"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "grundlagen-benchmarking-llms-cybersicherheit"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-11-30",
+          "gloss": "27 November 2026"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-11-30T21:46:35Z",
+        "sha256": "028f148d45c8af54556378f3012f89f892c85b7d406c880e931c1cb3cbb90e7c",
+        "text_sha256": "124cf21248ed1d30391ca889ee6d8f4f033018a4a3475da419520a46c583159d",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "de-bmftr-ai-cyber-competition-2026",
+      "url": "https://www.bmftr.bund.de/SharedDocs/Bekanntmachungen/DE/2026/11/2026-11-27-bekanntmachung-aisi.html",
+      "title": "Richtlinie zur Förderung von Projekten zum Thema KI-Cybersecurity-Competition",
+      "title_en": "Guideline for funding projects on the topic of an AI cyber security competition",
+      "publisher": "Bundesministerium für Forschung, Technologie und Raumfahrt (BMFTR)",
+      "type": "primary",
+      "published": "2026-11-27",
+      "accessed": "2026-11-30",
+      "language": "de",
+      "origin": "DE",
+      "excerpts": [
+        {
+          "text": "Das BMFTR veranstaltet eine KI-Cybersecurity-Competition in Kooperation mit dem AISI Deutschland.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "national_partners",
+              "entries",
+              {
+                "id": "np-de-bmftr"
+              },
+              "how"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "national_partners",
+              "entries",
+              {
+                "id": "np-de-bmftr"
+              },
+              "relation"
+            ]
+          ],
+          "accessed": "2026-11-30",
+          "gloss": "BMFTR is holding an AI cyber security competition in cooperation with AISI Deutschland."
+        },
+        {
+          "text": "Bundesministerium für Forschung, Technologie und Raumfahrt",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "national_partners",
+              "entries",
+              {
+                "id": "np-de-bmftr"
+              },
+              "name"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "national_partners",
+              "entries",
+              {
+                "id": "np-de-bmftr"
+              },
+              "what"
+            ]
+          ],
+          "accessed": "2026-11-30",
+          "gloss": "Federal Ministry of Research, Technology and Space"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-11-30T21:46:33Z",
+        "sha256": "2c2f19b15d73bef70267c350e491e76d864d64c5b00eea8f45ff7eb16703a66e",
+        "text_sha256": "e99829eb7f32844d1a5cc5489ab7b0ffff70de910d3ff5f2f8b80911b551857d",
         "text_scheme": 1
       }
     }
