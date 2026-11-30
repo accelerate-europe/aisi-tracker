@@ -3940,7 +3940,7 @@ def check_css_tokens(html: str) -> list[str]:
 
 
 def check_design_roles(page) -> list[str]:
-    """Links retain their decoration and hit regions; bars and active navigation remain visible."""
+    """Links retain their decoration and hit regions; bars, key swatches and active navigation remain visible."""
     return page.evaluate(
         "() => {"
         + BROWSER_GEOMETRY
@@ -3949,6 +3949,7 @@ def check_design_roles(page) -> list[str]:
       const probe = document.createElement('span'); document.body.appendChild(probe);
       const barMin = 2; // owner's visibility floor in px, independent of the CSS under test
       probe.style.color = 'var(--ink)'; const ink = getComputedStyle(probe).color;
+      probe.style.color = 'var(--ground)'; const ground = getComputedStyle(probe).color;
       probe.remove();
       document.querySelectorAll('a').forEach(n => {
         if (!visible(n) || n.matches(':hover, :focus-visible')) return;
@@ -3977,21 +3978,24 @@ def check_design_roles(page) -> list[str]:
           }
         }
       }
-      document.querySelectorAll('.bar-value').forEach(n => {
-        const s = getComputedStyle(n), r = n.getBoundingClientRect();
-        const track = n.parentElement.getBoundingClientRect();
-        const zero=Number(n.parentElement.dataset.value)===0;
-        if ((zero ? r.width > .5 : r.width < Math.min(barMin, track.width) - .5) || r.width > track.width + .5) errors.push('funding bar violates its minimum/maximum width');
+      document.querySelectorAll('.bar-value, .key-swatch').forEach(n => {
+        const s = getComputedStyle(n);
+        if (n.classList.contains('bar-value')) {
+          const r = n.getBoundingClientRect(), track = n.parentElement.getBoundingClientRect();
+          const zero=Number(n.parentElement.dataset.value)===0;
+          if ((zero ? r.width > .5 : r.width < Math.min(barMin, track.width) - .5) || r.width > track.width + .5) errors.push('funding bar violates its minimum/maximum width');
+        }
         if (n.classList.contains('pending')) {
-          if (!s.backgroundImage.includes('repeating-linear-gradient')) errors.push('non-adopted funding bar is not hatched');
+          if (!s.backgroundImage.includes('repeating-linear-gradient')) errors.push('announced funding bar or key swatch is not hatched');
           const rgb = c => { const m = c.match(/^color\\(srgb ([\\d.e-]+) ([\\d.e-]+) ([\\d.e-]+)/); return m ? m.slice(1, 4).map(v => parseFloat(v) * 255) : (c.match(/[\\d.]+/g) || []).slice(0, 3).map(Number); };
           const dist = (a, b) => Math.hypot(...a.map((v, k) => v - b[k]));
-          const stops = [...s.backgroundImage.matchAll(/(rgba?\\([^)]*\\)|color\\([^)]*\\))\\s+([\\d.]+)px/g)].map(m => [rgb(m[1]), parseFloat(m[2])]);
+          const stops = [...s.backgroundImage.matchAll(/(rgba?\\([^)]*\\)|color\\([^)]*\\))\\s+([\\d.]+)%/g)].map(m => [rgb(m[1]), parseFloat(m[2])]);
           const [p0, p1, p2, p3] = stops.length === 4 ? stops.map(t => t[1]) : [0, 0, 0, 0], stripe = p1 - p0, gap = p3 - p2;
-          // An invisible hatch leaves announced funding looking like spent funding.
+          // Commitment differs by pattern, with the same full ink as adopted funding.
           const unseen = stops.length !== 4 || stripe <= 0 || gap <= 0 || dist(stops[0][0], stops[2][0]) < 2;
-          if (unseen) errors.push(`announced funding bar hatch is invisible (stops: ${JSON.stringify(stops)})`);
-        } else if (s.backgroundImage !== 'none' || s.backgroundColor !== ink) errors.push('adopted funding bar is not solid ink');
+          if (unseen) errors.push(`announced funding hatch is invisible (stops: ${JSON.stringify(stops)})`);
+          else if (stripe <= gap || dist(stops[0][0], rgb(ink)) > 1 || dist(stops[2][0], rgb(ground)) > 1) errors.push('announced funding hatch needs dominant full-ink stripes and page-colour gaps');
+        } else if (s.backgroundImage !== 'none' || s.backgroundColor !== ink) errors.push('adopted funding bar or key swatch is not solid ink');
       });
       return errors;
     }"""
