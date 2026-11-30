@@ -22,8 +22,10 @@ from urllib.parse import urlsplit
 
 if __package__:
     from .versioning import release_metadata
+    from .wordmark import WORDMARK_CSS, WORDMARK_HTML
 else:
     from versioning import release_metadata
+    from wordmark import WORDMARK_CSS, WORDMARK_HTML
 
 # Every absolute site URL the build writes derives from this address, ending in "/".
 PUBLIC_URL = "https://aisi.accelerate-europe.org/"
@@ -639,6 +641,7 @@ def api_landing_html(published: dict) -> str:
     @media (prefers-color-scheme: dark) {{ :root:not([data-theme="light"]) {{ color-scheme: dark; --ground: #141516; --ink: #F1EEE9; --link-line: #8A857E; --code: #242628; }} }}
     :root[data-theme="dark"] {{ color-scheme: dark; --ground: #141516; --ink: #F1EEE9; --link-line: #8A857E; --code: #242628; }}
     body {{ margin: 0; background: var(--ground); color: var(--ink); font: 1rem/1.5 "Segoe UI", Arial, sans-serif; }}
+    .wordmark-row {{ max-width: 42rem; margin-inline: auto; padding: 1.5rem; }}
     main {{ max-width: 42rem; margin: 8vh auto; padding: 1.5rem; overflow-wrap: anywhere; }}
     a {{ color: var(--link); text-underline-offset: .2em; text-decoration-color: var(--link-line); }}
     a:has(code), a:focus-visible {{ text-decoration-color: currentColor; }} /* Code's tinted ground needs the stronger underline. */
@@ -646,9 +649,12 @@ def api_landing_html(published: dict) -> str:
     a:focus-visible {{ outline: 2px solid var(--link); outline-offset: 4px; }}
     li {{ margin-block: .75rem; }}
     code {{ font: .875em/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: var(--code); padding: .1em .3em; border-radius: 3px; }}
+    @font-face {{ font-family: "Inter"; font-style: normal; font-weight: 800; font-display: swap; src: url(../../assets/fonts/inter-v20-latin.woff2) format("woff2"); }}
+    {WORDMARK_CSS}
   </style>
 </head>
 <body>
+  <header class="wordmark-row">{WORDMARK_HTML}</header>
   <main>
     <p><a href="../../">{title}</a></p>
     <h1>API v{api_major(published)}</h1>
@@ -658,6 +664,7 @@ def api_landing_html(published: dict) -> str:
     </ul>
     <p>The full dataset is <a href="../../data/aisi.json">data/aisi.json</a>. For how to read the records, see <a href="../../llms.txt">llms.txt</a>.</p>
   </main>
+  <footer class="wordmark-row">{WORDMARK_HTML}</footer>
 </body>
 </html>
 """

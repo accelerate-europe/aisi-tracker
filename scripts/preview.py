@@ -21,6 +21,11 @@ from urllib.parse import quote, urlencode, urljoin, urlsplit
 from xml.etree import ElementTree as ET
 from zoneinfo import ZoneInfo
 
+if __package__:
+    from .wordmark import WORDMARK_CSS, WORDMARK_HTML
+else:
+    from wordmark import WORDMARK_CSS, WORDMARK_HTML
+
 # Each preview text says what it stands in for and what happens to it at release (owner, 17 Nov 2026).
 NOTICE = "This build is unpublished. Do not cite it."
 # Page elements the preview replaces as a whole (by id), with the text it puts there. check_preview excludes exactly
@@ -475,6 +480,7 @@ ROOT_CSS = """
 @media (prefers-color-scheme: dark) { :root { color-scheme: dark; --ground: #141516; --ink: #F1EEE9; --muted: #AAA69F; --link-line: #8A857E; --line: #2E3133; } }
 body { margin: 0; background: var(--ground); color: var(--ink); font: 1rem/1.5 "Segoe UI", Arial, sans-serif; }
 main { box-sizing: border-box; max-width: var(--pv-measure); margin-inline: auto; padding: 1.5rem var(--pv-gutter) 3rem; overflow-wrap: anywhere; }
+.wordmark-row { box-sizing: border-box; max-width: var(--pv-measure); margin-inline: auto; padding: 1.5rem var(--pv-gutter); }
 a { color: var(--link); text-underline-offset: .2em; text-decoration-color: var(--link-line); }
 a:focus-visible { text-decoration-color: currentColor; }
 @media (hover: hover) { a:hover { text-decoration-color: currentColor; } }
@@ -486,13 +492,14 @@ ROOT_COLUMN = "--pv-measure: 75rem; --pv-gutter: 1.5rem"
 
 
 def root_page(title: str, body: str, script: str = "") -> str:
-    band = ('<header class="preview-banner"><div class="pv-col"><div class="pv-row"><span class="pv-title">Preview, not published</span>'
-            '<span class="pv-id">Previews of the AISI tracker</span></div></div></header>')
+    band = ('<div class="preview-banner"><div class="pv-col"><div class="pv-row"><span class="pv-title">Preview, not published</span>'
+            '<span class="pv-id">Previews of the AISI tracker</span></div></div></div>')
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
             '<meta name="robots" content="noindex, nofollow">'
-            f'<title>{html.escape(title)}</title><style>' + ROOT_CSS + BANNER_CSS + '</style></head>'
-            f'<body style="{ROOT_COLUMN}">' + band + '<main>' + body + '</main>' + (f'<script>{script}</script>' if script else '') + '</body></html>\n')
+            f'<title>{html.escape(title)}</title><style>' + ROOT_CSS + BANNER_CSS + WORDMARK_CSS + '</style></head>'
+            f'<body style="{ROOT_COLUMN}"><header><div class="wordmark-row">{WORDMARK_HTML}</div>' + band + '</header><main>' + body + '</main>'
+            f'<footer class="wordmark-row">{WORDMARK_HTML}</footer>' + (f'<script>{script}</script>' if script else '') + '</body></html>\n')
 
 
 def index_html(manifest: dict, kept: set[str]) -> str:

@@ -151,8 +151,10 @@ def test_full_method_splits_run_in_terms_into_paragraphs():
     assert [p.get_text() for p in soup.select(f"#{data['method'][0]['id']} p")] == ["Ladder: one.", "Established: two, three. A sentence of six words here: stays.", "Planned: four."]
 
 
-def test_full_method_header_is_the_section_bar():
+def test_full_method_header_has_wordmark_row_above_the_section_bar():
     soup = BeautifulSoup(full_method_page(fixture(), ""), "html.parser")
+    assert soup.select_one("header > .topbar > .measure > a.wordmark") is not None
+    assert soup.select_one("header > .topbar + nav.secnav") is not None
     assert soup.select_one("header nav.secnav a.navtitle")["href"] == "index.html#method-sec"
     assert soup.select_one("header nav.secnav #theme-toggle") is not None
     assert soup.select("header p") == []

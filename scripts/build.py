@@ -35,6 +35,7 @@ if __package__:
     from .published import INTERVAL_KEYS, NO_ECB_RATE, budget_ratios, comparable_funding, annual_eur_estimate as annual_eur_estimate, known_activity as known_activity, output_activity_kind as output_activity_kind, publish, prepared_facts, timeline_status as timeline_status, eur_per_unit as eur_per_unit, significant as significant
     from .shared_claims import check_shared_claims, shared_claim_coverage  # type: ignore[import-not-found]
     from .method_copy import METHOD_TITLE, full_method_page
+    from .wordmark import fill_wordmarks
     from .method_checks import check_method_rules, UNQUOTED_REPORT, primary_source_warnings, unquoted_claims, unquoted_report, unquoted_warnings, search_log_notes, reader_text_warnings, reader_text_report  # type: ignore[import-not-found]
     from .reader_text import READER_TEXT_REPORT  # type: ignore[import-not-found]
     from .source_origins import source_origin_report, write_source_origin_report
@@ -50,6 +51,7 @@ else:  # Direct script execution.
     from published import INTERVAL_KEYS, NO_ECB_RATE, budget_ratios, comparable_funding, annual_eur_estimate as annual_eur_estimate, known_activity as known_activity, output_activity_kind as output_activity_kind, publish, prepared_facts, timeline_status as timeline_status, eur_per_unit as eur_per_unit, significant as significant
     from shared_claims import check_shared_claims, shared_claim_coverage
     from method_copy import METHOD_TITLE, full_method_page
+    from wordmark import fill_wordmarks
     from method_checks import check_method_rules, UNQUOTED_REPORT, primary_source_warnings, unquoted_claims, unquoted_report, unquoted_warnings, search_log_notes, reader_text_warnings, reader_text_report
     from reader_text import READER_TEXT_REPORT  # type: ignore[import-not-found, no-redef]
     from source_origins import source_origin_report, write_source_origin_report
@@ -1271,8 +1273,9 @@ def main() -> None:
             (build / path).parent.mkdir(parents=True, exist_ok=True)
             (build / path).write_text(json.dumps(value, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
         (build / api_root(d) / "index.html").write_text(api_landing_html(d), encoding="utf-8")
-        for name in ("social-preview.png", "favicon.svg", "404.html"):
+        for name in ("social-preview.png", "favicon.svg"):
             shutil.copy(SITE.parent / name, build / name)
+        (build / "404.html").write_text(fill_wordmarks((SITE.parent / "404.html").read_text(encoding="utf-8")), encoding="utf-8")
         # The first-screen map's vendored libraries and world topology, with their licences (site/assets/LICENSES.txt).
         shutil.copytree(SITE.parent / "assets", build / "assets")
         # Both licences travel with the build: MIT for the page code, CC BY 4.0 for data and text.

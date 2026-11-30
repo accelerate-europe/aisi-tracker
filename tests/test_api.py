@@ -211,7 +211,7 @@ def test_api_landing_page_links_resolve(site):
     major = load(site / "data/aisi.json")["dataset"]["version"].split(".")[0]
     here = site / f"api/v{major}"
     page = BeautifulSoup((here / "index.html").read_text(encoding="utf-8"), "html.parser")
-    hrefs = [a["href"] for a in page.select("a")]
+    hrefs = [a["href"] for a in page.select("main a")]
     assert {"index.json", "jurisdictions.json", "../../data/aisi.json", "../../llms.txt"} <= set(hrefs)
     for href in hrefs:
         target = (here / href).resolve()
@@ -234,6 +234,30 @@ def test_api_landing_page_links_resolve(site):
             assert codes[0].parent.name == "a" and codes[0].parent["href"] == path and len(codes) == 1, text
             assert rest.startswith(": "), text
         assert text.endswith(".") and text.count(": ") >= 1, text
+
+
+def test_every_page_has_the_same_wordmark_in_head_and_footer(site):
+    from bs4 import BeautifulSoup
+
+    from scripts import preview
+    from scripts.wordmark import WORDMARK_HTML
+
+    main = (build.ROOT / "site/index.html").read_text(encoding="utf-8")
+    major = load(site / "data/aisi.json")["dataset"]["version"].split(".")[0]
+    pages = {name: (site / name).read_text(encoding="utf-8") for name in ("index.html", "method.html", f"api/v{major}/index.html", "404.html")}
+    pages.update({"main source": main,
+                  "preview index": preview.index_html({"folders": {}, "frozen": {}}, set()),
+                  "preview 404": preview.not_found_html()})
+    assert main.count(WORDMARK_HTML) == 2  # the authored source spells the one shared string
+    def shape(node):  # parsed, so a pre-rendered page's literal star equals the source's &#9733;
+        return node.name, dict(node.attrs), node.get_text(), [(c.name, dict(c.attrs), c.get_text()) for c in node.find_all(True)]
+    want = shape(BeautifulSoup(WORDMARK_HTML, "html.parser").select_one(".wordmark"))
+    for name, text in pages.items():
+        page = BeautifulSoup(text, "html.parser")
+        assert [shape(n) for n in page.select(".wordmark")] == [want, want], name
+        assert len(page.select("body > header")) == 1, name
+        assert len(page.select("body > header .wordmark")) == 1, name
+        assert len(page.select("body > footer .wordmark")) == 1, name
 
 
 def test_orientation_is_one_text_in_three_places(site):

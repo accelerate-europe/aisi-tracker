@@ -16,6 +16,7 @@
     :root[data-theme="dark"] { color-scheme: dark; --ground: #141516; --ink: #F1EEE9; --link-line: #8A857E; }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--ground); color: var(--ink); font: 1rem/1.5 "Segoe UI", Arial, sans-serif; }
+    .wordmark-row { max-width: 42rem; margin-inline: auto; padding: 1.5rem; }
     main { max-width: 42rem; margin: 12vh auto; padding: 1.5rem; }
     h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 400; line-height: 1.15; }
     p { margin-block: 1.5rem; }
@@ -23,14 +24,17 @@
     a:focus-visible { text-decoration-color: currentColor; }
     @media (hover: hover) { a:hover { text-decoration-color: currentColor; } }
     a:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+    /* wordmark */
   </style>
 </head>
 <body>
+  <header class="wordmark-row"><!-- wordmark --></header>
   <main>
     <p>AI Security Institutes tracker</p>
     <h1>Page not found</h1>
     <p>The address may have changed or the page may no longer exist.</p>
     <p><a href="/">Return to the tracker</a></p>
   </main>
+  <footer class="wordmark-row"><!-- wordmark --></footer>
 </body>
 </html>

@@ -64,7 +64,7 @@ def dist(tmp_path):
             '<script>var doiUrl = m.doi ? "https://doi.org/" + m.doi : "";</script></body></html>')
     for path in ("index.html", "method.html"):
         (root / path).write_text(page)
-    # The API landing page has its own small stylesheet and no site header.
+    # The API landing page has its own small stylesheet, without the main page's masthead.
     (root / "api/v1/index.html").write_text('<!doctype html><html><head></head><body><main><p>Static JSON files, version 1.2.3, data as of 2026-11-16.</p></main></body></html>')
     (root / "404.html").write_text('<html><head><link rel="icon" href="/favicon.svg"></head><body><a href="/">Home</a></body></html>')
     (root / "favicon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg"/>')

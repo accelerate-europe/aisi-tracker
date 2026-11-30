@@ -9934,15 +9934,15 @@ def wordmark_visited_errors(selectors: list[str]) -> list[str]:
     return [f"visited CSS rule (the wordmark must look the same when visited): {selector}" for selector in selectors if re.search(r":visited\b", selector, re.I)]
 
 
-def check_wordmark_states(browser, base_url: str) -> list[str]:
-    """Wordmarks keep their brand colour and no underline on main and Method, on desktop and touch phones.
+def check_wordmark_states(browser, base_url: str, dist: Path) -> list[str]:
+    """Wordmarks keep their brand colour and no underline on main, Method, API and 404, on desktop and touch phones.
 
     Compare the wordmark, .wm and sup at rest, hover(), active, focus and a real Tab arrival (:focus-visible).
     Chromium hides :visited styles from getComputedStyle, so instead parse the page's CSS through CSSOM,
     including inactive media rules, and reject any :visited rule (wordmark_visited_errors).
-    Footer spans temporarily enter the tab order; linked footers exercise their native keyboard behaviour.
     """
     errors = []
+    paths = ["", "method.html", *(path.relative_to(dist).as_posix() for path in sorted(dist.glob("api/v*/index.html"))), "404.html"]
     snapshot = """n => [n, n.querySelector('.wm'), n.querySelector('sup')].map(e => {
       if (!e) return null;
       const s = getComputedStyle(e); return {color: s.color, line: s.textDecorationLine};
@@ -9952,7 +9952,7 @@ def check_wordmark_states(browser, base_url: str) -> list[str]:
         for theme in ("light", "dark"):
             page = themed_page(browser, theme, viewport={"width": width, "height": 1000}, has_touch=touch, is_mobile=touch)
             try:
-                for path in ("", "method.html"):
+                for path in paths:
                     label = f"wordmark {path or 'index.html'} {width} {theme}"
                     if path:
                         page.goto(base_url + path, wait_until="load")
@@ -10030,9 +10030,9 @@ def check_wordmark_states(browser, base_url: str) -> list[str]:
     return errors
 
 
-def shared_links(browser, base_url: str) -> list[str]:
+def shared_links(browser, base_url: str, dist: Path) -> list[str]:
     """Section links and shared #links on a tall page, then the stylesheet at 320 px and its older-browser fallback."""
-    errors = check_wordmark_states(browser, base_url)
+    errors = check_wordmark_states(browser, base_url, dist)
     # Short final sections must retain an explicit nav choice at a clamped scroll position.
     page = browser.new_page(viewport={"width": 1440, "height": 1600}, reduced_motion="no-preference")  # the fade is read at its start
     page_errors = []
@@ -11133,7 +11133,7 @@ def browser_jobs(dist: Path, data: dict, screenshots: Path | None) -> list[tuple
         ("origins", check_first_load, ()),
         ("interactions", check_recovery_page, (dist, screenshots)),
         *(("interactions", check, args) for check, args in passes),
-        ("interactions", shared_links, ()),
+        ("interactions", shared_links, (dist,)),
         ("interactions", check_development_edges, (data,)),
         ("interactions", check_access_edges, (data,)),
         ("interactions", check_clickable_widths, ()),
@@ -12015,7 +12015,8 @@ def check_recovery_page(
             if favicon_url != base_url + "favicon.svg" or icon_response.status != 200:
                 errors.append(f"{label}: nested error page cannot load favicon")
             page.keyboard.press("Tab")
-            if page.locator("a").evaluate(
+            page.keyboard.press("Tab")  # The head wordmark precedes the recovery link.
+            if page.locator('main a[href="/"]').evaluate(
                 "node => node !== document.activeElement || getComputedStyle(node).outlineStyle === 'none'"
             ):
                 errors.append(f"{label}: recovery link lacks keyboard focus")

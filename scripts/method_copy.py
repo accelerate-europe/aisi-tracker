@@ -8,6 +8,11 @@ import re
 import unicodedata
 from pathlib import Path
 
+if __package__:
+    from .wordmark import WORDMARK_HTML
+else:
+    from wordmark import WORDMARK_HTML
+
 
 def fingerprint(text: str) -> str:
     """SHA-256 of NFKC text with whitespace collapsed and trimmed; case is significant."""
@@ -131,6 +136,7 @@ def full_method_page(dataset: dict, site: str, share: str = "") -> str:
         + "".join(fonts)
         + (style.group() if style else "")
         + '</head><body class="full-method"><header class="masthead">'
+        f'<div class="topbar gutter"><div class="measure">{WORDMARK_HTML}</div></div>'
         # The main page's section bar: its title links back to the tracker, the theme toggle at its end.
         '<nav class="secnav gutter" aria-label="Site"><div class="measure"><a href="index.html#method-sec" class="navtitle" aria-label="Back to the tracker"><span class="long">AI Security Institutes</span><span class="short">AISIs</span></a>'
         '<button type="button" class="btn ico i-theme theme-toggle" id="theme-toggle" aria-label="Theme: follows system"></button></div></nav>'
@@ -138,7 +144,7 @@ def full_method_page(dataset: dict, site: str, share: str = "") -> str:
         '<main class="gutter"><div class="measure">'
         + "".join(sections)
         + '</div></main><footer class="gutter"><div class="measure"><div class="foot-id">'
-        '<a class="wordmark" href="https://accelerate-europe.org/"><span class="wm">Accelerate Europe</span><sup aria-hidden="true">&#9733;</sup></a><div id="foot">'
+        f'{WORDMARK_HTML}<div id="foot">'
         f'<p class="running-text">Code: MIT; data, page text and documentation: {html.escape(dataset["license"])}</p>'
         f'<p class="running-text">{html.escape(dataset["license_note"])}</p>'
         '<a href="index.html#method-sec">Back to the tracker</a></div></div>'
