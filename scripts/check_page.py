@@ -1420,7 +1420,7 @@ class Held:
             route.abort() if abort else route.continue_()
         self.page.unroute(self.pattern, self._hold)
 THEME_KEY = "aisi-theme"  # the page's stored theme choice (principle: Theme)
-GROUNDS = {"light": "rgb(250, 247, 242)", "dark": "rgb(23, 25, 26)"}  # --ground per theme, the evidence that a theme applied
+GROUNDS = {"light": "rgb(250, 247, 242)", "dark": "rgb(20, 21, 22)"}  # --ground per theme, the evidence that a theme applied
 
 
 def themed_page(browser, theme: str, **options):
@@ -5197,7 +5197,7 @@ def check_group_row_cover(page) -> list[str]:
 
 
 def shadow_layers(value: str) -> list[dict]:
-    """A computed box-shadow ("rgb(23, 25, 26) 0px -8px 0px 8px, ...") as layers: colour, inset, x, y, blur, spread."""
+    """A computed box-shadow ("rgb(20, 21, 22) 0px -8px 0px 8px, ...") as layers: colour, inset, x, y, blur, spread."""
     if not value or value == "none":
         return []
     layers = []

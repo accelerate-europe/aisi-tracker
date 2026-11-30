@@ -12,8 +12,8 @@
        and system fonts so missing paths need no external assets. Theme as on the
        tracker: the system scheme unless the reader chose light or dark there. */
     :root { color-scheme: light; --ground: #FAF7F2; --ink: #1A1A1A; --link: var(--ink); --link-line: #8F8880; }
-    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; --ground: #17191A; --ink: #F3F0EB; --link-line: #8A857E; } }
-    :root[data-theme="dark"] { color-scheme: dark; --ground: #17191A; --ink: #F3F0EB; --link-line: #8A857E; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; --ground: #141516; --ink: #F1EEE9; --link-line: #8A857E; } }
+    :root[data-theme="dark"] { color-scheme: dark; --ground: #141516; --ink: #F1EEE9; --link-line: #8A857E; }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--ground); color: var(--ink); font: 1rem/1.5 "Segoe UI", Arial, sans-serif; }
     main { max-width: 42rem; margin: 12vh auto; padding: 1.5rem; }

@@ -636,8 +636,8 @@ def api_landing_html(published: dict) -> str:
   <style>
     /* Theme as on the tracker: the system scheme unless the reader chose light or dark there. */
     :root {{ color-scheme: light; --ground: #FAF7F2; --ink: #1A1A1A; --link: var(--ink); --link-line: #8F8880; --code: #F0EBE3; }}
-    @media (prefers-color-scheme: dark) {{ :root:not([data-theme="light"]) {{ color-scheme: dark; --ground: #17191A; --ink: #F3F0EB; --link-line: #8A857E; --code: #26292B; }} }}
-    :root[data-theme="dark"] {{ color-scheme: dark; --ground: #17191A; --ink: #F3F0EB; --link-line: #8A857E; --code: #26292B; }}
+    @media (prefers-color-scheme: dark) {{ :root:not([data-theme="light"]) {{ color-scheme: dark; --ground: #141516; --ink: #F1EEE9; --link-line: #8A857E; --code: #242628; }} }}
+    :root[data-theme="dark"] {{ color-scheme: dark; --ground: #141516; --ink: #F1EEE9; --link-line: #8A857E; --code: #242628; }}
     body {{ margin: 0; background: var(--ground); color: var(--ink); font: 1rem/1.5 "Segoe UI", Arial, sans-serif; }}
     main {{ max-width: 42rem; margin: 8vh auto; padding: 1.5rem; overflow-wrap: anywhere; }}
     a {{ color: var(--link); text-underline-offset: .2em; text-decoration-color: var(--link-line); }}

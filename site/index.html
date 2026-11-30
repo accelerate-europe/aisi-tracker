@@ -90,7 +90,7 @@
  * Periods: annual units appear once; retain fiscal/date context without repeating the unit.
  * Dates: day Mon year, Mon year or year, preserving source precision; tabular numerals for dates and figures; a date never breaks across lines.
  * Rhythm: tighter meta leading; line gap < row gap < header gap < card gap < section gap; folds follow content at the row gap; a repeated component keeps the same spacing in every section (an inline mark's or chip strip's outer margin belongs to the context that places it). Text that may wrap never sets its own height: an inline control or link in a line takes its hit area from the absolute ::before layer, never from min-height, padding or a flex gap on itself, so a wrapped line keeps the block's line spacing.
- * Theme: follows the system setting by default; one icon-only toggle, at the right end of the sticky section bar (in the header on phones, up to 430px, where the bar holds only the five tabs), moves through follows system, light and dark (drawn as on AE's website: a .875rem disc, its left half filled for follows system, empty for light, solid for dark), and a light or dark choice is remembered (localStorage aisi-theme; back to follows system clears it), set before first paint, also on Method, the API index and the 404 page; Method has the section bar's look, its title linking back to the tracker and the toggle at its end at every width (check_page check_method_pages); without light-dark() support the page stays light and the toggle is hidden; without scripting the page follows the system and the toggle is hidden (check_page check_theme_default, check_light_fallback).
+ * Theme: follows the system setting by default; one icon-only toggle, at the right end of the sticky section bar (in the header on phones, up to 430px, where the bar holds only the five tabs), moves through follows system, light and dark (drawn as on AE's website: a .875rem disc, its left half filled for follows system, empty for light, solid for dark), and a light or dark choice is remembered (localStorage aisi-theme; back to follows system clears it), set before first paint, also on Method, the API index and the 404 page; Method has the section bar's look, its title linking back to the tracker and the toggle at its end at every width (check_page check_method_pages); without light-dark() support the page stays light and the toggle is hidden; without scripting the page follows the system and the toggle is hidden (check_page check_theme_default, check_light_fallback). The dark theme uses AE's darker ground, text and line values.
  * Off-screen sections: a switch of theme repaints only what is near the viewport. The sections that hold most of the page (Funding and staff, Europe, The world), and within them each card row, skip style and paint while off-screen, at the size they last rendered, so scrolling, anchors and the restored scroll position land as without it. Funding rows remain in the shared subgrid without layout or paint containment; their section still skips off-screen (check_page check_funding_layout_states).
  * Theme parity: control fill, control border, selection and hairlines keep a similar contrast step from the ground in light and dark; floating surfaces (paper) are exempt.
  * Highlight: the current item in a list or menu (the selected or hovered search suggestion, a hovered download menu item, table row or download) takes the neutral --highlight-fill (paper mixed with ink), at least 1.17:1 from the paper in both themes and within 0.1 of the other theme's step, with every text on it at least 4.5:1; buttons and pressed states keep --selected-fill (check_page check_highlight_fill).
@@ -215,14 +215,14 @@
 }
 @supports (color: light-dark(white, black)) {
   :root {
-    --ground: light-dark(#FAF7F2, #17191A); --surface: light-dark(#F3EDE4, #1F2122); --paper: light-dark(#FCFAF6, #222527);
-    --ink: light-dark(#1A1A1A, #F3F0EB); --muted: light-dark(#5A544E, #B0ADA7);
-    --line: light-dark(#E0D9D0, #2A2D2F); --link-line: light-dark(#8F8880, #8A857E);
+    --ground: light-dark(#FAF7F2, #141516); --surface: light-dark(#F3EDE4, #1C1E1F); --paper: light-dark(#FCFAF6, #202224);
+    --ink: light-dark(#1A1A1A, #F1EEE9); --muted: light-dark(#5A544E, #AAA69F);
+    --line: light-dark(#E0D9D0, #2E3133); --link-line: light-dark(#8F8880, #8A857E);
     --edge: light-dark(#B4602A, #E9A66E);
     --st-est: light-dark(#DE9358, #E9A66E); --st-est-edge: light-dark(#B4602A, #F2B887);
     --st-none-edge: light-dark(#8F8273, #8A8178); --check-edge: light-dark(#8F8273, #8A8178); --map-land: light-dark(#E5DCD0, #363B3E); --map-border: light-dark(#CBBFB1, #53595D); --shadow-ink: light-dark(#0000002E, #00000066);
-    --field-fill: color-mix(in srgb, var(--ground) 93%, var(--ink)); /* one mix, so it steps the same way from the ground in both themes */
-    --selected-fill: color-mix(in srgb, var(--ground) 93%, var(--ink));
+    --field-fill: light-dark(color-mix(in srgb, var(--ground) 93%, var(--ink)), color-mix(in srgb, var(--ground) 94%, var(--ink))); /* a similar step from the ground in both themes */
+    --selected-fill: var(--field-fill);
     --highlight-fill: light-dark(color-mix(in srgb, var(--paper) 92%, var(--ink)), color-mix(in srgb, var(--paper) 94%, var(--ink))); /* muted text limits the light tint */
   }
   /* The system scheme by default; the toggle's stored choice (light or dark) overrides it and switches every light-dark() token. Only here, so an older browser keeps light native controls with its light palette. */
@@ -727,6 +727,13 @@ table.world.empty-inst [data-col="inst"], table.world.empty-since [data-col="sin
 :root { --size-fn-group: 11px; --leading-fn-group: var(--leading-meta); --type-fn-group: var(--weight-meta) var(--size-fn-group)/var(--leading-fn-group) var(--body); }
 @media (width <= 360px) { :root { --size-fn-group: 10px; } } /* the narrowest phones' group heads: the role itself is 1px smaller there */
 .fn { --fn-hairline: color-mix(in srgb, var(--line) 65%, var(--ground)); --fn-group-line: color-mix(in srgb, var(--line) 60%, var(--muted)); --fn-tint: color-mix(in srgb, var(--highlight-fill) 55%, var(--ground)); min-width: 0; display: flex; flex-direction: column; gap: var(--gap-row); }
+@supports (color: light-dark(white, black)) {
+  .fn {
+    --fn-hairline: light-dark(color-mix(in srgb, var(--line) 65%, var(--ground)), color-mix(in srgb, var(--line) 55%, var(--ground)));
+    --fn-group-line: light-dark(color-mix(in srgb, var(--line) 60%, var(--muted)), color-mix(in srgb, var(--line) 72%, var(--muted)));
+    --fn-tint: light-dark(color-mix(in srgb, var(--highlight-fill) 55%, var(--ground)), color-mix(in srgb, var(--highlight-fill) 30%, var(--ground)));
+  }
+}
 .fn-scroll { position: relative; max-width: 100%; overflow-x: auto; } /* positioned, so the cells' visually hidden text is clipped here and does not widen the page */
 .fn-scroll.fits { overflow: visible; }
 .fn-scroll.fits thead { position: sticky; top: var(--reading-top); z-index: 3; background: var(--ground); } /* the whole head sticks as one layer: cells stay transparent, so no cell paints over its neighbour's rotated label */
@@ -835,6 +842,9 @@ table.world.empty-inst [data-col="inst"], table.world.empty-since [data-col="sin
 .fn-pip { width: 8px; height: 8px; box-sizing: border-box; }
 .fn-pip.fn-mandate { border-width: 1.5px; }
 .fn-pip.fn-not_found { border: var(--rule) solid color-mix(in srgb, var(--muted) 55%, var(--ground)); }
+@supports (color: light-dark(white, black)) {
+  .fn-pip.fn-not_found { border-color: light-dark(color-mix(in srgb, var(--muted) 55%, var(--ground)), color-mix(in srgb, var(--muted) 68%, var(--ground))); } /* the grey ring must stay visible on a highlighted row */
+}
 .fn-pip.fn-not_coded { height: 2px; align-self: center; }
 .fn-phone-detail { grid-column: 1 / -1; grid-row: 2; position: static; min-width: 0; width: 100%; max-width: 100%; contain: inline-size; } /* its long definitions never widen the strips' tracks */
 .fn-phone-functions { list-style: none; padding: 0; margin: 0; }
