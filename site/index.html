@@ -625,6 +625,7 @@ main section.first { display: flex; flex-direction: column; gap: var(--sp-5); bo
 }
 @media print { .cards .card > .top { position: static; grid-row: 1; } }
 .card .name { font: var(--type-label); margin: 0; } /* h4 below the status group h3 */
+.card .name a { color: inherit; }
 .card .row { font: var(--type-body); display: grid; align-items: first baseline; grid-template-columns: var(--card-key) minmax(0, 1fr); gap: var(--sp-3); margin-bottom: var(--gap-row); }
 .card .k { font: var(--type-meta); color: var(--muted); }
 .card .v { font-variant-numeric: tabular-nums; min-width: 0; overflow-wrap: break-word; }
@@ -1398,6 +1399,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // has loaded, hydrate() swaps in a fresh copy of the template and renders it in the same task, so nothing flashes.
   var ROOT = document.documentElement, SCRIPT = document.currentScript;
   var PRERENDERED = ROOT.hasAttribute("data-prerendered"), PRERENDERING = !PRERENDERED && navigator.webdriver && /^\?prerender$/.test(location.search);
+  var STATE_PAGES = !PRERENDERED && navigator.webdriver && /^\?prerender-states$/.test(location.search); // the build's state-page render: records only (renderStates)
   var PRISTINE = PRERENDERING ? pristineBody() : null;
   var SAVED_MAP = null, mapFailed = false, mapArrived = null; // the saved map drawing kept while the map loads (hydrate, drawMap)
   function pristineBody() { var b = document.body.cloneNode(true); [].forEach.call(b.querySelectorAll("script"), function (s) { s.remove(); }); return b.innerHTML; }
@@ -1767,10 +1769,11 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     return fragment;
   }
   // One footer for full records and mini cards: the collapsed card shows only the source control; the record's check date and the correction link follow the list, where readers scrutinise evidence.
-  function sourceFooter(j, m, order, S, roles, how) {
+  function sourceFooter(j, m, order, S, roles, how, pageLink) {
     var foot = el("div", "foot"), count = el("span", "source-count", order.length + (order.length === 1 ? " source" : " sources")), after = [];
     if (!("claims" in j && how) && j.check.last_checked !== m.as_of) { var checked = el("span", null, "Checked "); checked.appendChild(dated(j.check.last_checked)); after.push(checked); }
     if (m.repository) after.push(correctionLink(j, m));
+    if (pageLink) { var page = el("a", "standalone", "Page for " + j.name); page.href = j.page_path; after.push(page); }
     var tail = after.length ? el("p", "source-after running-text") : null;
     if (tail) tail.appendChild(separated(after));
     if (order.length) {
@@ -2580,6 +2583,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var card = el("article", "card"); card.id = "c-" + j.id.toLowerCase(); card.dataset.j = j.id;
     var top = el("div", "top"), name = el("h4", "name", j.name); name.id = card.id + "-name"; card.setAttribute("aria-labelledby", name.id); // a focused card announces its state
     name.title = j.name; top.appendChild(name); // full text remains accessible when the one-line name is cut
+    if (!STATE_PAGES) { var page = el("a", "standalone", j.name); page.href = j.page_path; name.replaceChildren(page); }
     if (grouped) { var said = el("span", "vh", ", " + LABEL[j.status]); said.id = card.id + "-status"; top.appendChild(said); card.setAttribute("aria-labelledby", name.id + " " + said.id); }
     else top.appendChild(statusMark(j.status));
     top.appendChild(stateDownload(j, m)); card.appendChild(top);
@@ -2723,6 +2727,73 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       Staff: { shown: true, known: !!staffValue(st), ids: st ? staffCitations(st) : [], value: function () { return staffValue(st) || missing(); } }
     };
   }
+  // A None identified state's record without an institute: its finding, the bodies we found, how we checked and its
+  // sources, in a fold whose summary row gives the name and the finding's first sentence (a mini card).
+  function negativeCard(j, S, m) {
+    var card = el("details", "card mini"); card.id = "c-" + j.id.toLowerCase(); card.dataset.j = j.id;
+    var top = el("summary"), name = el("h4", "name", j.name); name.id = card.id + "-name"; card.setAttribute("aria-labelledby", name.id); top.appendChild(name);
+    // The group heading already says "None identified": drop the repeated opening sentence.
+    var summary = findingText(j);
+    var first = firstSentence(summary);
+    top.appendChild(el("span", "find running-text", pageCurrency(first))); card.appendChild(top);
+    var rest = summary; // the open summary keeps only the name; the complete finding appears once beneath it
+    foldClose(card);
+    var order = SOURCE_ORDERS[j.id] = recordSources(j).filter(function (id, n, ids) { return S[id] && ids.indexOf(id) === n; }), roles = {}, cite = citations(S, order, roles);
+    order.forEach(function (id) { roles[id] = []; });
+    if ("claims" in j) migratedFinding(card, j, rest, cite);
+    else { card.appendChild(el("p", "running-text", pageCurrency(rest))); citeTarget(card.lastElementChild).appendChild(cite(fieldCitations(j, ["finding"]))); }
+    nonIdentifiedBodies(j, cite, m).forEach(function (group) { card.appendChild(group); });
+    var how = howWeChecked(j, cite); if (how) card.appendChild(how);
+    var foot = sourceFooter(j, m, order, S, roles, how, !STATE_PAGES); foot.appendChild(stateDownload(j, m)); card.appendChild(foot); // a mini card's download sits in its fold, never in the summary row
+    return card;
+  }
+  // One home for a state's record: the long page's cards and the state pages (scripts/state_pages.py) both draw it here.
+  function recordCard(j, I, S, m, grouped) {
+    return j.status === "none_identified" ? negativeCard(j, S, m) : instituteCard(j, j.institute_id ? I[j.institute_id] : null, S, m, grouped); // the long page's rule: None identified is a mini card
+  }
+  // The lookups every record needs, from the page data: render() and renderStates() share them.
+  function recordSetup(d) {
+    var m = d.dataset;
+    useRates(m.exchange_rates);
+    var S = {}; d.sources.forEach(function (s) { S[s.id] = s; });
+    CLAIM_INDEX = claimIndex(d);
+    var I = {}; d.institutes.forEach(function (i) { I[i.id] = i; });
+    var J = {}; d.jurisdictions.forEach(function (j) { J[j.id] = j; });
+    nameInstitutes(d.dataset.display.institute_names);
+    return { m: m, S: S, I: I, J: J };
+  }
+  // The build's state-page render (?prerender-states, scripts/prerender.py): each record as the long page saves its card, with the
+  // same passes over it, and every quote's body filled so the static page holds it. window.renderState(id) returns its HTML, its
+  // status label and mark, correction address and whether it is a mini card (whose page wraps it in "cards minis").
+  function renderStates(d) {
+    var R = recordSetup(d), box = el("div", "cards"); $("entries").appendChild(box); // attached, so citation glue measures in the page's own styles
+    window.renderState = function (id) {
+      var j = R.J[id]; if (!j) throw new Error("no record " + id);
+      box.className = j.status === "none_identified" ? "cards minis" : "cards";
+      var card = recordCard(j, R.I, R.S, R.m, true); box.replaceChildren(card); // grouped, as on the long page: the page heading shows the status mark, so the card does not repeat it
+      glossify(box, R.m.glossary); glueCitations(box); instantTips(box); externalLinks(box);
+      [].forEach.call(card.querySelectorAll("details.quote"), function (fold) { fold.open = true; loadClaimQuote(fold); fold.open = false; });
+      if (card.matches("details")) { // A state page keeps the mini card's name but has no fold: its sole record is always visible, so it reads as the open card, without the closed card's first-sentence preview.
+        var close = card.querySelector(":scope > .fold-close"); if (close) close.remove();
+        var summary = card.querySelector(":scope > summary"), head = el("div", "state-record-heading");
+        var preview = summary.querySelector(".find"); if (preview) preview.remove();
+        head.append.apply(head, Array.from(summary.childNodes)); summary.replaceWith(head);
+        var plain = el("article", card.className); plain.id = card.id; plain.dataset.j = card.dataset.j;
+        plain.setAttribute("aria-labelledby", card.getAttribute("aria-labelledby"));
+        plain.append.apply(plain, Array.from(card.childNodes)); card.replaceWith(plain); card = plain;
+      }
+      [].forEach.call(card.querySelectorAll("a.cn"), function (a) { ["data-tip", "data-tip-sub", "data-tip-ext"].forEach(function (n) { a.removeAttribute(n); }); });
+      // The static page has no script to open new tabs: its links open in place and say nothing else.
+      [].forEach.call(card.querySelectorAll("a[data-ext]"), function (a) {
+        ["data-ext", "target", "rel"].forEach(function (n) { a.removeAttribute(n); });
+        var label = a.getAttribute("aria-label"), described = (a.getAttribute("aria-describedby") || "").replace(/\s*\bopens-new-tab\b/, "").trim();
+        if (label) a.setAttribute("aria-label", label.replace(/, opens in a new tab$/, ""));
+        if (described) a.setAttribute("aria-describedby", described); else a.removeAttribute("aria-describedby");
+      });
+      return { html: card.outerHTML, status: LABEL[j.status], statusHtml: statusMark(j.status).outerHTML, correctionHref: correctionLink(j, R.m).href, minis: box.classList.contains("minis") };
+    };
+    ROOT.setAttribute("data-states-ready", "");
+  }
   // A status set by an advisory commission's report is labelled as such wherever its date is shown.
   function statusConfidence(j) { return j.status_confidence && j.status_confidence !== "high" ? confidence(j.status_confidence + " confidence", STATUS_CONF[j.status_confidence]) : null; }
   function advisory(j) { return j.display.advisory; }
@@ -2851,13 +2922,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   var INTERVAL_HELP = "Counted from the government's first recorded announcement or proposal to the designation that established the institute. It does not measure speed or quality, because the announcing act and the kind of body differ between states.";
   function render(d, world) {
     syncTheme();
-    var m = d.dataset;
-    useRates(m.exchange_rates);
-    var S = {}; d.sources.forEach(function (s) { S[s.id] = s; });
-    CLAIM_INDEX = claimIndex(d);
-    var I = {}; d.institutes.forEach(function (i) { I[i.id] = i; });
-    var J = {}; d.jurisdictions.forEach(function (j) { J[j.id] = j; });
-    nameInstitutes(d.dataset.display.institute_names);
+    var R = recordSetup(d), m = R.m, S = R.S, I = R.I, J = R.J;
     var eu = d.jurisdictions.filter(function (j) { return j.europe_scope && j.kind !== "supranational"; });
     var has = function (s) { return function (j) { return j.status === s; }; };
     var displayName = function (j) { return j.id === "GB" ? "the UK" : j.id === "NL" ? "the Netherlands" : j.name; };
@@ -3825,7 +3890,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     d.jurisdictions.filter(function (j) { return j.kind === "supranational"; }).forEach(function (j) {
       var group = el("div", "eu-level"), head = el("div", "eu-head"), heading = el("h3", null, "EU level"); head.appendChild(heading); group.appendChild(head);
       head.appendChild(info("The EU AI Office tests the most capable general-purpose models for all EU members, alongside the national institutes. As the EU is not a state, it is not counted among the states.", "eu-scope"));
-      var cards = el("div", "cards"); cards.appendChild(instituteCard(j, j.institute_id ? I[j.institute_id] : null, S, m, true));
+      var cards = el("div", "cards"); cards.appendChild(recordCard(j, I, S, m, true));
       group.appendChild(cards); $("entries").appendChild(group);
     });
     ORDER.forEach(function (s) {
@@ -3835,34 +3900,18 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var neg = s === "none_identified";
       var cards = el("div", neg ? "cards minis" : "cards");
       items.forEach(function (j) {
-        if (!neg) { cards.appendChild(instituteCard(j, j.institute_id ? I[j.institute_id] : null, S, m, true)); return; }
-        var card = el("details", "card mini"); card.id = "c-" + j.id.toLowerCase(); card.dataset.j = j.id;
-        var top = el("summary"), name = el("h4", "name", j.name); name.id = card.id + "-name"; card.setAttribute("aria-labelledby", name.id); top.appendChild(name);
-        // The group heading already says "None identified": drop the repeated opening sentence.
-        var summary = findingText(j);
-        var first = firstSentence(summary);
-        top.appendChild(el("span", "find running-text", pageCurrency(first))); card.appendChild(top);
-        var rest = summary; // the open summary keeps only the name; the complete finding appears once beneath it
-        foldClose(card);
-        var order = SOURCE_ORDERS[j.id] = recordSources(j).filter(function (id, n, ids) { return S[id] && ids.indexOf(id) === n; }), roles = {}, cite = citations(S, order, roles);
-        order.forEach(function (id) { roles[id] = []; });
-        if ("claims" in j) migratedFinding(card, j, rest, cite);
-        else { card.appendChild(el("p", "running-text", pageCurrency(rest))); citeTarget(card.lastElementChild).appendChild(cite(fieldCitations(j, ["finding"]))); }
-        nonIdentifiedBodies(j, cite, m).forEach(function (group) { card.appendChild(group); });
-        var how = howWeChecked(j, cite); if (how) card.appendChild(how);
-        var foot = sourceFooter(j, m, order, S, roles, how); foot.appendChild(stateDownload(j, m)); card.appendChild(foot); // a mini card's download sits in its fold, never in the summary row
-        cards.appendChild(card);
+        cards.appendChild(recordCard(j, I, S, m, true));
       });
       sec.appendChild(cards); $("entries").appendChild(sec);
     });
 
-    var others = d.jurisdictions.filter(function (j) { return !j.europe_scope && j.kind !== "supranational" && j.status !== "none_identified"; }).sort(function (a, b) { return ORDER.indexOf(a.status) - ORDER.indexOf(b.status) || a.name.localeCompare(b.name) || a.id.localeCompare(b.id); });
+    var others = d.jurisdictions.filter(function (j) { return !j.europe_scope && j.kind !== "supranational" && j.card; }).sort(function (a, b) { return ORDER.indexOf(a.status) - ORDER.indexOf(b.status) || a.name.localeCompare(b.name) || a.id.localeCompare(b.id); });
     var all = d.jurisdictions.filter(function (j) { return j.kind !== "supranational"; });
     var allPos = all.filter(function (j) { return j.status !== "none_identified"; });
     ORDER.forEach(function (s) {
       var items = others.filter(has(s)); if (!items.length) return;
       var group = statusGroup(s, items.length), cards = el("div", "cards");
-      items.forEach(function (j) { cards.appendChild(instituteCard(j, j.institute_id ? I[j.institute_id] : null, S, m, true)); });
+      items.forEach(function (j) { cards.appendChild(recordCard(j, I, S, m, true)); });
       group.appendChild(cards); $("world-cards").appendChild(group);
     });
     (function () {
@@ -4341,7 +4390,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     function sortKey(value, shownWithoutValue, structural) { return { v: value, tier: value != null ? 0 : shownWithoutValue ? 1 : structural ? 3 : 2 }; }
     function sorted(x, y, dir) { return x.tier - y.tier || (x.tier ? 0 : (typeof x.v === "number" ? x.v - y.v : String(x.v).localeCompare(String(y.v))) * dir); }
     var regionOf = function (j) { return j.region ? j.region.subregion : ""; };
-    var linked = function (j) { return j.europe_scope || j.status !== "none_identified"; };
+    var linked = function (j) { return j.card; };
     var W = all.map(function (j) {
       var inst = j.institute_id ? I[j.institute_id] : null;
       var tr = el("tr"); tr.dataset.j = j.id;
@@ -4979,6 +5028,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   }
   Promise.all([fetch(dataMeta ? dataMeta.content : "data/page.json").then(json), PKG.catch(function () {}), PRERENDERING ? MAP : null])
     .then(function (loaded) {
+      if (STATE_PAGES) { renderStates(loaded[0]); return; }
       if (reloadForMixedRelease(loaded[0])) return; // the saved page stays as it is until the new one arrives
       (PRERENDERED ? hydrate : render)(loaded[0], PRERENDERED ? null : world); // the saved drawing stands in while the map is drawn after the take-over
       var late = function () { if (mapArrived) mapArrived(world); };

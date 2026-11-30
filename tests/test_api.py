@@ -9,7 +9,7 @@ import sys
 
 import pytest
 
-from scripts import build
+from scripts import agent_files, build
 
 
 def test_other_copy_anchor_and_its_source_are_in_the_record_api():
@@ -108,7 +108,12 @@ def test_api_files_match_aisi_json(site):
     sources = {s["id"]: s for s in full["sources"]}
     compact = load(root / "jurisdictions.json")["jurisdictions"]
     assert compact == [{"id": j["id"], "name": j["name"], "status": j["status"], "status_since": j.get("status_since"),
-                        "institute": j.get("institute_id")} for j in full["jurisdictions"]]
+                        "institute": j.get("institute_id"), "page": j["page"]} for j in full["jurisdictions"]]
+    pages = {j["id"]: j for j in load(site / "data/page.json")["jurisdictions"]}
+    for j in full["jurisdictions"]:
+        assert j["page"] == agent_files.PUBLIC_URL + agent_files.state_page(j["id"])
+        assert pages[j["id"]]["page"] == j["page"]
+        assert "card" not in j and "page_path" not in j
     for kind in ("jurisdictions", "institutes"):
         assert sorted(p.stem for p in (root / kind).iterdir()) == sorted(r["id"] for r in full[kind])
         for index, record in enumerate(full[kind]):

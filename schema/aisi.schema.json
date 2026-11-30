@@ -856,6 +856,7 @@
           "kind",
           "europe_scope",
           "status",
+          "page",
           "summary",
           "check",
           "source_ids"
@@ -869,6 +870,11 @@
           },
           "name": {
             "type": "string"
+          },
+          "page": {
+            "type": "string",
+            "format": "uri",
+            "description": "The address of the state's own page on the tracker."
           },
           "kind": {
             "enum": [

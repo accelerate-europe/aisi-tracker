@@ -352,7 +352,7 @@ def test_strict_dispatch_and_schema(dataset):
     import json
 
     d = strict_dataset(dataset)
-    Draft202012Validator(json.loads(build.SCHEMA.read_text())).validate(d)
+    Draft202012Validator(build.authored_schema(json.loads(build.SCHEMA.read_text()), strict=False)).validate(d)
     assert build.check_consistency(d, complete=True) == []
     d["institutes"][0]["outputs"][0].pop("attribution")
     assert any(
@@ -379,7 +379,7 @@ def test_schema_rejects_invalid_method_fields(dataset, section, key, value):
     d = strict_dataset(dataset)
     d["institutes"][0][section][0][key] = value
     errors = list(
-        Draft202012Validator(json.loads(build.SCHEMA.read_text())).iter_errors(d)
+        Draft202012Validator(build.authored_schema(json.loads(build.SCHEMA.read_text()), strict=False)).iter_errors(d)
     )
     assert (
         any(
@@ -571,7 +571,7 @@ def test_all_new_evidence_shapes_and_orphan_basis(dataset):
     from jsonschema import Draft202012Validator
     import json
 
-    d = strict_dataset(dataset)
+    d = materialise_facts(strict_dataset(dataset))
     check = d["jurisdictions"][0]["check"]
     check.update(negative_record()["check"])
     check.update(
@@ -724,7 +724,7 @@ def test_temporary_method_revision_is_not_in_released_schema(dataset):
 
     dataset["dataset"]["method_revision"] = 2
     errors = list(
-        Draft202012Validator(json.loads(build.SCHEMA.read_text())).iter_errors(dataset)
+        Draft202012Validator(build.authored_schema(json.loads(build.SCHEMA.read_text()), strict=False)).iter_errors(dataset)
     )
     assert any(
         e.validator == "additionalProperties" and "method_revision" in e.message
@@ -740,7 +740,7 @@ def test_historical_check_date_basis_schema(dataset):
 
     data = strict_dataset(dataset)
     data["jurisdictions"][0]["check"]["last_checked_basis"] = "historical_upper_bound"
-    schema = json.loads(build.SCHEMA.read_text())
+    schema = build.authored_schema(json.loads(build.SCHEMA.read_text()), strict=False)
     validator = Draft202012Validator(
         schema, format_checker=Draft202012Validator.FORMAT_CHECKER
     )
@@ -778,7 +778,7 @@ def test_all_related_body_kinds_cannot_be_omitted(dataset):
     for j in d["jurisdictions"]:
         for body in j.get("related_bodies", []):
             body.pop("kind")
-    validator = Draft202012Validator(json.loads(build.SCHEMA.read_text()))
+    validator = Draft202012Validator(build.authored_schema(json.loads(build.SCHEMA.read_text()), strict=False))
     assert any(e.validator == "required" and "kind" in e.message for e in validator.iter_errors(d))
     assert any("related body needs kind" in e for e in check_method_rules(d))
 
@@ -796,7 +796,7 @@ def test_other_body_cannot_carry_authority_metadata(dataset, field, value):
 
     d = strict_dataset(dataset)
     d["jurisdictions"][0]["related_bodies"][0][field] = value
-    validator = Draft202012Validator(json.loads(build.SCHEMA.read_text()))
+    validator = Draft202012Validator(build.authored_schema(json.loads(build.SCHEMA.read_text()), strict=False))
     assert list(validator.iter_errors(d))
     assert any("authority metadata requires" in e for e in check_method_rules(d))
 

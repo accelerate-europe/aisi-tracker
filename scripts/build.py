@@ -34,7 +34,7 @@ if __package__:
     from .references import authored_schema, excerpt_identity, materialise_references, pointer_ancestors
     from .published import INTERVAL_KEYS, NO_ECB_RATE, budget_ratios, comparable_funding, annual_eur_estimate as annual_eur_estimate, known_activity as known_activity, output_activity_kind as output_activity_kind, publish, prepared_facts, timeline_status as timeline_status, eur_per_unit as eur_per_unit, significant as significant
     from .shared_claims import check_shared_claims, shared_claim_coverage  # type: ignore[import-not-found]
-    from .method_copy import METHOD_TITLE, full_method_page
+    from .method_copy import METHOD_TITLE, full_method_page, page_heading
     from .wordmark import fill_wordmarks
     from .method_checks import check_method_rules, UNQUOTED_REPORT, primary_source_warnings, unquoted_claims, unquoted_report, unquoted_warnings, search_log_notes, reader_text_warnings, reader_text_report  # type: ignore[import-not-found]
     from .reader_text import READER_TEXT_REPORT  # type: ignore[import-not-found]
@@ -50,7 +50,7 @@ else:  # Direct script execution.
     from references import authored_schema, excerpt_identity, materialise_references, pointer_ancestors
     from published import INTERVAL_KEYS, NO_ECB_RATE, budget_ratios, comparable_funding, annual_eur_estimate as annual_eur_estimate, known_activity as known_activity, output_activity_kind as output_activity_kind, publish, prepared_facts, timeline_status as timeline_status, eur_per_unit as eur_per_unit, significant as significant
     from shared_claims import check_shared_claims, shared_claim_coverage
-    from method_copy import METHOD_TITLE, full_method_page
+    from method_copy import METHOD_TITLE, full_method_page, page_heading
     from wordmark import fill_wordmarks
     from method_checks import check_method_rules, UNQUOTED_REPORT, primary_source_warnings, unquoted_claims, unquoted_report, unquoted_warnings, search_log_notes, reader_text_warnings, reader_text_report
     from reader_text import READER_TEXT_REPORT  # type: ignore[import-not-found, no-redef]
@@ -715,6 +715,7 @@ def tables(d: dict) -> dict[str, list[dict]]:
         "population_source_ids": join(j.get("population", {}).get("source_ids", [])),
         "gdp": val(j.get("gdp", {}).get("value")), "gdp_currency": j.get("gdp", {}).get("currency", ""),
         "gdp_year": val(j.get("gdp", {}).get("year")), "gdp_source_ids": join(j.get("gdp", {}).get("source_ids", [])),
+        # The page address is navigation metadata for JSON readers, not a CSV fact column.
         "status": j["status"], "status_since": j.get("status_since", ""), "status_confidence": j.get("status_confidence", ""), "institute_id": j.get("institute_id") or "",
         "summary": j["summary"],
         "related_bodies": join(f"{b['name']} ({b['role']})" for b in j.get("related_bodies", [])),
@@ -1028,11 +1029,13 @@ def table_descriptions(schema: dict, table: str) -> dict:
     return {k: v["description"] for k, v in node.get("properties", {}).items() if isinstance(v, dict) and "description" in v}
 
 
-def prerender(site: Path) -> None:
+def prerender(site: Path, state_pages: str = "all") -> None:
     """Replace the built page with the page as rendered by headless Chrome; Chrome is a build requirement."""
     env = {k: v for k, v in os.environ.items() if k != "VIRTUAL_ENV"}  # the script has its own locked environment
     script = Path(__file__).resolve().parent / "prerender.py"
-    result = subprocess.run(["uv", "run", "--locked", "-q", str(script), "--dist", str(site)], env=env, capture_output=True, text=True)
+    result = subprocess.run(["uv", "run", "--locked", "-q", str(script), "--dist", str(site), "--state-pages", state_pages], env=env, capture_output=True, text=True)
+    if result.stdout:
+        print(result.stdout, end="")
     if result.returncode:
         fail([f"pre-rendering failed (scripts/prerender.py exit {result.returncode}): {result.stderr.strip()[-2000:]}"])
 
@@ -1048,12 +1051,6 @@ def versioned(path: str, text: str, version: str) -> str:
     """A data URL that changes with the file, so a browser's cached copy from an earlier build is never paired with
     this page (Pages itself ignores the query and serves the current file)."""
     return f"{path}?v={content_mark(text, version)}"
-
-
-def page_heading(page: str) -> str | None:
-    """The page's visible h1, which the social preview image shows (the title in the head may be longer)."""
-    found = re.search(r"<h1>([^<]+)</h1>", page)
-    return html.unescape(found[1]) if found else None
 
 
 def generated_page(page: str, published: dict, resources: list[dict], data_urls: tuple[str, str] = ("data/page.json", "data/datapackage.json"),
@@ -1091,6 +1088,7 @@ def main() -> None:
     ap.add_argument("--data", type=Path, default=DATA, help="dataset to validate (default: data/aisi.json)")
     ap.add_argument("--report-dir", type=Path, help="write the informational source-origin report to this directory (default: no report file)")
     ap.add_argument("--out", type=Path, default=DIST, help="output directory for the built site (default: dist/)")
+    ap.add_argument("--state-pages", choices=("all", "none"), default="all", help="static state pages to build (default: all)")
     ap.add_argument("--check", action="store_true", help="validate only; write nothing")
     ap.add_argument("--update-readme", action="store_true", help="set the released version and date in dataset.citation (the last release on -dev), regenerate README citation, current-count and definition blocks, CITATION.cff and .zenodo.json, then validate as --check does; the only mode that writes tracked files")
     ap.add_argument("--require-complete", action="store_true", help="require timeline and status confidence for jurisdictions, placement and short mandate for institutes, and legal basis for established institutes")
@@ -1288,7 +1286,7 @@ def main() -> None:
         (build / "method.html").write_text(full_method_page(m, page_source, method_share), encoding="utf-8")
         (build / "llms.txt").write_text(llms_txt(d), encoding="utf-8")
         (build / FEED_PATH).write_text(feed_xml(d), encoding="utf-8")
-        prerender(build)
+        prerender(build, args.state_pages)
         # Listed last, so the sitemap covers every file written above; the page is its directory URL.
         built = ["" if p.name == "index.html" and p.parent == build else p.relative_to(build).as_posix() for p in build.rglob("*") if p.is_file()]
         (build / "sitemap.xml").write_text(sitemap_xml(d, built), encoding="utf-8")
