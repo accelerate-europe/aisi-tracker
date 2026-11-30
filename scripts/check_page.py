@@ -48,6 +48,7 @@ from row_checks import RELATIONS as PARTNER_RELATIONS  # noqa: E402  the order t
 from method_copy import rule_label  # noqa: E402
 from release_checks import today  # noqa: E402
 from versioning import parse_version  # noqa: E402
+from wordmark import WORDMARK_HTML  # noqa: E402
 
 def updated_date(data: dict) -> str:
     """The page's update line: recorded work on development builds, otherwise the last release."""
@@ -13564,6 +13565,9 @@ def check_page_data(dist: Path, data: dict) -> list[str]:
 def check_state_pages(dist: Path, data: dict) -> list[str]:
     """Every published jurisdiction has a complete, linked static page, within its byte budget."""
     dist = dist.resolve()
+    def wordmark_shape(node):  # parsed, so a pre-rendered page's literal star equals the source's &#9733; (as tests/test_api.py compares)
+        return node.name, dict(node.attrs), node.get_text(), [(c.name, dict(c.attrs), c.get_text()) for c in node.find_all(True)]
+    wordmark = wordmark_shape(BeautifulSoup(WORDMARK_HTML, "html.parser").select_one(".wordmark"))
     expected = {state_page(j["id"]): j for j in data["jurisdictions"]}
     folder = Path(state_page("*")).parent
     found = {p.relative_to(dist).as_posix() for p in (dist / folder).rglob("*.html")}
@@ -13610,7 +13614,7 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         if len(icons) != 1 or target(icons[0].get("href")) != dist / "favicon.svg" or not (dist / "favicon.svg").is_file():
             problem("expected one favicon link resolving to favicon.svg")
         api = f"{api_root(data)}/jurisdictions/{record['id']}.json"
-        for selector in ('link[rel="alternate"][type="application/json"]', 'main > .measure > p.running-text > a[download]'):
+        for selector in ('link[rel="alternate"][type="application/json"]', 'main > .measure > p.running-text:not(.cite) > a[download]'):
             nodes = soup.select(selector)
             if len(nodes) != 1 or target(nodes[0].get("href")) != dist / api or not (dist / api).is_file():
                 problem(f"{selector} must appear once and resolve to {api}")
@@ -13630,10 +13634,13 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
             problem("expected one header with a link back to the tracker")
         if len(soup.select("body > footer")) != 1 or not soup.select_one("body > footer").get_text(strip=True):
             problem("expected one non-empty footer")
+        for region in ("header", "footer"):
+            if [wordmark_shape(link) for link in soup.select(f"body > {region} .wordmark")] != [wordmark]:
+                problem(f"expected one AE wordmark in {region}, the same as scripts/wordmark.py's")
         code = record["id"].lower()
         if len(soup.find_all(id=f"c-{code}")) != 1:
             problem(f"expected one #c-{code} record")
-        links = soup.select("main > .measure > p.running-text > a")
+        links = soup.select("main > .measure > p.running-text:not(.cite) > a")
         if [a.get_text(strip=True) for a in links] != ["Download this record (JSON)", "Suggest a correction", "See it on the tracker", "Full method"]:
             problem("link line must contain download, Suggest a correction, See it on the tracker, Full method in order")
         else:
