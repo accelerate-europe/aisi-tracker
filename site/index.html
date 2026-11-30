@@ -2778,15 +2778,14 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var card = recordCard(j, R.I, R.S, R.m, true); box.replaceChildren(card); // grouped, as on the long page: the page heading shows the status mark, so the card does not repeat it
       glossify(box, R.m.glossary); glueCitations(box); instantTips(box); externalLinks(box);
       [].forEach.call(card.querySelectorAll("details.quote"), function (fold) { fold.open = true; loadClaimQuote(fold); fold.open = false; });
-      if (card.matches("details")) { // A state page keeps the mini card's name but has no fold: its sole record is always visible, so it reads as the open card, without the closed card's first-sentence preview.
+      if (card.matches("details")) { // A state page's sole record is always visible; its page heading supplies the name.
         var close = card.querySelector(":scope > .fold-close"); if (close) close.remove();
-        var summary = card.querySelector(":scope > summary"), head = el("div", "state-record-heading");
-        var preview = summary.querySelector(".find"); if (preview) preview.remove();
-        head.append.apply(head, Array.from(summary.childNodes)); summary.replaceWith(head);
+        card.querySelector(":scope > summary").remove();
         var plain = el("article", card.className); plain.id = card.id; plain.dataset.j = card.dataset.j;
-        plain.setAttribute("aria-labelledby", card.getAttribute("aria-labelledby"));
         plain.append.apply(plain, Array.from(card.childNodes)); card.replaceWith(plain); card = plain;
       }
+      var top = card.querySelector(":scope > .top"); if (top) top.remove();
+      card.removeAttribute("aria-labelledby"); // state_pages.py names the record from the page's h1.
       [].forEach.call(card.querySelectorAll("a.cn"), function (a) { ["data-tip", "data-tip-sub", "data-tip-ext"].forEach(function (n) { a.removeAttribute(n); }); });
       // The static page has no script to open new tabs: its links open in place and say nothing else.
       [].forEach.call(card.querySelectorAll("a[data-ext]"), function (a) {

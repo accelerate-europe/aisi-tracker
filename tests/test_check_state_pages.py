@@ -42,8 +42,8 @@ def built_state(tmp_path):
       <link rel="alternate" type="application/json" href="{api}">
       <link rel="stylesheet" href="{relative("assets/style.css")}?v=123#style">
       </head><body><header><a class="navtitle" href="{back}">Back to the tracker</a>
-      <div class="state-heading"><h1>United Kingdom</h1><span class="smark"><i></i><span>Established</span></span></div></header>
-      <main><div class="measure"><article id="c-gb"><a href="#c-gb">Record</a><a href="{api}" download>Card download</a></article>
+      <div class="state-heading"><h1 id="state-name">United Kingdom</h1><span class="smark"><i></i><span>Established</span></span></div></header>
+      <main><div class="measure"><article class="card" id="c-gb" aria-labelledby="state-name"><a href="#c-gb">Record</a></article>
       <p class="running-text"><a href="{api}" download>Download this record (JSON)</a>
       <a href="mailto:editor@example.org">Suggest a correction</a>
       <a href="{back}">See it on the tracker</a><a href="{relative("method.html")}">Full method</a></p>
