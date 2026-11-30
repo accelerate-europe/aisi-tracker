@@ -635,12 +635,13 @@ def api_landing_html(published: dict) -> str:
   <script>try {{ var t = localStorage.getItem("aisi-theme"); if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t); }} catch (e) {{}}</script>
   <style>
     /* Theme as on the tracker: the system scheme unless the reader chose light or dark there. */
-    :root {{ color-scheme: light; --ground: #FAF7F2; --ink: #1A1A1A; --link: #8F5A23; --code: #F0EBE3; }}
-    @media (prefers-color-scheme: dark) {{ :root:not([data-theme="light"]) {{ color-scheme: dark; --ground: #17191A; --ink: #F3F0EB; --link: #E9AA79; --code: #26292B; }} }}
-    :root[data-theme="dark"] {{ color-scheme: dark; --ground: #17191A; --ink: #F3F0EB; --link: #E9AA79; --code: #26292B; }}
+    :root {{ color-scheme: light; --ground: #FAF7F2; --ink: #1A1A1A; --link: var(--ink); --link-line: #8F8880; --code: #F0EBE3; }}
+    @media (prefers-color-scheme: dark) {{ :root:not([data-theme="light"]) {{ color-scheme: dark; --ground: #17191A; --ink: #F3F0EB; --link-line: #8A857E; --code: #26292B; }} }}
+    :root[data-theme="dark"] {{ color-scheme: dark; --ground: #17191A; --ink: #F3F0EB; --link-line: #8A857E; --code: #26292B; }}
     body {{ margin: 0; background: var(--ground); color: var(--ink); font: 1rem/1.5 "Segoe UI", Arial, sans-serif; }}
     main {{ max-width: 42rem; margin: 8vh auto; padding: 1.5rem; overflow-wrap: anywhere; }}
-    a {{ color: var(--link); text-underline-offset: .2em; }}
+    a {{ color: var(--link); text-underline-offset: .2em; text-decoration-color: var(--link-line); }}
+    a:has(code), a:is(:hover, :focus-visible) {{ text-decoration-color: currentColor; }} /* Code's tinted ground needs the stronger underline. */
     a:focus-visible {{ outline: 2px solid var(--link); outline-offset: 4px; }}
     li {{ margin-block: .75rem; }}
     code {{ font: .875em/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: var(--code); padding: .1em .3em; border-radius: 3px; }}

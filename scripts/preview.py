@@ -103,15 +103,15 @@ def frozen_url(page_url: str, logical: str, sha: str) -> str:
     return urljoin(site, parent + f"b/{commit_id(sha)}/{logical}") + ("#" + urlsplit(page_url).fragment if urlsplit(page_url).fragment else "")
 
 
-# One quiet band in the page's own tokens (ground, accent, ink, link, meta type), with fallbacks for the pages that
+# One quiet band in the page's own tokens (ground, ink, link, meta type), with fallbacks for the pages that
 # have their own small stylesheet (API landing page, preview root). Its content sits in the column of the header
 # below: the site's .gutter/.measure on the tracker and method pages, the page's main column elsewhere (--pv-measure,
 # --pv-gutter). One line; below 40rem of column (phones; the API page's column is 42rem) the identity moves to a second line under
 # the label and actions. A long branch name is cut with an ellipsis (full name in the text and its title), never wrapped.
 BANNER_CSS = """
 .preview-banner { box-sizing: border-box; margin: 0; color: var(--ink, inherit);
-  background: color-mix(in srgb, var(--accent, #BE773D) 12%, var(--ground, Canvas));
-  border-bottom: 1px solid color-mix(in srgb, var(--accent, #BE773D) 45%, var(--ground, Canvas));
+  background: color-mix(in srgb, var(--ink, #1A1A1A) 4%, var(--ground, #FAF7F2));
+  border-bottom: 1px solid color-mix(in srgb, var(--ink, #1A1A1A) 60%, var(--ground, #FAF7F2));
   font: var(--type-meta, .875rem/1.5 "Segoe UI", Arial, sans-serif); text-align: left; }
 .preview-banner .pv-col { box-sizing: border-box; max-width: var(--pv-measure); margin-inline: auto; padding-inline: var(--pv-gutter); }
 .preview-banner .measure, .preview-banner .pv-col { container: pv / inline-size; }
@@ -122,9 +122,10 @@ BANNER_CSS = """
 .preview-banner .pv-branch { overflow: hidden; text-overflow: ellipsis; min-width: 2ch; flex: 0 1 auto; }
 .preview-banner .pv-build { flex: none; }
 .preview-banner .pv-actions { grid-area: actions; display: flex; gap: var(--sp-4, 1rem); align-items: baseline; white-space: nowrap; }
-.preview-banner .pv-toggle { font: inherit; color: var(--link, LinkText); background: none; border: 0; padding: 0; margin: 0; cursor: pointer;
+.preview-banner .pv-toggle { font: inherit; color: var(--link, var(--ink, #1A1A1A)); background: none; border: 0; padding: 0; margin: 0; cursor: pointer;
   text-decoration: underline; text-decoration-thickness: var(--underline-width, auto); text-underline-offset: var(--underline-offset, .2em);
-  text-decoration-color: var(--underline-colour, currentColor); }
+  text-decoration-color: var(--underline-colour, var(--link-line, #8F8880)); }
+.preview-banner .pv-toggle:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
 .preview-banner .pv-toggle::after { content: " +"; }
 .preview-banner .pv-toggle[aria-expanded="true"]::after { content: " \\2212"; }
 .preview-banner .pv-toggle:focus-visible { outline: 2px solid var(--focus, var(--link, currentColor)); outline-offset: 2px; }
@@ -132,13 +133,13 @@ BANNER_CSS = """
 .preview-banner .pv-details[hidden] { display: none; }
 /* Preview chrome inside the page: what the preview adds or replaces, in the band's look, so page and preview stay
    distinguishable. */
-.cite.pv-chrome, .pv-draft-note.pv-chrome { background: color-mix(in srgb, var(--accent, #BE773D) 12%, var(--ground, Canvas)); padding-block: var(--sp-2, .5rem); user-select: auto; }
+.cite.pv-chrome, .pv-draft-note.pv-chrome { background: color-mix(in srgb, var(--ink, #1A1A1A) 4%, var(--ground, #FAF7F2)); padding-block: var(--sp-2, .5rem); user-select: auto; }
 /* The marker: once the band has scrolled away, one short fixed line in the corner keeps the build identifiable on
    screen and in screenshots. Nothing else on the page is fixed there (the theme switch is in the header). */
 .preview-banner .pv-marker { position: fixed; right: max(var(--sp-4, 1rem), env(safe-area-inset-right)); bottom: max(var(--sp-4, 1rem), env(safe-area-inset-bottom));
   z-index: 40; display: inline-flex; align-items: baseline; max-width: min(60vw, 20rem); box-sizing: border-box; margin: 0;
-  padding: .125rem var(--sp-3, .75rem); border: 1px solid color-mix(in srgb, var(--accent, #BE773D) 45%, var(--ground, Canvas)); border-radius: 999px;
-  background: color-mix(in srgb, var(--accent, #BE773D) 12%, var(--ground, Canvas)); color: var(--ink, CanvasText);
+  padding: .125rem var(--sp-3, .75rem); border: 1px solid color-mix(in srgb, var(--ink, #1A1A1A) 60%, var(--ground, #FAF7F2)); border-radius: 999px;
+  background: color-mix(in srgb, var(--ink, #1A1A1A) 4%, var(--ground, #FAF7F2)); color: var(--ink, CanvasText);
   font: var(--type-meta, .875rem/1.5 "Segoe UI", Arial, sans-serif); white-space: nowrap; cursor: pointer; }
 .preview-banner .pv-marker[hidden], .preview-banner .pv-marker.pv-away { display: none; }
 .preview-banner .pv-marker:focus-visible { outline: 2px solid var(--focus, var(--link, currentColor)); outline-offset: 2px; }
@@ -469,11 +470,13 @@ def retention(manifest: dict, kept: set[str], branches: set[str], now: dt.dateti
 
 # The preview root's pages (index, 404): the tracker's palette and the same band as the previews, over one column.
 ROOT_CSS = """
-:root { color-scheme: light; --ground: #FAF7F2; --ink: #1A1A1A; --muted: #6E6760; --link: #8F5A23; --accent: #BE773D; --line: #E8E3DD; }
-@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --ground: #17191A; --ink: #F3F0EB; --muted: #B0ADA7; --link: #E9AA79; --accent: #E9AA79; --line: #2A2D2F; } }
+:root { color-scheme: light; --ground: #FAF7F2; --ink: #1A1A1A; --muted: #6E6760; --link: var(--ink); --link-line: #8F8880; --line: #E8E3DD; }
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --ground: #17191A; --ink: #F3F0EB; --muted: #B0ADA7; --link-line: #8A857E; --line: #2A2D2F; } }
 body { margin: 0; background: var(--ground); color: var(--ink); font: 1rem/1.5 "Segoe UI", Arial, sans-serif; }
 main { box-sizing: border-box; max-width: var(--pv-measure); margin-inline: auto; padding: 1.5rem var(--pv-gutter) 3rem; overflow-wrap: anywhere; }
-a { color: var(--link); text-underline-offset: .2em; }
+a { color: var(--link); text-underline-offset: .2em; text-decoration-color: var(--link-line); }
+a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 td, th { text-align: left; vertical-align: top; padding: .5rem .5rem .5rem 0; border-bottom: 1px solid var(--line); }
 table { width: 100%; table-layout: fixed; border-collapse: collapse; }
 """
