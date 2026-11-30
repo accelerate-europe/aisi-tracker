@@ -10404,7 +10404,7 @@
         "name": "AI Safety Institute Indonesia (AISII)",
         "stage": "exists",
         "gap": "designation",
-        "note": "AISII presents itself as an AI safety institute under KORIKA. Its website describes evaluating AI behaviour in Indonesian and local languages and work on bias, hallucination and misalignment risks. Government assignment remains unverified.",
+        "note": "AISII presents itself as one of KORIKA's strategic initiatives, focused on AI safety, assurance and governance in Indonesia. Its website lists research on AI risks and the development of test methods, benchmarks and safety evaluations of AI systems, and attention to the risks, bias and behaviour of AI systems used in Indonesian and regional languages. Government assignment remains unverified.",
         "source_ids": [
           "id-aisii"
         ],
@@ -27330,7 +27330,8 @@
       "source_ids": [
         "ne-government-ai-strategy-2025",
         "ne-government-cnac-2025",
-        "ne-osiris-cyber-2025"
+        "ne-osiris-cyber-2025",
+        "ne-lesahel-cnac-2025"
       ],
       "related_bodies": [
         {
@@ -27338,7 +27339,8 @@
           "role": "Its intended role is to coordinate information-systems and critical-infrastructure security. The Council of Ministers approved its creation and statutes in October 2025. No advanced AI model-evaluation mandate was found.",
           "counts_as_aisi": false,
           "source_ids": [
-            "ne-government-cnac-2025"
+            "ne-government-cnac-2025",
+            "ne-lesahel-cnac-2025"
           ],
           "kind": "other",
           "id": "related_bodies-912aba9caa885eb592d40df24a3399cd"
@@ -52460,10 +52462,11 @@
       "type": "primary",
       "accessed": "2026-10-17",
       "archive_url": "https://web.archive.org/web/20261016202127/https://aisii.id/",
-      "language": "en",
+      "language": "id",
       "excerpts": [
         {
-          "text": "The AI Safety Institute Indonesia (AISII), under KORIKA,",
+          "text": "AI Safety Institute Indonesia (AISII) merupakan salah satu inisiatif strategis KORIKA yang berfokus pada penguatan keselamatan, keandalan, dan tata kelola kecerdasan artifisial (AI safety, assurance, dan governance) di Indonesia.",
+          "gloss": "AI Safety Institute Indonesia (AISII) is one of KORIKA's strategic initiatives, focused on strengthening the safety, reliability and governance of artificial intelligence (AI safety, assurance and governance) in Indonesia.",
           "supports": [
             [
               "jurisdictions",
@@ -52501,10 +52504,18 @@
               "note"
             ]
           ],
-          "accessed": "2026-10-17"
+          "accessed": "2026-11-30"
         },
         {
-          "text": "Evaluates AI behavior in Bahasa Indonesia and local languages",
+          "text": "Penelitian risiko, pengembangan metode pengujian, benchmark, dan evaluasi keselamatan sistem AI, termasuk generative AI dan agentic AI.",
+          "gloss": "Risk research, development of testing methods, benchmarks and safety evaluation of AI systems, including generative AI and agentic AI.",
+          "anchors": [
+            {
+              "text": "AI Safety Research & Evaluation",
+              "kind": "heading",
+              "gloss": "AI Safety Research & Evaluation"
+            }
+          ],
           "supports": [
             [
               "jurisdictions",
@@ -52515,10 +52526,11 @@
               "note"
             ]
           ],
-          "accessed": "2026-10-18"
+          "accessed": "2026-11-30"
         },
         {
-          "text": "Addresses risks of bias, hallucination, and misalignment in local context",
+          "text": "Memperhatikan risiko, bias, keandalan, dan perilaku sistem AI dalam penggunaan bahasa Indonesia, bahasa daerah, serta konteks sosial dan budaya masyarakat.",
+          "gloss": "Attending to the risks, bias, reliability and behaviour of AI systems in the use of Indonesian, regional languages, and the social and cultural context of society.",
           "supports": [
             [
               "jurisdictions",
@@ -52529,14 +52541,14 @@
               "note"
             ]
           ],
-          "accessed": "2026-10-18"
+          "accessed": "2026-11-30"
         }
       ],
       "origin": "ID",
       "snapshot": {
-        "retrieved": "2026-10-17T14:19:59Z",
-        "sha256": "a663b5d82e493eab4c07dcd3dbe323df7022573743bd53170ace451885b71e57",
-        "text_sha256": "056bbc911bff46e7eabf3b361b731f1013f0e43ac1cabc1bc7d39495830348bb",
+        "retrieved": "2026-11-30T21:18:30Z",
+        "sha256": "2f5980c47aef31869b28cdfc1cdea57cb6021ac4268c8c408b3e171d656ed03f",
+        "text_sha256": "cc91ce2ef046b83761d4e526651a7a6dd24b00c8c7da35a696ae6427de1036f3",
         "text_scheme": 1
       }
     },
@@ -98143,6 +98155,144 @@
       "accessed": "2026-10-17",
       "excerpts": [
         {
+          "text": "CAISI Signs Agreements Regarding Frontier AI National Security Testing With Google DeepMind, Microsoft and xAI",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "agreements",
+              {
+                "id": "agreements-12216134026751a0b6a0c71674913e14"
+              },
+              "counterparty"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "agreements",
+              {
+                "id": "agreements-12216134026751a0b6a0c71674913e14"
+              },
+              "state"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "agreements",
+              {
+                "id": "agreements-12216134026751a0b6a0c71674913e14"
+              },
+              "scope"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "agreements",
+              {
+                "id": "agreements-12216134026751a0b6a0c71674913e14"
+              },
+              "participation"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "agreements",
+              {
+                "id": "agreements-20ea71e4c2d059b7bece2116017a8c7f"
+              },
+              "counterparty"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "agreements",
+              {
+                "id": "agreements-20ea71e4c2d059b7bece2116017a8c7f"
+              },
+              "state"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "agreements",
+              {
+                "id": "agreements-20ea71e4c2d059b7bece2116017a8c7f"
+              },
+              "scope"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "agreements",
+              {
+                "id": "agreements-20ea71e4c2d059b7bece2116017a8c7f"
+              },
+              "participation"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "agreements",
+              {
+                "id": "agreements-94208975dcce57bca6f414b559e17cfc"
+              },
+              "counterparty"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "agreements",
+              {
+                "id": "agreements-94208975dcce57bca6f414b559e17cfc"
+              },
+              "state"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "agreements",
+              {
+                "id": "agreements-94208975dcce57bca6f414b559e17cfc"
+              },
+              "scope"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "agreements",
+              {
+                "id": "agreements-94208975dcce57bca6f414b559e17cfc"
+              },
+              "participation"
+            ]
+          ],
+          "accessed": "2026-11-30"
+        },
+        {
           "text": "These agreements build on previously announced partnerships, which have been renegotiated to reflect CAISI’s directives from the secretary of commerce and America’s AI Action Plan.",
           "supports": [
             [
@@ -98219,7 +98369,8 @@
         "sha256": "6baa1a43b8fa5a4ba1a91eb950e2d9147bbb344b94542d114580c6aa1e493edf",
         "text_sha256": "b588a993180936042fad0cc362cadf3f86d3f70246e3df4669714a59cad3491d",
         "text_scheme": 1
-      }
+      },
+      "access_note": "NIST's email bulletin of 5 May 2026 reproduces the title and opening paragraphs of its release, whose own page has returned HTTP 404 since November 2026."
     },
     {
       "id": "na-ncrst-institute-launch-2026",
@@ -130834,6 +130985,45 @@
         "retrieved": "2026-11-30T19:28:09Z",
         "sha256": "448fa760aa4efcd3ce3162fcb02b50dfb2cac75f74cd49c7f5af11d705104ab0",
         "text_sha256": "bf4c56390d5a23ebe2f1daaaf32f4d1b968754814c549347a308883b2127be80",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ne-lesahel-cnac-2025",
+      "url": "https://www.lesahel.org/communique-du-conseil-des-ministres/",
+      "title": "COMMUNIQUE DU CONSEIL DES MINISTRES",
+      "title_en": "Communique of the Council of Ministers",
+      "publisher": "Le Sahel (ONEP)",
+      "type": "secondary",
+      "published": "2025-10-11",
+      "accessed": "2026-11-30",
+      "language": "fr",
+      "origin": "NE",
+      "access_note": "The state daily Le Sahel reproduces in full the government's communique of the Council of Ministers of 11 October 2025; the government's own page has returned HTTP 404 since November 2026, and its archived copy remains the primary source.",
+      "excerpts": [
+        {
+          "text": "Le Centre National de Cybersécurité a pour mission principale de coordonner la mise en œuvre de la stratégie nationale de sécurisation et de défense des systèmes d’information, des infrastructures sensibles et critiques, définie par le Gouvernement",
+          "gloss": "The National Cybersecurity Centre's main mission is to coordinate the implementation of the national strategy, defined by the government, for securing and defending information systems and sensitive and critical infrastructure.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-912aba9caa885eb592d40df24a3399cd"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-11-30"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-11-30T21:18:30Z",
+        "sha256": "1a8c297949534b859ff9d581ed1f5fc876dd40077c8729a64a245c3217546de0",
+        "text_sha256": "d264624be657a8f2957e03ab8a5ee02dfba940f9ee00b608e58fb04cc481ef3b",
         "text_scheme": 1
       }
     }

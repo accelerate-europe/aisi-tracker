@@ -10,7 +10,9 @@
   "20261124T163604Z-3d98c5",
   "20261124T164037Z-f95096",
   "20261130T040007Z-f50f90",
-  "20261130T164929Z-14dd78"
+  "20261130T164929Z-14dd78",
+  "20261130T212912Z-da3883",
+  "20261130T213324Z-51c312"
  ],
  "sources": {
   "gb-rename": {
@@ -2128,22 +2130,28 @@
    }
   },
   "id-aisii": {
-   "sha256:4d0531c442394bfee85316373d9b8929d98d8d7f6c1d2c7de51066f670f6f933": {
-    "state": "quote_gone",
-    "last_found": "2026-11-16",
-    "since": "2026-11-23",
+   "sha256:0d10fe576761da8dfb136e976858f3596dd744e2a006a87e0abd0ae8236e57e6": {
+    "state": "confirmed",
+    "last_found": "2026-11-30",
+    "since": null,
     "last_attempt": "2026-11-30"
    },
-   "sha256:5f764f7fd83e7058993186141c9c7c21c8c2e9f6c52dec3ffa42323c97d379a9": {
-    "state": "quote_gone",
-    "last_found": "2026-11-16",
-    "since": "2026-11-23",
+   "sha256:7f0f0ed20553b08ba26f6e1694a365cf9490d931fe74f50974b75c698a09bc3e": {
+    "state": "confirmed",
+    "last_found": "2026-11-30",
+    "since": null,
     "last_attempt": "2026-11-30"
    },
-   "sha256:a8257808d4efe705b9015e37bf4155c898ec2693f3d1828c29d5d41e4a04a041": {
-    "state": "quote_gone",
-    "last_found": "2026-11-16",
-    "since": "2026-11-23",
+   "sha256:a089ced9ed34df3f81578e6ad2f0857165d980db5c54003700febd00fd9c18a1": {
+    "state": "confirmed",
+    "last_found": "2026-11-30",
+    "since": null,
+    "last_attempt": "2026-11-30"
+   },
+   "sha256:bbc804a40e2ede30797ebeac6b113b065c908c129d61402734970776cdbce02d": {
+    "state": "confirmed",
+    "last_found": "2026-11-30",
+    "since": null,
     "last_attempt": "2026-11-30"
    }
   },
@@ -9806,6 +9814,12 @@
     "since": null,
     "last_attempt": "2026-11-30"
    },
+   "sha256:24315522a0935711afaf64fdabd9da4267b2761a3ed264716e153c2ee2fd03f5": {
+    "state": "confirmed",
+    "last_found": "2026-11-30",
+    "since": null,
+    "last_attempt": "2026-11-30"
+   },
    "sha256:45229433861159e7346c9e5ba237a9421314663eef586d29fce3a997a3b1eab5": {
     "state": "confirmed",
     "last_found": "2026-11-30",
@@ -15401,6 +15415,106 @@
     "last_attempt": "2026-11-30"
    },
    "sha256:92d3dae8f2733e1af18857c344100d3e404e37f4b6b1b701f367be25d4d9fd75": {
+    "state": "confirmed",
+    "last_found": "2026-11-30",
+    "since": null,
+    "last_attempt": "2026-11-30"
+   }
+  },
+  "gb-pm-letter-2026": {
+   "sha256:211a2b951034d334211b32b0e4bc985bc431b486f519a1b1db8b804733e8205c": {
+    "state": "confirmed",
+    "last_found": "2026-11-30",
+    "since": null,
+    "last_attempt": "2026-11-30"
+   },
+   "sha256:546c09cde4cdf51a6c4770cc2118e6d5a17e2e732797c0aef835794f835affb3": {
+    "state": "confirmed",
+    "last_found": "2026-11-30",
+    "since": null,
+    "last_attempt": "2026-11-30"
+   },
+   "sha256:70febf4867795159d007f9d0b2fe616a2df5d1addf6f87a9450f2598882de582": {
+    "state": "confirmed",
+    "last_found": "2026-11-30",
+    "since": null,
+    "last_attempt": "2026-11-30"
+   }
+  },
+  "gb-no10-burnham-2026": {
+   "sha256:506fe29c953f93bee1b3014a22509b17161ac63afda3a35feedf0cd181443f04": {
+    "state": "confirmed",
+    "last_found": "2026-11-30",
+    "since": null,
+    "last_attempt": "2026-11-30"
+   },
+   "sha256:7369048e17131395117ef1b404239988ae9ee109210c0ebea34c49348bef05d8": {
+    "state": "confirmed",
+    "last_found": "2026-11-30",
+    "since": null,
+    "last_attempt": "2026-11-30"
+   },
+   "sha256:8881c31f8b6b674232739c14a25ec63738412832f196fac7e24d1469a2bac13a": {
+    "state": "confirmed",
+    "last_found": "2026-11-30",
+    "since": null,
+    "last_attempt": "2026-11-30"
+   }
+  },
+  "gb-primer-rsi-2026": {
+   "sha256:3e63400563038df3357b2dd05d6339bb66d1fff7d22b103d13d49f8b26c0526a": {
+    "state": "confirmed",
+    "last_found": "2026-11-30",
+    "since": null,
+    "last_attempt": "2026-11-30"
+   },
+   "sha256:dcd7e5956dee114d470aa46f169e14cc6e98acc520ad438f8cbf4fa75a3d0491": {
+    "state": "confirmed",
+    "last_found": "2026-11-30",
+    "since": null,
+    "last_attempt": "2026-11-30"
+   }
+  },
+  "eu-sci-panel-special-2026": {
+   "sha256:4ccd2949e7b06844215ccc9bfa453f212a6a9d534196c2b449c70611fabf39a7": {
+    "state": "confirmed",
+    "last_found": "2026-11-30",
+    "since": null,
+    "last_attempt": "2026-11-30"
+   }
+  },
+  "eu-sci-panel-second-2026": {
+   "sha256:1061f7871d3f60f4c730979c60f62bf9d901f399e135fa1c5680cd41a83e9e61": {
+    "state": "confirmed",
+    "last_found": "2026-11-30",
+    "since": null,
+    "last_attempt": "2026-11-30"
+   }
+  },
+  "ca-catalyst-call-2026": {
+   "sha256:5bf699f1a199daa29726c85f54248fcfaca2e78bb3565f020f7b07bed3f35c29": {
+    "state": "confirmed",
+    "last_found": "2026-11-30",
+    "since": null,
+    "last_attempt": "2026-11-30"
+   }
+  },
+  "kr-trend-26-02-2026": {
+   "sha256:385d0efd0002f6f92e72ec82ecf611c35f320965ff49bc427f751028e1c2c82e": {
+    "state": "confirmed",
+    "last_found": "2026-11-30",
+    "since": null,
+    "last_attempt": "2026-11-30"
+   },
+   "sha256:db6c2c4810fc1912f6ca760210fcc80a2165cd7f392dc3d26473b4fd2b599a53": {
+    "state": "confirmed",
+    "last_found": "2026-11-30",
+    "since": null,
+    "last_attempt": "2026-11-30"
+   }
+  },
+  "ne-lesahel-cnac-2025": {
+   "sha256:8d592c75177cd4e480bd8bc31c9eab7aa88211c25b9e734eab10454763b023ff": {
     "state": "confirmed",
     "last_found": "2026-11-30",
     "since": null,
