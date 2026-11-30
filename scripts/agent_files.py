@@ -641,7 +641,8 @@ def api_landing_html(published: dict) -> str:
     body {{ margin: 0; background: var(--ground); color: var(--ink); font: 1rem/1.5 "Segoe UI", Arial, sans-serif; }}
     main {{ max-width: 42rem; margin: 8vh auto; padding: 1.5rem; overflow-wrap: anywhere; }}
     a {{ color: var(--link); text-underline-offset: .2em; text-decoration-color: var(--link-line); }}
-    a:has(code), a:is(:hover, :focus-visible) {{ text-decoration-color: currentColor; }} /* Code's tinted ground needs the stronger underline. */
+    a:has(code), a:focus-visible {{ text-decoration-color: currentColor; }} /* Code's tinted ground needs the stronger underline. */
+    @media (hover: hover) {{ a:hover {{ text-decoration-color: currentColor; }} }}
     a:focus-visible {{ outline: 2px solid var(--link); outline-offset: 4px; }}
     li {{ margin-block: .75rem; }}
     code {{ font: .875em/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: var(--code); padding: .1em .3em; border-radius: 3px; }}

@@ -12,6 +12,24 @@ from conftest import ROOT, SOURCE_URL
 from scripts import check_page
 
 
+@pytest.mark.parametrize("selector, fails", [
+    (".wordmark:visited", True),
+    ("a:visited", True),
+    ("footer:focus-within .wordmark:visited:not(:focus-within)", True),
+    ("a:visited:not(.wordmark)", True),
+    (".other:visited", True),
+    ("A:VISITED", True),
+    (".wordmark:focus-visible", False),
+    ("a:hover", False),
+    (".visited-note", False),
+])
+def test_wordmark_visited_check_refuses_every_visited_rule(selector, fails):
+    errors = check_page.wordmark_visited_errors([selector])
+    assert bool(errors) is fails
+    if fails:
+        assert errors == [f"visited CSS rule (the wordmark must look the same when visited): {selector}"]
+
+
 def test_legend_definitions_allow_rewording_but_require_every_status_once():
     statuses = ("established", "planned", "proposed", "exploring", "none_identified")
     data = {"dataset": {"status_definitions": dict.fromkeys(statuses, "Full definition."), "definition": "Example.", "version": "1.0.0"}, "jurisdictions": [], "institutes": [], "changelog": [{"date": "2026-11-09"}]}

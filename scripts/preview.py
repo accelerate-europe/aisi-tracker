@@ -125,7 +125,8 @@ BANNER_CSS = """
 .preview-banner .pv-toggle { font: inherit; color: var(--link, var(--ink, #1A1A1A)); background: none; border: 0; padding: 0; margin: 0; cursor: pointer;
   text-decoration: underline; text-decoration-thickness: var(--underline-width, auto); text-underline-offset: var(--underline-offset, .2em);
   text-decoration-color: var(--underline-colour, var(--link-line, #8F8880)); }
-.preview-banner .pv-toggle:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+.preview-banner .pv-toggle:focus-visible { text-decoration-color: currentColor; }
+@media (hover: hover) { .preview-banner .pv-toggle:hover { text-decoration-color: currentColor; } }
 .preview-banner .pv-toggle::after { content: " +"; }
 .preview-banner .pv-toggle[aria-expanded="true"]::after { content: " \\2212"; }
 .preview-banner .pv-toggle:focus-visible { outline: 2px solid var(--focus, var(--link, currentColor)); outline-offset: 2px; }
@@ -475,7 +476,8 @@ ROOT_CSS = """
 body { margin: 0; background: var(--ground); color: var(--ink); font: 1rem/1.5 "Segoe UI", Arial, sans-serif; }
 main { box-sizing: border-box; max-width: var(--pv-measure); margin-inline: auto; padding: 1.5rem var(--pv-gutter) 3rem; overflow-wrap: anywhere; }
 a { color: var(--link); text-underline-offset: .2em; text-decoration-color: var(--link-line); }
-a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+a:focus-visible { text-decoration-color: currentColor; }
+@media (hover: hover) { a:hover { text-decoration-color: currentColor; } }
 a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 td, th { text-align: left; vertical-align: top; padding: .5rem .5rem .5rem 0; border-bottom: 1px solid var(--line); }
 table { width: 100%; table-layout: fixed; border-collapse: collapse; }

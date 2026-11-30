@@ -70,7 +70,7 @@
  * Archived copies (owner, 18 Nov 2026, "only when needed"): a source that could not be re-read ends its source line with " · archived copy" after its caveat, wherever it is named; a record's source list (the counted sources, a full record's Sources, a group's sources) also ends every other source that has an archive URL with it; a claim's own source line and Method's inline links give no other archived copy. Quiet link in muted ink with a muted underline, no arrow, never broken across lines; superscript citations never carry one (check_page check_archive_links). A source that is offline links to its archived copy wherever it is linked (hub, 24 Nov 2026); downloads keep its address.
  * Re-read line: a source list item whose source has a quotation with a re-read state shows that state once, from its quotations' states (docs/design/claims-1.1.md section 4). A source that could not be re-read (worst state offline, unreadable or quote not found; the earliest start, then offline before not found, then the earliest last found) ends its source line with " · last read {date}" (" · quote last found {date}" for a quote not found, as the source was read), then " · archived copy" where a copy exists; the full sentence is its tip and what a screen reader reads: "Source offline since {date}; last read {date}.", "Source could not be re-read since {date}; last read {date}.", "Not found in the source on {date}; last found {date}; under review." (with ": N of M quotes" after the first date when some quotations are still found) (owner, 18 Nov 2026). In a record's source list (the counted sources, a full record, a group's or a funding row's sources) any other source ends with one line of its own in the list's muted ink: "Source last re-read {date}."; nowhere else (owner, 18 Nov 2026, "source lists only"). A quotation or claim shown on its own shows only a failed state, its own, never its source's, as the full sentence with its archived copy; in a function's panel the claim's source line carries it instead; the page never says "verified" (check_page check_reread_lines).
  * Sorting: every table column sorts values by meaning, then values without a comparable figure, research gaps, structural absence; gaps stay last in both directions; ties by state name.
- * Links: inline text uses ink and a thin neutral underline (--link-line), .06em wide and .15em below the text; hover uses currentColor. On tinted grounds and on the head and footer bands the underline uses currentColor to keep at least 3:1. Standalone links use position or icon, with hover/focus underline or ink change. State names in linked lists (Testing and access, Institutional set-up) keep the standalone link style; None identified names take the card title's type. News names share the quiet date label.
+ * Links: inline text uses ink and a thin neutral underline (--link-line), .06em wide and .15em below the text; hover and keyboard focus use currentColor. On tinted grounds and on the head and footer bands the underline uses currentColor to keep at least 3:1. Standalone links use position or icon, with an underline or ink change on hover and keyboard focus. Hover restyling applies only where the device hovers. The wordmark never changes colour or gains an underline; keyboard focus gives it an ink outline. State names in linked lists (Testing and access, Institutional set-up) keep the standalone link style; None identified names take the card title's type. News names share the quiet date label.
  * Symbols (owner, 18 Nov 2026, "no key, one rule"): a symbol stands alone only if it is the close ×, a fold chevron, the external-link arrow or the download symbol, and then names itself on hover and for screen readers; any other symbol carries its word (the feed symbol with "Feed" or "Follow updates", Columns with its label at every width). Quote folds show their word with the chevron. Data marks (function cells, map dots) keep their legend. There is no symbols key. Two named exceptions stay icon-only, each named on hover and for screen readers: the theme switch and the (i) notes (owner, 18 Nov 2026).
  * Downloads (owner, 18 Nov 2026): every section that shows a table or list (Functions, Testing and access, Institutional set-up, Funding and staff, News, The world) ends with one foot row: its explanation or sources fold, if any, at the left and its download alone at the right end, the download symbol named on hover, focus and for screen readers with what it holds and its format. One format per icon; where several exist (The world) the icon opens its menu, which opens upward over the table. News adds the feed symbol with "Feed" left of its icon; the footer keeps the feed symbol and "Follow updates". The main and Method footers share a full-width --surface band without a top rule, their content in the page measure: AE's unlinked wordmark above the existing muted meta lines on the left, and muted Home, Resources, About and Subscribe links to AE's site and Substack on the right, with external arrows and new-tab descriptions. A wrapping flex row uses space-between and a 1rem by 2rem gap; the links move below when they do not fit beside the identity, including at 390px. Data lists the files, then "For programs and agents" (API index, llms.txt, feed), each a row with a one-line description. A state's record keeps its icon-only JSON in its card head (check_page check_controls, check_news_layout, check_agent_files).
  * External markers: marked links end in a compact SVG arrow with body-weight stroke and retain accessible new-tab text in every theme.
@@ -105,7 +105,7 @@
  * Filters: the table's Status select defaults to Has or considers one (every status except none identified); the count line reads "N of M states", or "N of M states and territories" while a territory is tracked; All includes every tracked state and territory.
  * Hero: the wordmark row, section bar and title block share one full-width --surface band, with content in the page measure; the sticky section bar keeps that colour. The band ends after the title block, and the first section sits on --ground. Method shares the head and footer bands. Title and quiet update date with the linked version ("Updated 4 Nov 2026 · v1.0.2"); the Atom feed of news and new versions (feed.xml) is a head alternate link and linked from News, the footer and Data; no lede line; the first screen follows: Headline (only the counts bold, with their "of" and "more": "11 of 193", "5 more", as the owner's mock) with one Definition link under it to the definition at the top of Method, Region chips beside the search, then Map and Region list (legend names only, their short definitions on hover, focus or tap, one (i) saying what the World view shows); one map view, no population view; the definition is dataset.definition, never a page string (check_page check_supporting_text); News entries at every width have a small, muted, normal-weight, single-line "date · states" label, then the sentence at body size and colour on the same left edge. Ten entries, three open; earlier entries behind the control at the list's end, followed by the foot row: the feed symbol with "Feed", then the download icon at the right end (Downloads; check_page check_news_layout).
  * Download placement: a download control ends at its container's right content edge, within 1px: the section foot, full card or record header, mini-card foot, Data file row, menu or palette row. Full cards and mini cards link to the state's API file, labelled "JSON, for scripts and research". Data, menu and palette downloads are full-width text rows; their text and Data's leading symbol stay in reading order inside that row. The compact map record has no download; its Full record link reaches the card (check_page check_state_download_buttons).
- * Focus: one style, the neutral --highlight-fill tint: keyboard focus on a text control (link, text button, disclosure, tooltip term or value; table headers keep their label underline and ring) shows the tint behind it and a 2px underline in --focus, the page ink (the tint alone is under 3:1 on the ground; the underline is at least 3:1 in both themes); a region tab shows the tint alone, as its underline means selected (owner, 5 Nov 2026); boxed controls (buttons, fields) keep their own edge; a heading or other non-control target that a section bar, group row, anchor or palette jump focuses (the Definition paragraph too) shows no ring, only the tint, fading after about 1.5s where motion is allowed; forced colours keep a system outline (check_page shared_links).
+ * Focus: one style, the neutral --highlight-fill tint: keyboard focus on a text control other than the wordmark (link, text button, disclosure, tooltip term or value; table headers keep their label underline and ring) shows the tint behind it and a 2px underline in --focus, the page ink (the tint alone is under 3:1 on the ground; the underline is at least 3:1 in both themes); the wordmark uses only an ink outline; a region tab shows the tint alone, as its underline means selected (owner, 5 Nov 2026); boxed controls (buttons, fields) keep their own edge; a heading or other non-control target that a section bar, group row, anchor or palette jump focuses (the Definition paragraph too) shows no ring, only the tint, fading after about 1.5s where motion is allowed; forced colours keep a system outline (check_page shared_links).
  * Arrival: a card reached by a link (the record beside the map, table row or shared link) takes the --highlight-fill tint, as a jumped-to heading does, and no outline; the tint lasts while it is the target, also after the page script takes over, and the card takes keyboard focus; arrival opens only the fold that holds the target (Folds, part 4); motion only adds a brief stronger neutral tint settling into the tint (owner, 5 Nov 2026).
  * Disclosures: a control that extends a list with more of the same items sits after the list and keeps its place there ("Show N earlier" / "Show fewer"); a control that reveals different content (sources, records, method) sits after what it explains, at the end of its block: a card's counted Sources control or a section's foot row. Grouped Functions and Funding use the whole row as the control for records immediately beneath it; Funding retains its native records fold without the page script (owner, 19 Nov 2026).
  * Folds (owner, 18 Nov 2026, "one rule, all four"): (1) a source list of more than three sits behind a counted fold, "N sources", and lists only the sources cited in the part it belongs to (a funding row's records number their own sources); three or fewer may stay open. (2) A fold's label names what is inside and carries a count whenever it hides a list ("Funding and staff records", "How the 13 partners work together", "4 members and how they work together", "Version history (14)"). (3) A list of like items shows three, then a counted control or "and N more" when two or more would be hidden (AI Act authorities, Other bodies, the Members and Partners lines); How we checked shows its first three paragraphs and folds every later search, even one, behind "N earlier searches"; nothing is cut without a count. (4) Every fold starts closed; a link opens the fold that holds its target, and the folds around it, and no other; a fold the reader opened stays open while they are on the page.
@@ -248,9 +248,11 @@ p, ul { margin: 0; }
 ul { padding-left: var(--sp-5); display: flex; flex-direction: column; gap: var(--sp-2); }
 p, li, .legend-definition, .group-note { text-wrap: pretty; }
 a { color: var(--link); text-decoration: underline; text-decoration-thickness: var(--underline-width); text-underline-offset: var(--underline-offset); text-decoration-color: var(--underline-colour); }
-a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
-a.standalone, a.wordmark, .correction, .popover a, .dlist a { text-decoration-line: none; }
-:is(a.standalone, a.wordmark, .correction, .popover a):is(:hover, :focus-visible) { color: var(--ink); text-decoration-line: underline; }
+a:where(:not(.wordmark)):focus-visible { text-decoration-color: currentColor; }
+@media (hover: hover) { a:where(:not(.wordmark)):hover { text-decoration-color: currentColor; } }
+a.standalone, .correction, .popover a, .dlist a { text-decoration-line: none; }
+:is(a.standalone, .correction, .popover a):where(:not(.wordmark)):focus-visible { color: var(--ink); text-decoration-line: underline; }
+@media (hover: hover) { :is(a.standalone, .correction, .popover a):where(:not(.wordmark)):hover { color: var(--ink); text-decoration-line: underline; } }
 a, abbr.g, .smark[tabindex], .missing[tabindex], .budget-amount[tabindex], .quote-text[tabindex], .original-text[tabindex] { position: relative; } /* a focusable value mark is a tooltip control like a glossary term */
 a::before, abbr.g::before, .smark[tabindex]::before, .missing[tabindex]::before, .budget-amount[tabindex]::before, .quote-text[tabindex]::before, .original-text[tabindex]::before { content: ""; position: absolute; inset-inline: 0; top: 50%; min-height: var(--hit); height: 100%; transform: translateY(-50%); }
 /* Inline source links use their text boxes, so tight meta lines cannot steal clicks; the correction link has its own line (.source-after, one hit tall), so it keeps the full hit box. */
@@ -270,7 +272,8 @@ li:has(> .reread-tail), .inline-links:has(> .reread-tail) { position: relative; 
 :not(summary, .inline-links, .partners):has(> .meta-item, > .trailing-qualifier, > .quote-inline), :has(> :is(.inline-links, .partners) > :is(.meta-item, .trailing-qualifier)) { clip-path: inset(-100vh -100vw -100vh calc(-1 * var(--ring-reach))); } /* an inline parent would clip to its first line, so its block clips */
 .status-phrase { white-space: nowrap; }
 a.archive { color: var(--muted); text-decoration-color: currentColor; }
-a.archive:is(:hover, :focus-visible) { color: var(--ink); }
+a.archive:focus-visible { color: var(--ink); }
+@media (hover: hover) { a.archive:hover { color: var(--ink); } }
 a.ico::before { position: static; transform: none; min-height: 0; }
 :focus-visible { outline: var(--rule-strong) solid var(--focus); outline-offset: var(--sp-1); }
 .loading { color: var(--muted); }
@@ -300,13 +303,15 @@ a.ico::before { position: static; transform: none; min-height: 0; }
 .btn.theme-toggle { display: none; width: var(--control); padding: 0; align-items: center; } /* shown only where it works (light-dark() and scripting) */
 .theme-toggle.ico::before { width: var(--theme-icon); height: var(--theme-icon); }
 .btn.ico.theme-toggle, .btn.ico.theme-toggle[aria-pressed="true"] { border-color: transparent; background: none; box-shadow: none; } /* a bare icon button in both themes: no box, no pressed marker line; the hit area stays var(--control) */
-.btn.ico.theme-toggle:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--ground) 92%, var(--ink)); }
+.btn.ico.theme-toggle:focus-visible { background: color-mix(in srgb, var(--ground) 92%, var(--ink)); }
+@media (hover: hover) { .btn.ico.theme-toggle:hover { background: color-mix(in srgb, var(--ground) 92%, var(--ink)); } }
 /* One toggle: at the right end of the sticky section bar, in the header on phones (up to 430px), where the bar holds only the five tabs; the page script moves the one element, and these rules keep it hidden in the other place until it does. */
 .secnav .btn.theme-toggle { margin-left: auto; align-self: center; height: max(var(--hit), 2 * var(--sp-1) + var(--size-label) * var(--leading-label)); min-height: 0; } /* as tall as a bar link, so the bar keeps its height */
 @media (width <= 430px) { :root[data-js] .secnav .btn.theme-toggle { display: none; } }
 @media (width > 430px) { :root[data-js] .topbar .btn.theme-toggle { display: none; } }
 .panel .measure { padding-block: var(--sp-7) var(--sp-4); display: flex; flex-direction: column; gap: var(--sp-6); } /* share the existing gap with main so the band has space below its last line */
-.wordmark { font: var(--type-wordmark); letter-spacing: -.02em; white-space: nowrap; display: inline-flex; align-items: first baseline; min-height: var(--hit); color: var(--brand); align-self: flex-start; }
+.wordmark { font: var(--type-wordmark); letter-spacing: -.02em; white-space: nowrap; display: inline-flex; align-items: first baseline; min-height: var(--hit); color: var(--brand); text-decoration-line: none; align-self: flex-start; }
+.wordmark:focus-visible { outline: var(--rule-strong) solid var(--ink); outline-offset: var(--sp-1); }
 .wm { position: relative; z-index: 0; } /* its own stacking context, so the stroke sits behind the letters and not behind the bar */
 .wm::after { content: ""; position: absolute; bottom: -.05em; left: -.1em; right: .05em; height: .4em; background: var(--brand-stroke); z-index: -1; transform: skewX(-17deg); }
 .wordmark sup { font-size: .65em; position: relative; top: -.3em; opacity: .8; margin-left: -.1em; color: inherit; }
@@ -316,7 +321,8 @@ a.ico::before { position: static; transform: none; min-height: 0; }
 .secnav .measure { display: flex; gap: var(--sp-6); overflow-x: auto; padding-block: var(--sp-3); white-space: nowrap; scrollbar-width: none; } /* the row fits; sideways scroll stays only as a fallback below 320px, without a visible bar */
 .secnav .measure::-webkit-scrollbar { display: none; }
 .secnav a { font: var(--type-label); display: inline-flex; align-items: first baseline; min-height: var(--hit); flex: none; color: var(--muted); text-decoration-line: none; padding-block: var(--sp-1); }
-.secnav a:is(:hover, :focus-visible), .secnav a.active { color: var(--ink); text-decoration-line: none; }
+.secnav a:focus-visible, .secnav a.active { color: var(--ink); text-decoration-line: none; }
+@media (hover: hover) { .secnav a:hover { color: var(--ink); text-decoration-line: none; } }
 .ext-tail, .date-text { white-space: nowrap; }
 .ext-tail::after { --external-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 8 8 2M2 2h6v6' fill='none' stroke='black' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); content: ""; display: inline-block; width: .65em; height: .65em; margin-inline-start: .2em; color: var(--muted); background-color: currentColor; -webkit-mask: var(--external-arrow) center/contain no-repeat; mask: var(--external-arrow) center/contain no-repeat; }
 @media (forced-colors: active) { .ext-tail::after { forced-color-adjust: none; background-color: LinkText; } #tip .ext-tail::after { background-color: CanvasText; } }
@@ -345,7 +351,8 @@ a.ico::before { position: static; transform: none; min-height: 0; }
 :is(.group-links, .view-switch) > .sep-gap { display: none; } /* a flex row's gap makes the room */
 @media (width <= 400px) { .group-nav, .group-links { column-gap: var(--sp-3); } .group-links > .meta-item::before { content: none; } }
 .group-nav a, .view-switch button { display: inline-flex; align-items: first baseline; min-height: var(--hit); color: var(--muted); text-decoration-line: none; }
-.group-nav a:is(:hover, :focus-visible), .group-nav a.active, .view-switch button[aria-pressed="false"]:is(:hover, :focus-visible) { color: var(--ink); text-decoration-line: none; }
+.group-nav a:focus-visible, .group-nav a.active, .view-switch button[aria-pressed="false"]:focus-visible { color: var(--ink); text-decoration-line: none; }
+@media (hover: hover) { .group-nav a:hover, .view-switch button[aria-pressed="false"]:hover { color: var(--ink); text-decoration-line: none; } }
 .group-nav a.active::after, .view-switch button[aria-pressed="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: var(--rule-strong); background: var(--ink); }
 .view-switch { font: var(--type-meta); color: var(--muted); }
 .view-switch button { position: relative; padding: 0; border: 0; border-radius: 0; background: none; font: inherit; cursor: pointer; white-space: nowrap; }
@@ -371,26 +378,28 @@ footer .measure { font: var(--type-meta); padding-block: var(--sp-4) var(--sp-7)
 .foot-id { flex: 0 1 var(--text-width); min-width: 0; display: flex; flex-direction: column; gap: var(--sp-3); }
 .foot-nav { display: flex; flex-wrap: wrap; align-items: first baseline; gap: var(--sp-4) var(--sp-5); }
 .foot-nav a { display: inline-flex; align-items: first baseline; min-height: var(--hit); white-space: nowrap; color: var(--muted); }
-.foot-nav a:is(:hover, :focus-visible) { color: var(--ink); text-decoration-line: none; }
+.foot-nav a:focus-visible { color: var(--ink); text-decoration-line: none; }
+@media (hover: hover) { .foot-nav a:hover { color: var(--ink); text-decoration-line: none; } }
 .cite { font: var(--type-body); border-left: var(--rule-strong) solid var(--ink); padding-left: var(--sp-4); user-select: all; }
 
 /* Controls and disclosures */
 .field, .btn { font: var(--type-label); height: var(--control); min-height: var(--control); border: var(--control-border); border-radius: var(--r-sm); background: var(--field-fill); color: var(--ink); padding: calc((var(--control) - var(--size-label) * var(--leading-label)) / 2 - var(--rule)) var(--sp-3); }
 .btn { display: inline-flex; align-items: first baseline; justify-content: center; gap: var(--sp-2); cursor: pointer; text-decoration-line: none; white-space: nowrap; }
-.btn:hover { background: var(--selected-fill); }
+@media (hover: hover) { .btn:hover { background: var(--selected-fill); } }
 .close-control { display: inline-flex; flex: none; align-items: center; justify-content: center; width: var(--close-size); height: var(--close-size); min-width: var(--close-size); min-height: var(--close-size); padding: 0; border: 0; border-radius: 0; background: none; color: var(--muted); font: var(--type-label); cursor: pointer; }
 .close-glyph { position: relative; display: block; width: .8em; height: .8em; }
 .close-glyph::before, .close-glyph::after { content: ""; position: absolute; left: 50%; top: 50%; width: 141.4214%; height: .06em; background: currentColor; transform: translate(-50%, -50%) rotate(45deg); }
 .close-glyph::after { transform: translate(-50%, -50%) rotate(-45deg); }
-.close-control:is(:hover, :focus-visible) { color: var(--ink); }
+.close-control:focus-visible { color: var(--ink); }
+@media (hover: hover) { .close-control:hover { color: var(--ink); } }
 .field:focus-visible { outline: var(--rule-strong) solid transparent; outline-offset: calc(-1 * var(--rule-strong)); box-shadow: inset 0 0 0 var(--rule-strong) var(--focus); } /* a field shows focus on its own edge, not an offset ring; the transparent outline paints in forced colours, where shadows are dropped */
 .linkbtn { position: relative; font: inherit; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; }
 .linkbtn::before { content: ""; position: absolute; inset-inline: 0; top: 50%; height: 100%; min-height: var(--hit); transform: translateY(-50%); }
-.linkbtn:hover { color: var(--ink); text-decoration: underline; text-underline-offset: var(--underline-offset); }
+@media (hover: hover) { .linkbtn:hover { color: var(--ink); text-decoration: underline; text-underline-offset: var(--underline-offset); } }
 .btn[aria-pressed="true"] { background: var(--selected-fill); box-shadow: inset 0 calc(-1 * var(--rule-strong)) var(--ink); }
 .region-chips { display: flex; flex-wrap: wrap; column-gap: var(--sp-5); row-gap: 0; border-bottom: var(--rule) solid var(--line); }
 .region-chips button { font: var(--type-label); flex: none; height: var(--control); padding: 0; border: 0; border-radius: 0; background: none; color: var(--muted); cursor: pointer; white-space: nowrap; }
-.region-chips button:hover { color: var(--ink); }
+@media (hover: hover) { .region-chips button:hover { color: var(--ink); } }
 .region-chips button[aria-pressed="true"] { color: var(--ink); box-shadow: inset 0 calc(-1 * var(--rule-strong)) var(--ink); }
 summary { cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }
@@ -413,7 +422,8 @@ details[open] > summary::after, .list-more[aria-expanded="true"]::after, .fund-n
 .cite-glue, .cites { white-space: nowrap; }
 .cites { margin-inline-start: .12em; display: inline; font-family: var(--body); font-weight: var(--weight-meta); font-size: min(.75em, var(--size-meta)); line-height: 0; position: relative; top: -.4em; } /* relative to the text it annotates, never above meta size (beside a big figure) */
 .cn { font: inherit; line-height: 0; display: inline-block; position: relative; color: var(--link); text-decoration-line: none; margin-inline: 0; }
-.cn:is(:hover, :focus-visible) { text-decoration-line: underline; }
+.cn:focus-visible { text-decoration-line: underline; }
+@media (hover: hover) { .cn:hover { text-decoration-line: underline; } }
 @property --cite-line { syntax: "<length>"; inherits: true; initial-value: 0px; }
 :where(:not(.cn, .cites)) { --cite-line: 1lh; } /* each element's own line height, computed there and inherited by citations */
 .cn::before { min-height: 0; height: max(1.2em, calc(var(--cite-line) * .8)); top: calc(50% + .4em); } /* four fifths of the surrounding line, so it never reaches adjacent lines; .cites raises the numeral by .4em, so undo that; 1.2em where @property is unsupported */ /* inline target: one surrounding line high (WCAG 2.5.8 inline exception), never covering adjacent lines */
@@ -451,7 +461,8 @@ input[type="checkbox"]:checked::after { content: ""; position: absolute; left: v
 .info::before { content: ""; position: absolute; left: 50%; top: 50%; width: .72em; height: .72em; box-sizing: border-box; border: .06em solid currentColor; border-radius: 50%; transform: translate(-50%, -50%); } /* cap-height ring; the button keeps the hit height */
 .info-letter { font: inherit; font-size: .65em; line-height: 1; }
 .head-line, .eu-head { font: var(--type-label); } /* a note beside a heading inherits that heading's face and size */
-.info:is(:hover, :focus-visible) { color: var(--ink); }
+.info:focus-visible { color: var(--ink); }
+@media (hover: hover) { .info:hover { color: var(--ink); } }
 :root:not([data-js]) :is(.head-line, .info-glue) { white-space: normal; }
 :root:not([data-js]) .info { display: block; width: auto; height: auto; margin: var(--sp-1) 0 0; font-size: 0; text-align: left; cursor: auto; }
 :root:not([data-js]) .info::before { content: none; }
@@ -483,11 +494,12 @@ main section.first { display: flex; flex-direction: column; gap: var(--sp-5); bo
 .suggest li, .palette-option { display: flex; align-items: first baseline; gap: var(--sp-2); min-height: var(--control); padding: var(--sp-2) var(--sp-3); cursor: pointer; }
 .suggest li .sname, .palette-option .sname { flex: 1; min-width: 0; }
 .suggest li .small, .palette-option .small { flex: none; }
-.suggest li:hover, .palette-option:hover { background: var(--highlight-fill); }
+@media (hover: hover) { .suggest li:hover, .palette-option:hover { background: var(--highlight-fill); } }
 .suggest-empty { font: var(--type-meta); color: var(--muted); padding: var(--sp-2) var(--sp-3); }
 .palette-hint { position: absolute; right: var(--sp-2); top: calc((var(--control) - var(--hit)) / 2); height: var(--hit); display: flex; align-items: center; padding: 0; border: 0; background: none; cursor: pointer; }
 .palette-hint kbd, .palette-keys kbd { font: var(--type-meta); color: var(--muted); background: var(--paper); border: var(--rule) solid var(--line); border-radius: var(--r-sm); padding: 0 var(--sp-1); }
-.palette-hint:is(:hover, :focus-visible) kbd { color: var(--ink); }
+.palette-hint:focus-visible kbd { color: var(--ink); }
+@media (hover: hover) { .palette-hint:hover kbd { color: var(--ink); } }
 :root:not([data-mac]) .k-mac, :root[data-mac] .k-other { display: none; } /* the head script names the platform before first paint */
 @media (hover: hover) and (width > 560px) { .map-search .field { padding-right: var(--sp-11); } } /* typed text stops short of the hint */
 .palette { width: min(var(--palette-width), calc(100vw - 2 * var(--sp-4))); max-width: none; max-height: min(34rem, calc(100dvh - 2 * var(--sp-4))); margin: min(12vh, 8rem) auto auto; padding: 0; border: var(--rule) solid var(--line); border-radius: var(--r-sm); background: var(--paper); color: var(--ink); box-shadow: var(--shadow-pop); overflow: hidden; }
@@ -537,21 +549,24 @@ main section.first { display: flex; flex-direction: column; gap: var(--sp-5); bo
 .region.open { --underline-colour: currentColor; background: color-mix(in srgb, var(--ground) 95%, var(--ink)); box-shadow: inset var(--rule-strong) 0 var(--ink); }
 .region-head { font: var(--type-label); display: flex; align-items: first baseline; gap: var(--sp-2); width: 100%; min-height: var(--control); padding: var(--sp-2) 0; background: none; border: 0; color: var(--ink); cursor: pointer; text-align: left; }
 .region-head .rname { flex: 1; }
-.region-head:is(:hover, :focus-visible) .rname { text-decoration-line: underline; text-underline-offset: var(--underline-offset); }
+.region-head:focus-visible .rname { text-decoration-line: underline; text-underline-offset: var(--underline-offset); }
+@media (hover: hover) { .region-head:hover .rname { text-decoration-line: underline; text-underline-offset: var(--underline-offset); } }
 .region-head .rcount { font: var(--type-meta); color: var(--ink); display: inline-flex; align-items: first baseline; gap: var(--sp-1); font-variant-numeric: tabular-nums; }
 .region-head .chev { flex: none; width: var(--sp-2); height: var(--sp-2); border-right: var(--rule) solid var(--muted); border-bottom: var(--rule) solid var(--muted); transform: rotate(-45deg); align-self: center; margin-inline: var(--sp-1); }
 .region.open .region-head .chev, .region-world .region-head[aria-pressed="true"] .chev { transform: rotate(45deg); }
 .region-world:has(.region-head[aria-pressed="true"]) { --underline-colour: currentColor; background: color-mix(in srgb, var(--ground) 95%, var(--ink)); box-shadow: inset var(--rule-strong) 0 var(--ink); }
 .region-brief { font: var(--type-meta); color: var(--ink); margin: calc(-1 * var(--sp-1)) 0 0; }
 .region-brief .linkbtn { color: var(--ink); }
-.region-brief .linkbtn:is(:hover, :focus-visible) { color: var(--ink); }
+.region-brief .linkbtn:focus-visible { color: var(--ink); }
+@media (hover: hover) { .region-brief .linkbtn:hover { color: var(--ink); } }
 .region.open .region-brief { display: none; }
 .region-sub { font: var(--type-meta); color: var(--muted); margin: var(--sp-3) 0 0; }
 .region-rows { list-style: none; margin: 0; padding: 0; gap: 0; }
 .region-rows li { display: flex; align-items: first baseline; justify-content: space-between; gap: var(--sp-3); min-width: 0; }
 .region-rows li .small { color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .pick { font: var(--type-body); display: inline-flex; align-items: first baseline; gap: var(--sp-2); min-height: var(--hit); padding: 0; background: none; border: 0; color: var(--ink); cursor: pointer; text-align: left; white-space: nowrap; }
-.pick:is(:hover, :focus-visible) .pname { text-decoration-line: underline; text-decoration-color: var(--underline-colour); text-underline-offset: var(--underline-offset); }
+.pick:focus-visible .pname { text-decoration-line: underline; text-decoration-color: var(--underline-colour); text-underline-offset: var(--underline-offset); }
+@media (hover: hover) { .pick:hover .pname { text-decoration-line: underline; text-decoration-color: var(--underline-colour); text-underline-offset: var(--underline-offset); } }
 .region-world { margin-top: var(--sp-2); border-top: var(--rule) solid var(--line); padding: var(--sp-1) var(--sp-3) 0; }
 /* Record: covers the list in place on wide screens, so nothing around it moves; below the map on narrow ones. */
 .record { position: absolute; inset: 0; overflow: auto; display: flex; flex-direction: column; gap: var(--sp-3); background: var(--paper); border: var(--rule) solid var(--line); border-radius: var(--r-sm); padding: var(--sp-4); }
@@ -565,7 +580,8 @@ main section.first { display: flex; flex-direction: column; gap: var(--sp-5); bo
 .record-rows dd { margin: 0; min-width: 0; overflow-wrap: break-word; font-variant-numeric: tabular-nums; }
 .record-more { font: var(--type-body); width: fit-content; } /* body size and weight, like the Definition link: a link, never a heading */
 .back-map { font: var(--type-meta); color: var(--link); text-decoration-line: none; }
-.back-map:is(:hover, :focus-visible) { text-decoration-line: underline; }
+.back-map:focus-visible { text-decoration-line: underline; }
+@media (hover: hover) { .back-map:hover { text-decoration-line: underline; } }
 
 /* Flat reference cards */
 .entries { display: flex; flex-direction: column; gap: var(--sp-8); }
@@ -641,7 +657,7 @@ main section.first { display: flex; flex-direction: column; gap: var(--sp-5); bo
 .card.mini { gap: var(--sp-2); border-bottom: var(--rule) solid var(--line); }
 .card.mini > summary { display: flex; align-items: first baseline; min-height: var(--hit); gap: var(--sp-3); padding-block: var(--sp-2); }
 .card.mini > summary .name { font: var(--type-label); color: var(--ink); flex: 0 0 var(--mini-country-width); }
-.card.mini:hover > summary .name { color: var(--link); }
+@media (hover: hover) { .card.mini:hover > summary .name { color: var(--link); } }
 .card.mini > summary .find { font: var(--type-meta); flex: 1; min-width: 0; color: var(--ink); }
 .card.mini p { font: var(--type-body); }
 .card.mini > p + p { margin-top: var(--sp-2); }
@@ -685,12 +701,13 @@ thead th { border-bottom: var(--rule-strong) solid var(--ink); }
 tr:last-child td { border-bottom: 0; }
 td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 th button { font: inherit; color: inherit; background: none; border: 0; border-radius: 0; display: flex; align-items: first baseline; gap: var(--sp-1); width: 100%; padding: var(--sp-3); text-align: inherit; white-space: nowrap; cursor: pointer; }
-th button:is(:hover, :focus-visible) > .sort-label { text-decoration-line: underline; text-decoration-thickness: var(--underline-width); text-underline-offset: var(--underline-offset); } /* the label only, not the arrow */
+th button:focus-visible > .sort-label { text-decoration-line: underline; text-decoration-thickness: var(--underline-width); text-underline-offset: var(--underline-offset); } /* the label only, not the arrow */
+@media (hover: hover) { th button:hover > .sort-label { text-decoration-line: underline; text-decoration-thickness: var(--underline-width); text-underline-offset: var(--underline-offset); } }
 th button::after { content: "\2195"; color: var(--muted); }
 th[aria-sort="ascending"] button::after { content: "\2191"; color: var(--ink); }
 th[aria-sort="descending"] button::after { content: "\2193"; color: var(--ink); }
 table.world tbody a { color: var(--link); }
-table.world tbody tr:hover { --underline-colour: currentColor; background: var(--highlight-fill); }
+@media (hover: hover) { table.world tbody tr:hover { --underline-colour: currentColor; background: var(--highlight-fill); } }
 table.world.hide-region [data-col="region"], table.world.hide-since [data-col="since"], table.world.hide-op [data-col="op"], table.world.hide-budget [data-col="budget"], table.world.hide-staff [data-col="staff"], table.world.hide-net [data-col="net"],
 table.world.empty-inst [data-col="inst"], table.world.empty-since [data-col="since"], table.world.empty-op [data-col="op"], table.world.empty-budget [data-col="budget"], table.world.empty-staff [data-col="staff"] { display: none; }
 /* A pre-rendered page is saved at desktop width; until the script takes over, phones get the phone column defaults and a scrolling table. */
@@ -721,7 +738,7 @@ table.world.empty-inst [data-col="inst"], table.world.empty-since [data-col="sin
 
 .download-menu .popover > button, .download-menu .popover > a { font: inherit; display: flex; align-items: first baseline; min-height: var(--control); padding: var(--sp-1) var(--sp-2); white-space: nowrap; }
 .download-menu .popover > button { color: var(--ink); background: none; border: 0; text-align: left; cursor: pointer; }
-.download-menu .popover > :hover { background: var(--highlight-fill); }
+@media (hover: hover) { .download-menu .popover > :hover { background: var(--highlight-fill); } }
 
 /* Functions table (Compare) */
 :root { --size-fn-group: 11px; --leading-fn-group: var(--leading-meta); --type-fn-group: var(--weight-meta) var(--size-fn-group)/var(--leading-fn-group) var(--body); }
@@ -912,7 +929,8 @@ html[data-prerendered] .fn-scroll.fits thead { position: static; }
 .fund-item { position: relative; min-width: 0; }
 .fund-row { grid-column: 1 / -1; grid-row: 1; position: relative; padding: 0; min-height: var(--close-size); width: 100%; border: 0; border-bottom: var(--rule) solid var(--line); border-radius: 0; background: transparent; color: var(--ink); cursor: pointer; }
 .fund-item:last-child > .fund-row { border-bottom-color: transparent; }
-.fund-row:is(:hover, :focus-visible) { background: var(--highlight-fill); }
+.fund-row:focus-visible { background: var(--highlight-fill); }
+@media (hover: hover) { .fund-row:hover { background: var(--highlight-fill); } }
 .fund-row:focus-visible { outline: var(--rule-strong) solid var(--focus); outline-offset: var(--rule-strong); }
 .fund-identity, .fund-measure { grid-row: 1; min-width: 0; padding-block: var(--sp-2); position: relative; z-index: 1; pointer-events: none; align-self: center; }
 :is(.fund-identity, .fund-measure) :is(a, [tabindex]) { pointer-events: auto; }
@@ -933,7 +951,8 @@ html[data-prerendered] .fn-scroll.fits thead { position: static; }
 .fund-names-toggle { width: 100%; display: flex; align-items: center; gap: var(--sp-2); padding-block: var(--sp-1); }
 .fund-name-list { display: block; list-style: none; padding: 0; margin: 0; } /* the shared [hidden] rule keeps closed lists out of layout */
 .fund-name-row { width: 100%; display: block; }
-.fund-names-toggle:is(:hover, :focus-visible), .fund-name-row:is(:hover, :focus-visible), .fund-name-row[aria-expanded="true"] { color: var(--ink); background: var(--highlight-fill); }
+.fund-names-toggle:focus-visible, .fund-name-row:focus-visible, .fund-name-row[aria-expanded="true"] { color: var(--ink); background: var(--highlight-fill); }
+@media (hover: hover) { .fund-names-toggle:hover, .fund-name-row:hover { color: var(--ink); background: var(--highlight-fill); } }
 .fund-names-toggle:focus-visible, .fund-name-row:focus-visible { outline: var(--rule-strong) solid var(--focus); outline-offset: var(--rule-strong); }
 .fund-name-row[aria-expanded="true"] { box-shadow: inset var(--rule-strong) 0 var(--focus); }
 .period-mean { font: var(--type-meta); color: var(--ink); }
@@ -982,7 +1001,7 @@ span.fund-names-toggle::after { display: none; }
 :is(.fn-phone-row, .fund-row)[aria-expanded="true"] { border-bottom-color: var(--selection-rule); }
 .fn-detail, .fund-detail[open] { --underline-colour: currentColor; background-color: var(--selection-detail-ground); }
 .fn-detail-top, .fund-detail.more[open] > summary { background: linear-gradient(var(--selection-detail-ground), var(--selection-detail-ground)), var(--ground); } /* the moving head and its inherited full-width backing paint both layers themselves */
-:is(.fn-phone-row, button.fn-function-label, .fund-row)[aria-expanded="true"]:hover, .suggest li[aria-selected="true"]:hover, .palette-option[aria-selected="true"]:hover { background-color: var(--highlight-fill); }
+@media (hover: hover) { :is(.fn-phone-row, button.fn-function-label, .fund-row)[aria-expanded="true"]:hover, .suggest li[aria-selected="true"]:hover, .palette-option[aria-selected="true"]:hover { background-color: var(--highlight-fill); } }
 .fund-detail-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); padding-top: var(--sp-4); align-items: first baseline; } /* padding, not a margin: a margin collapses into the close's own below a wrapped head, and the gap goes */
 .fund-detail-body > div { min-width: 0; }
 .fund-detail .fund-value strong { white-space: normal; }
@@ -1016,12 +1035,14 @@ span.fund-names-toggle::after { display: none; }
 .card.mini > .foot > .state-dl { position: absolute; top: 0; right: 0; }
 .card.mini > .foot > :not(.state-dl) { min-width: 0; }
 .card :is(.top, .foot) > .state-dl { display: inline-flex; align-items: center; justify-content: center; width: var(--hit); height: var(--hit); margin-block: calc((var(--size-label) * var(--leading-label) - var(--hit)) / 2); color: var(--muted); text-decoration-line: none; }
-.card :is(.top, .foot) > .state-dl:is(:hover, :focus-visible) { color: var(--ink); }
+.card :is(.top, .foot) > .state-dl:focus-visible { color: var(--ink); }
+@media (hover: hover) { .card :is(.top, .foot) > .state-dl:hover { color: var(--ink); } }
 .section-foot > :not(.section-foot-actions) { min-width: 0; }
 :is(.section-foot > details, .section-foot > .foot > details, .card.mini > .foot > details) > summary { max-width: calc(100% - var(--foot-action-space)); }
 .section-foot-actions { position: absolute; top: 0; right: 0; display: inline-flex; align-items: center; gap: var(--sp-4); min-height: var(--hit); }
 .section-dl { display: inline-flex; align-items: center; justify-content: center; width: var(--hit); height: var(--hit); padding: 0; color: var(--muted); text-decoration-line: none; cursor: pointer; }
-.section-dl:is(:hover, :focus-visible), details[open] > .section-dl { color: var(--ink); }
+.section-dl:focus-visible, details[open] > .section-dl { color: var(--ink); }
+@media (hover: hover) { .section-dl:hover { color: var(--ink); } }
 .feed-link { display: inline-flex; align-items: center; gap: var(--sp-2); font: var(--type-meta); min-height: var(--hit); }
 .section-foot .popover { top: auto; bottom: calc(100% + var(--sp-1)); }
 .feed-link.ico::before, .foot-feed.ico::before { color: var(--muted); }
@@ -1039,9 +1060,11 @@ span.fund-names-toggle::after { display: none; }
 .dlist .dl-title { font: var(--type-body); white-space: nowrap; }
 .dlist .dl-file, .dlist .d { font: var(--type-meta); color: var(--muted); min-width: 0; }
 .dlist .dl-file { white-space: nowrap; }
-.dlist a:hover { background: var(--highlight-fill); }
-.dlist a:is(:hover, :focus-visible) { text-decoration-line: none; }
-.dlist a:is(:hover, :focus-visible) .dl-title { color: var(--link); }
+@media (hover: hover) { .dlist a:hover { background: var(--highlight-fill); } }
+.dlist a:focus-visible { text-decoration-line: none; }
+@media (hover: hover) { .dlist a:hover { text-decoration-line: none; } }
+.dlist a:focus-visible .dl-title { color: var(--link); }
+@media (hover: hover) { .dlist a:hover .dl-title { color: var(--link); } }
 .dlist a.ico::before { color: var(--muted); align-self: first baseline; }
 
 /* Source counts share other folds' summary chevrons; mini summaries retain their name/finding roles. */
@@ -1116,7 +1139,7 @@ span.fund-names-toggle::after { display: none; }
   .region-head .chev { transition: transform var(--motion-short) ease; }
   [data-prerendered] .card:target, .card.arrived { animation: arrive var(--motion-arrival) ease-out; }
 }
-html :is(a, summary, abbr.g, button.info, .linkbtn, .list-more, .popover button, .region-chips button, .view-switch button, .region-head, .pick, .smark[tabindex], .missing[tabindex], .budget-amount[tabindex], [data-tip][tabindex="0"], [aria-description][tabindex="0"]):not(.btn, .field):focus-visible {
+html :is(a, summary, abbr.g, button.info, .linkbtn, .list-more, .popover button, .region-chips button, .view-switch button, .region-head, .pick, .smark[tabindex], .missing[tabindex], .budget-amount[tabindex], [data-tip][tabindex="0"], [aria-description][tabindex="0"]):not(.btn, .field, .wordmark):focus-visible {
   outline: none; background-color: var(--highlight-fill); box-shadow: 0 0 0 var(--sp-1) var(--highlight-fill); border-radius: var(--r-sm);
   text-decoration: underline var(--rule-strong) var(--focus); text-underline-offset: var(--underline-offset);
 }

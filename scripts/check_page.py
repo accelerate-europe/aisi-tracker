@@ -9919,9 +9919,116 @@ PIN_FOCUS_FADE = """
 """
 
 
+def wordmark_visited_errors(selectors: list[str]) -> list[str]:
+    """No CSS rule on the page may style :visited links at all.
+
+    Chromium hides :visited styles from getComputedStyle, so the wordmark's visited state cannot be measured. The
+    page has no :visited rule, and any selector naming :visited fails here, wherever it points: a future visited
+    style must first show that it leaves the wordmark alone, which a selector match cannot prove once :not(),
+    interaction states and combinators mix (owner, 30 Nov 2026: the wordmark never changes colour or underline).
+    """
+    return [f"visited CSS rule (the wordmark must look the same when visited): {selector}" for selector in selectors if re.search(r":visited\b", selector, re.I)]
+
+
+def check_wordmark_states(browser, base_url: str) -> list[str]:
+    """Wordmarks keep their brand colour and no underline on main and Method, on desktop and touch phones.
+
+    Compare the wordmark, .wm and sup at rest, hover(), active, focus and a real Tab arrival (:focus-visible).
+    Chromium hides :visited styles from getComputedStyle, so instead parse the page's CSS through CSSOM,
+    including inactive media rules, and reject any :visited rule (wordmark_visited_errors).
+    Footer spans temporarily enter the tab order; linked footers exercise their native keyboard behaviour.
+    """
+    errors = []
+    snapshot = """n => [n, n.querySelector('.wm'), n.querySelector('sup')].map(e => {
+      if (!e) return null;
+      const s = getComputedStyle(e); return {color: s.color, line: s.textDecorationLine};
+    })"""
+    for width in (1440, 390):
+        touch = width == 390
+        for theme in ("light", "dark"):
+            page = themed_page(browser, theme, viewport={"width": width, "height": 1000}, has_touch=touch, is_mobile=touch)
+            try:
+                for path in ("", "method.html"):
+                    label = f"wordmark {path or 'index.html'} {width} {theme}"
+                    if path:
+                        page.goto(base_url + path, wait_until="load")
+                    else:
+                        hydrated(page, base_url)
+                    page.evaluate("document.fonts.ready")
+                    if page.evaluate("matchMedia('(hover: hover)').matches") != (not touch):
+                        errors.append(f"{label}: wrong hover capability for this check")
+                    selectors = page.evaluate(r"""() => {
+                      const selectors = [];
+                      const walk = rules => { for (const rule of rules) {
+                        if (rule.selectorText && /:visited\b/i.test(rule.selectorText)) selectors.push(rule.selectorText);
+                        if (rule.cssRules) walk(rule.cssRules);
+                        if (rule.styleSheet) walk(rule.styleSheet.cssRules);
+                      } };
+                      for (const sheet of document.styleSheets) walk(sheet.cssRules);
+                      return selectors;
+                    }""")
+                    if selectors:
+                        errors.extend(f"{label}: {e}" for e in wordmark_visited_errors(selectors))
+                    brand, ink = page.evaluate("() => {" + CONTRAST_JS + " return [token('--brand'), token('--ink')]; }")
+                    marks = page.locator(".wordmark")
+                    if not marks.count():
+                        errors.append(f"{label}: no wordmarks found")
+                    for index, mark in enumerate(marks.all()):
+                        name = f"{label} #{index + 1}"
+                        tabindex = mark.get_attribute("tabindex")
+                        temporary_tab = mark.evaluate("n => !n.matches('a[href], button, [tabindex]')")
+                        if temporary_tab:
+                            mark.evaluate("n => n.tabIndex = 0")
+                        try:
+                            mark.scroll_into_view_if_needed()
+                            page.mouse.move(0, 0)
+                            page.evaluate("document.activeElement.blur()")
+                            rest = mark.evaluate(snapshot)
+                            if rest != [{"color": brand, "line": "none"}] * 3:
+                                errors.append(f"{name}: rest is not brand colour without an underline: {rest}")
+
+                            def compare(state):
+                                got = mark.evaluate(snapshot)
+                                if got != rest:
+                                    errors.append(f"{name}: {state} changes colour or underline: {rest} -> {got}")
+
+                            mark.hover()
+                            compare("hover")
+                            # Prevent navigation when releasing the press or tapping a linked wordmark.
+                            mark.evaluate("n => n.addEventListener('click', e => e.preventDefault(), {once: true})")
+                            page.mouse.down()
+                            try:
+                                compare("active")
+                            finally:
+                                page.mouse.up()
+                            if touch:
+                                mark.evaluate("n => n.addEventListener('click', e => e.preventDefault(), {once: true})")
+                                mark.tap()
+                                compare("tap")
+                            page.mouse.move(0, 0)
+                            mark.focus()
+                            compare("focus")
+                            page.keyboard.press("Shift+Tab")
+                            page.keyboard.press("Tab")
+                            focused = mark.evaluate("n => n === document.activeElement && n.matches(':focus-visible')")
+                            if not focused:
+                                errors.append(f"{name}: Tab does not give the wordmark visible keyboard focus")
+                            compare("keyboard focus")
+                            outline = mark.evaluate("n => { const s = getComputedStyle(n); return [s.outlineColor, s.outlineStyle, parseFloat(s.outlineWidth)]; }")
+                            if outline[0] != ink or outline[1] in {"none", "hidden"} or outline[2] < 2:
+                                errors.append(f"{name}: keyboard focus lacks a visible ink outline: {outline}")
+                        finally:
+                            mark.evaluate("n => n.blur()")
+                            if temporary_tab:
+                                mark.evaluate("(n, value) => value === null ? n.removeAttribute('tabindex') : n.setAttribute('tabindex', value)", tabindex)
+            finally:
+                page.close()
+    return errors
+
+
 def shared_links(browser, base_url: str) -> list[str]:
     """Section links and shared #links on a tall page, then the stylesheet at 320 px and its older-browser fallback."""
-    errors = []
+    errors = check_wordmark_states(browser, base_url)
     # Short final sections must retain an explicit nav choice at a clamped scroll position.
     page = browser.new_page(viewport={"width": 1440, "height": 1600}, reduced_motion="no-preference")  # the fade is read at its start
     page_errors = []
