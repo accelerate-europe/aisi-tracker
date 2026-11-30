@@ -192,7 +192,7 @@
   --region-list: 30rem; /* the region list under the map: about its width beside the map on wide screens */
   --tooltip-width: 18rem; --palette-width: 40rem; --map-stack-width: 52rem;
   --fn-state-width: 10rem; --fn-column-width: 2.4rem; --fn-pad-min: 6rem; --world-institute-min: 11rem;
-  --field-fill: var(--paper); --selected-fill: #EAE8E3;
+  --field-fill: var(--paper); --selected-fill: #DFDCD8;
   --highlight-fill: #EAE8E4; /* the current item in a list or menu (principle: Highlight); the guarded blocks below derive it */
   --selection-ground: var(--highlight-fill); --selection-detail-ground: var(--highlight-fill); --selection-rule: transparent;
   --control-border: var(--rule) solid transparent; /* controls are soft fills without a drawn edge; the border keeps their size */
@@ -209,7 +209,7 @@
 @supports (color: color-mix(in srgb, white, black)) {
   :root {
     --field-fill: color-mix(in srgb, var(--ground) 93%, var(--ink));
-    --selected-fill: color-mix(in srgb, var(--ground) 93%, var(--ink));
+    --selected-fill: color-mix(in srgb, var(--ground) 88%, var(--ink));
     --highlight-fill: color-mix(in srgb, var(--paper) 92%, var(--ink));
   }
 }
@@ -222,7 +222,7 @@
     --st-est: light-dark(#DE9358, #E9A66E); --st-est-edge: light-dark(#B4602A, #F2B887);
     --st-none-edge: light-dark(#8F8273, #8A8178); --check-edge: light-dark(#8F8273, #8A8178); --map-land: light-dark(#E5DCD0, #363B3E); --map-border: light-dark(#CBBFB1, #53595D); --shadow-ink: light-dark(#0000002E, #00000066);
     --field-fill: light-dark(color-mix(in srgb, var(--ground) 93%, var(--ink)), color-mix(in srgb, var(--ground) 94%, var(--ink))); /* a similar step from the ground in both themes */
-    --selected-fill: var(--field-fill);
+    --selected-fill: light-dark(color-mix(in srgb, var(--ground) 88%, var(--ink)), color-mix(in srgb, var(--ground) 90%, var(--ink))); /* a step past the resting --field-fill, so hover and pressed show on a control */
     --highlight-fill: light-dark(color-mix(in srgb, var(--paper) 92%, var(--ink)), color-mix(in srgb, var(--paper) 94%, var(--ink))); /* muted text limits the light tint */
   }
   /* The system scheme by default; the toggle's stored choice (light or dark) overrides it and switches every light-dark() token. Only here, so an older browser keeps light native controls with its light palette. */
