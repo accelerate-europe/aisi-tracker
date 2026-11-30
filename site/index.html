@@ -1585,6 +1585,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   document.addEventListener("focusin", function (e) { if (!touchInput && e.target.matches && e.target.matches(TIPSEL)) showTip(e.target, true); });
   document.addEventListener("click", function (e) {
     if (tip && e.target instanceof Node && tip.contains(e.target)) { if (touchInput || e.target.closest("a")) hideTip(); return; } // a link in the tip opens (in a new tab) and the tip goes; on touch a tap on its text closes it
+    if (e.detail && e.target.closest && e.target.closest("button[aria-expanded]")) { hideTip(); return; } // a pointer click that opens or closes a row's panel: the row's hover tip would cover the panel's heading (it hid the top of "Korea" in "South Korea")
     var ab = e.target.closest && e.target.closest(TIPSEL); if (!ab) return;
     if (touchInput && ab.matches("a.cn, a.original-text[href], a[data-tip-link][href]")) { e.preventDefault(); showTip(ab); }
     else if (touchInput ? !ab.closest(CONTROL) || ab.matches(".info") : !ab.closest("a")) showTip(ab, !touchInput && e.detail === 0 && ab === document.activeElement); // keyboard activation keeps the focus tip; on touch a tap on an (i) opens its note; other controls keep their own action
