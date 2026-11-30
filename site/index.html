@@ -36,7 +36,7 @@
  * Tinted rows: while the functions table fits, the lit row's tint extends --sp-2 past both ends through pseudo-elements, keeping its text inside the tint and its row label on the content grid edge. During sideways scrolling the scroll box clips the tint, leaving the label on the clipped edge; this is a known limitation. The panel stays in place with its left edge aligned to the row text's left edge. Every other tinted, hovered or selected row (world rows, States lists, the arrived card, search, palette and download rows) keeps its text at least its inline padding inside the background.
  * Functions legend: marks and their names share one line directly under the desktop table, with equal gaps between visible items and no space reserved for the blank mark. The blank entry says no public text was found and this is not proof of absence. Whole items wrap on phones, retaining their pips; the caveat can wrap within its item. The head holds only the most-common line. How to open evidence belongs in How this is coded, with row order and the provisional list at its end.
  * Method: explanation folds follow the content they explain, including the Functions table and legend and every Funding row. Funding's reference-year and scope text also follow the rows. Owner-owned reader summaries link to the full editorial rules on a separate page; rule anchors stay stable.
- * Type: title, label, body, meta, figure, plus fn-group for functions group labels on narrow phones; label, body and meta fixed up to 1200px and growing to their wide-screen sizes at 1440px, so tables and cards fit at 1100px and wider with default settings; the functions table also fits from 1080px. Figure and title grow from phone width; shared size, weight, family and role-specific line height. The headline is the figure role with only its numbers at figure weight, its words at body weight.
+ * Type: title, label, body, meta, figure, plus fn-group for functions group labels on narrow phones and wordmark for AE's wordmark, drawn as on AE's website (orange --brand in both themes, heavy, a slanted stroke at one fifth strength behind it, a smaller lighter star hidden from screen readers); label, body and meta fixed up to 1200px and growing to their wide-screen sizes at 1440px, so tables and cards fit at 1100px and wider with default settings; the functions table also fits from 1080px. Figure and title grow from phone width; shared size, weight, family and role-specific line height. The headline is the figure role with only its numbers at figure weight, its words at body weight.
  * Width system: --page-width is 80rem; --content-width is the page width minus --section-label and --section-gap; --text-width is 49rem for explicit running-text paragraphs, narrative list items, claims, quotations and source-entry text inside their shells. Every ordinary section body is left-aligned and capped at the content width, even when the label stacks below 1280px. Tables have that same maximum, with intrinsic overflow confined to their scroller. Both Functions views, its caption and the Funding charts, grouped lists, bands and their rules, foot rows, fold and panel shells and card grids share the content edge. Section headings are static above the body below 1280px and sticky beside it from there. The first section uses the page width; named local geometry covers the map split/stack and region list, card/table/chart tracks, palette, tooltip, panel padding and quotation indentation (check_page check_content_grid).
  * Secondary tone: --muted is for source apparatus (citations, sources, re-read lines, translation markers and source dates), method notes and field labels. Facts, body roles and qualifiers needed to read values use --ink; type sizes do not decide their colour. Below each Funding chart, muted Not compared and Not published lines distinguish other published amounts in the records from missing figures (owner, 19 Nov 2026).
  * Function detail: a grid cell is a mark, so its sticky head keeps the full function label in label type and ink below the state and institute. Its muted status line names the institute; the head reads "assigned <month> · active since at least <month>", each part unbreakable, only where known. Claims directly beneath a named function in the grouped view omit the repeated heading and status. The whole opened block, including quotes and anchors, starts at or after the function name's text edge at every width. The status stays inside the name's button, so its selection bar and focus ring enclose both; the inline region takes its accessible name from that button. Both views list assignment entries, then the three most recent activity entries, then "{n} earlier" folded. Entries read date, sentence with citation marks, Quote; assignments start with "Assigned:": sentence in ink, apparatus muted; the quote opens beneath, indented. Cards and full records keep sentence then Quote, with their sources in the counted Sources. All quote folds follow Claims for their accessible name and translation line. The grid panel stays at its scroll box's left edge and takes its clientWidth in pixels (check_page check_functions_phone).
@@ -153,6 +153,7 @@
   --ink: #1A1A1A; --muted: #6E6760;
   --line: #E8E3DD; --accent: #BE773D;
   --link: #8F5A23; --focus: var(--link); --edge: #B4602A;
+  --brand: #DE9358; --brand-stroke: rgb(222 147 88 / .2); /* AE's orange and the slanted stroke behind its wordmark, as on AE's website: the wordmark only, the same in both themes */
   --shadow-ink: #0000002E;
   /* AE fill ladder (principle: Status). --edge draws planned, proposed and exploring; text colours are explicit per status. */
   --st-est: #DE9358; --st-est-edge: #B4602A; --st-est-fg: #1A1A1A;
@@ -167,6 +168,7 @@
   --size-body: clamp(1rem, .375rem + .8333vw, 1.125rem); --weight-body: 400;
   --size-meta: clamp(.875rem, .25rem + .8333vw, 1rem); --weight-meta: 400;
   --size-figure: clamp(1.5rem, 1.1rem + 1.4vw, 2rem); --weight-figure: 600;
+  --size-wordmark: 1.15rem; --weight-wordmark: 800; --leading-wordmark: 1.2;
   --leading-title: 1.15; --leading-label: 1.5; --leading-body: 1.5; --leading-meta: 1.35; --leading-figure: 1.25;
   --weight-emphasis: 500;
   --type-title: var(--weight-title) var(--size-title)/var(--leading-title) var(--head);
@@ -174,6 +176,7 @@
   --type-body: var(--weight-body) var(--size-body)/var(--leading-body) var(--body);
   --type-meta: var(--weight-meta) var(--size-meta)/var(--leading-meta) var(--body);
   --type-figure: var(--weight-figure) var(--size-figure)/var(--leading-figure) var(--head);
+  --type-wordmark: var(--weight-wordmark) var(--size-wordmark)/var(--leading-wordmark) var(--head);
   --sp-1: .25rem; --sp-2: .5rem; --sp-3: .75rem; --sp-4: 1rem; --sp-5: 1.25rem;
   --sp-6: 1.5rem; --sp-7: 2rem; --sp-8: 2.5rem; --sp-10: 4rem; --sp-11: 5rem;
   --gap-row: var(--sp-4); --gap-header: var(--sp-6); --gap-card: var(--sp-8); --gap-section: var(--sp-10);
@@ -299,8 +302,10 @@ a.ico::before { position: static; transform: none; min-height: 0; }
 @media (width <= 430px) { :root[data-js] .secnav .btn.theme-toggle { display: none; } }
 @media (width > 430px) { :root[data-js] .topbar .btn.theme-toggle { display: none; } }
 .panel .measure { padding-block: var(--sp-7) 0; display: flex; flex-direction: column; gap: var(--sp-6); }
-.wordmark { font: var(--type-label); display: inline-flex; align-items: first baseline; min-height: var(--hit); color: var(--link); align-self: flex-start; }
-.wordmark sup { font: var(--type-meta); position: relative; top: -.3em; color: var(--link); }
+.wordmark { font: var(--type-wordmark); letter-spacing: -.02em; white-space: nowrap; display: inline-flex; align-items: first baseline; min-height: var(--hit); color: var(--brand); align-self: flex-start; }
+.wm { position: relative; z-index: 0; } /* its own stacking context, so the stroke sits behind the letters and not behind the bar */
+.wm::after { content: ""; position: absolute; bottom: -.05em; left: -.1em; right: .05em; height: .4em; background: var(--brand-stroke); z-index: -1; transform: skewX(-17deg); }
+.wordmark sup { font-size: .65em; position: relative; top: -.3em; opacity: .8; margin-left: -.1em; color: inherit; }
 .meta-link { font: inherit; }
 .updated { font: var(--type-meta); color: var(--ink); }
 .secnav { position: sticky; top: 0; z-index: 5; background: var(--ground); border-bottom: var(--rule) solid var(--line); }
@@ -1116,7 +1121,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { background-color: var(--highlight-fil
 
 <header class="masthead">
 <div class="topbar gutter" id="page-top"><div class="measure">
-    <a class="wordmark" href="https://accelerate-europe.org/">Accelerate Europe<sup>&#9733;</sup></a>
+    <a class="wordmark" href="https://accelerate-europe.org/"><span class="wm">Accelerate Europe</span><sup aria-hidden="true">&#9733;</sup></a>
 </div></div>
 <nav class="secnav gutter" aria-label="Sections"><div class="measure"><a href="#page-top" class="navtitle" aria-label="Back to top"><span class="long">AI Security Institutes</span><span class="short">AISIs</span></a><a href="#map" data-sections="map">Map</a><a href="#functions" data-sections="functions testing set-up funding">Compare</a><a href="#news" data-sections="news">News</a><a href="#europe" data-sections="europe world">States</a><a href="#data" data-sections="data method">Data</a><button type="button" class="btn ico i-theme theme-toggle" id="theme-toggle" aria-label="Theme: follows system" data-tip="Theme: follows system" data-tip-sub="Click for light"></button></div></nav>
 <div class="panel gutter" id="top">
