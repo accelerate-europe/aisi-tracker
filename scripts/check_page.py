@@ -333,7 +333,7 @@ def check_dom(html: str, data: dict, dist: Path, base_url: str) -> list[str]:
             errors.append(f"citation mark is not a source URL: {mark.get('href')!r}")
 
     ids = {str(node["id"]) for node in soup.select("[id]")}
-    nav = soup.select("nav a")
+    nav = soup.select("nav:not(.foot-nav) a")  # the footer's links lead to Accelerate Europe's site
     if not nav:
         errors.append("navigation links missing")
     for link in nav:
@@ -5090,7 +5090,7 @@ def check_access_fixes(browser, base_url: str) -> list[str]:
     if named:
         errors.append(f"{named} elements inside a one-image mark row carry their own name or description")
     banner = page.evaluate("""() => { const tops = [...document.querySelectorAll('header')].filter(h => !h.parentElement.closest('main, section, article, aside, nav, footer'));
-      const w = document.querySelector('.wordmark'), h1 = document.querySelector('h1'); return [tops.length, !!(tops[0] && tops[0].contains(w) && tops[0].contains(h1))]; }""")
+      const w = document.querySelector('.topbar .wordmark'), h1 = document.querySelector('h1'); return [tops.length, !!(tops[0] && tops[0].contains(w) && tops[0].contains(h1))]; }""")
     if banner != [1, True]:
         errors.append(f"landmarks: expected one banner holding the wordmark and the title ({banner})")
     page.close()

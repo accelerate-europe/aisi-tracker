@@ -54,7 +54,8 @@ def rendered(tmp_path):
       <ul class="dlist" id="dl-a"><li><a href="data/jurisdictions.csv">CSV</a></li></ul>
       <ul class="dlist" id="dl-b"><li><a href="data/aisi.json">JSON</a></li></ul>
       <footer><div id="foot">Code: MIT; data, page text and documentation: CC BY 4.0
-      <p>Quotations from sources remain with their rights holders and are reproduced as quotations; the licence covers our own compilation, text and data.</p></div></footer>
+      <p>Quotations from sources remain with their rights holders and are reproduced as quotations; the licence covers our own compilation, text and data.</p></div>
+      <nav class="foot-nav" aria-label="Accelerate Europe"><a href="https://accelerate-europe.org/">Home</a><a href="https://accelerate-europe.org/resources.html">Resources</a><a href="https://accelerate-europe.org/about.html">About</a><a href="https://acceurope.substack.com">Subscribe</a></nav></footer>
       <script>var value = undefined; var other = NaN;</script><style>.undefined {{ color: red; }}</style>
       </body></html>"""
     return BeautifulSoup(html, "html.parser"), data, dist

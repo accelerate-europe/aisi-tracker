@@ -137,10 +137,17 @@ def full_method_page(dataset: dict, site: str, share: str = "") -> str:
         f'<div class="panel gutter"><div class="measure"><h1>{title}</h1></div></div></header>'
         '<main class="gutter"><div class="measure">'
         + "".join(sections)
-        + '</div></main><footer class="gutter"><div class="measure" id="foot">'
+        + '</div></main><footer class="gutter"><div class="measure"><div class="foot-id">'
+        '<span class="wordmark"><span class="wm">Accelerate Europe</span><sup aria-hidden="true">&#9733;</sup></span><div id="foot">'
         f'<p class="running-text">Code: MIT; data, page text and documentation: {html.escape(dataset["license"])}</p>'
         f'<p class="running-text">{html.escape(dataset["license_note"])}</p>'
-        '<a href="index.html#method-sec">Back to the tracker</a></div></footer>'
+        '<a href="index.html#method-sec">Back to the tracker</a></div></div>'
+        '<nav class="foot-nav" aria-label="Accelerate Europe">'
+        '<a class="standalone ext" href="https://accelerate-europe.org/" target="_blank" rel="noopener" aria-describedby="opens-new-tab" data-ext="1"><span class="ext-tail">Home</span></a>'
+        '<a class="standalone ext" href="https://accelerate-europe.org/resources.html" target="_blank" rel="noopener" aria-describedby="opens-new-tab" data-ext="1">Res<span class="ext-tail">ources</span></a>'
+        '<a class="standalone ext" href="https://accelerate-europe.org/about.html" target="_blank" rel="noopener" aria-describedby="opens-new-tab" data-ext="1"><span class="ext-tail">About</span></a>'
+        '<a class="standalone ext" href="https://acceurope.substack.com" target="_blank" rel="noopener" aria-describedby="opens-new-tab" data-ext="1">Sub<span class="ext-tail">scribe</span></a>'
+        '</nav></div></footer><span id="opens-new-tab" hidden>opens in a new tab</span>'
         + THEME_SCRIPT
         + "</body></html>\n"
     )
