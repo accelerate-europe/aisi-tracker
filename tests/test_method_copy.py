@@ -123,9 +123,16 @@ def test_full_method_preserves_every_rule_and_escapes_text():
     assert soup.style is not None
 
 
-def test_full_method_footer_has_licence_notice_and_back_link():
+def test_full_method_footer_has_linked_wordmark_licence_notice_and_back_link():
     data = fixture()
     soup = BeautifulSoup(full_method_page(data, ""), "html.parser")
+    main = BeautifulSoup((ROOT / "site/index.html").read_text(), "html.parser")
+    head_wordmark = main.select_one(".topbar a.wordmark")
+    for page in (main, soup):
+        (wordmark,) = page.select("footer .wordmark")
+        assert wordmark.name == "a"
+        assert wordmark.attrs == head_wordmark.attrs
+        assert wordmark.decode_contents() == head_wordmark.decode_contents()
     footer = soup.select_one("footer #foot")
     assert "Code: MIT; data, page text and documentation: CC BY 4.0" in footer.get_text()
     assert [p.get_text() for p in footer.select("p")][1] == data["license_note"]

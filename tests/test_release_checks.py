@@ -64,8 +64,9 @@ def test_footer_licence_mutations(old, new, expected):
     from scripts import check_page
 
     html = (
-        "<footer><div id='foot'>"
-        "Code: MIT; data, page text and documentation: CC BY 4.0"
+        '<footer><a class="wordmark" href="https://accelerate-europe.org/">Accelerate Europe</a><div id="foot">'
+        '<p>Compiled by Tester · Code: MIT; data, page text and documentation: CC BY 4.0 · '
+        '<a href="method.html">Full method</a> · <a href="feed.xml">Follow updates</a></p>'
         f"<p>{QUOTATIONS_NOTICE}</p></div></footer>"
     )
     assert check_page.check_footer_licence(BeautifulSoup(html, "html.parser")) == []

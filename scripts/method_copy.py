@@ -138,7 +138,7 @@ def full_method_page(dataset: dict, site: str, share: str = "") -> str:
         '<main class="gutter"><div class="measure">'
         + "".join(sections)
         + '</div></main><footer class="gutter"><div class="measure"><div class="foot-id">'
-        '<span class="wordmark"><span class="wm">Accelerate Europe</span><sup aria-hidden="true">&#9733;</sup></span><div id="foot">'
+        '<a class="wordmark" href="https://accelerate-europe.org/"><span class="wm">Accelerate Europe</span><sup aria-hidden="true">&#9733;</sup></a><div id="foot">'
         f'<p class="running-text">Code: MIT; data, page text and documentation: {html.escape(dataset["license"])}</p>'
         f'<p class="running-text">{html.escape(dataset["license_note"])}</p>'
         '<a href="index.html#method-sec">Back to the tracker</a></div></div>'
