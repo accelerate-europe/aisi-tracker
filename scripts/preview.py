@@ -470,7 +470,7 @@ def retention(manifest: dict, kept: set[str], branches: set[str], now: dt.dateti
 
 # The preview root's pages (index, 404): the tracker's palette and the same band as the previews, over one column.
 ROOT_CSS = """
-:root { color-scheme: light; --ground: #FAF7F2; --ink: #1A1A1A; --muted: #6E6760; --link: var(--ink); --link-line: #8F8880; --line: #E8E3DD; }
+:root { color-scheme: light; --ground: #FAF7F2; --ink: #1A1A1A; --muted: #5A544E; --link: var(--ink); --link-line: #8F8880; --line: #E0D9D0; }
 @media (prefers-color-scheme: dark) { :root { color-scheme: dark; --ground: #17191A; --ink: #F3F0EB; --muted: #B0ADA7; --link-line: #8A857E; --line: #2A2D2F; } }
 body { margin: 0; background: var(--ground); color: var(--ink); font: 1rem/1.5 "Segoe UI", Arial, sans-serif; }
 main { box-sizing: border-box; max-width: var(--pv-measure); margin-inline: auto; padding: 1.5rem var(--pv-gutter) 3rem; overflow-wrap: anywhere; }
