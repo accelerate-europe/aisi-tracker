@@ -236,10 +236,13 @@ def test_card_page_links_and_plain_state_record(published_state, status, sources
     assert long.select_one(".card")["id"] == own.select_one(".card")["id"] == "c-gb"
     assert long.select_one(".card")["aria-labelledby"].split()[0] == "c-gb-name"
     path = agent_files.state_page("GB")
-    assert len(long.select(f'a[href="{path}"]')) == 1
+    assert len(long.select(f'a[href="{path}"]')) == (1 if status == "none_identified" else 2)
     assert not own.select(f'a[href="{path}"], details.card, .fold-close')
     assert own.select_one("article.card h4.name").get_text() == record["name"]
+    open_links = long.find_all("a", string="Open page")
+    assert not own.find_all("a", string="Open page")
     if status == "none_identified":
+        assert not open_links
         assert not long.select("summary a")
         after = [a.get_text() for a in long.select(".source-after a")]
         assert "Page for " + record["name"] in after
@@ -248,7 +251,13 @@ def test_card_page_links_and_plain_state_record(published_state, status, sources
         assert not own.select(".state-record-heading .find")  # the open card shows the whole finding once, not its preview
         assert not own.select(".state-record-heading .smark")
     else:
+        open_link, = open_links
+        assert open_link["href"] == path
+        assert open_link["aria-label"] == "Open page for " + record["name"]
+        assert not open_link.has_attr("title") and not open_link.has_attr("data-tip")
+        assert open_link.find_next_sibling() is long.select_one(".top > a.state-dl")
         assert long.select_one("h4.name a").get_text() == record["name"]
+        assert long.select_one("h4.name a")["href"] == path
         assert long.select_one("h4.name")["title"] == record["name"]
 
 
