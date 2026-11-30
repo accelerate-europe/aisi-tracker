@@ -158,7 +158,7 @@ def test_state_file_embeds_its_institute_and_every_pointer_resolves_inside_it(si
     assert embedded == len(full["institutes"])
 
 
-def test_state_file_keeps_flag_only_sources_and_no_private_copies(site):
+def test_state_file_keeps_off_card_sources_and_no_private_copies(site):
     from scripts.display import DOWNLOAD_ONLY_FIELDS
 
     full = load(site / "data/aisi.json")
@@ -169,15 +169,15 @@ def test_state_file_keeps_flag_only_sources_and_no_private_copies(site):
         private_markers.append(os.path.expanduser(os.environ["AISI_SNAPSHOTS"]).rstrip("/"))
     checked = 0
     for institute in full["institutes"]:
-        flag_only = set().union(*(set(named_sources(institute.get(f, {}))) for f in DOWNLOAD_ONLY_FIELDS)) - set(institute["display"]["source_links"])
-        flag_only &= {s["id"] for s in full["sources"]}
+        off_card = set().union(*(set(named_sources(institute.get(f, {}))) for f in DOWNLOAD_ONLY_FIELDS)) - set(institute["display"]["source_links"])
+        off_card &= {s["id"] for s in full["sources"]}
         served = load(root / "jurisdictions" / f"{institute['jurisdiction_id']}.json")
-        assert flag_only <= {s["id"] for s in served["sources"]}, institute["id"]
-        checked += len(flag_only)
+        assert off_card <= {s["id"] for s in served["sources"]}, institute["id"]
+        checked += len(off_card)
         text = json.dumps(served, ensure_ascii=False)
         assert '"snapshot"' not in text and "sha256" not in text.replace("sha256:", "")
         assert not any(marker in text for marker in private_markers), institute["id"]
-    assert checked, "no flag-only source found to check"
+    assert checked, "no off-card source found to check"
 
 
 def test_api_major_follows_the_dataset_version(site):

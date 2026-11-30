@@ -29,10 +29,10 @@ else:
 
 # Population and region sources apply to every entry: Method names them once, entries do not list them.
 GENERIC_FIELDS = ("population", "region")
-# Off the card source lists: the downloads and the API carry them; the page shows model access only in Testing and access, with its own source list.
-# GDP and the budget ratios join them until the page shows per person (rule budget-ratios).
-# Claims and functions join them until the page shows them (docs/design/claims-1.1.md, steps E and F).
-DOWNLOAD_ONLY_FIELDS = ("testing_capacity", "model_access", "staffing_model", "gdp", *RATIO_FIELDS, "claims", "functions")
+# Off card source lists: Testing and access numbers testing capacity and model access from its own list.
+# Staffing model, GDP and GDP shares stay in downloads and the API; per-resident figures appear only in Funding, with its own numbering.
+# Claims and functions appear on cards, so their sources belong in the card lists.
+DOWNLOAD_ONLY_FIELDS = ("testing_capacity", "model_access", "staffing_model", "gdp", *RATIO_FIELDS)
 NON_DISPLAY_FIELDS = {
     "id",
     "lineage",

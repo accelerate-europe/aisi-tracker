@@ -9,6 +9,7 @@ import pytest
 from scripts.published import assign_credit_provenance
 
 from scripts.display import (
+    DOWNLOAD_ONLY_FIELDS,
     comparable_funding,
     derive_display,
     first_sentence,
@@ -725,3 +726,32 @@ def test_a_source_that_is_also_population_stays_when_it_supports_the_entry(where
 def test_generic_fields_are_skipped_on_the_record_only_not_in_nested_records():
     record = {"population": {"source_ids": ["p"]}, "source_ids": ["a"], "timeline": [{"population": {"source_ids": ["n"]}}]}
     assert sorted(record_sources(record)) == ["a", "n"]
+
+
+def test_off_card_fields_exclude_both_catalogue_links_and_field_citations():
+    assert set(DOWNLOAD_ONLY_FIELDS) == {
+        "testing_capacity", "model_access", "staffing_model", "gdp",
+        "eur_per_person_est", "share_of_gdp_est", "ratio_denominators",
+    }
+    for field in DOWNLOAD_ONLY_FIELDS:
+        record = {"source_ids": ["card"], field: {"source_ids": ["off-card"]}, "citations": {field: ["off-card-citation"]}}
+        assert record_sources(record) == ["card"], field
+
+
+@pytest.mark.parametrize("field", ["claims", "functions"])
+def test_claim_and_function_sources_include_nested_links_and_field_citations(field):
+    record = {field: [{"source_ids": ["nested"]}], "citations": {field: ["field-citation"]}}
+    assert record_sources(record) == ["nested", "field-citation"]
+
+
+@pytest.mark.parametrize("side", ["institutes", "jurisdictions"])
+def test_claim_sources_enter_card_links_in_catalogue_order(side):
+    data = document()
+    data["sources"] = [{"id": sid} for sid in ("z-claim", "decoy", "a-function")]
+    before = derive_display(data)[side][0]["display"]["source_links"]
+    record = data[side][0]
+    record["claims"] = [{"source_ids": ["a-function", "z-claim", "decoy"]}]
+    record["functions"] = [{"citations": {"value": ["a-function"]}}]
+    after = derive_display(data)[side][0]["display"]["source_links"]
+    assert after == ["z-claim", "decoy", "a-function"]
+    assert [sid for sid in after if sid in before] == before

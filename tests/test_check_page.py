@@ -1216,6 +1216,67 @@ def test_interval_oracle_cites_every_tied_designation():
     assert any("citations do not cover" in e for e in check_page.check_interval_output(interval_html(), data))
 
 
+@pytest.fixture(params=[("article", "card"), ("details", "card mini")])
+def cited_card(request):
+    tag, classes = request.param
+    heading = "summary" if tag == "details" else "h4"
+    return BeautifulSoup(
+        f'<{tag} class="{classes}" data-j="XX"><{heading}>State</{heading}>'
+        '<details class="functions"><summary>Functions</summary><p>Evidence '
+        '<span class="cites"><a class="cn" data-source-id="b" href="https://example.org/b">1</a>'
+        ',<a class="cn" data-source-id="a" href="https://example.org/a">2</a></span></p></details>'
+        '<div class="foot"><details class="srcs"><summary>2 sources</summary><ol>'
+        '<li data-source-id="b"><a href="https://example.org/b">B</a></li>'
+        '<li data-source-id="a"><a href="https://example.org/a">A</a></li>'
+        f'</ol></details></div></{tag}>',
+        "html.parser",
+    )
+
+
+def test_card_markers_match_their_own_list_inside_closed_folds(cited_card):
+    assert check_page.card_source_marker_errors(cited_card) == []
+
+
+@pytest.mark.parametrize("selector, attribute, value, message", [
+    (".cn", "text", "3", "outside its own source list"),
+    (".cn", "text", "0", "outside its own source list"),
+    (".cn", "text", "1.5", "outside its own source list"),
+    (".cn", "text", "source", "outside its own source list"),
+    (".cn", "text", "2", "does not match its own source entry"),
+    (".cn", "data-source-id", "missing", "does not match its own source entry"),
+    (".cn", "href", "https://example.org/other", "does not match its own source entry"),
+    (".cn", "href", "", "does not match its own source entry"),
+    (".srcs li:last-child", "remove", None, "outside its own source list"),
+    (".srcs li a", "remove", None, "does not match its own source entry"),
+    (".srcs", "remove", None, "outside its own source list"),
+])
+def test_card_marker_check_rejects_broken_numbers_and_entries(cited_card, selector, attribute, value, message):
+    node = cited_card.select_one(selector)
+    if attribute == "text":
+        node.string = value
+    elif attribute == "remove":
+        node.decompose()
+    else:
+        node[attribute] = value
+    assert any(message in error for error in check_page.card_source_marker_errors(cited_card))
+
+
+def test_card_markers_cannot_borrow_another_cards_list(cited_card):
+    card = cited_card.select_one(".card")
+    cited_card.append(copy.deepcopy(card))
+    card.select_one(".srcs").decompose()
+    errors = check_page.card_source_marker_errors(cited_card)
+    assert len(errors) == 2 and all("outside its own source list" in error for error in errors)
+
+
+def test_source_footer_gate_checks_card_markers(cited_card):
+    from types import SimpleNamespace
+
+    cited_card.select_one(".cn").string = "3"
+    page = SimpleNamespace(content=lambda: str(cited_card), evaluate=lambda script: [])
+    assert any("outside its own source list" in error for error in check_page.check_source_footers(page))
+
+
 @pytest.fixture
 def alignment_case():
     data = {"sources": [{"id": "s", "url": SOURCE_URL}], "institutes": [], "jurisdictions": [{

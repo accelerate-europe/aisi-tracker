@@ -167,8 +167,8 @@ def test_function_dates_use_text_binding_and_refresh_after_expiry(claimed):
     assert (csv["since"], csv["newest"]) == ("2024-11", TESTING)
 
 
-def test_claim_sources_stay_off_the_page(claimed):
-    """A1 leaves the page unchanged: a source cited only by claims is in the downloads, not on a card."""
+def test_claim_only_sources_join_the_card_source_list(claimed):
+    """Cards display claims, so a source cited only by a claim still needs a numbered entry."""
     d = copy.deepcopy(claimed)
     gb = d["sources"][0]
     gb["excerpts"] = [e for e in gb["excerpts"] if e["supports"] != ["/institutes/0/claims/2/text"]]
@@ -178,8 +178,8 @@ def test_claim_sources_stay_off_the_page(claimed):
     d["institutes"][0]["claims"][2]["source_ids"] = ["gb-claim"]
     assert build.check_consistency(d, require_roster=True, complete=True) == []
     institute = build.export_dataset(d)["institutes"][0]
-    assert "gb-claim" not in record_sources(institute)
-    assert "gb-claim" not in institute["display"]["source_links"]
+    assert "gb-claim" in record_sources(institute)
+    assert "gb-claim" in institute["display"]["source_links"]
 
 
 def test_page_data_keeps_claims_and_functions(claimed):

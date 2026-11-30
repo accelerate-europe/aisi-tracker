@@ -1614,6 +1614,25 @@ def card_source_orders(soup, data) -> dict:
     return orders
 
 
+def card_source_marker_errors(soup) -> list[str]:
+    """Every card marker must name and link to its numbered entry in that card's own list, including closed folds."""
+    errors = []
+    for card in soup.select(".card"):
+        jid = card.get("data-j", card.get("id", "unknown"))
+        entries = card.select(".srcs > ol > li")
+        for marker in card.select(".cn, .cites a"):
+            numeral = marker.get_text(strip=True)
+            if not re.fullmatch(r"[1-9][0-9]*", numeral) or int(numeral) > len(entries):
+                errors.append(f"{jid}: card citation {numeral!r} is outside its own source list (1 to {len(entries)})")
+                continue
+            entry = entries[int(numeral) - 1]
+            link = entry.select_one("a[href]")
+            sid = marker.get("data-source-id")
+            if not sid or sid != entry.get("data-source-id") or link is None or not marker.get("href") or marker["href"] != link["href"]:
+                errors.append(f"{jid}: card citation {numeral} does not match its own source entry")
+    return errors
+
+
 def check_citation_ends(soup) -> list[str]:
     """Every citation group ends its value; partner names carry their own citations in the fold."""
     errors: list[str] = []
@@ -4203,8 +4222,9 @@ def check_card_grid_edges(browser, base_url: str, data: dict) -> list[str]:
 
 
 def check_source_footers(page) -> list[str]:
-    """Only a map return may precede Sources; the check date and correction open with the list."""
-    return page.evaluate(
+    """Markers match their card's list; only a map return precedes Sources, with check date and correction inside."""
+    errors = card_source_marker_errors(BeautifulSoup(page.content(), "html.parser"))
+    return errors + page.evaluate(
         "() => {"
         + BROWSER_GEOMETRY
         + """
