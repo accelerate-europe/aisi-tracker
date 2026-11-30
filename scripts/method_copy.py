@@ -142,12 +142,7 @@ def full_method_page(dataset: dict, site: str, share: str = "") -> str:
         f'<p class="running-text">Code: MIT; data, page text and documentation: {html.escape(dataset["license"])}</p>'
         f'<p class="running-text">{html.escape(dataset["license_note"])}</p>'
         '<a href="index.html#method-sec">Back to the tracker</a></div></div>'
-        '<nav class="foot-nav" aria-label="Accelerate Europe">'
-        '<a class="standalone ext" href="https://accelerate-europe.org/" target="_blank" rel="noopener" aria-describedby="opens-new-tab" data-ext="1"><span class="ext-tail">Home</span></a>'
-        '<a class="standalone ext" href="https://accelerate-europe.org/resources.html" target="_blank" rel="noopener" aria-describedby="opens-new-tab" data-ext="1">Res<span class="ext-tail">ources</span></a>'
-        '<a class="standalone ext" href="https://accelerate-europe.org/about.html" target="_blank" rel="noopener" aria-describedby="opens-new-tab" data-ext="1"><span class="ext-tail">About</span></a>'
-        '<a class="standalone ext" href="https://acceurope.substack.com" target="_blank" rel="noopener" aria-describedby="opens-new-tab" data-ext="1">Sub<span class="ext-tail">scribe</span></a>'
-        '</nav></div></footer><span id="opens-new-tab" hidden>opens in a new tab</span>'
+        '</div></footer>'
         + THEME_SCRIPT
         + "</body></html>\n"
     )

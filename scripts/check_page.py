@@ -333,7 +333,7 @@ def check_dom(html: str, data: dict, dist: Path, base_url: str) -> list[str]:
             errors.append(f"citation mark is not a source URL: {mark.get('href')!r}")
 
     ids = {str(node["id"]) for node in soup.select("[id]")}
-    nav = soup.select("nav:not(.foot-nav) a")  # the footer's links lead to Accelerate Europe's site
+    nav = soup.select("nav a")
     if not nav:
         errors.append("navigation links missing")
     for link in nav:
