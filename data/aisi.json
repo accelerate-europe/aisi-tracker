@@ -2123,7 +2123,7 @@
       {
         "id": "closest-candidate",
         "title": "Closest candidate",
-        "summary": "For a state with no institute, the entry may name the one body that comes closest. It explains which government designation or qualifying role is missing.",
+        "summary": "For a state with no institute, the entry may name the one body that comes closest and say what it does.",
         "rules": {
           "closest-candidate": "a5d8626c9c4fd38ab0b3fd30b4dd2a72376c11532fe8950fc533097ef7ce89ce"
         }
@@ -10537,7 +10537,7 @@
         "name": "AI Governance Practice Center (AIGPC), ETDA",
         "stage": "exists",
         "gap": "remit",
-        "note": "ETDA, a government agency, tested an 'Ethical LLM' with the banking sector and plans, with Singapore, Thai-language test prompts to assess how chatbots respond to risky situations; AIGPC is its AI governance centre. This is ethics and conformance testing, without an identified assignment of a qualifying national evaluation role.",
+        "note": "ETDA, a government agency, tested an 'Ethical LLM' with the banking sector and plans, with Singapore, Thai-language test prompts to assess how chatbots respond to risky situations; AIGPC is its AI governance centre.",
         "source_ids": [
           "th-etda-aigpc-2027"
         ]
@@ -18857,7 +18857,7 @@
         "name": "Instituto Nacional de Ciberseguridad (INC)",
         "stage": "planned",
         "gap": "remit",
-        "note": "The adopted strategy plans INC with an AI-security specialisation, including monitoring adversarial attacks against national AI models. This is model protection, without a stated qualifying evaluation remit. The separate national red team is assigned to the government, not directly to INC.",
+        "note": "The adopted strategy plans INC with an AI-security specialisation, including monitoring adversarial attacks against national AI models. The separate national red team is assigned to the government, not directly to INC.",
         "source_ids": [
           "pa-gaceta-30592a"
         ]
@@ -37620,7 +37620,8 @@
         "jp-aisi-note-glm-pdf-2026",
         "jp-ai-basic-plan-2026",
         "jp-aisi-note-exploitbench-2026",
-        "jp-cao-aisi-20240214"
+        "jp-cao-aisi-20240214",
+        "catalogue-jp-dq-103"
       ],
       "people": [
         {
@@ -37872,13 +37873,14 @@
         {
           "date": "2025-02-07",
           "type": "guidance",
-          "title": "Data Quality Management Guidebook, version 1.02",
+          "title": "Data Quality Management Guidebook, version 1.03",
           "source_ids": [
             "catalogue-jp-index",
             "catalogue-jp-3-0",
             "catalogue-jp-3-7",
             "catalogue-jp-3-9",
-            "catalogue-jp-21-0"
+            "catalogue-jp-21-0",
+            "catalogue-jp-dq-103"
           ],
           "lineage": "data-quality-guide",
           "attribution": "own_publication",
@@ -38710,7 +38712,7 @@
           "kind": "function",
           "code": "talent",
           "basis": "activity",
-          "text": "Has given lectures and conducted training, 14 times in total.",
+          "text": "Has given lectures and conducted training.",
           "source_ids": [
             "catalogue-jp-20-2"
           ]
@@ -105593,7 +105595,8 @@
         "sha256": "faf60792e2f3a0d71d74efea4c662c34587bf435dc19e9bd4fa388e1379f68f8",
         "text_sha256": "fabce685245dfebda290b1f6d40a99a743be7e7ec6bd9f2af5bffb1a1d80308e",
         "text_scheme": 1
-      }
+      },
+      "title_en": "Press release: IPA holds a briefing on its work to demonstrate AI safety evaluation and build an evaluation environment"
     },
     {
       "id": "au-directory-institute",
@@ -131533,6 +131536,44 @@
         "retrieved": "2026-11-30T21:46:33Z",
         "sha256": "2c2f19b15d73bef70267c350e491e76d864d64c5b00eea8f45ff7eb16703a66e",
         "text_sha256": "e99829eb7f32844d1a5cc5489ab7b0ffff70de910d3ff5f2f8b80911b551857d",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "catalogue-jp-dq-103",
+      "url": "https://aisi.go.jp/assets/pdf/261118_Data_quality_management_guidebook_en.pdf",
+      "title": "Data Quality Management Guidebook (Version 1.03)",
+      "publisher": "Japan AI Safety Institute",
+      "type": "primary",
+      "published": "2026-11-18",
+      "accessed": "2026-11-30",
+      "language": "en",
+      "origin": "JP",
+      "output_role": "document",
+      "output_lineage": "data-quality-guide",
+      "excerpts": [
+        {
+          "text": "(Version 1.03)",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "data-quality-guide"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-11-30"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-11-30T21:56:19Z",
+        "sha256": "21d5978262055af0a1615678316b589bc8bcc6a58e9a91bc6888f87e515418f1",
+        "text_sha256": "75b92e5bcfff9264d877dd0e3db3dd338c419651555c1b4f201496646c45ccd4",
         "text_scheme": 1
       }
     }

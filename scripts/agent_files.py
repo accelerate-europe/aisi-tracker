@@ -170,7 +170,7 @@ def orientation(published: dict) -> list[tuple[str, str]]:
         ("What's in the data",
          "- Jurisdiction (`jurisdictions`): the AISI status of one of the 193 UN member states, Taiwan or the EU.\n"
          f"- AISI (`institutes`): a body that meets the definition below, or a named body planned or formally proposed for that role. {dataset['definition']}\n"
-         "- Related body (a jurisdiction's `related_bodies`): a body that could be mistaken for an AISI, such as an AI Act authority. Its record says why it does not qualify.\n"
+         "- Related body (a jurisdiction's `related_bodies`): a body that could be mistaken for an AISI, such as an AI Act authority. Its record says what it does.\n"
          "- Output (an AISI's `outputs`): a report, joint test, guidance, evaluation, tool or dataset credited to the AISI or a predecessor. Joint work appears under each of the involved AISIs.\n"
          "- Agreement (an AISI's `agreements`): an agreement that names the AISI as a party or implementer. A company's pledge to give the AISI model access is listed too. Each is signed, announced or pledged (`state`).\n"
          "- Network milestone (`dataset.network_milestones`): an event of the international network of AISIs, such as its founding or a joint testing exercise. It does not by itself show which members took part.\n"

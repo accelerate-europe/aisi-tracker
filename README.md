@@ -12,7 +12,7 @@ We count a body as an AI Security Institute (AISI) if a national government or a
 
 <!-- counts:start -->
 
-Version 1.2.2-dev, data as of 30 November 2026: 195 jurisdictions, 15 AISIs, 143 outputs, 61 agreements, 9 network milestones and 1,323 sources. For the 178 jurisdictions where our searches found no qualifying government step towards an AISI, our confidence in that finding is low for 34, medium for 144 and high for none.
+Version 1.2.2-dev, data as of 30 November 2026: 195 jurisdictions, 15 AISIs, 143 outputs, 61 agreements, 9 network milestones and 1,324 sources. For the 178 jurisdictions where our searches found no qualifying government step towards an AISI, our confidence in that finding is low for 34, medium for 144 and high for none.
 
 <!-- counts:end -->
 
@@ -22,7 +22,7 @@ Version 1.2.2-dev, data as of 30 November 2026: 195 jurisdictions, 15 AISIs, 143
 | --- | --- |
 | Jurisdiction | One of the 193 UN member states, Taiwan or the EU, with its AISI status: established, planned, proposed, exploring or none identified ([definitions](https://aisi.accelerate-europe.org/method.html)). |
 | AISI | A body that meets the definition above, or a named body planned or formally proposed for that role. |
-| Related body | A body that could be mistaken for an AISI, such as an AI Act authority. Its record says why it does not qualify. Recorded for its jurisdiction, not counted. |
+| Related body | A body that could be mistaken for an AISI, such as an AI Act authority. Its record says what it does. Recorded for its jurisdiction, not counted. |
 | Output | A report, joint test, guidance, evaluation, tool or dataset credited to an AISI or a predecessor. Joint work appears under each of the involved AISIs. |
 | Agreement | An agreement that names an AISI as a party or implementer, with an AI developer, a government, another AISI or another organisation. A company's pledge to give an AISI model access is listed too. Each is signed, announced or pledged. |
 | Network milestone | An event of the international network of AISIs, such as its founding or a joint testing exercise. It does not by itself show which members took part. |
