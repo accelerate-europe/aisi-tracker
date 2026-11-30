@@ -53780,7 +53780,7 @@
       "type": "primary",
       "published": "2026-07-26",
       "language": "ru",
-      "access_note": "Official publication record, publication number 0001202607260003 of 26 July 2026; the official PDF is an image scan. The full text is also in the President's acts bank (http://kremlin.ru/acts/bank/53467). Under article 13 the law is in force from 1 September 2026, and some provisions from 1 March 2027. The portal has no status field. It replaces a republication cited earlier.",
+      "access_note": "Official publication record, publication number 0001202607260003 of 26 July 2026; the official PDF is an image scan. The full text is also in the President's acts bank (http://kremlin.ru/acts/bank/53467). Under article 13 the law is in force from 1 September 2026, and some provisions from 1 March 2027. The portal has no status field. It replaces a republication cited earlier. Its status was confirmed in the official legal information system Legislation of Russia (http://ips.pravo.gov.ru/api/ips/legislation/document_card.json?pubnumber=0001202607260003) on 30 November 2026: Действует без изменений (in force without amendments); points 3 to 5 of Article 5(2), Article 6(2) to (5) and Articles 8 to 10 take effect on 1 March 2027.",
       "accessed": "2026-11-08",
       "legal_text": true,
       "origin": "RU",
@@ -53790,7 +53790,8 @@
         "sha256": "070e51183dee98dcad920c5727c1188ea00406e60bea7d6972db45392d4e92a3",
         "text_sha256": "da8303e776aa2067eea8f502feca343f879a68dfa6425580ca409a6b1ee2d09f",
         "text_scheme": 1
-      }
+      },
+      "instrument_status_checked": "2026-11-30"
     },
     {
       "id": "br-camara-pl2338",
@@ -59801,7 +59802,7 @@
       "legal_text": true,
       "language": "es",
       "published": "2025-08-25",
-      "access_note": "A source copy was read on 17 October 2026 for the attached excerpts. Earlier access limitations: Compressed PDF; read as text after download. Published in Diario Oficial No. 158, Tomo 448, of 25 August 2025, pages 59 to 73 (https://www.diariooficial.gob.sv/seleccion/31584, retrieved on 8 November 2026); article 30 brings it into force eight days after publication.",
+      "access_note": "A source copy was read on 17 October 2026 for the attached excerpts. Earlier access limitations: Compressed PDF; read as text after download. Published in Diario Oficial No. 158, Tomo 448, of 25 August 2025, pages 59 to 73 (https://www.diariooficial.gob.sv/seleccion/31584, retrieved on 8 November 2026); article 30 brings it into force eight days after publication. Its status was confirmed in the Supreme Court's legislation database (https://www.jurisprudencia.gob.sv/busqueda/showFile.php?bd=2&cesta=0&data=DocumentosBoveda%2FD%2F2%2F2020-2029%2F2025%2F08%2F10D107.PDF&fecha=25%2F08%2F2025&number=1102087&numero=DISPOSICIONES%3DRELATIVAS%3DA%3DLA%3DIMPLEMENTACION%3DDE%3DLA%3DINTELIGENCIA%3DARTIFICIAL%3DY%3DTECNOLOGIAS&singlePage=false) on 30 November 2026: Vigencia: Vigente (in force).",
       "excerpts": [
         {
           "text": "se creó la Agencia Nacional de Inteligencia Artificial como una institución descentralizada",
@@ -59830,7 +59831,8 @@
         "text_sha256": "1cb87a3efc9c193f944311b68314a611d4dc5e93e50ca109c10edacca716fc15",
         "text_scheme": 1
       },
-      "archive_url": "https://web.archive.org/web/20260119164246if_/https://www.jurisprudencia.gob.sv/DocumentosBoveda/D/2/2020-2029/2025/08/10D107.PDF"
+      "archive_url": "https://web.archive.org/web/20260119164246if_/https://www.jurisprudencia.gob.sv/DocumentosBoveda/D/2/2020-2029/2025/08/10D107.PDF",
+      "instrument_status_checked": "2026-11-30"
     },
     {
       "id": "sv-elmundo-vigencia",
@@ -60059,7 +60061,7 @@
       "accessed": "2026-10-18",
       "legal_text": true,
       "language": "es",
-      "access_note": "The original PDF was retrieved and retained on 17 October 2026. Its first page was visually checked and confirms Gaceta Oficial Digital No. 30592 A, dated 18 August 2026. This supersedes the earlier bot-protection and unverified-title limitation. Archive review on 2026-10-17: the declared Wayback link is retained but its contents remain unverified because the raw capture could not be retrieved. A later direct retrieval returned a challenge; one fallback supplied an incomplete text copy of the PDF. The retained original, matching the published snapshot hash, was used for visual verification of pages 5, 6 and 24 on 18 October 2026. New excerpts are visual transcriptions: date on page 5, adoption on page 6, institute and specialisation on page 24.",
+      "access_note": "The original PDF was retrieved and retained on 17 October 2026. Its first page was visually checked and confirms Gaceta Oficial Digital No. 30592 A, dated 18 August 2026. This supersedes the earlier bot-protection and unverified-title limitation. Archive review on 2026-10-17: the declared Wayback link is retained but its contents remain unverified because the raw capture could not be retrieved. A later direct retrieval returned a challenge; one fallback supplied an incomplete text copy of the PDF. The retained original, matching the published snapshot hash, was used for visual verification of pages 5, 6 and 24 on 18 October 2026. New excerpts are visual transcriptions: date on page 5, adoption on page 6, institute and specialisation on page 24. On 30 November 2026 the Procuraduría de la Administración's legal database and the Official Gazette's search were read; neither returned a status record for Cabinet Resolution 75 of 11 August 2026, so its status is not yet verified.",
       "origin": "PA",
       "title_en": "Digital Official Gazette No. 30592-A (18 August 2026)",
       "snapshot": {
@@ -60495,7 +60497,7 @@
       "legal_text": true,
       "language": "en",
       "origin": "GD",
-      "access_note": "Enacted text with the Governor-General's assent of 31 August 2026, printed by the Government Printer on 4/9/2026 and published with Government Gazette No. 41 of 4 September 2026 (Government Notice No. 41, https://gazettes.gov.gd/index.php/publications/no-41-of-2026-friday-4th-september-2026/viewdocument/664). Section 1(2): it comes into operation on a day the Minister appoints by notice in the Gazette. Artificial intelligence is not named; 'intelligence' appears only in the definition of a telecommunications system.",
+      "access_note": "Enacted text with the Governor-General's assent of 31 August 2026, printed by the Government Printer on 4/9/2026 and published with Government Gazette No. 41 of 4 September 2026 (Government Notice No. 41, https://gazettes.gov.gd/index.php/publications/no-41-of-2026-friday-4th-september-2026/viewdocument/664). Section 1(2): it comes into operation on a day the Minister appoints by notice in the Gazette. Artificial intelligence is not named; 'intelligence' appears only in the definition of a telecommunications system. On 30 November 2026 the Gazette publication of the Act was read; no commencement notice and no official record of its current status were found, so its status is not yet verified.",
       "excerpts": [
         {
           "text": "AN ACT to establish an Agency to be called the Digital Transformation Agency with a mandate to lead, coordinate and oversee the implementation of digital transformation initiatives across the public sector",
@@ -68358,7 +68360,7 @@
       "accessed": "2026-10-17",
       "legal_text": true,
       "language": "pt",
-      "access_note": "Official gazette decree and annex retrieved from FAOLEX. Reviewed decree, AI references, institutional responsibilities and cybersecurity interventions; not a new AISI act. On 19 October 2026 the linked Wayback capture of 4 October 2026 was checked against this URL and every bound quotation; the recorded title was compared with the document by hand.",
+      "access_note": "Official gazette decree and annex retrieved from FAOLEX. Reviewed decree, AI references, institutional responsibilities and cybersecurity interventions; not a new AISI act. On 19 October 2026 the linked Wayback capture of 4 October 2026 was checked against this URL and every bound quotation; the recorded title was compared with the document by hand. On 30 November 2026 the Legis-PALOP+TL legal database's newsletter entry for the decree was read; its status records are open only to registered users, and no later act amending or repealing it was found, so its status is not yet verified.",
       "origin": "GW",
       "excerpts": [
         {
@@ -99720,7 +99722,7 @@
           ]
         }
       ],
-      "access_note": "Excerpt location: Article 2(1), first PDF page.",
+      "access_note": "Excerpt location: Article 2(1), first PDF page. On 30 November 2026 the decree was found listed in INTIC's sectoral legislation and in the Legis-PALOP+TL newsletter; neither shows its current force, and no later act amending or repealing it was found, so its status is not yet verified.",
       "snapshot": {
         "retrieved": "2026-10-19T00:12:12Z",
         "sha256": "fef24749f4ec7af13dc9faec8d6faadac9c367fa2df783dd7f617dafdeb0a0a8",
@@ -113909,7 +113911,8 @@
         "text_sha256": "892c0f9126de69c93f343cc71bf6bc25a89535e59cedd5ccc0cad84924af6946",
         "text_scheme": 1
       },
-      "legal_text": true
+      "legal_text": true,
+      "access_note": "On 30 November 2026 the Government Printery's 2026 Gazette records and Parliament's Gazette copies were searched for a notice revoking or replacing the assignments in this issue; none was found, and no official record confirming their current status was found, so it is not yet verified."
     },
     {
       "id": "bi-finances-aila-2025",
@@ -114062,7 +114065,7 @@
         "text_scheme": 1
       },
       "legal_text": true,
-      "access_note": "Published in the Journal officiel de la République du Congo n° 35 of 28 August 2025, page 1171 (https://sgg.cg/JO/2025/congo-jo-2025-35.pdf, contents page, retrieved on 9 November 2026)."
+      "access_note": "Published in the Journal officiel de la République du Congo n° 35 of 28 August 2025, page 1171 (https://sgg.cg/JO/2025/congo-jo-2025-35.pdf, contents page, retrieved on 9 November 2026). On 30 November 2026 the government secretariat's catalogue entry for the decree was read; it does not show the decree's current force, and no later decree amending or repealing it was found, so its status is not yet verified."
     },
     {
       "id": "ml-un-global-dialogue-2026",
@@ -114226,7 +114229,7 @@
         "text_scheme": 1
       },
       "legal_text": true,
-      "access_note": "Official Boletín Oficial del Estado copy: an electronically signed image scan of five pages without a text layer. The quotations are item 16 on page 4, checked by eye against the page image on 9 November 2026; there the item reads 'Ministerio de de Transportes', with the word 'de' doubled. The name is in capitals there, without the accent ('OSCAR ONDO NGOMO'); checked by eye on 9 November 2026. They are verified by machine against the government press copy of the same decree (https://www.guineaecuatorialpress.com/noticias/decreto_presidencial_de_nombramiento_de_los_secretarios_de_estado), which was the source cited earlier. The document link was read from the BOE search results (https://boe.gob.gq/buscador), which need a browser."
+      "access_note": "Official Boletín Oficial del Estado copy: an electronically signed image scan of five pages without a text layer. The quotations are item 16 on page 4, checked by eye against the page image on 9 November 2026; there the item reads 'Ministerio de de Transportes', with the word 'de' doubled. The name is in capitals there, without the accent ('OSCAR ONDO NGOMO'); checked by eye on 9 November 2026. They are verified by machine against the government press copy of the same decree (https://www.guineaecuatorialpress.com/noticias/decreto_presidencial_de_nombramiento_de_los_secretarios_de_estado), which was the source cited earlier. The document link was read from the BOE search results (https://boe.gob.gq/buscador), which need a browser. On 30 November 2026 the Official Bulletin's search and latest publications were read; neither shows the decree's current status or a later decree replacing it, so its status is not yet verified."
     },
     {
       "id": "gb-dsit-supp-estimate-memo-2025-26",
@@ -122766,7 +122769,7 @@
       "language": "fr",
       "origin": "CG",
       "legal_text": true,
-      "access_note": "Journal officiel n° 23 of 6 June 2024; the law is on page 619 (PDF pages 3 and 4). The ligature 'fi' is extracted from this PDF as a separate glyph, so quotations avoid words containing it. Article 3, checked by eye against the page image on 9 November 2026, reads in full: 'Le centre africain de recherche en intelligence artificielle est placé sous la tutelle administrative et technique du ministre chargé de l’économie numérique, sous la tutelle scientifique du ministre chargé de la recherche scientifique.'",
+      "access_note": "Journal officiel n° 23 of 6 June 2024; the law is on page 619 (PDF pages 3 and 4). The ligature 'fi' is extracted from this PDF as a separate glyph, so quotations avoid words containing it. Article 3, checked by eye against the page image on 9 November 2026, reads in full: 'Le centre africain de recherche en intelligence artificielle est placé sous la tutelle administrative et technique du ministre chargé de l’économie numérique, sous la tutelle scientifique du ministre chargé de la recherche scientifique.' On 30 November 2026 the Official Journal copy was read again and the government secretariat's catalogue of legal texts searched; no official record of the law's current force, and no later act amending or repealing it, was found, so its status is not yet verified.",
       "excerpts": [
         {
           "text": "Loi n° 14-2024 du 23 mai 2024 portant création du centre africain de recherche en intelligence",
@@ -122906,7 +122909,7 @@
       "language": "es",
       "origin": "SV",
       "legal_text": true,
-      "access_note": "The full Diario Oficial issue of 25 September 2026; the decree is on pages 21 to 29, which are image scans without a text layer. They were read from the page images in research pass 2026-11-09-leftovers-a (the pass that read the decree in full): the decree has no derogation clause and does not amend Resolution 0001/2025 or Legislative Decree 234. The quotation is from the issue's machine-readable contents page.",
+      "access_note": "The full Diario Oficial issue of 25 September 2026; the decree is on pages 21 to 29, which are image scans without a text layer. They were read from the page images in research pass 2026-11-09-leftovers-a (the pass that read the decree in full): the decree has no derogation clause and does not amend Resolution 0001/2025 or Legislative Decree 234. The quotation is from the issue's machine-readable contents page. On 30 November 2026 the Official Gazette publication and the Legislative Assembly's transcription were read; neither shows the decree's current status, and no later act amending or repealing it was found, so its status is not yet verified.",
       "excerpts": [
         {
           "text": "Decreto No. 674.- Disposiciones Especiales para la Ejecución de los Proyectos Nacionales de Inteligencia Artificial, Robótica y Otras Tecnologías Similares",
@@ -126822,7 +126825,7 @@
       "language": "ru",
       "origin": "RU",
       "legal_text": true,
-      "access_note": "Official publication record, publication number 0001202611060039 of 6 November 2026; the official PDF is an image scan with no text layer, so the decree's text is quoted from the legal-text mirror cited as ru-decree-1461-2026-text. The portal has no status field, and government.ru and the official legal information database did not respond, so the in-force status is not confirmed in an official record.",
+      "access_note": "Official publication record, publication number 0001202611060039 of 6 November 2026; the official PDF is an image scan with no text layer, so the decree's text is quoted from the legal-text mirror cited as ru-decree-1461-2026-text. The publication portal has no status field. Its status was confirmed in the official legal information system Legislation of Russia (http://ips.pravo.gov.ru/api/ips/legislation/document_card.json?pubnumber=0001202611060039) on 30 November 2026: Действует без изменений (in force without amendments).",
       "excerpts": [
         {
           "text": "Постановление Правительства Российской Федерации от 06.11.2026 № 1461",
@@ -126844,7 +126847,8 @@
         "sha256": "0c4e9a8aaaf215f43486248abcd2a8533b6e2787c68199654e0cdc8ff6357936",
         "text_sha256": "5a50d17bcd159df4cbc8a75cfafbd6b5995bcbb90d270354f24053d73428389b",
         "text_scheme": 1
-      }
+      },
+      "instrument_status_checked": "2026-11-30"
     },
     {
       "id": "ru-decree-1461-2026-text",
