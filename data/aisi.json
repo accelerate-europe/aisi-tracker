@@ -4,8 +4,8 @@
     "title": "AI Security Institutes tracker",
     "description": "Which states have an AI Security Institute (AISI), covering all 193 UN member states plus Taiwan and the EU AI Office, with funding, staff and leadership where published. Every record cites its sources.",
     "definition": "We count a body as an AI Security Institute (AISI) if a national government or an international organisation, such as the EU, has tasked it with testing general-purpose or frontier AI models for their capabilities and risks, or has named it its AI safety institute or its AI security institute. Being a regulator, certification body or cyber security agency is not enough on its own.",
-    "version": "1.2.1-dev",
-    "as_of": "2026-11-25",
+    "version": "1.2.1",
+    "as_of": "2026-11-30",
     "license": "CC BY 4.0",
     "license_note": "Quotations from sources remain with their rights holders and are reproduced as quotations; the licence covers our own compilation, text and data.",
     "publisher": "Accelerate Europe",
@@ -18,7 +18,7 @@
     ],
     "contact": "contact@accelerate-europe.org",
     "repository": "https://github.com/accelerate-europe/aisi-tracker",
-    "citation": "Accelerate Europe (2026). AI Security Institutes tracker, version 1.2.0, data as of 25 November 2026. Compiled by Jason Hoelscher-Obermaier. https://doi.org/10.5281/zenodo.23600431",
+    "citation": "Accelerate Europe (2026). AI Security Institutes tracker, version 1.2.1, data as of 30 November 2026. Compiled by Jason Hoelscher-Obermaier. https://doi.org/10.5281/zenodo.23600431",
     "doi": "10.5281/zenodo.23600431",
     "scope": "Status is tracked for all 193 UN member states, Taiwan (as a territory) and the EU AI Office. The Europe page counts the 27 EU member states, Iceland, Liechtenstein, Norway, the United Kingdom and Switzerland.",
     "method": [
@@ -130516,6 +130516,23 @@
         "Sources: a source that is offline now links to its archived copy wherever the page cites it; downloads and the API keep the source's own address. South Korea's AI Basic Act, Article 12, now links to a working address. A Norwegian source is now titled by what it is, Digdir's annual report for 2025. 1,303 sources, none added.",
         "Downloads and API: an output can now carry `functions`, the codes of the functions it shows, judged on its source. 32 of 136 outputs carry it so far; an output without it is not yet judged. The new field is listed in `dataset.provisional`, so it may still change in a minor release.",
         "Singapore: the network's best-practice document on automated evaluation is no longer listed among its outputs; the institute hosts it, and no source says it contributed. 136 outputs in total."
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "version": "1.2.1",
+      "summary": "Model testing and evaluation methods now count work on one application or field only when it tests AI risks or safety. Several institutes' function entries were removed, reworded or newly sourced, and the UK and US institutes gain new outputs.",
+      "changes": [
+        "Functions: model testing and evaluation methods now count work for one application or field only when it tests AI risks or safety. Nine entries on related bodies in Austria, China, Kazakhstan, Poland, Slovakia and Slovenia were re-read: six now count as assigned tasks rather than work shown, and three that did not meet their test were removed.",
+        "Functions: every institute function entry was read again against its function's test. Removed: the United States' adoption task, Canada's talent example, India's research task and South Korea's fifth AI Safety Forecast Report as risk monitoring. South Korea's first forecast report (August 2025) is now its oldest foresight example, and Canada's CIFAR research stream an example rather than a task. The EU AI Office's impact assessment template entry no longer says the template was put out for feedback.",
+        "Functions: an international cooperation example now needs a named network, joint test or agreement, so Germany's example of technical exchanges is removed; its task stays. Kenya gains an evaluation methods example from the network's joint testing on agentic safety, whose report names Kenya's participant as an institute.",
+        "Functions: the United States' AI 800-1 guidance entry now rests on the July 2024 draft, and the incident readiness key practices of October 2026 are added; the EU AI Office's enforcement rests on Executive Vice-President Virkkunen's speech of 14 October 2026; the United Kingdom's model testing dates from its approach to evaluations of February 2024; South Korea's newest model testing is the evaluation of 3 November 2026; Japan gains its ExploitBench comparison of 30 October 2026 and the healthcare and robotics evaluation guides.",
+        "Functions: seven tasks that rest only on the institute's own page now start with \"It says\" (France, Germany, Australia). Entries name who speaks rather than the publisher (Canada, Malaysia, Australia), and the EU AI Office entries name Articles 74(1) and 27 of the AI Act.",
+        "Functions: France's and Singapore's evaluation methods no longer show an \"active since\" date, because their entries cite a source published after the work itself.",
+        "New outputs: the UK institute's paper \"Attack Policy Selection can Mislead Monitor Evaluators\" (22 November 2026), and NIST's initial public draft \"Practices for Evaluating SI-Driven Uplift\" (24 November 2026).",
+        "Malaysia: the Minister of Digital told the Dewan Rakyat on 24 November 2026, in the draft Hansard, that the government is still developing the institute, which will focus on evaluation methods among other tasks.",
+        "Norway: the host is the Norwegian Digitalisation Agency (Digdir), and the 2027 budget proposal's date of 7 October 2026 now cites the Storting's budget page.",
+        "Page: an institute card's Form row names the host of a unit or university centre where Reports to does not already name it, for example \"University centre (Digital Trust Centre at NTU)\"."
       ]
     }
   ]
