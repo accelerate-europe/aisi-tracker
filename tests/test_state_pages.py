@@ -44,6 +44,7 @@ function esc(s) { return String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt
 function el(tag, cls, text) {
   const n = {tag, className:cls || '', dataset:{}, attrs:{}, children:[], parent:null,
     setAttribute(k,v) { this.attrs[k]=v; }, getAttribute(k) { return this.attrs[k] || null; },
+    removeAttribute(k) { delete this.attrs[k]; },
     appendChild(c) { c.remove(); c.parent=this; this.children.push(c); return c; },
     append(...nodes) { nodes.forEach(c=>this.appendChild(c)); },
     replaceChildren(...nodes) { this.children.forEach(c=>c.parent=null); this.children=[]; this.append(...nodes); },
@@ -160,10 +161,15 @@ def test_state_page_metadata_and_links(published_state, with_institute):
     links = soup.select("main .cards + p > a")
     assert [a.get_text() for a in links] == ["Download this record (JSON)", "Suggest a correction", "See it on the tracker", "Full method"]
     assert links[1]["href"] == rendered["correctionHref"]
-    assert soup.h1.get_text() == record["name"]
+    heading, = soup.select("h1, h2, h3, h4, h5, h6")
+    assert heading.get_text() == record["name"]
+    assert soup.select_one("article.card")["aria-labelledby"] == heading["id"]
     assert soup.h1.find_next_sibling(class_="smark").get_text() == status
-    assert not soup.select("details.card, .state-record-heading .smark")
-    assert not soup.select("h4.name a")
+    assert not soup.select("details.card, .top, .state-record-heading, h4.name")
+    for node in soup.select("[aria-labelledby], [aria-describedby]"):
+        for attribute in ("aria-labelledby", "aria-describedby"):
+            for target in node.get(attribute, "").split():
+                assert soup.find(id=target), (attribute, target)
     assert soup.select_one('link[rel="preload"]')["href"] == "../assets/fonts/example.woff2"
     assert soup.select_one('link[rel="icon"]')["href"] == "../favicon.svg"
     assert soup.select_one('link[rel="stylesheet"]')["href"] == "style.css?v=123"
@@ -234,11 +240,14 @@ def test_card_page_links_and_plain_state_record(published_state, status, sources
     long = BeautifulSoup(render_record(record, state=False, sources=sources)["html"], "html.parser")
     own = BeautifulSoup(render_record(record, sources=sources)["html"], "html.parser")
     assert long.select_one(".card")["id"] == own.select_one(".card")["id"] == "c-gb"
-    assert long.select_one(".card")["aria-labelledby"].split()[0] == "c-gb-name"
+    assert long.select_one(".card")["aria-labelledby"] == ("c-gb-name" if status == "none_identified" else "c-gb-name c-gb-status")
+    assert long.select_one("h4.name").get_text() == record["name"]
     path = agent_files.state_page("GB")
     assert len(long.select(f'a[href="{path}"]')) == (1 if status == "none_identified" else 2)
     assert not own.select(f'a[href="{path}"], details.card, .fold-close')
-    assert own.select_one("article.card h4.name").get_text() == record["name"]
+    assert own.select_one("article.card")
+    assert not own.select("h4.name, .top, .state-record-heading, [aria-labelledby]")
+    assert not own.select("#c-gb-name, #c-gb-status")
     open_links = long.find_all("a", string="Open page")
     assert not own.find_all("a", string="Open page")
     if status == "none_identified":
@@ -248,9 +257,11 @@ def test_card_page_links_and_plain_state_record(published_state, status, sources
         assert "Page for " + record["name"] in after
         assert after[-1] == "Suggest a correction" or "Suggest a correction" not in after  # the correction link stays last (its hit area)
         assert bool(long.select_one("details.srcs .source-after")) == sources
-        assert not own.select(".state-record-heading .find")  # the open card shows the whole finding once, not its preview
-        assert not own.select(".state-record-heading .smark")
+        assert not own.select(".find")  # the open card shows the whole finding once, not its preview
+        assert own.select_one("article.card > p").get_text() == "First sentence. Further detail."
+        assert long.select_one("details.card > summary > h4.name")
     else:
+        assert not own.select("a.state-dl")
         open_link, = open_links
         assert open_link["href"] == path
         assert open_link["aria-label"] == "Open page for " + record["name"]

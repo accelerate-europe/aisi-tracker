@@ -88,6 +88,9 @@ def render_state_page(published: dict, record_id: str, rendered: dict, site_sour
     institutes = {i["id"]: i for i in published["institutes"]}
     institute = institutes[record["institute_id"]] if record.get("institute_id") else None
     code = record_id.lower()
+    heading_id = "state-name"
+    card = BeautifulSoup(fix_depth(rendered["html"]), "html.parser")
+    card.find(id=f"c-{code}")["aria-labelledby"] = heading_id
     path = state_page(record_id)
     site_name = METHOD_TITLE.split(" | ", 1)[1]
     title = f"{record['name']} | {site_name}"
@@ -119,12 +122,12 @@ def render_state_page(published: dict, record_id: str, rendered: dict, site_sour
         '<nav class="secnav gutter" aria-label="Site"><div class="measure">'
         f'<a href="{html.escape(back, quote=True)}" class="navtitle" aria-label="Back to the tracker"><span class="long">AI Security Institutes</span><span class="short">AISIs</span></a>'
         '<button type="button" class="btn ico i-theme theme-toggle" id="theme-toggle" aria-label="Theme: follows system"></button></div></nav>'
-        f'<div class="panel gutter"><div class="measure"><div class="state-heading"><h1>{html.escape(record["name"])}</h1>'
+        f'<div class="panel gutter"><div class="measure"><div class="state-heading"><h1 id="{heading_id}">{html.escape(record["name"])}</h1>'
         + rendered["statusHtml"] + '</div>'
         f'<p class="updated">Updated {html.escape(as_of)} · v{html.escape(dataset["version"])}</p></div></div></header>'
         '<main class="gutter"><div class="measure">'
         f'<div class="cards{" minis" if rendered["minis"] else ""}">'
-        + fix_depth(rendered["html"])
+        + str(card)
         + '</div><p class="running-text">'
         f'<a href="{html.escape(api, quote=True)}" download>Download this record (JSON)</a> · '
         f'<a href="{html.escape(rendered["correctionHref"], quote=True)}">Suggest a correction</a> · '
