@@ -5616,7 +5616,8 @@ def check_first_screen(page, data: dict, theme_invariant: bool = True) -> list[s
         if sorted(d[0] for d in dots) != sorted(j["id"] for j in pool):
             errors.append(f"first screen {label}: map dots differ from the region's states: extra {sorted({d[0] for d in dots} - {j['id'] for j in pool})}, missing {sorted({j['id'] for j in pool} - {d[0] for d in dots})}")
         for jid, cls, near, aria in dots:
-            if cls != f"dot st-{status[jid]}":
+            tokens = cls.split()  # "dot st-<status>" plus the drawing's own class (status-fill, status-ring, status-none)
+            if "dot" not in tokens or [t for t in tokens if t.startswith("st-")] != [f"st-{status[jid]}"]:
                 errors.append(f"first screen {label}: dot {jid} is drawn as {cls!r}, not its status {status[jid]}")
             if not near:
                 errors.append(f"first screen {label}: dot {jid} sits away from its country")
