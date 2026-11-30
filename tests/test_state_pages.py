@@ -2,6 +2,7 @@
 
 import ast
 import hashlib
+import html
 import importlib
 import json
 import subprocess
@@ -12,7 +13,8 @@ from pathlib import Path
 import pytest
 from bs4 import BeautifulSoup
 
-from scripts import agent_files, display, state_pages
+from scripts import agent_files, display, preview, state_pages
+from scripts.wordmark import WORDMARK_HTML
 
 
 SITE_SOURCE = '''<!doctype html><html><head><title>Tracker</title>
@@ -36,7 +38,7 @@ def render_record(record, *, state=True, sources=False):
         return line if line.endswith("}") else source[start:source.index("\n  }", start) + 4]
 
     helpers = "\n".join(function(name) for name in (
-        "sourceFooter", "correctionUrl", "correctionLink", "instituteCard", "negativeCard", "recordCard", "renderStates", "statusMark",
+        "sourceFooter", "correctionUrl", "correctionLink", "instituteCard", "negativeCard", "recordCard", "renderStates", "statusMark", "statusSwatch", "statusDrawing", "svgEl",
     ))
     script = r'''
 const payload = JSON.parse(require('fs').readFileSync(0, 'utf8'));
@@ -66,7 +68,7 @@ function el(tag, cls, text) {
   };
   if(text!=null) n.textContent=text; return n;
 }
-const document={createTextNode:s=>{const n=el('span');n.textContent=s;return n;}};
+const document={createElementNS:(_,tag)=>el(tag), createTextNode:s=>{const n=el('span');n.textContent=s;return n;}};
 const j={...payload.record, summary:'First sentence. Further detail.', check:{last_checked:'2026-11-25'}, source_ids:payload.sources?['source']:[]};
 const STATE_PAGES=payload.state, SOURCE_ORDERS={}, TRACK={}, LABEL={established:'Established',none_identified:'None identified'};
 const m={as_of:'2026-11-25',repository:'https://example.org/repository'}, S={source:{}};
@@ -106,6 +108,29 @@ def published_state():
     }
 
 
+@pytest.fixture
+def rendered_root(published_state):
+    citation = html.escape(published_state["dataset"]["citation"])
+    return f'''<html data-prerendered><body>
+      <header><div class="topbar gutter" id="page-top"><div class="measure">{WORDMARK_HTML}</div></div></header>
+      <main><p id="cite" class="cite running-text">{citation}</p></main>
+      <footer class="gutter"><div class="measure"><div class="foot-id">{WORDMARK_HTML}<div id="foot">
+        <p>Compiled by Tester · Code: MIT · <a href="method.html">Full method</a> · <a href="feed.xml">Follow updates</a></p>
+        <p id="licence-note">Quotations remain with their rights holders.</p>
+        <a href="#licence-note">Licence note</a><a href="#data">Data</a>
+      </div></div></div></footer>
+      <template id="page-template"><header><div class="topbar">Unrendered</div></header><footer>Unrendered</footer><p id="cite"></p></template>
+    </body></html>'''
+
+
+@pytest.fixture
+def page_parts(monkeypatch, rendered_root):
+    monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "scripts"))
+    from scripts import prerender
+
+    return prerender.state_page_parts(rendered_root)
+
+
 @pytest.mark.parametrize(("value", "expected"), [
     ("https://example.org/x", "https://example.org/x"),
     ("http://example.org/x", "http://example.org/x"),
@@ -128,7 +153,7 @@ def test_fix_depth(value, expected):
 
 
 @pytest.mark.parametrize("with_institute", [True, False])
-def test_state_page_metadata_and_links(published_state, with_institute):
+def test_state_page_metadata_and_links(published_state, page_parts, with_institute):
     record, = published_state["jurisdictions"]
     status = "Established" if with_institute else "None identified"
     if not with_institute:
@@ -136,7 +161,7 @@ def test_state_page_metadata_and_links(published_state, with_institute):
         record.update(status="none_identified", europe_scope=False)
         published_state["institutes"] = []
     rendered = render_record(record)
-    page = state_pages.render_state_page(published_state, "GB", rendered, SITE_SOURCE, "style.css?v=123")
+    page = state_pages.render_state_page(published_state, "GB", rendered, SITE_SOURCE, "style.css?v=123", **page_parts)
     soup = BeautifulSoup(page, "html.parser")
     title = 'Synthetic & <State> | AI Security Institutes tracker'
     description = f'Synthetic & <State>: {status}'
@@ -165,6 +190,11 @@ def test_state_page_metadata_and_links(published_state, with_institute):
     assert heading.get_text() == record["name"]
     assert soup.select_one("article.card")["aria-labelledby"] == heading["id"]
     assert soup.h1.find_next_sibling(class_="smark").get_text() == status
+    assert soup.select_one(f".state-heading .smark .sw.st-{record['status']} svg circle")
+    wordmark_url = BeautifulSoup(WORDMARK_HTML, "html.parser").a["href"]
+    assert [a["href"] for a in soup.select("header .topbar a.wordmark, footer a.wordmark")] == [wordmark_url, wordmark_url]
+    assert soup.select_one("header > :first-child").get("class") == ["topbar", "gutter"]
+    assert not soup.select("#page-top")
     assert not soup.select("details.card, .top, .state-record-heading, h4.name")
     for node in soup.select("[aria-labelledby], [aria-describedby]"):
         for attribute in ("aria-labelledby", "aria-describedby"):
@@ -186,13 +216,59 @@ def test_state_page_metadata_and_links(published_state, with_institute):
     assert published_state["dataset"]["doi"] not in remainder
 
 
+def test_state_footer_is_rendered_root_footer_at_state_depth(published_state, rendered_root, page_parts):
+    record, = published_state["jurisdictions"]
+    page = BeautifulSoup(state_pages.render_state_page(
+        published_state, "GB", render_record(record), SITE_SOURCE, "style.css", **page_parts,
+    ), "html.parser")
+    root = BeautifulSoup(rendered_root, "html.parser")
+    footer = root.select_one("body > footer")
+    assert str(page.footer) == state_pages.fix_depth(str(footer))
+    assert page.footer.find("a", string="Licence note")["href"] == "#licence-note"
+    assert page.footer.find("a", string="Data")["href"] == "../index.html#data"
+    assert page.footer.find("a", string="Follow updates")["href"] == "../feed.xml"
+    assert page.select_one("main #cite").get_text() == published_state["dataset"]["citation"]
+    marked = BeautifulSoup(preview.mark_html(
+        str(page), agent_files.state_page("GB"),
+        {"branch": "test", "commit": "a" * 40, "run_url": "https://example.org/run", "built": "2026-11-25T12:00:00Z", "as_of": "2026-11-25", "version": "2.1.0-dev"},
+        "editor@example.org", ("../data/page.json", "../data/datapackage.json", "mark"),
+    ), "html.parser")
+    assert marked.select_one("#cite").get_text() == preview.NOTICE
+    assert published_state["dataset"]["citation"] not in marked.get_text()
+
+
+@pytest.mark.parametrize("data_ext", [True, False])
+def test_inherited_fragments_remove_script_only_new_tab_attributes(published_state, page_parts, data_ext):
+    record, = published_state["jurisdictions"]
+    parts = {}
+    for name, fragment in page_parts.items():
+        soup = BeautifulSoup(fragment, "html.parser")
+        if name == "citation":
+            link = soup.new_tag("a", href="https://example.org/citation")
+            soup.select_one("#cite").append(link)
+        for link in soup.select("a"):
+            link["aria-describedby"] = "opens-new-tab"
+            link["aria-label"] = "Source, opens in a new tab"
+            if data_ext:
+                link["data-ext"], link["target"], link["rel"] = "1", "_blank", "noopener"
+        if name == "footer":
+            soup.select_one("a")["aria-describedby"] = "licence-note opens-new-tab"
+        parts[name] = str(soup)
+    page = BeautifulSoup(state_pages.render_state_page(
+        published_state, "GB", render_record(record), SITE_SOURCE, "style.css", **parts,
+    ), "html.parser")
+    assert not page.select('[data-ext], [target], [rel="noopener"], [aria-describedby~="opens-new-tab"]')
+    assert not page.select('[aria-label$="opens in a new tab"]')
+    assert page.select_one("footer a.wordmark")["aria-describedby"] == "licence-note"
+
+
 @pytest.mark.parametrize(("kind", "europe", "status", "anchor"), [
     ("supranational", False, "none_identified", "c-gb"),
     ("state", True, "none_identified", "c-gb"),
     ("state", False, "none_identified", "world"),
     ("state", False, "established", "c-gb"),
 ])
-def test_back_link_and_page_data_share_card_rule(published_state, kind, europe, status, anchor):
+def test_back_link_and_page_data_share_card_rule(published_state, page_parts, kind, europe, status, anchor):
     record, = published_state["jurisdictions"]
     record.update(kind=kind, europe_scope=europe, status=status)
     published_state["sources"] = []
@@ -201,7 +277,7 @@ def test_back_link_and_page_data_share_card_rule(published_state, kind, europe, 
     assert shown["card"] is (anchor != "world")
     assert shown["page_path"] == agent_files.state_page("GB")
     assert "card" not in record and "page_path" not in record
-    soup = BeautifulSoup(state_pages.render_state_page(published_state, "GB", render_record(record), SITE_SOURCE, "style.css"), "html.parser")
+    soup = BeautifulSoup(state_pages.render_state_page(published_state, "GB", render_record(record), SITE_SOURCE, "style.css", **page_parts), "html.parser")
     assert soup.select_one(".navtitle")["href"] == "../index.html#" + anchor
     assert soup.find("a", string="See it on the tracker")["href"] == "../index.html#" + anchor
 
@@ -218,12 +294,12 @@ def test_state_style_fonts_and_print():
     assert 'break-inside: avoid' in style
 
 
-def test_write_state_pages_sizes_and_shared_style(tmp_path, published_state):
+def test_write_state_pages_sizes_and_shared_style(tmp_path, published_state, page_parts):
     (tmp_path / "data").mkdir()
     (tmp_path / "data/aisi.json").write_text(json.dumps(published_state), encoding="utf-8")
     record, = published_state["jurisdictions"]
     rendered = {"GB": render_record(record)}
-    report = state_pages.write_state_pages(tmp_path, rendered, SITE_SOURCE)
+    report = state_pages.write_state_pages(tmp_path, rendered, SITE_SOURCE, **page_parts)
     style = (tmp_path / state_pages.STYLE).read_bytes()
     path = agent_files.state_page("GB")
     page = (tmp_path / path).read_bytes()
@@ -272,7 +348,7 @@ def test_card_page_links_and_plain_state_record(published_state, status, sources
         assert long.select_one("h4.name")["title"] == record["name"]
 
 
-def test_address_rule_controls_paths_depth_style_and_preview(monkeypatch, tmp_path, published_state):
+def test_address_rule_controls_paths_depth_style_and_preview(monkeypatch, tmp_path, published_state, page_parts):
     preview = ast.parse((Path(__file__).parents[1] / "scripts/check_preview.py").read_text())
     changed = next(node for node in preview.body if isinstance(node, ast.Assign) and any(isinstance(target, ast.Name) and target.id == "CHANGED_FILES" for target in node.targets))
 
@@ -285,17 +361,18 @@ def test_address_rule_controls_paths_depth_style_and_preview(monkeypatch, tmp_pa
             assert state_pages.STYLE == "places/records/style.css"
             files = eval(compile(ast.Expression(changed.value), "check_preview.py", "eval"), {"state_page": agent_files.state_page})
             assert "places/records/*.html" in files
-            test_write_state_pages_sizes_and_shared_style(tmp_path, published_state)
+            test_write_state_pages_sizes_and_shared_style(tmp_path, published_state, page_parts)
             assert "url(../../assets/fonts/example.woff2)" in state_pages.state_style(SITE_SOURCE)
             page = BeautifulSoup((tmp_path / agent_files.state_page("GB")).read_text(), "html.parser")
             assert page.select_one(".navtitle")["href"] == "../../index.html#c-gb"
+            assert page.footer.find("a", string="Full method")["href"] == "../../method.html"
         finally:
             patch.undo()
             importlib.reload(state_pages)
 
 
 @pytest.mark.parametrize("mode", [None, "all", "none"])
-def test_prerender_defaults_to_every_record(monkeypatch, tmp_path, published_state, mode):
+def test_prerender_defaults_to_every_record(monkeypatch, tmp_path, published_state, rendered_root, page_parts, mode):
     monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "scripts"))
     from scripts import prerender
 
@@ -303,16 +380,22 @@ def test_prerender_defaults_to_every_record(monkeypatch, tmp_path, published_sta
     (tmp_path / "data/aisi.json").write_text(json.dumps(published_state))
     (tmp_path / "index.html").write_text(SITE_SOURCE)
     captured = []
+    inherited = []
 
     def render(dist, chrome, record_ids):
         captured.append(record_ids)
-        return prerender.RenderedPages('<html data-prerendered><template id="page-template"></template></html>', 0, {}, 0, [])
+        return prerender.RenderedPages(rendered_root, 0, {}, 0, [])
+
+    def write(*args, **kwargs):
+        inherited.append(kwargs)
+        return {"pages": 0, "bytes": {}, "style_bytes": 0}
 
     monkeypatch.setattr(sys, "argv", ["prerender.py", "--dist", str(tmp_path)] + (["--state-pages", mode] if mode else []))
     monkeypatch.setattr(prerender, "find_chrome", lambda: "fixture-chrome")
     monkeypatch.setattr(prerender, "browser_slot", lambda *a, **k: nullcontext())
     monkeypatch.setattr(prerender, "render_pages", render)
     monkeypatch.setattr(prerender, "split_map", lambda text, dist: text)
-    monkeypatch.setattr(prerender, "write_state_pages", lambda *a: {"pages": 0, "bytes": {}, "style_bytes": 0})
+    monkeypatch.setattr(prerender, "write_state_pages", write)
     assert prerender.main() == 0
     assert captured == [() if mode == "none" else ("GB",)]
+    assert inherited == ([] if mode == "none" else [page_parts])

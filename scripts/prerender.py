@@ -24,6 +24,8 @@ from functools import partial
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 
+from bs4 import BeautifulSoup
+
 from browser_lock import browser_slot
 from check_page import LOCALE, NOT_RUN, QuietHandler, browser_env, chrome_problem, find_chrome
 from state_pages import write_state_pages
@@ -126,6 +128,20 @@ def prerender(dist: Path, chrome: str) -> str:
     return render_pages(dist, chrome).html
 
 
+def state_page_parts(rendered_html: str) -> dict[str, str]:
+    """Use the rendered frame and citation, excluding the inert hydration copy."""
+    page = BeautifulSoup(rendered_html, "html.parser")
+    for template in page.select("template"):
+        template.decompose()
+    parts = {}
+    for name, selector in (("topbar", "body > header .topbar"), ("footer", "body > footer"), ("citation", "#cite")):
+        nodes = page.select(selector)
+        if len(nodes) != 1:
+            raise ValueError(f"expected one rendered {selector}, found {len(nodes)}")
+        parts[name] = str(nodes[0])
+    return parts
+
+
 def split_map(html: str, dist: Path) -> str:
     """Move each saved map drawing out of the page into assets/map-<layout>.svg and leave an empty <svg> carrying the
     attributes and a data-src URL (versioned by content): the drawing is about a third of the page's bytes and no
@@ -178,7 +194,7 @@ def main() -> int:
     temporary.replace(page)
     print(f"root render: {rendered.root_seconds:.2f} s")
     started = time.perf_counter()
-    report = write_state_pages(args.dist, rendered.states, site_source) if record_ids else {"pages": 0, "bytes": {}, "style_bytes": 0}
+    report = write_state_pages(args.dist, rendered.states, site_source, **state_page_parts(rendered.html)) if record_ids else {"pages": 0, "bytes": {}, "style_bytes": 0}
     write_seconds = time.perf_counter() - started
     milliseconds = [seconds * 1000 for seconds in rendered.per_page_seconds] or [0.0]
     print(f"state pages: {report['pages']} pages, render {rendered.state_seconds:.2f} s "

@@ -62,9 +62,9 @@ def state_style(site_source: str) -> str:
     return css + STATE_STYLE
 
 
-def fix_depth(card_html: str) -> str:
+def fix_depth(fragment_html: str) -> str:
     """Keep local anchors local; other root-page links go back to the tracker."""
-    fragment = BeautifulSoup(card_html, "html.parser")
+    fragment = BeautifulSoup(fragment_html, "html.parser")
     ids = {tag["id"] for tag in fragment.find_all(id=True)}
     for tag in fragment.find_all(True):
         for attribute in ("href", "src"):
@@ -81,8 +81,28 @@ def fix_depth(card_html: str) -> str:
     return str(fragment)
 
 
-def render_state_page(published: dict, record_id: str, rendered: dict, site_source: str, style_url: str) -> str:
-    """A complete state record with the method page's masthead and licences."""
+def static_fragment(fragment_html: str, *, drop_id: bool = False) -> str:
+    """Inherited links open in place without the main page's new-tab script or description."""
+    fragment = BeautifulSoup(fragment_html, "html.parser")
+    if drop_id:
+        fragment.find(True).attrs.pop("id", None)
+    for link in fragment.select("a"):
+        described = link.get("aria-describedby", "").split()
+        if link.has_attr("data-ext") or "opens-new-tab" in described:
+            for attribute in ("data-ext", "target", "rel"):
+                link.attrs.pop(attribute, None)
+            described = [target for target in described if target != "opens-new-tab"]
+            if described:
+                link["aria-describedby"] = " ".join(described)
+            else:
+                link.attrs.pop("aria-describedby", None)
+            if link.has_attr("aria-label"):
+                link["aria-label"] = link["aria-label"].removesuffix(", opens in a new tab")
+    return fix_depth(str(fragment))
+
+
+def render_state_page(published: dict, record_id: str, rendered: dict, site_source: str, style_url: str, *, topbar: str, footer: str, citation: str) -> str:
+    """A complete state record with the main page's rendered frame and citation."""
     dataset = published["dataset"]
     record = next(j for j in published["jurisdictions"] if j["id"] == record_id)
     institutes = {i["id"]: i for i in published["institutes"]}
@@ -119,7 +139,8 @@ def render_state_page(published: dict, record_id: str, rendered: dict, site_sour
         + fix_depth("".join(fonts))
         + f'<link rel="stylesheet" href="{html.escape(style_url, quote=True)}">'
         '</head><body class="state-page"><header class="masthead">'
-        '<nav class="secnav gutter" aria-label="Site"><div class="measure">'
+        + static_fragment(topbar, drop_id=True)
+        + '<nav class="secnav gutter" aria-label="Site"><div class="measure">'
         f'<a href="{html.escape(back, quote=True)}" class="navtitle" aria-label="Back to the tracker"><span class="long">AI Security Institutes</span><span class="short">AISIs</span></a>'
         '<button type="button" class="btn ico i-theme theme-toggle" id="theme-toggle" aria-label="Theme: follows system"></button></div></nav>'
         f'<div class="panel gutter"><div class="measure"><div class="state-heading"><h1 id="{heading_id}">{html.escape(record["name"])}</h1>'
@@ -133,18 +154,16 @@ def render_state_page(published: dict, record_id: str, rendered: dict, site_sour
         f'<a href="{html.escape(rendered["correctionHref"], quote=True)}">Suggest a correction</a> · '
         f'<a href="{html.escape(back, quote=True)}">See it on the tracker</a> · '
         f'<a href="{DEPTH}method.html">Full method</a></p>'
-        '</div></main><footer class="gutter"><div class="measure" id="foot">'
-        f'<p class="running-text">Code: MIT; data, page text and documentation: {html.escape(dataset["license"])}</p>'
-        f'<p class="running-text">{html.escape(dataset["license_note"])}</p>'
-        f'<p class="cite running-text" id="cite">{html.escape(dataset["citation"])}</p>'
-        '</div></footer>'
+        + static_fragment(citation)
+        + '</div></main>'
+        + static_fragment(footer)
         + THEME_SCRIPT
         + PRINT_SCRIPT
         + '</body></html>\n'
     )
 
 
-def write_state_pages(dist: Path, rendered: dict[str, dict], site_source: str) -> dict:
+def write_state_pages(dist: Path, rendered: dict[str, dict], site_source: str, *, topbar: str, footer: str, citation: str) -> dict:
     """Write selected records beside the tracker and report their UTF-8 sizes."""
     published = json.loads((dist / "data/aisi.json").read_text(encoding="utf-8"))
     style = state_style(site_source).encode("utf-8")
@@ -155,7 +174,7 @@ def write_state_pages(dist: Path, rendered: dict[str, dict], site_source: str) -
     sizes = {}
     for record_id, card in rendered.items():
         path = state_page(record_id)
-        page = render_state_page(published, record_id, card, site_source, style_url).encode("utf-8")
+        page = render_state_page(published, record_id, card, site_source, style_url, topbar=topbar, footer=footer, citation=citation).encode("utf-8")
         (dist / path).parent.mkdir(parents=True, exist_ok=True)
         (dist / path).write_bytes(page)
         sizes[path] = len(page)

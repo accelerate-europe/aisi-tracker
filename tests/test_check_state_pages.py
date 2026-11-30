@@ -7,6 +7,7 @@ import pytest
 from bs4 import BeautifulSoup
 
 from scripts import agent_files, check_page
+from scripts.wordmark import WORDMARK_HTML
 
 
 @pytest.fixture
@@ -41,13 +42,14 @@ def built_state(tmp_path):
       <link rel="icon" href="{relative("favicon.svg")}">
       <link rel="alternate" type="application/json" href="{api}">
       <link rel="stylesheet" href="{relative("assets/style.css")}?v=123#style">
-      </head><body><header><a class="navtitle" href="{back}">Back to the tracker</a>
-      <div class="state-heading"><h1 id="state-name">United Kingdom</h1><span class="smark"><i></i><span>Established</span></span></div></header>
+      </head><body><header><div class="topbar">{WORDMARK_HTML}</div><a class="navtitle" href="{back}">Back to the tracker</a>
+      <div class="state-heading"><h1 id="state-name">United Kingdom</h1><span class="smark"><i class="sw st-established" aria-hidden="true"><svg><circle class="status-fill"></circle></svg></i><span>Established</span></span></div></header>
       <main><div class="measure"><article class="card" id="c-gb" aria-labelledby="state-name"><a href="#c-gb">Record</a></article>
       <p class="running-text"><a href="{api}" download>Download this record (JSON)</a>
       <a href="mailto:editor@example.org">Suggest a correction</a>
       <a href="{back}">See it on the tracker</a><a href="{relative("method.html")}">Full method</a></p>
-      </div></main><footer><p>Code: MIT</p></footer></body></html>''', encoding="utf-8")
+      <p class="cite running-text" id="cite">Citation. <a href="https://doi.org/10.5281/zenodo.123456">DOI</a></p>
+      </div></main><footer><div class="foot-id">{WORDMARK_HTML}<div id="foot"><p>Code: MIT</p></div></div></footer></body></html>''', encoding="utf-8")
     return tmp_path, data, path
 
 
@@ -62,6 +64,23 @@ def test_state_page_frame_and_headings(built_state, change, problem):
     path.write_text(str(soup), encoding="utf-8")
     errors = check_page.check_state_pages(dist, data)
     assert any(problem in error for error in errors), errors
+
+
+@pytest.mark.parametrize("region", ["header", "footer"])
+@pytest.mark.parametrize("change", ["missing", "wrong-url", "duplicate"])
+def test_state_page_requires_ae_wordmark_links(built_state, region, change):
+    dist, data, path = built_state
+    soup = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
+    link = soup.select_one(f"{region} a.wordmark")
+    if change == "missing":
+        link.decompose()
+    elif change == "wrong-url":
+        link["href"] = "https://example.org/"
+    else:
+        link.insert_after(BeautifulSoup(WORDMARK_HTML, "html.parser").a)
+    path.write_text(str(soup), encoding="utf-8")
+    errors = check_page.check_state_pages(dist, data)
+    assert any(f"expected one AE wordmark in {region}" in error for error in errors), errors
 
 
 def test_state_pages_pass(built_state):
