@@ -354,6 +354,8 @@ MEASURE = "key => {\n" + RULE_HELPERS + r"""
   const checked = new Set();
   for (const {e} of texts) {
     if (checked.has(e)) continue; checked.add(e);
+    // The owner exempted AE's wordmark as a logo on 30 Nov 2026 (WCAG 1.4.3 logo exception).
+    if (e.closest('.wordmark')) continue;
     const s = style(e); let pairs = [{ink: colour(s.color), ground: [0, 0, 0, 0]}], unknown = false;
     for (let a = e; a; a = a.parentElement) {
       const cs = style(a), paints = background(cs);

@@ -2,9 +2,11 @@
 
 import json
 import subprocess
+from types import SimpleNamespace
 
 import pytest
 
+from scripts import check_page
 from scripts.walk import INSTALL, MEASURE, RULE_HELPERS, group_findings, report, signature, write_result
 
 
@@ -118,6 +120,71 @@ def test_contrast_takes_worst_stop_including_nonuniform_and_translucent_gradient
     """, COLOURS)
     assert result["ratios"] == pytest.approx([1, 4.4780894536, 3.9766530249])
     assert result["worst"] == 1
+
+
+@pytest.mark.parametrize("checker", ["gate", "walk"])
+@pytest.mark.parametrize("host, tag", [("header", "a"), ("footer", "span")])
+@pytest.mark.parametrize("logo", [True, False])
+def test_text_contrast_exempts_only_wordmark_descendants(checker, host, tag, logo):
+    fixture = r"""
+      const nodes = [], defaults = {
+        color: 'rgb(222, 147, 88)', backgroundColor: 'rgba(0, 0, 0, 0)', backgroundImage: 'none',
+        opacity: '1', visibility: 'visible', fontSize: '16px', fontWeight: '400',
+        clipPath: 'none', clip: 'auto', position: 'static', overflowX: 'visible', overflowY: 'visible'
+      };
+      const element = (tag, classes, parentElement, textContent = '', styles = {}) => {
+        const e = {localName: tag, tagName: tag.toUpperCase(), classList: classes.split(' ').filter(Boolean),
+          parentElement, textContent, childNodes: textContent ? [{nodeType: 3, textContent}] : [],
+          styles: {...defaults, ...styles}, matches: () => false,
+          getClientRects: () => [{width: 200, height: 24}],
+          getBoundingClientRect: () => ({width: 200, height: 24}),
+          closest(selectors) {
+            for (let n = this; n; n = n.parentElement)
+              if (selectors.split(',').some(selector => {
+                const s = selector.trim();
+                return s.startsWith('.') ? n.classList.includes(s.slice(1)) : n.localName === s;
+              })) return n;
+            return null;
+          }
+        };
+        nodes.push(e); return e;
+      };
+      const body = element('body', '', null, '', {backgroundColor: 'rgb(243, 237, 228)'});
+      const host = element(data.host, '', body), mark = element(data.tag, data.logo ? 'wordmark' : '', host);
+      element('span', 'wm', mark, 'Accelerate Europe');
+      element('sup', '', mark, '★', {opacity: '.8'});
+      element('span', 'wm ordinary', host, 'Ordinary orange');
+      const getComputedStyle = e => e.styles, style = getComputedStyle;
+      // Only RGB colours occur in this fixture; keep the production compositing and contrast maths.
+      const context = {
+        clearRect() {}, fillRect() {},
+        getImageData() {
+          const c = this.fillStyle.match(/[\d.]+/g).map(Number);
+          return {data: [...c.slice(0, 3), Math.round((c[3] ?? 1) * 255)]};
+        }
+      };
+      const document = {querySelectorAll: () => nodes, createElement: () => ({getContext: () => context})};
+      const CSS = {supports: () => true};
+    """
+    data = {"host": host, "tag": tag, "logo": logo}
+    if checker == "gate":
+        page = SimpleNamespace(evaluate=lambda source, limits: javascript(
+            "return (" + source + ")(data.limits);", {**data, "limits": limits}, source=fixture,
+        ))
+        errors = check_page.check_text_contrast(page)
+    else:
+        # Run the walk's contrast pass on the same visible text nodes, without its layout probes.
+        start = MEASURE.index("  const canvas =")
+        end = MEASURE.index("  for (const e of document.querySelectorAll('*'))", start)
+        errors = javascript(
+            "const texts = nodes.filter(e => e.childNodes.length).map(e => ({e})), errors = [];"
+            "const add = (rule, e, message) => errors.push(e.textContent + ': ' + message);"
+            + MEASURE[start:end] + "return errors;", data, source=RULE_HELPERS + fixture,
+        )
+    assert len(errors) == (1 if logo else 3), errors
+    assert any("Ordinary orange" in error and "2.14:1" in error and "needs 4.5:1" in error for error in errors)
+    for text in ("Accelerate Europe", "★"):
+        assert any(text in error for error in errors) is (not logo), errors
 
 
 def test_paired_compositing_preserves_ancestor_opacity_and_deduplicates():

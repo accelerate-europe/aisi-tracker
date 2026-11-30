@@ -5317,7 +5317,7 @@ def check_text_contrast(page) -> list[str]:
     text's colour and the backgrounds behind it composited as the browser paints them (PAINT_JS), opacity groups
     and uniform tint gradients included. Measured on the rendered colours, so a token that drifts fails even where other checks only compare an
     element with the token. Skipped: text where a background image or gradient shows through (no single background;
-    imageShows), screen-reader-only text clipped to nothing, svg text, and genuinely disabled controls and their labels
+    imageShows), screen-reader-only text clipped to nothing, svg text, AE's wordmark (logo), and genuinely disabled controls and their labels
     (WCAG exempts inactive components). In both themes: the colours are the theme's."""
     found = page.evaluate("limits => {" + CONTRAST_JS + PAINT_JS + SURFACE_PAINT_JS + """
       const rgba = c => { const [r, g, b, a] = rgb(c); return [r, g, b, a / 255]; };
@@ -5329,6 +5329,8 @@ def check_text_contrast(page) -> list[str]:
       const bad = new Map();
       for (const node of document.querySelectorAll('body *')) {
         if (!node.getClientRects().length || node.closest('svg') || inactive(node)) continue;
+        // The owner exempted AE's wordmark as a logo on 30 Nov 2026 (WCAG 1.4.3 logo exception).
+        if (node.closest('.wordmark')) continue;
         if (![...node.childNodes].some(c => c.nodeType === 3 && c.textContent.trim())) continue;
         const s = getComputedStyle(node);
         if (s.visibility !== 'visible' || clippedAway(node)) continue;
