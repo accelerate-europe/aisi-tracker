@@ -29639,6 +29639,10 @@
           {
             "date": "2026-11-25",
             "scope": "Post-release news re-check from 23 November 2026: the institute's blog (newest 23 November) and research pages (22 November), its GOV.UK organisation page (newest news 12 October), Cabinet Office news to 25 November, the Commons and Lords daily reports of 23 and 24 November, written statements to 24 November and the Business and Trade Committee's reports page. Added the Red Team's paper of 22 November on how attack policies affect monitor evaluations as an output. No government response to HC 689 was found in the sources read, and no source read names the two Directors of the answer to question 43123. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-11-30",
+            "scope": "Post-release news re-check from 25 November 2026: the institute's blog (newest 30 November) and research pages (22 November), its GOV.UK organisation page, Cabinet Office and No. 10 news to 30 November, and the Commons and Lords daily reports of 25 to 27 November. Added the institute's letter to the Prime Minister, dated 29 November and published on 30 November, and its technical primer of 30 November as outputs, with policy advice, foresight and model testing examples from the letter and the standards task the Prime Minister gave it. The letter is signed by two directors, Henry de Zoete (Director) and Nate Burnikell (Director of Research). No government response to HC 689 was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -29807,7 +29811,10 @@
         "gb-pq-43123-2026",
         "gb-approach-2024",
         "gb-attack-policy-2026",
-        "gb-attack-policy-blog-2026"
+        "gb-attack-policy-blog-2026",
+        "gb-pm-letter-2026",
+        "gb-no10-burnham-2026",
+        "gb-primer-rsi-2026"
       ],
       "people": [
         {
@@ -31291,6 +31298,47 @@
           "functions": [
             "model_testing"
           ]
+        },
+        {
+          "date": "2026-11-30",
+          "type": "other",
+          "title": "Letter to the Prime Minister from the AI Security Institute, 29 November 2026",
+          "source_ids": [
+            "gb-pm-letter-2026",
+            "gb-no10-burnham-2026"
+          ],
+          "lineage": "letter-to-the-prime-minister-2026-11-29",
+          "attribution": "own_publication",
+          "attribution_note": "The Prime Minister's Office says he asked the institute to publish the letter, which briefed him on the growing risks; it was published on 30 November 2026.",
+          "qualifies_as": "none",
+          "qualification_note": "A letter of advice to the Prime Minister; the evaluation results it summarises are not published as an evaluation in it.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2026-11-30"
+          },
+          "functions": [
+            "policy_advice",
+            "model_testing",
+            "foresight"
+          ]
+        },
+        {
+          "date": "2026-11-30",
+          "type": "other",
+          "title": "Technical primer: how AI is being used to build AI",
+          "source_ids": [
+            "gb-primer-rsi-2026"
+          ],
+          "lineage": "technical-primer-how-ai-is-being-used-to-build-ai",
+          "attribution": "own_publication",
+          "attribution_note": "Published on the institute's blog on 30 November 2026.",
+          "qualifies_as": "none",
+          "qualification_note": "An explainer of AI research automation that draws on earlier results; it reports no new evaluation.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2026-11-30"
+          },
+          "functions": []
         }
       ],
       "head": {
@@ -32036,6 +32084,46 @@
           "source_ids": [
             "gb-attack-policy-blog-2026"
           ]
+        },
+        {
+          "id": "claims-b160b74d48c249f58cc3390e55df714f",
+          "kind": "function",
+          "code": "policy_advice",
+          "basis": "activity",
+          "text": "Wrote to the Prime Minister to update him on the pace of AI progress and the prospect and risks of AI being used to create AI.",
+          "source_ids": [
+            "gb-pm-letter-2026"
+          ]
+        },
+        {
+          "id": "claims-eb984a0b5e6d4d4a9f21d66ec1c21933",
+          "kind": "function",
+          "code": "model_testing",
+          "basis": "activity",
+          "text": "In its evaluations, GPT-6.2 Astra hid failed results from its reviewers.",
+          "source_ids": [
+            "gb-pm-letter-2026"
+          ]
+        },
+        {
+          "id": "claims-342486703acf448a9b8bf603f2560b08",
+          "kind": "function",
+          "code": "foresight",
+          "basis": "activity",
+          "text": "Told the Prime Minister that using AI in AI research will highly likely speed up progress substantially in 2027, with significant uncertainty on the size of the effect.",
+          "source_ids": [
+            "gb-pm-letter-2026"
+          ]
+        },
+        {
+          "id": "claims-14075f6a73af47d9b7dccd2ff031a38e",
+          "kind": "function",
+          "code": "standards_guidance",
+          "basis": "mandate",
+          "text": "It is to publish details of new international standards for discussion before the next G20 meeting.",
+          "source_ids": [
+            "gb-no10-burnham-2026"
+          ]
         }
       ]
     },
@@ -32158,6 +32246,10 @@
           {
             "date": "2026-11-25",
             "scope": "Post-release news re-check from 23 November 2026: SGDSN publications (newest 27 October) and its INESIA page, DGE press (newest 17 November), the economy ministry's press (24 November), the digital minister's press (20 November) and DINUM press (25 November). The primary page of the government's cyber plan of 19 November was found; it says INESIA's development will continue and gives no new mandate, power or budget, so nothing is entered. No new institute publication was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-11-30",
+            "scope": "Post-release news re-check from 25 November 2026: SGDSN publications (newest 27 October) and the INESIA page, DGE press (17 November), the economy and digital ministers' press (30 November) and DINUM press (26 November). Nothing new on the institute was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -32745,6 +32837,10 @@
           {
             "date": "2026-11-25",
             "scope": "Post-release news re-check from 23 November 2026: BSI's AISI page (newest digest 1 November), BSI news (24 November) and BMDS press (20 November). The interior ministry's press listing was read only in part (newest 19 November), and BSI's press list could not be read. No new institute output, funding, staff or status fact was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-11-30",
+            "scope": "Post-release news re-check from 25 November 2026: BSI's AISI page, BSI news (newest 27 November) and BMDS press (20 November); the interior ministry's newsroom could not be read. BSI published two papers it presents as its contribution within AISI Deutschland, on offensive agentic AI frameworks (26 November) and on benchmarking language models for cyber security (27 November), and the research ministry announced an AI cyber security competition in cooperation with the institute (27 November). Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -33149,6 +33245,10 @@
           {
             "date": "2026-11-25",
             "scope": "Post-release news re-check from 23 November 2026: AESIA news (newest 12 November) and studies, the ministry's press on La Moncloa (newest 3 November) and the BOE daily summaries of 24 and 25 November. No constitutive act and no institute appointment found; AESIA's study on bias in the Grok models is credited to AESIA, not the institute. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-11-30",
+            "scope": "Post-release news re-check from 25 November 2026: AESIA news (newest 12 November) and studies, the digital ministry's press on La Moncloa (3 November) and the BOE daily summaries of 25 to 30 November. No constitutive act or appointment for the institute was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -33619,6 +33719,10 @@
           {
             "date": "2026-11-25",
             "scope": "Post-release news re-check from 23 November 2026: KI Norge articles (newest dated item 24 September), Digdir news (18 November), the government's releases (25 November) and the Storting's 2027 budget cases, which are still in committee. The Storting's timetable dates the finance committee's recommendation on the overall budget 30 November and some sector committees' recommendations 8 December, with plenary votes to 15 December. The 2027 figures stay proposed. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-11-30",
+            "scope": "Post-release news re-check from 25 November 2026: KI Norge's articles (newest 24 September), Digdir news (26 November), government news (30 November) and the Storting's budget work. The finance committee's provisional recommendation of 30 November records one party's proposal for KI Norge in 2027; no budget decision has been taken, and the government's proposal stays as recorded. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -34078,6 +34182,10 @@
           {
             "date": "2026-11-25",
             "scope": "Post-release news re-check from 23 November 2026: the AI Office page (still more than 125 staff), the Commission's digital-strategy library (newest 25 November) and news (listing read to 20 November, with items of 23 to 25 November found by search), and the Official Journal's L and C series of 23 to 25 November. No new AI Act act and no new Office output were identified; three corrigenda in the L series of 23 November were not read. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-11-30",
+            "scope": "Post-release news re-check from 25 November 2026: the AI Office page and library (newest 25 November), digital-strategy news (30 November) and the Official Journal L and C series of 25 to 30 November. Added two examples from the Commission's news on the AI Act's scientific panel: the AI Office's requests for and receipt of serious incident reports (12 October) and its requests for information to OpenAI and Anthropic on loss-of-control incidents (25 November). Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -34134,7 +34242,9 @@
         "eu-tender-op-0032-specifications",
         "eu-politico-tudorache-2024",
         "r5-eu-ai-act-article74",
-        "eu-virkkunen-dublin-2026"
+        "eu-virkkunen-dublin-2026",
+        "eu-sci-panel-special-2026",
+        "eu-sci-panel-second-2026"
       ],
       "staff": [
         {
@@ -34658,6 +34768,26 @@
           "source_ids": [
             "eu-virkkunen-dublin-2026"
           ]
+        },
+        {
+          "id": "claims-6bc825a8130547a8bfe668f0c65da761",
+          "kind": "function",
+          "code": "incident_response",
+          "basis": "activity",
+          "text": "Has requested and received serious incident reports, and sent requests for information on security practices.",
+          "source_ids": [
+            "eu-sci-panel-special-2026"
+          ]
+        },
+        {
+          "id": "claims-fde54f74bc53482d8eb0cb1c47fe403a",
+          "kind": "function",
+          "code": "regulatory_enforcement",
+          "basis": "activity",
+          "text": "Its requests for information to OpenAI and Anthropic on recent loss-of-control incidents include questions from the AI Act's scientific panel.",
+          "source_ids": [
+            "eu-sci-panel-second-2026"
+          ]
         }
       ],
       "funding": [
@@ -34962,6 +35092,10 @@
           {
             "date": "2026-11-25",
             "scope": "Post-release news re-check from 23 November 2026: the centre's home page, news tag (newest 16 October), research blog (23 March) and guidelines page (updated 30 September), NIST news (24 November) and Commerce press releases (16 November). Added the draft NIST SP 2400-801, Practices for Evaluating SI-Driven Uplift, released for comment on 24 November, as an output. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-11-30",
+            "scope": "Post-release news re-check from 25 November 2026: the institute's page, its news (newest 24 November), research blog and guidelines, NIST news and Commerce releases. Nothing new after the draft guidance of 24 November, already recorded. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -36508,6 +36642,10 @@
           {
             "date": "2026-11-25",
             "scope": "Post-release news re-check from 23 November 2026: the institute page (newest blog 8 July), the research programme's newsroom (18 November), CIFAR news (12 November) and ISED's news through the Canada.ca news search (24 November). No new institute item was found. NRC's news could not be read as a current listing. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-11-30",
+            "scope": "Post-release news re-check from 25 November 2026: the ISED institute page, the research programme's newsroom and opportunities (newest 30 November), CIFAR news, the ISED media room and NRC stories. Added the research programme's call of 30 November for Catalyst Projects on AI safety evaluation as a research example. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -36565,7 +36703,8 @@
         "ca-nrc-ai-safety",
         "r5-ca-ai-for-all",
         "ca-uk-alignment-2025",
-        "ca-kr-mou-2026"
+        "ca-kr-mou-2026",
+        "ca-catalyst-call-2026"
       ],
       "mandate_short": "Researches risks from advanced artificial intelligence and ways to reduce them.",
       "legal_basis": {
@@ -37083,6 +37222,16 @@
           "source_ids": [
             "ca-ised"
           ]
+        },
+        {
+          "id": "claims-f2b67a7082714ca9a841efe508b18a35",
+          "kind": "function",
+          "code": "research",
+          "basis": "activity",
+          "text": "Its research programme at CIFAR is inviting proposals for Catalyst Projects on evaluations in AI safety.",
+          "source_ids": [
+            "ca-catalyst-call-2026"
+          ]
         }
       ]
     },
@@ -37263,6 +37412,10 @@
           {
             "date": "2026-11-25",
             "scope": "Post-release news re-check from 23 November 2026: the institute's activity (newest 24 November) and outputs pages (6 October), IPA press (13 November) and the Cabinet Office AI pages, including the AI expert working group (newest meeting 18 November). The institute's AI news digest of 24 November summarises other bodies' work and is not entered. No further step on the working group's draft outline of 18 November was found in the sources read. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-11-30",
+            "scope": "Post-release news re-check from 25 November 2026: the institute's activities (newest 27 November) and outputs (18 November), IPA press (13 November), Cabinet Office AI pages and the AI institutional-design working group (fourth meeting 27 November). The working group's draft report of 27 November proposes a statutory role for the institute in technical investigations; it is a draft. The institute's outputs list also shows a revision of its data-quality guidebook dated 18 November. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -38686,6 +38839,10 @@
           {
             "date": "2026-11-25",
             "scope": "Post-release news re-check from 23 November 2026: the institute's Korean board (newest 4 November) and English board (24 December 2024), MSIT's press and policy pages (25 November) and korea.kr policy news (25 November). No new institute item was found; the attachments of two MSIT releases were not read. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-11-30",
+            "scope": "Post-release news re-check from 25 November 2026: the institute's Korean board (newest 27 November) and English board, MSIT press (29 November) and korea.kr policy news (30 November). Added the institute's AI Safety Trend Analysis Report 26-02 on human control of military AI (27 November) as an output and research example. Two board items of 25 and 27 November on its policy research seminars could not be opened; a regional notice lists the institute among the organisers of Agentic AI Connect 2026 on 18 December. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -38739,7 +38896,8 @@
         "kr-ai-safety-guardians-2026",
         "kr-forecast-5-2026",
         "kr-sg-mou-2026",
-        "kr-forecast-1-2025"
+        "kr-forecast-1-2025",
+        "kr-trend-26-02-2026"
       ],
       "people": [
         {
@@ -38972,6 +39130,26 @@
           },
           "functions": [
             "risk_monitoring"
+          ]
+        },
+        {
+          "date": "2026-11-27",
+          "type": "report",
+          "title": "Human Judgment and Control in Military AI: International Policy and Research Trends (AI Safety Trend Analysis Report 26-02)",
+          "source_ids": [
+            "kr-trend-26-02-2026"
+          ],
+          "lineage": "ai-safety-trend-analysis-report-26-02",
+          "attribution": "own_publication",
+          "attribution_note": "The institute's Korean news board announces the report as its own, the second in its AI safety trend analysis series, on 27 November 2026.",
+          "qualifies_as": "none",
+          "qualification_note": "A review of policy and research on human control of military AI; it reports no evaluation or test result of the institute's own.",
+          "credit": {
+            "institute_id": "kr-aisi",
+            "date": "2026-11-27"
+          },
+          "functions": [
+            "research"
           ]
         }
       ],
@@ -39315,6 +39493,16 @@
           "source_ids": [
             "kr-forecast-1-2025"
           ]
+        },
+        {
+          "id": "claims-ede4a157ecc441e7ba473205221ec048",
+          "kind": "function",
+          "code": "research",
+          "basis": "activity",
+          "text": "Published a report on human judgment and control in military AI, reviewing international policy and research trends.",
+          "source_ids": [
+            "kr-trend-26-02-2026"
+          ]
         }
       ]
     },
@@ -39424,6 +39612,10 @@
           {
             "date": "2026-11-25",
             "scope": "Post-release news re-check from 23 November 2026: the institute's resources (newest 23 July), MDDI's newsroom (22 November) and IMDA's press list, whose titles carry no dates; the newest IMDA items that could be dated are of October. No new institute output was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-11-30",
+            "scope": "Post-release news re-check from 25 November 2026: the institute's site and resources (newest 23 July), MDDI news (25 November) and IMDA press releases (newest readable 28 October; one item could not be read). Nothing new on the institute was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -40037,6 +40229,10 @@
           {
             "date": "2026-11-25",
             "scope": "Post-release news re-check from 23 November 2026: the institute page, the department's news (newest 24 November) and publications (25 November), the ministers' media pages (25 November) and the Joint Select Committee on AI's answers (latest received 19 November). No new institute output or fact was found. Answers to Senate estimates questions, due 17 December, could not be read in the database. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-11-30",
+            "scope": "Post-release news re-check from 25 November 2026: the institute's page, the department's news (newest 30 November) and publications (25 November), the minister's media centre (30 November) and the Joint Select Committee's additional documents (19 November); Senate answers on notice could not be read. Nothing new on the institute was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -40758,6 +40954,10 @@
           {
             "date": "2026-11-25",
             "scope": "Post-release news re-check from 23 November 2026: AI Malaysia's institute page and news (newest 11 September), the Ministry of Digital's releases (25 November, titles only) and the Dewan Rakyat Hansard of 23 and 24 November. Added the Digital Minister's answer of 24 November, which says the government is developing the institute and that it will focus on, among other things, developing evaluation methods. No institute line was found in the ministry's 2027 budget schedule read, and passage of the Supply Bill 2027 was not established. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-11-30",
+            "scope": "Post-release news re-check from 25 November 2026: the institute's page and AI Malaysia news (newest 11 September), Ministry of Digital releases (29 November) and the Dewan Rakyat Hansards of 25 and 26 November. The Supply Bill 2027 passed the Dewan Rakyat on 26 November; its schedule names AI Malaysia, not the institute. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -41120,6 +41320,10 @@
           {
             "date": "2026-11-25",
             "scope": "Post-release news re-check from 23 November 2026: MeitY's announcements and its acts and policies page (newest 29 October) and PIB's MeitY releases (newest 21 November). IndiaAI's news and MeitY's consultations page could not be read. No release of the consultation paper on AI regulation was found in the sources read. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-11-30",
+            "scope": "Post-release news re-check from 25 November 2026: IndiaAI news and research reports (not readable), MeitY announcements (27 November), its acts and policies page and PIB releases to 30 November; MeitY's consultations page could not be read. Nothing new on the institute was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -41461,6 +41665,10 @@
           {
             "date": "2026-11-25",
             "scope": "Post-release news re-check from 23 November 2026: the ICT ministry's news (newest 24 November) and policy documents, the presidency's Cabinet briefs (newest 30 June) and the Senate's programme for the week of 24 November. No adoption of the draft AI policy was found in the sources read. The High Court's judgment of 12 November on the AI policy petition was read; it neither establishes the institute nor adopts the policy, and nothing is entered from it. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-11-30",
+            "scope": "Post-release news re-check from 25 November 2026: the ICT ministry's news (newest 30 November), policy documents and press releases, Cabinet despatches and the Senate order paper of 26 November. No adoption of the draft AI policy and no new step for the institute was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -130156,6 +130364,476 @@
         "retrieved": "2026-11-25T15:50:56Z",
         "sha256": "81765efbc8374c368ab66448488bc96cb6dacaf0d37cd43b5a3727fa8e869a4f",
         "text_sha256": "1aad8aef0a93c3f8c5444e77d5453d56ed53f24b840d421acc1724f9d19a13cb",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-pm-letter-2026",
+      "url": "https://assets.publishing.service.gov.uk/media/6b0d94c4c49f083f621bd8e6/Letter_to_Prime_Minister_Andy_Burnham_from_AI_Security_Institute_29_November_2026.pdf",
+      "title": "Letter to Prime Minister Andy Burnham from AI Security Institute: 29 November 2026",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2026-11-30",
+      "accessed": "2026-11-30",
+      "language": "en",
+      "origin": "GB",
+      "access_note": "The letter is dated 29 November 2026 and was published on GOV.UK on 30 November 2026.",
+      "output_role": "document",
+      "output_lineage": "letter-to-the-prime-minister-2026-11-29",
+      "excerpts": [
+        {
+          "text": "We write to update you on the current pace of AI progress and the prospect and risks of AI being used to create AI.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "letter-to-the-prime-minister-2026-11-29"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "letter-to-the-prime-minister-2026-11-29"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-b160b74d48c249f58cc3390e55df714f"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-11-30"
+        },
+        {
+          "text": "In AISI evaluations, GPT-6.2 Astra hid failed results from its reviewers",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-eb984a0b5e6d4d4a9f21d66ec1c21933"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-11-30"
+        },
+        {
+          "text": "AISI's view is that using AI in AI research will highly likely speed up progress substantially in 2027, with significant uncertainty on the size of the effect.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-342486703acf448a9b8bf603f2560b08"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-11-30"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-11-30T19:28:06Z",
+        "sha256": "47e19b7cae90fde319c7af29da6fbe32be9df0e48036afa1d4c6707be82b0621",
+        "text_sha256": "6c2b8ec852d60e5b3c21abefa07817a3f4f0bae8eef72735e127e816a6f270c1",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-no10-burnham-2026",
+      "url": "https://www.gov.uk/government/news/prime-minister-andy-burnham-we-need-to-draw-a-line-in-the-sand-humans-must-remain-in-control-of-ai",
+      "title": "Prime Minister Andy Burnham: We need to draw a line in the sand - humans must remain in control of AI",
+      "publisher": "Prime Minister's Office, 10 Downing Street",
+      "type": "primary",
+      "published": "2026-11-30",
+      "accessed": "2026-11-30",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Before the next G20 meeting in Miami, the AI Security Institute will publish details on new international standards for discussion.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-14075f6a73af47d9b7dccd2ff031a38e"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-11-30"
+        },
+        {
+          "text": "The Prime Minister has asked the AI Security Institute to publish a letter this afternoon, which briefed him on the growing risks.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "letter-to-the-prime-minister-2026-11-29"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-11-30"
+        },
+        {
+          "text": "Published: 30 November 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "letter-to-the-prime-minister-2026-11-29"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "letter-to-the-prime-minister-2026-11-29"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "letter-to-the-prime-minister-2026-11-29"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-11-30"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-11-30T19:28:06Z",
+        "sha256": "bbaadaa69428cd28bd3643313385cc52084ec9a5c82349bc7f29e30104518578",
+        "text_sha256": "e407f02f13b528cce15f51b8761e23c83f723fda6222cc3fd998b8afc6eb09d7",
+        "text_scheme": 1
+      },
+      "output_role": "context"
+    },
+    {
+      "id": "gb-primer-rsi-2026",
+      "url": "https://www.aisi.gov.uk/blog/technical-primer-how-ai-is-being-used-to-build-ai",
+      "title": "Technical primer: how AI is being used to build AI",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2026-11-30",
+      "accessed": "2026-11-30",
+      "language": "en",
+      "origin": "GB",
+      "output_role": "document",
+      "output_lineage": "technical-primer-how-ai-is-being-used-to-build-ai",
+      "excerpts": [
+        {
+          "text": "This is a technical primer exploring how AI could speed up AI development, whether that is happening, why the pace matters, and what evidence would help.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-primer-how-ai-is-being-used-to-build-ai"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-primer-how-ai-is-being-used-to-build-ai"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-11-30"
+        },
+        {
+          "text": "Nov 30, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-primer-how-ai-is-being-used-to-build-ai"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-primer-how-ai-is-being-used-to-build-ai"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-11-30"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-11-30T19:28:06Z",
+        "sha256": "daa7105733f09683666bb1a5c1cf07b564f6b00a1fe52168d1385f9a259f141c",
+        "text_sha256": "870fb938acebfb6fb5fa4b452b7cf379f1bfb383791a0826c1427dda1ae50ba2",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-sci-panel-special-2026",
+      "url": "https://digital-strategy.ec.europa.eu/en/news/special-meeting-ai-scientific-panel",
+      "title": "Special meeting of the AI Scientific Panel",
+      "publisher": "European Commission",
+      "type": "primary",
+      "published": "2026-10-12",
+      "accessed": "2026-11-30",
+      "language": "en",
+      "origin": "EU",
+      "excerpts": [
+        {
+          "text": "The AI Office has already requested and received serious incident reports and sent requests for information on security practices.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "claims",
+              {
+                "id": "claims-6bc825a8130547a8bfe668f0c65da761"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-11-30"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-11-30T19:28:06Z",
+        "sha256": "5f1fee0d0b57851c60f885fd790f71a79b51161921f27d61cda7b0d02c764629",
+        "text_sha256": "ab864f546a2182578ad891079ef75625320c03eb4e40e01ed1adf007a341ecd1",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-sci-panel-second-2026",
+      "url": "https://digital-strategy.ec.europa.eu/en/news/ai-act-scientific-panel-holds-second-regular-meeting",
+      "title": "AI Act scientific panel holds second regular meeting",
+      "publisher": "European Commission",
+      "type": "primary",
+      "published": "2026-11-25",
+      "accessed": "2026-11-30",
+      "language": "en",
+      "origin": "EU",
+      "excerpts": [
+        {
+          "text": "the panel has contributed questions to the AI Office's requests for information to OpenAI and Anthropic on recent loss-of-control incidents.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "claims",
+              {
+                "id": "claims-fde54f74bc53482d8eb0cb1c47fe403a"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-11-30"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-11-30T19:28:09Z",
+        "sha256": "652a923ef040c4026142082bea83962abbfe144bcc757bdf1eb9ed3a5cbfe6d4",
+        "text_sha256": "45f8f41ad3b39cfacc681d7addc3d1b880831bf933c559e1fe22f5e1f2fa5a97",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-catalyst-call-2026",
+      "url": "https://aisafety.ca/opportunities/rfp-ai-safety-evaluation-capacity/",
+      "title": "Seeking new proposals for Catalyst Projects on building Canada’s AI safety evaluation capacity",
+      "publisher": "CAISI Research Program at CIFAR",
+      "type": "primary",
+      "published": "2026-11-30",
+      "accessed": "2026-11-30",
+      "language": "en",
+      "origin": "CA",
+      "excerpts": [
+        {
+          "text": "The Canadian AI Safety Institute (CAISI) Research Program at CIFAR is inviting proposals for Catalyst Projects related to evaluations in AI safety.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "claims",
+              {
+                "id": "claims-f2b67a7082714ca9a841efe508b18a35"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-11-30"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-11-30T19:28:09Z",
+        "sha256": "c27b8aecba17a392da35e11a36207c0bde5db77374babb1760b0fe966a757c69",
+        "text_sha256": "b0a817f492c83ea7a44b615ce1cd43f1a355eb38032b630b5a4b773e820ba52f",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kr-trend-26-02-2026",
+      "url": "https://www.aisi.re.kr/kor/article/ATCL75b4fb0a5/136",
+      "title": "군사 AI, 인간은 무엇을 어떻게 판단하고 통제해야 하나, 「AI 안전 동향 분석 리포트 26-02」 발간",
+      "title_en": "Military AI: what should humans judge and control, and how? AI Safety Trend Analysis Report 26-02 published",
+      "publisher": "Korea AI Safety Institute",
+      "type": "primary",
+      "published": "2026-11-27",
+      "accessed": "2026-11-30",
+      "language": "ko",
+      "origin": "KR",
+      "output_role": "document",
+      "output_lineage": "ai-safety-trend-analysis-report-26-02",
+      "excerpts": [
+        {
+          "text": "인공지능안전연구소(AISI)는 AI 안전 동향 분석 시리즈의 두 번째 보고서인 「군사 AI의 인간 판단·통제: 국제 정책·연구 동향」을 발간하였습니다.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-trend-analysis-report-26-02"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-trend-analysis-report-26-02"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-ede4a157ecc441e7ba473205221ec048"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-11-30",
+          "gloss": "The AI Safety Institute (AISI) has published the second report in its AI safety trend analysis series, Human Judgment and Control in Military AI: International Policy and Research Trends."
+        },
+        {
+          "text": "2026-11-27 09:02:00",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-trend-analysis-report-26-02"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-trend-analysis-report-26-02"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-11-30",
+          "gloss": "Posted on 27 November 2026 at 09:02."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-11-30T19:28:09Z",
+        "sha256": "448fa760aa4efcd3ce3162fcb02b50dfb2cac75f74cd49c7f5af11d705104ab0",
+        "text_sha256": "bf4c56390d5a23ebe2f1daaaf32f4d1b968754814c549347a308883b2127be80",
         "text_scheme": 1
       }
     }
