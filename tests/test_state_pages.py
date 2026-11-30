@@ -241,7 +241,9 @@ def test_card_page_links_and_plain_state_record(published_state, status, sources
     assert own.select_one("article.card h4.name").get_text() == record["name"]
     if status == "none_identified":
         assert not long.select("summary a")
-        assert long.select_one(".source-after a:last-child").get_text() == "Page for " + record["name"]
+        after = [a.get_text() for a in long.select(".source-after a")]
+        assert "Page for " + record["name"] in after
+        assert after[-1] == "Suggest a correction" or "Suggest a correction" not in after  # the correction link stays last (its hit area)
         assert bool(long.select_one("details.srcs .source-after")) == sources
         assert not own.select(".state-record-heading .find")  # the open card shows the whole finding once, not its preview
         assert not own.select(".state-record-heading .smark")

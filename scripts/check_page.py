@@ -43,7 +43,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from agent_files import AI_CRAWLERS, PUBLIC_URL, SOCIAL_IMAGE, api_root, state_page  # noqa: E402
 from browser_lock import browser_slot, lock_path  # noqa: E402
 from host_checks import INSTALL_CHROME, chrome_problem as missing_chrome, default_jobs as host_default_jobs, jobs_problem, memory_gib, playwright_version  # noqa: E402
-from display import GENERIC_FIELDS, record_sources as entry_sources  # noqa: E402
+from display import GENERIC_FIELDS, page_data, record_sources as entry_sources  # noqa: E402
 from row_checks import RELATIONS as PARTNER_RELATIONS  # noqa: E402  the order the card sorts by
 from method_copy import rule_label  # noqa: E402
 from release_checks import today  # noqa: E402
@@ -1389,6 +1389,12 @@ def check_json_ld(soup, dist: Path) -> list[str]:
     if sorted(u[len(site):] for u in urls if site and u.startswith(site)) != wanted or len(urls) != len(wanted):
         errors.append(f"JSON-LD distribution: expected one DataDownload under {site!r} per data file {wanted}, got {urls}")
     return errors
+
+
+def served_page_data(data: dict) -> dict:
+    """A data fixture (the published aisi.json, edited) as the build would serve it to the page: through page_data, which
+    adds the page-only keys the page script reads (card, page_path)."""
+    return json.loads(page_data(data))
 
 
 PAGE_ONLY_DATA = "page.json"  # the page's own data file (build.page_data), not a download
@@ -4166,7 +4172,7 @@ def check_card_grid_edges(browser, base_url: str, data: dict) -> list[str]:
     for width in (1440, 1000, 390):
         page = browser.new_page(viewport={"width": width, "height": 1000})
         refresh_fixture_selections(fixture)
-        page.route(PAGE_DATA, lambda route: route.fulfill(json=fixture))
+        page.route(PAGE_DATA, lambda route: route.fulfill(json=served_page_data(fixture)))
         hydrated(page, base_url)
         page.wait_for_selector("#world-rows tr")
         page.evaluate("document.fonts.ready")
@@ -7857,7 +7863,7 @@ def check_format_edges(browser, base_url: str, data: dict) -> list[str]:
     page_errors = []
     page.on("pageerror", lambda e: page_errors.append(str(e)))
     refresh_fixture_selections(fixture)
-    page.route(PAGE_DATA, lambda route: route.fulfill(json=fixture))
+    page.route(PAGE_DATA, lambda route: route.fulfill(json=served_page_data(fixture)))
     try:
         hydrated(page, base_url)
         page.wait_for_selector("#world-rows > tr")
@@ -8719,7 +8725,7 @@ def check_published_amount_fallback(browser, base_url: str, data: dict) -> list[
         record.pop("description", None)
         record["amount"], record["currency"] = amount, "CHF"
     page = browser.new_page(viewport={"width": 1440, "height": 1000})
-    page.route(PAGE_DATA, lambda route: route.fulfill(json=fixture))
+    page.route(PAGE_DATA, lambda route: route.fulfill(json=served_page_data(fixture)))
     hydrated(page, base_url)
     page.locator(".fund-detail").evaluate_all("folds => folds.forEach(n=>n.open=true)")
     text = page.evaluate("document.body.textContent")
@@ -8737,7 +8743,7 @@ def check_access_edges(browser, base_url: str, data: dict) -> list[str]:
         page = browser.new_page(viewport={"width": width, "height": 1000})
         page_errors: list[str] = []
         page.on("pageerror", lambda e, errs=page_errors: errs.append(str(e)))
-        page.route(PAGE_DATA, lambda route: route.fulfill(json=fixture))
+        page.route(PAGE_DATA, lambda route: route.fulfill(json=served_page_data(fixture)))
         hydrated(page, base_url)
         page.wait_for_selector("#access .group-block")
         soup = BeautifulSoup(page.content(), "html.parser")
@@ -8837,7 +8843,7 @@ def check_development_edges(browser, base_url: str, data: dict) -> list[str]:
         page_errors: list[str] = []
         page.on("pageerror", lambda e, errs=page_errors: errs.append(str(e)))
         refresh_fixture_selections(fixture)
-        page.route(PAGE_DATA, lambda route: route.fulfill(json=fixture))
+        page.route(PAGE_DATA, lambda route: route.fulfill(json=served_page_data(fixture)))
         hydrated(page, base_url)
         page.wait_for_selector("#development-list > li")
         page.evaluate("document.fonts.ready")
@@ -9113,7 +9119,7 @@ def check_claim_quotes(browser, base_url: str, data: dict) -> list[str]:
             page = browser.new_page(viewport={"width": 390 if touch else 1440, "height": 1000}, has_touch=touch, is_mobile=touch)
             try:
                 if payload is fixture:
-                    page.route(PAGE_DATA, lambda route: route.fulfill(json=fixture))
+                    page.route(PAGE_DATA, lambda route: route.fulfill(json=served_page_data(fixture)))
                 hydrated(page, base_url)
                 if payload is fixture:
                     errors.extend(check_claim_cards(page.content(), fixture))
@@ -10834,7 +10840,7 @@ def check_functions_phone(browser, base_url: str, data: dict, widths=PHONE_WIDTH
     errors = []
     page.on("pageerror", lambda error: errors.append("Functions phone JavaScript: " + str(error)))
     if inject:
-        page.route(PAGE_DATA, lambda route: route.fulfill(json=data))
+        page.route(PAGE_DATA, lambda route: route.fulfill(json=served_page_data(data)))
     hydrated(page, base_url)
     page.evaluate("document.fonts.ready")
     payload = {"data": data, "quotes": function_quotes(data), "names": FN_NAMES, "model": function_phone_model(data), "groupLabels": FN_GROUP_LABELS,
@@ -11096,7 +11102,7 @@ def check_functions_phone(browser, base_url: str, data: dict, widths=PHONE_WIDTH
     context = browser.new_context(viewport={"width": 390, "height": 900}, has_touch=True, is_mobile=True)
     touch = context.new_page()
     if inject:
-        touch.route(PAGE_DATA, lambda route: route.fulfill(json=data))
+        touch.route(PAGE_DATA, lambda route: route.fulfill(json=served_page_data(data)))
     hydrated(touch, base_url)
     touch.evaluate("document.fonts.ready")
     row = touch.locator('.fn-phone-row').first

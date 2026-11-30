@@ -1640,8 +1640,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   function sourceFooter(j, m, order, S, roles, how, pageLink) {
     var foot = el("div", "foot"), count = el("span", "source-count", order.length + (order.length === 1 ? " source" : " sources")), after = [];
     if (!("claims" in j && how) && j.check.last_checked !== m.as_of) { var checked = el("span", null, "Checked "); checked.appendChild(dated(j.check.last_checked)); after.push(checked); }
-    if (m.repository) after.push(correctionLink(j, m));
     if (pageLink) { var page = el("a", "standalone", "Page for " + j.name); page.href = j.page_path; after.push(page); }
+    if (m.repository) after.push(correctionLink(j, m)); // last: its hit area (.correction) would stretch the pitch of a line wrapped after it
     var tail = after.length ? el("p", "source-after running-text") : null;
     if (tail) tail.appendChild(separated(after));
     if (order.length) {
