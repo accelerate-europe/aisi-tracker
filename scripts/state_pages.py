@@ -1,5 +1,6 @@
 """Static state pages around the cards drawn by the tracker's own renderer."""
 
+import argparse
 import hashlib
 import html
 import json
@@ -23,6 +24,8 @@ else:
 
 STYLE = posixpath.join(posixpath.dirname(STATE_PAGE), "style.css")
 DEPTH = "../" * STATE_PAGE.count("/")
+# GB has an institute card, AT is European with None identified, GH is outside Europe with no tracker card.
+STATE_SAMPLE = ("GB", "AT", "GH")
 
 STATE_STYLE = """
 /* This block is the state pages' only own style. */
@@ -154,3 +157,11 @@ def write_state_pages(dist: Path, rendered: dict[str, dict], site_source: str) -
         (dist / path).write_bytes(page)
         sizes[path] = len(page)
     return {"pages": len(sizes), "bytes": sizes, "style_bytes": len(style)}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--sample", action="store_true", help="print sampled page paths, comma-separated")
+    args = parser.parse_args()
+    if args.sample:
+        print(",".join(state_page(record_id) for record_id in STATE_SAMPLE))
