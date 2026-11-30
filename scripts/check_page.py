@@ -35,12 +35,12 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from decimal import ROUND_CEILING, ROUND_FLOOR, ROUND_HALF_UP, Decimal, localcontext
 from pathlib import Path
 from xml.etree import ElementTree
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import unquote, urljoin, urlsplit
 
 from bs4 import BeautifulSoup, Comment, NavigableString
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from agent_files import AI_CRAWLERS  # noqa: E402
+from agent_files import AI_CRAWLERS, PUBLIC_URL, SOCIAL_IMAGE, api_root, state_page  # noqa: E402
 from browser_lock import browser_slot, lock_path  # noqa: E402
 from host_checks import INSTALL_CHROME, chrome_problem as missing_chrome, default_jobs as host_default_jobs, jobs_problem, memory_gib, playwright_version  # noqa: E402
 from display import GENERIC_FIELDS, record_sources as entry_sources  # noqa: E402
@@ -475,6 +475,8 @@ USING_THE_DATA = "For programs and agents"
 
 
 PAGE_BYTES_BUDGET = 2_000_000  # search engines read only the first 2 MB of a page, so everything a reader should find must sit within it
+# About a tenth above the largest state page (GB, 119,289 bytes on 30 Nov 2026), as for non-map budgets below.
+STATE_PAGE_BYTES_BUDGET = 132_000
 # What a first visit downloads, in gzip bytes (level 6, as the host compresses text; woff2 counts as stored). Budgets,
 # not timings, so the check is deterministic: a saved map drawing past its budget, or the data the page reads, or the
 # whole first load, fails the gate and asks for a decision instead of slowing the first screen unnoticed. Set about a
@@ -511,8 +513,8 @@ def check_share_tags(soup, name: str, title: str, address: str) -> list[str]:
         return [str(n.get("content") or "").strip() for n in soup.select(selector)]
 
     want = {'meta[property="og:title"]': title, 'meta[name="twitter:title"]': title,
-            'meta[property="og:url"]': address, 'meta[property="og:image"]': address.rsplit("/", 1)[0] + "/social-preview.png",
-            'meta[name="twitter:image"]': address.rsplit("/", 1)[0] + "/social-preview.png", 'meta[name="twitter:card"]': "summary_large_image", 'meta[property="og:type"]': "website"}
+            'meta[property="og:url"]': address, 'meta[property="og:image"]': PUBLIC_URL + SOCIAL_IMAGE,
+            'meta[name="twitter:image"]': PUBLIC_URL + SOCIAL_IMAGE, 'meta[name="twitter:card"]': "summary_large_image", 'meta[property="og:type"]': "website"}
     errors = [f"{name}: {selector} is {one(selector)}, expected [{value!r}]" for selector, value in want.items() if one(selector) != [value]]
     for selector in ('meta[property="og:site_name"]', 'meta[property="og:title"]', 'meta[name="twitter:title"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]', 'meta[property="og:image:alt"]'):
         if len(one(selector)) != 1 or not one(selector)[0]:
@@ -11942,6 +11944,106 @@ def check_page_data(dist: Path, data: dict) -> list[str]:
     return errors
 
 
+def check_state_pages(dist: Path, data: dict) -> list[str]:
+    """Every published jurisdiction has a complete, linked static page, within its byte budget."""
+    dist = dist.resolve()
+    expected = {state_page(j["id"]): j for j in data["jurisdictions"]}
+    folder = Path(state_page("*")).parent
+    found = {p.relative_to(dist).as_posix() for p in (dist / folder).rglob("*.html")}
+    errors = [f"{name}: unexpected state page" for name in sorted(found - expected.keys())[:5]]
+    index = BeautifulSoup((dist / "index.html").read_text(encoding="utf-8"), "html.parser")
+    anchors = {node["id"] for node in index.find_all(id=True)}
+    ids = {(dist / "index.html").resolve(): anchors}  # element ids per built HTML file, for fragment links
+    try:
+        sitemap = {node.text for node in ElementTree.parse(dist / "sitemap.xml").iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
+    except (OSError, ElementTree.ParseError):
+        sitemap = set()
+        errors.append("sitemap.xml: missing or invalid sitemap")
+    for name, record in expected.items():
+        path = dist / name
+        if not path.is_file():
+            errors.append(f"{name}: missing state page")
+            continue
+        soup = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
+        address, label = PUBLIC_URL + name, STATUS_LABELS[record["status"]]
+        page_errors = []
+
+        def problem(message):
+            page_errors.append(f"{name}: {message}")
+
+        def target(href):
+            parts = urlsplit(href or "")
+            if parts.scheme or parts.netloc or not href:
+                return None
+            resolved = (dist / unquote(urljoin(name, parts.path).lstrip("/"))).resolve()
+            return resolved if resolved.is_relative_to(dist) else None
+
+        titles = soup.select("title")
+        title = titles[0].get_text(strip=True) if len(titles) == 1 else ""
+        if not title or record["name"] not in title:
+            problem("expected one non-empty title naming the state")
+        for selector in ('meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]'):
+            nodes = soup.select(selector)
+            if len(nodes) != 1 or any(word not in nodes[0].get("content", "") for word in (record["name"], label)):
+                problem(f"{selector} must appear once and name the state and status {label!r}")
+        page_errors += check_share_tags(soup, name, title, address)
+        if [n.get("href") for n in soup.select('link[rel="canonical"]')] != [address]:
+            problem(f"expected one canonical link to {address}")
+        icons = soup.select('link[rel="icon"]')
+        if len(icons) != 1 or target(icons[0].get("href")) != dist / "favicon.svg" or not (dist / "favicon.svg").is_file():
+            problem("expected one favicon link resolving to favicon.svg")
+        api = f"{api_root(data)}/jurisdictions/{record['id']}.json"
+        for selector in ('link[rel="alternate"][type="application/json"]', 'main > .measure > p.running-text > a[download]'):
+            nodes = soup.select(selector)
+            if len(nodes) != 1 or target(nodes[0].get("href")) != dist / api or not (dist / api).is_file():
+                problem(f"{selector} must appear once and resolve to {api}")
+        headings = soup.select("h1")
+        if len(headings) != 1 or headings[0].get_text(strip=True) != record["name"]:
+            problem("expected one h1 with the state's name")
+        else:
+            marks = headings[0].parent.select(":scope > .smark")
+            if len(marks) != 1 or marks[0].get_text(strip=True) != label:
+                problem(f"expected status mark {label!r} beside h1")
+        code = record["id"].lower()
+        if len(soup.find_all(id=f"c-{code}")) != 1:
+            problem(f"expected one #c-{code} record")
+        links = soup.select("main > .measure > p.running-text > a")
+        if [a.get_text(strip=True) for a in links] != ["Download this record (JSON)", "Suggest a correction", "See it on the tracker", "Full method"]:
+            problem("link line must contain download, Suggest a correction, See it on the tracker, Full method in order")
+        else:
+            if not links[0].has_attr("download") or target(links[3].get("href")) != dist / "method.html":
+                problem("link line must download the record and link to the full method")
+        back_links = soup.select("a.navtitle") + [a for a in links if a.get_text(strip=True) == "See it on the tracker"]
+        if len(back_links) != 2 or any(target(a.get("href")) != dist / "index.html" or urlsplit(a.get("href", "")).fragment not in anchors & {f"c-{code}", "world"} for a in back_links):
+            problem(f"back links must resolve to index.html with an existing #c-{code} or #world")
+        broken = set()
+        ids[path.resolve()] = {node["id"] for node in soup.find_all(id=True)}
+        for node in soup.select("[href], [src]"):
+            for attr in ("href", "src"):
+                if attr not in node.attrs:
+                    continue
+                href = node[attr]
+                parts = urlsplit(href)
+                if parts.scheme or parts.netloc:
+                    continue
+                resolved = None if href.startswith("/") else target(href)  # a root-relative address breaks under a preview's folder
+                if resolved is None or not resolved.is_file():
+                    broken.add(href)
+                elif parts.fragment and resolved.suffix == ".html":
+                    if resolved not in ids:
+                        ids[resolved] = {n["id"] for n in BeautifulSoup(resolved.read_text(encoding="utf-8"), "html.parser").find_all(id=True)}
+                    if unquote(parts.fragment) not in ids[resolved]:
+                        broken.add(href)
+        if broken:
+            problem(f"relative links without a built file or anchor: {sorted(broken)[:5]}")
+        if address not in sitemap:
+            problem("missing from sitemap.xml")
+        if path.stat().st_size > STATE_PAGE_BYTES_BUDGET:
+            problem(f"{path.stat().st_size} bytes, over its budget of {STATE_PAGE_BYTES_BUDGET}")
+        errors.extend(page_errors[:5])
+    return errors
+
+
 def check_launch_assets(dist: Path) -> list[str]:
     """Recovery links must work at nested missing URLs on the custom domain."""
     errors = []
@@ -12087,7 +12189,7 @@ def main(dist: Path = ROOT / "dist", screenshots: Path | None = None, capture: P
         if shard:
             return write_shard(chrome, dist, data, shard, results, jobs, quarantine)
         html, base_url = ("", None) if skip_static else render(chrome, dist)
-        errors = [] if skip_static else check_method_pages(html, data, dist) + check_dom(html, data, dist, base_url) + check_agent_files(dist) + check_static_page(dist, data) + check_hydrated(html) + check_archive_links(html, data) + check_reread_lines(html, data) + check_launch_assets(dist) + check_page_data(dist, data) + check_budget_ratio_downloads(dist, data) + check_state_downloads(dist, data) + check_state_download_buttons(html, dist, data)
+        errors = [] if skip_static else check_method_pages(html, data, dist) + check_dom(html, data, dist, base_url) + check_agent_files(dist) + check_static_page(dist, data) + check_hydrated(html) + check_archive_links(html, data) + check_reread_lines(html, data) + check_launch_assets(dist) + check_state_pages(dist, data) + check_page_data(dist, data) + check_budget_ratio_downloads(dist, data) + check_state_downloads(dist, data) + check_state_download_buttons(html, dist, data)
         if not errors:
             errors.extend(check_merged(dist, data, merge, timings) if merge else check_browser(chrome, dist, data, screenshots, jobs, timings, only, quarantine, job_limit(deadline)))
     except JobsNotRun:

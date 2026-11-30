@@ -280,7 +280,7 @@ jobs:
           name: site
           path: ${{ runner.temp }}
       - run: mkdir "$RUNNER_TEMP/site" && tar -C "$RUNNER_TEMP/site" -xf "$RUNNER_TEMP/site.tar"
-      - run: uv run --locked scripts/walk.py --dist "$RUNNER_TEMP/site" --out "$RUNNER_TEMP/walk" --views ${{ matrix.view }}
+      - run: uv run --locked scripts/walk.py --dist "$RUNNER_TEMP/site" --out "$RUNNER_TEMP/walk" --views ${{ matrix.view }} --pages "index.html,$(uv run --locked -q scripts/state_pages.py --sample)"
       - if: always()
         run: cat "$RUNNER_TEMP/walk/report.txt" || true
       - if: always()

@@ -39,6 +39,8 @@ Stable CSV identities, quote hashes and report locations are defined by the [exp
 
 The page reads the producer’s choices, including the annual-estimate flag, funding and staff IDs, advisory and small-state flags, and development groups. [Render-only tests](../tests/test_render_only.py) supply conflicting raw facts and generated choices to ensure the renderer follows the latter, and mutate citation fallbacks to demonstrate failure. The browser gate and screenshot comparison remain required before integration.
 
+The static gate in `scripts/check_page.py` checks every state page's coverage, metadata, record heading, links, sitemap entry and byte budget. The layout walk also visits the sample defined by `STATE_SAMPLE` in `scripts/state_pages.py`.
+
 ## Rule tables
 
 `uv run --locked scripts/rule_tables.py --data data/aisi.json --output work/reports/rule-tables.md` puts editorial decisions side by side: outputs, first outputs (by `credit.date`), agreements and budget bases for every institute; negative confidence for every `none_identified` jurisdiction; and AI Act authority bases (by `kind`, so bodies with unresolved designation details are included) for EU members, Iceland, Liechtenstein and Norway. Appendices keep the full claims and citations. Run it before editing records for a rule change.
