@@ -347,7 +347,7 @@ def test_actual_page_renderer_attaches_each_clause_citation(shared_source):
         {"kind": "joint_testing", "clauseClass": "value-line activity-clause", "text": "Joint testing", "sources": [["joint"]], "since": "since 2024", "sinceClass": "small qualifiers activity-since"},
         {"kind": "published_work", "clauseClass": "value-line activity-clause", "text": "Published work", "sources": [[report_source]], "since": "since Mar 2025", "sinceClass": "small qualifiers activity-since"},
     ]
-    assert actual["swatches"] == []  # Known activity is text: squares are for status only
+    assert actual["swatches"] == []  # Known activity stays text, without status circles.
     assert "'since' gives the earliest known item of that kind" in actual["tooltip"] and len(re.findall(r"[.!?](?:\s|$)", actual["tooltip"])) <= 2  # rule 12: two sentences at most
 
 

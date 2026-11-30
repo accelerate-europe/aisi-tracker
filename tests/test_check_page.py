@@ -519,7 +519,7 @@ def test_funding_names_disclosure_mutants_reject_broken_structure_and_saved_text
 
 
 def test_setup_groups_cover_institutes_before_establishment():
-    """Institutional set-up lists every institute whatever its status, each square in its state's status colour."""
+    """Institutional set-up lists every institute whatever its status, each circle in its state's status colour."""
     data = {
         "jurisdictions": [{"id": "GB", "name": "United Kingdom", "status": "established"}, {"id": "NO", "name": "Norway", "status": "proposed"}],
         "institutes": [

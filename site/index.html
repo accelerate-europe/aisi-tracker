@@ -53,7 +53,7 @@
  * Card heads: country, status and download stick below the site bars within their own card in Compare and States, including phones; the one-line name keeps its full accessible text and tooltip, with ellipsis when needed. CSS sizes the shared title track and focus clearance from the label line, hit height, rules and padding, without copies or measurement; the institute stays in its field and print keeps static heads (check_page check_saved_card_heads, hydration_paint).
  * Alignment: every text row shares its first baseline, including wrapped text, smaller labels, icons and format tags; within a card every field's value starts at one x.
  * Funding charts (owner, 19 Nov 2026, tighter variant B): Budget then Staff, stacked across the content column at every width, each ranked by its own comparable figure descending, with ties by state name then institute ID. Each has its own sticky head and zero-based scale; only Budget has the adopted/announced key. Established institutes only, with no status marks. Every bar occupies one line: state name, bar, figure. Both charts share content-sized name and figure columns, giving the remaining width to equal bar tracks; rows keep a 44px target. Only enlarged text on the narrowest phones may wrap a name. Figures have one sentence as their tooltip and accessible description, retaining the full period or date, annual basis, bound and commitment; up to, ~ and + stay on the figure. The institute name remains in the opener's accessible name and tooltip. Native currency, confidence and per-resident figures remain in the opened records. Beneath each chart one flowing Not published line lists the missing figures; a separate Not compared line names other published amounts and why they have no bar. No unbarred figures or status markers appear in these lines. Each line is one disclosure, closed by default, with normal text spacing; opened, it lists its institutes as rows that open the same records. Every established institute is reachable once per chart, either as a bar row or in an opened list. Bar and list row buttons open the same full-width records beneath their row, one open across both charts, and close returns focus to the exact opener. Closing a list closes any records within it and returns focus to its disclosure; the other list stays as it was. Figure tooltips act independently. Opened prose cannot size chart columns. Without scripting, the names lines are plain text and one native Funding and staff records fold per established institute remains beneath Staff (check_page check_funding_outside, check_funding_weights, check_funding_layout_states, check_funding_large_text).
- * Status: orange is reserved for status marks, function marks, the wordmark and favicon; interaction uses ink and neutral fills. Square swatch plus name; the AE fill ladder, never black and never colour alone: established solid fill, planned an edge, a page-colour ring inside it and a solid centre of the mark's own shape (square on swatches, round on map dots), proposed hatch, exploring an empty ring, none identified a thin grey outline on the page colour, the square swatch with a short grey dash across its centre so it never reads as an empty checkbox (map dots keep the plain outline); every mark's edge is at least 3:1 on the ground and its text at least 4.5:1 on what is behind it, in both themes (check_page check_status_contrast); each map legend name carries its short definition as a tooltip (hover, focus or tap); a status square's tooltip takes the map dot's form, the state's name, then its status on a muted line; a card under a status group heading shows no status in its title row, which keeps it in the accessible description; the EU entry shows none either: its dated Status row says it, as on every other card (owner, 5 Nov 2026; check_page check_label_ladder); Known activity shows no swatch (squares are for status), only each kind found on its own line in date order ("Joint testing", with its own citations) and its muted "since <earliest date of that kind>" beneath; its tooltip defines "since"; with nothing found it says "None found yet" on one line; no line breaks mid-phrase.
+ * Status: orange is reserved for status marks, function marks, the wordmark and favicon; interaction uses ink and neutral fills. Circle plus name; AE's shapes, never black and never colour alone: established a full disc, planned a ring with a centre disc of radius 24/46 of the outer radius, proposed a ring with the left half filled, exploring an empty ring, none identified a thin grey ring with a short horizontal bar across its centre; swatches use a 13px box, one pixel larger for legibility, with radius 46 in a 100-unit box and the bar from 30 to 70; fills have a 1px edge, orange rings and grey bars a 1.5px stroke, grey rings a 1px stroke, all non-scaling; every mark's edge is at least 3:1 on the ground and its text at least 4.5:1 on what is behind it, in both themes (check_page check_status_contrast); each map legend name carries its short definition as a tooltip (hover, focus or tap); a status circle's tooltip takes the map dot's form, the state's name, then its status on a muted line; a card under a status group heading shows no status in its title row, which keeps it in the accessible description; the EU entry shows none either: its dated Status row says it, as on every other card (owner, 5 Nov 2026; check_page check_label_ladder); Known activity shows no status mark, only each kind found on its own line in date order ("Joint testing", with its own citations) and its muted "since <earliest date of that kind>" beneath; its tooltip defines "since"; with nothing found it says "None found yet" on one line; no line breaks mid-phrase.
  * Headline: full width above the map and the region list, following the selected region, World by default: "N of M [European] states have an AI Security Institute. K more are planning, proposing or exploring one." ("European" defines the 32-state scope on hover, focus or tap); worded from the data, never activist; each sentence wraps as a unit and a number never ends a line; room for its longest form, so a region switch moves nothing below (check_page check_headline, check_first_screen).
  * Map: one geographic map re-centred per region (the World view by default, cropped to the inhabited latitudes and the institutes' longitudes so it fills the shared frame (on phones, where the list sits below the map, the World view has its own shorter frame); Europe is the UN region, its 32-state scope counted and the other European states listed apart under their own subheading, uncounted; the region list's World view row shows only while another region is selected and moves to World), one dot per state near its country's centre, with the Status ladder as round marks drawn by one function; a hover, focus or selection highlight is the same mark, larger, with an ink ring around it, never a changed mark (check_page check_status_states); selecting the EU outlines the members' merged outer border; in region views each state's name sits beside its own dot, clearly nearer it than any other dot, edge to edge (every other dot at least 1.5 times as far), or takes its short name (NL) where the full name has no such place; a thin leader line to a name set further out is allowed only where that name still meets the same rule, since readers match a name to the nearest dot; no name covers another state's dot or name (check_page check_map_labels); vendored d3 and topology (site/assets), no third-party scripts; one drawing for wide screens and one for phones, both saved in the pre-rendered page, so nothing flashes.
  * Supporting text: use an (i) only for an answer of at most two sentences that says what the thing is first; link with words when the answer is a full text elsewhere. The (i) uses its surrounding text face: a .72em ring, .06em stroke and regular i at .65em, all relative to that text, with the unchanged --hit target. The drawn ring stays .68 to .76 times the surrounding font size and its stroke .04 to .08, allowing pixel rounding. It never sits alone on a line: it shares its line with the last word before it (check_page check_info_lines); without scripting the note shows as a muted line in its place (check_page check_access_fixes). The definition lives once, at the top of Method, and the headline's link also offers it on hover, focus and tap.
@@ -78,7 +78,7 @@
  * Navigation: muted text, full-ink active item with an ink line the width of its label; hover darkens, never underlines; keyboard focus as Focus says.
  * Section bar: the title (not up to 460px; its short form up to 700px), then Map, Compare (Testing and access, Institutional set-up, Funding and staff), News, States (Europe, state by state; The world), Data (Data, Method; the group row says Downloads for Data), one row at every width with no sideways scroll or visible scrollbar from 360px, also with text 10% larger; an item is current while any of its sections is, the section whose top passed last deciding; above the first section of each multi-section group, a quiet group row names the group as in the bar (phones: links only) and links its sections; it sticks under the bar while the group is read, its current section's link marked like the bar's, and leaves with the group, so headings land below both rows (check_page check_section_bar, check_access_fixes, check_group_rows).
  * Figures row: below the map, in the counts row's figure type: median budget and median staff, each with its n and the highest, then the established institutes whose budget is not published; counts count established state institutes only, which an (i) at the end of the row says with their number (check_page check_figures_row).
- * Groups: a grouped list (Testing and access; Institutional set-up, by form with the host as note; the heading alone names the form, with no description on the page) shows a heading, one status square per member in list order, then each member's name linking to its card with its note in ink; every group and list spans the section body in one column; a thin ink rule opens each group and hairlines separate members, none after the last; phones keep one column, each note under its state at one left edge (check_page check_access_groups, check_setup_groups, check_access_layout). Institutional set-up orders squares and list alike by status on the ladder, then name; Testing and access orders squares and list alike (testing: in house, in house and other bodies, other bodies, planned, not published; then status; then name), cites every counterpart from its own source list, so flag-only sources stay off the cards, and explains developers (latest event), provisions and MOU in tooltips (check_page check_access_tips).
+ * Groups: a grouped list (Testing and access; Institutional set-up, by form with the host as note; the heading alone names the form, with no description on the page) shows a heading, one status circle per member in list order, then each member's name linking to its card with its note in ink; every group and list spans the section body in one column; a thin ink rule opens each group and hairlines separate members, none after the last; phones keep one column, each note under its state at one left edge (check_page check_access_groups, check_setup_groups, check_access_layout). Institutional set-up orders circles and list alike by status on the ladder, then name; Testing and access orders circles and list alike (testing: in house, in house and other bodies, other bodies, planned, not published; then status; then name), cites every counterpart from its own source list, so flag-only sources stay off the cards, and explains developers (latest event), provisions and MOU in tooltips (check_page check_access_tips).
  * Tooltip cues: the dotted underline marks abbreviations and glossary terms only (abbr.g, the legend names, "Privileged", "European", MOU, institute short names); a value with a tooltip ("Medium confidence", "28 days", "~EUR 1.0 per resident (2025)", a median ceiling, a developer, a provision; "Not published") keeps its tooltip and focus with no underline (owner, 5 Nov 2026; check_page check_tooltip_cues). In a card (its summary row and its body each), or the record panel, a term is marked once, at its first use there, and not at all where that use spells it out (check_page check_terms_once).
  * Missing: absence found by research is written out ("Not published" for unknown values with a tooltip, never zero; "None found yet"); absence by category (no institute yet) is structural: cards omit the row, the table shows a muted dash and hides a column that is inapplicable to every visible row. Each term explains itself in its tooltip, alike in cards and table (Not published, None found yet, None identified, and the dash once in the table's column headers); a complete list is no research gap, so the Network column says "Not a member" with its own tooltip and sorts it after members; no legend lines (check_page check_absence_wording).
  * Scope: Testing and access and Institutional set-up cover every institute whatever its status, without introductory sentences repeating that scope (owner, 19 Nov 2026). Funding and staff compares established institutes, with that scope stated once below the charts. Budget and Staff show on every institute's card, record and table row, Not published where nothing is found, and the table's dash means the state has no institute; Known activity stays with established institutes (check_page check_supporting_text, check_operating_output).
@@ -433,14 +433,18 @@ abbr.g.val { text-decoration: none; }
 #tip { font: var(--type-meta); position: fixed; z-index: 50; max-width: min(var(--tooltip-width), calc(100vw - var(--sp-7))); max-height: calc(100vh - var(--sp-7)); overflow: auto; background: var(--paper); color: var(--ink); border: var(--rule) solid var(--line); padding: var(--sp-1) var(--sp-2); border-radius: var(--r-sm); box-shadow: var(--shadow-pop); }
 
 /* Status symbols and map */
-.sw { width: var(--sp-3); height: var(--sp-3); border-radius: var(--rule-strong); display: inline-block; flex: none; }
-.st-established { background: var(--st-est); color: var(--st-est-fg); border: var(--rule) solid var(--st-est-edge); }
-.st-planned { background: radial-gradient(circle closest-side, var(--st-est) 0 55%, var(--ground) 66%); color: var(--ink); border: var(--rule-strong) solid var(--edge); } /* a round mark keeps the round centre (map dots draw theirs in SVG, .dot-centre) */
-.sw.st-planned { background: var(--st-est); box-shadow: inset 0 0 0 1.5px var(--ground); }
-.st-proposed { background: repeating-linear-gradient(45deg, var(--edge) 0 1.2px, var(--ground) 1.2px 2.6px); color: var(--ink); border: var(--rule) solid var(--edge); }
-.st-exploring { background: var(--ground); color: var(--ink); border: var(--rule-strong) solid var(--edge); }
-.st-none_identified { background: var(--ground); color: var(--st-none-fg); border: var(--rule) solid var(--st-none-edge); }
-.sw.st-none_identified { background: linear-gradient(var(--st-none-edge) 0 0) center / 60% var(--rule-strong) no-repeat, var(--ground); }
+.sw { width: 13px; height: 13px; display: inline-block; flex: none; }
+.sw svg { display: block; width: 100%; height: 100%; overflow: visible; } /* non-scaling ring strokes reach beyond the viewBox at this size */
+.status-fill { fill: var(--st-est); stroke: var(--st-est-edge); stroke-width: 1; }
+.status-ring { fill: none; stroke: var(--edge); stroke-width: 1.5; }
+.status-none { fill: none; stroke: var(--st-none-edge); stroke-width: 1; }
+.status-bar { fill: none; stroke: var(--st-none-edge); stroke-width: 1.5; }
+.status-fill, .status-ring, .status-none, .status-bar { vector-effect: non-scaling-stroke; }
+@media print { .sw, .worldmap { print-color-adjust: exact; } }
+@media (forced-colors: active) {
+  .sw, .worldmap { --st-est: CanvasText; --st-est-edge: CanvasText; --edge: CanvasText; --st-none-edge: CanvasText; --ground: Canvas; }
+  .sw svg, .worldmap :is(.status-fill, .status-ring, .status-none, .status-bar, .dot-ground) { forced-color-adjust: none; }
+}
 .smark { font: inherit; display: inline-flex; align-items: first baseline; gap: var(--sp-2); color: var(--ink); white-space: nowrap; }
 .smark.value { display: inline; } /* a mark carrying a value (Known activity) is inline text, so its citation follows the last word; like a status name it never breaks */
 .smark.activity { display: inline-block; white-space: normal; }
@@ -526,13 +530,7 @@ main section.first { display: flex; flex-direction: column; gap: var(--sp-5); bo
 .worldmap .lab { font: var(--map-label-weight) var(--map-label-size) var(--head); fill: var(--ink); paint-order: stroke; stroke: var(--ground); stroke-width: 3px; stroke-linejoin: round; cursor: pointer; }
 .worldmap .map-narrow .lab { font-size: var(--map-label-size-narrow); }
 .worldmap .lab-leader { stroke: var(--muted); stroke-width: 1; pointer-events: none; }
-.dot { stroke-width: 1.3; }
-.dot.st-established { fill: var(--st-est); stroke: var(--st-est-edge); }
-.dot.st-planned, .dot.st-exploring { fill: var(--ground); stroke: var(--edge); stroke-width: 1.8; }
-.dot-centre { fill: var(--st-est); stroke: none; }
-.dot.st-proposed { stroke: var(--edge); } /* fill: its svg's hatch pattern */
-.dot.st-none_identified { fill: var(--ground); stroke: var(--st-none-edge); stroke-width: 1.1; } /* at least 1px at the narrowest drawing */
-.hatch-bg { fill: var(--ground); } .hatch-line { fill: var(--edge); }
+.dot-ground { fill: var(--ground); stroke: none; } /* land and the smaller unselected dot must not show through a map mark */
 .ring { fill: none; stroke: var(--ink); stroke-width: 1.5; } .ring.strong { stroke-width: 2; }
 .hl-shape { fill: var(--ink); fill-opacity: .16; stroke: var(--ink); stroke-width: 1; stroke-linejoin: round; } .hl-shape.strong { fill-opacity: .26; stroke-width: 1.4; }
 .hl-pin { fill: none; stroke: var(--ink); stroke-width: 1.4; }
@@ -2474,8 +2472,22 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   function advisory(j) { return j.display.advisory; }
   var STAGE = { exists: "exists", planned: "planned", proposed: "proposed", under_study: "under study" };
   function closestShort(b) { var m = /\(([^)]+)\)/.exec(b.name); return m ? m[1] : b.name; }
-  // A status mark: its square swatch from the fill ladder (principle: Status), then the status name.
-  function statusMark(st, label, family) { var m = el("span", "smark"), sw = el("i", "sw " + (family || "st") + "-" + st); sw.setAttribute("aria-hidden", "true"); m.appendChild(sw); m.appendChild(el("span", null, label || LABEL[st])); return m; }
+  function svgEl(tag, attrs, parent) { var n = document.createElementNS("http://www.w3.org/2000/svg", tag); Object.keys(attrs).forEach(function (k) { n.setAttribute(k, attrs[k]); }); if (parent) parent.appendChild(n); return n; }
+  // Swatches, map dots and their highlights share AE's geometry so every view carries the same status.
+  function statusDrawing(parent, status, x, y, r, outerClass) {
+    function n(value) { return +value.toFixed(2); }
+    var kind = status === "established" ? "status-fill" : status === "none_identified" ? "status-none" : "status-ring";
+    var outer = svgEl("circle", { cx: x, cy: y, r: r, "class": (outerClass ? outerClass + " " : "") + kind }, parent);
+    if (status === "planned") svgEl("circle", { cx: x, cy: y, r: n(r * 24 / 46), "class": "status-fill status-centre" }, parent);
+    if (status === "proposed") svgEl("path", { d: "M" + x + " " + n(y - r) + "A" + r + " " + r + " 0 0 0 " + x + " " + n(y + r) + "Z", "class": "status-fill status-half" }, parent);
+    if (status === "none_identified") svgEl("path", { d: "M" + n(x - r * 20 / 46) + " " + y + "H" + n(x + r * 20 / 46), "class": "status-bar" }, parent);
+    return outer;
+  }
+  function statusSwatch(status) {
+    var sw = el("i", "sw st-" + status), svg = svgEl("svg", { viewBox: "0 0 100 100", "aria-hidden": "true", focusable: "false" }, sw);
+    statusDrawing(svg, status, 50, 50, 46); return sw;
+  }
+  function statusMark(st, label) { var m = el("span", "smark"), sw = statusSwatch(st); sw.setAttribute("aria-hidden", "true"); m.appendChild(sw); m.appendChild(el("span", null, label || LABEL[st])); return m; }
   function operatingClause(evidence, index) {
     return kindLabel(evidence, index) + " since " + fmtDate(evidence.date);
   }
@@ -2488,7 +2500,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (!op) return MISSING;
     return op.items.length ? op.items.map(operatingClause).join("; ") : "None found yet";
   }
-  // Known activity, layout A: text only, no glyph (squares are for status); each kind found, in date order, on its own line with its own citations, and its
+  // Known activity, layout A: text only, no status mark; each kind found, in date order, on its own line with its own citations, and its
   // muted "since <date of the earliest item of that kind>" beneath. The table sorts by the earliest of these dates.
   // On cards, the first qualifying item adds a muted line with the exact interval from establishment (producer wording).
   function operatingMark(op, cite, interval) {
@@ -2525,10 +2537,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var dl = el("a", "standalone state-dl ico i-dl"); dl.href = "api/v" + m.version.split(".")[0] + "/jurisdictions/" + j.id + ".json"; dl.setAttribute("download", j.id + ".json");
     dl.appendChild(el("span", "vh", j.name + ": " + STATE_DL)); dl.dataset.tip = STATE_DL; return dl;
   }
-  // A group's marks: one status square per member, in list order (principle: Status).
+  // A group's marks: one status circle per member, in list order (principle: Status).
   function markRow(states) {
     var row = el("div", "marks"); row.setAttribute("role", "img"); row.setAttribute("aria-label", states.length + (states.length === 1 ? " institute: " : " institutes: ") + states.map(function (j) { return j.name + ", " + LABEL[j.status].toLowerCase(); }).join("; ")); // one image, so its name carries every member's status
-    states.forEach(function (j) { var i = el("i", "sw st-" + j.status); i.dataset.tip = j.name; i.dataset.tipSub = LABEL[j.status]; row.appendChild(i); }); // tooltips in the map dots' form: name, then a muted status line
+    states.forEach(function (j) { var i = statusSwatch(j.status); i.dataset.tip = j.name; i.dataset.tipSub = LABEL[j.status]; row.appendChild(i); }); // tooltips in the map dots' form: name, then a muted status line
     return row;
   }
   var ACCESS_SCOPE = "Privileged access to leading developers' models counts only where published sources confirm it.";
@@ -2599,7 +2611,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var defLink = el("a", null, "Definition"); defLink.href = "#definition"; defLink.dataset.tip = m.definition; defLink.dataset.tipLink = "Read the definition"; $("definition-link").appendChild(defLink);
     $("definition").textContent = m.definition + " "; var counts = el("a", null, "The test in detail"); counts.href = "method.html#qualifying-body"; $("definition").appendChild(counts);
     ORDER.forEach(function (status) {
-      var entry = el("div", "legend-entry"), sw = el("i", "sw st-" + status); sw.setAttribute("aria-hidden", "true");
+      var entry = el("div", "legend-entry"), sw = statusSwatch(status); sw.setAttribute("aria-hidden", "true");
       entry.appendChild(sw);
       var copy = el("div", "legend-copy"); copy.appendChild(term(LABEL[status], SHORT[status], "legend-name")); entry.appendChild(copy);
       entry.dataset.status = status; $("legend").appendChild(entry);
@@ -2664,7 +2676,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var tally = regionTally(r), n = tally[0], all = tally[1];
       var b = el("button", "region-head"); b.type = "button"; b.dataset.region = r;
       b.appendChild(el("span", "rname", label));
-      var count = el("span", "rcount"), sw = el("i", "sw st-established"); sw.setAttribute("aria-hidden", "true"); count.appendChild(sw); count.appendChild(document.createTextNode(n + " of " + all)); b.appendChild(count);
+      var count = el("span", "rcount"), sw = statusSwatch("established"); sw.setAttribute("aria-hidden", "true"); count.appendChild(sw); count.appendChild(document.createTextNode(n + " of " + all)); b.appendChild(count);
       var chev = el("span", "chev"); chev.setAttribute("aria-hidden", "true"); b.appendChild(chev);
       b.setAttribute("aria-label", label + ", " + n + " of " + all + " states " + (n === 1 ? "has" : "have") + " an institute");
       b.addEventListener("click", function () { setRegion(r); });
@@ -2678,7 +2690,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       list.forEach(function (j, n) {
         var quiet = pickButton(j, "linkbtn"); quiet.textContent = itemName(j); brief.appendChild(quiet);
         if (n < list.length - 1) brief.appendChild(document.createTextNode(", "));
-        var li = el("li"), b = pickButton(j, "pick"), sw = el("i", "sw st-" + j.status); sw.setAttribute("aria-hidden", "true");
+        var li = el("li"), b = pickButton(j, "pick"), sw = statusSwatch(j.status); sw.setAttribute("aria-hidden", "true");
         b.appendChild(sw); b.appendChild(el("span", "pname", itemName(j))); b.setAttribute("aria-label", itemName(j) + ", " + LABEL[j.status]); li.appendChild(b);
         var inst = j.institute_id && I[j.institute_id];
         if (inst && j.kind !== "supranational" && inst.short_name !== j.name) { var sn = el("span", "small"); sn.appendChild(instShort(inst)); li.appendChild(sn); } // the helper's full-name tooltip, also where the short form is cut off
@@ -2691,7 +2703,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       if (apart.length) {
         var box = el("div", "region-elsewhere"), sub = el("p", "region-sub", ELSEWHERE), more = el("ul", "region-rows"); more.setAttribute("role", "list"); more.setAttribute("aria-label", ELSEWHERE);
         apart.forEach(function (j) {
-          var li = el("li"), b = pickButton(j, "pick"), sw = el("i", "sw st-" + j.status); sw.setAttribute("aria-hidden", "true");
+          var li = el("li"), b = pickButton(j, "pick"), sw = statusSwatch(j.status); sw.setAttribute("aria-hidden", "true");
           b.appendChild(sw); b.appendChild(el("span", "pname", itemName(j))); b.setAttribute("aria-label", itemName(j) + ", " + LABEL[j.status]); li.appendChild(b); more.appendChild(li);
         });
         box.appendChild(sub); box.appendChild(more); box.hidden = true; g.appendChild(box);
@@ -2732,8 +2744,6 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     }
 
     // The map: d3 projections of the vendored world topology, one drawing for wide screens and one for phones (CSS shows one).
-    var NS = "http://www.w3.org/2000/svg";
-    function svgEl(tag, attrs, parent) { var n = document.createElementNS(NS, tag); Object.keys(attrs).forEach(function (k) { n.setAttribute(k, attrs[k]); }); if (parent) parent.appendChild(n); return n; }
     var LAYOUTS = [{ cls: "map-wide", W: 720, H: 500, k: 1, hit: 17 }, { cls: "map-narrow", W: 360, H: 330, worldH: 200, k: .72, hit: 18 }]; // hit: target radius in user units, at least 28px across at the layout's narrowest width (wide: 601px of drawing at 641px; narrow: 320px)
     var geo = null;
     function makeGeo(world) {
@@ -2839,11 +2849,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       return nodes;
     }
     // One function draws a status mark, for the dot and for its highlight, so no status loses part of its mark when highlighted.
-    function dotMark(g, x, y, r, status, hatch) {
-      var c = svgEl("circle", { cx: x.toFixed(1), cy: y.toFixed(1), r: r.toFixed(2), "class": "dot st-" + status }, g);
-      if (status === "proposed") c.setAttribute("fill", "url(#" + hatch + ")");
-      if (status === "planned") svgEl("circle", { cx: x.toFixed(1), cy: y.toFixed(1), r: (r * .45).toFixed(2), "class": "dot-centre" }, g);
-      return c;
+    function dotMark(g, x, y, r, status) {
+      x = +x.toFixed(1); y = +y.toFixed(1); r = +r.toFixed(2);
+      svgEl("circle", { cx: x, cy: y, r: r, "class": "dot-ground" }, g);
+      return statusDrawing(g, status, x, y, r, "dot st-" + status);
     }
     // Short names: always on the phone drawing for the long ones, and on either drawing for a state whose name has no clean place beside its dot.
     var SHORT_NAME = { "United Kingdom": "UK", "United States": "US", "Netherlands": "NL", "South Korea": "S. Korea", "Germany": "DE" }, PHONE_SHORT = { "United Kingdom": 1, "United States": 1, "Netherlands": 1, "South Korea": 1 };
@@ -2961,13 +2970,11 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var MAPS = [];
     function drawLayout(L) {
       if (view.region === "World" && L.worldH) L = Object.assign({}, L, { H: L.worldH }); // phones: a shorter frame for the wide world, so it fills the width without empty bands
-      var r = view.region, whole = r === "World", proj = projectionFor(L, r), path = d3.geoPath(proj).digits(1), hatch = "hatch-" + L.cls, G = drawGeo(L, r, proj);
+      var r = view.region, whole = r === "World", proj = projectionFor(L, r), path = d3.geoPath(proj).digits(1), G = drawGeo(L, r, proj);
       var s = svgEl("svg", { viewBox: "0 0 " + L.W + " " + L.H, "class": L.cls, role: "group", "aria-label": whole ? "World map" : r === "Europe" ? "Map of the European states" : "Map of " + r });
-      var pattern = svgEl("pattern", { id: hatch, width: 4, height: 4, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }, svgEl("defs", {}, s));
-      svgEl("rect", { width: 4, height: 4, "class": "hatch-bg" }, pattern); svgEl("rect", { width: 1.7, height: 4, "class": "hatch-line" }, pattern);
       svgEl("rect", { width: L.W, height: L.H, "class": "sea" }, s);
       if (!whole) svgEl("path", { d: path(G.land), "class": "land" }, s);
-      var M = { svg: s, path: path, geo: G, hatch: hatch, nodeOf: {}, nodes: [], labels: [], layout: L, over: null };
+      var M = { svg: s, path: path, geo: G, nodeOf: {}, nodes: [], labels: [], layout: L, over: null };
       var inRegion = {}; states.forEach(function (j) { if (REGIONS[r].has(j)) inRegion[j.m49] = j; });
       var shapes = svgEl("g", {}, s);
       // Whole countries are targets too: pointing at one acts on its dot.
@@ -2981,7 +2988,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var dots = svgEl("g", {}, s); M.hl = svgEl("g", { "pointer-events": "none" }, s); var labels = svgEl("g", {}, s);
       placeDots(L, r, proj).forEach(function (n) {
         var j = n.j; M.nodeOf[j.id] = n;
-        dotMark(dots, n.x, n.y, n.r, j.status, hatch);
+        dotMark(dots, n.x, n.y, n.r, j.status);
         var inst = j.institute_id && I[j.institute_id];
         n.hit = Math.max(n.r + 4, L.hit); M.nodes.push(n);
         var t = svgEl("circle", { cx: n.x.toFixed(1), cy: n.y.toFixed(1), r: n.hit.toFixed(1), "class": "tgt", role: "button", "aria-controls": "record", "aria-expanded": "false", tabindex: j.status === "none_identified" ? -1 : 0, "aria-label": j.name + ", " + LABEL[j.status] }, dots);
@@ -3025,7 +3032,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
           }
         }
       }
-      if (n) { dotMark(g, n.x, n.y, n.r * 1.35, j.status, M.hatch); svgEl("circle", { cx: n.x.toFixed(1), cy: n.y.toFixed(1), r: (n.r * 1.35 + 2.4).toFixed(2), "class": "ring" + (strong ? " strong" : "") }, g); }
+      if (n) { dotMark(g, n.x, n.y, n.r * 1.35, j.status); svgEl("circle", { cx: n.x.toFixed(1), cy: n.y.toFixed(1), r: (n.r * 1.35 + 2.4).toFixed(2), "class": "ring" + (strong ? " strong" : "") }, g); }
       return g;
     }
     // One target per pointer click: the nearest dot under the pointer is selected, focused and named in the tooltip.
@@ -3237,7 +3244,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         hits = findStates(s).slice(0, 8).map(function (h) { return h.j; });
         if (!hits.length) { close(); empty.textContent = "No state or territory matches."; empty.hidden = false; return; }
         hits.forEach(function (j, n) {
-          var li = el("li"), sw = el("i", "sw st-" + j.status); li.id = "map-search-" + n; li.setAttribute("role", "option"); sw.setAttribute("aria-hidden", "true");
+          var li = el("li"), sw = statusSwatch(j.status); li.id = "map-search-" + n; li.setAttribute("role", "option"); sw.setAttribute("aria-hidden", "true");
           li.appendChild(sw); li.appendChild(el("span", "sname", j.name)); li.appendChild(el("span", "small", j.kind === "supranational" ? itemName(j) : regionName(j)));
           li.setAttribute("aria-label", j.name + ", " + LABEL[j.status] + ", " + (j.kind === "supranational" ? itemName(j) : regionName(j)));
           li.addEventListener("mousedown", function (e) { e.preventDefault(); }); li.addEventListener("click", function () { choose(j); }); lb.appendChild(li); // mousedown keeps focus in the box; the pick is the click, so a press can still be dragged away
@@ -3309,9 +3316,9 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
           wrap.setAttribute("role", "group"); wrap.setAttribute("aria-labelledby", label.id); wrap.appendChild(label);
           groups[g].sort(function (a, b) { return a.rank - b.rank || a.n - b.n; }).forEach(function (it) {
             var o = el("div", "palette-option"); o.id = "palette-" + rows.length; o.setAttribute("role", "option"); o.dataset.n = rows.length; o.dataset.row = it.id; // the row's destination, for the gate
-            if (it.status) { var sw = el("i", "sw st-" + it.status); sw.setAttribute("aria-hidden", "true"); o.appendChild(sw); }
+            if (it.status) { var sw = statusSwatch(it.status); sw.setAttribute("aria-hidden", "true"); o.appendChild(sw); }
             var name = el("span", "sname", it.name); if (it.note) { name.appendChild(document.createTextNode(" ")); name.appendChild(el("span", "pnote", it.note)); } o.appendChild(name);
-            if (it.tally) { var c = el("span", "small"), es = el("i", "sw st-established"); es.setAttribute("aria-hidden", "true"); c.appendChild(es); c.appendChild(document.createTextNode(it.tally[0] + " of " + it.tally[1])); o.appendChild(c); }
+            if (it.tally) { var c = el("span", "small"), es = statusSwatch("established"); es.setAttribute("aria-hidden", "true"); c.appendChild(es); c.appendChild(document.createTextNode(it.tally[0] + " of " + it.tally[1])); o.appendChild(c); }
             else if (it.meta) o.appendChild(el("span", "small", it.meta));
             if (it.label) o.setAttribute("aria-label", it.label);
             wrap.appendChild(o); rows.push(it); opts.push(o);
@@ -3902,7 +3909,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var LAW_HELP = { "Regulation (EU) 2024/1689 Article 92(3)": "The Commission may request access to a general-purpose AI model, including its source code, to evaluate the provider's compliance or systemic risks; the provider must give the access requested." };
       var EVENT_KIND = { pre_release: "access before public release", deeper_than_public: "deeper access (fewer safeguards, or weights or internals)" }; // the two event kinds (dataset.method)
       var MOU = "memorandum of understanding";
-      // One order for squares and list: testing (in house, in house and other bodies, other bodies, planned, not published), then status, then name.
+      // One order for circles and list: testing (in house, in house and other bodies, other bodies, planned, not published), then status, then name.
       function testRank(i) { var t = i.testing_capacity, codes = (t.modes || []).map(function (x) { return x.code; }); return codes.length ? (codes.indexOf("in_house") < 0 ? 2 : codes.length > 1 ? 1 : 0) : t.state === "planned" ? 3 : 4; }
       var TV = m.vocabularies.testing_capacity, order = [], cite = citations(S, order, {});
       var box = $("access"), left = el("div", "groups-short"), right = el("div", "groups-long");
@@ -3970,7 +3977,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var box = $("setup"), left = el("div", "groups-short"), right = el("div", "groups-long");
       // Larger groups first, ties by form label, Legal form not published last. The first (largest) group takes the long column.
       Object.keys(groups).sort(function (a, b) { return (a === "unknown") - (b === "unknown") || groups[b].length - groups[a].length || (LEGAL_FORM[a] || SETUP_UNKNOWN).localeCompare(LEGAL_FORM[b] || SETUP_UNKNOWN); }).forEach(function (f) {
-        // Members, squares and list alike, by status on the ladder, then by name (principle: Groups).
+        // Members, circles and list alike, by status on the ladder, then by name (principle: Groups).
         var items = groups[f].map(function (i) { return [J[i.jurisdiction_id], i]; }).sort(function (a, b) { return ORDER.indexOf(a[0].status) - ORDER.indexOf(b[0].status) || a[0].name.localeCompare(b[0].name) || a[0].id.localeCompare(b[0].id); });
         var grp = el("div", "group-block"); grp.dataset.form = f;
         grp.appendChild(el("h3", null, LEGAL_FORM[f] || SETUP_UNKNOWN)); // the heading alone names the form; no description on the page
