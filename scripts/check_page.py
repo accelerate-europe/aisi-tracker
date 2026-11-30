@@ -3954,8 +3954,8 @@ def check_design_roles(page) -> list[str]:
       document.querySelectorAll('a').forEach(n => {
         if (!visible(n) || n.matches(':hover, :focus-visible')) return;
         const s = getComputedStyle(n);
-        const standalone = n.matches('.cn, .standalone, .wordmark, .tile, .correction, .secnav a, .group-nav a, .popover a, .dlist a');
-        if (s.textDecorationLine !== (standalone ? 'none' : 'underline')) errors.push(`wrong resting link decoration: ${n.className} ${n.textContent.slice(0,40)}`);
+        const plain = n.matches('.cn, .wordmark, .tile, .secnav a, .group-nav a, .popover a, .dlist a, .state-dl, .section-dl');
+        if (s.textDecorationLine !== (plain ? 'none' : 'underline')) errors.push(`wrong resting link decoration: ${n.className} ${n.textContent.slice(0,40)}`);
       });
       document.querySelectorAll('.secnav a').forEach(n => {
         if (!n.classList.contains('active')) return;
