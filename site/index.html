@@ -1129,7 +1129,7 @@ span.fund-names-toggle::after { display: none; }
 /* Arrival: the tint lasts while the card is the target (class set by the script, so it survives the swap of the saved page; :target only until then, as history navigation leaves it stale); the fade is motion only. One ring when the card also has keyboard focus. */
 [data-prerendered] .card:target, .card.arrived { --underline-colour: currentColor; outline: none; background-color: var(--highlight-fill); box-shadow: 0 0 0 var(--sp-2) var(--highlight-fill); border-radius: var(--r-sm); }
 [data-prerendered] .cards .card:target > :is(.top, summary), .cards .card.arrived > :is(.top, summary) { background: linear-gradient(var(--highlight-fill), var(--highlight-fill)), var(--ground); } /* full and mini heads keep an opaque copy of their card's tint */
-@keyframes arrive { from { background-color: color-mix(in srgb, var(--ink) .4%, var(--highlight-fill)); } to { background-color: var(--highlight-fill); } } /* a stronger flash would put muted text below 4.5:1 in light */
+@keyframes arrive { from { background-color: color-mix(in srgb, var(--ink) .4%, var(--highlight-fill)); } to { background-color: var(--highlight-fill); } } /* a brief, barely stronger neutral tint settling into the highlight; kept this quiet by the owner's choice (30 Nov 2026) */
 @media (prefers-reduced-motion: no-preference) {
   .region-head .chev { transition: transform var(--motion-short) ease; }
   [data-prerendered] .card:target, .card.arrived { animation: arrive var(--motion-arrival) ease-out; }
