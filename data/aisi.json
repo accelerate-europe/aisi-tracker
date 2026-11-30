@@ -33072,7 +33072,7 @@
             "acronym": "BMFTR",
             "what": "federal research ministry",
             "relation": "planned",
-            "how": "Is holding an AI cyber security competition in cooperation with the institute.",
+            "how": "Is to hold an AI cyber security competition in cooperation with the institute.",
             "source_ids": [
               "de-bmftr-ai-cyber-competition-2026"
             ]
@@ -39255,7 +39255,7 @@
             "date": "2026-11-27"
           },
           "functions": [
-            "research"
+            "risk_monitoring"
           ]
         }
       ],
@@ -39603,9 +39603,9 @@
         {
           "id": "claims-ede4a157ecc441e7ba473205221ec048",
           "kind": "function",
-          "code": "research",
+          "code": "risk_monitoring",
           "basis": "activity",
-          "text": "Published a report on human judgment and control in military AI, reviewing international policy and research trends.",
+          "text": "Published the second report in its AI safety trend analysis series, on human judgment and control in military AI.",
           "source_ids": [
             "kr-trend-26-02-2026"
           ]
