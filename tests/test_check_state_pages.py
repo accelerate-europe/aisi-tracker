@@ -47,8 +47,21 @@ def built_state(tmp_path):
       <p class="running-text"><a href="{api}" download>Download this record (JSON)</a>
       <a href="mailto:editor@example.org">Suggest a correction</a>
       <a href="{back}">See it on the tracker</a><a href="{relative("method.html")}">Full method</a></p>
-      </div></main></body></html>''', encoding="utf-8")
+      </div></main><footer><p>Code: MIT</p></footer></body></html>''', encoding="utf-8")
     return tmp_path, data, path
+
+
+@pytest.mark.parametrize("change, problem", [
+    (lambda soup: soup.select_one("article").insert(0, soup.new_tag("h3")), "heading levels out of order"),
+    (lambda soup: soup.select_one("footer").decompose(), "expected one non-empty footer"),
+])
+def test_state_page_frame_and_headings(built_state, change, problem):
+    dist, data, path = built_state
+    soup = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
+    change(soup)
+    path.write_text(str(soup), encoding="utf-8")
+    errors = check_page.check_state_pages(dist, data)
+    assert any(problem in error for error in errors), errors
 
 
 def test_state_pages_pass(built_state):

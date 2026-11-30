@@ -12010,6 +12010,15 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
             marks = headings[0].parent.select(":scope > .smark")
             if len(marks) != 1 or marks[0].get_text(strip=True) != label:
                 problem(f"expected status mark {label!r} beside h1")
+        # Heading order: the h1 comes first and no level is skipped going down (screen readers navigate by it).
+        levels = [int(h.name[1]) for h in soup.find_all(re.compile(r"^h[1-6]$"))]
+        if levels[:1] != [1] or any(b - a > 1 for a, b in zip(levels, levels[1:])):
+            problem(f"heading levels out of order: {levels}")
+        # The site's frame: a banner header linking back to the tracker and a non-empty footer, as every page has.
+        if len(soup.select("body > header")) != 1 or not any(target(a.get("href")) == dist / "index.html" for a in soup.select("body > header a[href]")):
+            problem("expected one header with a link back to the tracker")
+        if len(soup.select("body > footer")) != 1 or not soup.select_one("body > footer").get_text(strip=True):
+            problem("expected one non-empty footer")
         code = record["id"].lower()
         if len(soup.find_all(id=f"c-{code}")) != 1:
             problem(f"expected one #c-{code} record")
