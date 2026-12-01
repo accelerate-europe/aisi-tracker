@@ -339,6 +339,8 @@ def test_news_exclusions():
 
 def news_html(data, *, latest=None, citation_order=None):
     """Execute the actual News rendering and helpers, with a small DOM and no browser."""
+    from page_helpers import currency_helpers
+
     orders = check_page.card_source_orders(BeautifulSoup("", "html.parser"), data)
     payload = {"groups": data["dataset"]["display"]["developments"], "orders": orders, "latest": latest, "citation_order": citation_order,
                "jurisdictions": [{"id": j["id"], "name": j["name"]} for j in data["jurisdictions"]],
@@ -350,6 +352,7 @@ def news_html(data, *, latest=None, citation_order=None):
     helpers += source[source.index("  function citations("):source.index("  // None-identified entries")]
     helpers += next(line for line in source.splitlines() if line.startswith("  function andJoin("))
     helpers += source[source.index("  function developmentItem("):source.index("  function instituteFields(")]
+    helpers += currency_helpers(source)
     rendering = source[source.index("    var newsPairs ="):source.index('    $("development-section").hidden =')]
     if latest is not None:
         rendering = 'list.appendChild(developmentItem(payload.latest, citations(S, payload.citation_order || SOURCE_ORDERS[payload.latest.jurisdiction])));'
@@ -440,6 +443,20 @@ def paired_sample():
 def with_news(data, *, limit=10):
     data["dataset"]["display"] = {"developments": collect(data, limit=limit)}
     return data
+
+
+def test_news_currency_prose_keeps_quoted_titles_and_iso_data():
+    data = sample()
+    sentence = 'EUR 10m for "Report on USD 20m" and CAD 1m for tests.'
+    data["institutes"][0]["funding"] = [budget(news=sentence)]
+    with_news(data)
+    html = news_html(data)
+    soup = BeautifulSoup(html, "html.parser")
+    assert soup.select_one(".development-text").get_text() == '€10m for "Report on USD 20m" and C$1m for tests.'
+    assert soup.select_one(".development-text .source-title").get_text() == '"Report on USD 20m"'
+    assert data["dataset"]["display"]["developments"][0]["texts"] == [sentence]
+    assert check_page.check_news(soup, data) == []
+    assert check_page.check_page_currencies("<main>" + html + "</main>") == []
 
 
 def test_page_pair_once_both_states_in_registration_order():

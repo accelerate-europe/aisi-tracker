@@ -9,7 +9,8 @@ from pathlib import Path
 import pytest
 from bs4 import BeautifulSoup
 
-from scripts.check_page import GENERIC_PARTNER_HOW, PLURAL_PARTNER_HOW, expected_activity
+from scripts.check_page import GENERIC_PARTNER_HOW, PLURAL_PARTNER_HOW, expected_activity, page_currency, page_amount
+from page_helpers import currency_helpers
 
 PAGE = Path(__file__).resolve().parents[1] / "site/index.html"
 
@@ -92,7 +93,7 @@ const staffText=item=>item.display.total, withPeriod=text=>text, asOf=text=>'as 
 const qualified=(value,parts)=>{const n=el('span','qualified');n.appendChild(el('span','value-line',value));n.appendChild(el('span','qualifiers',parts.filter(Boolean).join(' ')));return n;};
 const fieldCitations=()=>[], staffCitations=()=>[], fundingCites=()=>el('span','cites');
 const sourcesBlock=order=>el('div','srcs',order.join(',')), missing=()=>el('span','missing','Not published');
-""" + next(line for line in source.splitlines() if line.startswith("  function recordMetadata(")) + "\n" + helper + """
+""" + currency_helpers(source) + next(line for line in source.splitlines() if line.startswith("  function recordMetadata(")) + "\n" + helper + """
 const body=detailsBody(), groups=body.children.filter(n=>n.dataset.group);
 assert.deepEqual(groups.map(n=>n.dataset.group),['Own funding','Proposals','Related funding','Staff records']);
 const ids=group=>group.children.filter(n=>n.dataset.record).map(n=>n.dataset.recordId);
@@ -825,9 +826,9 @@ def test_funding_gate_rejects_a_source_statement_for_undisclosed_funding():
 
 
 @pytest.mark.parametrize("label", [
-    'Component: GBP 240m for a shared programme',
-    'Component: GBP 240m for a shared <span class="cite-glue">programme</span>',
-    'Component: <abbr class="g">GBP</abbr> 240m for a shared pro<span>gramme</span>',
+    'Component: £240m for a shared programme',
+    'Component: £240m for a shared <span class="cite-glue">programme</span>',
+    'Component: <span>£</span>240m for a shared pro<span>gramme</span>',
 ])
 def test_component_name_check_accepts_published_currency_words_but_requires_the_name(label):
     from scripts.check_page import check_source_alignment
@@ -840,7 +841,7 @@ def test_component_name_check_accepts_published_currency_words_but_requires_the_
     html = source_alignment_card(listing) + f'<li class="fund-detail" data-j="XX" data-institute="institute">{listing}<div data-record="funding" data-record-id="component"><p class="fund-component">{label}<span class="cites"><a class="cn" data-source-id="source" href="https://example.org/source">1</a></span></p></div></li>'
     assert check_source_alignment(html, data) == []
     assert any("component" in error for error in check_source_alignment(html.replace(label, "Component"), data))
-    assert any("component" in error for error in check_source_alignment(html.replace(label, "Component: GBP 240m"), data))
+    assert any("component" in error for error in check_source_alignment(html.replace(label, "Component: £240m"), data))
     assert any("component" in error for error in check_source_alignment(html.replace('class="fund-component"', 'class="source-statement"'), data))
 
 
@@ -853,14 +854,14 @@ def test_all_real_funding_disclosures_separate_native_figures_from_source_statem
     for record in records.values():
         tree = funding_record_tree(record, data["dataset"]["exchange_rates"])
         native = next(child for child in tree["children"] if "funding-native" in child["className"].split())
-        shown = expected_shown_funding_value(record, data)
+        shown = page_currency(expected_shown_funding_value(record, data))
         assert native["children"][0]["text"] == shown
         # The euro figure cites the rate's source after the amount's own (rule currency-rounding).
         expected_citations = list(dict.fromkeys([sid for field in ("amount", "currency", "amount_qualifier", "period", "commitment", "kind", "coverage") for sid in record.get("citations", {}).get(field, [])] + rate_sources(record, data)))
         assert native["children"][-1]["children"][-1]["text"] == ",".join(expected_citations)
-        assert tree_text(native) == shown + " " + " · ".join(record["display"]["native_qualifiers"])
+        assert tree_text(native) == shown + " " + page_currency(" · ".join(record["display"]["native_qualifiers"]))
         metadata = next(child for child in tree["children"] if "funding-metadata" in child["className"].split())
-        assert record.get("notes", "") in tree_text(metadata)
+        assert page_currency(record.get("notes", "")) in tree_text(metadata)
         statements = [child for child in tree["children"] if child["className"] == "more quiet source-statement"]
         normalised = record.get("description", "")
         for symbol, currency in (("£", "GBP"), ("¥", "JPY"), ("S$", "SGD"), ("€", "EUR"), ("₩", "KRW")):
@@ -872,7 +873,7 @@ def test_all_real_funding_disclosures_separate_native_figures_from_source_statem
             assert not statements[0].get("open")
             # Stored source wording survives; only currency symbols are normalised.
             statement = tree_text(statements[0]["children"][1])
-            assert statement == normalised
+            assert statement == page_currency(normalised)
             assert " (" + (record.get("period") or "") + ")" not in statement
 
 
@@ -891,6 +892,7 @@ def test_native_funding_gate_rejects_wrong_amount_and_wrong_field_evidence(
     amount, qualifier, currency, label
 ):
     from scripts.check_page import check_source_alignment
+    label = page_currency(label)
     record = {"id": "budget", "amount": amount, "amount_qualifier": qualifier, "currency": currency, "description": "A sourced statement.", "source_ids": ["amount", "statement"], "citations": {"amount": ["amount"], "description": ["statement"]}}
     data = {"dataset": {"exchange_rates": [{"currency": "USD", "eur_per_unit": 0.5}]}, "sources": [{"id": identity, "url": "https://example.org/" + identity} for identity in ("amount", "statement")], "jurisdictions": [{"id": "XX", "kind": "state", "status": "established", "source_ids": []}], "institutes": [{"id": "institute", "jurisdiction_id": "XX", "funding": [record], "staff": []}]}
     listing = '<div class="srcs"><ol><li data-source-id="amount"><a href="https://example.org/amount">Amount</a></li><li data-source-id="statement"><a href="https://example.org/statement">Statement</a></li></ol></div>'
@@ -903,14 +905,14 @@ def test_native_funding_gate_rejects_wrong_amount_and_wrong_field_evidence(
     if qualifier == "about":
         assert any(
             "native funding amount" in error
-            for error in errors(html.replace(label, label.replace(currency, "~" + currency)))
+            for error in errors(html.replace(label, label.replace(page_amount(currency, ""), "~" + page_amount(currency, ""))))
         )
     elif "~" in label:
         assert any(
             "native funding amount" in error
             for error in errors(html.replace(label, label.replace("~", "")))
         )
-    assert any("native funding amount" in error for error in errors(html.replace(label, currency + " 12")))
+    assert any("native funding amount" in error for error in errors(html.replace(label, page_amount(currency, "12"))))
     assert any("funding .funding-native citations" in error for error in errors(html.replace('data-source-id="amount" href=', 'data-source-id="statement" href=')))
 
 
@@ -966,6 +968,7 @@ const MEDIAN_CEILING='x';
     jurisdictions = {i["jurisdiction_id"]: {"id": i["jurisdiction_id"], "name": i.pop("name"), "kind": "state"} for i in institutes}
     script = (
         stub
+        + currency_helpers(source)
         + "const J=" + json.dumps(jurisdictions) + ";\n"
         + "const d={institutes:" + json.dumps(institutes) + "};\n"
         + "const m={display:{counts:{}}};\n"
@@ -1071,6 +1074,7 @@ def test_bilingual_names_and_titles_render_through_the_same_tooltip_route():
     helpers += source[source.index('  function citations('):source.index('  // None-identified entries (principle:')]
     helpers += source[source.index('  function originalName('):source.index('  function bodyGroup(')]
     helpers += next(line for line in source.splitlines() if line.startswith('  function tipText('))
+    helpers += currency_helpers(source)
     stub = r"""
 function el(tag, cls, text) {
   const n = {tag, tagName: tag.toUpperCase(), className: cls || '', attrs: {}, dataset: {}, children: text == null ? [] : [{text}],
@@ -1103,7 +1107,7 @@ function hostOf(url) { return new URL(url).hostname; }
     script = stub + helpers + '\nconst bodies=' + json.dumps(bodies) + ';\nconst sources=' + json.dumps(sources) + r""";
 const S = Object.fromEntries(sources.map(s => [s.id, s])), order = sources.map(s => s.id);
 const cite = citations(S, order);
-const names = bodies.map(b => bodyItem(b.name_en || b.name, originalName(b), [], [], cite, 'authority role'));
+const names = bodies.map(b => bodyItem(b.name_en || b.name, originalName(b), [], [], cite, 'authority role; EUR 5m for "GBP 2m"'));
 const list = sourceList(order, S, {translated: ['Finding']}, true);
 const DISPLAY_NAME = {translated: 'Institute', same: 'Same name', absent: 'No local name'};
 const institutes = [
@@ -1134,7 +1138,7 @@ console.log(JSON.stringify({names, list, institutes, rows, marks: cite(order),
         line = item['children'][0]
         name, roles = line['children']
         assert text(name) == body.get('name_en', body['name'])
-        assert name['tag'] == 'span' and 'authority role' in text(roles)
+        assert name['tag'] == 'span' and ': authority role; €5m for "GBP 2m"' in text(roles)
         assert 'aria-description' not in line['attrs'] and 'aria-description' not in roles['attrs']
         assert len(item['children']) == 1  # no original on a second line
         if body.get('name_en'):

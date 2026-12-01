@@ -8,14 +8,27 @@ import pytest
 
 from scripts import check_page
 from scripts.display import funding_label, institute_names
+from page_helpers import currency_helpers
 
 
 PAGE = Path(__file__).resolve().parents[1] / "site/index.html"
 
 
 def run_node(script):
-    result = subprocess.run(["node", "-e", script], capture_output=True, text=True)
+    result = subprocess.run(["node", "-e", currency_helpers(PAGE.read_text()) + script], capture_output=True, text=True)
     assert result.returncode == 0, result.stderr
+
+
+def test_chart_scales_share_a_range_with_one_symbol_and_upper_value_unit():
+    source = PAGE.read_text()
+    helpers = source[source.index("  function shortAmount("):source.index("  // Citations follow the last word;")]
+    helpers += source[source.index("    function fundScale("):source.index("    function fundNameOrder(")]
+    run_node("const assert=require('node:assert/strict');\n" + helpers + """
+for (const [kind,maximum,expected] of [
+  ['budget',110000000,'€0–110m a year'], ['budget',10000000,'€0–10m a year'],
+  ['budget',1200000000,'€0–1.2bn a year'], ['staff',250,'0–250 people'], ['staff',50,'0–50 people']
+]) assert.equal(fundScale(kind,maximum),expected);
+""")
 
 
 def test_funding_headers_render_full_names_before_any_disclosure_opens():
@@ -66,7 +79,7 @@ useRates([{currency:'USD',citations:{eur_per_unit:['rate-source']}}]);
 const saved=body.children[0];
 assert.equal(saved.className,'fund-budget-summary');
 assert.deepEqual(saved.dataset,{sourceFundingId:'multi-year'});
-assert.equal(budgetFigure.children[0].text,'~EUR 27m (USD 30m)');
+assert.equal(budgetFigure.children[0].text,'~€27m (US$30m)');
 assert.equal(units.children.at(-1).text,'amount-source,rate-source');
 """)
 
@@ -113,7 +126,7 @@ const assert=require('node:assert/strict');
 function el(tag,cls,text){return {tag,cls,text,attrs:{},setAttribute(k,v){this.attrs[k]=v;}};}
 """ + helper + f"""
 const figure=fundFigure({json.dumps(record)},'budget');
-assert.equal(figure.text,{json.dumps(figure)});
+assert.equal(figure.text,{json.dumps(check_page.page_currency(figure))});
 assert.equal(figure.tabIndex,0);
 assert.equal(figure.attrs['aria-description'],{json.dumps("A year, average over 2026-27 to 2029-30" + words + ", " + commitment + ".")});
 """)

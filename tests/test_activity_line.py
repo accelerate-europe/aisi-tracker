@@ -57,7 +57,9 @@ const LABEL={established:'Established',planned:'Planned',proposed:'Proposed',exp
 
 def render_cards(data):
     source = (ROOT / "site/index.html").read_text()
-    words = source[source.index("  var ACTIVITY_WORDS ="):source.index("  // Status definitions, short:")]
+    from page_helpers import currency_helpers
+
+    words = currency_helpers(source) + source[source.index("  var ACTIVITY_WORDS ="):source.index("  // Status definitions, short:")]
     helpers = source[source.index("  function qualified("):source.index("  // A None identified state's finding")]
     helpers += source[source.index("  function withOriginal("):source.index("  // Institute name, linked to its official website")]
     join = next(line for line in source.splitlines() if line.startswith("  function andJoin("))

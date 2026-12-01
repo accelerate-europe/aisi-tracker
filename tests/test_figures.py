@@ -6,7 +6,7 @@ from decimal import Decimal
 import pytest
 from bs4 import BeautifulSoup
 
-from scripts.check_page import MEDIAN_CEILING, check_figures_row, check_two_significant_figures, expected_staff_total, half_up_two, short_amount, two_figures
+from scripts.check_page import MEDIAN_CEILING, check_figures_row, check_two_significant_figures, expected_staff_total, half_up_two, page_currency, short_amount, two_figures
 from scripts.display import allocation_year, funding_label, median, median_bound, money, round2, staff_figure, summary_figures
 
 
@@ -75,14 +75,14 @@ def budget_cards(data):
         display = institute["display"]
         record = display["funding_records"].get(display["budget"])
         value = record["display"]["value"] if record else "Not published"
-        cards.append(f'<article class="card" data-j="{jid}"><div class="row" data-track="9"><div class="v">{value}</div></div></article>')
+        cards.append(f'<article class="card" data-j="{jid}"><div class="row" data-track="9"><div class="v">{page_currency(value)}</div></div></article>')
     return "".join(cards)
 
 
 def figures_row(budget, budget_top, staff, staff_top, data):
     """Two median inputs in states A and B (B highest), with the cards used by the no-budget count."""
     def fig(figure, text):
-        return f'<div class="figure"><b>{figure}</b><span>{text}</span></div>'
+        return f'<div class="figure"><b>{page_currency(figure)}</b><span>{page_currency(text)}</span></div>'
     return BeautifulSoup('<div id="figures">' + fig(budget, f"median annual budget of 2 institutes. <em>B highest at {budget_top}.</em>") + fig(staff, f"median staff of 2 institutes. <em>B highest at {staff_top}.</em>") + fig("0 of 2", 'established institutes publish no <span class="info-glue">budget.<button type="button" class="info" id="figures-scope" data-tip="Counts cover the 2 established state institutes.">i</button></span>') + '</div>' + budget_cards(data), "html.parser")
 
 
@@ -125,7 +125,7 @@ def test_fewer_than_two_gives_no_tile():
     assert counts([institute("a", "A", 5_000_000)]) == {"budget": None, "headcount": None}
 
 
-@pytest.mark.parametrize("text", ["EUR 70m", "~EUR 8.1m (USD 9.1m)", "EUR 640k", "36", "31", "~200", "120+", "EUR 1.2bn", "Common scale: 0 to EUR 80m a year"])
+@pytest.mark.parametrize("text", ["EUR 70m", "~EUR 8.1m (USD 9.1m)", "EUR 640k", "36", "31", "~200", "120+", "EUR 1.2bn", "€0–80m a year", "0–250 people"])
 def test_gate_accepts_two_figures(text):
     assert two_figures(text)
 
@@ -158,16 +158,16 @@ def test_two_figure_gate_fails_when_a_selector_matches_nothing():
 
 @pytest.mark.parametrize("kind,bad", [("budget", "~EUR 8.15m"), ("staff", "1,234")])
 def test_two_figure_gate_reads_each_chart_and_requires_figures(kind, bad):
-    soup = BeautifulSoup('''<div class="fund-list" data-kind="budget"><div class="fund-budget"><div class="fund-value"><span class="fund-figure"><strong><abbr aria-description="A year, 2026, adopted.">~EUR 8.2m</abbr></strong><span class="cites">123</span></span></div></div></div>
+    soup = BeautifulSoup(page_currency('''<div class="fund-list" data-kind="budget"><div class="fund-budget"><div class="fund-value"><span class="fund-figure"><strong><abbr aria-description="A year, 2026, adopted.">~EUR 8.2m</abbr></strong><span class="cites">123</span></span></div></div></div>
       <div class="fund-list" data-kind="staff"><div class="fund-staff"><div class="fund-value"><span class="fund-figure"><strong><abbr aria-description="As at 12 Nov 2026, about.">~1,200</abbr></strong></span></div></div></div>
       <table><tbody id="world-rows"><tr><td data-col="budget"><span class="budget-amount">EUR 8.2m</span></td><td data-col="staff">~1,200</td></tr></tbody></table>
       <div class="fund-budget-summary"><div class="fund-value"><strong>~EUR 8.2m (USD 9.1m)</strong></div></div>
       <div class="fund-staff-summary"><div class="fund-value"><strong>~1,200</strong></div><p class="fund-context">30 technical; as of 2026</p></div>
-      <p class="funding-native"><span class="budget-amount">USD 9.1m</span></p>''', "html.parser")
+      <p class="funding-native"><span class="budget-amount">USD 9.1m</span></p>'''), "html.parser")
     assert check_two_significant_figures(soup) == []
     figure = soup.select_one(f'.fund-list[data-kind="{kind}"] strong')
-    figure.string = bad
-    assert any("more than two significant figures" in e and bad in e for e in check_two_significant_figures(soup))
+    figure.string = page_currency(bad)
+    assert any("more than two significant figures" in e and page_currency(bad) in e for e in check_two_significant_figures(soup))
     figure.clear()
     assert any("matches no node" in e and kind in e for e in check_two_significant_figures(soup))
     figure.decompose()
@@ -261,8 +261,8 @@ def test_funding_gate_approximation_marker_mutation(currency, amount, qualifier,
                                                   "minimum": 0, "stated_value": record["eur_per_year_est"], "stated_scale": 10_000_000}]
 
     chart_figure = figure.replace("about ", "~").replace("at least ", "") + ("+" if qualifier == "at_least" else "")
-    soup = BeautifulSoup('<div class="fund-budget-head"><span class="fund-scale">0 to EUR 10m a year</span></div><div class="fund-staff-head"><span class="fund-scale">0 to 50 people</span></div>'
-                         f'<div id="fund-rows"><div class="fund-list" data-kind="budget"><li class="fund-item" data-j="A" data-institute="a" data-funding-id="x"><div class="fund-budget"><div class="fund-value"><strong>{chart_figure}</strong></div><div class="bar-value"></div></div></li></div><details class="fund-detail" data-institute="a"><div class="fund-budget-summary"><strong>{figure}</strong></div></details></div>', "html.parser")
+    soup = BeautifulSoup(page_currency('<div class="fund-budget-head"><span class="fund-scale">EUR 0–10m a year</span></div><div class="fund-staff-head"><span class="fund-scale">0–50 people</span></div>'
+                         f'<div id="fund-rows"><div class="fund-list" data-kind="budget"><li class="fund-item" data-j="A" data-institute="a" data-funding-id="x"><div class="fund-budget"><div class="fund-value"><strong>{chart_figure}</strong></div><div class="bar-value"></div></div></li></div><details class="fund-detail" data-institute="a"><div class="fund-budget-summary"><strong>{figure}</strong></div></details></div>'), "html.parser")
     record = {
         "id": "x",
         "currency": currency,
@@ -285,14 +285,20 @@ def test_funding_gate_approximation_marker_mutation(currency, amount, qualifier,
         stated = short_amount(half_up_two(amount))
         mark = "~" if half_up_two(amount) != amount else ""
         figure += f" ({mark}USD {stated})"
-        soup.select_one(".fund-budget-summary strong").string = figure
+        soup.select_one(".fund-budget-summary strong").string = page_currency(figure)
     assert check_funding_bars(Node(soup), data, {"A": "x"}) == []
     figure = chart_figure
     strong = soup.select_one(".fund-budget strong")
-    strong.string = figure.replace("~EUR", "EUR") if "~EUR" in figure else figure.replace("EUR", "~EUR")
+    strong.string = page_currency(figure.replace("~EUR", "EUR") if "~EUR" in figure else figure.replace("EUR", "~EUR"))
     assert check_funding_bars(Node(soup), data, {"A": "x"}) == ["A: comparison approximation marker differs from selected record"]
-    strong.string = figure
+    strong.string = page_currency(figure)
     assert check_funding_bars(Node(soup), data, {"A": "x"}) == []
+    for kind, old in [("budget", page_currency("0 to EUR 10m a year")), ("staff", "0 to 50 people")]:
+        scale = soup.select_one(f".fund-{kind}-head .fund-scale")
+        correct = scale.get_text()
+        scale.string = old
+        assert any(f"funding {kind}: head must state" in error for error in check_funding_bars(Node(soup), data, {"A": "x"}))
+        scale.string = correct
 
 
 @pytest.mark.parametrize(
@@ -397,7 +403,7 @@ def test_summary_median_avoids_export_double_rounding():
     }
     html = str(figures_row("EUR 1.2m", "~EUR 1.2m", "31", "31", data))
     assert check_figures_row(BeautifulSoup(html, "html.parser"), data) == []
-    broken = html.replace("<b>EUR 1.2m</b>", "<b>EUR 1.3m</b>")
+    broken = html.replace(page_currency("<b>EUR 1.2m</b>"), page_currency("<b>EUR 1.3m</b>"))
     errors = check_figures_row(BeautifulSoup(broken, "html.parser"), data)
     assert any(
         "budget median figure" in e
@@ -444,7 +450,7 @@ def test_budget_median_over_a_bound_keeps_it_and_rounds_towards_it():
         row["display"]["funding_records"]["x"]["display"] = {"value": "EUR 1.0m"}
     data = {"institutes": rows, "jurisdictions": [{"id": key, "name": key, "kind": "state"} for key in "ABCD"]}
     # A ceiling carries the tooltip that says why it can sit above its bar (site/index.html MEDIAN_CEILING).
-    tipped = lambda budget, tip=True: f'<abbr class="g" data-exp="{MEDIAN_CEILING}">{budget}</abbr>' if tip and budget.startswith("up to") else budget  # noqa: E731
+    tipped = lambda budget, tip=True: f'<abbr class="g" data-exp="{MEDIAN_CEILING}">{page_currency(budget)}</abbr>' if tip and budget.startswith("up to") else page_currency(budget)  # noqa: E731
     figures = lambda budget, tip=True: BeautifulSoup(  # noqa: E731
         '<div id="figures"><div class="figure"><b>' + tipped(budget, tip) + '</b><span>median annual budget of 4 institutes. D EUR 1.0m.</span></div>'
         '<div class="figure"><b>0</b><span>x</span></div><div class="figure"><b>0 of 0</b><span>established institutes publish no budget.</span></div></div>' + budget_cards(data),
@@ -455,14 +461,14 @@ def test_budget_median_over_a_bound_keeps_it_and_rounds_towards_it():
         assert not any("matched 0" in e for e in errors), errors
         return [e for e in errors if e.startswith("budget median")]
     assert budget_errors(figures("up to EUR 8.5m")) == []
-    assert budget_errors(figures("up to EUR 8.5m", tip=False)) == [f"budget median 'up to EUR 8.5m' is a ceiling but lacks the tooltip {MEDIAN_CEILING!r}"]
-    assert budget_errors(figures("EUR 8.4m")) == ["budget median figure 'EUR 8.4m' differs from the data median 'up to EUR 8.5m'"]
+    assert budget_errors(figures("up to EUR 8.5m", tip=False)) == [page_currency(f"budget median 'up to EUR 8.5m' is a ceiling but lacks the tooltip {MEDIAN_CEILING!r}")]
+    assert budget_errors(figures("EUR 8.4m")) == [page_currency("budget median figure 'EUR 8.4m' differs from the data median 'up to EUR 8.5m'")]
     # A lower bound rounds down.
     rows[2]["display"]["funding_records"]["x"].update(amount_qualifier="at_least", annual_amount=8_920_000, eur_per_year_est=8_920_000)
     # (8,020,000 + 8,920,000) / 2 = 8,470,000: half up 8.5m, floor 8.4m.
     assert counts(rows)["budget"]["median"] == "at least EUR 8.4m"
     assert budget_errors(figures("at least EUR 8.4m")) == []
-    assert budget_errors(figures("EUR 8.5m")) == ["budget median figure 'EUR 8.5m' differs from the data median 'at least EUR 8.4m'"]
+    assert budget_errors(figures("EUR 8.5m")) == [page_currency("budget median figure 'EUR 8.5m' differs from the data median 'at least EUR 8.4m'")]
 
 
 def test_median_bound_needs_one_direction():

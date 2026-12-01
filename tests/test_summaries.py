@@ -268,10 +268,13 @@ def test_search_pass_places_are_linted_as_prose(place, kind):
 
 def how_checked_tree(record, *, show_how=True):
     """Run the page's real helpers in Node with a small DOM, as in test_render_only.py; no browser needed."""
+    from page_helpers import currency_helpers
+
     source = (ROOT / "site/index.html").read_text()
     helpers = source[source.index("  var HOW_WORDS ="):source.index("  // Status definitions, short:")]
     helpers += source[source.index("  var SEARCHED ="):source.index("  // Each card field has a fixed track")]
     helpers += source[source.index("  function sourceFooter("):source.index("  // The repository's correction issue form")]
+    helpers += currency_helpers(source)
     stub = """
 function el(tag,className,text) {
   return {tag,className,text:text||'',children:[],appendChild(c){this.children.push(c);return c;},

@@ -33,9 +33,12 @@ function andJoin(xs) { return xs.length < 2 ? xs.join('') : xs.slice(0, -1).join
 
 
 def page_call(expression):
+    from page_helpers import currency_helpers
+
     page = PAGE.read_text()
     source = page[page.index("  function withOriginal("):page.index("  // Institute name, linked to its official website")]
     source += page[page.index('  var FACTS_LABEL ='):page.index('  function sourceList(')]
+    source += currency_helpers(page)
     result = subprocess.run(["node", "-"], input=DOM + source + "\nconsole.log(JSON.stringify(" + expression + "));",
                             text=True, capture_output=True, check=True)
     return json.loads(result.stdout)
@@ -126,6 +129,19 @@ def test_lead_keeps_its_authored_quoted_substring_and_uses_the_full_original(end
     original = line["children"][1]["children"][0]
     assert original["attrs"] == {"aria-description": "Fakt"}
     assert original["tabIndex"] == 0
+
+
+def test_currency_conversion_preserves_quoted_lead_and_original_gloss():
+    data = bound_data()
+    claim = data["jurisdictions"][0]["claims"][0]
+    claim.update(lead=True, text='EUR 10m for "GBP 20m" and USD 30m.')
+    data["sources"][0]["excerpts"][0].update(text="GBP 20m original", gloss="GBP 20m")
+    line = page_call(f"(CLAIM_INDEX = claimIndex({json.dumps(data)}), claimSentence(CLAIM_INDEX.fact.claim, CLAIM_INDEX.fact.claim.text))")
+    assert texts(line) == '€10m for "GBP 20m" and US$30m.'
+    assert line["children"][1]["children"][0]["attrs"]["aria-description"] == "GBP 20m original"
+    quote = page_call("quoteNode('EUR 10m original', 'GBP 20m gloss')")
+    assert texts(quote) == '"GBP 20m gloss"'
+    assert quote["children"][0]["attrs"]["aria-description"] == "EUR 10m original"
 
 
 @pytest.mark.parametrize("state, kept", [("source_gone", True), ("blocked_or_failed", True), ("quote_gone", False)])

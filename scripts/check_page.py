@@ -43,7 +43,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from agent_files import AI_CRAWLERS  # noqa: E402
 from browser_lock import browser_slot, lock_path  # noqa: E402
 from host_checks import INSTALL_CHROME, chrome_problem as missing_chrome, default_jobs as host_default_jobs, jobs_problem, memory_gib, playwright_version  # noqa: E402
-from display import GENERIC_FIELDS, record_sources as entry_sources  # noqa: E402
+from display import GENERIC_FIELDS, money, record_sources as entry_sources  # noqa: E402
 from row_checks import RELATIONS as PARTNER_RELATIONS  # noqa: E402  the order the card sorts by
 from method_copy import rule_label  # noqa: E402
 from release_checks import today  # noqa: E402
@@ -60,6 +60,78 @@ PROCESS_START = time.monotonic()  # --job-deadline counts from here: after the i
 DEADLINE_LOWERED = "job deadline: watchdog lowered to"  # stderr marker the flake detector reads
 DEADLINE_PASSED = "NOT RUN: job deadline passed"
 ROOT = Path(__file__).resolve().parents[1]
+PAGE_CURRENCY_SYMBOLS = json.loads(re.search(r"var PAGE_CURRENCY_SYMBOLS = (\{[^;]+\});", (ROOT / "site/index.html").read_text(encoding="utf-8"))[1])
+CURRENCY_EXCLUSIONS = ".quotation, .source-title, a.cn"
+CURRENCY_ATTRIBUTES = ("aria-label", "aria-description", "data-tip", "data-tip-sub", "title")
+ISO_PAGE_AMOUNT = re.compile(r"\b(?:" + "|".join(PAGE_CURRENCY_SYMBOLS) + r")\s*(?=[\d~])")
+
+
+def page_amount(currency: str, amount: str) -> str:
+    """Use the page's symbol table for gate expectations; exported labels remain ISO."""
+    return PAGE_CURRENCY_SYMBOLS.get(currency, currency + " ") + amount
+
+
+def quoted_parts(text: str) -> list[str]:
+    """Keep quoted source wording intact in both expectations and the ISO scan."""
+    return re.split(r'("[^"]*"|“[^”]*”)', text)
+
+
+def page_currency(text):
+    if not isinstance(text, str):
+        return text
+    return "".join(part if index % 2 else re.sub(r"\b([A-Z]{3}) (?=[\d~])", lambda match: page_amount(match[1], ""), part)
+                   for index, part in enumerate(quoted_parts(text)))
+
+
+def check_page_currencies(html: str) -> list[str]:
+    """Check every saved text and accessible amount, including closed folds and hidden table rows.
+
+    Quoted portions, marked quotations, source-title leaves and citation links' source-title tips keep source notation.
+    Source statements are normalised by publishedFunding and therefore remain inside this check.
+    """
+    soup = BeautifulSoup(html, "html.parser")
+    main = soup.select_one("main")
+    if main is None:
+        return ["page currencies: main is missing"]
+    for node in main.select("script, style, template, " + CURRENCY_EXCLUSIONS):
+        node.decompose()
+    # Quotes may cross inline markup, but must never pair across unrelated text blocks.
+    blocks, previous = [], None
+    for node in main.find_all(string=True):
+        if isinstance(node, Comment):
+            continue
+        block = node.find_parent(["main", "section", "article", "div", "p", "li", "dt", "dd", "td", "th", "summary", "h1", "h2", "h3", "h4", "h5", "h6", "blockquote"])
+        if block is not previous:
+            blocks.append([])
+            previous = block
+        blocks[-1].append(str(node))
+    errors = []
+    for block in blocks:
+        for text in quoted_parts(" ".join(block))[::2]:
+            errors.extend(f"page currencies: text retains {match[0]!r}: {text[max(0, match.start() - 30):match.end() + 70]!r}" for match in ISO_PAGE_AMOUNT.finditer(text))
+    for node in [main, *main.find_all(True)]:
+        for kind in CURRENCY_ATTRIBUTES:
+            value = node.get(kind, "")
+            for part in quoted_parts(value)[::2]:
+                if match := ISO_PAGE_AMOUNT.search(part):
+                    errors.append(f"page currencies: {node.name}.{'.'.join(node.get('class', []))} {kind} retains {match[0]!r}: {value[:120]!r}")
+                    break
+    return errors
+
+
+def check_currency_folds(browser, base_url: str) -> list[str]:
+    """The live render, including evidence loaded on opening every native fold, obeys the saved-page rule."""
+    page = browser.new_page(viewport={"width": 1440, "height": 1000})
+    hydrated(page, base_url)
+    page.evaluate("""async () => {
+      document.querySelectorAll('main details').forEach(fold => { fold.open = true; });
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    }""")
+    errors = check_page_currencies(page.content())
+    page.close()
+    return errors
+
+
 QUARANTINE = ROOT / "scripts/quarantine.json"
 NOT_RUN = 3
 def tip_of(node) -> str:
@@ -835,7 +907,7 @@ def check_static_page(dist: Path, data: dict) -> list[str]:
     the saved map's early download and the first visit's byte budgets."""
     html = (dist / "index.html").read_text(encoding="utf-8")
     soup = BeautifulSoup(html, "html.parser")
-    errors = check_meta_descriptions(soup, data) + check_saved_map_early(html, soup) + check_transfer_budgets(dist)
+    errors = check_meta_descriptions(soup, data) + check_saved_map_early(html, soup) + check_transfer_budgets(dist) + check_page_currencies(html)
     if not soup.html or not soup.html.has_attr("data-prerendered") or not soup.select_one("template#page-template"):
         errors.append("static page: not pre-rendered (no data-prerendered marker or page template)")
     for node in soup.select("script, style, template"):
@@ -1956,7 +2028,7 @@ def check_source_alignment(html: str, data: dict) -> list[str]:
                     label = rendered.select_one(".fund-component")
                     # Inline glossary/citation spans add no spaces to the text the reader sees.
                     text = " ".join(label.get_text().split()) if label else ""
-                    description = " ".join((expected_funding_statement(record) or "").split())
+                    description = " ".join(page_currency(expected_funding_statement(record) or "").split())
                     if "Component" not in text or (description and description not in text):
                         errors.append(f"{jid}: component funding needs its visible identity beside its amount")
                 if kind == "funding" and record.get("amount") is not None:
@@ -1982,10 +2054,10 @@ def check_source_alignment(html: str, data: dict) -> list[str]:
                         if text:
                             for cite in text.select(".cites, .cn"):
                                 cite.decompose()
-                        if text is None or " ".join(text.get_text().split()) != " ".join(expected_statement.split()):
+                        if text is None or " ".join(text.get_text().split()) != " ".join(page_currency(expected_statement).split()):
                             errors.append(f"{jid}: funding source statement loses source wording")
                     amount = rendered.select_one(".funding-native .budget-amount")
-                    if amount is None or amount.get_text(strip=True) != expected_shown_funding_value(record, data):
+                    if amount is None or amount.get_text(strip=True) != page_currency(expected_shown_funding_value(record, data)):
                         errors.append(f"{jid}: native funding amount differs from primary value")
                     continue
                 actual = [a.get("data-source-id") for a in rendered.select(".cn")]
@@ -3263,14 +3335,14 @@ def check_figures_row(soup, data: dict) -> list[str]:
         top = max(rows, key=lambda r: (r[0], r[1]))
         # A qualifier is part of the figure, so lower case wherever it stands (display.py AMOUNT_PREFIX); held here independently.
         highest = re.sub(r"^(Up to|At least|About|Nearly|More than|Less than)\b", lambda m: m[0].lower(), top[3])
-        want = f"{noun} of {len(rows)} institutes. {FIGURE_NAMES.get(top[2], jurisdictions[top[2]]['name'])} highest at {highest}."  # owner copy, 1.0.3: the named state is the highest
+        want = page_currency(f"{noun} of {len(rows)} institutes. {FIGURE_NAMES.get(top[2], jurisdictions[top[2]]['name'])} highest at {highest}.")  # owner copy, 1.0.3: the named state is the highest
         if text != want:
             errors.append(f"{label} figure text {text!r}, expected {want!r}")
         # A median over upper-bound budgets is an upper bound and rounds up, over lower bounds a lower bound rounding down (dataset.method budget-ratios).
         bound = None if label != "budget" else "at_most" if upper and not lower else "at_least" if lower and not upper else None
         median = half_up_two(middle(rows), bound)
         if label == "budget":
-            expected = {"at_most": "up to ", "at_least": "at least "}.get(bound, "") + "EUR " + short_amount(median)
+            expected = {"at_most": "up to ", "at_least": "at least "}.get(bound, "") + page_amount("EUR", short_amount(median))
         else:
             expected = format(int(median) if median == median.to_integral_value() else median.normalize(), ",")
         if figure != expected:
@@ -3402,7 +3474,7 @@ def check_per_person(soup, data: dict) -> list[str]:
         node = row.select_one(".qualifiers .per-person") if row else None
         want = expected_budget_ratios(record, jurisdiction, data)[2] if record and jurisdiction["kind"] == "state" and record.get("eur_per_year_est") is not None else None
         if want:
-            want = want.removesuffix("per person") + f"per resident ({jurisdiction['population']['year']})"
+            want = page_currency(want.removesuffix("per person") + f"per resident ({jurisdiction['population']['year']})")
         if (node.get_text() if node else None) != want:
             errors.append(f"{jurisdiction['id']}: per resident {node.get_text() if node else None!r}, expected {want!r}")
         if node:
@@ -3767,7 +3839,7 @@ def check_news(soup, data: dict) -> list[str]:
             parts = [item.get_text() for item in text.select(':scope > .meta-item')]
             fallback_events = [(part, event) for part, event in zip(parts, group["timeline"]) if "news" not in event]
             errors += first_output_part_errors([part for part, _ in fallback_events], [event for _, event in fallback_events], data, group["jurisdiction"])
-            if parts != group["texts"]:
+            if parts != [page_currency(line) for line in group["texts"]]:
                 errors.append("development summary differs from canonical Developments lines")
         else:
             errors.append("development text missing")
@@ -7044,7 +7116,7 @@ def check_no_rate_amounts(html, data: dict) -> list[str]:
             if not amounts:
                 errors.append(f"{identity}: {currency} amount is not shown")
             for amount in amounts:
-                if "EUR" in amount.get_text() or currency not in amount.get_text():
+                if "EUR" in amount.get_text() or PAGE_CURRENCY_SYMBOLS["EUR"] in amount.get_text() or not re.search(r"(?<!\w)" + re.escape(page_amount(currency, "")) + r"(?=[\d~])", amount.get_text()):
                     errors.append(f"{identity}: amount must be in {currency} only, got {amount.get_text()!r}")
                 if tip_of(amount) != NO_RATE_TIP or amount.get("tabindex") != "0":
                     errors.append(f"{identity}: {currency} amount must say on hover and focus why there is no euro figure")
@@ -7068,27 +7140,33 @@ def check_euro_amounts(html, data: dict) -> list[str]:
             if summary and identity == compared:
                 figure = summary.select_one(".fund-value strong")
                 annual = {**record, "amount": expected_annual_native(record)}
-                expected_annual = expected_shown_funding_value(annual, data)
+                expected_annual = page_currency(expected_shown_funding_value(annual, data))
                 if figure is None or figure.get_text(strip=True) != expected_annual:
                     errors.append(f"{identity}: annual budget summary must show {expected_annual!r}")
                 cited = {a.get("data-source-id") for a in summary.select(".fund-value .cn")}
                 if not set(wanted_sources) <= cited:
                     errors.append(f"{identity}: annual budget summary does not cite the amount and exchange-rate sources")
-            expected = expected_shown_funding_value(record, data)
+            expected_iso = expected_shown_funding_value(record, data)
+            expected = page_currency(expected_iso)
             figures = soup.select(f'.funding-record[data-record-id="{identity}"] .budget-amount, .related-funding-item[data-funding-id="{identity}"] .related-funding-eur')
             if identity != compared:
                 figures += soup.select(f'.budget-value[data-funding-id="{identity}"] .budget-amount')
-            native = re.compile(rf"\b{re.escape(record['currency'])} \d")
+            statement = expected_funding_statement(record) or record["currency"] + " " + money(record["amount"])
+            states_native = re.search(r"\b" + re.escape(record["currency"]) + r" \d", statement)
+            # The renderer decides on the ISO statement before pageCurrency preserves quotes or changes symbols.
+            related_value = page_currency(re.sub(r" \([^()]*\)$", "", expected_iso) if states_native else expected_iso)
+            related_text = related_value + ": " + page_currency(statement)
             for line in soup.select(f'.related-funding-item[data-funding-id="{identity}"]'):
                 if line.select_one(".related-funding-eur") is None:
                     errors.append(f"{identity}: related funding does not lead with its euro figure: {line.get_text(strip=True)!r}")
-                # The stated amount is always on the line, in the bracket or in the source wording (rule currency-rounding).
-                if record["currency"] != "EUR" and not native.search(" ".join(line.get_text(" ").split())):
-                    errors.append(f"{identity}: related funding never states the {record['currency']} amount: {line.get_text(strip=True)!r}")
+                plain = copy.deepcopy(line)
+                for cites in plain.select(".cites"):
+                    cites.decompose()
+                if " ".join(plain.get_text().split()) != " ".join(related_text.split()):
+                    errors.append(f"{identity}: related funding differs from its amount and source statement, expected {related_text!r}")
             for figure in figures:
-                after = figure.next_sibling
                 # The source wording already gives the native amount, so omit its bracket after the euro figure.
-                want = re.sub(r" \([^()]*\)$", "", expected) if "related-funding-eur" in figure.get("class", []) and isinstance(after, str) and after.startswith(": ") and native.search(after) else expected
+                want = related_value if "related-funding-eur" in figure.get("class", []) else expected
                 if figure.get_text(strip=True) != want:
                     errors.append(f"{identity}: amount shown as {figure.get_text(strip=True)!r}, expected {want!r}")
                 value = figure.find_parent(lambda n: n.name == "td" or bool(set(n.get("class", [])) & {"v", "fund-value", "funding-native", "related-funding-item"}))
@@ -7305,7 +7383,7 @@ def check_how_we_checked(html: str, data: dict) -> list[str]:
         if card is None:
             continue
         blocks = card.select(".how")
-        expected = [" ".join(p.split()) for p in re.split(r"\n\s*\n", j.get("notes", "")) if p.strip()]
+        expected = [" ".join(page_currency(p).split()) for p in re.split(r"\n\s*\n", j.get("notes", "")) if p.strip()]
         if "mini" in card.get("class", []) and len(blocks) != bool(expected):
             errors.append(f"{j['id']}: How we checked block missing or duplicated")
         for block in blocks:
@@ -7454,7 +7532,7 @@ def check_nonidentified_folds(html, data: dict) -> list[str]:
                 dets = [" ".join(d.get_text().split()) for d in li.select(".det")]
                 if "claims" in j:
                     body_id = b.get("body_id") if key == "closest" else b["id"]
-                    want_dets = [" ".join(c["text"].split()) for c in j["claims"] if c["kind"] == "function"
+                    want_dets = [" ".join(page_currency(c["text"]).split()) for c in j["claims"] if c["kind"] == "function"
                                  and c.get("body_id") == body_id and c is not lead]
                     if key == "closest" and b.get("stage", "exists") != "exists" and not in_summary:
                         stage = b["stage"].replace("_", " ").capitalize() + "."
@@ -8418,7 +8496,7 @@ def check_format_output(html: str, data: dict, cases: list[dict]) -> list[str]:
             table_value = prose(table.select_one(f'[data-col="{key}"]'))
             if key == "budget" and case.get("commitment"):
                 matches = (
-                    case[key] in actual
+                    page_currency(case[key]) in actual
                     and case["commitment"] in actual.lower()
                     and case["budget_period"] in actual
                 )
@@ -8430,7 +8508,7 @@ def check_format_output(html: str, data: dict, cases: list[dict]) -> list[str]:
                 matches = actual == f"{STATUS_LABELS[status]} since {case[key]}"
                 actual = case[key] if matches else actual
             else:
-                matches = actual == case[key]
+                matches = actual == page_currency(case[key])
             if not matches or table_value != actual:
                 errors.append(
                     f"format fixture {jid}: {label} differs from {case[key]!r} in card/table"
@@ -8445,13 +8523,13 @@ def check_format_output(html: str, data: dict, cases: list[dict]) -> list[str]:
         if (
             "figure" in case
             and prose(funding.select_one(".fund-budget-summary strong"))
-            != case["figure"]
+            != page_currency(case["figure"])
         ):
             errors.append(
                 f"format fixture {jid}: funding figure loses zero or precision"
             )
         if "published" in case and not any(
-            case["published"] in prose(p)
+            page_currency(case["published"]) in prose(p)
             for p in funding.select('[data-record="funding"]')
         ):
             errors.append(
@@ -8469,7 +8547,7 @@ def check_format_output(html: str, data: dict, cases: list[dict]) -> list[str]:
         ):
             errors.append(f"format fixture {jid}: annual unit is repeated")
         if case.get("exact_amount") and not any(
-            "~EUR 1.2m" in text for text in records
+            page_currency("~EUR 1.2m") in text for text in records
         ):
             errors.append(f"format fixture {jid}: source amount is not shown at two significant figures")
     for jurisdiction in data["jurisdictions"]:
@@ -8584,8 +8662,8 @@ def check_budget_output(html, data, expected=None):
                 errors.append(f"{jid}: {view} Budget must be Not published")
             if selected and (not selected.select_one(".budget-amount") or not selected.select_one(".budget-qualifiers")):
                 errors.append(f"{jid}: {view} Budget must separate amount and qualifiers")
-            if jid == "JP" and selected and selected.select_one(".budget-amount") and selected.select_one(".budget-amount").get_text(strip=True) != "~EUR 52m (JPY 8.8bn)":
-                errors.append("JP: Budget must show latest own JPY 8.8bn allocation, as ~EUR 52m (JPY 8.8bn)")
+            if jid == "JP" and selected and selected.select_one(".budget-amount") and selected.select_one(".budget-amount").get_text(strip=True) != page_currency("~EUR 52m (JPY 8.8bn)"):
+                errors.append(page_currency("JP: Budget must show latest own JPY 8.8bn allocation, as ~EUR 52m (JPY 8.8bn)"))
         if card and any(row.get("coverage") == "not_institute_specific" for row in institute.get("funding", [])):
             if not card.select_one(f'.row[data-track="{CARD_TRACKS["Related funding"]}"]'):
                 errors.append(f"{jid}: wider funding must use a separate Related funding line")
@@ -8941,20 +9019,20 @@ def check_funding_bars(page, data: dict, expected_ids=None) -> list[str]:
         bracket = ""
         if currency and currency != "EUR" and stated is not None:
             kept = half_up_two(stated, funding.get("amount_qualifier"))
-            bracket = f" ({'~' if kept != Decimal(str(stated)) else ''}{currency} {short_amount(kept)})"
+            bracket = f" ({'~' if kept != Decimal(str(stated)) else ''}{page_amount(currency, short_amount(kept))})"
         detail_figure = page.locator(f'.fund-detail[data-institute="{institute["id"]}"] .fund-budget-summary strong').inner_text()
         if (bracket and not detail_figure.endswith(bracket)) or (not bracket and "(" in detail_figure):
             errors.append(f"{jid}: original-currency figure differs from the data in the opened records")
         if "(" in figure:
             errors.append(f"{jid}: chart figure retains the native-currency note")
-        match = re.fullmatch(r"(?:up to |nearly |more than |less than )?~?EUR ([0-9.,]+)(k|m|bn)?\+?", figure)
+        match = re.fullmatch(r"(?:up to |nearly |more than |less than )?~?" + re.escape(page_amount("EUR", "")) + r"([0-9.,]+)(k|m|bn)?\+?", figure)
         amount = Decimal(match[1].replace(",", "")) * {None: 1, "k": 10**3, "m": 10**6, "bn": 10**9}[match[2]] if match else None
         raw = expected_annual_amount(funding, data)
         rounded = half_up_two(raw, funding.get("amount_qualifier"))
         if amount != rounded:
             errors.append(f"{jid}: comparison figure differs from selected record")
         marked = currency != "EUR" or rounded != raw or funding.get("amount_qualifier") == "about"
-        if ("~EUR " in figure) != marked:
+        if ("~" + page_amount("EUR", "") in figure) != marked:
             errors.append(f"{jid}: comparison approximation marker differs from selected record")
         if (figure.endswith("+")) != (funding.get("amount_qualifier") == "at_least") or figure.startswith("up to ") != (funding.get("amount_qualifier") == "at_most"):
             errors.append(f"{jid}: comparison bound marker differs from selected record")
@@ -8978,7 +9056,8 @@ def check_funding_bars(page, data: dict, expected_ids=None) -> list[str]:
     for kind, values, unit in (("budget", budget_values, 10_000_000), ("staff", staff_values, 50)):
         scale = max(unit, math.ceil(max(values.values(), default=0) / unit) * unit)
         head_scale = page.locator(f'.fund-{kind}-head .fund-scale')
-        expected_scale = f"0 to EUR {short_amount(Decimal(scale))} a year" if kind == "budget" else f"0 to {scale} people"
+        scale_range = f"0–{short_amount(Decimal(scale)) if kind == 'budget' else scale}"
+        expected_scale = (page_amount("EUR", scale_range) if kind == "budget" else scale_range) + (" a year" if kind == "budget" else " people")
         if head_scale.count() != 1 or " ".join(head_scale.inner_text().split()) != expected_scale:
             errors.append(f"funding {kind}: head must state its independent zero-based scale {expected_scale!r}")
         measured = page.locator(f"#fund-rows .fund-{kind} .bar-value").evaluate_all("""bars => bars.map(bar => {
@@ -9422,8 +9501,8 @@ def latest_news_errors(latest, news, group: dict, entry: dict) -> list[str]:
         dateline, body = item.select_one(".development-label"), item.select_one(".development-text")
         if not dateline or normalise(dateline.get_text()) != normalise(expected_date(group["date"]) + " " + names):
             errors.append(f"{label} dateline differs from date and states for its retained lines")
-        if (not body or [normalise(n.get_text()) for n in body.select(":scope > .meta-item")] != [normalise(line) for line in lines]
-                or normalise(body.get_text()) != normalise(" ".join(lines))):
+        if (not body or [normalise(n.get_text()) for n in body.select(":scope > .meta-item")] != [normalise(page_currency(line)) for line in lines]
+                or normalise(body.get_text()) != normalise(page_currency(" ".join(lines)))):
             errors.append(f"{label} lines differ from the Developments group in order")
         if normalise(node.get_text()) != normalise(item.get_text()) or any(n.strip() for n in item.find_all(string=True, recursive=False)):
             errors.append(f"{label} has text outside the Developments dateline and lines")
@@ -9693,6 +9772,7 @@ def check_claim_cards(html: str, data: dict) -> list[str]:
                 expected_text = f"On {expected_date(c['date'])} {c['act']}, which {c['text'].rstrip('.')}."
             else:
                 expected_text = " ".join(c["text"].replace("“", '"').replace("”", '"').split())
+            expected_text = page_currency(expected_text)
             if text != expected_text:
                 errors.append(f"{c['id']}: sentence {text!r}, expected {expected_text!r}")
             if c is lead:
@@ -11888,6 +11968,7 @@ def browser_jobs(dist: Path, data: dict, screenshots: Path | None) -> list[tuple
         ("interactions", check_functions_phone, (data,)),  # one job: split per width, the five page loads cost more than they saved
         ("interactions", check_funding_large_text, ()),
         ("interactions", check_published_amount_fallback, (data,)),
+        ("interactions", check_currency_folds, ()),
         ("interactions", partial(prefixed, "access: ", check_access_fixes), ()),
         ("interactions", check_headline_definition, (data,)),
         ("interactions", partial(prefixed, "group rows: ", check_group_rows), ()),

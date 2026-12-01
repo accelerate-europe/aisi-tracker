@@ -1,5 +1,6 @@
 """The static per-record API matches the full dataset it is generated from (built from the real data)."""
 
+import csv
 import hashlib
 import json
 import os
@@ -131,6 +132,40 @@ def test_api_files_match_aisi_json(site):
                 for key in ("title", "title_en", "url", "archive_url"):
                     assert entry.get(key) == original.get(key)
                 assert [dict(sorted(e.items())) for e in entry["excerpts"]] == [dict(sorted(e.items())) for e in expected_excerpts.get(entry["id"], [])]
+
+
+def test_currency_symbols_are_page_only_and_exports_keep_iso(site):
+    from scripts.check_page import page_currency
+
+    authored = load(build.DATA)
+    full = load(site / "data/aisi.json")
+    page = load(site / "data/page.json")
+    root = site / f"api/v{full['dataset']['version'].split('.')[0]}"
+    with (site / "data/funding.csv").open(newline="") as stream:
+        rows = {row["id"]: row for row in csv.DictReader(stream)}
+    inputs = {record["id"]: record for institute in authored["institutes"] for record in institute.get("funding", [])}
+    pages = {institute["id"]: institute for institute in page["institutes"]}
+    changed_on_page = 0
+    for institute in full["institutes"]:
+        served = load(root / "institutes" / f"{institute['id']}.json")["record"]
+        assert served.get("funding", []) == institute.get("funding", [])
+        assert served["display"]["funding_records"] == institute["display"]["funding_records"]
+        for record in institute.get("funding", []):
+            original = inputs[record["id"]]
+            assert record.get("currency") == original.get("currency")
+            assert rows[record["id"]]["currency"] == (original.get("currency") or "")
+            for key in ("description", "notes", "annual_basis"):
+                if key in original:
+                    assert record.get(key) == original[key]
+                    assert rows[record["id"]][key] == (original[key] or "")
+            labels = record.get("display", {})
+            if record.get("amount") is not None:
+                for key in ("value", "native_value"):
+                    value = labels[key]
+                    assert re.search(r"\b(?:EUR|" + re.escape(record["currency"]) + r") [\d~]", value), value
+                    assert pages[institute["id"]]["display"]["funding_records"][record["id"]]["display"][key] == value
+                    changed_on_page += page_currency(value) != value
+    assert changed_on_page > 0
 
 
 def test_state_file_embeds_its_institute_and_every_pointer_resolves_inside_it(site):

@@ -52,7 +52,7 @@
  * Card grids: alphabetical rows share field tracks through subgrid; every field keeps a fixed shared track (Mandate and Finding share the descriptive-text track); a structurally absent field leaves its track empty, without a label; where a row has three tracks, a group's only card spans two (check_page check_card_grid), while a single trailing card in a fuller group's last row keeps the usual card width; phones keep one column.
  * Card heads: country, status and download stick below the site bars within their own card in Compare and States, including phones; the one-line name keeps its full accessible text and tooltip, with ellipsis when needed. CSS sizes the shared title track and focus clearance from the label line, hit height, rules and padding, without copies or measurement; the institute stays in its field and print keeps static heads (check_page check_saved_card_heads, hydration_paint).
  * Alignment: every text row shares its first baseline, including wrapped text, smaller labels, icons and format tags; within a card every field's value starts at one x.
- * Funding charts (owner, 19 Nov 2026, tighter variant B): Budget then Staff, stacked across the content column at every width, each ranked by its own comparable figure descending, with ties by state name then institute ID. Each has its own sticky head and zero-based scale; only Budget has the adopted/announced key. Established institutes only, with no status marks. Every bar occupies one line: state name, bar, figure. Both charts share content-sized name and figure columns, giving the remaining width to equal bar tracks; rows keep a 44px target. Only enlarged text on the narrowest phones may wrap a name. Figures have one sentence as their tooltip and accessible description, retaining the full period or date, annual basis, bound and commitment; up to, ~ and + stay on the figure. The institute name remains in the opener's accessible name and tooltip. Native currency, confidence and per-resident figures remain in the opened records. Beneath each chart one flowing Not published line lists the missing figures; a separate Not compared line names other published amounts and why they have no bar. No unbarred figures or status markers appear in these lines. Each line is one disclosure, closed by default, with normal text spacing; opened, it lists its institutes as rows that open the same records. Every established institute is reachable once per chart, either as a bar row or in an opened list. Bar and list row buttons open the same full-width records beneath their row, one open across both charts, and close returns focus to the exact opener. Closing a list closes any records within it and returns focus to its disclosure; the other list stays as it was. Figure tooltips act independently. Opened prose cannot size chart columns. Without scripting, the names lines are plain text and one native Funding and staff records fold per established institute remains beneath Staff (check_page check_funding_outside, check_funding_weights, check_funding_layout_states, check_funding_large_text).
+ * Funding charts (owner, 19 Nov 2026, tighter variant B): Budget then Staff, stacked across the content column at every width, each ranked by its own comparable figure descending, with ties by state name then institute ID. Each has its own sticky head and zero-based scale, written as "€0–110m a year" or "0–250 people", with one symbol at the start and the unit suffix on the upper value only; only Budget has the adopted/announced key (check_page check_funding_bars). Established institutes only, with no status marks. Every bar occupies one line: state name, bar, figure. Both charts share content-sized name and figure columns, giving the remaining width to equal bar tracks; rows keep a 44px target. Only enlarged text on the narrowest phones may wrap a name. Figures have one sentence as their tooltip and accessible description, retaining the full period or date, annual basis, bound and commitment; up to, ~ and + stay on the figure. The institute name remains in the opener's accessible name and tooltip. Native currency, confidence and per-resident figures remain in the opened records. Beneath each chart one flowing Not published line lists the missing figures; a separate Not compared line names other published amounts and why they have no bar. No unbarred figures or status markers appear in these lines. Each line is one disclosure, closed by default, with normal text spacing; opened, it lists its institutes as rows that open the same records. Every established institute is reachable once per chart, either as a bar row or in an opened list. Bar and list row buttons open the same full-width records beneath their row, one open across both charts, and close returns focus to the exact opener. Closing a list closes any records within it and returns focus to its disclosure; the other list stays as it was. Figure tooltips act independently. Opened prose cannot size chart columns. Without scripting, the names lines are plain text and one native Funding and staff records fold per established institute remains beneath Staff (check_page check_funding_outside, check_funding_weights, check_funding_layout_states, check_funding_large_text).
  * Status: orange is reserved for status marks, function marks, the wordmark and favicon; interaction uses ink and neutral fills. Circle plus name, never black and never colour alone: a rising level, with exploring an empty ring, proposed filled from the bottom to one third of the circle's height, planned to two thirds, established a full disc; none identified is an empty grey ring at 0.6 of the other marks' radius, with no bar, distinct from exploring by size and colour (owner, 1 Dec 2026, replacing the bar of the same day). Only the drawn ring shrinks: map layout radii and hit targets stay unchanged. The level parts have no stroke and sit beneath the continuous orange ring; swatches use a 13px box, one pixel larger for legibility, with radius 46 in a 100-unit box (27.6 for none identified, about 7.2px across); established discs have a 1px edge, orange rings a 1.5px stroke, grey rings a 1px stroke, all non-scaling; every mark's edge is at least 3:1 on the ground and its text at least 4.5:1 on what is behind it, in both themes (check_page check_status_contrast); each map legend name carries its short definition as a tooltip (hover, focus or tap); a status circle's tooltip takes the map dot's form, the state's name, then its status on a muted line; a card under a status group heading shows no status in its title row, which keeps it in the accessible description; the EU entry shows none either: its dated Status row says it, as on every other card (owner, 5 Nov 2026; check_page check_label_ladder); Known activity shows no status mark, only each kind found on its own line in date order ("Joint testing", with its own citations) and its muted "since <earliest date of that kind>" beneath; its tooltip defines "since"; with nothing found it says "None found yet" on one line; no line breaks mid-phrase.
  * Headline: full width above the map and the region list, following the selected region, World by default: "N of M [European] states have an AI Security Institute. K more are planning, proposing or exploring one." "European" defines the 32-state scope on hover, focus or tap; "AI Security Institute" carries dataset.definition with "Read the definition" linking to #definition in its tooltip, and links there directly without scripting; no separate definition line. Worded from the data, never activist; each sentence wraps as a unit and a number never ends a line; room for its longest form, so a region switch moves nothing below (check_page check_headline, check_first_screen, check_supporting_text).
  * Map: one geographic map re-centred per region (the World view by default, cropped to the inhabited latitudes and the institutes' longitudes so it fills the shared frame (on phones, where the list sits below the map, the World view has its own shorter frame); Europe is the UN region, its 32-state scope counted and the other European states listed apart under their own subheading, uncounted; the region list's World view row shows only while another region is selected and moves to World), one dot per state near its country's centre, with the Status ladder as round marks drawn by one function (on phones about 12px across in the World view, which has no labels, and as before in region views; owner, 1 Dec 2026); a hover, focus or selection highlight is the same mark, larger, with an ink ring around it, never a changed mark (check_page check_status_states); selecting the EU outlines the members' merged outer border; in region views each state's name sits beside its own dot, clearly nearer it than any other dot, edge to edge (every other dot at least 1.5 times as far), or takes its short name (NL) where the full name has no such place; a thin leader line to a name set further out is allowed only where that name still meets the same rule, since readers match a name to the nearest dot; no name covers another state's dot or name (check_page check_map_labels); vendored d3 and topology (site/assets), no third-party scripts; one drawing for wide screens and one for phones, both saved in the pre-rendered page, so nothing flashes.
@@ -80,10 +80,10 @@
  * Section bar: the title (not up to 460px; its short form up to 700px), then Map, Compare (Testing and access, Institutional set-up, Funding and staff), News (one section with Developments and Publications subsections), States (Europe, state by state; The world), Data (Data, Method; the group row says Downloads for Data), one row at every width with no sideways scroll or visible scrollbar from 360px, also with text 10% larger; an item is current while any of its sections is, the section whose top passed last deciding; above the first section of each multi-section group, a quiet group row links its sections, with no repeated group label; its aria-label names the group for screen readers. Both rows follow Navigation's spacing and separator rule. The group row sticks under the bar while the group is read, its current section's link marked like the bar's, and leaves with the group, so headings land below both rows (check_page check_section_bar, check_access_fixes, check_group_rows).
  * Figures row: below the map, in the counts row's figure type: median budget and median staff, each with its n and the highest, then the established institutes whose budget is not published; counts count established state institutes only, which an (i) at the end of the row says with their number (check_page check_figures_row).
  * Groups: a grouped list (Testing and access; Institutional set-up, by form with the host as note; the heading alone names the form, with no description on the page) shows a heading, one status circle per member in list order, then each member's name linking to its card with its note in ink; every group and list spans the section body in one column; a thin ink rule opens each group and hairlines separate members, none after the last; phones keep one column, each note under its state at one left edge (check_page check_access_groups, check_setup_groups, check_access_layout). Institutional set-up orders circles and list alike by status on the ladder, then name; Testing and access orders circles and list alike (testing: in house, in house and other bodies, other bodies, planned, not published; then status; then name), cites every counterpart from its own source list, so flag-only sources stay off the cards, and explains developers (latest event), provisions and MOU in tooltips (check_page check_access_tips).
- * Tooltip cues: the dotted underline marks abbreviations and glossary terms only (abbr.g, a.g, the legend names, "Privileged", "European", "AI Security Institute", the Publications subheading, MOU, institute short names); at headline size the dots keep the thin rule width and the .2em offset. A value with a tooltip ("Medium confidence", "28 days", "~EUR 1.0 per resident (2025)", a median ceiling, a developer, a provision; "Not published") keeps its tooltip and focus with no underline (owner, 5 Nov 2026; check_page check_tooltip_cues). In a card (its summary row and its body each), or the record panel, a term is marked once, at its first use there, and not at all where that use spells it out (check_page check_terms_once).
+ * Tooltip cues: the dotted underline marks abbreviations and glossary terms only (abbr.g, a.g, the legend names, "Privileged", "European", "AI Security Institute", the Publications subheading, MOU, institute short names); at headline size the dots keep the thin rule width and the .2em offset. A value with a tooltip ("Medium confidence", "28 days", "~€1.0 per resident (2025)", a median ceiling, a developer, a provision; "Not published") keeps its tooltip and focus with no underline (owner, 5 Nov 2026; check_page check_tooltip_cues). In a card (its summary row and its body each), or the record panel, a term is marked once, at its first use there, and not at all where that use spells it out (check_page check_terms_once).
  * Missing: absence found by research is written out ("Not published" for unknown values with a tooltip, never zero; "None found yet"); absence by category (no institute yet) is structural: cards omit the row, the table shows a muted dash and hides a column that is inapplicable to every visible row. Each term explains itself in its tooltip, alike in cards and table (Not published, None found yet, None identified, and the dash once in the table's column headers); a complete list is no research gap, so the Network column says "Not a member" with its own tooltip and sorts it after members; no legend lines (check_page check_absence_wording).
  * Scope: Testing and access and Institutional set-up cover every institute whatever its status, without introductory sentences repeating that scope (owner, 19 Nov 2026). Funding and staff compares established institutes, with that scope stated once below the charts. Budget and Staff show on every institute's card, record and table row, Not published where nothing is found, and the table's dash means the state has no institute; Known activity stays with established institutes (check_page check_supporting_text, check_operating_output).
- * Figures: ISO currency + amount; ~ estimates to two significant figures, + lower bound, "up to" upper bound; technical counts labelled.
+ * Figures: page currencies use PAGE_CURRENCY_SYMBOLS, attached without a space and prefixed where ambiguous; other currencies keep their ISO code and a space. Convert only at rendering, including authored prose and accessible text; quotations, excerpts and their glosses, and source titles keep their notation. Data, downloads and the full Method keep ISO codes (check_page check_page_currencies). ~ estimates to two significant figures, + lower bound, "up to" upper bound; technical counts labelled.
  * Values and qualifiers: in cards, the table and opened funding records, a field's value leads on its own line and its qualifiers (as-of date, scope, basis, confidence: 'as of Apr 2026', 'FY2024 supplementary') sit in meta beneath it, in ink; the unit named by the label is not repeated. A staff total is labelled "Latest total" only where a technical figure sits beside it. Funding chart figures instead carry their qualifications in an accessible tooltip, leaving each bar on one line (Funding charts; check_page check_funding_key).
  * Intervals: cards only, and only an exact interval (equal bounds; a range from a month-only or year-only date stays in the downloads): an ink qualifier under Status ("Established since 21 Feb 2024") giving the announcement or proposal date and the interval to it ("Announced on 24 Jan 2024, 28 days earlier"; the date alone when the interval is a range, nothing when the date is not exact), and its own ink line under the first qualifying Known activity item, counted from establishment ("Joint testing began about 17 months after it was established"); producer wording (display.intervals), the kind label and "began" added by the page, each with a tooltip saying it is not a measure of speed or quality.
  * Funding: Budget and Staff each have a head naming their units and their own zero-based scale. The adopted solid / announced hatched key belongs only to Budget; proposals never make a bar and period means are named in the figure's explanation and the records. Announced bars and key swatches use the same dominant full-ink stripes with narrow page-colour gaps, so they read as strongly as adopted solid ink in both themes and differ by pattern. The gaps stay visible at 1x and 2x pixel ratios, with an even repeat along long bars; forced colours keep system ink and page colours. Staff bars require a published total with a date; a range, technical-only count or target never becomes a total bar. Each bar is value divided by scale, with only a 2px floor for non-zero values and its caveat in the tooltip; a genuine zero has zero width. A charted state budget keeps its per-resident figure, population year and caveat in the opened records. An opened detail has the full institute name, wrapping when needed, and sole sticky close ×, returning focus to the opener. It holds current total and technical staff, every staff record and staffing note, Own funding with components named, Proposals, and separately labelled Related funding; each canonical record appears once in that inventory. Full funding descriptions stay in Source statement disclosures, except a component's visible name and generated undisclosed-funding lines (display.generated_description); notes and confidence stay visible. Citations, row-local Sources, archives, re-read lines and correction link remain in the detail. The explanation and reference year follow all rows, then How this is chosen and the funding CSV foot row, including its staff.csv hint (check_page check_funding_bars, check_staff_figures, check_per_person, check_funding_key).
@@ -1923,7 +1923,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         var named = a.source_id && entry.sources[a.source_id], line = el("span", "quote-anchor running-text", ANCHOR_LABELS[a.kind] + " ");
         line.appendChild(quoteNode(a.text, a.gloss));
         if (named) { // the other copy's title follows Naming: English shown, the original as its tip
-          var title = el("span", null, named.title_en || named.title);
+          var title = el("span", "source-title", named.title_en || named.title);
           if (named.title_en) withOriginal(title, named.title); else if (named.language && named.language !== "en") title.lang = named.language; // the page is lang="en"
           line.appendChild(document.createTextNode(" (")); line.appendChild(title); line.appendChild(document.createTextNode(")"));
         }
@@ -1986,10 +1986,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var line = el("span", "claim-text running-text"), entry = CLAIM_INDEX[c.id];
     var bound = entry && entry.excerpts.find(function (b) { return (b.excerpt.supports || []).indexOf(entry.pointer + "/text") >= 0; }); // exactly one text binding, checked by the producer
     var quoted = c.lead && /["“]([^"”]+)["”]/.exec(text);
-    if (!quoted || !bound) { line.textContent = nonbreakingDates(text); return line; }
-    line.appendChild(document.createTextNode(text.slice(0, quoted.index)));
+    if (!quoted || !bound) { line.textContent = nonbreakingDates(pageCurrency(text)); return line; }
+    line.appendChild(document.createTextNode(pageCurrency(text.slice(0, quoted.index))));
     line.appendChild(quoteNode(bound.excerpt.gloss ? bound.excerpt.text : quoted[1], bound.excerpt.gloss ? quoted[1] : null));
-    line.appendChild(document.createTextNode(text.slice(quoted.index + quoted[0].length)));
+    line.appendChild(document.createTextNode(pageCurrency(text.slice(quoted.index + quoted[0].length))));
     return line;
   }
   function claimBlock(c, cite, text, date, options) {
@@ -2027,10 +2027,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var leadText = lead ? lead.text.trim() : "";
     if (lead && rest.indexOf(leadText) >= 0) {
       var at = rest.indexOf(leadText), before = rest.slice(0, at).trim(), after = rest.slice(at + leadText.length).trim();
-      if (before) { var intro = el("p", "running-text", before); if (closestSources.length) intro.appendChild(cite(closestSources)); card.appendChild(intro); }
+      if (before) { var intro = el("p", "running-text", pageCurrency(before)); if (closestSources.length) intro.appendChild(cite(closestSources)); card.appendChild(intro); }
       card.appendChild(claimBlock(lead, cite));
-      if (after) card.appendChild(el("p", "small running-text", after));
-    } else { var finding = el("p", "running-text", rest); finding.appendChild(cite(fieldCitations(j, ["finding"]).concat(closestSources).filter(function (id, n, ids) { return ids.indexOf(id) === n; }))); card.appendChild(finding); }
+      if (after) card.appendChild(el("p", "small running-text", pageCurrency(after)));
+    } else { var finding = el("p", "running-text", pageCurrency(rest)); finding.appendChild(cite(fieldCitations(j, ["finding"]).concat(closestSources).filter(function (id, n, ids) { return ids.indexOf(id) === n; }))); card.appendChild(finding); }
     if (development) card.appendChild(claimBlock(development, cite, developmentSentence(development)));
   }
   function developmentSentence(c) { return "On " + fmtDate(c.date) + " " + c.act + ", which " + c.text.replace(/\.$/, "") + "."; } // summary pattern 3
@@ -2054,7 +2054,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     });
     lines.forEach(function (line) {
       var id = line.id, src = line.src, full = line.full, shown = line.shown, publisher = line.publisher, li = el("li", "running-text"); li.dataset.sourceId = id;
-      var a = el("a", "standalone", shown); a.href = sourceHref(src); li.appendChild(a);
+      var a = el("a", "standalone source-title", shown); a.href = sourceHref(src); li.appendChild(a);
       if (shown !== full) { a.setAttribute("aria-label", full); a.dataset.tip = full + (src.title_en ? " (" + src.title + ")" : ""); } // a cut title keeps its full form as name and hover
       if (src.title_en) withOriginal(a, src.title);
       else if (src.language && src.language !== "en") a.lang = src.language; // the page is lang="en"
@@ -2099,8 +2099,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // Value first, then its qualifiers on one ink line; citations follow the qualifiers.
   function qualified(value, qualifiers) {
     var box = el("span", "qualified"), line = el("span", "value-line");
-    line.appendChild(typeof value === "string" ? document.createTextNode(value) : value); box.appendChild(line);
-    qualifiers = qualifiers.filter(Boolean);
+    line.appendChild(typeof value === "string" ? document.createTextNode(pageCurrency(value)) : value); box.appendChild(line);
+    qualifiers = qualifiers.filter(Boolean).map(pageCurrency);
     if (qualifiers.length) { box.appendChild(document.createTextNode(" ")); var q = el("span", "small qualifiers"); q.appendChild(separated(qualifiers)); box.appendChild(q); }
     return box;
   }
@@ -2143,6 +2143,15 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       return /\b(?:a|per|each) (?:financial )?year\b|\bannual(?:ly)?\b/i.test(text) ? text.replace(/\b(?:a|per|each) (?:financial )?year\b|\bannual(?:ly)?\b/i, unit) : text + " " + unit;
     }
     return text.indexOf(period) >= 0 ? text : text + " (" + period + ")";
+  }
+  // Presentation only: conversion, selection and downloads still consume the producer's ISO strings.
+  var PAGE_CURRENCY_SYMBOLS = {"EUR": "€", "GBP": "£", "KRW": "₩", "INR": "₹", "USD": "US$", "CAD": "C$", "AUD": "A$", "SGD": "S$", "TWD": "NT$", "JPY": "JP¥", "CNY": "CN¥"};
+  function pageAmount(currency, amount) { return (PAGE_CURRENCY_SYMBOLS[currency] || currency + " ") + amount; }
+  function quotedParts(text) { return text.split(/("[^"]*"|“[^”]*”)/g); }
+  function pageCurrency(text) {
+    return typeof text === "string" ? quotedParts(text).map(function (part, index) {
+      return index % 2 ? part : part.replace(/\b([A-Z]{3}) (?=[\d~])/g, function (_, currency) { return pageAmount(currency, ""); });
+    }).join("") : text;
   }
   // Currencies with an ECB euro reference rate in the data; an amount in any other currency is shown in that currency only (rule: currency-rounding).
   var RATED = { EUR: true };
@@ -2189,15 +2198,15 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     return text;
   }
   function nativeFundingCitations(fu) { return fieldCitations(fu, ["amount", "currency", "amount_qualifier", "period", "commitment", "kind", "coverage"].concat(fu.display.generated_description ? ["description"] : [])); }
-  function recordMetadata(item) { return { qualifiers: [item.as_of ? asOf(item.as_of) : null, confTag(item)].filter(Boolean), notes: item.notes ? el("span", "small record-notes", " " + item.notes) : null }; } // the leading space collapses at the block's start, and keeps the text a page reader or copy gets from running into the qualifier before it
+  function recordMetadata(item) { return { qualifiers: [item.as_of ? asOf(item.as_of) : null, confTag(item)].filter(Boolean), notes: item.notes ? el("span", "small record-notes", " " + pageCurrency(item.notes)) : null }; } // the leading space collapses at the block's start, and keeps the text a page reader or copy gets from running into the qualifier before it
   function fundingRecord(item, cite) {
     var record = el("div", "funding-record"); record.dataset.record = "funding"; record.dataset.recordId = item.id;
-    var native = el("p", "funding-native running-text"); native.appendChild(noRateTip(el("span", "budget-amount", shownAmount(item, item.display.native_value)), item.currency)); native.appendChild(document.createTextNode(" "));
-    var qualifiers = el("span", "small budget-qualifiers qualifiers"); qualifiers.appendChild(separated(item.display.native_qualifiers)); qualifiers.appendChild(cite(withRateCitations(nativeFundingCitations(item), item, item.display.native_value))); native.appendChild(qualifiers); record.appendChild(native);
+    var native = el("p", "funding-native running-text"); native.appendChild(noRateTip(el("span", "budget-amount", pageCurrency(shownAmount(item, item.display.native_value))), item.currency)); native.appendChild(document.createTextNode(" "));
+    var qualifiers = el("span", "small budget-qualifiers qualifiers"); qualifiers.appendChild(separated(item.display.native_qualifiers.map(pageCurrency))); qualifiers.appendChild(cite(withRateCitations(nativeFundingCitations(item), item, item.display.native_value))); native.appendChild(qualifiers); record.appendChild(native);
     var description = publishedFunding(item);
     if (!item.display.generated_description && item.description && description !== item.display.native_value) {
       var statement = el("details", "more quiet source-statement"); statement.appendChild(el("summary", null, "Source statement"));
-      var text = el("p", "running-text", description); text.appendChild(cite(fieldCitations(item, ["description"]))); statement.appendChild(text); record.appendChild(statement);
+      var text = el("p", "running-text", pageCurrency(description)); text.appendChild(cite(fieldCitations(item, ["description"]))); statement.appendChild(text); record.appendChild(statement);
     }
     var metadata = el("p", "funding-metadata running-text"), parts = recordMetadata(item), citeLine = metadata;
     if (parts.qualifiers.length) { citeLine = el("span", "small qualifiers"); citeLine.appendChild(separated(parts.qualifiers)); metadata.appendChild(citeLine); }
@@ -2208,8 +2217,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   function budgetText(fu) { return [shownAmount(fu, fu.display.value)].concat(fu.display.qualifiers).join("; "); }
   function budgetValue(fu, extra) { // extra qualifiers follow the record's own
     var box = el("span", "budget-value"), qualifiers = confTerms(fu.display.qualifiers).concat(extra || []); box.dataset.fundingId = fu.id;
-    box.appendChild(noRateTip(el("span", "budget-amount", shownAmount(fu, fu.display.value)), fu.currency));
-    if (qualifiers.length) { box.appendChild(document.createTextNode(" ")); var detail = el("span", "small budget-qualifiers qualifiers"); detail.appendChild(separated(qualifiers)); box.appendChild(detail); }
+    box.appendChild(noRateTip(el("span", "budget-amount", pageCurrency(shownAmount(fu, fu.display.value))), fu.currency));
+    if (qualifiers.length) { box.appendChild(document.createTextNode(" ")); var detail = el("span", "small budget-qualifiers qualifiers"); detail.appendChild(separated(qualifiers.map(pageCurrency))); box.appendChild(detail); }
     return box;
   }
   function relatedFunding(inst, cite) {
@@ -2218,8 +2227,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var record = inst.display.funding_records[identity], line = el("span", "related-funding-item running-text"); line.dataset.fundingId = identity;
       // The source wording, led by the euro figure for an amount in another currency (rule currency-rounding).
       var stated = publishedFunding(record);
-      if (converted(record, record.display.value)) { var eur = shownAmount(record, record.display.value); var statesNative = stated && new RegExp("\\b" + record.currency + " \\d").test(stated); line.appendChild(el("span", "related-funding-eur", statesNative ? eur.replace(/ \([^()]*\)$/, "") : eur)); if (stated) line.appendChild(document.createTextNode(": " + nonbreakingDates(stated))); } // the euro figure drops its bracket only when the source wording itself states the native amount (Korea's does not)
-      else line.appendChild(document.createTextNode(nonbreakingDates(stated || record.display.value)));
+      if (converted(record, record.display.value)) { var eur = shownAmount(record, record.display.value); var statesNative = stated && new RegExp("\\b" + record.currency + " \\d").test(stated); line.appendChild(el("span", "related-funding-eur", pageCurrency(statesNative ? eur.replace(/ \([^()]*\)$/, "") : eur))); if (stated) line.appendChild(document.createTextNode(": " + nonbreakingDates(pageCurrency(stated)))); } // the euro figure drops its bracket only when the source wording itself states the native amount (Korea's does not)
+      else line.appendChild(document.createTextNode(nonbreakingDates(pageCurrency(stated || record.display.value))));
       line.appendChild(cite(withRateCitations(publishedCitations(record), record, record.display.value), "Related funding")); box.appendChild(line);
     });
     return box;
@@ -2316,9 +2325,9 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // A body: its name with the original as its tooltip (principle: Naming), followed by roles outside the tooltip.
   function bodyItem(name, original, details, ids, cite, after) {
     var li = el("li"), line = el("span", "body-name running-text"), text = withOriginal(el("span", null, name), original); line.appendChild(text); li.appendChild(line);
-    var roles = after ? el("span", "body-roles", ": " + after) : null;
+    var roles = after ? el("span", "body-roles", ": " + pageCurrency(after)) : null;
     if (roles) line.appendChild(roles);
-    details.filter(Boolean).forEach(function (text, n, all) { var d = el("span", "det running-text", text); li.appendChild(d); if (n === all.length - 1) d.appendChild(cite(ids)); });
+    details.filter(Boolean).forEach(function (text, n, all) { var d = el("span", "det running-text", pageCurrency(text)); li.appendChild(d); if (n === all.length - 1) d.appendChild(cite(ids)); });
     if (!details.filter(Boolean).length) (roles || line).appendChild(cite(ids));
     return li;
   }
@@ -2397,11 +2406,11 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var generated = (j.notes || "").split(/\n\s*\n/).map(function (text) { return text.trim(); }).filter(Boolean);
       if (!generated.length) return null;
       var block = el("div", "how"); block.appendChild(el("p", "gl", HOW_WORDS.title));
-      generated.slice(0, HOW_SHOWN).forEach(function (text) { block.appendChild(el("p", "running-text", text)); });
+      generated.slice(0, HOW_SHOWN).forEach(function (text) { block.appendChild(el("p", "running-text", pageCurrency(text))); });
       if (generated.length > HOW_SHOWN) {
         var earlier = el("details", "more quiet how-earlier");
         earlier.appendChild(el("summary", null, HOW_WORDS.earlier(generated.length - HOW_SHOWN)));
-        generated.slice(HOW_SHOWN).forEach(function (text) { earlier.appendChild(el("p", "running-text", text)); });
+        generated.slice(HOW_SHOWN).forEach(function (text) { earlier.appendChild(el("p", "running-text", pageCurrency(text))); });
         block.appendChild(earlier);
       }
       return block;
@@ -2414,7 +2423,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (langs) paragraphs.unshift("Searched in " + langs + ".");
     if (!paragraphs.length) return null;
     var box = el("div", "how"); box.appendChild(el("p", "gl", "How we checked"));
-    paragraphs.forEach(function (text) { box.appendChild(el("p", "running-text", text)); });
+    paragraphs.forEach(function (text) { box.appendChild(el("p", "running-text", pageCurrency(text))); });
     box.lastElementChild.appendChild(cite(fieldCitations(j, ["notes"])));
     return box;
   }
@@ -2434,7 +2443,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     function row(label, value, ids) {
       if (value == null || !(typeof value === "string" ? value : value.textContent).trim()) return null;
       var r = el("div", "row"); r.dataset.track = TRACK[label]; r.appendChild(el("div", "k", label));
-      var v = el("div", "v"); if (typeof value === "string") v.appendChild(document.createTextNode(nonbreakingDates(value))); else v.appendChild(value);
+      var v = el("div", "v"); if (typeof value === "string") v.appendChild(document.createTextNode(nonbreakingDates(pageCurrency(value)))); else v.appendChild(value);
       if (value.matches && value.matches(".missing.na")) { value.title = DASH_TIP; value.tabIndex = 0; } // a card has no column header to explain its dash
       if (ids && ids.length) citeTarget(v).appendChild(cite(ids, label));
       r.appendChild(v); card.appendChild(r);
@@ -2506,9 +2515,17 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (states.indexOf(group.jurisdiction) < 0) names.push(group.name);
     var row = el(tag || "div", "development-row"); row.dataset.j = group.jurisdiction; row.dataset.events = group.events.join(" "); row.dataset.pairs = pairIds.join(" ");
     row.appendChild(updateDateline(group.date, andJoin(names)));
-    var text = el("p", "development-text running-text"); text.appendChild(separated(texts));
+    var text = el("p", "development-text running-text"); text.appendChild(separated(texts.map(developmentText)));
     text.appendChild(cite(group.line_source_ids ? sourceIds : fieldCitations(group, ["display"]))); row.appendChild(text);
     return row;
+  }
+  function developmentText(text) {
+    // First-output lines include source titles in quotation marks; only the surrounding prose is ours.
+    var fragment = document.createDocumentFragment();
+    quotedParts(text).forEach(function (part, index) {
+      fragment.appendChild(index % 2 ? el("span", "source-title", part) : document.createTextNode(pageCurrency(part)));
+    });
+    return fragment;
   }
   function updateDateline(day, name) {
     var label = el("div", "development-label");
@@ -2519,7 +2536,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   function publicationItem(item) {
     var row = el("li", "publication-row"); row.dataset.institute = item.institute_id; row.dataset.lineage = item.lineage;
     row.appendChild(updateDateline(item.date, item.name));
-    var text = el("p", "development-text"), link = el("a", "standalone", item.title_en || item.title); link.href = item.url;
+    var text = el("p", "development-text"), link = el("a", "standalone source-title", item.title_en || item.title); link.href = item.url;
     if (item.title_en) withOriginal(link, item.title); else if (item.language) link.lang = item.language; // English shown, the original as its tip (principle: Naming)
     text.appendChild(link); row.appendChild(text);
     return row;
@@ -2655,7 +2672,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var dup = pubs.indexOf(s.publisher) !== pubs.lastIndexOf(s.publisher);
       var title = s.title_en || s.title; // Naming: English shown, the original follows in the tip
       var shown = shortPublisher(s.publisher) + (dup ? ": " + shortTitle(title) : ""), full = s.publisher + (dup ? ": " + title : "");
-      var a = el("a", null, shown); a.href = sourceHref(s); a.rel = "noopener"; a.title = title + (s.title_en ? " (" + s.title + ")" : "");
+      var a = el("a", "source-title", shown); a.href = sourceHref(s); a.rel = "noopener"; a.title = title + (s.title_en ? " (" + s.title + ")" : "");
       if (shown !== full) a.setAttribute("aria-label", full); // an abbreviated running line keeps its full form as the accessible name
       span.appendChild(a); if (rereadTail(span, s)) archiveCopy(span, s); // Method names a source inline: its archived copy only beside its caveat
     });
@@ -3252,7 +3269,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       box.appendChild(line);
       var rows = el("dl", "record-rows");
       function row(label, value, ids) {
-        var dd = el("dd"); dd.appendChild(typeof value === "string" ? document.createTextNode(nonbreakingDates(value)) : value);
+        var dd = el("dd"); dd.appendChild(typeof value === "string" ? document.createTextNode(nonbreakingDates(pageCurrency(value))) : value);
         if (ids && ids.length) citeTarget(dd).appendChild(cite(ids));
         rows.appendChild(el("dt", null, label)); rows.appendChild(dd);
         return dd;
@@ -3650,13 +3667,13 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         // The group heading already says "None identified": drop the repeated opening sentence.
         var summary = findingText(j);
         var first = firstSentence(summary);
-        top.appendChild(el("span", "find running-text", first)); card.appendChild(top);
+        top.appendChild(el("span", "find running-text", pageCurrency(first))); card.appendChild(top);
         var rest = summary; // the open summary keeps only the name; the complete finding appears once beneath it
         foldClose(card);
         var order = SOURCE_ORDERS[j.id] = recordSources(j).filter(function (id, n, ids) { return S[id] && ids.indexOf(id) === n; }), roles = {}, cite = citations(S, order, roles);
         order.forEach(function (id) { roles[id] = []; });
         if ("claims" in j) migratedFinding(card, j, rest, cite);
-        else { card.appendChild(el("p", "running-text", rest)); citeTarget(card.lastElementChild).appendChild(cite(fieldCitations(j, ["finding"]))); }
+        else { card.appendChild(el("p", "running-text", pageCurrency(rest))); citeTarget(card.lastElementChild).appendChild(cite(fieldCitations(j, ["finding"]))); }
         nonIdentifiedBodies(j, cite, m).forEach(function (group) { card.appendChild(group); });
         var how = howWeChecked(j, cite); if (how) card.appendChild(how);
         var foot = sourceFooter(j, m, order, S, roles, how); foot.appendChild(stateDownload(j, m)); card.appendChild(foot); // a mini card's download sits in its fold, never in the summary row
@@ -4095,7 +4112,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     (function () {
       var c = m.display.counts, box = $("figures");
       // A median over ceilings is a ceiling and rounds up (dataset.method budget-ratios), so it can sit above every bar near it; its tooltip says so.
-      function fig(figure, text, note) { var t = el("div", "figure"), s = el("span", null, text), b = el("b"); if (note) { s.appendChild(document.createTextNode(" ")); s.appendChild(el("em", null, note)); } b.appendChild(/^up to /.test(figure) ? term(figure, MEDIAN_CEILING, "val") : document.createTextNode(figure)); t.appendChild(b); t.appendChild(s); box.appendChild(t); }
+      function fig(figure, text, note) { var t = el("div", "figure"), s = el("span", null, pageCurrency(text)), b = el("b"); if (note) { s.appendChild(document.createTextNode(" ")); s.appendChild(el("em", null, pageCurrency(note))); } b.appendChild(/^up to /.test(figure) ? term(pageCurrency(figure), MEDIAN_CEILING, "val") : document.createTextNode(pageCurrency(figure))); t.appendChild(b); t.appendChild(s); box.appendChild(t); }
       var FIGURE_SHORT = { GB: "UK" }; // short state names in the figures row (presentation only)
       function short(id) { return FIGURE_SHORT[id] || J[id].name; }
       if (c.budget) fig(c.budget.median, "median annual budget of " + c.budget.n + " institutes.", short(c.budget.highest_jurisdiction_id) + " highest at " + c.budget.highest + ".");
@@ -4161,7 +4178,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var c0 = el("td");
       if (linked(j)) { var a = el("a", "standalone", j.name); a.href = anchor(j.id); var b = el("strong"); b.appendChild(a); c0.appendChild(b); } else c0.appendChild(el("strong", null, j.name));
       // One tooltip system: the state's summary on its name (the link, or a focusable name), not a native tooltip on the whole row.
-      var nameTip = c0.querySelector("a") || c0.firstChild; if (nameTip.tagName !== "A") nameTip.tabIndex = 0; nameTip.title = firstSentence(findingText(j)) + (nameTip.tagName === "A" ? " Open its full record." : ""); /* the summary's first sentence: at most two sentences */ /* a linked name says where it goes; no table footnote */
+      var nameTip = c0.querySelector("a") || c0.firstChild; if (nameTip.tagName !== "A") nameTip.tabIndex = 0; nameTip.title = pageCurrency(firstSentence(findingText(j))) + (nameTip.tagName === "A" ? " Open its full record." : ""); /* the summary's first sentence: at most two sentences */ /* a linked name says where it goes; no table footnote */
       if (j.kind === "territory") c0.appendChild(el("div", "small qualifiers", "territory"));
       tr.appendChild(c0);
       cell(regionOf(j) || missing());
@@ -4326,6 +4343,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       }
       return track;
     }
+    function fundScale(kind, maximum) {
+      var budget = kind === "budget", range = "0–" + (budget ? money(maximum) : maximum);
+      return (budget ? pageAmount("EUR", range) : range) + (budget ? " a year" : " people");
+    }
     function fundNameOrder(a, b) { return J[a.jurisdiction_id].name.localeCompare(J[b.jurisdiction_id].name) || a.id.localeCompare(b.id); }
     function fundPeriod(fu) {
       // Reuse funding_label's period from the cards and records, including the selected allocation year.
@@ -4344,7 +4365,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       // Keep bounds on the number; their words live in the same accessible explanation as its date.
       if (value.startsWith("about ")) value = "~" + value.slice(6).replace(/^~/, "");
       if (value.startsWith("at least ")) value = value.slice(9) + "+";
-      return term(value, fundExplanation(record, kind), "val");
+      return term(pageCurrency(value), pageCurrency(fundExplanation(record, kind)), "val");
     }
     var fundItems = d.institutes.filter(function (i) { return i.status === "established"; }).sort(fundNameOrder), fundRecords = {}, fundOpen = null;
     var maxBudget = Math.max.apply(null, fundItems.map(function (i) { var fu = comparedBudget(i); return fu ? fu.eur_per_year_est : 0; }));
@@ -4397,9 +4418,9 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         var body = el("div", "fund-detail-body");
         if (fu) {
           var budgetSummary = el("div", "fund-budget-summary"); budgetSummary.dataset.sourceFundingId = fu.id; budgetSummary.appendChild(el("h4", null, "Budget"));
-          var budgetFigure = el("div", "fund-value"); budgetFigure.appendChild(el("strong", null, fu.display.value));
+          var budgetFigure = el("div", "fund-value"); budgetFigure.appendChild(el("strong", null, pageCurrency(fu.display.value)));
           var resident = fu.display.per_person && fu.display.per_person.replace(/per person$/, "per resident (" + fu.ratio_denominators.population.year + ")");
-          var units = el("span", "small budget-qualifiers qualifiers"); units.appendChild(separated(confTerms(fu.display.qualifiers).concat(resident ? [term(resident, PER_PERSON_TIP, "per-person val")] : [])));
+          var units = el("span", "small budget-qualifiers qualifiers"); units.appendChild(separated(confTerms(fu.display.qualifiers).map(pageCurrency).concat(resident ? [term(pageCurrency(resident), PER_PERSON_TIP, "per-person val")] : [])));
           budgetFigure.appendChild(units); citeTarget(budgetFigure).appendChild(fundingCites(budgetCitations(fu))); budgetSummary.appendChild(budgetFigure); body.appendChild(budgetSummary);
         }
         body.appendChild(staffSummary());
@@ -4412,7 +4433,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
             if (pair[2] === "funding" && item.amount != null) {
               var record = fundingRecord(item, fundingCites);
               if (item.coverage === "component") {
-                var component = el("p", "fund-component running-text", "Component: " + publishedFunding(item)); component.appendChild(fundingCites(fieldCitations(item, ["description", "coverage"]))); record.insertBefore(component, record.firstChild);
+                var component = el("p", "fund-component running-text", "Component: " + pageCurrency(publishedFunding(item))); component.appendChild(fundingCites(fieldCitations(item, ["description", "coverage"]))); record.insertBefore(component, record.firstChild);
               }
               col.appendChild(record); return;
             }
@@ -4433,7 +4454,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
           });
           if (!pair[1].length) col.appendChild(missing()); body.appendChild(col);
         });
-        if (i.staffing_profile) body.appendChild(el("p", "staffing-note running-text", i.staffing_profile));
+        if (i.staffing_profile) body.appendChild(el("p", "staffing-note running-text", pageCurrency(i.staffing_profile)));
         body.appendChild(sourcesBlock(fundOrder, S));
         if (m.repository) body.appendChild(correctionLink(j, m));
         return body;
@@ -4492,7 +4513,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var chart = el("div", "fund-list"); chart.dataset.kind = kind;
       var head = el("div", "fund-axis fund-" + kind + "-head"), heading = el("h3", null, kind === "budget" ? "Budget" : "Staff"); heading.id = "fund-" + kind + "-heading"; head.appendChild(heading); chart.setAttribute("aria-labelledby", heading.id);
       ["bar", "figure"].forEach(function (part) { var cell = el("span", "fund-" + part + "-head"); cell.setAttribute("aria-hidden", "true"); head.appendChild(cell); });
-      var scale = el("span", "fund-scale", kind === "budget" ? "0 to EUR " + money(maximum) + " a year" : "0 to " + maximum + " people"); scale.id = "fund-" + kind + "-scale"; head.appendChild(scale);
+      var scale = el("span", "fund-scale", fundScale(kind, maximum)); scale.id = "fund-" + kind + "-scale"; head.appendChild(scale);
       if (kind === "budget") {
         var key = el("span", "fund-key");
         ["adopted", "announced"].forEach(function (label) { var item = el("span", "key-item"), swatch = el("i", "key-swatch" + (label === "announced" ? " pending" : "")); swatch.setAttribute("aria-hidden", "true"); item.appendChild(swatch); item.appendChild(document.createTextNode(label)); key.appendChild(item); }); head.appendChild(key);
@@ -4609,7 +4630,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     function changeText(c) { return c.summary || c.changes.join(" "); }
     m.display.changelog.forEach(function (c) {
       var li = el("li"), head = el("div", "change-head"); head.appendChild(separated([el("span", null, c.version), dated(c.date)])); li.appendChild(head);
-      li.appendChild(el("p", "running-text", changeText(c))); $("changelog").appendChild(li);
+      li.appendChild(el("p", "running-text", pageCurrency(changeText(c)))); $("changelog").appendChild(li);
     });
     var latest = m.display.latest_change;
     // The collapsed row: version and date only; the notes are in the open list.

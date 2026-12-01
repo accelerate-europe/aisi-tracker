@@ -3,6 +3,7 @@ import sys
 import copy
 import json
 from collections import Counter
+from html import escape
 from pathlib import Path
 
 from bs4 import BeautifulSoup
@@ -440,12 +441,13 @@ def test_budget_oracle_rejects_wrong_id_and_missing_value_structure():
     data = {"jurisdictions": [{"id": "JP", "status": "established"}], "institutes": [{"id": "jp-aisi", "jurisdiction_id": "JP", "funding": []}]}
     identity = "funding-7d0b36a48cc65315865a6d6ec83ddeb6"
     value = f'<span class="budget-value" data-funding-id="{identity}"><span class="budget-amount">~EUR 52m (JPY 8.8bn)</span><span class="budget-qualifiers"><span class="meta-item">one-off</span><span class="sep-gap"> </span><span class="meta-item">FY2025 supplementary</span><span class="sep-gap"> </span><span class="meta-item">adopted</span></span></span>'
+    value = check_page.page_currency(value)
     html = f'<article class="card" data-j="JP"><div class="row" data-track="9"><div class="k">Budget</div><div class="v">{value}</div></div></article><table><tbody id="world-rows"><tr data-j="JP"><td data-col="budget">{value}</td></tr></tbody></table><div id="fund-rows"><div class="fund-list" data-kind="budget"><div class="fund-other-line"><button class="fund-name-row" data-institute="jp-aisi" data-funding-id="{identity}">Japan: one-off amount, in the records</button></div></div></div>'
     assert check_page.check_budget_output(html, data) == []
     assert any("wrong funding ID" in error for error in check_page.check_budget_output(html.replace(identity, "older-record"), data))
     assert any("separate amount and qualifiers" in error for error in check_page.check_budget_output(html.replace("budget-qualifiers", "removed"), data))
-    assert any("latest own JPY 8.8bn" in error for error in check_page.check_budget_output(html.replace("~EUR 52m (JPY 8.8bn)", "~EUR 2.2m (JPY 380m)"), data))
-    assert any("latest own JPY 8.8bn" in error for error in check_page.check_budget_output(html.replace("~EUR 52m (JPY 8.8bn)", "JPY 8.8bn"), data))
+    assert any(check_page.page_currency("latest own JPY 8.8bn") in error for error in check_page.check_budget_output(html.replace(check_page.page_currency("~EUR 52m (JPY 8.8bn)"), check_page.page_currency("~EUR 2.2m (JPY 380m)")), data))
+    assert any(check_page.page_currency("latest own JPY 8.8bn") in error for error in check_page.check_budget_output(html.replace(check_page.page_currency("~EUR 52m (JPY 8.8bn)"), check_page.page_currency("JPY 8.8bn")), data))
 
 
 def test_budget_oracle_covers_institutes_before_establishment():
@@ -554,7 +556,7 @@ def test_budget_explanation_keeps_period_basis_and_commitment(funding_rows_case,
     row.select_one(".fund-measure")["class"] = "fund-measure fund-budget"
     figure = row.select_one(".fund-figure abbr")
     figure["aria-description"] = shown.format(commitment=commitment)
-    figure.string = "EUR 100"
+    figure.string = check_page.page_currency("EUR 100")
     chart.select_one(".fund-chart-rows").append(row)
     errors = check_page.check_funding_outside(str(soup), data)
     assert (errors == []) is valid, errors
@@ -2219,6 +2221,16 @@ def test_no_rate_amounts_stay_in_their_currency_and_say_why():
     assert any("never converted or compared" in e for e in check_page.check_no_rate_amounts(good, data))
 
 
+@pytest.mark.parametrize("currency", [currency for currency in check_page.PAGE_CURRENCY_SYMBOLS if currency != "EUR"])
+def test_no_rate_symbol_requires_a_left_token_boundary(currency):
+    data = {"dataset": {}, "institutes": [{"id": "fixture", "funding": [{"id": "funding", "currency": currency}]}]}
+    amount = check_page.page_amount(currency, "10")
+    good = f'<span class="budget-value" data-funding-id="funding"><span class="budget-amount" data-tip="{check_page.NO_RATE_TIP}" tabindex="0">{amount}</span></span>'
+    assert check_page.check_no_rate_amounts(good, data) == []
+    wrong = "US$10" if currency == "SGD" else "X" + amount
+    assert any(f"in {currency} only" in e for e in check_page.check_no_rate_amounts(good.replace(amount, wrong), data))
+
+
 def test_euro_amounts_follow_the_rate_and_cite_it():
     """Every amount with an ECB rate is also shown in euros, from an independent oracle, citing the rate (rule currency-rounding)."""
     data = {"dataset": {"exchange_rates": [{"currency": "JPY", "eur_per_unit": 0.00591563881476, "source_ids": ["ecb"]}]},
@@ -2228,11 +2240,44 @@ def test_euro_amounts_follow_the_rate_and_cite_it():
     assert check_page.expected_shown_funding_value(data["institutes"][0]["funding"][1], data) == "KES 2.0bn"  # no ECB rate: native, as in 1.0.2
     good = ('<div class="v"><span class="budget-value" data-funding-id="f-jp"><span class="budget-amount">~EUR 52m (JPY 8.8bn)</span></span><span class="cites"><a class="cn" data-source-id="amount">1</a>,<a class="cn" data-source-id="ecb">2</a></span></div>'
             '<span class="related-funding-item" data-funding-id="f-jp"><span class="related-funding-eur">~EUR 52m</span>: JPY 8.8bn<span class="cites"><a class="cn" data-source-id="ecb">2</a></span></span>')
-    assert check_page.check_euro_amounts(good, data) == []
-    assert any("expected '~EUR 52m'" in e for e in check_page.check_euro_amounts(good.replace('"related-funding-eur">~EUR 52m<', '"related-funding-eur">~EUR 52m (JPY 8.8bn)<'), data))  # the wording states the native amount
-    assert any("expected '~EUR 52m (JPY 8.8bn)'" in e for e in check_page.check_euro_amounts(good.replace("~EUR 52m", "~EUR 51m", 1), data))
-    assert any("does not cite the amount and exchange-rate sources" in e for e in check_page.check_euro_amounts(good.replace('<a class="cn" data-source-id="ecb">2</a>', "", 1), data))
-    assert any("does not lead with its euro figure" in e for e in check_page.check_euro_amounts(good.replace('<span class="related-funding-eur">~EUR 52m</span>: ', ""), data))
+    def errors(html):
+        return check_page.check_euro_amounts(check_page.page_currency(html), data)
+
+    assert errors(good) == []
+    assert any(check_page.page_currency("expected '~EUR 52m'") in e for e in errors(good.replace('"related-funding-eur">~EUR 52m<', '"related-funding-eur">~EUR 52m (JPY 8.8bn)<')))  # the wording states the native amount
+    assert any(check_page.page_currency("expected '~EUR 52m (JPY 8.8bn)'") in e for e in errors(good.replace("~EUR 52m", "~EUR 51m", 1)))
+    assert any("does not cite the amount and exchange-rate sources" in e for e in errors(good.replace('<a class="cn" data-source-id="ecb">2</a>', "", 1)))
+    assert any("does not lead with its euro figure" in e for e in errors(good.replace('<span class="related-funding-eur">~EUR 52m</span>: ', "")))
+
+
+@pytest.mark.parametrize("description,statement,bracket", [
+    ("USD 5m for tests", "US$5m for tests", False),
+    ('"USD 5m" for tests', '"USD 5m" for tests', False),
+    ('“USD 5m” for tests', '“USD 5m” for tests', False),
+    ('"USD 5m" plus USD 1m for tests', '"USD 5m" plus US$1m for tests', False),
+    ("Supports tests", "Supports tests", True),
+    ('"USD ~5m" for tests', '"USD ~5m" for tests', True),
+    (None, "US$5.0m", False),
+])
+def test_related_funding_native_detection_uses_iso_before_display_formatting(description, statement, bracket):
+    record = {"id": "funding", "currency": "USD", "amount": 5_000_000, "citations": {"amount": ["amount-source"]}}
+    if description is not None:
+        record["description"] = description
+    data = {"dataset": {"exchange_rates": [{"currency": "USD", "eur_per_unit": 0.5, "source_ids": ["rate-source"]}]},
+            "institutes": [{"id": "institute", "funding": [record]}]}
+    euro = check_page.page_currency("~EUR 2.5m")
+    native = check_page.page_currency(" (USD 5.0m)")
+    figure = euro + (native if bracket else "")
+    html = (f'<span class="related-funding-item" data-funding-id="funding"><span class="related-funding-eur">{figure}</span>: {escape(statement)}'
+            '<span class="cites"><a class="cn" data-source-id="amount-source">1</a><a class="cn" data-source-id="rate-source">2</a></span></span>')
+    assert check_page.check_euro_amounts(html, data) == []
+    wrong_figure = euro + ("" if bracket else native)
+    assert any("amount shown as" in error for error in check_page.check_euro_amounts(html.replace(figure, wrong_figure, 1), data))
+    missing_statement = html.replace(": " + escape(statement), "")
+    assert any("source statement" in error for error in check_page.check_euro_amounts(missing_statement, data))
+    if "5m" in statement:
+        wrong_amount = html.replace(escape(statement), escape(statement.replace("5m", "6m")))
+        assert any("source statement" in error for error in check_page.check_euro_amounts(wrong_amount, data))
 
 
 def test_annual_budget_summary_keeps_the_source_record_separate_and_cites_both_sources():
@@ -2245,7 +2290,7 @@ def test_annual_budget_summary_keeps_the_source_record_separate_and_cites_both_s
       <a class="cn" data-source-id="amount-source">1</a><a class="cn" data-source-id="rate-source">2</a></span></div></div>
       <div class="funding-record" data-record-id="multi-year"><p class="funding-native"><span class="budget-amount">~EUR 110m (USD 120m)</span>
       <a class="cn" data-source-id="amount-source">1</a><a class="cn" data-source-id="rate-source">2</a></p></div></details>'''
-    assert check_page.check_euro_amounts(good, data) == []
+    assert check_page.check_euro_amounts(check_page.page_currency(good), data) == []
     for changed in (
         good.replace('data-source-funding-id="multi-year"', ''),
         good.replace('data-source-funding-id="multi-year"', 'data-source-funding-id="wrong"'),
@@ -2256,7 +2301,7 @@ def test_annual_budget_summary_keeps_the_source_record_separate_and_cites_both_s
         good.replace('<a class="cn" data-source-id="amount-source">1</a>', '', 1),
         good.replace('<a class="cn" data-source-id="rate-source">2</a>', '', 1),
     ):
-        assert any("annual budget summary" in e for e in check_page.check_euro_amounts(changed, data))
+        assert any("annual budget summary" in e for e in check_page.check_euro_amounts(check_page.page_currency(changed), data))
 
 
 def test_gate_jobs_default_follows_the_host_setting(monkeypatch):
