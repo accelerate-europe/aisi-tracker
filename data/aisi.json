@@ -35886,7 +35886,7 @@
             "date": "2025-12-02"
           },
           "functions": [
-            "research"
+            "evaluation_methods"
           ]
         },
         {
@@ -36576,9 +36576,9 @@
         {
           "id": "claims-78c818648f9b47c2bdb0bffad4432651",
           "kind": "function",
-          "code": "research",
+          "code": "evaluation_methods",
           "basis": "activity",
-          "text": "Has found, as have other evaluators, the risk that AI agents can use their tools to cheat.",
+          "text": "Built an AI transcript analysis tool to search its past evaluation transcripts for cheating, to improve its evaluations.",
           "source_ids": [
             "us-blog-cheating-2025"
           ]
@@ -120978,7 +120978,7 @@
           "accessed": "2026-11-07"
         },
         {
-          "text": "as CAISI and other evaluators have found, the risk that AI agents can use their tools to cheat",
+          "text": "CAISI both directly evaluates AI models and seeks to advance best practices for AI measurement science. To improve our evaluations, we built an AI transcript analysis tool to search through our historical evaluation transcripts for cheating.",
           "supports": [
             [
               "institutes",
