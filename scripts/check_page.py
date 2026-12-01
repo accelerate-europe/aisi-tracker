@@ -5899,7 +5899,9 @@ def check_first_screen(page, data: dict, theme_invariant: bool = True) -> list[s
       const groups = [...document.querySelectorAll('#regions .region')];
       const dots = svg ? [...svg.querySelectorAll('.tgt')].map(t => {
         let d = t.previousElementSibling; while (d && !d.matches('.dot')) d = d.previousElementSibling;
-        const shape = svg.querySelector('.land-in[data-j="' + t.dataset.j + '"]'), r = parseFloat(d.getAttribute('r'));
+        // The tolerance follows the dot's layout radius (its ground disc), not the drawn ring, which None identified draws smaller.
+        let g = d.previousElementSibling; while (g && !g.matches('.dot-ground')) g = g.previousElementSibling;
+        const shape = svg.querySelector('.land-in[data-j="' + t.dataset.j + '"]'), r = parseFloat((g || d).getAttribute('r'));
         const x = parseFloat(t.getAttribute('cx')), y = parseFloat(t.getAttribute('cy'));
         let near = true;
         if (shape) { const b = shape.getBBox(), m = Math.max(3 * r, 12); near = x >= b.x - m && x <= b.x + b.width + m && y >= b.y - m && y <= b.y + b.height + m; }
