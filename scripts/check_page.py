@@ -10088,6 +10088,8 @@ def interaction_pass(browser, base_url: str, dist: Path, data: dict, screenshots
         require([int(value) for value in re.findall(r"\b\d+\b", more.inner_text())] == [n] and more.get_attribute("aria-expanded") == "false" and page.evaluate(after_last), "developments control is not collapsed after the list with the earlier-item count")
         collapsed_name = more.inner_text().strip()
         more.click()
+        ring = "n => n === document.activeElement && getComputedStyle(n).outlineStyle !== 'none'"
+        require(not page.locator("#development-list > li.earlier").first.evaluate(ring), "a mouse open of the earlier developments shows a focus ring on the first revealed item")
         require(
             page.locator("#development-list > li.earlier").first.is_visible()
             and bool(more.inner_text().strip()) and more.inner_text().strip() != collapsed_name
@@ -10102,6 +10104,7 @@ def interaction_pass(browser, base_url: str, dist: Path, data: dict, screenshots
         more.focus()
         page.keyboard.press("Enter")
         require(page.locator("#development-list > li.earlier").first.evaluate(in_view), "keyboard expansion leaves focus off the first revealed development or off-screen")
+        require(page.locator("#development-list > li.earlier").first.evaluate(ring), "keyboard expansion shows no focus ring on the first revealed development")
         more.focus()
         page.keyboard.press("Space")
         require(more.get_attribute("aria-expanded") == "false" and more.evaluate(in_view), "keyboard collapse leaves focus off the control or off-screen")

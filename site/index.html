@@ -577,6 +577,7 @@ main section.first { display: flex; flex-direction: column; gap: var(--sp-5); bo
 .record-top h3 { font: var(--type-label); }
 #record-name:focus { outline: none; } /* focus lands here when the record covers the list row that opened it; the heading is not a control */
 :is(h2, h3, p)[tabindex="-1"]:focus, main[tabindex="-1"]:focus { outline: none; } /* focused by script for screen readers, not a control: no ring; a heading takes the Focus tint below */
+.earlier.pointer-opened:focus { outline: none; } /* a list extended by mouse or tap moves focus to its first new item without a ring; a keyboard open keeps it */
 .record-rows { display: grid; grid-template-columns: var(--card-key) minmax(0, 1fr); gap: var(--sp-2) var(--sp-3); align-items: first baseline; margin: 0; }
 .record-rows dt { font: var(--type-meta); color: var(--muted); }
 .record-rows dd { margin: 0; min-width: 0; overflow-wrap: break-word; font-variant-numeric: tabular-nums; }
@@ -2530,9 +2531,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     function setEarlier(open) { earlier.forEach(function (row) { row.hidden = !open; }); more.setAttribute("aria-expanded", String(open)); more.textContent = open ? "Show fewer" : "Show " + earlier.length + " earlier"; }
     if (earlier.length) {
       more.hidden = false; setEarlier(false); earlier[0].tabIndex = -1;
-      more.addEventListener("click", function () {
+      more.addEventListener("click", function (e) {
         var open = more.getAttribute("aria-expanded") !== "true"; setEarlier(open);
-        if (open) earlier[0].focus(); else more.scrollIntoView({ block: "nearest" });
+        // Focus always moves to the first revealed item; its ring shows only after a keyboard open (detail 0), never after a mouse click or tap.
+        if (open) { earlier[0].classList.toggle("pointer-opened", e.detail > 0); earlier[0].focus(); } else more.scrollIntoView({ block: "nearest" });
       });
     }
   }
