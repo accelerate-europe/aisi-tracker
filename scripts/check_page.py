@@ -6306,7 +6306,10 @@ def expected_leadership(data: dict) -> dict[str, dict[str, tuple[str, list[str],
         if head:
             if head["state"] == "stated":
                 person = next(p for p in institute["people"] if p["id"] == head["person_id"])
-                rows["Head"] = (f"{person['name']}, {expected_head_role(person['role'], institute)}", [], row_sources(data, n, ["head/person_id"]), [])
+                text, cites = f"{person['name']}, {expected_head_role(person['role'], institute)}", row_sources(data, n, ["head/person_id"])
+                if head.get("notes"):  # a named head's note follows the name as its own line, with its own sources (owner, 1 Dec 2026)
+                    text, cites = f"{text} {' '.join(head['notes'].split())}", sorted(cites + row_sources(data, n, ["head/notes"]))
+                rows["Head"] = (text, [], cites, [])
             else:
                 rows["Head"] = ("NA" if head["state"] == "not_applicable" else MISSING_TEXT, [], [], [])
         reports = institute.get("reports_to")

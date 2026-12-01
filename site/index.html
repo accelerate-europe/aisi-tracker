@@ -2445,7 +2445,11 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var rr = inst.display.rows; // absent until the institute has the fields: then no rows show, so the card does not change
       if (rr) {
         if (rr.members) formValue.appendChild(membersValue(rr.members, cite, inst));
-        if (rr.head) row("Head", rowValue(rr.head), rr.head.state === "stated" ? rr.head.cited : []);
+        if (rr.head) {
+          var headValue = row("Head", rowValue(rr.head), rr.head.state === "stated" ? rr.head.cited : []), hn = inst.head;
+          // A named head's note (the UK's two directors) is a quiet line under the name, with its own source; a not published head's note is the search log, never shown (owner, 1 Dec 2026).
+          if (headValue && hn && hn.state === "stated" && hn.notes) { var headNote = el("span", "small qualifiers head-note", hn.notes), noteIds = fieldCitations(hn, ["notes"]); if (noteIds.length) headNote.appendChild(cite(noteIds, "Head")); headValue.appendChild(headNote); }
+        }
         if (rr.reports_to) row("Reports to", rowValue(rr.reports_to), rr.reports_to.state === "stated" ? rr.reports_to.cited : []);
         bodiesRow("Partners", rr.partners);
       }

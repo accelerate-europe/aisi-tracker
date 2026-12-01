@@ -80,7 +80,9 @@ def page_facing(path: tuple, data: dict) -> bool:
     return not (
         (path[0] == "sources" and ("excerpts" in path or path[-1] == "access_note"))
         or "check" in path
-        or (len(path) == 4 and path[0] == "institutes" and path[2] in {"head", "reports_to", "national_partners"} and path[3] == "notes")  # search logs, never shown on the page
+        # Search logs, never shown on the page; a stated head's note is shown under the name (owner, 1 Dec 2026), so it is reader text.
+        or (len(path) == 4 and path[0] == "institutes" and path[2] in {"head", "reports_to", "national_partners"} and path[3] == "notes"
+            and not (path[2] == "head" and data["institutes"][path[1]]["head"].get("state") == "stated"))
         or path[:2] == ("dataset", "exchange_rates")
         or path[-1] in {"attribution_note", "qualification_note"}
         or path[:2] in {("dataset", "vocabularies"), ("dataset", "shared_claims")}
