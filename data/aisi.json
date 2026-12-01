@@ -29703,6 +29703,10 @@
           {
             "date": "2026-12-01",
             "scope": "Post-release news re-check from 30 November 2026: the institute's blog (newest 30 November) and research pages, its GOV.UK organisation page, Cabinet Office and No. 10 news, the Commons committee's publications and the Lords and Commons reports of 30 November. Added the minister's Lords answer of 30 November that the institute has tested more than 50 models as a model testing example. No published details of the G20 standards and no government response to HC 689 were found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-01",
+            "scope": "Leadership checked against the institute's About page, the written answer to question 43123 of 18 November, the letter to the Prime Minister of 29 November and the GOV.UK people and organisation pages. Henry de Zoete is Director in every source that names him, so the head is unchanged. The letter gives Nate Burnikell's title as Director of Research, the About page and his GOV.UK profile as Chief Strategy Officer; the letter is the newest dated source and the difference is now noted. The Commons Science and Technology Committee's events page also lists him as Chief Strategy Officer for a hearing on 2 December. The institute's official account announced both appointments, de Zoete as Director and Burnikell as Chief Strategy Officer, on 21 August 2026; no source read gives the date either took up his role, or whether or when Burnikell's title changed. GOV.UK still lists Adam Beaumont, whom that announcement calls outgoing, as Interim Director. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -29929,11 +29933,14 @@
           "role": "Director of Research",
           "source_ids": [
             "gb-pm-letter-2026",
-            "gb-about"
+            "gb-about",
+            "gb-burnikell-bio"
           ],
           "confidence": "high",
           "title_status": "published",
-          "id": "people-4a2d171617065be09ebccb2dfe369a8c"
+          "id": "people-4a2d171617065be09ebccb2dfe369a8c",
+          "notes": "Title as signed on the institute's letter of 29 November 2026. The institute's About page, read on 1 December 2026, and his GOV.UK profile give it as Chief Strategy Officer.",
+          "background": "Head of Safety in the UK Foundation Model Taskforce before it became the institute, then Deputy Director of its Research Unit."
         },
         {
           "name": "Pawan Mudigonda",
@@ -31410,7 +31417,7 @@
           "gb-about",
           "gb-pm-letter-2026"
         ],
-        "notes": "The institute has two directors; the other is Nate Burnikell, Director of Research."
+        "notes": "One of two directors; the other, Nate Burnikell (Director of Research), co-signed the letter of 29 November 2026 \"As the directors of the AI Security Institute\"."
       },
       "reports_to": {
         "state": "stated",
@@ -33965,7 +33972,7 @@
         "no-digdir-ki-norge-report-2025",
         "no-storting-budget-2027"
       ],
-      "mandate_short": "Would give KI Norge an AI safety and model evaluation remit.",
+      "mandate_short": "Would gain an AI safety remit, including evaluating AI models.",
       "placement": {
         "host_type": "government_agency",
         "source_ids": [
@@ -42507,6 +42514,17 @@
                 "id": "people-4a2d171617065be09ebccb2dfe369a8c"
               },
               "name"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "people",
+              {
+                "id": "people-4a2d171617065be09ebccb2dfe369a8c"
+              },
+              "notes"
             ]
           ],
           "accessed": "2026-10-17"
@@ -127594,6 +127612,75 @@
       }
     },
     {
+      "id": "gb-burnikell-bio",
+      "url": "https://www.gov.uk/government/people/nate-burnikell",
+      "title": "Nate Burnikell - GOV.UK",
+      "publisher": "GOV.UK",
+      "type": "primary",
+      "accessed": "2026-12-01",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "Nate Burnikell is the Chief Strategy Officer at the AI Security Institute (AISI).",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "people",
+              {
+                "id": "people-4a2d171617065be09ebccb2dfe369a8c"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-01"
+        },
+        {
+          "text": "Nate was Head of Safety in the UK Foundation Model Taskforce before it became the AISI at the 2023 Bletchley Summit.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "people",
+              {
+                "id": "people-4a2d171617065be09ebccb2dfe369a8c"
+              },
+              "background"
+            ]
+          ],
+          "accessed": "2026-12-01"
+        },
+        {
+          "text": "most recently as Deputy Director of the Research Unit, where he set research strategy and led AISI’s technical research and evaluation teams.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "people",
+              {
+                "id": "people-4a2d171617065be09ebccb2dfe369a8c"
+              },
+              "background"
+            ]
+          ],
+          "accessed": "2026-12-01"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-01T10:11:45Z",
+        "sha256": "a61525e8ccc7181e486e0dbf6c679a523ee584c4085051d4d31d01b238bc4a56",
+        "text_sha256": "ef17d6a4e31861a18ca23576f43ee73cb356cb56da3cd001a2b9210eee83e0b1",
+        "text_scheme": 1
+      }
+    },
+    {
       "id": "eu-sioli-connect-2020",
       "url": "https://digital-strategy.ec.europa.eu/en/events/artificial-intelligence-meets-health-sector-connect-university",
       "title": "Artificial Intelligence meets the health sector | CONNECT University",
@@ -131025,6 +131112,20 @@
             ]
           ],
           "accessed": "2026-11-30"
+        },
+        {
+          "text": "Henry de Zoete Director",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "head",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-01"
         },
         {
           "text": "Nate Burnikell Director of Research",
