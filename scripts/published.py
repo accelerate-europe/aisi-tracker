@@ -835,7 +835,10 @@ def materialise_facts(data: dict, *, strict: bool = False) -> dict:
                 "event": "first_output",
                 "instrument": "publication",
                 "description": f"Earliest identified institutionally credited output: {output['title']}",
-                "short": "First published work credited to the institute.",
+                # Owner, 1 Dec 2026: the same decision as Known activity (output_activity_kind), so News and the card agree.
+                "short": "First published work credited to the institute."
+                if output_activity_kind(output)
+                else "First output credited to the institute.",
                 "output_lineage": output["lineage"],
                 "source_ids": list(output["source_ids"]),
             }

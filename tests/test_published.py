@@ -299,7 +299,7 @@ def test_first_output_includes_exclusions_and_credit_date_ties():
         "event": "first_output",
         "instrument": "publication",
         "description": "Earliest identified institutionally credited output: Report a",
-        "short": "First published work credited to the institute.",
+        "short": "First output credited to the institute.",  # its output is not published work (qualifies_as none)
         "output_lineage": "a",
         "source_ids": ["source"],
     }

@@ -3358,26 +3358,44 @@ PLURAL_PARTNER_HOW = {
     "Has initial representation on the TRAINS Taskforce chaired by the then US AI Safety Institute.": "Have initial representation on the TRAINS Taskforce chaired by the then US AI Safety Institute.",
     "Collaborated with the institute and other agencies on the Rapid Review of an AI-driven cyber incident.": "Collaborated with the institute and other agencies on the Rapid Review of an AI-driven cyber incident.",
 }  # independent copy oracle, including agreement inside the sentence
-FIRST_OUTPUT_LINE = "First published work credited to the institute."  # owner-approved development line (decisions 21 Oct), one template for every first output
+FIRST_OUTPUT_LINE = "First published work credited to the institute."  # owner-approved development line (decisions 21 Oct) for a first output that is published work or joint testing
+FIRST_OTHER_OUTPUT_LINE = "First output credited to the institute."  # owner, 1 Dec 2026: a first output that is not published work (qualifies_as none)
+FIRST_OUTPUT_LINES = (FIRST_OUTPUT_LINE, FIRST_OTHER_OUTPUT_LINE)
+
+
+def expected_first_output_line(data: dict, jurisdiction_id: str, event: dict) -> str:
+    """The approved line for a first-output event, read from the output catalogue: the outputs of that lineage credited
+    on the event's date; "none" for all of them takes the other line."""
+    kinds = {
+        o["qualifies_as"]
+        for i in data.get("institutes", [])
+        if i.get("jurisdiction_id") == jurisdiction_id
+        for o in i.get("outputs", [])
+        if o["lineage"] == event.get("output_lineage") and (o.get("credit") or {}).get("date", o.get("date")) == event.get("date")
+    }
+    return FIRST_OTHER_OUTPUT_LINE if kinds == {"none"} else FIRST_OUTPUT_LINE
 
 
 def first_output_data_errors(data: dict) -> list[str]:
-    """Every generated first-output event carries the approved development line."""
+    """Every generated first-output event carries the approved development line for its output's kind."""
     return [
-        f"{event['id']}: first-output development line {event.get('short')!r}, expected {FIRST_OUTPUT_LINE!r}"
+        f"{event['id']}: first-output development line {event.get('short')!r}, expected {want!r}"
         for j in data["jurisdictions"]
         for event in j.get("timeline", [])
-        if event["event"] == "first_output" and event.get("short") != FIRST_OUTPUT_LINE
+        if event["event"] == "first_output"
+        for want in [expected_first_output_line(data, j["id"], event)]
+        if event.get("short") != want
     ]
 
 
 def first_output_part_errors(parts: list[str], events: list[dict]) -> list[str]:
-    """A development row's items: each first-output part reads the approved line, wherever it falls in a merged row."""
-    if len(parts) == len(events) and all(part == FIRST_OUTPUT_LINE for part, event in zip(parts, events) if event["event"] == "first_output"):
+    """A development row's items: each first-output part reads its event's approved line, wherever it falls in a merged row
+    (which of the two lines an event takes is first_output_data_errors's concern)."""
+    if len(parts) == len(events) and all(part == event.get("short") and part in FIRST_OUTPUT_LINES for part, event in zip(parts, events) if event["event"] == "first_output"):
         return []
     if not any(event["event"] == "first_output" for event in events):
         return []
-    return [f"development line for a first output does not read {FIRST_OUTPUT_LINE!r}: {parts}"]
+    return [f"development line for a first output does not read one of {FIRST_OUTPUT_LINES!r}: {parts}"]
 
 
 def check_cite(soup, dataset: dict) -> list[str]:

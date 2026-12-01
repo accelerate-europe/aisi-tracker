@@ -528,13 +528,24 @@ def test_figures_note_layout_mutations():
 
 
 def test_first_output_line_guards():
-    from scripts.check_page import FIRST_OUTPUT_LINE, first_output_data_errors, first_output_part_errors
+    from scripts.check_page import FIRST_OTHER_OUTPUT_LINE, FIRST_OUTPUT_LINE, first_output_data_errors, first_output_part_errors
 
-    first = {"id": "a-first-output", "event": "first_output", "short": FIRST_OUTPUT_LINE}
+    first = {"id": "a-first-output", "event": "first_output", "short": FIRST_OUTPUT_LINE, "date": "2025-01-02", "output_lineage": "report"}
     other = {"id": "a-launch", "event": "launched", "short": "Launched."}
-    data = {"jurisdictions": [{"id": "A", "timeline": [other, first]}]}
-    assert first_output_data_errors(data) == []
-    assert first_output_data_errors({"jurisdictions": [{"id": "A", "timeline": [other, {**first, "short": "Earliest identified institutionally credited output."}]}]})
+
+    def dataset(kind, line):
+        output = {"lineage": "report", "qualifies_as": kind, "date": "2024-12-01", "credit": {"date": "2025-01-02"}}
+        return {"jurisdictions": [{"id": "A", "timeline": [other, {**first, "short": line}]}],
+                "institutes": [{"jurisdiction_id": "A", "outputs": [output]}]}
+
+    for kind in ("published_work", "joint_testing"):
+        assert first_output_data_errors(dataset(kind, FIRST_OUTPUT_LINE)) == []
+        assert first_output_data_errors(dataset(kind, FIRST_OTHER_OUTPUT_LINE))
+    assert first_output_data_errors(dataset("none", FIRST_OTHER_OUTPUT_LINE)) == []  # owner, 1 Dec 2026
+    assert first_output_data_errors(dataset("none", FIRST_OUTPUT_LINE))
+    assert first_output_data_errors(dataset("published_work", "Earliest identified institutionally credited output."))
+    assert first_output_part_errors([FIRST_OTHER_OUTPUT_LINE], [{**first, "short": FIRST_OTHER_OUTPUT_LINE}]) == []
+    assert first_output_part_errors([FIRST_OUTPUT_LINE], [{**first, "short": FIRST_OTHER_OUTPUT_LINE}])  # the page must print the event's own line
     assert first_output_part_errors([FIRST_OUTPUT_LINE], [first]) == []
     assert first_output_part_errors(["Launched.", FIRST_OUTPUT_LINE], [other, first]) == []
     assert first_output_part_errors(["First published work credited to the institute"], [first])  # altered rendered text
