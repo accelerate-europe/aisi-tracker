@@ -2626,8 +2626,8 @@
       },
       "institute_id": "de-aisi",
       "next_check": {
-        "date": "2026-12-01",
-        "reason": "Check for confirmation of international network membership and phase 2 plans. The government's answer of 19 October 2026 has been read; it leaves further design and resources under discussion and sets no completion date."
+        "date": "2027-02-01",
+        "reason": "Rescheduled from 1 December 2026. Check for confirmation of international network membership and phase 2 plans."
       },
       "check": {
         "last_checked": "2026-10-16",
@@ -2648,6 +2648,10 @@
           {
             "date": "2026-11-24",
             "scope": "Re-read of the French presidency's Paris Call for AI Safety and Security page. Left for review: Germany's place on its endorsement list, published on 9 November and since updated. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-01",
+            "scope": "Re-check of the state record and its institute against the saved sources, with German and English searches. The research ministry's AI cyber security competition guideline is in force since 27 November 2026, so the ministry now works with the institute. No confirmation of international network membership was found; the institute page's current text could not be compared with the saved copy. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -15271,8 +15275,8 @@
         }
       ],
       "next_check": {
-        "date": "2026-11-30",
-        "reason": "Clarify the AI Institute's national remit to test advanced models for capabilities or behaviour risks in action 16 implementation documents."
+        "date": "2027-03-01",
+        "reason": "Rescheduled from 30 November 2026. Clarify the AI Institute's national remit to test advanced models for capabilities or behaviour risks in action 16 implementation documents."
       },
       "check": {
         "last_checked": "2026-10-17",
@@ -15313,6 +15317,10 @@
           {
             "date": "2026-11-10",
             "scope": "News search from 17 October 2026 in English and Turkish, with the industry and technology ministry's homepage news block (newest 23 October). No qualifying item was found. The foreign minister's call of 28 October to open the Network and share tests and access is advocacy, not Turkish membership or a domestic designation. The ministry's full news listing could not be read. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-01",
+            "scope": "Re-check of every factual field against the saved sources, with Turkish and English searches; the ministry's action plan was re-read in its Education Ministry copy. Action 16 strengthens TÜBİTAK BİLGEM AI Institute's safety-evaluation capacity; no national remit to test advanced models for capabilities or behaviour risks was found. A parliamentary question of October 2026 on independent assessment capacity was unanswered. Fresh Official Gazette issues could not be opened. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -18366,6 +18374,10 @@
           {
             "date": "2026-11-10",
             "scope": "News search from 17 October 2026 in English and Spanish, with the SECIHTI press room (newest 7 November). No qualifying item was found. The independent AI Safety Mexico body has no retrieved government designation, and a search on the parliamentary algorithmic audit platform did not show adoption or an advanced-model remit. No full review of the legislative docket or of the digital agency's news archive was made. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-01",
+            "scope": "Re-check of every factual field against the saved sources, with Spanish and English searches. The Legislative Information System still lists the 30 April 2025 bill as pending in committee; the national AI plan and later official reports could not be read in full. No qualifying laboratory or audit-platform mandate was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -18552,8 +18564,8 @@
         "wikidata-jurisdiction-identifiers"
       ],
       "next_check": {
-        "date": "2026-11-30",
-        "reason": "Check for an enacted or revised AI bill and any later national AI laboratory or audit-platform mandate covering capabilities or behaviour risks of advanced models."
+        "date": "2027-03-01",
+        "reason": "Rescheduled from 30 November 2026. Check for an enacted or revised AI bill and any later national AI laboratory or audit-platform mandate covering capabilities or behaviour risks of advanced models."
       }
     },
     {
@@ -19703,6 +19715,10 @@
           {
             "date": "2026-10-24",
             "scope": "Re-ran searches in English and Spanish for a government-designated institute that evaluates advanced models, or a commitment, proposal or study naming one. No qualifying institute or commitment was identified, and no report of a second reading or of the current bill text was found. Kept low: the mandate of the proposed institute and agency remains unresolved. Partial check; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-01",
+            "scope": "Re-check of every factual field against the saved sources, with Spanish and English searches, and a read of the ministry's October 2026 national AI plan announcement, which envisages a specialised regulator without a stated remit to evaluate advanced models. The National Assembly's later steps on the AI bill and its current official text were not found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -19818,16 +19834,18 @@
         "ve-kpmg-etica",
         "ve-lega-anteproyecto-ia",
         "ve-r6-assembly-first-reading",
-        "ve-r6-draft-mirror"
+        "ve-r6-draft-mirror",
+        "ve-mincyt-plan-nacional-2026"
       ],
       "related_bodies": [
         {
           "name": "Ministry of Science and Technology (MINCYT)",
-          "role": "It leads the national AI programme as the science ministry. Its May 2026 account describes a prospective national AI institute addressing bias and local data infrastructure. The account does not establish a qualifying remit to evaluate advanced models.",
+          "role": "It leads the national AI programme as the science ministry. Its May 2026 account describes a prospective national AI institute addressing bias and local data infrastructure. The account does not establish a qualifying remit to evaluate advanced models. Its national AI plan envisages a specialised regulator, the Instituto Nacional de Inteligencia Artificial y Tecnologías de Información y Comunicación, to ensure good practice, prevent risks and mitigate bias; no remit to evaluate advanced models is stated.",
           "counts_as_aisi": false,
           "kind": "other",
           "source_ids": [
-            "ve-mincyt-ecosistema-digital"
+            "ve-mincyt-ecosistema-digital",
+            "ve-mincyt-plan-nacional-2026"
           ],
           "id": "related_bodies-766a10458de457f898bf28a94f6e6792"
         },
@@ -19845,8 +19863,8 @@
       ],
       "notes": "The National Assembly's own account confirms first reading on 19 November 2024. The freshly retrieved MINCYT account is dated 7 May 2026, correcting the earlier 8 May date; it describes a prospective Instituto Nacional de Inteligencia Artificial but does not define a mandate to test advanced models. A scanned draft dated 13 November 2024 was retrieved from an unofficial legal website. Articles 11–12 describe a National AI Agency as a public institute under the science ministry, with technical standards, registries, supervision and sanctions. Article 12.16 includes assessing model risks when exceptionally authorising otherwise unacceptable AI uses. That provision should not be described as having no evaluation mechanism, but it does not establish general-purpose or frontier-model capability or behaviour-risk testing. The mirror contains 29 pages numbered 6–34, and only the relevant institutional provisions were visually inspected. The current official full bill and any later adopted text were not found; the relationship between the agency in this draft and the institute named by MINCYT remains unresolved. Spanish and English searches found no later qualifying designation. The broader national plan and ethics code were not rechecked.",
       "next_check": {
-        "date": "2026-11-30",
-        "reason": "Obtain the current official bill and determine whether MINCYT's prospective institute has a general-purpose/frontier model evaluation mandate."
+        "date": "2027-03-01",
+        "reason": "Rescheduled from 30 November 2026. Obtain the current official bill and the national AI plan's text, and determine whether the envisaged institute has a general-purpose/frontier model evaluation mandate."
       },
       "region": {
         "id": "019",
@@ -22467,6 +22485,10 @@
           {
             "date": "2026-10-18",
             "scope": "Aligned current rationale wording with the consolidated capability-or-behaviour-risk test, removing the old severity requirement. This editorial consistency pass adds no research claim and does not change status or the last full-check date."
+          },
+          {
+            "date": "2026-12-01",
+            "scope": "Re-check of every factual field against the saved sources, with Arabic and English searches. The ministry's strategy page offered the draft for comments until 31 October 2026; no stated model-level remit for either proposed body was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -22529,7 +22551,8 @@
       "source_ids": [
         "lb-mitai-strategy-2032",
         "lb-lbc-leap-2025",
-        "lb-regulations-ai-2026"
+        "lb-regulations-ai-2026",
+        "lb-mitai-strategy-page"
       ],
       "related_bodies": [
         {
@@ -22574,10 +22597,10 @@
           "id": "related_bodies-3499438e9a3f54c4908b6deeba9c53df"
         }
       ],
-      "notes": "The ministry's strategy draft describes the Evaluation Office as assessing whether AI systems are fit for sensitive-domain deployment. Its cybersecurity programme also names an AI Security and Red-Team Lab, but does not set out that lab's technical remit. The earlier statement that neither body evaluates advanced models was too categorical. The draft labels its initiatives and entities as proposals for discussion, subject to ministries' agreement, rather than agreed commitments. A qualifying remit and evidence of formal consultation or submission would be needed for proposed status; this working draft alone would support at most exploring. Arabic and English searches found no later official adoption or clarified model-evaluation mandate. The ministry's web pages returned empty shells and their single rendered fallbacks failed; the full English PDF was readable.",
+      "notes": "The ministry's strategy draft describes the Evaluation Office as assessing whether AI systems are fit for sensitive-domain deployment. Its cybersecurity programme also names an AI Security and Red-Team Lab, but does not set out that lab's technical remit. The earlier statement that neither body evaluates advanced models was too categorical. The draft labels its initiatives and entities as proposals for discussion, subject to ministries' agreement, rather than agreed commitments. A qualifying remit and evidence of formal consultation or submission would be needed for proposed status; this working draft alone would support at most exploring. Arabic and English searches found no later official adoption or clarified model-evaluation mandate. The ministry's web pages returned empty shells and their single rendered fallbacks failed; the full English PDF was readable. The ministry's strategy page offered the draft for consultation, open for comments until 31 October 2026.",
       "next_check": {
-        "date": "2026-11-30",
-        "reason": "Check whether the ministry draft enters formal consultation or submission and whether either body gains a stated model-level remit."
+        "date": "2027-02-01",
+        "reason": "Rescheduled from 30 November 2026. Check whether the strategy is adopted after its consultation and whether either proposed body gains a stated model-level remit."
       },
       "region": {
         "id": "142",
@@ -25026,6 +25049,10 @@
           {
             "date": "2026-10-18",
             "scope": "Aligned current rationale wording with the consolidated capability-or-behaviour-risk test, removing the old severity requirement. This editorial consistency pass adds no research claim and does not change status or the last full-check date."
+          },
+          {
+            "date": "2026-12-01",
+            "scope": "Re-check of every factual field against the saved sources, with Amharic and English searches. No later regulation or mandate assigning the institute evaluation of advanced models was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -25125,8 +25152,8 @@
       ],
       "notes": "The national AI policy was read in Amharic and English. It assigns the Ethiopian Artificial Intelligence Institute policy coordination, developer licensing and certification of domestic and imported AI products and services. Its monitoring and evaluation provisions concern policy implementation. These provisions do not establish a role evaluating capabilities or behaviour risks of advanced models. Later official material, including the Finance Ministry's 15 October 2026 account of AI institutions and development priorities, did not identify a superseding designation or institute proposal. This is a bounded search finding, not a finding that such work cannot exist.\n\nThe policy text supporting medium confidence was retrieved from Law Ethiopia, not an official government host. The regulation is also a mirrored primary text. The official Finance Ministry account supports the institutional context but does not supply the detailed mandate. An attempt to obtain an official-host legal text failed; medium confidence therefore retains this access limitation.",
       "next_check": {
-        "date": "2026-11-30",
-        "reason": "Check future EAII regulations or technical mandates for evaluation of the safety of advanced models; current reviewed powers concern certification and policy coordination."
+        "date": "2027-03-01",
+        "reason": "Rescheduled from 30 November 2026. Check future EAII regulations or technical mandates for evaluation of the safety of advanced models; current reviewed powers concern certification and policy coordination."
       }
     },
     {
@@ -27757,6 +27784,10 @@
           {
             "date": "2026-10-17",
             "scope": "Arabic and English status review with newly retrieved government governance accounts and later bill-preparation announcement; not a full record recheck."
+          },
+          {
+            "date": "2026-12-01",
+            "scope": "Re-check of every factual field against the saved sources, with Arabic and English searches. The Council of Ministers approved the data and AI regulation bill; the bill's text, the authority's decree and the latest Official Gazette issue could not be read. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -27878,7 +27909,8 @@
         "sd-ecofin-bodies-2025",
         "sd-suna-allafrica-2025",
         "sd-r6-nic-authorities",
-        "sd-r6-justice-ai-bill"
+        "sd-r6-justice-ai-bill",
+        "sd-cabinet-bills-2026"
       ],
       "related_bodies": [
         {
@@ -27894,10 +27926,10 @@
           "id": "related_bodies-6815b96d335c5fcbb706d77f27abd969"
         }
       ],
-      "notes": "The National Information Centre's own government website carries a substantive Arabic account of the prime-ministerial decision dated 5 November 2025. It describes the Data and Artificial Intelligence Authority as an evolution of the centre, responsible for data management, governance and AI use for decision support and public services. This supplies primary governance evidence beyond the earlier SUNA-attributed French republication. On 10 August 2026 the Ministry of Justice reported that it had prepared, with the digital ministry, a draft data and AI regulation bill for 2026. Neither retrieved account establishes a national institute to evaluate advanced models. Arabic and English searches found no later qualifying act. The original decree and full 2026 bill were not found, so this remains a bounded negative at medium confidence rather than a verified statement of absence.",
+      "notes": "The National Information Centre's own government website carries a substantive Arabic account of the prime-ministerial decision dated 5 November 2025. It describes the Data and Artificial Intelligence Authority as an evolution of the centre, responsible for data management, governance and AI use for decision support and public services. This supplies primary governance evidence beyond the earlier SUNA-attributed French republication. On 10 August 2026 the Ministry of Justice reported that it had prepared, with the digital ministry, a draft data and AI regulation bill for 2026. The government's website reported that the Council of Ministers had approved the bill; its text was not obtained. None of these retrieved accounts establishes a national institute to evaluate advanced models. Arabic and English searches found no later qualifying act. The original decree and full 2026 bill were not found, so this remains a bounded negative at medium confidence rather than a verified statement of absence.",
       "next_check": {
-        "date": "2026-11-30",
-        "reason": "Obtain the authority's decree and 2026 data and AI bill to check for a national remit to evaluate advanced models."
+        "date": "2027-02-01",
+        "reason": "Rescheduled from 30 November 2026. Obtain the authority's decree and the 2026 data and AI regulation bill, approved by the Council of Ministers, to check for a national remit to evaluate advanced models."
       },
       "region": {
         "id": "002",
@@ -31367,7 +31399,7 @@
           "gb-about",
           "gb-pm-letter-2026"
         ],
-        "notes": "The institute is led by two directors: Henry de Zoete, Director, and Nate Burnikell, Director of Research."
+        "notes": "The institute has two directors; the other is Nate Burnikell, Director of Research."
       },
       "reports_to": {
         "state": "stated",
@@ -33079,10 +33111,11 @@
             "name_en": "Federal Ministry of Research, Technology and Space",
             "acronym": "BMFTR",
             "what": "federal research ministry",
-            "relation": "planned",
-            "how": "Is to hold an AI cyber security competition in cooperation with the institute.",
+            "relation": "works_with",
+            "how": "Runs an AI cyber security competition in cooperation with the institute, under a funding guideline in force since 27 November 2026.",
             "source_ids": [
-              "de-bmftr-ai-cyber-competition-2026"
+              "de-bmftr-ai-cyber-competition-2026",
+              "de-banz-ai-cyber-competition-2026"
             ]
           }
         ]
@@ -131583,6 +131616,216 @@
         "retrieved": "2026-11-30T21:56:19Z",
         "sha256": "21d5978262055af0a1615678316b589bc8bcc6a58e9a91bc6888f87e515418f1",
         "text_sha256": "75b92e5bcfff9264d877dd0e3db3dd338c419651555c1b4f201496646c45ccd4",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "de-banz-ai-cyber-competition-2026",
+      "url": "https://www.bundesanzeiger.de/pub/publication/d4wAIKmmdHHsaBUKega/content/d4wAIKmmdHHsaBUKega/BAnz%20AT%2027.11.2026%20B1.pdf?inline=",
+      "title": "Richtlinie zur Förderung von Projekten zum Thema „KI-Cybersecurity-Competition“ in Kooperation mit dem AI Safety and Security Institute (AISI) Deutschland (BAnz AT 27.11.2026 B1)",
+      "title_en": "Guideline for funding projects on the topic of an AI cyber security competition in cooperation with AISI Deutschland (Federal Gazette, 27 November 2026)",
+      "publisher": "Bundesministerium für Forschung, Technologie und Raumfahrt (BMFTR)",
+      "type": "primary",
+      "published": "2026-11-27",
+      "accessed": "2026-12-01",
+      "language": "de",
+      "origin": "DE",
+      "excerpts": [
+        {
+          "text": "Das BMFTR veranstaltet eine KI-Cybersecurity-Competition in Kooperation mit dem AISI Deutschland.",
+          "gloss": "BMFTR is holding an AI cyber security competition in cooperation with AISI Deutschland.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "national_partners",
+              "entries",
+              {
+                "id": "np-de-bmftr"
+              },
+              "how"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "national_partners",
+              "entries",
+              {
+                "id": "np-de-bmftr"
+              },
+              "relation"
+            ]
+          ]
+        },
+        {
+          "text": "Diese Förderrichtlinie tritt am Tag ihrer Veröffentlichung im Bundesanzeiger in Kraft.",
+          "gloss": "This funding guideline enters into force on the day of its publication in the Federal Gazette.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "national_partners",
+              "entries",
+              {
+                "id": "np-de-bmftr"
+              },
+              "how"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "national_partners",
+              "entries",
+              {
+                "id": "np-de-bmftr"
+              },
+              "relation"
+            ]
+          ]
+        },
+        {
+          "text": "Veröffentlicht am Freitag, 27. November 2026",
+          "gloss": "Published on Friday, 27 November 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "national_partners",
+              "entries",
+              {
+                "id": "np-de-bmftr"
+              },
+              "how"
+            ]
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-01T07:44:43Z",
+        "sha256": "de2f2e7b1a94635f7b0d89d2e4c0aa1b0492aa0b72ff34d0326f4c5d90394b04",
+        "text_sha256": "eae8442cea0f148a4ed37e19bfab146575d7e0ae95087bc41c02d2b9960f1bc8",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ve-mincyt-plan-nacional-2026",
+      "url": "https://mincyt.gob.ve/gobierno-bolivariano-presenta-plan-nacional-de-inteligencia-artificial-2025-2031-para-afianzar-la-soberania-tecnologica-del-pais/",
+      "title": "Gobierno Bolivariano presenta Plan Nacional de Inteligencia Artificial 2025-2031 para afianzar la soberanía tecnológica del país",
+      "title_en": "The government presents the National Artificial Intelligence Plan 2025-2031 to strengthen the country's technological sovereignty",
+      "publisher": "Ministry of Science and Technology (MINCYT, Venezuela)",
+      "type": "primary",
+      "published": "2026-10-27",
+      "accessed": "2026-12-01",
+      "language": "es",
+      "origin": "VE",
+      "excerpts": [
+        {
+          "text": "Asimismo, contempla la creación de un ente regulador especializado, el Instituto Nacional de Inteligencia Artificial y Tecnologías de Información y Comunicación, para asegurar buenas prácticas, prevenir riesgos, mitigar sesgos",
+          "gloss": "It also envisages creating a specialised regulator, the National Institute of Artificial Intelligence and Information and Communication Technologies, to ensure good practice, prevent risks and mitigate bias",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "VE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-766a10458de457f898bf28a94f6e6792"
+              },
+              "role"
+            ]
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-01T07:44:43Z",
+        "sha256": "fd707ad2f92c58045ef44517b1f44260a846e6905ed0ceb802ff2b7386334ed9",
+        "text_sha256": "d8945a92f00b50a93a8ceffd91e147bc95a8b2677b1e2ea0c17817e4532924b2",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "lb-mitai-strategy-page",
+      "url": "https://www.mitai.gov.lb/strategy",
+      "title": "MITAI - National AI Strategy 2032",
+      "publisher": "Office of the Minister of State for Information Technology and Artificial Intelligence (Lebanon)",
+      "type": "primary",
+      "accessed": "2026-12-01",
+      "language": "en",
+      "origin": "LB",
+      "access_note": "The page is drawn by JavaScript; a plain request returns only its shell. On 1 December 2026 it was read through the r.jina.ai web reader.",
+      "excerpts": [
+        {
+          "text": "Draft for consultation",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LB"
+              },
+              "notes"
+            ]
+          ]
+        },
+        {
+          "text": "Open for comments until 31 October 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LB"
+              },
+              "notes"
+            ]
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-01T07:44:43Z",
+        "sha256": "bbc4cbcede4e52dfa9839e3905ce7aa2cc4a21a1e271e8da8629050e5d72af1d",
+        "text_sha256": "0831ea7aa19576c3da3037aacb646af8bc1a42a244604d2289320cf6934fd289",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "sd-cabinet-bills-2026",
+      "url": "https://sudan.gov.sd/%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D9%88%D8%B2%D8%B1%D8%A7%D8%A1-%D9%8A%D8%AF%D9%8A%D9%86-%D8%A7%D9%84%D8%A7%D8%B9%D8%AA%D8%AF%D8%A7%D8%A1%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AA%D9%83%D8%B1%D8%B1/",
+      "title": "مجلس الوزراء يدين الاعتداءات المتكررة",
+      "title_en": "The Council of Ministers condemns the repeated attacks",
+      "publisher": "Government of Sudan",
+      "type": "primary",
+      "accessed": "2026-12-01",
+      "language": "ar",
+      "origin": "SD",
+      "excerpts": [
+        {
+          "text": "أجاز مجلس الوزراء مشروعات قوانين وزارة التحول الرقمي والاتصالات المتمثلة في مشروع قانون تنظيم الأمن السبراني لسنة ٢٠٢٦م، ومشروع قانون تنظيم البيانات والذكاء الاصطناعي لسنة ٢٠٢٦م",
+          "gloss": "The Council of Ministers approved the draft laws of the Ministry of Digital Transformation and Communications, namely the draft Cybersecurity Regulation Law of 2026 and the draft Data and Artificial Intelligence Regulation Law of 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SD"
+              },
+              "notes"
+            ]
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-01T07:44:43Z",
+        "sha256": "654f37a658a8e31913277d4b9906c89714a987621aca1ce3cb78f99b9b3f6dfd",
+        "text_sha256": "224014ccadf5c9ca62bdf0df91ba65c52dde0226be411b6d2af10953e584b9a7",
         "text_scheme": 1
       }
     }
