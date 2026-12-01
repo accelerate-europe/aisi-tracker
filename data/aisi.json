@@ -32192,7 +32192,7 @@
           "kind": "function",
           "code": "model_testing",
           "basis": "activity",
-          "text": "Has tested more than 50 models from AI companies including OpenAI, Google DeepMind and Anthropic.",
+          "text": "Has tested more than 50 models from AI companies, including OpenAI, Google DeepMind and Anthropic.",
           "source_ids": [
             "gb-hansard-lords-ai-2026-11-30"
           ]
@@ -33963,7 +33963,7 @@
         "no-digdir-ki-norge-report-2025",
         "no-storting-budget-2027"
       ],
-      "mandate_short": "Would have its mandate widened to cover AI safety work and evaluating AI models.",
+      "mandate_short": "Would give KI Norge an AI safety and model evaluation remit.",
       "placement": {
         "host_type": "government_agency",
         "source_ids": [
@@ -132110,8 +132110,8 @@
     {
       "id": "gb-hansard-lords-ai-2026-11-30",
       "url": "https://hansard.parliament.uk/Lords/2026-11-30/debates/371DF9BE-ABA0-4355-B7D6-0B82F1106485/AIRegulationUnitedStatesAndChina",
-      "title": "AI Regulation: United States and China (House of Lords, 30 November 2026)",
-      "publisher": "UK Parliament (Hansard, House of Lords)",
+      "title": "AI Regulation: United States and China",
+      "publisher": "UK Parliament, House of Lords (Hansard)",
       "type": "primary",
       "published": "2026-11-30",
       "accessed": "2026-12-01",
