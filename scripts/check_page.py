@@ -1644,12 +1644,12 @@ def check_citation_ends(soup) -> list[str]:
                 or (n.name == "li" and (n.find_parent(class_="partner-how") or n.find_parent(class_="member-list")))
                 or "member-names" in n.get("class", [])
                 or n.has_attr("data-record")
-                or bool(set(n.get("class", [])) & {"v", "fund-figure", "fund-value", "fund-context", "activity-clause", "activity-since", "claim-text"})  # compact figures and claim sentences have their own boundary, before qualifiers or Quote
+                or bool(set(n.get("class", [])) & {"v", "fund-figure", "fund-value", "fund-context", "activity-clause", "activity-since", "claim-text", "head-note"})  # compact figures and claim sentences have their own boundary, before qualifiers or Quote; so has a head's note line
             )
         )
         if host:
-            # A collapsed fold-out after the value (the partners' "How they work together") is not part of the value's text.
-            text = [node for node in host.find_all(string=True) if not any(parent is not host and parent in node.parents for parent in host.select('.members, .partner-how, .member-details'))]
+            # A collapsed fold-out after the value (the partners' "How they work together") and a head's note line under the name are not part of the value's text.
+            text = [node for node in host.find_all(string=True) if not any(parent is not host and parent in node.parents for parent in host.select('.members, .partner-how, .member-details, .head-note'))]
             citation_text = {id(n) for n in group.find_all(string=True)}
             last = max(
                 (index for index, node in enumerate(text) if id(node) in citation_text),
