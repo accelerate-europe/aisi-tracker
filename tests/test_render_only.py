@@ -126,7 +126,7 @@ const cite = (ids, label) => ({className: "cites", ids, label});
 const fold = partnersFold(p, cite, label, unfolded);
 const assert = require("node:assert/strict");
 assert.equal(fold.tag, unfolded ? "div" : "details");
-assert.equal(fold.children[0].tag, unfolded ? "p" : "summary");
+assert.equal(fold.children[0].tag, unfolded ? "ul" : "summary"); // inside the Members fold the list follows the fold's own label
 assert.equal(partnersFold({state: "stated"}, cite, label), null);
 assert.equal(partnersFold({state: "stated", fold_items: []}, cite, label), null);
 for (const state of ["not_published", "not_applicable"]) {
