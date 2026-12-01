@@ -142,15 +142,53 @@ RULE_HELPERS = r"""
   };
   const lineEvidence = lines => lines.map((line, i) =>
     `${i + 1}: top ${line.top.toFixed(1)}px, bottom ${line.bottom.toFixed(1)}px, tallest ${line.tallest} (${line.height.toFixed(1)}px)`).join('; ');
-  const unionHeight = boxes => Math.max(...boxes.map(r => r.bottom)) - Math.min(...boxes.map(r => r.top));
-  const pseudoBounds = (r, s, translateY) => {
+  const unionHeight = boxes => {
+    let height = 0, end = -Infinity;
+    for (const r of [...boxes].sort((a, b) => a.top - b.top)) {
+      height += Math.max(0, r.bottom - Math.max(end, r.top)); end = Math.max(end, r.bottom);
+    }
+    return height;
+  };
+  // The original measure for ::before credit: the full span from the highest top to the lowest bottom, gaps included.
+  const spanHeight = boxes => Math.max(...boxes.map(r => r.bottom)) - Math.min(...boxes.map(r => r.top));
+  const pseudoBounds = (r, s, translateY, translateX = 0) => {
     const number = v => parseFloat(v) || 0;
     const extra = s.boxSizing === 'border-box' ? 0 :
       ['paddingTop', 'paddingBottom', 'borderTopWidth', 'borderBottomWidth'].reduce((n, k) => n + number(s[k]), 0);
     const height = Math.max(number(s.height), number(s.minHeight)) + extra;
     const top = (s.top !== 'auto' ? r.top + number(s.top) :
       s.bottom !== 'auto' ? r.bottom - number(s.bottom) - height : r.top) + translateY;
-    return {top, bottom: top + height};
+    const horizontal = s.boxSizing === 'border-box' ? 0 :
+      ['paddingLeft', 'paddingRight', 'borderLeftWidth', 'borderRightWidth'].reduce((n, k) => n + number(s[k]), 0);
+    const width = Math.max(number(s.width), number(s.minWidth)) + horizontal;
+    const left = (s.left !== 'auto' ? r.left + number(s.left) :
+      s.right !== 'auto' ? r.right - number(s.right) - width : r.left) + translateX;
+    return {left, right: left + width, top, bottom: top + height};
+  };
+  const interactive = e => ['button', 'input', 'select', 'textarea', 'summary'].includes(e.localName) ||
+    (e.localName === 'a' && e.hasAttribute('href')) || e.tabIndex >= 0 || e.hasAttribute('aria-expanded') ||
+    ['button', 'link', 'checkbox', 'radio', 'switch', 'tab', 'menuitem', 'option', 'slider', 'spinbutton', 'combobox'].includes(e.getAttribute('role'));
+  const reachableExtension = (target, own, extension, controls) => {
+    const inside = (r, x, y) => x >= r.left && x < r.right && y >= r.top && y < r.bottom;
+    // Split at control edges so a neighbour's share cannot be credited to this target.
+    const neighbours = controls.filter(n => n !== target && !n.contains(target) && !target.contains(n))
+      .flatMap(n => [...n.getClientRects()]).filter(r => r.right > extension.left && r.left < extension.right &&
+        r.bottom > extension.top && r.top < extension.bottom);
+    const cuts = (low, high, start, end) => [...new Set([low, high, (low + high) / 2,
+      ...[own, ...neighbours].flatMap(r => [r[start], r[end]]).filter(v => v > low && v < high)])].sort((a, b) => a - b);
+    const xs = cuts(extension.left, extension.right, 'left', 'right'), ys = cuts(extension.top, extension.bottom, 'top', 'bottom');
+    const probes = (a, b) => [a + Math.min(1, (b - a) / 2), (a + b) / 2, b - Math.min(1, (b - a) / 2)];
+    const reached = [];
+    for (let i = 1; i < xs.length; i++) for (let j = 1; j < ys.length; j++) {
+      const r = {left: xs[i - 1], right: xs[i], top: ys[j - 1], bottom: ys[j]};
+      const x = (r.left + r.right) / 2, y = (r.top + r.bottom) / 2;
+      if (inside(own, x, y) || neighbours.some(n => inside(n, x, y))) continue;
+      // Corners inset by at most 1px, edge midpoints and centre must all hit this control.
+      if (probes(r.left, r.right).every(x => probes(r.top, r.bottom).every(y => {
+        const hit = document.elementFromPoint(x, y); return hit && (hit === target || target.contains(hit));
+      }))) reached.push(r);
+    }
+    return reached;
   };
   const over = (front, back) => {
     const alpha = front[3] + back[3] * (1 - front[3]);
@@ -368,12 +406,9 @@ MEASURE = "key => {\n" + RULE_HELPERS + r"""
     const minimum = large ? 3 : 4.5;
     if (ratio < minimum) add('contrast', e, `${ratio.toFixed(2)}:1, needs ${minimum}:1`);
   }
-  for (const e of document.querySelectorAll('*')) {
+  const controls = [...document.querySelectorAll('*')].filter(e => interactive(e) && w.visible(e) && !w.disabled(e));
+  for (const e of controls) {
     if (!within(e) || !w.visible(e) || w.disabled(e)) continue;
-    const interactive = ['button', 'input', 'select', 'textarea', 'summary'].includes(e.localName) ||
-      (e.localName === 'a' && e.hasAttribute('href')) || e.tabIndex >= 0 || e.hasAttribute('aria-expanded') ||
-      ['button', 'link', 'checkbox', 'radio', 'switch', 'tab', 'menuitem', 'option', 'slider', 'spinbutton', 'combobox'].includes(e.getAttribute('role'));
-    if (!interactive) continue;
     const s = style(e);
     if ((e.localName === 'a' || e.getAttribute('role') === 'link') && s.display === 'inline') {
       let prose = e.parentElement;
@@ -391,13 +426,33 @@ MEASURE = "key => {\n" + RULE_HELPERS + r"""
     document.body.append(probe); const minimum = probe.getBoundingClientRect().width; probe.remove();
     if (!token || !minimum || !probe.style.width) { add('hit-size', e, 'missing or invalid computed --hit'); continue; }
     const height = Math.max(...[e, ...Array.from(e.labels || [])].filter(w.visible).map(target => {
-      const r = target.getBoundingClientRect(), before = getComputedStyle(target, '::before'), boxes = [r];
-      if (before.position === 'absolute' && !['none', 'normal'].includes(before.content) &&
-          before.display !== 'none' && before.visibility === 'visible' && before.pointerEvents !== 'none') {
-        const transform = before.transform === 'none' ? new DOMMatrix() : new DOMMatrix(before.transform);
-        boxes.push(pseudoBounds(r, before, transform.f));
+      const extended = pseudo => {
+        const extension = getComputedStyle(target, pseudo);
+        return extension.position === 'absolute' && !['none', 'normal'].includes(extension.content) &&
+          extension.display !== 'none' && extension.visibility === 'visible' && extension.pointerEvents !== 'none' ? extension : null;
+      };
+      // ::before, the links' and terms' extension, is credited from its geometry as before this change.
+      const r0 = target.getBoundingClientRect(), before = extended('::before'), boxes0 = [r0];
+      if (before) boxes0.push(pseudoBounds(r0, before, (before.transform === 'none' ? new DOMMatrix() : new DOMMatrix(before.transform)).f));
+      const after = extended('::after');
+      if (!after || spanHeight(boxes0) + eps >= minimum) return spanHeight(boxes0);
+      // ::after, the (i)'s extension, counts only where hit-testing proves it reachable (on screen; scrolls are restored).
+      const scrolls = [];
+      for (let a = target.parentElement; a; a = a.parentElement) scrolls.push([a, a.scrollLeft, a.scrollTop]);
+      target.scrollIntoView({block: 'center', inline: 'center', behavior: 'instant'});
+      try {
+        const r = target.getBoundingClientRect(), boxes = [r];
+        if (before) boxes.push(pseudoBounds(r, before, (before.transform === 'none' ? new DOMMatrix() : new DOMMatrix(before.transform)).f));
+        const origin = {left: r.left + target.clientLeft, right: r.right - parseFloat(style(target).borderRightWidth || 0),
+          top: r.top + target.clientTop, bottom: r.bottom - parseFloat(style(target).borderBottomWidth || 0)};
+        const transform = after.transform === 'none' ? new DOMMatrix() : new DOMMatrix(after.transform);
+        // A rotated or scaled decoration is not an axis-aligned hit extension.
+        if (transform.a === 1 && !transform.b && !transform.c && transform.d === 1)
+          boxes.push(...reachableExtension(target, r, pseudoBounds(origin, after, transform.f, transform.e), controls));
+        return unionHeight(boxes);
+      } finally {
+        for (const [a, left, top] of scrolls) a.scrollTo({left, top, behavior: 'instant'});
       }
-      return unionHeight(boxes);
     }));
     if (height + eps < minimum)
       add('hit-size', e, `${height.toFixed(1)}px hit height, --hit ${minimum.toFixed(1)}px`);

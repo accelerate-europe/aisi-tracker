@@ -40,11 +40,39 @@ def test_legend_definitions_allow_rewording_but_require_every_status_once():
         return [e for e in check_page.check_summary_data(markup, data) if e.startswith("legend")]
 
     assert errors(html) == []
+    assert errors(html.replace('</div>', '<button class="info" id="map-info">i</button></div>', 1)) == ['legend must not have an information button']
     for status, entry in entries.items():
         for replacement in ("", entries["planned" if status == "established" else "established"], entry.replace(f'data-status="{status}"', 'data-status="unknown"')):
             assert "legend must have one entry per dataset status" in errors(html.replace(entry, replacement))
         for replacement in ('data-exp=" \n "', ""):
             assert errors(html.replace(entry, entry.replace('data-exp="Reworded definition."', replacement))) == [f"legend name lacks a non-empty definition tooltip: {status}"]
+
+
+def test_information_geometry_rejects_wide_layout_shifted_ring_and_lost_target():
+    mark = {'id': 'example', 'font': 16, 'height': 11.52, 'width': 11.52, 'stroke': 1,
+            'face': True, 'scale': True, 'gap': 4, 'space': 4, 'centre': 0,
+            'target': {'errors': [], 'tap': {'x': 100, 'y': 100}}}
+    assert check_page.info_mark_errors([mark]) == []
+    assert check_page.info_mark_errors([{**mark, 'gap': 5}]) == []
+    assert any('ring gap' in e for e in check_page.info_mark_errors([{**mark, 'gap': 5.01}]))
+    # Both the current 28px --hit and the owner's 44px example leave too much space around the centred ring.
+    for box in (28, 44):
+        assert any('ring gap' in e for e in check_page.info_mark_errors([{**mark, 'gap': 4 + (box - 11.52) / 2}]))
+    assert any('x-height' in e for e in check_page.info_mark_errors([{**mark, 'centre': 3}]))
+    assert any('ring gap' in e for e in check_page.info_mark_errors([{**mark, 'gap': -1}]))
+    assert any('ring gap' in e for e in check_page.info_mark_errors([{**mark, 'gap': None}]))
+    assert check_page.info_mark_errors([{**mark, 'target': {'errors': ['target misses an edge']}}]) == ['target misses an edge']
+    assert check_page.info_mark_errors([]) == ['no information marks measured']
+
+
+@pytest.mark.parametrize('markup', [
+    '<p>{note}</p>', '<p hidden>{note}</p>', '<button data-tip="{note}">i</button>',
+    '<script>const MAP_INFO = "{note}";</script>', '<noscript>{note}</noscript>',
+])
+def test_removed_legend_note_is_absent_even_when_hidden_or_stored_in_an_attribute(markup):
+    assert check_page.removed_legend_note_errors(markup.format(note='A different note.')) == []
+    assert check_page.removed_legend_note_errors(markup.format(note=check_page.REMOVED_LEGEND_NOTE)) == [
+        'former map legend note remains on the page']
 
 
 @pytest.fixture

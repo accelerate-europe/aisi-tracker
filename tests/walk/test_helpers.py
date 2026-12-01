@@ -74,21 +74,84 @@ def test_line_boxes_keep_pitch_inputs_and_report_tallest_fragment():
 
 def test_hit_height_includes_offset_translated_pseudo_and_label_without_label_gap():
     result = javascript("""
-      const target = {top: 100, bottom: 120};
-      const pseudo = pseudoBounds(target, {top: '-10px', bottom: 'auto', height: '28px', minHeight: '0px', boxSizing: 'border-box'}, -6);
+      const target = {left: 100, right: 120, top: 100, bottom: 120};
+      const pseudo = pseudoBounds(target, {left: '50px', width: '44px', top: '-10px', bottom: 'auto', height: '28px', minHeight: '0px', boxSizing: 'border-box'}, -6, -22);
       const label = {top: 200, bottom: 244};
       return {pseudo, targetHeight: unionHeight([target, pseudo]),
         labelledHeight: Math.max(unionHeight([target, pseudo]), unionHeight([label]))};
     """)
-    assert result == {"pseudo": {"top": 84, "bottom": 112}, "targetHeight": 36, "labelledHeight": 44}
+    assert result == {"pseudo": {"left": 128, "right": 172, "top": 84, "bottom": 112}, "targetHeight": 36, "labelledHeight": 44}
 
 
 def test_pseudo_height_counts_content_box_edges_minimum_and_bottom_offset():
     assert javascript("""
-      return pseudoBounds({top: 100, bottom: 120}, {top: 'auto', bottom: '-5px',
+      return pseudoBounds({left: 100, right: 120, top: 100, bottom: 120}, {left: 'auto', right: '-5px', width: '20px', top: 'auto', bottom: '-5px',
         height: '10px', minHeight: '20px', boxSizing: 'content-box',
         paddingTop: '2px', paddingBottom: '2px', borderTopWidth: '1px', borderBottomWidth: '1px'}, 0);
-    """) == {"top": 99, "bottom": 125}
+    """) == {"left": 105, "right": 125, "top": 99, "bottom": 125}
+
+
+def test_before_credit_keeps_the_original_span():
+    # ::before keeps the measure it had before ::after was hit-tested: a disjoint extension still counts the gap.
+    assert javascript('return spanHeight(data);', [{'top': 100, 'bottom': 120}, {'top': 130, 'bottom': 150}]) == 50
+
+
+def test_hit_union_does_not_credit_unreachable_gaps():
+    assert javascript('return unionHeight(data);', [
+        {'top': 0, 'bottom': 10}, {'top': 8, 'bottom': 20}, {'top': 40, 'bottom': 50},
+    ]) == 30
+
+
+@pytest.mark.parametrize('fault, expected', [('none', 44), ('clipped', 20), ('neighbour', 34), ('covered', 20)])
+def test_pseudo_credit_requires_reachable_corners_and_edges(fault, expected):
+    result = javascript('''
+      const own={left:100,right:120,top:100,bottom:120}, extension={left:88,right:132,top:88,bottom:132};
+      const target={contains:n=>n===target}, neighbour={contains:()=>false,
+        getClientRects:()=>[{left:88,right:132,top:88,bottom:98}]};
+      const document={elementFromPoint:(x,y)=>{
+        if (data==='clipped' && (x<100 || x>=120 || y<100 || y>=120)) return null;
+        if (data==='neighbour' && y<98) return neighbour;
+        if (data==='covered' && (y<100 || y>=120)) return {};
+        return target;
+      }};
+      return unionHeight([own, ...reachableExtension(target, own, extension, data==='neighbour' ? [neighbour] : [])]);
+    ''', fault)
+    assert result == expected
+
+
+@pytest.mark.parametrize('fault, message', [
+    ('none', None), ('hole', 'misses'), ('large-neighbour', 'another control lies inside'),
+    ('neighbour-centre', 'centre or box obstructed'), ('neighbour-edge', 'centre or box obstructed'),
+])
+def test_info_target_checks_interior_points_and_whole_neighbours(fault, message):
+    fixture = '''
+      const rect=(left,top,width,height)=>({left,top,width,height,right:left+width,bottom:top+height});
+      const node={id:'info',contains:()=>false,getBoundingClientRect:()=>rect(100,100,12,12),appendChild:()=>{}};
+      const neighbour={id:'neighbour',contains:()=>false,matches:()=>false,closest:()=>null,textContent:'Neighbour',
+        getClientRects:()=>[data==='large-neighbour' ? rect(84,84,16,44) : rect(59,100,30,12)]};
+      const inside=(r,x,y)=>x>=r.left && x<r.right && y>=r.top && y<r.bottom;
+      const controls=data.includes('neighbour') ? [neighbour] : [];
+      const document={
+        querySelectorAll:()=>controls,
+        createElement:()=>({style:{},getBoundingClientRect:()=>({width:44}),remove:()=>{}}),
+        elementFromPoint:(x,y)=>{
+          if (data==='hole' && inside(rect(88,88,1,1),x,y)) return {closest:()=>null};
+          if (data==='neighbour-centre' && inside(rect(59,100,25,12),x,y)) return {closest:()=>null};
+          if (data==='neighbour-edge' && inside(rect(59,100,5,12),x,y)) return {closest:()=>null};
+          if (controls.length && inside(neighbour.getClientRects()[0],x,y)) return neighbour;
+          return node;
+        }
+      };
+      const pseudoBox=()=>rect(100,100,12,12), visible=()=>true, onScreen=()=>true;
+      const innerWidth=320, innerHeight=600;
+    '''
+    result = javascript('return infoTarget(node);', fault, source=fixture + check_page.INFO_TARGET_JS)
+    if message is None:
+        assert result['errors'] == []
+        assert result['samples'] >= 121
+        assert result['neighbourShare'] == 0
+    else:
+        assert any(message in error for error in result['errors']), result
 
 
 COLOURS = {
@@ -175,7 +238,7 @@ def test_text_contrast_exempts_only_wordmark_descendants(checker, host, tag, log
     else:
         # Run the walk's contrast pass on the same visible text nodes, without its layout probes.
         start = MEASURE.index("  const canvas =")
-        end = MEASURE.index("  for (const e of document.querySelectorAll('*'))", start)
+        end = MEASURE.index("  const controls =", start)
         errors = javascript(
             "const texts = nodes.filter(e => e.childNodes.length).map(e => ({e})), errors = [];"
             "const add = (rule, e, message) => errors.push(e.textContent + ': ' + message);"

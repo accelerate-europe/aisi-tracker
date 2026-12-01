@@ -405,16 +405,48 @@ def check_download_groups(soup, files: set) -> list[str]:
     return errors
 
 
-def check_info_lines(page, width: int) -> list[str]:
-    """Supporting text: information marks remain legible and reachable at the surrounding text size."""
-    marks = page.evaluate("""() => [...document.querySelectorAll('.info')].filter(n=>n.checkVisibility({contentVisibilityAuto:true})).map(n=>{
-      const s=getComputedStyle(n), p=getComputedStyle(n.parentElement), ring=getComputedStyle(n,'::before');
-      const letter=n.querySelector('.info-letter'), l=letter && getComputedStyle(letter), r=n.getBoundingClientRect();
-      return {font:parseFloat(p.fontSize), height:parseFloat(ring.height), width:parseFloat(ring.width), stroke:parseFloat(ring.borderTopWidth),
+INFO_MARK_JS = r"""
+  const infoMark = (n, allowOverlays = false) => {
+      const ring=getComputedStyle(n,'::before');
+      const letter=n.querySelector('.info-letter'), l=letter && getComputedStyle(letter), r=pseudoBox(n);
+      let previous=n.previousSibling, text=null;
+      while (previous && !text) {
+        if (previous.nodeType===Node.TEXT_NODE && previous.textContent.trim()) text=previous;
+        else if (previous.nodeType===Node.ELEMENT_NODE) {
+          const walker=document.createTreeWalker(previous,NodeFilter.SHOW_TEXT);
+          while (walker.nextNode()) if (walker.currentNode.textContent.trim() && visible(walker.currentNode.parentElement)) text=walker.currentNode;
+        }
+        previous=previous.previousSibling;
+      }
+      const p=getComputedStyle(text ? text.parentElement : n.parentElement);
+      let gap=null, space=null, centre=null;
+      if (text && r) {
+        const range=document.createRange(), end=text.textContent.trimEnd().length;
+        range.setStart(text,end-1); range.setEnd(text,end);
+        const last=range.getBoundingClientRect();
+        // A zero-width ex box gives the preceding text's baseline and x-height without using the button's geometry.
+        const probe=document.createElement('span');
+        probe.style.cssText='display:inline-block;width:0;height:1ex;padding:0;margin:0;border:0;vertical-align:baseline;';
+        text.parentNode.insertBefore(probe,text.nextSibling);
+        const ex=probe.getBoundingClientRect();
+        centre=r.top+r.height/2-(ex.top+ex.height/2);
+        probe.style.cssText='position:absolute;white-space:pre;padding:0;margin:0;border:0;font:inherit;';
+        probe.textContent=' '; space=probe.getBoundingClientRect().width; probe.remove();
+        gap=r.left-last.right;
+      }
+      return {id:n.id, font:parseFloat(p.fontSize), height:parseFloat(ring.height), width:parseFloat(ring.width), stroke:parseFloat(ring.borderTopWidth),
         face:!!l && l.fontFamily===p.fontFamily && l.fontStyle==='normal' && l.fontWeight==='400',
         scale:!!l && Math.abs(parseFloat(l.fontSize)/parseFloat(p.fontSize)-.65)<.01,
-        hit:Math.min(r.width,r.height), required:parseFloat(s.height)};
-    })""")
+        gap, space, centre, target:infoTarget(n, allowOverlays)};
+  };
+"""
+
+
+def check_info_lines(page, width: int) -> list[str]:
+    """Supporting text: information marks share their text's line, spacing and x-height."""
+    marks = page.evaluate("() => {" + BROWSER_GEOMETRY + INFO_TARGET_JS + INFO_MARK_JS + """
+      return [...document.querySelectorAll('.info')].filter(n=>n.checkVisibility({contentVisibilityAuto:true})).map(n=>infoMark(n, true));
+    }""")
     return [f"{width}px: {e}" for e in info_mark_errors(marks)]
 
 
@@ -430,8 +462,86 @@ def info_mark_errors(marks: list[dict]) -> list[str]:
             errors.append('information ring stroke is outside .04 to .08em')
         if not mark['face'] or not mark['scale']:
             errors.append('information i does not use the surrounding face at .65em and regular weight')
-        if mark['hit'] < mark['required'] - 1:
-            errors.append('information mark lost its hit area')
+        # One measured word space, plus at most 1px for sub-pixel rounding.
+        if mark['gap'] is None or mark['space'] is None or not -.5 <= mark['gap'] <= mark['space'] + 1:
+            errors.append(f"{mark['id']}: information ring gap {mark['gap']}px exceeds one word space ({mark['space']}px), or overlaps its text")
+        if mark['centre'] is None or abs(mark['centre']) > 2:
+            errors.append(f"{mark['id']}: information ring is not centred on its text's x-height ({mark['centre']}px)")
+        errors.extend(mark['target']['errors'])
+    return errors
+
+
+REMOVED_LEGEND_NOTE = "The World view shows only states with an institute or a plan; pick a region to see every state."
+
+
+def removed_legend_note_errors(html: str) -> list[str]:
+    soup = BeautifulSoup(html, 'html.parser')
+    candidates = [html, soup.get_text(' ', strip=True)]
+    candidates.extend(str(value) for n in soup.find_all(True) for value in n.attrs.values())
+    if any(REMOVED_LEGEND_NOTE in re.sub(r'\s+', ' ', text) for text in candidates):
+        return ['former map legend note remains on the page']
+    return []
+
+
+def check_info_geometry(browser, base_url: str) -> list[str]:
+    """Visit every information mark, including off-screen sections, and tap outside its layout box."""
+    errors = []
+    measure = "n => {" + BROWSER_GEOMETRY + INFO_TARGET_JS + INFO_MARK_JS + "return infoMark(n); }"
+    for width in (390, 1440):
+        page = browser.new_page(viewport={"width": width, "height": 1000}, has_touch=True)
+        hydrated(page, base_url)
+        page.evaluate("document.fonts.ready")
+        errors.extend(f"{width}px, JS: {e}" for e in removed_legend_note_errors(page.content()))
+        if page.locator('#legend .info, #map-info').count():
+            errors.append(f"{width}px: map legend still has an information button")
+        measured = 0
+        for button in page.locator('.info').all():
+            button.evaluate("n => n.scrollIntoView({block:'center', behavior:'instant'})")
+            if not button.is_visible():
+                continue
+            measured += 1
+            page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+            mark = button.evaluate(measure)
+            target = mark['target']
+            print(f"{width}px #{mark['id']}: neighbours occupy {target.get('neighbourSamples', 0)}/{target.get('samples', 0)} target probes ({target.get('neighbourShare', 0):.1%}), none allowed", flush=True)
+            errors.extend(f"{width}px: {e}" for e in info_mark_errors([mark]))
+            point = mark['target']['tap']
+            if not point:
+                errors.append(f"{width}px #{mark['id']}: no reachable hit extension outside the layout box")
+            else:
+                page.touchscreen.tap(point['x'], point['y'])
+                tip = page.locator('#tip')
+                if not tip.is_visible() or tip.inner_text() != button.get_attribute('data-tip'):
+                    errors.append(f"{width}px #{mark['id']}: tapping the extension does not open its note")
+                page.keyboard.press('Escape')
+        # The page has visible (i) marks at every width; a regression that hides them all must not pass with nothing measured.
+        if not measured:
+            errors.append(f"{width}px: no visible information mark was measured")
+        # These mutations must be caught independently of the current CSS.
+        button = page.locator('#test-scope')
+        if not button.is_visible():
+            errors.append(f"{width}px: #test-scope is not visible, so the mutation probes cannot run")
+        button.evaluate("n => n.scrollIntoView({block:'center', behavior:'instant'})")
+        old_box = page.add_style_tag(content='.info { width:44px; height:44px; margin-left:4px; vertical-align:baseline; }')
+        if not any('ring gap' in e for e in info_mark_errors([button.evaluate(measure)])):
+            errors.append(f"{width}px: spacing check accepts the former 44px layout box")
+        old_box.evaluate('n => n.remove()')
+        shifted = page.add_style_tag(content='.info { top:4px; }')
+        if not any('x-height' in e for e in info_mark_errors([button.evaluate(measure)])):
+            errors.append(f"{width}px: alignment check accepts a ring shifted down by 4px")
+        shifted.evaluate('n => n.remove()')
+        no_hit = page.add_style_tag(content=':root[data-js] .info::after { pointer-events:none; }')
+        if not button.evaluate(measure)['target']['errors']:
+            errors.append(f"{width}px: target check accepts an unclickable extension")
+        no_hit.evaluate('n => n.remove()')
+        page.close()
+    page = browser.new_page(viewport={"width": 390, "height": 1000}, java_script_enabled=False)
+    page.goto(base_url)
+    errors.extend(f"no JS: {e}" for e in removed_legend_note_errors(page.content()))
+    notes = page.evaluate(NOSCRIPT_NOTES_JS)
+    if sorted(n['id'] for n in notes) != sorted(NOSCRIPT_INFO_IDS) or any(not n['ok'] for n in notes):
+        errors.append('information geometry: no-JS notes are missing or hidden')
+    page.close()
     return errors
 
 
@@ -3642,6 +3752,8 @@ def check_summary_data(html: str, data: dict) -> list[str]:
         ):
             errors.append(f"legend entry lacks its name or swatch: {status}")
     legend = soup.select_one("#legend")
+    if soup.select_one('#legend .info, #map-info'):
+        errors.append('legend must not have an information button')
     if (
         soup.select_one("#legend-def")
         or not legend
@@ -3701,8 +3813,8 @@ def render(chrome: str, dist: Path) -> tuple[str, str]:
 BROWSER_GEOMETRY = """
   const visible = node => node.checkVisibility({checkOpacity:true, checkVisibilityCSS:true})
     && [...node.getClientRects()].some(r => r.width || r.height);
-  const pseudoBox = node => {
-    const r = node.getBoundingClientRect(), s = getComputedStyle(node, '::before');
+  const pseudoBox = (node, pseudo = '::before') => {
+    const r = node.getBoundingClientRect(), s = getComputedStyle(node, pseudo);
     if (s.content === 'none' || s.content === 'normal' || s.position !== 'absolute') return null;
     const number = value => Number.parseFloat(value) || 0;
     const transform = s.transform === 'none' ? new DOMMatrix() : new DOMMatrix(s.transform);
@@ -3725,6 +3837,86 @@ BROWSER_GEOMETRY = """
 """
 
 
+INFO_TARGET_JS = """
+  const targetGrid = (low, high) => {
+    const edge = Math.min(.5, (high-low)/2), points = [low+edge, (low+high)/2, high-edge];
+    for (let p=low+edge+4; p<high-edge; p+=4) points.push(p);
+    return [...new Set(points)].sort((a,b)=>a-b);
+  };
+  const targetRects = n => {
+    const rects=[...n.getClientRects()].filter(r=>r.width>0 && r.height>0);
+    // Citation markers have zero line-height: their text and pseudo-element carry the actual target.
+    if (n.matches('.cn')) {
+      const range=document.createRange(); range.selectNodeContents(n);
+      rects.push(...range.getClientRects());
+      const extension=pseudoBox(n); if (extension) rects.push(extension);
+    }
+    return rects;
+  };
+  const ownsPoint = (n,x,y) => {
+    const hit=document.elementFromPoint(x,y); return !!hit && (hit===n || n.contains(hit));
+  };
+  const neighbourTarget = n => {
+    const rects=targetRects(n), samples=new Map();
+    let centres=true;
+    for (const r of rects) {
+      centres &&= ownsPoint(n,(r.left+r.right)/2,(r.top+r.bottom)/2);
+      for (const x of targetGrid(r.left,r.right)) for (const y of targetGrid(r.top,r.bottom))
+        samples.set(`${x},${y}`,ownsPoint(n,x,y));
+    }
+    const reached=[...samples.values()].filter(Boolean).length;
+    return {id:n.id || n.textContent.trim(), centres, samples:samples.size, reached,
+      share:samples.size ? reached/samples.size : 0};
+  };
+  const infoTarget = (node, allowOverlays = false) => {
+    const errors=[], ring=pseudoBox(node), box=node.getBoundingClientRect();
+    if (!ring) return {errors:[`${node.id}: information ring is missing`], tap:null};
+    const probe=document.createElement('span');
+    probe.style.cssText='position:absolute;width:var(--hit);height:0;visibility:hidden;';
+    node.appendChild(probe); const required=Math.max(44,probe.getBoundingClientRect().width); probe.remove();
+    const cx=ring.left+ring.width/2, cy=ring.top+ring.height/2;
+    const controls=[...document.querySelectorAll('a[href], button, input, select, textarea, summary, .cn, [tabindex]:not([tabindex="-1"]), [role="button"], [role="link"]')]
+      .filter(n=>n!==node && !n.contains(node) && !node.contains(n) && visible(n))
+      .map(n=>({node:n,rects:targetRects(n)}));
+    let tap=null, tested=0, reached=0, covered=0, samples=0, neighbourSamples=0;
+    const neighboursSeen=new Set();
+    for (const x of targetGrid(cx-required/2,cx+required/2)) for (const y of targetGrid(cy-required/2,cy+required/2)) {
+      // Snapshot checks may include off-screen marks. The centred-scroll job must prove the whole square.
+      if (allowOverlays && (x<0 || x>innerWidth-1 || y<0 || y>innerHeight-1)) continue;
+      samples++;
+      const hit=document.elementFromPoint(x,y), own=hit && (hit===node || node.contains(hit));
+      // Snapshot checks can leave menus open or scroll beneath sticky headings. The centred-scroll job permits no overlays.
+      const overlay=!own && hit && hit.closest('.secnav, .section-label, #tip, .popover');
+      if (allowOverlays && overlay && ['sticky','fixed','absolute'].includes(getComputedStyle(overlay).position)) { covered++; continue; }
+      // Only a neighbouring control's actual box may take precedence, never arbitrary overlaid content.
+      const neighbours=controls.filter(n=>n.rects.some(r=>x>=r.left && x<r.right && y>=r.top && y<r.bottom));
+      if (neighbours.length) {
+        neighbourSamples++; neighbours.forEach(n=>neighboursSeen.add(n.node));
+        if (own) errors.push(`${node.id}: information target covers a neighbouring control`);
+        else if (!neighbours.some(n=>hit && (n.node===hit || n.node.contains(hit)))) errors.push(`${node.id}: neighbouring control is obstructed`);
+        continue;
+      }
+      tested++;
+      if (!onScreen(node,x,y) || !own) errors.push(`${node.id}: information target misses (${(x-cx).toFixed(1)}, ${(y-cy).toFixed(1)}) of its ${required}px square`);
+      else {
+        reached++;
+        if (!tap && (x<box.left || x>=box.right || y<box.top || y>=box.bottom)) tap={x,y};
+      }
+    }
+    const neighbourShare=samples ? neighbourSamples/samples : 0;
+    // The whole square is the information target: no other control may lie inside it (owner's item 11, 1 Dec 2026). Where one
+    // ever does, that neighbour must keep its own clicks (the checks above) and this rule still reports the shared space.
+    if (neighbourSamples) errors.push(`${node.id}: another control lies inside its ${required}px square (${(100*neighbourShare).toFixed(1)}% of the probes)`);
+    const neighbours=[...neighboursSeen].map(neighbourTarget);
+    for (const n of neighbours) {
+      if (!n.centres || n.share<.9) errors.push(`${node.id}: neighbour ${n.id} centre or box obstructed (${n.reached}/${n.samples} probes; minimum 90% and every centre)`);
+    }
+    if (cx>=0 && cx<innerWidth && cy>=0 && cy<innerHeight && !(covered && !tested) && (!tested || !reached)) errors.push(`${node.id}: information target has no reachable probes`);
+    return {errors:[...new Set(errors)],tap,samples,neighbourSamples,neighbourShare,neighbours};
+  };
+"""
+
+
 def check_hit_targets(page, scope: str = "body") -> list[str]:
     """Measure visible controls, including labelled inputs and expanded content.
 
@@ -3734,11 +3926,16 @@ def check_hit_targets(page, scope: str = "body") -> list[str]:
     return page.evaluate(
         "scope => {"
         + BROWSER_GEOMETRY
+        + INFO_TARGET_JS
         + """
       const errors = [], fundingTargets = [];
       const selector = 'a[href], button, input:not([type="hidden"]), select, textarea, summary, [tabindex]:not([tabindex="-1"]), [role="button"], [contenteditable="true"]';
       document.querySelector(scope).querySelectorAll(selector).forEach(control => {
         if (control.disabled || !visible(control)) return;
+        if (control.matches('.info')) {
+          errors.push(...infoTarget(control, true).errors);
+          return;
+        }
         // Citations are inline targets; their own check requires one surrounding line of height.
         if (control.matches('.cn')) return;
         const style = getComputedStyle(control);
@@ -3905,7 +4102,8 @@ WIDTH_GEOMETRY = {
     (".sw", "width", "13px"): "status circles gain one pixel over the former square swatches for legibility",
     (".close-glyph", "width", ".8em"): "square close glyph scales with the header label, paired with its height",
     (".close-glyph::before, .close-glyph::after", "width", "141.4214%"): "square diagonals are sqrt(2) times the side, rotated in opposite directions",
-    (".info::before", "width", ".72em"): "cap-height information ring, paired with its circular height",
+    (".info", "width", ".72em"): "information button layout hugs its ring; the hit area extends outside it",
+    (".info::before", "width", ".72em"): "information ring, paired with its circular height",
     (".ext-tail::after", "width", ".65em"): "external-link arrow scales with its text, paired with its height",
     (".fn-mark", "width", ".8rem"): "circular function glyph, paired with its height",
     ('.fn-table td[data-value="not_coded"]::before', "width", ".8rem"): "dash matches the function glyph width",
@@ -5216,7 +5414,7 @@ NOSCRIPT_NOTES_JS = """() => [...document.querySelectorAll('button.info')].map(n
   const visible = n.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && c.clipPath === 'none';
   return { id: n.id, ok: note && visible && !!hit && (hit === n || n.contains(hit)) };
 })"""
-NOSCRIPT_INFO_IDS = ("map-info", "figures-scope", "test-scope", "eu-scope", "recheck-line")  # every (i) in the saved page (principle: Supporting text)
+NOSCRIPT_INFO_IDS = ("figures-scope", "test-scope", "eu-scope", "recheck-line")  # every (i) in the saved page (principle: Supporting text)
 
 
 CONTRAST_JS = """
@@ -11323,6 +11521,7 @@ def browser_jobs(dist: Path, data: dict, screenshots: Path | None) -> list[tuple
         ("interactions", check_latest_news, (data,)),
         ("interactions", check_access_edges, (data,)),
         ("interactions", check_clickable_widths, ()),
+        ("interactions", check_info_geometry, ()),
         ("interactions", check_functions_phone, (data,)),  # one job: split per width, the five page loads cost more than they saved
         ("interactions", check_funding_large_text, ()),
         ("interactions", check_published_amount_fallback, (data,)),
