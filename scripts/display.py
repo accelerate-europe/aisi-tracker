@@ -29,25 +29,61 @@ else:
 
 # Population and region sources apply to every entry: Method names them once, entries do not list them.
 GENERIC_FIELDS = ("population", "region")
-# Off card source lists: Testing and access numbers testing capacity and model access from its own list.
-# Staffing model, GDP and GDP shares stay in downloads and the API; per-resident figures appear only in Funding, with its own numbering.
 # Claims and functions appear on cards, so their sources belong in the card lists.
-DOWNLOAD_ONLY_FIELDS = ("testing_capacity", "model_access", "staffing_model", "gdp", *RATIO_FIELDS)
+DOWNLOAD_ONLY_FIELDS = {
+    "testing_capacity": "Off the card: drawn in Testing and access, with its own source list.",
+    "model_access": "Off the card: drawn in Testing and access, with its own source list.",
+    "staffing_model": "Staffing model stays in downloads and the API.",
+    "gdp": "GDP stays in downloads and the API.",
+    **{
+        field: "Per-resident figures appear only in Funding, with its own numbering."
+        if field == "eur_per_person_est" else "GDP shares and ratio inputs stay in downloads and the API."
+        for field in RATIO_FIELDS
+    },
+}
+# The one list of fields the page does not draw (on the card, or at all), each with its reason. tests/test_shown_fields.py
+# fails on a schema field that no reader reads and this list does not name. Bare keys cover every occurrence and also keep
+# their citations out of the card's marker; dotted schema paths cover only that branch and change no citation.
 NON_DISPLAY_FIELDS = {
-    "id",
-    "lineage",
-    "source_ids",
-    "identifier_source_ids",
-    "wikidata",
-    "ror",
-    "ror_id",
-    "iso2",
-    "iso3",
-    "m49",
-    "citations",
-    "display",
-    "check",
-    *DOWNLOAD_ONLY_FIELDS,
+    "id": "Stable record key for links and downloads.",
+    "lineage": "Stable output key for credit checks and downloads.",
+    "source_ids": "Citation bindings; the page draws source links.",
+    "identifier_source_ids": "Evidence for identifiers, in downloads and the API.",
+    "wikidata": "External identifier for downloads and the API.",
+    "ror": "External identifier for downloads and the API.",
+    "ror_id": "External identifier for downloads and the API.",
+    "iso2": "State code for links and downloads.",
+    "iso3": "State code for downloads and the API.",
+    "m49": "Statistical code for downloads and the API.",
+    "citations": "Generated evidence bindings; the page draws citation markers.",
+    "display": "Generated for the page from the fields above; its own fields are not checked one by one.",
+    "check": "Review bookkeeping; the page draws only its last_checked date and method.",
+    **DOWNLOAD_ONLY_FIELDS,
+    "dataset.method_summary_status": "Release bookkeeping: pending reader copy, read by the release checks.",
+    "dataset.shared_claims[].metric": "Binding metadata for the shared-claims checks; the page draws the bound values.",
+    "dataset.shared_claims[].unit": "Binding metadata for the shared-claims checks; the page draws the bound values.",
+    "dataset.vocabularies.development.*.replaced_by": "Retired-code mapping for the data checks.",
+    "dataset.vocabularies.function.*.replaced_by": "Retired-code mapping for the data checks.",
+    "dataset.vocabularies.source_origin": "Download vocabulary; the page does not draw source origins.",
+    "dataset.vocabularies.timeline_event": "Download vocabulary; the page words events itself.",
+    "institutes[].agreements[].domestic_interagency": "Consistency-check flag, always false in published records.",
+    "institutes[].agreements[].peer_institute_id": "Cross-reference for the consistency checks.",
+    "institutes[].identifier_notes": "Search log of identifier lookups, downloads only.",
+    "jurisdictions[].identifier_notes": "Search log of identifier lookups, downloads only.",
+    "institutes[].outputs[].attribution": "Credit coding behind Known activity; the page draws the derived credit.",
+    "institutes[].outputs[].attribution_note": "Audit note on the credit coding, downloads only.",
+    "institutes[].outputs[].qualification_note": "Audit note on the Known activity qualification, downloads only.",
+    "jurisdictions[].region.subregion_id": "M49 code for downloads; the page groups by its own regions.",
+    "jurisdictions[].related_bodies[].counts_as_aisi": "Classification flag for the checks and downloads.",
+    "sources[].instrument_status_checked": "Verification date for the release checks.",
+    "sources[].output_role": "Reviewed source role for the credit checks.",
+    "sources[].snapshot": "Private-copy metadata, dropped from the page data.",
+    "institutes[].funding[].funding_source": "Not drawn yet; open owner question (1 Dec 2026).",
+    "institutes[].funding[].annual_basis": "Not drawn yet; open owner question (1 Dec 2026).",
+    "institutes[].people[].background": "Not drawn yet; open owner question (1 Dec 2026).",
+    "institutes[].people[].title_status": "Not drawn yet; open owner question (1 Dec 2026).",
+    "jurisdictions[].closest_body.gap": "Not drawn yet; open owner question (1 Dec 2026).",
+    "jurisdictions[].related_bodies[].designation_note": "Not drawn yet; open owner question (1 Dec 2026).",
 }
 
 

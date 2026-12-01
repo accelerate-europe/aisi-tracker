@@ -120,6 +120,10 @@ Two places check the trailers:
 
 `uv run --locked scripts/research_pass.py commits --base <rev>` runs the same check directly.
 
+## Reading the changed records
+
+Before asking for the merge, a data commit's author runs `uv run --locked scripts/changed_cards.py --dist DIR --base BASE --head COMMIT` on the commit's built site, from CI's artefact (`uv run --locked scripts/ci_run.py site COMMIT --out DIR`) or a local build; it takes about ten seconds and one browser. The author gives the output and the list of what the commit was meant to add to an independent reader (another agent with no other context), asking: "Does anything here contradict itself, or is anything you were told was added missing?" The author fixes what the reader finds before the merge. This is the author's step, not a gate.
+
 ## News lines
 
 A timeline event, agreement or funding record that enters the page's News list carries a `news` line, written in the data commit that adds it. Validation fails while any item the list shows has none (`check_news_required` in `scripts/display.py`), and the line needs an excerpt whose `supports` pointer ends in `news`. Older items in the events download and feed may keep the generated line, and so does a first output, whose timeline event the build generates from the output list.

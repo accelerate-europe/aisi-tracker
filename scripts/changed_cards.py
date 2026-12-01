@@ -1,0 +1,179 @@
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["playwright==1.63.0"]
+# ///
+"""Print what a reader sees of the records a commit changed: card (or map record panel), table rows and News items.
+
+  uv run --locked scripts/changed_cards.py --dist DIR [--base origin/next] [--head REF] [--out FILE]
+
+The changed records are release_scope.compare's; an institute brings its state. Only IDs and names select the
+records; all printed text comes from the rendered page (1440 px, light, folds open). A changed field the page does
+not draw is absent from the output: that absence is what the reader is asked about. It does not read the method
+page, the API or the downloads. Exit 3 (NOT_RUN) without Chromium. Takes the host's browser slot.
+"""
+
+import argparse
+import json
+import os
+import sys
+import threading
+import time
+from functools import partial
+from http.server import ThreadingHTTPServer
+from pathlib import Path
+
+if __package__:
+    from .browser_lock import browser_slot
+    from .release_scope import compare, git, resolve_base
+    from .sweep_page import NOT_RUN, OPEN_ALL, QuietHandler
+else:
+    from browser_lock import browser_slot
+    from release_scope import compare, git, resolve_base
+    from sweep_page import NOT_RUN, OPEN_ALL, QuietHandler
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def changed_records(old, new):
+    scope, _ = compare(old, new, None, 0)
+    institutes = {(i["id"], i["jurisdiction_id"]) for data in (old, new) for i in data.get("institutes", [])}
+    changed = {row["id"] for row in scope["records"] if row["collection"] == "institutes"}
+    states = {row["id"] for row in scope["records"] if row["collection"] == "jurisdictions"}
+    states.update(home for identity, home in institutes if identity in changed)
+    return {state: {
+        "institutes": sorted(identity for identity, home in institutes if home == state),
+        "names": sorted({j["name"] for data in (old, new) for j in data.get("jurisdictions", []) if j["id"] == state}),
+    } for state in sorted(states)}
+
+
+READ = """async records => {
+  const openAll = OPEN_ALL;
+  const visible = el => el.checkVisibility();
+  const pause = () => new Promise(resolve => requestAnimationFrame(resolve));
+  async function expand(root) {
+    // Toggle events fill lazy quote bodies before their text is read.
+    for (let n = 0; n < 6; n++) {
+      const acted = openAll(root, 'button.fn-cell');
+      await pause();
+      if (!acted) break;
+    }
+  }
+  for (const button of document.querySelectorAll('button')) {
+    if (visible(button) && button.innerText.trim() === 'Show all') button.click();
+  }
+  for (const button of document.querySelectorAll('.fund-names-toggle, #developments-more')) {
+    if (visible(button) && button.getAttribute('aria-expanded') === 'false') button.click();
+  }
+  await pause();
+  const order = [...new Set([...document.querySelectorAll('.card[data-j], #world-rows tr[data-j]')]
+    .map(el => el.dataset.j))];
+  const blocks = [], seen = new Set();
+  function add(section, id, text) {
+    // Only a card or a map record panel counts as found: a table row alone is not the record.
+    if (text.trim()) { blocks.push(section + ' [' + id + ']\\n' + text.trim()); if (section === 'Card' || section === 'Map record') seen.add(id); }
+  }
+  const markers = ['data-j', 'data-state', 'data-institute', 'data-pick', 'data-id'];
+  const selector = markers.map(key => '[' + key + ']').join(',');
+  for (const id of order.filter(id => records[id])) {
+    const record = records[id], ids = new Set([id, ...record.institutes]);
+    const card = [...document.querySelectorAll('.card[data-j]')].find(el => el.dataset.j === id);
+    if (!card) {
+      // A state without a card shows its map record panel: open it as a reader does, through Find a state.
+      const search = document.querySelector('#map-search'), panel = document.querySelector('#record');
+      for (const name of record.names) {  // old and new names: a renamed state is found by its current one
+        search.value = name;
+        search.dispatchEvent(new Event('input'));
+        [...document.querySelectorAll('#map-search-list li')]
+          .find(li => li.querySelector('.sname')?.innerText === name)?.click();
+        await pause();
+        if (panel.dataset.j === id && !panel.hidden) break;
+      }
+      if (panel.dataset.j === id && !panel.hidden) add('Map record', id, panel.innerText);
+    }
+    if (card) {
+      location.hash = card.id;
+      await pause();
+      await expand(card);
+      add('Card', id, card.innerText);
+    }
+    // Take the rows before opening them, so inserted detail lists are not read twice.
+    const rows = [...document.querySelectorAll('tr, li')].filter(row => {
+      if (!visible(row) || row.closest('.card, #development-list')) return false;
+      return [row, ...row.querySelectorAll(selector)].some(el =>
+        markers.some(key => ids.has(el.getAttribute(key))));
+    });
+    for (const row of rows) {
+      await expand(row);
+      const section = row.closest('section')?.querySelector('h2')?.innerText;
+      if (!section) continue;
+      const group = row.closest('.group-block, .fund-list, .fn-phone-block')?.querySelector('h3')?.innerText;
+      const columns = row.closest('table')?.querySelector('thead')?.innerText;
+      add(section, id, [group, columns, row.innerText].filter(Boolean).join('\\n'));
+    }
+    for (const item of document.querySelectorAll('#development-list > li')) {
+      const label = item.querySelector('.development-name')?.innerText || '';
+      const named = record.names.some(name => new RegExp('(^|, | and )' +
+        name.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&') + '(?=, | and |$)').test(label));
+      if (visible(item) && (item.dataset.j === id || named))
+        add(document.querySelector('#news').innerText, id, item.innerText);
+    }
+  }
+  return {text: blocks.join('\\n\\n') + (blocks.length ? '\\n' : ''),
+    missing: Object.keys(records).filter(id => !seen.has(id))};
+}""".replace("OPEN_ALL", OPEN_ALL)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--dist", type=Path, required=True, help="built site with index.html at its root")
+    parser.add_argument("--base", default="origin/next")
+    parser.add_argument("--head", help="commit to read; defaults to working-tree data")
+    parser.add_argument("--out", type=Path, help="also save stdout to this file")
+    args = parser.parse_args()
+    if not (args.dist / "index.html").is_file():
+        parser.error(f"no index.html in {args.dist}")
+    try:
+        base = resolve_base(ROOT, args.base, release=False)
+        old = json.loads(git(ROOT, "show", f"{base}:data/aisi.json"))
+        new = json.loads(git(ROOT, "show", f"{args.head}:data/aisi.json") if args.head
+                         else (ROOT / "data/aisi.json").read_text())
+        records = changed_records(old, new)
+    except ValueError as exc:
+        parser.error(str(exc))
+    from playwright.sync_api import sync_playwright
+
+    with sync_playwright() as playwright:
+        chrome = playwright.chromium.executable_path
+        if not (os.path.isfile(chrome) and os.access(chrome, os.X_OK)):
+            print("NOT RUN: Chromium missing; uv run --locked scripts/check_page.py --install-chrome", file=sys.stderr)
+            return NOT_RUN
+        handler = partial(QuietHandler, directory=str(args.dist.resolve()))
+        with browser_slot("changed_cards.py"), ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+            threading.Thread(target=server.serve_forever, daemon=True).start()
+            try:
+                # Disabling the session bus keeps Chromium inside the job's memory cap.
+                browser = playwright.chromium.launch(executable_path=chrome, headless=True,
+                    env={**os.environ, "DBUS_SESSION_BUS_ADDRESS": "disabled:"})
+                try:
+                    page = browser.new_page(viewport={"width": 1440, "height": 900}, color_scheme="light", locale="en-GB")
+                    page.goto(f"http://127.0.0.1:{server.server_address[1]}/", wait_until="networkidle")
+                    page.add_style_tag(content="*, *::before, *::after { content-visibility: visible !important; }")
+                    result = page.evaluate(READ, records)
+                finally:
+                    browser.close()
+            finally:
+                server.shutdown()
+    print(result["text"], end="")
+    if args.out:
+        args.out.write_text(result["text"], encoding="utf-8")
+    if result["missing"]:
+        print("No card or map record found: " + ", ".join(result["missing"]), file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    started = time.monotonic()
+    try:
+        sys.exit(main())
+    finally:
+        print(f"Elapsed: {time.monotonic() - started:.2f}s", file=sys.stderr)
