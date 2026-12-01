@@ -337,10 +337,10 @@ def test_news_exclusions():
     assert collect(data)[0]["texts"] == ['First known work of UK Test: "New report".']  # the description, never the short
 
 
-def news_html(data):
+def news_html(data, *, latest=None, citation_order=None):
     """Execute the actual News rendering and helpers, with a small DOM and no browser."""
     orders = check_page.card_source_orders(BeautifulSoup("", "html.parser"), data)
-    payload = {"groups": data["dataset"]["display"]["developments"], "orders": orders,
+    payload = {"groups": data["dataset"]["display"]["developments"], "orders": orders, "latest": latest, "citation_order": citation_order,
                "jurisdictions": [{"id": j["id"], "name": j["name"]} for j in data["jurisdictions"]],
                "sources": [{k: s[k] for k in ("id", "url", "title", "title_en", "publisher") if k in s} for s in data.get("sources", [])]}
     source = (ROOT / "site/index.html").read_text()
@@ -349,7 +349,10 @@ def news_html(data):
     helpers += source[source.index("  function fieldCitations("):source.index("  // The Status row value")]
     helpers += source[source.index("  function citations("):source.index("  // None-identified entries")]
     helpers += next(line for line in source.splitlines() if line.startswith("  function andJoin("))
+    helpers += source[source.index("  function developmentItem("):source.index("  function instituteFields(")]
     rendering = source[source.index("    var newsPairs ="):source.index('    $("developments").hidden =')]
+    if latest is not None:
+        rendering = 'list.appendChild(developmentItem(payload.latest, citations(S, payload.citation_order || SOURCE_ORDERS[payload.latest.jurisdiction])));'
     script = r'''
 function el(tag, cls, text) {
   return {tag, tagName:tag.toUpperCase(), className:cls||'', dataset:{}, attrs:{}, children:text == null ? [] : [{text}],
@@ -516,6 +519,106 @@ def test_page_legacy_news_without_line_sources_keeps_group_citations():
     for group in data["dataset"]["display"]["developments"]:
         del group["line_source_ids"]
     assert news_html(data) == original
+
+
+def test_latest_matches_news_with_each_callers_citation_order():
+    data = sample()
+    data["sources"] = [{"id": sid, "url": f"https://example.org/{sid}", "title": sid, "publisher": "Test publisher"} for sid in ("status-source", "other-source")]
+    data["jurisdictions"][0]["timeline"] = [event(source_ids=["status-source"], citations={"short": ["status-source"]})]
+    with_news(data)
+    group, = data["dataset"]["display"]["developments"]
+    entry, = check_page.expected_news_page(check_page.expected_news_groups(data))
+    news = BeautifulSoup(news_html(data), "html.parser").select_one(".development-row")
+    latest = BeautifulSoup(news_html(data, latest=group, citation_order=["other-source", "status-source"]), "html.parser").select_one(".development-row")
+    assert news.select_one(".cn").get_text() == "1"
+    assert latest.select_one(".cn").get_text() == "2"
+    assert check_page.latest_news_errors(latest, news, group, entry) == []
+    latest.select_one(".development-date").string = "1\u00a0Oct   2026"
+    assert check_page.latest_news_errors(latest, news, group, entry) == []
+
+
+def latest_pair_items():
+    data = paired_sample()
+    data["jurisdictions"][0]["timeline"] = [event()]
+    with_news(data)
+    group = next(g for g in data["dataset"]["display"]["developments"] if g["jurisdiction"] == "GB")
+    entry = next(g for g in check_page.expected_news_page(check_page.expected_news_groups(data)) if g["jurisdiction"] == "GB")
+    news = BeautifulSoup(news_html(data), "html.parser").select_one('.development-row[data-j="GB"]')
+    latest = BeautifulSoup(news_html(data, latest=group), "html.parser").select_one(".development-row")
+    return latest, news, group, entry
+
+
+def test_latest_keeps_pair_line_and_names_already_shown_in_earlier_news():
+    latest, news, group, entry = latest_pair_items()
+    assert latest.select_one(".development-name").get_text() == "United Kingdom and Canada"
+    assert news.select_one(".development-name").get_text() == "United Kingdom"
+    assert len(group["texts"]) == 2 and len(entry["texts"]) == 1
+    assert check_page.latest_news_errors(latest, news, group, entry) == []
+    # A missing non-pair line must not be excused as deduplication.
+    news.select_one(".development-text > .meta-item").decompose()
+    assert check_page.latest_news_errors(latest, news, group, entry)
+
+
+@pytest.mark.parametrize("mutation", ["old-layout", "reversed", "with-name", "missing-events", "wrong-events", "wrong-state", "wrong-date", "missing-line", "extra-line", "extra-text", "reordered-lines"])
+def test_latest_gate_rejects_old_layout_and_mismatched_items(mutation):
+    latest, news, group, entry = latest_pair_items()
+    if mutation == "old-layout":
+        latest = BeautifulSoup('<dd>Institute designated. <span class="qualifiers">1 Oct 2026 · with Canada</span></dd>', "html.parser")
+    elif mutation == "reversed":
+        latest.append(latest.select_one(".development-label").extract())
+    elif mutation == "with-name":
+        latest.select_one(".development-name").string = "with Canada"
+    elif mutation == "missing-events":
+        del latest["data-events"]
+    elif mutation == "wrong-events":
+        latest["data-events"] = "unrelated"
+    elif mutation == "wrong-state":
+        latest["data-j"] = "CA"
+    elif mutation == "wrong-date":
+        latest.select_one(".development-date")["data-date"] = "2026-09-01"
+    elif mutation == "missing-line":
+        latest.select_one(".development-text > .meta-item").decompose()
+    elif mutation == "extra-line":
+        latest.select_one(".development-text").append(copy.deepcopy(latest.select_one(".development-text > .meta-item")))
+    elif mutation == "extra-text":
+        latest.select_one(".development-text").append("Unexpected text.")
+    else:
+        latest.select_one(".development-text").append(latest.select_one(".development-text > .meta-item").extract())
+    assert check_page.latest_news_errors(latest, news, group, entry)
+
+
+def test_latest_gate_cannot_pass_without_a_comparison(monkeypatch):
+    from types import SimpleNamespace
+
+    monkeypatch.setattr(check_page, "hydrated", lambda page, url: None)
+    page = SimpleNamespace(locator=lambda selector: SimpleNamespace(inner_html=lambda: ""), close=lambda: None)
+    browser = SimpleNamespace(new_page=lambda **kwargs: page)
+    assert check_page.check_latest_news(browser, "https://example.org", sample()) == ["Latest/News: no state with a Latest row was compared"]
+
+
+def test_latest_gate_distinguishes_partial_dates_without_timeline_events(monkeypatch):
+    from types import SimpleNamespace
+
+    data = sample()
+    data["institutes"][0]["agreements"] = [agreement("a", date="2026", counterparty="Developer A"), agreement("b", date="2026", counterparty="Developer B")]
+    with_news(data)
+    groups = data["dataset"]["display"]["developments"]
+    assert [g["events"] for g in groups] == [[], []]
+    group = next(g for g in groups if g["items"] == ["agreements:gb-test:a"])
+    data["jurisdictions"][0]["display"] = {"latest_development": group}
+    latest = BeautifulSoup(news_html(data, latest=group), "html.parser").select_one(".development-row")
+    record = f'<dl class="record-rows"><dt>Latest</dt><dd>{latest}</dd></dl>'
+    selectors = {
+        "#development-list": SimpleNamespace(inner_html=lambda: news_html(data)),
+        "#record": SimpleNamespace(get_attribute=lambda name: "GB", inner_html=lambda: record),
+        "#map-search": SimpleNamespace(fill=lambda name: None, press=lambda key: None),
+    }
+    monkeypatch.setattr(check_page, "hydrated", lambda page, url: None)
+    page = SimpleNamespace(locator=lambda selector: selectors[selector], close=lambda: None)
+    browser = SimpleNamespace(new_page=lambda **kwargs: page)
+    assert check_page.check_latest_news(browser, "https://example.org", data) == []
+    record = '<dl class="record-rows"><dt>Latest</dt><dd>Agreement signed with Developer A. 2026</dd></dl>'
+    assert any("Latest lacks the shared News item" in error for error in check_page.check_latest_news(browser, "https://example.org", data))
 
 
 def test_page_unregistered_mirror_stays_under_each_state():
