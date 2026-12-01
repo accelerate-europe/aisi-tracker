@@ -1775,7 +1775,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (p.state !== "stated" || !(p.fold_items || []).length) return null;
     var det = el(unfolded ? "div" : "details", unfolded ? "partner-how value-aside" : "more quiet partner-how value-aside"), ul = el("ul");
     var n = p.fold_items.length; // a fold that hides a list carries its count (principle: Folds)
-    det.appendChild(el(unfolded ? "p" : "summary", unfolded ? "small" : null, unfolded ? howLabel(0) : howLabel(n, "partners")));
+    if (!unfolded) det.appendChild(el("summary", null, howLabel(n, "partners"))); // inside the Members fold the explanations follow the member list under the fold's own label
     // First occurrence orders groups; members keep producer order (cyber first, relation, authored tie-break).
     var groups = [];
     p.fold_items.forEach(function (item) {

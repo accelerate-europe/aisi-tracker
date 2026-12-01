@@ -836,10 +836,7 @@ def members_card(rows, html=None):
     how = partner_row.select_one(".partner-how").extract()
     how.name = "div"
     how["class"] = ["partner-how"]
-    heading = how.select_one("summary")
-    heading.name = "p"
-    heading["class"] = ["small"]
-    heading.string = "How they work together"  # inside the members fold the page's label carries no count
+    how.select_one("summary").decompose()  # inside the members fold the explanations follow the list under the fold's own label
     detail.append(how)
     members.append(detail)
     soup.select_one('.row[data-track="4"] .v').append(members)
