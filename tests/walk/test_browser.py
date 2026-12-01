@@ -1,6 +1,7 @@
-"""Static rule probes. Run only on CI; a missing Chromium is a skip, never a pass."""
+"""Static rule probes. Missing Chromium fails with AISI_REQUIRE_CHROMIUM=1 (CI), otherwise skips."""
 
 import json
+import os
 import subprocess
 from pathlib import Path
 
@@ -22,6 +23,8 @@ def walk_fixture(tmp_path, markup):
                              '--out', str(out), '--views', '320-light'],
                             cwd=ROOT, capture_output=True, text=True, timeout=90)
     if result.returncode == 3:
+        if os.environ.get("AISI_REQUIRE_CHROMIUM") == "1":
+            pytest.fail(result.stderr.strip())
         pytest.skip(result.stderr.strip())
     assert result.returncode in (0, 1), result.stdout + result.stderr
     return result, json.loads((out / 'findings.json').read_text())['findings']

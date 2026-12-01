@@ -112,6 +112,8 @@ jobs:
           cache-dependency-glob: |
             uv.lock
             scripts/*.lock
+      - run: uv run --locked -q scripts/check_page.py --install-chrome
+      - uses: ./.github/actions/fonts
       - name: Install gitleaks
         run: |
           mkdir -p "$RUNNER_TEMP/gitleaks"
@@ -124,6 +126,7 @@ jobs:
       # Every run rejects draft and process wording (--release-wording); the publishing path also rejects work dated
       # after as_of (--release). Only the validate step reads either.
       - env:
+          AISI_REQUIRE_CHROMIUM: "1"
           TERMS: ${{ secrets.AISI_EXPORT_TERMS }}
           EVENT: ${{ github.event_name }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
