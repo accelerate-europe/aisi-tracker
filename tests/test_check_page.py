@@ -12,6 +12,58 @@ from conftest import ROOT, SOURCE_URL
 from scripts import check_page
 
 
+def test_navigation_geometry_rejects_separators_and_insets_but_keeps_active_markers():
+    script = "const check = " + check_page.NAVIGATION_ROWS_JS + ";\n" + r"""
+const assert = require('node:assert/strict');
+const defaults = {visibility: 'visible', opacity: '1', display: 'flex', content: 'none',
+  borderLeftWidth: '0px', borderRightWidth: '0px', borderLeftStyle: 'none', borderRightStyle: 'none',
+  borderLeftColor: 'black', borderRightColor: 'black', backgroundColor: 'transparent', backgroundImage: 'none',
+  paddingLeft: '0px', columnGap: '12px', width: '60px', height: '28px'};
+function node(tagName, left, width, group = false) {
+  return {tagName, style: {}, pseudo: {}, childNodes: [], nodes: [], links: [],
+    rect: {left, top: 0, width, height: 28}, clientWidth: width, scrollWidth: width,
+    getBoundingClientRect() { return {...this.rect, right: this.rect.left + this.rect.width}; },
+    getClientRects() { return [this.getBoundingClientRect()]; },
+    getAttribute() { return group ? 'Compare sections' : 'Sections'; },
+    matches(selector) { return selector === '.group-nav' && group; },
+    querySelector() { return this.container || null; },
+    querySelectorAll(selector) { return selector === '*' ? this.nodes : this.links; }};
+}
+const title = node('A', 16, 160), bar = node('NAV', 16, 400);
+bar.nodes = [title]; bar.style.borderBottomWidth = '1px'; bar.style.borderBottomStyle = 'solid';
+const first = node('A', 16, 60), second = node('A', 88, 60), links = node('SPAN', 16, 132), group = node('NAV', 16, 400, true);
+links.links = [first, second]; group.nodes = [links, first, second]; group.container = links;
+first.pseudo['::after'] = {content: '""', width: '60px', height: '2px', backgroundColor: 'black'};
+global.document = {querySelectorAll: () => [bar, group]};
+global.getComputedStyle = (n, pseudo) => ({...defaults, ...(pseudo ? n.pseudo[pseudo] : n.style)});
+assert.deepEqual(check(), []);
+title.style = {borderRightWidth: '1px', borderRightStyle: 'solid'};
+assert(check().some(e => e.includes('drawn separator')));
+title.style.borderRightColor = 'rgba(42, 42, 42, 0)';
+assert.deepEqual(check(), []);
+title.style = {};
+second.pseudo['::before'] = {content: '"·" / ""'};
+assert(check().some(e => e.includes('separator glyph')));
+second.pseudo['::before'] = {content: '""', width: '1px', height: '16px', backgroundColor: 'black'};
+assert(check().some(e => e.includes('drawn separator')));
+second.pseudo = {};
+links.childNodes = [{nodeType: 3, textContent: ' | '}];
+assert(check().some(e => e.includes('separator glyph')));
+links.childNodes = [];
+first.rect.left += 4;
+assert(check().some(e => e.includes('left content edge')));
+first.rect.left -= 4;
+second.rect.left += 4;
+assert(check().some(e => e.includes('unequal gaps')));
+second.rect.left = 16; second.rect.top = 28;
+assert.deepEqual(check(), []); // wrapping between links preserves the spacing rule
+links.scrollWidth += 2;
+assert(check().some(e => e.includes('overflow')));
+"""
+    result = subprocess.run(["node", "-e", script], capture_output=True, text=True, timeout=30)
+    assert result.returncode == 0, result.stderr
+
+
 @pytest.mark.parametrize("selector, fails", [
     (".wordmark:visited", True),
     ("a:visited", True),

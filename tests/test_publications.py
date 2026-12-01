@@ -217,6 +217,13 @@ def test_navigation_rejects_separator_markup_and_glyphs(selector, separator):
     assert any("separator" in e for e in check_page.check_section_bar(soup))
 
 
+@pytest.mark.parametrize("label", ['<span class="group-label">Compare</span>', '<span class="group-label" hidden></span>', '<span hidden>Compare</span>', 'Compare'])
+def test_navigation_rejects_repeated_group_labels_even_when_hidden(label):
+    soup = page(sample())
+    soup.select_one('.group-nav').insert(0, check_page.BeautifulSoup(label, "html.parser"))
+    assert any("repeats a label" in e for e in check_page.check_section_bar(soup))
+
+
 def test_gate_accepts_renderer_and_rejects_old_page():
     data = sample()
     soup = page(data)

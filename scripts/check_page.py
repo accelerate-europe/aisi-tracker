@@ -2988,7 +2988,7 @@ def check_supporting_text(soup, data: dict) -> list[str]:
 
 # Section bar, in reader order (decisions: section bar order): each item stands for a group of sections and links to
 # its first; an item is current while any of its sections is. A group of several sections has a quiet row above its
-# first section that names the group as the bar does and links each section.
+# first section that links each section (page principles: Navigation and Section bar).
 SECTION_BAR = (
     ("Map", ("map",)),
     ("Compare", ("functions", "testing", "set-up", "funding")),
@@ -3005,8 +3005,13 @@ def check_navigation_markup(soup) -> list[str]:
     errors = []
     for row in soup.select(".secnav, .group-nav"):
         label = row.get("aria-label", "navigation")
+        if not row.get("aria-label", "").strip():
+            errors.append("navigation lacks an accessible name")
         if row.select(".sep-gap, .meta-item") or re.search(r"[·•|¦]", row.get_text()):
             errors.append(f"{label}: navigation contains separator markup or glyphs")
+        if "group-nav" in row.get("class", []) and (row.select(".group-label") or any(
+                text.strip() and text.find_parent("a") is None for text in row.find_all(string=True))):
+            errors.append(f"{label}: group row repeats a label outside its links")
     return errors
 
 
@@ -3027,7 +3032,7 @@ def check_section_bar(soup) -> list[str]:
     keys = [key for _, members in SECTION_BAR for key in members]
     found = [(key, order[id(node)]) for key in keys if (node := soup.find(id=key)) is not None]
     errors += [f"section bar: #{b[0]} comes before #{a[0]} in the page" for a, b in zip(found, found[1:]) if b[1] < a[1]]
-    # Group rows: directly before the first section of each group of several, the bar's label and one link per section.
+    # Group rows: directly before the first section of each group of several, one link per section.
     rows = soup.select("main nav.group-nav")
     if len(rows) != len(GROUP_ROWS):
         errors.append(f"{len(rows)} group rows, expected {len(GROUP_ROWS)}")
@@ -5392,22 +5397,33 @@ def check_highlight_fill(browser, base_url: str) -> list[str]:
 
 NAVIGATION_ROWS_JS = """() => {
   const errors = [], rows = [...document.querySelectorAll('.secnav, .group-nav')];
+  const paints = colour => colour !== 'transparent' && !(colour.startsWith('rgba(') && parseFloat(colour.split(',').pop()) === 0) && !(colour.includes('/') && parseFloat(colour.split('/').pop()) === 0);
+  const drawnSeparator = (s, width, height) => ['Left', 'Right'].some(side =>
+    parseFloat(s['border' + side + 'Width']) > 0 && !['none', 'hidden'].includes(s['border' + side + 'Style']) && paints(s['border' + side + 'Color'])) ||
+    (width > 0 && width <= 3 && height > width * 2 && (paints(s.backgroundColor) || s.backgroundImage !== 'none'));
   if (!rows.length) errors.push('no navigation rows to check');
   for (const row of rows) {
     const label = row.getAttribute('aria-label') || 'navigation';
     for (const node of [row, ...row.querySelectorAll('*')]) {
-      if (!node.getClientRects().length || getComputedStyle(node).visibility === 'hidden') continue;
+      const style = getComputedStyle(node), box = node.getBoundingClientRect();
+      if (!node.getClientRects().length || style.visibility === 'hidden' || Number(style.opacity) === 0) continue;
+      if (drawnSeparator(style, box.width, box.height)) errors.push(label + ': drawn separator on ' + node.tagName);
       for (const pseudo of ['::before', '::after']) {
         const s = getComputedStyle(node, pseudo);
-        if (s.display !== 'none' && s.visibility !== 'hidden' && Number(s.opacity) > 0 && !['none', 'normal', '\"\"', "''"].includes(s.content))
+        if (s.display === 'none' || s.visibility === 'hidden' || Number(s.opacity) === 0 || ['none', 'normal'].includes(s.content)) continue;
+        if (!['\"\"', "''"].includes(s.content))
           errors.push(label + ': separator glyph in ' + node.tagName + pseudo + ' (' + s.content + ')');
+        if (drawnSeparator(s, parseFloat(s.width), parseFloat(s.height))) errors.push(label + ': drawn separator on ' + node.tagName + pseudo);
       }
       if ([...node.childNodes].some(n => n.nodeType === 3 && /[·•|¦]/.test(n.textContent)))
         errors.push(label + ': separator glyph in navigation text');
     }
     const links = row.querySelector('.group-links');
+    if (row.matches('.group-nav') && !links) errors.push(label + ': missing group links');
     if (links) {
       const gap = parseFloat(getComputedStyle(links).columnGap), boxes = [...links.querySelectorAll('a')].map(a => a.getBoundingClientRect());
+      const style = getComputedStyle(row), edge = row.getBoundingClientRect().left + parseFloat(style.borderLeftWidth) + parseFloat(style.paddingLeft);
+      if (!boxes.length || Math.abs(boxes[0].left - edge) > 1) errors.push(label + ': first group link is not at the left content edge');
       if (!(gap > 0)) errors.push(label + ': group links have no spacing');
       for (let i = 1; i < boxes.length; i++) {
         if (Math.abs(boxes[i].top - boxes[i - 1].top) < 1 && Math.abs(boxes[i].left - boxes[i - 1].right - gap) > 1)
@@ -5424,7 +5440,8 @@ def check_group_rows(browser, base_url: str) -> list[str]:
     """Phones and sticky group rows (owner report from an Android phone): at 360, 375, 390 and 412px, also with the root
     text 10% larger, the bar shows all five items without sideways scroll. Group links mark the current section,
     and a jump from a group row or hash link lands the heading below both rows. Navigation uses spacing without
-    separator glyphs on main and Method, at phone and desktop widths in both themes and with enlarged text."""
+    separator glyphs or vertical rules on main and Method, at phone and desktop widths in both themes and with
+    enlarged text. Group rows have no repeated label and start their links at the left content edge."""
     errors: list[str] = []
     for width in (320, 390, 1000, 1440):
         for theme in ("light", "dark"):
@@ -5439,6 +5456,7 @@ def check_group_rows(browser, base_url: str) -> list[str]:
                     page.evaluate("document.fonts.ready")
                     for scale in ("100%", "110%"):
                         page.evaluate("scale => document.documentElement.style.fontSize = scale", scale)
+                        page.wait_for_timeout(150)
                         errors.extend(f"{path or 'index.html'} {width}px {theme} {scale}: {e}" for e in page.evaluate(NAVIGATION_ROWS_JS))
             finally:
                 page.close()

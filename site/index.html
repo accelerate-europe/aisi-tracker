@@ -76,8 +76,8 @@
  * External markers: marked links end in a compact SVG arrow with body-weight stroke and retain accessible new-tab text in every theme.
  * Citation links: ink only at rest, underline on hover/focus; no negative horizontal margins. A statement whose source is written out beside or directly below it carries no number (a function panel's claims); numbers stay where the source appears only in a list (cards, full records, funding records, groups) (owner, 18 Nov 2026).
  * Value asides: a block under a card value that is not part of the value's text (Members, the partners' fold-out, a head's note line) carries the class value-aside; the value's citations end before it and its own citations end it (check_page check_citation_ends reads only this marker).
- * Navigation: links in the section bar and group rows are separated by spacing alone, without separator glyphs. Group links keep equal gaps of twice --sep-reach, tightened to --sp-3 at 400px and narrower, and wrap between links. Muted text, full-ink active item with an ink line the width of its label; hover darkens, never underlines; keyboard focus as Focus says.
- * Section bar: the title (not up to 460px; its short form up to 700px), then Map, Compare (Testing and access, Institutional set-up, Funding and staff), News (one section with Developments and Publications subsections), States (Europe, state by state; The world), Data (Data, Method; the group row says Downloads for Data), one row at every width with no sideways scroll or visible scrollbar from 360px, also with text 10% larger; an item is current while any of its sections is, the section whose top passed last deciding; above the first section of each multi-section group, a quiet group row names the group as in the bar (phones: links only) and links its sections with the spacing in Navigation; it sticks under the bar while the group is read, its current section's link marked like the bar's, and leaves with the group, so headings land below both rows (check_page check_section_bar, check_access_fixes, check_group_rows).
+ * Navigation: the section bar and group rows separate items by spacing alone, with no drawn separators, whether glyphs or vertical rules. Group links keep equal gaps of twice --sep-reach, tightened to --sp-3 at 400px and narrower, and wrap between links. The first group link starts at the row's left content edge. Muted text, full-ink active item with an ink line the width of its label; hover darkens, never underlines; keyboard focus as Focus says.
+ * Section bar: the title (not up to 460px; its short form up to 700px), then Map, Compare (Testing and access, Institutional set-up, Funding and staff), News (one section with Developments and Publications subsections), States (Europe, state by state; The world), Data (Data, Method; the group row says Downloads for Data), one row at every width with no sideways scroll or visible scrollbar from 360px, also with text 10% larger; an item is current while any of its sections is, the section whose top passed last deciding; above the first section of each multi-section group, a quiet group row links its sections, with no repeated group label; its aria-label names the group for screen readers. Both rows follow Navigation's spacing and separator rule. The group row sticks under the bar while the group is read, its current section's link marked like the bar's, and leaves with the group, so headings land below both rows (check_page check_section_bar, check_access_fixes, check_group_rows).
  * Figures row: below the map, in the counts row's figure type: median budget and median staff, each with its n and the highest, then the established institutes whose budget is not published; counts count established state institutes only, which an (i) at the end of the row says with their number (check_page check_figures_row).
  * Groups: a grouped list (Testing and access; Institutional set-up, by form with the host as note; the heading alone names the form, with no description on the page) shows a heading, one status circle per member in list order, then each member's name linking to its card with its note in ink; every group and list spans the section body in one column; a thin ink rule opens each group and hairlines separate members, none after the last; phones keep one column, each note under its state at one left edge (check_page check_access_groups, check_setup_groups, check_access_layout). Institutional set-up orders circles and list alike by status on the ladder, then name; Testing and access orders circles and list alike (testing: in house, in house and other bodies, other bodies, planned, not published; then status; then name), cites every counterpart from its own source list, so flag-only sources stay off the cards, and explains developers (latest event), provisions and MOU in tooltips (check_page check_access_tips).
  * Tooltip cues: the dotted underline marks abbreviations and glossary terms only (abbr.g, a.g, the legend names, "Privileged", "European", "AI Security Institute", the Publications subheading, MOU, institute short names); at headline size the dots keep the thin rule width and the .2em offset. A value with a tooltip ("Medium confidence", "28 days", "~EUR 1.0 per resident (2025)", a median ceiling, a developer, a provision; "Not published") keeps its tooltip and focus with no underline (owner, 5 Nov 2026; check_page check_tooltip_cues). In a card (its summary row and its body each), or the record panel, a term is marked once, at its first use there, and not at all where that use spells it out (check_page check_terms_once).
@@ -334,28 +334,26 @@ a.ico::before { position: static; transform: none; min-height: 0; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .cap { text-transform: uppercase; } /* Full method: the word after a hidden lead-in that repeats its rule's heading */
 .secnav a.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: var(--rule-strong); background: var(--ink); }
-.secnav .navtitle { font: var(--type-label); display: none; color: var(--ink); padding-right: var(--sp-4); border-right: var(--rule) solid var(--line); }
+.secnav .navtitle { font: var(--type-label); display: none; color: var(--ink); }
 .secnav.scrolled .navtitle { display: inline-flex; }
 .navtitle .short { display: none; }
 @media (width <= 560px) { .secnav .measure { gap: var(--sp-3); } } /* the tighter gap: the five tabs fit at 360px, and from 431px the title and the theme toggle fit beside them */
 @media (width <= 430px) { .secnav .measure { gap: var(--sp-2); } } /* kept from when the tab read "Updates", a longer word: on phones the five tabs alone fill the bar and still fit with text 10% larger (check_page check_group_rows) */
-@media (width <= 430px) { .group-label { display: none; } } /* phones: the group rows' links alone (the bar marks the group); links may wrap with narrow widths or enlarged text */
 @media (width <= 460px) { .secnav.scrolled .navtitle { display: none; } } /* up to 460px the bar holds the five items alone, then also the theme toggle, one row with enlarged text */
 @media (width <= 700px) { .navtitle .long { display: none; } .navtitle .short { display: inline; } }
-.full-method .secnav .navtitle { display: inline-flex; border-right: 0; } /* nothing follows it but the toggle */
+.full-method .secnav .navtitle { display: inline-flex; } /* the Method page always keeps its link back to the tracker */
 @media (width <= 430px) { :root[data-js] .full-method .secnav .btn.theme-toggle { display: inline-flex; } } /* the short title beside the theme toggle, so the row fits with enlarged text */
-/* Group rows: above the first section of a group in the bar, the group's name and links to its sections, quiet like the bar;
+/* Group rows: section links follow the Navigation and Section bar principles above;
    each group is one box, so its row sticks under the bar while the group is read and leaves with the group's end.
    Its ground reaches past its box: up to the bar, so a rounded bar height leaves no strip of text between them, and
    sideways by the arrival tint's spread, so a card reached by a link shows no tint beside the row (check_page check_group_row_cover). */
 .group { display: flex; flex-direction: column; gap: var(--gap-section); --nav-offset: calc(6rem + var(--groupnav-height)); --groupnav-offset: var(--groupnav-height); --reading-top: var(--bars-bottom, calc(var(--secnav-height) + var(--groupnav-offset))); }
-.group-nav { --row-cover: 0 calc(-1 * var(--sp-2)) 0 var(--sp-2) var(--ground); /* one rectangle: the row grown by the tint's spread on every side and moved up by it, so it covers above and beside, corners included, and nothing below */ font: var(--type-label); display: flex; flex-wrap: wrap; align-items: first baseline; gap: 0 var(--sp-4); padding-block: var(--sp-1); color: var(--muted); position: sticky; top: var(--secnav-height); z-index: 4; background: var(--ground); box-shadow: var(--row-cover); }
+.group-nav { --row-cover: 0 calc(-1 * var(--sp-2)) 0 var(--sp-2) var(--ground); /* one rectangle: the row grown by the tint's spread on every side and moved up by it, so it covers above and beside, corners included, and nothing below */ font: var(--type-label); display: flex; align-items: first baseline; padding-block: var(--sp-1); color: var(--muted); position: sticky; top: var(--secnav-height); z-index: 4; background: var(--ground); box-shadow: var(--row-cover); }
 .group-nav.stuck { box-shadow: inset 0 calc(-1 * var(--rule)) 0 var(--line), var(--row-cover); } /* a rule inside its box, so sticking moves no layout */
 .group-nav + section { margin-top: calc(var(--sp-2) - var(--gap-section)); } /* the gap on the section, not the row: a sticky row's margin would carry it past its group's end */
-.group-label { color: var(--ink); padding-right: var(--sp-4); border-right: var(--rule) solid var(--line); }
 .group-links, .view-switch { display: inline-flex; flex-wrap: wrap; align-items: first baseline; gap: 0 calc(2 * var(--sep-reach)); }
 .view-switch > .sep-gap { display: none; } /* a flex row's gap makes the room */
-@media (width <= 400px) { .group-nav, .group-links { column-gap: var(--sp-3); } }
+@media (width <= 400px) { .group-links { column-gap: var(--sp-3); } }
 .group-nav a, .view-switch button { display: inline-flex; align-items: first baseline; min-height: var(--hit); color: var(--muted); text-decoration-line: none; }
 .group-nav a:focus-visible, .group-nav a.active, .view-switch button[aria-pressed="false"]:focus-visible { color: var(--ink); text-decoration-line: none; }
 @media (hover: hover) { .group-nav a:hover, .view-switch button[aria-pressed="false"]:hover { color: var(--ink); text-decoration-line: none; } }
@@ -1202,7 +1200,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   <div class="figures" id="figures"></div>
 
   <div class="group">
-  <nav class="group-nav" aria-label="Compare sections"><span class="group-label">Compare</span><span class="group-links"><a href="#functions">Functions</a><a href="#testing">Testing</a><a href="#set-up">Set-up</a><a href="#funding">Funding</a></span></nav>
+  <nav class="group-nav" aria-label="Compare sections"><span class="group-links"><a href="#functions">Functions</a><a href="#testing">Testing</a><a href="#set-up">Set-up</a><a href="#funding">Funding</a></span></nav>
   <section class="offscreen" aria-labelledby="functions"><div class="section-label">
     <h2 id="functions">Functions</h2></div><div class="section-body">
     <div class="fn" id="functions-table"></div>
@@ -1243,7 +1241,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   </div></section>
 
   <div class="group">
-  <nav class="group-nav" aria-label="States sections"><span class="group-label">States</span><span class="group-links"><a href="#europe">Europe</a><a href="#world">The world</a></span></nav>
+  <nav class="group-nav" aria-label="States sections"><span class="group-links"><a href="#europe">Europe</a><a href="#world">The world</a></span></nav>
   <section class="offscreen" aria-labelledby="europe"><div class="section-label">
     <h2 id="europe">Europe, state by state</h2></div><div class="section-body">
     <div class="entries" id="entries"></div>
@@ -1272,7 +1270,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   </div>
 
   <div class="group">
-  <nav class="group-nav" aria-label="Data sections"><span class="group-label">Data</span><span class="group-links"><a href="#data">Downloads</a><a href="#method">Method</a></span></nav>
+  <nav class="group-nav" aria-label="Data sections"><span class="group-links"><a href="#data">Downloads</a><a href="#method">Method</a></span></nav>
   <section aria-labelledby="data"><div class="section-label">
     <h2 id="data">Data</h2></div><div class="section-body">
     <h3>Download</h3>

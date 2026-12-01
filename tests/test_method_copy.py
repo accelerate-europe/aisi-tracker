@@ -152,12 +152,17 @@ def test_full_method_splits_run_in_terms_into_paragraphs():
 
 
 def test_full_method_header_has_wordmark_row_above_the_section_bar():
-    soup = BeautifulSoup(full_method_page(fixture(), ""), "html.parser")
+    from scripts.check_page import check_navigation_markup
+
+    site = (ROOT / "site/index.html").read_text()
+    soup = BeautifulSoup(full_method_page(fixture(), site), "html.parser")
     assert soup.select_one("header > .topbar > .measure > a.wordmark") is not None
     assert soup.select_one("header > .topbar + nav.secnav") is not None
     assert soup.select_one("header nav.secnav a.navtitle")["href"] == "index.html#method-sec"
     assert soup.select_one("header nav.secnav #theme-toggle") is not None
     assert soup.select("header p") == []
+    assert soup.style.get_text() == BeautifulSoup(site, "html.parser").style.get_text()
+    assert check_navigation_markup(soup) == []
 
 
 @pytest.mark.parametrize(
