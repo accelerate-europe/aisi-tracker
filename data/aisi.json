@@ -4,7 +4,7 @@
     "title": "AI Security Institutes tracker",
     "description": "Which states have an AI Security Institute (AISI), covering all 193 UN member states plus Taiwan and the EU AI Office, with funding, staff and leadership where published. Every record cites its sources.",
     "definition": "We count a body as an AI Security Institute (AISI) if a national government or an international organisation, such as the EU, has tasked it with testing general-purpose or frontier AI models for their capabilities and risks, or has named it its AI safety institute or its AI security institute. Being a regulator, certification body or cyber security agency is not enough on its own.",
-    "version": "1.3.0-dev",
+    "version": "1.3.0",
     "as_of": "2026-12-01",
     "license": "CC BY 4.0",
     "license_note": "The licence covers our own compilation, text and data. Quotations from sources remain with their rights holders.",
@@ -18,7 +18,7 @@
     ],
     "contact": "contact@accelerate-europe.org",
     "repository": "https://github.com/accelerate-europe/aisi-tracker",
-    "citation": "Accelerate Europe (2026). AI Security Institutes tracker, version 1.2.2, data as of 1 December 2026. Compiled by Jason Hoelscher-Obermaier. https://doi.org/10.5281/zenodo.23600431",
+    "citation": "Accelerate Europe (2026). AI Security Institutes tracker, version 1.3.0, data as of 1 December 2026. Compiled by Jason Hoelscher-Obermaier. https://doi.org/10.5281/zenodo.23600431",
     "doi": "10.5281/zenodo.23600431",
     "scope": "Status is tracked for all 193 UN member states, Taiwan (as a territory) and the EU AI Office. The Europe page counts the 27 EU member states, Iceland, Liechtenstein, Norway, the United Kingdom and Switzerland.",
     "method": [
@@ -133039,6 +133039,37 @@
         "Thailand and Panama: the closest body's entry says what the body does, without a reason why it does not count.",
         "Japan: the talent example no longer gives a count, and the data quality guidebook is now at version 1.03.",
         "Sources: offline NIST and Niger pages now also cite live copies, NIST's email bulletin and the Le Sahel daily's reprint."
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.3.0",
+      "summary": "News gains a list of the institutes' newest publications beside Developments. The record under the map is shorter and can show the state's latest development.",
+      "changes": [
+        "The News section now has two parts. Developments is the former News list, at #developments; links to #news land on the section. Publications lists the five newest publications credited to an institute, with a fold for the others from the 30 days before the newest. A title in another language shows in English, with the original on hover.",
+        "The Atom feed (feed.xml) now carries developments, the publications the page lists and releases. Developments download as data/news.csv; Publications links the full list of outputs, data/outputs.csv.",
+        "The record under the map, list and search shows, for a state with an institute, the first three that are known of form, known activity, budget, the state's latest development (worded and cited as in Developments) and staff, in that order. The institute's website link is now on the record's heading.",
+        "Downloads and API: each jurisdiction gains display.latest_development, the state's latest development as the map record shows it, or null; it is also in each state's API file. In the JSON download, dataset.display gains publications, the Publications list, and institute_names, the names the page and feed use for each institute. All three fields are additive.",
+        "Generated text now says what it refers to wherever it appears. A first output's development line now names the work, such as Japan's \"Crosswalk 1: NIST AI Risk Management Framework and Japan AI Guidelines for Business\". Generated agreement lines say that the parties agree on or announce cooperation, without calling every signed text an agreement.",
+        "Generated summaries name their state instead of pointing at the card, as in \"It is one of six AI Act bodies recorded for Italy.\"",
+        "Developments: new wording for the latest item of Malaysia, France and Germany, Kenya, Singapore, India, Sweden and the EU AI Office.",
+        "Glossary: CAISSI (the US institute) and J-AISI (Japan's institute).",
+        "Page: 'AI Security Institute' in the headline shows the definition on hover, focus or tap, in place of the separate definition line.",
+        "Page: the members fold reads 'How the N members work together' and lists the members, then how they work together, under that one label; the partners fold reads 'How the N partners work together'.",
+        "Page: None identified is drawn as a smaller empty grey ring, without a bar.",
+        "Page: each (i) sits right after its text; the map legend has none.",
+        "Page: the footer's licence note is two lines: the licence covers our own compilation, text and data; quotations from sources remain with their rights holders.",
+        "United Kingdom: the minister's answer in the House of Lords of 30 November 2026, that the institute has tested more than 50 models from AI companies including OpenAI, Google DeepMind and Anthropic, is a model testing example.",
+        "United Kingdom: the Head row shows Henry de Zoete with the note 'One of two directors'; the other, Nate Burnikell, is Director of Research in the letter of 29 November 2026, and a note records that the About page and his GOV.UK profile give Chief Strategy Officer.",
+        "United Kingdom: the institute's Zero Energy cyber-range evaluation of 1 December 2026, in which GPT-6.2 Astra solved the range in all twelve runs, is listed as an output and among Publications.",
+        "Canada: the institute's Technical Guidelines for AI Agent Containment of 30 November 2026, developed by experts at the University of Toronto and the Vector Institute, are listed as an output and a standards and guidance example. The Vector Institute's partner entry names the work.",
+        "Germany: the research ministry now works with the institute, under its AI cyber security competition guideline, in force since its publication in the Federal Gazette on 27 November 2026.",
+        "Norway: the mandate reads 'Would gain an AI safety remit, including evaluating AI models.'",
+        "India: the note on the 2025 founding date now says that the IndiaAI call for partnerships of 9 May 2025 already calls the institute established.",
+        "Re-checked Turkey, Mexico, Venezuela, Lebanon, Ethiopia and Sudan, with no status changes. Venezuela's national AI plan envisages a specialised regulator, with no stated remit to evaluate advanced models; Lebanon's draft strategy was open for comments until 31 October 2026; Sudan's cabinet approved a data and AI regulation bill, whose text was not obtained.",
+        "Every institute's news and publications were checked again on 1 December 2026.",
+        "The compiler's affiliation is now Accelerate Europe only, in the dataset metadata, CITATION.cff and .zenodo.json.",
+        "1,334 sources (10 added) and 145 outputs."
       ]
     }
   ]
