@@ -672,10 +672,11 @@ def check_news_lines(data):
 
 def check_news_required(data):
     """Every item the page's News list shows (its NEWS_ROWS entries and their pair mirrors in the feed) carries an
-    authored news line; the generated template stays only for older items in the events download and feed, and for
-    first_output events, which the build generates from the output catalogue and which have no authored record to carry
-    a line. A shown line stays within NEWS_MAX_WORDS words of the text the page shows. That the line is bound to a quote
-    is method_checks' required excerpt pointer."""
+    authored news line. Older items may keep the generated template (or a timeline short), and so may first_output
+    events, which the build generates from the output catalogue and which have no authored record to carry a line; those
+    show in the events download and feed and, as a state's newest item (display.latest_development), in its map record.
+    This check does not cover that record line yet. A shown line stays within NEWS_MAX_WORDS words of the text the
+    page shows. That the line is bound to a quote is method_checks' required excerpt pointer."""
     jurisdictions, institutes = data.get("jurisdictions", []), data.get("institutes", [])
     owners = {"timeline": {j["id"]: j for j in jurisdictions}, "funding": {i["id"]: i for i in institutes}, "agreements": {i["id"]: i for i in institutes}}
     errors = []
