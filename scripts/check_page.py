@@ -5187,7 +5187,7 @@ STATUS_DRAWING_JS = r"""
     if (!outer) return { drawing: false, edge: 0, edgeWidth: 0 };
     const near = (a, b) => Math.abs(a - b) <= .02;
     const x = +outer.getAttribute('cx'), y = +outer.getAttribute('cy'), r = +outer.getAttribute('r');
-    const next = outer.nextElementSibling, parts = [outer];
+    const previous = outer.previousElementSibling, next = outer.nextElementSibling, parts = [outer];
     const colour = (a, b) => rgb(a).join() === rgb(b).join();
     const style = (node, fill, stroke, width) => {
       const s = getComputedStyle(node);
@@ -5201,13 +5201,17 @@ STATUS_DRAWING_JS = r"""
     let drawing = outer.localName === 'circle' && r > 0;
     if (status === 'established') drawing = drawing && style(outer, '--st-est', '--st-est-edge', 1);
     else drawing = drawing && style(outer, 'none', status === 'none_identified' ? '--st-none-edge' : '--edge', status === 'none_identified' ? 1 : 1.5);
-    if (['planned', 'proposed', 'none_identified'].includes(status)) {
+    if (status === 'planned' || status === 'proposed') {
+      if (!previous || !previous.matches('path.status-level')) return { drawing: false, edge: 0, edgeWidth: 0 };
+      const top = y + (status === 'planned' ? -r / 3 : r / 3), d = Math.sqrt(r * r - (top - y) ** 2), s = getComputedStyle(previous);
+      drawing = drawing && path(previous, 'MAZ', [x - d, top, r, r, 0, status === 'planned' ? 1 : 0, 0, x + d, top]) && colour(s.fill, token('--st-est')) && s.stroke === 'none';
+    } else if (previous && previous.matches('.status-level')) drawing = false;
+    if (next && next.matches('.status-level')) drawing = false;
+    if (status === 'none_identified') {
       if (!next) return { drawing: false, edge: 0, edgeWidth: 0 };
       parts.push(next);
-      if (status === 'planned') drawing = drawing && next.matches('circle.status-centre') && near(+next.getAttribute('cx'), x) && near(+next.getAttribute('cy'), y) && near(+next.getAttribute('r'), r * 24 / 46) && style(next, '--st-est', '--st-est-edge', 1);
-      if (status === 'proposed') drawing = drawing && next.matches('.status-half') && path(next, 'MAZ', [x, y - r, r, r, 0, 0, 0, x, y + r]) && style(next, '--st-est', '--st-est-edge', 1);
-      if (status === 'none_identified') drawing = drawing && next.matches('.status-bar') && path(next, 'MH', [x - r * 20 / 46, y, x + r * 20 / 46]) && style(next, 'none', '--st-none-edge', 1.5);
-    } else if (next && next.matches('.status-centre, .status-half, .status-bar')) drawing = false;
+      drawing = drawing && next.matches('.status-bar') && path(next, 'MH', [x - r * 20 / 46, y, x + r * 20 / 46]) && style(next, 'none', '--st-none-edge', 1.5);
+    } else if (next && next.matches('.status-bar')) drawing = false;
     const grounds = ['--ground', '--paper', '--surface'].map(token);
     return { drawing,
       edge: Math.min(...parts.flatMap(n => grounds.map(bg => ratio(getComputedStyle(n).stroke, bg)))),
@@ -5217,7 +5221,7 @@ STATUS_DRAWING_JS = r"""
 
 
 def status_marks(page) -> list[dict]:
-    """Measure legend and map status circles: AE's geometry and non-scaling strokes, with each edge against
+    """Measure legend and map status circles: rising levels and non-scaling strokes, with each edge against
     the page ground, floating paper and band in the current theme."""
     return page.evaluate(
         "statuses => {" + CONTRAST_JS + STATUS_DRAWING_JS + """
@@ -5413,7 +5417,7 @@ def check_text_contrast(page) -> list[str]:
 
 
 def check_status_contrast(page) -> list[str]:
-    """Principle Status: AE's five circle drawings, with non-scaling strokes and every edge at least 3:1
+    """Principle Status: the five circle drawings, with non-scaling strokes and every edge at least 3:1
     against ground, paper and band. Text contrast is checked by check_text_contrast."""
     errors = []
     marks = status_marks(page)
@@ -5426,8 +5430,8 @@ def check_status_contrast(page) -> list[str]:
         if m["edge"] < 3 or m["edgeWidth"] < 1:
             errors.append(f"status contrast: {where} edge {m['edge']:.2f}:1 at {m['edgeWidth']}px against ground, paper and band (needs 3:1, at least 1px)")
         if not m["drawing"]:
-            errors.append(f"status contrast: {where} does not match AE's circle geometry, status colours and non-scaling strokes")
-    errors.extend(check_planned_swatches(page))
+            errors.append(f"status contrast: {where} does not match the rising level geometry, status colours and non-scaling strokes")
+    errors.extend(check_level_swatches(page))
     barless = page.evaluate("() => {" + CONTRAST_JS + STATUS_DRAWING_JS + " return [...document.querySelectorAll('.sw.st-none_identified')].filter(n => n.getClientRects().length && !measureStatusDrawing(n.querySelector('svg > circle'), 'none_identified').drawing).length; }")
     if barless:
         errors.append(f"status contrast: {barless} none-identified swatches lack AE's grey ring with centre bar")
@@ -5438,24 +5442,24 @@ def check_status_contrast(page) -> list[str]:
     return errors
 
 
-def check_planned_swatches(page) -> list[str]:
-    """Every visible planned swatch has AE's orange ring and centre disc, with radius 24/46 of the outer."""
+def check_level_swatches(page) -> list[str]:
+    """Every visible proposed or planned swatch fills one or two thirds of its height beneath an orange ring."""
     errors = []
     errors.extend(page.evaluate("() => {" + CONTRAST_JS + STATUS_DRAWING_JS + """
       const bad = new Set();
-      document.querySelectorAll('.sw.st-planned').forEach(n => {
+      document.querySelectorAll('.sw.st-planned, .sw.st-proposed').forEach(n => {
         if (!n.getClientRects().length) return; // hidden content is measured when shown
-        const svg = n.querySelector('svg'), outer = svg && svg.querySelector('circle');
-        if (!svg || svg.getAttribute('viewBox') !== '0 0 100 100' || getComputedStyle(svg).overflow !== 'visible' || !outer || +outer.getAttribute('r') !== 46 || !measureStatusDrawing(outer, 'planned').drawing) bad.add((n.closest('[id]') || {}).id || 'page');
+        const status = n.classList.contains('st-planned') ? 'planned' : 'proposed', svg = n.querySelector('svg'), outer = svg && svg.querySelector('circle');
+        if (!svg || svg.getAttribute('viewBox') !== '0 0 100 100' || getComputedStyle(svg).overflow !== 'visible' || !outer || +outer.getAttribute('r') !== 46 || !measureStatusDrawing(outer, status).drawing) bad.add(status + ' swatch in ' + ((n.closest('[id]') || {}).id || 'page'));
       });
-      return [...bad].map(id => "status contrast: a planned swatch in " + id + " lacks AE's circle, 24/46 centre or unclipped strokes");
+      return [...bad].map(where => "status contrast: a " + where + " lacks its rising level, continuous orange ring or unclipped strokes");
     }"""))
     return errors
 
 
 def check_status_states(page) -> list[str]:
     """A hovered or keyboard-focused map dot keeps its whole status mark: the highlight draws the same mark (class,
-    fill, stroke colour and width, half-disc, planned centre or grey bar) larger, with an ink ring around it; focus also shows a ring
+    fill, stroke colour and width, rising level or grey bar) larger, with an ink ring around it; focus also shows a ring
     on the target. The same holds for the selected state's highlight."""
     errors = []
     page.mouse.move(0, 0)
@@ -5469,7 +5473,7 @@ def check_status_states(page) -> list[str]:
               const dot = svg && svg.querySelector(':scope > g > .dot.st-' + status); if (!dot) return '';
               let t = dot.nextElementSibling; while (t && !t.matches('.tgt')) t = t.nextElementSibling;
               const look = n => { const s = getComputedStyle(n); return [n.getAttribute('class'), s.fill, s.stroke, s.strokeWidth, s.vectorEffect].join(' | '); };
-              const detail = n => n.nextElementSibling && n.nextElementSibling.matches('.status-centre, .status-half, .status-bar') ? look(n.nextElementSibling) : '';
+              const detail = n => { const before = n.previousElementSibling, after = n.nextElementSibling; return before && before.matches('.status-level') ? look(before) : after && after.matches('.status-bar') ? look(after) : ''; };
               const box = t.getBoundingClientRect(), at = { bubbles: true, clientX: box.left + box.width / 2, clientY: box.top + box.height / 2 };
               if (how === 'hover') t.dispatchEvent(new MouseEvent('mousemove', at));
               else if (how === 'focus') t.focus();
@@ -9866,7 +9870,7 @@ def interaction_pass(browser, base_url: str, dist: Path, data: dict, screenshots
             require(False, "expanded wrapped rows: " + error)
         for error in check_hit_targets(page):
             require(False, "expanded content: " + error)
-    for error in check_planned_swatches(page):
+    for error in check_level_swatches(page):
         require(False, "expanded content: " + error)
     for check in (
         *((check_baselines_and_rhythm, check_citations) if theme == "light" else ()),
