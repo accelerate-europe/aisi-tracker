@@ -12,7 +12,7 @@ from urllib.error import HTTPError
 
 import pytest
 
-from scripts import monitor_sources as monitor
+from scripts import monitor_digest, monitor_sources as monitor
 from scripts import snapshot_sources, verify_excerpts
 from test_monitor_sources import OLD, URL, page
 
@@ -280,6 +280,108 @@ def test_fallback_404_is_not_terminal(run):
     run.responses.update(headless=404, jina=404, wayback=OLD)
     assert run.run() == 0
     assert run.rows()[0]["class"] == "archived"
+
+
+@pytest.mark.parametrize("status", [404, 410])
+@pytest.mark.parametrize("route", ["headless", "jina", "wayback"])
+def test_direct_not_found_is_compared_when_a_fallback_recovers(run, status, route):
+    run.responses.update(direct=status, headless=status, jina=status)
+    run.responses[route] = OLD
+    assert run.run("--digest") == 0
+    row, = run.rows()
+    expected_class = "archived" if route == "wayback" else "trivial"
+    assert (row["class"], row["route"], row["reason"]) == (expected_class, route, "quotes_kept")
+    assert all(q["in_checked_copy"] for q in row["quotes"])
+    assert row["attempts"][0]["http"] == status
+    assert row["attempts"][-1]["route"] == route
+    assert len(run.browsers) == 1
+    assert not run.digests[0]["gone"]
+
+
+def test_direct_not_found_can_be_a_confirmed_quotation_loss(run):
+    changed = OLD.replace(b"founded in 2024", b"founded in 2025")
+    run.responses.update(direct=404, headless=changed, jina=changed)
+    assert run.run() == 0
+    row, = run.rows()
+    assert (row["class"], row["reason"], row["route"]) == ("substantive", "quote_lost", "headless+jina")
+
+
+@pytest.mark.parametrize("status", [404, 410])
+def test_not_found_on_every_route_is_named_in_digest_and_report_triage(run, status):
+    archive = "https://web.archive.org/web/20260102030405/" + URL
+    run.data["sources"][0]["archive_url"] = archive
+    run.write_data()
+    run.responses.update(direct=status, headless=status, jina=status, wayback=status)
+    assert run.run("--digest") == 0
+    row, = run.rows()
+    assert row["class"] == "gone"
+    assert [a["route"] for a in row["attempts"]] == list(monitor.ROUTES)
+    _, body = monitor_digest.build(run.digests[0])
+    assert len(body) <= monitor_digest.BODY_LIMIT
+    assert not monitor_digest.URL.search(body)
+    digest_triage = body.split("Sources not found (triage):\n", 1)[1]
+    assert digest_triage.splitlines() == [f"src0 (HTTP {status}, direct)", str(run.report / "monitor.md")]
+    assert run.digests[0]["gone"] == [{"source_id": "src0", "reason": f"HTTP {status}", "route": "direct"}]
+    report_triage = (run.report / "monitor.md").read_text().split("## Sources not found (triage)\n", 1)[1].split("\n## ", 1)[0]
+    for detail in ("src0", "News", URL, "2 excerpts", archive):
+        assert detail in report_triage
+    for route in monitor.ROUTES:
+        assert f"{route}: gone / HTTP {status}" in report_triage
+
+
+def test_direct_not_found_with_unavailable_fallbacks_still_needs_triage(run):
+    run.responses["direct"] = 404
+    run.busy = True
+    assert run.run("--digest") == 0
+    row, = run.rows()
+    assert row["class"] == "gone"
+    report = (run.report / "monitor.md").read_text()
+    for detail in ("direct: gone / HTTP 404", "headless: failed / browser busy", "jina: blocked / HTTP 403", "wayback: failed / no_capture"):
+        assert detail in report
+    assert run.digests[0]["gone"][0]["reason"] == "HTTP 404"
+
+
+def test_fallback_tool_error_keeps_direct_not_found_in_triage(run):
+    run.responses["direct"] = 404
+
+    def broken(route, url):
+        if route == "jina":
+            raise ValueError("bad fallback response")
+
+    run.on_fetch = broken
+    assert run.run("--digest") == 0
+    row, = run.rows()
+    assert row["class"] == "gone"
+    assert "jina: failed / tool error: ValueError: bad fallback response" in (run.report / "monitor.md").read_text()
+    assert run.digests[0]["gone"][0]["reason"] == "HTTP 404"
+
+
+def test_unresolved_host_keeps_direct_gone_without_fallbacks(run):
+    run.responses["direct"] = {"status": "unreachable", "error": "getaddrinfo failed"}
+    assert run.run() == 0
+    row, = run.rows()
+    assert (row["class"], row["reason"]) == ("gone", "host does not resolve")
+    assert [c[0] for c in run.calls] == ["direct"]
+    assert not run.browsers
+
+
+def test_old_direct_gone_log_is_resumed_without_rewriting(run, monkeypatch):
+    def old_check(args, selected, log, start, *unused):
+        for source in selected:
+            result = {"route": "direct", "observation": "none", "class": "gone", "reason": "HTTP 404"}
+            log.record(start["run_id"], start["dataset_revision"], source, result)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(monitor, "check_sources", old_check)
+        assert run.run() == 0
+    before = (run.checks / "checks.jsonl").read_bytes()
+    assert run.resume("--digest") == 0
+    assert (run.checks / "checks.jsonl").read_bytes() == before
+    assert not run.calls and not run.browsers
+    _, body = monitor_digest.build(run.digests[0])
+    assert len(body) <= monitor_digest.BODY_LIMIT
+    assert not monitor_digest.URL.search(body)
+    assert "Sources not found (triage):\nsrc0 (HTTP 404, direct)" in body
 
 
 def test_browser_busy_attempt_and_one_batch(run):

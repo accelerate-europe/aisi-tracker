@@ -19,6 +19,19 @@ def no_requests(monkeypatch):
     monkeypatch.setattr(urllib.request, "urlopen", forbidden)
 
 
+@pytest.fixture(autouse=True)
+def check_every_digest_body(monkeypatch):
+    build = digest.build
+
+    def checked(summary):
+        title, body = build(summary)
+        assert len(body) <= digest.BODY_LIMIT
+        assert not digest.URL.search(body)
+        return title, body
+
+    monkeypatch.setattr(digest, "build", checked)
+
+
 @pytest.fixture
 def summary():
     return {
@@ -59,25 +72,25 @@ def test_full_summary(summary):
     assert body.splitlines() == [
         "Run 20261110T050000Z-abcdef",
         "Dataset 1.2.3 (e8389e6); 13.8 minutes",
-        "substantive 8, gone 6, trivial 317, unchanged 699, archived 2, blocked 64, failed 93, skipped 6",
+        "substantive 8, not found (triage) 6, trivial 317, unchanged 699, archived 2, blocked 64, failed 93, skipped 6",
         "Live-unchecked 159 (8 Nov 188, 10 Nov 157; target under 100)",
         "Decided by fallback: headless 3, jina 4, wayback 2",
         "Substantive:",
         "src-changed (quote_lost, headless+jina)",
-        "Gone:",
-        "src-gone (HTTP 404, direct)",
         "Unconfirmed:",
         "src-archive (archive_quote_missing, wayback)",
         "src-partial (fallback_quote_unconfirmed, jina)",
         "next_check due: 6 (GB, FR, DE, IT, ES)",
         "Not complete: resume with --resume 20261110T050000Z-abcdef",
         "Error: monitor stopped",
+        "Sources not found (triage):",
+        "src-gone (HTTP 404, direct)",
         "work/monitor/monitor.md",
     ]
     assert len(body) <= 1500
 
 
-@pytest.mark.parametrize("group", ["substantive", "gone", "unconfirmed"])
+@pytest.mark.parametrize("group", ["substantive", "unconfirmed"])
 def test_at_most_eight_sources(summary, group):
     summary[group] = [
         {"source_id": f"src-{i:02}", "reason": "quote_lost", "route": "direct"}
@@ -152,7 +165,8 @@ def test_baselines_and_routes_use_summary_values(summary):
 
 @pytest.mark.parametrize("reason", ["quote_lost", "long failure " * 200])
 def test_large_lists_keep_body_short_and_preserve_tail(summary, reason):
-    for group in ("substantive", "gone", "unconfirmed"):
+    summary["gone"] = []
+    for group in ("substantive", "unconfirmed"):
         summary[group] = [
             {"source_id": f"{group}-source-{i:03}", "reason": reason, "route": "headless"}
             for i in range(100)
@@ -160,7 +174,7 @@ def test_large_lists_keep_body_short_and_preserve_tail(summary, reason):
     summary["error"] = "failure\n" * 200
     _, body = digest.build(summary)
     assert len(body) <= 1500
-    for group in ("substantive", "gone", "unconfirmed"):
+    for group in ("substantive", "unconfirmed"):
         section = body.split(group.capitalize() + ":\n", 1)[1]
         rows = section.splitlines()
         visible = sum(row.startswith(f"{group}-source-") for row in rows)
@@ -170,6 +184,51 @@ def test_large_lists_keep_body_short_and_preserve_tail(summary, reason):
     assert "Not complete: resume with --resume 20261110T050000Z-abcdef" in body
     assert "Error: failure failure" in body
     assert body.endswith("...\nwork/monitor/monitor.md")
+
+
+@pytest.mark.parametrize("count", [12, 120])
+def test_all_triage_ids_survive_shortening_other_sections_and_fixed_lines(summary, count):
+    summary["gone"] = [
+        {"source_id": f"src-{i:03}", "reason": "long failure " * 200, "route": "direct"}
+        for i in reversed(range(count))
+    ]
+    summary["baselines"] = [["old run " * 1000, 100]]
+    for group in ("substantive", "unconfirmed"):
+        summary[group] = [{"source_id": f"{group}-{i}", "reason": "quote_lost", "route": "headless"} for i in range(100)]
+    _, body = digest.build(summary)
+    triage = body.split("Sources not found (triage):\n", 1)[1]
+    assert [line.split(" (", 1)[0] for line in triage.splitlines()[:-1]] == [f"src-{i:03}" for i in range(count)]
+    assert "and " not in triage
+    assert body.endswith(summary["report"])
+
+
+def test_triage_ids_that_do_not_fit_have_an_explicit_report_count(summary):
+    ids = [f"src-{i:04}" for i in range(400)]
+    summary["gone"] = [{"source_id": sid, "reason": "HTTP 404", "route": "direct"} for sid in reversed(ids)]
+    _, body = digest.build(summary)
+    triage = body.split("Sources not found (triage):\n", 1)[1].splitlines()
+    visible = [line.split(" (", 1)[0] for line in triage if line.startswith("src-")]
+    assert 0 < len(visible) < len(ids)
+    assert visible == ids[:len(visible)]
+    assert triage[-2] == f"and {len(ids) - len(visible)} more in the report"
+    assert triage[-1] == summary["report"]
+    one_more = ["Sources not found (triage):", *ids[:len(visible) + 1],
+                f"and {len(ids) - len(visible) - 1} more in the report", summary["report"]]
+    assert len("\n".join(one_more)) > digest.BODY_LIMIT
+
+
+@pytest.mark.parametrize("url_tail", ["", "private" * 400])
+def test_urls_are_removed_from_all_digest_sections_before_shortening(summary, url_tail):
+    url = "https://private.example/" + url_tail
+    summary["error"] = "request failed: " + url
+    summary["reread_alerts"] = ["source not reached: " + url]
+    summary["baselines"] = [[url, 100]]
+    for group in ("substantive", "gone", "unconfirmed"):
+        summary[group][0]["reason"] = "request failed: " + url
+    _, body = digest.build(summary)
+    assert "<url>" in body
+    assert "private.example" not in body
+    assert body.endswith(summary["report"])
 
 
 def test_source_details_do_not_include_personal_fields(summary):

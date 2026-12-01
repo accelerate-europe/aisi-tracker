@@ -38,7 +38,7 @@ def _source_lines(heading: str, rows: list[dict], shown: int) -> list[str]:
 
 
 def build(summary: dict) -> tuple[str, str]:
-    """Return a plain digest, reserving room for totals, errors and the report path."""
+    """Keep the digest within its budget, shortening triage IDs last and naming any omissions."""
     run_id = summary["run_id"]
     run_date = date.fromisoformat(run_id.split("T", 1)[0]).isoformat()
     title = f"AISI monitor {run_date}"
@@ -55,7 +55,7 @@ def build(summary: dict) -> tuple[str, str]:
         f"Dataset {revision['version']} ({commit}); {summary['seconds'] / 60:.1f} minutes",
     ]
     counts = ", ".join(
-        f"{name} {summary['counts'][name]}"
+        f"{'not found (triage)' if name == 'gone' else name} {summary['counts'][name]}"
         for name in CLASSES if summary["counts"].get(name)
     )
     if counts:
@@ -75,7 +75,7 @@ def build(summary: dict) -> tuple[str, str]:
         (name.capitalize(), sorted(summary[name], key=lambda r: (
             r["source_id"], r["reason"], r["route"],
         )))
-        for name in ("substantive", "gone", "unconfirmed")
+        for name in ("substantive", "unconfirmed")
     ]
     shown = [min(8, len(rows)) for _, rows in groups]
     tail = []
@@ -88,7 +88,7 @@ def build(summary: dict) -> tuple[str, str]:
     alerts = summary.get("reread_alerts", [])
     if alerts:
         tail.append(f"Re-read alerts: {len(alerts)}")
-        tail.extend(alert if len(alert) <= 120 else alert[:117] + "..." for alert in alerts[:3])
+        tail.extend(alert if len(alert) <= 120 else alert[:117] + "..." for alert in map(_safe, alerts[:3]))
     due = summary["next_checks_due"]
     if due:
         # Keep the caller's due-date order; the monitor breaks ties by jurisdiction ID.
@@ -96,30 +96,61 @@ def build(summary: dict) -> tuple[str, str]:
     if not summary["complete"]:
         tail.append(f"Not complete: resume with --resume {run_id}")
     if error is not None:
-        detail = " ".join(error.split())
+        detail = _safe(" ".join(error.split()))
         if len(detail) > 240:
             detail = detail[:237] + "..."
         tail.append("Error: " + detail)
-    tail.append(summary["report"])
+    report = _safe(summary["report"])
+    if len(report) > BODY_LIMIT // 2:
+        report = report[: BODY_LIMIT // 2 - 3] + "..."
+    gone = sorted(summary["gone"], key=lambda r: (r["source_id"], r["reason"], r["route"]))
+    ids = [_safe(row["source_id"]) for row in gone]
+
+    def triage_lines(count: int) -> list[str]:
+        if not gone:
+            return []
+        result = ["Sources not found (triage):", *ids[:count]]
+        if count < len(ids):
+            result.append(f"and {len(ids) - count} more in the report")
+        return result
+
+    # Reserve IDs and the report path before spending any space on the rest of the summary.
+    count = len(ids)
+    triage = triage_lines(count)
+    while len("\n".join([*triage, report])) > BODY_LIMIT:
+        count -= 1
+        triage = triage_lines(count)
+    budget = BODY_LIMIT - len("\n".join([*triage, report])) - 1
 
     while True:
         sections = [
             _source_lines(heading, rows, count)
             for (heading, rows), count in zip(groups, shown, strict=True)
         ]
-        body = "\n".join(lines + [line for section in sections for line in section] + tail)
-        if len(body) <= BODY_LIMIT:
-            return title, body
+        body = _safe("\n".join(lines + [line for section in sections for line in section] + tail))
+        if len(body) <= budget:
+            break
         if not any(shown):
-            # Only fixed lines are left: cut them, keeping the report path last.
-            report = tail[-1][: BODY_LIMIT // 2]
-            return title, body[: BODY_LIMIT - len(report) - 5].rstrip() + "\n...\n" + report
+            body = body[: budget - 4].rstrip() + "\n..." if budget >= 4 else ""
+            break
         # Shorten the largest section first, retaining an explicit omitted count.
         largest = max(
             (i for i, count in enumerate(shown) if count),
             key=lambda i: len("\n".join(sections[i])),
         )
         shown[largest] -= 1
+
+    prefix = [body] if body else []
+    remaining = BODY_LIMIT - len("\n".join([*prefix, *triage, report]))
+    for i, row in enumerate(gone[:count]):
+        detail = " ".join(_safe(f"{row['reason']}, {row['route']}").split())
+        if len(detail) > 80:
+            detail = detail[:77] + "..."
+        suffix = f" ({detail})"
+        if len(suffix) <= remaining:
+            triage[i + 1] += suffix
+            remaining -= len(suffix)
+    return title, "\n".join([*prefix, *triage, report])
 
 
 COMMAND = "AISI_DIGEST_COMMAND"

@@ -9,7 +9,8 @@ requests are followed by headless Chromium, jina and Wayback when necessary:
 - substantive: a bound quotation the cited copy carries is missing from the new copy
   (``quote_lost``), or, for a like-for-like copy without such quotations, no long run of
   the cited text survives (``text_changed``).
-- gone: HTTP 404 or 410, or the host no longer resolves.
+- gone: HTTP 404 or 410 with no recovery through the fallback routes (needs triage),
+  or the host no longer resolves.
 - blocked: the site refuses automated readers (401, 403, 429, 451, challenge, login,
   error, JavaScript or cookie shells, or a near-empty response carrying no quotation).
 - failed: transient or tool failures (timeouts, 5xx, too large, unparseable, no cited copy).
@@ -322,7 +323,7 @@ def citing_records(data: dict) -> dict[str, list[str]]:
 
 
 def fetch_class(meta: dict) -> tuple[str | None, str]:
-    """Class decided by the fetch alone (gone, blocked, failed), or None to compare."""
+    """One route's class (gone, blocked, failed), or None to compare; HTTP gone needs fallbacks."""
     status, error = meta.get("status", ""), meta.get("error") or ""
     if not error and isinstance(meta.get("http_status"), int):
         error = f"HTTP {meta['http_status']}"
@@ -924,6 +925,16 @@ def discovery_queue(data: dict) -> list[dict]:
     return sorted(rows, key=lambda r: (r["last_search"] or "", r["id"]))
 
 
+def triage_entry(row: dict, source: dict) -> dict:
+    attempts = row.get("attempts", [])
+    reason = "; ".join(f"{a['route']}: {a['class']} / {a['reason']}" for a in attempts)
+    return {
+        "source_id": row["source_id"], "title": source["title"], "url": row["url"],
+        "reason": reason or f"{row['route']}: {row['reason']}", "route": row["route"],
+        "excerpts": len(source.get("excerpts", [])), "archive_url": source.get("archive_url"),
+    }
+
+
 def markdown(report: dict, sources: dict[str, dict], cites: dict[str, list[str]]) -> str:
     rows = report["sources"]
     counts = report["counts"]
@@ -1003,15 +1014,14 @@ def markdown(report: dict, sources: dict[str, dict], cites: dict[str, list[str]]
             f"- [{src['title']}]({r['url']}) (`{r['source_id']}`): "
             f"cited by {where}"
         )
-    out += ["", "## Gone", ""]
+    out += ["", "## Sources not found (triage)", ""]
     gone = [r for r in rows if r["class"] == "gone"]
     if not gone:
         out.append("None.")
     for r in gone:
-        src = sources[r["source_id"]]
-        archive = f", [archive]({src['archive_url']})" if src.get("archive_url") else ""
-        n = len(src.get("excerpts", []))
-        out.append(f"- [{src['title']}]({r['url']}) (`{r['source_id']}`): {r['reason']}; {n} excerpts{archive}")
+        entry = triage_entry(r, sources[r["source_id"]])
+        archive = f", [archive]({entry['archive_url']})" if entry["archive_url"] else ""
+        out.append(f"- [{entry['title']}]({entry['url']}) (`{entry['source_id']}`): {entry['reason']}; {entry['excerpts']} excerpts{archive}")
     blocked = [r for r in rows if r["class"] == "blocked"]
     hosts = Counter(urlsplit(r["url"]).netloc for r in blocked)
     reasons = Counter(r["reason"] for r in blocked)
@@ -1231,7 +1241,11 @@ def check_sources(args, selected: list[dict], log: CheckLog, start: dict, contro
     fallback = ROOT / "work/snapshots"
     pending = []
     for source, result in direct_results(selected, direct, args.directory, fallback, args.workers, control, sources):
-        if result["class"] in {"blocked", "failed"} and result["route"] == "direct" and not result.get("_terminal"):
+        # Sites can return 404/410 to automated requests while serving the page in a browser.
+        needs_fallback = result["class"] in {"blocked", "failed"} or (
+            result["class"] == "gone" and GONE_HTTP.fullmatch(result["reason"])
+        )
+        if needs_fallback and result["route"] == "direct" and not result.get("_terminal"):
             pending.append((source, result))
         else:
             result["attempts"] = [attempt(result)] if result["route"] == "direct" else []
@@ -1262,6 +1276,9 @@ def check_sources(args, selected: list[dict], log: CheckLog, start: dict, contro
             result = finish_routes(source, cited, plain, rendered, jina, archive, sources)
         except Exception as exc:  # noqa: BLE001 - journal writes deliberately remain outside this handler
             result = source_failure(source, "headless", exc, [attempt(plain)])
+        if plain["class"] == "gone" and result.get("_terminal"):
+            # A broken fallback tool leaves the direct not-found result needing triage too.
+            result = {**plain, "attempts": result["attempts"]}
         log.record(start["run_id"], start["dataset_revision"], source, result)
 
 
