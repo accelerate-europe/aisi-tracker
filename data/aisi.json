@@ -13618,7 +13618,7 @@
       "id": "BY",
       "name": "Belarus",
       "institute_id": null,
-      "summary": "No qualifying institute identified. The communications ministry describes forming a 'national AI contour' (infrastructure) and holds an annual AI forum; no safety or testing body is named.",
+      "summary": "No qualifying institute identified. The communications ministry describes forming a 'national AI contour' (infrastructure) and reports on the fifth international AI forum at the Academy of Sciences; no safety or testing body is named.",
       "next_check": {
         "date": "2027-02-15",
         "reason": "Routine re-check on a two-year rotation of states with no reported plans."
@@ -14138,7 +14138,7 @@
         "kz-akorda-ai-council-2026-10",
         "kz-harvard-hsil-2026"
       ],
-      "notes": "kaisi.kz uses the name 'Kazakhstan AI Safety Institute' and describes research on the safety of advanced models; no national government designation was found. The AI Law (November 2025) provides for audits of AI systems by independent auditors.\n\nThe ministry's 14 October briefing was retrieved directly in Russian, alongside the English account on memleket.kz and the current Russian AI Law. The ministry distinguishes its rules and coordination functions from audits carried out by independent specialists and organisations. This supports keeping the ministry department as a related body. KAISI's retained archive describes research on the safety of advanced models and risk mitigation, but no national government designation was found in Kazakh, Russian or English searches. Its live and about pages could not be read reliably. The earlier private non-profit description and staff range were not reverified; the retained home-page copy does not itself establish them. These limits leave the KAISI designation question open.\n\nThe KazNIC registry record retrieved on 21 October 2026 showed the status server hold and registration expiry on 1 October 2026. On 2 November 2026 the same registry lookup stated that kaisi.kz does not exist in the registry, and www.kaisi.kz did not resolve. This does not establish whether KAISI still operates or has moved; its government designation remains unverified.",
+      "notes": "kaisi.kz uses the name 'Kazakhstan AI Safety Institute' and describes research on the safety of advanced models; no national government designation was found. The AI Law (November 2025) provides for audits of AI systems by independent auditors.\n\nThe ministry's 14 October briefing was retrieved directly in Russian, alongside the English account on memleket.kz and the current Russian AI Law. The ministry distinguishes its rules and coordination functions from audits carried out by independent specialists and organisations. This supports keeping the ministry department as a related body. KAISI's retained archive describes research on the safety of advanced models and risk mitigation, but no national government designation was found in Kazakh, Russian or English searches. Its live and about pages could not be read reliably. The earlier private non-profit description and staff range were not reverified; the retained home-page copy does not itself establish them. These limits leave the KAISI designation question open.\n\nThe KazNIC registry record retrieved on 21 October 2026 showed the status server hold and registration expiry on 1 October 2026. This does not establish whether KAISI still operates or has moved; its government designation remains unverified.",
       "region": {
         "id": "142",
         "name": "Asia",
@@ -14166,13 +14166,13 @@
       ],
       "next_check": {
         "date": "2027-01-15",
-        "reason": "Check whether KAISI still operates or has moved now that the KazNIC registry no longer lists kaisi.kz (2 November 2026); check whether Kazakhstan's AI initiative for the December 2026 G20 summit or AI Development Council proposals name a body to evaluate advanced models."
+        "reason": "Check whether KAISI still operates or has moved now that its kaisi.kz registration has expired (1 October 2026); check whether Kazakhstan's AI initiative for the December 2026 G20 summit or AI Development Council proposals name a body to evaluate advanced models."
       },
       "closest_body": {
         "name": "Kazakhstan AI Safety Institute (KAISI)",
         "stage": "exists",
         "gap": "designation",
-        "note": "The retained website archive presents KAISI as an institute researching advanced-AI capabilities and behaviour and testing risk mitigations. No government assignment was identified. Existence and function are self-described; the live home and about pages could not be reverified. Harvard's Health Systems Innovation Lab lists the Kazakhstan AI Safety Institute as the Astana hub of its 2026 hackathon, scheduled for 10 and 11 April 2026. Whether KAISI still operates after its domain was removed from the registry (by 2 November 2026) is unconfirmed.",
+        "note": "The retained website archive presents KAISI as an institute researching advanced-AI capabilities and behaviour and testing risk mitigations. No government assignment was identified. Existence and function are self-described; the live home and about pages could not be reverified. Harvard's Health Systems Innovation Lab lists the Kazakhstan AI Safety Institute as the Astana hub of its 2026 hackathon, scheduled for 10 and 11 April 2026. Whether KAISI still operates after its domain registration expired on 1 October 2026 is unconfirmed.",
         "source_ids": [
           "kz-kaisi",
           "kz-harvard-hsil-2026",
@@ -14609,7 +14609,7 @@
       "name": "Serbia",
       "kind": "state",
       "institute_id": null,
-      "summary": "No qualifying institute identified. The 2025-2030 AI strategy is a development umbrella document and a separate AI law is still to come.",
+      "summary": "No qualifying institute identified. The 2025-2030 AI strategy is a development umbrella document, which the government calls a starting foundation for other legislative and planning documents on AI.",
       "next_check": {
         "date": "2028-01-15",
         "reason": "Routine re-check on a two-year rotation of states with no reported plans."
@@ -14702,11 +14702,11 @@
       "name": "Russia",
       "kind": "state",
       "institute_id": null,
-      "summary": "No qualifying institute identified. Law 243-FZ (26 Jul 2026) makes national or sovereign status for large models conditional on a government-run compliance check against Russian law and traditional values; draft by-laws discussed in August 2026 would have accredited labs run the checks. This is a compliance check for a voluntary status, not a safety-evaluation institute.",
+      "summary": "No qualifying institute identified. Law 243-FZ of 26 July 2026 supports the development of AI technologies. A press report of August 2026 says draft by-laws would have accredited labs check large models seeking national or sovereign status for compliance with Russian law and traditional values, with the digital ministry deciding on the status. This is a compliance check for a voluntary status, not a safety-evaluation institute.",
       "related_bodies": [
         {
           "name": "Ministry of Digital Development: draft model-check scheme",
-          "role": "According to a single press source, the draft provides for accredited-lab checks of models seeking national or sovereign status under Law 243-FZ, for legal and values compliance, and by-laws were still in inter-agency agreement as of August 2026.",
+          "role": "According to a single press source, the draft provides for accredited-lab checks of models seeking national or sovereign status, for legal and values compliance, and the package of documents was still being agreed as of August 2026.",
           "counts_as_aisi": false,
           "source_ids": [
             "ru-antimalware"
@@ -18891,7 +18891,7 @@
       "id": "PE",
       "name": "Peru",
       "kind": "state",
-      "summary": "No qualifying institute identified. Peru has an AI law with a regulation in force from January 2026 and a 2026-2030 national strategy, run from the digital transformation secretariat.",
+      "summary": "No qualifying institute identified. Peru has an AI law with a regulation in force from January 2026 and a 2026-2030 national strategy approved by a resolution of the Presidency of the Council of Ministers, whose digital government secretariat administers the state AI catalogue.",
       "next_check": {
         "date": "2027-11-15",
         "reason": "Routine re-check on a two-year rotation of states with no reported plans."
@@ -18956,7 +18956,7 @@
       "related_bodies": [
         {
           "name": "Secretaría de Gobierno y Transformación Digital (PCM)",
-          "role": "It leads AI policy, the national strategy and the state AI catalogue; no model evaluation mandate was found.",
+          "role": "It administers the state AI catalogue; no model evaluation mandate was found.",
           "counts_as_aisi": false,
           "source_ids": [
             "pe-catalogo-ia"
@@ -18995,7 +18995,7 @@
     {
       "id": "PY",
       "name": "Paraguay",
-      "summary": "No qualifying institute identified. Paraguay has a draft national AI roadmap built on UNESCO's readiness assessment, and a risk-based AI bill has been in the Senate since 2025.",
+      "summary": "No qualifying institute identified. The ICT ministry has presented a national AI roadmap and its UNESCO-based readiness assessment, and a risk-based AI bill has been in the Senate since 2025.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -19173,7 +19173,7 @@
           "id": "related_bodies-25e12af5dc0252718ec83600ee8d161f"
         }
       ],
-      "notes": "The government's account of the AI Impact Summit announced a forthcoming UNESCO AI Readiness Assessment. The August start and absence of a dedicated strategy or regulator remain based on the cited foreign account; no evaluation institute was found. Earlier narrative searches covered Dutch and English and surfaced the 2023-2030 National Digital Strategy without opening it; only the Dutch query is retained in the structured search log. A UNESCO consultant notice was title-only.",
+      "notes": "The government's account of the AI Impact Summit announced a forthcoming UNESCO AI Readiness Assessment. UNESCO's account dates the start to 27 August 2026; the absence of a dedicated strategy or regulator is our search finding, and no evaluation institute was found. Earlier narrative searches covered Dutch and English and surfaced the 2023-2030 National Digital Strategy without opening it; only the Dutch query is retained in the structured search log. A UNESCO consultant notice was title-only.",
       "next_check": {
         "date": "2027-04-16",
         "reason": "Check for the readiness report and any resulting AI policy."
@@ -25622,7 +25622,7 @@
       ],
       "related_bodies": [
         {
-          "name": "Ministry of Posts, Telecommunications and the Digital Economy",
+          "name": "Ministry in charge of Information and Communication Technologies",
           "role": "It validated the national AI roadmap with UNDP; it owns the policy. This was reported by Ecofin Agency.",
           "counts_as_aisi": false,
           "source_ids": [
@@ -29097,7 +29097,7 @@
         "za-pq5301-reply-2026",
         "za-techcentral-ai-policy-2026"
       ],
-      "notes": "The withdrawn draft proposed a National AI Safety Institute. Cabinet supported revising the policy in May 2026; no adopted replacement establishing such an institute was identified.\n\nThe communications department is revising the national AI policy and developing implementation roadmaps alongside it, the science department reported on 3 November 2026; the communications minister's reply to a parliamentary question, dated 14 October, aims to submit a revised policy to Cabinet by March 2027, and TechCentral reported on 29 October that the drafting team has a deadline of 30 November to submit to the minister, by which it must complete the revised policy and a discussion document.",
+      "notes": "The withdrawn draft proposed a National AI Safety Institute. Cabinet's statement on its meetings of 13 May and 3 June 2026 supported revising the policy; no adopted replacement establishing such an institute was identified.\n\nThe communications department is revising the national AI policy and developing implementation roadmaps alongside it, the science department reported on 3 November 2026; the communications minister's reply to a parliamentary question, dated 14 October, aims to submit a revised policy to Cabinet by March 2027, and TechCentral reported on 29 October that the drafting team has a deadline of 30 November to submit to the minister, by which it must complete the revised policy and a discussion document.",
       "region": {
         "id": "002",
         "name": "Africa",
@@ -34900,7 +34900,7 @@
           "kind": "function",
           "code": "certification",
           "basis": "mandate",
-          "text": "Is tasked with conformity assessments and tests of AI systems referred to in Article 74(1) of the AI Act that are classified as high-risk and subject to third-party conformity assessment.",
+          "text": "Is tasked with conformity assessments and tests of AI systems referred to in Article 75(1) of the AI Act that are classified as high-risk and subject to third-party conformity assessment.",
           "source_ids": [
             "r5-eu-ai-act-article74"
           ]
@@ -37185,7 +37185,7 @@
           ],
           "lineage": "ai-agent-containment-guidelines",
           "attribution": "own_publication",
-          "attribution_note": "The institute's page says it is publishing the guidelines, developed by experts at the University of Toronto and the Vector Institute. The University of Toronto's announcement, published 30 November 2026, says they were released that Monday; the institute's listing shows a 20 November label.",
+          "attribution_note": "The institute's page says it is publishing the guidelines, developed by experts at the University of Toronto and the Vector Institute. The University of Toronto's announcement, published 30 November 2026, says they were released that Monday.",
           "qualifies_as": "none",
           "qualification_note": "Guidance; it does not itself report a qualifying evaluation, test result, benchmark or technical research result.",
           "credit": {
@@ -99783,6 +99783,14 @@
                 "id": "KZ"
               },
               "notes"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KZ"
+              },
+              "closest_body",
+              "note"
             ]
           ],
           "accessed": "2026-10-21"
