@@ -738,6 +738,23 @@ def test_off_card_fields_exclude_both_catalogue_links_and_field_citations():
         assert record_sources(record) == ["card"], field
 
 
+def test_latest_development_is_each_states_newest_news_group():
+    from scripts.published import publish
+
+    data = publish(json.loads((Path(__file__).parents[1] / "data/aisi.json").read_text()), strict=True)
+    latest = {j["id"]: j["display"]["latest_development"] for j in data["jurisdictions"]}
+    assert all(group is None or group["jurisdiction"] == jid for jid, group in latest.items())
+    # A state's newest group in the News section is its latest development: nothing newer is left out.
+    seen = set()
+    for group in data["dataset"]["display"]["developments"]:
+        if group["jurisdiction"] not in seen:
+            seen.add(group["jurisdiction"])
+            assert latest[group["jurisdiction"]] == group, group["jurisdiction"]
+    # A state with no dated timeline, funding or agreement record has none; older items come from beyond News's ten entries.
+    assert any(group is None for group in latest.values())
+    assert any(group is not None and group not in data["dataset"]["display"]["developments"] for group in latest.values())
+
+
 @pytest.mark.parametrize("field", ["claims", "functions"])
 def test_claim_and_function_sources_include_nested_links_and_field_citations(field):
     record = {field: [{"source_ids": ["nested"]}], "citations": {field: ["field-citation"]}}

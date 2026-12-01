@@ -1163,6 +1163,13 @@ def derive_display(published_data):
             ]
         ),
     }
+    # Each state's newest News group from the same selection (the map record's latest development); the full list is
+    # newest first, so a state's first group is its latest.
+    latest = {}
+    for group in recent_developments(data.get("jurisdictions", []), union, data.get("institutes", []), metadata.get("shared_claims", []), limit=None):
+        latest.setdefault(group["jurisdiction"], group)
+    for jurisdiction in data.get("jurisdictions", []):
+        jurisdiction["display"]["latest_development"] = latest.get(jurisdiction["id"])
     return data
 
 

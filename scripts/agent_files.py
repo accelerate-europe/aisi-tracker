@@ -69,7 +69,8 @@ def cited_ids(node) -> set[str]:
     if isinstance(node, dict):
         for key, value in node.items():
             if key.endswith("source_ids") and isinstance(value, list):
-                found.update(value)
+                # A News group's line_source_ids holds one list per line (jurisdiction display.latest_development).
+                found.update(s for item in value for s in (item if isinstance(item, list) else [item]))
             elif key == "citations" and isinstance(value, dict):
                 found.update(s for ids in value.values() for s in ids)
             else:

@@ -1460,7 +1460,8 @@
             "required": [
               "small_state",
               "advisory",
-              "source_links"
+              "source_links",
+              "latest_development"
             ],
             "additionalProperties": false,
             "properties": {
@@ -1472,6 +1473,17 @@
               },
               "source_links": {
                 "$ref": "#/$defs/source_ids"
+              },
+              "latest_development": {
+                "description": "The state's newest News group from the same selection as dataset.display.developments, without its ten-entry limit; null when the state has none. The map record shows it.",
+                "anyOf": [
+                  {
+                    "$ref": "#/properties/dataset/properties/display/properties/developments/items"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               }
             }
           }
