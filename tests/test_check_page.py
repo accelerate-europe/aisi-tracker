@@ -107,6 +107,27 @@ def rendered(tmp_path):
     return BeautifulSoup(html, "html.parser"), data, dist
 
 
+@pytest.mark.parametrize("region", ["Europe", "Americas", "Asia", "Africa", "Oceania", "World"])
+def test_headline_definition_term_required_in_every_region(region):
+    data = {"dataset": {"definition": "The institute definition.", "status_definitions": {}}}
+    html = '<p id="headline">' + "".join(
+        f'<span class="hl-version" data-region="{name}"><a class="g" href="#definition" aria-description="The institute definition." data-tip-link="Read the definition">AI\u00a0Security Institute</a></span>'
+        for name in ("Europe", "Americas", "Asia", "Africa", "Oceania", "World")
+    ) + '</p><section id="method-sec"><div class="section-body"><p id="definition">The institute definition. <a href="method.html#qualifying-body">The test in detail</a></p></div></section>'
+    soup = BeautifulSoup(html, "html.parser")
+    assert check_page.check_supporting_text(soup, data) == []
+    for attr, value in (("href", "#wrong"), ("class", ""), ("aria-description", "Wrong definition."), ("data-tip-link", "Wrong destination label"), ("tabindex", "-1")):
+        broken = copy.deepcopy(soup)
+        broken.select_one(f'[data-region="{region}"] a')[attr] = value
+        assert any(f"headline {region}:" in error for error in check_page.check_supporting_text(broken, data))
+    broken = copy.deepcopy(soup)
+    broken.select_one(f'[data-region="{region}"] a').unwrap()
+    assert any(f"headline {region}:" in error for error in check_page.check_supporting_text(broken, data))
+    broken = copy.deepcopy(soup)
+    broken.select_one(f'[data-region="{region}"] a').string = "AI Security Institute"
+    assert any(f"headline {region}:" in error for error in check_page.check_supporting_text(broken, data))
+
+
 def errors_for(rendered):
     soup, data, dist = rendered
     return check_page.check_dom(str(soup), data, dist, "http://127.0.0.1:8000/")

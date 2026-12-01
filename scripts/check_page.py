@@ -2622,14 +2622,14 @@ def check_headline(soup, data: dict) -> list[str]:
         region = version.get("data-region")
         if version.get_text().replace("\u00a0", " ") != expected_headline(data, region):
             errors.append(f"headline {region}: {version.get_text()!r} differs from the data {expected_headline(data, region)!r}")
-    # Owner's order: title and meta line in the header, then headline, definition, region chips with the search, then map and region list.
+    # Owner's order: title and meta line in the header, then headline, region chips with the search, then map and region list.
     header = soup.select_one("#top .measure")
     if not header or [c.name if c.name == "h1" else c.get("id") for c in header.find_all(recursive=False)] != ["h1", "updated"] or not header.find_next("section", class_="first"):
         errors.append("first screen: the header is not the title then the meta line, before the first screen")
     first = soup.select_one("section.first")
     order = [c.get("id") or " ".join(c.get("class") or []) for c in first.find_all(recursive=False) if c.name != "h2"] if first else []
-    if order[:4] != ["headline", "definition-link", "maptools", "explore"] or not soup.select_one("section.first .maptools #map-search") or not soup.select_one("section.first .maptools #region-chips"):
-        errors.append(f"first screen: expected headline, definition, region chips with the search, then map and list; got {order}")
+    if order[:3] != ["headline", "maptools", "explore"] or not soup.select_one("section.first .maptools #map-search") or not soup.select_one("section.first .maptools #region-chips"):
+        errors.append(f"first screen: expected headline, region chips with the search, then map and list; got {order}")
     return errors + errors_cell
 
 
@@ -2944,10 +2944,14 @@ def check_figure_grades(soup, data: dict) -> list[str]:
 def check_supporting_text(soup, data: dict) -> list[str]:
     """The headline links to the institute definition; Method shows the dataset definitions."""
     errors = []
-    definition = soup.select_one("#headline + #definition-link")
-    links = definition.select("a") if definition else []
-    if len(links) != 1 or links[0].get("href") != "#definition" or soup.find(id="definition") is None or not links[0].get_text(strip=True):
-        errors.append("under the headline there is not one link to an existing #definition")
+    for region in HEADLINE_WORDS:
+        version = soup.select_one(f'#headline .hl-version[data-region="{region}"]')
+        links = version.select('a.g[href="#definition"]') if version else []
+        if (len(links) != 1 or links[0].get_text() != "AI\u00a0Security Institute"
+                or tip_of(links[0]) != data["dataset"]["definition"]
+                or links[0].get("data-tip-link") != "Read the definition"
+                or links[0].get("tabindex", "0") != "0" or soup.find(id="definition") is None):
+            errors.append(f"headline {region}: the institute term must be a focusable glossary link to #definition with dataset.definition and 'Read the definition' in its tip")
     full = soup.select_one("#method-sec .section-body > #definition:first-child")
     links = full.select("a") if full else []
     texts = [t for t in full.find_all(string=True) if t.strip()] if full else []
@@ -5263,6 +5267,69 @@ def check_group_rows(browser, base_url: str) -> list[str]:
     return errors
 
 
+def check_headline_definition(browser, base_url: str, data: dict) -> list[str]:
+    """The headline term opens the shared tip by hover, focus and touch; both its tip link and saved link work."""
+    errors = []
+    selector = '#headline .hl-version.current a.g[href="#definition"]'
+    for width in (1440, 390):
+        touch = width == 390
+        for theme in ("light", "dark"):
+            page = themed_page(browser, theme, viewport={"width": width, "height": 900}, has_touch=touch, is_mobile=touch)
+            try:
+                hydrated(page, base_url)
+                page.evaluate("document.fonts.ready")
+                term = page.locator(selector)
+                label = f"headline definition {width}px {theme}"
+                if term.count() != 1:
+                    errors.append(f"{label}: no single definition term in the current headline")
+                    continue
+                decoration = term.evaluate("n => { const s = getComputedStyle(n); return [s.textDecorationLine, s.textDecorationStyle]; }")
+                if decoration != ["underline", "dotted"]:
+                    errors.append(f"{label}: the term has no dotted underline ({decoration})")
+                for action in (("tap",) if touch else ("hover", "focus")):
+                    page.keyboard.press("Escape")
+                    getattr(term, action)()
+                    tip = page.locator("#tip")
+                    link = tip.locator('a[href$="#definition"]')  # the tip writes the resolved URL; the hash checks below prove where it goes
+                    if not tip.is_visible():
+                        errors.append(f"{label}: {action} does not open the definition tip")
+                        continue
+                    text = tip.evaluate("n => [...n.childNodes].filter(c => c.nodeType === Node.TEXT_NODE).map(c => c.textContent).join('')")
+                    if text != data["dataset"]["definition"] or link.count() != 1 or link.inner_text() != "Read the definition":
+                        errors.append(f"{label}: {action} tip lacks dataset.definition or its 'Read the definition' link")
+                        continue
+                    if page.evaluate("location.hash") == "#definition":
+                        errors.append(f"{label}: {action} follows the term before the tip link is used")
+                    if action == "hover":
+                        link.hover()
+                        page.wait_for_timeout(500)
+                        if not tip.is_visible():
+                            errors.append(f"{label}: the definition tip closes before its link can be used")
+                    else:
+                        if touch:
+                            link.tap()
+                        else:
+                            link.focus()
+                            link.press("Enter")
+                        if page.evaluate("location.hash") != "#definition":
+                            errors.append(f"{label}: the tip link does not reach #definition")
+            finally:
+                page.close()
+    page = browser.new_page(viewport={"width": 390, "height": 900}, java_script_enabled=False)
+    try:
+        page.goto(base_url)
+        term = page.locator(selector)
+        if term.count() != 1:
+            errors.append("headline definition without scripting: no single saved definition link")
+        else:
+            term.click()
+            if page.evaluate("location.hash") != "#definition":
+                errors.append("headline definition without scripting: the term does not reach #definition")
+    finally:
+        page.close()
+    return errors
+
+
 def check_access_fixes(browser, base_url: str) -> list[str]:
     """Accessibility rules from the launch review: the table reflows at mid widths; list, search and map picks focus
     the record heading below the sticky bar (dots say they control the record); a search pick happens on click, not
@@ -5486,7 +5553,7 @@ def status_marks(page) -> list[dict]:
 
 def check_tooltip_cues(page) -> list[str]:
     """Visible tooltip terms and values must have focusable tooltips."""
-    got = page.evaluate("""() => [...document.querySelectorAll('abbr.g')].filter(n => n.getClientRects().length).map(n =>
+    got = page.evaluate("""() => [...document.querySelectorAll('abbr.g, a.g')].filter(n => n.getClientRects().length).map(n =>
       [n.textContent.trim().slice(0, 40), n.tabIndex === 0 && !!(n.dataset.tip || n.getAttribute('aria-description'))])""")
     return [f"tooltip cues: {text!r} has no focusable tooltip" for text, tip in got if not tip]
 
@@ -11537,6 +11604,7 @@ def browser_jobs(dist: Path, data: dict, screenshots: Path | None) -> list[tuple
         ("interactions", check_funding_large_text, ()),
         ("interactions", check_published_amount_fallback, (data,)),
         ("interactions", partial(prefixed, "access: ", check_access_fixes), ()),
+        ("interactions", check_headline_definition, (data,)),
         ("interactions", partial(prefixed, "group rows: ", check_group_rows), ()),
         ("interactions", check_theme_default, (dist,)),
         ("interactions", check_wide_layout, ()),
