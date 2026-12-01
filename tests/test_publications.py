@@ -1,4 +1,4 @@
-"""Updates acceptance, including independent gate mutations, without a browser."""
+"""News acceptance, including independent gate mutations, without a browser."""
 
 import copy
 import json
@@ -130,11 +130,11 @@ click({detail:0});assert.equal(focused,earlier[0]);assert.ok(!earlier[0].classLi
     assert 'updateFold("publication-list", "publications-more")' in source
 
 
-def test_updates_palette_and_shared_arrival():
+def test_news_palette_and_shared_arrival():
     source = (ROOT / "site/index.html").read_text()
     entries = json.loads(re.search(r"var SECTIONS = (\[.*?\]);", source, re.S).group(1))
-    assert [row for row in entries if row[1] in ("updates", "news", "publications")] == [
-        ["Updates", "updates", ""], ["Developments", "news", "Updates"], ["Publications", "publications", "Updates"],
+    assert [row for row in entries if row[1] in ("news", "developments", "publications")] == [
+        ["News", "news", ""], ["Developments", "developments", "News"], ["Publications", "publications", "News"],
     ]
     aliases = json.loads(re.search(r"var ANCHOR_ALIASES = (\{.*?\});", source).group(1))
     assert aliases == check_page.ANCHOR_ALIASES
@@ -144,7 +144,7 @@ const assert=require('node:assert/strict');
 let scrolled=null, scheduled=false, navChoice=null;
 const window={scrollY:1500}, location={hash:''}, history={state:null,replaceState(state,title,hash){location.hash=hash;}};
 const section={tagName:'SECTION',closest(selector){return selector==='section'?this:null;},scrollIntoView(){scrolled=this;}};
-const nodes=Object.fromEntries([['updates','H2'],['news','H3'],['publications','H3']].map(([id,tagName])=>[id,{
+const nodes=Object.fromEntries([['news','H2'],['developments','H3'],['publications','H3']].map(([id,tagName])=>[id,{
  id,tagName,parentElement:section,classList:{contains:()=>false},
  closest:selector=>selector==='section'?section:null,scrollIntoView(){scrolled=this;}
 }]));
@@ -152,12 +152,12 @@ const document={getElementById:id=>nodes[id]}, groups=[[],[section],[]];
 function markArrival(card){assert.equal(card,null);}
 function scheduleSpy(){scheduled=true;}
 ''' + "const ANCHOR_ALIASES=" + json.dumps(aliases) + ";\n" + helpers + r'''
-for(const id of ['updates','news','publications','developments-h']){
+for(const id of ['updates','news','developments','publications','developments-h']){
  location.hash='#'+id;scrolled=null;scheduled=false;navChoice=null;
  openTarget(false);
  const canonical=ANCHOR_ALIASES[id]||id;
  assert.equal(location.hash,'#'+canonical);
- assert.equal(scrolled,canonical==='updates'?section:nodes[canonical]);
+ assert.equal(scrolled,canonical==='news'?section:nodes[canonical]);
  assert.deepEqual(navChoice,{index:1,y:1500,section});assert.ok(scheduled);
 }
 '''
@@ -169,7 +169,7 @@ def rendered_rows(rows):
     source = (ROOT / "site/index.html").read_text()
     helpers = source[source.index("  var MON ="):source.index("  function saveText(")]
     helpers += source[source.index("  function sepGap("):source.index("  // One footer for full records")]
-    helpers += source[source.index("  function updateDateline("):source.index("  // Both Updates lists")]
+    helpers += source[source.index("  function updateDateline("):source.index("  // Both News lists")]
     script = r'''
 function el(tag, cls, text) { return {tag,tagName:tag.toUpperCase(),className:cls||'',dataset:{},attrs:{},children:text==null?[]:[{text}],
  setAttribute(k,v){this.attrs[k]=v;},appendChild(n){this.children.push(n);return n;}}; }
@@ -204,7 +204,7 @@ def page(data):
     heading.append(term)
     footer = soup.select_one("footer")
     footer.append(soup.new_tag("a", href="feed.xml", attrs={"class": "foot-feed", "data-tip": "Atom feed of developments, publications and releases, for a feed reader"}))
-    footer.contents[-1].string = "Follow updates"
+    footer.contents[-1].string = "Follow news"
     return soup
 
 
@@ -215,17 +215,17 @@ def test_gate_accepts_renderer_and_rejects_old_page():
     assert check_page.check_update_links(soup) == []
     assert check_page.check_section_bar(soup) == []
     assert [h["id"] for h in soup.select("main h2")] == list(check_page.SECTION_HEADINGS)
-    assert [(h["id"], h.get_text()) for h in soup.select('section[aria-labelledby="updates"] h3')] == [("news", "Developments"), ("publications", "Publications")]
+    assert [(h["id"], h.get_text()) for h in soup.select('section[aria-labelledby="news"] h3')] == [("developments", "Developments"), ("publications", "Publications")]
     soup.select_one("#publication-section").decompose()
-    soup.select_one('.secnav a[data-sections="updates"]').string = "News"
-    soup.select_one("#news").string = "News"
+    soup.select_one('.secnav a[data-sections="news"]').string = "Updates"
+    soup.select_one("#news").string = "Updates"
     assert check_page.check_publications(soup, data)
     assert check_page.check_section_bar(soup)
     assert check_page.check_update_links(soup)
 
 
 @pytest.mark.parametrize("mutation", ["order", "date", "name", "url", "title", "language", "dateline-last", "six-visible", "count", "window", "no-info", "intro", "old-tab", "old-heading", "missing-feed", "wrong-download", "no-footer-feed", "producer-and-page",
-                                     "h2-subheading", "h2-developments", "wrong-updates-heading", "reversed-subsections", "missing-group-style", "updates-group-row", "old-tab-mapping", "old-tab-target", "foot-before-fold", "shared-foot", "old-two-sections"])
+                                     "h2-subheading", "h2-developments", "wrong-news-heading", "reversed-subsections", "missing-group-style", "news-group-row", "old-tab-mapping", "old-tab-target", "foot-before-fold", "shared-foot", "old-two-sections"])
 def test_gate_rejects_mutations(mutation):
     data = sample()
     soup = page(data)
@@ -254,9 +254,9 @@ def test_gate_rejects_mutations(mutation):
     elif mutation == "intro":
         soup.select_one("#publication-section").insert(0, soup.new_tag("p"))
     elif mutation == "old-tab":
-        soup.select_one('.secnav a[data-sections="updates"]').string = "News"
+        soup.select_one('.secnav a[data-sections="news"]').string = "Updates"
     elif mutation == "old-heading":
-        soup.select_one("#news").string = "News"
+        soup.select_one("#developments").string = "News"
     elif mutation == "missing-feed":
         soup.select_one("#publications-feed").decompose()
     elif mutation == "wrong-download":
@@ -267,30 +267,30 @@ def test_gate_rejects_mutations(mutation):
         data["dataset"]["display"]["publications"][0]["title"] = "Both wrong"
         first.select_one("a").string = "Both wrong"
     elif mutation in ("h2-subheading", "h2-developments"):
-        soup.select_one("#publications" if mutation == "h2-subheading" else "#news").name = "h2"
-    elif mutation == "wrong-updates-heading":
-        soup.select_one("#updates").string = "Developments"
+        soup.select_one("#publications" if mutation == "h2-subheading" else "#developments").name = "h2"
+    elif mutation == "wrong-news-heading":
+        soup.select_one("#news").string = "Developments"
     elif mutation == "reversed-subsections":
-        soup.select_one("#developments").insert_before(soup.select_one("#publication-section").extract())
+        soup.select_one("#development-section").insert_before(soup.select_one("#publication-section").extract())
     elif mutation == "missing-group-style":
         soup.select_one("#publication-section")["class"] = []
-    elif mutation == "updates-group-row":
+    elif mutation == "news-group-row":
         wrapper = soup.new_tag("div", attrs={"class": "group"})
-        soup.select_one('section[aria-labelledby="updates"]').wrap(wrapper)
-        wrapper.insert(0, soup.new_tag("nav", attrs={"class": "group-nav", "aria-label": "Updates sections"}))
+        soup.select_one('section[aria-labelledby="news"]').wrap(wrapper)
+        wrapper.insert(0, soup.new_tag("nav", attrs={"class": "group-nav", "aria-label": "News sections"}))
     elif mutation == "old-tab-mapping":
-        soup.select_one('.secnav a[href="#updates"]')["data-sections"] = "news publications"
+        soup.select_one('.secnav a[href="#news"]')["data-sections"] = "developments publications"
     elif mutation == "old-tab-target":
-        soup.select_one('.secnav a[data-sections="updates"]')["href"] = "#news"
+        soup.select_one('.secnav a[data-sections="news"]')["href"] = "#developments"
     elif mutation == "foot-before-fold":
         soup.select_one("#publications-more").insert_before(soup.select_one("#publication-section .section-foot").extract())
     elif mutation == "shared-foot":
-        soup.select_one('section[aria-labelledby="updates"] > .section-body').append(soup.select_one("#publication-section .section-foot").extract())
+        soup.select_one('section[aria-labelledby="news"] > .section-body').append(soup.select_one("#publication-section .section-foot").extract())
     elif mutation == "old-two-sections":
-        updates = soup.select_one('section[aria-labelledby="updates"]')
+        news = soup.select_one('section[aria-labelledby="news"]')
         wrapper = soup.new_tag("div", attrs={"class": "group"})
-        wrapper.append(soup.new_tag("nav", attrs={"class": "group-nav", "aria-label": "Updates sections"}))
-        for identity, anchor in (("developments", "news"), ("publication-section", "publications")):
+        wrapper.append(soup.new_tag("nav", attrs={"class": "group-nav", "aria-label": "News sections"}))
+        for identity, anchor in (("development-section", "developments"), ("publication-section", "publications")):
             section = soup.select_one(f"#{identity}").extract()
             section.name = "section"
             section.attrs = {"id": identity, "aria-labelledby": anchor}
@@ -303,9 +303,9 @@ def test_gate_rejects_mutations(mutation):
                 body.append(child.extract())
             section.extend([label, body])
             wrapper.append(section)
-        updates.replace_with(wrapper)
-        tab = soup.select_one('.secnav a[data-sections="updates"]')
-        tab["data-sections"], tab["href"] = "news publications", "#news"
+        news.replace_with(wrapper)
+        tab = soup.select_one('.secnav a[data-sections="news"]')
+        tab["data-sections"], tab["href"] = "developments publications", "#developments"
         assert check_page.check_section_bar(soup)
     assert check_page.check_publications(soup, data) + check_page.check_update_links(soup), mutation
 

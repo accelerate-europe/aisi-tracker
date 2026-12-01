@@ -1380,13 +1380,13 @@ MEDIAN_CEILING = "Some of these budgets are ceilings, so the median is a ceiling
 
 
 def check_feed(soup, dist: Path) -> list[str]:
-    """One feed linked from both Updates subsections: releases, development groups and the credited outputs Publications lists,
+    """One feed linked from both News subsections: releases, development groups and the credited outputs Publications lists,
     with unique permanent ids, credit dates for publications, source links and deterministic date order."""
     errors = []
     atoms = [str(a.get("href") or "") for a in soup.select('head link[rel="alternate"][type="application/atom+xml"]')]
     if atoms != ["feed.xml"]:
         return [f"head: expected one Atom alternate link to feed.xml, got {atoms}"]
-    for section in ("developments", "publication-section"):
+    for section in ("development-section", "publication-section"):
         link = soup.select_one(f"#{section} .news-links a.feed-link")
         if not link or link.get("href") != "feed.xml":
             errors.append(f"{section}: no Atom feed link after its list")
@@ -1398,8 +1398,8 @@ def check_feed(soup, dist: Path) -> list[str]:
     if root.tag != ns + "feed" or not all(root.findtext(ns + t) for t in ("id", "title", "updated")) or root.find(f"{ns}author/{ns}name") is None:
         errors.append("feed.xml: not an Atom feed with id, title, updated and author")
     published = json.loads((dist / "data/aisi.json").read_text(encoding="utf-8"))
-    if root.findtext(ns + "title") != published["dataset"]["title"] + ": updates" or root.findtext(ns + "subtitle") != "Developments, publications and releases":
-        errors.append("feed.xml: title or subtitle does not describe the unified Updates feed")
+    if root.findtext(ns + "title") != published["dataset"]["title"] + ": news" or root.findtext(ns + "subtitle") != "Developments, publications and releases":
+        errors.append("feed.xml: title or subtitle does not describe the unified News feed")
     changelog = published["changelog"]
     if root.findtext(ns + "id") != FEED_ID:
         errors.append(f"feed.xml: feed id {root.findtext(ns + 'id')!r}, expected {FEED_ID!r}")
@@ -2992,12 +2992,12 @@ def check_supporting_text(soup, data: dict) -> list[str]:
 SECTION_BAR = (
     ("Map", ("map",)),
     ("Compare", ("functions", "testing", "set-up", "funding")),
-    ("Updates", ("updates",)),
+    ("News", ("news",)),
     ("States", ("europe", "world")),
     ("Data", ("data", "method")),
 )
 GROUP_ROWS = {"Compare": ("Functions", "Testing", "Set-up", "Funding"), "States": ("Europe", "The world"), "Data": ("Downloads", "Method")}
-SECTION_HEADINGS = ("map", "functions", "testing", "set-up", "funding", "updates", "europe", "world", "data", "method")
+SECTION_HEADINGS = ("map", "functions", "testing", "set-up", "funding", "news", "europe", "world", "data", "method")
 
 
 def check_section_bar(soup) -> list[str]:
@@ -3010,7 +3010,7 @@ def check_section_bar(soup) -> list[str]:
     errors += [f"section bar item {a.get_text(strip=True)} links {a.get('href')}, not its first section" for a in links if a.get("href") != "#" + a.get("data-sections", " ").split()[0]]
     errors += [f"h2 heading #{key} is missing or empty" for key in SECTION_HEADINGS if not (node := soup.find("h2", id=key)) or not node.get_text(" ", strip=True)]
     if tuple(s.get("aria-labelledby") for s in soup.select("main section")) != SECTION_HEADINGS:
-        errors.append("sections must follow the bar, with one Updates section for both subsections")
+        errors.append("sections must follow the bar, with one News section for both subsections")
     # The sections follow the bar: each group's sections exist and come after the ones before them in the page.
     order = {id(node): n for n, node in enumerate(soup.find_all(True))}
     keys = [key for _, members in SECTION_BAR for key in members]
@@ -3789,34 +3789,34 @@ def expected_publications(data: dict, *, window: bool = True) -> list[dict]:
 
 def check_update_links(soup) -> list[str]:
     errors = []
-    for section, prefix, filename in (("developments", "news", "news.csv"), ("publication-section", "publications", "outputs.csv")):
-        links = soup.select(f'section[aria-labelledby="updates"] > .section-body > #{section} > .section-foot a')
+    for section, prefix, filename in (("development-section", "news", "news.csv"), ("publication-section", "publications", "outputs.csv")):
+        links = soup.select(f'section[aria-labelledby="news"] > .section-body > #{section} > .section-foot a')
         if [(a.get("id"), a.get("href"), a.get("download")) for a in links] != [(prefix + "-feed", "feed.xml", None), (prefix + "-download", "data/" + filename, filename)]:
             errors.append(f"{section}: foot row must link the feed then its own {filename} download")
         if links and not all(word in links[0].get("data-tip", "").lower() for word in ("developments", "publications", "releases")):
             errors.append(f"{section}: feed tooltip must name developments, publications and releases")
     footer = soup.select_one('footer a.foot-feed[href="feed.xml"]')
-    if not footer or footer.get_text(strip=True) != "Follow updates" or not all(word in footer.get("data-tip", "").lower() for word in ("developments", "publications", "releases")):
-        errors.append("footer: Follow updates must link the unified feed and describe its contents")
+    if not footer or footer.get_text(strip=True) != "Follow news" or not all(word in footer.get("data-tip", "").lower() for word in ("developments", "publications", "releases")):
+        errors.append("footer: Follow news must link the unified feed and describe its contents")
     return errors
 
 
 def check_publications(soup, data: dict, *, expanded: bool = False) -> list[str]:
-    """One Updates section with two labelled subsections; Publications keeps its exact selection and counted fold."""
+    """One News section with two labelled subsections; Publications keeps its exact selection and counted fold."""
     errors = []
     expected = expected_publications(data)
     if data["dataset"].get("display", {}).get("publications") != expected:
         errors.append("Publications published selection differs from canonical credited outputs")
-    updates = soup.select_one('section[aria-labelledby="updates"]')
-    if not updates:
-        return errors + ["Updates section is missing"]
-    title = updates.select_one(":scope > .section-label > h2#updates")
-    body = updates.select_one(":scope > .section-body")
-    if not title or title.get_text(strip=True) != "Updates" or updates.find_parent(class_="group") or updates.select(".group-nav, section"):
-        errors.append("Updates must be one ordinary section headed Updates, with no group row or nested sections")
-    if not body or [(n.name, n.get("id")) for n in body.find_all(recursive=False)] != [("div", "developments"), ("div", "publication-section")]:
-        errors.append("Updates body must contain Developments then Publications as its two subsections")
-    for identity, anchor, list_id, control_id in (("developments", "news", "development-list", "developments-more"),
+    news = soup.select_one('section[aria-labelledby="news"]')
+    if not news:
+        return errors + ["News section is missing"]
+    title = news.select_one(":scope > .section-label > h2#news")
+    body = news.select_one(":scope > .section-body")
+    if not title or title.get_text(strip=True) != "News" or news.find_parent(class_="group") or news.select(".group-nav, section"):
+        errors.append("News must be one ordinary section headed News, with no group row or nested sections")
+    if not body or [(n.name, n.get("id")) for n in body.find_all(recursive=False)] != [("div", "development-section"), ("div", "publication-section")]:
+        errors.append("News body must contain Developments then Publications as its two subsections")
+    for identity, anchor, list_id, control_id in (("development-section", "developments", "development-list", "developments-more"),
                                                 ("publication-section", "publications", "publication-list", "publications-more")):
         group = body.select_one(f":scope > div.statusgroup#{identity}") if body else None
         children = group.find_all(recursive=False) if group else []
@@ -3829,10 +3829,10 @@ def check_publications(soup, data: dict, *, expanded: bool = False) -> list[str]
     tip = heading.select_one("abbr.g") if heading else None
     if not heading or heading.get_text(strip=True) != "Publications" or not tip or tip.get_text(strip=True) != "Publications" or tip.get("tabindex") != "0" or heading.select(".info") or not tip.get("aria-description", "").startswith("Reports, evaluations, tools and other work credited to an institute by name") or len(re.findall(r"[.!?](?:\s|$)", tip.get("aria-description", ""))) > 2:
         errors.append("Publications needs its heading word as a term carrying the short definition")
-    development_heading = body.select_one("#developments > h3#news")
-    tab = soup.select_one('.secnav a[data-sections="updates"][href="#updates"]')
-    if not development_heading or development_heading.get_text(strip=True) != "Developments" or not tab or tab.get_text(strip=True) != "Updates":
-        errors.append("Updates tab must target #updates and Developments must retain #news on its h3")
+    development_heading = body.select_one("#development-section > h3#developments")
+    tab = soup.select_one('.secnav a[data-sections="news"][href="#news"]')
+    if not development_heading or development_heading.get_text(strip=True) != "Developments" or not tab or tab.get_text(strip=True) != "News":
+        errors.append("News tab must target #news and Developments must carry #developments on its h3")
     rows = section.select("#publication-list > li")
     if len(rows) != len(expected):
         errors.append(f"Publications has {len(rows)} rows, expected {len(expected)}")
@@ -5221,7 +5221,7 @@ THEME_PARITY_PAIRS = {"--line": "hairline and control border", "--field-fill": "
 THEME_PARITY_TOLERANCE = 0.1  # contrast-ratio units between the light and dark step
 
 
-ANCHOR_ALIASES = {"map-h": "map", "test-h": "testing", "setup-h": "set-up", "fund-h": "funding", "developments-h": "news", "states-h": "europe",
+ANCHOR_ALIASES = {"map-h": "map", "test-h": "testing", "setup-h": "set-up", "fund-h": "funding", "developments-h": "developments", "updates": "news", "states-h": "europe",
                   "world-h": "world", "data-h": "data", "method-h": "method", "definition-full": "definition"}
 
 
@@ -5230,7 +5230,7 @@ def check_anchor_aliases(browser, base_url: str) -> list[str]:
     errors: list[str] = []
     page = browser.new_page(viewport={"width": 1280, "height": 800})
     hydrated(page, base_url)
-    for new in (*SECTION_HEADINGS, "news", "publications", "definition"):
+    for new in (*SECTION_HEADINGS, "developments", "publications", "definition"):
         if page.evaluate("id => document.querySelectorAll('#' + CSS.escape(id)).length", new) != 1:
             errors.append(f"anchor #{new} is missing or not unique")
     page.close()
@@ -5253,7 +5253,7 @@ def check_anchor_aliases(browser, base_url: str) -> list[str]:
 
 
 def check_publications_browser(browser, base_url: str, data: dict) -> list[str]:
-    """Updates anchors and the publication fold must work after hydration at desktop and phone widths."""
+    """News anchors and the publication fold must work after hydration at desktop and phone widths."""
     errors = []
     for width in (1440, 1280, 1000, 390, 320):
         page = browser.new_page(viewport={"width": width, "height": 900})
@@ -5261,12 +5261,12 @@ def check_publications_browser(browser, base_url: str, data: dict) -> list[str]:
         soup = BeautifulSoup(page.content(), "html.parser")
         for template in soup.select("template"):
             template.decompose()
-        errors.extend(f"Updates {width}: {e}" for e in check_publications(soup, data) + check_update_links(soup) + check_section_bar(soup))
+        errors.extend(f"News {width}: {e}" for e in check_publications(soup, data) + check_update_links(soup) + check_section_bar(soup))
         styled = page.evaluate("""() => {
           const reference = document.querySelector('#entries .statusgroup > h3');
           if (!reference) return false;
           const style = getComputedStyle(reference), fields = ['fontFamily', 'fontSize', 'fontWeight', 'lineHeight', 'color', 'display', 'alignItems', 'gap'];
-          return ['news', 'publications'].every(id => {
+          return ['developments', 'publications'].every(id => {
             const h = document.getElementById(id), body = h?.closest('.section-body');
             if (!body) return false;
             const b = body.getBoundingClientRect(), r = h.getBoundingClientRect();
@@ -5274,10 +5274,10 @@ def check_publications_browser(browser, base_url: str, data: dict) -> list[str]:
           });
         }""")
         if not styled:
-            errors.append(f"Updates {width}: subheadings must share Europe's group label style and the body column")
+            errors.append(f"News {width}: subheadings must share Europe's group label style and the body column")
         if page.locator("#publication-list > li:visible").count() != min(5, len(expected_publications(data))):
             errors.append(f"Publications {width}: must show exactly the first five items before its control")
-        for anchor, tag in (("updates", "H2"), ("news", "H3"), ("publications", "H3")):
+        for anchor, tag in (("news", "H2"), ("developments", "H3"), ("publications", "H3")):
             hydrated(page, f"{base_url}#{anchor}")
             page.wait_for_timeout(300)
             arrived = page.evaluate("""([anchor, tag]) => {
@@ -5285,11 +5285,11 @@ def check_publications_browser(browser, base_url: str, data: dict) -> list[str]:
               let bottom = document.querySelector('.secnav').getBoundingClientRect().bottom;
               for (const row of document.querySelectorAll('.group-nav')) { const r = row.getBoundingClientRect(); if (r.top < bottom + 1 && r.bottom > bottom) bottom = r.bottom; }
               const active = [...document.querySelectorAll('.secnav a.active')];
-              return location.hash === '#' + anchor && h.tagName === tag && h.closest('section').getAttribute('aria-labelledby') === 'updates' && rect.top >= bottom - 1 && rect.top < innerHeight / 2 &&
-                active.length === 1 && active[0].getAttribute('href') === '#updates' && active[0].getAttribute('aria-current') === 'location';
+              return location.hash === '#' + anchor && h.tagName === tag && h.closest('section').getAttribute('aria-labelledby') === 'news' && rect.top >= bottom - 1 && rect.top < innerHeight / 2 &&
+                active.length === 1 && active[0].getAttribute('href') === '#news' && active[0].getAttribute('aria-current') === 'location';
             }""", [anchor, tag])
             if not arrived:
-                errors.append(f"Updates {width}: #{anchor} does not arrive below the sticky rows with Updates active")
+                errors.append(f"News {width}: #{anchor} does not arrive below the sticky rows with News active")
         more = page.locator("#publications-more")
         if len(expected_publications(data)) > 5:
             more.click()
@@ -5300,11 +5300,11 @@ def check_publications_browser(browser, base_url: str, data: dict) -> list[str]:
             more.click()
             if page.locator("#publication-list > li:visible").count() != 5 or more.get_attribute("aria-expanded") != "false" or not more.evaluate("n => n === document.activeElement"):
                 errors.append(f"Publications {width}: collapsing does not restore five items and focus to the control")
-        for identity in ("developments", "publication-section", "developments"):
+        for identity in ("development-section", "publication-section", "development-section"):
             page.locator(f"#{identity}").evaluate("n => scrollTo(0, scrollY + n.getBoundingClientRect().top + Math.min(80, n.offsetHeight / 2))")
             page.wait_for_timeout(150)
-            if page.locator('.secnav a.active[aria-current="location"]').evaluate_all("links => links.map(a => a.getAttribute('href'))") != ["#updates"]:
-                errors.append(f"Updates {width}: scrolling inside {identity} does not keep Updates current")
+            if page.locator('.secnav a.active[aria-current="location"]').evaluate_all("links => links.map(a => a.getAttribute('href'))") != ["#news"]:
+                errors.append(f"News {width}: scrolling inside {identity} does not keep News current")
         page.close()
     return errors
 
@@ -9425,7 +9425,7 @@ def check_news_layout(page, data) -> list[str]:
           if (JSON.stringify(actual) !== JSON.stringify(expected)) errors.push('Developments glossary marks differ from definitions for state ' + row.dataset.j);
         }
       }
-      const links = [...document.querySelectorAll('#developments .news-links a')], more = document.getElementById('developments-more');
+      const links = [...document.querySelectorAll('#development-section .news-links a')], more = document.getElementById('developments-more');
       if (links.length !== 2 || links[0].id !== 'news-feed' || links[1].id !== 'news-download') errors.push('Developments foot row needs the feed, then the download at its right end');
       else {
         if (Math.abs((rect(links[0]).top + rect(links[0]).bottom) - (rect(links[1]).top + rect(links[1]).bottom)) > 4 || links.some(a => a.getClientRects().length !== 1)) errors.push('Developments links do not share one line');
@@ -10135,7 +10135,7 @@ def interaction_pass(browser, base_url: str, dist: Path, data: dict, screenshots
 
     lap("screenshots, version link, developments, events, rules, links")
     # A heading inside a sticky label stops moving. Its section does not.
-    for target in ("map", "testing", "set-up", "funding", "updates", "europe", "world"):
+    for target in ("map", "testing", "set-up", "funding", "news", "europe", "world"):
         page.locator(
             f'section[aria-labelledby="{target}"]'
         ).evaluate(
@@ -10728,7 +10728,7 @@ def shared_links(browser, base_url: str, dist: Path) -> list[str]:
         got = page.evaluate("() => {" + CONTRAST_JS + PIN_FOCUS_FADE + " const n = document.getElementById('definition'); n.tabIndex = -1; n.focus({ preventScroll: true }); pinFade(n); const c = getComputedStyle(n); return [c.outlineStyle, rgb(c.backgroundColor).join() === rgb(token('--highlight-fill')).join()]; }")
         if got != ["none", True]:
             errors.append(f"{scheme}: the focused Definition paragraph shows {got} (expected the tint and no outline)")
-        for selector in ('.secnav a[href="#updates"]', '#world-rows td:first-child a'):
+        for selector in ('.secnav a[href="#news"]', '#world-rows td:first-child a'):
             page.keyboard.press("Shift")
             page.locator(selector).first.focus(timeout=5_000)
             look = page.evaluate("s => {" + CONTRAST_JS + """

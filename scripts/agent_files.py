@@ -223,7 +223,7 @@ def orientation(published: dict) -> list[tuple[str, str]]:
          "The claims behind a value (`claim_ids`) list assignments in authored order, then live activity newest first (undated last, ties in authored order), then expired activity in authored order; `since` is the earliest live activity date unless any is undated, and `newest` names the first live activity claim. A function claim on a jurisdiction is about the related body its `body_id` names. "
          "The functions and their code list are provisional (`dataset.provisional`): codes may be added, split, renamed or removed in a minor version, "
          "and a retired code stays in the list with `deprecated` and `replaced_by`."),
-        ("Updates", "Developments and Publications share one Atom feed (`feed.xml`) with releases. "
+        ("News", "Developments and Publications, the two parts of the News section, share one Atom feed (`feed.xml`) with releases. "
          "Developments downloads as `data/news.csv`; Publications links the full output catalogue, `data/outputs.csv`. "
          "Publication feed entries use institutional credit dates and permanent institute-and-lineage IDs."),
         ("Licence", f"Code: MIT (`LICENSE`). Data, page text and documentation: {dataset['license']} "
@@ -474,7 +474,7 @@ def feed_xml(published: dict) -> str:
         "</entry>\n" for e in entries)
     return ('<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">\n'
             f"<id>{FEED_ID}</id>\n"
-            f"<title>{esc(dataset['title'])}: updates</title>\n"
+            f"<title>{esc(dataset['title'])}: news</title>\n"
             "<subtitle>Developments, publications and releases</subtitle>\n"
             f"<updated>{max(e['updated'] for e in entries)}</updated>\n"
             f"<author><name>{esc(dataset['publisher'])}</name></author>\n"

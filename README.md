@@ -44,7 +44,7 @@ All paths are relative to [aisi.accelerate-europe.org](https://aisi.accelerate-e
 | Guidance for AI agents | `llms.txt` |
 | Developments | `data/news.csv` |
 | Publications | `data/outputs.csv`, the full output catalogue |
-| Updates: developments, publications and releases | `feed.xml`, one Atom feed |
+| News: developments, publications and releases | `feed.xml`, one Atom feed |
 
 Before using a funding figure, check what it covers: some figures are another body's money, part of a budget, or proposed rather than adopted (the `coverage` and `commitment` fields say which). There are two kinds of confidence rating: one for each jurisdiction's status (`status_confidence`), and one for each funding, staff or leadership figure (`confidence`).
 

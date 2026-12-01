@@ -115,7 +115,7 @@ READ = """async records => {
       const named = record.names.some(name => new RegExp('(^|, | and )' +
         name.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&') + '(?=, | and |$)').test(label));
       if (visible(item) && (item.dataset.j === id || named))
-        add(document.querySelector('#news').innerText, id, item.innerText);
+        add(document.querySelector('#developments').innerText, id, item.innerText);
     }
   }
   return {text: blocks.join('\\n\\n') + (blocks.length ? '\\n' : ''),

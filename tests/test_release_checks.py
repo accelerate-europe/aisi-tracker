@@ -64,16 +64,16 @@ def test_readme_licence_notice_mutations(dataset, build_env, monkeypatch, capsys
         ),
         (  # the note before the line naming the licences
             '<p>Compiled by Tester · Code: MIT; data, page text and documentation: CC BY 4.0 · '
-            '<a href="method.html">Full method</a> · <a href="feed.xml">Follow updates</a></p>'
+            '<a href="method.html">Full method</a> · <a href="feed.xml">Follow news</a></p>'
             "<p>The licence covers our own compilation, text and data.</p><p>Quotations from sources remain with their rights holders.</p>",
             "<p>The licence covers our own compilation, text and data.</p><p>Quotations from sources remain with their rights holders.</p>"
             '<p>Compiled by Tester · Code: MIT; data, page text and documentation: CC BY 4.0 · '
-            '<a href="method.html">Full method</a> · <a href="feed.xml">Follow updates</a></p>',
+            '<a href="method.html">Full method</a> · <a href="feed.xml">Follow news</a></p>',
             "footer: missing quotations licence notice",
         ),
         (  # without the licences line only that line is reported
             '<p>Compiled by Tester · Code: MIT; data, page text and documentation: CC BY 4.0 · '
-            '<a href="method.html">Full method</a> · <a href="feed.xml">Follow updates</a></p>',
+            '<a href="method.html">Full method</a> · <a href="feed.xml">Follow news</a></p>',
             "",
             "footer: missing code/content licence split",
         ),
@@ -91,7 +91,7 @@ def test_footer_licence_mutations(old, new, expected):
     html = (
         '<footer><a class="wordmark" href="https://accelerate-europe.org/">Accelerate Europe</a><div id="foot">'
         '<p>Compiled by Tester · Code: MIT; data, page text and documentation: CC BY 4.0 · '
-        '<a href="method.html">Full method</a> · <a href="feed.xml">Follow updates</a></p>'
+        '<a href="method.html">Full method</a> · <a href="feed.xml">Follow news</a></p>'
         "<p>The licence covers our own compilation, text and data.</p>"
         "<p>Quotations from sources remain with their rights holders.</p></div></footer>"
     )
