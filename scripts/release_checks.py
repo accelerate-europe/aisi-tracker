@@ -127,8 +127,8 @@ def dates_after_as_of(data: dict) -> list[str]:
 
     The data cannot be "as of" a date before work it records. `check.py --release`
     fails on these; an ordinary check lists them as release warnings, since
-    the release-day cut-off sets as_of to the release date. Record check dates
-    (check.last_checked, partial, searches) fail in check_method_rules at any time.
+    the release-day cut-off sets as_of to the release date. Record check dates from
+    versioning.check_work_dates fail in check_method_rules at any time.
     Ordered by record or source id, then position.
     """
     as_of = data["dataset"]["as_of"]

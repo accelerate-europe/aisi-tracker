@@ -60,16 +60,22 @@ def utc_date(timestamp: str) -> str:
     return moment.astimezone(dt.timezone.utc).date().isoformat()
 
 
+def check_work_dates(record: dict):
+    """Record check dates with their relative paths and validation labels."""
+    check = record.get("check", {})
+    yield "check/last_checked", check.get("last_checked"), "full check"
+    for field, label in (("partial", "partial check"), ("searches", "search"), ("passes", "pass")):
+        for n, item in enumerate(check.get(field, [])):
+            yield f"check/{field}/{n}/date", item.get("date"), label
+
+
 def work_dates(data: dict, rereads: dict):
     """Recorded work only: no event, fiscal, occurrence or generated expiry dates."""
     for collection in ("jurisdictions", "institutes"):
         for record in data.get(collection, []):
             where = f"{collection}/{record['id']}"
-            check = record.get("check", {})
-            yield f"{where}/check/last_checked", check.get("last_checked")
-            for field in ("partial", "searches"):
-                for n, item in enumerate(check.get(field, [])):
-                    yield f"{where}/check/{field}/{n}/date", item.get("date")
+            for path, value, _ in check_work_dates(record):
+                yield f"{where}/{path}", value
             for field in ("model_access", "testing_capacity", "staffing_model"):
                 for n, item in enumerate((record.get(field) or {}).get("searches", [])):
                     yield f"{where}/{field}/searches/{n}/date", item.get("date")

@@ -12,6 +12,7 @@ if __package__:
     from .row_checks import check_rows, required_row_pointers, search_log_rows
     from .flag_checks import check_flags, required_flag_pointers
     from .claim_checks import check_claims, required_claim_pointers
+    from .versioning import check_work_dates
 else:
     from method_copy import check_method_copy
     from references import materialise_references
@@ -20,6 +21,7 @@ else:
     from row_checks import check_rows, required_row_pointers, search_log_rows  # type: ignore[import-not-found, no-redef]
     from flag_checks import check_flags, required_flag_pointers  # type: ignore[import-not-found, no-redef]
     from claim_checks import check_claims, required_claim_pointers  # type: ignore[import-not-found, no-redef]
+    from versioning import check_work_dates
 
 
 def required_excerpt_pointers(d: dict, *, authored: dict | None = None) -> set[str]:
@@ -540,14 +542,9 @@ def check_method_rules(d: dict, *, authored: dict | None = None) -> list[str]:
         for sid in governance:
             if sid not in record["source_ids"] or sources.get(sid, {}).get("type") != "primary":
                 errors.append(f"{record['id']}: governance evidence must be a cited primary source: {sid}")
-        if check["last_checked"] > as_of:
-            errors.append(f"{record['id']}: full check is after dataset.as_of")
-        for item in check.get("partial", []):
-            if item["date"] > as_of:
-                errors.append(f"{record['id']}: partial check is after dataset.as_of")
-        for query in check.get("searches", []):
-            if query["date"] > as_of:
-                errors.append(f"{record['id']}: search is after dataset.as_of")
+        for _, value, label in check_work_dates(record):
+            if value is not None and value > as_of:
+                errors.append(f"{record['id']}: {label} is after dataset.as_of")
     for milestone in d["dataset"].get("network_milestones", []):
         if not valid_event_short(milestone.get("short")):
             errors.append(f"network milestone {milestone['id']}: short must be one nonblank line of at most 12 words")

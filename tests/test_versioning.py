@@ -14,7 +14,7 @@ import yaml
 from jsonschema import Draft202012Validator
 
 from conftest import write_json
-from scripts import agent_files, build, check, check_page, published, release_checks, release_tag, rereads, versioning, zenodo_metadata
+from scripts import agent_files, build, check, check_page, method_checks, published, release_checks, release_tag, rereads, versioning, zenodo_metadata
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -114,7 +114,7 @@ def test_effective_date_stable(dataset):
 
 
 WORK_FIELDS = [
-    *(f"{collection}/check/{field}" for collection in ("jurisdictions", "institutes") for field in ("last_checked", "partial", "searches")),
+    *(f"{collection}/check/{field}" for collection in ("jurisdictions", "institutes") for field in ("last_checked", "partial", "searches", "passes")),
     *(f"institutes/{field}" for field in ("model_access", "testing_capacity", "staffing_model")),
     "sources/accessed", "sources/excerpts", "sources/snapshot", "sources/instrument_status_checked",
     "rereads/last_found", "rereads/since", "rereads/last_attempt",
@@ -128,7 +128,12 @@ def set_work_date(data, states, field, day):
         return
     record = data[collection][0]
     if parts[0] == "check":
-        record["check"][parts[1]] = day if parts[1] == "last_checked" else [{"date": day}]
+        if parts[1] == "last_checked":
+            record["check"][parts[1]] = day
+        elif parts[1] in ("partial", "searches", "passes"):
+            record["check"][parts[1]] = [{"date": day}]
+        else:
+            raise AssertionError(f"Unknown check work field: {field}")
     elif parts[0] in ("model_access", "testing_capacity", "staffing_model"):
         record[parts[0]] = {"searches": [{"date": day}]}
     elif parts[0] == "snapshot":
@@ -154,6 +159,20 @@ def test_effective_date_development(field):
     set_work_date(data, states, field, "2026-12-01")
     with pytest.raises(ValueError, match="after today"):
         versioning.effective_date(data, states, today=today)
+
+
+def test_pass_after_as_of_is_checked_and_advances_effective_date(dataset):
+    dataset["dataset"]["version"] = "1.1.0-dev"
+    today = dt.date(2026, 10, 18)
+    assert method_checks.check_method_rules(dataset) == []
+    assert versioning.effective_date(dataset, {}, today=today) == "2026-10-17"
+    record = next(j for j in dataset["jurisdictions"] if j["id"] == "GB")
+    record["check"]["passes"] = [{"date": "2026-10-18", "languages": ["en"],
+                                 "places": ["the official register"], "fields": ["status"]}]
+    assert method_checks.check_method_rules(dataset) == ["GB: pass is after dataset.as_of"]
+    assert ("jurisdictions/GB/check/passes/0/date", "2026-10-18") in list(versioning.work_dates(dataset, {}))
+    assert versioning.effective_date(dataset, {}, today=today) == "2026-10-18"
+    assert dataset["dataset"]["as_of"] == "2026-10-17"
 
 
 @pytest.mark.parametrize("version, expected", [("1.1.0-dev", "2026-11-17"), ("1.1.0", "2026-11-14")])
