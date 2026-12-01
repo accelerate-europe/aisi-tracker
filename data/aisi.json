@@ -29697,6 +29697,10 @@
           {
             "date": "2026-11-30",
             "scope": "Post-release news re-check from 25 November 2026: the institute's blog (newest 30 November) and research pages (22 November), its GOV.UK organisation page, Cabinet Office and No. 10 news to 30 November, and the Commons and Lords daily reports of 25 to 27 November. Added the institute's letter to the Prime Minister, dated 29 November and published on 30 November, and its technical primer of 30 November as outputs, with policy advice, foresight and model testing examples from the letter and the standards task the Prime Minister gave it. The letter is signed by two directors, Henry de Zoete (Director) and Nate Burnikell (Director of Research). No government response to HC 689 was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-01",
+            "scope": "Post-release news re-check from 30 November 2026: the institute's blog (newest 30 November) and research pages, its GOV.UK organisation page, Cabinet Office and No. 10 news, the Commons committee's publications and the Lords and Commons reports of 30 November. Added the minister's Lords answer of 30 November that the institute has tested more than 50 models as a model testing example. No published details of the G20 standards and no government response to HC 689 were found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -29868,7 +29872,8 @@
         "gb-attack-policy-blog-2026",
         "gb-pm-letter-2026",
         "gb-no10-burnham-2026",
-        "gb-primer-rsi-2026"
+        "gb-primer-rsi-2026",
+        "gb-hansard-lords-ai-2026-11-30"
       ],
       "people": [
         {
@@ -32181,6 +32186,16 @@
           "source_ids": [
             "gb-no10-burnham-2026"
           ]
+        },
+        {
+          "id": "claims-3785e706df1e57ecbe7a740373e631a0",
+          "kind": "function",
+          "code": "model_testing",
+          "basis": "activity",
+          "text": "Has tested more than 50 models from AI companies including OpenAI, Google DeepMind and Anthropic.",
+          "source_ids": [
+            "gb-hansard-lords-ai-2026-11-30"
+          ]
         }
       ]
     },
@@ -32307,6 +32322,10 @@
           {
             "date": "2026-11-30",
             "scope": "Post-release news re-check from 25 November 2026: SGDSN publications (newest 27 October) and the INESIA page, DGE press (17 November), the economy and digital ministers' press (30 November) and DINUM press (26 November). Nothing new on the institute was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-01",
+            "scope": "Post-release news re-check from 30 November 2026: SGDSN publications (newest 27 October), the INESIA page, DGE, economy ministry and digital minister press (30 November) and DINUM news and press. Nothing new on the institute was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -32899,6 +32918,10 @@
           {
             "date": "2026-11-30",
             "scope": "Post-release news re-check from 25 November 2026: BSI's AISI page, BSI news (newest 27 November) and BMDS press (20 November); the interior ministry's newsroom could not be read. BSI published two papers it presents as its contribution within AISI Deutschland, on offensive agentic AI frameworks (26 November) and on benchmarking language models for cyber security (27 November), and the research ministry announced an AI cyber security competition in cooperation with the institute (27 November). Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-01",
+            "scope": "Post-release news re-check from 30 November 2026: BSI's AISI page, BSI news (newest 27 November), publications and studies, BMDS press (20 November) and the research ministry's competition guideline, already recorded. The BSI page describes a second phase of expansion; membership of the international network was not confirmed. Nothing else new was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -33400,6 +33423,10 @@
           {
             "date": "2026-11-30",
             "scope": "Post-release news re-check from 25 November 2026: AESIA news (newest 12 November) and studies, the digital ministry's press on La Moncloa (3 November) and the BOE daily summaries of 25 to 30 November. No constitutive act or appointment for the institute was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-01",
+            "scope": "Post-release news re-check from 30 November 2026: AESIA news (newest 12 November) and studies, the digital ministry's press notes (3 November) and the BOE daily summaries of 25 November to 1 December. No act constituting the institute and no appointment were found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -33874,6 +33901,10 @@
           {
             "date": "2026-11-30",
             "scope": "Post-release news re-check from 25 November 2026: KI Norge's articles (newest 24 September), Digdir news (26 November), government news (30 November) and the Storting's budget work. The finance committee's provisional recommendation of 30 November records one party's proposal for KI Norge in 2027; no budget decision has been taken, and the government's proposal stays as recorded. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-01",
+            "scope": "Post-release news re-check from 30 November 2026: KI Norge's site and articles, Digdir news (26 November), the government's releases (1 December) and the Storting's 2027 budget recommendation of 30 November. Nothing new on the institute was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -33932,7 +33963,7 @@
         "no-digdir-ki-norge-report-2025",
         "no-storting-budget-2027"
       ],
-      "mandate_short": "Would add AI safety and model evaluation to KI Norge's remit.",
+      "mandate_short": "Would have its mandate widened to cover AI safety work and evaluating AI models.",
       "placement": {
         "host_type": "government_agency",
         "source_ids": [
@@ -34337,6 +34368,10 @@
           {
             "date": "2026-11-30",
             "scope": "Post-release news re-check from 25 November 2026: the AI Office page and library (newest 25 November), digital-strategy news (30 November) and the Official Journal L and C series of 25 to 30 November. Added two examples from the Commission's news on the AI Act's scientific panel: the AI Office's requests for and receipt of serious incident reports (12 October) and its requests for information to OpenAI and Anthropic on loss-of-control incidents (25 November). Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-01",
+            "scope": "Post-release news re-check from 30 November 2026: the AI Office page, the Commission's digital-strategy library and news (newest 30 November), the Official Journal L and C series of 30 November and 1 December, and the Commission's industrial AI blueprint of 30 November. The blueprint acknowledges knowledge contributed by the Office but is not its output. Nothing new was entered. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -35248,6 +35283,10 @@
           {
             "date": "2026-11-30",
             "scope": "Post-release news re-check from 25 November 2026: the institute's page, its news (newest 24 November), research blog and guidelines, NIST news and Commerce releases. Nothing new after the draft guidance of 24 November, already recorded. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-01",
+            "scope": "Post-release news re-check from 30 November 2026: NIST's CAISSI pages, its news (newest 24 November), research blog and guidelines, and Commerce news (23 November). Nothing new on the institute was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -36798,6 +36837,10 @@
           {
             "date": "2026-11-30",
             "scope": "Post-release news re-check from 25 November 2026: the ISED institute page, the research programme's newsroom and opportunities (newest 30 November), CIFAR news, the ISED media room and NRC stories. Added the research programme's call of 30 November for Catalyst Projects on AI safety evaluation as a research example. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-01",
+            "scope": "Post-release news re-check from 30 November 2026: the ISED institute page (newest 20 November label), the research programme's newsroom, the ISED media room feed (27 November) and the University of Toronto's announcement of 30 November. Added the institute's technical guidelines for AI agent containment of 30 November as an output and standards and guidance example, and the Vector Institute's part in them. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -36856,7 +36899,8 @@
         "r5-ca-ai-for-all",
         "ca-uk-alignment-2025",
         "ca-kr-mou-2026",
-        "ca-catalyst-call-2026"
+        "ca-catalyst-call-2026",
+        "ca-ised-agent-containment-2026"
       ],
       "mandate_short": "Researches risks from advanced artificial intelligence and ways to reduce them.",
       "legal_basis": {
@@ -37091,6 +37135,27 @@
           "functions": [
             "evaluation_methods"
           ]
+        },
+        {
+          "title": "Technical Guidelines for AI Agent Containment",
+          "date": "2026-11-30",
+          "type": "guidance",
+          "source_ids": [
+            "ca-ised-agent-containment-2026",
+            "ca-uoft-agent-containment-2026"
+          ],
+          "lineage": "ai-agent-containment-guidelines",
+          "attribution": "own_publication",
+          "attribution_note": "The institute's page says it is publishing the guidelines, developed by experts at the University of Toronto and the Vector Institute. The University of Toronto's announcement, published 30 November 2026, says they were released that Monday; the institute's listing shows a 20 November label.",
+          "qualifies_as": "none",
+          "qualification_note": "Guidance; it does not itself report a qualifying evaluation, test result, benchmark or technical research result.",
+          "credit": {
+            "institute_id": "ca-caisi",
+            "date": "2026-11-30"
+          },
+          "functions": [
+            "standards_guidance"
+          ]
         }
       ],
       "notes": "Research is also funded through CIFAR and NRC.",
@@ -37155,10 +37220,11 @@
             "acronym": "Vector",
             "what": "national AI institute",
             "relation": "works_with",
-            "how": "Is listed among the institute's partners.",
+            "how": "Has cybersecurity and AI experts on the team that developed the institute's technical guidelines for AI agent containment.",
             "source_ids": [
               "ca-ised",
-              "rows-what-ca-vector"
+              "rows-what-ca-vector",
+              "ca-ised-agent-containment-2026"
             ]
           },
           {
@@ -37384,6 +37450,16 @@
           "source_ids": [
             "ca-catalyst-call-2026"
           ]
+        },
+        {
+          "id": "claims-c96873d1ed7d598aa1e378f1aa6f4ff2",
+          "kind": "function",
+          "code": "standards_guidance",
+          "basis": "activity",
+          "text": "Has published technical guidelines for AI agent containment systems.",
+          "source_ids": [
+            "ca-ised-agent-containment-2026"
+          ]
         }
       ]
     },
@@ -37568,6 +37644,10 @@
           {
             "date": "2026-11-30",
             "scope": "Post-release news re-check from 25 November 2026: the institute's activities (newest 27 November) and outputs (18 November), IPA press (13 November), Cabinet Office AI pages and the AI institutional-design working group (fourth meeting 27 November). The working group's draft report of 27 November proposes a statutory role for the institute in technical investigations; it is a draft. The institute's outputs list also shows a revision of its data-quality guidebook dated 18 November. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-01",
+            "scope": "Post-release news re-check from 30 November 2026: the institute's site, activities (newest 27 November) and outputs (18 November), IPA press (13 November) and the Cabinet Office's institutional-design working group (fourth meeting 27 November) and AI budget overviews. Nothing new beyond the recorded proposals was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -38997,6 +39077,10 @@
           {
             "date": "2026-11-30",
             "scope": "Post-release news re-check from 25 November 2026: the institute's Korean board (newest 27 November) and English board, MSIT press (29 November) and korea.kr policy news (30 November). Added the institute's AI Safety Trend Analysis Report 26-02 on human control of military AI (27 November) as an output and research example. Two board items of 25 and 27 November on its policy research seminars could not be opened; a regional notice lists the institute among the organisers of Agentic AI Connect 2026 on 18 December. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-01",
+            "scope": "Post-release news re-check from 30 November 2026: the institute's Korean board (newest 27 November) and English pages, and MSIT press to 1 December. Two seminar notices of 25 and 27 November could not be opened. Nothing new was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -39770,6 +39854,10 @@
           {
             "date": "2026-11-30",
             "scope": "Post-release news re-check from 25 November 2026: the institute's site and resources (newest 23 July), MDDI news (25 November) and IMDA press releases (newest readable 28 October; one item could not be read). Nothing new on the institute was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-01",
+            "scope": "Post-release news re-check from 30 November 2026: the institute's site and resources (newest 23 July), the MDDI newsroom (25 November) and IMDA press. Nothing new on the institute was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -40389,6 +40477,10 @@
           {
             "date": "2026-11-30",
             "scope": "Post-release news re-check from 25 November 2026: the institute's page, the department's news (newest 30 November) and publications (25 November), the minister's media centre (30 November) and the Joint Select Committee's additional documents (19 November); Senate answers on notice could not be read. Nothing new on the institute was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-01",
+            "scope": "Post-release news re-check from 30 November 2026: the institute page, the department's news (1 December) and publications, the ministers' media centre (30 November) and Senate committee documents (19 November). Nothing new on the institute was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -41114,6 +41206,10 @@
           {
             "date": "2026-11-30",
             "scope": "Post-release news re-check from 25 November 2026: the institute's page and AI Malaysia news (newest 11 September), Ministry of Digital releases (29 November) and the Dewan Rakyat Hansards of 25 and 26 November. The Supply Bill 2027 passed the Dewan Rakyat on 26 November; its schedule names AI Malaysia, not the institute. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-01",
+            "scope": "Post-release news re-check from 30 November 2026: the institute's page and overview, AI Malaysia news (11 September) and the Digital Ministry's releases (29 November). Dewan Rakyat proceedings of 30 November and 1 December could not be read. Nothing new on the institute was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -41480,6 +41576,10 @@
           {
             "date": "2026-11-30",
             "scope": "Post-release news re-check from 25 November 2026: IndiaAI news and research reports (not readable), MeitY announcements (27 November), its acts and policies page and PIB releases to 30 November; MeitY's consultations page could not be read. Nothing new on the institute was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-01",
+            "scope": "Post-release news re-check from 30 November 2026: IndiaAI news and research reports (not readable), MeitY announcements (27 November), acts and policies, and PIB releases to 1 December; MeitY's consultations page could not be read. Nothing new on the institute was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -41825,6 +41925,10 @@
           {
             "date": "2026-11-30",
             "scope": "Post-release news re-check from 25 November 2026: the ICT ministry's news (newest 30 November), policy documents and press releases, Cabinet despatches and the Senate order paper of 26 November. No adoption of the draft AI policy and no new step for the institute was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-01",
+            "scope": "Post-release news re-check from 30 November 2026: the ICT ministry's news (newest 30 November), policy documents and press releases, Cabinet briefs and the Senate order paper of 1 December. Nothing new on the institute was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -132000,6 +132104,228 @@
         "retrieved": "2026-12-01T07:44:43Z",
         "sha256": "654f37a658a8e31913277d4b9906c89714a987621aca1ce3cb78f99b9b3f6dfd",
         "text_sha256": "224014ccadf5c9ca62bdf0df91ba65c52dde0226be411b6d2af10953e584b9a7",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-hansard-lords-ai-2026-11-30",
+      "url": "https://hansard.parliament.uk/Lords/2026-11-30/debates/371DF9BE-ABA0-4355-B7D6-0B82F1106485/AIRegulationUnitedStatesAndChina",
+      "title": "AI Regulation: United States and China (House of Lords, 30 November 2026)",
+      "publisher": "UK Parliament (Hansard, House of Lords)",
+      "type": "primary",
+      "published": "2026-11-30",
+      "accessed": "2026-12-01",
+      "language": "en",
+      "origin": "GB",
+      "access_note": "Refuses some automated readers; on 1 December 2026 it was read through the r.jina.ai web reader.",
+      "excerpts": [
+        {
+          "text": "AISI has tested more than 50 models from leading AI companies, including OpenAI, Google DeepMind and Anthropic.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-3785e706df1e57ecbe7a740373e631a0"
+              },
+              "text"
+            ]
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-01T09:02:35Z",
+        "sha256": "e81c2fba6d81d7d136fa38d48e0af144255ee5b7d0c664be1b57524442bb03dc",
+        "text_sha256": "cd149498fb247f87f6de038214841d302bc5aba7078981c30159e0db7e8a1b07",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-ised-agent-containment-2026",
+      "url": "https://ised-isde.canada.ca/site/ised/en/technical-guidelines-ai-agent-containment",
+      "title": "Technical Guidelines for AI Agent Containment",
+      "publisher": "Innovation, Science and Economic Development Canada",
+      "type": "primary",
+      "published": "2026-11-30",
+      "accessed": "2026-12-01",
+      "language": "en",
+      "origin": "CA",
+      "output_role": "document",
+      "output_lineage": "ai-agent-containment-guidelines",
+      "excerpts": [
+        {
+          "text": "Technical Guidelines for AI Agent Containment",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-agent-containment-guidelines"
+              },
+              "title"
+            ]
+          ]
+        },
+        {
+          "text": "To help address this gap, the Canadian AI Safety Institute (CAISI) is publishing technical guidelines for AI agent containment systems, developed by a team of cybersecurity and AI experts at the University of Toronto and the Vector Institute.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-agent-containment-guidelines"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-agent-containment-guidelines"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "claims",
+              {
+                "id": "claims-c96873d1ed7d598aa1e378f1aa6f4ff2"
+              },
+              "text"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "national_partners",
+              "entries",
+              {
+                "id": "np-ca-vector"
+              },
+              "how"
+            ]
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-01T09:02:35Z",
+        "sha256": "4d2c603c379f2293a9955b61cedde7806b51acb62fc386eeb7d6f0ad08ed05ac",
+        "text_sha256": "7ca52cb77d45d2b59b83dc1a8f1be5a3f56cd136ba82fcfb131bac784db117fa",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-uoft-agent-containment-2026",
+      "url": "https://www.utoronto.ca/news/u-t-and-vector-researchers-develop-guidance-ai-agent-containment-canada-s-national-ai-safety",
+      "title": "U of T and Vector researchers develop guidance on AI agent containment for Canada's national AI safety institute",
+      "publisher": "University of Toronto",
+      "type": "secondary",
+      "published": "2026-11-30",
+      "accessed": "2026-12-01",
+      "language": "en",
+      "origin": "CA",
+      "output_role": "context",
+      "excerpts": [
+        {
+          "text": "Published: November 30, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-agent-containment-guidelines"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-agent-containment-guidelines"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-agent-containment-guidelines"
+              },
+              "attribution_note"
+            ]
+          ]
+        },
+        {
+          "text": "The Technical Guidelines for AI Agent Containment, released Monday by the Canadian AI Safety Institute (CAISI)",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-agent-containment-guidelines"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-agent-containment-guidelines"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-agent-containment-guidelines"
+              },
+              "attribution_note"
+            ]
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-01T09:08:45Z",
+        "sha256": "da931103d3dc10ac02e3ced161341d858cabd2b77ee73befb15a64f5ebcf8df2",
+        "text_sha256": "3b886aff20048962f004e3a620adb731d39121d654eb2d04155b39e49bdbd702",
         "text_scheme": 1
       }
     }

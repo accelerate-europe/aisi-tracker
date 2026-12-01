@@ -12,7 +12,7 @@ We count a body as an AI Security Institute (AISI) if a national government or a
 
 <!-- counts:start -->
 
-Version 1.3.0-dev, data as of 1 December 2026: 195 jurisdictions, 15 AISIs, 143 outputs, 61 agreements, 9 network milestones and 1,328 sources. For the 178 jurisdictions where our searches found no qualifying government step towards an AISI, our confidence in that finding is low for 34, medium for 144 and high for none.
+Version 1.3.0-dev, data as of 1 December 2026: 195 jurisdictions, 15 AISIs, 144 outputs, 61 agreements, 9 network milestones and 1,331 sources. For the 178 jurisdictions where our searches found no qualifying government step towards an AISI, our confidence in that finding is low for 34, medium for 144 and high for none.
 
 <!-- counts:end -->
 
