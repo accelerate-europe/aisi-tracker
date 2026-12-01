@@ -33937,6 +33937,10 @@
           {
             "date": "2026-12-01",
             "scope": "Post-release news re-check from 30 November 2026: KI Norge's site and articles, Digdir news (26 November), the government's releases (1 December) and the Storting's 2027 budget recommendation of 30 November. Nothing new on the institute was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-01",
+            "scope": "Checked recruitment, the English name, the leadership start and the 2027 budget against official sources. Added Digdir's job advertisement for 16 permanent KI Norge posts (deadline 4 October 2026) and Digdir's own appointment page, which gives a start before summer 2026 where the ministry and the NTB release give August 2026; no source found dates the actual start. The Prime Minister's call of 21 September 2026 on frontier AI models gives KI Norge no role. The 2027 budget is still in committee, so the figures stay proposed. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -33993,7 +33997,9 @@
         "no-gov-uk-ai-2026-11-12",
         "gb-no-ai-statement-2026",
         "no-digdir-ki-norge-report-2025",
-        "no-storting-budget-2027"
+        "no-storting-budget-2027",
+        "no-nav-kin-advert-2026",
+        "no-digdir-holte-2026"
       ],
       "mandate_short": "Would gain an AI safety remit, including evaluating AI models.",
       "placement": {
@@ -34005,7 +34011,7 @@
       },
       "name_local": "KI Norge",
       "short_name": "KI Norge",
-      "notes": "The budget proposal combines an AI safety mandate with a contact-point role for international safety communities, including AI Safety Institutes. It also describes guidance on risk and suitable use when choosing specific models. The counterpart route supports proposed status. Other staff figures differ: a May 2026 press report gave about ten staff, and a job advertisement offered 16 permanent posts.",
+      "notes": "The budget proposal combines an AI safety mandate with a contact-point role for international safety communities, including AI Safety Institutes. It also describes guidance on risk and suitable use when choosing specific models. The counterpart route supports proposed status. Other staff figures differ: a May 2026 press report gave about ten staff, and a Digdir job advertisement for KI Norge with an application deadline of 4 October 2026 offered 16 permanent full-time posts for social scientists, lawyers, technologists and AI security specialists.",
       "wikidata": null,
       "identifier_notes": "No matching Wikidata institute item verified in label and official-name searches on 17 October 2026; null does not establish that no item exists.",
       "agreements": [
@@ -34037,9 +34043,10 @@
             "r5-no-holte-appointment",
             "no-ki-holte-june",
             "no-holte-appointment-dfd",
-            "no-budget"
+            "no-budget",
+            "no-digdir-holte-2026"
           ],
-          "notes": "Digdir's 7 May 2026 announcement gave August 2026 as the planned start. KI Norge's article published on 1 June 2026 presents Holte as director and gives 12 June 2026 as the organisation's official launch. The additional AI safety and model-evaluation mandate remains proposed.",
+          "notes": "Digdir's release distributed through NTB on 7 May 2026 and the ministry's announcement of the same day gave August 2026 as the planned start; Digdir's own announcement page, created 6 May 2026, says he takes up the post before summer 2026. KI Norge's article published on 1 June 2026 presents Holte as director and gives 12 June 2026 as the organisation's official launch. The additional AI safety and model-evaluation mandate remains proposed.",
           "id": "people-2d72b937814c5e4885e71e2f8af219e3",
           "background": "Holte was Director of Labour and Welfare from 2020 to 2025."
         }
@@ -117612,6 +117619,96 @@
       }
     },
     {
+      "id": "no-nav-kin-advert-2026",
+      "url": "https://arbeidsplassen.nav.no/stillinger/stilling/153e67b4-e230-44b3-8d87-7d164cb95e60",
+      "title": "Vil du være med og forme KI-utviklingen i Norge?",
+      "title_en": "Do you want to help shape AI development in Norway?",
+      "publisher": "Digitaliseringsdirektoratet (Digdir), on NAV Arbeidsplassen",
+      "type": "primary",
+      "accessed": "2026-12-01",
+      "language": "nb",
+      "origin": "NO",
+      "access_note": "Digdir's job advertisement for KI Norge (reference 5177969273) as carried on Arbeidsplassen, the Norwegian Labour and Welfare Administration's job portal, which marks it as imported from Talentech and inactive. The original application page is no longer published. The advertisement gives no publication date.",
+      "excerpts": [
+        {
+          "text": "Antall stillinger 16",
+          "gloss": "Number of posts 16",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-01"
+        },
+        {
+          "text": "Fast, heltid 100%",
+          "gloss": "Permanent, full time 100%",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-01"
+        },
+        {
+          "text": "Søknadsfrist: 04.10.2026",
+          "gloss": "Application deadline: 04.10.2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-01"
+        },
+        {
+          "text": "samfunnsvitere, jurister, teknologer og fagfolk med kompetanse innen KI-sikkerhet",
+          "gloss": "social scientists, lawyers, technologists and specialists with expertise in AI security",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-01"
+        },
+        {
+          "text": "KI Norge (KIN), Digitaliseringsdirektoratet (Digdir)",
+          "gloss": "KI Norge (KIN), Norwegian Digitalisation Agency (Digdir)",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-01"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-01T14:44:52Z",
+        "sha256": "f6c432471dd22fcacde13ef719d5237caa8a3bb0fddb4c610ac51fbdf5abe966",
+        "text_sha256": "08e75095128967825cd912356cba8c80f509d600bdc34eb604c51da75ff42703",
+        "text_scheme": 1
+      }
+    },
+    {
       "id": "gb-aisi-best-practice-2026",
       "url": "https://www.aisi.gov.uk/blog/towards-technical-best-practice-for-frontier-ai-development",
       "title": "Towards technical best practice for frontier AI development",
@@ -127803,12 +127900,86 @@
           ],
           "gloss": "KI Norge is to provide guidance and operate the national AI sandbox together with the Data Protection Authority and the Norwegian Communications Authority.",
           "accessed": "2026-11-14"
+        },
+        {
+          "text": "Holte tiltrer stillingen august 2026",
+          "gloss": "Holte takes up the post in August 2026.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "people",
+              {
+                "id": "people-2d72b937814c5e4885e71e2f8af219e3"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-01"
         }
       ],
       "snapshot": {
         "retrieved": "2026-11-14T11:32:30Z",
         "sha256": "041df97d4464ba6cba4302f705b5aa2e810d014af070a2de93fa192cd59e76c7",
         "text_sha256": "c6f403b21d6af212b30df9f2d8f91ba14e8c7c4bd3e642ce2f921cd3eba58b7b",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "no-digdir-holte-2026",
+      "url": "https://www.digdir.no/kunstig-intelligens/hans-christian-holte-blir-direktor-ki-norge/8093",
+      "title": "Hans Christian Holte blir direktør for KI Norge",
+      "title_en": "Hans Christian Holte becomes director of KI Norge",
+      "publisher": "Digitaliseringsdirektoratet",
+      "type": "primary",
+      "published": "2026-05-06",
+      "accessed": "2026-12-01",
+      "language": "nb",
+      "origin": "NO",
+      "excerpts": [
+        {
+          "text": "KI Norge etableres som en avdeling i Digitaliseringsdirektoratet (Digdir), og Holte tiltrer stillingen før sommeren 2026.",
+          "gloss": "KI Norge is being established as a department of the Norwegian Digitalisation Agency (Digdir), and Holte takes up the post before summer 2026.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "people",
+              {
+                "id": "people-2d72b937814c5e4885e71e2f8af219e3"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-01"
+        },
+        {
+          "text": "Opprettet: 06. mai 2026",
+          "gloss": "Created: 6 May 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "people",
+              {
+                "id": "people-2d72b937814c5e4885e71e2f8af219e3"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-01"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-01T14:44:52Z",
+        "sha256": "bbf1fc174b16aef95b8e9452f40e720b5b24f4073706de18859de33013199648",
+        "text_sha256": "a67001cb95f281f490adfc867eddd7234ace4a9db268a28b752c20a313599133",
         "text_scheme": 1
       }
     },
