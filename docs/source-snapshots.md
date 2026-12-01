@@ -22,7 +22,7 @@ Public archive links use Wayback, with archive.today (archive.ph) as a fallback 
 
 ## Quotation verification
 
-`scripts/verify_excerpts.py` checks literal quotations against cached source text. Online retrieval is opt-in and the build never runs the tool; `check.py` runs it offline, only for new or edited quotations. Reports and the cache stay in ignored `work/`.
+`scripts/verify_excerpts.py` checks literal quotations against cached source text and retrieves uncached copies unless `--offline` is given. The build never runs the tool; `check.py` runs it offline, only for new or edited quotations. Reports and the cache stay in ignored `work/`.
 
 ```sh
 uv run --locked scripts/verify_excerpts.py --all-excerpts --offline   # audit the existing cache

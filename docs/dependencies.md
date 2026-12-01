@@ -29,7 +29,7 @@ A new script's first lock travels with the script. A change to an existing lock 
 
 1. Change the header or `pyproject.toml`, then relock every lock that holds the package: `uv lock` and `uv lock --script scripts/<name>.py` for each script lock. A script whose own dependencies pull in packages that `uv.lock` also holds keeps them at `uv.lock`'s versions with `constraint-dependencies` in its header (`slide_map.py`); move those pins with `uv.lock`.
 2. When Playwright changes, install the matching Chromium in the same step: `uv run --locked scripts/check_page.py --install-chrome`. Every host that runs browser steps does this after pulling the commit; CI does it in every browser job.
-3. Run the fast checks and push; CI's build and browser gate must pass before the commit is merged.
+3. Follow [AGENTS.md: Change type, files, done](../AGENTS.md#change-type-files-done); CI's build and browser gate must pass before the commit is merged.
 
 Locks change when there is a reason (a fix, a security advisory, a feature the scripts need), not on a schedule.
 

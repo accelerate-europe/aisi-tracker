@@ -1,13 +1,8 @@
 # Consistency checks
 
-Run checks from the repository root:
+For required checks, follow [AGENTS.md: Change type, files, done](../AGENTS.md#change-type-files-done).
 
-```sh
-uv run --locked scripts/build.py --check --require-roster
-uv run --locked pytest -q
-```
-
-To build the downloads and coverage resource rather than validate only (default output `dist/`; neither command writes a tracked file):
+To build the downloads and coverage resource (default output `dist/`; the command writes no tracked file):
 
 ```sh
 uv run --locked scripts/build.py --require-roster --out dist
@@ -37,7 +32,7 @@ Funding derivation calculates both total amounts from `sum_of` components, annua
 
 Stable CSV identities, quote hashes and report locations are defined by the [export contract](design/schema-1.0.md#exports-and-checks).
 
-The page reads the producer’s choices, including the annual-estimate flag, funding and staff IDs, advisory and small-state flags, and development groups. [Render-only tests](../tests/test_render_only.py) supply conflicting raw facts and generated choices to ensure the renderer follows the latter, and mutate citation fallbacks to demonstrate failure. The browser gate and screenshot comparison remain required before integration.
+The page reads the producer’s choices, including the annual-estimate flag, funding and staff IDs, advisory and small-state flags, and development groups. [Render-only tests](../tests/test_render_only.py) supply conflicting raw facts and generated choices to ensure the renderer follows the latter, and mutate citation fallbacks to demonstrate failure. Before integration, follow [AGENTS.md: Change type, files, done](../AGENTS.md#change-type-files-done).
 
 ## Rule tables
 
