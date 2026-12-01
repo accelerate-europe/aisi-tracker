@@ -969,10 +969,9 @@ def closest_body_warnings(data: dict, published: dict) -> list[str]:
 
 
 def next_check_warnings(data: dict, published: dict) -> list[str]:
-    """One release warning for each migrated record with an overdue next check."""
-    migrated = {j["id"] for j in data.get("jurisdictions", []) if "summary" not in j}
-    return [line for j in published.get("jurisdictions", []) if j["id"] in migrated
-            and (line := summaries.next_check_warning(j, published["dataset"]["as_of"])) is not None]
+    """One release warning for each jurisdiction with an overdue next check."""
+    return [line for j in published.get("jurisdictions", [])
+            if (line := summaries.next_check_warning(j, published["dataset"]["as_of"])) is not None]
 
 
 def word_record(jurisdiction: dict, institutes: dict, vocabularies: dict, as_of: str) -> None:

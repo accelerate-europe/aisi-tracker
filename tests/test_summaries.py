@@ -210,16 +210,23 @@ def test_notes_pass_on_or_before_full_check_is_omitted(day):
 
 
 @pytest.mark.parametrize("day, shown, warned", [("2026-11-16", True, False), (AS_OF, False, False), ("2026-11-14", False, True)])
-def test_notes_next_check_and_release_warning(day, shown, warned):
+@pytest.mark.parametrize("migrated", [True, False])
+def test_notes_next_check_and_release_warning(day, shown, warned, migrated):
     from scripts.published import generate_texts, next_check_warnings
 
     record = checked_record()
     record["next_check"] = {"date": day}
-    authored = {"dataset": {"as_of": AS_OF}, "jurisdictions": [record]}
+    if not migrated:
+        record.update(summary="Authored finding.", notes="Authored research notes.")
+    authored = {"dataset": {"as_of": "2026-11-13"}, "jurisdictions": [record]}
     generated = copy.deepcopy(authored)
+    generated["dataset"]["as_of"] = AS_OF
     assert generate_texts(generated) == []
-    assert generated["jurisdictions"][0]["notes"] == (
-        "Last checked in full by 16 October 2026." + ("\n\nNext check due by 16 November 2026." if shown else ""))
+    if migrated:
+        assert generated["jurisdictions"][0]["notes"] == (
+            "Last checked in full by 16 October 2026." + ("\n\nNext check due by 16 November 2026." if shown else ""))
+    else:
+        assert generated["jurisdictions"][0]["notes"] == "Authored research notes."
     assert next_check_warnings(authored, generated) == ([f"XX: next_check {day} is before as_of"] if warned else [])
 
 
