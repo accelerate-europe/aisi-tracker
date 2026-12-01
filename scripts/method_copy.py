@@ -146,8 +146,9 @@ def full_method_page(dataset: dict, site: str, share: str = "") -> str:
         + '</div></main><footer class="gutter"><div class="measure"><div class="foot-id">'
         f'{WORDMARK_HTML}<div id="foot">'
         f'<p class="running-text">Code: MIT; data, page text and documentation: {html.escape(dataset["license"])}</p>'
-        f'<p class="running-text">{html.escape(dataset["license_note"])}</p>'
-        '<a href="index.html#method-sec">Back to the tracker</a></div></div>'
+        # The licence note, one sentence per line, split as the main page's footer splits it.
+        + "".join(f'<p class="running-text">{html.escape(sentence)}</p>' for sentence in re.split(r"(?<=\.) +(?=[A-Z])", dataset["license_note"]))
+        + '<a href="index.html#method-sec">Back to the tracker</a></div></div>'
         '</div></footer>'
         + THEME_SCRIPT
         + "</body></html>\n"

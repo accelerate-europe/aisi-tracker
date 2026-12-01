@@ -223,14 +223,23 @@ def check_footer_licence(soup) -> list[str]:
     footer = soup.select_one("footer #foot")
     text = " ".join(footer.get_text(" ", strip=True).split()) if footer else ""
     errors = []
-    if "Code: MIT; data, page text and documentation: CC BY 4.0" not in text:
+    split = "Code: MIT; data, page text and documentation: CC BY 4.0"
+    if split not in text:
         errors.append("footer: missing code/content licence split")
-    if (
-        "Quotations from sources remain with their rights holders and are reproduced "
-        "as quotations; the licence covers our own compilation, text and data."
-    ) not in text:
+    # After the line naming the licences, each on its own line and in this order (owner, 1 Dec 2026).
+    lines = [" ".join(p.get_text(" ", strip=True).split()) for p in footer.select(":scope > p")] if footer else []
+    at = next((n for n, line in enumerate(lines) if line == LICENCE_NOTE_LINES[0]), None)
+    named = next((n for n, line in enumerate(lines) if split in line), None)  # a missing licences line is reported above
+    if at is None or lines[at:at + 2] != list(LICENCE_NOTE_LINES) or (named is not None and named > at):
         errors.append("footer: missing quotations licence notice")
     return errors
+
+
+# The footer's licence note, one line each; written out here, not read from the dataset, so the check stays independent.
+LICENCE_NOTE_LINES = (
+    "The licence covers our own compilation, text and data.",
+    "Quotations from sources remain with their rights holders.",
+)
 
 
 def labelable(node) -> bool:

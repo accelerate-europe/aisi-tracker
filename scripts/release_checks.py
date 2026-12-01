@@ -23,8 +23,8 @@ except ImportError:
 CITATION_START = b"<!-- citation:start -->"
 CITATION_END = b"<!-- citation:end -->"
 QUOTATIONS_NOTICE = (
-    "Quotations from sources remain with their rights holders and are reproduced "
-    "as quotations; the licence covers our own compilation, text and data."
+    "The licence covers our own compilation, text and data. "
+    "Quotations from sources remain with their rights holders."
 )
 
 

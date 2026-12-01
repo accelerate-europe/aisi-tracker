@@ -13,8 +13,8 @@ from scripts.reader_text import check_reader_text
 
 
 QUOTATIONS_NOTICE = (
-    "Quotations from sources remain with their rights holders and are reproduced "
-    "as quotations; the licence covers our own compilation, text and data."
+    "The licence covers our own compilation, text and data. "
+    "Quotations from sources remain with their rights holders."
 )
 
 
@@ -51,7 +51,32 @@ def test_readme_licence_notice_mutations(dataset, build_env, monkeypatch, capsys
 @pytest.mark.parametrize(
     ("old", "new", "expected"),
     [
-        (QUOTATIONS_NOTICE, "", "footer: missing quotations licence notice"),
+        ("<p>Quotations from sources remain with their rights holders.</p>", "", "footer: missing quotations licence notice"),
+        (  # one paragraph instead of a line each
+            "data.</p><p>Quotations",
+            "data. Quotations",
+            "footer: missing quotations licence notice",
+        ),
+        (  # the two lines swapped
+            "<p>The licence covers our own compilation, text and data.</p><p>Quotations from sources remain with their rights holders.</p>",
+            "<p>Quotations from sources remain with their rights holders.</p><p>The licence covers our own compilation, text and data.</p>",
+            "footer: missing quotations licence notice",
+        ),
+        (  # the note before the line naming the licences
+            '<p>Compiled by Tester · Code: MIT; data, page text and documentation: CC BY 4.0 · '
+            '<a href="method.html">Full method</a> · <a href="feed.xml">Follow updates</a></p>'
+            "<p>The licence covers our own compilation, text and data.</p><p>Quotations from sources remain with their rights holders.</p>",
+            "<p>The licence covers our own compilation, text and data.</p><p>Quotations from sources remain with their rights holders.</p>"
+            '<p>Compiled by Tester · Code: MIT; data, page text and documentation: CC BY 4.0 · '
+            '<a href="method.html">Full method</a> · <a href="feed.xml">Follow updates</a></p>',
+            "footer: missing quotations licence notice",
+        ),
+        (  # without the licences line only that line is reported
+            '<p>Compiled by Tester · Code: MIT; data, page text and documentation: CC BY 4.0 · '
+            '<a href="method.html">Full method</a> · <a href="feed.xml">Follow updates</a></p>',
+            "",
+            "footer: missing code/content licence split",
+        ),
         (
             "Code: MIT; data, page text and documentation: CC BY 4.0",
             "CC BY 4.0",
@@ -67,14 +92,15 @@ def test_footer_licence_mutations(old, new, expected):
         '<footer><a class="wordmark" href="https://accelerate-europe.org/">Accelerate Europe</a><div id="foot">'
         '<p>Compiled by Tester · Code: MIT; data, page text and documentation: CC BY 4.0 · '
         '<a href="method.html">Full method</a> · <a href="feed.xml">Follow updates</a></p>'
-        f"<p>{QUOTATIONS_NOTICE}</p></div></footer>"
+        "<p>The licence covers our own compilation, text and data.</p>"
+        "<p>Quotations from sources remain with their rights holders.</p></div></footer>"
     )
     assert check_page.check_footer_licence(BeautifulSoup(html, "html.parser")) == []
     broken = BeautifulSoup(html.replace(old, new), "html.parser")
     assert check_page.check_footer_licence(broken) == [expected]
     # Having the notice elsewhere on the page does not satisfy the footer check.
-    if old == QUOTATIONS_NOTICE:
-        broken.append(BeautifulSoup(f"<main>{QUOTATIONS_NOTICE}</main>", "html.parser"))
+    if "Quotations" in old:
+        broken.append(BeautifulSoup(f"<main>{old}</main>", "html.parser"))
         assert check_page.check_footer_licence(broken) == [expected]
 
 

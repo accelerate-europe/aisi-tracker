@@ -385,8 +385,8 @@ def test_licence_notice_in_generated_files(dataset, build_env, monkeypatch):
     from conftest import write_json
 
     notice = (
-        "Quotations from sources remain with their rights holders and are reproduced "
-        "as quotations; the licence covers our own compilation, text and data."
+        "The licence covers our own compilation, text and data. "
+        "Quotations from sources remain with their rights holders."
     )
     write_json(build.DATA, dataset)
     monkeypatch.setattr(sys, "argv", ["build.py"])

@@ -125,9 +125,8 @@ def build_env(tmp_path, monkeypatch):
     (tmp_path / "README.md").write_text("<!-- citation:start -->\n\nSynthetic tracker, version 1.0.0, data as of 17 October 2026\n\n<!-- citation:end -->\n\n<!-- counts:start -->\n\n<!-- counts:end -->\n\n<!-- definition:start -->\n\n<!-- definition:end -->\n")
     with (tmp_path / "README.md").open("a") as stream:
         stream.write(
-            "\n## Licences\n\nQuotations from sources remain with their rights holders "
-            "and are reproduced as quotations; the licence covers our own compilation, "
-            "text and data.\n"
+            "\n## Licences\n\nThe licence covers our own compilation, text and data. "
+            "Quotations from sources remain with their rights holders.\n"
         )
     monkeypatch.setattr(release_checks, "tracked_markdown", lambda root: list(root.glob("*.md")))
     build.SITE.parent.mkdir()
@@ -148,7 +147,7 @@ def dataset(build_env):
         "dataset": {
             "name": "test-aisi", "title": "Synthetic tracker", "description": "Test data.", "definition": "Synthetic definition.",
             "version": "1.0.0", "as_of": "2026-10-17", "license": "CC BY 4.0",
-            "license_note": "Quotations from sources remain with their rights holders and are reproduced as quotations; the licence covers our own compilation, text and data.",
+            "license_note": "The licence covers our own compilation, text and data. Quotations from sources remain with their rights holders.",
             "publisher": "Test publisher", "maintainers": [{"name": "Tester", "affiliation": "Test"}],
             "contact": "Test contact", "citation": "Synthetic tracker, version 1.0.0, data as of 17 October 2026",
             "scope": "One synthetic jurisdiction.", "method": [{"id": "fixtures", "text": "Synthetic fixtures only."}, {"id": "missing-values", "text": "Missing values: an omitted field or null means not known."}],

@@ -61,7 +61,7 @@ To report an error, use the "Report a correction" issue form on GitHub (incomple
 
 Code: [MIT](LICENSE). The Inter fonts in `scripts/fonts/` keep their [SIL Open Font License 1.1](scripts/fonts/OFL.txt).
 
-Data, page text and documentation, including `data/aisi.json` and its exports: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), legal code in [LICENSE-DATA](LICENSE-DATA). Credit Accelerate Europe, compiled by Jason Hoelscher-Obermaier, link the licence and say what you changed. Quotations from sources remain with their rights holders and are reproduced as quotations; the licence covers our own compilation, text and data.
+Data, page text and documentation, including `data/aisi.json` and its exports: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), legal code in [LICENSE-DATA](LICENSE-DATA). Credit Accelerate Europe, compiled by Jason Hoelscher-Obermaier, link the licence and say what you changed. The licence covers our own compilation, text and data. Quotations from sources remain with their rights holders.
 
 ## Working on the tracker
 

@@ -71,8 +71,8 @@ def rendered(tmp_path):
       <span class="cites"><a class="cn" href="{SOURCE_URL}">1</a></span>
       <ul class="dlist" id="dl-a"><li><a href="data/jurisdictions.csv">CSV</a></li></ul>
       <ul class="dlist" id="dl-b"><li><a href="data/aisi.json">JSON</a></li></ul>
-      <footer><div id="foot">Code: MIT; data, page text and documentation: CC BY 4.0
-      <p>Quotations from sources remain with their rights holders and are reproduced as quotations; the licence covers our own compilation, text and data.</p></div>
+      <footer><div id="foot"><p>Code: MIT; data, page text and documentation: CC BY 4.0</p>
+      <p>The licence covers our own compilation, text and data.</p><p>Quotations from sources remain with their rights holders.</p></div>
       </footer>
       <script>var value = undefined; var other = NaN;</script><style>.undefined {{ color: red; }}</style>
       </body></html>"""

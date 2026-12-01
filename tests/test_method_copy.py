@@ -26,8 +26,8 @@ def fixture():
     return {
         "license": "CC BY 4.0",
         "license_note": (
-            "Quotations from sources remain with their rights holders and are reproduced "
-            "as quotations; the licence covers our own compilation, text and data."
+            "The licence covers our own compilation, text and data. "
+            "Quotations from sources remain with their rights holders."
         ),
         "method": [
             {"id": "first", "text": "A rule."},
@@ -135,7 +135,7 @@ def test_full_method_footer_has_linked_wordmark_licence_notice_and_back_link():
         assert wordmark.decode_contents() == head_wordmark.decode_contents()
     footer = soup.select_one("footer #foot")
     assert "Code: MIT; data, page text and documentation: CC BY 4.0" in footer.get_text()
-    assert [p.get_text() for p in footer.select("p")][1] == data["license_note"]
+    assert [p.get_text() for p in footer.select("p")][1:3] == ["The licence covers our own compilation, text and data.", "Quotations from sources remain with their rights holders."]
     assert footer.a["href"] == "index.html#method-sec"
     assert footer.a.get_text() == "Back to the tracker"
     data["license_note"] = '<script>bad</script> & "rights"'
@@ -169,8 +169,12 @@ def test_full_method_header_has_wordmark_row_above_the_section_bar():
             "method.html: footer: missing code/content licence split",
         ),
         (
-            "Quotations from sources remain with their rights holders and are reproduced "
-            "as quotations; the licence covers our own compilation, text and data.",
+            "Quotations from sources remain with their rights holders.",
+            "",
+            "method.html: footer: missing quotations licence notice",
+        ),
+        (  # the note's lines in the wrong order
+            "<p class=\"running-text\">The licence covers our own compilation, text and data.</p>",
             "",
             "method.html: footer: missing quotations licence notice",
         ),

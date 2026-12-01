@@ -4578,7 +4578,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var methodLink = el("a", null, "Full method"); methodLink.href = "method.html";
     var feed = el("a", "foot-feed ico i-feed", "Follow updates"); feed.href = "feed.xml"; feed.dataset.tip = "Atom feed of News and releases, for a feed reader"; // the feed symbol carries its word (principle: Symbols)
     var line = el("p", "running-text"); line.appendChild(separated(["Compiled by " + andJoin(maintainers), "Code: MIT; data, page text and documentation: " + m.license, methodLink, feed])); $("foot").appendChild(line);
-    $("foot").appendChild(el("p", "running-text", m.license_note));
+    // The licence note: each sentence on its own line after the licences (owner, 1 Dec 2026; method.html's footer splits it the same way).
+    m.license_note.split(/(?<=\.) +(?=[A-Z])/).forEach(function (sentence) { $("foot").appendChild(el("p", "running-text", sentence)); });
     glueCitations($("top"));
     glueCitations(document.querySelector("main"));
     arrangeCards();
