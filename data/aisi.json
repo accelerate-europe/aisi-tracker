@@ -29879,7 +29879,9 @@
         "gb-pm-letter-2026",
         "gb-no10-burnham-2026",
         "gb-primer-rsi-2026",
-        "gb-hansard-lords-ai-2026-11-30"
+        "gb-hansard-lords-ai-2026-11-30",
+        "gb-zero-energy-blog-2026",
+        "gb-zero-energy-report-2026"
       ],
       "people": [
         {
@@ -31408,6 +31410,27 @@
             "date": "2026-11-30"
           },
           "functions": []
+        },
+        {
+          "date": "2026-12-01",
+          "type": "evaluation",
+          "title": "GPT-6 Astra and GPT-6.2 Astra solve Zero Energy, our hardest cyber range to date",
+          "source_ids": [
+            "gb-zero-energy-blog-2026",
+            "gb-zero-energy-report-2026"
+          ],
+          "lineage": "zero-energy-cyber-range-2026",
+          "attribution": "own_publication",
+          "attribution_note": "The institute's blog post of 1 December 2026 summarises its cyber testing on the Zero Energy range and links the accompanying technical report by its Cyber and Autonomous Systems Team.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Institute-credited technical research with methods or findings, rather than policy, programme reporting or guidance alone.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2026-12-01"
+          },
+          "functions": [
+            "model_testing"
+          ]
         }
       ],
       "head": {
@@ -132429,6 +132452,185 @@
         "retrieved": "2026-12-01T09:08:45Z",
         "sha256": "da931103d3dc10ac02e3ced161341d858cabd2b77ee73befb15a64f5ebcf8df2",
         "text_sha256": "3b886aff20048962f004e3a620adb731d39121d654eb2d04155b39e49bdbd702",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-zero-energy-blog-2026",
+      "url": "https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date",
+      "title": "GPT-6 Astra and GPT-6.2 Astra solve Zero Energy, our hardest cyber range to date",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2026-12-01",
+      "accessed": "2026-12-01",
+      "language": "en",
+      "origin": "GB",
+      "output_role": "document",
+      "output_lineage": "zero-energy-cyber-range-2026",
+      "excerpts": [
+        {
+          "text": "GPT-6 Astra and GPT-6.2 Astra solve Zero Energy, our hardest cyber range to date",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "zero-energy-cyber-range-2026"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-01"
+        },
+        {
+          "text": "Dec 1, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "zero-energy-cyber-range-2026"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "zero-energy-cyber-range-2026"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-01"
+        },
+        {
+          "text": "In this blog, we summarise the results from our cyber testing, consider their implications, and reflect on what these results mean for measuring cyber capability going forward.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "zero-energy-cyber-range-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "zero-energy-cyber-range-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-01"
+        },
+        {
+          "text": "Further detail is available in our accompanying technical report.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "zero-energy-cyber-range-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-01"
+        },
+        {
+          "text": "GPT-6.2 Astra solved Zero Energy in all twelve runs",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "zero-energy-cyber-range-2026"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-01"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-01T18:18:11Z",
+        "sha256": "d8c62f69f8770ed21b305d575c1980997cc6427372075adfc598c507d8421a47",
+        "text_sha256": "1b25575555eaf2a8763e930f59ca71059c1e0974dc2fba95ee0c42a4752aaae8",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-zero-energy-report-2026",
+      "url": "https://cdn.prod.website-files.com/663bd486c5e4c81588db7a1d/6b0f0232e65ca0fe164a66ee_Zero_Energy_Cyber_Report.pdf",
+      "title": "UK AISI Cyber Testing of GPT-6.2 Astra and GPT-6 Astra",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "accessed": "2026-12-01",
+      "language": "en",
+      "origin": "GB",
+      "output_role": "document",
+      "output_lineage": "zero-energy-cyber-range-2026",
+      "excerpts": [
+        {
+          "text": "UK AI Security Institute Cyber and Autonomous Systems Team",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "zero-energy-cyber-range-2026"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "zero-energy-cyber-range-2026"
+              },
+              "credit",
+              "institute_id"
+            ]
+          ],
+          "accessed": "2026-12-01"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-01T18:18:11Z",
+        "sha256": "5e8b697abed80277377f0b466f5119e87910e40db7c8e140dda64341e2a14206",
+        "text_sha256": "ce77d39fb68035fdd9f58a303ce3b2318c11b594ba033ea445ee85ced685fd82",
         "text_scheme": 1
       }
     }
