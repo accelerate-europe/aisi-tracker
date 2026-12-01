@@ -5815,6 +5815,13 @@ def check_first_screen(page, data: dict, theme_invariant: bool = True) -> list[s
     link = page.locator("#record .record-more")
     if not (link.text_content() or "").strip() or link.get_attribute("href") != f"#c-{de['id'].lower()}":
         errors.append(f"record: Germany's link down reads {link.text_content()!r} to {link.get_attribute('href')!r}")
+    # Principle Record: one to three rows of known values in priority order, Form first, no Institute row (the heading names it);
+    # Germany has unknowns to leave out.
+    shown = page.evaluate("""() => { const r = document.getElementById('record');
+      return { rows: [...r.querySelectorAll('.record-rows dt')].map(n => n.textContent), unknown: [...r.querySelectorAll('.missing, [data-state="not_confirmed"]')].map(n => n.textContent) }; }""")
+    order = ["Form", "Known activity", "Budget", "Staff"]
+    if not 1 <= len(shown["rows"]) <= 3 or shown["rows"][0] != "Form" or [label for label in order if label in shown["rows"]] != shown["rows"] or shown["unknown"]:
+        errors.append(f"record: Germany's record does not show one to three known values in the order {order}, Form first ({shown})")
     page.locator("#record .cn").first.focus()
     page.keyboard.press("Escape")
     if not page.locator("#record").is_visible() or page.evaluate("() => { const t = document.getElementById('tip'); return !!t && !t.hidden; }"):

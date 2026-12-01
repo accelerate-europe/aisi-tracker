@@ -641,6 +641,8 @@ def card_table_citation_gaps(data):
         source.index("  var DISPLAY_NAME =") : source.index("  function recordSources(")
     ]
     card_start = source.index("  function instituteCard(")
+    # Form, Known activity, Budget and Staff: one derivation shared with the map record.
+    fields = source[source.index("  var RECORD_ORDER =") : source.index("  // A status set by an advisory commission's report")]
     card_rows = source[
         source.index("    function bodiesRow(", card_start) : source.index(
             "    var rest = recordSources(j)", card_start
@@ -684,6 +686,7 @@ function capture(j,inst,view,label,value,ids){
         + dates
         + presentation
         + helpers
+        + fields
         + "\nfunction activityLineNode(){return null;}\n"  # checked separately in test_activity_line.py
         + "\nconst d="
         + json.dumps(data)

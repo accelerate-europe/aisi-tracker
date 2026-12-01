@@ -64,7 +64,7 @@ def render_cards(data):
     join += "\n" + next(line for line in source.splitlines() if line.startswith("  function closestBodyInSummary("))
     bodies = source[source.index("  var ROLE_ORDER ="):source.index("  // Research notes in one muted block.")]
     start = source.index("      if (j.status_since) {", source.index("  function instituteCard("))
-    status = source[start:source.index("      var form =", start)]
+    status = source[start:source.index("      var fields = instituteFields(", start)]
     script = DOM + words + helpers + join + bodies + "\nconst data=" + json.dumps(data) + ";\n" + """
 const m=data.dataset,I=Object.fromEntries(data.institutes.map(i=>[i.id,i]));
 const cards=data.jurisdictions.filter(j=>j.europe_scope||j.kind==='supranational'||j.status!=='none_identified').map(j=>{
