@@ -606,6 +606,8 @@
           "type": "object",
           "required": [
             "developments",
+            "publications",
+            "institute_names",
             "maintainers",
             "changelog",
             "latest_change",
@@ -616,8 +618,36 @@
           ],
           "additionalProperties": false,
           "properties": {
+            "institute_names": {
+              "description": "Generated names for all page identities and the feed. Base omits a planned or proposed suffix; display adds the jurisdiction where institutes share a base name.",
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "required": ["base", "display"],
+                "additionalProperties": false,
+                "properties": {"base": {"type": "string"}, "display": {"type": "string"}}
+              }
+            },
+            "publications": {
+              "description": "Generated Publications rows, selected and ordered by scripts/display.py recent_publications; the page's Publications principle defines presentation. Title retains the output's recorded form; URL and optional language come from its first source.",
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["institute_id", "lineage", "name", "date", "title", "url", "language"],
+                "additionalProperties": false,
+                "properties": {
+                  "institute_id": {"type": "string"},
+                  "lineage": {"type": "string"},
+                  "name": {"type": "string"},
+                  "date": {"$ref": "#/$defs/date_or_partial"},
+                  "title": {"type": "string"},
+                  "url": {"type": "string", "format": "uri"},
+                  "language": {"type": ["string", "null"]}
+                }
+              }
+            },
             "developments": {
-              "description": "Per-state News groups covering the newest ten page entries after registered pairs are merged, including each displayed pair's counterpart groups for the feed. One group per jurisdiction and full day; partial dates remain separate records. Lines follow kind order (status, mandate or name, budget, agreements), then owner ID and record ID. Groups sort by descending date, jurisdiction ID and record ID, with events-download IDs breaking any remaining tie.",
+              "description": "Per-state Developments groups covering the newest ten page entries after registered pairs are merged, including each displayed pair's counterpart groups for the feed. One group per jurisdiction and full day; partial dates remain separate records. Lines follow kind order (status, mandate or name, budget, agreements), then owner ID and record ID. Groups sort by descending date, jurisdiction ID and record ID, with events-download IDs breaking any remaining tie.",
               "type": "array",
               "items": {
                 "type": "object",
@@ -693,7 +723,7 @@
                   },
                   "order": {
                     "type": "string",
-                    "description": "Stable ID of the first line, used to identify a partial-date News item: the event ID for timeline lines, the scoped events-download ID for funding and agreement lines. Equally dated group ties still use the first line's bare record ID. Existing timeline groups retain their event ID when funding or agreement lines join."
+                    "description": "Stable ID of the first line, used to identify a partial-date Developments item: the event ID for timeline lines, the scoped events-download ID for funding and agreement lines. Equally dated group ties still use the first line's bare record ID. Existing timeline groups retain their event ID when funding or agreement lines join."
                   },
                   "citations": {
                     "$ref": "#/$defs/citations"
@@ -1475,7 +1505,7 @@
                 "$ref": "#/$defs/source_ids"
               },
               "latest_development": {
-                "description": "The state's newest News group from the same selection as dataset.display.developments, without its ten-entry limit; null when the state has none. The map record shows it.",
+                "description": "The state's newest Developments group from the same selection as dataset.display.developments, without its ten-entry limit; null when the state has none. The map record shows it.",
                 "anyOf": [
                   {
                     "$ref": "#/properties/dataset/properties/display/properties/developments/items"
@@ -4310,11 +4340,11 @@
         "news_kind": {
           "type": "string",
           "enum": ["", "status", "mandate_or_name", "budget", "agreement"],
-          "description": "News selection: status for a status milestone, mandate_or_name for mandate_changed or named, budget for dated announced or adopted whole-institute or component funding, agreement for a dated agreement; empty otherwise. Marks every eligible row, including those outside the newest ten page entries."
+          "description": "Developments selection: status for a status milestone, mandate_or_name for mandate_changed or named, budget for dated announced or adopted whole-institute or component funding, agreement for a dated agreement; empty otherwise. Marks every eligible row, including those outside the newest ten page entries."
         },
         "news": {
           "type": "string",
-          "description": "Authored News line for the canonical timeline, agreement or funding record; empty when absent. News then uses the timeline short or first description sentence, or generates an agreement or budget line."
+          "description": "Authored News line for the canonical timeline, agreement or funding record; empty when absent. Developments then uses the timeline short or first description sentence, or generates an agreement or budget line."
         },
         "date": {
           "type": "string",
@@ -4372,7 +4402,7 @@
       "required": [
         "id"
       ],
-      "description": "One row per News item, carrying the same items as the Atom feed; events.csv is the full file. Groups follow published dataset.display.developments order, then item order within each group. A shared agreement has one row per state.",
+      "description": "One row per Developments item; the Atom feed also includes publications and releases, and events.csv is the full events file. Groups follow published dataset.display.developments order, then item order within each group. A shared agreement has one row per state.",
       "properties": {
         "date": {
           "type": "string",
@@ -4380,7 +4410,7 @@
         },
         "jurisdiction": {
           "type": "string",
-          "description": "Name of the state whose News item this row carries."
+          "description": "Name of the state whose Developments item this row carries."
         },
         "institute": {
           "type": "string",
@@ -4409,7 +4439,7 @@
     "news": {
       "type": "string",
       "minLength": 1,
-      "description": "The News line for this act, one sentence, bound to a quote. Required while the act is among the items the page's News list shows; older acts without one get a generated line in the events download and feed."
+      "description": "The News line for this act, one sentence, bound to a quote. Required while the act is among the items the page's Developments list shows; older acts without one get a generated line in the events download and feed."
     },
     "event_short": {
       "type": "string",

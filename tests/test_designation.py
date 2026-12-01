@@ -35,7 +35,7 @@ def document(*, withdrawn=False, replacement=False, closed=False):
         "jurisdictions": [
             {"id": "GB", "summary": "Fixture.", "institute_id": "institute", "timeline": events}
         ],
-        "institutes": [{"id": "institute", "jurisdiction_id": "GB", "outputs": []}],
+        "institutes": [{"id": "institute", "name": "Institute", "jurisdiction_id": "GB", "outputs": []}],  # name: required by the schema; the page data names every institute
         "sources": [
             {
                 "id": event["id"],

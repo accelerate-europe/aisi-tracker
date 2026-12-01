@@ -126,7 +126,7 @@ Before asking for the merge, a data commit's author runs `uv run --locked script
 
 ## News lines
 
-A timeline event, agreement or funding record that enters the page's News list carries a `news` line, written in the data commit that adds it. Validation fails while any item the list shows has none (`check_news_required` in `scripts/display.py`), and the line needs an excerpt whose `supports` pointer ends in `news`. Older items in the events download and feed may keep the generated line, and so does a first output, whose timeline event the build generates from the output list.
+A timeline event, agreement or funding record that enters the page's Developments list carries a `news` line, written in the data commit that adds it. Validation fails while any item the list shows has none (`check_news_required` in `scripts/display.py`), and the line needs an excerpt whose `supports` pointer ends in `news`. Older items in the events download and feed may keep the generated line, and so does a first output, whose timeline event the build generates from the output list.
 
 The reader follows policy news but has not seen the source, does not know national agencies or companies, and reads the line once. The label above it already gives the date and the states.
 

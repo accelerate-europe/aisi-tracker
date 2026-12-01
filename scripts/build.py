@@ -70,7 +70,7 @@ FILES = {
     "jurisdictions": ("States and territories", "status, dates and region of every state and territory, and the EU"),
     "institutes": ("Institutes", "host, form, mandate and website of each institute"),
     "events": ("All events", "dated government acts, agreements, outputs and network milestones"),
-    "news": ("News", "news entries with dates, states, institutes, kinds and sources"),
+    "news": ("Developments", "developments with dates, states, institutes, kinds and sources"),
     "timeline": ("Status timeline", "the dated government acts that set each status"),
     "funding": ("Funding", "published funding amounts, periods and annual EUR estimates"),
     "exchange_rates": ("Exchange rates", "the ECB rates used for the EUR figures"),
@@ -79,7 +79,7 @@ FILES = {
     "national_partners": ("National partners", "national partner bodies and their work with each institute"),
     "functions": ("Functions", "function codes and values for each institute, with supporting claims; codes are provisional"),
     "claims": ("Claims", "quoted claims on states and institutes: one sentence, its code and its sources"),
-    "outputs": ("Outputs", "publications, tools and datasets credited to each institute"),
+    "outputs": ("Publications", "publications, tools and datasets credited to each institute"),
     "agreements": ("Agreements", "commitments made with AI developers, governments and other institutes"),
     "known_activity": ("Known activity", "the earliest published work and joint testing of each institute"),
     "network_milestones": ("Network milestones", "founding, meetings and renaming of the international network"),
@@ -663,7 +663,7 @@ def event_rows(d: dict) -> list[dict]:
 
 
 def news_rows(d: dict, events: list[dict]) -> list[dict]:
-    """One row per published News item, in the collector's group and item order."""
+    """One row per published Developments item, in the collector's group and item order."""
     by_id = {event["id"]: event for event in events}
     urls = {source["id"]: source["url"] for source in d["sources"]}
     return [{

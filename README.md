@@ -42,6 +42,9 @@ All paths are relative to [aisi.accelerate-europe.org](https://aisi.accelerate-e
 | One jurisdiction | `api/v1/jurisdictions/GB.json`: the two-letter country code (ISO 3166-1, so GB for the UK and GR for Greece), or EU |
 | One AISI | `api/v1/institutes/gb-aisi.json`: the AISI ID from the jurisdictions list |
 | Guidance for AI agents | `llms.txt` |
+| Developments | `data/news.csv` |
+| Publications | `data/outputs.csv`, the full output catalogue |
+| Updates: developments, publications and releases | `feed.xml`, one Atom feed |
 
 Before using a funding figure, check what it covers: some figures are another body's money, part of a budget, or proposed rather than adopted (the `coverage` and `commitment` fields say which). There are two kinds of confidence rating: one for each jurisdiction's status (`status_confidence`), and one for each funding, staff or leadership figure (`confidence`).
 

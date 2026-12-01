@@ -8,6 +8,7 @@ import copy
 import json
 import datetime as dt
 import re
+from collections import Counter
 from decimal import Decimal, ROUND_HALF_UP
 
 if __package__:  # one home for the rule heading: method.html headings and the page's "Full rules on" links
@@ -18,11 +19,11 @@ else:
     from summaries import ROLE_WORDS
 
 if __package__:
-    from .published import INTERVAL_KEYS, RATIO_FIELDS, announcement, annual_eur_amount, annual_estimate, bound_rounding, budget_ratios, comparable_funding, component_indices, first_designation, milestones, naming_act, significant, status_basis
+    from .published import INTERVAL_KEYS, RATIO_FIELDS, announcement, annual_eur_amount, annual_estimate, bound_rounding, budget_ratios, comparable_funding, component_indices, date_bounds, first_designation, milestones, naming_act, significant, status_basis
     from .row_checks import row_display
     from . import summaries
 else:
-    from published import INTERVAL_KEYS, RATIO_FIELDS, announcement, annual_eur_amount, annual_estimate, bound_rounding, budget_ratios, comparable_funding, component_indices, first_designation, milestones, naming_act, significant, status_basis
+    from published import INTERVAL_KEYS, RATIO_FIELDS, announcement, annual_eur_amount, annual_estimate, bound_rounding, budget_ratios, comparable_funding, component_indices, date_bounds, first_designation, milestones, naming_act, significant, status_basis
     from row_checks import row_display
     import summaries  # type: ignore[no-redef]
 
@@ -496,7 +497,7 @@ def news_kind(origin, record):
     return next((rule["kind"] for rule in NEWS_KINDS if rule["origin"] == origin and news_matches(rule, record)), "")
 
 
-NEWS_ROWS = 10  # the page's News entries
+NEWS_ROWS = 10  # the page's Developments entries
 NEWS_RULE = "docs/research-passes.md#news-lines"
 NEWS_MAX_WORDS = 40  # a shown line's hard limit, counted on the text the page shows
 
@@ -684,7 +685,7 @@ def check_news_lines(data):
 
 
 def check_news_required(data):
-    """Every item the page's News list shows (its NEWS_ROWS entries and their pair mirrors in the feed) carries an
+    """Every item the page's Developments list shows (its NEWS_ROWS entries and their pair mirrors in the feed) carries an
     authored news line. Older items may keep the generated template (or a timeline short), and so may first_output
     events, which the build generates from the output catalogue and which have no authored record to carry a line; those
     show in the events download and feed and, as a state's newest item (display.latest_development), in its map record.
@@ -701,7 +702,7 @@ def check_news_required(data):
         latest.setdefault(group["jurisdiction"], group)
     seen = {tuple(group["items"]) for group in shown}
     errors = []
-    checked = [(group, "News") for group in shown]
+    checked = [(group, "Developments") for group in shown]
     checked += [(group, "its state's map record as Latest") for group in latest.values() if tuple(group["items"]) not in seen]
     for group, where in checked:
         for identity, text in zip(group["items"], group["texts"], strict=True):
@@ -758,6 +759,56 @@ def announced_qualifier(day, word, span):
         return text
     days = span["days_min"]
     return f"{text}, " + ("the same day" if not days else f"{amount} {'earlier' if days > 0 else 'later'}")
+
+
+def institute_names(data):
+    """One Naming rule for page identities, publication order and feed titles."""
+    bases = {i["id"]: re.sub(r" \((planned|proposed)\)$", "", i["name"]) for i in data.get("institutes", [])}
+    counts = Counter(name.casefold() for name in bases.values())
+    states = {j["id"]: j for j in data.get("jurisdictions", [])}  # a state's name is read only where two institutes share a name
+    return {
+        i["id"]: {"base": bases[i["id"]], "display": bases[i["id"]] + (
+            f" ({states[i['jurisdiction_id']]['name']})" if counts[bases[i["id"]].casefold()] > 1 else ""
+        )}
+        for i in data.get("institutes", [])
+    }
+
+
+def publication_rows(data):
+    """All credited outputs; source_ids order identifies the title's destination and language.
+
+    Order: unpadded credit date descending, then display name, title, institute ID and lineage
+    lexically ascending. The last two keys make same-name, same-title ties independent of input order.
+    """
+    names = institute_names(data)
+    sources = {s["id"]: s for s in data.get("sources", [])}
+    rows = []
+    for institute in data.get("institutes", []):
+        for output in institute.get("outputs", []):
+            if not output.get("credit"):
+                continue
+            source = sources[output["source_ids"][0]]
+            rows.append({"institute_id": institute["id"], "lineage": output["lineage"],
+                         "name": names[institute["id"]]["display"], "date": output["credit"]["date"],
+                         "title": output["title"], "url": source["url"], "language": source.get("language")})
+    rows.sort(key=lambda row: (row["name"], row["title"], row["institute_id"], row["lineage"]))
+    rows.sort(key=lambda row: row["date"], reverse=True)
+    return rows
+
+
+def recent_publications(data):
+    """The Publications selection (principles in site/index.html), preserving recorded date precision.
+
+    A partial date enters the fold only if its whole range is within 30 days before the earliest
+    possible day of the newest credit. The first five are kept even across a longer publication gap.
+    """
+    rows = publication_rows(data)
+    if not rows:
+        return []
+    newest, _ = date_bounds(rows[0]["date"], None)
+    cutoff = newest - dt.timedelta(days=30)
+    return rows[:5] + [row for row in rows[5:] if cutoff <= date_bounds(row["date"], None)[0]
+                      and date_bounds(row["date"], None)[1] <= newest]
 
 
 def derive_display(published_data):
@@ -1169,6 +1220,8 @@ def derive_display(published_data):
     )
     metadata["display"] = {
         "developments": recent_developments(data.get("jurisdictions", []), union, data.get("institutes", []), metadata.get("shared_claims", [])),
+        "publications": recent_publications(data),
+        "institute_names": institute_names(data),
         "maintainers": sorted(
             metadata.get("maintainers", []),
             key=lambda person: (person["name"], person.get("affiliation", "")),
@@ -1187,7 +1240,7 @@ def derive_display(published_data):
             ]
         ),
     }
-    # Each state's newest News group from the same selection (the map record's latest development); the full list is
+    # Each state's newest Developments group from the same selection (the map record's latest development); the full list is
     # newest first, so a state's first group is its latest.
     latest = {}
     for group in recent_developments(data.get("jurisdictions", []), union, data.get("institutes", []), metadata.get("shared_claims", []), limit=None):

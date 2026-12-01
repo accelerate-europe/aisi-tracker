@@ -84,7 +84,7 @@ def document():
 
 
 def source(data, identity, *supports):
-    data["sources"].append({"id": identity, "excerpts": [{"supports": list(supports)}]})
+    data["sources"].append({"id": identity, "url": f"https://example.org/{identity}", "excerpts": [{"supports": list(supports)}]})
 
 
 def test_current_fiscal_dates_inclusive_and_order_independent():
@@ -280,6 +280,7 @@ def test_operating_and_first_output_use_credit_leaves_including_exclusions():
     institute["outputs"] = [
         {
             "lineage": "early",
+            "title": "Early",
             "date": "2022",
             "qualifies_as": "none",
             "credit": {"institute_id": "institute", "date": "2023"},
@@ -745,13 +746,13 @@ def test_latest_development_is_each_states_newest_news_group():
     data = publish(json.loads((Path(__file__).parents[1] / "data/aisi.json").read_text()), strict=True)
     latest = {j["id"]: j["display"]["latest_development"] for j in data["jurisdictions"]}
     assert all(group is None or group["jurisdiction"] == jid for jid, group in latest.items())
-    # A state's newest group in the News section is its latest development: nothing newer is left out.
+    # A state's newest group in the Developments section is its latest development: nothing newer is left out.
     seen = set()
     for group in data["dataset"]["display"]["developments"]:
         if group["jurisdiction"] not in seen:
             seen.add(group["jurisdiction"])
             assert latest[group["jurisdiction"]] == group, group["jurisdiction"]
-    # A state with no dated timeline, funding or agreement record has none; older items come from beyond News's ten entries.
+    # A state with no dated timeline, funding or agreement record has none; older items come from beyond Developments' ten entries.
     assert any(group is None for group in latest.values())
     assert any(group is not None and group not in data["dataset"]["display"]["developments"] for group in latest.values())
 

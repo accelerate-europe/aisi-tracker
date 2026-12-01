@@ -6,8 +6,7 @@
 - One orientation text (what the data is, how to read sources, status, confidence, funding and
   partners, licence, citation), written once here and rendered into api/v<major>/index.json and
   llms.txt; the page's "Using the data" block links both.
-- The schema.org Dataset JSON-LD in the page head, sitemap.xml, robots.txt and the Atom feed of news and releases (feed.xml,
-  from the changelog).
+- The schema.org Dataset JSON-LD in the page head, sitemap.xml, robots.txt and the Atom feed of developments, publications and releases (feed.xml).
 - CITATION.cff and .zenodo.json, the only tracked outputs, written by build.py --update-readme, and
   the Zenodo record metadata scripts/zenodo_metadata.py sets after each release.
 """
@@ -18,12 +17,14 @@ import datetime as dt
 import html
 import json
 import re
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 
 if __package__:
+    from .display import recent_publications
     from .versioning import release_metadata
     from .wordmark import WORDMARK_CSS, WORDMARK_HTML
 else:
+    from display import recent_publications
     from versioning import release_metadata
     from wordmark import WORDMARK_CSS, WORDMARK_HTML
 
@@ -69,7 +70,7 @@ def cited_ids(node) -> set[str]:
     if isinstance(node, dict):
         for key, value in node.items():
             if key.endswith("source_ids") and isinstance(value, list):
-                # A News group's line_source_ids holds one list per line (jurisdiction display.latest_development).
+                # A Developments group's line_source_ids holds one list per line (jurisdiction display.latest_development).
                 found.update(s for item in value for s in (item if isinstance(item, list) else [item]))
             elif key == "citations" and isinstance(value, dict):
                 found.update(s for ids in value.values() for s in ids)
@@ -222,6 +223,9 @@ def orientation(published: dict) -> list[tuple[str, str]]:
          "The claims behind a value (`claim_ids`) list assignments in authored order, then live activity newest first (undated last, ties in authored order), then expired activity in authored order; `since` is the earliest live activity date unless any is undated, and `newest` names the first live activity claim. A function claim on a jurisdiction is about the related body its `body_id` names. "
          "The functions and their code list are provisional (`dataset.provisional`): codes may be added, split, renamed or removed in a minor version, "
          "and a retired code stays in the list with `deprecated` and `replaced_by`."),
+        ("Updates", "Developments and Publications share one Atom feed (`feed.xml`) with releases. "
+         "Developments downloads as `data/news.csv`; Publications links the full output catalogue, `data/outputs.csv`. "
+         "Publication feed entries use institutional credit dates and permanent institute-and-lineage IDs."),
         ("Licence", f"Code: MIT (`LICENSE`). Data, page text and documentation: {dataset['license']} "
          f"(`LICENSE-DATA`; {licence['title']}, {licence['path']}), with attribution. {dataset['license_note']}"),
         ("Cite as", dataset["citation"]),
@@ -241,7 +245,7 @@ def definition_markdown(dataset: dict) -> str:
 AGENT_ROWS = (
     ("{api}/index.json", "API index", "{api}/index.json", "An index of the state and institute JSON files", "i-none"),
     ("llms.txt", "llms.txt", "llms.txt", "A plain-text guide to the data for AI agents", "i-none"),
-    ("feed.xml", "Feed", "feed.xml", "News and releases in Atom format", "i-feed"),
+    ("feed.xml", "Feed", "feed.xml", "Developments, publications and releases in Atom format", "i-feed"),
 )
 
 
@@ -329,7 +333,7 @@ def head_links(published: dict, page_title: str, image_title: str | None = None)
             + share_tags(page_title, "", image_alt_text(published, image_title or page_title)) + "\n"
             f'<link rel="alternate" type="application/json" href="{api}/index.json" title="Per-record API">\n'
             '<link rel="alternate" type="application/json" href="data/datapackage.json" title="Data package">\n'
-            f'<link rel="alternate" type="application/atom+xml" href="{FEED_PATH}" title="News and new versions (Atom feed)">')
+            f'<link rel="alternate" type="application/atom+xml" href="{FEED_PATH}" title="Developments, publications and releases (Atom feed)">')
 
 
 def json_ld(published: dict, resources: list[dict]) -> dict:
@@ -404,7 +408,7 @@ def feed_entry_id(version: str) -> str:
 
 
 def feed_news_id(development: dict) -> str:
-    """A News item's permanent Atom id, from the key that groups it (scripts/display.py recent_developments): the state
+    """A development's permanent Atom id, from the key that groups it (scripts/display.py recent_developments): the state
     and a full date, or for a month or year date the state, the date and its permanent record id. Timeline records
     retain their event id; other records use their scoped events-download id. A later event on the same day joins
     the item and keeps its id; a corrected date makes a new item."""
@@ -417,9 +421,19 @@ def feed_day(date: str) -> str:
     return {10: date, 7: date + "-01", 4: date + "-01-01"}[len(date)] + "T00:00:00Z"
 
 
+def feed_publication_id(publication: dict) -> str:
+    """The institute scopes a lineage's credit; title, date and site moves never change this id."""
+    return "tag:aisi.accelerate-europe.org,2026:publication/" + "/".join(
+        quote(publication[key], safe="") for key in ("institute_id", "lineage")
+    )
+
+
 def feed_entries(published: dict) -> list[dict]:
-    """The feed's entries, newest first: one per release (the changelog) and one per News item
-    (dataset.display.developments, as the page's News section shows them). Ties: News items first, then by id."""
+    """One entry per development group, credited output and release, newest first.
+
+    Same-date order is developments, publications, releases; each keeps its descending permanent id
+    order, with releases ordered by numeric version first. Publications are the page's selection (five, then the last 30 days), so the feed never floods readers with the back catalogue.
+    """
     esc = lambda text: html.escape(text, quote=True)  # noqa: E731
     sources = {x["id"]: x for x in published.get("sources", [])}
     entries = []
@@ -433,27 +447,33 @@ def feed_entries(published: dict) -> list[dict]:
         content = f"<p>{esc(text)}</p>" + ("<p>Sources: " + "; ".join(f'<a href="{esc(x["url"])}">{esc(x["title"])}</a>' for x in cited if x.get("url")) + "</p>" if cited else "")
         entries.append({"kind": "news", "id": feed_news_id(g), "title": f"{g['name']}: {text}", "updated": feed_day(g["date"]),
                         "link": PUBLIC_URL + "#c-" + g["jurisdiction"].lower(), "summary": text, "content": content, "key": []})
-    entries.sort(key=lambda e: (e["updated"], e["kind"] == "news", e["key"], e["id"]), reverse=True)
+    for row in recent_publications(published):  # the page's Publications selection, as developments follow the page's entries
+        content = f'<p>{esc(row["title"])}</p><p><a href="{esc(row["url"])}">{esc(row["title"])}</a></p>'
+        entries.append({"kind": "publication", "id": feed_publication_id(row), "title": f"{row['name']}: {row['title']}",
+                        "updated": feed_day(row["date"]), "link": row["url"], "summary": row["title"], "content": content, "key": []})
+    rank = {"news": 2, "publication": 1, "release": 0}
+    entries.sort(key=lambda e: (e["updated"], rank[e["kind"]], e["key"], e["id"]), reverse=True)
     return entries
 
 
 def feed_xml(published: dict) -> str:
-    """The Atom feed of news and releases: one entry per News item and one per changelog entry, newest first, ids permanent."""
+    """One Atom feed for developments, publications and releases, with permanent entry ids."""
     dataset = published["dataset"]
     esc = lambda text: html.escape(text, quote=True)  # noqa: E731
     entries = feed_entries(published)
     body = "".join(
         "<entry>\n"
-        f"<id>{e['id']}</id>\n"
+        f"<id>{esc(e['id'])}</id>\n"
         f"<title>{esc(e['title'])}</title>\n"
         f"<updated>{e['updated']}</updated>\n"
-        f'<link rel="alternate" type="text/html" href="{esc(e["link"])}"/>\n'
+        '<link rel="alternate"' + (' type="text/html"' if e["kind"] != "publication" else '') + f' href="{esc(e["link"])}"/>\n'
         + (f"<summary>{esc(e['summary'])}</summary>\n" if e.get("summary") else "")
         + f'<content type="html">{esc(e["content"])}</content>\n'
         "</entry>\n" for e in entries)
     return ('<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">\n'
             f"<id>{FEED_ID}</id>\n"
-            f"<title>{esc(dataset['title'])}: news and releases</title>\n"
+            f"<title>{esc(dataset['title'])}: updates</title>\n"
+            "<subtitle>Developments, publications and releases</subtitle>\n"
             f"<updated>{max(e['updated'] for e in entries)}</updated>\n"
             f"<author><name>{esc(dataset['publisher'])}</name></author>\n"
             f'<link rel="self" type="application/atom+xml" href="{esc(PUBLIC_URL + FEED_PATH)}"/>\n'

@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from scripts import check_page
-from scripts.display import funding_label
+from scripts.display import funding_label, institute_names
 
 
 PAGE = Path(__file__).resolve().parents[1] / "site/index.html"
@@ -35,7 +35,7 @@ function el(tag,className,text){return {tag,className,text,dataset:{},children:[
 const FUND_DETAIL='Funding and staff records';
 """ + names + "\nconst data=" + json.dumps({key: data[key] for key in ("institutes", "jurisdictions")}) + ";\n"
     script += "const expected=" + json.dumps(check_page.expected_base_names(data)) + ";\n"
-    script += "const J=Object.fromEntries(data.jurisdictions.map(j=>[j.id,j])); nameInstitutes(data.institutes,J);\n"
+    script += "const J=Object.fromEntries(data.jurisdictions.map(j=>[j.id,j])); nameInstitutes(" + json.dumps(institute_names(data)) + ");\n"
     script += "for (const i of data.institutes) { const j=J[i.jurisdiction_id];\n" + header + """
 assert.equal(identity.textContent,j.name+', '+expected[i.id]); assert.equal(identity.title,identity.textContent);
 assert.equal(det['aria-labelledby'],identity.id);

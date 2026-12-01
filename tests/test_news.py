@@ -161,7 +161,7 @@ def test_partial_date_feed_ids_distinguish_origins_and_owners(day):
     data["jurisdictions"][0]["timeline"] = [event("shared", day)]
     timeline_id = agent_files.feed_news_id(collect(data)[0])
     assert timeline_id == f"tag:aisi.accelerate-europe.org,2026:news/GB/{day}/shared"
-    data["institutes"].append({"id": "gb-other", "jurisdiction_id": "GB", "short_name": "UK Other"})
+    data["institutes"].append({"id": "gb-other", "jurisdiction_id": "GB", "name": "Other institute", "short_name": "UK Other"})
     for institute in data["institutes"]:
         institute["funding"] = [budget("shared", decision_date=day, display={"native_value": "GBP 120m"})]
         institute["agreements"] = [agreement("shared", date=day)]
@@ -429,7 +429,7 @@ def paired_sample():
     data = sample()
     data["jurisdictions"].append({"id": "CA", "name": "Canada", "timeline": []})
     data["institutes"][0]["agreements"] = [agreement(counterparty="Canadian counterparty", participation="named_implementer")]
-    data["institutes"].append({"id": "ca-test", "jurisdiction_id": "CA", "short_name": "CA Test", "agreements": [agreement("mirror", counterparty="British counterparty", participation="named_implementer")]})
+    data["institutes"].append({"id": "ca-test", "jurisdiction_id": "CA", "name": "Canadian institute", "short_name": "CA Test", "agreements": [agreement("mirror", counterparty="British counterparty", participation="named_implementer")]})
     data["dataset"]["shared_claims"] = [{"id": "uk-canada", "kind": "agreement", "targets": [
         ["institutes", {"id": "gb-test"}, "agreements", {"id": "agreement"}],
         ["institutes", {"id": "ca-test"}, "agreements", {"id": "mirror"}],
@@ -593,7 +593,7 @@ def test_latest_gate_cannot_pass_without_a_comparison(monkeypatch):
     monkeypatch.setattr(check_page, "hydrated", lambda page, url: None)
     page = SimpleNamespace(locator=lambda selector: SimpleNamespace(inner_html=lambda: ""), close=lambda: None)
     browser = SimpleNamespace(new_page=lambda **kwargs: page)
-    assert check_page.check_latest_news(browser, "https://example.org", sample()) == ["Latest/News: no state with a Latest row was compared"]
+    assert check_page.check_latest_news(browser, "https://example.org", sample()) == ["Latest/Developments: no state with a Latest row was compared"]
 
 
 def test_latest_gate_distinguishes_partial_dates_without_timeline_events(monkeypatch):
@@ -618,7 +618,7 @@ def test_latest_gate_distinguishes_partial_dates_without_timeline_events(monkeyp
     browser = SimpleNamespace(new_page=lambda **kwargs: page)
     assert check_page.check_latest_news(browser, "https://example.org", data) == []
     record = '<dl class="record-rows"><dt>Latest</dt><dd>Agreement signed with Developer A. 2026</dd></dl>'
-    assert any("Latest lacks the shared News item" in error for error in check_page.check_latest_news(browser, "https://example.org", data))
+    assert any("Latest lacks the shared Developments item" in error for error in check_page.check_latest_news(browser, "https://example.org", data))
 
 
 def test_page_unregistered_mirror_stays_under_each_state():
@@ -648,7 +648,7 @@ def test_news_kinds_follow_method_weight_before_record_ids():
     assert group["pairs"] == [None] * 4
     assert [rule["kind"] for rule in display.NEWS_KINDS] == ["status", "mandate_or_name", "budget", "agreement"]
     # Owner IDs sort as IDs, not as prefixes of a concatenated events-row ID.
-    data["institutes"].append({"id": "gb-test-a", "jurisdiction_id": "GB", "short_name": "UK Other", "funding": [budget("a-budget", amount=10_000_000, display={"native_value": "GBP 10m"})]})
+    data["institutes"].append({"id": "gb-test-a", "jurisdiction_id": "GB", "name": "Other institute", "short_name": "UK Other", "funding": [budget("a-budget", amount=10_000_000, display={"native_value": "GBP 10m"})]})
     data["institutes"][0]["funding"][0]["display"] = {"native_value": "GBP 120m"}
     with_news(data)
     assert collect(data)[0]["items"] == ["timeline:GB:z-status", "timeline:GB:a-name", "funding:gb-test:z-budget", "funding:gb-test-a:a-budget", "agreements:gb-test:a-agreement"]
@@ -851,7 +851,7 @@ def test_events_news_column_and_api_records(dataset, tmp_path):
 
 
 def test_news_required_for_shown_items_only():
-    """Every item the page's News list shows needs an authored line; older items keep the template."""
+    """Every item the page's Developments list shows needs an authored line; older items keep the template."""
     data = sample()
     data["jurisdictions"][0]["timeline"] = [event(str(n), f"2026-10-{n:02d}", news="The institute is designated.") for n in range(1, 12)]
     data["institutes"][0]["agreements"] = [agreement(date="2026-09-01")]
@@ -860,11 +860,11 @@ def test_news_required_for_shown_items_only():
     assert display.check_news_required(data) == []  # generated from the output list, so no authored line
     data["jurisdictions"][0]["timeline"][5].pop("news")
     assert display.check_news_required(data) == [
-        f"timeline:GB:6: shown in News without an authored news line bound to a quote; write one ({display.NEWS_RULE})"]
+        f"timeline:GB:6: shown in Developments without an authored news line bound to a quote; write one ({display.NEWS_RULE})"]
     data["jurisdictions"][0]["timeline"][5]["news"] = "The institute is designated."
     data["institutes"][0]["agreements"][0]["date"] = "2026-10-20"
     assert display.check_news_required(data) == [
-        f"agreements:gb-test:agreement: shown in News without an authored news line bound to a quote; write one ({display.NEWS_RULE})"]
+        f"agreements:gb-test:agreement: shown in Developments without an authored news line bound to a quote; write one ({display.NEWS_RULE})"]
     data["institutes"][0]["agreements"][0]["date"] = "2026-09-01"
     data["jurisdictions"][0]["timeline"][2]["news"] = " ".join(["word"] * display.NEWS_MAX_WORDS)
     assert display.check_news_required(data) == []  # at the limit

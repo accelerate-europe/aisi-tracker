@@ -694,7 +694,7 @@ function capture(j,inst,view,label,value,ids){
         + """
 const I=Object.fromEntries(d.institutes.map(i=>[i.id,i]));
 const m=d.dataset;
-nameInstitutes(d.institutes,Object.fromEntries(d.jurisdictions.map(j=>[j.id,j])));
+nameInstitutes(d.dataset.display.institute_names);
 for(const j of d.jurisdictions){const inst=I[j.institute_id]||null;
  if(j.status!=='none_identified'){
   const row=(label,value,ids)=>{capture(j,inst,'card',label,value,ids);return el('div','v');};

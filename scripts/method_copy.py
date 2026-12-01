@@ -71,6 +71,8 @@ def refresh(dataset: dict, summary_id: str) -> None:
 def rule_label(rule: dict) -> str:
     """Heading for a full rule: its own lead-in name ("Freshness: ..." or "Qualifying body. ...")
     when it has one of at most six words, otherwise the id in words."""
+    if rule["id"] == "news":  # the section was renamed; existing method links retain their rule id
+        return "Developments"
     match = re.match(r"([A-Z][A-Za-z0-9 ]{0,60}?)[.:] ", rule["text"])
     if match and len(match.group(1).split()) <= 6:
         return match.group(1)

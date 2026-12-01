@@ -29,13 +29,13 @@ import threading
 import time
 from collections import Counter, defaultdict
 from contextlib import contextmanager
-from datetime import date
+from datetime import date, timedelta
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from decimal import ROUND_CEILING, ROUND_FLOOR, ROUND_HALF_UP, Decimal, localcontext
 from pathlib import Path
 from xml.etree import ElementTree
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import quote as url_quote, urljoin, urlsplit
 
 from bs4 import BeautifulSoup, Comment, NavigableString
 
@@ -1380,16 +1380,16 @@ MEDIAN_CEILING = "Some of these budgets are ceilings, so the median is a ceiling
 
 
 def check_feed(soup, dist: Path) -> list[str]:
-    """One Atom alternate link in the head to feed.xml and one link from News, a valid Atom feed with one entry per
-    changelog version and one per News item (the page's developments, owner decision 4 Nov 2026), each with a unique
-    permanent id, newest first; releases point at the version history, News items at their state's card."""
+    """One feed linked from both Updates subsections: releases, development groups and the credited outputs Publications lists,
+    with unique permanent ids, credit dates for publications, source links and deterministic date order."""
     errors = []
     atoms = [str(a.get("href") or "") for a in soup.select('head link[rel="alternate"][type="application/atom+xml"]')]
     if atoms != ["feed.xml"]:
         return [f"head: expected one Atom alternate link to feed.xml, got {atoms}"]
-    link = soup.select_one("#developments .news-links a#news-feed")  # the saved page; its template copy repeats it
-    if not link or link.get("href") != "feed.xml":
-        errors.append("News: no Atom feed link after its list")
+    for section in ("developments", "publication-section"):
+        link = soup.select_one(f"#{section} .news-links a.feed-link")
+        if not link or link.get("href") != "feed.xml":
+            errors.append(f"{section}: no Atom feed link after its list")
     try:
         root = ElementTree.parse(dist / "feed.xml").getroot()
     except (OSError, ElementTree.ParseError) as exc:
@@ -1398,13 +1398,15 @@ def check_feed(soup, dist: Path) -> list[str]:
     if root.tag != ns + "feed" or not all(root.findtext(ns + t) for t in ("id", "title", "updated")) or root.find(f"{ns}author/{ns}name") is None:
         errors.append("feed.xml: not an Atom feed with id, title, updated and author")
     published = json.loads((dist / "data/aisi.json").read_text(encoding="utf-8"))
+    if root.findtext(ns + "title") != published["dataset"]["title"] + ": updates" or root.findtext(ns + "subtitle") != "Developments, publications and releases":
+        errors.append("feed.xml: title or subtitle does not describe the unified Updates feed")
     changelog = published["changelog"]
     if root.findtext(ns + "id") != FEED_ID:
         errors.append(f"feed.xml: feed id {root.findtext(ns + 'id')!r}, expected {FEED_ID!r}")
     canonical = soup.select_one('head link[rel="canonical"]')
     base = str(canonical.get("href")) if canonical else ""
     day = lambda d: {10: d, 7: d + "-01", 4: d + "-01-01"}[len(d)] + "T00:00:00Z"  # noqa: E731
-    # Independent oracle: id, title, updated and link per entry, from the changelog and the page's News items.
+    # Independent oracle: id, title, updated and link per entry, from the changelog and the page's Developments items.
     want = {FEED_ENTRY_ID.format(version=c["version"]): (f"Version {c['version']}", day(c["date"]), [base + "#changes"]) for c in changelog}
     sources = {x["id"]: x for x in published["sources"]}
     kinds, bodies = {i: "release" for i in want}, {}
@@ -1417,29 +1419,41 @@ def check_feed(soup, dist: Path) -> list[str]:
         kinds[nid] = "news"
         bodies[nid] = (text, [(sources[i]["url"], sources[i]["title"]) for i in g["citations"]["display"] if sources.get(i, {}).get("url")])
         if not soup.select_one(f"#c-{g['jurisdiction'].lower()}"):
-            errors.append(f"feed.xml: News item for {g['jurisdiction']} links to a card the page lacks")
+            errors.append(f"feed.xml: Developments item for {g['jurisdiction']} links to a card the page lacks")
+    for row in expected_publications(published, window=True):  # the feed carries the page's Publications selection
+        identity = "tag:aisi.accelerate-europe.org,2026:publication/" + url_quote(row["institute_id"], safe="") + "/" + url_quote(row["lineage"], safe="")
+        want[identity] = (f"{row['name']}: {row['title']}", day(row["date"]), [row["url"]])
+        kinds[identity] = "publication"
+        bodies[identity] = (row["title"], [(row["url"], row["title"])])
     entries = root.findall(ns + "entry")
     ids = [e.findtext(ns + "id") for e in entries]
     if len(set(ids)) != len(ids) or len({c["version"] for c in changelog}) != len(changelog):
         errors.append(f"feed.xml: entry ids or changelog versions repeat: {sorted(i for i in set(ids) if ids.count(i) > 1)}")
     if set(ids) != set(want):
-        errors.append(f"feed.xml: entries differ from the releases and News items: extra {sorted(set(ids) - set(want))}, missing {sorted(set(want) - set(ids))}")
+        errors.append(f"feed.xml: entries differ from releases, developments and publications: extra {sorted(set(ids) - set(want))}, missing {sorted(set(want) - set(ids))}")
     for e in entries:
         got = (e.findtext(ns + "title"), e.findtext(ns + "updated"), [a.get("href", "") for a in e.findall(ns + "link")])
+        if kinds.get(e.findtext(ns + "id")) == "publication" and any(a.get("type") for a in e.findall(ns + "link")):
+            errors.append("feed.xml: a publication link must not guess its source media type")
         if e.findtext(ns + "id") in want and got != want[e.findtext(ns + "id")]:
             errors.append(f"feed.xml: {e.findtext(ns + 'id')} has title, updated and links {got}, expected {want[e.findtext(ns + 'id')]}")
-        if e.findtext(ns + "id") in bodies:  # a News item: its text as summary, its sources as links in the decoded HTML content
+        if e.findtext(ns + "id") in bodies:  # an update's text as summary, its sources as links in the decoded HTML content
             text, links = bodies[e.findtext(ns + "id")]
             content = BeautifulSoup(e.findtext(ns + "content") or "", "html.parser")
             got_links = [(a.get("href"), a.get_text()) for a in content.select("a")]
             if e.findtext(ns + "summary") != text or content.select_one("p") is None or content.select_one("p").get_text() != text or got_links != links:
-                errors.append(f"feed.xml: {e.findtext(ns + 'id')} summary, text or source links differ from its News item")
+                errors.append(f"feed.xml: {e.findtext(ns + 'id')} summary, text or source links differ from its update")
     stamps = [e.findtext(ns + "updated") or "" for e in entries]
     if stamps != sorted(stamps, reverse=True):
         errors.append("feed.xml: entries are not newest first")
-    for a, b in zip(entries, entries[1:]):  # on one date a News item comes before a release
+    for a, b in zip(entries, entries[1:]):  # on one date a Developments item comes before a release
         if a.findtext(ns + "updated") == b.findtext(ns + "updated") and kinds.get(a.findtext(ns + "id")) == "release" and kinds.get(b.findtext(ns + "id")) == "news":
-            errors.append("feed.xml: a release precedes a News item of the same date")
+            errors.append("feed.xml: a release precedes a Developments item of the same date")
+    ranks = {"news": 2, "publication": 1, "release": 0}
+    versions = {FEED_ENTRY_ID.format(version=c["version"]): tuple(int(p) for p in c["version"].split(".")) for c in changelog}
+    ordered = sorted(want, key=lambda identity: (want[identity][1], ranks[kinds[identity]], versions.get(identity, ()), identity), reverse=True)
+    if ids != ordered:
+        errors.append("feed.xml: entry order differs from date, update kind, release version and permanent id")
     if root.findtext(ns + "updated") != max(stamps, default=""):
         errors.append(f"feed.xml: feed updated {root.findtext(ns + 'updated')!r} is not its newest entry")
     return errors
@@ -2977,12 +2991,12 @@ def check_supporting_text(soup, data: dict) -> list[str]:
 SECTION_BAR = (
     ("Map", ("map",)),
     ("Compare", ("functions", "testing", "set-up", "funding")),
-    ("News", ("news",)),
+    ("Updates", ("updates",)),
     ("States", ("europe", "world")),
     ("Data", ("data", "method")),
 )
 GROUP_ROWS = {"Compare": ("Functions", "Testing", "Set-up", "Funding"), "States": ("Europe", "The world"), "Data": ("Downloads", "Method")}
-SECTION_HEADINGS = ("map", "functions", "testing", "set-up", "funding", "news", "europe", "world", "data", "method")
+SECTION_HEADINGS = ("map", "functions", "testing", "set-up", "funding", "updates", "europe", "world", "data", "method")
 
 
 def check_section_bar(soup) -> list[str]:
@@ -2991,9 +3005,11 @@ def check_section_bar(soup) -> list[str]:
     links = nav.select(".measure > a:not(.navtitle)") if nav else []
     got = [(a.get_text(" ", strip=True), tuple(a.get("data-sections", "").split())) for a in links]
     # The groups and the sections they hold, in order, each with a visible label; the labels' wording is reviewed.
-    errors = [] if [m for _, m in got] == [m for _, m in SECTION_BAR] and all(label for label, _ in got) else [f"section bar holds {got}, expected the groups {[m for _, m in SECTION_BAR]}, each labelled"]
+    errors = [] if got == list(SECTION_BAR) else [f"section bar holds {got}, expected {list(SECTION_BAR)}"]
     errors += [f"section bar item {a.get_text(strip=True)} links {a.get('href')}, not its first section" for a in links if a.get("href") != "#" + a.get("data-sections", " ").split()[0]]
-    errors += [f"heading #{key} is missing or empty" for key in SECTION_HEADINGS if not (node := soup.find(id=key)) or not node.get_text(" ", strip=True)]
+    errors += [f"h2 heading #{key} is missing or empty" for key in SECTION_HEADINGS if not (node := soup.find("h2", id=key)) or not node.get_text(" ", strip=True)]
+    if tuple(s.get("aria-labelledby") for s in soup.select("main section")) != SECTION_HEADINGS:
+        errors.append("sections must follow the bar, with one Updates section for both subsections")
     # The sections follow the bar: each group's sections exist and come after the ones before them in the page.
     order = {id(node): n for n, node in enumerate(soup.find_all(True))}
     keys = [key for _, members in SECTION_BAR for key in members]
@@ -3013,7 +3029,7 @@ def check_section_bar(soup) -> list[str]:
             errors.append(f"no group row before #{members[0]}")
             continue
         row_links = [(a.get_text(" ", strip=True), a.get("href")) for a in row.select("a")]
-        if [href for _, href in row_links] != ["#" + key for key in members] or not all(text for text, _ in row_links):
+        if row_links != list(zip(GROUP_ROWS[label], ["#" + key for key in members])):
             errors.append(f"group row {label} links {row_links}, expected one labelled link per section {['#' + key for key in members]}")
         if not row.get("aria-label", "").strip():
             errors.append(f"group row {label} lacks an accessible name")
@@ -3522,7 +3538,7 @@ def expected_first_output_line(data: dict, jurisdiction_id: str, event: dict) ->
 
 
 def first_output_data_errors(data: dict) -> list[str]:
-    """Every generated first-output event carries the approved sentence naming its works as its description (the News
+    """Every generated first-output event carries the approved sentence naming its works as its description (the Developments
     line), and that sentence without the works as its short, which keeps the 12-word contract."""
     errors = []
     for j in data["jurisdictions"]:
@@ -3564,9 +3580,9 @@ def check_cite(soup, dataset: dict) -> list[str]:
 
 
 def expected_news_groups(data: dict) -> list[dict]:
-    """Independent News oracle: canonical records, never the collector or events.news_kind.
+    """Independent Developments oracle: canonical records, never the collector or events.news_kind.
 
-    Budget amounts use the card's native label, independently of the News sentence.
+    Budget amounts use the card's native label, independently of the Developments sentence.
     Registry target order supplies the order of the two state names.
     """
     jurisdictions = {j["id"]: j for j in data["jurisdictions"]}
@@ -3581,7 +3597,7 @@ def expected_news_groups(data: dict) -> list[dict]:
                 continue
             if "news" in event:
                 text = event["news"]
-            elif event["event"] == "first_output":  # the News line names the works (owner, 1 Dec 2026, item 10)
+            elif event["event"] == "first_output":  # the Developments line names the works (owner, 1 Dec 2026, item 10)
                 text = expected_first_output_line(data, jid, event)
             else:
                 text = (event.get("short") or "").strip()
@@ -3610,7 +3626,7 @@ def expected_news_groups(data: dict) -> list[dict]:
             registered[(target[1]["id"], target[3]["id"])] = pair
     for iid, institute in sorted(institutes.items()):
         jid = institute["jurisdiction_id"]
-        if jid not in jurisdictions:  # an institute whose state is not in the data (a pruned fixture) has no News row
+        if jid not in jurisdictions:  # an institute whose state is not in the data (a pruned fixture) has no Developments row
             continue
         for budget in sorted(institute.get("funding", []), key=lambda b: b["id"]):
             if not budget.get("decision_date") or budget.get("commitment") not in ("announced", "adopted") or budget.get("coverage") not in ("whole_institute", "component"):
@@ -3688,7 +3704,7 @@ def expected_news_page(groups: list[dict]) -> list[dict]:
 
 
 def check_news(soup, data: dict) -> list[str]:
-    """Check published identities and page rows against the independent News selection."""
+    """Check published identities and page rows against the independent Developments selection."""
     errors = first_output_data_errors(data)
     all_groups = expected_news_groups(data)
     page = expected_news_page(all_groups)
@@ -3698,29 +3714,29 @@ def check_news(soup, data: dict) -> list[str]:
     published = data["dataset"].get("display", {}).get("developments", [])
     fields = ("jurisdiction", "name", "date", "order", "events", "items", "texts", "pairs", "line_source_ids")
     if [{key: g.get(key) for key in fields} for g in published] != [{key: g[key] for key in fields} for g in ordered]:
-        errors.append("News published identities, items or lines differ from canonical records")
+        errors.append("Developments published identities, items or lines differ from canonical records")
     rows = soup.select("#development-list > .development-row")
     pair_counts = Counter(identity for row in rows for identity in row.get("data-pairs", "").split())
     if pair_counts != Counter({identity: 1 for identity in shown_pairs}):
-        errors.append("News registered pairs must appear exactly once on the page")
+        errors.append("Developments registered pairs must appear exactly once on the page")
     orders = card_source_orders(soup, data)
     if len(soup.select("#development-list > li:not(.earlier)")) != min(3, len(page)) or len(soup.select("#development-list > li.earlier")) != max(0, len(page) - 3):
         errors.append("developments do not use the three plus seven split")
     if len(rows) != len(page):
-        errors.append("News must show ten entries after pair merging, or all if fewer")
+        errors.append("Developments must show ten entries after pair merging, or all if fewer")
     for row, group in zip(rows, page):
         clock = row.select_one(".development-date")
         name = row.select_one(".development-name")
         text = row.select_one(".development-text")
         if row.get("data-pairs", "").split() != group["pair_ids"]:
-            errors.append("News pair entry differs from the registered agreement")
-        # The DOM has no separate News ID; these attributes identify its published group.
+            errors.append("Developments pair entry differs from the registered agreement")
+        # The DOM has no separate Developments ID; these attributes identify its published group.
         if row.get("data-j") != group["jurisdiction"] or row.get("data-events", "").split() != group["events"] or not clock or clock.get("data-date") != group["date"] or not name or name.get_text() != group["name"]:
             errors.append("development ordering, grouping, date or jurisdiction differs from data")
         if group["pair_ids"] and (not name or name.get_text() != group["name"]):
-            errors.append("News pair entry must name both states in registration order")
+            errors.append("Developments pair entry must name both states in registration order")
         if [a.get("data-source-id") for a in row.select(".cn")] != in_numeral_order(group["source_ids"], orders.get(group["jurisdiction"], [])):
-            errors.append("development citations differ from retained News line sources")
+            errors.append("development citations differ from retained Developments line sources")
         if text:
             for cites in text.select(".cites"):
                 cites.decompose()
@@ -3728,12 +3744,115 @@ def check_news(soup, data: dict) -> list[str]:
             fallback_events = [(part, event) for part, event in zip(parts, group["timeline"]) if "news" not in event]
             errors += first_output_part_errors([part for part, _ in fallback_events], [event for _, event in fallback_events], data, group["jurisdiction"])
             if parts != group["texts"]:
-                errors.append("development summary differs from canonical News lines")
+                errors.append("development summary differs from canonical Developments lines")
         else:
             errors.append("development text missing")
     link = soup.select_one('#news-download[download="news.csv"]')
     if not link or link.get("href") != "data/news.csv":
-        errors.append("News lacks its download of news.csv")
+        errors.append("Developments lacks its download of news.csv")
+    return errors
+
+
+def expected_publications(data: dict, *, window: bool = True) -> list[dict]:
+    """Independent selection from canonical outputs, never the producer's display list or page script."""
+    names = expected_display_names(data)
+    sources = {source["id"]: source for source in data.get("sources", [])}
+    by_date = defaultdict(list)
+    for institute in data.get("institutes", []):
+        for output in institute.get("outputs", []):
+            if not output.get("credit"):
+                continue
+            first = sources[output["source_ids"][0]]
+            by_date[output["credit"]["date"]].append({
+                "institute_id": institute["id"], "lineage": output["lineage"], "name": names[institute["id"]],
+                "date": output["credit"]["date"], "title": output["title"], "url": first["url"], "language": first.get("language"),
+            })
+    rows = [row for day in sorted(by_date, reverse=True)
+            for row in sorted(by_date[day], key=lambda r: (r["name"], r["title"], r["institute_id"], r["lineage"]))]
+    if not window or not rows:
+        return rows
+    newest = oracle_day_range(rows[0]["date"], None)[0]
+    result = []
+    for n, row in enumerate(rows):
+        first, last = oracle_day_range(row["date"], None)
+        if n < 5 or newest - timedelta(days=30) <= first <= last <= newest:
+            result.append(row)
+    return result
+
+
+def check_update_links(soup) -> list[str]:
+    errors = []
+    for section, prefix, filename in (("developments", "news", "news.csv"), ("publication-section", "publications", "outputs.csv")):
+        links = soup.select(f'section[aria-labelledby="updates"] > .section-body > #{section} > .section-foot a')
+        if [(a.get("id"), a.get("href"), a.get("download")) for a in links] != [(prefix + "-feed", "feed.xml", None), (prefix + "-download", "data/" + filename, filename)]:
+            errors.append(f"{section}: foot row must link the feed then its own {filename} download")
+        if links and not all(word in links[0].get("data-tip", "").lower() for word in ("developments", "publications", "releases")):
+            errors.append(f"{section}: feed tooltip must name developments, publications and releases")
+    footer = soup.select_one('footer a.foot-feed[href="feed.xml"]')
+    if not footer or footer.get_text(strip=True) != "Follow updates" or not all(word in footer.get("data-tip", "").lower() for word in ("developments", "publications", "releases")):
+        errors.append("footer: Follow updates must link the unified feed and describe its contents")
+    return errors
+
+
+def check_publications(soup, data: dict, *, expanded: bool = False) -> list[str]:
+    """One Updates section with two labelled subsections; Publications keeps its exact selection and counted fold."""
+    errors = []
+    expected = expected_publications(data)
+    if data["dataset"].get("display", {}).get("publications") != expected:
+        errors.append("Publications published selection differs from canonical credited outputs")
+    updates = soup.select_one('section[aria-labelledby="updates"]')
+    if not updates:
+        return errors + ["Updates section is missing"]
+    title = updates.select_one(":scope > .section-label > h2#updates")
+    body = updates.select_one(":scope > .section-body")
+    if not title or title.get_text(strip=True) != "Updates" or updates.find_parent(class_="group") or updates.select(".group-nav, section"):
+        errors.append("Updates must be one ordinary section headed Updates, with no group row or nested sections")
+    if not body or [(n.name, n.get("id")) for n in body.find_all(recursive=False)] != [("div", "developments"), ("div", "publication-section")]:
+        errors.append("Updates body must contain Developments then Publications as its two subsections")
+    for identity, anchor, list_id, control_id in (("developments", "news", "development-list", "developments-more"),
+                                                ("publication-section", "publications", "publication-list", "publications-more")):
+        group = body.select_one(f":scope > div.statusgroup#{identity}") if body else None
+        children = group.find_all(recursive=False) if group else []
+        if [(n.name, n.get("id")) for n in children] != [("h3", anchor), ("ol", list_id), ("button", control_id), ("div", None)] or "section-foot" not in children[-1].get("class", []):
+            errors.append(f"{identity}: needs the shared statusgroup style, h3, list, fold control and foot row in order")
+    section = body.select_one(":scope > #publication-section") if body else None
+    if not section:
+        return errors + ["Publications subsection is missing"]
+    heading = section.select_one(":scope > h3#publications")
+    tip = heading.select_one("abbr.g") if heading else None
+    if not heading or heading.get_text(strip=True) != "Publications" or not tip or tip.get_text(strip=True) != "Publications" or tip.get("tabindex") != "0" or heading.select(".info") or not tip.get("aria-description", "").startswith("Reports, evaluations, tools and other work credited to an institute by name") or len(re.findall(r"[.!?](?:\s|$)", tip.get("aria-description", ""))) > 2:
+        errors.append("Publications needs its heading word as a term carrying the short definition")
+    development_heading = body.select_one("#developments > h3#news")
+    tab = soup.select_one('.secnav a[data-sections="updates"][href="#updates"]')
+    if not development_heading or development_heading.get_text(strip=True) != "Developments" or not tab or tab.get_text(strip=True) != "Updates":
+        errors.append("Updates tab must target #updates and Developments must retain #news on its h3")
+    rows = section.select("#publication-list > li")
+    if len(rows) != len(expected):
+        errors.append(f"Publications has {len(rows)} rows, expected {len(expected)}")
+    for n, (row, want) in enumerate(zip(rows, expected)):
+        label, text = row.select_one(".development-label"), row.select_one(".development-text")
+        stamp = label.select_one(".development-date") if label else None
+        name = label.select_one(".development-name") if label else None
+        link = text.select_one("a") if text else None
+        if [child for child in row.children if getattr(child, "name", None)] != [label, text] or not stamp or not name or not link:
+            errors.append(f"Publications row {n}: needs a dateline then a title link")
+            continue
+        actual = (row.get("data-institute"), row.get("data-lineage"), stamp.get("data-date"), stamp.get_text().replace("\xa0", " "), name.get_text(), link.get_text(), link.get("href"), link.get("lang"))
+        wanted = (want["institute_id"], want["lineage"], want["date"], expected_date(want["date"]), want["name"], want["title"], want["url"], want["language"])
+        if actual != wanted or text.get_text() != link.get_text() or label.get_text() != stamp.get_text() + " " + name.get_text():
+            errors.append(f"Publications row {n}: identity, dateline, title, first source or language differs")
+        if row.has_attr("hidden") != (n >= 5 and not expanded) or ("earlier" in row.get("class", [])) != (n >= 5):
+            errors.append(f"Publications row {n}: only the first five may be open before expanding")
+    control = section.select_one("#publications-more")
+    count = max(0, len(expected) - 5)
+    if not control or control.get("aria-controls") != "publication-list" or control.has_attr("hidden") != (count == 0) or control.get("aria-expanded") != str(expanded).lower():
+        errors.append("Publications fold control has the wrong target, visibility or state")
+    elif count and (control.get_text(strip=True) != ("Show fewer" if expanded else f"Show {count} earlier") or "30 days" not in tip_of(control)):
+        errors.append("Publications fold must count its hidden items and name the 30-day window")
+    if control and (not control.find_previous_sibling() or control.find_previous_sibling().get("id") != "publication-list" or not control.find_next_sibling(class_="section-foot")):
+        errors.append("Publications fold must follow its list and precede the foot row")
+    if section.find("p", recursive=False):
+        errors.append("Publications must not have an introduction")
     return errors
 
 
@@ -3795,6 +3914,7 @@ def check_summary_data(html: str, data: dict) -> list[str]:
     errors += check_cite(soup, dataset)
 
     errors += check_news(soup, data)
+    errors += check_publications(soup, data) + check_update_links(soup)
     return errors
 
 
@@ -4693,6 +4813,10 @@ def check_content_grid(browser, base_url: str) -> list[str]:
                     errors.push(name + ': section heading is not static above its body');
                 } else if (getComputedStyle(label).position !== 'sticky' || l.right > b.left + 1 || l.top < b.top - 1 || l.top > b.bottom) { // a pinned heading sits below its body's top once the page scrolls
                   errors.push(name + ': section heading is not a sticky column beside its body');
+                } else {
+                  // The heading's text stays inside its column: a long single word ("Developments") must not run into the body.
+                  const h = label.querySelector('h2'), range = document.createRange();
+                  if (h) { range.selectNodeContents(h); const t = range.getBoundingClientRect(); if (t.right > l.right + 1) errors.push(name + ': section heading runs ' + Math.round(t.right - l.right) + 'px past its column'); }
                 }
               }
               return errors;
@@ -5097,7 +5221,7 @@ def check_anchor_aliases(browser, base_url: str) -> list[str]:
     errors: list[str] = []
     page = browser.new_page(viewport={"width": 1280, "height": 800})
     hydrated(page, base_url)
-    for new in ANCHOR_ALIASES.values():
+    for new in (*SECTION_HEADINGS, "news", "publications", "definition"):
         if page.evaluate("id => document.querySelectorAll('#' + CSS.escape(id)).length", new) != 1:
             errors.append(f"anchor #{new} is missing or not unique")
     page.close()
@@ -5115,6 +5239,63 @@ def check_anchor_aliases(browser, base_url: str) -> list[str]:
         hash, top, bars, height, at_end = got  # a heading near the page end can rise only as far as the page scrolls
         if hash != f"#{new}" or top is None or top < bars - 1 or (top > height / 2 and not at_end):
             errors.append(f"old anchor #{old} does not land on #{new} with its heading in the upper half below the sticky rows: hash {hash}, heading top {top}, rows end {bars}, window {height}")
+        page.close()
+    return errors
+
+
+def check_publications_browser(browser, base_url: str, data: dict) -> list[str]:
+    """Updates anchors and the publication fold must work after hydration at desktop and phone widths."""
+    errors = []
+    for width in (1440, 1280, 1000, 390, 320):
+        page = browser.new_page(viewport={"width": width, "height": 900})
+        hydrated(page, base_url)
+        soup = BeautifulSoup(page.content(), "html.parser")
+        for template in soup.select("template"):
+            template.decompose()
+        errors.extend(f"Updates {width}: {e}" for e in check_publications(soup, data) + check_update_links(soup) + check_section_bar(soup))
+        styled = page.evaluate("""() => {
+          const reference = document.querySelector('#entries .statusgroup > h3');
+          if (!reference) return false;
+          const style = getComputedStyle(reference), fields = ['fontFamily', 'fontSize', 'fontWeight', 'lineHeight', 'color', 'display', 'alignItems', 'gap'];
+          return ['news', 'publications'].every(id => {
+            const h = document.getElementById(id), body = h?.closest('.section-body');
+            if (!body) return false;
+            const b = body.getBoundingClientRect(), r = h.getBoundingClientRect();
+            return fields.every(key => getComputedStyle(h)[key] === style[key]) && Math.abs(r.left - b.left) <= 1 && r.right <= b.right + 1;
+          });
+        }""")
+        if not styled:
+            errors.append(f"Updates {width}: subheadings must share Europe's group label style and the body column")
+        if page.locator("#publication-list > li:visible").count() != min(5, len(expected_publications(data))):
+            errors.append(f"Publications {width}: must show exactly the first five items before its control")
+        for anchor, tag in (("updates", "H2"), ("news", "H3"), ("publications", "H3")):
+            hydrated(page, f"{base_url}#{anchor}")
+            page.wait_for_timeout(300)
+            arrived = page.evaluate("""([anchor, tag]) => {
+              const h = document.getElementById(anchor), rect = h.getBoundingClientRect();
+              let bottom = document.querySelector('.secnav').getBoundingClientRect().bottom;
+              for (const row of document.querySelectorAll('.group-nav')) { const r = row.getBoundingClientRect(); if (r.top < bottom + 1 && r.bottom > bottom) bottom = r.bottom; }
+              const active = [...document.querySelectorAll('.secnav a.active')];
+              return location.hash === '#' + anchor && h.tagName === tag && h.closest('section').getAttribute('aria-labelledby') === 'updates' && rect.top >= bottom - 1 && rect.top < innerHeight / 2 &&
+                active.length === 1 && active[0].getAttribute('href') === '#updates' && active[0].getAttribute('aria-current') === 'location';
+            }""", [anchor, tag])
+            if not arrived:
+                errors.append(f"Updates {width}: #{anchor} does not arrive below the sticky rows with Updates active")
+        more = page.locator("#publications-more")
+        if len(expected_publications(data)) > 5:
+            more.click()
+            if page.locator("#publication-list > li:visible").count() != len(expected_publications(data)) or more.get_attribute("aria-expanded") != "true" or more.inner_text() != "Show fewer":
+                errors.append(f"Publications {width}: expanding does not reveal the whole expected list")
+            if not page.locator("#publication-list > .earlier").first.evaluate("n => n === document.activeElement"):
+                errors.append(f"Publications {width}: expanding does not focus the first revealed item")
+            more.click()
+            if page.locator("#publication-list > li:visible").count() != 5 or more.get_attribute("aria-expanded") != "false" or not more.evaluate("n => n === document.activeElement"):
+                errors.append(f"Publications {width}: collapsing does not restore five items and focus to the control")
+        for identity in ("developments", "publication-section", "developments"):
+            page.locator(f"#{identity}").evaluate("n => scrollTo(0, scrollY + n.getBoundingClientRect().top + Math.min(80, n.offsetHeight / 2))")
+            page.wait_for_timeout(150)
+            if page.locator('.secnav a.active[aria-current="location"]').evaluate_all("links => links.map(a => a.getAttribute('href'))") != ["#updates"]:
+                errors.append(f"Updates {width}: scrolling inside {identity} does not keep Updates current")
         page.close()
     return errors
 
@@ -5190,13 +5371,13 @@ def check_highlight_fill(browser, base_url: str) -> list[str]:
 
 
 def check_group_rows(browser, base_url: str) -> list[str]:
-    """Phones and sticky group rows (owner report from an Android phone): at 360, 390 and 412px, also with the root
+    """Phones and sticky group rows (owner report from an Android phone): at 360, 375, 390 and 412px, also with the root
     text 10% larger, the bar shows all five items without sideways scroll. Group links mark the current section,
     and a jump from a group row or hash link lands the heading below both rows."""
     errors: list[str] = []
     bar = """() => { const n = document.querySelector('.secnav'), m = n.querySelector('.measure'), items = [...m.children].filter(a => a.getBoundingClientRect().width);
       return [m.scrollWidth - m.clientWidth, items.map(a => a.innerText.trim())]; }"""
-    for width in (360, 390, 412):
+    for width in (360, 375, 390, 412):  # 375: a common phone between the narrowest and 390
         for scale in ("100%", "110%"):
             page = browser.new_page(viewport={"width": width, "height": 780})
             hydrated(page, base_url)
@@ -5205,7 +5386,7 @@ def check_group_rows(browser, base_url: str) -> list[str]:
             page.evaluate("scrollTo(0, document.querySelector('#testing').closest('section').offsetTop)")
             page.wait_for_timeout(150)
             got = page.evaluate(bar)
-            if got[0] != 0 or len(got[1]) != len(SECTION_BAR) or not all(got[1]):
+            if got[0] != 0 or got[1] != [label for label, _ in SECTION_BAR]:
                 errors.append(f"{width}px at {scale} text: the bar cuts off or lacks one of the five items (overflow, items: {got[0]}, {got[1]})")
             page.close()
     rows = """() => { const nav = document.querySelector('.secnav').getBoundingClientRect().bottom;
@@ -5450,7 +5631,7 @@ def check_access_fixes(browser, base_url: str) -> list[str]:
     page.close()
     page = browser.new_page(viewport={"width": 1440, "height": 900}, java_script_enabled=False)
     page.goto(base_url)
-    shown = page.evaluate("() => ['.map-search', '#regions button', '.tbar', '#world-count button', '#developments-more'].filter(s => [...document.querySelectorAll(s)].some(n => n.getClientRects().length))")
+    shown = page.evaluate("() => ['.map-search', '#regions button', '.tbar', '#world-count button', '#developments-more', '#publications-more'].filter(s => [...document.querySelectorAll(s)].some(n => n.getClientRects().length))")
     if shown:
         errors.append(f"without scripting, controls that need it still show: {shown}")
     dots = page.evaluate("() => [...document.querySelectorAll('#worldmap .tgt')].filter(t => t.hasAttribute('tabindex') || t.hasAttribute('role')).length")
@@ -7525,7 +7706,7 @@ def check_fold_block_gaps(page) -> list[str]:
 def section_targets(page) -> list[tuple[str, object]]:
     """Every status group (not just the first), then the figures row, the access groups, the toolbar, table and funding chart."""
     targets = []
-    groups = page.locator(".statusgroup")
+    groups = page.locator(".statusgroup[data-status]")
     for index in range(groups.count()):
         group = groups.nth(index)
         targets.append((f"cards-{index + 1}-{group.get_attribute('data-status')}", group))
@@ -7584,7 +7765,7 @@ def capture_sections(page, screenshots: Path, prefix: str, landmarks: bool = Fal
 # Plain names for page parts a reader recognises; other ids are named within their section.
 LANDMARKS_JS = """(root, clip) => {
   const NAMED = {'page-top': 'top bar', top: 'page header', updated: 'updated line', headline: 'headline',
-    figures: 'key figures', 'development-list': 'News list', worldmap: 'map', regions: 'region list',
+    figures: 'key figures', 'development-list': 'Developments list', worldmap: 'map', regions: 'region list',
     record: 'record beside the map', 'map-search': 'map search box', legend: 'map legend',
     mapnote: 'map note',
     'world-scroll': 'comparison table', 'world-count': 'table count line', 'world-status': 'table status filter',
@@ -7607,7 +7788,7 @@ LANDMARKS_JS = """(root, clip) => {
       return [`${cardName(c)} card, ${k} field`, c.id, 'state cards', cardName(c), `${k} field`];
     }
     if (n.matches('.card')) return [`${cardName(n)} card`, n.id, 'state cards', cardName(n)];
-    if (n.matches('.statusgroup')) return [groupName(n), (n.querySelector('.card') || {}).id || 'europe'];
+    if (n.matches('.statusgroup[data-status]')) return [groupName(n), (n.querySelector('.card') || {}).id || 'europe'];
     if (n.matches('#world-rows tr')) {
       const name = text(n.querySelector('td'));
       return [`comparison table, ${name} row`, 'world-scroll', 'comparison table rows', name];
@@ -7619,7 +7800,7 @@ LANDMARKS_JS = """(root, clip) => {
     }
     if (n.matches('.development-row')) {
       const name = text(n.querySelector('.development-name'));
-      return [`News, ${name} entry`, 'developments', 'News entries', name];
+      return [`Developments, ${name} entry`, 'developments', 'Developments entries', name];
     }
     if (n.matches('.tbar')) return ['table toolbar', 'world'];
     const s = sectionOf(n);
@@ -9115,7 +9296,7 @@ def check_access_edges(browser, base_url: str, data: dict) -> list[str]:
 
 
 def latest_news_errors(latest, news, group: dict, entry: dict) -> list[str]:
-    """Compare rendered items; only the canonical pair projection may shorten News."""
+    """Compare rendered items; only the canonical pair projection may shorten Developments."""
     errors = []
 
     def normalise(text):
@@ -9124,40 +9305,40 @@ def latest_news_errors(latest, news, group: dict, entry: dict) -> list[str]:
     full, = expected_news_page([group])
     copies = []
     for label, node, names, lines in (("Latest", latest, full["name"], group["texts"]),
-                                      ("News", news, entry["name"], entry["texts"])):
+                                      ("Developments", news, entry["name"], entry["texts"])):
         node = BeautifulSoup(str(node), "html.parser")
         for citation in node.select(".cites"):
             citation.decompose()
         item = node.select_one(".development-row")
         if item is None:
-            errors.append(f"{label} lacks the shared News item")
+            errors.append(f"{label} lacks the shared Developments item")
             continue
         clock = item.select_one(".development-date")
         if (item.get("data-j") != group["jurisdiction"] or item.get("data-events") is None
                 or item["data-events"].split() != group["events"] or not clock or clock.get("data-date") != group["date"]):
-            errors.append(f"{label} item identity differs from its latest News group")
+            errors.append(f"{label} item identity differs from its latest Developments group")
         children = item.find_all(recursive=False)
         if (len(children) != 2 or "development-label" not in children[0].get("class", [])
                 or "development-text" not in children[1].get("class", [])):
-            errors.append(f"{label} must put the News dateline before its lines")
+            errors.append(f"{label} must put the Developments dateline before its lines")
         dateline, body = item.select_one(".development-label"), item.select_one(".development-text")
         if not dateline or normalise(dateline.get_text()) != normalise(expected_date(group["date"]) + " " + names):
             errors.append(f"{label} dateline differs from date and states for its retained lines")
         if (not body or [normalise(n.get_text()) for n in body.select(":scope > .meta-item")] != [normalise(line) for line in lines]
                 or normalise(body.get_text()) != normalise(" ".join(lines))):
-            errors.append(f"{label} lines differ from the News group in order")
+            errors.append(f"{label} lines differ from the Developments group in order")
         if normalise(node.get_text()) != normalise(item.get_text()) or any(n.strip() for n in item.find_all(string=True, recursive=False)):
-            errors.append(f"{label} has text outside the News dateline and lines")
+            errors.append(f"{label} has text outside the Developments dateline and lines")
         copies.append(normalise(node.get_text()))
     if len(copies) == 2 and group["texts"] == entry["texts"] and copies[0] != copies[1]:
-        errors.append("Latest text differs from the same News item without citation markers")
+        errors.append("Latest text differs from the same Developments item without citation markers")
     return errors
 
 
 def check_latest_news(browser, base_url: str, data: dict) -> list[str]:
-    """Latest uses News's dateline and lines, including where News already showed a pair."""
+    """Latest uses Developments's dateline and lines, including where Developments already showed a pair."""
     # Partial-date funding and agreement groups can share a state, date and empty events. Canonical item IDs
-    # select the row in News order; latest_news_errors still requires its rendered event IDs, state and date.
+    # select the row in Developments order; latest_news_errors still requires its rendered event IDs, state and date.
     entries = {tuple(g["items"]): (n, g) for n, g in enumerate(expected_news_page(expected_news_groups(data)))}
     errors, compared = [], 0
     page = browser.new_page(viewport={"width": 1440, "height": 1000})
@@ -9172,7 +9353,7 @@ def check_latest_news(browser, base_url: str, data: dict) -> list[str]:
             search.fill(state["name"])
             search.press("Enter")
             if page.locator("#record").get_attribute("data-j") != state["id"]:
-                errors.append(f"Latest/News {state['id']}: search opened a different record")
+                errors.append(f"Latest/Developments {state['id']}: search opened a different record")
                 continue
             record = BeautifulSoup(page.locator("#record").inner_html(), "html.parser")
             latest = next((dt.find_next_sibling("dd") for dt in record.select(".record-rows dt") if dt.get_text() == "Latest"), None)
@@ -9180,20 +9361,20 @@ def check_latest_news(browser, base_url: str, data: dict) -> list[str]:
                 continue
             position, entry = entries[tuple(group["items"])]
             if position >= len(news_rows):
-                errors.append(f"Latest/News {state['id']}: latest item is missing from News")
+                errors.append(f"Latest/Developments {state['id']}: latest item is missing from Developments")
                 continue
-            errors.extend(f"Latest/News {state['id']}: {error}" for error in latest_news_errors(latest, news_rows[position], group, entry))
+            errors.extend(f"Latest/Developments {state['id']}: {error}" for error in latest_news_errors(latest, news_rows[position], group, entry))
             compared += 1
     finally:
         page.close()
     if not compared:
-        errors.append("Latest/News: no state with a Latest row was compared")
+        errors.append("Latest/Developments: no state with a Latest row was compared")
     return errors
 
 
 def check_news_layout(page, data) -> list[str]:
     """D, E and H: stacked quiet labels, contextual glossary marks and footer links. Blocking, not a report: a
-    wrapped label, a missing or wrong expansion and misplaced links are the owner's News rules, not cosmetic drift."""
+    wrapped label, a missing or wrong expansion and misplaced links are the owner's Developments rules, not cosmetic drift."""
     return page.evaluate(r"""G => {
       const errors = [], rows = [...document.querySelectorAll('#development-list > li')];
       if (!rows.length) return errors;
@@ -9204,17 +9385,17 @@ def check_news_layout(page, data) -> list[str]:
       const pattern = tokens.length ? new RegExp('(^|[^A-Za-z0-9-])(' + tokens.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![A-Za-z0-9-])', 'g') : null;
       for (const row of rows) {
         const label = row.querySelector('.development-label'), text = row.querySelector('.development-text');
-        if (!label || !text) { errors.push('News entry needs a label and sentence'); continue; }
+        if (!label || !text) { errors.push('Developments entry needs a label and sentence'); continue; }
         const l = rect(label), t = rect(text), ls = css(label), ts = css(text);
         const date = label.querySelector('.development-date'), name = label.querySelector('.development-name');
-        if (!date || !name || label.textContent !== date.textContent + ' ' + name.textContent) errors.push('News label is not date · states');
+        if (!date || !name || label.textContent !== date.textContent + ' ' + name.textContent) errors.push('Developments label is not date · states');
         const range = document.createRange(); range.selectNodeContents(label);
         const boxes = [...range.getClientRects()];
-        if (ls.whiteSpace !== 'nowrap' || Math.abs(l.height - parseFloat(ls.lineHeight)) > 1 || boxes.some(b => Math.abs(b.top - boxes[0].top) > 1)) errors.push('News label wraps or is taller than one line');
-        if (parseFloat(ls.fontSize) >= parseFloat(ts.fontSize) || Number(ls.fontWeight) > Number(ts.fontWeight) || Number(ls.fontWeight) !== 400 || ls.color === ts.color) errors.push('News label is not small, muted and normal weight');
-        if (name && (css(name).fontSize !== ls.fontSize || css(name).fontWeight !== ls.fontWeight || css(name).color !== ls.color)) errors.push('News state name differs from its quiet label');
-        if (Math.abs(l.left - t.left) > 1 || t.top < l.bottom - 1) errors.push('News sentence is not below its label on the same left edge');
-        if (ts.fontSize !== body.fontSize || ts.color !== body.color) errors.push('News sentence is not body size and colour');
+        if (ls.whiteSpace !== 'nowrap' || Math.abs(l.height - parseFloat(ls.lineHeight)) > 1 || boxes.some(b => Math.abs(b.top - boxes[0].top) > 1)) errors.push('Developments label wraps or is taller than one line');
+        if (parseFloat(ls.fontSize) >= parseFloat(ts.fontSize) || Number(ls.fontWeight) > Number(ts.fontWeight) || Number(ls.fontWeight) !== 400 || ls.color === ts.color) errors.push('Developments label is not small, muted and normal weight');
+        if (name && (css(name).fontSize !== ls.fontSize || css(name).fontWeight !== ls.fontWeight || css(name).color !== ls.color)) errors.push('Developments state name differs from its quiet label');
+        if (Math.abs(l.left - t.left) > 1 || t.top < l.bottom - 1) errors.push('Developments sentence is not below its label on the same left edge');
+        if (ts.fontSize !== body.fontSize || ts.color !== body.color) errors.push('Developments sentence is not body size and colour');
         if (pattern) {
           const copy = text.cloneNode(true); copy.querySelectorAll('.cites').forEach(n => n.remove());
           const line = copy.textContent, expected = [], seen = new Set(); let match; pattern.lastIndex = 0;
@@ -9227,14 +9408,14 @@ def check_news_layout(page, data) -> list[str]:
             expected.push([key, definition]);
           }
           const actual = [...text.querySelectorAll('abbr.g[data-gl]')].map(a => [a.textContent, a.getAttribute('aria-description')]);
-          if (JSON.stringify(actual) !== JSON.stringify(expected)) errors.push('News glossary marks differ from definitions for state ' + row.dataset.j);
+          if (JSON.stringify(actual) !== JSON.stringify(expected)) errors.push('Developments glossary marks differ from definitions for state ' + row.dataset.j);
         }
       }
       const links = [...document.querySelectorAll('#developments .news-links a')], more = document.getElementById('developments-more');
-      if (links.length !== 2 || links[0].id !== 'news-feed' || links[1].id !== 'news-download') errors.push('News foot row needs the feed, then the download at its right end');
+      if (links.length !== 2 || links[0].id !== 'news-feed' || links[1].id !== 'news-download') errors.push('Developments foot row needs the feed, then the download at its right end');
       else {
-        if (Math.abs((rect(links[0]).top + rect(links[0]).bottom) - (rect(links[1]).top + rect(links[1]).bottom)) > 4 || links.some(a => a.getClientRects().length !== 1)) errors.push('News links do not share one line');
-        if (links.some(a => !(rows.at(-1).compareDocumentPosition(a) & Node.DOCUMENT_POSITION_FOLLOWING) || !more || !(more.compareDocumentPosition(a) & Node.DOCUMENT_POSITION_FOLLOWING) || rect(a).top < rect(rows.at(-1)).bottom - 1 || (!more.hidden && rect(a).top < rect(more).bottom - 1))) errors.push('News links must follow the entries and control');
+        if (Math.abs((rect(links[0]).top + rect(links[0]).bottom) - (rect(links[1]).top + rect(links[1]).bottom)) > 4 || links.some(a => a.getClientRects().length !== 1)) errors.push('Developments links do not share one line');
+        if (links.some(a => !(rows.at(-1).compareDocumentPosition(a) & Node.DOCUMENT_POSITION_FOLLOWING) || !more || !(more.compareDocumentPosition(a) & Node.DOCUMENT_POSITION_FOLLOWING) || rect(a).top < rect(rows.at(-1)).bottom - 1 || (!more.hidden && rect(a).top < rect(more).bottom - 1))) errors.push('Developments links must follow the entries and control');
       }
       rows.forEach((row, n) => row.hidden = hidden[n]);
       return [...new Set(errors)];
@@ -9925,7 +10106,7 @@ def interaction_pass(browser, base_url: str, dist: Path, data: dict, screenshots
     require(
         Path(news_download.value.path()).read_bytes()
         == (dist / "data" / "news.csv").read_bytes(),
-        "News download differs from the built news.csv",
+        "Developments download differs from the built news.csv",
     )
     page.evaluate(
         "() => { history.replaceState(null, '', location.pathname); scrollTo(0, 0); }"
@@ -9937,7 +10118,7 @@ def interaction_pass(browser, base_url: str, dist: Path, data: dict, screenshots
 
     lap("screenshots, version link, developments, events, rules, links")
     # A heading inside a sticky label stops moving. Its section does not.
-    for target in ("map", "testing", "set-up", "funding", "europe", "world"):
+    for target in ("map", "testing", "set-up", "funding", "updates", "europe", "world"):
         page.locator(
             f'section[aria-labelledby="{target}"]'
         ).evaluate(
@@ -10530,7 +10711,7 @@ def shared_links(browser, base_url: str, dist: Path) -> list[str]:
         got = page.evaluate("() => {" + CONTRAST_JS + PIN_FOCUS_FADE + " const n = document.getElementById('definition'); n.tabIndex = -1; n.focus({ preventScroll: true }); pinFade(n); const c = getComputedStyle(n); return [c.outlineStyle, rgb(c.backgroundColor).join() === rgb(token('--highlight-fill')).join()]; }")
         if got != ["none", True]:
             errors.append(f"{scheme}: the focused Definition paragraph shows {got} (expected the tint and no outline)")
-        for selector in ('.secnav a[href="#news"]', '#world-rows td:first-child a'):
+        for selector in ('.secnav a[href="#updates"]', '#world-rows td:first-child a'):
             page.keyboard.press("Shift")
             page.locator(selector).first.focus(timeout=5_000)
             look = page.evaluate("s => {" + CONTRAST_JS + """
@@ -11599,6 +11780,7 @@ def browser_jobs(dist: Path, data: dict, screenshots: Path | None) -> list[tuple
         ("interactions", shared_links, (dist,)),
         ("interactions", check_development_edges, (data,)),
         ("interactions", check_latest_news, (data,)),
+        ("interactions", check_publications_browser, (data,)),
         ("interactions", check_access_edges, (data,)),
         ("interactions", check_clickable_widths, ()),
         ("interactions", check_info_geometry, ()),

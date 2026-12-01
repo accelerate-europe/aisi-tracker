@@ -1,0 +1,333 @@
+"""Updates acceptance, including independent gate mutations, without a browser."""
+
+import copy
+import json
+import re
+import subprocess
+from pathlib import Path
+from xml.etree import ElementTree
+
+import pytest
+from bs4 import BeautifulSoup
+from jsonschema import Draft202012Validator
+
+from scripts import agent_files, check_page, display, method_copy
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def sample():
+    def output(lineage, day, title=None, **extra):
+        return {"lineage": lineage, "title": title or lineage, "date": "2020-01-01",
+                "credit": {"institute_id": "a", "date": day}, "source_ids": ["first", "second"], **extra}
+
+    return {
+        "dataset": {"title": "Test tracker", "publisher": "Test publisher", "license": "CC BY 4.0", "display": {"developments": []}},
+        "changelog": [{"version": "1.0.0", "date": "2026-12-01", "summary": "Release.", "changes": ["Change."]}],
+        "jurisdictions": [{"id": "AT", "name": "Austria"}, {"id": "GB", "name": "United Kingdom"}],
+        "institutes": [
+            {"id": "a", "name": "Institute (planned)", "jurisdiction_id": "AT", "outputs": [
+                output("z", "2026-12-01", "Same title"), output("a", "2026-12-01", "Same title"),
+                output("third", "2026-11-30"), output("fourth", "2026-11-29"),
+                output("earlier", "2026-11-02"), output("boundary", "2026-11-01"),
+                output("month-inside", "2026-11"), output("outside", "2026-10-31"),
+                output("month-outside", "2026-10"), output("year", "2026"),
+                output("uncredited", "2099-12-31", credit=None),
+            ]},
+            {"id": "b", "name": "Institute", "jurisdiction_id": "GB", "outputs": [
+                output("a", "2026-12-01", "A title", credit={"institute_id": "b", "date": "2026-12-01"})]},
+        ],
+        "sources": [{"id": "first", "url": "https://example.org/first?a=1&b=2", "language": "de", "title": "Source", "title_en": "Source translation"},
+                    {"id": "second", "url": "https://example.org/second", "title": "Second"}],
+    }
+
+
+def test_order_credit_date_window_and_input_order():
+    data = sample()
+    before = copy.deepcopy(data)
+    rows = display.recent_publications(data)
+    assert [(r["institute_id"], r["lineage"]) for r in rows] == [
+        ("a", "a"), ("a", "z"), ("b", "a"), ("a", "third"), ("a", "fourth"),
+        ("a", "earlier"), ("a", "boundary"), ("a", "month-inside"),
+    ]
+    assert rows[0]["name"] == "Institute (Austria)"
+    assert rows[2]["name"] == "Institute (United Kingdom)"
+    assert rows[0]["url"] == data["sources"][0]["url"]
+    assert rows[0]["title"] == "Same title" and rows[0]["language"] == "de"
+    assert data == before
+    assert check_page.expected_publications(data) == rows
+    data["institutes"].reverse()
+    data["sources"].reverse()
+    for institute in data["institutes"]:
+        institute["outputs"].reverse()
+    assert display.recent_publications(data) == rows
+
+
+def test_first_five_survive_a_gap_and_empty_and_unknown_language():
+    data = sample()
+    data["institutes"] = [data["institutes"][0]]
+    data["institutes"][0]["outputs"] = data["institutes"][0]["outputs"][:6]
+    data["institutes"][0]["outputs"][0]["credit"]["date"] = "2099-01-01"
+    del data["sources"][0]["language"]
+    assert len(display.recent_publications(data)) == 5
+    assert all(r["language"] is None for r in display.recent_publications(data))
+    data["institutes"][0]["outputs"] = []
+    assert display.recent_publications(data) == []
+
+
+def test_shared_fold_counts_expands_focuses_and_collapses():
+    source = (ROOT / "site/index.html").read_text()
+    helper = source[source.index("  function updateFold("):source.index("  function instituteFields(")]
+    script = r'''
+const assert=require('node:assert/strict');
+let focused=null, click=null, scrolled=false;
+const earlier=Array.from({length:3},()=>({hidden:true,focus(){focused=this;}}));
+const control={hidden:true,attrs:{},setAttribute(k,v){this.attrs[k]=v;},getAttribute(k){return this.attrs[k];},
+ addEventListener(event,fn){assert.equal(event,'click');click=fn;},scrollIntoView(){scrolled=true;}};
+function $(id){return id==='list'?{querySelectorAll:()=>earlier}:control;}
+''' + helper + r'''
+updateFold('list','control');
+assert.equal(control.hidden,false);assert.equal(control.textContent,'Show 3 earlier');
+assert.equal(control.attrs['aria-expanded'],'false');assert.ok(earlier.every(r=>r.hidden));
+click();assert.ok(earlier.every(r=>!r.hidden));assert.equal(control.textContent,'Show fewer');
+assert.equal(control.attrs['aria-expanded'],'true');assert.equal(focused,earlier[0]);
+focused=control;click();assert.ok(earlier.every(r=>r.hidden));assert.equal(control.textContent,'Show 3 earlier');
+assert.equal(focused,control);assert.ok(scrolled);assert.equal(control.attrs['aria-expanded'],'false');
+'''
+    subprocess.run(["node", "-e", script], check=True, capture_output=True, text=True)
+    assert 'updateFold("development-list", "developments-more")' in source
+    assert 'updateFold("publication-list", "publications-more")' in source
+
+
+def test_updates_palette_and_shared_arrival():
+    source = (ROOT / "site/index.html").read_text()
+    entries = json.loads(re.search(r"var SECTIONS = (\[.*?\]);", source, re.S).group(1))
+    assert [row for row in entries if row[1] in ("updates", "news", "publications")] == [
+        ["Updates", "updates", ""], ["Developments", "news", "Updates"], ["Publications", "publications", "Updates"],
+    ]
+    aliases = json.loads(re.search(r"var ANCHOR_ALIASES = (\{.*?\});", source).group(1))
+    assert aliases == check_page.ANCHOR_ALIASES
+    helpers = source[source.index("    var aliasedHash ="):source.index('    window.addEventListener("hashchange", function () { openTarget(false); });')]
+    script = r'''
+const assert=require('node:assert/strict');
+let scrolled=null, scheduled=false, navChoice=null;
+const window={scrollY:1500}, location={hash:''}, history={state:null,replaceState(state,title,hash){location.hash=hash;}};
+const section={tagName:'SECTION',closest(selector){return selector==='section'?this:null;},scrollIntoView(){scrolled=this;}};
+const nodes=Object.fromEntries([['updates','H2'],['news','H3'],['publications','H3']].map(([id,tagName])=>[id,{
+ id,tagName,parentElement:section,classList:{contains:()=>false},
+ closest:selector=>selector==='section'?section:null,scrollIntoView(){scrolled=this;}
+}]));
+const document={getElementById:id=>nodes[id]}, groups=[[],[section],[]];
+function markArrival(card){assert.equal(card,null);}
+function scheduleSpy(){scheduled=true;}
+''' + "const ANCHOR_ALIASES=" + json.dumps(aliases) + ";\n" + helpers + r'''
+for(const id of ['updates','news','publications','developments-h']){
+ location.hash='#'+id;scrolled=null;scheduled=false;navChoice=null;
+ openTarget(false);
+ const canonical=ANCHOR_ALIASES[id]||id;
+ assert.equal(location.hash,'#'+canonical);
+ assert.equal(scrolled,canonical==='updates'?section:nodes[canonical]);
+ assert.deepEqual(navChoice,{index:1,y:1500,section});assert.ok(scheduled);
+}
+'''
+    subprocess.run(["node", "-e", script], check=True, capture_output=True, text=True)
+
+
+def rendered_rows(rows):
+    """Run the actual item renderer and shared dateline, preserving their DOM order."""
+    source = (ROOT / "site/index.html").read_text()
+    helpers = source[source.index("  var MON ="):source.index("  function saveText(")]
+    helpers += source[source.index("  function sepGap("):source.index("  // One footer for full records")]
+    helpers += source[source.index("  function updateDateline("):source.index("  // Both Updates lists")]
+    script = r'''
+function el(tag, cls, text) { return {tag,tagName:tag.toUpperCase(),className:cls||'',dataset:{},attrs:{},children:text==null?[]:[{text}],
+ setAttribute(k,v){this.attrs[k]=v;},appendChild(n){this.children.push(n);return n;}}; }
+const document={createTextNode:text=>({text}),createDocumentFragment:()=>el('#fragment')};
+function esc(s){return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');}
+function html(n){if('text' in n)return esc(n.text);if(n.tag==='#fragment')return n.children.map(html).join('');
+ const attrs={...n.attrs};if(n.href)attrs.href=n.href;if(n.lang)attrs.lang=n.lang;
+ return '<'+n.tag+' class="'+esc(n.className)+'"'+Object.entries(attrs).map(([k,v])=>' '+k+'="'+esc(v)+'"').join('')+
+ Object.entries(n.dataset).map(([k,v])=>' data-'+k+'="'+esc(v)+'"').join('')+'>'+n.children.map(html).join('')+'</'+n.tag+'>';}
+''' + helpers + "\nconsole.log(JSON.parse(require('fs').readFileSync(0,'utf8')).map(publicationItem).map(html).join(''));"
+    return subprocess.check_output(["node", "-e", script], input=json.dumps(rows), text=True)
+
+
+def page(data):
+    soup = BeautifulSoup((ROOT / "site/index.html").read_text(), "html.parser")
+    rows = display.recent_publications(data)
+    data["dataset"]["display"]["publications"] = rows
+    target = soup.select_one("#publication-list")
+    for n, row in enumerate(BeautifulSoup(rendered_rows(rows), "html.parser").select("li")):
+        if n >= 5:
+            row["class"].append("earlier")
+            row["hidden"] = ""
+        target.append(row)
+    control = soup.select_one("#publications-more")
+    if len(rows) > 5:
+        del control["hidden"]
+        control.string = f"Show {len(rows) - 5} earlier"
+    heading = soup.select_one("#publications")
+    heading.string = ""
+    term = soup.new_tag("abbr", attrs={"class": "g", "tabindex": "0", "aria-description": "Reports, evaluations, tools and other work credited to an institute by name, newest first."})
+    term.string = "Publications"
+    heading.append(term)
+    footer = soup.select_one("footer")
+    footer.append(soup.new_tag("a", href="feed.xml", attrs={"class": "foot-feed", "data-tip": "Atom feed of developments, publications and releases, for a feed reader"}))
+    footer.contents[-1].string = "Follow updates"
+    return soup
+
+
+def test_gate_accepts_renderer_and_rejects_old_page():
+    data = sample()
+    soup = page(data)
+    assert check_page.check_publications(soup, data) == []
+    assert check_page.check_update_links(soup) == []
+    assert check_page.check_section_bar(soup) == []
+    assert [h["id"] for h in soup.select("main h2")] == list(check_page.SECTION_HEADINGS)
+    assert [(h["id"], h.get_text()) for h in soup.select('section[aria-labelledby="updates"] h3')] == [("news", "Developments"), ("publications", "Publications")]
+    soup.select_one("#publication-section").decompose()
+    soup.select_one('.secnav a[data-sections="updates"]').string = "News"
+    soup.select_one("#news").string = "News"
+    assert check_page.check_publications(soup, data)
+    assert check_page.check_section_bar(soup)
+    assert check_page.check_update_links(soup)
+
+
+@pytest.mark.parametrize("mutation", ["order", "date", "name", "url", "title", "language", "dateline-last", "six-visible", "count", "window", "no-info", "intro", "old-tab", "old-heading", "missing-feed", "wrong-download", "no-footer-feed", "producer-and-page",
+                                     "h2-subheading", "h2-developments", "wrong-updates-heading", "reversed-subsections", "missing-group-style", "updates-group-row", "old-tab-mapping", "old-tab-target", "foot-before-fold", "shared-foot", "old-two-sections"])
+def test_gate_rejects_mutations(mutation):
+    data = sample()
+    soup = page(data)
+    first = soup.select_one("#publication-list > li")
+    if mutation == "order":
+        first.insert_before(first.find_next_sibling().extract())
+    elif mutation in ("date", "name", "title", "url", "language"):
+        node = first.select_one({"date": ".development-date", "name": ".development-name", "title": "a", "url": "a", "language": "a"}[mutation])
+        if mutation in ("url", "language"):
+            node[{"url": "href", "language": "lang"}[mutation]] = "wrong"
+        else:
+            node.string = "wrong"
+    elif mutation == "dateline-last":
+        first.append(first.select_one(".development-label").extract())
+    elif mutation == "six-visible":
+        del soup.select_one("#publication-list .earlier")["hidden"]
+    elif mutation in ("count", "window"):
+        control = soup.select_one("#publications-more")
+        if mutation == "count":
+            control.string = "Show 99 earlier"
+        else:
+            control["data-tip"] = "Earlier publications"
+    elif mutation == "no-info":
+        term = soup.select_one("#publications abbr.g")
+        term.replace_with(term.get_text())
+    elif mutation == "intro":
+        soup.select_one("#publication-section").insert(0, soup.new_tag("p"))
+    elif mutation == "old-tab":
+        soup.select_one('.secnav a[data-sections="updates"]').string = "News"
+    elif mutation == "old-heading":
+        soup.select_one("#news").string = "News"
+    elif mutation == "missing-feed":
+        soup.select_one("#publications-feed").decompose()
+    elif mutation == "wrong-download":
+        soup.select_one("#publications-download")["href"] = "data/news.csv"
+    elif mutation == "no-footer-feed":
+        soup.select_one("footer .foot-feed").decompose()
+    elif mutation == "producer-and-page":
+        data["dataset"]["display"]["publications"][0]["title"] = "Both wrong"
+        first.select_one("a").string = "Both wrong"
+    elif mutation in ("h2-subheading", "h2-developments"):
+        soup.select_one("#publications" if mutation == "h2-subheading" else "#news").name = "h2"
+    elif mutation == "wrong-updates-heading":
+        soup.select_one("#updates").string = "Developments"
+    elif mutation == "reversed-subsections":
+        soup.select_one("#developments").insert_before(soup.select_one("#publication-section").extract())
+    elif mutation == "missing-group-style":
+        soup.select_one("#publication-section")["class"] = []
+    elif mutation == "updates-group-row":
+        wrapper = soup.new_tag("div", attrs={"class": "group"})
+        soup.select_one('section[aria-labelledby="updates"]').wrap(wrapper)
+        wrapper.insert(0, soup.new_tag("nav", attrs={"class": "group-nav", "aria-label": "Updates sections"}))
+    elif mutation == "old-tab-mapping":
+        soup.select_one('.secnav a[href="#updates"]')["data-sections"] = "news publications"
+    elif mutation == "old-tab-target":
+        soup.select_one('.secnav a[data-sections="updates"]')["href"] = "#news"
+    elif mutation == "foot-before-fold":
+        soup.select_one("#publications-more").insert_before(soup.select_one("#publication-section .section-foot").extract())
+    elif mutation == "shared-foot":
+        soup.select_one('section[aria-labelledby="updates"] > .section-body').append(soup.select_one("#publication-section .section-foot").extract())
+    elif mutation == "old-two-sections":
+        updates = soup.select_one('section[aria-labelledby="updates"]')
+        wrapper = soup.new_tag("div", attrs={"class": "group"})
+        wrapper.append(soup.new_tag("nav", attrs={"class": "group-nav", "aria-label": "Updates sections"}))
+        for identity, anchor in (("developments", "news"), ("publication-section", "publications")):
+            section = soup.select_one(f"#{identity}").extract()
+            section.name = "section"
+            section.attrs = {"id": identity, "aria-labelledby": anchor}
+            heading = section.select_one("h3").extract()
+            heading.name = "h2"
+            label = soup.new_tag("div", attrs={"class": "section-label"})
+            label.append(heading)
+            body = soup.new_tag("div", attrs={"class": "section-body"})
+            for child in list(section.contents):
+                body.append(child.extract())
+            section.extend([label, body])
+            wrapper.append(section)
+        updates.replace_with(wrapper)
+        tab = soup.select_one('.secnav a[data-sections="updates"]')
+        tab["data-sections"], tab["href"] = "news publications", "#news"
+        assert check_page.check_section_bar(soup)
+    assert check_page.check_publications(soup, data) + check_page.check_update_links(soup), mutation
+
+
+def test_feed_publications_are_complete_stable_and_checked(tmp_path, monkeypatch):
+    data = sample()
+    data["sources"][0]["url"] = "https://example.org/report.pdf?a=1&b=2"
+    soup = page(data)
+    soup.head.append(soup.new_tag("link", rel="canonical", href=agent_files.PUBLIC_URL))
+    atom = soup.new_tag("link", rel="alternate", type="application/atom+xml", href="feed.xml")
+    soup.head.append(atom)
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data/aisi.json").write_text(json.dumps(data))
+    feed = agent_files.feed_xml(data)
+    (tmp_path / "feed.xml").write_text(feed)
+    assert check_page.check_feed(soup, tmp_path) == []
+    ns = "{http://www.w3.org/2005/Atom}"
+    entries = ElementTree.fromstring(feed).findall(ns + "entry")
+    publications = [e for e in entries if ":publication/" in e.findtext(ns + "id")]
+    assert all(e.find(ns + "link").get("type") is None for e in publications)
+    assert len(publications) == len(display.recent_publications(data)) < 11  # the page's selection, not the back catalogue
+    assert "2026-01-01T00:00:00Z" not in {e.findtext(ns + "updated") for e in publications}  # the oldest output is outside the window
+    assert entries[0].findtext(ns + "id").startswith("tag:aisi.accelerate-europe.org,2026:publication/")
+    first_id = agent_files.feed_publication_id({"institute_id": "a/b", "lineage": "a/b & c"})
+    assert first_id == "tag:aisi.accelerate-europe.org,2026:publication/a%2Fb/a%2Fb%20%26%20c"
+    first = data["institutes"][0]["outputs"][0]
+    first_feed_id = agent_files.feed_publication_id({"institute_id": data["institutes"][0]["id"], "lineage": first["lineage"]})
+    first.update(title="New title")
+    first["credit"]["date"] = "2027-01-01"
+    monkeypatch.setattr(agent_files, "PUBLIC_URL", "https://moved.example.org/")
+    assert first_feed_id in {e["id"] for e in agent_files.feed_entries(data) if e["kind"] == "publication"}
+    for field in ("id", "title", "updated", "link", "content"):
+        root = ElementTree.fromstring(feed)
+        node = root.find(ns + "entry").find(ns + field)
+        if field == "link":
+            node.set("href", "https://wrong.example.org/")
+        else:
+            node.text = "wrong"
+        (tmp_path / "feed.xml").write_text(ElementTree.tostring(root, encoding="unicode"))
+        assert check_page.check_feed(soup, tmp_path), field
+
+
+def test_method_rename_only_and_generated_contract():
+    data = json.loads((ROOT / "data/aisi.json").read_text())
+    rule, = [r for r in data["dataset"]["method"] if r["id"] == "news"]
+    assert rule["text"] == "Developments lists material developments: changes of status, changes of mandate or name, budget decisions for the institute itself, and agreements. A budget decision appears only where its date is known. Individual publications and changes of head are not listed."
+    assert method_copy.rule_label(rule) == "Developments"
+    assert method_copy.check_method_copy(data["dataset"]) == []
+    schema = json.loads((ROOT / "schema/aisi.schema.json").read_text())
+    output_schema = schema["properties"]["institutes"]["items"]["properties"]["outputs"]["items"]
+    assert "title_en" not in output_schema["properties"]
+    publication_schema = schema["properties"]["dataset"]["properties"]["display"]["properties"]["publications"]
+    validator = Draft202012Validator({**publication_schema, "$defs": schema["$defs"]})
+    assert list(validator.iter_errors(display.recent_publications(data))) == []
+    assert display.recent_publications(data) == check_page.expected_publications(data)

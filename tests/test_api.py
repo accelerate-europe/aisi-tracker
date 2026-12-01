@@ -631,7 +631,7 @@ def test_feed_carries_each_news_item_with_a_permanent_id(site, tmp_path):
 
     ns = "{http://www.w3.org/2005/Atom}"
     published = json.loads((site / "data/aisi.json").read_text(encoding="utf-8"))
-    # A hand-made News item and release on one day, with markup and an ampersand in the text and source.
+    # A hand-made Developments item and release on one day, with markup and an ampersand in the text and source.
     published["sources"].append({"id": "t-src", "url": "https://example.org/a?b=1&c=2", "title": 'Report "A" <draft>'})
     item = {"jurisdiction": "GB", "name": "United Kingdom", "date": "2099-01-02", "events": ["gb-zz"], "order": "gb-zz", "texts": ['Plan "B" & <C>.'], "citations": {"display": ["t-src"]}}
     published["dataset"]["display"]["developments"].insert(0, item)
@@ -653,7 +653,7 @@ def test_feed_carries_each_news_item_with_a_permanent_id(site, tmp_path):
     partial = {"jurisdiction": "GB", "date": "2026-07", "order": "gb-3"}
     assert agent_files.feed_news_id(partial) == "tag:aisi.accelerate-europe.org,2026:news/GB/2026-07/gb-3"
     assert agent_files.feed_day("2026-07") == "2026-07-01T00:00:00Z" and agent_files.feed_day("2026") == "2026-01-01T00:00:00Z"
-    # The gate checks the built feed against the page's News items, including content and same-date order.
+    # The gate checks the built feed against the page's Developments items, including content and same-date order.
     built = tmp_path / "built"
     shutil.copytree(site / "data", built / "data")
     page = BeautifulSoup((site / "index.html").read_text(encoding="utf-8"), "html.parser")
@@ -661,7 +661,7 @@ def test_feed_carries_each_news_item_with_a_permanent_id(site, tmp_path):
     (built / "feed.xml").write_text(good, encoding="utf-8")
     assert unrendered(check_page.check_feed(page, built)) == []
     link = re.search(r'&lt;a href=&quot;[^&]+', good)
-    assert link, "the built feed has a News source link"
+    assert link, "the built feed has a Developments source link"
     (built / "feed.xml").write_text(good.replace(link[0], link[0] + "x", 1), encoding="utf-8")
     assert any("source links differ" in e for e in unrendered(check_page.check_feed(page, built)))
     # The same-date pair through the gate: accepted as generated, rejected with the release first.
@@ -671,7 +671,7 @@ def test_feed_carries_each_news_item_with_a_permanent_id(site, tmp_path):
     assert unrendered(check_page.check_feed(page, built)) == []
     one, two = re.findall(r"<entry>.*?</entry>\n", pair, flags=re.S)[:2]
     (built / "feed.xml").write_text(pair.replace(one + two, two + one, 1), encoding="utf-8")
-    assert any("release precedes a News item" in e for e in unrendered(check_page.check_feed(page, built)))
+    assert any("release precedes a Developments item" in e for e in unrendered(check_page.check_feed(page, built)))
 
 
 def test_feed_ids_survive_a_site_move_and_the_gate_rejects_wrong_entries(dataset, site, tmp_path, monkeypatch):
