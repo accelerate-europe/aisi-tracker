@@ -4,8 +4,8 @@
     "title": "AI Security Institutes tracker",
     "description": "Which states have an AI Security Institute (AISI), covering all 193 UN member states plus Taiwan and the EU AI Office, with funding, staff and leadership where published. Every record cites its sources.",
     "definition": "We count a body as an AI Security Institute (AISI) if a national government or an international organisation, such as the EU, has tasked it with testing general-purpose or frontier AI models for their capabilities and risks, or has named it its AI safety institute or its AI security institute. Being a regulator, certification body or cyber security agency is not enough on its own.",
-    "version": "1.2.2-dev",
-    "as_of": "2026-11-30",
+    "version": "1.2.2",
+    "as_of": "2026-12-01",
     "license": "CC BY 4.0",
     "license_note": "Quotations from sources remain with their rights holders and are reproduced as quotations; the licence covers our own compilation, text and data.",
     "publisher": "Accelerate Europe",
@@ -18,7 +18,7 @@
     ],
     "contact": "contact@accelerate-europe.org",
     "repository": "https://github.com/accelerate-europe/aisi-tracker",
-    "citation": "Accelerate Europe (2026). AI Security Institutes tracker, version 1.2.1, data as of 30 November 2026. Compiled by Jason Hoelscher-Obermaier. https://doi.org/10.5281/zenodo.23600431",
+    "citation": "Accelerate Europe (2026). AI Security Institutes tracker, version 1.2.2, data as of 1 December 2026. Compiled by Jason Hoelscher-Obermaier. https://doi.org/10.5281/zenodo.23600431",
     "doi": "10.5281/zenodo.23600431",
     "scope": "Status is tracked for all 193 UN member states, Taiwan (as a territory) and the EU AI Office. The Europe page counts the 27 EU member states, Iceland, Liechtenstein, Norway, the United Kingdom and Switzerland.",
     "method": [
@@ -131960,6 +131960,37 @@
         "Malaysia: the Minister of Digital told the Dewan Rakyat on 24 November 2026, in the draft Hansard, that the government is still developing the institute, which will focus on evaluation methods among other tasks.",
         "Norway: the host is the Norwegian Digitalisation Agency (Digdir), and the 2027 budget proposal's date of 7 October 2026 now cites the Storting's budget page.",
         "Page: an institute card's Form row names the host of a unit or university centre where Reports to does not already name it, for example \"University centre (Digital Trust Centre at NTU)\"."
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "version": "1.2.2",
+      "summary": "The page takes Accelerate Europe's look, and Germany's institute gains its first outputs. The UK institute's letter to the Prime Minister is listed, and three cited laws are confirmed in force.",
+      "changes": [
+        "The page takes Accelerate Europe's look, with dark links, darker text, a heavier title, cream bands at head and foot and a darker dark theme.",
+        "Accelerate Europe's wordmark heads and closes every page, linking to its site.",
+        "Status circles fill as a rising level: an empty ring (exploring), a third (proposed), two thirds (planned), full (established); a grey barred ring (none identified).",
+        "Announced budgets are hatched as strongly as adopted ones, differing by pattern only.",
+        "Links in tables and text carry a quiet underline.",
+        "Each record's source list now includes the sources of its functions and examples, so every source number points into the list.",
+        "Under Functions, the date now reads \"Last searched for every function\".",
+        "On phones the map's status dots are larger, about 12 pixels across.",
+        "A head's note now shows under the name in the Head row.",
+        "News calls a first output that is not published work \"First output credited to the institute.\"",
+        "United Kingdom: the institute's letter to the Prime Minister is listed, with examples of policy advice, model testing and foresight.",
+        "United Kingdom: the institute is shown as led by two directors, Henry de Zoete and Nate Burnikell, Director of Research.",
+        "United Kingdom: the Prime Minister has tasked the institute with publishing details of new international standards before the next G20 meeting.",
+        "Germany: two BSI papers made within the institute are listed as its first outputs, with research, evaluation methods and guidance examples.",
+        "Germany: the research ministry is a planned partner for an AI cyber security competition with the institute.",
+        "EU AI Office: incident response gains an example: the Office has requested and received serious incident reports.",
+        "South Korea: the institute's report on human control of military AI is listed as an example of its risk monitoring.",
+        "Canada: the research programme's call for projects on AI safety evaluations is added as a research example.",
+        "Method: a member body's document counts as a federated institute's output when the document says it was made within the institute.",
+        "Indonesia: the closest body's quotations now come from its redesigned Indonesian website, with English translations.",
+        "Legal texts: Russia's AI law and decree and El Salvador's AI agency resolution are confirmed in force; nine others could not be confirmed.",
+        "Thailand and Panama: the closest body's entry says what the body does, without a reason why it does not count.",
+        "Japan: the talent example no longer gives a count, and the data quality guidebook is now at version 1.03.",
+        "Sources: offline NIST and Niger pages now also cite live copies, NIST's email bulletin and the Le Sahel daily's reprint."
       ]
     }
   ]
