@@ -786,7 +786,8 @@ def fold(*pairs):
         f'<li><span class="pname">{n}{cite()}</span> <span class="phow">{h[:1].lower() + h[1:]}</span></li>'
         for n, h in pairs
     )
-    return f'<details class="more quiet partner-how value-aside"><summary>How they work together</summary><ul>{items}</ul></details>'
+    label = f"How the {len(pairs)} partners work together" if len(pairs) > 1 else "How they work together"  # the page's howLabel
+    return f'<details class="more quiet partner-how value-aside"><summary>{label}</summary><ul>{items}</ul></details>'
 
 
 def good_rows():
@@ -828,7 +829,8 @@ def members_card(rows, html=None):
     members.append(names)
     detail = soup.new_tag("details", attrs={"class": "more quiet member-details value-aside"})
     summary = soup.new_tag("summary")
-    summary.string = "Members and how they work together"
+    count = len(items.select("li"))
+    summary.string = f"How the {count} members work together" if count > 1 else "How they work together"
     detail.append(summary)
     detail.append(items)
     how = partner_row.select_one(".partner-how").extract()
@@ -837,6 +839,7 @@ def members_card(rows, html=None):
     heading = how.select_one("summary")
     heading.name = "p"
     heading["class"] = ["small"]
+    heading.string = "How they work together"  # inside the members fold the page's label carries no count
     detail.append(how)
     members.append(detail)
     soup.select_one('.row[data-track="4"] .v').append(members)
@@ -878,6 +881,7 @@ def test_page_oracle_members_line_shows_three_then_a_count(rows):
     html.select_one(".member-names").replace_with(BeautifulSoup(line, "html.parser"))
     items = '<ul class="member-list">' + "".join(f'<li>{name} (synthetic public body){cite()}</li>' for name in names) + '</ul>'
     html.select_one(".member-list").replace_with(BeautifulSoup(items, "html.parser"))
+    html.select_one(".member-details > summary").string = "How the 8 members work together"
     hows = fold(*[(name, f"Works with the institute on synthetic evaluation task {name.lower()}.") for name in names])
     html.select_one(".partner-how ul").replace_with(BeautifulSoup(hows, "html.parser").select_one("ul"))
     assert page_errors(rows, str(html)) == []
@@ -1027,7 +1031,7 @@ def test_page_oracle_groups_shared_how_with_cited_names(rows, singular, plural, 
     for partner in partners(rows)["entries"]:
         partner["how"] = singular
     grouped = (
-        '<details class="more quiet partner-how value-aside"><summary>How they work together</summary><ul><li>'
+        '<details class="more quiet partner-how value-aside"><summary>How the 2 partners work together</summary><ul><li>'
         f'<span class="pname">SCA{cite()}</span> and <span class="pname">LAB{cite()}</span>'
         + (f' <span class="phow">{plural}</span>' if plural else "")
         + "</li></ul></details>"

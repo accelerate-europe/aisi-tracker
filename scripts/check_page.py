@@ -6669,6 +6669,13 @@ def check_leadership_rows(html, data: dict) -> list[str]:
                             errors.append(f"{jid} Members: nested fold")
                         if value.select_one('.member-list').parent != fold or value.select_one('.partner-how') is None or value.select_one('.partner-how').parent != fold:
                             errors.append(f"{jid} Members: list and how must share one fold")
+                    # Both folds share one counted label (Folds, part 2; owner, 1 Dec 2026): "How the N members/partners work together".
+                    summary = fold.select_one(":scope > summary")
+                    count = len(value.select(".member-list > li")) if label == "Members" else len(fold.select(".pname"))
+                    want_label = "How they work together" if count < 2 else f"How the {count} {label.lower()} work together"
+                    got_label = " ".join(summary.get_text().split()) if summary else ""
+                    if got_label != want_label:
+                        errors.append(f"{jid} {label}: fold label reads {got_label!r}, expected {want_label!r}")
                     if any(a.find_parent("li") is None for a in fold.select(".cn")):
                         errors.append(f"{jid} {label}: fold-out citation outside a partner item")
                     if fold.has_attr("open"):  # arrival opens only the fold that holds its target (Folds, part 4)
