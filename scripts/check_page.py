@@ -7384,6 +7384,17 @@ def check_how_we_checked(html: str, data: dict) -> list[str]:
             continue
         blocks = card.select(".how")
         expected = [" ".join(page_currency(p).split()) for p in re.split(r"\n\s*\n", j.get("notes", "")) if p.strip()]
+        check = j.get("check", {})
+        if check.get("method") == "individual":
+            when = "on" if check.get("last_checked_basis") == "recorded_full_check" else "by"
+            prefix = f"Last full check {when} {expected_date(check['last_checked'])}"
+            if not expected or not re.fullmatch(re.escape(prefix) + r"(?:, searching in .+)?\.", expected[0]):
+                errors.append(f"{j['id']}: full-check line must start with {prefix!r} and end with a full stop")
+        due = j.get("next_check", {}).get("date")
+        due_lines = [p for p in expected if p.startswith("Next check")]
+        expected_due = [f"Next check by {expected_date(due)}."] if due and due > data["dataset"]["as_of"] else []
+        if due_lines != expected_due:
+            errors.append(f"{j['id']}: next-check line {due_lines!r}, expected {expected_due!r}")
         if "mini" in card.get("class", []) and len(blocks) != bool(expected):
             errors.append(f"{j['id']}: How we checked block missing or duplicated")
         for block in blocks:
@@ -7779,7 +7790,7 @@ def expected_reread_line(source: dict) -> str | None:
         return None
     worst = reread_worst(source)
     if not worst:
-        return f"Source last re-read {expected_date(max(r['last_found'] for r in states))}."
+        return f"Last re-read {expected_date(max(r['last_found'] for r in states))}."
     since, found = expected_date(worst["since"]), expected_date(worst["last_found"])
     if worst["state"] == "quote_gone":
         gone = sum(r["state"] == "quote_gone" for r in states)
@@ -7828,7 +7839,7 @@ def check_reread_lines(html, data: dict) -> list[str]:
             continue
         text = [" ".join(line.get_text().split()) for line in lines]
         if "fn-sources" in (li.parent.get("class") or []):
-            expected = None  # "Source last re-read" belongs to a record's source list only
+            expected = None  # "Last re-read" belongs to a record's source list only
         if tails or text != ([expected] if expected else []):
             errors.append(f"source {sid}: re-read line {text or 'missing'}, expected {expected or 'none'}")
         elif lines and (lines[0].parent is not li or any(

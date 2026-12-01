@@ -17,6 +17,7 @@ import datetime as dt
 
 MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
           "November", "December")
+MONTH_ABBR = tuple(month[:3] for month in MONTHS)
 # Plain names, never a variant or script; the page's QUOTE_LANGUAGES holds the same names (tests/test_language_names.py).
 LANGUAGE_NAMES = {
     "am": "Amharic", "ar": "Arabic", "az": "Azerbaijani", "bg": "Bulgarian", "bm": "Bambara", "bn": "Bengali",
@@ -69,6 +70,12 @@ KEPT_STATES = {"source_gone": "Source offline since {since}; last read {last_fou
 
 class GeneratorError(ValueError):
     """A migrated record that the patterns cannot word."""
+
+
+def card_date(day: str) -> str:
+    """An exact ISO date as the cards write it: "24 Jan 2024" (the page's Dates principle and fmtDate)."""
+    parsed = dt.date.fromisoformat(day)
+    return f"{parsed.day} {MONTH_ABBR[parsed.month - 1]} {parsed.year}"
 
 
 def long_date(day: str) -> str:
@@ -198,14 +205,14 @@ def notes_text(record: dict, as_of: str) -> str:
     if check.get("method") == "individual":
         # Without a recorded full check, the historical date is only an upper bound.
         when = "on" if check.get("last_checked_basis") == "recorded_full_check" else "by"
-        line = f"Last checked in full {when} {long_date(last)}"
+        line = f"Last full check {when} {card_date(last)}"
         if searches := check.get("searches"):
             line += f", searching in {language_words([s['language'] for s in searches])}"
         paragraphs.append(line + ".")
     elif check.get("method") == "broad_search":
         paragraphs.append(f"Covered by a search across many states by {long_date(last)}.")
     if (due := record.get("next_check", {}).get("date")) and due > as_of:
-        paragraphs.append(f"Next check due by {long_date(due)}.")
+        paragraphs.append(f"Next check by {card_date(due)}.")
     for entry in sorted(check.get("passes", []), key=lambda entry: entry["date"], reverse=True):
         if entry["date"] > last:
             paragraphs.append(f"On {long_date(entry['date'])} we searched {words(entry['places'])} in "

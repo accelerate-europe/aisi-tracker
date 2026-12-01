@@ -1063,6 +1063,38 @@ def test_source_lists_show_english_with_the_original_in_the_link_tooltip():
     assert errors(untranslated.replace(' lang="fr"', ''))
 
 
+def test_reread_lines_keep_date_markup_and_failed_state_wording():
+    source = PAGE.read_text()
+    helpers = source[source.index("  var MON ="):source.index("  function nonbreakingDates(")]
+    helpers += source[source.index("  var REREAD_RANK ="):source.index("  function rereadTail(")]
+    script = """
+const assert = require('node:assert/strict');
+function el(tag, className, text) {
+  return {tag, className, children: text == null ? [] : [{text}],
+    appendChild(n) { this.children.push(n); return n; }};
+}
+const document = {createTextNode: text => ({text})};
+const text = n => n.text || (n.children || []).map(text).join('');
+""" + helpers + """
+assert.equal(rereadLine({excerpts: []}), null);
+for (const state of ['confirmed', 'not_attempted', 'source_gone', 'blocked_or_failed', 'quote_gone']) {
+  const line = rereadLine({excerpts: [{reread: {state, last_found: '2026-11-30', since: '2026-12-01'}}]});
+  const failed = !['confirmed', 'not_attempted'].includes(state);
+  const expected = {
+    confirmed: 'Last re-read 30 Nov 2026.', not_attempted: 'Last re-read 30 Nov 2026.',
+    source_gone: 'Source offline since 1 Dec 2026; last read 30 Nov 2026.',
+    blocked_or_failed: 'Source could not be re-read since 1 Dec 2026; last read 30 Nov 2026.',
+    quote_gone: 'Not found in the source on 1 Dec 2026; last found 30 Nov 2026; under review.'
+  };
+  assert.equal(text(line), expected[state]);
+  assert.equal(line.className, failed ? 'reread failed running-text' : 'reread running-text');
+  assert.deepEqual(line.children.filter(n => n.className === 'date-text').map(text),
+    failed ? ['1 Dec 2026', '30 Nov 2026'] : ['30 Nov 2026']);
+}
+"""
+    subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True)
+
+
 def test_bilingual_names_and_titles_render_through_the_same_tooltip_route():
     """Execute the renderers on supplied forms, including text that looks like markup."""
     source = PAGE.read_text()
@@ -1086,7 +1118,7 @@ function el(tag, cls, text) {
 const document = {createTextNode: text => ({text})};
 function missing(na) { return el('span', 'missing', na ? 'Not applicable' : 'Not published'); }
 function dated(text) { return el('span', 'date-text', text); }
-function rereadLine() { return el('span', 'reread', 'Source last re-read 15 Nov 2026.'); }
+function rereadLine() { return el('span', 'reread', 'Last re-read 15 Nov 2026.'); }
 function archiveCopy(li, src) { if (src.archive_url) { li.appendChild(el('span', 'sep-gap', ' ')); li.appendChild(el('span', 'archive-copy trailing-qualifier', 'archived copy')); } }
 function rereadTail() { return false; }
 function sourceHref(src) { return src.url; }
@@ -1155,7 +1187,7 @@ console.log(JSON.stringify({names, list, institutes, rows, marks: cite(order),
         assert mark['dataset']['tip'] == shown + ' (Publisher)'
         assert mark['dataset']['tipSub'] == (src['title'] + ' · ' if src.get('title_en') else '') + 'example.org'
         assert ', Publisher, 2026-11-15' in text(item)
-        assert text(item).endswith('Source last re-read 15 Nov 2026.')
+        assert text(item).endswith('Last re-read 15 Nov 2026.')
     translated = rendered['list']['children'][0]
     assert [c.get('className', '').split(' ')[0] for c in translated['children']][-2:] == ['archive-copy', 'reread']  # a record's list ends the line with its archived copy
     assert ', supports finding' in text(translated)

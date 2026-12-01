@@ -18,10 +18,10 @@ else:
 
 if __package__:  # one home for the rule heading: method.html headings and the page's "Full rules on" links
     from .method_copy import rule_label
-    from .summaries import ROLE_WORDS
+    from .summaries import ROLE_WORDS, card_date
 else:
     from method_copy import rule_label
-    from summaries import ROLE_WORDS
+    from summaries import ROLE_WORDS, card_date
 
 if __package__:
     from .published import INTERVAL_KEYS, RATIO_FIELDS, announcement, annual_eur_amount, annual_estimate, bound_rounding, budget_ratios, comparable_funding, component_indices, date_bounds, first_designation, milestones, naming_act, significant, status_basis
@@ -730,13 +730,6 @@ def check_news_required(data):
 
 MONTH_DAYS = Decimal("30.4375")  # average Gregorian month
 ANNOUNCEMENT_WORD = {"commitment": "announced", "proposed": "proposed"}
-MONTH_ABBR = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
-
-
-def card_date(day):
-    """An exact ISO date as the cards write it: "24 Jan 2024"."""
-    parsed = dt.date.fromisoformat(day)
-    return f"{parsed.day} {MONTH_ABBR[parsed.month - 1]} {parsed.year}"
 
 
 def interval_amount(span):

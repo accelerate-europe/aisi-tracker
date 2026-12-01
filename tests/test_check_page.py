@@ -1100,7 +1100,7 @@ def _reread(state, last_found="2026-11-10", since=None):
 def test_reread_line_follows_the_worst_quotation():
     line = lambda *excerpts: check_page.expected_reread_line({"excerpts": list(excerpts)})  # noqa: E731
     assert line() is None
-    assert line(_reread("confirmed", "2026-11-03"), _reread("not_attempted", "2026-11-10")) == "Source last re-read 10 Nov 2026."
+    assert line(_reread("confirmed", "2026-11-03"), _reread("not_attempted", "2026-11-10")) == "Last re-read 10 Nov 2026."
     assert line(_reread("confirmed"), _reread("blocked_or_failed", "2026-10-17", "2026-11-10")) == \
         "Source could not be re-read since 10 Nov 2026; last read 17 Oct 2026."
     assert line(_reread("source_gone", "2026-10-17", "2026-11-10")) == "Source offline since 10 Nov 2026; last read 17 Oct 2026."
@@ -1123,9 +1123,11 @@ def test_reread_line_follows_the_worst_quotation():
 def test_reread_lines_match_the_data():
     data = {"sources": [{"id": "a", "excerpts": [_reread("confirmed")]}, {"id": "b", "excerpts": []}]}
     item = '<li data-source-id="a"><a href="https://a.example/">A</a>, P{}</li><li data-source-id="b"><a href="https://b.example/">B</a>, P</li>'
-    good = '<span class="reread">Source last re-read <span class="date-text">10 Nov 2026</span>.</span>'
+    good = '<span class="reread">Last re-read <span class="date-text">10 Nov 2026</span>.</span>'
     assert check_page.check_reread_lines(item.format(good), data) == []
-    assert "source a: re-read line missing, expected Source last re-read 10 Nov 2026." in check_page.check_reread_lines(item.format(""), data)
+    for broken in (good.replace("Last re-read", "Source last re-read"), good.replace(".</span>", "</span>")):
+        assert any("re-read line" in e for e in check_page.check_reread_lines(item.format(broken), data))
+    assert "source a: re-read line missing, expected Last re-read 10 Nov 2026." in check_page.check_reread_lines(item.format(""), data)
     assert any("not the item's last part" in e for e in check_page.check_reread_lines(item.format(good + "<span>x</span>"), data))
     assert any("not the item's last part" in e for e in check_page.check_reread_lines(item.format(good + " trailing text"), data))
     # A page whose sources have no states shows no line, and that is valid.
