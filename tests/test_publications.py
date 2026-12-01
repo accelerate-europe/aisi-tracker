@@ -82,7 +82,7 @@ def test_shared_fold_counts_expands_focuses_and_collapses():
     script = r'''
 const assert=require('node:assert/strict');
 let focused=null, click=null, scrolled=false;
-const earlier=Array.from({length:3},()=>({hidden:true,focus(){focused=this;}}));
+const earlier=Array.from({length:3},()=>({hidden:true,focus(){focused=this;},classList:{names:new Set(),toggle(c,on){on?this.names.add(c):this.names.delete(c);},contains(c){return this.names.has(c);}}}));
 const control={hidden:true,attrs:{},setAttribute(k,v){this.attrs[k]=v;},getAttribute(k){return this.attrs[k];},
  addEventListener(event,fn){assert.equal(event,'click');click=fn;},scrollIntoView(){scrolled=true;}};
 function $(id){return id==='list'?{querySelectorAll:()=>earlier}:control;}
@@ -90,10 +90,12 @@ function $(id){return id==='list'?{querySelectorAll:()=>earlier}:control;}
 updateFold('list','control');
 assert.equal(control.hidden,false);assert.equal(control.textContent,'Show 3 earlier');
 assert.equal(control.attrs['aria-expanded'],'false');assert.ok(earlier.every(r=>r.hidden));
-click();assert.ok(earlier.every(r=>!r.hidden));assert.equal(control.textContent,'Show fewer');
+click({detail:1});assert.ok(earlier.every(r=>!r.hidden));assert.equal(control.textContent,'Show fewer');
 assert.equal(control.attrs['aria-expanded'],'true');assert.equal(focused,earlier[0]);
-focused=control;click();assert.ok(earlier.every(r=>r.hidden));assert.equal(control.textContent,'Show 3 earlier');
+assert.ok(earlier[0].classList.contains('pointer-opened')); // a mouse or tap open: focus moves, no ring
+focused=control;click({detail:1});assert.ok(earlier.every(r=>r.hidden));assert.equal(control.textContent,'Show 3 earlier');
 assert.equal(focused,control);assert.ok(scrolled);assert.equal(control.attrs['aria-expanded'],'false');
+click({detail:0});assert.equal(focused,earlier[0]);assert.ok(!earlier[0].classList.contains('pointer-opened')); // a keyboard open keeps the ring
 '''
     subprocess.run(["node", "-e", script], check=True, capture_output=True, text=True)
     assert 'updateFold("development-list", "developments-more")' in source
