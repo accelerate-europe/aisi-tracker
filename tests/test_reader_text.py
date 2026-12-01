@@ -260,3 +260,28 @@ def test_glued_numbers_checked_in_source_titles():
 )
 def test_reader_text_allows_ordinary_words_numbers_and_each_year(text):
     assert check_reader_text({"jurisdictions": [{"notes": text}]}) == []
+
+
+@pytest.mark.parametrize("text", [
+    "Office is its AI Act single point of contact; five other AI Act bodies are listed below.",
+    "The bodies shown above share the role.",
+    "See below for the members.",
+    "Members are on this card.",
+    "Other AI Act bodies appear in the table below.",
+    "Its members appear below.",
+    "Members are shown in this table.",
+])
+def test_positional_words_in_reader_text_fail(text):
+    """Reader text is reused in the map record, downloads and API, so it never points at a place on the page."""
+    errors = check_reader_text({"jurisdictions": [{"summary": text}]})
+    assert len(errors) == 1 and "points at a place on the page" in errors[0]
+
+
+def test_positional_words_other_senses_and_audit_fields_pass():
+    data = {
+        "jurisdictions": [{"summary": "Rates above 90%; the tasks are left for review; no right of access.",
+                           "check": {"language_note": "The work is described below."}}],
+        "sources": [{"access_note": "The heading shown above the table was read."}],
+        "changelog": [{"changes": ["Functions and News each have a download link below them."]}],
+    }
+    assert check_reader_text(data) == []

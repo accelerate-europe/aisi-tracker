@@ -94,6 +94,24 @@ def page_facing(path: tuple, data: dict) -> bool:
     )
 
 
+# Reader text, generated or authored, is reused away from its card (map record, downloads, API), so it names what it
+# refers to and never points at a place on the page (owner, 1 Dec 2026). Reference phrases only: bare "above", "left"
+# and "right" are nearly always other senses in the data ("above 90%", "left for review", "right of access").
+POSITIONAL = re.compile(
+    r"\b(?:listed|described|shown|given|set out|see) (?:below|above)\b|\b(?:listed|shown|see) here\b"
+    r"|\b(?:table|list|card|panel|section|chart|map|rows?|appears?|follows?) (?:below|above)\b"
+    r"|\bthis (?:card|page|panel|section|table|list|chart|map)\b|\bfurther (?:down|up)\b",
+    re.I,
+)
+
+
+def positional_field(path: tuple) -> bool:
+    """Reader-facing for the positional check: everything but the research audit (check), verbatim excerpts and the
+    access, attribution and qualification audit notes."""
+    return not ("check" in path or "excerpts" in path
+                or path[-1] in {"access_note", "attribution_note", "qualification_note"})
+
+
 FIELD_PATH = re.compile(
     r"\b([a-z][a-z_]*)(?:\[\d*\])?\.([a-z][a-z_]*)\b"
     r"|\b([a-z][a-z_]*)(?:\[\d*\])+(?:\.|\[)?"
@@ -452,6 +470,8 @@ def check_reader_text(data: dict) -> list[str]:
             errors.append(
                 f"{pointer}: reader-facing text names a working round or check date ({label.group(0)!r}); dates of checks belong in check"
             )
+        if positional_field(path) and (where := POSITIONAL.search(prose)):
+            errors.append(f"{pointer}: reader text points at a place on the page ({where.group(0)!r}); name what it refers to")
         if each := EACH_CONSTRUCTION.search(prose):
             errors.append(f"{pointer}: reword the distributive 'each' construction {each.group(0)!r}")
         for found in status_parentheses(prose):

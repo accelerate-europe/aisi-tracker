@@ -36,7 +36,7 @@ def test_closest_body_lines(jid):
 
 
 def none_identified(**extra):
-    return {"id": "XX", "status": "none_identified", "check": {"last_checked": "2026-10-16"}, "related_bodies": [],
+    return {"id": "XX", "name": "Freedonia", "status": "none_identified", "check": {"last_checked": "2026-10-16"}, "related_bodies": [],
             "claims": [], **extra}
 
 
@@ -88,7 +88,7 @@ def test_pattern_order_closest_then_development_then_authority():
     assert summaries.summary_text(record).endswith(" Closest body: Centre.")  # pattern 2 before a live pattern 3
     del record["closest_body"]
     record["claims"][0]["expired"] = True
-    assert summaries.summary_text(record).endswith(" Office is its AI Act notifying authority.")
+    assert summaries.summary_text(record).endswith(" Office is Freedonia's AI Act notifying authority.")
 
 
 def test_pattern_2_name_with_its_own_full_stop():
@@ -102,7 +102,8 @@ def test_pattern_4_most_roles_without_contact_point_and_roleless_entries():
     bodies = [authority("Alpha", ["notifying"]), authority("Zeta", ["market_surveillance", "notifying"]),
               {"id": "x", "name": "Accreditation", "kind": "ai_act_authority"}]
     assert summaries.pattern_4(none_identified(related_bodies=bodies)) == (
-        "Zeta is its AI Act market-surveillance authority and notifying authority; two other AI Act bodies are listed below.")
+        "Zeta is Freedonia's AI Act market-surveillance authority and notifying authority. It is one of three AI Act bodies"
+        " recorded for Freedonia.")
     roleless = [{"id": "x", "name": "Accreditation", "kind": "ai_act_authority", "authority_roles": []}]
     assert summaries.pattern_4(none_identified(related_bodies=roleless)) is None
 
@@ -111,21 +112,21 @@ def test_pattern_4_lead_authority_and_counts():
     bodies = [authority("Zeta", ["market_surveillance", "notifying"]), authority("Alpha", ["notifying"]),
               authority("Beta", ["single_point_of_contact"])]
     assert summaries.pattern_4(none_identified(related_bodies=bodies)) == (
-        "Beta is its AI Act single point of contact; two other AI Act bodies are listed below.")
+        "Beta is Freedonia's AI Act single point of contact. It is one of three AI Act bodies recorded for Freedonia.")
     bodies = [authority("Zeta", ["market_surveillance"]), authority("Alpha", ["notifying"])]
     assert summaries.pattern_4(none_identified(related_bodies=bodies)) == (
-        "Alpha is its AI Act notifying authority; one other AI Act body is listed below.")
+        "Alpha is Freedonia's AI Act notifying authority. It is one of two AI Act bodies recorded for Freedonia.")
 
 
 def test_pattern_4_proposed_step_and_unconfirmed():
     step = authority("Office", ["single_point_of_contact", "market_surveillance"], "proposed",
                      designation_step={"text": "bill tabled", "date": "2026-09-24"})
     assert summaries.pattern_4(none_identified(related_bodies=[step])) == (
-        "Office is proposed as its AI Act single point of contact and market-surveillance authority"
+        "Office is proposed as Freedonia's AI Act single point of contact and market-surveillance authority"
         " (bill tabled on 24 September 2026).")
     listed = authority("Office", ["market_surveillance"], None, name_en="Data Office")
     assert summaries.pattern_4(none_identified(related_bodies=[listed])) == (
-        "Data Office is listed as its AI Act market-surveillance authority, but no national designation is confirmed.")
+        "Data Office is listed as Freedonia's AI Act market-surveillance authority, but no national designation is confirmed.")
 
 
 @pytest.mark.parametrize("form, host, words", [
@@ -429,3 +430,15 @@ def test_generate_refuses_a_missing_body_id():
     del record["closest_body"]["body_id"]
     with pytest.raises(summaries.GeneratorError, match="body_id"):
         summaries.generate(record, None, None, as_of=AS_OF)
+
+
+def test_pattern_4_is_self_contained():
+    """Generated text is reused in the map record, downloads and API, so it names the state and points at no place on
+    the page (owner, 1 Dec 2026: "listed below" pointed at nothing outside the card)."""
+    bodies = [authority("Office", ["single_point_of_contact"]), authority("Board", ["notifying"])]
+    line = summaries.pattern_4(none_identified(name="Netherlands", related_bodies=bodies))
+    assert line == ("Office is the Netherlands' AI Act single point of contact. It is one of two AI Act bodies recorded for"
+                    " the Netherlands.")
+    for jid, entry in RECORDS.items():
+        summary = entry["summary"] or ""
+        assert not re.search(r"\bits AI Act\b|\blisted below\b", summary), jid

@@ -48,6 +48,10 @@ COUNT_WORDS = ("zero", "one", "two", "three", "four", "five", "six", "seven", "e
 # Pattern 4: AI Act roles in the order the line names them.
 ROLE_WORDS = {"single_point_of_contact": "single point of contact",
               "market_surveillance": "market-surveillance authority", "notifying": "notifying authority"}
+# Generated text names what it refers to, never its place on the page: it is reused in the map record, downloads and API
+# (owner, 1 Dec 2026). State names that take "the" inside a sentence.
+THE_NAMES = {"Netherlands", "United Kingdom", "United States", "Philippines", "Marshall Islands", "Solomon Islands",
+             "Dominican Republic", "United Arab Emirates", "Maldives", "Central African Republic", "Comoros"}
 # Pattern 5: the institute's legal form; the host in brackets for a unit, so no article is needed before it.
 FORM_WORDS = {"new_body": "a new body", "unit_in_existing_body": "a unit within an existing body",
               "federation_of_existing_bodies": "a network of existing bodies", "university_centre": "a university centre"}
@@ -253,6 +257,16 @@ def body_name(body: dict) -> str:
     return body.get("name_en") or body["name"]
 
 
+def state_name(record: dict) -> str:
+    """The state's name inside a sentence: "the Netherlands"."""
+    return f"the {record['name']}" if record["name"] in THE_NAMES else record["name"]
+
+
+def possessive(name: str) -> str:
+    """"Italy's", "the Netherlands'"."""
+    return name + ("'" if name.endswith("s") else "'s")
+
+
 def pattern_4(record: dict) -> str | None:
     authorities = [b for b in record.get("related_bodies", []) if b["kind"] == "ai_act_authority"]
     body = lead_authority(authorities)
@@ -260,19 +274,17 @@ def pattern_4(record: dict) -> str | None:
         return None
     roles = words([ROLE_WORDS[r] for r in ROLE_WORDS if r in body["authority_roles"]])
     state = body.get("designation_state")
+    whose = f"{possessive(state_name(record))} AI Act {roles}"
     if state == "designated":
-        line = f"{body_name(body)} is its AI Act {roles}"
+        line = f"{body_name(body)} is {whose}"
     elif state == "proposed":
-        line = f"{body_name(body)} is proposed as its AI Act {roles}"
+        line = f"{body_name(body)} is proposed as {whose}"
         if step := body.get("designation_step"):
             line += f" ({step['text'].strip()} on {long_date(step['date'])})"
     else:
-        line = f"{body_name(body)} is listed as its AI Act {roles}, but no national designation is confirmed"
-    others = len(authorities) - 1
-    if others == 1:
-        line += "; one other AI Act body is listed below"
-    elif others > 1:
-        line += f"; {count(others)} other AI Act bodies are listed below"
+        line = f"{body_name(body)} is listed as {whose}, but no national designation is confirmed"
+    if len(authorities) > 1:
+        line += f". It is one of {count(len(authorities))} AI Act bodies recorded for {state_name(record)}"
     return line + "."
 
 
