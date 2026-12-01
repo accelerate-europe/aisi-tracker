@@ -3666,7 +3666,8 @@
           "source_ids": [
             "se-r8-report",
             "se-r8-publication"
-          ]
+          ],
+          "news": "The AI Commission, an advisory body, recommends creating an AI safety institute able to host an advanced testing laboratory."
         }
       ],
       "claims": [
@@ -10253,7 +10254,8 @@
             "my-digital-2026-07",
             "my-bernama-2026-07"
           ],
-          "short": "Ministry confirms Malaysia AI Safety Institute established."
+          "short": "Ministry confirms Malaysia AI Safety Institute established.",
+          "news": "The Ministry of Digital announces the institute's establishment."
         }
       ],
       "iso3": "MYS",
@@ -19977,7 +19979,8 @@
           "source_ids": [
             "in-pib-2025-01-30"
           ],
-          "short": "Minister announces IndiaAI Safety Institute is being set up, using hub-and-spoke model."
+          "short": "Minister announces IndiaAI Safety Institute is being set up, using hub-and-spoke model.",
+          "news": "A national government minister announces that India is setting up an AI safety institute, organised as a central hub with linked units."
         },
         {
           "id": "in-2025-05-09-partner-call",
@@ -26047,7 +26050,8 @@
             "ke-draft-policy-2026",
             "ke-policy-notice-2026"
           ],
-          "short": "Draft policy proposes Kenya AI Safety Institute; consultation opens."
+          "short": "Draft policy proposes Kenya AI Safety Institute; consultation opens.",
+          "news": "The government invites comments on a draft policy that proposes an AI safety institute for safety research, testing, red-teaming and analysing incidents."
         }
       ],
       "iso3": "KEN",
@@ -32486,7 +32490,8 @@
           ],
           "participation": "named_implementer",
           "domestic_interagency": false,
-          "id": "agreements-bfab34c6f4f75378ac068793ab21054a"
+          "id": "agreements-bfab34c6f4f75378ac068793ab21054a",
+          "news": "The French and German governments agree to deepen their cooperation on AI safety and security through future work between their two institutes."
         }
       ],
       "head": {
@@ -32984,7 +32989,8 @@
           ],
           "participation": "named_implementer",
           "domestic_interagency": false,
-          "id": "agreements-790e6ab176945621b12c10cacff608da"
+          "id": "agreements-790e6ab176945621b12c10cacff608da",
+          "news": "The French and German governments agree to deepen their cooperation on AI safety and security through future work between their two institutes."
         },
         {
           "counterparty_type": "government",
@@ -34518,7 +34524,8 @@
           ],
           "participation": "named_implementer",
           "domestic_interagency": false,
-          "id": "agreements-d61ad4a4377453a193363176ffefe56a"
+          "id": "agreements-d61ad4a4377453a193363176ffefe56a",
+          "news": "The European Commission services and Singapore's Ministry of Digital Development and Information sign an administrative arrangement on cooperation between their institutes."
         },
         {
           "counterparty_type": "institute",
@@ -39837,7 +39844,8 @@
           ],
           "participation": "named_implementer",
           "domestic_interagency": false,
-          "id": "agreements-4c4113478a8f59739aa63ec51a18cd26"
+          "id": "agreements-4c4113478a8f59739aa63ec51a18cd26",
+          "news": "The European Commission services and Singapore's Ministry of Digital Development and Information sign an administrative arrangement on cooperation between their institutes."
         },
         {
           "counterparty_type": "developer",
@@ -39850,7 +39858,8 @@
           ],
           "participation": "named_implementer",
           "domestic_interagency": false,
-          "id": "agreements-484ff3ac5ff85981863bd27549a8c6f5"
+          "id": "agreements-484ff3ac5ff85981863bd27549a8c6f5",
+          "news": "The technology company Microsoft signs a memorandum of understanding to strengthen cooperation on AI safety and security, including joint work with the institute."
         },
         {
           "counterparty_type": "government",
@@ -52492,6 +52501,17 @@
                 "id": "my-2026-07-28-designated"
               },
               "event"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "timeline",
+              {
+                "id": "my-2026-07-28-designated"
+              },
+              "news"
             ]
           ],
           "accessed": "2026-10-17"
@@ -55864,6 +55884,17 @@
                 "id": "ke-2026-draft-policy"
               },
               "event"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "timeline",
+              {
+                "id": "ke-2026-draft-policy"
+              },
+              "news"
             ]
           ],
           "accessed": "2026-10-17"
@@ -56117,6 +56148,17 @@
                 "id": "ke-2026-draft-policy"
               },
               "event"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KE"
+              },
+              "timeline",
+              {
+                "id": "ke-2026-draft-policy"
+              },
+              "news"
             ]
           ],
           "accessed": "2026-10-17"
@@ -67164,6 +67206,17 @@
                 "id": "in-2025-designated"
               },
               "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "timeline",
+              {
+                "id": "in-2025-01-commitment"
+              },
+              "news"
             ]
           ],
           "accessed": "2026-10-17"
@@ -67192,6 +67245,17 @@
                 "id": "in-2025-designated"
               },
               "description"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "timeline",
+              {
+                "id": "in-2025-01-commitment"
+              },
+              "news"
             ]
           ],
           "accessed": "2026-10-17"
@@ -80034,6 +80098,28 @@
                 "id": "agreements-4c4113478a8f59739aa63ec51a18cd26"
               },
               "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "agreements",
+              {
+                "id": "agreements-d61ad4a4377453a193363176ffefe56a"
+              },
+              "news"
+            ],
+            [
+              "institutes",
+              {
+                "id": "sg-aisi"
+              },
+              "agreements",
+              {
+                "id": "agreements-4c4113478a8f59739aa63ec51a18cd26"
+              },
+              "news"
             ]
           ],
           "accessed": "2026-10-17"
@@ -80084,6 +80170,28 @@
                 "id": "agreements-4c4113478a8f59739aa63ec51a18cd26"
               },
               "scope"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "agreements",
+              {
+                "id": "agreements-d61ad4a4377453a193363176ffefe56a"
+              },
+              "news"
+            ],
+            [
+              "institutes",
+              {
+                "id": "sg-aisi"
+              },
+              "agreements",
+              {
+                "id": "agreements-4c4113478a8f59739aa63ec51a18cd26"
+              },
+              "news"
             ]
           ],
           "accessed": "2026-10-17"
@@ -80131,6 +80239,17 @@
                 "id": "agreements-484ff3ac5ff85981863bd27549a8c6f5"
               },
               "participation"
+            ],
+            [
+              "institutes",
+              {
+                "id": "sg-aisi"
+              },
+              "agreements",
+              {
+                "id": "agreements-484ff3ac5ff85981863bd27549a8c6f5"
+              },
+              "news"
             ]
           ],
           "accessed": "2026-10-17"
@@ -80176,6 +80295,17 @@
                 "id": "agreements-484ff3ac5ff85981863bd27549a8c6f5"
               },
               "scope"
+            ],
+            [
+              "institutes",
+              {
+                "id": "sg-aisi"
+              },
+              "agreements",
+              {
+                "id": "agreements-484ff3ac5ff85981863bd27549a8c6f5"
+              },
+              "news"
             ]
           ],
           "accessed": "2026-10-17"
@@ -80392,6 +80522,28 @@
                 "id": "claims-6ed1707d20e04958805f588f3fc1ac24"
               },
               "text"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "agreements",
+              {
+                "id": "agreements-bfab34c6f4f75378ac068793ab21054a"
+              },
+              "news"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "agreements",
+              {
+                "id": "agreements-790e6ab176945621b12c10cacff608da"
+              },
+              "news"
             ]
           ],
           "accessed": "2026-10-17"
@@ -100556,6 +100708,17 @@
                 "id": "se-advisory-recommendation-2024"
               },
               "description"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "timeline",
+              {
+                "id": "se-advisory-recommendation-2024"
+              },
+              "news"
             ]
           ],
           "accessed": "2026-10-18",
@@ -100592,6 +100755,17 @@
                 "id": "se-advisory-recommendation-2024"
               },
               "description"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "timeline",
+              {
+                "id": "se-advisory-recommendation-2024"
+              },
+              "news"
             ]
           ],
           "gloss": "The AI Commission also proposes that the institute should have the capacity to host a high-technology testing laboratory.",

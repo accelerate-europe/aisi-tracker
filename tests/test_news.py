@@ -756,6 +756,20 @@ def test_news_required_for_shown_items_only():
     assert display.check_news_required(data) == []
 
 
+def test_news_required_for_each_state_latest_item():
+    """A state's newest item is its map record's Latest line, so it needs an authored line even past the ten rows."""
+    data = sample()
+    data["jurisdictions"][0]["timeline"] = [event(str(n), f"2026-10-{n:02d}", news="The institute is designated.") for n in range(1, 12)]
+    data["jurisdictions"].append({"id": "FR", "name": "France", "timeline": [event("fr-old", "2026-01-05"), event("fr-older", "2025-06-01")]})
+    assert display.check_news_required(data) == [
+        f"timeline:FR:fr-old: shown in its state's map record as Latest without an authored news line bound to a quote; write one ({display.NEWS_RULE})"]
+    data["jurisdictions"][1]["timeline"][0]["news"] = "The institute is designated."
+    assert display.check_news_required(data) == []  # the state's older item keeps the template
+    data["jurisdictions"][1]["timeline"][0]["event"] = "first_output"
+    data["jurisdictions"][1]["timeline"][0].pop("news")
+    assert display.check_news_required(data) == []  # generated from the output list, so no authored line
+
+
 def test_news_required_holds_for_the_dataset():
     data = json.loads((ROOT / "data/aisi.json").read_text())
     assert display.check_news_required(data) == []
