@@ -11,7 +11,7 @@ import pytest
 from bs4 import BeautifulSoup
 from jsonschema import Draft202012Validator
 
-from scripts import agent_files, check_page, display, method_copy
+from scripts import agent_files, check_page, display, method_copy, published
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -54,7 +54,8 @@ def test_order_credit_date_window_and_input_order():
     assert rows[0]["name"] == "Institute (Austria)"
     assert rows[2]["name"] == "Institute (United Kingdom)"
     assert rows[0]["url"] == data["sources"][0]["url"]
-    assert rows[0]["title"] == "Same title" and rows[0]["language"] == "de"
+    assert rows[0]["title"] == "Same title" and rows[0]["title_en"] is None
+    assert rows[0]["language"] is None  # no cited source carries "Same title" as its own title
     assert data == before
     assert check_page.expected_publications(data) == rows
     data["institutes"].reverse()
@@ -62,6 +63,33 @@ def test_order_credit_date_window_and_input_order():
     for institute in data["institutes"]:
         institute["outputs"].reverse()
     assert display.recent_publications(data) == rows
+
+
+def test_title_english_and_language_follow_naming():
+    """English shown, the original kept (owner decision, 15 Nov 2026), from the source the Developments line uses."""
+    data = sample()
+    data["institutes"] = [data["institutes"][0]]
+    work = data["institutes"][0]["outputs"][0]
+    work["title"], work["source_ids"] = "Bericht", ["first", "own"]
+    data["sources"].append({"id": "own", "url": "https://example.org/own", "language": "de", "title": "Bericht", "title_en": "Report",
+                            "output_role": "document", "output_lineage": work["lineage"]})
+    row = next(r for r in display.recent_publications(data) if r["lineage"] == work["lineage"])
+    assert (row["title"], row["title_en"], row["language"], row["url"]) == ("Bericht", "Report", "de", data["sources"][0]["url"])
+    assert published.output_titles_en(work, {s["id"]: s for s in data["sources"]}) == ["Report"]
+    assert check_page.expected_publications(data) == display.recent_publications(data)
+    assert display.check_output_titles(data) == []
+    second = {**data["sources"][-1], "id": "own-2", "title_en": "A report"}
+    data["sources"].append(second)
+    work["source_ids"].append("own-2")
+    assert display.check_output_titles(data) == ["a: output " + work["lineage"] + " has conflicting English titles ['A report', 'Report']"]
+    second["title_en"] = "Report"  # the same translation twice is one title
+    assert display.check_output_titles(data) == [] and published.output_titles_en(work, {s["id"]: s for s in data["sources"]}) == ["Report"]
+    data["sources"] = [s for s in data["sources"] if s["id"] != "own-2"]
+    work["source_ids"].remove("own-2")
+    data["sources"][-1]["output_role"] = "context"  # a context source's translation never names the work
+    row = next(r for r in display.recent_publications(data) if r["lineage"] == work["lineage"])
+    assert (row["title_en"], row["language"]) == (None, "de")
+    assert check_page.expected_publications(data) == display.recent_publications(data)
 
 
 def test_first_five_survive_a_gap_and_empty_and_unknown_language():

@@ -448,9 +448,11 @@ def feed_entries(published: dict) -> list[dict]:
         entries.append({"kind": "news", "id": feed_news_id(g), "title": f"{g['name']}: {text}", "updated": feed_day(g["date"]),
                         "link": PUBLIC_URL + "#c-" + g["jurisdiction"].lower(), "summary": text, "content": content, "key": []})
     for row in recent_publications(published):  # the page's Publications selection, as developments follow the page's entries
-        content = f'<p>{esc(row["title"])}</p><p><a href="{esc(row["url"])}">{esc(row["title"])}</a></p>'
-        entries.append({"kind": "publication", "id": feed_publication_id(row), "title": f"{row['name']}: {row['title']}",
-                        "updated": feed_day(row["date"]), "link": row["url"], "summary": row["title"], "content": content, "key": []})
+        title = row["title_en"] or row["title"]  # the English title as the page shows it; the original follows in the content
+        original = f'<p>Original title: {esc(row["title"])}</p>' if row["title_en"] else ""
+        content = f'<p>{esc(title)}</p>{original}<p><a href="{esc(row["url"])}">{esc(title)}</a></p>'
+        entries.append({"kind": "publication", "id": feed_publication_id(row), "title": f"{row['name']}: {title}",
+                        "updated": feed_day(row["date"]), "link": row["url"], "summary": title, "content": content, "key": []})
     rank = {"news": 2, "publication": 1, "release": 0}
     entries.sort(key=lambda e: (e["updated"], rank[e["kind"]], e["key"], e["id"]), reverse=True)
     return entries

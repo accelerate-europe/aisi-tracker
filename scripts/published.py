@@ -38,6 +38,21 @@ RANK = {
 }
 
 
+def output_titles_en(output: dict, sources: dict) -> list[str]:
+    """The English title of an output, from its own document: the title_en of each cited source with output_role
+    "document" for the output's lineage whose recorded title is the output's title. Sorted, so no consumer depends on
+    source order; more than one is a conflict the caller reports, none means the recorded title is shown as it is.
+    The Developments line and the Publications list both name a work by this title (principle: Naming)."""
+    return sorted({
+        source["title_en"]
+        for sid in output["source_ids"]
+        if (source := sources.get(sid, {})).get("output_lineage") == output["lineage"]
+        and source.get("output_role") == "document"
+        and source.get("title") == output["title"]
+        and source.get("title_en")
+    })
+
+
 def output_activity_kind(output: dict) -> str | None:
     """Apply the reviewed output decision; type or title alone cannot establish it.
 
@@ -841,16 +856,7 @@ def materialise_facts(data: dict, *, strict: bool = False) -> dict:
             sources = {source["id"]: source for source in result.get("sources", [])}
             titles = []
             for work in works:
-                # The English title of the work's own document; two documents translating it differently are an error,
-                # so the line never depends on source order.
-                english = sorted({
-                    source["title_en"]
-                    for sid in work["source_ids"]
-                    if (source := sources.get(sid, {})).get("output_lineage") == work["lineage"]
-                    and source.get("output_role") == "document"
-                    and source.get("title") == work["title"]
-                    and source.get("title_en")
-                })
+                english = output_titles_en(work, sources)
                 if len(english) > 1:
                     errors.append(f"{where}: output {work['lineage']} has conflicting English titles {english}")
                 titles.append(english[0] if english else work["title"])

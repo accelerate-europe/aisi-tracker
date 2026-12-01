@@ -1422,9 +1422,10 @@ def check_feed(soup, dist: Path) -> list[str]:
             errors.append(f"feed.xml: Developments item for {g['jurisdiction']} links to a card the page lacks")
     for row in expected_publications(published, window=True):  # the feed carries the page's Publications selection
         identity = "tag:aisi.accelerate-europe.org,2026:publication/" + url_quote(row["institute_id"], safe="") + "/" + url_quote(row["lineage"], safe="")
-        want[identity] = (f"{row['name']}: {row['title']}", day(row["date"]), [row["url"]])
+        title = row["title_en"] or row["title"]  # Naming: the English title, as the page shows it
+        want[identity] = (f"{row['name']}: {title}", day(row["date"]), [row["url"]])
         kinds[identity] = "publication"
-        bodies[identity] = (row["title"], [(row["url"], row["title"])])
+        bodies[identity] = (title, [(row["url"], title)])
     entries = root.findall(ns + "entry")
     ids = [e.findtext(ns + "id") for e in entries]
     if len(set(ids)) != len(ids) or len({c["version"] for c in changelog}) != len(changelog):
@@ -3763,9 +3764,15 @@ def expected_publications(data: dict, *, window: bool = True) -> list[dict]:
             if not output.get("credit"):
                 continue
             first = sources[output["source_ids"][0]]
+            # English title: the output's own document source for its lineage, with the output's recorded title.
+            own = [sources[sid] for sid in output["source_ids"] if sid in sources and sources[sid].get("output_role") == "document"
+                   and sources[sid].get("output_lineage") == output["lineage"] and sources[sid].get("title") == output["title"]]
+            english = {source["title_en"] for source in own if source.get("title_en")}
             by_date[output["credit"]["date"]].append({
                 "institute_id": institute["id"], "lineage": output["lineage"], "name": names[institute["id"]],
-                "date": output["credit"]["date"], "title": output["title"], "url": first["url"], "language": first.get("language"),
+                "date": output["credit"]["date"], "title": output["title"], "title_en": english.pop() if len(english) == 1 else None,
+                "url": first["url"], "language": next((sources[sid].get("language") for sid in output["source_ids"]
+                                                       if sid in sources and sources[sid].get("title") == output["title"]), None),
             })
     rows = [row for day in sorted(by_date, reverse=True)
             for row in sorted(by_date[day], key=lambda r: (r["name"], r["title"], r["institute_id"], r["lineage"]))]
@@ -3837,8 +3844,10 @@ def check_publications(soup, data: dict, *, expanded: bool = False) -> list[str]
         if [child for child in row.children if getattr(child, "name", None)] != [label, text] or not stamp or not name or not link:
             errors.append(f"Publications row {n}: needs a dateline then a title link")
             continue
-        actual = (row.get("data-institute"), row.get("data-lineage"), stamp.get("data-date"), stamp.get_text().replace("\xa0", " "), name.get_text(), link.get_text(), link.get("href"), link.get("lang"))
-        wanted = (want["institute_id"], want["lineage"], want["date"], expected_date(want["date"]), want["name"], want["title"], want["url"], want["language"])
+        # Naming: the English title shown with the original as its description; an untranslated title carries its language.
+        actual = (row.get("data-institute"), row.get("data-lineage"), stamp.get("data-date"), stamp.get_text().replace("\xa0", " "), name.get_text(), link.get_text(), link.get("href"), link.get("lang"), link.get("aria-description"), "original-text" in link.get("class", []))
+        wanted = (want["institute_id"], want["lineage"], want["date"], expected_date(want["date"]), want["name"], want["title_en"] or want["title"], want["url"],
+                  None if want["title_en"] else want["language"], want["title"] if want["title_en"] else None, bool(want["title_en"]))
         if actual != wanted or text.get_text() != link.get_text() or label.get_text() != stamp.get_text() + " " + name.get_text():
             errors.append(f"Publications row {n}: identity, dateline, title, first source or language differs")
         if row.has_attr("hidden") != (n >= 5 and not expanded) or ("earlier" in row.get("class", [])) != (n >= 5):

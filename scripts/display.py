@@ -11,6 +11,11 @@ import re
 from collections import Counter
 from decimal import Decimal, ROUND_HALF_UP
 
+if __package__:
+    from .published import output_titles_en
+else:
+    from published import output_titles_en
+
 if __package__:  # one home for the rule heading: method.html headings and the page's "Full rules on" links
     from .method_copy import rule_label
     from .summaries import ROLE_WORDS
@@ -684,6 +689,15 @@ def check_news_lines(data):
 
 
 
+def check_output_titles(data):
+    """Every output names one English title or none: two document sources translating its title differently are an
+    error, wherever the output shows (the Developments line, Publications, the feed), so no consumer falls back silently."""
+    sources = {source["id"]: source for source in data.get("sources", [])}
+    return [f"{institute['id']}: output {output['lineage']} has conflicting English titles {english}"
+            for institute in data.get("institutes", []) for output in institute.get("outputs", [])
+            if len(english := output_titles_en(output, sources)) > 1]
+
+
 def check_news_required(data):
     """Every item the page's Developments list shows (its NEWS_ROWS entries and their pair mirrors in the feed) carries an
     authored news line. Older items may keep the generated template (or a timeline short), and so may first_output
@@ -775,7 +789,8 @@ def institute_names(data):
 
 
 def publication_rows(data):
-    """All credited outputs; source_ids order identifies the title's destination and language.
+    """All credited outputs; the first source is the title's destination, the first source whose own title it is gives
+    its language, and the output's own document its English title (published.output_titles_en, as in the Developments line).
 
     Order: unpadded credit date descending, then display name, title, institute ID and lineage
     lexically ascending. The last two keys make same-name, same-title ties independent of input order.
@@ -788,9 +803,14 @@ def publication_rows(data):
             if not output.get("credit"):
                 continue
             source = sources[output["source_ids"][0]]
+            english = output_titles_en(output, sources)  # validation refuses conflicting translations
+            # The title's language is that of a cited source whose own title it is; an English report title cited
+            # through a Korean announcement has none recorded, and the page's English stands.
+            titled = [sources[sid] for sid in output["source_ids"] if sources.get(sid, {}).get("title") == output["title"]]
             rows.append({"institute_id": institute["id"], "lineage": output["lineage"],
                          "name": names[institute["id"]]["display"], "date": output["credit"]["date"],
-                         "title": output["title"], "url": source["url"], "language": source.get("language")})
+                         "title": output["title"], "title_en": english[0] if len(english) == 1 else None,
+                         "url": source["url"], "language": titled[0].get("language") if titled else None})
     rows.sort(key=lambda row: (row["name"], row["title"], row["institute_id"], row["lineage"]))
     rows.sort(key=lambda row: row["date"], reverse=True)
     return rows

@@ -629,11 +629,11 @@
               }
             },
             "publications": {
-              "description": "Generated Publications rows, selected and ordered by scripts/display.py recent_publications; the page's Publications principle defines presentation. Title retains the output's recorded form; URL and optional language come from its first source.",
+              "description": "Generated Publications rows, selected and ordered by scripts/display.py recent_publications; the page's Publications principle defines presentation. Title retains the output's recorded form, and title_en is its English title from the output's own document source (the title the Developments line uses), null when that source has none; URL comes from its first source, and language from the first cited source whose own title the recorded title is (null when none is).",
               "type": "array",
               "items": {
                 "type": "object",
-                "required": ["institute_id", "lineage", "name", "date", "title", "url", "language"],
+                "required": ["institute_id", "lineage", "name", "date", "title", "title_en", "url", "language"],
                 "additionalProperties": false,
                 "properties": {
                   "institute_id": {"type": "string"},
@@ -641,6 +641,7 @@
                   "name": {"type": "string"},
                   "date": {"$ref": "#/$defs/date_or_partial"},
                   "title": {"type": "string"},
+                  "title_en": {"type": ["string", "null"]},
                   "url": {"type": "string", "format": "uri"},
                   "language": {"type": ["string", "null"]}
                 }
