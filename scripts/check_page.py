@@ -3000,6 +3000,16 @@ GROUP_ROWS = {"Compare": ("Functions", "Testing", "Set-up", "Funding"), "States"
 SECTION_HEADINGS = ("map", "functions", "testing", "set-up", "funding", "news", "europe", "world", "data", "method")
 
 
+def check_navigation_markup(soup) -> list[str]:
+    """Navigation follows the page's Navigation principle, including the generated Method page."""
+    errors = []
+    for row in soup.select(".secnav, .group-nav"):
+        label = row.get("aria-label", "navigation")
+        if row.select(".sep-gap, .meta-item") or re.search(r"[·•|¦]", row.get_text()):
+            errors.append(f"{label}: navigation contains separator markup or glyphs")
+    return errors
+
+
 def check_section_bar(soup) -> list[str]:
     """The section bar names the groups in the decided order after the back-to-top title; group rows link their sections."""
     nav = soup.select_one(".secnav")
@@ -3007,6 +3017,7 @@ def check_section_bar(soup) -> list[str]:
     got = [(a.get_text(" ", strip=True), tuple(a.get("data-sections", "").split())) for a in links]
     # The groups and the sections they hold, in order, each with a visible label; the labels' wording is reviewed.
     errors = [] if got == list(SECTION_BAR) else [f"section bar holds {got}, expected {list(SECTION_BAR)}"]
+    errors += check_navigation_markup(soup)
     errors += [f"section bar item {a.get_text(strip=True)} links {a.get('href')}, not its first section" for a in links if a.get("href") != "#" + a.get("data-sections", " ").split()[0]]
     errors += [f"h2 heading #{key} is missing or empty" for key in SECTION_HEADINGS if not (node := soup.find("h2", id=key)) or not node.get_text(" ", strip=True)]
     if tuple(s.get("aria-labelledby") for s in soup.select("main section")) != SECTION_HEADINGS:
@@ -5379,11 +5390,58 @@ def check_highlight_fill(browser, base_url: str) -> list[str]:
 
 
 
+NAVIGATION_ROWS_JS = """() => {
+  const errors = [], rows = [...document.querySelectorAll('.secnav, .group-nav')];
+  if (!rows.length) errors.push('no navigation rows to check');
+  for (const row of rows) {
+    const label = row.getAttribute('aria-label') || 'navigation';
+    for (const node of [row, ...row.querySelectorAll('*')]) {
+      if (!node.getClientRects().length || getComputedStyle(node).visibility === 'hidden') continue;
+      for (const pseudo of ['::before', '::after']) {
+        const s = getComputedStyle(node, pseudo);
+        if (s.display !== 'none' && s.visibility !== 'hidden' && Number(s.opacity) > 0 && !['none', 'normal', '\"\"', "''"].includes(s.content))
+          errors.push(label + ': separator glyph in ' + node.tagName + pseudo + ' (' + s.content + ')');
+      }
+      if ([...node.childNodes].some(n => n.nodeType === 3 && /[·•|¦]/.test(n.textContent)))
+        errors.push(label + ': separator glyph in navigation text');
+    }
+    const links = row.querySelector('.group-links');
+    if (links) {
+      const gap = parseFloat(getComputedStyle(links).columnGap), boxes = [...links.querySelectorAll('a')].map(a => a.getBoundingClientRect());
+      if (!(gap > 0)) errors.push(label + ': group links have no spacing');
+      for (let i = 1; i < boxes.length; i++) {
+        if (Math.abs(boxes[i].top - boxes[i - 1].top) < 1 && Math.abs(boxes[i].left - boxes[i - 1].right - gap) > 1)
+          errors.push(label + ': unequal gaps between group links');
+      }
+      if (links.scrollWidth > links.clientWidth + 1) errors.push(label + ': group links overflow instead of wrapping');
+    }
+  }
+  return errors;
+}"""
+
+
 def check_group_rows(browser, base_url: str) -> list[str]:
     """Phones and sticky group rows (owner report from an Android phone): at 360, 375, 390 and 412px, also with the root
     text 10% larger, the bar shows all five items without sideways scroll. Group links mark the current section,
-    and a jump from a group row or hash link lands the heading below both rows."""
+    and a jump from a group row or hash link lands the heading below both rows. Navigation uses spacing without
+    separator glyphs on main and Method, at phone and desktop widths in both themes and with enlarged text."""
     errors: list[str] = []
+    for width in (320, 390, 1000, 1440):
+        for theme in ("light", "dark"):
+            page = themed_page(browser, theme, viewport={"width": width, "height": 800})
+            try:
+                for path in ("", "method.html"):
+                    if path:
+                        page.goto(base_url + path, wait_until="load")
+                    else:
+                        hydrated(page, base_url)
+                        page.locator('.group-nav a[href="#testing"]').click()
+                    page.evaluate("document.fonts.ready")
+                    for scale in ("100%", "110%"):
+                        page.evaluate("scale => document.documentElement.style.fontSize = scale", scale)
+                        errors.extend(f"{path or 'index.html'} {width}px {theme} {scale}: {e}" for e in page.evaluate(NAVIGATION_ROWS_JS))
+            finally:
+                page.close()
     bar = """() => { const n = document.querySelector('.secnav'), m = n.querySelector('.measure'), items = [...m.children].filter(a => a.getBoundingClientRect().width);
       return [m.scrollWidth - m.clientWidth, items.map(a => a.innerText.trim())]; }"""
     for width in (360, 375, 390, 412):  # 375: a common phone between the narrowest and 390
@@ -7429,6 +7487,7 @@ def check_method_pages(html: str, data: dict, dist: Path) -> list[str]:
     if not path.is_file():
         return errors + ["Full method: method.html is missing"]
     full = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
+    errors += check_navigation_markup(full)
     ids = [node.get("id") for node in full.select("main section")]
     if ids != [r["id"] for r in data["dataset"]["method"]]:
         errors.append("Full method: rule anchors differ from the dataset")

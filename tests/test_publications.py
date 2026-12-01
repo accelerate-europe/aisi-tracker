@@ -208,6 +208,15 @@ def page(data):
     return soup
 
 
+@pytest.mark.parametrize("selector", [".secnav .measure", ".group-links"])
+@pytest.mark.parametrize("separator", ['<span class="sep-gap"> </span>', '<span class="meta-item">Testing</span>', '<span>·</span>', '|'])
+def test_navigation_rejects_separator_markup_and_glyphs(selector, separator):
+    soup = page(sample())
+    assert check_page.check_navigation_markup(soup) == []
+    soup.select_one(selector).append(check_page.BeautifulSoup(separator, "html.parser"))
+    assert any("separator" in e for e in check_page.check_section_bar(soup))
+
+
 def test_gate_accepts_renderer_and_rejects_old_page():
     data = sample()
     soup = page(data)

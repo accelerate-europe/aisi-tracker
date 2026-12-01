@@ -49,7 +49,7 @@ def functions():
             {"text": "It shall advise.", "supports": ["/institutes/1/claims/2/text"]}]}],
     }
     html = '''<nav class="secnav"><a href="#functions" data-sections="functions testing set-up funding">Compare</a></nav>
-    <div class="group"><nav class="group-nav"><a href="#functions">Functions</a></nav>
+    <div class="group"><nav class="group-nav" aria-label="Compare sections"><span class="group-links"><a href="#functions">Functions</a></span></nav>
     <section aria-labelledby="functions"><h2 id="functions">Functions</h2><div id="functions-table">
     <p class="fn-summary">Most common: testing (2 of 2 institutes), advice (1) and research (1).</p>
     <span id="hint" class="vh">Scrolls sideways</span>
