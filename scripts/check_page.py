@@ -9160,6 +9160,11 @@ def check_funding_layout_states(page) -> list[str]:
             for action in ("hover", "focus", "tap"):
                 page.keyboard.press("Escape")
                 if action == "hover":
+                    # Hover is an entry from outside after the scroll has finished: the pointer left over the other chart's figure can
+                    # land on this one when the scroll centres it, and a scroll of more than 8px after the tip opened hides it with no new entry.
+                    page.mouse.move(0, 0)
+                    figure.scroll_into_view_if_needed()
+                    page.evaluate(settle)
                     figure.hover()
                 elif action == "focus":
                     figure.evaluate("n=>{n.blur();n.focus();}")
