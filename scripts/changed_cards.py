@@ -7,14 +7,16 @@
   uv run --locked scripts/changed_cards.py --dist DIR [--base origin/next] [--head REF] [--out FILE]
 
 The changed records are release_scope.compare's; an institute brings its state. Only IDs and names select the
-records; all printed text comes from the rendered page (1440 px, light, folds open). A changed field the page does
-not draw is absent from the output: that absence is what the reader is asked about. It does not read the method
-page, the API or the downloads. Exit 3 (NOT_RUN) without Chromium. Takes the host's browser slot.
+records. Printed text comes from the rendered page (1440 px, light, folds open), except the labelled
+"Not drawn on the page (API file)" blocks: notes and related body names and roles absent from a state's page
+blocks come from that state's built API file. It does not read the method page. Exit 3 (NOT_RUN) without
+Chromium. Takes the host's browser slot.
 """
 
 import argparse
 import json
 import os
+import re
 import sys
 import threading
 import time
@@ -23,10 +25,12 @@ from http.server import ThreadingHTTPServer
 from pathlib import Path
 
 if __package__:
+    from .agent_files import api_root
     from .browser_lock import browser_slot
     from .release_scope import compare, git, resolve_base
     from .sweep_page import NOT_RUN, OPEN_ALL, QuietHandler
 else:
+    from agent_files import api_root
     from browser_lock import browser_slot
     from release_scope import compare, git, resolve_base
     from sweep_page import NOT_RUN, OPEN_ALL, QuietHandler
@@ -44,6 +48,43 @@ def changed_records(old, new):
         "institutes": sorted(identity for identity, home in institutes if home == state),
         "names": sorted({j["name"] for data in (old, new) for j in data.get("jurisdictions", []) if j["id"] == state}),
     } for state in sorted(states)}
+
+
+def not_drawn_lines(page_blocks: list[str], record: dict) -> list[str]:
+    """API notes and body text absent from this state's rendered blocks, ignoring whitespace."""
+    shown = [" ".join(block.split()) for block in page_blocks]
+
+    def absent(text):
+        normalised = " ".join(text.split())
+        return normalised and not any(normalised in block for block in shown)
+
+    lines = [f"Notes: {note.strip()}" for note in re.split(r"\n\s*\n", record.get("notes", "")) if absent(note)]
+    for body in record.get("related_bodies", []):
+        name = body.get("name_en") or body["name"]
+        role = body.get("role", "")
+        if absent(role):
+            # Keep the role attached to its body even when the page already names it.
+            lines.append(f"Related body ({name}): {role}")
+        elif absent(name):
+            lines.append(f"Related body: {name}")
+    return lines
+
+
+def api_supplements(dist: Path, records: dict, page_blocks: dict[str, list[str]]) -> list[str]:
+    if not records:
+        return []
+    published = json.loads((dist / "data/aisi.json").read_text(encoding="utf-8"))
+    root = dist / api_root(published) / "jurisdictions"
+    present = {j["id"] for j in published["jurisdictions"]}
+    blocks = []
+    for identity in sorted(records):
+        if identity not in present:
+            continue  # Removed states have no API file in this build.
+        record = json.loads((root / f"{identity}.json").read_text(encoding="utf-8"))["record"]
+        lines = not_drawn_lines(page_blocks.get(identity, []), record)
+        if lines:
+            blocks.append(f"Not drawn on the page (API file) [{identity}]\n" + "\n".join(lines))
+    return blocks
 
 
 READ = """async records => {
@@ -67,10 +108,14 @@ READ = """async records => {
   await pause();
   const order = [...new Set([...document.querySelectorAll('.card[data-j], #world-rows tr[data-j]')]
     .map(el => el.dataset.j))];
-  const blocks = [], seen = new Set();
+  const blocks = [], byRecord = {}, seen = new Set();
   function add(section, id, text) {
     // Only a card or a map record panel counts as found: a table row alone is not the record.
-    if (text.trim()) { blocks.push(section + ' [' + id + ']\\n' + text.trim()); if (section === 'Card' || section === 'Map record') seen.add(id); }
+    if (text.trim()) {
+      blocks.push(section + ' [' + id + ']\\n' + text.trim());
+      (byRecord[id] ||= []).push(text.trim());
+      if (section === 'Card' || section === 'Map record') seen.add(id);
+    }
   }
   const markers = ['data-j', 'data-state', 'data-institute', 'data-pick', 'data-id'];
   const selector = markers.map(key => '[' + key + ']').join(',');
@@ -119,6 +164,7 @@ READ = """async records => {
     }
   }
   return {text: blocks.join('\\n\\n') + (blocks.length ? '\\n' : ''),
+    by_record: byRecord,
     missing: Object.keys(records).filter(id => !seen.has(id))};
 }""".replace("OPEN_ALL", OPEN_ALL)
 
@@ -163,9 +209,16 @@ def main():
                     browser.close()
             finally:
                 server.shutdown()
-    print(result["text"], end="")
+    try:
+        supplements = api_supplements(args.dist, records, result["by_record"])
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))
+    text = result["text"]
+    if supplements:
+        text += ("\n" if text else "") + "\n\n".join(supplements) + "\n"
+    print(text, end="")
     if args.out:
-        args.out.write_text(result["text"], encoding="utf-8")
+        args.out.write_text(text, encoding="utf-8")
     if result["missing"]:
         print("No card or map record found: " + ", ".join(result["missing"]), file=sys.stderr)
     return 0
