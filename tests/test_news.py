@@ -77,7 +77,7 @@ def test_news_budget_rule(commitment, coverage, day):
     selected = day and commitment in {"announced", "adopted"} and coverage in {"whole_institute", "component"}
     assert len(groups) == (1 if selected else 0)
     if selected:
-        assert groups[0]["texts"] == [f"GBP 120m for the institute {commitment}."]
+        assert groups[0]["texts"] == [f"Budget {commitment}: GBP 120m."]
         assert groups[0]["events"] == []
     # Missing date and a null date both exclude the budget.
     del data["institutes"][0]["funding"][0]["decision_date"]
@@ -87,9 +87,9 @@ def test_news_budget_rule(commitment, coverage, day):
 def test_news_budget_keeps_card_amount_qualifiers_and_native_currency():
     data = sample()
     data["institutes"][0]["funding"] = [budget(amount_qualifier="at_least")]
-    assert collect(data)[0]["texts"] == ["at least GBP 120m for the institute announced."]
+    assert collect(data)[0]["texts"] == ["Budget announced: at least GBP 120m."]
     data["institutes"][0]["funding"][0].update(amount=125_000_000, amount_qualifier="about")
-    assert collect(data)[0]["texts"] == ["about GBP 130m for the institute announced."]
+    assert collect(data)[0]["texts"] == ["Budget announced: about GBP 130m."]
 
 
 @pytest.mark.parametrize("state", ["signed", "announced", "pledged"])
@@ -107,14 +107,16 @@ def test_news_named_implementer_single_and_pair(state):
     data = paired_sample()
     for institute in data["institutes"]:
         institute["agreements"][0]["state"] = state
-    verb = {"signed": "sign", "announced": "announce"}[state]
-    expected = f"The two governments {verb} a text on cooperation naming their institutes."
+    verb = {"signed": "agree on", "announced": "announce"}[state]
+    expected = f"The two governments {verb} cooperation that includes their institutes."
     assert [g["texts"] for g in collect(data)] == [[expected]] * 2
     # Institute array order does not change registered party order or row order.
     data["institutes"].reverse()
     assert [g["texts"] for g in collect(data)] == [[expected]] * 2
     data["dataset"]["shared_claims"] = []
-    assert [g["texts"] for g in collect(data)] == [[f"Governments {verb} a text on cooperation naming the institute."]] * 2
+    assert [g["texts"] for g in collect(data)] == [
+        [f"The government and British counterparty {verb} cooperation that includes the institute."],
+        [f"The government and Canadian counterparty {verb} cooperation that includes the institute."]]
     for institute in data["institutes"]:
         institute["agreements"][0].pop("date")
     assert collect(data) == []
@@ -130,7 +132,7 @@ def test_news_grouping_and_ids():
     assert group["order"] == "z-status"
     assert agent_files.feed_news_id(group) == agent_files.feed_news_id(before)
     assert group["events"] == ["z-status"]
-    assert group["texts"] == ["Institute designated.", "GBP 120m for the institute announced.", "Agreement signed with Developer."]
+    assert group["texts"] == ["Institute designated.", "Budget announced: GBP 120m.", "Agreement signed with Developer."]
     assert group["items"] == ["timeline:GB:z-status", "funding:gb-test:a-budget", "agreements:gb-test:b-agreement"]
     for day in ("2026-10", "2026"):
         data["jurisdictions"][0]["timeline"][0]["date"] = day
@@ -241,7 +243,7 @@ def test_news_table_pair_has_one_row_per_state(authored):
             institute["agreements"][0]["news"] = "The governments agree to cooperate."
     with_news(data)
     rows = build.news_rows(data, build.event_rows(data))
-    expected = "The governments agree to cooperate." if authored else "The two governments sign a text on cooperation naming their institutes."
+    expected = "The governments agree to cooperate." if authored else "The two governments agree on cooperation that includes their institutes."
     assert [(row["jurisdiction"], row["institute"], row["id"], row["headline"]) for row in rows] == [
         ("Canada", "Canadian institute", "agreements:ca-test:mirror", expected),
         ("United Kingdom", "Full institute name", "agreements:gb-test:agreement", expected),
@@ -260,7 +262,7 @@ def test_news_table_same_day_items_keep_their_lines_and_sources():
     rows = build.news_rows(data, build.event_rows(data))
     assert [(row["id"], row["headline"], row["source_urls"]) for row in rows] == [
         ("timeline:GB:z-status", "The government designates the institute.", "https://example.org/a"),
-        ("funding:gb-test:a-budget", "GBP 120m for the institute announced.", "https://example.org/c; https://example.org/b"),
+        ("funding:gb-test:a-budget", "Budget announced: GBP 120m.", "https://example.org/c; https://example.org/b"),
     ]
     assert [row["institute"] for row in rows] == ["Full institute name"] * 2
 
@@ -329,8 +331,10 @@ def test_news_exclusions():
     data["jurisdictions"][0]["memberships"] = [{"body": "Network", "since": "2026-10-04", "source_ids": []}]
     assert collect(data) == []
     assert all(row["news_kind"] == "" for row in build.event_rows(data))
-    data["jurisdictions"][0]["timeline"] = [event("first", "2026-10-02", "first_output", short="First published work credited to the institute.")]
+    data["jurisdictions"][0]["timeline"] = [event("first", "2026-10-02", "first_output", short="First known work of UK Test.",
+                                                       description='First known work of UK Test: "New report".')]
     assert collect(data)[0]["events"] == ["first"]
+    assert collect(data)[0]["texts"] == ['First known work of UK Test: "New report".']  # the description, never the short
 
 
 def news_html(data):
@@ -440,12 +444,12 @@ def test_page_pair_once_both_states_in_registration_order():
     groups = data["dataset"]["display"]["developments"]
     assert [g["jurisdiction"] for g in groups] == ["CA", "GB"]
     assert [g["pairs"] for g in groups] == [[{"id": "uk-canada", "states": ["GB", "CA"], "names": ["United Kingdom", "Canada"]}]] * 2
-    assert page_entries(data) == [("1 Oct 2026", "United Kingdom and Canada", "The two governments sign a text on cooperation naming their institutes.")]
+    assert page_entries(data) == [("1 Oct 2026", "United Kingdom and Canada", "The two governments agree on cooperation that includes their institutes.")]
     assert check_page.check_news(BeautifulSoup(news_html(data), "html.parser"), data) == []
     # Registration order, not institute, jurisdiction or alphabetical order.
     data["dataset"]["shared_claims"][0]["targets"].reverse()
     data["institutes"].reverse()
-    assert page_entries(with_news(data)) == [("1 Oct 2026", "Canada and United Kingdom", "The two governments sign a text on cooperation naming their institutes.")]
+    assert page_entries(with_news(data)) == [("1 Oct 2026", "Canada and United Kingdom", "The two governments agree on cooperation that includes their institutes.")]
 
 
 def test_page_pair_counts_as_one_of_ten_and_keeps_cutoff_mirror():
@@ -459,12 +463,12 @@ def test_page_pair_counts_as_one_of_ten_and_keeps_cutoff_mirror():
     assert [g["jurisdiction"] for g in groups[-2:]] == ["CA", "GB"]
     entries = page_entries(data)
     assert len(entries) == 10
-    assert entries[-1] == ("1 Oct 2026", "United Kingdom and Canada", "The two governments sign a text on cooperation naming their institutes.")
+    assert entries[-1] == ("1 Oct 2026", "United Kingdom and Canada", "The two governments agree on cooperation that includes their institutes.")
     assert all("Germany" not in states for _, states, _ in entries)
     assert check_page.check_news(BeautifulSoup(news_html(data), "html.parser"), data) == []
     feed = [e for e in agent_files.feed_entries(data) if e["kind"] == "news"]
     assert len(feed) == 11
-    assert {e["id"].rsplit("news/", 1)[-1] for e in feed if "naming their institutes" in e["summary"]} == {"CA/2026-10-01", "GB/2026-10-01"}
+    assert {e["id"].rsplit("news/", 1)[-1] for e in feed if "includes their institutes" in e["summary"]} == {"CA/2026-10-01", "GB/2026-10-01"}
     # The page also caps an unlimited audit collection, independently of the producer.
     assert page_entries(with_news(data, limit=None)) == entries
 
@@ -480,7 +484,7 @@ def test_page_skips_only_duplicate_line_and_keeps_other_news_in_its_item():
         institute["agreements"][0].update(source_ids=[sid], citations={"state": [sid]})
     with_news(data)
     assert page_entries(data) == [
-        ("1 Oct 2026", "United Kingdom and Canada", "The two governments sign a text on cooperation naming their institutes."),
+        ("1 Oct 2026", "United Kingdom and Canada", "The two governments agree on cooperation that includes their institutes."),
         ("1 Oct 2026", "United Kingdom", "Institute designated."),
     ]
     soup = BeautifulSoup(news_html(data), "html.parser")
@@ -519,8 +523,8 @@ def test_page_unregistered_mirror_stays_under_each_state():
     data["dataset"]["shared_claims"] = []
     with_news(data)
     assert page_entries(data) == [
-        ("1 Oct 2026", "Canada", "Governments sign a text on cooperation naming the institute."),
-        ("1 Oct 2026", "United Kingdom", "Governments sign a text on cooperation naming the institute."),
+        ("1 Oct 2026", "Canada", "The government and British counterparty agree on cooperation that includes the institute."),
+        ("1 Oct 2026", "United Kingdom", "The government and Canadian counterparty agree on cooperation that includes the institute."),
     ]
     assert [g["pairs"] for g in collect(data)] == [[None], [None]]
     assert check_page.check_news(BeautifulSoup(news_html(data), "html.parser"), data) == []
@@ -537,7 +541,7 @@ def test_news_kinds_follow_method_weight_before_record_ids():
     data["institutes"][0]["agreements"] = [agreement("a-agreement")]
     group, = collect(data)
     assert group["order"] == "z-status"
-    assert group["texts"] == ["Institute designated.", "New name adopted.", "GBP 120m for the institute announced.", "Agreement signed with Developer."]
+    assert group["texts"] == ["Institute designated.", "New name adopted.", "Budget announced: GBP 120m.", "Agreement signed with Developer."]
     assert group["pairs"] == [None] * 4
     assert [rule["kind"] for rule in display.NEWS_KINDS] == ["status", "mandate_or_name", "budget", "agreement"]
     # Owner IDs sort as IDs, not as prefixes of a concatenated events-row ID.
@@ -664,6 +668,8 @@ def test_generated_name_check_catches_template_regressions(monkeypatch, kind):
 
 
 @pytest.mark.parametrize("text,glossary,valid", [
+    ('First known work of Test: "LLM evaluations using NIST guidance".', {}, True),
+    ('LLM evaluations include "LLM evaluations using NIST guidance".', {}, False),
     ("An XYZ initiative begins.", {}, False),
     ("Unrelated words (XYZ) begin an initiative.", {}, False),
     ("The ABC-based programme begins.", {"ABC": "Advanced Benchmarking Centre"}, False),
@@ -694,6 +700,16 @@ def test_news_checks_historical_lines_and_timeline_fallback():
     data["jurisdictions"][0]["timeline"][0]["short"] = "IA360 begins."
     assert len(collect(data)) == 10
     assert display.check_news_lines(data) == ["timeline:GB:1: unexplained News abbreviation 'IA360'"]
+
+
+def test_first_output_news_lines_fit_word_limit(next_data):
+    events = [e for j in next_data["jurisdictions"] for e in j.get("timeline", []) if e["event"] == "first_output"]
+    assert all(len(e["short"].split()) <= 12 for e in events)  # the short keeps its contract; the News line is the description
+    lines = {j["id"]: e["description"] for j in next_data["jurisdictions"] for e in j.get("timeline", []) if e["event"] == "first_output"}
+    assert len(lines) == 11
+    counts = {identity: len(line.split()) for identity, line in lines.items()}
+    assert max(counts, key=counts.get) == "EU"
+    assert max(counts.values()) <= display.NEWS_MAX_WORDS == 40
 
 
 @pytest.mark.parametrize("text", ["", " Leading space.", "Two sentences. Another sentence.", "Two\nlines."])
@@ -795,3 +811,29 @@ def test_news_required_holds_for_the_dataset():
     # Each before-and-after pair ends on a current line; its before line is no longer used.
     afters = re.findall(r'^- [^\n]*Before: "([^"]+)"[^\n]*After: "([^"]+)"$', pairs, re.M)
     assert all(after in bound and before not in bound for before, after in afters)
+
+
+@pytest.mark.parametrize("state, verb", [("signed", "agree on"), ("announced", "announce")])
+def test_news_named_implementer_wording_holds_for_every_record(state, verb):
+    """Owner, 1 Dec 2026: no field records the kind of text, so a signed line never says "agreement" (some are statements of
+    intent without legal effect); the EU is no government; a developer MOU names the developer."""
+    data = paired_sample()
+    for institute in data["institutes"]:
+        institute["agreements"][0]["state"] = state
+    data["jurisdictions"].append({"id": "EU", "name": "European Union", "timeline": []})
+    data["institutes"][1]["jurisdiction_id"] = "EU"
+    assert [g["texts"] for g in collect(data)] == [[f"Both sides {verb} cooperation that includes their institutes."]] * 2
+    data = sample()
+    data["institutes"][0]["agreements"] = [agreement(state=state, participation="named_implementer", counterparty="Microsoft",
+                                                     counterparty_type="developer")]
+    assert collect(data)[0]["texts"] == [f"The government and Microsoft {verb} cooperation that includes the institute."]
+    for text in collect(data)[0]["texts"]:
+        assert "agreement" not in text and "a text on cooperation" not in text and "Governments " not in text
+
+
+def test_news_budget_line_opens_with_its_kind():
+    """Owner, 1 Dec 2026: "Budget announced: GBP 69m.", never a line opening in lower case ("up to USD 10m for ...")."""
+    data = sample()
+    data["institutes"][0]["funding"] = [budget(amount_qualifier="at_most", commitment="adopted")]
+    text = collect(data)[0]["texts"][0]
+    assert text.startswith("Budget adopted: ") and text[0].isupper() and "for the institute" not in text

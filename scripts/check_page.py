@@ -1929,7 +1929,11 @@ def expected_event_sources(data, jurisdiction, event):
         output = next((o for o in (institute or {}).get("outputs", []) if o["lineage"] == event.get("output_lineage")), None)
         if output is None:
             raise ValueError("first-output oracle needs its credited catalogue item")
-        return expected_credit_sources(institute, output)
+        # The line names every work credited on the event's date, so it cites each one's reviewed credit sources.
+        works = sorted((o for o in institute.get("outputs", []) if (o.get("credit") or {}).get("date") == event.get("date")),
+                       key=lambda o: o["lineage"]) or [output]
+        order = {source["id"]: n for n, source in enumerate(data.get("sources", []))}
+        return sorted({sid for work in works for sid in expected_credit_sources(institute, work)}, key=lambda sid: order.get(sid, len(order)))
     key = (jurisdiction["id"], event["id"])
     if key in DEVELOPMENT_CREDIT_SOURCES:
         return DEVELOPMENT_CREDIT_SOURCES[key]
@@ -3357,44 +3361,67 @@ PLURAL_PARTNER_HOW = {
     "Has initial representation on the TRAINS Taskforce chaired by the then US AI Safety Institute.": "Have initial representation on the TRAINS Taskforce chaired by the then US AI Safety Institute.",
     "Collaborated with the institute and other agencies on the Rapid Review of an AI-driven cyber incident.": "Collaborated with the institute and other agencies on the Rapid Review of an AI-driven cyber incident.",
 }  # independent copy oracle, including agreement inside the sentence
-FIRST_OUTPUT_LINE = "First published work credited to the institute."  # owner-approved development line (decisions 21 Oct) for a first output that is published work or joint testing
-FIRST_OTHER_OUTPUT_LINE = "First output credited to the institute."  # owner, 1 Dec 2026: a first output that is not published work (qualifies_as none)
-FIRST_OUTPUT_LINES = (FIRST_OUTPUT_LINE, FIRST_OTHER_OUTPUT_LINE)
 
 
 def expected_first_output_line(data: dict, jurisdiction_id: str, event: dict) -> str:
-    """The approved line for a first-output event, read from the output catalogue: the outputs of that lineage credited
-    on the event's date; "none" for all of them takes the other line."""
-    kinds = {
-        o["qualifies_as"]
-        for i in data.get("institutes", [])
-        if i.get("jurisdiction_id") == jurisdiction_id
-        for o in i.get("outputs", [])
-        if o["lineage"] == event.get("output_lineage") and (o.get("credit") or {}).get("date", o.get("date")) == event.get("date")
-    }
-    return FIRST_OTHER_OUTPUT_LINE if kinds == {"none"} else FIRST_OUTPUT_LINE
+    """Derive item 10's sentence independently from the institute, works and document sources."""
+    institute = next((i for i in data.get("institutes", []) if i.get("jurisdiction_id") == jurisdiction_id), None)
+    if institute is None:
+        return ""
+    dated = sorted(
+        (((o.get("credit") or {}).get("date", o.get("credited_from", o["date"])), o) for o in institute.get("outputs", [])),
+        key=lambda item: (item[0], item[1]["lineage"]),
+    )
+    if not dated or (event.get("date"), event.get("output_lineage")) != (dated[0][0], dated[0][1]["lineage"]):
+        return ""
+    works = [work for day, work in dated if day == dated[0][0]]
+    titles = []
+    for work in works:
+        english = set()
+        for sid in work["source_ids"]:
+            source = next((s for s in data.get("sources", []) if s["id"] == sid), {})
+            if source.get("output_lineage") == work["lineage"] and source.get("output_role") == "document" and source.get("title") == work["title"] and source.get("title_en"):
+                english.add(source["title_en"])
+        if len(english) > 1:
+            return ""  # conflicting translations: no line is right
+        titles.append(english.pop() if english else work["title"])
+    name = institute.get("short_name") or institute["name"]
+    relation = f"of {name}"
+    if all(work["attribution"] == "named_contributor" for work in works):
+        relation = f"with {name} as a contributor"
+    if len(works) > 2:
+        others = len(works) - 1
+        number = ("one", "two", "three", "four", "five", "six", "seven", "eight", "nine")[others - 1] if others < 10 else str(others)
+        return f'First known works {relation}: "{titles[0]}" and {number} more.'
+    quoted = " and ".join(f'"{title}"' for title in titles)
+    stop = "" if titles[-1].endswith((".", "?", "!")) else "."
+    return f'First known {"work" if len(works) == 1 else "works"} {relation}: {quoted}{stop}'
 
 
 def first_output_data_errors(data: dict) -> list[str]:
-    """Every generated first-output event carries the approved development line for its output's kind."""
-    return [
-        f"{event['id']}: first-output development line {event.get('short')!r}, expected {want!r}"
-        for j in data["jurisdictions"]
-        for event in j.get("timeline", [])
-        if event["event"] == "first_output"
-        for want in [expected_first_output_line(data, j["id"], event)]
-        if event.get("short") != want
-    ]
+    """Every generated first-output event carries the approved sentence naming its works as its description (the News
+    line), and that sentence without the works as its short, which keeps the 12-word contract."""
+    errors = []
+    for j in data["jurisdictions"]:
+        for event in j.get("timeline", []):
+            if event["event"] != "first_output":
+                continue
+            want = expected_first_output_line(data, j["id"], event)
+            short = want.split(": ", 1)[0] + "." if want else ""
+            if not want or event.get("description") != want:
+                errors.append(f"{event['id']}: first-output description {event.get('description')!r}, expected {want!r}")
+            if not want or event.get("short") != short:
+                errors.append(f"{event['id']}: first-output short {event.get('short')!r}, expected {short!r}")
+    return errors
 
 
-def first_output_part_errors(parts: list[str], events: list[dict]) -> list[str]:
-    """A development row's items: each first-output part reads its event's approved line, wherever it falls in a merged row
-    (which of the two lines an event takes is first_output_data_errors's concern)."""
-    if len(parts) == len(events) and all(part == event.get("short") and part in FIRST_OUTPUT_LINES for part, event in zip(parts, events) if event["event"] == "first_output"):
+def first_output_part_errors(parts: list[str], events: list[dict], data: dict, jurisdiction_id: str) -> list[str]:
+    """Each first-output part equals both its event's description and the independently expected sentence."""
+    if len(parts) == len(events) and all(part and part == event.get("description") == expected_first_output_line(data, jurisdiction_id, event) for part, event in zip(parts, events) if event["event"] == "first_output"):
         return []
     if not any(event["event"] == "first_output" for event in events):
         return []
-    return [f"development line for a first output does not read one of {FIRST_OUTPUT_LINES!r}: {parts}"]
+    return [f"development line for a first output differs from its event or expected sentence: {parts}"]
 
 
 def check_cite(soup, dataset: dict) -> list[str]:
@@ -3429,7 +3456,12 @@ def expected_news_groups(data: dict) -> list[dict]:
                 "exploration_started", "withdrawn", "closed", "named", "mandate_changed",
             }:
                 continue
-            text = event["news"] if "news" in event else (event.get("short") or "").strip()
+            if "news" in event:
+                text = event["news"]
+            elif event["event"] == "first_output":  # the News line names the works (owner, 1 Dec 2026, item 10)
+                text = expected_first_output_line(data, jid, event)
+            else:
+                text = (event.get("short") or "").strip()
             if not text:
                 description = event.get("description", "").strip()
                 text = description
@@ -3460,7 +3492,7 @@ def expected_news_groups(data: dict) -> list[dict]:
         for budget in sorted(institute.get("funding", []), key=lambda b: b["id"]):
             if not budget.get("decision_date") or budget.get("commitment") not in ("announced", "adopted") or budget.get("coverage") not in ("whole_institute", "component"):
                 continue
-            text = budget["news"] if "news" in budget else f"{budget['display']['native_value']} for the institute {budget['commitment']}."
+            text = budget["news"] if "news" in budget else f"Budget {budget['commitment']}: {budget['display']['native_value']}."
             sources = citation_fields(budget, ["news"] if "news" in budget else ["amount", "currency", "amount_qualifier", "commitment", "coverage", "decision_date"])
             clauses.append((jid, budget["decision_date"], budget["id"], f"funding:{iid}:{budget['id']}", text, None, sources, None))
         for agreement in sorted(institute.get("agreements", []), key=lambda a: a["id"]):
@@ -3472,9 +3504,15 @@ def expected_news_groups(data: dict) -> list[dict]:
             elif agreement["state"] == "pledged":
                 text = f"Pledge announced by {agreement['counterparty']}."
             elif agreement.get("participation") == "named_implementer":
-                verb = "sign" if agreement["state"] == "signed" else "announce"
-                text = (f"The two governments {verb} a text on cooperation naming their institutes." if pair
-                        else f"Governments {verb} a text on cooperation naming the institute.")
+                verb = "agree on" if agreement["state"] == "signed" else "announce"
+                eu = jid == "EU" or bool(pair and "EU" in pair["states"])
+                if pair:
+                    text = f"{'Both sides' if eu else 'The two governments'} {verb} cooperation that includes their institutes."
+                elif agreement.get("counterparty_type") == "government":
+                    text = f"{'Both sides' if eu else 'The two governments'} {verb} cooperation that includes the institute."
+                else:
+                    government = "The European Commission" if eu else "The government"
+                    text = f"{government} and {agreement['counterparty']} {verb} cooperation that includes the institute."
             else:
                 text = f"Agreement {agreement['state']} with {agreement['counterparty']}."
             sources = citation_fields(agreement, ["news"] if "news" in agreement else ["state", "counterparty", "date", "participation"])
@@ -3565,7 +3603,7 @@ def check_news(soup, data: dict) -> list[str]:
                 cites.decompose()
             parts = [item.get_text() for item in text.select(':scope > .meta-item')]
             fallback_events = [(part, event) for part, event in zip(parts, group["timeline"]) if "news" not in event]
-            errors += first_output_part_errors([part for part, _ in fallback_events], [event for _, event in fallback_events])
+            errors += first_output_part_errors([part for part, _ in fallback_events], [event for _, event in fallback_events], data, group["jurisdiction"])
             if parts != group["texts"]:
                 errors.append("development summary differs from canonical News lines")
         else:

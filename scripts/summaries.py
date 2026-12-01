@@ -197,8 +197,8 @@ def notes_text(record: dict, as_of: str) -> str:
     last = check.get("last_checked")
     if check.get("method") == "individual":
         # Without a recorded full check, the historical date is only an upper bound.
-        when = "on" if check.get("last_checked_basis") == "recorded_full_check" else "on or before"
-        line = f"Checked in full {when} {long_date(last)}"
+        when = "on" if check.get("last_checked_basis") == "recorded_full_check" else "by"
+        line = f"Last checked in full {when} {long_date(last)}"
         if searches := check.get("searches"):
             line += f", searching in {language_words([s['language'] for s in searches])}"
         paragraphs.append(line + ".")
@@ -295,12 +295,15 @@ def pattern_5(record: dict, institute: dict | None) -> str:
             raise GeneratorError(f"{record['id']}: an established state needs its institute's established date")
         established = institute["established"]
         preposition = "on" if len(established) == 10 else "in"  # a partial date: "set up in 2026"
-        line = f"{institute.get('short_name') or institute['name']} was set up {preposition} {long_date(established)}"
+        name = institute.get("short_name") or institute["name"]
         form = institute.get("legal_form")
-        if form in FORM_WORDS:
-            line += f". The institute is {FORM_WORDS[form]}"
-            if form == "unit_in_existing_body" and institute.get("host"):
-                line += f" ({institute['host']})"
+        if form not in FORM_WORDS:
+            return f"{name} was set up {preposition} {long_date(established)}."
+        # The form and host are today's (UK AISI moved to the Cabinet Office in 2026), so they never read as the
+        # set-up's: "UK AISI, set up on 2 November 2023, is a unit within ..." (owner, 1 Dec 2026).
+        line = f"{name}, set up {preposition} {long_date(established)}, is {FORM_WORDS[form]}"
+        if form == "unit_in_existing_body" and institute.get("host"):
+            line += f" ({institute['host']})"
         return line + "."
     basis = record.get("status_basis_event")
     if basis is None or not basis.get("short"):
@@ -308,9 +311,12 @@ def pattern_5(record: dict, institute: dict | None) -> str:
     return f"{STATUS_WORDS[status]} since {long_date(record['status_since'])}: {basis['short'].strip().rstrip('.')}."
 
 
-def pattern_6(institute: dict | None) -> str | None:
+def pattern_6(institute: dict | None, status: str = "established") -> str | None:
+    """The mandate after pattern 5. Below established, pattern 5 ends on the event's own sentence ("Government AI plan
+    commits to ..."), where "It" would read as the plan or budget, so the subject is named (owner, 1 Dec 2026)."""
     text = (institute or {}).get("mandate_short", "").strip()
-    return f"It {text[:1].lower()}{text[1:]}" if text else None
+    subject = "It" if status == "established" else "The institute"
+    return f"{subject} {text[:1].lower()}{text[1:]}" if text else None
 
 
 def summary_text(record: dict, institute: dict | None = None) -> str:
@@ -322,7 +328,7 @@ def summary_text(record: dict, institute: dict | None = None) -> str:
     if record["status"] == "none_identified":
         follow = pattern_2(record) or pattern_3(record) or pattern_4(record)
         return " ".join(x for x in (pattern_1(record), follow) if x)
-    return " ".join(x for x in (pattern_5(record, institute), pattern_6(institute)) if x)
+    return " ".join(x for x in (pattern_5(record, institute), pattern_6(institute, record["status"])) if x)
 
 
 def summary_leaves(record: dict, institute: dict | None, basis: int | None) -> list[tuple[str, str]]:

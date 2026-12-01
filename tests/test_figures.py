@@ -1,5 +1,6 @@
 """Two-significant-figure rounding and the counts-row median, with hand-worked expectations."""
 
+import copy
 from decimal import Decimal
 
 import pytest
@@ -528,27 +529,67 @@ def test_figures_note_layout_mutations():
 
 
 def test_first_output_line_guards():
-    from scripts.check_page import FIRST_OTHER_OUTPUT_LINE, FIRST_OUTPUT_LINE, first_output_data_errors, first_output_part_errors
+    from scripts.check_page import expected_first_output_line, first_output_data_errors, first_output_part_errors
 
-    first = {"id": "a-first-output", "event": "first_output", "short": FIRST_OUTPUT_LINE, "date": "2025-01-02", "output_lineage": "report"}
+    line = 'First known work of Test: "Report".'
+    first = {"id": "a-first-output", "event": "first_output", "short": "First known work of Test.", "description": line,
+             "date": "2025-01-02", "output_lineage": "report"}
     other = {"id": "a-launch", "event": "launched", "short": "Launched."}
+    output = {"lineage": "report", "title": "Report", "attribution": "own_publication", "source_ids": [],
+              "date": "2024-12-01", "credit": {"date": "2025-01-02"}}
+    data = {"jurisdictions": [{"id": "A", "timeline": [other, first]}],
+            "institutes": [{"jurisdiction_id": "A", "name": "Test Institute", "short_name": "Test", "outputs": [output]}]}
 
-    def dataset(kind, line):
-        output = {"lineage": "report", "qualifies_as": kind, "date": "2024-12-01", "credit": {"date": "2025-01-02"}}
-        return {"jurisdictions": [{"id": "A", "timeline": [other, {**first, "short": line}]}],
-                "institutes": [{"jurisdiction_id": "A", "outputs": [output]}]}
+    for kind in ("published_work", "joint_testing", "none"):
+        output["qualifies_as"] = kind
+        assert expected_first_output_line(data, "A", first) == line
+        assert first_output_data_errors(data) == []
+    assert first_output_part_errors([line], [first], data, "A") == []
+    assert first_output_part_errors(["Launched.", line], [other, first], data, "A") == []
+    assert first_output_part_errors([line[:-1]], [first], data, "A")
+    assert first_output_part_errors(["Launched.", "Wrong work."], [other, first], data, "A")
+    assert first_output_part_errors(["Launched."], [other, first], data, "A")
+    assert first_output_part_errors(["Something else."], [other], data, "A") == []
+    first["short"] = line  # the 12-word short never carries the work
+    assert first_output_data_errors(data)
+    first["short"] = "First known work of Test."
+    first["description"] = 'First known work of Test: "Wrong title".'
+    assert first_output_data_errors(data)
+    assert first_output_part_errors([first["description"]], [first], data, "A")
+    assert first_output_part_errors([line], [first], data, "A")
+    first["description"] = line
+    data["sources"] = [{"id": sid, "output_lineage": "report", "output_role": "document", "title": "Report", "title_en": f"English {sid}"}
+                       for sid in ("one", "two")]
+    output["source_ids"] = ["one", "two"]
+    assert expected_first_output_line(data, "A", first) == ""  # conflicting translations: no line is right
+    assert first_output_data_errors(data)
+    data["sources"], output["source_ids"] = [], []
+    first["output_lineage"] = "missing"
+    assert first_output_data_errors(data)
+    assert first_output_part_errors([line], [first], data, "A")
 
-    for kind in ("published_work", "joint_testing"):
-        assert first_output_data_errors(dataset(kind, FIRST_OUTPUT_LINE)) == []
-        assert first_output_data_errors(dataset(kind, FIRST_OTHER_OUTPUT_LINE))
-    assert first_output_data_errors(dataset("none", FIRST_OTHER_OUTPUT_LINE)) == []  # owner, 1 Dec 2026
-    assert first_output_data_errors(dataset("none", FIRST_OUTPUT_LINE))
-    assert first_output_data_errors(dataset("published_work", "Earliest identified institutionally credited output."))
-    assert first_output_part_errors([FIRST_OTHER_OUTPUT_LINE], [{**first, "short": FIRST_OTHER_OUTPUT_LINE}]) == []
-    assert first_output_part_errors([FIRST_OUTPUT_LINE], [{**first, "short": FIRST_OTHER_OUTPUT_LINE}])  # the page must print the event's own line
-    assert first_output_part_errors([FIRST_OUTPUT_LINE], [first]) == []
-    assert first_output_part_errors(["Launched.", FIRST_OUTPUT_LINE], [other, first]) == []
-    assert first_output_part_errors(["First published work credited to the institute"], [first])  # altered rendered text
-    assert first_output_part_errors(["Launched.", "Earliest identified output."], [other, first])  # first output later in a merged row
-    assert first_output_part_errors(["Launched."], [other, first])  # first-output part dropped
-    assert first_output_part_errors(["Something else."], [other]) == []  # not a first-output row: the summary check covers it
+
+@pytest.mark.parametrize("size,all_contributors,ending", [
+    (1, True, '"English title?"'),
+    (2, True, '"English title?" and "Report b".'),
+    (2, False, '"English title?" and "Report b".'),
+    (3, True, '"English title?" and two more.'),
+    (11, False, '"English title?" and 10 more.'),
+])
+def test_first_output_oracle_titles_and_plural(size, all_contributors, ending):
+    from scripts.check_page import expected_first_output_line
+
+    works = [{"lineage": chr(ord("a") + n), "date": "2024", "credit": {"date": "2025"}, "title": f"Report {chr(ord('a') + n)}",
+              "attribution": "named_contributor", "source_ids": ["source"]} for n in range(size)]
+    if not all_contributors:
+        works[-1]["attribution"] = "own_publication"
+    later = {**works[0], "lineage": "later", "credit": {"date": "2026"}}
+    data = {"institutes": [{"jurisdiction_id": "A", "name": "Test Institute", "outputs": [later, *reversed(works)]}],
+            "sources": [{"id": "source", "output_lineage": "a", "output_role": "document", "title": "Report a", "title_en": "English title?"}]}
+    first = {"date": "2025", "output_lineage": "a"}
+    relation = "with Test Institute as a contributor" if all_contributors else "of Test Institute"
+    assert expected_first_output_line(data, "A", first) == f'First known {"work" if size == 1 else "works"} {relation}: {ending}'
+    for field, value in (("id", "unlinked"), ("output_role", "announcement"), ("output_lineage", "other"), ("title", "Different title"), ("title_en", "")):
+        changed = copy.deepcopy(data)
+        changed["sources"][0][field] = value
+        assert '"Report a"' in expected_first_output_line(changed, "A", first)

@@ -443,6 +443,8 @@ def first_sentence(text):
 
 
 def news_timeline_text(record, owner, parties):
+    if record.get("event") == "first_output":  # generated: the description names the works (owner, 1 Dec 2026, item 10)
+        return record["description"]
     return (record.get("short") or "").strip() or first_sentence(record.get("description"))
 
 
@@ -450,10 +452,19 @@ def news_agreement_text(record, owner, pair):
     if record["state"] == "pledged":
         return f"Pledge announced by {record['counterparty']}."
     if record.get("participation") == "named_implementer":
-        # The governments are the parties and the institutes are named; no field records the kind of text (a joint
-        # statement, a statement of intent), so a neutral noun, never "agreement".
-        verb = {"signed": "sign", "announced": "announce"}[record["state"]]
-        return f"The two governments {verb} a text on cooperation naming their institutes." if pair else f"Governments {verb} a text on cooperation naming the institute."
+        # The governments are the parties and the institutes are included. No field records the kind of text (an MOU, a
+        # joint statement, a statement of intent without legal effect), so "agree on cooperation", never "agreement";
+        # the EU is no government, so a pair with it reads "Both sides" (owner, 1 Dec 2026).
+        verb = {"signed": "agree on", "announced": "announce"}[record["state"]]
+        if pair:
+            subject = "Both sides" if "EU" in pair["states"] else "The two governments"
+            return f"{subject} {verb} cooperation that includes their institutes."
+        if record.get("counterparty_type") == "government":
+            subject = "Both sides" if owner.get("jurisdiction_id") == "EU" else "The two governments"
+        else:
+            government = "The European Commission" if owner.get("jurisdiction_id") == "EU" else "The government"
+            subject = f"{government} and {record['counterparty']}"
+        return f"{subject} {verb} cooperation that includes the institute."
     return f"Agreement {record['state']} with {record['counterparty']}."
 
 
@@ -468,7 +479,7 @@ NEWS_KINDS = (
      "text": news_timeline_text, "fields": ("description", "short", "date", "event"), "owner_fields": ()},
     {"kind": "budget", "owners": "institutes", "origin": "funding", "date": "decision_date",
      "where": {"commitment": {"announced", "adopted"}, "coverage": {"whole_institute", "component"}},
-     "text": lambda r, i, p: f"{funding_label(r, annual=False, context=False)[0]} for the institute {r['commitment']}.",
+     "text": lambda r, i, p: f"Budget {r['commitment']}: {funding_label(r, annual=False, context=False)[0]}.",  # owner, 1 Dec 2026
      "fields": ("amount", "currency", "amount_qualifier", "commitment", "coverage", "decision_date"), "owner_fields": ()},
     {"kind": "agreement", "owners": "institutes", "origin": "agreements", "date": "date", "where": {},
      "text": news_agreement_text,
@@ -600,6 +611,8 @@ def news_token_expanded(text, match):
 
 def news_abbreviation_errors(text, glossary, currencies, jurisdiction):
     errors = []
+    # Quoted titles and source words retain their own abbreviations.
+    text = re.sub(r'"[^"]*"', " ", text)
     # Whole glossary terms the page marks (glossify's boundaries; mixed-case keys such as KRiBSI included) explain
     # every token inside them; a key embedded in a longer word is not a whole term.
     covered = []

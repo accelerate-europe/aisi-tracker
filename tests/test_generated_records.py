@@ -159,7 +159,7 @@ def test_migrated_record_is_generated(migrated):
     assert state["summary"].startswith("No qualifying institute identified as of ")
     assert month.split("-")[0] in state["summary"]
     assert state["summary"].endswith(" Closest body: Synthetic model test centre. " + claims[LEAD])
-    assert state["notes"] == "Checked in full on or before 17 October 2026."
+    assert state["notes"] == "Last checked in full by 17 October 2026."
     assert state["closest_body"]["note"] == claims[ROLE]  # the lead is in the summary, not said twice
     roles = {b["id"]: b["role"] for b in state["related_bodies"]}
     assert roles == {"test-regulator": f"{claims[ROLE]} {claims[LEAD]}", "test-authority": ""}

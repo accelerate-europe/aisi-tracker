@@ -560,7 +560,11 @@ def assign_credit_provenance(data: dict) -> None:
             activity["source_ids"] = list(by_lineage.get(activity["lineage"], []))
         for event in jurisdictions[institute["jurisdiction_id"]].get("timeline", []):
             if event["event"] == "first_output":
-                event["source_ids"] = list(by_lineage.get(event.get("output_lineage"), []))
+                # The line names every work credited on its date (owner, 1 Dec 2026, item 10), so it cites each one's credit.
+                lineages = sorted(o["lineage"] for o in institute.get("outputs", []) if "credit" in o and credit_date(o) == event["date"])
+                lineages = lineages or [event.get("output_lineage")]
+                ids = {sid for lineage in lineages for sid in by_lineage.get(lineage, [])}
+                event["source_ids"] = sorted(ids, key=source_order.__getitem__)  # catalogue order, as for one work
 
 
 def component_indices(records: list[dict], index: int) -> list[int]:
@@ -827,6 +831,39 @@ def materialise_facts(data: dict, *, strict: bool = False) -> dict:
                 )
         timeline = [e for e in timeline if e["event"] != "first_output"]
         if output is not None:
+            # Owner, 1 Dec 2026, item 10: the line names the institute and its works; output_activity_kind remains for
+            # Known activity. short keeps its 12-word contract and names the institute; description adds the works and
+            # is the News line (display.news_timeline_text).
+            works = sorted(
+                (work for work in institute["outputs"] if credit_date(work) == credit_date(output)),
+                key=lambda work: (credit_date(work), work["lineage"]),
+            )
+            sources = {source["id"]: source for source in result.get("sources", [])}
+            titles = []
+            for work in works:
+                # The English title of the work's own document; two documents translating it differently are an error,
+                # so the line never depends on source order.
+                english = sorted({
+                    source["title_en"]
+                    for sid in work["source_ids"]
+                    if (source := sources.get(sid, {})).get("output_lineage") == work["lineage"]
+                    and source.get("output_role") == "document"
+                    and source.get("title") == work["title"]
+                    and source.get("title_en")
+                })
+                if len(english) > 1:
+                    errors.append(f"{where}: output {work['lineage']} has conflicting English titles {english}")
+                titles.append(english[0] if english else work["title"])
+            name = institute.get("short_name") or institute["name"]
+            relation = f"with {name} as a contributor" if all(work["attribution"] == "named_contributor" for work in works) else f"of {name}"
+            short = f'First known {"work" if len(works) == 1 else "works"} {relation}.'
+            line = f'{short[:-1]}: "{titles[0]}"'
+            if len(works) == 2:
+                line += f' and "{titles[1]}"'
+            elif len(works) > 2:
+                line += f" and {summaries.count(len(works) - 1)} more"
+            if len(works) > 2 or not titles[-1].endswith((".", "?", "!")):
+                line += "."
             event = {
                 "id": stored[0]["id"]
                 if stored
@@ -834,13 +871,10 @@ def materialise_facts(data: dict, *, strict: bool = False) -> dict:
                 "date": credit_date(output),
                 "event": "first_output",
                 "instrument": "publication",
-                "description": f"Earliest identified institutionally credited output: {output['title']}",
-                # Owner, 1 Dec 2026: the same decision as Known activity (output_activity_kind), so News and the card agree.
-                "short": "First published work credited to the institute."
-                if output_activity_kind(output)
-                else "First output credited to the institute.",
+                "description": line,
+                "short": short,
                 "output_lineage": output["lineage"],
-                "source_ids": list(output["source_ids"]),
+                "source_ids": list(dict.fromkeys(sid for work in works for sid in work["source_ids"])),  # every work named
             }
             if any(e["id"] == event["id"] for e in timeline):
                 errors.append(

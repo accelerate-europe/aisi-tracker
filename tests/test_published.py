@@ -35,7 +35,7 @@ def primary(events=None, outputs=None):
         "dataset": {"exchange_rates": []},
         "jurisdictions": [{"id": "GB", "summary": "Fixture.", "timeline": events or []}],
         "institutes": [
-            {"id": "institute", "jurisdiction_id": "GB", "outputs": outputs or []}
+            {"id": "institute", "jurisdiction_id": "GB", "name": "Test Institute", "short_name": "Test", "outputs": outputs or []}
         ],
         "sources": [],
     }
@@ -286,7 +286,7 @@ def test_first_output_includes_exclusions_and_credit_date_ties():
     data = primary(
         outputs=[
             output("later-credit", "2022", credited_from="2025"),
-            output("b", "2023", qualifies_as="none"),
+            output("b", "2021", credited_from="2023", qualifies_as="none", source_ids=["other-source"]),
             output("a", "2023", qualifies_as="none"),
         ]
     )
@@ -298,10 +298,10 @@ def test_first_output_includes_exclusions_and_credit_date_ties():
         "date": "2023",
         "event": "first_output",
         "instrument": "publication",
-        "description": "Earliest identified institutionally credited output: Report a",
-        "short": "First output credited to the institute.",  # its output is not published work (qualifies_as none)
+        "description": 'First known works of Test: "Report a" and "Report b".',
+        "short": "First known works of Test.",
         "output_lineage": "a",
-        "source_ids": ["source"],
+        "source_ids": ["source", "other-source"],  # the line names both works, so it carries both works' sources
     }
     assert result["institutes"][0]["operating"] == [
         {
@@ -313,6 +313,102 @@ def test_first_output_includes_exclusions_and_credit_date_ties():
     ]
     assert data == before
     assert result["institutes"][0]["outputs"] == data["institutes"][0]["outputs"]
+
+
+@pytest.mark.parametrize("kind", ["published_work", "joint_testing", "none"])
+@pytest.mark.parametrize("attribution,relation", [
+    ("own_publication", "of Test"),
+    ("institutional_author", "of Test"),
+    ("named_contributor", "with Test as a contributor"),
+])
+def test_first_output_single_work(kind, attribution, relation):
+    data = primary(outputs=[output("a", "2025", attribution=attribution, qualifies_as=kind)])
+    event = materialise_facts(data)["jurisdictions"][0]["timeline"][0]
+    assert event["description"] == f'First known work {relation}: "Report a".'
+    assert event["short"] == event["description"].split(": ", 1)[0] + "."  # the 12-word short names no work
+
+
+@pytest.mark.parametrize("change,translated", [
+    ({}, True),
+    ({"id": "unlinked"}, False),
+    ({"output_lineage": "other"}, False),
+    ({"output_role": "announcement"}, False),
+    ({"title": "Different source title"}, False),
+    ({"title_en": ""}, False),
+    ({"title_en": None}, False),
+])
+def test_first_output_translates_only_the_matching_document_title(change, translated):
+    data = primary(outputs=[output("a", "2025", title="Original title")])
+    data["sources"] = [{"id": "source", "output_lineage": "a", "output_role": "document",
+                        "title": "Original title", "title_en": "English title", "publisher": "Publisher", **change}]
+    event = materialise_facts(data)["jurisdictions"][0]["timeline"][0]
+    title = "English title" if translated else "Original title"
+    assert event["description"] == f'First known work of Test: "{title}".'
+    assert event["short"] == event["description"].split(": ", 1)[0] + "."  # the 12-word short names no work
+
+
+@pytest.mark.parametrize("size,ending", [(2, '"Report a" and "Report b".'), (3, '"Report a" and two more.'), (11, '"Report a" and 10 more.')])
+@pytest.mark.parametrize("all_contributors", [False, True])
+def test_first_output_plural(size, ending, all_contributors):
+    works = [output(chr(ord("a") + n), f"2024-{n + 1:02d}", credit={"date": "2025", "institute_id": "institute"}, attribution="named_contributor") for n in range(size)]
+    if not all_contributors:
+        works[-1]["attribution"] = "own_publication"
+    data = primary(outputs=list(reversed(works)))
+    event = materialise_facts(data)["jurisdictions"][0]["timeline"][0]
+    relation = "with Test as a contributor" if all_contributors else "of Test"
+    assert event["description"] == f"First known works {relation}: {ending}"
+    assert event["short"] == event["description"].split(": ", 1)[0] + "."  # the 12-word short names no work
+    assert event["output_lineage"] == "a"
+
+
+@pytest.mark.parametrize("punctuation", [".", "?", "!"])
+@pytest.mark.parametrize("size", [1, 2])
+def test_first_output_title_punctuation_and_full_name(punctuation, size):
+    data = primary(outputs=[output(str(n), "2025", title=f"Which work{punctuation}") for n in range(size)])
+    del data["institutes"][0]["short_name"]
+    event = materialise_facts(data)["jurisdictions"][0]["timeline"][0]
+    titles = " and ".join([f'"Which work{punctuation}"'] * size)
+    assert event["description"] == f'First known {"work" if size == 1 else "works"} of Test Institute: {titles}'
+    assert event["short"] == event["description"].split(": ", 1)[0] + "."  # the 12-word short names no work
+
+
+def test_first_output_conflicting_english_titles_fail():
+    """The English title never depends on source order: two document sources translating it differently are an error."""
+    data = primary(outputs=[output("a", "2025", title="Original title", source_ids=["one", "two"])])
+    data["sources"] = [{"id": sid, "output_lineage": "a", "output_role": "document", "title": "Original title",
+                        "title_en": f"English title {sid}", "publisher": "Publisher"} for sid in ("one", "two")]
+    with pytest.raises(ValueError, match="conflicting English titles"):
+        materialise_facts(data)
+
+
+def test_first_output_cites_the_credit_of_every_work_it_names():
+    """A plural line names every work credited on its date, so its sources are each work's credit evidence."""
+    from scripts.published import assign_credit_provenance
+    data = {
+        # The catalogue lists b's credit before a's: the event cites in catalogue order, as the News collector does.
+        "sources": [{"id": sid, "excerpts": [{"supports": [f"/institutes/0/outputs/{n}/credit/date"]}]}
+                    for n, sid in reversed(list(enumerate(["credit-a", "credit-b"])))] + [{"id": "unrelated", "excerpts": []}],
+        "jurisdictions": [{"id": "GB", "timeline": [{"id": "gb-first-output", "event": "first_output", "date": "2025",
+                                                     "output_lineage": "a", "source_ids": ["unrelated"]}]}],
+        "institutes": [{"id": "gb", "jurisdiction_id": "GB", "outputs": [
+            {"lineage": "a", "date": "2024", "credit": {"date": "2025"}},
+            {"lineage": "b", "date": "2024", "credit": {"date": "2025"}},
+            {"lineage": "c", "date": "2024", "credit": {"date": "2026"}},
+        ]}],
+    }
+    assign_credit_provenance(data)
+    assert data["jurisdictions"][0]["timeline"][0]["source_ids"] == ["credit-b", "credit-a"]
+    from scripts.check_page import expected_event_sources
+    reviewed = {("gb", "a"): ["credit-a"], ("gb", "b"): ["credit-b"]}
+    from scripts import check_page
+    saved = dict(check_page.FIRST_OUTPUT_CREDIT_SOURCES)
+    check_page.FIRST_OUTPUT_CREDIT_SOURCES.update(reviewed)
+    try:
+        data["jurisdictions"][0]["institute_id"] = "gb"
+        assert expected_event_sources(data, data["jurisdictions"][0], data["jurisdictions"][0]["timeline"][0]) == ["credit-b", "credit-a"]
+    finally:
+        check_page.FIRST_OUTPUT_CREDIT_SOURCES.clear()
+        check_page.FIRST_OUTPUT_CREDIT_SOURCES.update(saved)
 
 
 def test_inserted_output_does_not_reorder_overlapping_status_acts():

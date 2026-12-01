@@ -295,7 +295,8 @@ def test_operating_and_first_output_use_credit_leaves_including_exclusions():
             "event": "first_output",
             "date": "2023",
             "output_lineage": "early",
-            "short": "First output",
+            "short": "First known work of Test.",
+            "description": 'First known work of Test: "Early".',
             "source_ids": ["publication"],
         }
     )
