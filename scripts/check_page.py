@@ -5431,7 +5431,9 @@ STATUS_DRAWING_JS = r"""
     if (!outer) return { drawing: false, edge: 0, edgeWidth: 0 };
     const near = (a, b) => Math.abs(a - b) <= .02;
     const x = +outer.getAttribute('cx'), y = +outer.getAttribute('cy'), r = +outer.getAttribute('r');
-    const previous = outer.previousElementSibling, next = outer.nextElementSibling, parts = [outer];
+    const previous = outer.previousElementSibling, next = outer.nextElementSibling;
+    const swatch = outer.closest('.sw'), ground = previous && previous.matches('.status-level') ? previous.previousElementSibling : previous;
+    const radius = swatch ? 46 : ground && ground.matches('circle.dot-ground') ? +ground.getAttribute('r') : NaN;
     const colour = (a, b) => rgb(a).join() === rgb(b).join();
     const style = (node, fill, stroke, width) => {
       const s = getComputedStyle(node);
@@ -5442,7 +5444,9 @@ STATUS_DRAWING_JS = r"""
       const got = (d.match(numbers) || []).map(Number);
       return node.localName === 'path' && d.replace(numbers, '').replace(/[\s,]/g, '') === commands && got.length === values.length && got.every((n, i) => near(n, values[i]));
     };
-    let drawing = outer.localName === 'circle' && r > 0;
+    const kind = status === 'established' ? 'status-fill' : status === 'none_identified' ? 'status-none' : 'status-ring';
+    let drawing = outer.matches('circle.' + kind) && radius > 0 && r === radius * (status === 'none_identified' ? .6 : 1);
+    drawing = drawing && (swatch ? near(x, 50) && near(y, 50) : near(x, +ground.getAttribute('cx')) && near(y, +ground.getAttribute('cy')));
     if (status === 'established') drawing = drawing && style(outer, '--st-est', '--st-est-edge', 1);
     else drawing = drawing && style(outer, 'none', status === 'none_identified' ? '--st-none-edge' : '--edge', status === 'none_identified' ? 1 : 1.5);
     if (status === 'planned' || status === 'proposed') {
@@ -5452,14 +5456,13 @@ STATUS_DRAWING_JS = r"""
     } else if (previous && previous.matches('.status-level')) drawing = false;
     if (next && next.matches('.status-level')) drawing = false;
     if (status === 'none_identified') {
-      if (!next) return { drawing: false, edge: 0, edgeWidth: 0 };
-      parts.push(next);
-      drawing = drawing && next.matches('.status-bar') && path(next, 'MH', [x - r * 20 / 46, y, x + r * 20 / 46]) && style(next, 'none', '--st-none-edge', 1.5);
+      drawing = drawing && (swatch ? outer.parentElement.childElementCount === 1 : next && next.matches('.tgt, .ring'));
     } else if (next && next.matches('.status-bar')) drawing = false;
     const grounds = ['--ground', '--paper', '--surface'].map(token);
+    const stroke = getComputedStyle(outer);
     return { drawing,
-      edge: Math.min(...parts.flatMap(n => grounds.map(bg => ratio(getComputedStyle(n).stroke, bg)))),
-      edgeWidth: Math.min(...parts.map(n => { const s = getComputedStyle(n); return parseFloat(s.strokeWidth) * (s.vectorEffect === 'non-scaling-stroke' ? 1 : n.getScreenCTM().a); })) };
+      edge: Math.min(...grounds.map(bg => ratio(stroke.stroke, bg))),
+      edgeWidth: parseFloat(stroke.strokeWidth) * (stroke.vectorEffect === 'non-scaling-stroke' ? 1 : outer.getScreenCTM().a) };
   };
 """
 
@@ -5675,10 +5678,10 @@ def check_status_contrast(page) -> list[str]:
             errors.append(f"status contrast: {where} edge {m['edge']:.2f}:1 at {m['edgeWidth']}px against ground, paper and band (needs 3:1, at least 1px)")
         if not m["drawing"]:
             errors.append(f"status contrast: {where} does not match the rising level geometry, status colours and non-scaling strokes")
-    errors.extend(check_level_swatches(page))
-    barless = page.evaluate("() => {" + CONTRAST_JS + STATUS_DRAWING_JS + " return [...document.querySelectorAll('.sw.st-none_identified')].filter(n => n.getClientRects().length && !measureStatusDrawing(n.querySelector('svg > circle'), 'none_identified').drawing).length; }")
-    if barless:
-        errors.append(f"status contrast: {barless} none-identified swatches lack AE's grey ring with centre bar")
+    errors.extend(check_status_swatches(page))
+    bars = page.evaluate("() => !!document.querySelector('.status-bar') || [...document.querySelectorAll('style')].some(n => n.textContent.includes('.status-bar'))")
+    if bars:
+        errors.append("status contrast: the removed status bar remains in the drawing or CSS")
     # Map land must read as land, not a stray tint (owner, 5 Nov 2026): the region's land at least 1.25:1 on the sea, while the marks stay ahead of it.
     land = page.evaluate("() => {" + CONTRAST_JS + " const svg = [...document.querySelectorAll('#worldmap svg')].find(n => n.getClientRects().length); const a = svg && svg.querySelector('.land-in'), b = svg && svg.querySelector('.sea'); return a && b ? ratio(getComputedStyle(a).fill, getComputedStyle(b).fill) : null; }")
     if land is not None and land < 1.25:
@@ -5686,29 +5689,34 @@ def check_status_contrast(page) -> list[str]:
     return errors
 
 
-def check_level_swatches(page) -> list[str]:
-    """Every visible proposed or planned swatch fills one or two thirds of its height beneath an orange ring."""
+def check_status_swatches(page) -> list[str]:
+    """Every visible status swatch uses the Status geometry, including the smaller empty grey ring."""
     errors = []
-    errors.extend(page.evaluate("() => {" + CONTRAST_JS + STATUS_DRAWING_JS + """
+    errors.extend(page.evaluate("statuses => {" + CONTRAST_JS + STATUS_DRAWING_JS + """
       const bad = new Set();
-      document.querySelectorAll('.sw.st-planned, .sw.st-proposed').forEach(n => {
+      document.querySelectorAll(statuses.map(status => '.sw.st-' + status).join(',')).forEach(n => {
         if (!n.getClientRects().length) return; // hidden content is measured when shown
-        const status = n.classList.contains('st-planned') ? 'planned' : 'proposed', svg = n.querySelector('svg'), outer = svg && svg.querySelector('circle');
-        if (!svg || svg.getAttribute('viewBox') !== '0 0 100 100' || getComputedStyle(svg).overflow !== 'visible' || !outer || +outer.getAttribute('r') !== 46 || !measureStatusDrawing(outer, status).drawing) bad.add(status + ' swatch in ' + ((n.closest('[id]') || {}).id || 'page'));
+        const status = statuses.find(status => n.classList.contains('st-' + status)), svg = n.querySelector('svg'), outer = svg && svg.querySelector('circle');
+        if (!svg || svg.getAttribute('viewBox') !== '0 0 100 100' || getComputedStyle(svg).overflow !== 'visible' || !measureStatusDrawing(outer, status).drawing) bad.add(status + ' swatch in ' + ((n.closest('[id]') || {}).id || 'page'));
       });
-      return [...bad].map(where => "status contrast: a " + where + " lacks its rising level, continuous orange ring or unclipped strokes");
-    }"""))
+      return [...bad].map(where => "status contrast: a " + where + " has the wrong radius, fill, ring or unclipped strokes");
+    }""", list(STATUS_ORDER)))
     return errors
 
 
 def check_status_states(page) -> list[str]:
     """A hovered or keyboard-focused map dot keeps its whole status mark: the highlight draws the same mark (class,
-    fill, stroke colour and width, rising level or grey bar) larger, with an ink ring around it; focus also shows a ring
+    fill, stroke colour and width, rising level or smaller empty grey ring) larger, with an ink ring around it; focus also shows a ring
     on the target. The same holds for the selected state's highlight."""
     errors = []
     page.mouse.move(0, 0)
     page.evaluate("scrollTo(0, 0)")
+    region = page.locator('#region-chips button[aria-pressed="true"]').get_attribute("data-region")
     for status in STATUS_ORDER:
+        # World omits these dots, so exercise their highlights in a region that draws them.
+        if status == "none_identified":
+            page.locator('#region-chips button[data-region="Europe"]').click()
+            map_ready(page)
         page.keyboard.press("Shift")  # keyboard modality, so programmatic focus is focus-visible
         for how in ("hover", "focus", "select"):
             result = page.evaluate(
@@ -5717,7 +5725,7 @@ def check_status_states(page) -> list[str]:
               const dot = svg && svg.querySelector(':scope > g > .dot.st-' + status); if (!dot) return '';
               let t = dot.nextElementSibling; while (t && !t.matches('.tgt')) t = t.nextElementSibling;
               const look = n => { const s = getComputedStyle(n); return [n.getAttribute('class'), s.fill, s.stroke, s.strokeWidth, s.vectorEffect].join(' | '); };
-              const detail = n => { const before = n.previousElementSibling, after = n.nextElementSibling; return before && before.matches('.status-level') ? look(before) : after && after.matches('.status-bar') ? look(after) : ''; };
+              const detail = n => { const before = n.previousElementSibling; return before && before.matches('.status-level') ? look(before) : ''; };
               const box = t.getBoundingClientRect(), at = { bubbles: true, clientX: box.left + box.width / 2, clientY: box.top + box.height / 2 };
               if (how === 'hover') t.dispatchEvent(new MouseEvent('mousemove', at));
               else if (how === 'focus') t.focus();
@@ -5725,7 +5733,8 @@ def check_status_states(page) -> list[str]:
               const g = svg.querySelector(how === 'select' ? '.hl-sel' : '.hl-temp'), mark = g && g.querySelector('.dot'), ring = g && g.querySelector('.ring');
               const ink = (() => { const p = document.createElement('span'); p.style.color = 'var(--ink)'; document.body.appendChild(p); const c = getComputedStyle(p).color; p.remove(); return c; })();
               let error = '';
-              if (!mark || look(mark) !== look(dot) || detail(mark) !== detail(dot) || !measureStatusDrawing(mark, status).drawing) error = 'its highlight changes the status mark';
+              if (!measureStatusDrawing(dot, status).drawing) error = 'its dot has the wrong status geometry';
+              else if (!mark || look(mark) !== look(dot) || detail(mark) !== detail(dot) || !measureStatusDrawing(mark, status).drawing) error = 'its highlight changes the status mark';
               else if (!(parseFloat(mark.getAttribute('r')) > parseFloat(dot.getAttribute('r')))) error = 'its highlight is not larger than the dot';
               else if (!ring || getComputedStyle(ring).stroke !== ink || parseFloat(ring.getAttribute('r')) <= parseFloat(mark.getAttribute('r'))) error = 'its highlight has no ink ring around the mark';
               else if (how === 'focus' && (document.activeElement !== t || getComputedStyle(t).stroke === 'none')) error = 'keyboard focus shows no ring on the target';
@@ -5739,6 +5748,8 @@ def check_status_states(page) -> list[str]:
             )
             if result:
                 errors.append(f"status states: a {how} {status} map dot: {result}")
+    page.locator(f'#region-chips button[data-region="{region}"]').click()
+    map_ready(page)
     page.mouse.move(0, 0)
     page.evaluate("scrollTo(0, 0)")
     return errors
@@ -10207,7 +10218,7 @@ def interaction_pass(browser, base_url: str, dist: Path, data: dict, screenshots
             require(False, "expanded wrapped rows: " + error)
         for error in check_hit_targets(page):
             require(False, "expanded content: " + error)
-    for error in check_level_swatches(page):
+    for error in check_status_swatches(page):
         require(False, "expanded content: " + error)
     for check in (
         *((check_baselines_and_rhythm, check_citations) if theme == "light" else ()),
