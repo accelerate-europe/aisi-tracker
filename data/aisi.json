@@ -7024,8 +7024,8 @@
         }
       ],
       "next_check": {
-        "date": "2026-11-30",
-        "reason": "Follow government bill 1447 (MIRRI as AI supervisor and single point of contact), and promote MIRRI only once the act is promulgated; then check the AI CyberLab award and final technical mandate, including whether generative-model testing covers capabilities or behaviour risks of advanced models."
+        "date": "2027-01-08",
+        "reason": "Rescheduled from 30 November 2026: on 1 December 2026 bill 1447 was still before parliament and not promulgated. Follow government bill 1447 (MIRRI as AI supervisor and single point of contact), and promote MIRRI only once the act is promulgated; then check the AI CyberLab award and final technical mandate, including whether generative-model testing covers capabilities or behaviour risks of advanced models."
       },
       "check": {
         "last_checked": "2026-10-16",
@@ -7066,6 +7066,10 @@
           {
             "date": "2026-11-10",
             "scope": "News search from 17 October 2026 in English and Slovak, with the regional development and informatisation ministry's news page (newest 10 November). No qualifying item was found. The parliamentary vote on paper 1447 was a first reading on 17 September, before the window, and the parliamentary policy overview could not be read. No final implementation law or CyberLab grant award was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-01",
+            "scope": "Bill 1447 only: read the parliament's legislative history, vote record, committees' joint report and list of laws returned by the President, and the 2026 register of the Collection of Laws. The bill was in second reading after the committees' joint report of 18 November 2026; no adoption, return or promulgation was recorded, so MIRRI stays proposed. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -17988,7 +17992,7 @@
     {
       "id": "JM",
       "name": "Jamaica",
-      "summary": "No qualifying institute identified. A reconstituted National AI Task Force is drafting a national AI policy, due by November 2026, and a legislative framework within 12 months of February 2026.",
+      "summary": "No qualifying institute identified. A reconstituted National AI Task Force was to develop a draft national AI policy by November 2026, and a legislative framework within 12 months of February 2026.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -18004,6 +18008,10 @@
           {
             "date": "2026-10-17",
             "scope": "Attempted preservation of cited source copies and checked saved-copy hashes; failures remain in source access notes. This source-evidence work is not a full factual recheck of the record."
+          },
+          {
+            "date": "2026-12-01",
+            "scope": "National AI policy only: read the Jamaica Information Service, the Office of the Prime Minister's news and post-Cabinet notes, Parliament's Green and White Paper lists and the government's AI policy feedback site. No draft or final policy, Cabinet approval or tabling was found; the feedback site places a Green Paper consultation ahead. The summary now gives November 2026 as a past target. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -85741,6 +85749,7 @@
       "publisher": "National Cyber Security Center, Bahrain",
       "type": "primary",
       "accessed": "2026-10-17",
+      "access_note": "On 1 December 2026 a plain automated request returned HTTP 404, while a request presenting a browser's User-Agent returned HTTP 200 and the page still carried the quoted sentence. The source monitor has reported the page offline since 23 November 2026.",
       "language": "en",
       "excerpts": [
         {
