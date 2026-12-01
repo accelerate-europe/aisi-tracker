@@ -1640,16 +1640,15 @@ def check_citation_ends(soup) -> list[str]:
         host = group.find_parent(
             lambda n: (
                 n.name in ("td", "p")  # a funding record's parts are separate paragraphs
-                or ("pname" in n.get("class", []) and n.find_parent(class_="partner-how"))
-                or (n.name == "li" and (n.find_parent(class_="partner-how") or n.find_parent(class_="member-list")))
+                or (n.name == "li" or "pname" in n.get("class", [])) and n.find_parent(class_="value-aside")  # each item and name in a block under a value ends its own citations
                 or "member-names" in n.get("class", [])
                 or n.has_attr("data-record")
-                or bool(set(n.get("class", [])) & {"v", "fund-figure", "fund-value", "fund-context", "activity-clause", "activity-since", "claim-text", "head-note"})  # compact figures and claim sentences have their own boundary, before qualifiers or Quote; so has a head's note line
+                or bool(set(n.get("class", [])) & {"v", "fund-figure", "fund-value", "fund-context", "activity-clause", "activity-since", "claim-text", "value-aside"})  # compact figures and claim sentences have their own boundary, before qualifiers or Quote; so has every block under a value (value-aside)
             )
         )
         if host:
-            # A collapsed fold-out after the value (the partners' "How they work together") and a head's note line under the name are not part of the value's text.
-            text = [node for node in host.find_all(string=True) if not any(parent is not host and parent in node.parents for parent in host.select('.members, .partner-how, .member-details, .head-note'))]
+            # A block under a value (value-aside: members, the partners' fold-out, a head's note line) is not part of the value's text.
+            text = [node for node in host.find_all(string=True) if not any(parent is not host and parent in node.parents for parent in host.select('.value-aside'))]
             citation_text = {id(n) for n in group.find_all(string=True)}
             last = max(
                 (index for index, node in enumerate(text) if id(node) in citation_text),
@@ -6633,6 +6632,8 @@ def check_leadership_rows(html, data: dict) -> list[str]:
             clone = copy.copy(value)
             for mark in clone.select(".cites, .vh"):
                 mark.decompose()
+            for aside in clone.select(".value-aside"):  # a block under the value (a head's note line) reads as a separate line
+                aside.insert_before(" ")
             got = " ".join(clone.get_text().split())
             ids = sorted(a.get("data-source-id") for a in value.select(".cn"))
             if text == "NA":

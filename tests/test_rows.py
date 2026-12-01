@@ -786,7 +786,7 @@ def fold(*pairs):
         f'<li><span class="pname">{n}{cite()}</span> <span class="phow">{h[:1].lower() + h[1:]}</span></li>'
         for n, h in pairs
     )
-    return f'<details class="more quiet partner-how"><summary>How they work together</summary><ul>{items}</ul></details>'
+    return f'<details class="more quiet partner-how value-aside"><summary>How they work together</summary><ul>{items}</ul></details>'
 
 
 def good_rows():
@@ -808,7 +808,7 @@ def members_card(rows, html=None):
         body["relation"] = "member"
     soup = BeautifulSoup(card(good_rows()) if html is None else html, "html.parser")
     partner_row = soup.select_one('.row[data-track="7"]').extract()
-    members = soup.new_tag("div", attrs={"class": "members"})
+    members = soup.new_tag("div", attrs={"class": "members value-aside"})
     names = soup.new_tag("span", attrs={"class": "member-names"})
     items = soup.new_tag("ul", attrs={"class": "member-list"})
     for index, item in enumerate(partner_row.select(".partner")):
@@ -826,7 +826,7 @@ def members_card(rows, html=None):
         items.append(li)
     names.append(partner_row.select_one(".partners .cites").extract())
     members.append(names)
-    detail = soup.new_tag("details", attrs={"class": "more quiet member-details"})
+    detail = soup.new_tag("details", attrs={"class": "more quiet member-details value-aside"})
     summary = soup.new_tag("summary")
     summary.string = "Members and how they work together"
     detail.append(summary)
@@ -1027,7 +1027,7 @@ def test_page_oracle_groups_shared_how_with_cited_names(rows, singular, plural, 
     for partner in partners(rows)["entries"]:
         partner["how"] = singular
     grouped = (
-        '<details class="more quiet partner-how"><summary>How they work together</summary><ul><li>'
+        '<details class="more quiet partner-how value-aside"><summary>How they work together</summary><ul><li>'
         f'<span class="pname">SCA{cite()}</span> and <span class="pname">LAB{cite()}</span>'
         + (f' <span class="phow">{plural}</span>' if plural else "")
         + "</li></ul></details>"

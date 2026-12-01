@@ -75,6 +75,7 @@
  * Downloads (owner, 18 Nov 2026): every section that shows a table or list (Functions, Testing and access, Institutional set-up, Funding and staff, News, The world) ends with one foot row: its explanation or sources fold, if any, at the left and its download alone at the right end, the download symbol named on hover, focus and for screen readers with what it holds and its format. One format per icon; where several exist (The world) the icon opens its menu, which opens upward over the table. News adds the feed symbol with "Feed" left of its icon; the footer keeps the feed symbol and "Follow updates". The main and Method footers share a full-width --surface band without a top rule, their content in the page measure: AE's wordmark links to AE's site as in the head, above the existing muted meta lines in one left-aligned identity block, capped at --text-width and filling the available width on phones. The main page's credit begins "Compiled by" and names the maintainers, followed by the licences, Full method and Follow updates; the quotation-rights note stays on its own line. Data lists the files, then "For programs and agents" (API index, llms.txt, feed), each a row with a one-line description. A state's record keeps its icon-only JSON in its card head (check_page check_controls, check_news_layout, check_agent_files).
  * External markers: marked links end in a compact SVG arrow with body-weight stroke and retain accessible new-tab text in every theme.
  * Citation links: ink only at rest, underline on hover/focus; no negative horizontal margins. A statement whose source is written out beside or directly below it carries no number (a function panel's claims); numbers stay where the source appears only in a list (cards, full records, funding records, groups) (owner, 18 Nov 2026).
+ * Value asides: a block under a card value that is not part of the value's text (Members, the partners' fold-out, a head's note line) carries the class value-aside; the value's citations end before it and its own citations end it (check_page check_citation_ends reads only this marker).
  * Navigation: muted text, full-ink active item with an ink line the width of its label; hover darkens, never underlines; keyboard focus as Focus says.
  * Section bar: the title (not up to 460px; its short form up to 700px), then Map, Compare (Testing and access, Institutional set-up, Funding and staff), News, States (Europe, state by state; The world), Data (Data, Method; the group row says Downloads for Data), one row at every width with no sideways scroll or visible scrollbar from 360px, also with text 10% larger; an item is current while any of its sections is, the section whose top passed last deciding; above the first section of each multi-section group, a quiet group row names the group as in the bar (phones: links only) and links its sections; it sticks under the bar while the group is read, its current section's link marked like the bar's, and leaves with the group, so headings land below both rows (check_page check_section_bar, check_access_fixes, check_group_rows).
  * Figures row: below the map, in the counts row's figure type: median budget and median staff, each with its n and the highest, then the established institutes whose budget is not published; counts count established state institutes only, which an (i) at the end of the row says with their number (check_page check_figures_row).
@@ -1751,7 +1752,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       "Collaborated with the institute and other agencies on the Rapid Review of an AI-driven cyber incident.": "Collaborated with the institute and other agencies on the Rapid Review of an AI-driven cyber incident."
     };
     if (p.state !== "stated" || !(p.fold_items || []).length) return null;
-    var det = el(unfolded ? "div" : "details", unfolded ? "partner-how" : "more quiet partner-how"), ul = el("ul");
+    var det = el(unfolded ? "div" : "details", unfolded ? "partner-how value-aside" : "more quiet partner-how value-aside"), ul = el("ul");
     var n = p.fold_items.length; // a fold that hides a list carries its count (principle: Folds)
     det.appendChild(el(unfolded ? "p" : "summary", unfolded ? "small" : null, unfolded || n < 2 ? "How they work together" : "How the " + n + " partners work together"));
     // First occurrence orders groups; members keep producer order (cyber first, relation, authored tie-break).
@@ -1778,10 +1779,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   var MEMBER_DETAILS = "members and how they work together"; // after their count (principle: Folds)
   function moreCount(p) { return el("span", "more-count", "and " + ((p.fold_items || p.items).length - p.items.length) + " more"); }
   function membersValue(p, cite, institute) {
-    var box = el("div", "members"), names = el("span", "member-names");
+    var box = el("div", "members value-aside"), names = el("span", "member-names");
     names.appendChild(separated(p.items.map(function (item) { return item.name; }).concat((p.fold_items || p.items).length > p.items.length ? [moreCount(p)] : [])));
     citeTarget(names).appendChild(cite(p.cited, "Members")); box.appendChild(names);
-    var detail = el("details", "more quiet member-details"), list = el("ul", "member-list");
+    var detail = el("details", "more quiet member-details value-aside"), list = el("ul", "member-list");
     detail.appendChild(el("summary", null, (p.fold_items || p.items).length + " " + MEMBER_DETAILS));
     (p.fold_items || p.items).forEach(function (item) {
       var entry = institute.national_partners.entries.find(function (body) { return body.id === item.id; });
@@ -2449,7 +2450,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         if (rr.head) {
           var headValue = row("Head", rowValue(rr.head), rr.head.state === "stated" ? rr.head.cited : []), hn = inst.head;
           // A named head's note (the UK's two directors) is a quiet line under the name, with its own source; a not published head's note is the search log, never shown (owner, 1 Dec 2026).
-          if (headValue && hn && hn.state === "stated" && hn.notes) { var headNote = el("span", "small qualifiers head-note", hn.notes), noteIds = fieldCitations(hn, ["notes"]); if (noteIds.length) headNote.appendChild(cite(noteIds, "Head")); headValue.appendChild(headNote); }
+          if (headValue && hn && hn.state === "stated" && hn.notes) { var headNote = el("span", "small qualifiers head-note value-aside", hn.notes), noteIds = fieldCitations(hn, ["notes"]); if (noteIds.length) headNote.appendChild(cite(noteIds, "Head")); headValue.appendChild(headNote); }
         }
         if (rr.reports_to) row("Reports to", rowValue(rr.reports_to), rr.reports_to.state === "stated" ? rr.reports_to.cited : []);
         bodiesRow("Partners", rr.partners);
