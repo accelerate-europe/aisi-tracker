@@ -407,7 +407,7 @@ def check_download_groups(soup, files: set) -> list[str]:
 
 INFO_MARK_JS = r"""
   const infoMark = (n, allowOverlays = false) => {
-      const ring=getComputedStyle(n,'::before');
+      const style=getComputedStyle(n), box=n.getBoundingClientRect(), ring=getComputedStyle(n,'::before');
       const letter=n.querySelector('.info-letter'), l=letter && getComputedStyle(letter), r=pseudoBox(n);
       let previous=n.previousSibling, text=null;
       while (previous && !text) {
@@ -434,9 +434,10 @@ INFO_MARK_JS = r"""
         probe.textContent=' '; space=probe.getBoundingClientRect().width; probe.remove();
         gap=r.left-last.right;
       }
-      return {id:n.id, font:parseFloat(p.fontSize), height:parseFloat(ring.height), width:parseFloat(ring.width), stroke:parseFloat(ring.borderTopWidth),
-        face:!!l && l.fontFamily===p.fontFamily && l.fontStyle==='normal' && l.fontWeight==='400',
-        scale:!!l && Math.abs(parseFloat(l.fontSize)/parseFloat(p.fontSize)-.65)<.01,
+      return {id:n.id, font:parseFloat(style.fontSize), rem:parseFloat(getComputedStyle(document.documentElement).fontSize),
+        boxWidth:box.width, boxHeight:box.height, height:parseFloat(ring.height), width:parseFloat(ring.width), stroke:parseFloat(ring.borderTopWidth),
+        face:!!l && l.fontFamily===p.fontFamily && l.fontStyle==='normal' && l.fontWeight==='600',
+        scale:!!l && Math.abs(parseFloat(l.fontSize)/parseFloat(style.fontSize)-.65)<.01,
         gap, space, centre, target:infoTarget(n, allowOverlays)};
   };
 """
@@ -454,14 +455,22 @@ def info_mark_errors(marks: list[dict]) -> list[str]:
     errors = []
     if not marks:
         return ['no information marks measured']
+    for field in ('boxWidth', 'boxHeight', 'stroke'):
+        values = [mark[field] for mark in marks]
+        if max(values) - min(values) > .5:
+            errors.append(f'information marks differ in {field} by more than 0.5px')
     for mark in marks:
         size = mark['font']
-        if not .68 <= mark['height'] / size <= .76 or abs(mark['width'] - mark['height']) > .1:
+        if abs(size - 1.25 * mark['rem']) > .1:
+            errors.append(f"{mark['id']}: information size is not fixed at 1.25rem")
+        if abs(mark['height'] - .72 * size) > .5 or abs(mark['width'] - mark['height']) > .1:
             errors.append('information ring is not a .72em circle')
-        if not .04 <= mark['stroke'] / size <= .08:
-            errors.append('information ring stroke is outside .04 to .08em')
+        if abs(mark['boxWidth'] - mark['width']) > .5 or abs(mark['boxHeight'] - mark['height']) > .5:
+            errors.append(f"{mark['id']}: information layout box does not hug its ring")
+        if abs(mark['stroke'] - 1.5) > .5:
+            errors.append('information ring stroke is not 1.5px within pixel rounding')
         if not mark['face'] or not mark['scale']:
-            errors.append('information i does not use the surrounding face at .65em and regular weight')
+            errors.append('information i does not use the surrounding face at .65em and weight 600')
         # One measured word space, plus at most 1px for sub-pixel rounding.
         if mark['gap'] is None or mark['space'] is None or not -.5 <= mark['gap'] <= mark['space'] + 1:
             errors.append(f"{mark['id']}: information ring gap {mark['gap']}px exceeds one word space ({mark['space']}px), or overlaps its text")
@@ -487,24 +496,23 @@ def check_info_geometry(browser, base_url: str) -> list[str]:
     """Visit every information mark, including off-screen sections, and tap outside its layout box."""
     errors = []
     measure = "n => {" + BROWSER_GEOMETRY + INFO_TARGET_JS + INFO_MARK_JS + "return infoMark(n); }"
-    for width in (390, 1440):
-        page = browser.new_page(viewport={"width": width, "height": 1000}, has_touch=True)
+    for width, theme in ((w, t) for w in (320, 390, 1000, 1440) for t in ('light', 'dark')):
+        page = themed_page(browser, theme, viewport={"width": width, "height": 1000}, has_touch=True)
         hydrated(page, base_url)
         page.evaluate("document.fonts.ready")
         errors.extend(f"{width}px, JS: {e}" for e in removed_legend_note_errors(page.content()))
         if page.locator('#legend .info, #map-info').count():
             errors.append(f"{width}px: map legend still has an information button")
-        measured = 0
+        marks = []
         for button in page.locator('.info').all():
             button.evaluate("n => n.scrollIntoView({block:'center', behavior:'instant'})")
             if not button.is_visible():
                 continue
-            measured += 1
             page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
             mark = button.evaluate(measure)
+            marks.append(mark)
             target = mark['target']
             print(f"{width}px #{mark['id']}: neighbours occupy {target.get('neighbourSamples', 0)}/{target.get('samples', 0)} target probes ({target.get('neighbourShare', 0):.1%}), none allowed", flush=True)
-            errors.extend(f"{width}px: {e}" for e in info_mark_errors([mark]))
             point = mark['target']['tap']
             if not point:
                 errors.append(f"{width}px #{mark['id']}: no reachable hit extension outside the layout box")
@@ -515,8 +523,7 @@ def check_info_geometry(browser, base_url: str) -> list[str]:
                     errors.append(f"{width}px #{mark['id']}: tapping the extension does not open its note")
                 page.keyboard.press('Escape')
         # The page has visible (i) marks at every width; a regression that hides them all must not pass with nothing measured.
-        if not measured:
-            errors.append(f"{width}px: no visible information mark was measured")
+        errors.extend(f"{width}px {theme}: {e}" for e in info_mark_errors(marks))
         # These mutations must be caught independently of the current CSS.
         button = page.locator('#test-scope')
         if not button.is_visible():

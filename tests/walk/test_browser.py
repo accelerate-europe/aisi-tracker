@@ -35,7 +35,9 @@ def info_styles():
     prefixes = ('.info {', '.info::before {', ':root[data-js] .info::after {', '.info-letter {',
                 'a, abbr.g,', 'a::before,', '.cn {', '.cn::before {', '.cites {',
                 '@property --cite-line', ':where(:not(.cn, .cites))')
-    return '\n'.join(line for line in (ROOT / 'site/index.html').read_text().splitlines() if line.startswith(prefixes))
+    lines = (ROOT / 'site/index.html').read_text().splitlines()
+    tokens = '\n'.join(line for line in lines if line.strip().startswith('--size-info:'))
+    return ':root {\n' + tokens + '\n}\n' + '\n'.join(line for line in lines if line.startswith(prefixes))
 
 
 # Only the (i)'s ::after extension is hit-tested; ::before (links, terms) keeps its geometric credit, as before.
@@ -94,7 +96,7 @@ def test_information_target_grid_detects_holes_large_neighbours_and_stolen_centr
       :root { --hit:44px; --info-hit:44px; --muted:black; --weight-body:400; }
       body { font:16px/24px sans-serif; background:white; }
       INFO_STYLES
-      .info { position:absolute; left:190.24px; top:194.24px; }
+      .info { position:absolute; left:200px; top:200px; margin:0; transform:translate(-50%,-50%); }
     </style></head><body><button class="info" id="real-info"><span class="info-letter">i</span></button>
       <span id="cover"></span><script>SCRIPT</script></body></html>'''.replace('INFO_STYLES', info_styles()).replace('SCRIPT', script)
     _, findings = walk_fixture(tmp_path, markup)

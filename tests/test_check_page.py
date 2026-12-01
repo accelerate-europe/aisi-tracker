@@ -100,21 +100,58 @@ def test_legend_definitions_allow_rewording_but_require_every_status_once():
             assert errors(html.replace(entry, entry.replace('data-exp="Reworded definition."', replacement))) == [f"legend name lacks a non-empty definition tooltip: {status}"]
 
 
-def test_information_geometry_rejects_wide_layout_shifted_ring_and_lost_target():
-    mark = {'id': 'example', 'font': 16, 'height': 11.52, 'width': 11.52, 'stroke': 1,
-            'face': True, 'scale': True, 'gap': 4, 'space': 4, 'centre': 0,
-            'target': {'errors': [], 'tap': {'x': 100, 'y': 100}}}
+@pytest.fixture
+def information_mark():
+    return {'id': 'example', 'font': 20, 'rem': 16, 'height': 14.4, 'width': 14.4, 'stroke': 1.5,
+            'boxWidth': 14.4, 'boxHeight': 14.4, 'face': True, 'scale': True,
+            'gap': 4, 'space': 4, 'centre': 0, 'target': {'errors': [], 'tap': {'x': 100, 'y': 100}}}
+
+
+def test_information_geometry_rejects_wide_layout_shifted_ring_and_lost_target(information_mark):
+    mark = information_mark
     assert check_page.info_mark_errors([mark]) == []
     assert check_page.info_mark_errors([{**mark, 'gap': 5}]) == []
     assert any('ring gap' in e for e in check_page.info_mark_errors([{**mark, 'gap': 5.01}]))
     # Both the current 28px --hit and the owner's 44px example leave too much space around the centred ring.
     for box in (28, 44):
-        assert any('ring gap' in e for e in check_page.info_mark_errors([{**mark, 'gap': 4 + (box - 11.52) / 2}]))
+        assert any('ring gap' in e for e in check_page.info_mark_errors([{**mark, 'gap': 4 + (box - mark['width']) / 2}]))
     assert any('x-height' in e for e in check_page.info_mark_errors([{**mark, 'centre': 3}]))
     assert any('ring gap' in e for e in check_page.info_mark_errors([{**mark, 'gap': -1}]))
     assert any('ring gap' in e for e in check_page.info_mark_errors([{**mark, 'gap': None}]))
     assert check_page.info_mark_errors([{**mark, 'target': {'errors': ['target misses an edge']}}]) == ['target misses an edge']
     assert check_page.info_mark_errors([]) == ['no information marks measured']
+
+
+@pytest.mark.parametrize('field', ['boxWidth', 'boxHeight', 'stroke'])
+def test_information_marks_have_equal_boxes_and_strokes(information_mark, field):
+    def marks(delta):
+        return [{**information_mark, field: information_mark[field] + sign * delta} for sign in (-1, 1)]
+
+    assert check_page.info_mark_errors(marks(.25)) == []
+    assert check_page.info_mark_errors(marks(.26)) == [f'information marks differ in {field} by more than 0.5px']
+
+
+@pytest.mark.parametrize('size', [16, 32])
+def test_information_size_cannot_follow_body_or_heading_type(information_mark, size):
+    mark = {**information_mark, 'font': size, 'width': .72 * size, 'height': .72 * size,
+            'boxWidth': .72 * size, 'boxHeight': .72 * size}
+    assert check_page.info_mark_errors([mark]) == ['example: information size is not fixed at 1.25rem']
+
+
+@pytest.mark.parametrize('change, message', [
+    ({'boxWidth': 44, 'boxHeight': 44}, 'layout box does not hug'),
+    ({'width': 15}, 'not a .72em circle'),
+    ({'stroke': 2.1}, 'stroke is not 1.5px'),
+    ({'face': False}, 'weight 600'),
+    ({'scale': False}, 'at .65em'),
+])
+def test_information_ring_and_letter_keep_the_fixed_geometry(information_mark, change, message):
+    assert any(message in e for e in check_page.info_mark_errors([{**information_mark, **change}]))
+
+
+def test_information_size_follows_rem_when_text_is_enlarged(information_mark):
+    mark = {**information_mark, 'rem': 20, 'font': 25, 'width': 18, 'height': 18, 'boxWidth': 18, 'boxHeight': 18}
+    assert check_page.info_mark_errors([mark]) == []
 
 
 @pytest.mark.parametrize('markup', [
