@@ -5077,15 +5077,28 @@ ITEM_HEADINGS_SCAN_JS = r"""async groups => {
     for (const row of document.querySelectorAll('.group-nav')) {
       const b = rect(row); if (b.top <= edge + 1 && b.bottom > edge) edge = b.bottom;
     }
-    return edge;
+    return Math.ceil(edge - .01); // the page's reading top: a sub-pixel boundary rounds into the next item, as arrivals land
   };
   const sample = () => {
-    const edge = readingTop();
+    const edge = readingTop(), state = [];
     for (const g of boxes) {
       if (!g.box) { errors.add(g.label+': missing group'); continue; }
       const sections = [...g.box.querySelectorAll(':scope > section')];
       const expected = sections.filter(s => s.getClientRects().length && rect(s).top <= edge && rect(s).bottom > edge)
         .map(s => '#'+s.getAttribute('aria-labelledby'));
+      state.push({g, sections, expected});
+    }
+    // At the page end the one item marked is the last, in reading order, whose heading is on screen below the rows (owner, 2 Dec 2026).
+    if (scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 4) {
+      let winner = null;
+      state.forEach((st, i) => st.sections.forEach((s, n) => { const h = s.querySelector('h2');
+        if (h && h.getClientRects().length && rect(h).bottom > edge && rect(h).top < innerHeight) winner = {i, n}; }));
+      let reading = -1, readingN = -1;
+      state.forEach((st, i) => { if (st.expected.length) { reading = i; readingN = st.sections.findIndex(s => '#'+s.getAttribute('aria-labelledby') === st.expected[0]); } });
+      if (winner && (winner.i > reading || winner.i === reading && winner.n > readingN))
+        state.forEach((st, i) => { st.expected = i === winner.i ? ['#'+st.sections[winner.n].getAttribute('aria-labelledby')] : []; });
+    }
+    for (const {g, expected} of state) {
       const links = [...g.box.querySelectorAll(':scope > .group-nav a')];
       const active = links.filter(a => a.classList.contains('active')).map(a => a.getAttribute('href'));
       const current = links.filter(a => a.hasAttribute('aria-current')).map(a => [a.getAttribute('href'), a.getAttribute('aria-current')]);
@@ -5095,7 +5108,7 @@ ITEM_HEADINGS_SCAN_JS = r"""async groups => {
   };
   await document.fonts.ready;
   await move(0);
-  // Sample the collapsed page end before opening anything: it must not force Method while Downloads still contains the reading top.
+  // Sample the collapsed page end before opening anything: the row marks the last item whose heading is on screen (Method).
   await move(document.documentElement.scrollHeight); sample();
   await move(0);
   const positions = new Set([0, document.documentElement.scrollHeight]);
@@ -5145,8 +5158,36 @@ ITEM_HEADINGS_SCAN_JS = r"""async groups => {
 }"""
 
 
+ARRIVAL_MARKS_JS = r"""async groups => {
+  // Arriving at an item by its row link (also a second click on the current hash) or at a group by its tab marks that
+  // tab and item, for every item: a short last item that cannot reach the reading top arrives at the page end, where
+  // the row marks the last item whose heading is on screen (owner, 2 Dec 2026).
+  const errors = [], wait = ms => new Promise(r => setTimeout(r, ms));
+  const marks = () => ({tab: [...document.querySelectorAll('.secnav a.active')].map(a => a.textContent.trim()),
+    row: [...document.querySelectorAll('.group-nav a.active')].map(a => a.getAttribute('href'))});
+  const expect = (how, group, id) => { const m = marks();
+    if (m.tab.join() !== group || m.row.join() !== '#' + id) errors.push(`${how} #${id}: marks tab ${m.tab.join() || 'none'} and item ${m.row.join() || 'none'}, expected ${group} and #${id}`); };
+  for (const group of groups) {
+    for (const item of group.items) {
+      const link = document.querySelector(`.group-nav a[href="#${item.id}"]`);
+      if (!link) { errors.push(`#${item.id}: no row link`); continue; }
+      history.replaceState(null, '', location.pathname); scrollTo(0, 0); await wait(150);
+      link.click(); await wait(500); expect('row link', group.label, item.id);
+      scrollBy(0, -300); await wait(150);
+      link.click(); await wait(500); expect('row link again (same hash)', group.label, item.id);
+    }
+    const tab = [...document.querySelectorAll('.secnav a:not(.navtitle)')].find(a => a.textContent.trim() === group.label);
+    if (!tab) { errors.push(`${group.label}: no tab`); continue; }
+    scrollTo(0, 0); await wait(150);
+    tab.click(); await wait(500); expect('tab', group.label, group.items[0].id);
+  }
+  return errors;
+}"""
+
+
 def check_item_headings(browser, base_url: str) -> list[str]:
-    """Headings and row activity follow the same item boxes at every reader width and in both themes."""
+    """Headings and row activity follow the same item boxes at every reader width and in both themes; arriving by a row
+    link (also on the current hash) or a tab marks the tab and item it targets."""
     errors = []
     for width in (1440, 1000, 390, 320):
         for theme in ("light", "dark"):
@@ -5159,6 +5200,8 @@ def check_item_headings(browser, base_url: str) -> list[str]:
                     template.decompose()
                 errors.extend(f"{width}px {theme}: {e}" for e in item_heading_errors(soup))
                 errors.extend(f"{width}px {theme}: {e}" for e in page.evaluate(ITEM_HEADINGS_SCAN_JS, GROUP_ITEMS))
+                if theme == "light":  # marks do not depend on the theme
+                    errors.extend(f"{width}px: {e}" for e in page.evaluate(ARRIVAL_MARKS_JS, GROUP_ITEMS))
             finally:
                 page.close()
     return errors
@@ -5900,15 +5943,8 @@ def check_group_rows(browser, base_url: str) -> list[str]:
             heading = page.evaluate("""k => { const h = document.getElementById(k).getBoundingClientRect(), nav = document.querySelector('.secnav').getBoundingClientRect().bottom;
               const row = [...document.querySelectorAll('.group-nav')].map(r => r.getBoundingClientRect()).find(b => b.top <= nav + 1 && b.bottom > nav);
               return [row ? row.bottom : null, h.top, h.bottom <= innerHeight]; }""", key)
-            expected = page.evaluate("""k => {
-              const section = document.getElementById(k).closest('section'), group = section.closest('.group');
-              const edge = group.querySelector('.group-nav').getBoundingClientRect().bottom;
-              return [...group.querySelectorAll(':scope > section')].filter(s => {
-                const r = s.getBoundingClientRect(); return r.top <= edge && r.bottom > edge;
-              }).map(s => '#'+s.getAttribute('aria-labelledby'));
-            }""", key)
-            # A link near the page end can reveal its heading without bringing its item to the reading top.
-            if not got or not (got[0][0] or "").strip() or got[0][1] != 0 or got[0][2] != expected or f"#{key}" not in got[0][3]:
+            # The row marks the link it was followed by, also at the page end (the last item whose heading is on screen).
+            if not got or not (got[0][0] or "").strip() or got[0][1] != 0 or got[0][2] != [f"#{key}"] or f"#{key}" not in got[0][3]:
                 errors.append(f"{width}px: after the {label} row's link to #{key}, its row is not stuck under the bar marking that link ({got})")
             if heading[0] is None or heading[1] < heading[0] or not heading[2]:
                 errors.append(f"{width}px: #{key} lands with its heading under the sticky rows or out of view (row bottom, heading top, in view: {heading})")

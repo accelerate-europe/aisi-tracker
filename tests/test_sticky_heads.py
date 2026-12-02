@@ -121,7 +121,9 @@ const links=ids.map(id=>({active:false,current:null,getAttribute:()=> '#'+id,
  classList:{toggle(_,v){this.owner.active=v;}},setAttribute(_,v){this.current=v;},removeAttribute(){this.current=null;}}));
 links.forEach(l=>l.classList.owner=l);
 const row={parentElement:box,classList:{toggle(){}},querySelectorAll:()=>links,getBoundingClientRect:()=>({top:60,bottom:rowBottom,height:rowBottom-60})};
-const document={querySelectorAll:()=>[row]}, $=id=>targets[id];
+const window={scrollY:0,innerHeight:800}, document={querySelectorAll:()=>[row],documentElement:{scrollHeight:100000}}, $=id=>targets[id];
+// Each item's h2 sits at its top, 40px tall.
+sections.forEach(s=>{s.querySelector=()=>({getClientRects:()=>[{}],getBoundingClientRect:()=>({top:s.getBoundingClientRect().top,bottom:s.getBoundingClientRect().top+40})})});
 """ + helper + r"""
 function current(){return links.filter(l=>l.active&&l.current==='location').map(l=>l.getAttribute());}
 function expect(id){assert.deepEqual(current(),id?['#'+id]:[]);}
@@ -141,8 +143,45 @@ sections[1].hidden=true;spyGroups(60);expect(null);sections[1].hidden=false;
 // A group outside the reading area has no current item, even after a link or at page end.
 offset=rowBottom-30+1;spyGroups(60,true);expect(null);
 offset=rowBottom-(30+ids.length*500);spyGroups(60,true);expect(null);
+// At the page end the last item whose heading is on screen below the rows is current, not the one at the reading top.
+const last=ids.length-1;
+offset=rowBottom-(30+(last-1)*500)-100;window.scrollY=5000;document.documentElement.scrollHeight=5000+window.innerHeight;
+spyGroups(60);expect(ids[last]);
+// A heading not yet on screen does not count, and away from the page end the reading top decides.
+window.innerHeight=500;document.documentElement.scrollHeight=5000+window.innerHeight;offset=rowBottom-(30+(last-1)*500)-10;spyGroups(60);expect(ids[last-1]);window.innerHeight=800;
+document.documentElement.scrollHeight=100000;offset=rowBottom-(30+(last-1)*500)-100;spyGroups(60);expect(ids[last-1]);
+window.scrollY=0;
 }
 for(const ids of [['functions','testing','set-up','funding'],['developments','publications'],['europe','world'],['data','method']]) run(ids);
+""")
+
+
+def test_page_end_marks_one_item_across_groups():
+    source = (ROOT / "site/index.html").read_text()
+    helper = source[source.index("    var groupRows ="):source.index("    function revealActive(")]
+    node(r"""
+const assert=require('node:assert/strict');
+// Two groups: States ends just below the reading top while Data's two items are short and both headings are on screen.
+const window={scrollY:5000,innerHeight:800}, tops={europe:-400,world:-100,data:250,method:500}, ends={europe:-100,world:120,data:500,method:700};
+const mk=id=>({tagName:'SECTION',hidden:false,getClientRects:()=>[{}],getBoundingClientRect:()=>({top:tops[id],bottom:ends[id]}),
+  querySelector:()=>({getClientRects:()=>[{}],getBoundingClientRect:()=>({top:tops[id],bottom:tops[id]+40})})});
+const sections=Object.fromEntries(Object.keys(tops).map(id=>[id,mk(id)]));
+function group(ids, rowTop){
+  const links=ids.map(id=>({active:false,current:null,getAttribute:()=> '#'+id,
+    classList:{toggle(_,v){this.owner.active=v;}},setAttribute(_,v){this.current=v;},removeAttribute(){this.current=null;}}));
+  links.forEach(l=>l.classList.owner=l);
+  return {links,row:{parentElement:{getBoundingClientRect:()=>({top:-1000,bottom:ends[ids[ids.length-1]]})},classList:{toggle(){}},
+    querySelectorAll:()=>links,getBoundingClientRect:()=>({top:rowTop,bottom:rowTop+36,height:36})}};
+}
+const states=group(['europe','world'],60), data=group(['data','method'],250);
+const document={querySelectorAll:()=>[states.row,data.row],documentElement:{scrollHeight:5800}};
+const $=id=>({closest:()=>sections[id]});
+""" + helper + r"""
+const marked=()=>[...states.links,...data.links].filter(l=>l.active&&l.current==='location').map(l=>l.getAttribute());
+spyGroups(60);
+assert.deepEqual(marked(),['#method']); // one item on the page: the last heading on screen, not The world as well
+document.documentElement.scrollHeight=50000; spyGroups(60);
+assert.deepEqual(marked(),['#world']); // away from the page end the reading top decides
 """)
 
 
