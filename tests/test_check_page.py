@@ -337,14 +337,15 @@ def test_build_gate_and_capture_lock_one_playwright():
 
 
 @pytest.mark.parametrize("ci", [None, "true"])
-def test_missing_chrome_is_not_run_never_a_pass(monkeypatch, capsys, ci):
+@pytest.mark.parametrize("static_only", [False, True])
+def test_missing_chrome_is_not_run_never_a_pass(monkeypatch, capsys, ci, static_only):
     if ci is None:
         monkeypatch.delenv("CI", raising=False)
     else:
         monkeypatch.setenv("CI", ci)
     monkeypatch.setattr(check_page, "find_chrome", lambda: None)
     monkeypatch.setattr(subprocess, "run", lambda *a, **kw: pytest.fail("No browser means no subprocess"))
-    assert check_page.main() == check_page.NOT_RUN != 0
+    assert check_page.main(static_only=static_only) == check_page.NOT_RUN != 0
     assert "NOT RUN:" in capsys.readouterr().err
 
 
@@ -1726,11 +1727,15 @@ def test_quarantine_uses_the_coordinator_run_date(tmp_path, monkeypatch):
     ([quarantine_entry(expires="2026-12-10")], "more than 30 days"),
     ([quarantine_entry(issue="not an issue")], "issue must be"),
 ])
-@pytest.mark.parametrize("mode", ["local", "shard", "merge"])
+@pytest.mark.parametrize("mode", ["local", "shard", "merge", "static", "merge-only"])
 def test_bad_quarantine_fails_main_before_browser_access(quarantine_file, tmp_path, monkeypatch, capsys, entries, message, mode):
     quarantine_file.write_text(json.dumps(entries))
     monkeypatch.setattr(check_page, "find_chrome", lambda: pytest.fail("browser access before quarantine validation"))
     kwargs = {"shard": (1, 1), "results": tmp_path / "result.json"} if mode == "shard" else {"merge": tmp_path} if mode == "merge" else {}
+    if mode == "static":
+        kwargs = {"static_only": True}
+    if mode == "merge-only":
+        kwargs = {"merge": tmp_path, "merge_only": True}
     assert check_page.main(tmp_path, **kwargs) == 1
     error = capsys.readouterr().err
     assert error.startswith("error: quarantine ") and message in error
@@ -2249,6 +2254,72 @@ def test_a_recorded_exception_prints_as_the_original_through_main(rendered, monk
 
 STATIC_CHECKS = ("check_method_pages", "check_dom", "check_agent_files", "check_static_page", "check_hydrated", "check_archive_links",
                  "check_reread_lines", "check_launch_assets", "check_page_data", "check_budget_ratio_downloads", "check_state_downloads", "check_state_download_buttons")
+
+
+@pytest.mark.parametrize("failed_check", [None, *STATIC_CHECKS])
+def test_static_only_renders_and_runs_every_static_check_once(rendered, monkeypatch, capsys, failed_check):
+    _, data, dist = rendered
+    (dist / "data/aisi.json").write_text(json.dumps(data))
+    (dist / "index.html").write_text("Built page")
+    calls = []
+    monkeypatch.setattr(check_page, "find_chrome", lambda: "chrome")
+    monkeypatch.setattr(check_page, "render", lambda chrome, site: calls.append(("render", chrome, site)) or ("rendered", "http://127.0.0.1:1/"))
+    for name in STATIC_CHECKS:
+        monkeypatch.setattr(check_page, name, lambda *args, name=name: calls.append(name) or ([name + " failed"] if name == failed_check else []))
+    for name in ("check_browser", "check_merged", "write_shard", "jobs_problem"):
+        monkeypatch.setattr(check_page, name, lambda *args, name=name: pytest.fail(f"static-only called {name}"))
+    assert check_page.main(dist, static_only=True) == (1 if failed_check else 0)
+    assert calls == [("render", "chrome", dist), *STATIC_CHECKS]
+    output = capsys.readouterr()
+    if failed_check:
+        assert f"error: {failed_check} failed" in output.err
+    else:
+        assert "static checks passed; not the full gate" in output.out
+
+
+@pytest.mark.parametrize("case, code, message", [
+    ("pass", 0, "merged browser checks passed; not the full gate"),
+    ("finding", 1, "browser finding"),
+    ("seed", 1, "CSS seed finding"),
+    ("missing", 1, "none found"),
+    ("foreign", 1, "checked another build"),
+    ("quarantined", check_page.NOT_RUN, "NOT RUN:"),
+])
+def test_merge_only_keeps_shard_validation_and_seeds_without_browser_work(tmp_path, monkeypatch, capsys, case, code, message):
+    (tmp_path / "site/data").mkdir(parents=True)
+    (tmp_path / "site/data/aisi.json").write_text("{}")
+    work = [("interactions", fake_interaction, ())]
+    monkeypatch.setattr(check_page, "browser_jobs", lambda *args: work)
+    job = check_page.job_id(*work[0])
+    outcome = {"not_run": quarantine_entry(job=job)} if case == "quarantined" else {"errors": ["browser finding"] if case == "finding" else []}
+    dist, shards = shard_files(tmp_path, [job], {1: {0: outcome}})
+    if case == "foreign":
+        (dist / "index.html").write_text("Changed page")
+    if case == "missing":
+        shards = tmp_path / "missing"
+    seeds = []
+    monkeypatch.setattr(check_page, "check_css_tokens", lambda html: seeds.append(html) or (["CSS seed finding"] if case == "seed" else []))
+    for name in ("find_chrome", "render", "check_browser", "write_shard", "jobs_problem", *STATIC_CHECKS):
+        monkeypatch.setattr(check_page, name, lambda *args, name=name: pytest.fail(f"merge-only called {name}"))
+    timings = tmp_path / "timings.jsonl"
+    assert check_page.main(dist, merge=shards, merge_only=True, timings=timings) == code
+    output = capsys.readouterr()
+    assert message in output.out + output.err
+    assert seeds == ([] if case in ("foreign", "missing") else ["page"])
+    if case not in ("foreign", "missing"):
+        assert [line["job"] for line in check_page.read_timings(timings)] == [job]
+
+
+@pytest.mark.parametrize("args, message", [
+    (["--merge-only"], "--merge-only needs --merge"),
+    *[(["--static-only", *args], "--static-only excludes") for args in (
+        ["--merge", "shards"], ["--merge", "shards", "--merge-only"], ["--shard", "1/4", "--results", "r.json"],
+        ["--capture", "shots"], ["--job", "hydration/hydration_paint"], ["--skip-static"],
+    )],
+])
+def test_partial_modes_reject_conflicting_options_before_running(args, message):
+    result = subprocess.run([sys.executable, str(Path(check_page.__file__)), *args, "--list-jobs"], capture_output=True, text=True, timeout=120)
+    assert result.returncode == 2 and message in result.stderr
 
 
 def test_a_static_failure_is_reported_without_reading_shard_results(rendered, monkeypatch, capsys, tmp_path):

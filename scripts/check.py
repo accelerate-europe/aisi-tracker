@@ -119,7 +119,7 @@ class Context:
     sections: dict[str, str] = field(default_factory=dict)  # report sections by step
     serve_url: str = SERVE_URL  # where the owner serves the staged build for the Where to look links
     snapshots: Path | None = None  # private source snapshots that seed quote verification
-    gate_args: list[str] = field(default_factory=list)  # CI: shard or merge options for check_page.py
+    gate_args: list[str] = field(default_factory=list)  # CI: static, shard or merge options for check_page.py
     test_workers: int = 4
     commits: list[str] = field(default_factory=list)
     ref_names: list[str] = field(default_factory=list)  # with commits: the refs being pushed
@@ -621,7 +621,7 @@ def step_gate(ctx: Context) -> Result:
     if not ctx.built:
         return Result("gate", "NOT RUN", detail="no successful build of this snapshot in this run")
     # A shard's own results carry its timings; the merge (or a local gate) writes them all here.
-    timings = None if any(a.startswith("--shard") for a in ctx.gate_args) else ctx.report / "gate-timings.jsonl"
+    timings = None if "--static-only" in ctx.gate_args or any(a.startswith("--shard") for a in ctx.gate_args) else ctx.report / "gate-timings.jsonl"
     code, seconds, log = run(ctx, "gate", ["uv", "run", "--locked", "-q", "scripts/check_page.py", "--dist", str(ctx.dist), *ctx.gate_args,
                                            *([f"--timings={timings}"] if timings else [])])
     if timings:
@@ -1108,9 +1108,10 @@ RUNNERS = {
 
 
 def gate_arguments(args) -> list[str]:
-    """check_page.py options for a CI shard or merge (validated in main)."""
+    """check_page.py options for CI's static checks, shard or merge (validated in main)."""
     return ([f"--shard={args.gate_shard}", f"--results={args.gate_results.resolve()}"] if args.gate_shard else []) + (
-        [f"--merge={args.gate_merge.resolve()}"] if args.gate_merge else []) + ([f"--jobs={args.gate_jobs}"] if args.gate_jobs else [])
+        [f"--merge={args.gate_merge.resolve()}"] if args.gate_merge else []) + ([f"--jobs={args.gate_jobs}"] if args.gate_jobs else []) + (
+        ["--static-only"] if args.gate_static_only else []) + (["--merge-only"] if args.gate_merge_only else [])
 
 
 def main() -> int:
@@ -1146,6 +1147,8 @@ def main() -> int:
     ap.add_argument("--gate-results", type=Path, help="CI: where the gate shard writes its results")
     ap.add_argument("--gate-jobs", type=int, help="browser jobs the gate runs at once (default: check_page.py's)")
     ap.add_argument("--gate-merge", type=Path, help="CI: the gate reports the shard results under this directory instead of running the browser jobs")
+    ap.add_argument("--gate-static-only", action="store_true", help="CI: the gate renders and runs only static checks, without browser jobs or a shard merge")
+    ap.add_argument("--gate-merge-only", action="store_true", help="with --gate-merge: only validate and report shard results; static checks run separately")
     args = ap.parse_args()
     if args.snapshots is not None:
         args.snapshots = args.snapshots.expanduser().resolve()
@@ -1173,6 +1176,7 @@ def main() -> int:
     if args.skip_browser and args.release:
         ap.error("a release runs the browser gate: leave out --skip-browser")
     gate_options = [o for o in ("gate_dist", "gate_shard", "gate_results", "gate_jobs", "gate_merge") if getattr(args, o) is not None]
+    gate_options += [o for o in ("gate_static_only", "gate_merge_only") if getattr(args, o)]
     if args.changed and (fixed := [o for o in gate_options if o != "gate_jobs"]):
         ap.error(f"--{fixed[0].replace('_', '-')} is for CI's fixed steps, not --changed")
     if not args.changed:
@@ -1185,6 +1189,10 @@ def main() -> int:
         ap.error("--gate-dist checks an existing build: leave out the build step and --out")
     if args.gate_shard and args.gate_merge:
         ap.error("--gate-shard and --gate-merge exclude each other")
+    if args.gate_merge_only and not args.gate_merge:
+        ap.error("--gate-merge-only needs --gate-merge")
+    if args.gate_static_only and (args.gate_shard or args.gate_merge):
+        ap.error("--gate-static-only excludes --gate-shard and --gate-merge")
     if (args.gate_shard is None) != (args.gate_results is None):
         ap.error("--gate-shard and --gate-results go together")
     if args.gate_jobs is not None and args.gate_jobs < 1:

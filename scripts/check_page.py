@@ -13412,7 +13412,7 @@ def check_recovery_page(
 def main(dist: Path = ROOT / "dist", screenshots: Path | None = None, capture: Path | None = None, jobs: int = 1,
          shard: tuple[int, int] | None = None, results: Path | None = None, merge: Path | None = None,
          timings: Path | None = None, only: list[str] | None = None, use_quarantine: bool = True, deadline: float | None = None,
-         skip_static: bool = False) -> int:
+         skip_static: bool = False, static_only: bool = False, merge_only: bool = False) -> int:
     if timings is not None:  # no line from an earlier run survives this one, whatever happens next
         write_timings(timings, "", "w")
     guard_setup(deadline)
@@ -13423,12 +13423,12 @@ def main(dist: Path = ROOT / "dist", screenshots: Path | None = None, capture: P
     except ValueError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
-    chrome = find_chrome()
-    if chrome is None:
+    chrome = None if merge_only else find_chrome()
+    if chrome is None and not merge_only:
         print(f"NOT RUN: {chrome_problem()}; rendered page checks were not run.", file=sys.stderr)
         return NOT_RUN
     # The browsers that start at once: no more than the selected jobs (--job) when there are fewer.
-    if not (merge or capture) and (problem := jobs_problem(min(jobs, len(only)) if only else jobs, memory_gib())):
+    if not (merge or capture or static_only) and (problem := jobs_problem(min(jobs, len(only)) if only else jobs, memory_gib())):
         print(f"NOT RUN: {problem}; rendered page checks were not run.", file=sys.stderr)
         return NOT_RUN
     try:
@@ -13443,9 +13443,10 @@ def main(dist: Path = ROOT / "dist", screenshots: Path | None = None, capture: P
         data = json.loads((dist / "data/aisi.json").read_text(encoding="utf-8"))
         if shard:
             return write_shard(chrome, dist, data, shard, results, jobs, quarantine)
+        skip_static = skip_static or merge_only
         html, base_url = ("", None) if skip_static else render(chrome, dist)
         errors = [] if skip_static else check_method_pages(html, data, dist) + check_dom(html, data, dist, base_url) + check_agent_files(dist) + check_static_page(dist, data) + check_hydrated(html) + check_archive_links(html, data) + check_reread_lines(html, data) + check_launch_assets(dist) + check_page_data(dist, data) + check_budget_ratio_downloads(dist, data) + check_state_downloads(dist, data) + check_state_download_buttons(html, dist, data)
-        if not errors:
+        if not errors and not static_only:
             errors.extend(check_merged(dist, data, merge, timings) if merge else check_browser(chrome, dist, data, screenshots, jobs, timings, only, quarantine, job_limit(deadline)))
     except JobsNotRun:
         return NOT_RUN
@@ -13463,6 +13464,9 @@ def main(dist: Path = ROOT / "dist", screenshots: Path | None = None, capture: P
         for error in errors:
             print(f"error: {error}", file=sys.stderr)
         return 1
+    if static_only or merge_only:
+        print(f"ok: {'static checks' if static_only else 'merged browser checks'} passed; not the full gate")
+        return 0
     if only is not None:  # never mistaken for the gate
         print(f"ok: {'' if skip_static else 'static checks and '}{len(only)} selected browser job{'' if len(only) == 1 else 's'} passed ({', '.join(only)}); not the full gate"
               + ("; static checks skipped (--skip-static)" if skip_static else ""))
@@ -13557,6 +13561,8 @@ if __name__ == "__main__":
     parser.add_argument("--shard", type=shard_spec, help="CI: run only shard K/N of the browser jobs, no static checks, and write --results")
     parser.add_argument("--results", type=Path, help="with --shard: where to write the shard's results (JSON)")
     parser.add_argument("--merge", type=Path, help="CI: run the static checks, then report the browser jobs from the shard results under this directory")
+    parser.add_argument("--static-only", action="store_true", help="CI: render and run only the static checks; no browser jobs or shard merge")
+    parser.add_argument("--merge-only", action="store_true", help="with --merge: only validate and report the shard results; no render or static checks")
     parser.add_argument("--job", type=job_ids, help="run only these browser jobs (comma-separated ids, see --list-jobs) after the static checks; "
                         "a debugging and repetition aid, never the gate")
     parser.add_argument("--list-jobs", action="store_true", help="only print every browser job's id, in report order")
@@ -13580,6 +13586,10 @@ if __name__ == "__main__":
     )
     parser.add_argument("--with-deps", action="store_true", help="with --install-chrome on Linux: also install Chromium's system libraries (asks for sudo)")
     args = parser.parse_args()
+    if args.merge_only and not args.merge:
+        parser.error("--merge-only needs --merge")
+    if args.static_only and (args.shard or args.merge or args.capture or args.job or args.skip_static):
+        parser.error("--static-only excludes --shard, --merge, --capture, --job and --skip-static")
     if args.skip_static and not (args.job and args.no_quarantine):
         parser.error("--skip-static is for the flake detector: it needs --job and --no-quarantine")
     if args.job_deadline is not None and (not args.job or len(args.job) != 1 or args.jobs != 1 or not 0 < args.job_deadline < math.inf):
@@ -13608,4 +13618,4 @@ if __name__ == "__main__":
         parser.error("--timings goes with a local gate or --merge (a shard's results carry its timings)")
     sys.exit(main(args.dist.resolve(), args.screenshots, args.capture, args.jobs, args.shard, args.results, args.merge and args.merge.resolve(),
                   args.timings and args.timings.resolve(), args.job, not args.no_quarantine,
-                  args.job_deadline, args.skip_static))
+                  args.job_deadline, args.skip_static, args.static_only, args.merge_only))

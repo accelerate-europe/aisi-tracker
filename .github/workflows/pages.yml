@@ -10,10 +10,10 @@
 # base always run everything, so the commit that main publishes is always built and gated.
 #
 # checks (validate, lint, export, tests) and site (the build) run side by side; gate checks the site in four shards of
-# the browser jobs; build (the required status check) runs the static checks, merges the shard results into the gate's
-# report in its usual order and uploads the site for deploy. build runs even when a dependency failed, so that a
-# failed, skipped or cancelled dependency can never leave the required check passing; it fails unless everything passed,
-# and accepts a skipped site, gate and walk only when plan said, without error, that the change needs no build.
+# the browser jobs; static runs the rendered static and content checks alongside gate and walk. build (the required
+# status check) merges the shard results in their usual order and uploads the site for deploy. build runs even when
+# a dependency failed, so that a failed, skipped or cancelled dependency can never leave the required check passing; it fails unless everything passed,
+# and accepts a skipped site, static, gate and walk only when plan said, without error, that the change needs no build.
 name: pages
 on:
   push:
@@ -61,7 +61,7 @@ jobs:
             uv.lock
             scripts/*.lock
       # browser=false only when check.py names no step that builds or gates; any error fails this job, and then site,
-      # gate and walk are skipped and build fails.
+      # static, gate and walk are skipped and build fails.
       - id: plan
         env:
           EVENT: ${{ github.event_name }}
@@ -206,6 +206,41 @@ jobs:
           if-no-files-found: error
           retention-days: 30
           overwrite: true
+  static:
+    needs: [plan, site]
+    if: needs.plan.outputs.browser != 'false'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5.4.2
+        with:
+          version: "0.11.14"
+          enable-cache: true
+          cache-dependency-glob: |
+            uv.lock
+            scripts/*.lock
+      # The static checks render the page in Chromium before reading it.
+      - run: uv run --locked -q scripts/check_page.py --install-chrome
+      - uses: ./.github/actions/fonts
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: ${{ runner.temp }}
+      - run: mkdir "$RUNNER_TEMP/site" && tar -C "$RUNNER_TEMP/site" -xf "$RUNNER_TEMP/site.tar"
+      - run: uv run --locked scripts/check.py --only gate,content --gate-dist "$RUNNER_TEMP/site" --gate-static-only --report-dir "$RUNNER_TEMP/check"
+      - if: always()
+        run: cat "$RUNNER_TEMP/check/report.md" || true
+      - run: test -z "$(git status --porcelain --untracked-files=all)" || { git status --short; git diff; exit 1; }
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: static-checks
+          path: ${{ runner.temp }}/check
+          if-no-files-found: error
+          retention-days: 30
+          overwrite: true
   gate:
     needs: site
     runs-on: ubuntu-latest
@@ -295,7 +330,7 @@ jobs:
           retention-days: 30
           overwrite: true
   build:
-    needs: [plan, checks, site, gate, walk]
+    needs: [plan, checks, site, static, gate, walk]
     if: always()
     runs-on: ubuntu-latest
     env:
@@ -313,11 +348,8 @@ jobs:
           cache-dependency-glob: |
             uv.lock
             scripts/*.lock
-      # The locked Playwright's Chromium: the browser the build, gate and contact sheet use on every host.
       - if: env.BROWSER == 'true'
-        run: uv run --locked -q scripts/check_page.py --install-chrome
-      - if: env.BROWSER == 'true'
-        uses: ./.github/actions/fonts # every script in the data drawn as a reader's browser draws it
+        uses: ./.github/actions/fonts # the slide map uses these fonts
       - if: env.BROWSER == 'true'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -332,9 +364,9 @@ jobs:
           pattern: gate-shard-*
           path: ${{ runner.temp }}/gate
           merge-multiple: false
-      # The gate's report: the static checks on this site, then the shards' browser results in the sequential order.
+      # Static and content checks ran in static; the merge keeps the shard integrity checks and CSS seeds.
       - if: env.BROWSER == 'true'
-        run: uv run --locked scripts/check.py --only gate,content --gate-dist "$RUNNER_TEMP/site" --gate-merge "$RUNNER_TEMP/gate" --report-dir "$RUNNER_TEMP/check"
+        run: uv run --locked scripts/check.py --only gate --gate-dist "$RUNNER_TEMP/site" --gate-merge "$RUNNER_TEMP/gate" --gate-merge-only --report-dir "$RUNNER_TEMP/check"
       - if: always() && env.BROWSER == 'true'
         run: cat "$RUNNER_TEMP/check/report.md" || true
       # The slide map is an extra download the page does not use: a Natural Earth outage or a changed upstream
@@ -347,7 +379,7 @@ jobs:
       # The required check passes only when every job and every step before this one passed. A job with always()
       # is never cancelled, so a cancellation that arrives once the dependencies are done lets build run to its end
       # and report truthfully (green only if everything passed); deploy, a new job, is cancelled. A cancellation
-      # earlier cancels a dependency, and build then fails here. site, gate and walk may be skipped only when plan
+      # earlier cancels a dependency, and build then fails here. site, static, gate and walk may be skipped only when plan
       # succeeded and said the change needs no build, and never on the publishing path.
       - if: always()
         env:
@@ -355,6 +387,7 @@ jobs:
           PLAN: ${{ needs.plan.result }}
           CHECKS: ${{ needs.checks.result }}
           SITE: ${{ needs.site.result }}
+          STATIC: ${{ needs.static.result }}
           GATE: ${{ needs.gate.result }}
           WALK: ${{ needs.walk.result }}
         # One test per line: under bash -e a failed test that is not the last of an && list would not stop the script.
@@ -364,6 +397,7 @@ jobs:
           test "$CHECKS" = success
           if [ "$BROWSER" = false ] && [ "$PUBLISH" != true ]; then want=skipped; else want=success; fi
           test "$SITE" = "$want"
+          test "$STATIC" = "$want"
           test "$GATE" = "$want"
           test "$WALK" = "$want"
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1

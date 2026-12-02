@@ -147,7 +147,8 @@ def test_browser_job_section_names_the_first_finding_and_the_slowest_jobs():
     assert "No browser job timings" in check.browser_job_section([])
 
 
-@pytest.mark.parametrize("gate_args, timed", [([], True), (["--merge=/r"], True), (["--shard=1/4", "--results=/r/s.json"], False)])
+@pytest.mark.parametrize("gate_args, timed", [([], True), (["--merge=/r"], True), (["--merge=/r", "--merge-only"], True),
+                                              (["--static-only"], False), (["--shard=1/4", "--results=/r/s.json"], False)])
 def test_gate_asks_for_timings_except_in_a_shard(tmp_path, monkeypatch, gate_args, timed):
     ctx = check.Context(tmp_path, tmp_path, tmp_path, tmp_path, None, False, tmp_path / "dist", tmp_path, built=True, gate_args=gate_args)
     seen = []
@@ -456,8 +457,9 @@ def test_skip_browser_leaves_content_to_ci_without_blocking(tmp_path, monkeypatc
     assert "no blocking result" in report
 
 
-@pytest.mark.parametrize("selected", ["content", "gate,content"])
-def test_content_accepts_gate_dist_and_runs_before_merge(tmp_path, monkeypatch, selected):
+@pytest.mark.parametrize("selected, mode", [("content", None), ("gate,content", "merge"),
+                                            ("gate,content", "static"), ("gate", "merge-only")])
+def test_content_and_partial_gates_accept_the_existing_site(tmp_path, monkeypatch, selected, mode):
     calls = []
 
     def runner(step):
@@ -468,13 +470,34 @@ def test_content_accepts_gate_dist_and_runs_before_merge(tmp_path, monkeypatch, 
 
     monkeypatch.setattr(check, "make_snapshot", lambda repo, dest: dest.mkdir(parents=True) or "snapshot")
     monkeypatch.setattr(check, "RUNNERS", {step: runner(step) for step in ("content", "gate")})
-    merge = ["--gate-merge", str(tmp_path / "shards")] if "gate" in selected else []
+    merge = ["--gate-merge", str(tmp_path / "shards")] if mode in ("merge", "merge-only") else []
+    partial = ["--gate-static-only"] if mode == "static" else ["--gate-merge-only"] if mode == "merge-only" else []
     monkeypatch.setattr(sys, "argv", ["check.py", "--only", selected, "--gate-dist", str(tmp_path / "site"),
-                                      *merge, "--report-dir", str(tmp_path / "r")])
+                                      *merge, *partial, "--report-dir", str(tmp_path / "r")])
     assert check.main() == 0
     expected_args = [f"--merge={tmp_path / 'shards'}"] if merge else []
+    expected_args += [arg.replace("--gate-", "--") for arg in partial]
     assert calls == [(step, True, tmp_path / "site", expected_args)
                      for step in ("content", "gate") if step in selected]
+
+
+@pytest.mark.parametrize("failed_step", ["content", "gate"])
+@pytest.mark.parametrize("status", ["FAIL", "NOT RUN"])
+def test_static_and_content_failures_block_without_skipping_the_other_step(tmp_path, monkeypatch, failed_step, status):
+    calls = []
+
+    def run(ctx, step):
+        calls.append(step)
+        return check.Result(step, status if step == failed_step else "PASS")
+
+    monkeypatch.setattr(check, "make_snapshot", lambda repo, dest: dest.mkdir(parents=True) or "snapshot")
+    monkeypatch.setattr(check, "RUNNERS", {step: lambda ctx, step=step: run(ctx, step) for step in ("content", "gate")})
+    monkeypatch.setattr(sys, "argv", ["check.py", "--only", "gate,content", "--gate-dist", str(tmp_path / "site"),
+                                      "--gate-static-only", "--report-dir", str(tmp_path / "r")])
+    assert check.main() == 1
+    assert calls == ["content", "gate"]
+    report = (tmp_path / "r/report.md").read_text()
+    assert f"| {failed_step} | {status} |" in report and "Overall: FAIL" in report
 
 
 def test_gate_exit_codes(tmp_path):
@@ -527,6 +550,11 @@ def test_the_pre_commit_hook_runs_the_commit_group():
 
 @pytest.mark.parametrize("argv, message", [
     (["--only", "fast", "--gate-merge", "results"], "--gate-merge needs the gate step"),
+    (["--only", "content", "--gate-static-only"], "--gate-static-only needs the gate step"),
+    (["--only", "fast", "--gate-merge-only"], "--gate-merge-only needs the gate step"),
+    (["--only", "gate", "--gate-merge-only"], "--gate-merge-only needs --gate-merge"),
+    (["--only", "gate", "--gate-static-only", "--gate-merge", "results"], "--gate-static-only excludes"),
+    (["--only", "gate", "--gate-static-only", "--gate-shard", "1/4", "--gate-results", "s.json"], "--gate-static-only excludes"),
     (["--only", "content", "--gate-dist", "site", "--gate-merge", "results"], "--gate-merge needs the gate step"),
     (["--only", "tests", "--gate-dist", "site"], "--gate-dist needs the content or gate step"),
     (["--only", "build,content", "--gate-dist", "site"], "checks an existing build"),
@@ -550,11 +578,73 @@ def test_gate_and_test_options_are_checked_before_anything_runs(monkeypatch, cap
 def test_gate_arguments_reach_check_page(tmp_path):
     from argparse import Namespace
 
-    args = Namespace(gate_shard="2/4", gate_results=tmp_path / "s.json", gate_merge=None, gate_jobs=3)
+    args = Namespace(gate_shard="2/4", gate_results=tmp_path / "s.json", gate_merge=None, gate_jobs=3, gate_static_only=False, gate_merge_only=False)
     assert check.gate_arguments(args) == ["--shard=2/4", f"--results={tmp_path / 's.json'}", "--jobs=3"]
-    args = Namespace(gate_shard=None, gate_results=None, gate_merge=tmp_path / "gate", gate_jobs=None)
+    args = Namespace(gate_shard=None, gate_results=None, gate_merge=tmp_path / "gate", gate_jobs=None, gate_static_only=False, gate_merge_only=False)
     assert check.gate_arguments(args) == [f"--merge={tmp_path / 'gate'}"]
-    assert check.gate_arguments(Namespace(gate_shard=None, gate_results=None, gate_merge=None, gate_jobs=None)) == []
+    args.gate_merge_only = True
+    assert check.gate_arguments(args) == [f"--merge={tmp_path / 'gate'}", "--merge-only"]
+    args.gate_merge_only, args.gate_merge = False, None
+    assert check.gate_arguments(args) == []
+    args.gate_static_only = True
+    assert check.gate_arguments(args) == ["--static-only"]
+
+
+def test_ci_runs_static_and_content_after_site_and_merges_only_in_build():
+    import shlex
+    import yaml
+
+    jobs = yaml.safe_load((check.ROOT / ".github/workflows/pages.yml").read_text())["jobs"]
+    assert set(jobs["static"]["needs"]) == {"plan", "site"}
+    assert jobs["static"]["if"] == jobs["site"]["if"]
+    assert set(jobs["build"]["needs"]) == {"plan", "checks", "site", "static", "gate", "walk"}
+    assert jobs["build"]["if"] == "always()"
+    for job, selected, mode in (("static", "gate,content", "--gate-static-only"), ("build", "gate", "--gate-merge-only")):
+        steps = jobs[job]["steps"]
+        commands = [shlex.split(step["run"]) for step in steps if "scripts/check.py --only" in step.get("run", "")]
+        assert len(commands) == 1
+        command = commands[0]
+        assert command[command.index("--only") + 1] == selected and mode in command
+        assert command[command.index("--gate-dist") + 1] == "$RUNNER_TEMP/site"
+        assert not {"--skip-browser", "--allow-skip", "--fail-fast", "--gate-shard"} & set(command)
+        assert ("--gate-merge" in command) == (job == "build")
+        assert any(step.get("with", {}).get("name") == "site" and "download-artifact@" in step.get("uses", "") for step in steps)
+    static = jobs["static"]["steps"]
+    assert any("--install-chrome" in step.get("run", "") for step in static)
+    assert any(step.get("uses") == "./.github/actions/fonts" for step in static)
+    assert any(step.get("if") == "always()" and 'cat "$RUNNER_TEMP/check/report.md"' in step.get("run", "") for step in static)
+    assert any(step.get("if") == "always()" and "upload-artifact@" in step.get("uses", "")
+               and step["with"]["path"] == "${{ runner.temp }}/check" and step["with"]["if-no-files-found"] == "error" for step in static)
+    build = jobs["build"]["steps"]
+    map_step = next(step for step in build if "scripts/slide_map.py" in step.get("run", ""))
+    assert map_step["continue-on-error"] is True and map_step["timeout-minutes"] == 5
+    assert shlex.split(map_step["run"])[-1] == "$RUNNER_TEMP/site/maps/aisi-europe"
+    upload = next(step for step in build if "upload-pages-artifact@" in step.get("uses", ""))
+    assert upload["with"]["path"] == "${{ runner.temp }}/site" and upload["if"] == "env.PUBLISH == 'true'"
+
+
+@pytest.mark.parametrize("browser, publish", [("true", "false"), ("true", "true"), ("false", "false"), ("false", "true")])
+def test_required_build_rejects_failed_cancelled_or_unexpectedly_skipped_jobs(browser, publish):
+    import yaml
+
+    build = yaml.safe_load((check.ROOT / ".github/workflows/pages.yml").read_text())["jobs"]["build"]
+    assertion = next(step for step in build["steps"] if "STATIC" in step.get("env", {}))
+    assert assertion["if"] == "always()"
+    for name in build["needs"]:
+        assert assertion["env"][name.upper()] == "${{ needs." + name + ".result }}"
+    browser_jobs = {"SITE", "STATIC", "GATE", "WALK"}
+    expected = "skipped" if browser == "false" and publish != "true" else "success"
+    baseline = dict.fromkeys(("JOB", "PLAN", "CHECKS"), "success") | dict.fromkeys(browser_jobs, expected)
+
+    def accepted(statuses):
+        result = subprocess.run(["bash", "-e", "-c", assertion["run"]], capture_output=True,
+                                env={**os.environ, "BROWSER": browser, "PUBLISH": publish, **statuses})
+        return result.returncode == 0
+
+    assert accepted(baseline)
+    for name in baseline:
+        for status in ("success", "failure", "cancelled", "skipped"):
+            assert accepted({**baseline, name: status}) == (status == baseline[name]), (name, status)
 
 
 def test_diff_matches_records_by_id_and_reports_new_pointers():
@@ -1206,6 +1296,8 @@ def test_changed_runs_only_the_chosen_steps_and_says_why(tmp_path, monkeypatch):
 @pytest.mark.parametrize("argv, message", [
     (["--changed", "--only", "fast"], "leave out --only"),
     (["--changed", "--gate-merge", "results"], "not --changed"),
+    (["--changed", "--gate-static-only"], "not --changed"),
+    (["--changed", "--gate-merge-only"], "not --changed"),
     (["--changed", "--gate-jobs", "2", "--gate-merge", "results"], "--gate-merge is for CI's fixed steps"),
     (["--changed", "--release"], "a release runs every step"),
     (["--plan"], "add --changed"),
