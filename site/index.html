@@ -1576,10 +1576,12 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (ab.matches(".cite-group")) {
       var list = el("ol", "tip-sources"); list.setAttribute("role", "list");
       [].forEach.call(ab.parentNode.querySelectorAll("a.cn"), function (source) {
-        var item = el("li"), link = el("a", "source-title", source.textContent + ". " + source.dataset.tip);
+        // Before the data arrives the saved links carry only their name ("Source 1: <title>, opens in a new tab"): the line takes the title from it.
+        var name = source.getAttribute("aria-label") || "", title = source.dataset.tip || name.replace(/^Source \d+: /, "").replace(/, opens in a new tab$/, "");
+        var item = el("li"), link = el("a", "source-title", source.textContent + ". " + title);
         link.href = source.href; link.dataset.sourceId = source.dataset.sourceId;
-        link.setAttribute("aria-label", source.getAttribute("aria-label"));
-        var detail = el("span", "tip-sub", source.dataset.tipSub); bindArrow(detail); link.appendChild(detail);
+        link.setAttribute("aria-label", name);
+        if (source.dataset.tipSub) { var detail = el("span", "tip-sub", source.dataset.tipSub); bindArrow(detail); link.appendChild(detail); }
         item.appendChild(link); list.appendChild(item);
       });
       tip.appendChild(list); externalLinks(tip);
@@ -1672,7 +1674,13 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   document.addEventListener("keydown", function (e) {
     if (!tipFor || !tip || tip.hidden) return;
     var trigger = tipFor, interactive = linkedTip(trigger), links = [].slice.call(tip.querySelectorAll('a[href]:not([tabindex="-1"])'));
-    if (e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); hideTip(); if (interactive) focusTipTrigger(trigger); }
+    if (e.key === "Escape") {
+      // Only a source list the reader is in (focus on its group or a link inside) takes Escape for itself; any other tip
+      // closes and lets Escape go on to close the record or panel beneath, as before.
+      var inside = tip.contains(document.activeElement);
+      if (trigger.matches(".cite-group") && (inside || document.activeElement === trigger)) { e.preventDefault(); e.stopImmediatePropagation(); }
+      hideTip(); if (inside && interactive) focusTipTrigger(trigger); // focus never stays on a link of a hidden tip
+    }
     else if (e.key === "Tab" && interactive && links.length) {
       if (e.target === trigger && !e.shiftKey) { e.preventDefault(); links[0].focus(); }
       else if (e.target === links[0] && e.shiftKey) { e.preventDefault(); focusTipTrigger(trigger); }
@@ -4789,9 +4797,9 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         while (button.firstChild) text.appendChild(button.firstChild);
         button.replaceWith(text);
       });
-      // The saved page must stay under the 2 MB that search engines read (check_page check_page_size). Only groups retain
-      // their source lines for tips before data arrives; single links keep their href and name and acquire tips on hydration.
-      [].forEach.call(document.querySelectorAll("a.cn"), function (a) { (a.closest(".cite-fallback") ? ["data-tip-ext"] : ["data-tip", "data-tip-sub", "data-tip-ext"]).forEach(function (n) { a.removeAttribute(n); }); });
+      // The saved page must stay under the 2 MB that search engines read (check_page check_page_size): citation links keep
+      // their href and name only; a group's list takes its titles from those names until the data adds the full tip lines.
+      [].forEach.call(document.querySelectorAll("a.cn"), function (a) { ["data-tip", "data-tip-sub", "data-tip-ext"].forEach(function (n) { a.removeAttribute(n); }); });
       [].forEach.call(document.querySelectorAll("a[data-ext]"), function (a) { ["data-ext", "target", "rel"].forEach(function (n) { a.removeAttribute(n); }); });
       var rest = el("tbody"); rest.id = "world-rest"; rest.hidden = true;
       W.filter(function (r) { return shown.indexOf(r) < 0; }).sort(function (a, b) { return a.name.localeCompare(b.name) || a.id.localeCompare(b.id); })
