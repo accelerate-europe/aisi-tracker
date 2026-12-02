@@ -3557,8 +3557,8 @@
         }
       ],
       "next_check": {
-        "date": "2026-11-20",
-        "reason": "Rescheduled from 13 November because the follow-up is overdue and has not been completed. Check the NCSC report and any government response to the AI Commission's institute recommendation for a superseding act."
+        "date": "2027-01-11",
+        "reason": "Rescheduled from 20 November 2026. Check the AI Act authorities after the decision naming them ends on 31 December 2026 and PTS and Digg merge on 1 January 2027, the NCSC report, and any government response to the AI Commission's institute recommendation."
       },
       "check": {
         "last_checked": "2026-10-16",
@@ -3595,6 +3595,10 @@
           {
             "date": "2026-11-10",
             "scope": "News search from 17 October 2026 in English and Swedish, with the government's press release listing (newest 10 November). No qualifying item was found. The Financial Supervisory Authority's review of 29 September concerns financial firms' cyber defences, and the FRA and Armed Forces cyber pilot of 4 September predates the window. No public report from FRA, whose interim report was due on 30 October, and no new access agreement or AI Act designation act was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-02",
+            "scope": "Overdue follow-up and news search from 1 November 2026 in English and Swedish, with a re-read of the record against its saved sources. No report from the NCSC (the national cyber security centre) on its assignment, due orally by 13 November, and no government response to the AI Commission's recommendation of an AI security institute were found. The NCSC's page of 11 October lists a review of the security of AI models released on the market among the outcomes of a project; it assigns no body to test or evaluate AI models. PTS and Digg are to merge into a new agency on 1 January 2027, and the decision naming the AI Act authorities runs until 31 December 2026; both are left for the next check. The government's press listing could be read only from 25 November. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -6454,8 +6458,8 @@
       "institute_id": null,
       "related_bodies": [],
       "next_check": {
-        "date": "2026-11-20",
-        "reason": "Outcome of the consultation on the national AI plan."
+        "date": "2027-01-15",
+        "reason": "Rescheduled from 20 November 2026. Outcome of the consultation on the national AI plan and its adoption."
       },
       "check": {
         "last_checked": "2026-10-16",
@@ -6480,6 +6484,10 @@
           {
             "date": "2026-11-10",
             "scope": "News search from 17 October 2026 in English and Croatian, with the justice, public administration and digital transformation ministry's news page (newest 10 November). No qualifying item was found. The presentation of the national AI plan on 16 October is already in the record and describes a consultation, not an adoption. The outcome of that consultation remains to be checked. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-02",
+            "scope": "Overdue follow-up and news search from 1 November 2026 in English and Croatian, with a re-read of the record against its saved sources. The ministry's announcement of 16 October gives the consultation on the national AI plan 30 days. No consultation report, government adoption or Official Gazette entry for the plan was found; the official consultation pages could not be read. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -17317,6 +17325,10 @@
           {
             "date": "2026-10-17",
             "scope": "Attempted preservation of cited source copies and checked saved-copy hashes; failures remain in source access notes. This source-evidence work is not a full factual recheck of the record."
+          },
+          {
+            "date": "2026-12-02",
+            "scope": "News search from 1 November 2026 in English and Spanish on the AI governance bill, with a re-read of the record against its saved sources. The National Assembly's pages show the bill as file 485405, with two other AI bills merged into it on 30 October and the committee's analysis continuing on 1 December; there is no report for first debate yet. The bill as filed names no body that would test or evaluate AI models; its text could be read only as damaged OCR. These findings are left for a fuller re-check. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -19740,6 +19752,10 @@
           {
             "date": "2026-12-01",
             "scope": "Re-check of every factual field against the saved sources, with Spanish and English searches, and a read of the ministry's October 2026 national AI plan announcement, which envisages a specialised regulator without a stated remit to evaluate advanced models. The National Assembly's later steps on the AI bill and its current official text were not found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-02",
+            "scope": "Follow-up on a press report of 18 November 2026 about the AI bill: it repeats an article of 14 November and is not the Assembly's record. The National Assembly's latest recorded step on the bill is still the first discussion of 19 November 2024, and its legislative plan of 22 January 2026 lists the AI law. No official text giving a body a remit to evaluate AI models was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -29737,6 +29753,10 @@
           {
             "date": "2026-12-01",
             "scope": "Leadership checked against the institute's About page, the written answer to question 43123 of 18 November, the letter to the Prime Minister of 29 November and the GOV.UK people and organisation pages. Henry de Zoete is Director in every source that names him, so the head is unchanged. The letter gives Nate Burnikell's title as Director of Research, the About page and his GOV.UK profile as Chief Strategy Officer; the letter is the newest dated source and the difference is now noted. The Commons Science and Technology Committee's events page also lists him as Chief Strategy Officer for a hearing on 2 December. The institute's official account announced both appointments, de Zoete as Director and Burnikell as Chief Strategy Officer, on 21 August 2026; no source read gives the date either took up his role, or whether or when Burnikell's title changed. GOV.UK still lists Adam Beaumont, whom that announcement calls outgoing, as Interim Director. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-02",
+            "scope": "Post-release news re-check from 1 December 2026: the institute's blog and research pages (newest 2 December), its GOV.UK organisation page, Cabinet Office and No. 10 news (2 December), the Commons and Lords reports of 1 December and the Commons committee's publications and events. Added the institute's monitorability report of 2 December as an output, its evaluation of a pre-deployment version of GPT-6.2 Astra from 10 to 13 November, reported in its Zero Energy report and OpenAI's system card of 17 November, as an access event, and the Defence Science and Technology Laboratory as a partner. No published G20 standards and no government response to HC 689 were found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -29912,7 +29932,11 @@
         "gb-hansard-lords-ai-2026-11-30",
         "gb-zero-energy-blog-2026",
         "gb-zero-energy-report-2026",
-        "gb-mythos-alignment-report-2026"
+        "gb-mythos-alignment-report-2026",
+        "gb-monitorability-blog-2026",
+        "gb-monitorability-report-2026",
+        "openai-card-gpt-6-2-astra",
+        "gb-dsit-munich-speech-2025"
       ],
       "people": [
         {
@@ -31463,6 +31487,27 @@
           "functions": [
             "model_testing"
           ]
+        },
+        {
+          "date": "2026-12-02",
+          "type": "evaluation",
+          "title": "How AI systems are becoming harder to monitor",
+          "source_ids": [
+            "gb-monitorability-blog-2026",
+            "gb-monitorability-report-2026"
+          ],
+          "lineage": "monitorability-trends-2026",
+          "attribution": "own_publication",
+          "attribution_note": "The institute's blog post of 2 December 2026 summarises its pre-deployment testing of how monitorable frontier models are and links the accompanying technical report, Evidence & Trends in AI Monitorability, by its Model Transparency Team.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Institute-credited technical research with methods or findings, rather than policy, programme reporting or guidance alone.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2026-12-02"
+          },
+          "functions": [
+            "model_testing"
+          ]
         }
       ],
       "head": {
@@ -31522,6 +31567,18 @@
             "source_ids": [
               "fix-output-gb-research-agenda",
               "j7-gb-lasr-launch"
+            ]
+          },
+          {
+            "id": "np-gb-dstl",
+            "name": "Defence Science and Technology Laboratory",
+            "acronym": "Dstl",
+            "what": "defence science and technology organisation",
+            "relation": "works_with",
+            "how": "Works in partnership with the institute; the government announced in 2025 that they would assess the dual-use scientific capabilities of frontier AI together.",
+            "source_ids": [
+              "gb-dsit-munich-speech-2025",
+              "gb-pm-letter-2026"
             ]
           }
         ]
@@ -31836,6 +31893,25 @@
               "epoch-notable-models",
               "epoch-frontier-models"
             ]
+          },
+          {
+            "id": "gb-access-gpt-6-2-astra",
+            "model": "GPT-6.2 Astra",
+            "developer": "OpenAI",
+            "date": "2026-11-10",
+            "kind": "pre_release",
+            "epoch_basis": "leading_developer",
+            "epoch_model": "GPT-6 Astra",
+            "epoch_model_date": "2026-09-03",
+            "epoch_notable_model": "GPT-6 Astra",
+            "epoch_notable_date": "2026-09-03",
+            "epoch_source_id": "epoch-notable-models",
+            "source_ids": [
+              "gb-zero-energy-report-2026",
+              "openai-card-gpt-6-2-astra",
+              "epoch-notable-models",
+              "epoch-frontier-models"
+            ]
           }
         ],
         "developer_agreements": [
@@ -31873,7 +31949,7 @@
             "named_as": "Taskforce"
           }
         ],
-        "notes": "Event dates are the model's public release date in Epoch AI's data unless the source dates the access itself; for every event except Gemini 4 Argon the sources state that the access came before release, so the access took place on or before that date. The Epoch AI models cited for the leading-developer test were released at least a month before each such date. Not counted: Kimi K3 (Moonshot, July 2026), as the access route is not stated; the Llama 3.1-405B network pilot (October to November 2024), as its weights are public. The developer agreements are the commitments of Anthropic, Google DeepMind and OpenAI to give the institute's predecessor 'deep model access', announced in 2023. The institute says it has independently evaluated more than 55 models before release, working with industry; the post names no models, so they are not counted as access events. Gemini 4 Argon is dated 13 October 2026, Epoch AI's release date; Google announced it on 30 September 2026, when it was rolling out to a set of trusted cyber defenders through Google's Fairwind Program, with an initial cohort of cyber defenders and trusted testers, and release to developers, enterprises and consumers, starting with paid API customers and Google AI Ultra subscribers, was to follow. The sources do not date the institute's access. A written answer of 2 November 2026 says all the institute's current collaboration agreements are with developers based in the UK and the US; one of 6 November says its evaluations are governed by agreements with the developers and their results are not typically published. A House of Commons committee report of 18 November 2026 says the institute has no guaranteed statutory right of access to models and that access before release is voluntary; it recommends a statutory AI regulator separate from the institute. The institute's Director wrote to a House of Commons committee on 15 September 2026 that Anthropic had made clear, when it released Mythos 5.1, that no organisation outside the US had access to the model. Anthropic's letter of 22 October 2026 to a House of Commons committee says that, while the US government considered a new framework for pre-deployment testing and access, it could not give the institute access to Mythos 5.1 without safeguards before deployment and offered access with safeguards; it says it has since been able to give the institute access without safeguards to its latest models before deployment. Anthropic's witness told the committee on 13 October 2026 that the institute decided not to use the restricted access and has access to the model now.",
+        "notes": "Event dates are the model's public release date in Epoch AI's data unless the source dates the access itself; for every event except Gemini 4 Argon the sources state that the access came before release, so the access took place on or before that date. The Epoch AI models cited for the leading-developer test were released at least a month before each such date. Not counted: Kimi K3 (Moonshot, July 2026), as the access route is not stated; the Llama 3.1-405B network pilot (October to November 2024), as its weights are public. The developer agreements are the commitments of Anthropic, Google DeepMind and OpenAI to give the institute's predecessor 'deep model access', announced in 2023. The institute says it has independently evaluated more than 55 models before release, working with industry; the post names no models, so they are not counted as access events. Gemini 4 Argon is dated 13 October 2026, Epoch AI's release date; Google announced it on 30 September 2026, when it was rolling out to a set of trusted cyber defenders through Google's Fairwind Program, with an initial cohort of cyber defenders and trusted testers, and release to developers, enterprises and consumers, starting with paid API customers and Google AI Ultra subscribers, was to follow. The sources do not date the institute's access. A written answer of 2 November 2026 says all the institute's current collaboration agreements are with developers based in the UK and the US; one of 6 November says its evaluations are governed by agreements with the developers and their results are not typically published. A House of Commons committee report of 18 November 2026 says the institute has no guaranteed statutory right of access to models and that access before release is voluntary; it recommends a statutory AI regulator separate from the institute. The institute's Director wrote to a House of Commons committee on 15 September 2026 that Anthropic had made clear, when it released Mythos 5.1, that no organisation outside the US had access to the model. Anthropic's letter of 22 October 2026 to a House of Commons committee says that, while the US government considered a new framework for pre-deployment testing and access, it could not give the institute access to Mythos 5.1 without safeguards before deployment and offered access with safeguards; it says it has since been able to give the institute access without safeguards to its latest models before deployment. Anthropic's witness told the committee on 13 October 2026 that the institute decided not to use the restricted access and has access to the model now. GPT-6.2 Astra is dated 10 November 2026, the first day of the institute's evaluation of a pre-deployment version from 10 to 13 November that its Zero Energy report describes; OpenAI released the model on 17 November 2026.",
         "source_ids": [
           "depth-us-kimi",
           "sg-pilot-2024",
@@ -31890,7 +31966,9 @@
           "gb-bist-guardrails-2026",
           "gb-bist-aisi-letter-2026-09-15",
           "gb-bist-anthropic-letter-2026-10-22",
-          "gb-bist-oral-evidence-2026-10-13"
+          "gb-bist-oral-evidence-2026-10-13",
+          "gb-zero-energy-report-2026",
+          "openai-card-gpt-6-2-astra"
         ],
         "searches": [
           {
@@ -32390,6 +32468,10 @@
           {
             "date": "2026-12-01",
             "scope": "Post-release news re-check from 30 November 2026: SGDSN publications (newest 27 October), the INESIA page, DGE, economy ministry and digital minister press (30 November) and DINUM news and press. Nothing new on the institute was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-02",
+            "scope": "Post-release news re-check from 1 December 2026: SGDSN publications (newest 27 October), the INESIA page and its 2026 to 2027 roadmap, DGE press and the economy and digital ministers' press (2 December), and DINUM news (30 November) and press (26 November). Nothing new on the institute was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -32986,6 +33068,10 @@
           {
             "date": "2026-12-01",
             "scope": "Post-release news re-check from 30 November 2026: BSI's AISI page, BSI news (newest 27 November), publications and studies, BMDS press (20 November) and the research ministry's competition guideline, already recorded. The BSI page describes a second phase of expansion; membership of the international network was not confirmed. Nothing else new was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-02",
+            "scope": "Post-release news re-check from 1 December 2026: BSI's AISI page (newest 1 November), BSI news (27 November) and homepage (2 December), BMDS press (2 December) and the interior ministry's press feed, readable only to 24 November. A federal FAQ of 2 November on the institute's oversight was not found. The Digital Ministers' Conference of 18 November welcomed the institute but gave it no task. Membership of the international network was not confirmed. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -33491,6 +33577,10 @@
           {
             "date": "2026-12-01",
             "scope": "Post-release news re-check from 30 November 2026: AESIA news (newest 12 November) and studies, the digital ministry's press notes (3 November) and the BOE daily summaries of 25 November to 1 December. No act constituting the institute and no appointment were found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-02",
+            "scope": "Post-release news re-check from 1 December 2026: AESIA news (newest 12 November) and studies, La Moncloa press notes (2 December) and the BOE daily summaries of 1 and 2 December. No act constituting the institute and no appointment were found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -33973,6 +34063,10 @@
           {
             "date": "2026-12-01",
             "scope": "Checked recruitment, the English name, the leadership start and the 2027 budget against official sources. Added Digdir's job advertisement for 16 permanent KI Norge posts (deadline 4 October 2026) and Digdir's own appointment page, which gives a start before summer 2026 where the ministry and the NTB release give August 2026; no source found dates the actual start. The Prime Minister's call of 21 September 2026 on frontier AI models gives KI Norge no role. The 2027 budget is still in committee, so the figures stay proposed. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-02",
+            "scope": "Post-release news re-check from 1 December 2026: KI Norge's site and articles (newest 24 September), Digdir news (26 November), the government's and the Prime Minister's office's news (2 December) and the Storting's 2027 budget pages. Added KI Norge's cooperation with Digital Norway, announced on 16 November, under which KI Norge uses Digital Norway's competence platform as a channel for its guidance. A meeting on AI that the Prime Minister announced for 4 December is still to come. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -34031,7 +34125,8 @@
         "no-digdir-ki-norge-report-2025",
         "no-storting-budget-2027",
         "no-nav-kin-advert-2026",
-        "no-digdir-holte-2026"
+        "no-digdir-holte-2026",
+        "no-digital-norway-ki-norge-2026"
       ],
       "mandate_short": "Would gain an AI safety remit, including evaluating AI models.",
       "placement": {
@@ -34062,6 +34157,20 @@
           "domestic_interagency": false,
           "id": "agreements-558e5548aaf54f04a8a17b3f5939783b",
           "news": "The two governments sign a non-binding statement of intent to explore cooperation, including between their institutes on AI security testing and evaluation."
+        },
+        {
+          "counterparty_type": "other",
+          "counterparty": "Digital Norway",
+          "state": "announced",
+          "date": "2026-11-16",
+          "scope": "Cooperation under which KI Norge first uses Digital Norway's national, open and free competence platform as a channel for its guidance, starting with a course on AI in public procurement.",
+          "source_ids": [
+            "no-digital-norway-ki-norge-2026"
+          ],
+          "participation": "institute_party",
+          "domestic_interagency": false,
+          "id": "agreements-a62f9883e18f4d42815e42c626007917",
+          "news": "The institute enters into cooperation with Digital Norway to share its guidance through Digital Norway's free competence platform, starting with a course on AI in public procurement."
         }
       ],
       "outputs": [],
@@ -34443,6 +34552,10 @@
           {
             "date": "2026-12-01",
             "scope": "Post-release news re-check from 30 November 2026: the AI Office page, the Commission's digital-strategy library and news (newest 30 November), the Official Journal L and C series of 30 November and 1 December, and the Commission's industrial AI blueprint of 30 November. The blueprint acknowledges knowledge contributed by the Office but is not its output. Nothing new was entered. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-02",
+            "scope": "Post-release news re-check from 1 December 2026: the AI Office page, the Commission's digital-strategy library and news (newest 2 December), its press corner (readable only to 3 November) and the Official Journal L and C series of 1 and 2 December. Added the draft addendum to the guidelines on prohibited AI practices of 2 December, whose heading names the AI Office, as an output. The call of 27 November for a workshop on embedded evaluations, to be held in January 2027, is not yet an output. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -34501,7 +34614,9 @@
         "r5-eu-ai-act-article74",
         "eu-virkkunen-dublin-2026",
         "eu-sci-panel-special-2026",
-        "eu-sci-panel-second-2026"
+        "eu-sci-panel-second-2026",
+        "eu-draft-addendum-prohibited-ncii-2026",
+        "eu-nudification-ban-2026"
       ],
       "staff": [
         {
@@ -34612,6 +34727,27 @@
           "credit": {
             "institute_id": "eu-ai-office",
             "date": "2026-11-16"
+          },
+          "functions": [
+            "standards_guidance"
+          ]
+        },
+        {
+          "date": "2026-12-02",
+          "type": "guidance",
+          "title": "Draft Addendum to the Guidelines on prohibited artificial intelligence practices established by Regulation (EU) 2024/1689 (AI Act) in relation to AI systems generating non-consensual intimate material and child sexual abuse material",
+          "source_ids": [
+            "eu-draft-addendum-prohibited-ncii-2026",
+            "eu-nudification-ban-2026"
+          ],
+          "lineage": "prohibited-practices-ncii-addendum-2026",
+          "attribution": "institutional_author",
+          "attribution_note": "The draft's heading names the AI Office and its Artificial Intelligence Regulation and Compliance unit; the Commission published it for stakeholder feedback until 8 January 2027.",
+          "qualifies_as": "none",
+          "qualification_note": "Draft guidance for providers and deployers on two new prohibited AI practices; it reports no evaluation, test result or benchmark.",
+          "credit": {
+            "institute_id": "eu-ai-office",
+            "date": "2026-12-02"
           },
           "functions": [
             "standards_guidance"
@@ -35358,6 +35494,10 @@
           {
             "date": "2026-12-01",
             "scope": "Post-release news re-check from 30 November 2026: NIST's CAISSI pages, its news (newest 24 November), research blog and guidelines, and Commerce news (23 November). Nothing new on the institute was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-02",
+            "scope": "Post-release news re-check from 1 December 2026: NIST's CAISSI pages, its news (newest 24 November), research blog and guidelines, NIST news (2 December) and Commerce releases (23 November). Nothing new on the institute was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -36912,6 +37052,10 @@
           {
             "date": "2026-12-01",
             "scope": "Post-release news re-check from 30 November 2026: the ISED institute page (newest 20 November label), the research programme's newsroom, the ISED media room feed (27 November) and the University of Toronto's announcement of 30 November. Added the institute's technical guidelines for AI agent containment of 30 November as an output and standards and guidance example, and the Vector Institute's part in them. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-02",
+            "scope": "Post-release news re-check from 1 December 2026: the ISED institute page (newest 20 November label), the research programme's newsroom, CIFAR news (25 November), the ISED media room feed (27 November) and NRC stories, whose newest readable item is of 28 October. Nothing new on the institute was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -37720,6 +37864,10 @@
           {
             "date": "2026-12-01",
             "scope": "Post-release news re-check from 30 November 2026: the institute's site, activities (newest 27 November) and outputs (18 November), IPA press (13 November) and the Cabinet Office's institutional-design working group (fourth meeting 27 November) and AI budget overviews. Nothing new beyond the recorded proposals was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-02",
+            "scope": "Post-release news re-check from 1 December 2026: the institute's activities (newest 1 December) and outputs (18 November), IPA press (13 November), the Cabinet Office AI pages and working group (27 November) and METI press (2 December). The institute's digest of 1 December reports other bodies' work. Nothing new on the institute was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -39153,6 +39301,10 @@
           {
             "date": "2026-12-01",
             "scope": "Post-release news re-check from 30 November 2026: the institute's Korean board (newest 27 November) and English pages, and MSIT press to 1 December. Two seminar notices of 25 and 27 November could not be opened. Nothing new was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-02",
+            "scope": "Post-release news re-check from 1 December 2026: the institute's Korean news board (newest 27 November) and English board, MSIT press and korea.kr news (2 December). Added the institute's notice of 27 November that it has recently carried out research on AI risks in democracy and healthcare as a research example. Three attachments to the board's November items could not be read. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -39208,7 +39360,8 @@
         "kr-sg-mou-2026",
         "kr-forecast-1-2025",
         "kr-trend-26-02-2026",
-        "kr-aisi-eng"
+        "kr-aisi-eng",
+        "kr-seminar-8-2026"
       ],
       "people": [
         {
@@ -39814,6 +39967,16 @@
           "source_ids": [
             "kr-trend-26-02-2026"
           ]
+        },
+        {
+          "id": "claims-a6626464d3594111b0000f9895f4944a",
+          "kind": "function",
+          "code": "research",
+          "basis": "activity",
+          "text": "Has recently carried out research analysing AI risks in democracy and healthcare.",
+          "source_ids": [
+            "kr-seminar-8-2026"
+          ]
         }
       ]
     },
@@ -39931,6 +40094,10 @@
           {
             "date": "2026-12-01",
             "scope": "Post-release news re-check from 30 November 2026: the institute's site and resources (newest 23 July), the MDDI newsroom (25 November) and IMDA press. Nothing new on the institute was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-02",
+            "scope": "Post-release news re-check from 1 December 2026: the institute's resources (newest 23 July), MDDI news (2 December) and IMDA press releases (24 November). Nothing new on the institute was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -40554,6 +40721,10 @@
           {
             "date": "2026-12-01",
             "scope": "Post-release news re-check from 30 November 2026: the institute page, the department's news (1 December) and publications, the ministers' media centre (30 November) and Senate committee documents (19 November). Nothing new on the institute was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-02",
+            "scope": "Post-release news re-check from 1 December 2026: the institute's page, the department's news (2 December) and publications (25 November), the ministers' media releases, and the department's answers to the Joint Select Committee on AI's written questions of 18 September. Added from those answers that the institute had no early access to GPT-6 Astra, Fable 5.1 and Mythos 5.1, that the government has signed no AI-related memorandum with OpenAI or Google, and that the institute and its technical partners have accessed hundreds of AI models and systems since 1 June 2026. Answers from the Senate estimates hearings could not be read. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -40625,7 +40796,10 @@
         "r3-naaimes-best-practice",
         "au-charlton-afr-speech-2026",
         "au-disr-annual-report-2025-26",
-        "au-senate-estimates-eco-2026-10-29"
+        "au-senate-estimates-eco-2026-10-29",
+        "au-jsc-iq-029-2026",
+        "au-jsc-iq-032-2026",
+        "au-jsc-iq-033-2026"
       ],
       "people": [
         {
@@ -40969,13 +41143,16 @@
             "named_as": "Australia’s AI Safety Institute"
           }
         ],
-        "notes": "No access event is recorded: the sources do not establish access to a named model before its public release or beyond publicly available access. The MOU is 'a statement of intent and is not intended to have legal effect' and contains no access term; Anthropic's announcement commits it to joint safety and security evaluations with the institute. On 6 October 2026 Anthropic said it was 'finalizing an agreement with the AI Safety Institute to enable it to run its own independent evaluations of our models'; no report of its conclusion was found. On 18 September 2026 a deputy secretary of the department told a parliamentary committee that colleagues in the National Intelligence Community were working with the companies and the US government 'to make sure we secure the access that we need to do the testing and evaluation that we need'. No legal power: Australia has no AI act. At a Senate estimates hearing on 29 October 2026 (uncorrected proof Hansard) a deputy secretary said the institute was still working through the technical aspects of how Anthropic and Microsoft, with which it has MOUs, would give it access to frontier models. The General Manager said that in the meantime the institute reaches Anthropic models through its technical partners, and that it tested frontier models with those partners in June 2026; she took on notice which models, so no event is recorded.",
+        "notes": "No access event is recorded: the sources do not establish access to a named model before its public release or beyond publicly available access. The MOU is 'a statement of intent and is not intended to have legal effect' and contains no access term; Anthropic's announcement commits it to joint safety and security evaluations with the institute. On 6 October 2026 Anthropic said it was 'finalizing an agreement with the AI Safety Institute to enable it to run its own independent evaluations of our models'; no report of its conclusion was found. On 18 September 2026 a deputy secretary of the department told a parliamentary committee that colleagues in the National Intelligence Community were working with the companies and the US government 'to make sure we secure the access that we need to do the testing and evaluation that we need'. No legal power: Australia has no AI act. At a Senate estimates hearing on 29 October 2026 (uncorrected proof Hansard) a deputy secretary said the institute was still working through the technical aspects of how Anthropic and Microsoft, with which it has MOUs, would give it access to frontier models. The General Manager said that in the meantime the institute reaches Anthropic models through its technical partners, and that it tested frontier models with those partners in June 2026; she took on notice which models, so no event is recorded. In answers to written questions of 18 September 2026 from the Joint Select Committee on AI, the department says that the institute did not have early access to OpenAI's GPT-6 Astra or Anthropic's Fable 5.1 and Mythos 5.1, that the government has not signed an AI-related memorandum of understanding with OpenAI or Google, that the Australian Signals Directorate has provisioned access to restricted frontier capability such as Mythos to enable government testing supported by the institute, and that since starting operations on 1 June 2026 the institute and its technical partners have accessed hundreds of open-weight and closed-weight AI models and systems. The answers do not date the restricted access or establish that the institute itself received it, so no access event is recorded from them.",
         "source_ids": [
           "au-anthropic-mou-2026",
           "au-anthropic-news-2026",
           "au-forbes-2026",
           "au-jsc-ai-2026-09-18",
-          "au-senate-estimates-eco-2026-10-29"
+          "au-senate-estimates-eco-2026-10-29",
+          "au-jsc-iq-029-2026",
+          "au-jsc-iq-032-2026",
+          "au-jsc-iq-033-2026"
         ],
         "searches": [
           {
@@ -41283,6 +41460,10 @@
           {
             "date": "2026-12-01",
             "scope": "Post-release news re-check from 30 November 2026: the institute's page and overview, AI Malaysia news (11 September) and the Digital Ministry's releases (29 November). Dewan Rakyat proceedings of 30 November and 1 December could not be read. Nothing new on the institute was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-02",
+            "scope": "Post-release news re-check from 1 December 2026: the institute's page and overview, AI Malaysia news (newest 11 September), Ministry of Digital releases (29 November) and the Dewan Rakyat Hansard of 30 November; later sittings were not yet published. Nothing new on the institute was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -41653,6 +41834,10 @@
           {
             "date": "2026-12-01",
             "scope": "Post-release news re-check from 30 November 2026: IndiaAI news and research reports (not readable), MeitY announcements (27 November), acts and policies, and PIB releases to 1 December; MeitY's consultations page could not be read. Nothing new on the institute was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-02",
+            "scope": "Post-release news re-check from 1 December 2026: MeitY's What's New (newest 27 November) and PIB's MeitY releases (2 December). IndiaAI's news and research pages served only old copies, and MeitY's consultations page could not be read. Nothing new on the institute was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -42002,6 +42187,10 @@
           {
             "date": "2026-12-01",
             "scope": "Post-release news re-check from 30 November 2026: the ICT ministry's news (newest 30 November), policy documents and press releases, Cabinet briefs and the Senate order paper of 1 December. Nothing new on the institute was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-02",
+            "scope": "Post-release news re-check from 1 December 2026: the ICT ministry's news (newest 30 November) and policy documents, Cabinet briefs and despatches (newest readable 9 October) and the order papers of both houses of Parliament for 2 December. No adoption of the draft AI policy and no step to establish the institute was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -108156,6 +108345,30 @@
                 "id": "gb-access-gpt-6-astra"
               },
               "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-gpt-6-2-astra"
+              },
+              "epoch_model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-gpt-6-2-astra"
+              },
+              "epoch_model_date"
             ]
           ],
           "accessed": "2026-10-21"
@@ -110219,6 +110432,60 @@
             ]
           ],
           "accessed": "2026-11-16"
+        },
+        {
+          "text": "GPT-6 Astra,OpenAI,2026-09-03",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-gpt-6-2-astra"
+              },
+              "epoch_model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-gpt-6-2-astra"
+              },
+              "epoch_model_date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-gpt-6-2-astra"
+              },
+              "epoch_notable_model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-gpt-6-2-astra"
+              },
+              "epoch_notable_date"
+            ]
+          ],
+          "accessed": "2026-12-02"
         }
       ],
       "snapshot": {
@@ -131574,6 +131841,48 @@
             ]
           ],
           "accessed": "2026-11-30"
+        },
+        {
+          "text": "AISI, working in partnership with experts across government like the NCSC and the Defence Science and Technology Laboratory",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "national_partners",
+              "entries",
+              {
+                "id": "np-gb-dstl"
+              },
+              "name"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "national_partners",
+              "entries",
+              {
+                "id": "np-gb-dstl"
+              },
+              "relation"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "national_partners",
+              "entries",
+              {
+                "id": "np-gb-dstl"
+              },
+              "how"
+            ]
+          ],
+          "accessed": "2026-12-02"
         }
       ],
       "snapshot": {
@@ -133000,6 +133309,56 @@
             ]
           ],
           "accessed": "2026-12-01"
+        },
+        {
+          "text": "We evaluated a pre-deployment version of GPT-6.2 Astra from 10 to 13 November 2026, with GPT-6 Astra and GPT-5.6 Sol as comparators.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-gpt-6-2-astra"
+              },
+              "model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-gpt-6-2-astra"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-gpt-6-2-astra"
+              },
+              "kind"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-02"
         }
       ],
       "snapshot": {
@@ -133760,6 +134119,781 @@
                 "id": "related_bodies-f009b6b606135061809622af8bd139e4"
               },
               "role"
+            ]
+          ],
+          "accessed": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "gb-monitorability-blog-2026",
+      "url": "https://www.aisi.gov.uk/blog/how-ai-systems-are-becoming-harder-to-monitor",
+      "title": "How AI systems are becoming harder to monitor",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2026-12-02",
+      "accessed": "2026-12-02",
+      "language": "en",
+      "origin": "GB",
+      "output_role": "document",
+      "output_lineage": "monitorability-trends-2026",
+      "snapshot": {
+        "retrieved": "2026-12-02T21:17:05Z",
+        "sha256": "823031fe5162a156ece234eee9dc843699871791c9356030f48c59b14694dc19",
+        "text_sha256": "0ba17b5b6d6e3ecfbd3c6cba1a1dca5d86e203fd6cfba40741ed5da2871a5663",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "How AI systems are becoming harder to monitor",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "monitorability-trends-2026"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-02"
+        },
+        {
+          "text": "Dec 2, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "monitorability-trends-2026"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "monitorability-trends-2026"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-02"
+        },
+        {
+          "text": "Our pre-deployment testing indicates that several of the properties that make AI systems monitorable are weakening.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "monitorability-trends-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "monitorability-trends-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "gb-monitorability-report-2026",
+      "url": "https://cdn.prod.website-files.com/663bd486c5e4c81588db7a1d/6b103e9e47687edbfa151591_Monitorability%20Trends%20Technical%20Report.pdf",
+      "title": "Evidence & Trends in AI Monitorability",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2026-12-02",
+      "accessed": "2026-12-02",
+      "language": "en",
+      "origin": "GB",
+      "output_role": "document",
+      "output_lineage": "monitorability-trends-2026",
+      "snapshot": {
+        "retrieved": "2026-12-02T21:17:05Z",
+        "sha256": "23913303db9f08731cb9a88bf50fe0c38c113efef279501df931ebbb41cd7e24",
+        "text_sha256": "07b5915aebb2dfeca58af3698665e3620762a9f820821361498bd9ff3268e46c",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "UK AI Security Institute Model Transparency Team",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "monitorability-trends-2026"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "monitorability-trends-2026"
+              },
+              "credit",
+              "institute_id"
+            ]
+          ],
+          "accessed": "2026-12-02"
+        },
+        {
+          "text": "This technical report summarises the results of recent tests we have conducted, including on GPT-6 Astra, Gemini 4 Argon, Mythos 5.2 and GPT-6.2 Astra.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "monitorability-trends-2026"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "monitorability-trends-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "openai-card-gpt-6-2-astra",
+      "url": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol",
+      "title": "GPT-6.2 System Card",
+      "publisher": "OpenAI",
+      "type": "primary",
+      "published": "2026-11-17",
+      "accessed": "2026-12-02",
+      "language": "en",
+      "origin": "US",
+      "snapshot": {
+        "retrieved": "2026-12-02T21:17:05Z",
+        "sha256": "322c7a4bfc874c6976eb4d89f86dbc553de16f8bd27da3eff770af21bbbf8102",
+        "text_sha256": "3e17611aed91da15b95b88bfd7320f289d0e68995f9c7532196dc256f3ff65f0",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "As part of its ongoing partnership with OpenAI, the UK AI Security Institute (UK AISI), working with UK Government cyber subject matter experts, received early access to GPT-6.2 Astra for independent pre-deployment evaluation of its vulnerability identification capabilities.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-gpt-6-2-astra"
+              },
+              "model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-gpt-6-2-astra"
+              },
+              "developer"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-gpt-6-2-astra"
+              },
+              "kind"
+            ]
+          ],
+          "accessed": "2026-12-02"
+        },
+        {
+          "text": "Published November 17, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-02"
+        },
+        {
+          "text": "Today, we are releasing GPT-6.2 Astra and GPT-6.2 Sol, the most capable models we have deployed externally to date.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "gb-dsit-munich-speech-2025",
+      "url": "https://www.gov.uk/government/speeches/remarks-made-by-technology-secretary-peter-kyle-at-the-munich-security-conference",
+      "title": "Remarks made by Technology Secretary Peter Kyle at the Munich Security Conference",
+      "publisher": "Department for Science, Innovation and Technology",
+      "type": "primary",
+      "published": "2025-02-14",
+      "accessed": "2026-12-02",
+      "language": "en",
+      "origin": "GB",
+      "snapshot": {
+        "retrieved": "2026-12-02T21:17:05Z",
+        "sha256": "e5dd63f8c5df16c94f022378a7a851f111a2900d9c8db0989ffc7e8093d84556",
+        "text_sha256": "3199601d8598b278524079470c5a17b5e64fdff15c75da8d352fa20e5d1016fe",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "the Security Institute will collaborate with the Defence Science and Technology Laboratory, the Ministry of Defence’s science and technology organisation, to assess the dual-use scientific capabilities of frontier AI.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "national_partners",
+              "entries",
+              {
+                "id": "np-gb-dstl"
+              },
+              "name"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "national_partners",
+              "entries",
+              {
+                "id": "np-gb-dstl"
+              },
+              "what"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "national_partners",
+              "entries",
+              {
+                "id": "np-gb-dstl"
+              },
+              "relation"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "national_partners",
+              "entries",
+              {
+                "id": "np-gb-dstl"
+              },
+              "how"
+            ]
+          ],
+          "accessed": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "eu-draft-addendum-prohibited-ncii-2026",
+      "url": "https://ec.europa.eu/newsroom/dae/redirection/document/135633",
+      "title": "Draft Addendum to the Guidelines on prohibited artificial intelligence practices established by Regulation (EU) 2024/1689 (AI Act) in relation to AI systems generating non-consensual intimate material and child sexual abuse material",
+      "publisher": "European Commission",
+      "type": "primary",
+      "published": "2026-12-02",
+      "accessed": "2026-12-02",
+      "language": "en",
+      "origin": "EU",
+      "output_role": "document",
+      "output_lineage": "prohibited-practices-ncii-addendum-2026",
+      "snapshot": {
+        "retrieved": "2026-12-02T21:17:06Z",
+        "sha256": "0d01cce40240846dd245d925f0a9fc30212762f8a6c326484a0c88cc46aef5c5",
+        "text_sha256": "55b66d80b35297564b3b9b6fe94370226cc8ddf1a469b20fc6d8f79a83fb9cbc",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Artificial Intelligence Office\nArtificial Intelligence Regulation and Compliance",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "prohibited-practices-ncii-addendum-2026"
+              },
+              "attribution"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "prohibited-practices-ncii-addendum-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "prohibited-practices-ncii-addendum-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-02"
+        },
+        {
+          "text": "It aims to provide legal clarity on the scope of the new prohibitions and the responsibilities of providers and deployers",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "prohibited-practices-ncii-addendum-2026"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "eu-nudification-ban-2026",
+      "url": "https://digital-strategy.ec.europa.eu/en/news/eu-ban-ai-nudification-apps-starts-apply",
+      "title": "EU ban on AI ‘nudification' apps starts to apply",
+      "publisher": "European Commission",
+      "type": "primary",
+      "published": "2026-12-02",
+      "accessed": "2026-12-02",
+      "language": "en",
+      "origin": "EU",
+      "snapshot": {
+        "retrieved": "2026-12-02T21:17:06Z",
+        "sha256": "3815d7b6a6ab0cfa72130c5aaf3e04c39015900d889fcc21875131f6bf577ee4",
+        "text_sha256": "43da92724755c8fd98d307fc21c4a62ad9de466081699173bed165bca3a2c45b",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Publication 02 December 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "prohibited-practices-ncii-addendum-2026"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "prohibited-practices-ncii-addendum-2026"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-02"
+        },
+        {
+          "text": "To support implementation, the Commission has also published draft guidelines for stakeholder feedback until 8 January 2027.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "prohibited-practices-ncii-addendum-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-02"
+        }
+      ],
+      "output_role": "context"
+    },
+    {
+      "id": "kr-seminar-8-2026",
+      "url": "https://www.aisi.re.kr/kor/article/ATCL75b4fb0a5/137",
+      "title": "인공지능안전연구소 제8차 AI 안전 정책 연구 세미나 안내",
+      "title_en": "Korea AI Safety Institute's 8th AI safety policy research seminar: announcement",
+      "publisher": "Korea AI Safety Institute",
+      "type": "primary",
+      "published": "2026-11-27",
+      "accessed": "2026-12-02",
+      "language": "ko",
+      "origin": "KR",
+      "snapshot": {
+        "retrieved": "2026-12-02T21:17:07Z",
+        "sha256": "4495d66660064d91c6463e4a58e6ff2e8b879b46026654ef152a235d8c3063f6",
+        "text_sha256": "8347785a017bff5e0c7adf9262481f1f0e3e2d0142e5779da242315af2be2356",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "이번 세미나에서는 인공지능안전연구소에서 최근 수행한 민주주의와 의료 분야 AI 위험 분석 연구의 주요 결과와 시사점을 공유합니다.",
+          "gloss": "This seminar shares the main results and implications of the research on AI risk analysis in democracy and healthcare that the AI Safety Institute recently carried out.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-a6626464d3594111b0000f9895f4944a"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "au-jsc-iq-029-2026",
+      "url": "https://www.aph.gov.au/DocumentStore.ashx?id=15f951dc-9d9c-4514-9818-af763854322e",
+      "title": "AISI access (answer to question on notice IQ-029)",
+      "publisher": "Department of Industry, Science and Resources (Joint Select Committee on Artificial Intelligence)",
+      "type": "primary",
+      "accessed": "2026-12-02",
+      "language": "en",
+      "origin": "AU",
+      "snapshot": {
+        "retrieved": "2026-12-02T21:17:10Z",
+        "sha256": "bb90df4a74da6a09fe027221d52790f9e5371dfbbbbf704883c0fd794474e688",
+        "text_sha256": "cd2f477720067414194595b115058a32365a972acd32d16e367d9b44d20abecc",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "The Artificial Intelligence Safety Institute (AISI) did not have early access to OpenAI's GPT-6 Astra model and Anthropic's Fable 5.1 and Mythos 5.1 models.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "au-aisi"
+              },
+              "model_access",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-02"
+        },
+        {
+          "text": "18 September 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "au-aisi"
+              },
+              "model_access",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "au-jsc-iq-032-2026",
+      "url": "https://www.aph.gov.au/DocumentStore.ashx?id=d8c1810a-96df-44a7-9426-8b686a0ca85c",
+      "title": "MoU with Open AI and Google (answer to question on notice IQ-032)",
+      "publisher": "Department of Industry, Science and Resources (Joint Select Committee on Artificial Intelligence)",
+      "type": "primary",
+      "accessed": "2026-12-02",
+      "language": "en",
+      "origin": "AU",
+      "snapshot": {
+        "retrieved": "2026-12-02T21:17:11Z",
+        "sha256": "2a6889b6d7fffe79a0b197dee4ffa2d1238e7a5b2fb729fb21f505ba38b9f1ca",
+        "text_sha256": "bcaec0d81eb653ea1c1894dbd6857de3424f3e142c5bbdf1be65eaedb9991d74",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "The government has not signed an AI-related MoU with OpenAI or Google. The Australian Signals Directorate has provisioned access to restricted frontier capability, such as Mythos, to enable government testing of frontier capability supported by AISI.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "au-aisi"
+              },
+              "model_access",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "au-jsc-iq-033-2026",
+      "url": "https://www.aph.gov.au/DocumentStore.ashx?id=9ef4c7b6-45dc-4f44-b8b6-bfe13a753e11",
+      "title": "Emerging models tested (answer to question on notice IQ-033)",
+      "publisher": "Department of Industry, Science and Resources (Joint Select Committee on Artificial Intelligence)",
+      "type": "primary",
+      "accessed": "2026-12-02",
+      "language": "en",
+      "origin": "AU",
+      "snapshot": {
+        "retrieved": "2026-12-02T21:17:13Z",
+        "sha256": "541328fdd457d42548e8a9c1713b1456b9ee4896ebaf0724bc75a1adbe0500b4",
+        "text_sha256": "cf928fbf55ef2c3f79a666987f0b2254a4148a0a3d3fab4e45aca08e68783d1b",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Since commencing operations on 1 June 2026, the AI Safety Institute with technical partners has accessed hundreds of open-weight and closed-weight AI models and systems.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "au-aisi"
+              },
+              "model_access",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "no-digital-norway-ki-norge-2026",
+      "url": "https://digitalnorway.com/aktuelt/ki-norge-og-digital-norway-inngar-samarbeid-naturlig",
+      "title": "KI Norge og Digital Norway inngår samarbeid",
+      "title_en": "KI Norge and Digital Norway enter into cooperation",
+      "publisher": "Digital Norway",
+      "type": "primary",
+      "published": "2026-11-16",
+      "accessed": "2026-12-02",
+      "language": "no",
+      "origin": "NO",
+      "snapshot": {
+        "retrieved": "2026-12-02T21:17:15Z",
+        "sha256": "c5c9f6b830edb7401a6e514ba1edba525a71bd72d9c94894b2050ce278c17ec4",
+        "text_sha256": "4a26f442cdf8b0e67035ec4f9e720045844ac919300c43a1aee50a56dfcda91c",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "KI Norge og Digital Norway inngår samarbeid",
+          "gloss": "KI Norge and Digital Norway enter into cooperation",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "agreements",
+              {
+                "id": "agreements-a62f9883e18f4d42815e42c626007917"
+              },
+              "counterparty"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "agreements",
+              {
+                "id": "agreements-a62f9883e18f4d42815e42c626007917"
+              },
+              "participation"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "agreements",
+              {
+                "id": "agreements-a62f9883e18f4d42815e42c626007917"
+              },
+              "state"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "agreements",
+              {
+                "id": "agreements-a62f9883e18f4d42815e42c626007917"
+              },
+              "news"
+            ]
+          ],
+          "accessed": "2026-12-02"
+        },
+        {
+          "text": "16. nov. 2026",
+          "gloss": "16 Nov. 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "agreements",
+              {
+                "id": "agreements-a62f9883e18f4d42815e42c626007917"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-02"
+        },
+        {
+          "text": "I første omgang innebærer samarbeidet at KI Norge tar i bruk Digital Norways nasjonale, åpne og gratis kompetanseplattform som en kanal for veiledningen sin.",
+          "gloss": "In the first instance, the cooperation means that KI Norge uses Digital Norway's national, open and free competence platform as a channel for its guidance.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "agreements",
+              {
+                "id": "agreements-a62f9883e18f4d42815e42c626007917"
+              },
+              "scope"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "agreements",
+              {
+                "id": "agreements-a62f9883e18f4d42815e42c626007917"
+              },
+              "news"
+            ]
+          ],
+          "accessed": "2026-12-02"
+        },
+        {
+          "text": "Først ut er et kurs om kunstig intelligens i offentlige anskaffelser.",
+          "gloss": "First out is a course on artificial intelligence in public procurement.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "agreements",
+              {
+                "id": "agreements-a62f9883e18f4d42815e42c626007917"
+              },
+              "scope"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "agreements",
+              {
+                "id": "agreements-a62f9883e18f4d42815e42c626007917"
+              },
+              "news"
             ]
           ],
           "accessed": "2026-12-02"
