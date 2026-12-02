@@ -1738,6 +1738,17 @@ def layout_settled(page, timeout_ms: int = 10_000) -> None:
         raise AssertionError(f"the layout did not settle within {timeout_ms // 1000} s (fonts or frames pending)")
 
 
+def prepare_pointer_entry(page, target, *, scroll=None) -> None:
+    """Scrolling a trigger under a parked pointer can open its tip early; a further scroll over 8px hides it.
+    Reset before scrolling and settle before entry so hover fires a fresh mouseover to open the tip."""
+    page.mouse.move(0, 0)
+    if scroll is None:
+        target.scroll_into_view_if_needed()
+    else:
+        scroll()
+    layout_settled(page)
+
+
 def settle(page, state: str, arg=None, timeout_ms: int = 5_000) -> None:
     """Wait (bounded) for the state a step should reach. Only before an assertion of that same state: a timeout falls
     through, and the assertion after it reports what went wrong."""
@@ -3564,14 +3575,14 @@ def check_access_tips(page) -> list[str]:
         want, label = term.evaluate("n => n.dataset.tip || n.dataset.exp || n.getAttribute('aria-description') || ''"), term.inner_text()
         for how in ("focus", "hover", "tap"):
             page.keyboard.press("Escape")
-            page.mouse.move(0, 0)
-            term.scroll_into_view_if_needed()
+            prepare_pointer_entry(page, term)
             if how == "focus":
                 term.focus()
             elif how == "hover":
                 term.hover()
             else:
                 term.dispatch_event("click")
+            layout_settled(page)
             shown = page.evaluate("() => { const t = document.getElementById('tip'); return t && !t.hidden ? t.textContent : null; }")
             if shown != want:
                 errors.append(f"access tooltip {label!r} on {how} shows {shown!r}")
@@ -5093,9 +5104,9 @@ def check_clipped_card_name(page, card, *, interactive: bool) -> list[str]:
         errors.extend(card_head_space_errors(card.evaluate(CARD_HEAD_SPACE_JS)))
         if interactive:
             # Real hover exercises TIPSEL/tipText/showTip, not just an attribute.
-            page.mouse.move(0, 0)
-            card.evaluate("c => c.scrollIntoView({block: 'center'})")
+            prepare_pointer_entry(page, name, scroll=lambda: card.evaluate("c => c.scrollIntoView({block: 'center'})"))
             name.hover()
+            layout_settled(page)
             tip = page.locator('#tip')
             if not tip.is_visible() or tip.inner_text() != full_name:
                 errors.append("clipped heading does not display its full name in the page tooltip")
@@ -6083,9 +6094,10 @@ def check_access_fixes(browser, base_url: str) -> list[str]:
     page.evaluate("scrollTo(0, 0)")
     page.locator('#region-chips button[data-region="Europe"]').click()  # the term is in Europe's headline
     term = page.locator("#headline .hl-version.current abbr.g").first
-    term.scroll_into_view_if_needed()
+    prepare_pointer_entry(page, term)
     t = term.bounding_box()
     page.mouse.move(t["x"] + t["width"] / 2, t["y"] + t["height"] / 2)
+    layout_settled(page)
     tip = page.locator("#tip")
     b = tip.bounding_box() if tip.is_visible() else None
     if not b:
@@ -6104,10 +6116,11 @@ def check_access_fixes(browser, base_url: str) -> list[str]:
     page.set_viewport_size({"width": 800, "height": 220})
     phrase = page.locator('#world-rows .smark[data-state="confirmed"]').first
     # Long probe text exercises tooltip scrolling.
-    phrase.evaluate("n => { const long = Array(12).fill(n.dataset.tip || n.getAttribute('aria-description') || n.title).join(' '); n.dataset.tip = long; if (n.title) n.title = long; n.scrollIntoView({ block: 'center', behavior: 'instant' }); }")
-    page.wait_for_timeout(100)
+    phrase.evaluate("n => { const long = Array(12).fill(n.dataset.tip || n.getAttribute('aria-description') || n.title).join(' '); n.dataset.tip = long; if (n.title) n.title = long; }")
+    prepare_pointer_entry(page, phrase, scroll=lambda: phrase.evaluate("n => n.scrollIntoView({ block: 'center', behavior: 'instant' })"))
     p = phrase.bounding_box()
     page.mouse.move(p["x"] + 4, p["y"] + p["height"] / 2)
+    layout_settled(page)
     b = tip.bounding_box() if tip.is_visible() else None
     if not b:
         errors.append("tooltip: the Known activity explanation shows no tooltip at 800 x 220")
@@ -9899,11 +9912,7 @@ def check_funding_layout_states(page) -> list[str]:
             for action in ("hover", "focus", "tap"):
                 page.keyboard.press("Escape")
                 if action == "hover":
-                    # Hover is an entry from outside after the scroll has finished: the pointer left over the other chart's figure can
-                    # land on this one when the scroll centres it, and a scroll of more than 8px after the tip opened hides it with no new entry.
-                    page.mouse.move(0, 0)
-                    figure.scroll_into_view_if_needed()
-                    page.evaluate(settle)
+                    prepare_pointer_entry(page, figure)
                     figure.hover()
                 elif action == "focus":
                     figure.evaluate("n=>{n.blur();n.focus();}")
@@ -10776,10 +10785,12 @@ def interaction_pass(browser, base_url: str, dist: Path, data: dict, screenshots
         )
 
     version_link = page.locator('#updated a[href="#changes"]')
-    version_link.scroll_into_view_if_needed()
     for state in ("hover", "focus"):
         if state == "hover":
+            page.keyboard.press("Escape")
+            prepare_pointer_entry(page, version_link)
             version_link.hover()
+            layout_settled(page)
         else:
             page.mouse.move(0, 0)
             page.keyboard.press("Shift")
@@ -11126,9 +11137,9 @@ def interaction_pass(browser, base_url: str, dist: Path, data: dict, screenshots
     # Tooltip geometry after a previous tooltip elsewhere: 4px from the trigger, centred unless clamped.
     # A tooltip left near the right edge must not narrow the next one during measurement.
     page.evaluate("() => { const t = document.getElementById('tip'); t.style.left = (document.documentElement.clientWidth - 40) + 'px'; }")
-    page.mouse.move(0, 0)
-    term.scroll_into_view_if_needed()
+    prepare_pointer_entry(page, term)
     term.hover()
+    layout_settled(page)
     bad_tip = page.evaluate(
         """t => {
             const tip = document.getElementById('tip');

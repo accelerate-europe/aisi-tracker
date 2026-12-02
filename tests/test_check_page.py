@@ -65,6 +65,30 @@ assert(check().some(e => e.includes('overflow')));
     assert result.returncode == 0, result.stderr
 
 
+@pytest.mark.parametrize("custom_scroll", [False, True])
+def test_prepare_pointer_entry_resets_before_scroll_and_settles_after(monkeypatch, custom_scroll):
+    calls = []
+
+    class Mouse:
+        def move(self, x, y):
+            calls.append(("move", x, y))
+
+    class Page:
+        mouse = Mouse()
+
+    class Locator:
+        def scroll_into_view_if_needed(self):
+            calls.append(("scroll",))
+
+    page, target = Page(), Locator()
+    monkeypatch.setattr(check_page, "layout_settled", lambda settled_page: calls.append(("settle", settled_page)))
+    if custom_scroll:
+        check_page.prepare_pointer_entry(page, target, scroll=lambda: calls.append(("custom_scroll",)))
+    else:
+        check_page.prepare_pointer_entry(page, target)
+    assert calls == [("move", 0, 0), ("custom_scroll" if custom_scroll else "scroll",), ("settle", page)]
+
+
 @pytest.mark.parametrize("selector, fails", [
     (".wordmark:visited", True),
     ("a:visited", True),
