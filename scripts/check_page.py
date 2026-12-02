@@ -5355,7 +5355,7 @@ STICKY_FRAME_ERRORS_JS = r"""({bar, groups, heads}) => {
   for (const [i,h] of heads.entries()) {
     const column=`column ${h.left.toFixed(1)}..${h.right.toFixed(1)}`, band=h.edge+h.height;
     if(!h.visible && h.closeVisible) errors.push(`${column}: ${h.name} is hidden but its close still paints in the reading band`);
-    const following=heads.slice(i+1).filter(n=>overlaps(h,n) && n.top<band && n.bottom>h.edge && n.end>h.edge);
+    const following=heads.slice(i+1).filter(n=>overlaps(h,n) && n.top<band && n.bottom>h.edge); // a later head with pixels in the band, also while it releases
     // The full pinned band catches a departing strip even when a gap separates the actual head boxes.
     if(h.top<=h.edge+1 && h.bottom>h.edge && h.visible) {
       for(const n of following.filter(n=>n.visible)) errors.push(`${column}: ${h.name} leaves visible pixels above ${n.name} in reading band ${h.edge}..${band}`);
@@ -5386,13 +5386,15 @@ STICKY_SCAN_JS = r"""async ({selector}) => {
     const heads=[];
     // Independent inventory: a missing page selector must not remove that kind of head from the gate.
     for(const h of document.querySelectorAll('.fn-phone-head, .fn-table > thead, table.world > thead, .fund-axis, .cards .card > .top, .card.mini[open] > summary, .fund-detail[open] > summary, .fn-detail-top, .record-top')) {
-      const owner=h.parentElement,b=rect(owner),r=rect(h);
+      // A sticky head releases when its bottom margin meets its container's content edge (CSS position: sticky).
+      const owner=h.parentElement,b=rect(owner),r=rect(h),oc=getComputedStyle(owner);
+      const contentEnd=b.bottom-parseFloat(oc.paddingBottom)-parseFloat(oc.borderBottomWidth)-Math.max(0,parseFloat(getComputedStyle(h).marginBottom)||0);
       if(!r.height || !r.width || b.bottom<=edge || b.top>=innerHeight)continue;
       const scrollport=owner.matches('.record') && getComputedStyle(owner).overflowY!=='visible';
       const title=h.querySelector('.name, .panel-identity, .fund-bar-head')?.textContent || h.textContent;
       const close=h.matches('summary') && owner.querySelector(':scope > .fold-close'), c=close && rect(close);
       heads.push({name:(owner.id || owner.dataset.kind || owner.className)+' / '+title.trim().replace(/\s+/g,' ').slice(0,100),
-        left:b.left,right:b.right,start:b.top,end:b.bottom,top:r.top,bottom:r.bottom,height:r.height,
+        left:b.left,right:b.right,start:b.top,end:contentEnd,top:r.top,bottom:r.bottom,height:r.height,
         edge:scrollport?Math.max(edge,b.top+owner.clientTop):edge,visible:shown(h),
         closeVisible:!!c && shown(close) && c.top<edge+r.height && c.bottom>edge});
     }
@@ -5421,7 +5423,7 @@ def check_sticky_stack(browser, base_url: str) -> list[str]:
     for width in (1440, 1000, 390, 320):
         page = browser.new_page(viewport={"width": width, "height": 900})
         try:
-            hydrated(page, base_url)
+            hydrated(page, base_url, fn_view="default")  # the grouped view the page opens on; the grid is opened below
             page.evaluate("document.fonts.ready")
             # Make the final group's end reachable; this changes no content or head geometry above it.
             page.evaluate("""() => { const tail=document.createElement('div'); tail.style.height=innerHeight+'px'; tail.setAttribute('aria-hidden','true'); document.body.appendChild(tail); }""")
