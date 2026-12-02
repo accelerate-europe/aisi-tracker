@@ -1675,11 +1675,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (!tipFor || !tip || tip.hidden) return;
     var trigger = tipFor, interactive = linkedTip(trigger), links = [].slice.call(tip.querySelectorAll('a[href]:not([tabindex="-1"])'));
     if (e.key === "Escape") {
-      // Only a source list the reader is in (focus on its group or a link inside) takes Escape for itself; any other tip
-      // closes and lets Escape go on to close the record or panel beneath, as before.
+      // Only a source list the reader is in (focus on its group or a link inside) takes Escape here; any other tip is left
+      // to the bubbling handler below, after records and panels have seen it open, as before citation groups.
       var inside = tip.contains(document.activeElement);
-      if (trigger.matches(".cite-group") && (inside || document.activeElement === trigger)) { e.preventDefault(); e.stopImmediatePropagation(); }
-      hideTip(); if (inside && interactive) focusTipTrigger(trigger); // focus never stays on a link of a hidden tip
+      if (trigger.matches(".cite-group") && (inside || document.activeElement === trigger)) { e.preventDefault(); e.stopImmediatePropagation(); hideTip(); if (inside) focusTipTrigger(trigger); }
     }
     else if (e.key === "Tab" && interactive && links.length) {
       if (e.target === trigger && !e.shiftKey) { e.preventDefault(); links[0].focus(); }
@@ -1700,6 +1699,11 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     else if (e.target !== document || Math.abs(window.scrollY - tipY) > 8) hideTip();
   }, { passive: true, capture: true });
   window.addEventListener("hashchange", hideTip); window.addEventListener("popstate", hideTip);
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape" || !tipFor || !tip || tip.hidden) return;
+    var trigger = tipFor, inside = tip.contains(document.activeElement); hideTip();
+    if (inside && linkedTip(trigger)) focusTipTrigger(trigger); // focus never stays on a link of a hidden tip
+  });
   document.addEventListener("pointerdown", function (e) { if (tipFor && !(e.target instanceof Node && (tip.contains(e.target) || tipFor.contains(e.target)))) hideTip(); }, { capture: true });
   // Separator dots are drawn by CSS (principle: Separator dots); a gap before each later item holds the space and its room.
   function sepGap() { return el("span", "sep-gap", " "); }

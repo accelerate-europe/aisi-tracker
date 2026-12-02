@@ -5650,11 +5650,13 @@ def check_group_rows(browser, base_url: str) -> list[str]:
               const prev = all[all.indexOf(s) - 1];
               if (!s || !prev) return false;
               const nav = document.querySelector('.secnav').getBoundingClientRect().bottom;
-              scrollTo(0, s.getBoundingClientRect().top + scrollY - nav - 4); prev.focus({ preventScroll: true }); return true; }""", selector)
+              scrollTo(0, s.getBoundingClientRect().top + scrollY - nav - 4); prev.focus({ preventScroll: true }); return prev.matches('.cite-group') ? 'group' : true; }""", selector)
             if not got:
                 errors.append(f"{width}px: cannot check funding {selector} focus by Tab: no control or preceding Tab stop")
             else:
                 page.wait_for_timeout(100)
+                if got == "group":
+                    page.keyboard.press("Escape")  # focus opened the group's source list, which Tab enters first (principle Citations)
                 page.keyboard.press("Tab")
                 page.wait_for_timeout(200)
                 got = page.evaluate("""selector => { const a = document.activeElement, s = document.querySelector('#fund-rows '+selector), row = document.querySelector('.group-nav:has(a[href="#testing"])').getBoundingClientRect();
