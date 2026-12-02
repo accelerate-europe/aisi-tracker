@@ -22,10 +22,13 @@ import time
 import uuid
 from datetime import datetime
 from pathlib import Path
+from urllib.parse import urlsplit
 
 try:
+    from . import zenodo_metadata as zm
     from .versioning import parse_version, require_release
 except ImportError:
+    import zenodo_metadata as zm
     from versioning import parse_version, require_release
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -100,15 +103,24 @@ def read_token(path: Path) -> str:
     return token
 
 
+def archive_missing(result, version: str) -> bool:
+    last_line = next((line.strip() for line in reversed(result.stderr.splitlines()) if line.strip()), "")
+    return result.returncode == 2 and re.fullmatch(
+        r"refused: 0 Zenodo versions of concept \d+ carry version "
+        + re.escape(repr(version)) + r"; expected one", last_line) is not None
+
+
 class ReleaseAfter:
-    def __init__(self, *, root, act, work, runner, token_file, sleep, clock):
+    def __init__(self, *, root, act, work, runner, token_file, sleep, clock, publish_draft=None, expect_digest=None):
         self.root, self.act, self.work = root, act, work
         self.runner, self.token_file = runner, token_file
         self.sleep, self.clock = sleep, clock
+        self.publish_draft = publish_draft
+        self.expect_digest = expect_digest
         self.step = 0
         self.precondition = 1
         self.outcomes = {}
-        # Even an inherited token must not reach read-only helpers or git.
+        # Only the explicitly authenticated Zenodo helpers receive the token.
         self.env = dict(os.environ)
         inherited = self.env.pop("ZENODO_TOKEN", "")
         self.secrets = [inherited] if inherited else []
@@ -209,7 +221,135 @@ class ReleaseAfter:
         self.outcome(outcome)
         return datetime.fromisoformat(release["publishedAt"].replace("Z", "+00:00")).timestamp()
 
-    def zenodo(self, version, published):
+    def github_json(self, path, *, paginate=False):
+        command = ["gh", "api", path] + (["--paginate", "--slurp"] if paginate else [])
+        result = self.call(command, allowed=(0, 1, 4), echo=False)
+        if result.returncode:
+            raise Refusal(result.stderr.strip() or f"gh api exited {result.returncode}")
+        value = json.loads(result.stdout)
+        if paginate:
+            if not isinstance(value, list) or not all(isinstance(page, list) for page in value):
+                raise Refusal("unexpected paginated GitHub response shape")
+            return [item for page in value for item in page]
+        return value
+
+    def webhook_diagnosis(self, repository, tag):
+        # These are GETs only. Never redeliver a webhook or delete/re-create a release:
+        # Zenodo can retain the hidden draft after either operation fails.
+        try:
+            repo = urlsplit(repository)
+            if repo.scheme != "https" or repo.netloc != "github.com" or len(repo.path.strip("/").split("/")) != 2:
+                raise Refusal("dataset.repository is not a GitHub repository URL")
+            base = f"repos/{repo.path.strip('/')}/hooks"
+            hooks = self.github_json(base, paginate=True)
+            zenodo = [h for h in hooks if h.get("name") == "zenodo" or
+                      urlsplit(h.get("config", {}).get("url", "")).hostname == "zenodo.org"]
+            if not zenodo:
+                self.say("  GitHub webhook: could not check: no Zenodo hook visible (repository admin rights may be needed)")
+                return
+            deliveries = []
+            for hook in zenodo:
+                path = f"{base}/{hook['id']}/deliveries"
+                deliveries.extend((d, path) for d in self.github_json(path, paginate=True) if d["event"] == "release")
+            # Delivery summaries do not identify the tag; confirm it from the request payload.
+            for delivery, path in sorted(deliveries, key=lambda item: (item[0]["delivered_at"], item[0]["id"]), reverse=True):
+                detail = self.github_json(f"{path}/{delivery['id']}")
+                payload = detail["request"]["payload"]
+                if payload["release"]["tag_name"] == tag and payload["action"] in ("published", "released"):
+                    self.say(f"  GitHub webhook: release {tag}, delivery {delivery['id']}, HTTP {detail['status_code']} at {detail['delivered_at']}")
+                    return
+            self.say(f"  GitHub webhook: no delivery for release {tag} found in the available history")
+        except (Refusal, ValueError, KeyError, TypeError, AttributeError) as exc:
+            self.say(f"  GitHub webhook: could not check: {exc} (repository admin rights may be needed)")
+
+    def source_archive(self, repository, tag):
+        # A fresh directory avoids reusing a stale archive on a later recovery attempt.
+        folder = Path(tempfile.mkdtemp(prefix="archive-", dir=self.work))
+        self.call(["gh", "release", "download", tag, "--repo", repository,
+                   "--archive=zip", "--dir", str(folder)])
+        files = list(folder.iterdir())
+        if len(files) != 1 or files[0].is_symlink() or not files[0].is_file() or files[0].suffix != ".zip":
+            raise Refusal("archive download did not produce exactly one source zip")
+        archive, = files
+        return archive
+
+    def missing_archive(self, dataset, tag, token):
+        self.say("  Missing Zenodo archive: diagnosing without creating a version or changing drafts")
+        self.webhook_diagnosis(dataset["repository"], tag)
+        if not self.act:
+            reason = "dry run reads no token"
+            if self.token_file is None:
+                reason += "; no token file given"
+            self.say(f"  Zenodo drafts: could not check: {reason}")
+            raise Refusal("Zenodo archive missing; draft diagnosis needs --act and --token-file")
+        if token is None:
+            self.say("  Zenodo drafts: could not check: no token file given")
+            raise Refusal("Zenodo archive missing; no token for draft diagnosis")
+        command = UV + ["scripts/zenodo_metadata.py", "--drafts"]
+        try:
+            result = self.call(command, allowed=(0, 2), token=token, echo=False)
+            if result.returncode:
+                raise Refusal(result.stderr.strip() or "draft lookup failed")
+            drafts = json.loads(result.stdout)
+            concept = zm.concept_id(dataset["doi"])
+            if not isinstance(drafts, list) or any(zm.draft_identity(d)[1] != concept for d in drafts):
+                raise Refusal("unexpected draft lookup shape or concept")
+        except (Refusal, zm.Refusal, ValueError, KeyError, TypeError) as exc:
+            self.say(f"  Zenodo drafts: could not check: {exc}")
+            raise Refusal("Zenodo archive missing; draft lookup could not be completed") from None
+        if not drafts:
+            self.say(f"  Zenodo drafts: no draft found for concept {concept}")
+            raise Refusal("Zenodo archive missing; no existing draft to publish")
+        digests = {str(draft["id"]): zm.draft_digest(draft) for draft in drafts}
+        for draft in drafts:
+            self.say(f"  Zenodo drafts: draft found: {draft['id']}")
+            self.say(f"    concept id: {concept}")
+            self.say(f"    diagnosis digest (sha256): {digests[str(draft['id'])]}")
+            metadata = draft.get("metadata", {})
+            if not isinstance(metadata, dict):
+                metadata = {}
+            for field in ("version", "title", "publication_date", "creators", "rights", "related_identifiers"):
+                self.say(f"    {field}: {json.dumps(metadata.get(field), ensure_ascii=False)}")
+            files = draft.get("files")
+            entries = files.get("entries") if isinstance(files, dict) else None
+            if isinstance(entries, dict):
+                for name, entry in sorted(entries.items()):
+                    self.say(f"    file {name}: {json.dumps(entry, ensure_ascii=False)}")
+            else:
+                self.say("    files: unexpected shape (need files.entries with size and checksum)")
+        archive, fingerprint = None, None
+        try:
+            archive = self.source_archive(dataset["repository"], tag)
+            fingerprint = zm.archive_fingerprint(archive)
+            self.say(f"  GitHub source archive: {fingerprint[0]} bytes, {fingerprint[1]}")
+        except (Refusal, OSError) as exc:
+            archive = None
+            self.say(f"  Archive comparison: could not check: {exc}")
+        checks = {}
+        for draft in drafts:
+            errors = zm.draft_mismatches(draft, concept, dataset["version"], dataset["repository"], fingerprint)
+            checks[str(draft["id"])] = errors
+            self.say(f"  Draft {draft['id']} comparison: " + ("; ".join(errors) if errors else "version, release tag URL and archive match"))
+            if not self.publish_draft:
+                self.say("  To explicitly confirm publishing this draft (all comparisons must pass), rerun:")
+                self.command(UV + ["scripts/release_after.py", "--act", "--work", str(self.work),
+                                   "--token-file", str(self.token_file), "--publish-draft", str(draft["id"]),
+                                   "--expect-digest", digests[str(draft["id"])]])
+        if not self.publish_draft:
+            raise Refusal("Zenodo archive missing; publishing an existing draft needs explicit --publish-draft <id> --expect-digest <hex>")
+        if self.publish_draft not in checks:
+            raise Refusal(f"draft {self.publish_draft} is not a draft found for concept {concept}")
+        if digests[self.publish_draft] != self.expect_digest:
+            raise Refusal("draft changed since the diagnosis you confirmed; review the new diagnosis")
+        if checks[self.publish_draft]:
+            raise Refusal("draft not published: " + "; ".join(checks[self.publish_draft]))
+        # Carry the owner's confirmed digest through both the rerun and the helper's final read.
+        # It never creates versions, deletes/discards drafts or files, or redelivers webhooks.
+        self.call(UV + ["scripts/zenodo_metadata.py", "--publish-draft", self.publish_draft,
+                        "--archive", str(archive), "--expect-digest", self.expect_digest], token=token)
+
+    def zenodo(self, dataset, tag, published):
+        version = dataset["version"]
         token = None
         if self.act:
             token = read_token(self.token_file)
@@ -227,14 +367,24 @@ class ReleaseAfter:
             self.outcome("would run (after the GitHub release: wait for Zenodo to archive it, diff, --apply, verify)")
             return
         result = self.call(diff, allowed=(0, 1, 2))
-        missing = re.compile(r"refused: 0 Zenodo versions of concept \d+ carry version "
-                             + re.escape(repr(version)) + r"; expected one\s*\Z")
         deadline = self.clock() + 600
         while result.returncode == 2:
             fresh = published is not None and 0 <= self.clock() - published < 600
-            last_line = next((line.strip() for line in reversed(result.stderr.splitlines()) if line.strip()), "")
-            if not missing.fullmatch(last_line) or not fresh or self.clock() + 30 > deadline:
-                self.failed(diff, result, "Zenodo refused or its version did not appear within ten minutes")
+            if not archive_missing(result, version):
+                self.failed(diff, result, "Zenodo refused")
+            if not self.act or self.publish_draft or not fresh or self.clock() + 30 > deadline:
+                self.missing_archive(dataset, tag, token)
+                # Publication can precede visibility in the version listing. Wait only for that
+                # exact absence, without diagnosing again or repeating the publish action.
+                for waited in range(0, zm.LAG_SECONDS + 1, 30):
+                    result = self.call(diff, allowed=(0, 1, 2))
+                    if not archive_missing(result, version) or waited == zm.LAG_SECONDS:
+                        break
+                    self.say("  Published draft is not yet listed; waiting 30 s")
+                    self.sleep(30)
+                if result.returncode == 2:
+                    self.failed(diff, result, "published draft could not be verified; inspect Zenodo before rerunning")
+                break
             self.say("  Zenodo has not archived the new release; waiting 30 s")
             self.sleep(30)
             result = self.call(diff, allowed=(0, 1, 2))
@@ -326,7 +476,7 @@ class ReleaseAfter:
                 raise Refusal("release_tag.py did not print one tag")
             published = self.github_release(tag, sha, notes)
             self.begin(4)
-            self.zenodo(version, published)
+            self.zenodo(data["dataset"], tag, published)
             self.begin(5)
             fetch = ["git", "fetch", "origin", "--tags"]
             if self.act:
@@ -337,7 +487,7 @@ class ReleaseAfter:
                 self.outcome("would run (fetch tags)")
             self.begin(6)
             self.development(version)
-        except (Refusal, OSError, ValueError, KeyError, TypeError) as exc:
+        except (Refusal, zm.Refusal, OSError, ValueError, KeyError, TypeError) as exc:
             if self.step:
                 self.outcomes[self.step] = f"{'stopped' if self.act else 'would refuse'} ({exc})"
                 self.say(f"STOPPED at step {self.step} ({STEPS[self.step - 1]}): {exc}", error=True)
@@ -354,15 +504,26 @@ def main(argv=None, *, root=ROOT, runner=subprocess.run, sleep=time.sleep, clock
     parser.add_argument("--act", action="store_true", help="perform the plan, leaving development changes staged")
     parser.add_argument("--work", type=Path, help="notes and development worktree directory (required with --act; dry-run default: a new temporary path)")
     # The owner names the token file on each run, so the repository carries no host's private path.
-    parser.add_argument("--token-file", type=Path, help="file holding ZENODO_TOKEN=... (required with --act; read only for the Zenodo apply)")
+    parser.add_argument("--token-file", type=Path, help="file holding ZENODO_TOKEN=... (required with --act; never read in a dry run)")
+    parser.add_argument("--publish-draft", metavar="ID", help="explicitly confirm publishing a matching existing Zenodo draft (requires --act and --token-file)")
+    parser.add_argument("--expect-digest", metavar="HEX", help="SHA-256 from the diagnosis you confirmed (required with --publish-draft)")
     args = parser.parse_args(argv)
+    if (args.publish_draft is None) != (args.expect_digest is None):
+        parser.error("--publish-draft and --expect-digest must be given together")
+    if args.expect_digest is not None and not re.fullmatch(r"[0-9a-f]{64}", args.expect_digest):
+        parser.error("--expect-digest needs a lowercase SHA-256 hex digest")
+    if args.publish_draft and (not args.act or args.token_file is None):
+        parser.error("--publish-draft requires --act and --token-file")
+    if args.publish_draft is not None and not args.publish_draft.isdecimal():
+        parser.error("--publish-draft needs a numeric record id")
     if args.act and args.work is None:
         parser.error("--act requires --work")
     if args.act and args.token_file is None:
         parser.error("--act requires --token-file")
     work = args.work or Path(tempfile.gettempdir()) / f"aisi-release-{uuid.uuid4().hex}"
     return ReleaseAfter(root=Path(root), act=args.act, work=work.absolute(), runner=runner,
-                        token_file=args.token_file, sleep=sleep, clock=clock).run()
+                        token_file=args.token_file, sleep=sleep, clock=clock,
+                        publish_draft=args.publish_draft, expect_digest=args.expect_digest).run()
 
 
 if __name__ == "__main__":
