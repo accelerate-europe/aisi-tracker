@@ -72,13 +72,15 @@ def test_line_boxes_keep_pitch_inputs_and_report_tallest_fragment():
     )
 
 
-def test_hit_height_includes_offset_translated_pseudo_and_label_without_label_gap():
+def test_hit_height_includes_reachable_translated_pseudo_and_label_without_label_gap():
     result = javascript("""
       const target = {left: 100, right: 120, top: 100, bottom: 120};
       const pseudo = pseudoBounds(target, {left: '50px', width: '44px', top: '-10px', bottom: 'auto', height: '28px', minHeight: '0px', boxSizing: 'border-box'}, -6, -22);
+      const control = {contains: n => n === control}, document = {elementFromPoint: () => control};
+      const boxes = [target, ...reachableExtension(control, target, pseudo, [])];
       const label = {top: 200, bottom: 244};
-      return {pseudo, targetHeight: unionHeight([target, pseudo]),
-        labelledHeight: Math.max(unionHeight([target, pseudo]), unionHeight([label]))};
+      return {pseudo, targetHeight: unionHeight(boxes),
+        labelledHeight: Math.max(unionHeight(boxes), unionHeight([label]))};
     """)
     assert result == {"pseudo": {"left": 128, "right": 172, "top": 84, "bottom": 112}, "targetHeight": 36, "labelledHeight": 44}
 
@@ -91,9 +93,67 @@ def test_pseudo_height_counts_content_box_edges_minimum_and_bottom_offset():
     """) == {"left": 105, "right": 125, "top": 99, "bottom": 125}
 
 
-def test_before_credit_keeps_the_original_span():
-    # ::before keeps the measure it had before ::after was hit-tested: a disjoint extension still counts the gap.
-    assert javascript('return spanHeight(data);', [{'top': 100, 'bottom': 120}, {'top': 130, 'bottom': 150}]) == 50
+@pytest.mark.parametrize('pseudo', ['::before', '::after'])
+@pytest.mark.parametrize('anchor', ['start', 'end'])
+@pytest.mark.parametrize('fault, expected', [
+    ('none', 44), ('covered', 20), ('disjoint', 40), ('scaled', 20), ('rotated', 20), ('own-large', 44),
+])
+def test_pseudo_hit_measure_credits_only_reachable_area_and_restores_scroll(pseudo, anchor, fault, expected):
+    fixture = '''
+      const eps = .5, minimum = 44, w = {visible: () => true}, scrolls = [], hits = [];
+      const parent = {parentElement: null, scrollLeft: 10, scrollTop: 25,
+        scrollTo({left, top}) { this.scrollLeft = left; this.scrollTop = top; }};
+      const e = {parentElement: parent, clientLeft: 2, clientTop: 2, contains: n => n === e,
+        getBoundingClientRect() {
+          const left = 130 - parent.scrollLeft, top = 500 - parent.scrollTop;
+          const height = data.fault === 'own-large' ? 44 : 20;
+          return {left, top, right: left + 20, bottom: top + height, width: 20, height};
+        },
+        scrollIntoView(options) { scrolls.push(options); parent.scrollLeft = 30; parent.scrollTop = 400; }};
+      const controls = [e], style = () => ({borderRightWidth: '2px', borderBottomWidth: '2px'});
+      const getComputedStyle = (target, pseudo) => {
+        if (pseudo !== data.pseudo) return {content: 'none'};
+        const start = data.anchor === 'start', translation = start ? -22 : 22;
+        const s = {position: 'absolute', content: '""', display: 'block', visibility: 'visible', pointerEvents: 'auto',
+          boxSizing: 'border-box', width: '44px', height: '44px',
+          top: start ? '8px' : 'auto', left: start ? '8px' : 'auto',
+          bottom: start ? 'auto' : '8px', right: start ? 'auto' : '8px',
+          transform: `matrix(1,0,0,1,${translation},${translation})`};
+        if (data.fault === 'disjoint') Object.assign(s, {top: '28px', left: '-2px', bottom: 'auto', right: 'auto',
+          width: '20px', height: '20px', transform: 'none'});
+        if (data.fault === 'scaled') s.transform = 'matrix(2,0,0,2,0,0)';
+        if (data.fault === 'rotated') s.transform = 'matrix(0,1,-1,0,0,0)';
+        return s;
+      };
+      class DOMMatrix {
+        constructor(value = 'matrix(1,0,0,1,0,0)') {
+          [this.a, this.b, this.c, this.d, this.e, this.f] = value.slice(7, -1).split(',').map(Number);
+        }
+      }
+      const cover = {}, document = {elementFromPoint: (x, y) => {
+        hits.push([x, y]);
+        if (data.fault === 'covered') return cover;
+        // The extension as laid out: ::before from the border box, ::after from the padding edge (2px borders), so
+        // start-anchored boxes sit 2px earlier for ::before and end-anchored ones 2px later.
+        const shift = data.pseudo === '::before' ? (data.fault === 'disjoint' || data.anchor === 'start' ? -2 : 2) : 0;
+        x -= shift; y -= shift;
+        const inside = data.fault === 'disjoint' ? x >= 100 && x < 120 && y >= 130 && y < 150 :
+          x >= 88 && x < 132 && y >= 88 && y < 132;
+        return inside ? e : null;
+      }};
+    '''
+    # Keep pseudo selection in the regression so geometric shortcuts cannot bypass the probes.
+    start = MEASURE.index('    const height = Math.max(...[e,')
+    end = MEASURE.index('    if (height + eps < minimum)', start)
+    result = javascript(MEASURE[start:end] + '''
+      return {height, scrolls, restored: [parent.scrollLeft, parent.scrollTop], probed: hits.length > 0};
+    ''', {'pseudo': pseudo, 'anchor': anchor, 'fault': fault}, source=RULE_HELPERS + fixture)
+    assert result == {
+        'height': expected,
+        'scrolls': [] if fault == 'own-large' else [{'block': 'center', 'inline': 'center', 'behavior': 'instant'}],
+        'restored': [10, 25],
+        'probed': fault in ('none', 'covered', 'disjoint'),
+    }
 
 
 def test_hit_union_does_not_credit_unreachable_gaps():

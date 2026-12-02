@@ -40,8 +40,7 @@ def info_styles():
     return ':root {\n' + tokens + '\n}\n' + '\n'.join(line for line in lines if line.startswith(prefixes))
 
 
-# Only the (i)'s ::after extension is hit-tested; ::before (links, terms) keeps its geometric credit, as before.
-@pytest.mark.parametrize('pseudo', ['after'])
+@pytest.mark.parametrize('pseudo', ['before', 'after'])
 def test_walk_credits_only_reachable_pseudo_extensions(tmp_path, pseudo):
     markup = '''<!doctype html><html data-js><head><link rel="icon" href="data:,"><style>
       :root { --hit:44px; --info-hit:44px; --muted:black; --weight-body:400; }
@@ -53,6 +52,9 @@ def test_walk_credits_only_reachable_pseudo_extensions(tmp_path, pseudo):
       #parent { position:absolute; top:300px; left:100px; width:20px; height:20px; overflow:hidden; }
       #parent-clipped { position:relative; left:0; }
       #far { top:1500px; }
+      /* 22px tall with its border; the 42px extension from top:0 reaches 44px only from the padding edge. */
+      #bordered { top:460px; border-top:2px solid black; }
+      #bordered::PSEUDO { top:0; left:0; height:42px; transform:none; }
       INFO_STYLES
       #real-info { position:absolute; top:380px; left:100px; }
     </style></head><body>
@@ -60,12 +62,13 @@ def test_walk_credits_only_reachable_pseudo_extensions(tmp_path, pseudo):
       <button id="covered" class="probe">X</button><button id="cover" aria-label="cover"></button>
       <div id="parent"><button id="parent-clipped" class="probe">X</button></div>
       <button id="real-info" class="info"><span class="info-letter">i</span></button>
-      <button id="far" class="probe">X</button>
+      <button id="far" class="probe">X</button><button id="bordered" class="probe">X</button>
     </body></html>'''.replace('PSEUDO', pseudo).replace('INFO_STYLES', info_styles())
     _, findings = walk_fixture(tmp_path, markup)
     # findings.json groups findings; each example starts with the failing element's label.
     labels = {example.split(': ', 1)[0] for f in findings if f['rule'] == 'hit-size' for example in f['examples']}
-    assert labels == {'clipped', 'parent-clipped', 'covered', 'cover'}, findings
+    # Hit-testing only removes credit: ::before keeps its border-box origin, so the bordered probe still falls short.
+    assert labels == {'clipped', 'parent-clipped', 'covered', 'cover'} | ({'bordered'} if pseudo == 'before' else set()), findings
     assert not [f for f in findings if f['rule'] in ('page-error', 'console-error')], findings
 
 

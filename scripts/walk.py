@@ -149,8 +149,6 @@ RULE_HELPERS = r"""
     }
     return height;
   };
-  // The original measure for ::before credit: the full span from the highest top to the lowest bottom, gaps included.
-  const spanHeight = boxes => Math.max(...boxes.map(r => r.bottom)) - Math.min(...boxes.map(r => r.top));
   const pseudoBounds = (r, s, translateY, translateX = 0) => {
     const number = v => parseFloat(v) || 0;
     const extra = s.boxSizing === 'border-box' ? 0 :
@@ -426,29 +424,31 @@ MEASURE = "key => {\n" + RULE_HELPERS + r"""
     document.body.append(probe); const minimum = probe.getBoundingClientRect().width; probe.remove();
     if (!token || !minimum || !probe.style.width) { add('hit-size', e, 'missing or invalid computed --hit'); continue; }
     const height = Math.max(...[e, ...Array.from(e.labels || [])].filter(w.visible).map(target => {
+      const r0 = target.getBoundingClientRect();
+      if (r0.height + eps >= minimum) return r0.height;
       const extended = pseudo => {
         const extension = getComputedStyle(target, pseudo);
         return extension.position === 'absolute' && !['none', 'normal'].includes(extension.content) &&
           extension.display !== 'none' && extension.visibility === 'visible' && extension.pointerEvents !== 'none' ? extension : null;
       };
-      // ::before, the links' and terms' extension, is credited from its geometry as before this change.
-      const r0 = target.getBoundingClientRect(), before = extended('::before'), boxes0 = [r0];
-      if (before) boxes0.push(pseudoBounds(r0, before, (before.transform === 'none' ? new DOMMatrix() : new DOMMatrix(before.transform)).f));
-      const after = extended('::after');
-      if (!after || spanHeight(boxes0) + eps >= minimum) return spanHeight(boxes0);
-      // ::after, the (i)'s extension, counts only where hit-testing proves it reachable (on screen; scrolls are restored).
+      const extensions = ['::before', '::after'].map(pseudo => [pseudo, extended(pseudo)]).filter(([, s]) => s);
+      if (!extensions.length) return r0.height;
+      // Both pseudo-elements count only where hit-testing proves them reachable on screen.
       const scrolls = [];
       for (let a = target.parentElement; a; a = a.parentElement) scrolls.push([a, a.scrollLeft, a.scrollTop]);
-      target.scrollIntoView({block: 'center', inline: 'center', behavior: 'instant'});
       try {
+        target.scrollIntoView({block: 'center', inline: 'center', behavior: 'instant'});
         const r = target.getBoundingClientRect(), boxes = [r];
-        if (before) boxes.push(pseudoBounds(r, before, (before.transform === 'none' ? new DOMMatrix() : new DOMMatrix(before.transform)).f));
-        const origin = {left: r.left + target.clientLeft, right: r.right - parseFloat(style(target).borderRightWidth || 0),
+        // Each extension keeps the origin its geometric credit used before (::before the border box, ::after the padding
+        // edge), so hit-testing can only remove credit: the reachable cells never extend beyond the box once credited.
+        const padding = {left: r.left + target.clientLeft, right: r.right - parseFloat(style(target).borderRightWidth || 0),
           top: r.top + target.clientTop, bottom: r.bottom - parseFloat(style(target).borderBottomWidth || 0)};
-        const transform = after.transform === 'none' ? new DOMMatrix() : new DOMMatrix(after.transform);
-        // A rotated or scaled decoration is not an axis-aligned hit extension.
-        if (transform.a === 1 && !transform.b && !transform.c && transform.d === 1)
-          boxes.push(...reachableExtension(target, r, pseudoBounds(origin, after, transform.f, transform.e), controls));
+        for (const [pseudo, extension] of extensions) {
+          const transform = extension.transform === 'none' ? new DOMMatrix() : new DOMMatrix(extension.transform);
+          // A rotated or scaled decoration is not an axis-aligned hit extension.
+          if (transform.a === 1 && !transform.b && !transform.c && transform.d === 1)
+            boxes.push(...reachableExtension(target, r, pseudoBounds(pseudo === '::before' ? r : padding, extension, transform.f, transform.e), controls));
+        }
         return unionHeight(boxes);
       } finally {
         for (const [a, left, top] of scrolls) a.scrollTo({left, top, behavior: 'instant'});
