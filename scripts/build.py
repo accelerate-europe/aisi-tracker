@@ -112,7 +112,7 @@ def export_dataset(data: dict, *, strict: bool | None = None, as_of: str | None 
 
 def walk_dates(obj, path: str = ""):
     """Yield (path, value) for every string field whose name marks it as a date."""
-    date_keys = {"as_of", "published", "accessed", "last_checked", "date", "status_since", "established", "announced", "from", "since", "until", "decision_date", "credited_from", "instrument_status_checked"}
+    date_keys = {"as_of", "published", "accessed", "last_checked", "date", "status_since", "established", "announced", "from", "since", "until", "decision_date", "credited_from", "instrument_status_checked", "expected"}
     if isinstance(obj, dict):
         for k, v in obj.items():
             p = f"{path}/{k}"
@@ -403,6 +403,8 @@ def check_consistency(d: dict, require_roster: bool = False, complete: bool = Fa
         refs(f"jurisdiction {j['id']}", j["source_ids"])
         if "closest_body" in j:
             refs(f"jurisdiction {j['id']} closest_body", j["closest_body"]["source_ids"])
+        if "pending_step" in j:
+            refs(f"jurisdiction {j['id']} pending_step", j["pending_step"]["source_ids"])
         for n, body in enumerate(j.get("related_bodies", [])):
             refs(f"jurisdiction {j['id']} related_bodies[{n}]", body.get("source_ids", []))
         if "population" in j:
@@ -720,6 +722,11 @@ def tables(d: dict) -> dict[str, list[dict]]:
         "summary": j["summary"],
         "related_bodies": join(f"{b['name']} ({b['role']})" for b in j.get("related_bodies", [])),
         "next_check": j.get("next_check", {}).get("date", ""), "next_check_reason": j.get("next_check", {}).get("reason", ""),
+        "pending_step": j.get("pending_step", {}).get("step", ""),
+        "pending_step_decider": j.get("pending_step", {}).get("decider", ""),
+        "pending_step_instrument": j.get("pending_step", {}).get("instrument", ""),
+        "pending_step_expected": j.get("pending_step", {}).get("expected", ""),
+        "pending_step_source_ids": join(j.get("pending_step", {}).get("source_ids", [])),
         "last_checked": j["check"]["last_checked"], "last_checked_basis": j["check"].get("last_checked_basis", ""), "check_method": j["check"]["method"],
         "source_ids": join(j["source_ids"]), "source_urls": links(j["source_ids"]), "notes": j.get("notes", ""),
     } for j in d["jurisdictions"]]
@@ -860,6 +867,11 @@ def check_table_identities(exported: dict[str, list[dict]]) -> None:
 
 # Data dictionary for the CSVs. Columns not listed here are described by the JSON Schema field of the same name.
 FIELD_DOCS = {
+    "pending_step": "The pending_step.step text in aisi.json; see jurisdictions[].pending_step in the JSON schema.",
+    "pending_step_decider": "Who takes the step (pending_step.decider in aisi.json); empty when no step is recorded.",
+    "pending_step_instrument": "The instrument code (pending_step.instrument in aisi.json), using the timeline instrument vocabulary; empty when not stated.",
+    "pending_step_expected": "The source's expected date (pending_step.expected in aisi.json), as YYYY, YYYY-MM or YYYY-MM-DD; empty when not stated.",
+    "pending_step_source_ids": "Source IDs supporting the pending step (pending_step.source_ids in aisi.json), separated by '; '; see sources.csv. Empty when no step is recorded.",
     "institute_id": "Institute record ID; see institutes.csv or institutes[].id in aisi.json.",
     "derived_total": "True for a calculated sum of component funding records; do not add this row to its components.",
     "sum_of": "Permanent funding component IDs within this institute, separated by '; '.",

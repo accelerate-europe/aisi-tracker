@@ -36,6 +36,8 @@ PROSE_FIELDS = {
     "title_en",
     "gloss",
     "reason",
+    "step",
+    "decider",
     "short",
     "news",
     "method",

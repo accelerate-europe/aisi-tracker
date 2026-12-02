@@ -46,6 +46,12 @@ def required_excerpt_pointers(d: dict, *, authored: dict | None = None) -> set[s
             required.update(
                 f"{prefix}/closest_body/{key}" for key in ("name", "stage", "gap" if migrated else "note")
             )
+        if "pending_step" in record:
+            required.update(
+                f"{prefix}/pending_step/{key}"
+                for key in ("step", "decider", "instrument", "expected")
+                if key in record["pending_step"]
+            )
         institute = authored_institutes.get(record.get("institute_id"))
         primary_institute = institute is not None and "status" not in institute
         if not status_authored or primary_institute:
@@ -510,14 +516,8 @@ def check_method_rules(d: dict, *, authored: dict | None = None) -> list[str]:
     sources = {s["id"]: s for s in d["sources"]}
     institutes = {i["id"]: i for i in d["institutes"]}
     as_of = d["dataset"]["as_of"]
-    covered = {
-        p
-        for s in sources.values()
-        for e in s.get("excerpts", [])
-        for p in e["supports"]
-    }
-    for pointer in sorted(required_excerpt_pointers(d, authored=authored) - covered):
-        errors.append(f"required claim has no excerpt: {pointer}")
+    covered: set[str] = set()
+    primary_covered: set[str] = set()
     for source in sources.values():
         if source.get("snapshot") and NO_COPY_NOTE.search(source.get("access_note", "")):
             errors.append(
@@ -526,12 +526,17 @@ def check_method_rules(d: dict, *, authored: dict | None = None) -> list[str]:
             )
         glosses: dict[str, str] = {}
         for excerpt in source.get("excerpts", []):
+            covered.update(excerpt["supports"])
+            if source.get("type") == "primary":
+                primary_covered.update(excerpt["supports"])
             gloss = excerpt.get("gloss", "").strip().casefold()
             if gloss and gloss in glosses and glosses[gloss] != excerpt["text"]:
                 errors.append(
                     f"source {source['id']}: identical glosses on different excerpts"
                 )
             glosses[gloss] = excerpt["text"]
+    for pointer in sorted(required_excerpt_pointers(d, authored=authored) - covered):
+        errors.append(f"required claim has no excerpt: {pointer}")
     for record in [*d["jurisdictions"], *d["institutes"]]:
         check = record["check"]
         governance = check.get("governance_source_ids", [])
@@ -549,6 +554,8 @@ def check_method_rules(d: dict, *, authored: dict | None = None) -> list[str]:
         if not valid_event_short(milestone.get("short")):
             errors.append(f"network milestone {milestone['id']}: short must be one nonblank line of at most 12 words")
     for jn, j in enumerate(d["jurisdictions"]):
+        if "pending_step" in j and f"/jurisdictions/{jn}/pending_step/step" not in primary_covered:
+            errors.append(f"jurisdiction {j['id']} pending_step: step needs an excerpt from a primary source")
         for event in j.get("timeline", []):
             if j["status"] != "none_identified" or "short" in event:
                 if not valid_event_short(event.get("short")):

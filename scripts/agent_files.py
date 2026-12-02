@@ -146,10 +146,15 @@ def compact_jurisdiction(j: dict) -> dict:
 
 
 JURISDICTION_IDS = "ISO 3166-1 alpha-2 code, EU for the European Union"
+PENDING_STEP_NOTE = (
+    "Optional record.pending_step gives a primary source's named government act (pending_step.step), "
+    "who takes it (pending_step.decider), any stated instrument (pending_step.instrument) and date "
+    "(pending_step.expected), with source_ids and field citations."
+)
 API_FILES = {
     "index.json": "This index: files, URL patterns and how to read the records.",
     "jurisdictions.json": "Every jurisdiction in one compact list: id, name, status, status_since, AISI id (institute) and page address (page).",
-    "jurisdictions/{id}.json": f"Everything on one jurisdiction ({JURISDICTION_IDS}): its record as published in the full dataset, its AISI's record under institute (null when there is no AISI), and the sources both cite with their supporting excerpts.",
+    "jurisdictions/{id}.json": f"Everything on one jurisdiction ({JURISDICTION_IDS}): its record as published in the full dataset, its AISI's record under institute (null when there is no AISI), and the sources both cite with their supporting excerpts. {PENDING_STEP_NOTE}",
     "institutes/{id}.json": "One AISI as published in the full dataset, with the sources it cites and their supporting excerpts.",
 }
 
@@ -279,7 +284,7 @@ def llms_txt(published: dict) -> str:
         ("Jurisdictions list", f"{api}/jurisdictions.json", None, "each jurisdiction's ID, name, status, status date, AISI ID and page address"),
         ("One jurisdiction", f"{api}/jurisdictions/{{id}}.json", gb and f"{gb}.json",
          "the ID is the two-letter ISO 3166-1 code (GB for the UK, GR for Greece) or EU. Holds the jurisdiction (`record`), its AISI where there is one "
-         "(`institute.record`, otherwise `institute` is null) and the sources both cite (`sources`)."),
+         f"(`institute.record`, otherwise `institute` is null) and the sources both cite (`sources`). {PENDING_STEP_NOTE}"),
         ("One AISI", f"{api}/institutes/{{id}}.json", gb_aisi and f"{gb_aisi}.json", "the ID is in the jurisdictions list. Holds the AISI and the sources it cites."),
         ("API index", f"{api}/index.json", None, "file locations, URL patterns, AISI IDs, status definitions and this text, as JSON"),
         ("Page", "./", None, "the tracker page"),
@@ -629,6 +634,7 @@ def api_index(published: dict) -> dict:
             "Paths are relative to this file.",
             "record is the record exactly as in the full dataset (full_dataset.path) at aisi_json_pointer; field meanings are in full_dataset.schema; institute in jurisdictions.json is record.institute_id.",
             "record.citations lists, per field, the source IDs that support it; sources gives each cited source with its quotations, and each excerpt's supports are JSON pointers into this file (under /record, or /institute/record for the institute a jurisdiction file embeds).",
+            PENDING_STEP_NOTE,
         ],
         "orientation": [{"heading": h, "text": t} for h, t in orientation(published)],
         "status_definitions": dataset["status_definitions"],

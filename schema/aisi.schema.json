@@ -1148,6 +1148,39 @@
             },
             "description": "Nearby bodies a reader might mistake for an AISI (AI Act authorities, cyber centres), and why they are not counted."
           },
+          "pending_step": {
+            "type": "object",
+            "required": [
+              "step",
+              "decider",
+              "source_ids"
+            ],
+            "additionalProperties": false,
+            "description": "The next government step a primary source names for this state's institute, body or plan, with who takes it. Recorded only where a primary source names the step; absent otherwise. It is not our forecast or advice.",
+            "properties": {
+              "step": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "decider": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "instrument": {
+                "$ref": "#/properties/jurisdictions/items/properties/timeline/items/properties/instrument"
+              },
+              "expected": {
+                "$ref": "#/$defs/date_or_partial",
+                "description": "Expected date stated by the source, preserving its precision."
+              },
+              "source_ids": {
+                "$ref": "#/$defs/source_ids_required"
+              },
+              "citations": {
+                "$ref": "#/$defs/citations"
+              }
+            }
+          },
           "next_check": {
             "type": "object",
             "required": [
