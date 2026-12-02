@@ -6396,13 +6396,18 @@ CONTRAST_JS = """
 """
 STATUS_ORDER = ("established", "planned", "proposed", "exploring", "none_identified")
 STATUS_DRAWING_JS = r"""
+  const mapLayoutRadius = svg => {
+    const region = document.querySelector('#region-chips [aria-pressed="true"]').dataset.region;
+    const base = { Europe: 10, Americas: 7.5, Asia: 8, Africa: 8, Oceania: 8, World: 6.5 }[region];
+    return base * (svg.classList.contains('map-narrow') ? (region === 'World' ? .95 : .72) : 1);
+  };
   const measureStatusDrawing = (outer, status) => {
     if (!outer) return { drawing: false, edge: 0, edgeWidth: 0 };
     const near = (a, b) => Math.abs(a - b) <= .02;
     const x = +outer.getAttribute('cx'), y = +outer.getAttribute('cy'), r = +outer.getAttribute('r');
     const previous = outer.previousElementSibling, next = outer.nextElementSibling;
     const swatch = outer.closest('.sw'), ground = previous && previous.matches('.status-level') ? previous.previousElementSibling : previous;
-    const radius = swatch ? 46 : ground && ground.matches('circle.dot-ground') ? +ground.getAttribute('r') : NaN;
+    const radius = swatch ? 46 : +outer.getAttribute('data-layout-r');
     const colour = (a, b) => rgb(a).join() === rgb(b).join();
     const style = (node, fill, stroke, width) => {
       const s = getComputedStyle(node);
@@ -6414,7 +6419,13 @@ STATUS_DRAWING_JS = r"""
       return node.localName === 'path' && d.replace(numbers, '').replace(/[\s,]/g, '') === commands && got.length === values.length && got.every((n, i) => near(n, values[i]));
     };
     const kind = status === 'established' ? 'status-fill' : status === 'none_identified' ? 'status-none' : 'status-ring';
-    let drawing = outer.matches('circle.' + kind) && radius > 0 && r === radius * (status === 'none_identified' ? .6 : 1);
+    let drawing = outer.matches('circle.' + kind) && radius > 0 && +outer.getAttribute('data-layout-r') === radius && r === radius * (status === 'none_identified' ? .6 : 1);
+    if (!swatch) {
+      const svg = outer.ownerSVGElement, highlighted = !!outer.closest('.hl-temp, .hl-sel');
+      const expected = +(mapLayoutRadius(svg) * (highlighted ? 1.35 : 1)).toFixed(2);
+      drawing = drawing && radius === expected && ground && ground.matches('circle.dot-ground');
+      if (status !== 'none_identified') drawing = drawing && +ground.getAttribute('r') === radius;
+    }
     drawing = drawing && (swatch ? near(x, 50) && near(y, 50) : near(x, +ground.getAttribute('cx')) && near(y, +ground.getAttribute('cy')));
     if (status === 'established') drawing = drawing && style(outer, '--st-est', '--st-est-edge', 1);
     else drawing = drawing && style(outer, 'none', status === 'none_identified' ? '--st-none-edge' : '--edge', status === 'none_identified' ? 1 : 1.5);
@@ -6425,7 +6436,25 @@ STATUS_DRAWING_JS = r"""
     } else if (previous && previous.matches('.status-level')) drawing = false;
     if (next && next.matches('.status-level')) drawing = false;
     if (status === 'none_identified') {
-      drawing = drawing && (swatch ? outer.parentElement.childElementCount === 1 : next && next.matches('.tgt, .ring'));
+      const g = ground && ground.matches('circle.dot-ground.status-none-ground') ? ground : null;
+      if (!g) return { drawing: false, edge: 0, edgeWidth: 0 };
+      const gs = getComputedStyle(g), before = g.previousElementSibling;
+      // The SVG circle's stroke straddles its radius; non-scaling strokes add CSS pixels after the CTM.
+      const extent = node => {
+        const m = node.getScreenCTM(), s = getComputedStyle(node), r = +node.getAttribute('r');
+        const [rx, ry] = [Math.hypot(m.a, m.c), Math.hypot(m.b, m.d)].map(k => r * k + parseFloat(s.strokeWidth) / 2 * (s.vectorEffect === 'non-scaling-stroke' ? 1 : k));
+        const x = +node.getAttribute('cx'), y = +node.getAttribute('cy'), cx = m.a * x + m.c * y + m.e, cy = m.b * x + m.d * y + m.f;
+        return [cx - rx, cy - ry, cx + rx, cy + ry];
+      };
+      const edge = extent(outer), halo = extent(g);
+      drawing = drawing && +g.getAttribute('r') === r && near(x, +g.getAttribute('cx')) && near(y, +g.getAttribute('cy')) && style(g, '--ground', '--ground', 4)
+        && gs.opacity === '1' && gs.fillOpacity === '1' && gs.strokeOpacity === '1' && gs.visibility === 'visible' && gs.display !== 'none'
+        && halo.every((v, i) => near(i < 2 ? edge[i] - v : v - edge[i], 1.5)) && !(before && before.matches('.dot-ground'))
+        && (swatch ? outer.parentElement.childElementCount === 2 : next && next.matches('.tgt, .ring'));
+      if (!swatch && next && next.matches('.tgt')) {
+        const hit = Math.max(radius + 4, outer.ownerSVGElement.classList.contains('map-narrow') ? 18 : 17);
+        drawing = drawing && near(+next.getAttribute('r'), hit) && near(+next.getAttribute('cx'), x) && near(+next.getAttribute('cy'), y);
+      }
     } else if (next && next.matches('.status-bar')) drawing = false;
     const grounds = ['--ground', '--paper', '--surface'].map(token);
     const stroke = getComputedStyle(outer);
@@ -6445,7 +6474,7 @@ def status_marks(page) -> list[dict]:
       const svg = [...document.querySelectorAll('#worldmap svg')].find(n => n.getClientRects().length);
       for (const status of statuses) for (const [kind, node] of [['swatch', document.querySelector('#legend .sw.st-' + status)], ['dot', svg && svg.querySelector(':scope > g > .dot.st-' + status)]]) {
         if (!node) { out.push({ status, kind, missing: true }); continue; }
-        out.push({ status, kind, ...measureStatusDrawing(kind === 'dot' ? node : node.querySelector('svg > circle'), status) });
+        out.push({ status, kind, ...measureStatusDrawing(kind === 'dot' ? node : node.querySelector('svg > circle:not(.dot-ground)'), status) });
       }
       return out;
     }""",
@@ -6648,6 +6677,9 @@ def check_status_contrast(page) -> list[str]:
         if not m["drawing"]:
             errors.append(f"status contrast: {where} does not match the rising level geometry, status colours and non-scaling strokes")
     errors.extend(check_status_swatches(page))
+    # The grey edge touches the opaque ground halo; land starts 1.5px beyond it. These are computed-colour
+    # comparisons, not samples taken outside the old full-radius disc. Keep every background and threshold.
+    errors.extend(check_none_halos(page))
     bars = page.evaluate("() => !!document.querySelector('.status-bar') || [...document.querySelectorAll('style')].some(n => n.textContent.includes('.status-bar'))")
     if bars:
         errors.append("status contrast: the removed status bar remains in the drawing or CSS")
@@ -6665,12 +6697,30 @@ def check_status_swatches(page) -> list[str]:
       const bad = new Set();
       document.querySelectorAll(statuses.map(status => '.sw.st-' + status).join(',')).forEach(n => {
         if (!n.getClientRects().length) return; // hidden content is measured when shown
-        const status = statuses.find(status => n.classList.contains('st-' + status)), svg = n.querySelector('svg'), outer = svg && svg.querySelector('circle');
+        const status = statuses.find(status => n.classList.contains('st-' + status)), svg = n.querySelector('svg'), outer = svg && svg.querySelector('circle:not(.dot-ground)');
         if (!svg || svg.getAttribute('viewBox') !== '0 0 100 100' || getComputedStyle(svg).overflow !== 'visible' || !measureStatusDrawing(outer, status).drawing) bad.add(status + ' swatch in ' + ((n.closest('[id]') || {}).id || 'page'));
       });
       return [...bad].map(where => "status contrast: a " + where + " has the wrong radius, fill, ring or unclipped strokes");
     }""", list(STATUS_ORDER)))
     return errors
+
+
+def check_none_halos(page) -> list[str]:
+    """Every None identified dot, on land or at sea, and its legend use an opaque 1.5 CSS px halo;
+    the map keeps its independent layout radius and full target. Called again at each region and probe width."""
+    return page.evaluate("() => {" + CONTRAST_JS + STATUS_DRAWING_JS + """
+      const svg = [...document.querySelectorAll('#worldmap svg')].find(n => n.getClientRects().length);
+      const marks = svg ? [...svg.querySelectorAll(':scope > g > .dot.st-none_identified')] : [];
+      const legend = document.querySelector('#legend .sw.st-none_identified circle.status-none');
+      const errors = legend ? [] : ['none halo: the legend has no None identified ring'];
+      if (legend) marks.push(legend);
+      for (const mark of marks) {
+        if (measureStatusDrawing(mark, 'none_identified').drawing) continue;
+        const next = mark.nextElementSibling, where = mark.closest('.sw') ? 'legend' : next && next.dataset.j;
+        errors.push('none halo: ' + where + ' at ' + innerWidth + 'px lacks the ring plus opaque 1.5px ground halo, or changes the layout radius or target');
+      }
+      return errors;
+    }""")
 
 
 def check_status_states(page) -> list[str]:
@@ -6801,12 +6851,14 @@ def check_first_screen(page, data: dict, theme_invariant: bool = True) -> list[s
       const groups = [...document.querySelectorAll('#regions .region')];
       const dots = svg ? [...svg.querySelectorAll('.tgt')].map(t => {
         let d = t.previousElementSibling; while (d && !d.matches('.dot')) d = d.previousElementSibling;
-        // The tolerance follows the dot's layout radius (its ground disc), not the drawn ring, which None identified draws smaller.
+        // Only None identified needs recorded layout geometry (independently checked by check_none_halos).
+        // Other statuses still use their full ground disc, so metadata cannot widen their proximity tolerance.
         let g = d.previousElementSibling; while (g && !g.matches('.dot-ground')) g = g.previousElementSibling;
-        const shape = svg.querySelector('.land-in[data-j="' + t.dataset.j + '"]'), r = parseFloat((g || d).getAttribute('r'));
+        const shape = svg.querySelector('.land-in[data-j="' + t.dataset.j + '"]');
+        const r = parseFloat(d.classList.contains('st-none_identified') ? d.getAttribute('data-layout-r') : (g || d).getAttribute('r'));
         const x = parseFloat(t.getAttribute('cx')), y = parseFloat(t.getAttribute('cy'));
-        let near = true;
-        if (shape) { const b = shape.getBBox(), m = Math.max(3 * r, 12); near = x >= b.x - m && x <= b.x + b.width + m && y >= b.y - m && y <= b.y + b.height + m; }
+        let near = Number.isFinite(r) && r > 0;
+        if (shape) { const b = shape.getBBox(), m = Math.max(3 * r, 12); near = near && x >= b.x - m && x <= b.x + b.width + m && y >= b.y - m && y <= b.y + b.height + m; }
         return [t.dataset.j, d.getAttribute('class'), near, t.getAttribute('aria-label')];
       }) : null;
       return { headline: document.querySelector('#headline .hl-version.current').textContent.replace(/\u00a0/g, ' '), mapTop: document.getElementById('worldmap').getBoundingClientRect().top + scrollY, svgs: document.querySelectorAll('#worldmap svg').length,
@@ -6823,6 +6875,7 @@ def check_first_screen(page, data: dict, theme_invariant: bool = True) -> list[s
     tops = []
 
     def expect_region(region, label):
+        errors.extend(check_none_halos(page))
         got = page.evaluate(snapshot)
         tops.append(got["mapTop"])
         # Narrow screens bring the map back into view on a region switch: below the sticky section bar, not under it.
@@ -7090,6 +7143,7 @@ def check_first_screen(page, data: dict, theme_invariant: bool = True) -> list[s
         seen = set()
         for region in (*LIST_REGIONS, "World"):  # the World row hides while World is shown, so no second World click
             head(region)
+            errors.extend(check_none_halos(page))
             seen.add(round(page.evaluate("document.getElementById('worldmap').getBoundingClientRect().top + scrollY"), 1))
             if width == 320 and region != "World":  # the phone drawing at its narrowest width
                 errors.extend(check_map_labels(page, f"{region} at 320px", {j["id"]: j["name"] for j in region_pool(data, region) if j["status"] != "none_identified"}))
