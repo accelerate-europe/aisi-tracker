@@ -8086,7 +8086,7 @@ def check_archive_links(html, data: dict) -> list[str]:
             ends(li, link, sid, where, "fn-sources" not in (li.parent.get("class") or []))
     display = data["dataset"]["display"]
     lists = [display["generic_sources"]] + [o["display"]["source_links"] for o in data["dataset"].get("other_overviews") or []]
-    spans = soup.select(".inline-links")
+    spans = soup.select("#limits .inline-links")
     if len(spans) != len(lists):
         errors.append(f"Method: {len(spans)} inline source groups, data has {len(lists)}")
     for span, ids in zip(spans, lists):
@@ -9268,6 +9268,9 @@ def expected_funding_rows(data: dict) -> dict[str, list[str]]:
     return {kind: [iid for _, iid in sorted(items)] for kind, items in rows.items()}
 
 
+FUNDING_ENTRY_SELECTOR = "button.fund-row, .fund-name"
+
+
 def check_funding_outside(html, data: dict, *, saved: bool = False) -> list[str]:
     """Both charts cover each established institute once, with each figure's complete accessible explanation."""
     soup = BeautifulSoup(html, "html.parser")
@@ -9285,6 +9288,7 @@ def check_funding_outside(html, data: dict, *, saved: bool = False) -> list[str]
         errors.append("funding comparison must not repeat status marks")
     by_id = {i["id"]: i for i in established_funding_institutes(data)}
     expected_rows = expected_funding_rows(data)
+    coverage = {}
     details = soup.select("#fund-rows details.fund-detail[data-institute]")
     if Counter(d.get("data-institute") for d in details) != Counter(by_id.keys()):
         errors.append("funding must retain one canonical records fold per established institute")
@@ -9306,9 +9310,7 @@ def check_funding_outside(html, data: dict, *, saved: bool = False) -> list[str]
         if actual != expected_rows[kind]:
             errors.append(f"funding {kind} ranked rows {actual}, expected {expected_rows[kind]}")
         openers = chart.select("button.fund-row")
-        coverage = Counter(str(o.get("data-institute")) for o in chart.select("button.fund-row, .fund-name"))
-        if coverage != Counter(by_id.keys()):
-            errors.append(f"funding {kind} must list each institute once: {dict(coverage)}, expected {sorted(by_id)}")
+        coverage[kind] = [str(o.get("data-institute")) for o in chart.select(FUNDING_ENTRY_SELECTOR)]
         if kind == "budget":
             other = {iid for iid in by_id if EXPECTED_BUDGET_IDS.get(iid) and iid not in expected_rows[kind]}
         else:
@@ -9428,6 +9430,7 @@ def check_funding_outside(html, data: dict, *, saved: bool = False) -> list[str]
                 record = next((r for r in by_id.get(iid, {}).get("funding", []) if r["id"] == EXPECTED_BUDGET_IDS.get(iid)), {})
                 if kind == "budget" and record.get("kind") == "one_off" and "(one-off amount)" not in name.get_text():
                     errors.append(f"{iid}: Not compared must identify the one-off amount")
+    errors += funding_coverage_errors(coverage, data)
     download = soup.select_one('#funding-download a[href="data/funding.csv"], a#funding-download[href="data/funding.csv"]')
     guidance = soup.select_one("#funding-download")
     if not download or not download.has_attr("download") or not guidance or "staff.csv" not in (guidance.get_text(" ") + tip_of(guidance)):
@@ -9686,31 +9689,52 @@ FUNDING_RECORD_PLACEMENT_JS = """button => {
 }"""
 
 
-FUNDING_SUMMARY_LINES_JS = """() => [...document.querySelectorAll('.fund-missing-line, .fund-other-line')].map(names => {
-  const tops=[], bottoms=[];
+FUNDING_NAME_LINES_JS = """() => [...document.querySelectorAll('.fund-missing-line, .fund-other-line')].map(names => {
+  const tops=[];
   const walker=document.createTreeWalker(names,NodeFilter.SHOW_TEXT);
   while(walker.nextNode()) {
     const range=document.createRange();range.selectNodeContents(walker.currentNode);
     for(const r of range.getClientRects()) if(r.width&&r.height) {
-      bottoms.push(r.bottom);
       if(!tops.some(t=>Math.abs(t-r.top)<.5)) tops.push(r.top);
     }
   }
+  const style=getComputedStyle(names);
   return {key:names.className,kind:names.closest('.fund-list').dataset.kind,
-    fontSize:parseFloat(getComputedStyle(names).fontSize),lineTops:tops.sort((a,b)=>a-b),textBottom:Math.max(...bottoms)};
+    fontSize:parseFloat(style.fontSize),lineHeight:parseFloat(style.lineHeight),lineTops:tops.sort((a,b)=>a-b)};
 })"""
 
 
-def funding_summary_spacing_errors(summaries: list[dict]) -> list[str]:
-    """Ordinary wrapped leading and at most 1.6em from its last ink box to the next names line."""
-    errors = [f"{s['key']}: wrapped names have a reserved hit gap between text lines"
-              for s in summaries if any(b - a > 1.6 * s["fontSize"] + .1
-                                        for a, b in zip(s["lineTops"], s["lineTops"][1:]))]
-    for previous, current in zip(summaries, summaries[1:]):
-        if previous['kind'] == current['kind'] and len(previous['lineTops']) > 1 and current['lineTops']:
-            gap = current['lineTops'][0] - previous['textBottom']
-            if gap < 0 or gap > 1.6 * previous['fontSize'] + .1:
-                errors.append(f"{previous['key']}: gap to the next names line's text must be at most 1.6 times the font size")
+def funding_name_spacing_errors(lines: list[dict]) -> list[str]:
+    """Funding names lines (principle): the same meta leading within and between lines."""
+    # Font rectangles can exceed the CSS line height, so compare matching text tops, not ink-box gaps.
+    def bad_pitch(line, pitch):
+        return pitch < line["lineHeight"] - .75 or pitch > 1.6 * line["fontSize"] + .1
+
+    errors = [f"{line['key']}: wrapped names must keep normal meta leading"
+              for line in lines if any(bad_pitch(line, b - a)
+                                      for a, b in zip(line["lineTops"], line["lineTops"][1:]))]
+    for previous, current in zip(lines, lines[1:]):
+        if previous['kind'] == current['kind'] and previous['lineTops'] and current['lineTops']:
+            pitch = current['lineTops'][0] - previous['lineTops'][-1]
+            if bad_pitch(previous, pitch):
+                errors.append(f"{previous['key']}: next names line must keep normal meta leading (pitch {pitch:.2f}px, line height {previous['lineHeight']:.2f}px, maximum {1.6 * previous['fontSize']:.2f}px)")
+    return errors
+
+
+FUNDING_COVERAGE_JS = """() => Object.fromEntries(['budget','staff'].map(kind => [kind,
+  [...document.querySelectorAll('#fund-rows > .fund-list[data-kind='+kind+'] :is(%s)')]
+    .filter(n => n.checkVisibility({checkOpacity:true,checkVisibilityCSS:true})).map(n => n.dataset.institute)
+]))""" % FUNDING_ENTRY_SELECTOR
+
+
+def funding_coverage_errors(coverage: dict[str, list[str]], data: dict) -> list[str]:
+    """Bars and linked names together must cover the comparison's scope exactly once."""
+    expected = Counter(i["id"] for i in established_funding_institutes(data))
+    errors = []
+    for kind in ("budget", "staff"):
+        actual = Counter(coverage.get(kind, []))
+        if actual != expected:
+            errors.append(f"funding {kind}: bars and linked names must list each institute once; missing {dict(expected - actual)}, extra {dict(actual - expected)}")
     return errors
 
 
@@ -9770,7 +9794,7 @@ FUNDING_LAYOUT_JS = r"""() => {
       measures:[{kind,box:rect(m),bar:rect(m.querySelector('.fund-bar')),figure:rect(v),amountLines:lines(v.querySelector('strong')),qualifierLines:v.querySelector('.fund-qualifier')?1:0}]};
   });
   const targets=[...list.querySelectorAll('.fund-row')].filter(visible).map(n=>({key:n.closest('.fund-list').dataset.kind+':'+n.dataset.institute,box:rect(n)}));
-  const coverage=Object.fromEntries(['budget','staff'].map(kind=>[kind,[...list.querySelectorAll('.fund-list[data-kind='+kind+'] :is(.fund-row,.fund-name)')].filter(visible).map(n=>n.dataset.institute)]));
+  const coverage=(""" + FUNDING_COVERAGE_JS + r""")();
   return {list:rect(list),heads,rows,targets,coverage,panels:[...list.querySelectorAll('.fund-detail[open]')].map(rect),overflow:[...new Set(overflow)],oneLineNames:parseFloat(getComputedStyle(document.documentElement).fontSize)<=16.01};
 }"""
 
@@ -9856,9 +9880,9 @@ def check_funding_layout_states(page) -> list[str]:
         page.evaluate(settle)
         closed = page.evaluate(FUNDING_LAYOUT_JS)
         errors += ["closed: " + e for e in funding_layout_errors(closed)]
-        summaries = page.evaluate(FUNDING_SUMMARY_LINES_JS)
-        errors += funding_summary_spacing_errors(summaries)
-        if page.viewport_size["width"] in (320, 390) and not any("missing" in s["key"] and len(s["lineTops"]) > 1 for s in summaries):
+        names_lines = page.evaluate(FUNDING_NAME_LINES_JS)
+        errors += funding_name_spacing_errors(names_lines)
+        if page.viewport_size["width"] in (320, 390) and not any("missing" in s["key"] and len(s["lineTops"]) > 1 for s in names_lines):
             errors.append("funding: phone spacing check must exercise wrapped Not published text")
         opener.hover(position={"x": 2, "y": 2})
         page.evaluate(settle)
@@ -9889,10 +9913,7 @@ def check_funding_layout_states(page) -> list[str]:
                     errors.append(f"funding {kind}: {action} on the figure also opens records")
                 page.keyboard.press("Escape")
         errors += check_hit_targets(page, '#fund-rows')
-        expected = Counter(i["id"] for i in established_funding_institutes(checked_page_data(page)))
-        for kind in ("budget", "staff"):
-            if Counter(closed["coverage"][kind]) != expected:
-                errors.append(f"funding {kind}: visible linked names and bars must reach every expected institute exactly once")
+        errors += funding_coverage_errors(closed["coverage"], checked_page_data(page))
         link_errors = page.locator('.fund-name').evaluate_all("""names => names.flatMap(name => {
           const links=name.querySelectorAll(':scope > a[href]'), expected='#c-'+name.dataset.j.toLowerCase();
           return links.length===1 && links[0].getAttribute('href')===expected && document.querySelector(expected)
@@ -11128,10 +11149,8 @@ def interaction_pass(browser, base_url: str, dist: Path, data: dict, screenshots
             == data["dataset"]["version"],
             "raw dataset download differs from build",
         )
-        require(
-            all(page.locator(f'#fund-rows .fund-list[data-kind="{kind}"] button[data-institute]').count() == len(established_funding_institutes(data)) for kind in ('budget', 'staff')),
-            "funding section omits an established institute",
-        )
+        for error in funding_coverage_errors(page.evaluate(FUNDING_COVERAGE_JS), data):
+            require(False, error)
 
         for record_type in ("funding", "staff"):
             expected = sum(

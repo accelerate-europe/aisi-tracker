@@ -1102,7 +1102,7 @@ def _archive_html(kept_archive=True, live_archive=False, claim_archive=False, go
         f'<li data-source-id="gone"><a class="standalone" href="https://g.example/">G</a>, Publisher{gone}</li></ol></div>'
         f'<ol class="fn-sources"><li data-source-id="kept"><a class="standalone" href="https://k.example/">K</a>, Publisher{kept if claim_archive else ""}</li></ol>'
         f'<p>Value<sup><a class="cn" data-source-id="kept" href="https://k.example/">1</a></sup></p></article>'
-        f'<ul><li id="generic-sources"><span class="inline-links"><a href="https://k.example/">K</a>{kept if claim_archive else ""}, '
+        f'<ul id="limits"><li id="generic-sources"><span class="inline-links"><a href="https://k.example/">K</a>{kept if claim_archive else ""}, '
         f'<a href="https://g.example/">G</a>{gone}</span></li>'
         f'<li><span class="inline-links"><a href="https://l.example/">L</a>{copy("https://l.example/") if live_archive else ""}</span>: note</li></ul>'
     )
@@ -1176,6 +1176,18 @@ def test_archive_links_only_where_needed():
     assert "4 archived copy links on the page, 3 expected from source lists and Method" in check_page.check_archive_links(extra_citation, data)
     as_citation = _archive_html().replace('class="archive" href="https://web.archive.org', 'class="archive cn" href="https://web.archive.org', 1)
     assert check_page.check_archive_links(as_citation, data) == ["a superscript citation carries an archived copy link"]
+
+
+def test_archive_inline_sources_are_scoped_to_method():
+    unrelated = '<div class="inline-links"><a href="#c-ca">Canada</a>, <a href="#c-fr">France</a></div>'
+    data = _archive_data()
+    html = unrelated + _archive_html() + unrelated
+    assert check_page.check_archive_links(html, data) == []
+    soup = BeautifulSoup(html, "html.parser")
+    soup.select_one('#limits .inline-links a')["href"] = "https://wrong.example/"
+    assert "Method: inline sources differ from data (kept, gone)" in check_page.check_archive_links(str(soup), data)
+    soup.select_one('#limits .inline-links').decompose()
+    assert "Method: 1 inline source groups, data has 2" in check_page.check_archive_links(str(soup), data)
 
 
 def test_offline_source_links_to_its_archived_copy():

@@ -4,6 +4,7 @@ import json
 import subprocess
 from pathlib import Path
 
+from bs4 import BeautifulSoup
 import pytest
 
 from scripts import check_page
@@ -50,6 +51,76 @@ for(const line of [missing,other]) {
 }
 assert.equal(other.children[0].children[1].textContent,' (one-off amount)');
 """)
+
+
+@pytest.mark.parametrize("font_size", [14, 16, 17.5, 20])
+@pytest.mark.parametrize("wrapped", [False, True])
+def test_funding_names_measure_line_pitch_instead_of_font_rectangle_gaps(font_size, wrapped):
+    pitch = font_size * 1.35
+    tops = [100, 100 + pitch] if wrapped else [100]
+    following = tops[-1] + pitch
+    # Source Sans 3's ascent and descent span 1.424em, larger than normal meta leading.
+    assert following - (tops[-1] + font_size * 1.424) < 0
+    lines = [{"key": key, "kind": "budget", "fontSize": font_size, "lineHeight": pitch, "lineTops": positions}
+             for key, positions in [("fund-missing-line", tops), ("fund-other-line", [following])]]
+    assert check_page.funding_name_spacing_errors(lines) == []
+    lines[1]["lineTops"] = [tops[-1] + font_size * 1.61]
+    assert any("next names line" in e for e in check_page.funding_name_spacing_errors(lines))
+    lines[1]["lineTops"] = [tops[-1] + pitch - 1]
+    assert any("next names line" in e for e in check_page.funding_name_spacing_errors(lines))
+
+
+@pytest.mark.parametrize("pitch", [12, 24])
+def test_funding_names_reject_compressed_or_excessive_wrapped_leading(pitch):
+    line = {"key": "fund-missing-line", "kind": "budget", "fontSize": 14, "lineHeight": 18.9, "lineTops": [100, 100 + pitch]}
+    assert any("wrapped names" in e for e in check_page.funding_name_spacing_errors([line]))
+    # Each chart has its own names lines; the chart-to-chart gap is not line leading.
+    line["lineTops"] = [100]
+    assert check_page.funding_name_spacing_errors([line, {**line, "kind": "staff", "lineTops": [700]}]) == []
+
+
+def test_funding_names_collect_text_tops_without_using_font_rectangle_bottoms():
+    run_node("const measure = " + check_page.FUNDING_NAME_LINES_JS + ";\n" + """
+const assert=require('node:assert/strict');
+const names={className:'fund-missing-line inline-links',closest:()=>({dataset:{kind:'budget'}})};
+const boxes=[{top:100,width:40,height:19.936},{top:118.9,width:50,height:19.936}];
+for(const box of boxes) Object.defineProperty(box,'bottom',{get(){throw Error('font rectangle bottom is not a line boundary');}});
+const document={querySelectorAll:()=>[names],createTreeWalker:()=>({nextNode(){return !this.done&&(this.done=true);}}),
+  createRange:()=>({selectNodeContents(){},getClientRects:()=>boxes})};
+const NodeFilter={SHOW_TEXT:4};
+const getComputedStyle=()=>({fontSize:'14px',lineHeight:'18.9px'});
+assert.deepEqual(measure(),[{key:names.className,kind:'budget',fontSize:14,lineHeight:18.9,lineTops:[100,118.9]}]);
+""")
+
+
+def test_funding_coverage_reads_bars_and_plain_names_but_rejects_lost_or_repeated_ids():
+    html = '<div id="fund-rows">' + ''.join(
+        f'<div class="fund-list" data-kind="{kind}"><button class="fund-row" data-institute="gb"></button>'
+        '<div class="fund-missing-line inline-links">Not published: <span class="fund-name" data-institute="ca"><a href="#c-ca">Canada</a></span></div>'
+        '<div class="fund-other"><div class="fund-other-line inline-links">Not compared: <span class="fund-name" data-institute="jp"><a href="#c-jp">Japan</a> (one-off amount)</span></div></div>'
+        '<details class="fund-detail" data-institute="gb"><summary>Records</summary></details>'
+        '<span class="fund-name" data-institute="hidden" hidden></span></div>'
+        for kind in ("budget", "staff")) + '</div>'
+    soup = BeautifulSoup(html, "html.parser")
+    queries = {f'#fund-rows > .fund-list[data-kind={kind}] :is({check_page.FUNDING_ENTRY_SELECTOR})':
+               [{"id": n["data-institute"], "visible": not n.has_attr("hidden")} for n in soup.select(f'.fund-list[data-kind={kind}] :is({check_page.FUNDING_ENTRY_SELECTOR})')]
+               for kind in ("budget", "staff")}
+    script = 'const queries=' + json.dumps(queries) + ';\n' + """
+const document={querySelectorAll(selector){return queries[selector].map(n=>({dataset:{institute:n.id},checkVisibility:()=>n.visible}));}};
+console.log(JSON.stringify((""" + check_page.FUNDING_COVERAGE_JS + ")()));"
+    result = subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True)
+    coverage = json.loads(result.stdout)
+    assert coverage == {"budget": ["gb", "ca", "jp"], "staff": ["gb", "ca", "jp"]}
+    data = {"jurisdictions": [{"id": iid, "status": "established"} for iid in ("gb", "ca", "jp")],
+            "institutes": [{"id": iid, "jurisdiction_id": iid} for iid in ("gb", "ca", "jp")]}
+    assert check_page.funding_coverage_errors(coverage, data) == []
+    for ids, missing, extra in [(["gb", "jp"], "'ca': 1", None),
+                                (["gb", "ca", "ca", "jp"], None, "'ca': 1"),
+                                (["gb", "xx", "jp"], "'ca': 1", "'xx': 1")]:
+        errors = check_page.funding_coverage_errors({**coverage, "budget": ids}, data)
+        assert len(errors) == 1 and "funding budget" in errors[0]
+        assert f"missing {{{missing or ''}}}" in errors[0]
+        assert f"extra {{{extra or ''}}}" in errors[0]
 
 
 def test_chart_scales_share_a_range_with_one_symbol_and_upper_value_unit():
