@@ -7,7 +7,8 @@
   uv run --locked scripts/sweep_page.py --dist DIR --out DIR [--views 390-light,390-dark]
 
 Opens the page at 1440, 1000 and 390 px, light and dark, opens every fold (details and
-aria-expanded buttons, except the download menu, the column picker, the theme toggle and single-open groups), shows
+aria-expanded buttons, except the download menu, the column picker, the theme toggle and single-open groups,
+including citation groups), shows
 every table row (the table's "Show all"), draws
 every off-screen section, makes sticky bars static, and saves the whole page as 1600 px tall slices
 <width>-<theme>-NN.png. sweep.json records per view the controls opened, sticky bars made static,
@@ -41,7 +42,8 @@ VIEWS = [f"{width}-{theme}" for width in (1440, 1000, 390) for theme in ("light"
 SLICE = 1600
 # Each form owns one detail panel: selecting another row/cell removes the previous panel.
 # Function labels within a grouped row are independent toggles, so must NOT be excluded.
-SINGLE_OPEN = {"rows": "button.fn-phone-row", "cells": "button.fn-cell", "fund": "button.fund-row"}
+# Citation groups share the one floating tip, so at most one can be open; the saved page also lists every source link.
+SINGLE_OPEN = {"rows": "button.fn-phone-row", "cells": "button.fn-cell", "fund": "button.fund-row", "tips": "button.cite-group"}
 OPEN_ALL = """(root, singleOpen) => {
   let n = 0;
   for (let round = 0; round < 6; round++) {
