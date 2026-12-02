@@ -437,7 +437,8 @@ def corrupted_payload_archive():
 def two_folder_archive():
     stream = io.BytesIO(ARCHIVE)
     with zipfile.ZipFile(stream, "a") as archive:
-        archive.writestr("second-folder/extra.txt", b"extra")
+        # A fixed time, so the bytes (and the parameters built from them) are the same in every collecting worker.
+        archive.writestr(zipfile.ZipInfo("second-folder/extra.txt", date_time=(2026, 1, 2, 3, 4, 6)), b"extra")
     return stream.getvalue()
 
 
@@ -451,7 +452,8 @@ def two_folder_archive():
     (two_folder_archive(), "single top-level folder"),
     (b"not a ZIP", "central directory"),
     (ARCHIVE[:-60], "central directory"),
-])
+], ids=["modified-payload", "extra-member", "executable-mode", "symlink-mode", "corrupted-payload",
+        "wrong-comment", "two-folders", "not-a-zip", "truncated"])
 def test_archive_mismatches_block_publish(tmp_path, content, reason):
     archive = tmp_path / "github.zip"
     archive.write_bytes(ARCHIVE)
