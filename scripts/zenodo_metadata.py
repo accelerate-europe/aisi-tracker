@@ -24,6 +24,17 @@ is that lag, so wait a minute before diffing again.
 release_after.py also uses --drafts to read unpublished user records and --publish-draft ID
 with --archive PATH and --expect-digest HASH to publish the draft whose diagnosis the owner confirmed. These use the RDM
 user-record listing and draft endpoints; the draft response shapes have synthetic tests only.
+Archive checks compare the ZIP comment (commit SHA) and the members' paths below one top-level
+folder, Unix modes, directory flags, uncompressed sizes and SHA-256 payload hashes. Duplicate
+paths are refused, and streaming the payloads verifies their CRC-32 values within a 1 GB total
+uncompressed limit. Byte equality is not expected:
+GitHub and Zenodo name that folder differently. Draft files are fetched with authenticated GETs;
+redirects and unreadable or oversized archives fail closed, including on the final publish check.
+Threat model: the draft comes from Zenodo's own GitHub integration and the owner confirms the
+digest of the draft they reviewed, so the archive check guards against accidental mismatches
+(wrong tag or release, a corrupt or incomplete upload), not a hand-crafted ZIP. Out of scope by
+design: trailing compressed data beyond a member's declared size, modes read without the creator
+system, unverified directory entries, and equivalent but differently spelled paths.
 They never create versions or delete/discard drafts or files.
 
 API, Zenodo's InvenioRDM REST API (checked on 24 October 2026 against the public JSON of record
@@ -48,11 +59,14 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import zipfile
 from datetime import datetime
+from http.client import HTTPException
 from pathlib import Path
 from typing import Callable
 
@@ -69,9 +83,12 @@ API = "https://zenodo.org/api"
 UA = "aisi-tracker/1.0 zenodo_metadata (contact@accelerate-europe.org)"
 MANAGED = ("resource_type", "creators", "publisher", "version", "rights", "subjects", "related_identifiers")
 DRAFT_KEYS = ("access", "files", "metadata", "custom_fields", "pids")
+MAX_ARCHIVE_BYTES = 200_000_000
+MAX_ARCHIVE_MEMBERS = 20_000
+MAX_UNCOMPRESSED_BYTES = 1_000_000_000
 
-# request(method, path, body) -> parsed JSON; path is relative to API or an absolute API URL.
-Request = Callable[..., dict]
+# as_bytes=True is a bounded GET; path is relative to API or an absolute API URL.
+Request = Callable[..., dict | bytes]
 
 
 class Refusal(Exception):
@@ -87,12 +104,14 @@ class RefuseAuthenticatedRedirects(urllib.request.HTTPRedirectHandler):
 def http_client(token: str | None) -> Request:
     opener = urllib.request.build_opener(RefuseAuthenticatedRedirects()) if token else urllib.request.build_opener()
 
-    def request(method: str, path: str, body: dict | None = None) -> dict:
+    def request(method: str, path: str, body: dict | None = None, *, as_bytes: bool = False) -> dict | bytes:
         url = path if path.startswith("https://") else API + path
         # Pagination must not send the bearer token to another service.
         if not url.startswith(API + "/"):
             raise Refusal("unexpected Zenodo API URL")
-        headers = {"Accept": "application/vnd.inveniordm.v1+json", "User-Agent": UA}
+        if as_bytes and (method != "GET" or body is not None):
+            raise Refusal("archive download requires a GET without a body")
+        headers = {"Accept": "application/octet-stream" if as_bytes else "application/vnd.inveniordm.v1+json", "User-Agent": UA}
         if token:
             headers["Authorization"] = f"Bearer {token}"
         data = None
@@ -102,13 +121,30 @@ def http_client(token: str | None) -> Request:
         req = urllib.request.Request(url, data=data, headers=headers, method=method)
         try:
             with opener.open(req, timeout=60) as response:
+                if as_bytes:
+                    content = bytearray()
+                    while chunk := response.read(min(1024 * 1024, MAX_ARCHIVE_BYTES - len(content) + 1)):
+                        content.extend(chunk)
+                        if len(content) > MAX_ARCHIVE_BYTES:
+                            raise Refusal("archive exceeds the 200 MB size limit")
+                    return bytes(content)
                 text = response.read().decode("utf-8")
         except urllib.error.HTTPError as exc:
-            detail = exc.read().decode("utf-8", "replace")
+            detail = exc.read(64 * 1024).decode("utf-8", "replace")
             if token:  # never print the token, even if an error response echoes it; redact before cutting
                 detail = detail.replace(token, "[token]")
             detail = detail[:2000]
-            raise Refusal(f"{method} {url}: HTTP {exc.code}: {detail}") from None
+            if token:
+                # Either the body read or the display cut can leave a partial token at the end.
+                for length in range(min(len(detail), len(token)), 0, -1):
+                    if detail.endswith(token[:length]):
+                        detail = detail[:-length]
+                        break
+            message = f"{method} {url}: HTTP {exc.code}: {detail}"
+            raise Refusal(message.replace(token, "[token]") if token else message) from None
+        except (OSError, HTTPException, Refusal) as exc:
+            message = str(exc)
+            raise Refusal(message.replace(token, "[token]") if token else message) from None
         return json.loads(text) if text else {}
     return request
 
@@ -181,18 +217,114 @@ def find_drafts(request: Request, concept: str) -> list[dict]:
     return [matches[rid] for rid in sorted(matches)]
 
 
-def archive_fingerprint(path: Path) -> tuple[int, str]:
-    with path.open("rb") as stream:
-        checksum = hashlib.file_digest(stream, lambda: hashlib.md5(usedforsecurity=False)).hexdigest()
-        size = stream.tell()
-    return size, "md5:" + checksum
+def archive_fingerprint(path: Path) -> dict:
+    """Hash bounded, CRC-verified payloads and their metadata, ignoring the wrapper folder."""
+    try:
+        if path.stat().st_size > MAX_ARCHIVE_BYTES:
+            return {"reason": "archive exceeds the 200 MB size limit"}
+        with zipfile.ZipFile(path) as archive:
+            entries = archive.infolist()
+            if len(entries) > MAX_ARCHIVE_MEMBERS:
+                return {"reason": "archive exceeds the 20,000 member limit"}
+            try:
+                comment = archive.comment.decode("ascii")
+            except UnicodeDecodeError:
+                return {"reason": "ZIP comment must be an ASCII 40-hex commit SHA"}
+            if not re.fullmatch(r"[0-9a-fA-F]{40}", comment):
+                return {"reason": "ZIP comment must be an ASCII 40-hex commit SHA"}
+            folders, paths, members = set(), set(), []
+            declared_size = 0
+            for entry in entries:
+                name = entry.orig_filename
+                parts = name.rstrip("/").split("/")
+                if ("/" not in name or "\\" in name or "\x00" in name
+                        or any(part in ("", ".", "..") for part in parts)):
+                    return {"reason": "archive members must lie under one single top-level folder"}
+                folder, relative = name.split("/", 1)
+                folders.add(folder)
+                if relative in paths:
+                    return {"reason": "archive contains duplicate relative paths"}
+                paths.add(relative)
+                if entry.file_size > MAX_UNCOMPRESSED_BYTES:
+                    return {"reason": "archive member exceeds the 1 GB uncompressed size limit"}
+                declared_size += entry.file_size
+                if declared_size > MAX_UNCOMPRESSED_BYTES:
+                    return {"reason": "archive exceeds the 1 GB total uncompressed size limit"}
+                members.append((relative, entry))
+            if len(folders) != 1:
+                return {"reason": "archive members must lie under one single top-level folder"}
+            manifest, total_size = [], 0
+            for relative, entry in members:
+                payload_digest = None
+                if not entry.is_dir():
+                    digest, member_size = hashlib.sha256(), 0
+                    try:
+                        with archive.open(entry) as payload:
+                            while chunk := payload.read(min(1024 * 1024, MAX_UNCOMPRESSED_BYTES - total_size + 1)):
+                                total_size += len(chunk)
+                                if total_size > MAX_UNCOMPRESSED_BYTES:
+                                    return {"reason": "archive exceeds the 1 GB total uncompressed size limit"}
+                                member_size += len(chunk)
+                                digest.update(chunk)
+                    except Exception as exc:
+                        # ZIP codecs raise different exceptions for corrupt or unsupported payloads.
+                        return {"reason": f"could not read ZIP member payload: {exc}"}
+                    if member_size != entry.file_size:
+                        return {"reason": "ZIP member payload size does not match its declared size"}
+                    payload_digest = digest.hexdigest()
+                manifest.append((relative, entry.external_attr >> 16, entry.is_dir(), entry.file_size, payload_digest))
+            canonical = json.dumps(sorted(manifest), separators=(",", ":"), ensure_ascii=False, allow_nan=False)
+            return {"comment": comment, "digest": hashlib.sha256(canonical.encode("utf-8")).hexdigest()}
+    except (OSError, ValueError, zipfile.BadZipFile, zipfile.LargeZipFile) as exc:
+        return {"reason": f"could not read ZIP central directory: {exc}"}
+
+
+def draft_archive_key(draft: dict) -> str:
+    files = draft.get("files")
+    entries = files.get("entries") if isinstance(files, dict) else None
+    if not isinstance(entries, dict) or len(entries) != 1 or files.get("enabled") is not True:
+        raise Refusal("expected exactly one enabled release archive in files.entries")
+    name, entry = next(iter(entries.items()))  # Exactly one entry is required above.
+    if not isinstance(name, str) or not name.endswith(".zip") or not isinstance(entry, dict):
+        raise Refusal("unexpected release archive file shape")
+    return name
+
+
+def draft_archive_fingerprint(request: Request, draft: dict) -> dict:
+    """Keep a failed file read in the diagnosis without hiding the draft's metadata."""
+    try:
+        rid, _ = draft_identity(draft)
+        key = urllib.parse.quote(draft_archive_key(draft), safe="/")
+        content = request("GET", f"/records/{rid}/draft/files/{key}/content", as_bytes=True)
+        if not isinstance(content, bytes):
+            raise Refusal("archive download did not return bytes")
+        if len(content) > MAX_ARCHIVE_BYTES:
+            raise Refusal("archive exceeds the 200 MB size limit")
+        with tempfile.NamedTemporaryFile(prefix="zenodo-archive-", suffix=".zip") as archive:
+            archive.write(content)
+            archive.flush()
+            return archive_fingerprint(Path(archive.name))
+    except (Refusal, OSError, HTTPException, ValueError) as exc:
+        return {"reason": f"could not check draft archive: {exc}"}
 
 
 def draft_mismatches(draft: dict, concept: str, version: str, repository: str,
-                     archive: tuple[int, str] | None) -> list[str]:
+                     archive: dict | None) -> list[str]:
     """Fail closed when the draft cannot be tied to the release and its source archive."""
     _, parent = draft_identity(draft)
-    errors = [] if archive else ["GitHub archive could not be fetched or read"]
+    errors = []
+    content = draft.get("archive_fingerprint")
+    for label, fingerprint in (("GitHub", archive), ("draft", content)):
+        if (not isinstance(fingerprint, dict) or fingerprint.get("reason")
+                or not re.fullmatch(r"[0-9a-fA-F]{40}", str(fingerprint.get("comment", "")))
+                or not re.fullmatch(r"[0-9a-f]{64}", str(fingerprint.get("digest", "")))):
+            reason = fingerprint.get("reason", "missing or invalid fingerprint") if isinstance(fingerprint, dict) else "missing fingerprint"
+            errors.append(f"could not compare archive contents: {label}: {reason}")
+    if not errors:
+        if content["comment"] != archive["comment"]:
+            errors.append("archive commit comment does not match GitHub")
+        if content["digest"] != archive["digest"]:
+            errors.append("archive content digest does not match GitHub")
     if parent != concept:
         errors.append(f"concept {parent} does not match {concept}")
     metadata = draft.get("metadata")
@@ -205,22 +337,16 @@ def draft_mismatches(draft: dict, concept: str, version: str, repository: str,
     related = metadata.get("related_identifiers")
     if not isinstance(related, list) or not any(isinstance(r, dict) and r.get("identifier") in urls for r in related):
         errors.append("related identifiers do not name the GitHub release tag URL")
-    files = draft.get("files")
-    entries = files.get("entries") if isinstance(files, dict) else None
-    if not isinstance(entries, dict) or len(entries) != 1 or files.get("enabled") is not True:
-        return errors + ["expected exactly one enabled release archive in files.entries"]
-    name, entry = next(iter(entries.items()))  # Exactly one entry is required above.
-    if not isinstance(name, str) or not name.endswith(".zip") or not isinstance(entry, dict):
-        return errors + ["unexpected release archive file shape"]
+    try:
+        name = draft_archive_key(draft)
+    except Refusal as exc:
+        return errors + [str(exc)]
+    entry = draft["files"]["entries"][name]
     checksum = entry.get("checksum")
     if not isinstance(checksum, str) or not re.fullmatch(r"md5:[0-9a-f]{32}", checksum):
         errors.append("unexpected archive checksum format (expected md5:<hex>)")
-    elif archive and checksum != archive[1]:
-        errors.append(f"archive checksum {checksum} does not match GitHub {archive[1]}")
     if type(entry.get("size")) is not int:
         errors.append("unexpected archive size (expected an integer byte count)")
-    elif archive and entry["size"] != archive[0]:
-        errors.append(f"archive size {entry.get('size')!r} does not match GitHub {archive[0]}")
     if draft.get("errors"):
         errors.append("Zenodo reports validation errors on the draft")
     return errors
@@ -243,6 +369,7 @@ def publish_draft(request: Request, concept: str, version: str, repository: str,
     fresh = request("GET", f"/records/{rid}/draft")
     if draft_identity(fresh) != (rid, concept):
         raise Refusal(f"draft {rid} changed identity before publishing")
+    fresh["archive_fingerprint"] = draft_archive_fingerprint(request, fresh)
     errors = draft_mismatches(fresh, concept, version, repository, fingerprint)
     if draft_digest(fresh) != expect_digest:
         errors.append("draft changed since diagnosis; inspect it again")
@@ -407,7 +534,10 @@ def main(argv: list[str] | None = None, request: Request | None = None, data_pat
     try:
         concept = concept_id(dataset["doi"])
         if args.drafts:
-            emit(json.dumps(find_drafts(request, concept), ensure_ascii=False))
+            drafts = find_drafts(request, concept)
+            for draft in drafts:
+                draft["archive_fingerprint"] = draft_archive_fingerprint(request, draft)
+            emit(json.dumps(drafts, ensure_ascii=False))
             return 0
         if args.publish_draft:
             publish_draft(request, concept, version, dataset["repository"], args.publish_draft, args.archive, args.expect_digest)

@@ -6,11 +6,15 @@ The default prints the plan and probes the release without changing it. --act wr
 notes, creates the GitHub release, updates Zenodo and stages the next development
 version in a separate worktree. It never commits or pushes. See docs/release.md.
 --act requires --work so development files have an explicit destination.
+Missing-archive diagnosis compares ZIP commit comments and members' relative paths, Unix
+modes, directory flags, uncompressed sizes and SHA-256 payload hashes. GitHub and Zenodo use different top-level
+folders, so their ZIP sizes and MD5 checksums are printed only as information.
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -108,6 +112,13 @@ def archive_missing(result, version: str) -> bool:
     return result.returncode == 2 and re.fullmatch(
         r"refused: 0 Zenodo versions of concept \d+ carry version "
         + re.escape(repr(version)) + r"; expected one", last_line) is not None
+
+
+def archive_description(fingerprint: dict | None) -> str:
+    if not fingerprint or fingerprint.get("reason"):
+        reason = fingerprint.get("reason") if fingerprint else "missing fingerprint"
+        return f"could not check: {reason}"
+    return f"comment (commit SHA): {fingerprint['comment']}, content digest (sha256): {fingerprint['digest']}"
 
 
 class ReleaseAfter:
@@ -317,13 +328,20 @@ class ReleaseAfter:
                     self.say(f"    file {name}: {json.dumps(entry, ensure_ascii=False)}")
             else:
                 self.say("    files: unexpected shape (need files.entries with size and checksum)")
+            self.say(f"    archive contents: {archive_description(draft.get('archive_fingerprint'))}")
         archive, fingerprint = None, None
         try:
             archive = self.source_archive(dataset["repository"], tag)
             fingerprint = zm.archive_fingerprint(archive)
-            self.say(f"  GitHub source archive: {fingerprint[0]} bytes, {fingerprint[1]}")
+            size = archive.stat().st_size
+            checksum = "MD5 not checked (over size limit)"
+            if size <= zm.MAX_ARCHIVE_BYTES:
+                with archive.open("rb") as stream:
+                    checksum = "md5:" + hashlib.file_digest(stream, lambda: hashlib.md5(usedforsecurity=False)).hexdigest()
+            self.say(f"  GitHub source archive: {size} bytes, {checksum}; {archive_description(fingerprint)}")
         except (Refusal, OSError) as exc:
             archive = None
+            fingerprint = {"reason": str(exc)}
             self.say(f"  Archive comparison: could not check: {exc}")
         checks = {}
         for draft in drafts:

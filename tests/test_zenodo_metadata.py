@@ -1,8 +1,11 @@
 """Recorded published responses (24 October 2026) and hand-built draft responses; no network."""
 
 import copy
+import hashlib
 import io
 import json
+import struct
+import zipfile
 from pathlib import Path
 
 import pytest
@@ -19,8 +22,29 @@ DATASET = {
     "doi": "10.5281/zenodo.23600431",
     "repository": "https://github.com/accelerate-europe/aisi-tracker",
 }
-ARCHIVE = b"abc"  # Fake download bytes with a known MD5, not a real archive.
-ARCHIVE_MD5 = "md5:900150983cd24fb0d6963f7d28e17f72"
+COMMIT = "a" * 40
+MEMBERS = {"": b"", "src/": b"", "src/example.txt": b"original\n" * 500, "README.md": b"Release info\n" * 50}
+
+
+def make_archive(folder="tracker-1.0.1", *, members=None, comment=COMMIT.encode(), year=2026, level=1, reverse=False, modes=None):
+    stream = io.BytesIO()
+    with zipfile.ZipFile(stream, "w") as archive:
+        archive.comment = comment
+        for path, content in sorted((MEMBERS if members is None else members).items(), reverse=reverse):
+            info = zipfile.ZipInfo(f"{folder}/{path}", date_time=(year, 1, 2, 3, 4, 6))
+            info.create_system = 3
+            info.external_attr = (modes or {}).get(path, 0o40755 if info.is_dir() else 0o100644) << 16
+            archive.writestr(info, content, compress_type=zipfile.ZIP_DEFLATED, compresslevel=level)
+    return stream.getvalue()
+
+
+def md5(content):
+    return "md5:" + hashlib.md5(content, usedforsecurity=False).hexdigest()
+
+
+ARCHIVE = make_archive()
+DRAFT_ARCHIVE = make_archive("accelerate-europe-tracker-aaaaaaa", year=2025, level=9, reverse=True)
+ARCHIVE_MD5 = md5(ARCHIVE)
 
 
 @pytest.fixture(autouse=True)
@@ -41,15 +65,19 @@ class DraftZenodo:
                 "rights": [{"id": "cc-by-4.0"}],
                 "related_identifiers": [{"identifier": f"{dataset['repository']}/tree/v{dataset['version']}"}],
             },
-            "files": {"enabled": True, "entries": {"tracker.zip": {"size": len(ARCHIVE), "checksum": ARCHIVE_MD5}}},
+            "files": {"enabled": True, "entries": {"tracker.zip": {"size": len(DRAFT_ARCHIVE), "checksum": md5(DRAFT_ARCHIVE)}}},
         }
         self.hits = [self.draft]
         self.calls = []
         self.reads = 0
         self.change_on_read = lambda draft, count: None
         self.error = None
+        self.content = DRAFT_ARCHIVE
+        self.file_error = None
+        self.downloads = []
+        self.change_on_download = lambda content, count: content
 
-    def __call__(self, method, path, body=None):
+    def __call__(self, method, path, body=None, *, as_bytes=False):
         self.calls.append((method, path))
         if self.error:
             raise zm.Refusal(self.error)
@@ -60,6 +88,12 @@ class DraftZenodo:
             draft = copy.deepcopy(self.draft)
             self.change_on_read(draft, self.reads)
             return draft
+        if method == "GET" and path.startswith("/records/67890/draft/files/") and path.endswith("/content"):
+            assert as_bytes and body is None
+            self.downloads.append((method, path))
+            if self.file_error:
+                raise zm.Refusal(self.file_error)
+            return self.change_on_download(self.content, len(self.downloads))
         if (method, path) == ("POST", "/records/67890/draft/actions/publish"):
             return copy.deepcopy(self.draft) | {"is_published": True}
         raise AssertionError(f"unexpected draft request: {method} {path}")
@@ -212,17 +246,48 @@ def test_main_exit_codes(tmp_path, monkeypatch, capsys):
     assert zm.main(["--apply"], request=FakeZenodo(), data_path=data) == 0
 
 
-def test_http_errors_never_show_the_token(monkeypatch):
+@pytest.mark.parametrize("as_bytes", [False, True])
+@pytest.mark.parametrize("echoes,padding,tail", [
+    (0, 1990, "FAKE-TOKEN-123"),
+    (2, 1976, "FAKE-TOKEN-123"),
+    (20, 1976, "FAKE-TOKEN-123"),
+    (2, 1976, "FAKE-TOKEN-"),
+    (0, 1990, "FAKE-TOKEN"),
+    (0, 1999, "F"),
+])
+def test_http_errors_never_show_the_token(monkeypatch, as_bytes, echoes, padding, tail):
     token = "FAKE-TOKEN-123"
+    body = token * echoes + "x" * padding + tail
 
     def fail(*args, **kwargs):
-        # The token straddles the 2,000-character cut.
-        raise zm.urllib.error.HTTPError("https://zenodo.org/api/records/1", 401, "unauthorised", {}, io.BytesIO(("x" * 1990 + token).encode()))
+        raise zm.urllib.error.HTTPError("https://zenodo.org/api/records/1", 401, "unauthorised", {}, io.BytesIO(body.encode()))
 
     monkeypatch.setattr(zm.urllib.request.OpenerDirector, "open", fail)
     with pytest.raises(zm.Refusal) as exc:
-        zm.http_client(token)("GET", "/records/1")
+        zm.http_client(token)("GET", "/records/1", as_bytes=as_bytes)
     assert "FAKE-TOK" not in str(exc.value) and "HTTP 401" in str(exc.value)
+    detail = str(exc.value).split("HTTP 401: ", 1)[1]
+    assert len(detail) <= 2000
+    assert not any(detail.endswith(token[:length]) for length in range(1, len(token) + 1))
+
+
+def test_http_error_body_read_is_bounded(monkeypatch):
+    reads = []
+
+    class Body(io.BytesIO):
+        def read(self, size=-1):
+            assert 0 < size <= 64 * 1024
+            content = super().read(size)
+            reads.append(len(content))
+            return content
+
+    def fail(*args, **kwargs):
+        raise zm.urllib.error.HTTPError(zm.API + "/records/1", 401, "unauthorised", {}, Body(b"x" * (128 * 1024)))
+
+    monkeypatch.setattr(zm.urllib.request.OpenerDirector, "open", fail)
+    with pytest.raises(zm.Refusal, match="HTTP 401"):
+        zm.http_client("FAKE-TOKEN-123")("GET", "/records/1")
+    assert sum(reads) == 64 * 1024
 
 
 def test_apply_rereads_while_zenodo_serves_the_record_from_before_the_publish():
@@ -294,18 +359,230 @@ def test_archive_fingerprint_and_matching_draft(tmp_path):
     path = tmp_path / "release.zip"
     path.write_bytes(ARCHIVE)
     fingerprint = zm.archive_fingerprint(path)
-    assert fingerprint == (3, ARCHIVE_MD5)
+    assert fingerprint["comment"] == COMMIT
+    assert len(fingerprint["digest"]) == 64
     fake = DraftZenodo()
+    fake.draft["archive_fingerprint"] = zm.draft_archive_fingerprint(fake, fake.draft)
+    assert fake.draft["archive_fingerprint"] == fingerprint
+    assert ARCHIVE != DRAFT_ARCHIVE
+    assert ARCHIVE_MD5 != md5(DRAFT_ARCHIVE)
+    assert len(ARCHIVE) != len(DRAFT_ARCHIVE)
     assert zm.draft_mismatches(fake.draft, "23600431", "1.0.1", DATASET["repository"], fingerprint) == []
     fake.draft["metadata"]["related_identifiers"] = [{"identifier": DATASET["repository"] + "/releases/tag/v1.0.1"}]
     assert zm.draft_mismatches(fake.draft, "23600431", "1.0.1", DATASET["repository"], fingerprint) == []
 
 
+def test_fingerprint_hashes_streamed_payloads_and_skips_directories(tmp_path, monkeypatch):
+    archive = tmp_path / "release.zip"
+    content = b"payload" * 400_000
+    archive.write_bytes(make_archive(members={"": b"", "src/": b"", "src/file": content}))
+    opened, reads = [], []
+    open_member, read_payload = zipfile.ZipFile.open, zipfile.ZipExtFile.read
+
+    def checked_open(source, entry, *args, **kwargs):
+        assert not entry.is_dir()
+        opened.append(entry.filename)
+        return open_member(source, entry, *args, **kwargs)
+
+    def checked_read(payload, size=-1):
+        assert 0 < size <= 1024 * 1024
+        chunk = read_payload(payload, size)
+        reads.append(len(chunk))
+        return chunk
+
+    monkeypatch.setattr(zipfile.ZipFile, "open", checked_open)
+    monkeypatch.setattr(zipfile.ZipExtFile, "read", checked_read)
+    manifest = [["", 0o40755, True, 0, None], ["src/", 0o40755, True, 0, None],
+                ["src/file", 0o100644, False, len(content), hashlib.sha256(content).hexdigest()]]
+    expected = hashlib.sha256(json.dumps(manifest, separators=(",", ":")).encode()).hexdigest()
+    assert zm.archive_fingerprint(archive) == {"comment": COMMIT, "digest": expected}
+    assert opened == ["tracker-1.0.1/src/file"]
+    assert len(reads) >= 3 and sum(reads) == len(content)
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+def test_duplicate_relative_paths_are_refused_before_reading(tmp_path, monkeypatch, reverse):
+    archive = tmp_path / "duplicates.zip"
+    payloads = [b"first content", b"second content"]
+    if reverse:
+        payloads.reverse()
+    with zipfile.ZipFile(archive, "w") as source:
+        source.comment = COMMIT.encode()
+        with pytest.warns(UserWarning, match="Duplicate name"):
+            for content in payloads:
+                source.writestr("root/repeated.txt", content)
+    monkeypatch.setattr(zipfile.ZipFile, "open", lambda *a, **k: pytest.fail("duplicate payload read"))
+    fingerprint = zm.archive_fingerprint(archive)
+    assert fingerprint == {"reason": "archive contains duplicate relative paths"}
+    fake = DraftZenodo()
+    fake.draft["archive_fingerprint"] = fingerprint
+    errors = zm.draft_mismatches(fake.draft, "23600431", "1.0.1", DATASET["repository"], None)
+    assert any("could not compare archive contents: draft: archive contains duplicate relative paths" in error for error in errors)
+
+
+def corrupted_payload_archive():
+    content = bytearray(make_archive(members={"file": b"payload" * 100}))
+    with zipfile.ZipFile(io.BytesIO(content)) as source:
+        entry, = source.infolist()
+        central_start = source.start_dir
+        name_size, extra_size = struct.unpack_from("<HH", content, entry.header_offset + 26)
+        payload_start = entry.header_offset + 30 + name_size + extra_size
+    central = content[central_start:]
+    # DEFLATE block type 3 is invalid; the central directory still advertises the original CRC and size.
+    content[payload_start] |= 0x06
+    assert content[central_start:] == central
+    return bytes(content)
+
+
+def two_folder_archive():
+    stream = io.BytesIO(ARCHIVE)
+    with zipfile.ZipFile(stream, "a") as archive:
+        archive.writestr("second-folder/extra.txt", b"extra")
+    return stream.getvalue()
+
+
+@pytest.mark.parametrize("content,reason", [
+    (make_archive(members=MEMBERS | {"src/example.txt": b"modified\n" * 500}), "content digest"),
+    (make_archive(members=MEMBERS | {"extra.txt": b"extra"}), "content digest"),
+    (make_archive(modes={"src/example.txt": 0o100755}), "content digest"),
+    (make_archive(modes={"src/example.txt": 0o120777}), "content digest"),
+    (corrupted_payload_archive(), "could not read ZIP member payload"),
+    (make_archive(comment=b"b" * 40), "commit comment"),
+    (two_folder_archive(), "single top-level folder"),
+    (b"not a ZIP", "central directory"),
+    (ARCHIVE[:-60], "central directory"),
+])
+def test_archive_mismatches_block_publish(tmp_path, content, reason):
+    archive = tmp_path / "github.zip"
+    archive.write_bytes(ARCHIVE)
+    fake = DraftZenodo()
+    fake.content = content
+    fake.draft["archive_fingerprint"] = zm.draft_archive_fingerprint(fake, fake.draft)
+    errors = zm.draft_mismatches(fake.draft, "23600431", "1.0.1", DATASET["repository"], zm.archive_fingerprint(archive))
+    assert any(reason in error for error in errors)
+    with pytest.raises(zm.Refusal, match=reason):
+        zm.publish_draft(fake, "23600431", "1.0.1", DATASET["repository"], "67890", archive, zm.draft_digest(fake.draft))
+    assert all(method == "GET" for method, _ in fake.calls)
+
+
+@pytest.mark.parametrize("comment", [b"", b"a" * 39, b"a" * 41, b"z" * 40, b"\xff" * 40])
+def test_archive_invalid_commit_comment(tmp_path, comment):
+    archive = tmp_path / "bad-comment.zip"
+    archive.write_bytes(make_archive(comment=comment))
+    assert "ASCII 40-hex commit SHA" in zm.archive_fingerprint(archive)["reason"]
+
+
+@pytest.mark.parametrize("name", ["root.txt", "/absolute/file", "root/../escape", "root/./file", "root//file", "root\\file", "root/nul\x00tail"])
+def test_archive_rejects_members_outside_one_folder(tmp_path, name):
+    archive = tmp_path / "unsafe.zip"
+    with zipfile.ZipFile(archive, "w") as source:
+        source.comment = COMMIT.encode()
+        source.writestr(name, b"data")
+    # zipfile truncates NUL names when writing, so model a corrupt central-directory name.
+    if "\x00" in name:
+        archive.write_bytes(archive.read_bytes().replace(b"root/nul", b"root/\x00ul"))
+    assert "single top-level folder" in zm.archive_fingerprint(archive)["reason"]
+
+
+def test_archive_requires_members(tmp_path):
+    archive = tmp_path / "empty.zip"
+    archive.write_bytes(make_archive(members={}))
+    assert "single top-level folder" in zm.archive_fingerprint(archive)["reason"]
+
+
+def test_archive_member_count_is_bounded(tmp_path):
+    archive = tmp_path / "too-many.zip"
+    with zipfile.ZipFile(archive, "w") as source:
+        source.comment = COMMIT.encode()
+        for index in range(zm.MAX_ARCHIVE_MEMBERS + 1):
+            source.writestr(f"root/{index}.txt", b"")
+    assert "20,000 member limit" in zm.archive_fingerprint(archive)["reason"]
+
+
+@pytest.mark.parametrize("members,reason", [
+    ({"file": b"123456789"}, "member exceeds"),
+    ({"first": b"1234", "second": b"56789"}, "total uncompressed"),
+])
+def test_declared_uncompressed_limit_refuses_before_reading(tmp_path, monkeypatch, members, reason):
+    archive = tmp_path / "oversize-payload.zip"
+    archive.write_bytes(make_archive(members=members))
+    monkeypatch.setattr(zm, "MAX_UNCOMPRESSED_BYTES", 8)
+    monkeypatch.setattr(zipfile.ZipFile, "open", lambda *a, **k: pytest.fail("oversize payload read"))
+    assert reason in zm.archive_fingerprint(archive)["reason"]
+
+
+def test_actual_uncompressed_bytes_are_bounded_while_reading(tmp_path, monkeypatch):
+    archive = tmp_path / "wrong-size.zip"
+    archive.write_bytes(make_archive(members={"file": b"a"}))
+    monkeypatch.setattr(zm, "MAX_UNCOMPRESSED_BYTES", 8)
+    reads = []
+
+    class Payload(io.BytesIO):
+        def read(self, size=-1):
+            assert 0 < size <= 9
+            chunk = super().read(size)
+            reads.append(len(chunk))
+            return chunk
+
+    monkeypatch.setattr(zipfile.ZipFile, "open", lambda *a, **k: Payload(b"x" * 100))
+    assert "total uncompressed size limit" in zm.archive_fingerprint(archive)["reason"]
+    assert sum(reads) == 9
+
+
+def test_exact_uncompressed_limit_is_allowed(tmp_path, monkeypatch):
+    archive = tmp_path / "at-limit.zip"
+    archive.write_bytes(make_archive(members={"first": b"1234", "second": b"5678"}))
+    monkeypatch.setattr(zm, "MAX_UNCOMPRESSED_BYTES", 8)
+    assert zm.archive_fingerprint(archive)["comment"] == COMMIT
+
+
+def test_payload_crc_is_verified(tmp_path):
+    content = bytearray(make_archive(members={"file": b"payload"}))
+    with zipfile.ZipFile(io.BytesIO(content)) as source:
+        entry, = source.infolist()
+        struct.pack_into("<I", content, source.start_dir + 16, entry.CRC ^ 1)
+    archive = tmp_path / "wrong-crc.zip"
+    archive.write_bytes(content)
+    assert "Bad CRC-32" in zm.archive_fingerprint(archive)["reason"]
+
+
+def test_oversize_file_is_a_mismatch_without_opening_zip(tmp_path, monkeypatch):
+    fake = DraftZenodo()
+    fake.draft["archive_fingerprint"] = zm.draft_archive_fingerprint(fake, fake.draft)
+    archive = tmp_path / "oversize.zip"
+    with archive.open("wb") as stream:
+        stream.truncate(zm.MAX_ARCHIVE_BYTES + 1)
+    monkeypatch.setattr(zipfile, "ZipFile", lambda *a, **k: pytest.fail("oversize ZIP opened"))
+    fingerprint = zm.archive_fingerprint(archive)
+    assert "200 MB size limit" in fingerprint["reason"]
+    errors = zm.draft_mismatches(fake.draft, "23600431", "1.0.1", DATASET["repository"], fingerprint)
+    assert errors == ["could not compare archive contents: GitHub: archive exceeds the 200 MB size limit"]
+
+
+@pytest.mark.parametrize("side", ["draft", "GitHub"])
+@pytest.mark.parametrize("fingerprint", [None, {}, {"reason": "download refused"}, {"comment": COMMIT, "digest": "invalid"}])
+def test_missing_or_invalid_fingerprint_fails_closed(tmp_path, side, fingerprint):
+    archive = tmp_path / "release.zip"
+    archive.write_bytes(ARCHIVE)
+    expected = zm.archive_fingerprint(archive)
+    draft = DraftZenodo().draft | {"archive_fingerprint": expected}
+    if side == "draft":
+        draft["archive_fingerprint"] = fingerprint
+    else:
+        expected = fingerprint
+    errors = zm.draft_mismatches(draft, "23600431", "1.0.1", DATASET["repository"], expected)
+    assert len(errors) == 1 and errors[0].startswith(f"could not compare archive contents: {side}:")
+    if fingerprint and fingerprint.get("reason"):
+        assert "download refused" in errors[0]
+
+
 @pytest.mark.parametrize("change,reason", [
     (lambda d: d["metadata"].update(version="9.9.9"), "version"),
-    (lambda d: d["files"]["entries"]["tracker.zip"].update(checksum="md5:" + "0" * 32), "checksum"),
+    (lambda d: d["files"]["entries"]["tracker.zip"].update(checksum="md5:" + "0" * 32), "changed since diagnosis"),
     (lambda d: d["files"]["entries"]["tracker.zip"].update(checksum="sha256:unknown"), "checksum format"),
-    (lambda d: d["files"]["entries"]["tracker.zip"].update(size=999), "size"),
+    (lambda d: d["files"]["entries"]["tracker.zip"].update(size=999), "changed since diagnosis"),
+    (lambda d: d["files"].update(enabled=False), "exactly one"),
+    (lambda d: d["files"].update(entries={"tracker.tar": {}}), "file shape"),
     (lambda d: d["files"].update(entries={}), "exactly one"),
     (lambda d: d["files"]["entries"].update(extra={}), "exactly one"),
     (lambda d: d["metadata"].update(related_identifiers=[]), "release tag URL"),
@@ -353,7 +630,34 @@ def test_publish_matching_draft_has_only_one_write(tmp_path):
     zm.publish_draft(fake, "23600431", "1.0.1", DATASET["repository"], "67890", archive, zm.draft_digest(fake.draft))
     assert fake.calls == [("GET", "/user/records?q=is_published:false"),
                           ("GET", "/records/67890/draft"), ("GET", "/records/67890/draft"),
+                          ("GET", "/records/67890/draft/files/tracker.zip/content"),
                           ("POST", "/records/67890/draft/actions/publish")]
+
+
+def test_publish_downloads_again_after_diagnosis_even_if_metadata_is_unchanged(tmp_path):
+    archive = tmp_path / "github.zip"
+    archive.write_bytes(ARCHIVE)
+    fake = DraftZenodo()
+    fake.draft["archive_fingerprint"] = zm.draft_archive_fingerprint(fake, fake.draft)
+    digest = zm.draft_digest(fake.draft)
+    fake.change_on_download = lambda content, count: make_archive(members=MEMBERS | {"extra.txt": b"new"})
+    with pytest.raises(zm.Refusal, match="content digest"):
+        zm.publish_draft(fake, "23600431", "1.0.1", DATASET["repository"], "67890", archive, digest)
+    assert zm.draft_digest(fake.draft) == digest
+    assert len(fake.downloads) == 2
+    assert fake.calls[-2:] == [("GET", "/records/67890/draft"), ("GET", "/records/67890/draft/files/tracker.zip/content")]
+    assert all(method == "GET" for method, _ in fake.calls)
+
+
+@pytest.mark.parametrize("error", ["HTTP 403", "authenticated Zenodo request refused HTTP 302 redirect"])
+def test_publish_file_download_failure_never_posts(tmp_path, error):
+    archive = tmp_path / "github.zip"
+    archive.write_bytes(ARCHIVE)
+    fake = DraftZenodo()
+    fake.file_error = error
+    with pytest.raises(zm.Refusal, match="could not compare archive contents: draft: could not check.*" + error):
+        zm.publish_draft(fake, "23600431", "1.0.1", DATASET["repository"], "67890", archive, zm.draft_digest(fake.draft))
+    assert all(method == "GET" for method, _ in fake.calls)
 
 
 @pytest.mark.parametrize("response", [None, [], {}, {"id": "67890", "is_published": False},
@@ -365,11 +669,11 @@ def test_unexpected_publish_response_stops_without_another_write(tmp_path, respo
     archive.write_bytes(ARCHIVE)
     writes = []
 
-    def request(method, path, body=None):
+    def request(method, path, body=None, **kwargs):
         if method == "POST":
             writes.append(path)
             return response
-        return fake(method, path, body)
+        return fake(method, path, body, **kwargs)
 
     with pytest.raises(zm.Refusal, match="unexpected publish response"):
         zm.publish_draft(request, "23600431", "1.0.1", DATASET["repository"], "67890", archive, zm.draft_digest(fake.draft))
@@ -391,6 +695,89 @@ def test_draft_cli_without_token_or_on_http_error(tmp_path, monkeypatch, capsys)
     assert "HTTP 500" in captured.err and "fake-secret" not in captured.out + captured.err
 
 
+@pytest.mark.parametrize("error", [None, "HTTP 403: fake-secret", "authenticated request refused HTTP 302 redirect"])
+def test_drafts_cli_downloads_with_get_and_reports_fingerprint_or_reason(tmp_path, monkeypatch, capsys, error):
+    data = tmp_path / "data.json"
+    data.write_text(json.dumps({"dataset": DATASET}))
+    monkeypatch.setenv("ZENODO_TOKEN", "fake-secret")
+    monkeypatch.setattr(zm.tempfile, "tempdir", str(tmp_path))
+    fake = DraftZenodo()
+    fake.file_error = error
+    digest = zm.draft_digest(fake.draft)
+    assert zm.main(["--drafts"], request=fake, data_path=data) == 0
+    captured = capsys.readouterr()
+    assert "fake-secret" not in captured.out + captured.err
+    draft, = json.loads(captured.out)
+    assert zm.draft_digest(draft) == digest
+    if error:
+        assert "could not check draft archive" in draft["archive_fingerprint"]["reason"]
+    else:
+        assert draft["archive_fingerprint"]["comment"] == COMMIT
+        assert len(draft["archive_fingerprint"]["digest"]) == 64
+    assert fake.downloads == [("GET", "/records/67890/draft/files/tracker.zip/content")]
+    assert all(method == "GET" for method, _ in fake.calls)
+    assert not list(tmp_path.glob("zenodo-archive-*"))
+
+
+def test_draft_file_url_preserves_slashes_and_quotes_key(monkeypatch):
+    draft = DraftZenodo().draft
+    entry, = draft["files"]["entries"].values()
+    draft["files"]["entries"] = {"accelerate-europe/aisi tracker-v1.3.0?#%.zip": entry}
+    calls = []
+
+    def response(opener, req, timeout):
+        calls.append((req.get_method(), req.full_url))
+        assert req.get_header("Authorization") == "Bearer synthetic"
+        assert req.get_header("Accept") == "application/octet-stream"
+        assert req.data is None
+        return io.BytesIO(DRAFT_ARCHIVE)
+
+    monkeypatch.setattr(zm.urllib.request.OpenerDirector, "open", response)
+    assert zm.draft_archive_fingerprint(zm.http_client("synthetic"), draft)["comment"] == COMMIT
+    assert calls == [("GET", zm.API + "/records/67890/draft/files/accelerate-europe/aisi%20tracker-v1.3.0%3F%23%25.zip/content")]
+
+
+@pytest.mark.parametrize("path", ["https://example.org/api/file", "https://zenodo.org.evil/api/file", "https://zenodo.org/elsewhere", "http://zenodo.org/api/file"])
+@pytest.mark.parametrize("as_bytes", [False, True])
+def test_client_refuses_non_api_urls_before_request(path, as_bytes):
+    with pytest.raises(zm.Refusal, match="unexpected Zenodo API URL"):
+        zm.http_client("synthetic")("GET", path, as_bytes=as_bytes)
+
+
+@pytest.mark.parametrize("method,body", [("POST", None), ("GET", {"x": 1})])
+def test_bytes_client_allows_only_bodyless_get(method, body):
+    with pytest.raises(zm.Refusal, match="GET without a body"):
+        zm.http_client("synthetic")(method, "/records/1", body, as_bytes=True)
+
+
+def test_download_size_limit_is_enforced_while_reading(monkeypatch):
+    monkeypatch.setattr(zm, "MAX_ARCHIVE_BYTES", 64)
+    reads = []
+
+    class Response(io.BytesIO):
+        def read(self, size=-1):
+            assert 0 < size <= 65
+            data = super().read(size)
+            reads.append(len(data))
+            return data
+
+    monkeypatch.setattr(zm.urllib.request.OpenerDirector, "open", lambda *a, **k: Response(DRAFT_ARCHIVE))
+    result = zm.draft_archive_fingerprint(zm.http_client("synthetic"), DraftZenodo().draft)
+    assert "200 MB size limit" in result["reason"]
+    assert sum(reads) == 65
+
+
+def test_interrupted_download_reports_reason_without_token(monkeypatch):
+    token = "fake-secret"
+
+    def fail(*args, **kwargs):
+        raise zm.HTTPException("interrupted " + token)
+
+    monkeypatch.setattr(zm.urllib.request.OpenerDirector, "open", fail)
+    result = zm.draft_archive_fingerprint(zm.http_client(token), DraftZenodo().draft)
+    assert "could not check" in result["reason"] and token not in result["reason"]
+
+
 def test_http_draft_request_uses_rdm_accept_and_bearer(monkeypatch):
     def response(opener, req, timeout):
         assert req.full_url == zm.API + "/user/records?q=is_published:false"
@@ -405,7 +792,7 @@ def test_http_draft_request_uses_rdm_accept_and_bearer(monkeypatch):
 def test_draft_digest_ignores_json_object_order_and_response_envelope():
     draft = DraftZenodo().draft
     reordered = json.loads(json.dumps(draft, sort_keys=True))
-    reordered.update(updated="later", links={"self": "changed"})
+    reordered.update(updated="later", links={"self": "changed"}, archive_fingerprint={"comment": COMMIT, "digest": "b" * 64})
     assert zm.draft_digest(draft) == zm.draft_digest(reordered)
 
 
@@ -430,7 +817,8 @@ def test_publish_cli_requires_valid_diagnosis_digest(digest, tmp_path, capsys):
 
 @pytest.mark.parametrize("status", [301, 302, 303, 307, 308])
 @pytest.mark.parametrize("target", ["https://example.org/redirect", zm.API + "/records/other"])
-def test_authenticated_opener_refuses_redirects_without_disclosing_target(monkeypatch, status, target):
+@pytest.mark.parametrize("as_bytes", [False, True])
+def test_authenticated_opener_refuses_redirects_without_disclosing_target(monkeypatch, status, target, as_bytes):
     token = "synthetic-redirect-secret"
     target += "?token=" + token
     attempts = []
@@ -444,7 +832,7 @@ def test_authenticated_opener_refuses_redirects_without_disclosing_target(monkey
 
     monkeypatch.setattr(zm.urllib.request.OpenerDirector, "open", redirect)
     with pytest.raises(zm.Refusal) as exc:
-        zm.http_client(token)("GET", "/records/1")
+        zm.http_client(token)("GET", "/records/1", as_bytes=as_bytes)
     assert f"HTTP {status}" in str(exc.value)
     assert token not in str(exc.value) and target not in str(exc.value)
     assert attempts == [zm.API + "/records/1"]

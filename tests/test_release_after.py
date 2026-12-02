@@ -11,7 +11,7 @@ from pathlib import Path
 import pytest
 
 from scripts import release_after as ra
-from test_zenodo_metadata import ARCHIVE, ARCHIVE_MD5, DraftZenodo
+from test_zenodo_metadata import ARCHIVE, ARCHIVE_MD5, COMMIT, DRAFT_ARCHIVE, MEMBERS, DraftZenodo, make_archive, md5
 
 SHA = "a" * 40
 OTHER = "b" * 40
@@ -525,6 +525,12 @@ def test_missing_archive_reports_matching_draft_and_confirmation(scenario, capsy
     for field in ("title", "publication_date", "creators", "rights", "related_identifiers", "tracker.zip", "size", "checksum"):
         assert field in output
     assert ARCHIVE_MD5 in output
+    assert md5(DRAFT_ARCHIVE) in output
+    assert ARCHIVE_MD5 != md5(DRAFT_ARCHIVE)
+    assert f"GitHub source archive: {len(ARCHIVE)} bytes, {ARCHIVE_MD5}" in output
+    assert output.count(f"comment (commit SHA): {COMMIT}") == 2
+    digests = [line.rsplit("content digest (sha256): ", 1)[1] for line in output.splitlines() if "content digest (sha256): " in line]
+    assert len(digests) == 2 and digests[0] == digests[1]
     assert "version, release tag URL and archive match" in output
     digest = next(line.rsplit(": ", 1)[1] for line in output.splitlines() if "diagnosis digest (sha256):" in line)
     rerun = UV + ["scripts/release_after.py", "--act", "--work", str(work), "--token-file", str(token_file),
@@ -532,22 +538,25 @@ def test_missing_archive_reports_matching_draft_and_confirmation(scenario, capsy
     assert ra.shlex.join(rerun) in output
     assert not runner.sleeps
     assert all(method == "GET" for method, _ in runner.drafts.calls)
+    assert runner.drafts.downloads == [("GET", "/records/67890/draft/files/tracker.zip/content")]
     assert not (work / "dev").exists()
 
 
-@pytest.mark.parametrize("field", ["version", "checksum", "related_identifiers"])
+@pytest.mark.parametrize("field", ["version", "content", "related_identifiers"])
 def test_publish_refuses_mismatched_draft(scenario, field, capsys):
     runner, _, _, run = scenario
     missing_release(runner)
     if field == "version":
         runner.drafts.draft["metadata"][field] = "9.9.9"
-    elif field == "checksum":
-        runner.drafts.draft["files"]["entries"]["tracker.zip"][field] = "md5:" + "0" * 32
+    elif field == "content":
+        runner.drafts.content = make_archive(members=MEMBERS | {"src/example.txt": b"modified\n" * 500})
     else:
         runner.drafts.draft["metadata"][field] = [{"identifier": "https://github.com/example/tracker/tree/v9.9.9"}]
     assert run("--act", "--publish-draft", "67890", "--expect-digest", ra.zm.draft_digest(runner.drafts.draft)) == 1
     output = capsys.readouterr()
     assert "draft not published" in output.err
+    if field == "content":
+        assert "archive content digest does not match GitHub" in output.err
     assert all(method == "GET" for method, _ in runner.drafts.calls)
     assert not any("--publish-draft" in c for c in commands(runner))
 
@@ -608,9 +617,11 @@ def test_publish_rereads_then_resumes_metadata(scenario, monkeypatch, capsys):
     assert run("--act", "--publish-draft", "67890", "--expect-digest", digest) == 0
     assert runner.drafts.calls == [("GET", "/user/records?q=is_published:false"),
                                   ("GET", "/records/67890/draft"),
+                                  ("GET", "/records/67890/draft/files/tracker.zip/content"),
                                   ("GET", "/user/records?q=is_published:false"),
                                   ("GET", "/records/67890/draft"),
                                   ("GET", "/records/67890/draft"),
+                                  ("GET", "/records/67890/draft/files/tracker.zip/content"),
                                   ("POST", "/records/67890/draft/actions/publish")]
     calls = commands(runner)
     published = next(i for i, c in enumerate(calls) if "--publish-draft" in c)
@@ -630,9 +641,42 @@ def test_publish_refuses_change_on_last_read(scenario, capsys):
     missing_release(runner)
     runner.drafts.change_on_read = lambda draft, count: draft["files"]["entries"]["tracker.zip"].update(checksum="md5:" + "0" * 32) if count == 3 else None
     assert run("--act", "--publish-draft", "67890", "--expect-digest", ra.zm.draft_digest(runner.drafts.draft)) == 1
-    assert "checksum" in capsys.readouterr().err
+    assert "draft changed since diagnosis" in capsys.readouterr().err
     assert all(method == "GET" for method, _ in runner.drafts.calls)
     assert DIFF + ["--apply"] not in commands(runner)
+
+
+def test_publish_refuses_changed_file_on_final_download(scenario, capsys):
+    runner, _, _, run = scenario
+    missing_release(runner)
+    runner.drafts.change_on_download = lambda content, count: (
+        make_archive(members=MEMBERS | {"src/example.txt": b"modified\n" * 500}) if count == 2 else content
+    )
+    assert run("--act", "--publish-draft", "67890", "--expect-digest", ra.zm.draft_digest(runner.drafts.draft)) == 1
+    output = capsys.readouterr()
+    assert "version, release tag URL and archive match" in output.out
+    assert "archive content digest does not match GitHub" in output.err
+    assert len(runner.drafts.downloads) == 2
+    assert all(method == "GET" for method, _ in runner.drafts.calls)
+    assert DIFF + ["--apply"] not in commands(runner)
+
+
+@pytest.mark.parametrize("fault", ["redirect", "not_zip"])
+def test_draft_file_failure_is_printed_and_blocks_publish(scenario, fault, capsys):
+    runner, _, _, run = scenario
+    missing_release(runner)
+    if fault == "redirect":
+        runner.drafts.file_error = f"authenticated request refused HTTP 302 redirect {TOKEN}"
+    else:
+        runner.drafts.content = b"not a ZIP"
+    assert run("--act", "--publish-draft", "67890", "--expect-digest", ra.zm.draft_digest(runner.drafts.draft)) == 1
+    output = capsys.readouterr()
+    assert "draft found: 67890" in output.out
+    assert "archive contents: could not check" in output.out
+    assert "could not compare archive contents: draft:" in output.err
+    assert ("HTTP 302 redirect" if fault == "redirect" else "central directory") in output.err
+    assert all(method == "GET" for method, _ in runner.drafts.calls)
+    assert not any("--publish-draft" in c for c in commands(runner))
 
 
 def test_publish_refuses_change_from_helper_first_read_onwards(scenario, capsys):
