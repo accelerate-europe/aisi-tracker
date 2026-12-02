@@ -26,7 +26,7 @@ function control(id, display, outside) {
     hasAttribute:()=>false,getAttribute:()=>null,matches:()=>false,getBoundingClientRect:()=>({width:200,height:24})};
   other.parentElement=block;
   const e = {id, localName:'abbr', tagName:'ABBR', tabIndex:0, textContent:'Control', style:{...defaults,display}, parentElement:block,
-    matches:()=>false, contains:n=>n===text, checkVisibility:()=>true, getAttribute:()=>'', hasAttribute:()=>false,
+    matches:selector=>id==='citation' && selector==='.cn, .cite-group', contains:n=>n===text, checkVisibility:()=>true, getAttribute:()=>'', hasAttribute:()=>false,
     getClientRects:()=>[{width:40,height:18}], getBoundingClientRect:()=>({top:0,bottom:18,height:18})};
   controls.push(e);
 }
@@ -34,6 +34,7 @@ control('inline', 'inline', 'Other text');
 control('alone', 'inline', ' \n ');
 control('atomic', 'inline-block', 'Other text');
 control('block', 'block', 'Other text');
+control('citation', 'block', '');
 const document = {querySelector:()=>({querySelectorAll:()=>controls}), createTreeWalker:root=>{
   let index=0; return {nextNode(){this.currentNode=root.texts[index++];return !!this.currentNode;}};
 }};

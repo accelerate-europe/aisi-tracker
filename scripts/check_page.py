@@ -4258,8 +4258,9 @@ INFO_TARGET_JS = """
 def check_hit_targets(page, scope: str = "body") -> list[str]:
     """Measure visible controls, including labelled inputs and expanded content.
 
-    The walk checks inline text controls for reachability and line containment;
-    both gates use its definition of the Rhythm principle's inline exception.
+    Both gates share the Rhythm inline exemption (including citations and next's
+    prose links). The walk also probes visible fragments without scrolling, and
+    checks line containment where CSS opts into a zero-minimum one-line target.
     """
     return page.evaluate(
         "scope => {"

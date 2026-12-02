@@ -143,23 +143,29 @@ RULE_HELPERS = INLINE_TEXT_HELPER + r"""
   };
   const lineEvidence = lines => lines.map((line, i) =>
     `${i + 1}: top ${line.top.toFixed(1)}px, bottom ${line.bottom.toFixed(1)}px, tallest ${line.tallest} (${line.height.toFixed(1)}px)`).join('; ');
+  // A raised, zero-leading citation can bridge two baselines in lineBoxes.
+  // It annotates a line; it must not move that line's centre.
+  const textLineBoxes = fragments => lineBoxes(fragments.filter(f => f.lh > 0 && !f.raised));
   const withinTextLine = (extension, own, lines, strut, eps = .5) => lines.some(line => {
     if (!own.some(r => r.bottom > line.top && r.top < line.bottom)) return false;
     const height = Math.max(strut, line.lh), centre = (line.top + line.bottom) / 2;
     return extension.top >= centre - height / 2 - eps && extension.bottom <= centre + height / 2 + eps;
   });
-  const revealFragment = (target, index, style = getComputedStyle) => {
-    // A wrapping text control can be taller than the viewport or a nested scroller.
+  const hitTextFragment = (target, r, style = getComputedStyle, obscured = () => false) => {
+    // Scrolling closes tips and can rebuild their controls. Unseen fragments are
+    // coverage gaps, not unreachable targets, and measurement must leave them there.
+    if (r.left < 0 || r.top < 0 || r.right > innerWidth || r.bottom > innerHeight) return {tested: false};
     for (let a = target.parentElement; a; a = a.parentElement) {
-      const viewport = a === document.scrollingElement, s = style(a), r = textTargetRects(target)[index];
-      const b = viewport ? {left: 0, top: 0} : a.getBoundingClientRect();
-      const left = b.left + (viewport ? 0 : a.clientLeft), top = b.top + (viewport ? 0 : a.clientTop);
+      if (a === document.scrollingElement) continue; // its viewport is fixed even when its DOM rect has scrolled
+      const s = style(a), b = a.getBoundingClientRect();
+      const left = b.left + a.clientLeft, top = b.top + a.clientTop;
       const right = left + a.clientWidth, bottom = top + a.clientHeight;
-      const dx = (viewport || /^(auto|scroll)$/.test(s.overflowX)) && (r.left < left || r.right > right) ? (r.left + r.right - left - right) / 2 : 0;
-      const dy = (viewport || /^(auto|scroll)$/.test(s.overflowY)) && (r.top < top || r.bottom > bottom) ? (r.top + r.bottom - top - bottom) / 2 : 0;
-      if (dx || dy) a.scrollBy({left: dx, top: dy, behavior: 'instant'});
+      if ((/^(auto|scroll)$/.test(s.overflowX) && (r.left < left || r.right > right)) ||
+          (/^(auto|scroll)$/.test(s.overflowY) && (r.top < top || r.bottom > bottom))) return {tested: false};
     }
-    return textTargetRects(target)[index];
+    const hit = document.elementFromPoint((r.left + r.right) / 2, (r.top + r.bottom) / 2);
+    if (hit && obscured(hit)) return {tested: false};
+    return {tested: true, reachable: !!hit && (hit === target || target.contains(hit))};
   };
   const unionHeight = boxes => {
     let height = 0, end = -Infinity;
@@ -422,49 +428,46 @@ MEASURE = "key => {\n" + RULE_HELPERS + r"""
   }
   const controls = [...document.querySelectorAll('*')].filter(e => interactive(e) && w.visible(e) && !w.disabled(e));
   const textLines = (block, control) => {
-    // Scrolling can expose different fragments inside the block; use its current,
-    // unclipped text geometry rather than the earlier clipped-text snapshot.
-    const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT), fragments = [];
+    const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT), fragments = [], own = [];
     while (walker.nextNode()) {
       const node = walker.currentNode, parent = node.parentElement;
-      if (!node.textContent.trim() || !w.visible(parent) || (blockOf(parent) !== block && !control.contains(parent))) continue;
+      if (!visibleLineText(node, block, style) || !w.visible(parent)) continue;
       range.selectNodeContents(node);
-      for (const r of range.getClientRects())
-        if (r.width > eps && r.height > eps) fragments.push({top: r.top, bottom: r.bottom, lh: lineHeight(style(parent))});
+      for (const r of range.getClientRects()) {
+        if (r.width <= eps || r.height <= eps) continue;
+        const raised = !!parent.closest('.cites');
+        fragments.push({...box(r), lh: lineHeight(style(parent)), raised});
+        if (control.contains(node) && (!raised || control.matches('.cn, .cite-group'))) own.push(r);
+      }
     }
-    return lineBoxes(fragments);
+    return {lines: textLineBoxes(fragments), own: own.length ? own : textTargetRects(control)};
   };
   for (const e of controls) {
     if (!within(e) || !w.visible(e) || w.disabled(e)) continue;
     const s = style(e);
     const textBlock = inlineTextBlock(e, style);
     if (textBlock) {
-      const scrolls = [];
-      for (let a = e.parentElement; a; a = a.parentElement) scrolls.push([a, a.scrollLeft, a.scrollTop]);
-      try {
-        e.scrollIntoView({block: 'center', inline: 'center', behavior: 'instant'});
-        const fragments = textTargetRects(e), strut = lineHeight(style(textBlock));
-        const own = fragments.filter(r => r.width > eps && r.height > eps);
-        oneLineTargets.push({node: w.id(e), element: w.describe(e), label: w.label(e),
-          height: Math.max(0, ...own.map(r => r.height)), lineHeight: strut});
-        // Check every fragment: a wrapping inline's bounding-box centre can be empty space.
-        if (!own.length || fragments.some((fragment, index) => {
-          if (fragment.width <= eps || fragment.height <= eps) return false;
-          const r = revealFragment(e, index, style);
-          const shown = clip(box(r), e, false), hit = document.elementFromPoint((r.left + r.right) / 2, (r.top + r.bottom) / 2);
-          return !shown || ['left', 'right', 'top', 'bottom'].some(edge => Math.abs(shown[edge] - r[edge]) > eps) ||
-            !hit || (hit !== e && !e.contains(hit));
-        })) add('hit-size', e, 'one-line text target: own box clipped or centre unreachable');
-        const extension = getComputedStyle(e, '::before');
-        if (extension.position === 'absolute' && !['none', 'normal'].includes(extension.content) &&
-            extension.display !== 'none' && extension.visibility === 'visible' && extension.pointerEvents !== 'none') {
-          const transform = extension.transform === 'none' ? new DOMMatrix() : new DOMMatrix(extension.transform);
-          const bounds = pseudoBounds(e.getBoundingClientRect(), extension, transform.f, transform.e);
-          if (transform.a !== 1 || transform.b || transform.c || transform.d !== 1 || !withinTextLine(bounds, textTargetRects(e), textLines(textBlock, e), strut))
-            add('hit-size', e, `one-line text target: ::before ${bounds.top.toFixed(1)}–${bounds.bottom.toFixed(1)}px extends outside its text line (${strut.toFixed(1)}px line height)`);
-        }
-      } finally {
-        for (const [a, left, top] of scrolls) a.scrollTo({left, top, behavior: 'instant'});
+      const {lines, own} = textLines(textBlock, e), strut = lineHeight(style(textBlock));
+      const target = {node: w.id(e), element: w.describe(e), label: w.label(e),
+        height: Math.max(0, ...own.map(r => r.height)), lineHeight: strut, hitTested: 0, notHitTested: 0};
+      oneLineTargets.push(target);
+      for (const r of own) {
+        const hit = hitTextFragment(e, r, style, node => layerOf(node) !== layerOf(e) && ownLayers.has(layerOf(node)));
+        if (!hit.tested) { target.notHitTested++; continue; }
+        target.hitTested++;
+        const shown = clip(box(r), e, false);
+        if (!shown || ['left', 'right', 'top', 'bottom'].some(edge => Math.abs(shown[edge] - r[edge]) > eps) || !hit.reachable)
+          add('hit-size', e, 'inline text target: own box clipped or centre unreachable');
+      }
+      const extension = getComputedStyle(e, '::before');
+      // Inline eligibility does not oblige the page to shrink an ambiguous value
+      // or a funding figure. Only the zero-minimum, one-line CSS opts into this check.
+      if (parseFloat(extension.minHeight) === 0 && extension.position === 'absolute' && !['none', 'normal'].includes(extension.content) &&
+          extension.display !== 'none' && extension.visibility === 'visible' && extension.pointerEvents !== 'none') {
+        const transform = extension.transform === 'none' ? new DOMMatrix() : new DOMMatrix(extension.transform);
+        const bounds = pseudoBounds(e.getBoundingClientRect(), extension, transform.f, transform.e);
+        if (transform.a !== 1 || transform.b || transform.c || transform.d !== 1 || !withinTextLine(bounds, own, lines, strut))
+          add('hit-size', e, `one-line text target: ::before ${bounds.top.toFixed(1)}–${bounds.bottom.toFixed(1)}px extends outside its text line (${strut.toFixed(1)}px line height)`);
       }
       continue;
     }
@@ -541,7 +544,11 @@ def report(result: dict) -> str:
         lines.append(result["reason"])
     for view in result["views"]:
         lines.append(f"{view['view']}: {view['states']} states, {view['opened']}/{view['discovered']} eligible controls seen open.")
-        lines.append(f"  {len(view.get('one_line_targets', []))} one-line text targets checked (WCAG 2.5.8 inline exception).")
+        targets = view.get('one_line_targets', [])
+        untested = sum(not target.get('hitTested', 0) for target in targets)
+        skipped = sum(target.get('notHitTested', 0) for target in targets)
+        lines.append(f"  {len(targets)} inline text targets (WCAG 2.5.8 inline exception); "
+                     f"{untested} not hit-tested; {skipped} fragment observations not hit-tested (outside viewport/scroller or obscured).")
     for finding in result["findings"]:
         lines.append(f"- {finding['rule']}: {finding['signature']} ({finding['count']}; {', '.join(finding['views'])})")
         lines.extend(f"  {example}" for example in finding["examples"])
@@ -580,6 +587,9 @@ def run(browser, base_url: str, view: str) -> dict:
         measured = page.evaluate(MEASURE, key)
         findings.extend({**f, "view": view, "state": state} for f in measured["findings"])
         for target in measured["oneLineTargets"]:
+            previous = one_line_targets.get(target['node'], {})
+            for count in ('hitTested', 'notHitTested'):
+                target[count] += previous.get(count, 0)
             one_line_targets[target["node"]] = target
         states += 1
 
