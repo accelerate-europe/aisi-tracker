@@ -4325,12 +4325,12 @@ CITATION_GROUP_CHECK_JS = r"""
     for (let i = 0; i < numbers.length; i++) {
       const start = numbers[i];
       while (i + 1 < numbers.length && numbers[i + 1] === numbers[i] + 1) i++;
-      ranges.push(start === numbers[i] ? String(start) : `${start}\u2013${numbers[i]}`);
+      ranges.push(start === numbers[i] ? String(start) : `${start}${numbers[i] - start >= 2 ? '\u2013' : ','}${numbers[i]}`);
     }
     if (!links.length || numbers.some((n, k) => !Number.isInteger(n) || n < 1 || k && n <= numbers[k - 1])) errors.push('citation numerals missing or not ascending');
     const fallback = cites.querySelector('.cite-fallback'), group = groups[0];
     if (live && links.length > 1) {
-      const name = numbers.at(-1) - numbers[0] === numbers.length - 1 ? `${numbers[0]} to ${numbers.at(-1)}` : numbers.slice(0, -1).join(', ') + ' and ' + numbers.at(-1);
+      const name = numbers.length >= 3 && numbers.at(-1) - numbers[0] === numbers.length - 1 ? `${numbers[0]} to ${numbers.at(-1)}` : numbers.slice(0, -1).join(', ') + ' and ' + numbers.at(-1);
       if (groups.length !== 1 || group.tagName !== 'BUTTON' || group.type !== 'button' || group.tabIndex !== 0 || group.disabled || group.textContent !== ranges.join(',') || group.getAttribute('aria-label') !== 'Sources ' + name || !['true', 'false'].includes(group.getAttribute('aria-expanded')) || group.getAttribute('aria-haspopup') !== 'dialog') errors.push('citation group is not one named, compressed source control');
       if (!group || group.dataset.sourceIds !== links.map(a => a.dataset.sourceId).join(' ')) errors.push('citation group source IDs differ from its numbered links');
       if (cites.textContent !== ranges.join(',') + numbers.join(',')) errors.push('citation group contains stray text');

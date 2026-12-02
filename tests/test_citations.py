@@ -1,4 +1,4 @@
-"""Citation groups compress every consecutive run and retain each source's identity and fallback link."""
+"""Citation groups compress only consecutive runs of three or more and retain each source's identity and fallback link."""
 
 import json
 import subprocess
@@ -40,10 +40,11 @@ def run(expression):
 
 @pytest.mark.parametrize("numbers, compressed, name", [
     ([1], "1", "1"),
-    ([1, 2], "1–2", "1 to 2"),
+    ([1, 2], "1,2", "1 and 2"),
     ([1, 2, 3], "1–3", "1 to 3"),
-    ([1, 3, 4], "1,3–4", "1, 3 and 4"),
-    ([2, 3, 4, 7, 8], "2–4,7–8", "2, 3, 4, 7 and 8"),
+    ([1, 3, 4], "1,3,4", "1, 3 and 4"),
+    ([2, 3, 4, 7, 8], "2–4,7,8", "2, 3, 4, 7 and 8"),
+    ([1, 2, 4, 5, 6], "1,2,4–6", "1, 2, 4, 5 and 6"),
     ([1, 3, 5], "1,3,5", "1, 3 and 5"),
 ])
 def test_compression_and_spoken_name(numbers, compressed, name):
@@ -142,17 +143,17 @@ def test_group_gate_rejects_corrupted_control_and_fallback(mutation):
 
     script = r"""
 const source=n=>({tagName:'A',textContent:String(n),dataset:{sourceId:'s'+n},tabIndex:0,hasAttribute:k=>k==='href'});
-const links=[source(1),source(3),source(4)], attrs={'aria-label':'Sources 1, 3 and 4','aria-expanded':'false','aria-haspopup':'dialog'};
-const button={tagName:'BUTTON',type:'button',tabIndex:0,textContent:'1,3–4',dataset:{sourceIds:'s1 s3 s4'},getAttribute:k=>attrs[k]};
-const fallback={textContent:'1,3,4',display:'none'};
+const links=[source(1),source(3),source(4),source(5)], attrs={'aria-label':'Sources 1, 3, 4 and 5','aria-expanded':'false','aria-haspopup':'dialog'};
+const button={tagName:'BUTTON',type:'button',tabIndex:0,textContent:'1,3–5',dataset:{sourceIds:'s1 s3 s4 s5'},getAttribute:k=>attrs[k]};
+const fallback={textContent:'1,3,4,5',display:'none'};
 links.forEach(a=>a.parentElement=fallback);button.nextElementSibling=fallback;
 const groups=[button], cites={children:[button,fallback],childNodes:[button,fallback],querySelectorAll:s=>s==='a.cn'?links:groups,querySelector:()=>fallback};
 Object.defineProperty(cites,'textContent',{get(){return this.childNodes.map(n=>n.textContent).join('');}});
 const getComputedStyle=n=>({display:n.display});
 switch(MUTATION) {
-  case 'text':button.textContent='1,3,4';break;
-  case 'ids':button.dataset.sourceIds='s1 s4 s3';break;
-  case 'name':attrs['aria-label']='Sources 1 to 4';break;
+  case 'text':button.textContent='1,3,4,5';break;
+  case 'ids':button.dataset.sourceIds='s1 s4 s3 s5';break;
+  case 'name':attrs['aria-label']='Sources 1 to 5';break;
   case 'expanded':delete attrs['aria-expanded'];break;
   case 'tag':button.tagName='SPAN';break;
   case 'fallback':fallback.textContent='1,4';break;
