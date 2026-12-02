@@ -111,7 +111,8 @@ def test_added_sources_support_records_and_get_verification_flags(make_repo):
     assert scope["verify_sources"] == ["a", "z"]
     assert scope["excerpts"] == [{"source_id": "z", "excerpt_id": "quote"}]
     assert detail["excerpts"][0]["after"] == data["sources"][0]["excerpts"]
-    assert "uv run --locked scripts/verify_excerpts.py --source a --source z" in md
+    assert "uv run --locked scripts/verify_excerpts.py --all-excerpts --source a --source z" in md
+    assert "--all-sources" not in md
 
 
 def test_edited_quotation_is_in_scope_and_detail(make_repo):

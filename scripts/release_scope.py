@@ -197,7 +197,7 @@ def markdown(scope: dict) -> str:
               for row in scope["sources"]] or ["None."]
     lines += ["", f"## Quotation verification ({len(scope['verify_sources'])} sources)", ""]
     if scope["verify_sources"]:
-        command = ["uv", "run", "--locked", "scripts/verify_excerpts.py"]
+        command = ["uv", "run", "--locked", "scripts/verify_excerpts.py", "--all-excerpts"]
         for sid in scope["verify_sources"]:
             command += ["--source", sid]
         lines += ["```sh", shlex.join(command), "```"]
