@@ -1102,6 +1102,40 @@ def hydration_edges(browser, base_url: str, dist: Path) -> list[str]:
     if state != [True, "fra", True]:
         errors.append(f"hydration: the reader's open disclosure, filter text or focus was lost ({state})")
     page.close()
+    # Saved citations adopt the same grouped form before data arrives, retaining both their tip and focus on takeover.
+    for focus in ("group", "second-source", "closed-group"):
+        page = browser.new_page(viewport={"width": 1440, "height": 1000})
+        held = Held(page, PAGE_DATA)
+        page.goto(base_url, wait_until="load")
+        groups = page.locator(".card .cite-group")
+        index = groups.evaluate_all("ns => ns.findIndex(n => n.checkVisibility() && n.getBoundingClientRect().width > 0)")
+        if index < 0:
+            errors.append("hydration: the saved cards have no usable citation group before the data arrives")
+        else:
+            group = groups.nth(index)
+            group.focus()
+            ids = group.get_attribute("data-source-ids")
+            if not page.locator("#tip").is_visible() or page.locator("#tip .tip-sources a").count() != len(ids.split()):
+                errors.append("hydration: the saved citation group cannot show its sources before the data arrives")
+            source_id = ids.split()[1] if focus == "second-source" else None
+            if source_id:
+                page.keyboard.press("Tab")
+                page.keyboard.press("Tab")
+                if not page.evaluate("sid => !!document.activeElement.closest('#tip .tip-sources') && document.activeElement.dataset.sourceId === sid", source_id):
+                    errors.append("hydration: the saved citation group cannot Tab to its second source")
+            elif focus == "closed-group":
+                page.keyboard.press("Escape")
+            held.release()
+            wait_hydrated(page)
+            restored = group.evaluate("""(n, state) => {
+              const active=document.activeElement, tip=document.getElementById('tip');
+              return n.dataset.sourceIds === state.ids && n.getAttribute('aria-expanded') === String(state.open) &&
+                !!(tip && !tip.hidden) === state.open && (state.source ?
+                  !!active.closest('#tip .tip-sources') && active.dataset.sourceId === state.source : active === n);
+            }""", {"ids": ids, "source": source_id, "open": focus != "closed-group"})
+            if not restored:
+                errors.append(f"hydration: a saved citation's {focus} focus or open state was lost")
+        page.close()
     # A link to a disclosure leaves it open and the page where the browser put it, also when the fonts
     # have loaded before the data (cached fonts): the order in which a restore could close the target.
     data = json.loads((dist / "data/aisi.json").read_text(encoding="utf-8"))
@@ -4074,7 +4108,7 @@ INFO_TARGET_JS = """
   const targetRects = n => {
     const rects=[...n.getClientRects()].filter(r=>r.width>0 && r.height>0);
     // Citation markers have zero line-height: their text and pseudo-element carry the actual target.
-    if (n.matches('.cn')) {
+    if (n.matches('.cn, .cite-group')) {
       const range=document.createRange(); range.selectNodeContents(n);
       rects.push(...range.getClientRects());
       const extension=pseudoBox(n); if (extension) rects.push(extension);
@@ -4165,7 +4199,7 @@ def check_hit_targets(page, scope: str = "body") -> list[str]:
           return;
         }
         // Citations are inline targets; their own check requires one surrounding line of height.
-        if (control.matches('.cn')) return;
+        if (control.matches('.cn, .cite-group')) return;
         const style = getComputedStyle(control);
         const prose = control.closest('p, li') || control.closest('.inline-links')?.parentElement;
         if (control.matches('a') && style.display === 'inline' && prose) {
@@ -4226,18 +4260,44 @@ def check_baselines_and_rhythm(page) -> list[str]:
     )
 
 
+CITATION_GROUP_CHECK_JS = r"""
+  const citationGroupErrors = (cites, live = true) => {
+    const errors = [], links = [...cites.querySelectorAll('a.cn')], groups = [...cites.querySelectorAll('.cite-group')];
+    const numbers = links.map(a => Number(a.textContent));
+    const ranges = [];
+    for (let i = 0; i < numbers.length; i++) {
+      const start = numbers[i];
+      while (i + 1 < numbers.length && numbers[i + 1] === numbers[i] + 1) i++;
+      ranges.push(start === numbers[i] ? String(start) : `${start}\u2013${numbers[i]}`);
+    }
+    if (!links.length || numbers.some((n, k) => !Number.isInteger(n) || n < 1 || k && n <= numbers[k - 1])) errors.push('citation numerals missing or not ascending');
+    const fallback = cites.querySelector('.cite-fallback'), group = groups[0];
+    if (live && links.length > 1) {
+      const name = numbers.at(-1) - numbers[0] === numbers.length - 1 ? `${numbers[0]} to ${numbers.at(-1)}` : numbers.slice(0, -1).join(', ') + ' and ' + numbers.at(-1);
+      if (groups.length !== 1 || group.tagName !== 'BUTTON' || group.type !== 'button' || group.tabIndex !== 0 || group.disabled || group.textContent !== ranges.join(',') || group.getAttribute('aria-label') !== 'Sources ' + name || !['true', 'false'].includes(group.getAttribute('aria-expanded')) || group.getAttribute('aria-haspopup') !== 'dialog') errors.push('citation group is not one named, compressed source control');
+      if (!group || group.dataset.sourceIds !== links.map(a => a.dataset.sourceId).join(' ')) errors.push('citation group source IDs differ from its numbered links');
+      if (cites.textContent !== ranges.join(',') + numbers.join(',')) errors.push('citation group contains stray text');
+      if (!fallback || fallback.textContent !== numbers.join(',') || !links.every(a => a.parentElement === fallback) || !group || group.nextElementSibling !== fallback || cites.children.length !== 2) errors.push('citation group lost its complete, comma-tight fallback');
+      if (fallback && getComputedStyle(fallback).display !== 'none') errors.push('citation group fallback is exposed alongside its control');
+    } else if (groups.length || fallback || !links.every(a => a.parentElement === cites && a.hasAttribute('href') && a.tabIndex === 0) || cites.textContent !== numbers.join(',')) errors.push('single or saved citations must remain direct numeral links');
+    return errors;
+  };
+"""
+
+
 def check_citations(page) -> list[str]:
     """Citations stay with their text and retain vertical-only effective hit regions."""
     return page.evaluate(
         "() => {"
         + BROWSER_GEOMETRY
+        + CITATION_GROUP_CHECK_JS
         + """
       const errors = [];
       const stickyOverlay = hit => {
         const overlay = hit && hit.closest('.secnav, .section-label');
         return overlay && ['sticky', 'fixed'].includes(getComputedStyle(overlay).position);
       };
-      const otherLinks = [...document.querySelectorAll('a[href]:not(.cn), abbr.g, summary, button')].filter(visible).map(link => {
+      const otherLinks = [...document.querySelectorAll('a[href]:not(.cn), abbr.g, summary, button:not(.cite-group)')].filter(visible).map(link => {
         const walker = document.createTreeWalker(link, NodeFilter.SHOW_TEXT), rects = [];
         while (walker.nextNode()) {
           if (!walker.currentNode.textContent.trim() || !visible(walker.currentNode.parentElement)) continue;
@@ -4248,6 +4308,7 @@ def check_citations(page) -> list[str]:
       });
       document.querySelectorAll('.cites').forEach(cites => {
         if (!visible(cites)) return;
+        errors.push(...citationGroupErrors(cites, document.documentElement.hasAttribute('data-js')));
         const glue = cites.closest('.cite-glue');
         if (!glue) { errors.push('citation group has no preceding word'); return; }
         const walker = document.createTreeWalker(glue, NodeFilter.SHOW_TEXT);
@@ -4258,15 +4319,17 @@ def check_citations(page) -> list[str]:
         }
         if (!word) { errors.push('empty citation glue'); return; }
         const range = document.createRange(); range.selectNodeContents(word);
-        const wr = [...range.getClientRects()].at(-1), first = cites.querySelector('a');
+        const targets = [...cites.querySelectorAll('a.cn, .cite-group')].filter(visible);
+        if (document.documentElement.hasAttribute('data-js') && targets.length !== 1) errors.push('citation value must have exactly one focusable target');
+        const wr = [...range.getClientRects()].at(-1), first = targets[0];
         if (!wr || !wr.width || !wr.height) { errors.push('citation glue word has no box'); return; }
-        if (!first) { errors.push('citation group has no link'); return; }
+        if (!first) { errors.push('citation group has no target'); return; }
         range.selectNodeContents(first);
         const cr = range.getBoundingClientRect();
         if (wr.bottom < cr.top || wr.top > cr.bottom) errors.push('citation is on a separate line');
         const numbers = [...cites.querySelectorAll('a')].map(a => Number(a.textContent));
         if (numbers.some((n, k) => k && n <= numbers[k - 1])) errors.push(`citation numerals not ascending: ${cites.textContent}`);
-        cites.querySelectorAll('a').forEach(a => {
+        targets.forEach(a => {
           const r = a.getBoundingClientRect(), p = pseudoBox(a);
           const preceding = document.createTreeWalker(glue, NodeFilter.SHOW_TEXT), boxes = [];
           while (preceding.nextNode()) {
@@ -4461,10 +4524,10 @@ def check_design_roles(page) -> list[str]:
       probe.style.color = 'var(--ink)'; const ink = getComputedStyle(probe).color;
       probe.style.color = 'var(--ground)'; const ground = getComputedStyle(probe).color;
       probe.remove();
-      document.querySelectorAll('a').forEach(n => {
+      document.querySelectorAll('a, .cite-group').forEach(n => {
         if (!visible(n) || n.matches(':hover, :focus-visible')) return;
         const s = getComputedStyle(n);
-        const plain = n.matches('.cn, .wordmark, .tile, .secnav a, .group-nav a, .popover a, .dlist a, .state-dl, .section-dl, a:has(> abbr.g:only-child)');
+        const plain = n.matches('.cn, .cite-group, .wordmark, .tile, .secnav a, .group-nav a, .popover a, .dlist a, .state-dl, .section-dl, a:has(> abbr.g:only-child)');
         if (s.textDecorationLine !== (plain ? 'none' : 'underline')) errors.push(`wrong resting link decoration: ${n.className} ${n.textContent.slice(0,40)}`);
       });
       document.querySelectorAll('.secnav a').forEach(n => {
@@ -5612,6 +5675,163 @@ def check_group_rows(browser, base_url: str) -> list[str]:
     return errors
 
 
+def check_citation_groups(browser, base_url: str, data: dict) -> list[str]:
+    """One group target, the full linked source list, keyboard/touch access and saved/print fallbacks."""
+    errors = []
+    source_urls = {s["id"]: source_href(s) for s in data["sources"]}
+    for width in (1440, 390):
+        for theme in ("light", "dark"):
+            touch = width == 390
+            page = themed_page(browser, theme, viewport={"width": width, "height": 900}, has_touch=touch, is_mobile=touch)
+            label = f"citation groups {width}px {theme}"
+            try:
+                hydrated(page, base_url)
+                page.keyboard.press("Shift")
+                # All groups, including closed folds: source identity remains in the fallback links, so the existing
+                # card/source oracles still check every numeral. Independently prove that each live tip uses them all.
+                findings = page.evaluate("urls => {" + CITATION_GROUP_CHECK_JS + r"""
+                  const errors = [], cites = [...document.querySelectorAll('.cites')];
+                  for (const c of cites) {
+                    errors.push(...citationGroupErrors(c));
+                    const sources = [...c.querySelectorAll('a.cn')], group = c.querySelector('.cite-group');
+                    if (sources.some(a => a.href !== new URL(urls[a.dataset.sourceId], document.baseURI).href)) errors.push('citation destination differs from sourceHref');
+                    if (!group) {
+                      if (sources.some(a => !a.dataset.tip || !a.dataset.tipSub || !('tipExt' in a.dataset))) errors.push('single citation lost its own tip');
+                      continue;
+                    }
+                    group.dispatchEvent(new FocusEvent('focusin', {bubbles:true}));
+                    const tip = document.getElementById('tip'), links = [...tip?.querySelectorAll('a') || []];
+                    if (!tip || tip.hidden || tip.getAttribute('role') !== 'dialog' || tip.getAttribute('aria-label') !== group.getAttribute('aria-label') || group.getAttribute('aria-expanded') !== 'true' || group.getAttribute('aria-controls') !== tip.id) errors.push('citation source list is not an open, named dialog controlled by the group');
+                    if (links.length !== sources.length || links.some((a, k) => {
+                      const source = sources[k], sub = a.querySelector('.tip-sub');
+                      return !source || a.href !== source.href || a.dataset.sourceId !== source.dataset.sourceId || a.tabIndex !== 0 || a.target !== '_blank' || !a.rel.includes('noopener') || a.parentElement.tagName !== 'LI' || a.parentElement.parentElement !== tip.querySelector('ol.tip-sources') || a.firstChild.textContent !== source.textContent + '. ' + source.dataset.tip || sub?.textContent !== source.dataset.tipSub;
+                    })) errors.push('citation tooltip must list exactly its sources in numeral order with their running lines and working links');
+                    if (links.some((a, k) => k && a.getBoundingClientRect().top < links[k - 1].getBoundingClientRect().bottom - .5)) errors.push('citation tooltip sources do not each occupy their own line');
+                    document.body.dispatchEvent(new PointerEvent('pointerdown', {bubbles:true, pointerType:'mouse'}));
+                    if (!tip.hidden || group.getAttribute('aria-expanded') !== 'false') errors.push('outside press leaves the citation tooltip exposed');
+                  }
+                  if (!cites.some(c => c.querySelector('.cite-group'))) errors.push('no multi-source citation fixture');
+                  if (!cites.some(c => c.querySelector(':scope > a.cn'))) errors.push('no single citation fixture');
+                  return [...new Set(errors)];
+                }""", source_urls)
+                errors.extend(f"{label}: {finding}" for finding in findings)
+                candidates = page.locator(".cite-group")
+                index = candidates.evaluate_all("ns => ns.findIndex(n => n.checkVisibility() && n.getBoundingClientRect().width > 0)")
+                if index < 0:
+                    errors.append(f"{label}: no visible citation group for interaction checks")
+                    continue
+                group = candidates.nth(index)
+                group.scroll_into_view_if_needed()
+                page.keyboard.press("Shift")
+                group.focus()
+                tip = page.locator("#tip")
+                links = tip.locator(".tip-sources a")
+                ids = group.get_attribute("data-source-ids").split()
+
+                def opened(action):
+                    if not tip.is_visible() or group.get_attribute("aria-expanded") != "true" or links.count() != len(ids):
+                        errors.append(f"{label}: {action} does not open the complete source list")
+                        return False
+                    return True
+
+                def closed(action):
+                    if tip.is_visible() or group.get_attribute("aria-expanded") != "false":
+                        errors.append(f"{label}: {action} does not close the source list")
+
+                if opened("focus"):
+                    next_control = group.evaluate_handle("""n => {
+                      const walker=document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT);
+                      walker.currentNode=n;
+                      while (walker.nextNode()) {
+                        const next=walker.currentNode;
+                        if (next.tabIndex >= 0 && !next.matches(':disabled') && !next.closest('[inert], .cite-fallback, #tip') &&
+                            next.checkVisibility({checkVisibilityCSS:true}) && [...next.getClientRects()].some(r => r.width || r.height)) return next;
+                      }
+                      return null;
+                    }""")
+                    for sid in ids:
+                        page.keyboard.press("Tab")
+                        if page.evaluate("document.activeElement.dataset.sourceId") != sid:
+                            errors.append(f"{label}: Tab cannot reach source {sid} in order")
+                    page.keyboard.press("Tab")
+                    if group.get_attribute("aria-expanded") != "false":
+                        errors.append(f"{label}: Tab after the last source leaves its group expanded")
+                    if not next_control.evaluate("n => !!n && document.activeElement === n"):
+                        errors.append(f"{label}: Tab after the list does not reach exactly the next tabbable page control")
+                    next_control.dispose()
+                    group.focus()
+                    page.keyboard.press("Tab")
+                    page.keyboard.press("Shift+Tab")
+                    if not group.evaluate("n => document.activeElement === n"):
+                        errors.append(f"{label}: Shift+Tab does not return to the group")
+                page.keyboard.press("Escape")
+                closed("Escape")
+                if not group.evaluate("n => document.activeElement === n"):
+                    errors.append(f"{label}: Escape does not return focus to the group")
+                for key in ("Enter", "Space"):
+                    page.keyboard.press(key)
+                    if opened(key):
+                        page.keyboard.press("Tab")
+                        page.keyboard.press("Escape")
+                        closed("Escape from a source link")
+                        if not group.evaluate("n => document.activeElement === n"):
+                            errors.append(f"{label}: Escape from a source does not return focus to the group")
+
+                def point():
+                    return group.evaluate("n => {" + BROWSER_GEOMETRY + "const r=pseudoBox(n); return {x:(r.left+r.right)/2,y:(r.top+r.bottom)/2}; }")
+
+                if touch:
+                    page.touchscreen.tap(**point())
+                    opened("tap")
+                    page.touchscreen.tap(**point())
+                    closed("second tap")
+                    page.touchscreen.tap(**point())
+                    page.touchscreen.tap(1, 1)
+                    closed("outside tap")
+                    page.touchscreen.tap(**point())
+                else:
+                    page.mouse.move(0, 0)
+                    page.mouse.move(**point())
+                    if opened("hover"):
+                        links.first.hover()
+                        page.wait_for_timeout(400)
+                        opened("pointer moving into the list")
+                if opened("source activation"):
+                    destination = links.first.get_attribute("href")
+                    # Check real navigation without contacting the source site.
+                    page.context.route("**/*", lambda route: route.fulfill(status=200, content_type="text/html", body="Source destination") if route.request.is_navigation_request() and not route.request.url.startswith(base_url) else route.continue_())
+                    with page.expect_popup() as popup:
+                        links.first.tap() if touch else links.first.click()
+                    target = popup.value
+                    target.wait_for_load_state()
+                    if target.url != destination:
+                        errors.append(f"{label}: the tooltip link opens {target.url!r}, expected {destination!r}")
+                    target.close()
+                    # The list closes with the activation; focus goes back to the citation, so the tab order resumes there.
+                    if not touch and not group.evaluate("n => document.activeElement === n"):
+                        errors.append(f"{label}: after a source opens, focus does not return to the citation group")
+                page.emulate_media(media="print")
+                if group.evaluate("n => getComputedStyle(n).display !== 'none' || getComputedStyle(n.nextElementSibling).display === 'none'"):
+                    errors.append(f"{label}: print does not replace the group with every direct source link")
+            finally:
+                page.close()
+    page = browser.new_page(java_script_enabled=False)
+    try:
+        page.goto(base_url)
+        errors.extend(page.evaluate("urls => {" + CITATION_GROUP_CHECK_JS + """
+          const cites=[...document.querySelectorAll('.cites')], errors=[];
+          if (!cites.length) errors.push('saved page has no citations');
+          for (const c of cites) {
+            errors.push(...citationGroupErrors(c, false));
+            for (const a of c.querySelectorAll('a.cn')) if (a.href !== new URL(urls[a.dataset.sourceId], document.baseURI).href) errors.push('saved source link has the wrong destination');
+          }
+          return [...new Set(errors)].map(e => 'citations without scripting: ' + e);
+        }""", source_urls))
+    finally:
+        page.close()
+    return errors
+
+
 def check_headline_definition(browser, base_url: str, data: dict) -> list[str]:
     """The headline term opens the shared tip by hover, focus and touch; both its tip link and saved link work."""
     errors = []
@@ -6492,7 +6712,7 @@ def check_first_screen(page, data: dict, theme_invariant: bool = True) -> list[s
     order = ["Form", "Known activity", "Budget", "Latest", "Staff"]
     if not 1 <= len(shown["rows"]) <= 3 or shown["rows"][0] != "Form" or [label for label in order if label in shown["rows"]] != shown["rows"] or shown["unknown"]:
         errors.append(f"record: Germany's record does not show one to three known values in the order {order}, Form first ({shown})")
-    page.locator("#record .cn").first.focus()
+    page.locator("#record .cites > :is(a.cn, .cite-group)").first.focus()
     page.keyboard.press("Escape")
     if not page.locator("#record").is_visible() or page.evaluate("() => { const t = document.getElementById('tip'); return !!t && !t.hidden; }"):
         errors.append("record: the first Escape on a citation does not close only its tooltip")
@@ -6715,13 +6935,13 @@ def check_theme_default(browser, base_url: str, dist: Path) -> list[str]:
 def check_link_states(page) -> list[str]:
     """Keyboard focus is visible; citation hit areas remain usable on focus and hover."""
     errors = []
-    for selector in ('.secnav a[href="#map"]', ".cn", "a.standalone", "#regions .pick .pname", "#corr a"):
+    for selector in ('.secnav a[href="#map"]', ".cites > a.cn", ".cite-group", "a.standalone", "#regions .pick .pname", "#corr a"):
         # Citations have a zero-height box (line-height 0), which Playwright treats as
         # invisible; select them by width and hover by coordinates instead.
         located = page.locator(selector)
         link = (
             located.filter(visible=True).first
-            if selector != ".cn"
+            if selector not in (".cites > a.cn", ".cite-group")
             else located.nth(
                 located.evaluate_all(
                     "ns => ns.findIndex(n => n.getBoundingClientRect().width > 0)"
@@ -6743,7 +6963,7 @@ def check_link_states(page) -> list[str]:
             errors.append("nav does not darken on focus")
         if selector == "#corr a" and not link.evaluate("n => getComputedStyle(n).textDecorationColor === getComputedStyle(n).color"):
             errors.append("inline link underline does not strengthen on focus")
-        if selector == ".cn":
+        if selector in (".cites > a.cn", ".cite-group"):
             errors.extend(check_citations(page))
             link.evaluate("n => n.blur()")
             box = link.bounding_box()
@@ -11396,7 +11616,7 @@ FN_CLAIM_INDENT_JS = r"""detail => {
 }"""
 
 
-FN_CLAIMS_CHECK_JS = "const claimIndentErrors = " + FN_CLAIM_INDENT_JS + ";\n" + r"""
+FN_CLAIMS_CHECK_JS = CITATION_GROUP_CHECK_JS + "const claimIndentErrors = " + FN_CLAIM_INDENT_JS + ";\n" + r"""
 // Archived copies: an offline source (its worst quotation state source_gone, as the Re-read line orders states) links to its archived copy.
 const REREAD_RANK = {confirmed: 0, not_attempted: 0, blocked_or_failed: 1, source_gone: 2, quote_gone: 2}, REREAD_TIE = {source_gone: 0, quote_gone: 1, blocked_or_failed: 2};
 const sourceHref = s => {
@@ -11447,7 +11667,7 @@ const checkEntry = (item, q, key, preview, panelOrder) => {
   need(JSON.stringify(links.map(a => a.href)) === JSON.stringify(cited.map(s => new URL(sourceHref(s), document.baseURI).href)) && links.every((a, n) =>
        a.target === '_blank' && a.dataset.sourceId === cited[n].id && a.textContent === String(order.indexOf(cited[n].id) + 1) &&
        a.getAttribute('aria-label')?.replace(/, opens in a new tab$/, '') === 'Source ' + a.textContent + ': ' + (cited[n].title_en || cited[n].title)), key + ': citation marks/links/names/card order differ');
-  need(links.length === new Set(ids).size && cites?.textContent === links.map(a => a.textContent).join(',') && cites?.parentElement.matches('.cite-glue') &&
+  need(links.length === new Set(ids).size && cites && citationGroupErrors(cites).length === 0 && cites?.parentElement.matches('.cite-glue') &&
        cites === cites?.parentElement.lastChild && sentence?.textContent.endsWith(cites.textContent) && !item?.querySelector('.fn-sources, a.standalone'), key + ': citations must end the sentence in a glued, comma-tight group without publisher links');
   const fold = item?.querySelector(':scope > details.quote'), summary = fold?.querySelector(':scope > summary');
   const tail = item?.querySelector(':scope > .archive-copy') || item?.querySelector(':scope > .reread-tail') || sentence?.parentElement;
@@ -11982,6 +12202,7 @@ def browser_jobs(dist: Path, data: dict, screenshots: Path | None) -> list[tuple
         ("interactions", check_currency_folds, ()),
         ("interactions", partial(prefixed, "access: ", check_access_fixes), ()),
         ("interactions", check_headline_definition, (data,)),
+        ("interactions", check_citation_groups, (data,)),
         ("interactions", partial(prefixed, "group rows: ", check_group_rows), ()),
         ("interactions", check_theme_default, (dist,)),
         ("interactions", check_wide_layout, ()),

@@ -47,7 +47,7 @@
  * Quotation lines: quoteNode keeps every stored line break as an explicit break, including in translated quotations and anchors; numbered and lettered items therefore retain their source lines. Original-language quote tooltips preserve line breaks too (check_page check_claim_quotes).
  * Inline emphasis: inherit the paragraph's size and family, at most medium weight; no run-in heading role.
  * Sources: a collapsed card ends with the counted sources control alone (muted meta, no top rule, inline hit height); a card reached from the map also ends with "Back to map" before its Sources control; the check date and correction follow the expanded list.
- * Citations: every displayed value a quotation can support carries one (absence and an institute name linking to its own site need none); superscript at value end, three quarters of the text it annotates and never larger than meta (so a big figure keeps small numerals); comma-tight groups; card-local Sources order, first cited then remaining jurisdiction and institute sources in each record's catalogue order; every marker, including claims and functions in closed folds, names an existing entry at that number in its own card's list and links to the same source; hit area one text line high, never covering adjacent lines or preceding text.
+ * Citations: every displayed value a quotation can support carries one (absence and an institute name linking to its own site need none); superscript at value end, three quarters of the text it annotates and never larger than meta (so a big figure keeps small numerals). A single citation links directly; any group is one control, with every consecutive run of two or more numerals compressed by an en dash and comma-tight gaps (1,3–4). Its shared tooltip lists each numeral and source's running line in ascending order, each linking to that source (Tooltip cues). Card-local Sources order, first cited then remaining jurisdiction and institute sources in each record's catalogue order; every numeral, including claims and functions in closed folds, names an existing entry at that number in its own card's list and links to the same source. Saved pages without scripting and print keep every numeral as a direct link. Hit area one text line high, never covering adjacent lines or preceding text (check_page check_citation_groups).
  * Members and Partners: a network of existing bodies names its members in Form on a dot-separated short-name line, with the itemised glosses and How they work together behind one quiet fold. Arrival at the card leaves that fold as the reader left it (Folds, part 4); Partners holds the other bodies and disappears when none are left unless the cyber search tail remains. The Members and Partners lines show three names, then "and N more" when two or more would be hidden, and the fold lists every body under a counted label (Folds, part 3). Each closed fold-out groups bodies sharing an explanation, with explicit plural wording and a citation on every name. Groups follow the first body's priority order; names within a group keep that order. Generic explanations that only repeat the partner relation are omitted. Partner glosses omit the generic works-with relation; planned relations stay explicit. Downloads keep every relation.
  * Card grids: alphabetical rows share field tracks through subgrid; every field keeps a fixed shared track (Mandate and Finding share the descriptive-text track); a structurally absent field leaves its track empty, without a label; where a row has three tracks, a group's only card spans two (check_page check_card_grid), while a single trailing card in a fuller group's last row keeps the usual card width; phones keep one column.
  * Card heads: country, status and download stick below the site bars within their own card in Compare and States, including phones; the one-line name keeps its full accessible text and tooltip, with ellipsis when needed. CSS sizes the shared title track and focus clearance from the label line, hit height, rules and padding, without copies or measurement; the institute stays in its field and print keeps static heads (check_page check_saved_card_heads, hydration_paint).
@@ -74,13 +74,13 @@
  * Symbols (owner, 18 Nov 2026, "no key, one rule"): a symbol stands alone only if it is the close ×, a fold chevron, the external-link arrow or the download symbol, and then names itself on hover and for screen readers; any other symbol carries its word (the feed symbol with "Feed" or "Follow news", Columns with its label at every width). Quote folds show their word with the chevron. Data marks (function cells, map dots) keep their legend. There is no symbols key. Two named exceptions stay icon-only, each named on hover and for screen readers: the theme switch and the (i) notes (owner, 18 Nov 2026).
  * Downloads (owner, 18 Nov 2026): every section or subsection that shows a table or list (Functions, Testing and access, Institutional set-up, Funding and staff, Developments, Publications, The world) ends with one foot row: its explanation or sources fold, if any, at the left and its download alone at the right end, the download symbol named on hover, focus and for screen readers with what it holds and its format. One format per icon; where several exist (The world) the icon opens its menu, which opens upward over the table. Developments and Publications add the feed symbol with "Feed" left of its icon; the footer keeps the feed symbol and "Follow news". The main and Method footers share a full-width --surface band without a top rule, their content in the page measure: AE's wordmark links to AE's site as in the head, above the existing muted meta lines in one left-aligned identity block, capped at --text-width and filling the available width on phones. The main page's credit begins "Compiled by" and names the maintainers, followed by the licences, Full method and Follow news; the quotation-rights note stays on its own line. Data lists the files, then "For programs and agents" (API index, llms.txt, feed), each a row with a one-line description. A state's record keeps its icon-only JSON in its card head (check_page check_controls, check_news_layout, check_agent_files).
  * External markers: marked links end in a compact SVG arrow with body-weight stroke and retain accessible new-tab text in every theme.
- * Citation links: ink only at rest, underline on hover/focus; no negative horizontal margins. A statement whose source is written out beside or directly below it carries no number (a function panel's claims); numbers stay where the source appears only in a list (cards, full records, funding records, groups) (owner, 18 Nov 2026).
+ * Citation links: single links and group controls share ink only at rest, underline on hover/focus and no negative horizontal margins (Citations). A statement whose source is written out beside or directly below it carries no number (a function panel's claims); numbers stay where the source appears only in a list (cards, full records, funding records, groups) (owner, 18 Nov 2026).
  * Value asides: a block under a card value that is not part of the value's text (Members, the partners' fold-out, a head's note line) carries the class value-aside; the value's citations end before it and its own citations end it (check_page check_citation_ends reads only this marker).
  * Navigation: the section bar and group rows separate items by spacing alone, with no drawn separators, whether glyphs or vertical rules. Group links keep equal gaps of twice --sep-reach, tightened to --sp-3 at 400px and narrower, and wrap between links. The first group link starts at the row's left content edge. Muted text, full-ink active item with an ink line the width of its label; hover darkens, never underlines; keyboard focus as Focus says.
  * Section bar: the title (not up to 460px; its short form up to 700px), then Map, Compare (Testing and access, Institutional set-up, Funding and staff), News (one section with Developments and Publications subsections), States (Europe, state by state; The world), Data (Data, Method; the group row says Downloads for Data), one row at every width with no sideways scroll or visible scrollbar from 360px, also with text 10% larger; an item is current while any of its sections is, the section whose top passed last deciding; above the first section of each multi-section group, a quiet group row links its sections, with no repeated group label; its aria-label names the group for screen readers. Both rows follow Navigation's spacing and separator rule. The group row sticks under the bar while the group is read, its current section's link marked like the bar's, and leaves with the group, so headings land below both rows (check_page check_section_bar, check_access_fixes, check_group_rows).
  * Figures row: below the map, in the counts row's figure type: median budget and median staff, each with its n and the highest, then the established institutes whose budget is not published; counts count established state institutes only, which an (i) at the end of the row says with their number (check_page check_figures_row).
  * Groups: a grouped list (Testing and access; Institutional set-up, by form with the host as note; the heading alone names the form, with no description on the page) shows a heading, one status circle per member in list order, then each member's name linking to its card with its note in ink; every group and list spans the section body in one column; a thin ink rule opens each group and hairlines separate members, none after the last; phones keep one column, each note under its state at one left edge (check_page check_access_groups, check_setup_groups, check_access_layout). Institutional set-up orders circles and list alike by status on the ladder, then name; Testing and access orders circles and list alike (testing: in house, in house and other bodies, other bodies, planned, not published; then status; then name), cites every counterpart from its own source list, so flag-only sources stay off the cards, and explains developers (latest event), provisions and MOU in tooltips (check_page check_access_tips).
- * Tooltip cues: the dotted underline marks abbreviations and glossary terms only (abbr.g, a.g, the legend names, "Privileged", "European", "AI Security Institute", the Publications subheading, MOU, institute short names); at headline size the dots keep the thin rule width and the .2em offset. A value with a tooltip ("Medium confidence", "28 days", "~€1.0 per resident (2025)", a median ceiling, a developer, a provision; "Not published") keeps its tooltip and focus with no underline (owner, 5 Nov 2026; check_page check_tooltip_cues). In a card (its summary row and its body each), or the record panel, a term is marked once, at its first use there, and not at all where that use spells it out (check_page check_terms_once).
+ * Tooltip cues: the dotted underline marks abbreviations and glossary terms only (abbr.g, a.g, the legend names, "Privileged", "European", "AI Security Institute", the Publications subheading, MOU, institute short names); at headline size the dots keep the thin rule width and the .2em offset. A value with a tooltip ("Medium confidence", "28 days", "~€1.0 per resident (2025)", a median ceiling, a developer, a provision; "Not published") keeps its tooltip and focus with no underline (owner, 5 Nov 2026; check_page check_tooltip_cues). In a card (its summary row and its body each), or the record panel, a term is marked once, at its first use there, and not at all where that use spells it out (check_page check_terms_once). Linked tips use the shared tooltip as a named non-modal dialog: hover, focus or tap opens it, Tab traverses its links then reaches the next page control, Escape closes it and returns focus to its trigger, and a second tap or outside tap closes it. The trigger reports its expanded state; the links are exposed to assistive technology only while open. Hydration preserves the list's open state and the focused source.
  * Missing: absence found by research is written out ("Not published" for unknown values with a tooltip, never zero; "None found yet"); absence by category (no institute yet) is structural: cards omit the row, the table shows a muted dash and hides a column that is inapplicable to every visible row. Each term explains itself in its tooltip, alike in cards and table (Not published, None found yet, None identified, and the dash once in the table's column headers); a complete list is no research gap, so the Network column says "Not a member" with its own tooltip and sorts it after members; no legend lines (check_page check_absence_wording).
  * Scope: Testing and access and Institutional set-up cover every institute whatever its status, without introductory sentences repeating that scope (owner, 19 Nov 2026). Funding and staff compares established institutes, with that scope stated once below the charts. Budget and Staff show on every institute's card, record and table row, Not published where nothing is found, and the table's dash means the state has no institute; Known activity stays with established institutes (check_page check_supporting_text, check_operating_output).
  * Figures: page currencies use PAGE_CURRENCY_SYMBOLS, attached without a space and prefixed where ambiguous; other currencies keep their ISO code and a space. Convert only at rendering, including authored prose and accessible text; quotations, excerpts and their glosses, and source titles keep their notation. Data, downloads and the full Method keep ISO codes (check_page check_page_currencies). ~ estimates to two significant figures, + lower bound, "up to" upper bound; technical counts labelled.
@@ -261,7 +261,7 @@ a:where(:not(.wordmark)):focus-visible { text-decoration-color: currentColor; }
 :is(.correction, .popover a):focus-visible { color: var(--ink); text-decoration-line: underline; }
 @media (hover: hover) { :is(.correction, .popover a):hover { color: var(--ink); text-decoration-line: underline; } }
 a, abbr.g, .smark[tabindex], .missing[tabindex], .budget-amount[tabindex], .quote-text[tabindex], .original-text[tabindex] { position: relative; } /* a focusable value mark is a tooltip control like a glossary term */
-a::before, abbr.g::before, .smark[tabindex]::before, .missing[tabindex]::before, .budget-amount[tabindex]::before, .quote-text[tabindex]::before, .original-text[tabindex]::before { content: ""; position: absolute; inset-inline: 0; top: 50%; min-height: var(--hit); height: 100%; transform: translateY(-50%); }
+a::before, .cite-group::before, abbr.g::before, .smark[tabindex]::before, .missing[tabindex]::before, .budget-amount[tabindex]::before, .quote-text[tabindex]::before, .original-text[tabindex]::before { content: ""; position: absolute; inset-inline: 0; top: 50%; min-height: var(--hit); height: 100%; transform: translateY(-50%); }
 /* Inline source links use their text boxes, so tight meta lines cannot steal clicks; the correction link has its own line (.source-after, one hit tall), so it keeps the full hit box. */
 :is(.srcs, .inline-links) a:not(.cn, .correction)::before { content: none; }
 :is(.srcs, .inline-links) li.title-only > a.standalone::before { content: ""; }
@@ -424,18 +424,25 @@ details[open] > summary::after, .list-more[aria-expanded="true"]::after, .fund-n
 .qualifiers { color: var(--ink); }
 .cite-glue, .cites { white-space: nowrap; }
 .cites { margin-inline-start: .12em; display: inline; font-family: var(--body); font-weight: var(--weight-meta); font-size: min(.75em, var(--size-meta)); line-height: 0; position: relative; top: -.4em; } /* relative to the text it annotates, never above meta size (beside a big figure) */
-.cn { font: inherit; line-height: 0; display: inline-block; position: relative; color: var(--link); text-decoration-line: none; margin-inline: 0; }
-.cn:focus-visible { text-decoration-line: underline; }
-@media (hover: hover) { .cn:hover { text-decoration-line: underline; } }
+.cite-group, .cn { font: inherit; line-height: 0; display: inline-block; position: relative; color: var(--link); text-decoration-line: none; margin-inline: 0; }
+.cite-group { padding: 0; border: 0; background: none; cursor: pointer; text-decoration-thickness: var(--underline-width); text-underline-offset: var(--underline-offset); }
+.cite-group + .cite-fallback { display: none; }
+.cite-group:focus-visible, .cn:focus-visible { text-decoration-line: underline; }
+@media (hover: hover) { .cite-group:hover, .cn:hover { text-decoration-line: underline; } }
 @property --cite-line { syntax: "<length>"; inherits: true; initial-value: 0px; }
-:where(:not(.cn, .cites)) { --cite-line: 1lh; } /* each element's own line height, computed there and inherited by citations */
-.cn::before { min-height: 0; height: max(1.2em, calc(var(--cite-line) * .8)); top: calc(50% + .4em); } /* four fifths of the surrounding line, so it never reaches adjacent lines; .cites raises the numeral by .4em, so undo that; 1.2em where @property is unsupported */ /* inline target: one surrounding line high (WCAG 2.5.8 inline exception), never covering adjacent lines */
-.cn:focus-visible { outline: none; }
-.cn:focus-visible::before { outline: var(--rule-strong) solid var(--focus); outline-offset: var(--sp-1); }
+:where(:not(.cn, .cites, .cite-group, .cite-fallback)) { --cite-line: 1lh; } /* each element's own line height, computed there and inherited by citations */
+.cite-group::before, .cn::before { min-height: 0; height: max(1.2em, calc(var(--cite-line) * .8)); top: calc(50% + .4em); } /* four fifths of the surrounding line, so it never reaches adjacent lines; .cites raises the numeral by .4em, so undo that; 1.2em where @property is unsupported */ /* inline target: one surrounding line high (WCAG 2.5.8 inline exception), never covering adjacent lines */
+.cite-group:focus-visible, .cn:focus-visible { outline: none; }
+.cite-group:focus-visible::before, .cn:focus-visible::before { outline: var(--rule-strong) solid var(--focus); outline-offset: var(--sp-1); }
+@media print { .cite-group, #tip { display: none !important; } .cite-group + .cite-fallback { display: inline; } }
 abbr.g, a.g { display: inline; text-decoration: underline dotted var(--muted); text-underline-offset: .2em; cursor: help; }
 abbr.g.val { text-decoration: none; }
 
 #tip .tip-sub { display: block; margin-top: var(--sp-1); color: var(--muted); }
+#tip .tip-sources { list-style: none; margin: 0; padding: 0; }
+#tip .tip-sources > li + li { margin-top: var(--sp-2); }
+#tip .tip-sources a { display: block; }
+#tip .tip-sources a::before { content: none; }
 #tip.quote-tip { white-space: pre-line; }
 #tip { font: var(--type-meta); position: fixed; z-index: 50; max-width: min(var(--tooltip-width), calc(100vw - var(--sp-7))); max-height: calc(100vh - var(--sp-7)); overflow: auto; background: var(--paper); color: var(--ink); border: var(--rule) solid var(--line); padding: var(--sp-1) var(--sp-2); border-radius: var(--r-sm); box-shadow: var(--shadow-pop); }
 
@@ -1144,11 +1151,11 @@ span.fund-names-toggle::after { display: none; }
   .region-head .chev { transition: transform var(--motion-short) ease; }
   [data-prerendered] .card:target, .card.arrived { animation: arrive var(--motion-arrival) ease-out; }
 }
-html :is(a, summary, abbr.g, button.info, .linkbtn, .list-more, .popover button, .region-chips button, .view-switch button, .region-head, .pick, .smark[tabindex], .missing[tabindex], .budget-amount[tabindex], [data-tip][tabindex="0"], [aria-description][tabindex="0"]):not(.btn, .field, .wordmark):focus-visible {
+html :is(a, summary, abbr.g, button.info, .cite-group, .linkbtn, .list-more, .popover button, .region-chips button, .view-switch button, .region-head, .pick, .smark[tabindex], .missing[tabindex], .budget-amount[tabindex], [data-tip][tabindex="0"], [aria-description][tabindex="0"]):not(.btn, .field, .wordmark):focus-visible {
   outline: none; background-color: var(--highlight-fill); box-shadow: 0 0 0 var(--sp-1) var(--highlight-fill); border-radius: var(--r-sm);
   text-decoration: underline var(--rule-strong) var(--focus); text-underline-offset: var(--underline-offset);
 }
-html .cn:focus-visible::before { outline: none; }
+html :is(.cn, .cite-group):focus-visible::before { outline: none; }
 html .region-chips button[aria-pressed]:not(.btn):focus-visible { text-decoration: none; }
 html .region-chips button[aria-pressed="true"]:not(.btn):focus-visible { box-shadow: inset 0 calc(-1 * var(--rule-strong)) var(--ink), 0 0 0 var(--sp-1) var(--highlight-fill); }
 html .view-switch button[aria-pressed="true"]:not(.btn):focus-visible { text-decoration: none; } /* the current marker stays below the focus tint */
@@ -1541,7 +1548,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     });
   }
   // One tooltip element for every tip (glossary terms, citations, state summaries): clamped to the viewport, shown on hover and focus, dismissed with Escape.
-  var tip = null, tipFor = null, tipFromFocus = false;
+  var tip = null, tipFor = null, tipFromFocus = false, restoringTipFocus = false;
   // The external marker is one drawn arrow everywhere (links and the tooltip line naming a source's host), bound to the end of the last word (at most its last six characters) in a no-wrap span, so it never starts a line on its own and a long word can still break.
   function bindArrow(x) {
     var walker = document.createTreeWalker(x, NodeFilter.SHOW_TEXT), last = null;
@@ -1553,19 +1560,39 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   }
   // The tip stays while the pointer crosses the gap to it or rests on it (it can be read, scrolled, magnified): leaving starts a short delay.
   var tipTimer = 0, TIP_LINGER = 300, tipY = 0;
-  function hideTip() { clearTimeout(tipTimer); if (tip) tip.hidden = true; tipFor = null; tipFromFocus = false; }
+  function hideTip() { clearTimeout(tipTimer); if (tip) tip.hidden = true; if (tipFor && tipFor.hasAttribute("aria-expanded") && linkedTip(tipFor)) tipFor.setAttribute("aria-expanded", "false"); tipFor = null; tipFromFocus = false; }
   function hideTipSoon() { if (tipFromFocus) return; clearTimeout(tipTimer); tipTimer = setTimeout(hideTip, TIP_LINGER); }
+  function linkedTip(ab) { return ab.matches(".cite-group, a[data-tip-link][href]"); }
+  function focusTipTrigger(trigger) { restoringTipFocus = true; trigger.focus({ preventScroll: true }); restoringTipFocus = false; }
   function showTip(ab, fromFocus) {
     if (!tip) { tip = document.createElement("div"); tip.id = "tip"; tip.setAttribute("role", "tooltip"); tip.hidden = true; document.body.appendChild(tip);
       tip.addEventListener("mouseenter", function () { clearTimeout(tipTimer); });
       tip.addEventListener("mouseleave", function (e) { if (!(e.relatedTarget && tipFor && tipFor.contains(e.relatedTarget))) hideTipSoon(); }); }
+    if (tipFor && tipFor !== ab) hideTip();
     clearTimeout(tipTimer); tipFor = ab; tipFromFocus = !!fromFocus; tipY = window.scrollY; tip.textContent = tipText(ab); tip.hidden = false;
+    tip.setAttribute("role", linkedTip(ab) ? "dialog" : "tooltip"); tip.removeAttribute("aria-label");
+    if (linkedTip(ab)) { tip.setAttribute("aria-label", ab.getAttribute("aria-label") || ab.textContent); ab.setAttribute("aria-expanded", "true"); ab.setAttribute("aria-controls", "tip"); }
     tip.className = ab.matches('.quote-text') ? 'quote-tip' : '';
+    if (ab.matches(".cite-group")) {
+      var list = el("ol", "tip-sources"); list.setAttribute("role", "list");
+      [].forEach.call(ab.parentNode.querySelectorAll("a.cn"), function (source) {
+        var item = el("li"), link = el("a", "source-title", source.textContent + ". " + source.dataset.tip);
+        link.href = source.href; link.dataset.sourceId = source.dataset.sourceId;
+        link.setAttribute("aria-label", source.getAttribute("aria-label"));
+        var detail = el("span", "tip-sub", source.dataset.tipSub); bindArrow(detail); link.appendChild(detail);
+        item.appendChild(link); list.appendChild(item);
+      });
+      tip.appendChild(list); externalLinks(tip);
+    }
     var originalLink = ab.matches("a.original-text[href]"), tipLink = ab.matches("a[data-tip-link][href]");
     if (ab.dataset.tipSub || originalLink || tipLink) { // explanatory links keep their destination in the touch tip
       var parts = ab.dataset.tipSub ? ab.dataset.tipSub.split(" · ") : [tipLink ? ab.dataset.tipLink : hostOf(ab.href)], sub = el("span", "tip-sub"), external = "tipExt" in ab.dataset || originalLink;
       if ((external || tipLink) && ab.href) { var go = el("a", "", parts.pop()); go.href = ab.href; if (external) { go.target = "_blank"; go.rel = "noopener"; go.tabIndex = -1; } parts.push(go); }
       sub.appendChild(separated(parts)); if (external) bindArrow(sub); tip.appendChild(sub); }
+    placeTip(ab);
+  }
+  // Positions the open tip at its trigger without rebuilding it, so a focused link inside keeps its focus.
+  function placeTip(ab) {
     tip.style.left = "0px"; tip.style.top = "0px"; // measure at full available width, not the previous position
     var r = tipAnchor(ab), w = tip.offsetWidth, h = tip.offsetHeight, vw = document.documentElement.clientWidth;
     var gap = 4, x = Math.max(16, Math.min(r.left + (r.width - w) / 2, vw - 16 - w)), y = r.bottom + gap + h > window.innerHeight ? Math.max(gap, r.top - gap - h) : r.bottom + gap;
@@ -1578,7 +1605,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var range = document.createRange(); range.selectNodeContents(box); var b = range.getBoundingClientRect();
     return { left: r.left, width: r.width, top: r.top, bottom: Math.max(r.bottom, b.bottom) };
   }
-  var TIPSEL = "abbr.g, [data-tip], [aria-description]";
+  var TIPSEL = "abbr.g, [data-tip], [aria-description], .cite-group";
   // A tip's text has one home: the description screen readers hear (aria-description), or data-tip where an element has none (an (i), a download, a status swatch, a map dot).
   function tipText(n) { return n.dataset.tip || n.getAttribute("aria-description") || ""; }
   // Touch: a tap fires emulated mouseover and moves focus (which comes back with the tab after a link opened another one), so neither opens a tip after a touch.
@@ -1600,9 +1627,20 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   }, { capture: true, passive: true }); }); // a real mouse after a touch (emulated mouse events are no pointer events)
   document.addEventListener("mouseover", function (e) { var ab = !touchInput && !tipFromFocus && e.target.closest && e.target.closest(TIPSEL); if (ab) showTip(ab); });
   document.addEventListener("mouseout", function (e) { if (tipFor && e.target.closest && e.target.closest(TIPSEL) === tipFor && !(e.relatedTarget && (tip.contains(e.relatedTarget) || tipFor.contains(e.relatedTarget)))) hideTipSoon(); });
-  document.addEventListener("focusin", function (e) { if (!touchInput && e.target.matches && e.target.matches(TIPSEL)) showTip(e.target, true); });
+  document.addEventListener("focusin", function (e) {
+    if (restoringTipFocus) return;
+    if (tip && tip.contains(e.target)) { clearTimeout(tipTimer); tipFromFocus = true; }
+    else if (!touchInput && e.target.matches && e.target.matches(TIPSEL)) showTip(e.target, true);
+  });
   document.addEventListener("click", function (e) {
-    if (tip && e.target instanceof Node && tip.contains(e.target)) { if (touchInput || e.target.closest("a")) hideTip(); return; } // a link in the tip opens (in a new tab) and the tip goes; on touch a tap on its text closes it
+    if (tip && e.target instanceof Node && tip.contains(e.target)) { // a link in the tip opens (in a new tab) and the tip goes; on touch a tap on its text closes it
+      if (touchInput || e.target.closest("a")) { var trigger = tipFor, held = tip.contains(document.activeElement); hideTip(); if (held && trigger && linkedTip(trigger)) focusTipTrigger(trigger); } // focus returns to the citation, so the tab order resumes there
+      return;
+    }
+    var linked = e.target.closest && e.target.closest(".cite-group, a[data-tip-link][href]");
+    if (linked && (touchInput || linked.matches(".cite-group"))) {
+      e.preventDefault(); if (touchInput && tipFor === linked && !tip.hidden) hideTip(); else showTip(linked, !touchInput && e.detail === 0); return;
+    }
     if (e.detail && e.target.closest && e.target.closest("button[aria-expanded]")) { hideTip(); return; } // a pointer click that opens or closes a row's panel: the row's hover tip would cover the panel's heading (it hid the top of "Korea" in "South Korea")
     var ab = e.target.closest && e.target.closest(TIPSEL); if (!ab) return;
     if (touchInput && ab.matches("a.cn, a.original-text[href], a[data-tip-link][href]")) { e.preventDefault(); showTip(ab); }
@@ -1619,13 +1657,37 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       x.removeAttribute("title");
     });
   }
-  document.addEventListener("focusout", function (e) { if (e.target === tipFor && !(tip && e.relatedTarget instanceof Node && tip.contains(e.relatedTarget))) hideTip(); }); // a press on the tip's link moves focus there
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") hideTip(); });
+  document.addEventListener("focusout", function (e) {
+    if (tipFor && (e.target === tipFor || tip.contains(e.target)) && e.relatedTarget !== tipFor && !(e.relatedTarget instanceof Node && tip.contains(e.relatedTarget))) hideTip();
+  });
+  function adjacentTabbable(from, direction) {
+    var targets = [].filter.call(document.querySelectorAll("a[href], button, input, select, textarea, summary, [tabindex]"), function (n) {
+      return n.tabIndex >= 0 && !n.matches(":disabled") && !n.closest("[inert], .cite-fallback, #tip") && n.checkVisibility({ checkVisibilityCSS: true }) &&
+        [].some.call(n.getClientRects(), function (r) { return r.width || r.height; });
+    });
+    var index = targets.indexOf(from); return index < 0 ? null : targets[index + direction] || null;
+  }
+  // The shared floating tip lives at the end of the body: route Tab through its links at the trigger's place in reading order.
+  // Capture Escape before a Funding or Functions panel can close beneath its focused citation.
+  document.addEventListener("keydown", function (e) {
+    if (!tipFor || !tip || tip.hidden) return;
+    var trigger = tipFor, interactive = linkedTip(trigger), links = [].slice.call(tip.querySelectorAll('a[href]:not([tabindex="-1"])'));
+    if (e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); hideTip(); if (interactive) focusTipTrigger(trigger); }
+    else if (e.key === "Tab" && interactive && links.length) {
+      if (e.target === trigger && !e.shiftKey) { e.preventDefault(); links[0].focus(); }
+      else if (e.target === links[0] && e.shiftKey) { e.preventDefault(); focusTipTrigger(trigger); }
+      else if (e.target === links[links.length - 1] && !e.shiftKey || e.target === trigger && e.shiftKey) {
+        e.preventDefault(); var next = adjacentTabbable(trigger, e.shiftKey ? -1 : 1); hideTip();
+        if (next) next.focus(); else focusTipTrigger(trigger);
+      }
+    }
+  }, true);
   // A tip opened by pointer or tap hides on scroll (past a few pixels of jitter), on in-page navigation and on a tap or click elsewhere;
   // a focus-opened tip follows its trigger, including when native focus or reading clearance scrolls it.
   // Track how it opened, not :focus-visible: scripted focus can open a tip without painting a keyboard ring.
   document.addEventListener("scroll", function (e) {
     if (!tipFor || (tip && e.target instanceof Node && tip.contains(e.target))) return;
+    if (tip.contains(document.activeElement)) { placeTip(tipFor); return; } // a source link inside keeps focus; the list follows its citation
     if (tipFromFocus && tipFor === document.activeElement) showTip(tipFor, true);
     else if (e.target !== document || Math.abs(window.scrollY - tipY) > 8) hideTip();
   }, { passive: true, capture: true });
@@ -2289,11 +2351,18 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     return function (ids, role) {
       var span = el("span", "cites");
       // Numerals in a group read in ascending order, whatever order the field lists its sources in.
-      (ids || []).filter(function (id, n, all) { return all.indexOf(id) === n && S[id]; }).map(function (id) {
+      var pairs = (ids || []).filter(function (id, n, all) { return all.indexOf(id) === n && S[id]; }).map(function (id) {
         var n = order.indexOf(id); if (n < 0) { if (!roles) throw new Error("Source missing from card order: " + id); order.push(id); n = order.length - 1; }
         if (roles) { var labels = roles[id] = roles[id] || []; if (role && labels.indexOf(role) < 0) labels.push(role); }
         return [id, n];
-      }).sort(function (a, b) { return a[1] - b[1]; }).forEach(function (pair) {
+      }).sort(function (a, b) { return a[1] - b[1]; });
+      var links = span;
+      if (pairs.length > 1) {
+        var numbers = pairs.map(function (pair) { return pair[1] + 1; });
+        span.appendChild(citationGroup(numbers, pairs.map(function (pair) { return pair[0]; })));
+        links = el("span", "cite-fallback"); span.appendChild(links);
+      }
+      pairs.forEach(function (pair) {
         var id = pair[0], n = pair[1];
         var a = el("a", "cn", String(n + 1)); a.href = sourceHref(S[id]); a.dataset.sourceId = id;
         var src = S[id], shown = src.title_en || src.title;
@@ -2301,11 +2370,34 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         a.dataset.tip = shortTitle(shown) + (!runningPublisher || publisherInTitle(src, runningPublisher) ? "" : " (" + runningPublisher + ")");
         a.dataset.tipSub = (src.title_en ? src.title + " \u00b7 " : "") + hostOf(src.url); a.dataset.tipExt = "";
         a.setAttribute("aria-label", "Source " + (n + 1) + ": " + shown);
-        if (span.childNodes.length) span.appendChild(document.createTextNode(","));
-        span.appendChild(a);
+        if (links.childNodes.length) links.appendChild(document.createTextNode(","));
+        links.appendChild(a);
       });
       return span;
     };
+  }
+  function citationGroup(numbers, ids) {
+    var group = el("button", "cite-group", compressCitations(numbers)); group.type = "button";
+    group.dataset.sourceIds = ids.join(" ");
+    group.setAttribute("aria-label", "Sources " + citationName(numbers)); group.setAttribute("aria-expanded", "false"); group.setAttribute("aria-haspopup", "dialog");
+    return group;
+  }
+  function groupSavedCitations(root) {
+    [].forEach.call(root.querySelectorAll(".cites"), function (span) {
+      var links = [].slice.call(span.querySelectorAll("a.cn")); if (links.length < 2) return;
+      var fallback = el("span", "cite-fallback"); while (span.firstChild) fallback.appendChild(span.firstChild);
+      span.appendChild(citationGroup(links.map(function (a) { return Number(a.textContent); }), links.map(function (a) { return a.dataset.sourceId; })));
+      span.appendChild(fallback);
+    });
+  }
+  function compressCitations(numbers) {
+    var runs = [];
+    numbers.forEach(function (n) { var last = runs[runs.length - 1]; if (last && n === last[1] + 1) last[1] = n; else runs.push([n, n]); });
+    return runs.map(function (run) { return run[0] === run[1] ? String(run[0]) : run[0] + "\u2013" + run[1]; }).join(",");
+  }
+  function citationName(numbers) {
+    if (numbers.length > 1 && numbers[numbers.length - 1] - numbers[0] === numbers.length - 1) return numbers[0] + " to " + numbers[numbers.length - 1];
+    return numbers.length < 2 ? numbers.join("") : numbers.slice(0, -1).join(", ") + " and " + numbers[numbers.length - 1];
   }
   // The publisher is not printed again where the source's own title already names it (principle: Sources).
   function publisherInTitle(src, publisher) { var p = (publisher == null ? src.publisher || "" : publisher).toLowerCase(); return !!p && [src.title, src.title_en].some(function (t) { return t && t.toLowerCase().indexOf(p) >= 0; }); }
@@ -4697,15 +4789,18 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         while (button.firstChild) text.appendChild(button.firstChild);
         button.replaceWith(text);
       });
-      // Attributes that only the running script uses, which draws them again when it takes over, stay out of the saved page: it
-      // must stay under the 2 MB that search engines read (check_page check_page_size). Links keep their href and accessible
-      // name; before the script runs they open in place and a citation shows no tooltip.
-      [].forEach.call(document.querySelectorAll("a.cn"), function (a) { ["data-tip", "data-tip-sub", "data-tip-ext"].forEach(function (n) { a.removeAttribute(n); }); });
+      // The saved page must stay under the 2 MB that search engines read (check_page check_page_size). Only groups retain
+      // their source lines for tips before data arrives; single links keep their href and name and acquire tips on hydration.
+      [].forEach.call(document.querySelectorAll("a.cn"), function (a) { (a.closest(".cite-fallback") ? ["data-tip-ext"] : ["data-tip", "data-tip-sub", "data-tip-ext"]).forEach(function (n) { a.removeAttribute(n); }); });
       [].forEach.call(document.querySelectorAll("a[data-ext]"), function (a) { ["data-ext", "target", "rel"].forEach(function (n) { a.removeAttribute(n); }); });
       var rest = el("tbody"); rest.id = "world-rest"; rest.hidden = true;
       W.filter(function (r) { return shown.indexOf(r) < 0; }).sort(function (a, b) { return a.name.localeCompare(b.name) || a.id.localeCompare(b.id); })
         .forEach(function (r) { rest.appendChild(r.tr); });
       document.querySelector("table.world").appendChild(rest);
+      // Include the table's saved extra rows: every source keeps its direct numeral link without an inert group control.
+      [].forEach.call(document.querySelectorAll(".cite-group"), function (group) {
+        var fallback = group.nextElementSibling; fallback.replaceWith.apply(fallback, [].slice.call(fallback.childNodes)); group.remove();
+      });
       var template = document.createElement("template"); template.id = "page-template"; template.innerHTML = PRISTINE;
       document.body.insertBefore(template, SCRIPT);
       ROOT.setAttribute("data-prerendered", ""); ROOT.removeAttribute("data-js"); // the saved page shows no toggle until a script marks it again
@@ -4724,9 +4819,13 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     function outsideRows(selector) { return [].filter.call(document.querySelectorAll(selector), function (n) { return !n.closest("table.world tbody, #tip"); }); }
     // A card reached by link gets tabindex on arrival, which may run before this restore: cards stay out of the positional count.
     // Map dots and Funding names toggles too: the saved page has pictures and plain names, the fresh page has controls.
-    var FOCUSABLE = "a[href], button:not(.fund-names-toggle), input, select, summary, [tabindex]:not(.card):not(.tgt):not(.fund-names-toggle)", active = document.activeElement;
+    var FOCUSABLE = "a[href], button:not(.fund-names-toggle):not(.cite-group), input, select, summary, [tabindex]:not(.card):not(.tgt):not(.fund-names-toggle):not(.cite-group)", active = document.activeElement;
+    // The floating list is rebuilt too: keep its source identity, since its link position may change on hydration.
+    var tipOpen = !!(tip && !tip.hidden && tipFor && linkedTip(tipFor) && (active === tipFor || tip.contains(active))), tipLink = null;
+    if (tipOpen && tip.contains(active)) { tipLink = { sourceId: active.dataset.sourceId, href: active.getAttribute("href") }; active = tipFor; }
     var openIndex = outsideRows("details").map(function (n) { return n.open; });
     var focusId = active && active.id, focusables = outsideRows(FOCUSABLE), focusIndex = focusables.indexOf(active), focusCount = focusables.length;
+    var focusGroup = active && active.matches(".cite-group") ? outsideRows(".cite-group").indexOf(active) : -1;
     var filter = $("world-filter").value, region = $("world-region") && $("world-region").value;
     var savedMapBox = $("worldmap"); SAVED_MAP = world || !savedMapBox ? null : [].slice.call(savedMapBox.childNodes); // without the map yet, the saved drawing stands in
     hideTip(); tip = null; // a tooltip shown before hydration lives in the saved body
@@ -4753,7 +4852,17 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       if (details.length === openIndex.length) openIndex.forEach(function (open, i) { if (open) details[i].open = true; });
       // By position only when the fresh page has as many focusable elements, as for the disclosures.
       var focusable = outsideRows(FOCUSABLE), target = focusId ? $(focusId) : focusIndex >= 0 && focusable.length === focusCount ? focusable[focusIndex] : null;
-      if (target) target.focus({ preventScroll: true });
+      if (focusGroup >= 0) target = outsideRows(".cite-group")[focusGroup];
+      // A saved numeral becomes part of one live group; its hidden fallback still occupies the same positional slot.
+      if (target && target.closest(".cite-fallback")) target = target.closest(".cites").querySelector(".cite-group");
+      if (target && linkedTip(target)) {
+        focusTipTrigger(target);
+        if (tipOpen) {
+          showTip(target, true);
+          var link = tipLink && [].find.call(tip.querySelectorAll("a[href]"), function (a) { return tipLink.sourceId ? a.dataset.sourceId === tipLink.sourceId : a.getAttribute("href") === tipLink.href; });
+          if (link) link.focus({ preventScroll: true });
+        }
+      } else if (target) target.focus({ preventScroll: true });
       window.scrollTo(x, y);
     });
   }
@@ -4766,7 +4875,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   var json = function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); };
   var dataMeta = document.querySelector('meta[name="aisi-page-data"]'), MAP_WAIT = 10000;
   var PKG = fetch(dataMeta ? dataMeta.getAttribute("data-package") : "data/datapackage.json").then(json);
-  if (PRERENDERED) arrangeCards(); // regroup the saved card rows for this window's width before the data arrives
+  if (PRERENDERED) { groupSavedCitations(document.body); arrangeCards(); } // citations and card rows take their live form before the data arrives, so hydration changes no line breaks
   if (PRERENDERED) { loadSavedMap(); window.addEventListener("resize", loadSavedMap); }
   // The saved map drawings live in their own files (the build moves them out of the page, which stays under the 2 MB that
   // search engines read): fill the one this window shows into its empty <svg>, which keeps the page's styles on it. A

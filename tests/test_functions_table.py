@@ -502,7 +502,10 @@ for(const [published,label] of [['2024-11-20','Nov 2024'],['2024-11','Nov 2024']
     assert.deepEqual(parts.map(n=>n.className),[...(label?['date-text fn-entry-date']:[]),'claim-text running-text']);
     if(label)assert.equal(parts[0].textContent,label);
     const sentence=parts.at(-1);
-    assert.equal(sentence.textContent,(id==='m'?'Assigned: ':'')+CLAIM_INDEX[id].claim.text+'2,3');
+    assert.equal(sentence.textContent,(id==='m'?'Assigned: ':'')+CLAIM_INDEX[id].claim.text+'2–32,3');
+    const marks=sentence.children.at(-1);
+    assert.deepEqual(marks.children.map(n=>[n.className,n.textContent]),[['cite-group','2–3'],['cite-fallback','2,3']]);
+    assert.equal(marks.children[0].attrs['aria-label'],'Sources 2 to 3');
     assert.equal(sentence.children[0].className,id==='m'?'fn-assigned':'');
     assert.equal(sentence.children.at(-1).className,'cites');
     assert.deepEqual(entry.children.map(n=>n.className),[...(label?['meta-item','sep-gap']:[]),'meta-item','sep-gap','reread-tail','sep-gap','archive-copy',...(preview?[]:['sep-gap','quote quote-inline'])]);

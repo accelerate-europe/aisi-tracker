@@ -33,8 +33,8 @@ def walk_fixture(tmp_path, markup):
 def info_styles():
     # Read the shared page rules so the regression follows the real geometry and stacking order.
     prefixes = ('.info {', '.info::before {', ':root[data-js] .info::after {', '.info-letter {',
-                'a, abbr.g,', 'a::before,', '.cn {', '.cn::before {', '.cites {',
-                '@property --cite-line', ':where(:not(.cn, .cites))')
+                'a, abbr.g,', 'a::before,', '.cite-group, .cn {', '.cite-group::before, .cn::before {', '.cites {',
+                '@property --cite-line', ':where(:not(.cn, .cites, .cite-group, .cite-fallback))')
     lines = (ROOT / 'site/index.html').read_text().splitlines()
     tokens = '\n'.join(line for line in lines if line.strip().startswith('--size-info:'))
     return ':root {\n' + tokens + '\n}\n' + '\n'.join(line for line in lines if line.startswith(prefixes))

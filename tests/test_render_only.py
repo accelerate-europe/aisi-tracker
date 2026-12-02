@@ -1178,7 +1178,11 @@ console.log(JSON.stringify({names, list, institutes, rows, marks: cite(order),
         else:
             assert name['attrs'] == {} and 'tabIndex' not in name
     assert rendered['titleTips'] == ['L’annonce <originale>', '', '', '']
-    marks = [n for n in rendered['marks']['children'] if n.get('tag') == 'a']
+    group, fallback = rendered['marks']['children']
+    assert group['tag'] == 'button' and text(group) == '1–4'
+    assert group['attrs']['aria-label'] == 'Sources 1 to 4'
+    assert fallback['className'] == 'cite-fallback'
+    marks = [n for n in fallback['children'] if n.get('tag') == 'a']
     for src, item, mark in zip(sources, rendered['list']['children'], marks, strict=True):
         link = item['children'][0]
         shown = src.get('title_en', src['title'])
