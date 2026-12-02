@@ -3146,7 +3146,11 @@ def item_heading_errors(soup) -> list[str]:
             matches = box.select(f'section[aria-labelledby="{item["id"]}"]')
             section = matches[0] if len(matches) == 1 else None
             headings = section.select("h2") if section else []
-            if len(headings) != 1 or section.find(recursive=False) != headings[0] or headings[0].get("id") != item["id"]:
+            # The item starts with its h2, or with the heading line that holds the h2 and its (i) (infoAfterHeading).
+            start = section.find(recursive=False) if section else None
+            if start is not None and "head-line" in (start.get("class") or []) and len(headings) == 1:
+                start = start.find(recursive=False)
+            if len(headings) != 1 or start != headings[0] or headings[0].get("id") != item["id"]:
                 errors.append(f'{item["id"]}: needs exactly one h2 at the start of its item')
             elif headings[0].get_text(" ", strip=True) != item["heading"]:
                 errors.append(f'{item["id"]}: heading does not match GROUP_ITEMS')
@@ -5010,7 +5014,8 @@ CONTENT_GRID_JS = """() => {
   const errors = [];
   for (const section of document.querySelectorAll('main section')) {
     if (section.matches('.first')) continue; // Map keeps its visually hidden heading and its own layout.
-    const h = section.querySelector(':scope > h2'), body = section.querySelector(':scope > .section-body');
+    // The heading, or the heading line holding the h2 and its (i) (infoAfterHeading), comes first above the body.
+    const h2 = section.querySelector(':scope > h2, :scope > .head-line > h2'), h = h2 && (h2.parentElement.matches('.head-line') ? h2.parentElement : h2), body = section.querySelector(':scope > .section-body');
     const name = section.getAttribute('aria-labelledby');
     if (!h || !body || !h.getClientRects().length) { errors.push(name + ': missing heading or body'); continue; }
     const l = h.getBoundingClientRect(), b = body.getBoundingClientRect(), measure = section.closest('.measure').getBoundingClientRect();
@@ -5123,7 +5128,8 @@ ITEM_HEADINGS_SCAN_JS = r"""async groups => {
     const h = document.getElementById(item.id), section = h?.closest('section'), row = g.box?.querySelector(':scope > .group-nav');
     if (!section || !row) continue;
     const headings = [...section.querySelectorAll('h2')], body = section.querySelector(':scope > .section-body');
-    if (headings.length !== 1 || section.firstElementChild !== h || h.tagName !== 'H2' || h.textContent.trim() !== item.heading)
+    const first = section.firstElementChild, start = first?.matches('.head-line') ? first.firstElementChild : first;
+    if (headings.length !== 1 || start !== h || h.tagName !== 'H2' || h.textContent.trim() !== item.heading)
       errors.add(item.id+': needs its one named h2 at the item start');
     if (!h.getClientRects().length || getComputedStyle(h).visibility !== 'visible' || Number(getComputedStyle(h).opacity) === 0)
       errors.add(item.id+': item heading is hidden');

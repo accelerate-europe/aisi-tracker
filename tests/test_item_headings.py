@@ -20,6 +20,18 @@ def test_source_outline_and_rows_match_the_shared_list(source_page):
     assert check_page.check_section_bar(source_page) == []
 
 
+def test_heading_line_with_its_information_mark_counts_as_the_item_start(source_page):
+    # infoAfterHeading wraps the h2 and its (i) in one heading line at the item's start (Testing and access).
+    soup = copy.deepcopy(source_page)
+    heading = soup.find(id="testing")
+    line = heading.wrap(soup.new_tag("div", attrs={"class": "head-line"}))
+    line.append(soup.new_tag("button", attrs={"class": "info", "type": "button"}))
+    assert check_page.item_heading_errors(soup) == []
+    # Anything before the heading inside that line still displaces it.
+    line.insert(0, soup.new_tag("span"))
+    assert check_page.item_heading_errors(soup)
+
+
 def test_item_arrival_uses_its_own_row_height_and_rounds_into_the_box():
     source = (ROOT / "site/index.html").read_text()
     helper = source[source.index("  function scrollTarget("):source.index("  (function () { // at once")]
