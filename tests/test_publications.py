@@ -158,7 +158,7 @@ for(const id of ['updates','news','developments','publications','developments-h'
  const canonical=ANCHOR_ALIASES[id]||id;
  assert.equal(location.hash,'#'+canonical);
  assert.equal(scrolled,canonical==='news'?section:nodes[canonical]);
- assert.deepEqual(navChoice,{index:1,y:1500,section});assert.ok(scheduled);
+ assert.deepEqual(navChoice,{index:1,y:1500,target:canonical==='news'?section:nodes[canonical]});assert.ok(scheduled);
 }
 '''
     subprocess.run(["node", "-e", script], check=True, capture_output=True, text=True)
@@ -241,7 +241,7 @@ def test_gate_accepts_renderer_and_rejects_old_page():
 
 
 @pytest.mark.parametrize("mutation", ["order", "date", "name", "url", "title", "language", "dateline-last", "six-visible", "count", "window", "no-info", "intro", "old-tab", "old-heading", "missing-feed", "wrong-download", "no-footer-feed", "producer-and-page",
-                                     "h2-subheading", "h2-developments", "wrong-news-heading", "reversed-subsections", "missing-group-style", "news-group-row", "old-tab-mapping", "old-tab-target", "foot-before-fold", "shared-foot", "old-two-sections"])
+                                     "h2-subheading", "h2-developments", "wrong-news-heading", "reversed-subsections", "missing-group-style", "missing-news-row", "duplicate-news-row", "wrong-news-row-target", "wrong-news-row-name", "old-tab-mapping", "old-tab-target", "foot-before-fold", "shared-foot", "old-two-sections"])
 def test_gate_rejects_mutations(mutation):
     data = sample()
     soup = page(data)
@@ -290,10 +290,16 @@ def test_gate_rejects_mutations(mutation):
         soup.select_one("#development-section").insert_before(soup.select_one("#publication-section").extract())
     elif mutation == "missing-group-style":
         soup.select_one("#publication-section")["class"] = []
-    elif mutation == "news-group-row":
-        wrapper = soup.new_tag("div", attrs={"class": "group"})
-        soup.select_one('section[aria-labelledby="news"]').wrap(wrapper)
-        wrapper.insert(0, soup.new_tag("nav", attrs={"class": "group-nav", "aria-label": "News sections"}))
+    elif mutation in ("missing-news-row", "duplicate-news-row", "wrong-news-row-target", "wrong-news-row-name"):
+        row = soup.select_one('nav[aria-label="News sections"]')
+        if mutation == "missing-news-row":
+            row.decompose()
+        elif mutation == "duplicate-news-row":
+            row.insert_before(copy.deepcopy(row))
+        elif mutation == "wrong-news-row-target":
+            row.select_one('a')["href"] = "#news"
+        else:
+            row["aria-label"] = "Wrong sections"
     elif mutation == "old-tab-mapping":
         soup.select_one('.secnav a[href="#news"]')["data-sections"] = "developments publications"
     elif mutation == "old-tab-target":

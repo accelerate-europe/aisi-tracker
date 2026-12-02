@@ -67,8 +67,13 @@ INFO = """singleOpen => ({h: document.documentElement.scrollHeight,
   filtered: [...document.querySelectorAll('#world-count button')].some(x => x.textContent.trim() === 'Show all'),
   collapsed: [...document.querySelectorAll('button[aria-expanded="false"]')]
     .filter(b => b.offsetParent && !b.matches(singleOpen)).map(b => b.id || b.className)})"""
-UNSTICK = """root => { let n = 0; for (const el of [root, ...root.querySelectorAll('*')])
-  if (getComputedStyle(el).position === 'sticky') { el.style.setProperty('position', 'static', 'important'); n++; } return n; }"""
+UNSTICK = """root => { let n = 0; for (const el of [root, ...root.querySelectorAll('*')]) {
+  // Script-moved heads and replacement visibility must return to flow along with CSS sticky heads.
+  if (getComputedStyle(el).position === 'sticky' || el.readingShift !== undefined) {
+    el.style.setProperty('position', 'static', 'important'); el.style.setProperty('--sticky-shift', '0px'); el.readingShift = 0; n++;
+  }
+  el.removeAttribute('data-head-covered');
+} return n; }"""
 
 
 def slice_clips(box: dict) -> list[dict]:
