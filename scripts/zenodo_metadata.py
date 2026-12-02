@@ -29,7 +29,8 @@ folder, Unix modes, directory flags, uncompressed sizes and SHA-256 payload hash
 paths are refused, and streaming the payloads verifies their CRC-32 values within a 1 GB total
 uncompressed limit. Byte equality is not expected:
 GitHub and Zenodo name that folder differently. Draft files are fetched with authenticated GETs;
-redirects and unreadable or oversized archives fail closed, including on the final publish check.
+redirects that leave the API (or follow a non-GET request) and unreadable or oversized archives fail
+closed, including on the final publish check.
 Threat model: the draft comes from Zenodo's own GitHub integration and the owner confirms the
 digest of the draft they reviewed, so the archive check guards against accidental mismatches
 (wrong tag or release, a corrupt or incomplete upload), not a hand-crafted ZIP. Out of scope by
@@ -97,7 +98,11 @@ class Refusal(Exception):
 
 class RefuseAuthenticatedRedirects(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
-        # urllib otherwise forwards Authorization; even a same-service redirect needs review.
+        # urllib forwards Authorization on a redirect. Zenodo answers versions/latest with a 301 to the
+        # record inside its own API, so a GET may follow a redirect that stays under API; anything else
+        # (another host, a non-GET request) stops before the token goes anywhere.
+        if req.get_method() == "GET" and newurl.startswith(API + "/"):
+            return super().redirect_request(req, fp, code, msg, headers, newurl)
         raise Refusal(f"authenticated Zenodo request refused HTTP {code} redirect")
 
 

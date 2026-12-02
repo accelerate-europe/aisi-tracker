@@ -290,6 +290,25 @@ def test_http_error_body_read_is_bounded(monkeypatch):
     assert sum(reads) == 64 * 1024
 
 
+@pytest.mark.parametrize("method,newurl,follows", [
+    ("GET", zm.API + "/records/24760056", True),  # versions/latest answers with a 301 inside the API
+    ("GET", "https://zenodo.org/records/24760056", False),  # the web page, outside the API
+    ("GET", "https://example.org/api/records/1", False),
+    ("GET", "http://zenodo.org/api/records/1", False),
+    ("POST", zm.API + "/records/1/draft", False),
+])
+def test_authenticated_redirects_follow_only_get_inside_the_api(method, newurl, follows):
+    handler = zm.RefuseAuthenticatedRedirects()
+    req = zm.urllib.request.Request(zm.API + "/records/1/versions/latest", method=method,
+                                    headers={"Authorization": "Bearer FAKE-TOKEN-123"})
+    if follows:
+        new = handler.redirect_request(req, None, 301, "Moved", {}, newurl)
+        assert new.full_url == newurl
+    else:
+        with pytest.raises(zm.Refusal, match="HTTP 301 redirect"):
+            handler.redirect_request(req, None, 301, "Moved", {}, newurl)
+
+
 def test_apply_rereads_while_zenodo_serves_the_record_from_before_the_publish():
     fake = FakeZenodo()
     desired = agent_files.zenodo_rdm_metadata(DATASET, "1.0.1")
@@ -818,9 +837,11 @@ def test_publish_cli_requires_valid_diagnosis_digest(digest, tmp_path, capsys):
 
 
 @pytest.mark.parametrize("status", [301, 302, 303, 307, 308])
-@pytest.mark.parametrize("target", ["https://example.org/redirect", zm.API + "/records/other"])
+@pytest.mark.parametrize("target", ["https://example.org/redirect", "https://zenodo.org/records/other"])
 @pytest.mark.parametrize("as_bytes", [False, True])
 def test_authenticated_opener_refuses_redirects_without_disclosing_target(monkeypatch, status, target, as_bytes):
+    # A GET redirect inside the API is followed (test_authenticated_redirects_follow_only_get_inside_the_api);
+    # any other target, including Zenodo's web pages, stops before the token is sent anywhere.
     token = "synthetic-redirect-secret"
     target += "?token=" + token
     attempts = []
