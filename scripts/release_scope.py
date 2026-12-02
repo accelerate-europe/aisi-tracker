@@ -3,12 +3,14 @@
   uv run --locked scripts/release_scope.py [--base REF] --seed 1 [--draw 4] --out DIR
 
 scope.json and scope.md contain IDs and pointers only. detail.json contains stored
-values and quotations for the comparer. The candidate is the working-tree data.
+values and quotations for the comparer and changelog reviewer. The candidate is the
+working-tree data. readiness.md records the checks needed before the release commit.
 """
 
 import argparse
 import hashlib
 import json
+import os
 import random
 import shlex
 import subprocess
@@ -183,7 +185,7 @@ def summary(scope: dict) -> str:
 def markdown(scope: dict) -> str:
     lines = ["# Release scope", "", f"Base: `{scope['base_ref']}` (`{scope['base_sha']}`).",
              f"HEAD: `{scope['head_sha']}`.", "", summary(scope), "",
-             "detail.json contains stored values and full quotations for the comparer only."]
+             "detail.json contains stored values and full quotations for the comparer and changelog reviewer only."]
     if not any(scope[name] for name in ("records", "claims", "excerpts", "sources", "dataset_changes")):
         lines += ["", f"nothing changed since {scope['base_ref']}"]
     for title, name, field in (("Records", "records", "reasons"), ("Claims", "claims", "pointers")):
@@ -215,6 +217,27 @@ def markdown(scope: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+def readiness_markdown(scope: dict, folder: Path) -> str:
+    runbook = os.path.relpath(ROOT / "docs/release.md", folder)
+    lines = [
+        "# Release readiness", "",
+        f"Complete against [release step 1](<{runbook}#1-before-the-release-commit>).", "",
+        f"Comparison: `{scope['base_ref']}` (`{scope['base_sha']}`) to working-tree data at HEAD `{scope['head_sha']}`.",
+        f"Release folder: `{folder}`.", "",
+        "- `next` SHA: ____; sweep run covering it: ____; read (who and when): ____.",
+        f"- Scope: [scope.json](scope.json); seed: {scope['seed']}; done and evidence: ____.",
+        "- Quotation verification report: ____; private copy refresh: ____.",
+        "- Claims re-check (minor/major or definition/status-definition change): ____.",
+        "- Blind re-check pass folder: ____.",
+        "- Fresh-eyes read evidence: ____.",
+        "- Latest weekly audit evidence and release summary: ____.",
+        "- Owner wording approval and rule-impact table evidence: ____.",
+        "- Owner decisions, each taken (who and when) or deferred out of this release: ____.",
+        "- Changelog reviewer received [detail.json](detail.json) at the start of review (who and when): ____.",
+    ]
+    return "\n".join(lines) + "\n"
+
+
 def main(argv: list[str] | None = None, root: Path = ROOT) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--base", help="base ref (default: last v* release tag reachable from HEAD)")
@@ -241,7 +264,8 @@ def main(argv: list[str] | None = None, root: Path = ROOT) -> int:
         scope, detail = compare(old, new, args.seed, args.draw)
         scope.update(metadata)
         detail.update(metadata)
-        outputs = {"scope.json": json_text(scope), "scope.md": markdown(scope), "detail.json": json_text(detail)}
+        outputs = {"scope.json": json_text(scope), "scope.md": markdown(scope), "detail.json": json_text(detail),
+                   "readiness.md": readiness_markdown(scope, args.out)}
         args.out.mkdir(parents=True, exist_ok=True)
         for name, content in outputs.items():
             (args.out / name).write_text(content, encoding="utf-8")

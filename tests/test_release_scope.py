@@ -95,7 +95,7 @@ def test_changed_field_uses_working_tree_and_keeps_blind_reports_free_of_values(
     for sentinel in ("BEFORE_VALUE_SENTINEL", "AFTER_VALUE_SENTINEL", "QUOTATION_SENTINEL", "SOURCE_VALUE_SENTINEL"):
         assert sentinel not in blind
         assert sentinel in json.dumps(detail)
-    assert "for the comparer only" in md
+    assert "for the comparer and changelog reviewer only" in md
 
 
 def test_added_sources_support_records_and_get_verification_flags(make_repo):
@@ -277,6 +277,43 @@ def test_seeded_draw_is_reproducible_sorted_and_capped(make_repo):
     capped, _, md = run_scope(repo, data, repo.parent / "capped", "--draw", "20")
     assert len(capped["blind_draw"]) == 8
     assert "Only 8 in the draw population; taking them all." in md
+
+
+@pytest.mark.parametrize("base_ref", [None, "baseline"])
+def test_readiness_records_comparison_and_leaves_checks_pending(make_repo, base_ref):
+    repo, data = make_repo()
+    base = git(repo, "rev-parse", "HEAD")
+    git(repo, "branch", "baseline")
+    data["institutes"][0]["name"] = "Committed change"
+    write_data(repo, data)
+    head = commit(repo)
+    data["jurisdictions"][0]["name"] = "UNCOMMITTED_VALUE_SENTINEL"
+    out = repo.parent / "release"
+    args = ["--seed", "23"] + (["--base", base_ref] if base_ref else [])
+    scope, _, _ = run_scope(repo, data, out, *args)
+    ready = (out / "readiness.md").read_text()
+    assert f"`{base_ref or 'v1.0.0'}` (`{base}`)" in ready
+    assert f"working-tree data at HEAD `{head}`" in ready
+    assert f"Release folder: `{out}`" in ready
+    assert f"[scope.json](scope.json); seed: {scope['seed']}" in ready
+    assert "[detail.json](detail.json) at the start of review" in ready
+    assert "#1-before-the-release-commit" in ready
+    assert "- `next` SHA: ____; sweep run covering it: ____; read (who and when): ____." in ready
+    assert all("____" in line for line in ready.splitlines() if line.startswith("- "))
+    assert "UNCOMMITTED_VALUE_SENTINEL" not in ready
+
+
+def test_existing_readiness_is_preserved_and_output_refused(make_repo, capsys):
+    repo, _ = make_repo()
+    out = repo.parent / "release"
+    out.mkdir()
+    ready = out / "readiness.md"
+    original = "# Release readiness\n\nOwner decisions recorded by the reviewer.\n"
+    ready.write_text(original, encoding="utf-8")
+    assert release_scope.main(["--seed", "1", "--out", str(out)], root=repo) == 2
+    assert "output directory must be new or empty" in capsys.readouterr().err
+    assert ready.read_text(encoding="utf-8") == original
+    assert set(out.iterdir()) == {ready}
 
 
 def test_no_release_tag_is_refused_but_explicit_base_is_allowed(make_repo, capsys):
