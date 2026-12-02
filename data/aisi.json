@@ -4,8 +4,8 @@
     "title": "AI Security Institutes tracker",
     "description": "Which states have an AI Security Institute (AISI), covering all 193 UN member states plus Taiwan and the EU AI Office, with funding, staff and leadership where published. Every record cites its sources.",
     "definition": "We count a body as an AI Security Institute (AISI) if a national government or an international organisation, such as the EU, has tasked it with testing general-purpose or frontier AI models for their capabilities and risks, or has named it its AI safety institute or its AI security institute. Being a regulator, certification body or cyber security agency is not enough on its own.",
-    "version": "1.3.1-dev",
-    "as_of": "2026-12-01",
+    "version": "1.3.1",
+    "as_of": "2026-12-02",
     "license": "CC BY 4.0",
     "license_note": "The licence covers our own compilation, text and data. Quotations from sources remain with their rights holders.",
     "publisher": "Accelerate Europe",
@@ -18,7 +18,7 @@
     ],
     "contact": "contact@accelerate-europe.org",
     "repository": "https://github.com/accelerate-europe/aisi-tracker",
-    "citation": "Accelerate Europe (2026). AI Security Institutes tracker, version 1.3.0, data as of 1 December 2026. Compiled by Jason Hoelscher-Obermaier. https://doi.org/10.5281/zenodo.23600431",
+    "citation": "Accelerate Europe (2026). AI Security Institutes tracker, version 1.3.1, data as of 2 December 2026. Compiled by Jason Hoelscher-Obermaier. https://doi.org/10.5281/zenodo.23600431",
     "doi": "10.5281/zenodo.23600431",
     "scope": "Status is tracked for all 193 UN member states, Taiwan (as a territory) and the EU AI Office. The Europe page counts the 27 EU member states, Iceland, Liechtenstein, Norway, the United Kingdom and Switzerland.",
     "method": [
@@ -134202,6 +134202,26 @@
         "Every institute's news and publications were checked again on 1 December 2026.",
         "The compiler's affiliation is now Accelerate Europe only, in the dataset metadata, CITATION.cff and .zenodo.json.",
         "1,334 sources (10 added) and 145 outputs."
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "version": "1.3.1",
+      "summary": "Sections after Map have one heading per item and a row of links under the top bar, and amounts on the page show currency symbols. Claims in 25 records now have supporting citations, have been narrowed to match their cited sources, or have been removed.",
+      "changes": [
+        "Page: each item in a section now has one heading, above its content at every width; the heading column on wide screens is gone. News has two items, Developments and Publications, and Data has Downloads and Method.",
+        "Page: every section after Map has a row of its items under the top bar, spaced without dots, bars or a repeated label. A link in the row lands its item at the top and marks it; at the end of the page the last visible item is marked. While you scroll, at most one header per column stays in view below that row, and the next replaces it; item headings scroll away.",
+        "Page: amounts show currency symbols, such as €, £, US$ and C$; other currencies, such as NOK and MYR, keep their ISO code. The downloads, the API and the feed keep ISO codes.",
+        "Page: two or more citations on one value open one list of linked sources on hover, focus or tap. Numbers are shortened to a range only from three in a row, as in 1–3.",
+        "Page: below the Funding charts, the Not published and Not compared lines link each state to its card, replacing expandable lists that repeated the names. The chart scales read like \"€0–110m a year\".",
+        "Page and downloads: shorter check lines, such as \"Last re-read 30 Nov 2026\" on sources and \"Last full check by 16 Oct 2026\" and \"Next check by 16 Oct 2027\" under How we checked. The notes in the downloads and API use the same wording.",
+        "Page: the (i) has one size everywhere, with a word space before it. Tooltips are wider, with a firmer edge, and 'AI Security Institute' in the headline shows a short definition with a link to the full one.",
+        "Page: None identified is drawn as a small grey ring with a thin halo.",
+        "EU AI Office: the conformity assessments and tests of high-risk AI systems are those referred to in Article 75(1) of the AI Act, not Article 74(1).",
+        "United States: the institute's tool for finding cheating in its past evaluation transcripts is coded as evaluation methods instead of research.",
+        "Claims that went beyond their cited sources now have supporting citations, or have been narrowed or removed, for Algeria, the Bahamas, Belarus, Brunei, Cambodia, Canada, Colombia, the Comoros, Ecuador, Guinea, Israel, Kazakhstan, Kuwait, Malawi, Paraguay, Peru, Russia, Serbia, Seychelles, South Africa, South Korea, Suriname, Timor-Leste, the United Kingdom and Vanuatu. For example, Colombia's AI policy CONPES 4144 is dated by its approval on 14 February 2025, Ecuador's AI strategy by its ministerial agreement of 22 December 2025, and Brunei's note now records the Digital Brunei 2030 release of June 2026.",
+        "Norway, in the downloads and API: the institute's notes cite Digdir's advertisement for 16 permanent full-time KI Norge posts, with an application deadline of 4 October 2026. The head's note gives both planned start dates: August 2026 in the release of 7 May 2026, and before summer 2026 on Digdir's own announcement page.",
+        "1,354 sources (20 added) and 145 outputs."
       ]
     }
   ]
