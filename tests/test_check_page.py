@@ -442,7 +442,7 @@ def test_budget_oracle_rejects_wrong_id_and_missing_value_structure():
     identity = "funding-7d0b36a48cc65315865a6d6ec83ddeb6"
     value = f'<span class="budget-value" data-funding-id="{identity}"><span class="budget-amount">~EUR 52m (JPY 8.8bn)</span><span class="budget-qualifiers"><span class="meta-item">one-off</span><span class="sep-gap"> </span><span class="meta-item">FY2025 supplementary</span><span class="sep-gap"> </span><span class="meta-item">adopted</span></span></span>'
     value = check_page.page_currency(value)
-    html = f'<article class="card" data-j="JP"><div class="row" data-track="9"><div class="k">Budget</div><div class="v">{value}</div></div></article><table><tbody id="world-rows"><tr data-j="JP"><td data-col="budget">{value}</td></tr></tbody></table><div id="fund-rows"><div class="fund-list" data-kind="budget"><div class="fund-other-line"><button class="fund-name-row" data-institute="jp-aisi" data-funding-id="{identity}">Japan: one-off amount, in the records</button></div></div></div>'
+    html = f'<article class="card" data-j="JP"><div class="row" data-track="9"><div class="k">Budget</div><div class="v">{value}</div></div></article><table><tbody id="world-rows"><tr data-j="JP"><td data-col="budget">{value}</td></tr></tbody></table><div id="fund-rows"><div class="fund-list" data-kind="budget"><div class="fund-other-line">Not compared: <span class="fund-name" data-institute="jp-aisi" data-j="JP"><a href="#c-jp">Japan</a> (one-off amount)</span></div></div></div>'
     assert check_page.check_budget_output(html, data) == []
     assert any("wrong funding ID" in error for error in check_page.check_budget_output(html.replace(identity, "older-record"), data))
     assert any("separate amount and qualifiers" in error for error in check_page.check_budget_output(html.replace("budget-qualifiers", "removed"), data))
@@ -505,25 +505,21 @@ def funding_rows_case():
         ],
     }
 
-    def opener(iid, cls="fund-name-row"):
-        name = {"xx": "Example", "yy": "Another"}[iid]
-        return f'<button class="{cls}" data-institute="{iid}" data-j="{iid.upper()}" aria-label="Funding and staff records: {iid}" aria-expanded="false" aria-controls="records-{iid}">' + (name if cls == "fund-name-row" else "") + "</button>"
+    def opener(iid):
+        return f'<button class="fund-row" data-institute="{iid}" data-j="{iid.upper()}" aria-label="Funding and staff records: {iid}" aria-expanded="false" aria-controls="records-{iid}"></button>'
 
-    def missing_line(kind, ids):
-        names = ", ".join({"xx": "Example", "yy": "Another"}[iid] for iid in ids)
-        rows = "".join('<li class="fund-name-item">' + opener(iid) + '</li>' for iid in ids)
-        identity = f"fund-{kind}-missing-list"
-        return (f'<div class="fund-missing-line"><button class="fund-names-toggle" type="button" aria-expanded="false" aria-controls="{identity}">'
-                f'<span class="fund-missing-names">Not published: {names}</span></button>'
-                f'<ul class="fund-name-list" id="{identity}" role="list" hidden>{rows}</ul></div>')
+    def missing_line(ids):
+        names = {"xx": "Example", "yy": "Another"}
+        entries = [f'<span class="fund-name" data-institute="{iid}" data-j="{iid.upper()}"><a href="#c-{iid}">{names[iid]}</a></span>' for iid in ids]
+        return '<div class="fund-missing-line inline-links">Not published: ' + ", ".join(entries) + '</div>'
 
     html = ('<p id="fund-chart-h">Established institutes only; planned and proposed ones remain in their records. Reference year 2026</p><div id="fund-rows">'
             '<div class="fund-list" data-kind="budget"><div class="fund-budget-head"><h3>Budget</h3></div><ul class="fund-chart-rows"></ul>'
-            '<div class="fund-other"></div>' + missing_line("budget", ("xx", "yy")) + '</div>'
+            '<div class="fund-other"></div>' + missing_line(("xx", "yy")) + '</div>'
             '<div class="fund-list" data-kind="staff"><div class="fund-staff-head"><h3>Staff</h3></div><ul class="fund-chart-rows">'
-            '<li class="fund-item" data-j="XX" data-institute="xx">' + opener("xx", "fund-row")
+            '<li class="fund-item" data-j="XX" data-institute="xx">' + opener("xx")
             + '<div class="fund-measure fund-staff"><div class="fund-bar"><span class="bar-value"></span></div><div class="fund-value"><span class="fund-figure"><strong><abbr class="g val" tabindex="0" aria-description="As at Oct 2026, at least.">140+</abbr></strong></span></div></div></li></ul>'
-            '<div class="fund-other"></div>' + missing_line("staff", ("yy",)) + '</div>'
+            '<div class="fund-other"></div>' + missing_line(("yy",)) + '</div>'
             '<div id="fund-records">' + ''.join(f'<details class="fund-detail" data-institute="{iid}" id="records-{iid}"><summary>Funding and staff records</summary></details>' for iid in ("xx", "yy"))
             + '</div></div><a id="funding-download" href="data/funding.csv" download data-tip="Staff records are in staff.csv">Funding CSV</a>')
     return BeautifulSoup(html, "html.parser"), data
@@ -549,8 +545,9 @@ def test_budget_explanation_keeps_period_basis_and_commitment(funding_rows_case,
     monkeypatch.setitem(check_page.EXPECTED_FUNDING_IDS, "XX", "budget")
     data["institutes"][0]["funding"] = [{"id": "budget", "eur_per_year_est": 100, "commitment": commitment, "annual_basis_code": "period_mean", "period": "2026-27 to 2029-30"}]
     chart = soup.select_one('.fund-list[data-kind="budget"]')
-    chart.select_one('.fund-name-row[data-institute="xx"]').parent.decompose()
-    chart.select_one('.fund-missing-names').string = "Not published: Another"
+    name = chart.select_one('.fund-name[data-institute="xx"]')
+    name.next_sibling.extract()
+    name.decompose()
     row = copy.deepcopy(soup.select_one(".fund-item"))
     row["data-funding-id"] = "budget"
     row.select_one(".fund-measure")["class"] = "fund-measure fund-budget"
@@ -593,7 +590,7 @@ def test_funding_row_mutants_cannot_drop_coverage_or_qualifications(funding_rows
     elif mutation == 'staff-bound':
         row.select_one(".fund-figure abbr")["aria-description"] = "As at Oct 2026."
     elif mutation == 'missing-list':
-        soup.select_one('.fund-list[data-kind="budget"] .fund-missing-line .fund-name-row').extract()
+        soup.select_one('.fund-list[data-kind="budget"] .fund-missing-line .fund-name').extract()
     elif mutation == 'partial-clause':
         row.select_one(".fund-figure abbr")["aria-description"] = "As at, at least."
     elif mutation == 'duplicate-records':
@@ -621,41 +618,59 @@ def test_technical_counts_targets_and_ranges_keep_words_without_a_staff_bar(fund
     soup, data = funding_rows_case
     data["institutes"][1]["staff"] = [record]
     chart = soup.select_one('.fund-list[data-kind="staff"]')
-    button = chart.select_one('.fund-name-row[data-institute="yy"]')
-    button.string = "Another (" + text + ")"
+    name = chart.select_one('.fund-name[data-institute="yy"]')
+    name.append(" (" + text + ")")
     line = chart.select_one(".fund-missing-line").extract()
     line["class"] = "fund-other-line"
-    names = line.select_one(".fund-missing-names")
-    names["class"] = "fund-other-names"
-    names.string = "Not compared: Another (" + text + ")"
-    listing = line.select_one(".fund-name-list")
-    listing["id"] = "fund-staff-other-list"
-    line.select_one(".fund-names-toggle")["aria-controls"] = listing["id"]
+    line.contents[0].replace_with("Not compared: ")
     chart.select_one(".fund-other").append(line)
     assert check_page.check_funding_outside(str(soup), data) == []
-    button.string = "Another (100 people)"
-    names.string = "Not compared: Another (100 people)"
+    name.contents[-1].replace_with(" (100 people)")
     assert any("unscaled amounts must use words" in error for error in check_page.check_funding_outside(str(soup), data))
 
 
 @pytest.mark.parametrize("mutation, finding", [
-    ("missing-summary-name", "all names and reasons as plain text"),
+    ("missing-name", "each institute once"),
+    ("missing-comma", "comma-separated"),
+    ("wrong-label", "Not published label"),
     ("wrong-state", "institute identity and state name"),
     ("wrong-name", "institute identity and state name"),
+    ("wrong-target", "target its card"),
+    ("missing-link", "target its card"),
+    ("nested-button", "without a disclosure"),
+    ("hidden", "without a disclosure"),
+    ("expanded", "without a disclosure"),
+    ("hidden-list", "without a disclosure"),
 ])
-def test_funding_names_disclosure_mutants_reject_broken_structure_and_saved_text(funding_rows_case, mutation, finding):
+@pytest.mark.parametrize("saved", [False, True])
+def test_funding_names_line_mutants_reject_broken_structure_and_links(funding_rows_case, mutation, finding, saved):
     soup, data = funding_rows_case
     line = soup.select_one('.fund-list[data-kind="budget"] .fund-missing-line')
-    toggle, listing = line.select_one(".fund-names-toggle"), line.select_one(".fund-name-list")
-    names, row = toggle.select_one(".fund-missing-names"), listing.select_one(".fund-name-item")
-    button = row.select_one(".fund-name-row")
-    if mutation == 'missing-summary-name':
-        names.string = "Not published: Example"
+    name = line.select_one(".fund-name")
+    link = name.select_one("a")
+    if mutation == 'missing-name':
+        name.decompose()
+    elif mutation == 'missing-comma':
+        name.next_sibling.extract()
+    elif mutation == 'wrong-label':
+        line.contents[0].replace_with("Missing: ")
     elif mutation == 'wrong-state':
-        button["data-j"] = "YY"
+        name["data-j"] = "YY"
     elif mutation == 'wrong-name':
-        button.string = "Wrong name"
-    assert any(finding in error for error in check_page.check_funding_outside(str(soup), data))
+        link.string = "Wrong name"
+    elif mutation == 'wrong-target':
+        link["href"] = "#c-yy"
+    elif mutation == 'missing-link':
+        link.unwrap()
+    elif mutation == 'nested-button':
+        name.append(BeautifulSoup('<button>Open</button>', "html.parser"))
+    elif mutation == 'hidden':
+        name["hidden"] = ""
+    elif mutation == 'expanded':
+        line["aria-expanded"] = "false"
+    elif mutation == 'hidden-list':
+        line.append(BeautifulSoup('<ul hidden><li>Example</li></ul>', "html.parser"))
+    assert any(finding in error for error in check_page.check_funding_outside(str(soup), data, saved=saved))
 
 
 def test_setup_groups_cover_institutes_before_establishment():

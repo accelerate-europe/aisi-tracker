@@ -41,7 +41,7 @@ VIEWS = [f"{width}-{theme}" for width in (1440, 1000, 390) for theme in ("light"
 SLICE = 1600
 # Each form owns one detail panel: selecting another row/cell removes the previous panel.
 # Function labels within a grouped row are independent toggles, so must NOT be excluded.
-SINGLE_OPEN = {"rows": "button.fn-phone-row", "cells": "button.fn-cell", "fund": "button.fund-row, button.fund-name-row"}
+SINGLE_OPEN = {"rows": "button.fn-phone-row", "cells": "button.fn-cell", "fund": "button.fund-row"}
 OPEN_ALL = """(root, singleOpen) => {
   let n = 0;
   for (let round = 0; round < 6; round++) {

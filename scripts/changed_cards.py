@@ -102,7 +102,7 @@ READ = """async records => {
   for (const button of document.querySelectorAll('button')) {
     if (visible(button) && button.innerText.trim() === 'Show all') button.click();
   }
-  for (const button of document.querySelectorAll('.fund-names-toggle, #developments-more')) {
+  for (const button of document.querySelectorAll('#developments-more')) {
     if (visible(button) && button.getAttribute('aria-expanded') === 'false') button.click();
   }
   await pause();

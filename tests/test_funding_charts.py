@@ -1,4 +1,4 @@
-"""Compact chart labels and shared disclosure behaviour, without a browser or build."""
+"""Compact chart labels, linked names and shared records, without a browser or build."""
 
 import json
 import subprocess
@@ -17,6 +17,39 @@ PAGE = Path(__file__).resolve().parents[1] / "site/index.html"
 def run_node(script):
     result = subprocess.run(["node", "-e", currency_helpers(PAGE.read_text()) + script], capture_output=True, text=True)
     assert result.returncode == 0, result.stderr
+
+
+def test_funding_names_are_plain_card_links_with_reasons_outside_the_link():
+    source = PAGE.read_text()
+    helper = source[source.index("  function anchor("):source.index("\n", source.index("  function anchor("))] + "\n"
+    helper += source[source.index("    function fundNamesLine("):source.index("    function otherFundWords(")]
+    run_node("""
+const assert=require('node:assert/strict');
+function el(tag,className,text){return {tag,className,text:text||'',dataset:{},children:[],
+  appendChild(n){this.children.push(n);return n;},
+  get textContent(){return this.text+this.children.map(n=>n.textContent).join('');}};}
+const document={createTextNode:text=>el('#text',null,text)};
+const J={CA:{id:'CA',name:'Canada'},FR:{id:'FR',name:'France'},JP:{id:'JP',name:'Japan'}};
+const entries=Object.keys(J).map(id=>({institute:{id:id.toLowerCase(),jurisdiction_id:id}}));
+""" + helper + """
+const missing=fundNamesLine('missing',entries.slice(0,2));
+const other=fundNamesLine('other',[{...entries[2],words:'one-off amount'}]);
+assert.equal(missing.textContent,'Not published: Canada, France');
+assert.equal(other.textContent,'Not compared: Japan (one-off amount)');
+for(const line of [missing,other]) {
+  assert.equal(line.tag,'div'); assert(line.className.includes('inline-links'));
+  const names=line.children.filter(n=>n.tag!=='#text');
+  for(const name of names) {
+    assert.equal(name.tag,'span'); assert.equal(name.className,'fund-name');
+    const [link,...reason]=name.children;
+    assert.equal(link.tag,'a'); assert.equal(link.href,anchor(name.dataset.j));
+    assert.equal(link.textContent,J[name.dataset.j].name);
+    assert.equal(name.dataset.institute,name.dataset.j.toLowerCase());
+    assert(reason.every(n=>n.tag==='#text'));
+  }
+}
+assert.equal(other.children[0].children[1].textContent,' (one-off amount)');
+""")
 
 
 def test_chart_scales_share_a_range_with_one_symbol_and_upper_value_unit():

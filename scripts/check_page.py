@@ -4215,13 +4215,13 @@ def check_hit_targets(page, scope: str = "body") -> list[str]:
           const r = n.getBoundingClientRect(), p = pseudoBox(n);
           return p ? Math.max(r.bottom, p.bottom) - Math.min(r.top, p.top) : r.height;
         }));
-        const funding = control.matches('.fund-row, .fund-name-row, .fund-names-toggle');
+        const funding = control.matches('.fund-row');
         if (height < (funding ? 44 : 27.5)) errors.push(`${control.tagName.toLowerCase()}#${control.id}.${control.getAttribute("class")}: ${(control.textContent.trim() || control.getAttribute("aria-label") || "").slice(0,60)} (${height.toFixed(1)}px hit height)`);
         if (funding) fundingTargets.push({name: control.textContent.trim(), text: control.getBoundingClientRect(), box: pseudoBox(control) || control.getBoundingClientRect()});
       });
       for (let a=0; a<fundingTargets.length; a++) for (let b=a+1; b<fundingTargets.length; b++) {
         const x=fundingTargets[a], y=fundingTargets[b];
-        // Summary disclosures and institute rows have disjoint targets.
+        // Adjacent chart rows must keep disjoint targets.
         if (Math.min(x.box.right,y.box.right)-Math.max(x.box.left,y.box.left)>.5 && Math.min(x.box.bottom,y.box.bottom)-Math.max(x.box.top,y.box.top)>.5)
           errors.push('Funding hit areas overlap: '+x.name+' / '+y.name);
       }
@@ -4414,7 +4414,6 @@ WIDTH_GEOMETRY = {
         (".fn-column-group:nth-last-child(2)::after", "width"), (".fn-cell", "width"),
         (".fn-phone-row", "width"), (".fn-phone-detail", "width"), (".fn-phone-detail", "max-width"),
         (".fn-function-label", "max-width"), (".fund-bar", "width"), (".fund-row", "width"), (".fund-detail", "width"),
-        (".fund-names-toggle", "width"), (".fund-name-row", "width"),
         (".bar-value", "max-width"), (".region-chips", "max-width"),
         (":is(.card.mini, .fund-detail)[open] > summary", "width"),  # backing fills the fold behind its separate close
         (".development-row", "width"), (".fn-table", "width"), (".fn-table .fn-pad", "width"),  # full content width; the spacer takes the slack
@@ -5643,9 +5642,8 @@ def check_group_rows(browser, base_url: str) -> list[str]:
             got = page.evaluate("""() => [...document.querySelectorAll('.group-nav:has(a[href="#testing"]) a')].filter(a => a.classList.contains('active') || a.hasAttribute('aria-current')).map(a => [a.getAttribute('href'), a.getAttribute('aria-current')])""")
             if got != [[f"#{key}", "location"]]:
                 errors.append(f"{width}px: scrolled to #{key}, the Compare row marks {got}")
-        # Bar rows, names disclosures and opened list rows all escape the sticky rows when reached by Tab.
-        for selector in ('.fund-row', '.fund-names-toggle', '.fund-name-row'):
-            page.locator('#fund-rows ' + selector).first.evaluate(REVEAL_FUNDING_LIST_JS)
+        # Bar rows and inline state links escape the sticky rows when reached by Tab.
+        for selector in ('.fund-row', '.fund-name > a'):
             got = page.evaluate("""selector => { const s = document.querySelector('#fund-rows '+selector), all = [...document.querySelectorAll('a[href], button, summary, input, select, [tabindex="0"]')].filter(n => n.getClientRects().length && n.tabIndex >= 0 && !n.matches(':disabled'));
               const prev = all[all.indexOf(s) - 1];
               if (!s || !prev) return false;
@@ -8086,6 +8084,207 @@ def check_archive_wrap(page) -> list[str]:
     }""")
 
 
+FOLD_MIN_NEW_WORDS = 3
+FOLD_STOP_WORDS = frozenset("a an and are as at be been by for from in is it of on or that the their this to was were with".split())
+FOLD_WIDTHS = (1440, 1000, 390)  # The widths of interaction_pass, which also checks fold layout.
+
+
+def fold_content_words(text: str) -> set[str]:
+    """Punctuation separates letter words; lower-casing is the only normalisation."""
+    return set(re.findall(r"[^\W\d_]+", text.lower())) - FOLD_STOP_WORDS
+
+
+def fold_numbers(text: str) -> set[Decimal]:
+    """Keep signed decimal fractions together and disregard comma thousands separators."""
+    tokens = re.findall(r"(?<![\w.])[+−-]?(?:\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?|\.\d+)", text)
+    return {Decimal(token.replace(",", "").replace("−", "-")) for token in tokens}
+
+
+def fold_interaction_value(item: dict, line_words: set[str], line_targets: set[str], *, control: bool = False) -> bool:
+    """A link adds value by new words or a new destination; a button or other control only by new words (hub, option A):
+    named buttons that repeat the line belong on the line as links, whatever their targets."""
+    words = fold_content_words(item["text"])
+    if words - line_words:
+        return True
+    if control:
+        return False
+    return bool(set(item["targets"]) - line_targets)
+
+
+def fold_value_counts(line: str, revealed: str, *, links: tuple | list = (), figures: int = 0,
+                      controls: tuple | list = (), line_targets: tuple | list = ()) -> dict:
+    """Compare distinct content words and complete numeric values, with no stemming."""
+    line_words, revealed_words = fold_content_words(line), fold_content_words(revealed)
+    new_numbers = fold_numbers(revealed) - fold_numbers(line)
+    new_words = revealed_words - line_words
+    targets = set(line_targets)
+    new_links = sum(fold_interaction_value(item, line_words, targets) for item in links)
+    new_controls = sum(fold_interaction_value(item, line_words, targets, control=True) for item in controls)
+    repeated_controls = sum(bool(words := fold_content_words(item["text"])) and not words - line_words for item in controls)
+    return {"line_words": len(line_words), "revealed_words": len(revealed_words), "new_words": len(new_words),
+            "new_numbers": len(new_numbers), "links": len(links), "new_links": new_links, "figures": figures,
+            "controls": len(controls), "new_controls": new_controls, "repeated_controls": repeated_controls,
+            "fails": len(new_words) < FOLD_MIN_NEW_WORDS and not (new_numbers or new_links or figures or new_controls)}
+
+
+# These are interaction types, not exceptions for particular folds: menus and their popovers,
+# tooltip dialogs, navigation/map picks, region/view switches, search suggestions and the theme toggle.
+# In particular, [data-tip] is NOT excluded: the Publications fold has an explanatory tooltip.
+FOLD_SELECTOR = 'details:has(> summary), [aria-expanded][aria-controls]'
+FOLD_NON_CONTENT = ('nav, [role="navigation"], [role="menu"], [role="tooltip"], .popover, #tip, '
+                    '.download-menu, .cols, .view-switch, .region-tabs, .region-head, #worldmap, '
+                    '.theme-toggle, [role="combobox"], [aria-haspopup="menu"], [aria-controls~="tip"]')
+FOLD_VALUE_JS = r"""async ({selector, nonContent}) => {
+  const seen = new WeakSet(), samples = [], errors = [];
+  const pause = () => new Promise(resolve => requestAnimationFrame(resolve));
+  const visible = n => {
+    if (!n?.isConnected || n.closest('.vh, [hidden], script, style, template')) return false;
+    for (let d = n.closest('details:not([open])'); d; d = d.parentElement?.closest('details:not([open])'))
+      if (!d.querySelector(':scope > summary')?.contains(n)) return false;
+    return n.checkVisibility({checkOpacity: true, checkVisibilityCSS: true});
+  };
+  const name = n => {
+    const labelled = (n.getAttribute('aria-labelledby') || '').split(/\s+/).filter(Boolean)
+      .map(id => document.getElementById(id)?.textContent || '').join(' ');
+    return (labelled || n.getAttribute('aria-label') || n.innerText || n.getAttribute('title') || n.id || n.tagName).trim();
+  };
+  const section = n => {
+    const box = n.closest('section');
+    return box?.id || box?.querySelector('h2[id], h3[id]')?.id || n.closest('[id]')?.id || 'page';
+  };
+  const nodes = roots => [...new Set(roots.flatMap(root => [root, ...root.querySelectorAll('*')]))];
+  function snapshot(roots, omit = []) {
+    const text = new Map(), elements = new Set();
+    for (const n of nodes(roots)) {
+      if (omit.some(o => o.contains(n)) || !visible(n)) continue;
+      elements.add(n);
+      for (const child of n.childNodes) {
+        if (child.nodeType !== Node.TEXT_NODE || !child.textContent.trim()) continue;
+        const range = document.createRange(); range.selectNodeContents(child);
+        if ([...range.getClientRects()].some(r => r.width && r.height)) text.set(child, child.textContent);
+      }
+    }
+    return {text, elements};
+  }
+  const inline = n => /^(inline(?:-| |$)|contents$)/.test(getComputedStyle(n).display);
+  function lineBlock(control) {
+    let block = control;
+    while (block.parentElement && inline(block))
+      block = block.parentElement;
+    return block;
+  }
+  const textOf = state => [...state.text.values()].join(' ');
+  const controlSelector = 'button, input, select, summary, [tabindex="0"]';
+  function destinations(n) {
+    const url = target => new URL(target, document.baseURI).href, targets = [];
+    if (n.matches('a[href]')) targets.push(url(n.getAttribute('href')));
+    for (const id of (n.getAttribute('aria-controls') || '').split(/\s+/).filter(Boolean)) targets.push(url('#' + id));
+    // Only attributes that explicitly name a destination count; identity and tooltip metadata do not.
+    for (const attr of ['data-target', 'data-bs-target']) {
+      const target = n.getAttribute(attr)?.trim();
+      if (target) targets.push(target.startsWith('#') ? url(target) : 'selector:' + target);
+    }
+    for (const [attr, prefix] of [['data-pick', 'pick:'], ['data-source-ids', 'source:']])
+      for (const id of (n.getAttribute(attr) || '').split(/\s+/).filter(Boolean)) targets.push(prefix + id);
+    return [...new Set(targets)];
+  }
+  const interaction = (n, state) => ({text: [...state.text].filter(([node]) => n.contains(node)).map(([, text]) => text).join(' '), targets: destinations(n)});
+  const isFold = n => n.matches(selector) && !n.closest(nonContent);
+  const isOpen = n => n.matches('details') ? n.open : n.getAttribute('aria-expanded') === 'true';
+  async function setOpen(n, open) {
+    if (isOpen(n) === open) return;
+    if (n.matches('details')) {
+      // Quote bodies are created by toggle listeners, before the next layout read.
+      await new Promise(resolve => { n.addEventListener('toggle', resolve, {once: true}); n.open = open; });
+    } else n.click();
+    await pause();
+  }
+  async function inspect(fold) {
+    seen.add(fold);
+    const native = fold.matches('details'), control = native ? fold.querySelector(':scope > summary') : fold;
+    const label = name(control), place = section(control), wasOpen = isOpen(fold);
+    const targets = () => native ? [fold] : (fold.getAttribute('aria-controls') || '').split(/\s+/).filter(Boolean)
+      .map(id => document.getElementById(id)).filter(Boolean);
+    const omitted = native ? [control] : [];
+    if (!native && wasOpen) await setOpen(fold, false);
+    const roots = targets(), block = native ? control : lineBlock(control);
+    // An inline control shares its paragraph's words, but not neighbouring block content.
+    const otherBlocks = block === control ? [] : [...block.querySelectorAll('*')].filter(n => !control.contains(n) && !n.contains(control) && !inline(n));
+    const lineState = snapshot([block], otherBlocks), line = textOf(lineState);
+    const lineTargets = [...new Set([...lineState.elements].flatMap(destinations))];
+    // A native record can already be open because its chart opener revealed it. Closing it
+    // would move the record back into its hidden fallback; its summary still supplies the line.
+    const before = native && wasOpen ? {text: new Map(), elements: new Set()} : snapshot(roots, omitted);
+    try {
+      await setOpen(fold, true);
+      const revealedRoots = targets();
+      if (!isOpen(fold) || !revealedRoots.length) {
+        errors.push(`${label} (#${place}): fold did not open its controlled content`); return;
+      }
+      const after = snapshot(revealedRoots, omitted);
+      const revealed = [...after.text].filter(([node, text]) => before.text.get(node) !== text).map(([, text]) => text).join(' ');
+      const added = [...after.elements].filter(n => !before.elements.has(n) && n !== control);
+      const count = selector => added.filter(n => n.matches(selector)).length;
+      samples.push({name: label, section: place, line, revealed, line_targets: lineTargets,
+        links: added.filter(n => n.matches('a[href]')).map(n => interaction(n, after)),
+        figures: count('img, svg, canvas, figure, [role="img"], .chart, [data-chart]'),
+        controls: added.filter(n => !n.matches('a[href]') && n.matches(controlSelector)).map(n => interaction(n, after))});
+      // Single-open rows remove or move their predecessor's panel. Visit children while it exists.
+      await walk(revealedRoots);
+    } finally {
+      if (!wasOpen && fold.isConnected) await setOpen(fold, false);
+    }
+  }
+  async function walk(roots) {
+    let pending;
+    do {
+      pending = [...new Set(roots.flatMap(root => [root, ...root.querySelectorAll(selector)]))]
+        .filter(n => isFold(n) && !seen.has(n) && visible(n.matches('details') ? n.querySelector(':scope > summary') : n));
+      for (const fold of pending) {
+        if (!seen.has(fold) && visible(fold.matches('details') ? fold.querySelector(':scope > summary') : fold)) await inspect(fold);
+      }
+    } while (pending.length);
+  }
+  await walk([document.body]);
+  // Alternative views can contain different controls even when they present the same records.
+  for (const button of document.querySelectorAll('.view-switch button[aria-controls][aria-pressed]')) {
+    if (!visible(button) || button.getAttribute('aria-pressed') === 'true') continue;
+    button.click(); await pause(); await walk([document.body]);
+  }
+  return {samples, errors};
+}"""
+
+
+def fold_value_errors(samples: list[dict]) -> list[str]:
+    errors = []
+    for sample in samples:
+        counts = fold_value_counts(sample["line"], sample["revealed"], **{key: sample[key] for key in ("links", "figures", "controls", "line_targets")})
+        if counts.pop("fails"):
+            message = f"{sample['name']} (#{sample['section']}): fold adds fewer than {FOLD_MIN_NEW_WORDS} new content words; " + ", ".join(f"{key}={value}" for key, value in counts.items())
+            if counts["repeated_controls"] and not counts["new_words"]:
+                message += "; revealed controls repeat the line's names: put the links on the line itself, as in Funding"
+            errors.append(message)
+    return errors
+
+
+def check_fold_value(browser, base_url: str) -> list[str]:
+    """Apply Folds part 5 to native and scripted disclosures on isolated pages at the fold-layout widths."""
+    errors = []
+    for width in FOLD_WIDTHS:
+        page = browser.new_page(viewport={"width": width, "height": 1000})
+        try:
+            hydrated(page, base_url)
+            page.add_style_tag(content='*, *::before, *::after { content-visibility: visible !important; }')
+            result = page.evaluate(FOLD_VALUE_JS, {"selector": FOLD_SELECTOR, "nonContent": FOLD_NON_CONTENT})
+            findings = result["errors"] + fold_value_errors(result["samples"])
+            if not result["samples"]:
+                findings.append("fold value: no folds inspected")
+            errors.extend(f"{width}px: {error}" for error in findings)
+        finally:
+            page.close()
+    return errors
+
+
 def check_fold_block_gaps(page) -> list[str]:
     """Consecutive blocks in an open fold (none-identified entries, funding records) never overlap.
 
@@ -8904,14 +9103,17 @@ def check_budget_output(html, data, expected=None):
             continue
         chart = soup.select_one('.fund-list[data-kind="budget"]')
         row = chart.select_one(f'.fund-item[data-institute="{identity}"]') if chart else None
-        inline = chart.select_one(f'.fund-name-row[data-institute="{identity}"]') if chart else None
+        inline = chart.select_one(f'.fund-name[data-institute="{identity}"]') if chart else None
         comparison = EXPECTED_FUNDING_IDS.get(jid)
         if comparison:
             if row is None or row.get("data-funding-id") != comparison or not row.select_one(".fund-budget .fund-value strong") or not row.select_one(".fund-budget .fund-figure abbr.g[aria-description]"):
                 errors.append(f"{jid}: funding Budget comparison loses its selected amount or qualifiers")
         else:
-            if inline is None or inline.get("data-funding-id") != wanted:
-                errors.append(f"{jid}: funding Budget selected wrong funding ID")
+            link = inline.select_one(":scope > a") if inline else None
+            if inline is None or inline.get("data-j") != jid or link is None or link.get("href") != "#c-" + jid.lower():
+                errors.append(f"{jid}: funding Budget names line must link to its state card")
+            if wanted is not None and inline and not inline.find_parent(class_="fund-other-line"):
+                errors.append(f"{jid}: funding Budget with an unscaled amount must be Not compared")
             if wanted is None and inline and not inline.find_parent(class_="fund-missing-line"):
                 errors.append(f"{jid}: funding Budget must be Not published")
             if inline and inline.select_one(".budget-amount, strong"):
@@ -8982,8 +9184,8 @@ def check_funding_outside(html, data: dict, *, saved: bool = False) -> list[str]
         actual = [str(r.get("data-institute")) for r in rows]
         if actual != expected_rows[kind]:
             errors.append(f"funding {kind} ranked rows {actual}, expected {expected_rows[kind]}")
-        openers = chart.select("button.fund-row, button.fund-name-row")
-        coverage = Counter(str(o.get("data-institute")) for o in openers)
+        openers = chart.select("button.fund-row")
+        coverage = Counter(str(o.get("data-institute")) for o in chart.select("button.fund-row, .fund-name"))
         if coverage != Counter(by_id.keys()):
             errors.append(f"funding {kind} must list each institute once: {dict(coverage)}, expected {sorted(by_id)}")
         if kind == "budget":
@@ -8992,8 +9194,8 @@ def check_funding_outside(html, data: dict, *, saved: bool = False) -> list[str]
             other = {iid for iid, inst in by_id.items() if inst.get("staff") and iid not in expected_rows[kind]
                      and any(any(r.get(field) is not None for field in ("total", "technical", "target")) or r.get("description") for r in inst["staff"])}
         missing = set(by_id) - set(expected_rows[kind]) - other
-        for selector, want, label in ((".fund-other-line .fund-name-row", other, "other published amounts"),
-                                      (".fund-missing-line .fund-name-row", missing, "Not published")):
+        for selector, want, label in ((".fund-other-line .fund-name", other, "other published amounts"),
+                                      (".fund-missing-line .fund-name", missing, "Not published")):
             got = [o.get("data-institute") for o in chart.select(selector)]
             if Counter(got) != Counter(want):
                 errors.append(f"funding {kind} {label} list {sorted(got)}, expected {sorted(want)}")
@@ -9006,34 +9208,26 @@ def check_funding_outside(html, data: dict, *, saved: bool = False) -> list[str]
         if len(other_lines) != bool(other) or any(not line.get_text(" ", strip=True).startswith("Not compared:") for line in other_lines):
             errors.append(f"funding {kind}: Not compared must be one plain names line when needed")
         for line in chart.select(".fund-missing-line, .fund-other-line"):
-            toggles, lists = line.select(":scope > .fund-names-toggle"), line.select(":scope > ul.fund-name-list")
-            if len(toggles) != 1 or len(lists) != 1:
-                errors.append(f"funding {kind}: each names line needs one disclosure and one plain list")
-                continue
-            toggle, listing = toggles[0], lists[0]
-            if not listing.has_attr("hidden") or listing.get("role") != "list" or toggle.find_next_sibling() is not listing or not listing.get("id") or len(soup.select(f'[id="{listing.get("id")}"]')) != 1:
-                errors.append(f"funding {kind}: names disclosure must control its own list, closed by default")
-            if saved:
-                visible = [n for n in [line, *line.find_all(True)] if n is not listing and listing not in n.parents]
-                if toggle.name != "span" or any(n.name in {"a", "button", "input", "select", "textarea", "summary"}
-                        or any(n.has_attr(a) for a in ("role", "tabindex", "contenteditable", "aria-expanded", "aria-controls")) for n in visible):
-                    errors.append(f"funding {kind}: saved names line must be plain text without control semantics or focus")
-            elif toggle.name != "button" or toggle.get("aria-expanded") != "false" or toggle.get("aria-controls") != listing.get("id"):
-                errors.append(f"funding {kind}: names disclosure must control its own list, closed by default")
-            if toggle.select("a, button, summary, [tabindex]"):
-                errors.append(f"funding {kind}: names disclosure contains an interactive control")
-            buttons = listing.select(":scope > li.fund-name-item > button.fund-name-row")
-            if len(buttons) != len(listing.find_all("li", recursive=False)) or not buttons or len(buttons) != len(line.select(".fund-name-row")) or any(len(row.select("a, button, summary, [tabindex]")) != 1 for row in listing.find_all("li", recursive=False)):
-                errors.append(f"funding {kind}: names list needs one institute button per row")
-            names = toggle.select_one(".fund-missing-names, .fund-other-names")
+            names = line.select(":scope > span.fund-name")
+            if (not names or len(names) != len(line.find_all(recursive=False))
+                    or line.select("button, details, summary, ul, ol, [hidden], [aria-expanded], [aria-controls], [tabindex], [role], [contenteditable]")
+                    or any(line.has_attr(a) for a in ("hidden", "aria-expanded", "aria-controls", "tabindex", "role", "contenteditable"))):
+                errors.append(f"funding {kind}: names line must contain plain linked names without a disclosure or hidden list")
             label = "Not published: " if "fund-missing-line" in line.get("class", []) else "Not compared: "
-            if names is None or names.find(True) or names.get_text() != label + ", ".join(b.get_text(strip=True) for b in buttons):
-                errors.append(f"funding {kind}: closed summary must retain all names and reasons as plain text")
-            for button in buttons:
-                inst = by_id.get(str(button.get("data-institute")))
+            if line.get_text() != label + ", ".join(n.get_text() for n in names):
+                errors.append(f"funding {kind}: names line must retain its label, all names and bracketed reasons, comma-separated")
+            for name in names:
+                inst = by_id.get(str(name.get("data-institute")))
                 state = next((j["name"] for j in data["jurisdictions"] if inst and j["id"] == inst["jurisdiction_id"]), None)
-                if not inst or button.get("data-j") != inst["jurisdiction_id"] or not state or not (button.get_text() == state or button.get_text().startswith(state + " (")):
-                    errors.append(f"funding {kind}: list row must retain its institute identity and state name")
+                links = name.select(":scope > a[href]")
+                if (not inst or name.get("data-j") != inst["jurisdiction_id"] or not state or len(links) != 1
+                        or len(name.find_all(True)) != 1 or links[0].get("href") != "#c-" + inst["jurisdiction_id"].lower()
+                        or links[0].get_text() != state or name.contents[0] is not links[0]):
+                    errors.append(f"funding {kind}: linked name must retain its institute identity and state name and target its card")
+                    continue
+                suffix = name.get_text()[len(state):]
+                if suffix and (label == "Not published: " or not re.fullmatch(r" \([^()]+\)", suffix)):
+                    errors.append(f"funding {kind}: reasons must follow the linked state name in brackets")
         for opener in openers:
             iid = str(opener.get("data-institute"))
             detail = soup.find(id=opener.get("aria-controls"))
@@ -9108,10 +9302,10 @@ def check_funding_outside(html, data: dict, *, saved: bool = False) -> list[str]
             words = line.get_text(" ", strip=True)
             if re.search(r"\d", words) or line.select(".bar-value, .budget-amount, strong"):
                 errors.append(f"funding {kind}: unscaled amounts must use words pointing to the records")
-            for button in line.select(".fund-name-row"):
-                iid = str(button.get("data-institute"))
+            for name in line.select(".fund-name"):
+                iid = str(name.get("data-institute"))
                 record = next((r for r in by_id.get(iid, {}).get("funding", []) if r["id"] == EXPECTED_BUDGET_IDS.get(iid)), {})
-                if kind == "budget" and record.get("kind") == "one_off" and "(one-off amount)" not in button.get_text():
+                if kind == "budget" and record.get("kind") == "one_off" and "(one-off amount)" not in name.get_text():
                     errors.append(f"{iid}: Not compared must identify the one-off amount")
     download = soup.select_one('#funding-download a[href="data/funding.csv"], a#funding-download[href="data/funding.csv"]')
     guidance = soup.select_one("#funding-download")
@@ -9146,7 +9340,7 @@ def label_ladder_selectors(data: dict) -> list[str]:
                 row = chart + f' .fund-item[data-institute="{institute["id"]}"]'
                 selectors.update((row + ' .fund-identity h4', row + ' > .fund-row[aria-label]'))
             else:
-                inline = chart + f' .fund-name-row[data-institute="{institute["id"]}"]'
+                inline = chart + f' .fund-name[data-institute="{institute["id"]}"] > a[href]'
                 selectors.add(inline)
     return sorted(selectors)
 
@@ -9185,8 +9379,10 @@ def check_funding_weights(page) -> list[str]:
       const errors=[], type=n=>{const s=getComputedStyle(n);return [s.fontSize,s.fontWeight,s.fontFamily,s.lineHeight].join('|');};
       const rows=[...document.querySelectorAll('#fund-rows .fund-item')], figure=document.querySelector('.fund-budget .fund-value strong');
       if (!figure || !rows.length) return ['funding: no charted figure or rows to compare'];
-      const probe=document.createElement('span');probe.style.font='var(--type-body)';document.body.appendChild(probe);
-      const bodySize=parseFloat(getComputedStyle(probe).fontSize);probe.remove();
+      const probe=document.createElement('span');probe.style.font='var(--type-body)';probe.style.color='var(--muted)';document.body.appendChild(probe);
+      const bodySize=parseFloat(getComputedStyle(probe).fontSize), muted=getComputedStyle(probe).color;probe.remove();
+      for(const line of document.querySelectorAll('.fund-missing-line, .fund-other-line'))
+        if([line,...line.querySelectorAll('a')].some(n=>getComputedStyle(n).color!==muted)) errors.push('funding: plain names lines and their state links must stay muted');
       if(parseFloat(getComputedStyle(figure).fontSize)>bodySize+.5) errors.push('funding: amount is larger than body type');
       const widths=[],heights=[];
       for(const row of rows) {
@@ -9361,22 +9557,16 @@ def refresh_fixture_selections(fixture):
     fixture.update(refreshed)
 
 
-REVEAL_FUNDING_LIST_JS = """button => {
-  const list=button.closest('.fund-name-list');
-  if(list?.hidden) list.previousElementSibling.click();
-}"""
-
-
 FUNDING_RECORD_PLACEMENT_JS = """button => {
   const detail=document.getElementById(button.getAttribute('aria-controls'));
-  const row=button.closest('.fund-item,.fund-name-item');
+  const row=button.closest('.fund-item');
   return detail.open && detail.parentElement===row &&
     Math.abs(detail.getBoundingClientRect().top-button.getBoundingClientRect().bottom)<=1;
 }"""
 
 
-FUNDING_SUMMARY_LINES_JS = """() => [...document.querySelectorAll('.fund-names-toggle[aria-expanded="false"]')].map(button => {
-  const names=button.querySelector('.fund-missing-names, .fund-other-names'), tops=[], bottoms=[];
+FUNDING_SUMMARY_LINES_JS = """() => [...document.querySelectorAll('.fund-missing-line, .fund-other-line')].map(names => {
+  const tops=[], bottoms=[];
   const walker=document.createTreeWalker(names,NodeFilter.SHOW_TEXT);
   while(walker.nextNode()) {
     const range=document.createRange();range.selectNodeContents(walker.currentNode);
@@ -9385,17 +9575,13 @@ FUNDING_SUMMARY_LINES_JS = """() => [...document.querySelectorAll('.fund-names-t
       if(!tops.some(t=>Math.abs(t-r.top)<.5)) tops.push(r.top);
     }
   }
-  return {key:button.getAttribute('aria-controls'),kind:button.closest('.fund-list').dataset.kind,
+  return {key:names.className,kind:names.closest('.fund-list').dataset.kind,
     fontSize:parseFloat(getComputedStyle(names).fontSize),lineTops:tops.sort((a,b)=>a-b),textBottom:Math.max(...bottoms)};
 })"""
 
 
 def funding_summary_spacing_errors(summaries: list[dict]) -> list[str]:
-    """Ordinary wrapped leading and at most 1.6em from its last ink box to the next summary.
-
-    At 14px this allows 22.4px, including the next line centred in its 44px target.
-    Two single-line targets need more space; the inter-summary bound is for a wrapped predecessor.
-    """
+    """Ordinary wrapped leading and at most 1.6em from its last ink box to the next names line."""
     errors = [f"{s['key']}: wrapped names have a reserved hit gap between text lines"
               for s in summaries if any(b - a > 1.6 * s["fontSize"] + .1
                                         for a, b in zip(s["lineTops"], s["lineTops"][1:]))]
@@ -9403,7 +9589,7 @@ def funding_summary_spacing_errors(summaries: list[dict]) -> list[str]:
         if previous['kind'] == current['kind'] and len(previous['lineTops']) > 1 and current['lineTops']:
             gap = current['lineTops'][0] - previous['textBottom']
             if gap < 0 or gap > 1.6 * previous['fontSize'] + .1:
-                errors.append(f"{previous['key']}: gap to the next summary's text must be at most 1.6 times the font size")
+                errors.append(f"{previous['key']}: gap to the next names line's text must be at most 1.6 times the font size")
     return errors
 
 
@@ -9462,8 +9648,8 @@ FUNDING_LAYOUT_JS = r"""() => {
       identity:rect(identity),identityLines:lines(identity.querySelector('h4')),detail:cell(row,'.fund-detail[open]'),maxHeight:Math.max(44,rect(identity.querySelector('h4')).height+parseFloat(ns.paddingTop)+parseFloat(ns.paddingBottom),parseFloat(getComputedStyle(v).lineHeight)+parseFloat(ms.paddingTop)+parseFloat(ms.paddingBottom)),
       measures:[{kind,box:rect(m),bar:rect(m.querySelector('.fund-bar')),figure:rect(v),amountLines:lines(v.querySelector('strong')),qualifierLines:v.querySelector('.fund-qualifier')?1:0}]};
   });
-  const targets=[...list.querySelectorAll('.fund-row, .fund-name-row, .fund-names-toggle')].filter(visible).map(n=>({key:n.closest('.fund-list').dataset.kind+':'+(n.dataset.institute||n.getAttribute('aria-controls')),box:rect(n)}));
-  const coverage=Object.fromEntries(['budget','staff'].map(kind=>[kind,[...list.querySelectorAll('.fund-list[data-kind='+kind+'] :is(.fund-row,.fund-name-row)')].filter(visible).map(n=>n.dataset.institute)]));
+  const targets=[...list.querySelectorAll('.fund-row')].filter(visible).map(n=>({key:n.closest('.fund-list').dataset.kind+':'+n.dataset.institute,box:rect(n)}));
+  const coverage=Object.fromEntries(['budget','staff'].map(kind=>[kind,[...list.querySelectorAll('.fund-list[data-kind='+kind+'] :is(.fund-row,.fund-name)')].filter(visible).map(n=>n.dataset.institute)]));
   return {list:rect(list),heads,rows,targets,coverage,panels:[...list.querySelectorAll('.fund-detail[open]')].map(rect),overflow:[...new Set(overflow)],oneLineNames:parseFloat(getComputedStyle(document.documentElement).fontSize)<=16.01};
 }"""
 
@@ -9488,7 +9674,7 @@ def funding_layout_errors(got: dict, closed: dict | None = None) -> list[str]:
             if min(box["right"], b["right"]) - max(box["left"], b["left"]) > .5 and min(box["bottom"], b["bottom"]) - max(box["top"], b["top"]) > .5:
                 errors.append(f"Funding targets overlap: {target['key']} / {other['key']}")
     if any(not full(panel) for panel in got.get("panels", [])):
-        errors.append("funding: opened records beneath a bar or list row must span the full list")
+        errors.append("funding: opened records beneath a bar must span the full list")
     for kind, head in got["heads"].items():
         if not full(head["box"]) or not head["opaque"]:
             errors.append(f"funding {kind}: sticky head needs an opaque ground across the full list")
@@ -9537,13 +9723,12 @@ def funding_layout_errors(got: dict, closed: dict | None = None) -> list[str]:
 
 
 def check_funding_layout_states(page) -> list[str]:
-    """Exercise both summaries and their list rows, plus the ranked bars and shared records."""
+    """Exercise plain linked names, ranked bars and shared records."""
     errors = []
-    saved = page.evaluate("() => ({y:scrollY,lists:[...document.querySelectorAll('.fund-names-toggle[aria-expanded=true]')].map(n=>n.getAttribute('aria-controls')),open:[...document.querySelectorAll('.fund-row[aria-expanded=true],.fund-name-row[aria-expanded=true]')].map(n=>({kind:n.closest('.fund-list').dataset.kind,id:n.dataset.institute}))})")
+    saved = page.evaluate("() => ({y:scrollY,open:[...document.querySelectorAll('.fund-row[aria-expanded=true]')].map(n=>({kind:n.closest('.fund-list').dataset.kind,id:n.dataset.institute}))})")
     settle = "() => new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))"
     try:
         page.locator('.fund-detail[open] .close-control').evaluate_all("nodes=>nodes.forEach(n=>n.click())")
-        page.locator('.fund-names-toggle[aria-expanded=true]').evaluate_all("nodes=>nodes.forEach(n=>n.click())")
         page.mouse.move(0, 0)
         opener = page.locator('#fund-rows .fund-row').first
         opener.scroll_into_view_if_needed()
@@ -9582,21 +9767,18 @@ def check_funding_layout_states(page) -> list[str]:
                 if page.locator('.fund-detail[open]').count():
                     errors.append(f"funding {kind}: {action} on the figure also opens records")
                 page.keyboard.press("Escape")
-        toggles = page.locator('.fund-names-toggle').all()
-        for count, toggle in enumerate(toggles, 1):
-            toggle.evaluate("n=>n.click()")
-            if page.locator('.fund-names-toggle[aria-expanded=true]').count() != count or not toggle.evaluate("n=>!document.getElementById(n.getAttribute('aria-controls')).hidden"):
-                errors.append("funding: each names disclosure must open its own list independently")
-        page.evaluate(settle)
-        expanded = page.evaluate(FUNDING_LAYOUT_JS)
-        errors += ["lists open: " + e for e in funding_layout_errors(expanded, closed)]
         errors += check_hit_targets(page, '#fund-rows')
         expected = Counter(i["id"] for i in established_funding_institutes(checked_page_data(page)))
         for kind in ("budget", "staff"):
-            if Counter(expanded["coverage"][kind]) != expected:
-                errors.append(f"funding {kind}: opened lists and bars must reach every expected institute exactly once")
+            if Counter(closed["coverage"][kind]) != expected:
+                errors.append(f"funding {kind}: visible linked names and bars must reach every expected institute exactly once")
+        link_errors = page.locator('.fund-name').evaluate_all("""names => names.flatMap(name => {
+          const links=name.querySelectorAll(':scope > a[href]'), expected='#c-'+name.dataset.j.toLowerCase();
+          return links.length===1 && links[0].getAttribute('href')===expected && document.querySelector(expected)
+            && links[0].getClientRects().length && !name.closest('[hidden]') ? [] : ['funding: each inline name needs a visible link to its existing state card'];
+        })""")
+        errors += link_errors
         selectors = [f'.fund-list[data-kind="{kind}"] .fund-row' for kind in ("budget", "staff")]
-        selectors += ['#' + toggle.get_attribute('aria-controls') + ' .fund-name-row' for toggle in toggles]
         for selector in selectors:
             button = page.locator(selector).first
             if not button.count():
@@ -9608,7 +9790,7 @@ def check_funding_layout_states(page) -> list[str]:
             if page.locator('.fund-detail[open]').count() != 1:
                 errors.append("funding: only one records panel may open across both charts")
             if not button.evaluate(FUNDING_RECORD_PLACEMENT_JS):
-                errors.append("funding: records must open directly beneath their bar or list row")
+                errors.append("funding: records must open directly beneath their bar")
             for close in ("button", "escape"):
                 if close == "button":
                     page.locator('.fund-detail[open] .close-control').evaluate_all("nodes=>nodes.forEach(n=>n.click())")
@@ -9617,31 +9799,13 @@ def check_funding_layout_states(page) -> list[str]:
                 if page.locator('.fund-detail[open]').count() or not button.evaluate("n=>document.activeElement===n&&n.getAttribute('aria-expanded')==='false'"):
                     errors.append(f"funding: {close} must close records and restore focus to their exact opener")
                 button.evaluate("n=>n.click()")  # leave one open for the next opener to replace
-        for toggle in toggles:
-            listing = '#' + toggle.get_attribute('aria-controls')
-            button = page.locator(listing + ' .fund-name-row').first
-            if button.get_attribute('aria-expanded') != 'true':
-                button.evaluate("n=>n.click()")
-            toggle.evaluate("n=>n.click()")
-            if page.locator('.fund-detail[open]').count() or not toggle.evaluate("n=>document.activeElement===n&&n.getAttribute('aria-expanded')==='false'&&document.getElementById(n.getAttribute('aria-controls')).hidden"):
-                errors.append("funding: closing a list must close its records and focus its disclosure")
-            if button.get_attribute('aria-expanded') != 'false':
-                errors.append("funding: collapsing a list must reset its record opener")
-            toggle.evaluate("n=>n.click()")
-        if len(toggles) > 1:
-            owner, other = toggles[:2]  # two distinct summaries in DOM order, only for the independence check
-            button = page.locator('#' + owner.get_attribute('aria-controls') + ' .fund-name-row').first
-            button.evaluate("n=>n.click()")
-            other.evaluate("n=>n.click()")
-            if owner.get_attribute('aria-expanded') != 'true' or button.get_attribute('aria-expanded') != 'true' or page.locator('.fund-detail[open]').count() != 1:
-                errors.append("funding: closing another list must preserve the open records")
     finally:
-        page.evaluate("state=>{document.querySelectorAll('.fund-detail[open] .close-control').forEach(n=>n.click());document.querySelectorAll('.fund-names-toggle').forEach(n=>{if((n.getAttribute('aria-expanded')==='true')!==state.lists.includes(n.getAttribute('aria-controls')))n.click();});for(const o of state.open)document.querySelector('.fund-list[data-kind='+o.kind+'] button[data-institute='+o.id+']')?.click();scrollTo(0,state.y);}", saved)
+        page.evaluate("state=>{document.querySelectorAll('.fund-detail[open] .close-control').forEach(n=>n.click());for(const o of state.open)document.querySelector('.fund-list[data-kind='+o.kind+'] button[data-institute='+o.id+']')?.click();scrollTo(0,state.y);}", saved)
     return errors
 
 
 def check_funding_large_text(browser, base_url: str) -> list[str]:
-    """Exercise summary line spacing, opened lists and shared tracks at 320/390px and enlarged text."""
+    """Exercise linked names line spacing and shared tracks at 320/390px and enlarged text."""
     errors = []
     cases = [(width, scale) for width in (320, 390) for scale in (100, 110, 125)]
     cases += [(width, 100) for width in (1000, 1440)]
@@ -10628,15 +10792,10 @@ def interaction_pass(browser, base_url: str, dist: Path, data: dict, screenshots
     fund_openers = page.locator('.fund-list[data-kind="budget"] button[data-institute]').all()
     require(bool(fund_openers), 'no Funding record controls to exercise')
     for opener in fund_openers:
-        listing = opener.locator('xpath=ancestor::ul[contains(@class,"fund-name-list")]')
-        hidden = bool(listing.count() and listing.evaluate('n=>n.hidden'))
-        opener.evaluate(REVEAL_FUNDING_LIST_JS)
         opener.evaluate('n=>n.click()')
         require(opener.evaluate(FUNDING_RECORD_PLACEMENT_JS),
                 'funding records must open immediately beneath their whole-row control')
         page.locator('.fund-detail[open] .close-control').evaluate('n=>n.click()')
-        if hidden:
-            listing.evaluate('n=>n.previousElementSibling.click()')
 
     lap("expanded sources")
     # Production bindings: filters, column preference, CSV, glossary, downloads.
@@ -11523,8 +11682,6 @@ CLICK_WIDTH_ALLOW = {
     '.dlist a': 'Each Data download is one row link covering the file name and its description.',
     '.fn-phone-row': 'A grouped Functions row is one full-width control over its name and strips.',
     '.fund-row': 'A Funding row is one full-width control; identity, figures and citations are operable siblings.',
-    '.fund-names-toggle': 'Each Funding names line is one full-width disclosure.',
-    '.fund-name-row': 'Each institute in an opened Funding names list is one full-width records control.',
 }
 
 CLICK_WIDTH_JS = r"""allowed => {
@@ -11578,7 +11735,6 @@ def check_clickable_widths(browser, base_url: str) -> list[str]:
             set_theme(page, theme)
             for opened in (False, True):
                 page.locator('main details:not(.cols, .download-menu)').evaluate_all('(nodes, open) => nodes.forEach(n => n.open = open)', opened)
-                page.locator('.fund-names-toggle').evaluate_all('(nodes, open) => nodes.forEach(n => { if ((n.getAttribute("aria-expanded") === "true") !== open) n.click(); })', opened)
                 page.evaluate('() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))')
                 if not opened and theme == 'light':
                     # The audit must still see a stretched link whose icon sits right after its text.
@@ -12202,6 +12358,7 @@ def browser_jobs(dist: Path, data: dict, screenshots: Path | None) -> list[tuple
         ("interactions", check_funding_large_text, ()),
         ("interactions", check_published_amount_fallback, (data,)),
         ("interactions", check_currency_folds, ()),
+        ("interactions", check_fold_value, ()),
         ("interactions", partial(prefixed, "access: ", check_access_fixes), ()),
         ("interactions", check_headline_definition, (data,)),
         ("interactions", check_citation_groups, (data,)),
@@ -12563,6 +12720,7 @@ JOB_COST = {
     "interactions/check_development_edges": 33.3,
     "interactions/check_format_edges": 23.3,
     "interactions/check_funding_large_text": 165.9,
+    "interactions/check_fold_value": 120.0,  # Estimate: three widths, both Functions views and every lazy fold.
     "interactions/check_group_rows": 33.9,
     "interactions/check_highlight_fill": 5.5,
     "interactions/check_published_amount_fallback": 4.6,
