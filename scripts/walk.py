@@ -21,12 +21,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from browser_lock import browser_slot  # noqa: E402
+from inline_targets import INLINE_TEXT_HELPER  # noqa: E402
 
 NOT_RUN = 3
 VIEWS = ["320-light", "390-light", "641-light", "1000-light", "1440-light", "1440-dark"]
 
 # DOM identities survive state changes without adding attributes to the tested page.
-INSTALL = r"""() => {
+INSTALL = "() => {\n" + INLINE_TEXT_HELPER + r"""
   const ids = new WeakMap(), controls = new Map(), originalValues = new Map(); let serial = 0;
   const id = e => { if (!ids.has(e)) ids.set(e, ++serial); return ids.get(e); };
   const describe = e => ({tag: e.localName, classes: [...e.classList],
@@ -39,7 +40,7 @@ INSTALL = r"""() => {
       if (r.width <= 2 && r.height <= 2 &&
           (s.overflow !== 'visible' || s.clip !== 'auto' || s.clipPath !== 'none')) return false;
     }
-    return [...e.getClientRects()].some(r => r.width > .5 && r.height > .5);
+    return textTargetRects(e).length > 0;
   };
   const disabled = e => e.matches(':disabled') || !!e.closest('[inert]') ||
     !!e.closest('[aria-disabled="true"]') || getComputedStyle(e).pointerEvents === 'none';
@@ -118,7 +119,7 @@ INSTALL = r"""() => {
 
 # Shared with the browser-free tests so geometry and colour boundaries are tested
 # against the code that the page actually executes.
-RULE_HELPERS = r"""
+RULE_HELPERS = INLINE_TEXT_HELPER + r"""
   const overlap = (a, b) => {
     const width = Math.min(a.right, b.right) - Math.max(a.left, b.left);
     const height = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
@@ -142,6 +143,24 @@ RULE_HELPERS = r"""
   };
   const lineEvidence = lines => lines.map((line, i) =>
     `${i + 1}: top ${line.top.toFixed(1)}px, bottom ${line.bottom.toFixed(1)}px, tallest ${line.tallest} (${line.height.toFixed(1)}px)`).join('; ');
+  const withinTextLine = (extension, own, lines, strut, eps = .5) => lines.some(line => {
+    if (!own.some(r => r.bottom > line.top && r.top < line.bottom)) return false;
+    const height = Math.max(strut, line.lh), centre = (line.top + line.bottom) / 2;
+    return extension.top >= centre - height / 2 - eps && extension.bottom <= centre + height / 2 + eps;
+  });
+  const revealFragment = (target, index, style = getComputedStyle) => {
+    // A wrapping text control can be taller than the viewport or a nested scroller.
+    for (let a = target.parentElement; a; a = a.parentElement) {
+      const viewport = a === document.scrollingElement, s = style(a), r = textTargetRects(target)[index];
+      const b = viewport ? {left: 0, top: 0} : a.getBoundingClientRect();
+      const left = b.left + (viewport ? 0 : a.clientLeft), top = b.top + (viewport ? 0 : a.clientTop);
+      const right = left + a.clientWidth, bottom = top + a.clientHeight;
+      const dx = (viewport || /^(auto|scroll)$/.test(s.overflowX)) && (r.left < left || r.right > right) ? (r.left + r.right - left - right) / 2 : 0;
+      const dy = (viewport || /^(auto|scroll)$/.test(s.overflowY)) && (r.top < top || r.bottom > bottom) ? (r.top + r.bottom - top - bottom) / 2 : 0;
+      if (dx || dy) a.scrollBy({left: dx, top: dy, behavior: 'instant'});
+    }
+    return textTargetRects(target)[index];
+  };
   const unionHeight = boxes => {
     let height = 0, end = -Infinity;
     for (const r of [...boxes].sort((a, b) => a.top - b.top)) {
@@ -163,9 +182,6 @@ RULE_HELPERS = r"""
       s.right !== 'auto' ? r.right - number(s.right) - width : r.left) + translateX;
     return {left, right: left + width, top, bottom: top + height};
   };
-  const interactive = e => ['button', 'input', 'select', 'textarea', 'summary'].includes(e.localName) ||
-    (e.localName === 'a' && e.hasAttribute('href')) || e.tabIndex >= 0 || e.hasAttribute('aria-expanded') ||
-    ['button', 'link', 'checkbox', 'radio', 'switch', 'tab', 'menuitem', 'option', 'slider', 'spinbutton', 'combobox'].includes(e.getAttribute('role'));
   const reachableExtension = (target, own, extension, controls) => {
     const inside = (r, x, y) => x >= r.left && x < r.right && y >= r.top && y < r.bottom;
     // Split at control edges so a neighbour's share cannot be credited to this target.
@@ -242,7 +258,7 @@ RULE_HELPERS = r"""
 """
 
 MEASURE = "key => {\n" + RULE_HELPERS + r"""
-  const w = window.__layoutWalk, eps = .5, findings = [], reported = new Map();
+  const w = window.__layoutWalk, eps = .5, findings = [], oneLineTargets = [], reported = new Map();
   const styles = new WeakMap(), style = e => {
     if (!styles.has(e)) styles.set(e, getComputedStyle(e)); return styles.get(e);
   };
@@ -261,7 +277,7 @@ MEASURE = "key => {\n" + RULE_HELPERS + r"""
     roots = control ? w.regions(control).filter(w.visible) : [];
     if (!roots.length) {
       add('controlled-region', control || doc, 'open control has no visible controlled region (aria-controls or details)');
-      return findings;
+      return {findings, oneLineTargets};
     }
   }
   const within = e => roots.some(root => root === e || root.contains(e));
@@ -288,7 +304,7 @@ MEASURE = "key => {\n" + RULE_HELPERS + r"""
   const blockOf = e => {
     for (let a = e; a; a = a.parentElement) {
       const s = style(a);
-      if (!/^(inline|contents)/.test(s.display) || ['absolute', 'fixed'].includes(s.position)) return a;
+      if (!['inline', 'contents'].includes(s.display) || ['absolute', 'fixed'].includes(s.position)) return a;
     }
     return doc;
   };
@@ -405,18 +421,52 @@ MEASURE = "key => {\n" + RULE_HELPERS + r"""
     if (ratio < minimum) add('contrast', e, `${ratio.toFixed(2)}:1, needs ${minimum}:1`);
   }
   const controls = [...document.querySelectorAll('*')].filter(e => interactive(e) && w.visible(e) && !w.disabled(e));
+  const textLines = (block, control) => {
+    // Scrolling can expose different fragments inside the block; use its current,
+    // unclipped text geometry rather than the earlier clipped-text snapshot.
+    const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT), fragments = [];
+    while (walker.nextNode()) {
+      const node = walker.currentNode, parent = node.parentElement;
+      if (!node.textContent.trim() || !w.visible(parent) || (blockOf(parent) !== block && !control.contains(parent))) continue;
+      range.selectNodeContents(node);
+      for (const r of range.getClientRects())
+        if (r.width > eps && r.height > eps) fragments.push({top: r.top, bottom: r.bottom, lh: lineHeight(style(parent))});
+    }
+    return lineBoxes(fragments);
+  };
   for (const e of controls) {
     if (!within(e) || !w.visible(e) || w.disabled(e)) continue;
     const s = style(e);
-    if ((e.localName === 'a' || e.getAttribute('role') === 'link') && s.display === 'inline') {
-      let prose = e.parentElement;
-      while (prose && !['p', 'li'].includes(prose.localName) && /^(inline|contents)/.test(style(prose).display)) prose = prose.parentElement;
-      if (prose) {
-        const walker = document.createTreeWalker(prose, NodeFilter.SHOW_TEXT); let runningText = false;
-        while (walker.nextNode())
-          if (!e.contains(walker.currentNode) && walker.currentNode.textContent.trim()) { runningText = true; break; }
-        if (runningText) continue;
+    const textBlock = inlineTextBlock(e, style);
+    if (textBlock) {
+      const scrolls = [];
+      for (let a = e.parentElement; a; a = a.parentElement) scrolls.push([a, a.scrollLeft, a.scrollTop]);
+      try {
+        e.scrollIntoView({block: 'center', inline: 'center', behavior: 'instant'});
+        const fragments = textTargetRects(e), strut = lineHeight(style(textBlock));
+        const own = fragments.filter(r => r.width > eps && r.height > eps);
+        oneLineTargets.push({node: w.id(e), element: w.describe(e), label: w.label(e),
+          height: Math.max(0, ...own.map(r => r.height)), lineHeight: strut});
+        // Check every fragment: a wrapping inline's bounding-box centre can be empty space.
+        if (!own.length || fragments.some((fragment, index) => {
+          if (fragment.width <= eps || fragment.height <= eps) return false;
+          const r = revealFragment(e, index, style);
+          const shown = clip(box(r), e, false), hit = document.elementFromPoint((r.left + r.right) / 2, (r.top + r.bottom) / 2);
+          return !shown || ['left', 'right', 'top', 'bottom'].some(edge => Math.abs(shown[edge] - r[edge]) > eps) ||
+            !hit || (hit !== e && !e.contains(hit));
+        })) add('hit-size', e, 'one-line text target: own box clipped or centre unreachable');
+        const extension = getComputedStyle(e, '::before');
+        if (extension.position === 'absolute' && !['none', 'normal'].includes(extension.content) &&
+            extension.display !== 'none' && extension.visibility === 'visible' && extension.pointerEvents !== 'none') {
+          const transform = extension.transform === 'none' ? new DOMMatrix() : new DOMMatrix(extension.transform);
+          const bounds = pseudoBounds(e.getBoundingClientRect(), extension, transform.f, transform.e);
+          if (transform.a !== 1 || transform.b || transform.c || transform.d !== 1 || !withinTextLine(bounds, textTargetRects(e), textLines(textBlock, e), strut))
+            add('hit-size', e, `one-line text target: ::before ${bounds.top.toFixed(1)}–${bounds.bottom.toFixed(1)}px extends outside its text line (${strut.toFixed(1)}px line height)`);
+        }
+      } finally {
+        for (const [a, left, top] of scrolls) a.scrollTo({left, top, behavior: 'instant'});
       }
+      continue;
     }
     const token = s.getPropertyValue('--hit').trim(), probe = document.createElement('span');
     probe.style.cssText = 'all:initial;position:fixed;visibility:hidden;height:0;';
@@ -457,7 +507,7 @@ MEASURE = "key => {\n" + RULE_HELPERS + r"""
     if (height + eps < minimum)
       add('hit-size', e, `${height.toFixed(1)}px hit height, --hit ${minimum.toFixed(1)}px`);
   }
-  return findings;
+  return {findings, oneLineTargets};
 }"""
 
 
@@ -491,6 +541,7 @@ def report(result: dict) -> str:
         lines.append(result["reason"])
     for view in result["views"]:
         lines.append(f"{view['view']}: {view['states']} states, {view['opened']}/{view['discovered']} eligible controls seen open.")
+        lines.append(f"  {len(view.get('one_line_targets', []))} one-line text targets checked (WCAG 2.5.8 inline exception).")
     for finding in result["findings"]:
         lines.append(f"- {finding['rule']}: {finding['signature']} ({finding['count']}; {', '.join(finding['views'])})")
         lines.extend(f"  {example}" for example in finding["examples"])
@@ -504,7 +555,7 @@ def run(browser, base_url: str, view: str) -> dict:
     width, theme = view.split("-")
     context = browser.new_context(viewport={"width": int(width), "height": 900}, color_scheme=theme, locale="en-GB", reduced_motion="reduce")
     page = context.new_page()
-    findings, observed, seen, groups = [], {}, set(), set()
+    findings, observed, seen, groups, one_line_targets = [], {}, set(), set(), {}
     states = 0
     installed = False
 
@@ -526,7 +577,10 @@ def run(browser, base_url: str, view: str) -> dict:
 
     def measure(state, key=None):
         nonlocal states
-        findings.extend({**f, "view": view, "state": state} for f in page.evaluate(MEASURE, key))
+        measured = page.evaluate(MEASURE, key)
+        findings.extend({**f, "view": view, "state": state} for f in measured["findings"])
+        for target in measured["oneLineTargets"]:
+            one_line_targets[target["node"]] = target
         states += 1
 
     deadline = time.monotonic() + 20 * 60
@@ -605,7 +659,8 @@ def run(browser, base_url: str, view: str) -> dict:
             context.close()
     for key in observed.keys() - seen:
         issue("control-completeness", "control was never seen open", observed[key])
-    return {"view": view, "states": states, "discovered": len(observed), "opened": len(seen), "findings": findings}
+    return {"view": view, "states": states, "discovered": len(observed), "opened": len(seen), "findings": findings,
+            "one_line_targets": list(one_line_targets.values())}
 
 
 class QuietHandler(SimpleHTTPRequestHandler):

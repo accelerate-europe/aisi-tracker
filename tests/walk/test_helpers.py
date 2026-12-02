@@ -22,6 +22,136 @@ def javascript(body, data=None, source=RULE_HELPERS):
     return json.loads(result.stdout)
 
 
+INLINE_DOM = r'''
+  const defaults = {display:'inline', visibility:'visible', opacity:'1', overflowX:'visible', overflowY:'visible', clip:'auto', clipPath:'none'};
+  const element = (name, parentElement = null, attrs = {}, styles = {}) => {
+    const e = {name, localName:name, parentElement, attrs, childNodes:[], styles:{...defaults, ...styles},
+      control:name === 'label' && attrs.for ? {} : null,
+      tabIndex:attrs.tabindex ?? (name === 'button' || name === 'a' && attrs.href ? 0 : -1),
+      hasAttribute:k=>Object.hasOwn(attrs,k), getAttribute:k=>attrs[k] ?? null,
+      getBoundingClientRect:()=>({width:styles.width ?? 100, height:styles.height ?? 24}),
+      matches:selectors=>selectors.split(',').some(selector=>selector.trim().startsWith('.') ?
+        (attrs.class || '').split(' ').includes(selector.trim().slice(1)) : attrs['aria-hidden'] === 'true'),
+      contains(node) { for (let a=node; a; a=a.parentElement) if (a===e) return true; return false; }};
+    parentElement?.childNodes.push(e); return e;
+  };
+  const text = (parentElement, textContent) => {const node={parentElement,textContent}; parentElement.childNodes.push(node); return node;};
+  const NodeFilter = {SHOW_TEXT:4}, document = {createTreeWalker:root=>{
+    const texts=n=>n.childNodes ? n.childNodes.flatMap(texts) : [n], nodes=texts(root); let index=0;
+    return {nextNode(){this.currentNode=nodes[index++];return !!this.currentNode;}};
+  }};
+  const style = e=>e.styles;
+'''
+
+
+@pytest.mark.parametrize('display, ancestor, outside, expected', [
+    ('inline', 'block', 'Words', True),
+    ('inline', 'inline', 'Words', True),
+    ('inline', 'contents', 'Words', True),
+    ('inline', 'inline-block', 'Words', True),
+    ('inline', 'inline-flex', 'Words', True),
+    ('inline', 'block', ' \n ', False),
+    ('inline', 'inline-block', '', False),
+    ('inline', 'inline-flex', '', False),
+    ('inline-block', 'block', 'Words', True),
+    ('inline-block', 'block', '', False),
+    ('block', 'block', 'Words', False),
+    ('flex', 'block', 'Words', False),
+    ('list-item', 'block', 'Words', False),
+])
+def test_inline_exception_uses_exact_display_and_text_in_nearest_block(display, ancestor, outside, expected):
+    result = javascript('''
+      const outer=element('outer',null,{}, {display:'block'}), parent=element('parent',outer,{}, {display:data.ancestor});
+      const control=element('abbr',parent,{tabindex:0},{display:data.display});
+      text(control,'Control text'); text(parent,data.outside); text(outer,'Further away');
+      return inlineTextBlock(control,style)?.name || null;
+    ''', {'display': display, 'ancestor': ancestor, 'outside': outside}, source=RULE_HELPERS + INLINE_DOM)
+    assert result == (('outer' if ancestor in ('inline', 'contents') else 'parent') if expected else None)
+
+
+@pytest.mark.parametrize('context', ['sentence', 'citation', 'another-term', 'hidden', 'vh', 'clipped', 'clip-path', 'zero-width', 'editable', 'editable-child', 'label', 'invisible', 'transparent', 'separate-block', 'link', 'button', 'summary', 'role', 'expanded'])
+def test_only_visible_running_text_can_make_a_control_inline(context):
+    result = javascript('''
+      const block=element('p',null,{}, {display:'block'}), control=element('abbr',block,{tabindex:0});
+      text(control,'Figure');
+      if (data==='sentence') text(block,'A figure in a sentence.');
+      else if (data==='citation') {
+        const cites=element('span',block,{class:'cites'});
+        text(element('button',cites), '1–2');
+        text(element('span',cites,{class:'cite-fallback'}),'1,2');
+      } else {
+        const tag=['button','summary','label'].includes(data) ? data : data==='link' ? 'a' : 'span';
+        const attrs={}; const styles={};
+        if (data==='another-term') attrs.tabindex=0;
+        if (data==='hidden') attrs['aria-hidden']='true';
+        if (data==='vh') attrs.class='vh';
+        if (data==='clipped') Object.assign(styles,{width:1,height:1,overflowX:'hidden',overflowY:'hidden'});
+        if (data==='clip-path') Object.assign(styles,{display:'inline-block',clipPath:'inset(100%)'});
+        if (data==='zero-width') Object.assign(styles,{display:'inline-block',width:0,height:24,overflowX:'hidden',overflowY:'hidden'});
+        if (data==='editable' || data==='editable-child') Object.assign(attrs,{contenteditable:'true',tabindex:-1});
+        if (data==='label') attrs.for='field';
+        if (data==='invisible') styles.visibility='hidden';
+        if (data==='transparent') styles.opacity='0';
+        if (data==='separate-block') styles.display='block';
+        if (data==='link') attrs.href='#source';
+        if (data==='role') attrs.role='link';
+        if (data==='expanded') attrs['aria-expanded']='false';
+        const other=element(tag,block,attrs,styles); text(element('span',other),'Other words');
+      }
+      return !!inlineTextBlock(control,style);
+    ''', context, source=RULE_HELPERS + INLINE_DOM)
+    assert result is (context == 'sentence')
+
+
+def test_zero_line_height_control_uses_its_visible_text_rectangles():
+    result = javascript('''
+      const glyph={left:10,right:30,top:10,bottom:22,width:20,height:12};
+      const document={createRange:()=>({selectNodeContents(){},getClientRects:()=>[glyph]})};
+      const control={getClientRects:()=>[{left:10,right:30,top:20,bottom:20,width:20,height:0}]};
+      return textTargetRects(control);
+    ''')
+    assert result == [{'left': 10, 'right': 30, 'top': 10, 'bottom': 22, 'width': 20, 'height': 12}]
+
+
+@pytest.mark.parametrize('top, bottom, expected', [
+    (10, 26, True), (7.5, 32.5, True), (7.4, 32, False), (8, 32.6, False),
+    (0, 44, False), (30, 42, False), (42, 58, True),
+])
+def test_one_line_extension_stays_with_an_actual_fragment(top, bottom, expected):
+    assert javascript('''
+      return withinTextLine(data, [{top: 10, bottom: 30}, {top: 42, bottom: 62}],
+        [{top: 10, bottom: 30, lh: 24}, {top: 42, bottom: 62, lh: 24}], 24);
+    ''', {'top': top, 'bottom': bottom}) is expected
+
+
+def test_raised_citation_uses_surrounding_line_and_not_its_own_centre():
+    assert javascript('''
+      return withinTextLine({top: 10, bottom: 30}, [{top: 7, bottom: 18}],
+        [{top: 7, bottom: 30, lh: 0}], 24);
+    ''') is True
+
+
+def test_long_text_fragments_are_revealed_in_nested_scrollers_before_hit_testing():
+    result = javascript('''
+      const viewport = {parentElement:null, clientLeft:0, clientTop:0, clientWidth:320, clientHeight:900,
+        scrollTop:0, scrollLeft:0, scrollBy({left, top}) { this.scrollLeft+=left; this.scrollTop+=top; }};
+      const scroller = {parentElement:viewport, clientLeft:0, clientTop:0, clientWidth:200, clientHeight:300,
+        scrollTop:0, scrollLeft:0, scrollBy({left, top}) { this.scrollLeft+=left; this.scrollTop+=top; },
+        getBoundingClientRect:()=>({left:0, top:1400-viewport.scrollTop})};
+      const document = {scrollingElement:viewport};
+      const control = {parentElement:scroller, getClientRects:()=>[0, 1000, 2000].map(y => {
+        const top=1400+y-viewport.scrollTop-scroller.scrollTop;
+        return {left:20, right:120, top, bottom:top+20};
+      })};
+      return [0,1,2].map(index => {
+        const rect=revealFragment(control,index,()=>({overflowX:'auto',overflowY:'auto'}));
+        return {visible:rect.top>=0 && rect.bottom<=900,
+          inside:rect.top>=scroller.getBoundingClientRect().top && rect.bottom<=scroller.getBoundingClientRect().top+300};
+      });
+    ''')
+    assert result == [{'visible': True, 'inside': True}] * 3
+
+
 @pytest.mark.parametrize("rect, expected", [
     ({"left": 0, "right": 20, "top": 18.9, "bottom": 38.9}, None),
     ({"left": 0, "right": 20, "top": 15, "bottom": 35}, None),
@@ -470,3 +600,20 @@ def test_report_and_files_distinguish_pass_failure_and_not_run(tmp_path):
     text = (tmp_path / "report.txt").read_text()
     assert "0/1 eligible controls seen open" in text
     assert "Unopened: control was never seen open" in text
+
+
+def test_successful_one_line_targets_are_recorded_without_becoming_findings(tmp_path):
+    target = {'node': 7, 'label': 'Term', 'element': {'tag': 'abbr'}, 'height': 18, 'lineHeight': 24}
+    result = write_result(tmp_path, [{'view': '320-light', 'states': 1, 'opened': 0, 'discovered': 0,
+                                     'findings': [], 'one_line_targets': [target]}])
+    assert result['status'] == 'PASS'
+    assert result['views'][0]['one_line_targets'] == [target]
+    assert '1 one-line text targets checked' in report(result)
+
+
+def test_only_an_editing_host_is_a_control_not_its_descendants():
+    result = javascript('''
+      const host=element('div',null,{contenteditable:'true',tabindex:-1}), child=element('span',host,{});
+      return [interactive(host), interactive(child)];
+    ''', None, source=RULE_HELPERS + INLINE_DOM)
+    assert result == [True, False]

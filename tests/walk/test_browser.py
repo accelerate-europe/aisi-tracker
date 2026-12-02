@@ -40,6 +40,53 @@ def info_styles():
     return ':root {\n' + tokens + '\n}\n' + '\n'.join(line for line in lines if line.startswith(prefixes))
 
 
+def test_inline_targets_keep_their_line_reachability_and_standalone_boundary(tmp_path):
+    source = (ROOT / 'site/index.html').read_text()
+    text_rules = source[source.index('a, abbr.g,'):source.index('li:has(> .reread-tail)')]
+    region_rules = '\n'.join(line for line in source.splitlines() if line.startswith(
+        ('.region-rows', '.region-short-name', '.pick {', '.fund-figure abbr.g::before', '.fund-figure :is(.cn, .cite-group)::before')))
+    markup = '''<!doctype html><html data-js><head><link rel="icon" href="data:,"><style>
+      :root { --hit:28px; --fund-hit:44px; --size-meta:12px; --sp-3:12px; --type-body:16px/24px monospace; }
+      body { font:16px/24px monospace; color:black; background:white; }
+      p { margin:32px 0; width:240px; }
+      INFO_STYLES
+      TEXT_RULES
+      REGION_RULES
+      #too-tall::before { top:50%; height:44px; transform:translateY(-50%); }
+      #wrapping { overflow-wrap:anywhere; }
+      #atomic { display:inline-block; max-width:120px; }
+      #clipping { width:100px; overflow:hidden; white-space:nowrap; }
+      .region-rows { width:200px; padding:0; }
+      .region-rows .small { max-width:90px; font:14px/20px monospace; }
+      .cite-group { padding:0; border:0; background:none; }
+    </style></head><body>
+      <p>Text <abbr tabindex="0" id="inline">term</abbr> on a line.<br>Another line.</p>
+      <p>Text <abbr tabindex="0" class="g" id="too-tall">term</abbr> on a line.<br>Another line.</p>
+      <p><abbr tabindex="0" class="g" id="alone">term</abbr></p>
+      <p id="clipping">X <abbr tabindex="0" class="g" id="clipped">abcdefghijkl</abbr> tail</p>
+      <p>Text <abbr tabindex="0" class="g" id="wrapping">a long glossary term that wraps over several lines</abbr> tail.</p>
+      <p>Text <abbr tabindex="0" class="g" id="atomic">an atomic glossary term wrapping onto several lines</abbr> tail.</p>
+      <p>Text <abbr tabindex="0" class="g" id="long">LONG_TEXT</abbr> tail.</p>
+      <div class="v"><span class="smark value" tabindex="0" id="missing-work">None found yet</span></div>
+      <p>Text <span class="cite-glue"><abbr tabindex="0" class="g val" id="value">value</abbr><span class="cites"><button class="cite-group" id="citation" type="button">1–2</button></span></span></p>
+      <p><span class="fund-figure"><strong><abbr tabindex="0" class="g val" id="figure">€2m</abbr></strong><span class="cites"><a class="cn" href="#" id="figure-citation">1</a></span></span></p>
+      <ul class="region-rows"><li><button class="pick">State</button><span class="small"><abbr tabindex="0" class="g region-short-name" id="region-name"><span>A very long institute name</span></abbr></span></li></ul>
+      <script>
+        const figure = document.querySelector('#figure'), target = getComputedStyle(figure, '::before');
+        if (parseFloat(target.minHeight) !== 44 || target.transform === 'none') throw new Error('Funding figure lost its centred --fund-hit');
+      </script>
+    </body></html>'''.replace('INFO_STYLES', info_styles()).replace('TEXT_RULES', text_rules).replace('REGION_RULES', region_rules).replace('LONG_TEXT', 'Long text ' * 150)
+    _, findings = walk_fixture(tmp_path, markup)
+    labels = {example.split(': ', 1)[0] for f in findings if f['rule'] == 'hit-size' for example in f['examples']}
+    # The funding figure and its citation are both standalone and keep their full targets.
+    assert labels == {'too-tall', 'alone', 'clipped'}, findings
+    result = json.loads((tmp_path / 'out/findings.json').read_text())
+    targets = {target['label'] for target in result['views'][0]['one_line_targets']}
+    assert targets == {'inline', 'too-tall', 'clipped', 'wrapping', 'atomic', 'long', 'value', 'citation'}
+    assert any('extends outside its text line' in example for f in findings for example in f['examples'])
+    assert not [f for f in findings if f['rule'] in ('walk-error', 'page-error', 'console-error')], findings
+
+
 @pytest.mark.parametrize('pseudo', ['before', 'after'])
 def test_walk_credits_only_reachable_pseudo_extensions(tmp_path, pseudo):
     markup = '''<!doctype html><html data-js><head><link rel="icon" href="data:,"><style>

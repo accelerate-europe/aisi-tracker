@@ -13,6 +13,41 @@ from conftest import ROOT, SOURCE_URL
 from scripts import check_page
 
 
+def test_hit_targets_use_the_shared_inline_definition_for_all_controls():
+    class Page:
+        def evaluate(self, source, scope):
+            script = r'''
+const controls = [], NodeFilter = {SHOW_TEXT:4};
+const getComputedStyle = (e, pseudo) => pseudo ? {content:'none'} : e.style;
+const defaults={visibility:'visible',opacity:'1',overflowX:'visible',overflowY:'visible',clip:'auto',clipPath:'none'};
+function control(id, display, outside) {
+  const text = {textContent:'Control'}, other={textContent:outside};
+  const block = {localName:'p',tabIndex:-1,style:{...defaults,display:'block'}, texts:[text,other],
+    hasAttribute:()=>false,getAttribute:()=>null,matches:()=>false,getBoundingClientRect:()=>({width:200,height:24})};
+  other.parentElement=block;
+  const e = {id, localName:'abbr', tagName:'ABBR', tabIndex:0, textContent:'Control', style:{...defaults,display}, parentElement:block,
+    matches:()=>false, contains:n=>n===text, checkVisibility:()=>true, getAttribute:()=>'', hasAttribute:()=>false,
+    getClientRects:()=>[{width:40,height:18}], getBoundingClientRect:()=>({top:0,bottom:18,height:18})};
+  controls.push(e);
+}
+control('inline', 'inline', 'Other text');
+control('alone', 'inline', ' \n ');
+control('atomic', 'inline-block', 'Other text');
+control('block', 'block', 'Other text');
+const document = {querySelector:()=>({querySelectorAll:()=>controls}), createTreeWalker:root=>{
+  let index=0; return {nextNode(){this.currentNode=root.texts[index++];return !!this.currentNode;}};
+}};
+'''
+            result = subprocess.run(['node', '-e', script + '\nconsole.log(JSON.stringify((' + source + ')(' + json.dumps(scope) + ')));'],
+                                    capture_output=True, text=True, check=True)
+            return json.loads(result.stdout)
+
+    errors = check_page.check_hit_targets(Page())
+    assert len(errors) == 2
+    assert any('#alone.' in error for error in errors)
+    assert any('#block.' in error for error in errors)
+
+
 def test_navigation_geometry_rejects_separators_and_insets_but_keeps_active_markers():
     script = "const check = " + check_page.NAVIGATION_ROWS_JS + ";\n" + r"""
 const assert = require('node:assert/strict');
@@ -812,7 +847,7 @@ def _names_html(gb="AI Security Institute (United Kingdom)", gb_short="UK AISI",
     def row(jid, short, full):
         return f'<tr data-j="{jid}"><td data-col="inst"><abbr class="g" data-exp="{full}">{short}</abbr></td></tr>'
     def region(jid, short, full):
-        return f'<li><button class="pick" data-pick="{jid}"></button><span class="small"><abbr class="g" data-exp="{full}" tabindex="0">{short}</abbr></span></li>'
+        return f'<li><button class="pick" data-pick="{jid}"></button><span class="small"><abbr class="g region-short-name" data-exp="{full}" tabindex="0"><span>{short}</span></abbr></span></li>'
     return (
         card("GB", gb) + card("ES", "AI Security Institute (Spain)") + card("FR", "National Institute for AI Evaluation and Security")
         + "<table class='world'><tbody>"

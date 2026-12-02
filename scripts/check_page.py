@@ -48,6 +48,7 @@ from row_checks import RELATIONS as PARTNER_RELATIONS  # noqa: E402  the order t
 from method_copy import rule_label  # noqa: E402
 from release_checks import today  # noqa: E402
 from versioning import parse_version  # noqa: E402
+from inline_targets import INLINE_TEXT_HELPER  # noqa: E402
 
 def updated_date(data: dict) -> str:
     """The page's update line: recorded work on development builds, otherwise the last release."""
@@ -4257,13 +4258,14 @@ INFO_TARGET_JS = """
 def check_hit_targets(page, scope: str = "body") -> list[str]:
     """Measure visible controls, including labelled inputs and expanded content.
 
-    Only inline anchors within running paragraph/list text are exempt. Focusable
-    glossary terms, citation marks and standalone links are controls too.
+    The walk checks inline text controls for reachability and line containment;
+    both gates use its definition of the Rhythm principle's inline exception.
     """
     return page.evaluate(
         "scope => {"
         + BROWSER_GEOMETRY
         + INFO_TARGET_JS
+        + INLINE_TEXT_HELPER
         + """
       const errors = [], fundingTargets = [];
       const selector = 'a[href], button, input:not([type="hidden"]), select, textarea, summary, [tabindex]:not([tabindex="-1"]), [role="button"], [contenteditable="true"]';
@@ -4273,18 +4275,7 @@ def check_hit_targets(page, scope: str = "body") -> list[str]:
           errors.push(...infoTarget(control, true).errors);
           return;
         }
-        // Citations are inline targets; their own check requires one surrounding line of height.
-        if (control.matches('.cn, .cite-group')) return;
-        const style = getComputedStyle(control);
-        const prose = control.closest('p, li') || control.closest('.inline-links')?.parentElement;
-        if (control.matches('a') && style.display === 'inline' && prose) {
-          const walker = document.createTreeWalker(prose, NodeFilter.SHOW_TEXT);
-          let runningText = false;
-          while (walker.nextNode()) {
-            if (!control.contains(walker.currentNode) && walker.currentNode.textContent.trim()) runningText = true;
-          }
-          if (runningText) return;
-        }
+        if (inlineTextBlock(control)) return;
         const targets = [control, ...Array.from(control.labels || [])];
         const height = Math.max(...targets.filter(visible).map(n => {
           const r = n.getBoundingClientRect(), p = pseudoBox(n);

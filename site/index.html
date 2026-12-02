@@ -49,7 +49,7 @@
  * Quotation lines: quoteNode keeps every stored line break as an explicit break, including in translated quotations and anchors; numbered and lettered items therefore retain their source lines. Original-language quote tooltips preserve line breaks too (check_page check_claim_quotes).
  * Inline emphasis: inherit the paragraph's size and family, at most medium weight; no run-in heading role.
  * Sources: a collapsed card ends with the counted sources control alone (muted meta, no top rule, inline hit height); a card reached from the map also ends with "Back to map" before its Sources control; the check date and correction follow the expanded list.
- * Citations: every displayed value a quotation can support carries one (absence and an institute name linking to its own site need none); superscript at value end, three quarters of the text it annotates and never larger than meta (so a big figure keeps small numerals). A single citation links directly; any group of two or more numerals is one control, with only consecutive runs of three or more numerals compressed by an en dash and comma-tight gaps (2–4,7,8). Its spoken name uses "to" only when the whole group is one run of three or more; a pair reads "1 and 2". Its shared tooltip lists each numeral and source's running line in ascending order, each linking to that source (Tooltip cues). Card-local Sources order, first cited then remaining jurisdiction and institute sources in each record's catalogue order; every numeral, including claims and functions in closed folds, names an existing entry at that number in its own card's list and links to the same source. Saved pages without scripting and print keep every numeral as a direct link. Hit area one text line high, never covering adjacent lines or preceding text (check_page check_citation_groups).
+ * Citations: every displayed value a quotation can support carries one (absence and an institute name linking to its own site need none); superscript at value end, three quarters of the text it annotates and never larger than meta (so a big figure keeps small numerals). A single citation links directly; any group of two or more numerals is one control, with only consecutive runs of three or more numerals compressed by an en dash and comma-tight gaps (2–4,7,8). Its spoken name uses "to" only when the whole group is one run of three or more; a pair reads "1 and 2". Its shared tooltip lists each numeral and source's running line in ascending order, each linking to that source (Tooltip cues). Card-local Sources order, first cited then remaining jurisdiction and institute sources in each record's catalogue order; every numeral, including claims and functions in closed folds, names an existing entry at that number in its own card's list and links to the same source. Saved pages without scripting and print keep every numeral as a direct link. Hit areas follow Rhythm and never cover preceding text (check_page check_citation_groups).
  * Members and Partners: a network of existing bodies names its members in Form on a dot-separated short-name line, with the itemised glosses and How they work together behind one quiet fold. Arrival at the card leaves that fold as the reader left it (Folds, part 4); Partners holds the other bodies and disappears when none are left unless the cyber search tail remains. The Members and Partners lines show three names, then "and N more" when two or more would be hidden, and the fold lists every body under a counted label (Folds, part 3). Each closed fold-out groups bodies sharing an explanation, with explicit plural wording and a citation on every name. Groups follow the first body's priority order; names within a group keep that order. Generic explanations that only repeat the partner relation are omitted. Partner glosses omit the generic works-with relation; planned relations stay explicit. Downloads keep every relation.
  * Card grids: alphabetical rows share field tracks through subgrid; every field keeps a fixed shared track (Mandate and Finding share the descriptive-text track); a structurally absent field leaves its track empty, without a label; where a row has three tracks, a group's only card spans two (check_page check_card_grid), while a single trailing card in a fuller group's last row keeps the usual card width; phones keep one column.
  * Card heads: country, status and download follow Sticky reading heads within their own card in Compare and States, including phones; the one-line name keeps its full accessible text and tooltip, with ellipsis when needed. CSS sizes the shared title track and focus clearance from the label line, hit height, rules and padding, without copies or measurement; the institute stays in its field (check_page check_saved_card_heads, hydration_paint).
@@ -93,7 +93,7 @@
  * Periods: annual units appear once; retain fiscal/date context without repeating the unit.
  * Check lines (owner, 1 Dec 2026, replacing D9): How we checked says "Last full check by {date}" for a historical upper bound, "Last full check on {date}" for a recorded full check, and "Next check by {date}" only for a future check; dates follow Dates below, with the search languages and full stops retained (check_page check_how_we_checked).
  * Dates: day Mon year, Mon year or year, preserving source precision; tabular numerals for dates and figures; a date never breaks across lines.
- * Rhythm: tighter meta leading; line gap < row gap < header gap < card gap < section gap; folds follow content at the row gap; a repeated component keeps the same spacing in every section (an inline mark's or chip strip's outer margin belongs to the context that places it). Text that may wrap never sets its own height: an inline control or link in a line takes its hit area from the absolute ::before layer, never from min-height, padding or a flex gap on itself, so a wrapped line keeps the block's line spacing.
+ * Rhythm: tighter meta leading; line gap < row gap < header gap < card gap < section gap; folds follow content at the row gap; a repeated component keeps the same spacing in every section (an inline mark's or chip strip's outer margin belongs to the context that places it). Text that may wrap never sets its own height: an inline control or link in a line takes its hit area from the absolute ::before layer, never from min-height, padding or a flex gap on itself, so a wrapped line keeps the block's line spacing. Inline controls in text use a one-line target, never covering adjacent lines (WCAG 2.5.8 inline exception); standalone controls keep --hit, checked by walk.py.
  * Theme: follows the system setting by default; one icon-only toggle, at the right end of the sticky section bar (in the header on phones, up to 430px, where the bar holds only the five tabs), moves through follows system, light and dark (drawn as on AE's website: a .875rem disc, its left half filled for follows system, empty for light, solid for dark), and a light or dark choice is remembered (localStorage aisi-theme; back to follows system clears it), set before first paint, also on Method, the API index and the 404 page; Method has the section bar's look, its title linking back to the tracker and the toggle at its end at every width (check_page check_method_pages); without light-dark() support the page stays light and the toggle is hidden; without scripting the page follows the system and the toggle is hidden (check_page check_theme_default, check_light_fallback). The dark theme uses AE's darker ground, text and line values.
  * Off-screen sections: a switch of theme repaints only what is near the viewport. The sections that hold most of the page (Funding and staff, Europe, The world), and within them each card row, skip style and paint while off-screen, at the size they last rendered, so scrolling, anchors and the restored scroll position land as without it. Funding rows remain in the shared subgrid without layout or paint containment; their section still skips off-screen (check_page check_funding_layout_states).
  * Page shell: the main page, Method, API index, 404 and preview root pages each carry AE's wordmark in the head and footer, linked to https://accelerate-europe.org/ and using the markup in scripts/wordmark.py. Method puts its wordmark row above the section bar. The API index loads Inter from the site's assets; recovery and preview root pages use the system fallback in --head so their wordmarks work without relative font paths. Preview notices keep their own band.
@@ -263,13 +263,19 @@ a:where(:not(.wordmark)):focus-visible { text-decoration-color: currentColor; }
 .popover a, .dlist a, a:has(> abbr.g:only-child) { text-decoration-line: none; } /* a link that is one glossary term keeps only the term's dotted line, not two lines */
 :is(.correction, .popover a):focus-visible { color: var(--ink); text-decoration-line: underline; }
 @media (hover: hover) { :is(.correction, .popover a):hover { color: var(--ink); text-decoration-line: underline; } }
-a, abbr.g, .smark[tabindex], .missing[tabindex], .budget-amount[tabindex], .quote-text[tabindex], .original-text[tabindex] { position: relative; } /* a focusable value mark is a tooltip control like a glossary term */
-a::before, .cite-group::before, abbr.g::before, .smark[tabindex]::before, .missing[tabindex]::before, .budget-amount[tabindex]::before, .quote-text[tabindex]::before, .original-text[tabindex]::before { content: ""; position: absolute; inset-inline: 0; top: 50%; min-height: var(--hit); height: 100%; transform: translateY(-50%); }
+a, abbr.g, .smark[tabindex], .missing[tabindex], .nonmember[tabindex], .budget-amount[tabindex], .quote-text[tabindex], .original-text[tabindex] { position: relative; } /* a focusable value mark is a tooltip control like a glossary term */
+a::before, .cite-group::before, abbr.g::before, .smark[tabindex]::before, .missing[tabindex]::before, .nonmember[tabindex]::before, .budget-amount[tabindex]::before, .quote-text[tabindex]::before, .original-text[tabindex]::before { content: ""; position: absolute; inset-inline: 0; top: 0; min-height: 0; height: 1em; }
+/* :only-child cannot distinguish a lone control from one beside literal text. Only known standalone contexts restore --hit here. */
+:is(a.standalone:not(.source-title), .record-more, .smark[tabindex]:not(.value), .missing[tabindex], .nonmember[tabindex], .budget-amount[tabindex], .region-short-name, .legend-name, .fn-head-flag, .figure > b > abbr.g, :where(#publications) > abbr.g)::before,
+:is(.v, .value-line, td, dd) > .smark.value[tabindex]::before,
+:is(.meta-item, .meta-tail) > :is(abbr.conf, abbr.per-person)::before,
+.fn-table th > abbr.g::before,
+:is(li.title-only, .development-text) > a.source-title::before { top: 50%; min-height: var(--hit); height: 100%; transform: translateY(-50%); }
 /* Inline source links use their text boxes, so tight meta lines cannot steal clicks; the correction link has its own line (.source-after, one hit tall), so it keeps the full hit box. */
 :is(.srcs, .inline-links) a:not(.cn, .correction)::before { content: none; }
 :is(.srcs, .inline-links) li.title-only > a.standalone::before { content: ""; }
 li:has(> .reread-tail), .inline-links:has(> .reread-tail) { position: relative; }
-.reread-tail > .vh { left: 0; top: 0; white-space: normal; } /* the screen-reader sentence sits at the item's start, so its one clipped line never runs past the measure */ /* a line that is only its title (its publisher in the title, no date) keeps the hit height */
+.reread-tail > .vh { left: 0; top: 0; white-space: normal; } /* the screen-reader sentence sits at the item's start, so its one clipped line never runs past the measure */
 .archive-copy { white-space: nowrap; } /* principle: Archived copies */
 .trailing-qualifier { display: inline-block; white-space: nowrap; overflow-wrap: normal; }
 :root { --ring-reach: calc(var(--rule-strong) + var(--sp-1)); --sep-reach: calc(var(--ring-reach) + .15em); --sep-box: 1em; }
@@ -435,7 +441,8 @@ details[open] > summary::after, .list-more[aria-expanded="true"]::after { transf
 @media (hover: hover) { .cite-group:hover, .cn:hover { text-decoration-line: underline; } }
 @property --cite-line { syntax: "<length>"; inherits: true; initial-value: 0px; }
 :where(:not(.cn, .cites, .cite-group, .cite-fallback)) { --cite-line: 1lh; } /* each element's own line height, computed there and inherited by citations */
-.cite-group::before, .cn::before { min-height: 0; height: max(1.2em, calc(var(--cite-line) * .8)); top: calc(50% + .4em); } /* four fifths of the surrounding line, so it never reaches adjacent lines; .cites raises the numeral by .4em, so undo that; 1.2em where @property is unsupported */ /* inline target: one surrounding line high (WCAG 2.5.8 inline exception), never covering adjacent lines */
+.cite-group::before, .cn::before { min-height: 0; height: max(1.2em, calc(var(--cite-line) * .8)); top: calc(50% + .4em); transform: translateY(-50%); } /* Rhythm: undo the numeral's .4em raise; 1.2em is the fallback where @property is unsupported. */
+.fund-figure :is(.cn, .cite-group)::before { min-height: var(--hit); } /* the adjacent figure is a control, so it supplies no running text */
 .cite-group:focus-visible, .cn:focus-visible { outline: none; }
 .cite-group:focus-visible::before, .cn:focus-visible::before { outline: var(--rule-strong) solid var(--focus); outline-offset: var(--sp-1); }
 @media print { .cite-group, #tip { display: none !important; } .cite-group + .cite-fallback { display: inline; } }
@@ -578,7 +585,9 @@ main section.first { display: flex; flex-direction: column; gap: var(--sp-5); bo
 .region-sub { font: var(--type-meta); color: var(--muted); margin: var(--sp-3) 0 0; }
 .region-rows { list-style: none; margin: 0; padding: 0; gap: 0; }
 .region-rows li { display: flex; align-items: first baseline; justify-content: space-between; gap: var(--sp-3); min-width: 0; }
-.region-rows li .small { color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.region-rows li .small { color: var(--ink); white-space: nowrap; min-width: 0; }
+.region-rows .region-short-name { display: block; position: relative; } /* the target escapes the text's ellipsis clip, including in Safari */
+.region-short-name > span { display: block; overflow: hidden; text-overflow: ellipsis; }
 .pick { font: var(--type-body); display: inline-flex; align-items: first baseline; gap: var(--sp-2); min-height: var(--hit); padding: 0; background: none; border: 0; color: var(--ink); cursor: pointer; text-align: left; white-space: nowrap; }
 .pick:focus-visible .pname { text-decoration-line: underline; text-decoration-color: var(--underline-colour); text-underline-offset: var(--underline-offset); }
 @media (hover: hover) { .pick:hover .pname { text-decoration-line: underline; text-decoration-color: var(--underline-colour); text-underline-offset: var(--underline-offset); } }
@@ -834,6 +843,7 @@ table.world.empty-inst [data-col="inst"], table.world.empty-since [data-col="sin
 @media (width <= 640px) {
   .panel-identity { display: grid; grid-template-columns: minmax(0, 1fr); } /* each identity line contributes its full height, including inside a flex head */
   .panel-identity .head-institute { display: block; line-height: var(--leading-label); }
+  .panel-identity .head-institute > :is(a, .original-text)::before { top: 50%; min-height: var(--hit); height: 100%; transform: translateY(-50%); }
 }
 .fn-detail-row { position: relative; z-index: 3; } /* above the table head, below the navigation */
 .fn-scroll:not(.fits) .fn-detail-top { position: relative; top: auto; transform: translateY(var(--sticky-shift, 0px)); }
@@ -954,7 +964,7 @@ html[data-prerendered] .fn-scroll.fits thead { position: static; }
 .fund-value { grid-column: 2; grid-row: 1; min-width: 0; font: var(--type-body); }
 .fund-measure > .fund-value { padding-right: var(--sp-2); white-space: nowrap; }
 .fund-figure { white-space: nowrap; }
-.fund-figure abbr.g::before { min-height: var(--fund-hit); }
+.fund-figure abbr.g::before { top: 50%; min-height: var(--fund-hit); height: 100%; transform: translateY(-50%); }
 .fund-value strong, .fund-value .budget-amount { font: var(--type-body); white-space: nowrap; }
 .fund-context { font: var(--type-meta); color: var(--ink); margin-top: var(--sp-1); }
 .fund-other, .fund-missing-line { --link: var(--muted); grid-column: 1 / -1; min-width: 0; font: var(--type-meta); color: var(--muted); }
@@ -2952,7 +2962,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         var li = el("li"), b = pickButton(j, "pick"), sw = statusSwatch(j.status); sw.setAttribute("aria-hidden", "true");
         b.appendChild(sw); b.appendChild(el("span", "pname", itemName(j))); b.setAttribute("aria-label", itemName(j) + ", " + LABEL[j.status]); li.appendChild(b);
         var inst = j.institute_id && I[j.institute_id];
-        if (inst && j.kind !== "supranational" && inst.short_name !== j.name) { var sn = el("span", "small"); sn.appendChild(instShort(inst)); li.appendChild(sn); } // the helper's full-name tooltip, also where the short form is cut off
+        if (inst && j.kind !== "supranational" && inst.short_name !== j.name) {
+          var sn = el("span", "small"), short = instShort(inst), text = el("span", null, short.textContent);
+          short.textContent = ""; short.appendChild(text); short.classList.add("region-short-name"); sn.appendChild(short); li.appendChild(sn);
+        } // the helper's full-name tooltip, also where the short form is cut off
         rows.appendChild(li);
       });
       if (!list.length) brief.textContent = "No institute or plan found";
