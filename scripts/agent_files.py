@@ -20,11 +20,9 @@ import re
 from urllib.parse import quote, urlsplit
 
 if __package__:
-    from .display import recent_publications
     from .versioning import release_metadata
     from .wordmark import WORDMARK_CSS, WORDMARK_HTML
 else:
-    from display import recent_publications
     from versioning import release_metadata
     from wordmark import WORDMARK_CSS, WORDMARK_HTML
 
@@ -439,6 +437,12 @@ def feed_entries(published: dict) -> list[dict]:
     Same-date order is developments, publications, releases; each keeps its descending permanent id
     order, with releases ordered by numeric version first. Publications are the page's selection (five, then the last 30 days), so the feed never floods readers with the back catalogue.
     """
+    # display imports the state page address from here, so this module imports display only when it runs.
+    if __package__:
+        from .display import recent_publications
+    else:
+        from display import recent_publications
+
     esc = lambda text: html.escape(text, quote=True)  # noqa: E731
     sources = {x["id"]: x for x in published.get("sources", [])}
     entries = []
