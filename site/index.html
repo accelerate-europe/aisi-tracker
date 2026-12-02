@@ -2595,6 +2595,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var order = SOURCE_ORDERS[j.id] = [], roles = {};
     var cite = citations(S, order, roles);
     function row(label, value, ids) {
+      if (label === "Status" && STATE_PAGES) return null; // a state page's head says the status (owner, 2 Dec 2026); skipped before citing, so numbering stays consecutive
       if (value == null || !(typeof value === "string" ? value : value.textContent).trim()) return null;
       var r = el("div", "row"); r.dataset.track = TRACK[label]; r.appendChild(el("div", "k", label));
       var v = el("div", "v"); if (typeof value === "string") v.appendChild(document.createTextNode(nonbreakingDates(pageCurrency(value)))); else v.appendChild(value);
@@ -2767,12 +2768,81 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     nameInstitutes(d.dataset.display.institute_names);
     return { m: m, S: S, I: I, J: J };
   }
+  var FUNCTION_WORDS = { not_found: "not found", not_coded: "not yet coded", blank: "Blank: no public text found; it may still be done" };
+  function functionMark(value, pip) { var span = el("span", "fn-mark fn-" + (value === "both" ? "activity" : value) + (pip ? " fn-pip" : "")); span.setAttribute("aria-hidden", "true"); return span; }
+  function stateBodyLines(j) {
+    // Working form until the schema pack decides the borderline wording; replace this function whole.
+    var lines = {}, bodies = {}, note = null;
+    if (j.institute_id) return { lines: lines, note: note };
+    (j.related_bodies || []).forEach(function (b) { bodies[b.id] = b; });
+    (j.claims || []).forEach(function (c) {
+      if (c.kind !== "function" || c.expired || !bodies[c.body_id]) return;
+      if (!lines[c.code]) lines[c.code] = [];
+      lines[c.code].push(j.name + ": " + bodies[c.body_id].name + ", " + (c.basis === "activity" ? "active" : "on record"));
+    });
+    note = el("p", "small running-text", "A line under a function names a body in " + j.name + "'s record that has it on record. A function without such a line makes no claim about " + j.name + ". Active: a source shows the body doing this work. On record: a quoted text in the record names this task for the body.");
+    return { lines: lines, note: note };
+  }
+  function statePeers(j, ids, R) {
+    // Python selects and orders the peers once; these cells reuse the long page's values and marks.
+    var out = el("div"), own = j.institute_id, vocab = R.m.vocabularies.function, bodyLines = stateBodyLines(j);
+    function table(label, cls) {
+      out.appendChild(el("h3", null, label));
+      var scroll = el("div", "state-scroll"); scroll.setAttribute("tabindex", "0"); scroll.setAttribute("role", "region"); scroll.setAttribute("aria-label", label);
+      var t = el("table", "state-table" + (cls ? " " + cls : "")); scroll.appendChild(t); out.appendChild(scroll); return t;
+    }
+    function heading(row, text, scope, cls) { var th = el("th", cls, text); th.setAttribute("scope", scope); row.appendChild(th); return th; }
+    var setup = table("How they are set up"), head = el("thead"), row = el("tr"), body = el("tbody");
+    ["State and institute", "Status", "Set up as", "Budget, as published", "Staff"].forEach(function (word) { heading(row, word, "col"); }); head.appendChild(row); setup.appendChild(head); setup.appendChild(body);
+    ids.forEach(function (id) {
+      var i = R.I[id], state = R.J[i.jurisdiction_id], fields = instituteFields(state, i), row = el("tr", id === own ? "state-own" : null);
+      var th = heading(row, "", "row"), link = el("a", null, state.name); link.href = state.page_path; th.appendChild(link);
+      th.appendChild(el("span", "small state-detail", i.name));
+      if (id === own) th.appendChild(el("span", "small state-detail", "This state"));
+      var status = el("td"); status.appendChild(statusMark(state.status));
+      if (state.status_since) status.appendChild(el("span", "small state-detail", "since " + fmtDate(state.status_since)));
+      row.appendChild(status);
+      ["Form", "Budget", "Staff"].forEach(function (label) {
+        var cell = el("td"), value = fields[label].known ? fields[label].value() : missing();
+        if (typeof value === "string") cell.textContent = nonbreakingDates(pageCurrency(value)); else cell.appendChild(value);
+        row.appendChild(cell);
+      });
+      body.appendChild(row);
+    });
+    var functions = table("What their institutes do", "state-functions"), legend = el("ul", "fn-legend state-legend"); legend.setAttribute("role", "list");
+    [["activity", ACTIVITY_WORDS.active], ["mandate", ACTIVITY_WORDS.assigned], ["not_found", FUNCTION_WORDS.blank]].forEach(function (item) {
+      var li = el("li"); if (item[0] !== "not_found") li.appendChild(functionMark(item[0])); li.appendChild(el("span", null, item[1])); legend.appendChild(li);
+    });
+    out.insertBefore(legend, functions.parentNode);
+    head = el("thead"); row = el("tr"); heading(row, "Function", "col");
+    ids.forEach(function (id) {
+      var i = R.I[id], th = heading(row, "", "col", id === own ? "state-own" : null), abbr = el("abbr", "g", i.jurisdiction_id); abbr.title = i.name; th.appendChild(abbr);
+      if (id === own) th.appendChild(el("span", "vh", ", this state"));
+    }); head.appendChild(row); functions.appendChild(head);
+    var codes = Object.keys(vocab).filter(function (code) { return !vocab[code].deprecated; }), groups = [];
+    codes.forEach(function (code) { if (groups.indexOf(vocab[code].group) < 0) groups.push(vocab[code].group); });
+    groups.forEach(function (group) {
+      var body = el("tbody"), groupRow = el("tr", "state-group"), th = heading(groupRow, group, "rowgroup"); th.setAttribute("colspan", ids.length + 1); body.appendChild(groupRow);
+      codes.filter(function (code) { return vocab[code].group === group; }).forEach(function (code) {
+        var row = el("tr"), th = heading(row, "", "row"), abbr = el("abbr", "g", vocab[code].label); abbr.title = vocab[code].summary; th.appendChild(abbr);
+        (bodyLines.lines[code] || []).forEach(function (line) { th.appendChild(el("span", "state-body-line", line)); });
+        ids.forEach(function (id) {
+          var entry = (R.I[id].functions || []).find(function (f) { return f.code === code; }), value = entry ? entry.value : "not_coded", cell = el("td", id === own ? "state-own" : null);
+          var coded = ["activity", "mandate", "both"].indexOf(value) >= 0;
+          if (coded) cell.appendChild(functionMark(value));
+          cell.appendChild(el("span", "vh", coded ? (value === "mandate" ? ACTIVITY_WORDS.assigned : ACTIVITY_WORDS.active) : FUNCTION_WORDS[value])); row.appendChild(cell);
+        }); body.appendChild(row);
+      }); functions.appendChild(body);
+    });
+    if (bodyLines.note) out.appendChild(bodyLines.note);
+    return out;
+  }
   // The build's state-page render (?prerender-states, scripts/prerender.py): each record as the long page saves its card, with the
-  // same passes over it, and every quote's body filled so the static page holds it. window.renderState(id) returns its HTML, its
-  // status label and mark, correction address and whether it is a mini card (whose page wraps it in "cards minis").
+  // same passes over it, and every quote's body filled so the static page holds it. window.renderState(id, peers) also returns
+  // the head's wording and peer tables so state_pages.py never copies the script's presentation rules.
   function renderStates(d) {
     var R = recordSetup(d), box = el("div", "cards"); $("entries").appendChild(box); // attached, so citation glue measures in the page's own styles
-    window.renderState = function (id) {
+    window.renderState = function (id, peers) {
       var j = R.J[id]; if (!j) throw new Error("no record " + id);
       box.className = j.status === "none_identified" ? "cards minis" : "cards";
       var card = recordCard(j, R.I, R.S, R.m, true); box.replaceChildren(card); // grouped, as on the long page: the page heading shows the status mark, so the card does not repeat it
@@ -2794,7 +2864,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         if (label) a.setAttribute("aria-label", label.replace(/, opens in a new tab$/, ""));
         if (described) a.setAttribute("aria-describedby", described); else a.removeAttribute("aria-describedby");
       });
-      return { html: card.outerHTML, status: LABEL[j.status], statusHtml: statusMark(j.status).outerHTML, correctionHref: correctionLink(j, R.m).href, minis: box.classList.contains("minis") };
+      return { html: card.outerHTML, status: LABEL[j.status], statusHtml: statusMark(j.status).outerHTML, correctionHref: correctionLink(j, R.m).href, minis: box.classList.contains("minis"),
+        summary: pageCurrency(j.summary || ""), confidence: STATUS_CONF[j.status_confidence] || "", latestText: pageCurrency(j.display && j.display.latest_development ? j.display.latest_development.texts[0] : ""), peersHtml: statePeers(j, peers || [], R).outerHTML };
     };
     ROOT.setAttribute("data-states-ready", "");
   }
@@ -3928,7 +3999,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         how: "We read each institute's founding, legal and plan texts and its own published work, and recorded a function only where a quote meets that function's test. {active}: a public text reports the institute doing it. {assigned}: a government text gives it the function. Last searched for every function: {date}. Each institute's values are in functions.csv and claims.csv under {data}.",
         since: "'Active since at least' is the date of the oldest published text in which we found this work. We leave the date out when we know of older work that we have not added yet.",
         data: "Data", caption: "Functions by institute", institute: "Institute", scroll_hint: "Scrolls sideways",
-        established: "Established", not_found: "not found", blank_legend: "Blank: no public text found; it may still be done", not_coded: "not yet coded",
+        established: "Established", not_found: FUNCTION_WORDS.not_found, blank_legend: FUNCTION_WORDS.blank, not_coded: FUNCTION_WORDS.not_coded,
         provisional: "The list of functions is provisional.",
         view_grid: "All {count} functions", view_grouped: "By group",
         show: "{country}, {institute}: show functions", phone_not_found: "No public text found; it may still be done"
@@ -3971,7 +4042,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         return box;
       }
       function columnClass(code) { var n = columns.indexOf(code); return "fn-column" + (n === 0 ? " fn-group-first" : vocab[columns[n - 1]].group !== vocab[code].group ? " fn-group-start" : ""); }
-      function mark(value, pip) { var span = el("span", "fn-mark fn-" + (value === "both" ? "activity" : value) + (pip ? " fn-pip" : "")); span.setAttribute("aria-hidden", "true"); return span; }
+      function mark(value, pip) { return functionMark(value, pip); }
       function pad() { var c = el("td", "fn-pad"); c.setAttribute("aria-hidden", "true"); return c; }
       function fnSummary() {
         var marked = codes.filter(function (c) { return counts[c]; }).sort(function (a, b) { return counts[b] - counts[a] || codes.indexOf(a) - codes.indexOf(b); });

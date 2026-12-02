@@ -1,6 +1,7 @@
 """Local page-event fixtures for caught and uncaught render failures."""
 
 import sys
+import json
 from types import SimpleNamespace
 from pathlib import Path
 
@@ -41,6 +42,29 @@ class Page:
 
     def content(self):
         return '<html data-prerendered><template id="page-template"></template></html>'
+
+
+def test_state_render_receives_python_peer_order(browser_fixture, monkeypatch, tmp_path):
+    data = {"jurisdictions": [
+        {"id": "GB", "name": "United Kingdom", "kind": "state", "europe_scope": True, "status": "established", "institute_id": "uk"},
+        {"id": "FR", "name": "France", "kind": "state", "europe_scope": True, "status": "established", "institute_id": "fr"},
+    ], "institutes": [{"id": "uk", "jurisdiction_id": "GB"}, {"id": "fr", "jurisdiction_id": "FR"}]}
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data/aisi.json").write_text(json.dumps(data))
+    page = Page([], rendered=True)
+    calls = []
+
+    def evaluate(expression, args):
+        calls.append((expression, args))
+        return {"html": "card " + args["id"]}
+
+    page.evaluate = evaluate
+    browser_fixture(page)
+    monkeypatch.setattr(prerender, "load_page", lambda *args: page)
+    result = prerender.render_pages(tmp_path, "fixture-chrome", ("GB", "FR"))
+    assert calls == [("args => window.renderState(args.id, args.peers)", {"id": "GB", "peers": ["uk", "fr"]}),
+                     ("args => window.renderState(args.id, args.peers)", {"id": "FR", "peers": ["fr", "uk"]})]
+    assert result.states == {"GB": {"html": "card GB"}, "FR": {"html": "card FR"}}
 
 
 @pytest.fixture

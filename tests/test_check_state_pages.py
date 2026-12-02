@@ -43,18 +43,26 @@ def built_state(tmp_path):
       <link rel="alternate" type="application/json" href="{api}">
       <link rel="stylesheet" href="{relative("assets/style.css")}?v=123#style">
       </head><body><header><div class="topbar">{WORDMARK_HTML}</div><a class="navtitle" href="{back}">Back to the tracker</a>
-      <div class="state-heading"><h1 id="state-name">United Kingdom</h1><span class="smark"><i class="sw st-established" aria-hidden="true"><svg><circle class="status-fill"></circle></svg></i><span>Established</span></span></div></header>
-      <main><div class="measure"><article class="card" id="c-gb" aria-labelledby="state-name"><a href="#c-gb">Record</a></article>
-      <p class="running-text"><a href="{api}" download>Download this record (JSON)</a>
+      </header><main><div class="measure"><div class="state-heading"><h1 id="state-name">United Kingdom</h1><span class="smark"><i class="sw st-established" aria-hidden="true"><svg><circle class="status-fill"></circle></svg></i><span>Established</span></span></div>
+      <section aria-labelledby="stands"><h2 id="stands">Where United Kingdom stands</h2><div class="row"><div class="k">Next step</div><div class="v">None on record.</div></div></section>
+      <section aria-labelledby="record"><h2 id="record">The record</h2><article class="card" id="c-gb" aria-labelledby="state-name"><a href="#c-gb">Record</a></article></section>
+      <section aria-labelledby="peers"><h2 id="peers">What peers set up</h2></section>
+      <section aria-labelledby="cite-share"><h2 id="cite-share">Cite and share</h2>
+      <p class="running-text state-links"><a href="{api}" download>Download this record (JSON)</a>
       <a href="mailto:editor@example.org">Suggest a correction</a>
       <a href="{back}">See it on the tracker</a><a href="{relative("method.html")}">Full method</a></p>
       <p class="cite running-text" id="cite">Citation. <a href="https://doi.org/10.5281/zenodo.123456">DOI</a></p>
-      </div></main><footer><div class="foot-id">{WORDMARK_HTML}<div id="foot"><p>Code: MIT</p></div></div></footer></body></html>''', encoding="utf-8")
+      </section></div></main><footer><div class="foot-id">{WORDMARK_HTML}<div id="foot"><p>Code: MIT</p></div></div></footer></body></html>''', encoding="utf-8")
     return tmp_path, data, path
 
 
 @pytest.mark.parametrize("change, problem", [
-    (lambda soup: soup.select_one("article").insert(0, soup.new_tag("h3")), "heading levels out of order"),
+    (lambda soup: soup.select_one("article").insert(0, soup.new_tag("h4")), "heading levels out of order"),
+    (lambda soup: soup.select_one("#peers").decompose(), "four state sections in order"),
+    (lambda soup: soup.select_one(".row").decompose(), "Next step row"),
+    (lambda soup: soup.main.append(soup.select_one(".state-links")), "link line must contain"),
+    (lambda soup: soup.header.append(soup.select_one(".state-heading")), "h1 inside main"),
+    (lambda soup: soup.select_one(".smark").decompose(), "status mark"),
     (lambda soup: soup.select_one("footer").decompose(), "expected one non-empty footer"),
 ])
 def test_state_page_frame_and_headings(built_state, change, problem):

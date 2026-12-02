@@ -28,7 +28,7 @@ from bs4 import BeautifulSoup
 
 from browser_lock import browser_slot
 from check_page import LOCALE, NOT_RUN, QuietHandler, browser_env, chrome_problem, find_chrome
-from state_pages import write_state_pages
+from state_pages import peer_set, write_state_pages
 
 WIDTH, HEIGHT = 1440, 900  # desktop; at other widths the page regroups its card rows before the data arrives
 TIMEOUT_MS = 60_000
@@ -108,11 +108,12 @@ def render_pages(dist: Path, chrome: str, record_ids: tuple[str, ...] = ()) -> R
                     states, per_page = {}, []
                     state_seconds = 0.0
                     if record_ids:
+                        published = json.loads((dist / "data/aisi.json").read_text(encoding="utf-8"))
                         started = time.perf_counter()
                         page = load_page(browser, base + "?prerender-states", "html[data-states-ready]")
                         for record_id in record_ids:
                             before = time.perf_counter()
-                            states[record_id] = page.evaluate("id => window.renderState(id)", record_id)
+                            states[record_id] = page.evaluate("args => window.renderState(args.id, args.peers)", {"id": record_id, "peers": peer_set(published, record_id)[0]})
                             per_page.append(time.perf_counter() - before)
                         state_seconds = time.perf_counter() - started
                     return RenderedPages(html, root_seconds, states, state_seconds, per_page)

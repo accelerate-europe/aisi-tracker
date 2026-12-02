@@ -24,6 +24,7 @@ READERS = (
     "scripts/summaries.py",
     "scripts/method_copy.py",
     "scripts/agent_files.py",
+    "scripts/state_pages.py",
 )
 
 

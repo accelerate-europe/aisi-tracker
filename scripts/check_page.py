@@ -676,8 +676,9 @@ USING_THE_DATA = "For programs and agents"
 
 
 PAGE_BYTES_BUDGET = 2_000_000  # search engines read only the first 2 MB of a page, so everything a reader should find must sit within it
-# About a tenth above the largest state page (GB, 119,289 bytes on 30 Nov 2026), as for non-map budgets below.
-STATE_PAGE_BYTES_BUDGET = 132_000
+# About a tenth above the largest state page (GB, 144,758 bytes on 2 Dec 2026, with the peers tables), as for non-map
+# budgets below; raised from 132,000 with the owner's approval of 2 Dec 2026.
+STATE_PAGE_BYTES_BUDGET = 160_000
 # What a first visit downloads, in gzip bytes (level 6, as the host compresses text; woff2 counts as stored). Budgets,
 # not timings, so the check is deterministic: a saved map drawing past its budget, or the data the page reads, or the
 # whole first load, fails the gate and asks for a decision instead of slowing the first screen unnoticed. Set about a
@@ -13614,7 +13615,7 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         if len(icons) != 1 or target(icons[0].get("href")) != dist / "favicon.svg" or not (dist / "favicon.svg").is_file():
             problem("expected one favicon link resolving to favicon.svg")
         api = f"{api_root(data)}/jurisdictions/{record['id']}.json"
-        for selector in ('link[rel="alternate"][type="application/json"]', 'main > .measure > p.running-text:not(.cite) > a[download]'):
+        for selector in ('link[rel="alternate"][type="application/json"]', 'section[aria-labelledby="cite-share"] .state-links > a[download]'):
             nodes = soup.select(selector)
             if len(nodes) != 1 or target(nodes[0].get("href")) != dist / api or not (dist / api).is_file():
                 problem(f"{selector} must appear once and resolve to {api}")
@@ -13625,6 +13626,12 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
             marks = headings[0].parent.select(":scope > .smark")
             if len(marks) != 1 or marks[0].get_text(strip=True) != label:
                 problem(f"expected status mark {label!r} beside h1")
+        if [h.get_text(strip=True) for h in soup.select("main h2")] != [f"Where {record['name']} stands", "The record", "What peers set up", "Cite and share"]:
+            problem("expected the four state sections in order")
+        if len(soup.select("main h1")) != 1:
+            problem("expected h1 inside main")
+        if [n.get_text(strip=True) for n in soup.select('section[aria-labelledby="stands"] .k')].count("Next step") != 1:
+            problem("expected one Next step row in Where it stands")
         # Heading order: the h1 comes first and no level is skipped going down (screen readers navigate by it).
         levels = [int(h.name[1]) for h in soup.find_all(re.compile(r"^h[1-6]$"))]
         if levels[:1] != [1] or any(b - a > 1 for a, b in zip(levels, levels[1:])):
@@ -13640,7 +13647,7 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         code = record["id"].lower()
         if len(soup.find_all(id=f"c-{code}")) != 1:
             problem(f"expected one #c-{code} record")
-        links = soup.select("main > .measure > p.running-text:not(.cite) > a")
+        links = soup.select('section[aria-labelledby="cite-share"] .state-links > a')
         if [a.get_text(strip=True) for a in links] != ["Download this record (JSON)", "Suggest a correction", "See it on the tracker", "Full method"]:
             problem("link line must contain download, Suggest a correction, See it on the tracker, Full method in order")
         else:
