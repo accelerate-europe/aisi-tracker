@@ -225,16 +225,22 @@ def rendered(tmp_path):
     return BeautifulSoup(html, "html.parser"), data, dist
 
 
-@pytest.mark.parametrize("region", ["Europe", "Americas", "Asia", "Africa", "Oceania", "World"])
-def test_headline_definition_term_required_in_every_region(region):
+@pytest.fixture
+def headline_definitions():
     data = {"dataset": {"definition": "The institute definition.", "status_definitions": {}}}
-    html = '<p id="headline">' + "".join(
-        f'<span class="hl-version" data-region="{name}"><a class="g" href="#definition" aria-description="The institute definition." data-tip-link="Read the definition">AI\u00a0Security Institute</a></span>'
+    short = 'A "short" definition; for the EU.'
+    html = f'<script>var DEFINITION_SHORT = {json.dumps(short)};</script><p id="headline">' + "".join(
+        f'<span class="hl-version" data-region="{name}"><a class="g" href="#definition" aria-description="{escape(short)}" data-tip-link="Read the definition">AI\u00a0Security Institute</a></span>'
         for name in ("Europe", "Americas", "Asia", "Africa", "Oceania", "World")
     ) + '</p><section id="method-sec"><div class="section-body"><p id="definition">The institute definition. <a href="method.html#qualifying-body">The test in detail</a></p></div></section>'
-    soup = BeautifulSoup(html, "html.parser")
+    return BeautifulSoup(html, "html.parser"), data
+
+
+@pytest.mark.parametrize("region", ["Europe", "Americas", "Asia", "Africa", "Oceania", "World"])
+def test_headline_definition_term_required_in_every_region(headline_definitions, region):
+    soup, data = headline_definitions
     assert check_page.check_supporting_text(soup, data) == []
-    for attr, value in (("href", "#wrong"), ("class", ""), ("aria-description", "Wrong definition."), ("data-tip-link", "Wrong destination label"), ("tabindex", "-1")):
+    for attr, value in (("href", "#wrong"), ("class", ""), ("aria-description", "Wrong definition."), ("aria-description", data["dataset"]["definition"]), ("data-tip-link", "Wrong destination label"), ("tabindex", "-1")):
         broken = copy.deepcopy(soup)
         broken.select_one(f'[data-region="{region}"] a')[attr] = value
         assert any(f"headline {region}:" in error for error in check_page.check_supporting_text(broken, data))
@@ -244,6 +250,44 @@ def test_headline_definition_term_required_in_every_region(region):
     broken = copy.deepcopy(soup)
     broken.select_one(f'[data-region="{region}"] a').string = "AI Security Institute"
     assert any(f"headline {region}:" in error for error in check_page.check_supporting_text(broken, data))
+    broken = copy.deepcopy(soup)
+    link = broken.select_one(f'[data-region="{region}"] a')
+    link.insert_after(copy.deepcopy(link))
+    assert any(f"headline {region}:" in error for error in check_page.check_supporting_text(broken, data))
+
+
+@pytest.mark.parametrize("short", ["", " \n ", "The institute definition.", " The  institute definition.\n"])
+def test_short_definition_cannot_be_empty_or_repeat_the_full_definition(headline_definitions, short):
+    soup, data = headline_definitions
+    soup.script.string = f"var DEFINITION_SHORT = {json.dumps(short)};"
+    for link in soup.select("#headline a"):
+        link["aria-description"] = short
+    errors = check_page.check_supporting_text(soup, data)
+    assert errors == ["headline: DEFINITION_SHORT must " + ("be non-empty" if not short.strip() else "differ from dataset.definition")]
+
+
+@pytest.mark.parametrize("declaration", ["", 'var DEFINITION_SHORT = null;',
+    'var DEFINITION_SHORT = "one";\nvar DEFINITION_SHORT = "two";', r'var DEFINITION_SHORT = "\x41";'])
+def test_short_definition_requires_one_valid_page_constant(headline_definitions, declaration):
+    soup, data = headline_definitions
+    soup.script.string = declaration
+    assert any("DEFINITION_SHORT must" in error for error in check_page.check_supporting_text(soup, data))
+
+
+def test_method_still_requires_the_full_definition(headline_definitions):
+    soup, data = headline_definitions
+    short, errors = check_page.headline_definition_short(soup, data)
+    assert errors == []
+    soup.select_one("#definition").contents[0].replace_with(short + " ")
+    assert check_page.check_supporting_text(soup, data) == ["Method does not open with dataset.definition as the first paragraph of its body"]
+
+
+def test_page_short_definition_has_one_home_and_differs_from_dataset():
+    page = BeautifulSoup((ROOT / "site/index.html").read_text(encoding="utf-8"), "html.parser")
+    data = json.loads((ROOT / "data/aisi.json").read_text(encoding="utf-8"))
+    short, errors = check_page.headline_definition_short(page, data)
+    assert errors == []
+    assert short.strip()
 
 
 def errors_for(rendered):

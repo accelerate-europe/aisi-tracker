@@ -3082,17 +3082,35 @@ def check_figure_grades(soup, data: dict) -> list[str]:
     return errors
 
 
-def check_supporting_text(soup, data: dict) -> list[str]:
-    """The headline links to the institute definition; Method shows the dataset definitions."""
+def headline_definition_short(soup, data: dict) -> tuple[str, list[str]]:
+    """Read the owner copy from the checked page, so saved and live checks use its one home."""
+    values = [value for script in soup.find_all("script", src=False)
+              for value in re.findall(r'^\s*var DEFINITION_SHORT\s*=\s*("(?:[^"\\]|\\.)*");\s*$', script.string or "", re.M)]
+    if len(values) != 1:
+        return "", ["headline: DEFINITION_SHORT must be declared once as a JSON string"]
+    try:
+        text = json.loads(values[0])
+    except json.JSONDecodeError:
+        return "", ["headline: DEFINITION_SHORT must be a valid JSON string"]
     errors = []
+    if not text.strip():
+        errors.append("headline: DEFINITION_SHORT must be non-empty")
+    if " ".join(text.split()) == " ".join(data["dataset"]["definition"].split()):
+        errors.append("headline: DEFINITION_SHORT must differ from dataset.definition")
+    return text, errors
+
+
+def check_supporting_text(soup, data: dict) -> list[str]:
+    """The headline offers the short definition; Method keeps the full dataset definitions."""
+    short, errors = headline_definition_short(soup, data)
     for region in HEADLINE_WORDS:
         version = soup.select_one(f'#headline .hl-version[data-region="{region}"]')
         links = version.select('a.g[href="#definition"]') if version else []
         if (len(links) != 1 or links[0].get_text() != "AI\u00a0Security Institute"
-                or tip_of(links[0]) != data["dataset"]["definition"]
+                or tip_of(links[0]) != short
                 or links[0].get("data-tip-link") != "Read the definition"
                 or links[0].get("tabindex", "0") != "0" or soup.find(id="definition") is None):
-            errors.append(f"headline {region}: the institute term must be a focusable glossary link to #definition with dataset.definition and 'Read the definition' in its tip")
+            errors.append(f"headline {region}: the institute term must be a focusable glossary link to #definition with DEFINITION_SHORT and 'Read the definition' in its tip")
     full = soup.select_one("#method-sec .section-body > #definition:first-child")
     links = full.select("a") if full else []
     texts = [t for t in full.find_all(string=True) if t.strip()] if full else []
@@ -4456,7 +4474,7 @@ WIDTH_GEOMETRY = {
     ('.fn-table td[data-value="not_coded"]::before', "width", ".8rem"): "dash matches the function glyph width",
     (".fn-pip", "width", "8px"): "phone pip geometry, paired with its height",
     (".fn-phone .fn-pip", "width", "7px"): "narrowest phones' pip geometry, paired with its height",
-    ("#tip", "max-width", "min(var(--tooltip-width), calc(100vw - var(--sp-7)))"): "tooltip stays within the viewport with its token gutter",
+    ("#tip", "max-width", "min(var(--tooltip-width), calc(100vw - var(--sp-7)))"): "tooltip's preferred width stays within the viewport with its token gutter",
     (".palette", "width", "min(var(--palette-width), calc(100vw - 2 * var(--sp-4)))"): "palette stays within the viewport with its token gutters",
     (".fn-column-group::after", "width", "100%"): "group rule spans its tracks; there is no gutter between groups",
     (".bar-value", "min-width", "min(var(--bar-min), 100%)"): "minimum visible bar never exceeds its track",
@@ -6160,6 +6178,8 @@ def check_headline_definition(browser, base_url: str, data: dict) -> list[str]:
                 page.evaluate("document.fonts.ready")
                 term = page.locator(selector)
                 label = f"headline definition {width}px {theme}"
+                short, definition_errors = headline_definition_short(BeautifulSoup(page.content(), "html.parser"), data)
+                errors.extend(f"{label}: {error}" for error in definition_errors)
                 if term.count() != 1:
                     errors.append(f"{label}: no single definition term in the current headline")
                     continue
@@ -6175,8 +6195,8 @@ def check_headline_definition(browser, base_url: str, data: dict) -> list[str]:
                         errors.append(f"{label}: {action} does not open the definition tip")
                         continue
                     text = tip.evaluate("n => [...n.childNodes].filter(c => c.nodeType === Node.TEXT_NODE).map(c => c.textContent).join('')")
-                    if text != data["dataset"]["definition"] or link.count() != 1 or link.inner_text() != "Read the definition":
-                        errors.append(f"{label}: {action} tip lacks dataset.definition or its 'Read the definition' link")
+                    if text != short or link.count() != 1 or link.inner_text() != "Read the definition":
+                        errors.append(f"{label}: {action} tip lacks DEFINITION_SHORT or its 'Read the definition' link")
                         continue
                     if page.evaluate("location.hash") == "#definition":
                         errors.append(f"{label}: {action} follows the term before the tip link is used")
