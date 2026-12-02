@@ -14714,11 +14714,11 @@
       "name": "Russia",
       "kind": "state",
       "institute_id": null,
-      "summary": "No qualifying institute identified. Law 243-FZ of 26 July 2026 supports the development of AI technologies. A press report of August 2026 says draft by-laws would have accredited labs check large models seeking national or sovereign status for compliance with Russian law and traditional values, with the digital ministry deciding on the status. This is a compliance check for a voluntary status, not a safety-evaluation institute.",
+      "summary": "No qualifying institute identified. Law 243-FZ of 26 July 2026 supports the development of AI technologies. A press report of August 2026 says that, while preparing by-laws, the digital ministry is discussing a scheme under which accredited labs would check large models seeking national or sovereign status for compliance with Russian law and traditional values, with the digital ministry deciding on the status. This is a compliance check for a voluntary status, not a safety-evaluation institute.",
       "related_bodies": [
         {
           "name": "Ministry of Digital Development: draft model-check scheme",
-          "role": "According to a single press source, the draft provides for accredited-lab checks of models seeking national or sovereign status, for legal and values compliance, and the package of documents was still being agreed as of August 2026.",
+          "role": "According to a single press source, the ministry is discussing, while preparing by-laws, a scheme under which accredited labs would check models seeking national or sovereign status for legal and values compliance; the package was still being agreed as of August 2026.",
           "counts_as_aisi": false,
           "source_ids": [
             "ru-antimalware"
@@ -53712,6 +53712,78 @@
             ]
           ],
           "gloss": "to independent testing laboratories, which will check them for compliance with legislation and traditional spiritual and moral values.",
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "Возможную схему Минцифры обсуждает с бизнесом при подготовке подзаконных актов.",
+          "gloss": "The digital ministry is discussing the possible scheme with business while preparing by-laws.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "RU"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-68b029876974523b87b1fdbeaeea6678"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "только модели, претендующие на статус национальных или суверенных",
+          "gloss": "only models seeking national or sovereign status",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "RU"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-68b029876974523b87b1fdbeaeea6678"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "несколько лабораторий, прошедших аккредитацию",
+          "gloss": "several laboratories that have passed accreditation",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "RU"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-68b029876974523b87b1fdbeaeea6678"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "В Минцифры подчёркивают, что пакет документов ещё согласовывается.",
+          "gloss": "The digital ministry stresses that the package of documents is still being agreed.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "RU"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-68b029876974523b87b1fdbeaeea6678"
+              },
+              "role"
+            ]
+          ],
           "accessed": "2026-10-17"
         }
       ],
