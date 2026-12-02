@@ -223,7 +223,7 @@ def orientation(published: dict) -> list[tuple[str, str]]:
          "The claims behind a value (`claim_ids`) list assignments in authored order, then live activity newest first (undated last, ties in authored order), then expired activity in authored order; `since` is the earliest live activity date unless any is undated, and `newest` names the first live activity claim. A function claim on a jurisdiction is about the related body its `body_id` names. "
          "The functions and their code list are provisional (`dataset.provisional`): codes may be added, split, renamed or removed in a minor version, "
          "and a retired code stays in the list with `deprecated` and `replaced_by`."),
-        ("News", "Developments and Publications, the two parts of the News section, share one Atom feed (`feed.xml`) with releases. "
+        ("News", "Developments and Publications, the two items in the News group, share one Atom feed (`feed.xml`) with releases. "
          "Developments downloads as `data/news.csv`; Publications links the full output catalogue, `data/outputs.csv`. "
          "Publication feed entries use institutional credit dates and permanent institute-and-lineage IDs."),
         ("Licence", f"Code: MIT (`LICENSE`). Data, page text and documentation: {dataset['license']} "

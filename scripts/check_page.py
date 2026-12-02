@@ -3113,18 +3113,44 @@ def check_supporting_text(soup, data: dict) -> list[str]:
 
 
 # Section bar, in reader order (decisions: section bar order): each item stands for a group of sections and links to
-# its first; an item is current while any of its sections is. Rows follow Sticky reading heads, including subsections.
+# its first; an item is current while any of its sections is. Item wording follows the page's Headings principle.
 SECTION_BAR = (
     ("Map", ("map",)),
     ("Compare", ("functions", "testing", "set-up", "funding")),
-    ("News", ("news",)),
+    ("News", ("developments", "publications")),
     ("States", ("europe", "world")),
     ("Data", ("data", "method")),
 )
-GROUP_ROWS = {"Compare": (("Functions", "functions"), ("Testing", "testing"), ("Set-up", "set-up"), ("Funding", "funding")),
-              "News": (("Developments", "developments"), ("Publications", "publications")),
-              "States": (("Europe", "europe"), ("The world", "world")), "Data": (("Downloads", "data"), ("Method", "method"))}
-SECTION_HEADINGS = ("map", "functions", "testing", "set-up", "funding", "news", "europe", "world", "data", "method")
+GROUP_ITEMS = json.loads(re.search(r"var GROUP_ITEMS = (\[.*?\]);", (ROOT / "site/index.html").read_text(encoding="utf-8"), re.S)[1])
+GROUP_ROWS = {group["label"]: tuple((item["label"], item["id"]) for item in group["items"]) for group in GROUP_ITEMS}
+SECTION_HEADINGS = ("map", *(item["id"] for group in GROUP_ITEMS for item in group["items"]))
+
+
+def item_heading_errors(soup) -> list[str]:
+    """One direct heading at each item's start, with both names checked against the page's wording list."""
+    errors = []
+    for group in GROUP_ITEMS:
+        boxes = soup.select(f'main .group[data-group="{group["label"]}"]')
+        if len(boxes) != 1:
+            errors.append(f'{group["label"]}: expected one group container, got {len(boxes)}')
+            continue
+        box = boxes[0]
+        sections = box.select(":scope > section")
+        ids = [item["id"] for item in group["items"]]
+        if [section.get("aria-labelledby") for section in sections] != ids:
+            errors.append(f'{group["label"]}: item sections do not match GROUP_ITEMS in order')
+        links = box.select(":scope > .group-nav .group-links > a")
+        if [(a.get("href"), a.get_text(" ", strip=True)) for a in links] != [("#" + item["id"], item["label"]) for item in group["items"]]:
+            errors.append(f'{group["label"]}: row labels do not match GROUP_ITEMS')
+        for item in group["items"]:
+            matches = box.select(f'section[aria-labelledby="{item["id"]}"]')
+            section = matches[0] if len(matches) == 1 else None
+            headings = section.select("h2") if section else []
+            if len(headings) != 1 or section.find(recursive=False) != headings[0] or headings[0].get("id") != item["id"]:
+                errors.append(f'{item["id"]}: needs exactly one h2 at the start of its item')
+            elif headings[0].get_text(" ", strip=True) != item["heading"]:
+                errors.append(f'{item["id"]}: heading does not match GROUP_ITEMS')
+    return errors
 
 
 def check_navigation_markup(soup) -> list[str]:
@@ -3150,16 +3176,20 @@ def check_section_bar(soup) -> list[str]:
     # The groups and the sections they hold, in order, each with a visible label; the labels' wording is reviewed.
     errors = [] if got == list(SECTION_BAR) else [f"section bar holds {got}, expected {list(SECTION_BAR)}"]
     errors += check_navigation_markup(soup)
-    errors += [f"section bar item {a.get_text(strip=True)} links {a.get('href')}, not its first section" for a in links if a.get("href") != "#" + a.get("data-sections", " ").split()[0]]
+    errors += item_heading_errors(soup)
+    anchors = {"Map": "map", **{g["label"]: g["anchor"] for g in GROUP_ITEMS}}
+    errors += [f"section bar item {a.get_text(strip=True)} links {a.get('href')}, not its group anchor" for a in links if a.get("href") != "#" + anchors.get(a.get_text(strip=True), "")]
     errors += [f"h2 heading #{key} is missing or empty" for key in SECTION_HEADINGS if not (node := soup.find("h2", id=key)) or not node.get_text(" ", strip=True)]
+    if tuple(h.get("id") for h in soup.select("main h2")) != SECTION_HEADINGS:
+        errors.append("the h2 outline must contain only Map and the group-row items in order")
     if tuple(s.get("aria-labelledby") for s in soup.select("main section")) != SECTION_HEADINGS:
-        errors.append("sections must follow the bar, with one News section for both subsections")
+        errors.append("sections must follow the bar, with one h2 per group-row item")
     # The sections follow the bar: each group's sections exist and come after the ones before them in the page.
     order = {id(node): n for n, node in enumerate(soup.find_all(True))}
     keys = [key for _, members in SECTION_BAR for key in members]
     found = [(key, order[id(node)]) for key in keys if (node := soup.find(id=key)) is not None]
     errors += [f"section bar: #{b[0]} comes before #{a[0]} in the page" for a, b in zip(found, found[1:]) if b[1] < a[1]]
-    # One row before each group's first section, even when its links target h3s within that section.
+    # One row before each group's first item.
     rows = soup.select("main nav.group-nav")
     if len(rows) != len(GROUP_ROWS):
         errors.append(f"{len(rows)} group rows, expected {len(GROUP_ROWS)}")
@@ -3937,7 +3967,7 @@ def expected_publications(data: dict, *, window: bool = True) -> list[dict]:
 def check_update_links(soup) -> list[str]:
     errors = []
     for section, prefix, filename in (("development-section", "news", "news.csv"), ("publication-section", "publications", "outputs.csv")):
-        links = soup.select(f'section[aria-labelledby="news"] > .section-body > #{section} > .section-foot a')
+        links = soup.select(f'.group#news > section#{section} > .section-body > .section-foot a')
         if [(a.get("id"), a.get("href"), a.get("download")) for a in links] != [(prefix + "-feed", "feed.xml", None), (prefix + "-download", "data/" + filename, filename)]:
             errors.append(f"{section}: foot row must link the feed then its own {filename} download")
         if links and not all(word in links[0].get("data-tip", "").lower() for word in ("developments", "publications", "releases")):
@@ -3949,41 +3979,42 @@ def check_update_links(soup) -> list[str]:
 
 
 def check_publications(soup, data: dict, *, expanded: bool = False) -> list[str]:
-    """One News section with two labelled subsections; Publications keeps its exact selection and counted fold."""
-    errors = []
+    """Two News items with peer h2s; Publications keeps its exact selection and counted fold."""
+    errors = item_heading_errors(soup)
     expected = expected_publications(data)
     if data["dataset"].get("display", {}).get("publications") != expected:
         errors.append("Publications published selection differs from canonical credited outputs")
-    news = soup.select_one('section[aria-labelledby="news"]')
+    news = soup.select_one('.group#news[data-group="News"]')
     if not news:
-        return errors + ["News section is missing"]
-    title = news.select_one(":scope > .section-label > h2#news")
-    body = news.select_one(":scope > .section-body")
-    wrapper = news.parent
-    rows = wrapper.select(":scope > nav.group-nav")
-    if not title or title.get_text(strip=True) != "News" or news.select(".group-nav, section") or "group" not in wrapper.get("class", []) or len(rows) != 1 or wrapper.select(":scope > section") != [news]:
-        errors.append("News must be one section headed News in its group, with one preceding group row and no nested sections")
-    elif news.find_previous_sibling() != rows[0] or rows[0].get("aria-label") != "News sections" or [(a.get_text(strip=True), a.get("href")) for a in rows[0].select(".group-links > a")] != [(text, "#" + key) for text, key in GROUP_ROWS["News"]]:
+        return errors + ["News group is missing"]
+    rows = news.select(":scope > nav.group-nav")
+    # The complete direct-child sequence: the row, then the two items, and nothing between or after them.
+    children = [(n.name, n.get("id")) for n in news.find_all(recursive=False)]
+    if len(rows) != 1 or children != [("nav", rows[0].get("id")), ("section", "development-section"), ("section", "publication-section")] or news.select("section section"):
+        errors.append("News must hold one preceding group row, then Developments and Publications as peer items")
+    elif rows[0].get("aria-label") != "News sections" or [(a.get_text(strip=True), a.get("href")) for a in rows[0].select(".group-links > a")] != [(text, "#" + key) for text, key in GROUP_ROWS["News"]]:
         errors.append("News row must link Developments then Publications with the shared markup and accessible name")
-    if not body or [(n.name, n.get("id")) for n in body.find_all(recursive=False)] != [("div", "development-section"), ("div", "publication-section")]:
-        errors.append("News body must contain Developments then Publications as its two subsections")
     for identity, anchor, list_id, control_id in (("development-section", "developments", "development-list", "developments-more"),
                                                 ("publication-section", "publications", "publication-list", "publications-more")):
-        group = body.select_one(f":scope > div.statusgroup#{identity}") if body else None
-        children = group.find_all(recursive=False) if group else []
-        if [(n.name, n.get("id")) for n in children] != [("h3", anchor), ("ol", list_id), ("button", control_id), ("div", None)] or "section-foot" not in children[-1].get("class", []):
-            errors.append(f"{identity}: needs the shared statusgroup style, h3, list, fold control and foot row in order")
-    section = body.select_one(":scope > #publication-section") if body else None
+        section = news.select_one(f":scope > section#{identity}")
+        children = section.find_all(recursive=False) if section else []
+        body = section.select_one(":scope > .section-body") if section else None
+        if [(n.name, n.get("id")) for n in children] != [("h2", anchor), ("div", None)] or not body:
+            errors.append(f"{identity}: needs h2 then section-body in order")
+        children = body.find_all(recursive=False) if body else []
+        if [(n.name, n.get("id")) for n in children] != [("ol", list_id), ("button", control_id), ("div", None)] or "section-foot" not in children[-1].get("class", []):
+            errors.append(f"{identity}: needs list, fold control and foot row in order")
+    section = news.select_one(":scope > section#publication-section")
     if not section:
-        return errors + ["Publications subsection is missing"]
-    heading = section.select_one(":scope > h3#publications")
+        return errors + ["Publications item is missing"]
+    heading = section.select_one(":scope > h2#publications")
     tip = heading.select_one("abbr.g") if heading else None
     if not heading or heading.get_text(strip=True) != "Publications" or not tip or tip.get_text(strip=True) != "Publications" or tip.get("tabindex") != "0" or heading.select(".info") or not tip.get("aria-description", "").startswith("Reports, evaluations, tools and other work credited to an institute by name") or len(re.findall(r"[.!?](?:\s|$)", tip.get("aria-description", ""))) > 2:
         errors.append("Publications needs its heading word as a term carrying the short definition")
-    development_heading = body.select_one("#development-section > h3#developments")
-    tab = soup.select_one('.secnav a[data-sections="news"][href="#news"]')
+    development_heading = news.select_one("#development-section > h2#developments")
+    tab = soup.select_one('.secnav a[data-sections="developments publications"][href="#news"]')
     if not development_heading or development_heading.get_text(strip=True) != "Developments" or not tab or tab.get_text(strip=True) != "News":
-        errors.append("News tab must target #news and Developments must carry #developments on its h3")
+        errors.append("News tab must target #news and Developments must carry #developments on its h2")
     rows = section.select("#publication-list > li")
     if len(rows) != len(expected):
         errors.append(f"Publications has {len(rows)} rows, expected {len(expected)}")
@@ -4170,7 +4201,7 @@ INFO_TARGET_JS = """
       samples++;
       const hit=document.elementFromPoint(x,y), own=hit && (hit===node || node.contains(hit));
       // Snapshot checks can leave menus open or scroll beneath sticky headings. The centred-scroll job permits no overlays.
-      const overlay=!own && hit && hit.closest('.secnav, .section-label, #tip, .popover');
+      const overlay=!own && hit && hit.closest('.secnav, .group-nav, #tip, .popover');
       if (allowOverlays && overlay && ['sticky','fixed','absolute'].includes(getComputedStyle(overlay).position)) { covered++; continue; }
       // Only a neighbouring control's actual box may take precedence, never arbitrary overlaid content.
       const neighbours=controls.filter(n=>n.rects.some(r=>x>=r.left && x<r.right && y>=r.top && y<r.bottom));
@@ -4316,7 +4347,7 @@ def check_citations(page) -> list[str]:
         + """
       const errors = [];
       const stickyOverlay = hit => {
-        const overlay = hit && hit.closest('.secnav, .section-label');
+        const overlay = hit && hit.closest('.secnav, .group-nav');
         return overlay && ['sticky', 'fixed'].includes(getComputedStyle(overlay).position);
       };
       const otherLinks = [...document.querySelectorAll('a[href]:not(.cn), abbr.g, summary, button:not(.cite-group)')].filter(visible).map(link => {
@@ -4369,7 +4400,7 @@ def check_citations(page) -> list[str]:
           for (const [name, y] of [['centre', (p.top+p.bottom)/2], ['upper extension', p.top+1], ['lower extension', p.bottom-1]]) {
             if (!onScreen(a, x, y)) continue;
             const hit = document.elementFromPoint(x, y);
-            // Sticky navigation/section headings legitimately cover content at
+            // Sticky navigation rows legitimately cover content at
             // a scrolled snapshot. Keep reporting every other obstruction.
             if (stickyOverlay(hit) || (hit && hit.closest('#tip'))) continue; // a tooltip left open by an earlier step is a floating surface, not layout
             if (hit !== a && !a.contains(hit)) errors.push(`citation ${a.textContent} ${name} hits ${hit ? hit.tagName.toLowerCase() + '.' + hit.className : 'nothing'}`);
@@ -4407,7 +4438,6 @@ VIEWPORT_BOUNDARIES = {
     "640px": "phone forms and single-column cards",
     "700px": "short navigation title",
     "1100px": "stacked map and two-column cards",
-    "1280px": "section heading above content below this width; sticky column from here",
 }
 CONTAINER_BOUNDARIES = {"funding": "40rem"}  # inline identity, bounded bars and equal flexible figures
 WIDTH_GEOMETRY = {
@@ -4976,10 +5006,29 @@ REREAD_MEASURE_JS = """() => {
 }"""
 
 
+CONTENT_GRID_JS = """() => {
+  const errors = [];
+  for (const section of document.querySelectorAll('main section')) {
+    if (section.matches('.first')) continue; // Map keeps its visually hidden heading and its own layout.
+    const h = section.querySelector(':scope > h2'), body = section.querySelector(':scope > .section-body');
+    const name = section.getAttribute('aria-labelledby');
+    if (!h || !body || !h.getClientRects().length) { errors.push(name + ': missing heading or body'); continue; }
+    const l = h.getBoundingClientRect(), b = body.getBoundingClientRect(), measure = section.closest('.measure').getBoundingClientRect();
+    if (!['static', 'relative'].includes(getComputedStyle(h).position) || l.bottom > b.top + 1 || Math.abs(l.left - b.left) > 1)
+      errors.push(name + ': section heading is not in flow above its body');
+    if ([l, b].some(r => Math.abs(r.left - measure.left) > 1 || Math.abs(r.right - measure.right) > 1))
+      errors.push(name + ': heading and body do not fill the page measure');
+    const range = document.createRange(); range.selectNodeContents(h);
+    if ([...range.getClientRects()].some(t => t.left < l.left - 1 || t.right > l.right + 1)) errors.push(name + ': heading text runs outside the content width');
+  }
+  return errors;
+}"""
+
+
 def check_content_grid(browser, base_url: str) -> list[str]:
-    """Heading placement across 1280px and the 1000px table fit/scroll state."""
+    """Full-width stacked headings and bodies, plus the 1000px table fit/scroll state."""
     errors = []
-    for width in (1000, 1100, 1101, 1120, 1200, 1279, 1280, 1920):
+    for width in (320, 390, 1000, 1100, 1101, 1120, 1200, 1279, 1280, 1920):
         page = browser.new_page(viewport={"width": width, "height": 1000})
         try:
             hydrated(page, base_url)
@@ -4990,25 +5039,7 @@ def check_content_grid(browser, base_url: str) -> list[str]:
               document.querySelectorAll('details').forEach(n => n.open = true);
             }""")
             page.evaluate("async () => { await document.fonts.ready; await new Promise(requestAnimationFrame); }")
-            headings = page.evaluate("""() => {
-              const errors = [];
-              for (const section of document.querySelectorAll('main section')) {
-                const label = section.querySelector(':scope > .section-label'), body = section.querySelector(':scope > .section-body');
-                if (!label || !body || !label.getClientRects().length) continue;
-                const name = section.getAttribute('aria-labelledby'), l = label.getBoundingClientRect(), b = body.getBoundingClientRect();
-                if (innerWidth < 1280) {
-                  if (getComputedStyle(label).position !== 'static' || l.bottom > b.top + 1 || Math.abs(l.left - b.left) > 1)
-                    errors.push(name + ': section heading is not static above its body');
-                } else if (getComputedStyle(label).position !== 'sticky' || l.right > b.left + 1 || l.top < b.top - 1 || l.top > b.bottom) { // a pinned heading sits below its body's top once the page scrolls
-                  errors.push(name + ': section heading is not a sticky column beside its body');
-                } else {
-                  // The heading's text stays inside its column: a long single word ("Developments") must not run into the body.
-                  const h = label.querySelector('h2'), range = document.createRange();
-                  if (h) { range.selectNodeContents(h); const t = range.getBoundingClientRect(); if (t.right > l.right + 1) errors.push(name + ': section heading runs ' + Math.round(t.right - l.right) + 'px past its column'); }
-                }
-              }
-              return errors;
-            }""")
+            headings = page.evaluate(CONTENT_GRID_JS)
             errors.extend(f"{width}px: {e}" for e in headings)
             if width == 1000:
                 found = page.evaluate("""() => {
@@ -5023,8 +5054,107 @@ def check_content_grid(browser, base_url: str) -> list[str]:
                   return errors;
                 }""")
                 errors.extend(f"{width}px: {e}" for e in found)
+            page.goto(base_url + "method.html", wait_until="load")
+            page.evaluate("document.fonts.ready")
+            errors.extend(f"method.html {width}px: {e}" for e in page.evaluate(CONTENT_GRID_JS))
         finally:
             page.close()
+    return errors
+
+
+ITEM_HEADINGS_SCAN_JS = r"""async groups => {
+  const errors = new Set(), rect = n => n.getBoundingClientRect();
+  const frame = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  const move = async y => { scrollTo(0, y); await frame(); };
+  const boxes = groups.map(group => ({...group, box:document.querySelector('.group[data-group="'+group.label+'"]')}));
+  const readingTop = () => {
+    let edge = rect(document.querySelector('.secnav')).bottom;
+    for (const row of document.querySelectorAll('.group-nav')) {
+      const b = rect(row); if (b.top <= edge + 1 && b.bottom > edge) edge = b.bottom;
+    }
+    return edge;
+  };
+  const sample = () => {
+    const edge = readingTop();
+    for (const g of boxes) {
+      if (!g.box) { errors.add(g.label+': missing group'); continue; }
+      const sections = [...g.box.querySelectorAll(':scope > section')];
+      const expected = sections.filter(s => s.getClientRects().length && rect(s).top <= edge && rect(s).bottom > edge)
+        .map(s => '#'+s.getAttribute('aria-labelledby'));
+      const links = [...g.box.querySelectorAll(':scope > .group-nav a')];
+      const active = links.filter(a => a.classList.contains('active')).map(a => a.getAttribute('href'));
+      const current = links.filter(a => a.hasAttribute('aria-current')).map(a => [a.getAttribute('href'), a.getAttribute('aria-current')]);
+      if (JSON.stringify(active) !== JSON.stringify(expected) || JSON.stringify(current) !== JSON.stringify(expected.map(id => [id, 'location'])))
+        errors.add(g.label+': at scroll '+Math.round(scrollY)+' expected '+JSON.stringify(expected)+', active '+JSON.stringify(active)+', aria-current '+JSON.stringify(current));
+    }
+  };
+  await document.fonts.ready;
+  await move(0);
+  // Sample the collapsed page end before opening anything: it must not force Method while Downloads still contains the reading top.
+  await move(document.documentElement.scrollHeight); sample();
+  await move(0);
+  const positions = new Set([0, document.documentElement.scrollHeight]);
+  for (const g of boxes) {
+    if (!g.box) continue;
+    const row = g.box.querySelector(':scope > .group-nav');
+    if (!row) { errors.add(g.label+': missing row'); continue; }
+    const edge = rect(document.querySelector('.secnav')).height + rect(row).height;
+    const start = rect(g.box).top + scrollY - edge, end = rect(g.box).bottom + scrollY - edge;
+    for (let y = start; y <= end; y += Math.min(600, innerHeight / 2)) positions.add(y);
+    for (const section of g.box.querySelectorAll(':scope > section')) {
+      const start = rect(section).top + scrollY - edge;
+      for (const delta of [-1, 0, 1, 200]) positions.add(start + delta);
+    }
+  }
+  const steps = [...positions].sort((a,b) => a-b);
+  for (const y of steps) { await move(y); sample(); }
+  // Reverse boundary crossings catch a row that only advances, or retains the link that was clicked.
+  for (const g of [...boxes].reverse()) for (const item of [...g.items].reverse()) {
+    const section = document.getElementById(item.id)?.closest('section'), row = g.box?.querySelector(':scope > .group-nav');
+    if (!section || !row) { errors.add(item.id+': missing item or row'); continue; }
+    const edge = rect(document.querySelector('.secnav')).height + rect(row).height;
+    const start = rect(section).top + scrollY - edge;
+    for (const delta of [1, -1]) { await move(start + delta); sample(); }
+  }
+  // A short final item cannot be scrolled 200px at the page end. Its existing disclosure supplies real content for the motion check.
+  document.querySelectorAll('.group:last-child > section:last-child details').forEach(n => n.open = true);
+  await frame();
+  for (const g of boxes) for (const item of g.items) {
+    const h = document.getElementById(item.id), section = h?.closest('section'), row = g.box?.querySelector(':scope > .group-nav');
+    if (!section || !row) continue;
+    const headings = [...section.querySelectorAll('h2')], body = section.querySelector(':scope > .section-body');
+    if (headings.length !== 1 || section.firstElementChild !== h || h.tagName !== 'H2' || h.textContent.trim() !== item.heading)
+      errors.add(item.id+': needs its one named h2 at the item start');
+    if (!h.getClientRects().length || getComputedStyle(h).visibility !== 'visible' || Number(getComputedStyle(h).opacity) === 0)
+      errors.add(item.id+': item heading is hidden');
+    if (!['static', 'relative'].includes(getComputedStyle(h).position)) errors.add(item.id+': heading is sticky or fixed');
+    if (!body || rect(h).bottom > rect(body).top + 1) errors.add(item.id+': heading is not above its content');
+    const edge = rect(document.querySelector('.secnav')).height + rect(row).height;
+    await move(rect(section).top + scrollY - edge + 200);
+    if (readingTop() - rect(section).top < 199) errors.add(item.id+': could not sample 200px into the item');
+    if (rect(h).top >= readingTop()) errors.add(item.id+': heading did not scroll above the reading top after 200px');
+    sample();
+  }
+  return [...errors];
+}"""
+
+
+def check_item_headings(browser, base_url: str) -> list[str]:
+    """Headings and row activity follow the same item boxes at every reader width and in both themes."""
+    errors = []
+    for width in (1440, 1000, 390, 320):
+        for theme in ("light", "dark"):
+            page = themed_page(browser, theme, viewport={"width": width, "height": 900})
+            try:
+                hydrated(page, base_url)
+                page.add_style_tag(content=".offscreen, .card-row { content-visibility: visible !important; }")
+                soup = BeautifulSoup(page.content(), "html.parser")
+                for template in soup.select("template"):
+                    template.decompose()
+                errors.extend(f"{width}px {theme}: {e}" for e in item_heading_errors(soup))
+                errors.extend(f"{width}px {theme}: {e}" for e in page.evaluate(ITEM_HEADINGS_SCAN_JS, GROUP_ITEMS))
+            finally:
+                page.close()
     return errors
 
 
@@ -5385,9 +5515,7 @@ STICKY_FRAME_ERRORS_JS = r"""({bar, groups, heads}) => {
 STICKY_SCAN_JS = r"""async ({selector}) => {
   const check=(/* FRAME_ERRORS */), errors=new Map(), samples={};
   const rect=n=>n.getBoundingClientRect(), shown=n=>getComputedStyle(n).visibility==='visible' && Number(getComputedStyle(n).opacity)>0;
-  const names=['Compare','News','States','Data'];
-  const headingIds=['functions','news','europe','data'];
-  const groups=headingIds.map((id,i)=>({name:names[i],box:document.getElementById(id).closest('.group')}));
+  const groups=[...document.querySelectorAll('main .group[data-group]')].map(box=>({name:box.dataset.group,box}));
   const read=()=>{
     const bar=rect(document.querySelector('.secnav')).bottom;
     const rows=groups.map(g=>{
@@ -5519,7 +5647,7 @@ def check_anchor_aliases(browser, base_url: str) -> list[str]:
     errors: list[str] = []
     page = browser.new_page(viewport={"width": 1280, "height": 800})
     hydrated(page, base_url)
-    for new in (*SECTION_HEADINGS, "developments", "publications", "definition"):
+    for new in (*SECTION_HEADINGS, "news", "definition"):
         if page.evaluate("id => document.querySelectorAll('#' + CSS.escape(id)).length", new) != 1:
             errors.append(f"anchor #{new} is missing or not unique")
     page.close()
@@ -5530,7 +5658,8 @@ def check_anchor_aliases(browser, base_url: str) -> list[str]:
         page.wait_for_timeout(300)
         # The heading (the section top for the visually hidden Map heading) lands in the upper half of the window, below the sticky rows.
         got = page.evaluate("""id => { const t = document.getElementById(id); if (!t) return [location.hash, null, null, innerHeight, false];
-          const s = t.tagName === 'H2' ? t.closest('section') : t, top = (t.classList.contains('vh') ? s : t).getBoundingClientRect().top;
+          const s = t.tagName === 'H2' ? t.closest('section') : t, visible = t.matches('.group') ? t.querySelector('h2') : t;
+          const top = (t.classList.contains('vh') ? s : visible).getBoundingClientRect().top;
           let bars = document.querySelector('.secnav').getBoundingClientRect().bottom;
           for (const row of document.querySelectorAll('.group-nav')) { const r = row.getBoundingClientRect(); if (r.top < bars + 1 && r.bottom > bars) bars = r.bottom; }
           return [location.hash, top, bars, innerHeight, innerHeight + scrollY >= document.documentElement.scrollHeight - 1]; }""", new)
@@ -5552,31 +5681,31 @@ def check_publications_browser(browser, base_url: str, data: dict) -> list[str]:
             template.decompose()
         errors.extend(f"News {width}: {e}" for e in check_publications(soup, data) + check_update_links(soup) + check_section_bar(soup))
         styled = page.evaluate("""() => {
-          const reference = document.querySelector('#entries .statusgroup > h3');
+          const reference = document.getElementById('europe');
           if (!reference) return false;
           const style = getComputedStyle(reference), fields = ['fontFamily', 'fontSize', 'fontWeight', 'lineHeight', 'color', 'display', 'alignItems', 'gap'];
           return ['developments', 'publications'].every(id => {
-            const h = document.getElementById(id), body = h?.closest('.section-body');
+            const h = document.getElementById(id), body = h?.closest('section').querySelector(':scope > .section-body');
             if (!body) return false;
             const b = body.getBoundingClientRect(), r = h.getBoundingClientRect();
             return fields.every(key => getComputedStyle(h)[key] === style[key]) && Math.abs(r.left - b.left) <= 1 && r.right <= b.right + 1;
           });
         }""")
         if not styled:
-            errors.append(f"News {width}: subheadings must share Europe's group label style and the body column")
+            errors.append(f"News {width}: headings must share Europe's item heading style and content width")
         if page.locator("#publication-list > li:visible").count() != min(5, len(expected_publications(data))):
             errors.append(f"Publications {width}: must show exactly the first five items before its control")
-        for anchor, tag in (("news", "H2"), ("developments", "H3"), ("publications", "H3")):
+        for anchor, tag in (("news", "DIV"), ("developments", "H2"), ("publications", "H2")):
             hydrated(page, f"{base_url}#{anchor}")
             page.wait_for_timeout(300)
             arrived = page.evaluate("""([anchor, tag]) => {
-              const h = document.getElementById(anchor), rect = h.getBoundingClientRect();
+              const target = document.getElementById(anchor), h = target.matches('.group') ? target.querySelector('h2') : target, rect = h.getBoundingClientRect();
               let bottom = document.querySelector('.secnav').getBoundingClientRect().bottom;
               for (const row of document.querySelectorAll('.group-nav')) { const r = row.getBoundingClientRect(); if (r.top < bottom + 1 && r.bottom > bottom) bottom = r.bottom; }
               const active = [...document.querySelectorAll('.secnav a.active')];
               const row = h.closest('.group')?.querySelector('.group-nav'), rowBox = row?.getBoundingClientRect();
               const current = row && [...row.querySelectorAll('a[aria-current="location"].active')];
-              return location.hash === '#' + anchor && h.tagName === tag && h.closest('section').getAttribute('aria-labelledby') === 'news' && rect.top >= bottom - 1 && rect.top < innerHeight / 2 &&
+              return location.hash === '#' + anchor && target.tagName === tag && h.closest('section').getAttribute('aria-labelledby') === (anchor === 'news' ? 'developments' : anchor) && rect.top >= bottom - 1 && rect.top < innerHeight / 2 &&
                 rowBox && rect.top >= rowBox.bottom - 1 && current.length === 1 && current[0].getAttribute('href') === '#' + (anchor === 'news' ? 'developments' : anchor) &&
                 active.length === 1 && active[0].getAttribute('href') === '#news' && active[0].getAttribute('aria-current') === 'location';
             }""", [anchor, tag])
@@ -5765,7 +5894,15 @@ def check_group_rows(browser, base_url: str) -> list[str]:
             heading = page.evaluate("""k => { const h = document.getElementById(k).getBoundingClientRect(), nav = document.querySelector('.secnav').getBoundingClientRect().bottom;
               const row = [...document.querySelectorAll('.group-nav')].map(r => r.getBoundingClientRect()).find(b => b.top <= nav + 1 && b.bottom > nav);
               return [row ? row.bottom : null, h.top, h.bottom <= innerHeight]; }""", key)
-            if not got or not (got[0][0] or "").strip() or got[0][1] != 0 or got[0][2] != [f"#{key}"] or f"#{key}" not in got[0][3]:
+            expected = page.evaluate("""k => {
+              const section = document.getElementById(k).closest('section'), group = section.closest('.group');
+              const edge = group.querySelector('.group-nav').getBoundingClientRect().bottom;
+              return [...group.querySelectorAll(':scope > section')].filter(s => {
+                const r = s.getBoundingClientRect(); return r.top <= edge && r.bottom > edge;
+              }).map(s => '#'+s.getAttribute('aria-labelledby'));
+            }""", key)
+            # A link near the page end can reveal its heading without bringing its item to the reading top.
+            if not got or not (got[0][0] or "").strip() or got[0][1] != 0 or got[0][2] != expected or f"#{key}" not in got[0][3]:
                 errors.append(f"{width}px: after the {label} row's link to #{key}, its row is not stuck under the bar marking that link ({got})")
             if heading[0] is None or heading[1] < heading[0] or not heading[2]:
                 errors.append(f"{width}px: #{key} lands with its heading under the sticky rows or out of view (row bottom, heading top, in view: {heading})")
@@ -5773,7 +5910,7 @@ def check_group_rows(browser, base_url: str) -> list[str]:
         for key in ("testing", "set-up", "funding", "set-up", "testing", "developments", "publications", "developments"):
             page.evaluate("""k => { const nav = document.querySelector('.secnav').getBoundingClientRect().bottom, row = document.querySelector('.group-nav:has(a[href="#'+k+'"])');
               const h = document.getElementById(k), target = h.tagName === 'H2' ? h.closest('section') : h;
-              scrollTo(0, target.getBoundingClientRect().top + scrollY - nav - row.offsetHeight - 8); }""", key)
+              scrollTo(0, target.getBoundingClientRect().top + scrollY - nav - row.offsetHeight + 8); }""", key)
             page.wait_for_timeout(150)
             got = page.evaluate("""k => [...document.querySelectorAll('.group-nav:has(a[href="#'+k+'"]) a')].filter(a => a.classList.contains('active') || a.hasAttribute('aria-current')).map(a => [a.getAttribute('href'), a.getAttribute('aria-current')])""", key)
             if got != [[f"#{key}", "location"]]:
@@ -10852,8 +10989,8 @@ def interaction_pass(browser, base_url: str, dist: Path, data: dict, screenshots
         require(False, error)
 
     lap("screenshots, version link, developments, events, rules, links")
-    # A heading inside a sticky label stops moving. Its section does not.
-    for target in ("map", "testing", "set-up", "funding", "news", "europe", "world"):
+    # Use the same item boxes as the group-row tracker, including both News items.
+    for target in SECTION_HEADINGS:
         page.locator(
             f'section[aria-labelledby="{target}"]'
         ).evaluate(
@@ -10880,7 +11017,7 @@ def interaction_pass(browser, base_url: str, dist: Path, data: dict, screenshots
     require(
         page.locator('.secnav a[data-sections~="method"]').get_attribute("aria-current")
         == "location",
-        "last section is not active at page bottom",
+        "Data group is not active at page bottom",
     )
     page.locator('.secnav a[href="#europe"]').evaluate(
         "e => e.click()"
@@ -12522,6 +12659,7 @@ def browser_jobs(dist: Path, data: dict, screenshots: Path | None) -> list[tuple
         ("interactions", check_wide_layout, ()),
         ("interactions", check_sticky_stack, ()),
         ("interactions", check_content_grid, ()),
+        ("interactions", check_item_headings, ()),
         ("interactions", partial(prefixed, "measure: ", check_text_measure), ()),
         ("interactions", check_theme_parity, ()),
         ("interactions", check_highlight_fill, ()),

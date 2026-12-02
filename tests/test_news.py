@@ -353,7 +353,7 @@ def news_html(data, *, latest=None, citation_order=None):
     helpers += next(line for line in source.splitlines() if line.startswith("  function andJoin("))
     helpers += source[source.index("  function developmentItem("):source.index("  function instituteFields(")]
     helpers += currency_helpers(source)
-    rendering = source[source.index("    var newsPairs ="):source.index('    $("development-section").hidden =')]
+    rendering = source[source.index("    var newsPairs ="):source.index('    updateFold("development-list", "developments-more")')]
     if latest is not None:
         rendering = 'list.appendChild(developmentItem(payload.latest, citations(S, payload.citation_order || SOURCE_ORDERS[payload.latest.jurisdiction])));'
     script = r'''

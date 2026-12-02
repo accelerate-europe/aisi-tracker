@@ -105,28 +105,44 @@ move(head,owner,false);assert.equal(moved.get(head).top,96);writes.splice(0).for
 """)
 
 
-def test_group_spy_keeps_subsection_identity_on_arrival_and_scroll():
+def test_group_spy_uses_item_boxes_at_the_reading_top_for_every_group():
     source = (ROOT / "site/index.html").read_text()
     helper = source[source.index("    var groupRows ="):source.index("    function revealActive(")]
     node(r"""
 const assert=require('node:assert/strict');
-let navChoice=null;
-const section={tagName:'SECTION'}, box={getBoundingClientRect:()=>({top:88,bottom:1200}),contains:n=>n===section||Object.values(targets).includes(n)};
-const targets=Object.fromEntries(['developments','publications'].map((id,i)=>[id,{tagName:'H3',y:200+i*600,
- getClientRects:()=>[{}],getBoundingClientRect(){return {top:this.y};},closest:()=>section}]));
-const links=Object.keys(targets).map(id=>({active:false,current:null,getAttribute:()=> '#'+id,
+function run(ids){
+let navChoice=null, offset=0, rowBottom=96;
+const sections=ids.map((id,i)=>({tagName:'SECTION',hidden:false,
+ getClientRects(){return this.hidden?[]:[{}];},
+ getBoundingClientRect(){return {top:30+i*500+offset,bottom:30+(i+1)*500+offset};}}));
+const box={getBoundingClientRect:()=>({top:offset,bottom:30+ids.length*500+offset}),contains:n=>sections.includes(n)};
+const targets=Object.fromEntries(ids.map((id,i)=>[id,{tagName:'H2',closest:()=>sections[i]}]));
+const links=ids.map(id=>({active:false,current:null,getAttribute:()=> '#'+id,
  classList:{toggle(_,v){this.owner.active=v;}},setAttribute(_,v){this.current=v;},removeAttribute(){this.current=null;}}));
 links.forEach(l=>l.classList.owner=l);
-const row={parentElement:box,classList:{toggle(){}},querySelectorAll:()=>links,getBoundingClientRect:()=>({top:60,bottom:96,height:36})};
+const row={parentElement:box,classList:{toggle(){}},querySelectorAll:()=>links,getBoundingClientRect:()=>({top:60,bottom:rowBottom,height:rowBottom-60})};
 const document={querySelectorAll:()=>[row]}, $=id=>targets[id];
 """ + helper + r"""
 function current(){return links.filter(l=>l.active&&l.current==='location').map(l=>l.getAttribute());}
-navChoice={target:section};spyGroups(60,false);assert.deepEqual(current(),['#developments']);
-navChoice={target:targets.publications};spyGroups(60,false);assert.deepEqual(current(),['#publications']);
-navChoice=null;box.getBoundingClientRect=()=>({top:-500,bottom:1200});targets.developments.y=-300;
-spyGroups(60,false);assert.deepEqual(current(),['#developments']);
-targets.publications.y=100;spyGroups(60,false);assert.deepEqual(current(),['#publications']);
-targets.publications.y=400;spyGroups(60,false);assert.deepEqual(current(),['#developments']);
+function expect(id){assert.deepEqual(current(),id?['#'+id]:[]);}
+spyGroups(60);expect(ids[0]);
+for(let i=1;i<ids.length;i++){
+ // Includes Data: Downloads stays current while its end still crosses the reading top.
+ offset=rowBottom-(30+i*500)+1;
+ navChoice={target:sections[i]};spyGroups(60,true);expect(ids[i-1]);
+ offset-=1;spyGroups(60);expect(ids[i]);
+ offset-=1;spyGroups(60);expect(ids[i]);
+ offset+=2;spyGroups(60);expect(ids[i-1]);
+}
+// Wrapped rows use their real bottom, not a constant row height or a look-ahead.
+rowBottom=144;offset=rowBottom-(30+500)+1;spyGroups(60);expect(ids[0]);
+offset-=1;spyGroups(60);expect(ids[1]);
+sections[1].hidden=true;spyGroups(60);expect(null);sections[1].hidden=false;
+// A group outside the reading area has no current item, even after a link or at page end.
+offset=rowBottom-30+1;spyGroups(60,true);expect(null);
+offset=rowBottom-(30+ids.length*500);spyGroups(60,true);expect(null);
+}
+for(const ids of [['functions','testing','set-up','funding'],['developments','publications'],['europe','world'],['data','method']]) run(ids);
 """)
 
 
