@@ -543,9 +543,11 @@ def info_mark_errors(marks: list[dict]) -> list[str]:
             errors.append('information ring stroke is not 1.5px within pixel rounding')
         if not mark['face'] or not mark['scale']:
             errors.append('information i does not use the surrounding face at .65em and weight 600')
-        # One measured word space, plus at most 1px for sub-pixel rounding.
-        if mark['gap'] is None or mark['space'] is None or not -.5 <= mark['gap'] <= mark['space'] + 1:
-            errors.append(f"{mark['id']}: information ring gap {mark['gap']}px exceeds one word space ({mark['space']}px), or overlaps its text")
+        # A word space before the mark (owner, 2 Dec 2026): .25em of its fixed size, or the text's own word space where
+        # that is wider (after a heading), plus at most 1px for sub-pixel rounding; a mark that drifts away still fails.
+        limit = None if mark['space'] is None else max(mark['space'], .25 * size) + 1
+        if mark['gap'] is None or limit is None or not -.5 <= mark['gap'] <= limit:
+            errors.append(f"{mark['id']}: information ring gap {mark['gap']}px exceeds one word space ({limit}px), or overlaps its text")
         if mark['centre'] is None or abs(mark['centre']) > 2:
             errors.append(f"{mark['id']}: information ring is not centred on its text's x-height ({mark['centre']}px)")
         errors.extend(mark['target']['errors'])

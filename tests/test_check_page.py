@@ -111,8 +111,12 @@ def information_mark():
 def test_information_geometry_rejects_wide_layout_shifted_ring_and_lost_target(information_mark):
     mark = information_mark
     assert check_page.info_mark_errors([mark]) == []
-    assert check_page.info_mark_errors([{**mark, 'gap': 5}]) == []
-    assert any('ring gap' in e for e in check_page.info_mark_errors([{**mark, 'gap': 5.01}]))
+    # A word space: .25em of the fixed 20px size (5px) beside narrower body spaces, plus 1px rounding.
+    assert check_page.info_mark_errors([{**mark, 'gap': 6}]) == []
+    assert any('ring gap' in e for e in check_page.info_mark_errors([{**mark, 'gap': 6.01}]))
+    # After a heading its own wider word space is the limit.
+    assert check_page.info_mark_errors([{**mark, 'space': 10, 'gap': 11}]) == []
+    assert any('ring gap' in e for e in check_page.info_mark_errors([{**mark, 'space': 10, 'gap': 11.01}]))
     # Both the current 28px --hit and the owner's 44px example leave too much space around the centred ring.
     for box in (28, 44):
         assert any('ring gap' in e for e in check_page.info_mark_errors([{**mark, 'gap': 4 + (box - mark['width']) / 2}]))
