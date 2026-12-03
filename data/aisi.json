@@ -4191,6 +4191,10 @@
           {
             "date": "2026-12-03",
             "scope": "Targeted search in Polish and English of NASK's site and public information bulletin, the digital affairs ministry's sites, the official journals and papers by NASK staff, for model testing by the AI Safety Research Centre and the scope of its agreement with OpenAI. Recorded OpenAI's description of the agreement, which is to explore collaboration on AI safety research, including ways to evaluate increasingly capable AI systems. Neither announcement names a model or gives access terms. No test of a named model credited to the centre was found: the centre's director told the ministry's newsletter of 18 September 2026 that it conducts safety tests and red teaming, naming no model, and evaluations of named models appear in papers credited to NASK as a whole. No new government act giving the centre a model evaluation role was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-03",
+            "scope": "Follow-up search in Polish and English. The author affiliations of five safety papers by NASK staff that test named AI models name NASK, not the AI Safety Research Centre or one of its departments. A NASK news item of 21 April 2026 credits one of them, on multilingual refusal alignment, to the Natural Language Processing Department without naming the centre. The digital affairs ministry's draft AI policy to 2030 (updated version of 17 November 2025, draft resolution of 15 April 2026, no Council of Ministers adoption found in this check) plans to develop the centre and sets it a target of ten research initiatives by 2030, including methods for verifying model safety, but gives it no model testing role. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -4267,6 +4271,23 @@
               "status",
               "closest_body",
               "related_bodies"
+            ]
+          },
+          {
+            "date": "2026-12-03",
+            "languages": [
+              "pl",
+              "en"
+            ],
+            "places": [
+              "papers by NASK staff",
+              "NASK's research pages",
+              "the Ministry of Digital Affairs' sites",
+              "the government's legislative work list"
+            ],
+            "fields": [
+              "status",
+              "closest_body"
             ]
           }
         ]
