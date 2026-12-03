@@ -92,6 +92,30 @@ def test_title_english_and_language_follow_naming():
     assert check_page.expected_publications(data) == display.recent_publications(data)
 
 
+def test_named_contribution_names_the_publisher_with_the_institute():
+    """Owner decision, 3 Dec 2026: "OpenAI, with UK AISI", never the crediting institute as byline; order keeps the institute."""
+    data = sample()
+    data["institutes"][1]["short_name"] = "UK Institute"
+    data["sources"][0]["publisher"] = "OpenAI"
+    contributed = data["institutes"][1]["outputs"][0]
+    rows = display.recent_publications(data)
+    assert rows[2]["name"] == "Institute (United Kingdom)"  # own work keeps the display name
+    contributed["attribution"] = "named_contributor"
+    rows = display.recent_publications(data)
+    assert [(r["institute_id"], r["lineage"]) for r in rows][:3] == [("a", "a"), ("a", "z"), ("b", "a")]
+    assert rows[2]["name"] == "OpenAI, with UK Institute"
+    assert check_page.expected_publications(data) == rows
+    entry = next(e for e in agent_files.feed_entries({**data, "changelog": []})
+                 if e["kind"] == "publication" and e["id"].endswith("/b/a"))
+    assert entry["title"] == "OpenAI, with UK Institute: A title"
+    data["sources"][0]["publisher"] = "Institute"  # published by the institute itself: no "X, with X"
+    assert display.recent_publications(data)[2]["name"] == "Institute (United Kingdom)"
+    assert check_page.expected_publications(data) == display.recent_publications(data)
+    del data["sources"][0]["publisher"]  # no recorded publisher: the institute stands
+    assert display.recent_publications(data)[2]["name"] == "Institute (United Kingdom)"
+    assert check_page.expected_publications(data) == display.recent_publications(data)
+
+
 def test_first_five_survive_a_gap_and_empty_and_unknown_language():
     data = sample()
     data["institutes"] = [data["institutes"][0]]

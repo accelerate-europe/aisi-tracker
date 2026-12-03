@@ -785,13 +785,19 @@ def publication_rows(data):
     """All credited outputs; the first source is the title's destination, the first source whose own title it is gives
     its language, and the output's own document its English title (published.output_titles_en, as in the Developments line).
 
-    Order: unpadded credit date descending, then display name, title, institute ID and lineage
+    Name: the institute's display name; for a named contribution, the linked document's publisher, then ", with " and
+    the institute's short form, unless that publisher is the institute itself (owner, 3 Dec 2026).
+
+    Order: unpadded credit date descending, then institute display name, title, institute ID and lineage
     lexically ascending. The last two keys make same-name, same-title ties independent of input order.
     """
     names = institute_names(data)
     sources = {s["id"]: s for s in data.get("sources", [])}
     rows = []
     for institute in data.get("institutes", []):
+        display = names[institute["id"]]["display"]
+        own = {n.casefold() for n in (institute["name"], names[institute["id"]]["base"], display,
+                                      institute.get("short_name"), institute.get("name_local")) if n}
         for output in institute.get("outputs", []):
             if not output.get("credit"):
                 continue
@@ -800,11 +806,15 @@ def publication_rows(data):
             # The title's language is that of a cited source whose own title it is; an English report title cited
             # through a Korean announcement has none recorded, and the page's English stands.
             titled = [sources[sid] for sid in output["source_ids"] if sources.get(sid, {}).get("title") == output["title"]]
+            publisher = source.get("publisher")
+            name = (f"{publisher}, with {institute.get('short_name') or display}"
+                    if output.get("attribution") == "named_contributor" and publisher and publisher.casefold() not in own
+                    else display)
             rows.append({"institute_id": institute["id"], "lineage": output["lineage"],
-                         "name": names[institute["id"]]["display"], "date": output["credit"]["date"],
+                         "name": name, "date": output["credit"]["date"],
                          "title": output["title"], "title_en": english[0] if len(english) == 1 else None,
                          "url": source["url"], "language": titled[0].get("language") if titled else None})
-    rows.sort(key=lambda row: (row["name"], row["title"], row["institute_id"], row["lineage"]))
+    rows.sort(key=lambda row: (names[row["institute_id"]]["display"], row["title"], row["institute_id"], row["lineage"]))
     rows.sort(key=lambda row: row["date"], reverse=True)
     return rows
 

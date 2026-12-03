@@ -3967,14 +3967,23 @@ def expected_publications(data: dict, *, window: bool = True) -> list[dict]:
             own = [sources[sid] for sid in output["source_ids"] if sid in sources and sources[sid].get("output_role") == "document"
                    and sources[sid].get("output_lineage") == output["lineage"] and sources[sid].get("title") == output["title"]]
             english = {source["title_en"] for source in own if source.get("title_en")}
+            # A named contribution is bylined to whoever published the linked document, with the institute's short form;
+            # a document the institute published itself keeps the institute's own name (owner, 3 Dec 2026).
+            itself = {n.casefold() for n in (institute["name"], re.sub(r" \((planned|proposed)\)$", "", institute["name"]),
+                                             names[institute["id"]], institute.get("short_name"), institute.get("name_local")) if n}
+            byline = names[institute["id"]]
+            if output.get("attribution") == "named_contributor" and first.get("publisher") and first["publisher"].casefold() not in itself:
+                byline = first["publisher"] + ", with " + (institute.get("short_name") or names[institute["id"]])
             by_date[output["credit"]["date"]].append({
-                "institute_id": institute["id"], "lineage": output["lineage"], "name": names[institute["id"]],
+                "institute_id": institute["id"], "lineage": output["lineage"], "name": byline, "order_name": names[institute["id"]],
                 "date": output["credit"]["date"], "title": output["title"], "title_en": english.pop() if len(english) == 1 else None,
                 "url": first["url"], "language": next((sources[sid].get("language") for sid in output["source_ids"]
                                                        if sid in sources and sources[sid].get("title") == output["title"]), None),
             })
     rows = [row for day in sorted(by_date, reverse=True)
-            for row in sorted(by_date[day], key=lambda r: (r["name"], r["title"], r["institute_id"], r["lineage"]))]
+            for row in sorted(by_date[day], key=lambda r: (r["order_name"], r["title"], r["institute_id"], r["lineage"]))]
+    for row in rows:
+        del row["order_name"]
     if not window or not rows:
         return rows
     newest = oracle_day_range(rows[0]["date"], None)[0]

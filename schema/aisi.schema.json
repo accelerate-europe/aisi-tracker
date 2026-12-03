@@ -629,7 +629,7 @@
               }
             },
             "publications": {
-              "description": "Generated Publications rows, selected and ordered by scripts/display.py recent_publications; the page's Publications principle defines presentation. Title retains the output's recorded form, and title_en is its English title from the output's own document source (the title the Developments line uses), null when that source has none; URL comes from its first source, and language from the first cited source whose own title the recorded title is (null when none is).",
+              "description": "Generated Publications rows, selected and ordered by scripts/display.py recent_publications; the page's Publications principle defines presentation. Name is the institute's display name; for a named contribution it is the first source's publisher, then \", with \" and the institute's short form, unless that publisher is the institute itself. Title retains the output's recorded form, and title_en is its English title from the output's own document source (the title the Developments line uses), null when that source has none; URL comes from its first source, and language from the first cited source whose own title the recorded title is (null when none is).",
               "type": "array",
               "items": {
                 "type": "object",
