@@ -34297,20 +34297,39 @@
         {
           "date": "2026-06-02",
           "type": "guidance",
-          "title": "Kort innføring i KI-anskaffelser",
+          "title": "Bruk markedet til å dekke KI-behov",
           "source_ids": [
-            "no-ki-anskaffe-guide",
-            "no-dn-course-ki-anskaffelser-2026",
-            "no-digital-norway-ki-norge-2026"
+            "no-ki-anskaffe-guide"
           ],
           "lineage": "ki-procurement-guidance-2026",
           "attribution": "own_publication",
-          "attribution_note": "KI Norge published the guidance \"Bruk markedet til å dekke KI-behov\" on its own site on 2 June 2026; the course on Digital Norway's platform, launched on 16 November 2026, builds on it and was developed with DFØ (the Norwegian Agency for Public and Financial Management) as professional partner.",
+          "attribution_note": "KI Norge published the guidance on its own site on 2 June 2026.",
           "qualifies_as": "none",
-          "qualification_note": "Guidance and a course for public bodies buying AI systems; they report no evaluation, test result or benchmark.",
+          "qualification_note": "Guidance for public bodies buying AI systems; it reports no evaluation, test result or benchmark.",
           "credit": {
             "institute_id": "no-ki-norge",
             "date": "2026-06-02"
+          },
+          "functions": [
+            "standards_guidance"
+          ]
+        },
+        {
+          "date": "2026-11-16",
+          "type": "guidance",
+          "title": "Kort innføring i KI-anskaffelser",
+          "source_ids": [
+            "no-dn-course-ki-anskaffelser-2026",
+            "no-digital-norway-ki-norge-2026"
+          ],
+          "lineage": "ki-procurement-course-2026",
+          "attribution": "institutional_author",
+          "attribution_note": "Digital Norway's course page says KI Norge and DFØ (the Norwegian Agency for Public and Financial Management) developed the course, which builds on KI Norge's guidance \"Bruk markedet til å dekke KI-behov\"; it was launched on Digital Norway's platform on 16 November 2026.",
+          "qualifies_as": "none",
+          "qualification_note": "A course for public bodies buying AI systems; it reports no evaluation, test result or benchmark.",
+          "credit": {
+            "institute_id": "no-ki-norge",
+            "date": "2026-11-16"
           },
           "functions": [
             "standards_guidance"
@@ -135220,9 +135239,32 @@
               },
               "outputs",
               {
-                "lineage": "ki-procurement-guidance-2026"
+                "lineage": "ki-procurement-course-2026"
               },
               "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "outputs",
+              {
+                "lineage": "ki-procurement-course-2026"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "outputs",
+              {
+                "lineage": "ki-procurement-course-2026"
+              },
+              "credit",
+              "date"
             ]
           ],
           "accessed": "2026-12-02"
@@ -135284,6 +135326,47 @@
             ]
           ],
           "accessed": "2026-12-02"
+        },
+        {
+          "text": "Den første felles lanseringen er et kurs om kunstig intelligens i offentlige anskaffelser, utviklet i samarbeid med Direktoratet for forvaltning og økonomistyring (DFØ).",
+          "gloss": "The first joint launch is a course on artificial intelligence in public procurement, developed in cooperation with the Norwegian Agency for Public and Financial Management (DFØ).",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "outputs",
+              {
+                "lineage": "ki-procurement-course-2026"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "outputs",
+              {
+                "lineage": "ki-procurement-course-2026"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "outputs",
+              {
+                "lineage": "ki-procurement-course-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-03"
         }
       ],
       "output_role": "context"
@@ -135471,6 +135554,43 @@
       },
       "excerpts": [
         {
+          "text": "Bruk markedet til å dekke KI-behov",
+          "gloss": "Use the market to meet AI needs",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "outputs",
+              {
+                "lineage": "ki-procurement-guidance-2026"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-03"
+        },
+        {
+          "text": "Anskaffe KI-system | KI Norge",
+          "gloss": "Buying an AI system | KI Norge",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "outputs",
+              {
+                "lineage": "ki-procurement-guidance-2026"
+              },
+              "credit",
+              "institute_id"
+            ]
+          ],
+          "accessed": "2026-12-03"
+        },
+        {
           "text": "2. juni 2026",
           "gloss": "2 June 2026",
           "supports": [
@@ -135560,7 +135680,7 @@
       "language": "no",
       "origin": "NO",
       "output_role": "document",
-      "output_lineage": "ki-procurement-guidance-2026",
+      "output_lineage": "ki-procurement-course-2026",
       "snapshot": {
         "retrieved": "2026-12-03T04:53:22Z",
         "sha256": "1141d42ab8235775f9bba6fbfdf811d40e69b34cba33786971f6aa4b942f4e5d",
@@ -135579,9 +135699,50 @@
               },
               "outputs",
               {
-                "lineage": "ki-procurement-guidance-2026"
+                "lineage": "ki-procurement-course-2026"
               },
               "title"
+            ]
+          ],
+          "accessed": "2026-12-03"
+        },
+        {
+          "text": "En enkel veileder utviklet av KI Norge og DFØ, for deg som skal anskaffe KI-løsninger.",
+          "gloss": "A simple guide developed by KI Norge and DFØ, for those who are to buy AI solutions.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "outputs",
+              {
+                "lineage": "ki-procurement-course-2026"
+              },
+              "attribution"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "outputs",
+              {
+                "lineage": "ki-procurement-course-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "outputs",
+              {
+                "lineage": "ki-procurement-course-2026"
+              },
+              "attribution_note"
             ]
           ],
           "accessed": "2026-12-03"
@@ -135597,30 +135758,7 @@
               },
               "outputs",
               {
-                "lineage": "ki-procurement-guidance-2026"
-              },
-              "attribution"
-            ],
-            [
-              "institutes",
-              {
-                "id": "no-ki-norge"
-              },
-              "outputs",
-              {
-                "lineage": "ki-procurement-guidance-2026"
-              },
-              "credit",
-              "institute_id"
-            ],
-            [
-              "institutes",
-              {
-                "id": "no-ki-norge"
-              },
-              "outputs",
-              {
-                "lineage": "ki-procurement-guidance-2026"
+                "lineage": "ki-procurement-course-2026"
               },
               "attribution_note"
             ]
@@ -135638,7 +135776,7 @@
               },
               "outputs",
               {
-                "lineage": "ki-procurement-guidance-2026"
+                "lineage": "ki-procurement-course-2026"
               },
               "qualification_note"
             ]

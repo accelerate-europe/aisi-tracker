@@ -162,8 +162,15 @@
       "institute_id": "no-ki-norge",
       "lineage": "ki-procurement-guidance-2026",
       "source_ids": [
-        "no-ki-anskaffe-guide",
-        "no-dn-course-ki-anskaffelser-2026"
+        "no-ki-anskaffe-guide"
+      ]
+    },
+    {
+      "institute_id": "no-ki-norge",
+      "lineage": "ki-procurement-course-2026",
+      "source_ids": [
+        "no-dn-course-ki-anskaffelser-2026",
+        "no-digital-norway-ki-norge-2026"
       ]
     }
   ]
