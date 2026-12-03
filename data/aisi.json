@@ -29936,7 +29936,8 @@
         "gb-monitorability-blog-2026",
         "gb-monitorability-report-2026",
         "openai-card-gpt-6-2-astra",
-        "gb-dsit-munich-speech-2025"
+        "gb-dsit-munich-speech-2025",
+        "gb-primer-monitorability-2026"
       ],
       "people": [
         {
@@ -31508,6 +31509,46 @@
           "functions": [
             "model_testing"
           ]
+        },
+        {
+          "date": "2026-12-02",
+          "type": "guidance",
+          "title": "Technical primer: The monitorability of frontier AI systems",
+          "source_ids": [
+            "gb-primer-monitorability-2026"
+          ],
+          "lineage": "monitorability-primer-2026",
+          "attribution": "own_publication",
+          "attribution_note": "Published on the institute's own blog on 2 December 2026.",
+          "qualifies_as": "none",
+          "qualification_note": "An introduction to monitoring AI systems that asks AI developers to weigh how their training and architecture choices affect monitorability; it does not itself report a qualifying evaluation, test result, benchmark or technical research result.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2026-12-02"
+          },
+          "functions": [
+            "standards_guidance"
+          ]
+        },
+        {
+          "date": "2026-11-17",
+          "type": "evaluation",
+          "title": "GPT-6.2 System Card",
+          "source_ids": [
+            "openai-card-gpt-6-2-astra"
+          ],
+          "lineage": "openai-gpt-6-2-system-card",
+          "attribution": "named_contributor",
+          "attribution_note": "OpenAI's system card credits the institute with evaluations of pre-release versions of GPT-6.2 Astra, including tests of its cyber safeguards; only those sections are the institute's contribution.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Reports the institute's own tests of a pre-release model and its safeguards.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2026-11-17"
+          },
+          "functions": [
+            "model_testing"
+          ]
         }
       ],
       "head": {
@@ -31895,6 +31936,25 @@
             ]
           },
           {
+            "id": "gb-access-claude-mythos-5-2",
+            "model": "Claude Mythos 5.2",
+            "developer": "Anthropic",
+            "date": "2026-11-09",
+            "kind": "pre_release",
+            "epoch_basis": "leading_developer",
+            "epoch_model": "Claude 3.5 Sonnet",
+            "epoch_model_date": "2024-06-20",
+            "epoch_notable_model": "Claude Sonnet 5.5",
+            "epoch_notable_date": "2026-09-28",
+            "epoch_source_id": "epoch-notable-models",
+            "source_ids": [
+              "anthropic-card-claude-fable-mythos-5-2",
+              "anthropic-fable-mythos-5-2-announcement",
+              "epoch-notable-models",
+              "epoch-frontier-models"
+            ]
+          },
+          {
             "id": "gb-access-gpt-6-2-astra",
             "model": "GPT-6.2 Astra",
             "developer": "OpenAI",
@@ -31968,7 +32028,9 @@
           "gb-bist-anthropic-letter-2026-10-22",
           "gb-bist-oral-evidence-2026-10-13",
           "gb-zero-energy-report-2026",
-          "openai-card-gpt-6-2-astra"
+          "openai-card-gpt-6-2-astra",
+          "anthropic-card-claude-fable-mythos-5-2",
+          "anthropic-fable-mythos-5-2-announcement"
         ],
         "searches": [
           {
@@ -34126,7 +34188,9 @@
         "no-storting-budget-2027",
         "no-nav-kin-advert-2026",
         "no-digdir-holte-2026",
-        "no-digital-norway-ki-norge-2026"
+        "no-digital-norway-ki-norge-2026",
+        "no-ki-anskaffe-guide",
+        "no-dn-course-ki-anskaffelser-2026"
       ],
       "mandate_short": "Would gain an AI safety remit, including evaluating AI models.",
       "placement": {
@@ -34173,7 +34237,30 @@
           "news": "The institute enters into cooperation with Digital Norway to share its guidance through Digital Norway's free competence platform, starting with a course on AI in public procurement."
         }
       ],
-      "outputs": [],
+      "outputs": [
+        {
+          "date": "2026-06-02",
+          "type": "guidance",
+          "title": "Kort innføring i KI-anskaffelser",
+          "source_ids": [
+            "no-ki-anskaffe-guide",
+            "no-dn-course-ki-anskaffelser-2026",
+            "no-digital-norway-ki-norge-2026"
+          ],
+          "lineage": "ki-procurement-guidance-2026",
+          "attribution": "own_publication",
+          "attribution_note": "KI Norge published the guidance \"Bruk markedet til å dekke KI-behov\" on its own site on 2 June 2026; the course on Digital Norway's platform, launched on 16 November 2026, builds on it and was developed with DFØ (the Norwegian Agency for Public and Financial Management) as professional partner.",
+          "qualifies_as": "none",
+          "qualification_note": "Guidance and a course for public bodies buying AI systems; they report no evaluation, test result or benchmark.",
+          "credit": {
+            "institute_id": "no-ki-norge",
+            "date": "2026-06-02"
+          },
+          "functions": [
+            "standards_guidance"
+          ]
+        }
+      ],
       "people": [
         {
           "name": "Hans Christian Holte",
@@ -34457,6 +34544,16 @@
           "text": "Through KI Norge, the agency has a particular responsibility to guide on, and promote, responsible and innovative use of AI in the public and private sectors.",
           "source_ids": [
             "no-prop1s-2026-27-dfd"
+          ]
+        },
+        {
+          "id": "claims-781ba0748bde4d5384fdb6526c873e49",
+          "kind": "function",
+          "code": "standards_guidance",
+          "basis": "activity",
+          "text": "Has published guidance for organisations buying AI systems, including the requirements to set according to risk.",
+          "source_ids": [
+            "no-ki-anskaffe-guide"
           ]
         }
       ]
@@ -108087,6 +108184,30 @@
                 "id": "jp-access-claude-opus-4-8"
               },
               "epoch_model_date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-mythos-5-2"
+              },
+              "epoch_model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-mythos-5-2"
+              },
+              "epoch_model_date"
             ]
           ],
           "accessed": "2026-10-21"
@@ -108919,6 +109040,30 @@
               "access_events",
               {
                 "id": "jp-access-claude-opus-4-8"
+              },
+              "epoch_model_date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-mythos-5-2"
+              },
+              "epoch_model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-mythos-5-2"
               },
               "epoch_model_date"
             ]
@@ -110486,6 +110631,36 @@
             ]
           ],
           "accessed": "2026-12-02"
+        },
+        {
+          "text": "Claude Sonnet 5.5,Anthropic,2026-09-28",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-mythos-5-2"
+              },
+              "epoch_notable_model"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-mythos-5-2"
+              },
+              "epoch_notable_date"
+            ]
+          ],
+          "accessed": "2026-12-03"
         }
       ],
       "snapshot": {
@@ -134368,6 +134543,29 @@
               },
               "model_access",
               "notes"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-6-2-system-card"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-6-2-system-card"
+              },
+              "credit",
+              "date"
             ]
           ],
           "accessed": "2026-12-02"
@@ -134385,8 +134583,106 @@
             ]
           ],
           "accessed": "2026-12-02"
+        },
+        {
+          "text": "The UK AI Security Institute (UK AISI) tested two versions of the pre-release model and system-level safeguards.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-6-2-system-card"
+              },
+              "attribution"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-6-2-system-card"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-6-2-system-card"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-6-2-system-card"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-03"
+        },
+        {
+          "text": "Evaluation conducted by UK AISI working with UK Government cyber subject matter experts on a pre-release version of GPT-6.2 Astra.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-6-2-system-card"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-6-2-system-card"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-03"
+        },
+        {
+          "text": "GPT-6.2 System Card",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "openai-gpt-6-2-system-card"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-03"
         }
-      ]
+      ],
+      "output_role": "document",
+      "output_lineage": "openai-gpt-6-2-system-card"
     },
     {
       "id": "gb-dsit-munich-speech-2025",
@@ -134836,6 +135132,17 @@
                 "id": "agreements-a62f9883e18f4d42815e42c626007917"
               },
               "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "outputs",
+              {
+                "lineage": "ki-procurement-guidance-2026"
+              },
+              "attribution_note"
             ]
           ],
           "accessed": "2026-12-02"
@@ -134897,6 +135204,512 @@
             ]
           ],
           "accessed": "2026-12-02"
+        }
+      ],
+      "output_role": "context"
+    },
+    {
+      "id": "gb-primer-monitorability-2026",
+      "url": "https://www.aisi.gov.uk/blog/technical-primer-the-monitorability-of-frontier-ai-systems",
+      "title": "Technical primer: The monitorability of frontier AI systems",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2026-12-02",
+      "accessed": "2026-12-03",
+      "language": "en",
+      "origin": "GB",
+      "output_role": "document",
+      "output_lineage": "monitorability-primer-2026",
+      "snapshot": {
+        "retrieved": "2026-12-03T04:53:22Z",
+        "sha256": "883474714d91545171b42c35d9097eda0270502e7256501add96b57088dc3146",
+        "text_sha256": "051e401ed7a96caa74ab1e8b6e7ceac792b65d80d6656de9caa96e9b11ee58ec",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Technical primer: The monitorability of frontier AI systems",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "monitorability-primer-2026"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-03"
+        },
+        {
+          "text": "Dec 2, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "monitorability-primer-2026"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "monitorability-primer-2026"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "monitorability-primer-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-03"
+        },
+        {
+          "text": "An introduction to AI monitorability: how we oversee what AI systems are doing, the challenges, and how best practice can help.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "monitorability-primer-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "monitorability-primer-2026"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-03"
+        },
+        {
+          "text": "The design choices that developers make now will determine how well we can monitor AI systems in the future.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "monitorability-primer-2026"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "monitorability-primer-2026"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-03"
+        },
+        {
+          "text": "When AI developers make choices about new training approaches and architectures, they should consider the impact these choices might have on monitorability",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "monitorability-primer-2026"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "monitorability-primer-2026"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "no-ki-anskaffe-guide",
+      "url": "https://ki.norge.no/veiledning/anskaffe-ki-system",
+      "title": "Bruk markedet til å dekke KI-behov",
+      "title_en": "Use the market to meet AI needs",
+      "publisher": "KI Norge",
+      "type": "primary",
+      "accessed": "2026-12-03",
+      "language": "no",
+      "origin": "NO",
+      "output_role": "document",
+      "output_lineage": "ki-procurement-guidance-2026",
+      "snapshot": {
+        "retrieved": "2026-12-03T04:53:22Z",
+        "sha256": "14a642e5ee54487dee24f02b21dd1043e131917fe1d001d9a1f64ccebb0e781f",
+        "text_sha256": "ce66254210fece9884767ccf10e3663f274b287a34b8f214ee0096f80a976346",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "2. juni 2026",
+          "gloss": "2 June 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "outputs",
+              {
+                "lineage": "ki-procurement-guidance-2026"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "outputs",
+              {
+                "lineage": "ki-procurement-guidance-2026"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "outputs",
+              {
+                "lineage": "ki-procurement-guidance-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-03"
+        },
+        {
+          "text": "Når virksomheten skal kjøpe KI-systemer, må teknologien være lovlig, etisk og teknisk robust gjennom hele levetiden. For å stille de riktige kravene, må virksomheten ha en risikobasert tilnærming i tråd med EUs KI-forordning, som skal bli en del av norsk lov.",
+          "gloss": "When the organisation is to buy AI systems, the technology must be lawful, ethical and technically robust throughout its lifetime. To set the right requirements, the organisation must take a risk-based approach in line with the EU AI Act, which is to become part of Norwegian law.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "claims",
+              {
+                "id": "claims-781ba0748bde4d5384fdb6526c873e49"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-03"
+        },
+        {
+          "text": "Når en offentlig virksomhet skal kjøpe et KI-system i markedet skjer det gjennom en anskaffelsesprosess.",
+          "gloss": "When a public body is to buy an AI system on the market, it does so through a procurement process.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "outputs",
+              {
+                "lineage": "ki-procurement-guidance-2026"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "no-dn-course-ki-anskaffelser-2026",
+      "url": "https://digitalnorway.com/kurs/kort-innforing-i-ki-anskaffelser",
+      "title": "Kort innføring i KI-anskaffelser",
+      "title_en": "A short introduction to AI procurement",
+      "publisher": "Digital Norway",
+      "type": "primary",
+      "accessed": "2026-12-03",
+      "language": "no",
+      "origin": "NO",
+      "output_role": "document",
+      "output_lineage": "ki-procurement-guidance-2026",
+      "snapshot": {
+        "retrieved": "2026-12-03T04:53:22Z",
+        "sha256": "1141d42ab8235775f9bba6fbfdf811d40e69b34cba33786971f6aa4b942f4e5d",
+        "text_sha256": "00b2a9ad58e7e390b0bc47d0c7944971f9805e448f301279cb2157889bc20ff8",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Kort innføring i KI-anskaffelser",
+          "gloss": "A short introduction to AI procurement",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "outputs",
+              {
+                "lineage": "ki-procurement-guidance-2026"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-03"
+        },
+        {
+          "text": "Kurset bygger på veiledningen «Bruk markedet til å dekke KI-behov» fra KI-Norge, og er utviklet med Direktoratet for forvaltning og økonomistyring (DFØ) som faglig partner.",
+          "gloss": "The course builds on the guidance \"Use the market to meet AI needs\" from KI Norge, and was developed with the Norwegian Agency for Public and Financial Management (DFØ) as professional partner.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "outputs",
+              {
+                "lineage": "ki-procurement-guidance-2026"
+              },
+              "attribution"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "outputs",
+              {
+                "lineage": "ki-procurement-guidance-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "outputs",
+              {
+                "lineage": "ki-procurement-guidance-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-03"
+        },
+        {
+          "text": "Kurset er utviklet for offentlig sektor, men kan være nyttig for alle som skal anskaffe KI.",
+          "gloss": "The course is developed for the public sector, but can be useful for anyone buying AI.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "outputs",
+              {
+                "lineage": "ki-procurement-guidance-2026"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "anthropic-fable-mythos-5-2-announcement",
+      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+      "title": "Introducing Claude Fable 5.2 and Claude Mythos 5.2",
+      "publisher": "Anthropic",
+      "type": "primary",
+      "published": "2026-11-09",
+      "accessed": "2026-12-03",
+      "language": "en",
+      "origin": "US",
+      "snapshot": {
+        "retrieved": "2026-12-03T04:58:25Z",
+        "sha256": "622cb99f18d97602bfe3ef812e47f4db43302e4ac4038c5197f7db666d2d7a0c",
+        "text_sha256": "ec550ec1f5fa52e1494d65b6186121fe31b1c10e28e9d0c7c16511764736e05e",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "November 9, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-mythos-5-2"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-03"
+        },
+        {
+          "text": "The model was also tested before release by external evaluators, including the UK AI Security Institute",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-mythos-5-2"
+              },
+              "kind"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-mythos-5-2"
+              },
+              "model"
+            ]
+          ],
+          "accessed": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "anthropic-card-claude-fable-mythos-5-2",
+      "url": "https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf",
+      "title": "System Card: Claude Fable 5.2 & Claude Mythos 5.2",
+      "publisher": "Anthropic",
+      "type": "primary",
+      "published": "2026-11-09",
+      "accessed": "2026-12-03",
+      "language": "en",
+      "origin": "US",
+      "snapshot": {
+        "retrieved": "2026-12-03T04:58:25Z",
+        "sha256": "bb548a5db76349a67a0e65b84f36ddd15c19c3d5819eb3028460955682bfc259",
+        "text_sha256": "43cd435e970935855ac6f3660e086a74673bf9fc0f6bdccf2a99199634ba8353",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "UK AISI was given access to a pre-release checkpoint of [Claude Mythos 5.2] to evaluate capabilities relevant to its monitorability.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-mythos-5-2"
+              },
+              "kind"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-mythos-5-2"
+              },
+              "model"
+            ]
+          ],
+          "accessed": "2026-12-03"
+        },
+        {
+          "text": "Claude Fable 5.2 and Claude Mythos 5.2 are two configurations of a new large language model from Anthropic.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-mythos-5-2"
+              },
+              "developer"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "model_access",
+              "access_events",
+              {
+                "id": "gb-access-claude-mythos-5-2"
+              },
+              "model"
+            ]
+          ],
+          "accessed": "2026-12-03"
         }
       ]
     }
