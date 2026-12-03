@@ -157,6 +157,14 @@
         "de-bsi-agentic-offensive-2026",
         "de-bsi-agentic-release-2026"
       ]
+    },
+    {
+      "institute_id": "no-ki-norge",
+      "lineage": "ki-procurement-guidance-2026",
+      "source_ids": [
+        "no-ki-anskaffe-guide",
+        "no-dn-course-ki-anskaffelser-2026"
+      ]
     }
   ]
 }

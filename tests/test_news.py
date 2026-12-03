@@ -826,7 +826,7 @@ def test_first_output_news_lines_fit_word_limit(next_data):
     events = [e for j in next_data["jurisdictions"] for e in j.get("timeline", []) if e["event"] == "first_output"]
     assert all(len(e["short"].split()) <= 12 for e in events)  # the short keeps its contract; the News line is the description
     lines = {j["id"]: e["description"] for j in next_data["jurisdictions"] for e in j.get("timeline", []) if e["event"] == "first_output"}
-    assert len(lines) == 11
+    assert len(lines) == 12
     counts = {identity: len(line.split()) for identity, line in lines.items()}
     assert max(counts, key=counts.get) == "EU"
     assert max(counts.values()) <= display.NEWS_MAX_WORDS == 40
