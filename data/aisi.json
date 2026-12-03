@@ -4,8 +4,8 @@
     "title": "AI Security Institutes tracker",
     "description": "Which states have an AI Security Institute (AISI), covering all 193 UN member states plus Taiwan and the EU AI Office, with funding, staff and leadership where published. Every record cites its sources.",
     "definition": "We count a body as an AI Security Institute (AISI) if a national government or an international organisation, such as the EU, has tasked it with testing general-purpose or frontier AI models for their capabilities and risks, or has named it its AI safety institute or its AI security institute. Being a regulator, certification body or cyber security agency is not enough on its own.",
-    "version": "1.3.2-dev",
-    "as_of": "2026-12-02",
+    "version": "1.3.2",
+    "as_of": "2026-12-04",
     "license": "CC BY 4.0",
     "license_note": "The licence covers our own compilation, text and data. Quotations from sources remain with their rights holders.",
     "publisher": "Accelerate Europe",
@@ -18,7 +18,7 @@
     ],
     "contact": "contact@accelerate-europe.org",
     "repository": "https://github.com/accelerate-europe/aisi-tracker",
-    "citation": "Accelerate Europe (2026). AI Security Institutes tracker, version 1.3.1, data as of 2 December 2026. Compiled by Jason Hoelscher-Obermaier. https://doi.org/10.5281/zenodo.23600431",
+    "citation": "Accelerate Europe (2026). AI Security Institutes tracker, version 1.3.2, data as of 4 December 2026. Compiled by Jason Hoelscher-Obermaier. https://doi.org/10.5281/zenodo.23600431",
     "doi": "10.5281/zenodo.23600431",
     "scope": "Status is tracked for all 193 UN member states, Taiwan (as a territory) and the EU AI Office. The Europe page counts the 27 EU member states, Iceland, Liechtenstein, Norway, the United Kingdom and Switzerland.",
     "method": [
@@ -136395,6 +136395,24 @@
         "Claims that went beyond their cited sources now have supporting citations, or have been narrowed or removed, for Algeria, the Bahamas, Belarus, Brunei, Cambodia, Canada, Colombia, the Comoros, Ecuador, Guinea, Israel, Kazakhstan, Kuwait, Malawi, Paraguay, Peru, Russia, Serbia, Seychelles, South Africa, South Korea, Suriname, Timor-Leste, the United Kingdom and Vanuatu. For example, Colombia's AI policy CONPES 4144 is dated by its approval on 14 February 2025, Ecuador's AI strategy by its ministerial agreement of 22 December 2025, and Brunei's note now records the Digital Brunei 2030 release of June 2026.",
         "Norway, in the downloads and API: the institute's notes cite Digdir's advertisement for 16 permanent full-time KI Norge posts, with an application deadline of 4 October 2026. The head's note gives both planned start dates: August 2026 in the release of 7 May 2026, and before summer 2026 on Digdir's own announcement page.",
         "1,354 sources (20 added) and 145 outputs."
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "version": "1.3.2",
+      "summary": "The UK institute's pre-release testing of Claude Mythos 5.2 and GPT-6.2 Astra is recorded, with its new monitorability report. Publications now names the publisher of work an institute contributed to, and Norway's KI Norge gains its first outputs.",
+      "changes": [
+        "United Kingdom: Testing and access now records pre-release access to Claude Mythos 5.2 (Anthropic) and GPT-6.2 Astra (OpenAI). The access notes in the downloads and API explain the dates: 10 November 2026 is the first day of the institute's GPT-6.2 Astra tests, and 9 November 2026 is the day Anthropic announced Claude Mythos 5.2.",
+        "United Kingdom: Publications adds the institute's blog post \"How AI systems are becoming harder to monitor\" and its technical primer on monitorability (both 2 December 2026), and OpenAI's GPT-6.2 System Card (17 November 2026). In the downloads and API, the blog post with its technical report and the system card count as published work and the primer as guidance; the system card is credited for the institute's pre-release evaluations, including tests of the model's cyber safeguards.",
+        "Publications and the feed: work that credits an institute as a contributor is now listed under its publisher with the institute, for example \"OpenAI, with UK AISI\" for the GPT-6.2 System Card, instead of under the institute alone.",
+        "United Kingdom: the Defence Science and Technology Laboratory (Dstl) is listed as a partner that works with the institute; the government announced in 2025 that they would assess the dual-use scientific capabilities of frontier AI together.",
+        "EU AI Office: Publications adds the draft addendum to the guidelines on prohibited AI practices, on AI systems generating non-consensual intimate material and child sexual abuse material (2 December 2026). The downloads and API record it as guidance, open for feedback until 8 January 2027.",
+        "Norway: the page adds a guidance example and KI Norge's cooperation with Digital Norway, announced on 16 November 2026, to share its guidance on Digital Norway's free learning platform. Publications adds the first such course, on AI in public procurement, which KI Norge developed with DFØ (16 November 2026). The downloads and API also add the guidance on buying AI that the course builds on, published by KI Norge on 2 June 2026.",
+        "South Korea: the institute's research analysing AI risks in democracy and healthcare is added as a research example.",
+        "Poland: OpenAI's own description of its agreement with NASK, that the two \"will collaborate on AI safety research, exploring ways to evaluate increasingly capable AI systems\", is added as a research task of NASK's AI Safety Research Centre. Poland's status is unchanged.",
+        "Australia, in the downloads and API: the access notes add the department's answers to the Joint Select Committee on AI, including that the Australian Signals Directorate has provisioned access to restricted frontier capability such as Mythos for government testing supported by the institute. No access event is recorded, as the answers do not say that the institute itself received that access.",
+        "Sweden and Croatia: the next-check dates are now 11 and 15 January 2027, in the downloads and API; Croatia's also shows under How we checked on the page. Their statuses are unchanged.",
+        "1,370 sources (16 added) and 151 outputs."
       ]
     }
   ]
