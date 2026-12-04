@@ -91,14 +91,15 @@ def check_band_layout(page, width: int) -> None:
     assert abs(left - header) <= 1, f"band content starts at {left:.1f}px, the header at {header:.1f}px ({width}px)"
 
 
-def check_details_keyboard(page) -> None:
+def check_details_keyboard(page, width: int) -> None:
     toggle = page.locator("body > .preview-banner .pv-toggle")
     details = page.locator("body > .preview-banner .pv-details")
     assert toggle.get_attribute("aria-expanded") == "false" and not details.is_visible(), "Details is open by default"
     toggle.focus()
     page.keyboard.press("Enter")
     assert toggle.get_attribute("aria-expanded") == "true" and details.is_visible(), "Enter does not open Details"
-    assert details.locator("li").count() == 4
+    # Four items, and All previews first on phones, where the band's row does not show it.
+    assert details.locator("li:visible").count() == (5 if width < 1000 else 4), f"Details shows the wrong items at {width}px"
     page.keyboard.press("Space")
     assert toggle.get_attribute("aria-expanded") == "false" and not details.is_visible(), "Space does not close Details"
 
@@ -146,17 +147,22 @@ def check_marker(page, width: int) -> None:
     toggle.click()
 
 
-def check_banner(page, meta: dict, logical: str, expected_frozen: str) -> None:
+def check_banner(page, meta: dict, logical: str, expected_frozen: str, width: int) -> None:
     banner = page.locator("body > .preview-banner")
     assert banner.count() == 1, "expected exactly one visible banner"
     assert banner.is_visible(), "banner is hidden"
     assert "preview-banner" in page.locator("body > :first-child").get_attribute("class").split()
     row = " ".join(banner.locator(".pv-row").inner_text().split())
     identity = f"{meta['branch']} · {meta['commit'][:10]} · {vienna(meta['built'])}"
-    assert row == f"Preview, not published {identity} All previews Feedback Details", f"band line reads {row!r}"
-    assert banner.locator(".pv-row a.pv-index").get_attribute("href") == meta["preview_url"], "All previews does not link the preview index"
+    phone = width < 1000  # as check_band_layout: the narrow band at 390, the one-line band at 1280
+    assert banner.locator(".pv-row a.pv-index").is_visible() == (not phone), f"All previews in the band row at {width}px: expected {not phone}"
+    assert banner.locator(".pv-details .pv-index-item").evaluate("e => getComputedStyle(e).display !== 'none'") == phone, f"All previews under Details at {width}px: expected {phone}"
+    index = "" if phone else "All previews "  # on phones it is under Details
+    assert row == f"Preview, not published {identity} {index}Feedback Details", f"band line reads {row!r}"
+    for link in (".pv-row a.pv-index", ".pv-details .pv-index-item a"):
+        assert banner.locator(link).get_attribute("href") == meta["preview_url"], f"All previews ({link}) does not link the preview index"
     details = [" ".join(t.split()) for t in banner.locator(".pv-details li").all_text_contents()]
-    assert details == ["Data as of " + data_date(meta["as_of"]), "CI run for this build", "Link to this exact build", "Published site"], details
+    assert details == ["All previews", "Data as of " + data_date(meta["as_of"]), "CI run for this build", "Link to this exact build", "Published site"], details  # the first item shows on phones only
     assert re.search(r", \d\d:\d\d CES?T$", identity), f"build time without its zone: {identity!r}"
     assert banner.locator('a', has_text="CI run").get_attribute("href") == meta["run_url"]
     assert banner.locator(".pv-id a").count() == 0, "the commit is plain text"
@@ -230,7 +236,7 @@ def check_page(browser, base: str, placement: str, logical: str, meta: dict, wid
         if logical == "index.html" and not blocked:
             page.wait_for_function("document.documentElement.hasAttribute('data-prerendered')")
         expected = frozen_url(url, logical, meta["commit"])
-        check_banner(page, meta, logical, expected)
+        check_banner(page, meta, logical, expected, width)
         check_band_layout(page, width)
         label = f"{placement.replace('/', '-')}-{logical.replace('/', '-')}-{width}-{theme}"
         page.locator("body > .preview-banner").screenshot(path=str(shots / f"{label}-{'blocked' if blocked else 'before'}.png"))
@@ -240,9 +246,9 @@ def check_page(browser, base: str, placement: str, logical: str, meta: dict, wid
                 route.continue_()
             page.wait_for_function("!document.documentElement.hasAttribute('data-prerendered')")
         page.wait_for_load_state("networkidle")
-        check_banner(page, meta, logical, expected)
+        check_banner(page, meta, logical, expected, width)
         check_band_layout(page, width)
-        check_details_keyboard(page)
+        check_details_keyboard(page, width)
         check_marker(page, width)
         if logical == "index.html":
             card = page.locator("#c-fr")

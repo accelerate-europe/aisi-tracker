@@ -142,7 +142,8 @@ def test_banner_template_and_all_pages(dist, tmp_path):
         assert row == "Preview, not published work/<safe>&test · aaaaaaaaaa · 16 Nov 2026, 14:05 CET All previews Feedback Details"
         assert soup.select_one(".preview-banner .pv-row a.pv-index")["href"] == preview.PREVIEW_URL
         details = [li.get_text(strip=True) for li in soup.select(".preview-banner .pv-details li")]
-        assert details == ["Data as of 16 Nov 2026", "CI run for this build", "Link to this exact build", "Published site"]
+        assert details == ["All previews", "Data as of 16 Nov 2026", "CI run for this build", "Link to this exact build", "Published site"]
+        assert soup.select_one(".preview-banner .pv-details .pv-index-item a")["href"] == preview.PREVIEW_URL
         marker = soup.select_one(".preview-banner > .pv-marker")
         assert marker.name == "button" and marker.has_attr("hidden")
         assert " ".join(marker.get_text().split()) == "Preview · work/<safe>&test · aaaaaaaaaa"

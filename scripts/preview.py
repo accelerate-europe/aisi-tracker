@@ -128,6 +128,7 @@ BANNER_CSS = """
 .preview-banner .pv-branch { overflow: hidden; text-overflow: ellipsis; min-width: 2ch; flex: 0 100 auto; }
 .preview-banner .pv-build { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .preview-banner .pv-index { grid-area: index; white-space: nowrap; }
+.preview-banner .pv-details .pv-index-item { display: none; }
 .preview-banner .pv-actions { grid-area: actions; display: flex; gap: var(--sp-4, 1rem); align-items: baseline; white-space: nowrap; }
 .preview-banner .pv-toggle { font: inherit; color: var(--link, var(--ink, #1A1A1A)); background: none; border: 0; padding: 0; margin: 0; cursor: pointer;
   text-decoration: underline; text-decoration-thickness: var(--underline-width, auto); text-underline-offset: var(--underline-offset, .2em);
@@ -153,9 +154,13 @@ BANNER_CSS = """
 .preview-banner .pv-marker:focus-visible { outline: 2px solid var(--focus, var(--link, currentColor)); outline-offset: 2px; }
 @media print { .preview-banner .pv-marker { display: none; } }
 @container pv (max-width: 40rem) {
-  /* On a phone the label and the actions fill the first line; the link to all previews ends the identity line. */
-  .preview-banner .pv-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title actions" "id index"; }
-  .preview-banner .pv-actions, .preview-banner .pv-index { justify-self: end; }
+  /* On a phone the label and the actions fill the first line and the identity keeps the whole second line; the link to
+     all previews moves into Details. */
+  .preview-banner .pv-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title actions" "id id"; }
+  .preview-banner .pv-actions { justify-self: end; }
+  .preview-banner .pv-row .pv-index { display: none; }
+  .preview-banner .pv-details .pv-index-item { display: list-item; }
+  .preview-banner .pv-build { flex: none; } /* nothing beside the identity here: only the branch is cut, as before */
 }
 """
 
@@ -246,6 +251,7 @@ def banner(meta: dict, logical: str, mail: str, site_column: bool = True) -> str
             f'<span class="pv-actions"><a href="mailto:{quote(mail, safe="@.+")}?{esc(subject)}">Feedback</a>'
             '<button type="button" class="pv-toggle" aria-expanded="false" aria-controls="preview-details">Details</button></span></div>'
             '<ul class="pv-details" id="preview-details" hidden>'
+            f'<li class="pv-index-item"><a href="{esc(preview_base(meta["preview_url"]), quote=True)}">All previews</a></li>'
             f'<li>Data as of {data_date(meta["as_of"])}</li>'
             f'<li><a href="{esc(meta["run_url"], quote=True)}">CI run for this build</a></li>'
             f'<li><a href="#" data-preview-frozen="{short}" data-preview-path="{esc(logical)}">Link to this exact build</a></li>'
