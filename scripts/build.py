@@ -1279,6 +1279,9 @@ def main() -> None:
         (build / "404.html").write_text(fill_wordmarks((SITE.parent / "404.html").read_text(encoding="utf-8")), encoding="utf-8")
         # The first-screen map's vendored libraries and world topology, with their licences (site/assets/LICENSES.txt).
         shutil.copytree(SITE.parent / "assets", build / "assets")
+        # Mock branch only, never merged: design mock pages for an outside reviewer, served as committed.
+        if (SITE.parent / "mock").is_dir():
+            shutil.copytree(SITE.parent / "mock", build / "mock")
         # Both licences travel with the build: MIT for the page code, CC BY 4.0 for data and text.
         for name in ("LICENSE", "LICENSE-DATA"):
             shutil.copy(ROOT / name, build / name)
