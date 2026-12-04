@@ -210,7 +210,7 @@
   --theme-icon: .875rem; /* the theme switch's disc, as on AE's website */
   --close-size: max(44px, var(--control), var(--hit));
   --secnav-height: calc(2 * var(--sp-3) + max(var(--hit), 2 * var(--sp-1) + var(--size-label) * var(--leading-label)) + var(--rule)); /* the section bar never wraps; one CSS source before and after hydration */
-  --groupnav-height: calc(2 * var(--sp-1) + max(var(--hit), var(--size-label) * var(--leading-label))); /* saved single-line fallback; live groups use their own row's measured height */
+  --groupnav-height: calc(2 * var(--sp-1) + max(var(--hit), var(--size-label) * var(--leading-label) + var(--sp-1))); /* saved single-line fallback, the link's box: a 28px minimum or its line plus the bottom space under the text; live groups use their own row's measured height */
   --reading-top: var(--bars-bottom, var(--secnav-height)); /* live heads share barsBottom(); CSS heights are the saved-page fallback */
   --reading-pad: var(--sp-3);
   --shadow-pop: 0 var(--rule-strong) var(--sp-2) var(--shadow-ink);
