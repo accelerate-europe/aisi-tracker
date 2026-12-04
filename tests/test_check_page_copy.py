@@ -1,4 +1,4 @@
-"""D1: changing owner copy is allowed; empty names, missing tooltips and wrong state still block."""
+"""D1: changing owner copy is allowed; empty names, misplaced tooltips and wrong state still block."""
 
 
 from bs4 import BeautifulSoup
@@ -13,12 +13,16 @@ def soup(html):
 
 @pytest.fixture
 def network():
-    return soup('<table><tbody id="world-rows"><tr data-j="XX"><td data-col="net"><span class="nonmember" data-tip="A reworded explanation" tabindex="0">Not a member</span></td></tr></tbody></table>'), {"jurisdictions": [{"id": "XX", "memberships": []}]}
+    return soup('<table><tbody id="world-rows"><tr data-j="XX"><td data-col="net"><span class="nonmember">Not a member</span></td></tr></tbody></table>'), {"jurisdictions": [{"id": "XX", "memberships": []}]}
 
 
-def test_network_tooltip_allows_rewording_but_keeps_membership(network):
+def test_network_cell_says_not_a_member_without_a_tip_and_keeps_membership(network):
+    """Tooltip cues (owner, 4 Dec 2026): Method defines Not a member, so the cell carries no tip."""
     page, data = network
     assert check_page.check_network_cells(page, data) == []
+    for attribute in ('data-tip="Not on the list"', 'tabindex="0"', 'title="Not on the list"'):
+        tipped = soup(str(page).replace('class="nonmember"', f'class="nonmember" {attribute}'))
+        assert any("with no tip" in error for error in check_page.check_network_cells(tipped, data)), attribute
     data["jurisdictions"][0]["memberships"] = [{"body": "intl-network"}]
     assert any("disagrees" in error for error in check_page.check_network_cells(page, data))
 

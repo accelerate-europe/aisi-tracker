@@ -137,7 +137,7 @@ for (const [kind,maximum,expected] of [
 
 def test_funding_headers_render_full_names_before_any_disclosure_opens():
     source = PAGE.read_text()
-    names = source[source.index("  var DISPLAY_NAME ="):source.index("  // One markerless route")]
+    names = source[source.index("  var DISPLAY_NAME ="):source.index("  // Originals by layer (Naming")]
     header = source[source.index('      var det = el("details", "more quiet fund-detail"'):source.index('      var close = closeButton(function () { closeFund(true); }, identity)')]
     authored = json.loads((PAGE.parents[1] / "data/aisi.json").read_text())
     data = {
