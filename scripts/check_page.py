@@ -12558,19 +12558,39 @@ def check_functions_phone(browser, base_url: str, data: dict, widths=PHONE_WIDTH
                          detail.getAttribute('role') === 'region' && detail.getAttribute('aria-labelledby') === detail.querySelector('.fn-detail-head')?.id,
                          key + ': phone detail placement/state differs');
                     need(detail.querySelector('.fn-detail-head')?.textContent === expected.head_name, key + ': phone detail state and institute name differ');
+                    // Found functions under their group headings; every function not found in one closing group after them; a group with
+                    // nothing found has no heading; nothing coded: one line (owner, 4 Dec 2026).
+                    const uncoded = expected.functions.every(f => f.value === 'not_coded');
+                    const found = uncoded ? [] : expected.functions.filter(f => f.value !== 'not_found'), absent = expected.functions.filter(f => f.value === 'not_found');
+                    const shownGroups = model.groups.filter(g => found.some(f => g.codes.includes(f.code)));
                     const headings = [...detail.querySelectorAll(':scope > h4')], lists = [...detail.querySelectorAll(':scope > .fn-phone-functions')];
-                    need(same(headings.map(h => h.textContent), model.groups.map(g => Object.prototype.hasOwnProperty.call(groupLabels, g.name) ? groupLabels[g.name] : g.name)) && lists.length === model.groups.length, key + ': phone detail groups/order differ');
-                    for (const [g, group] of model.groups.entries()) {
+                    need(same(headings.map(h => h.textContent), shownGroups.map(g => Object.prototype.hasOwnProperty.call(groupLabels, g.name) ? groupLabels[g.name] : g.name)) && lists.length === shownGroups.length, key + ': phone detail groups/order differ (a group with nothing found has no heading)');
+                    for (const [g, group] of shownGroups.entries()) {
                       const list = lists[g], heading = headings[g];
                       need(list && heading && heading.nextElementSibling === list, key + ': phone detail group heading placement differs');
-                      need(list?.children.length === group.codes.length, key + ': phone detail group function count differs');
+                      need(list?.children.length === found.filter(f => group.codes.includes(f.code)).length, key + ': phone detail group function count differs');
                     }
+                    const lone = [...detail.querySelectorAll(':scope > .fn-not-coded')];
+                    need(uncoded ? lone.length === 1 && lone[0].textContent === 'Functions not yet coded.' : !lone.length, key + ': the not-yet-coded line differs');
+                    const closing = [...detail.querySelectorAll(':scope > .fn-not-found')];
+                    if (absent.length) {
+                      const c = closing[0], line = c?.querySelector(':scope > .head-line'), h = line?.querySelector(':scope > h4'), info = line?.querySelector(':scope > button.info'), run = c?.querySelector(':scope > .fn-not-found-names');
+                      need(closing.length === 1 && detail.lastElementChild === c && c.children.length === 2 && c.firstElementChild === line && line.children.length === 2 && line.firstElementChild === h && line.lastElementChild === info && line.nextElementSibling === run, key + ': the Not found group is not one closing group of heading, (i) and names');
+                      need(h?.textContent === 'Not found' && h.children.length === 1 && h.firstElementChild.matches('.fn-mark.fn-pip.fn-not_found') && h.firstElementChild.getAttribute('aria-hidden') === 'true' && info?.dataset.tip === 'No public text found; it may still be done', key + ': the Not found heading, mark or (i) differs');
+                      need(same([...(run?.querySelectorAll(':scope > .meta-item') || [])].map(n => n.textContent), absent.map(f => f.label)) && !run?.querySelector('button, a'), key + ': the Not found names or their order differ');
+                      if (run) {
+                        const probe = document.createElement('span'); probe.style.color = 'var(--muted)'; run.appendChild(probe);
+                        const muted = getComputedStyle(probe).color;
+                        need([run, ...run.querySelectorAll(':scope > .meta-item, :scope > .meta-item *')].every(n => getComputedStyle(n).color === muted), key + ': the Not found names are not muted'); probe.remove();
+                        need(!lists.length || run.getBoundingClientRect().top >= lists.at(-1).getBoundingClientRect().bottom - 1, key + ': the Not found group is not below the found list');
+                      }
+                    } else need(!closing.length, key + ': a Not found group with every function found');
                     const functions = [...detail.querySelectorAll('.fn-phone-functions > li')];
-                    need(functions.length === expected.functions.length, key + ': phone detail function count differs');
+                    need(functions.length === found.length, key + ': phone detail function count differs');
                     need(!detail.querySelector('.fn-claim'), key + ': claims visible before selecting a function');
                     overflow(key + ': open detail');
                     for (const [k, item] of functions.entries()) {
-                      const f = expected.functions[k]; if (!f) continue;
+                      const f = found[k]; if (!f) continue;
                       const label = item.querySelector(':scope > .fn-function-label');
                       const name = label?.querySelector(':scope > .fn-name');
                       const marked = ['activity', 'mandate', 'both'].includes(f.value), labelKey = key + '/' + f.code;

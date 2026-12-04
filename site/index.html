@@ -29,7 +29,7 @@
 /* Design principles
  * Headings: each group-row item starts with exactly one h2 above its content at every width. It is never sticky and scrolls away with its item; h3s name content within the item. GROUP_ITEMS is the one wording list for row labels and heading text, including longer forms. Static HTML retains accessible names before scripting; the gate compares every row link and heading with that list, and the palette uses it directly (check_page check_item_headings, check_section_bar). Map keeps its visually hidden h2 and has no group row. The row marks the item at the reading top; at the page end, where a short last item cannot reach it, the last item whose heading is on screen (owner, 2 Dec 2026).
  * View switch: alternative presentations of the same content use two visible, dot-separated text buttons in muted meta type, with an ink marker on the current item, no bold or current text underline, and hover/focus feedback; the switch sits on its own line above the content, aligned to its visible right edge at every width; a named group holds exactly one aria-pressed button, activation keeps focus on that button even when a click does not move focus, and activating the current item leaves the view unchanged.
- * Functions views (owner, 18 Nov 2026, "grouped default, grid one click away"): at every width the section opens on the grouped view, one row per institute with a strip of marks per group; a row expands to list every function with its status and latest live activity entry; opening the function hides that preview. The definition is not repeated per institute; it stays on hover in the grid and in How this is coded. The caption-sized view switch above the table reads "By group · All 18 functions", with the count from the vocabulary and the current view marked; the view is the section's state, not the width's, and a link to a target inside the hidden view brings that view. On wider screens the grouped view fills the content column as the grid does: the first column takes its longest name, so no name wraps where the column has room, and the groups share the rest (hub, 18 Nov 2026). As in the grid, a group line runs where each group starts, through the head, the band rows and every row; each label and strip sits left-aligned just after it with the same padding, so a label wraps inside its own column, and the padding reserves a fixed least gap between labels. An expanded row's ground interrupts the lines; the selection bar and the focus ring paint above them. On phones the head, in its px caption size, prints "&" for "and", keeps the first part together and breaks after it, so the labels take two lines alike down to 320; at 360 px and below the head is 1px smaller and the gap and marks a little tighter, as the country names leave no slack (owner, 18 Nov 2026). Without the page script the grid shows and the switch is hidden, as the rows cannot open.
+ * Functions views (owner, 18 Nov 2026, "grouped default, grid one click away"): at every width the section opens on the grouped view, one row per institute with a strip of marks per group; a row expands to list every function found with its status and latest live activity entry, under its group heading; opening the function hides that preview. Every function not found, from all groups, follows in one closing group: the heading "Not found" with the empty-ring mark and an (i) carrying the legend's caveat, then one wrapped, muted run of names in column order; a group with nothing found has no heading, and an institute with nothing coded shows the one line "Functions not yet coded." (owner, 4 Dec 2026; check_page check_functions_phone). The definition is not repeated per institute; it stays on hover in the grid and in How this is coded. The caption-sized view switch above the table reads "By group · All 18 functions", with the count from the vocabulary and the current view marked; the view is the section's state, not the width's, and a link to a target inside the hidden view brings that view. On wider screens the grouped view fills the content column as the grid does: the first column takes its longest name, so no name wraps where the column has room, and the groups share the rest (hub, 18 Nov 2026). As in the grid, a group line runs where each group starts, through the head, the band rows and every row; each label and strip sits left-aligned just after it with the same padding, so a label wraps inside its own column, and the padding reserves a fixed least gap between labels. An expanded row's ground interrupts the lines; the selection bar and the focus ring paint above them. On phones the head, in its px caption size, prints "&" for "and", keeps the first part together and breaks after it, so the labels take two lines alike down to 320; at 360 px and below the head is 1px smaller and the gap and marks a little tighter, as the country names leave no slack (owner, 18 Nov 2026). Without the page script the grid shows and the switch is hidden, as the rows cannot open.
  * Separator dots: no line on the page starts with a separator dot, none ends with one except a value's qualifier line (below), and none between two items on one line is ever hidden. Dot-separated items use separated(), or its saved markup; a trailing qualifier (source caveat, archived copy, source mark, Quote label, function status) follows a sepGap(). The dot is drawn by CSS before each later item, in the room its gap makes, and the line's block clips its start edge just beyond a focus ring, so a dot that lands at a line start is never seen; no script measures lines. A value's qualifier line (.qualifiers) draws each dot after the earlier item instead, so where it wraps the line ends with its dot: qualifiers are short phrases, and without it two of them across a wrap read as one ("adopted / our estimate"). Navigation links follow Navigation below. A function's status reads in its name's line inside the button, so it wraps to the name's start and the selection spans both.
  * Column-head labels: in every table's head, no two labels on one line sit closer than 6 px and none overlaps, at phone and desktop widths, at 110% text and in both themes; the grid's leaning function heads stay apart.
  * Functions table: institute rows in established and not-yet-established blocks, function columns in vocabulary groups, equal widths and rotated short heads. The page prints each group's label from one constant per group (Testing and science, Rules and standards, Informing government, Ecosystem and adoption; owner, 18 Nov 2026), so a word can be changed in one place; the data keeps the recorded group names (Rules, Ecosystem). Active and both use a dot, assigned a ring; not found is blank, a search result rather than absence. The jurisdiction column stays visible during sideways scrolling. Hover and focus tint the row and one continuous column through the block bands, with a slanted band behind its head. Columns are evenly spaced with no gutter between groups; a slightly stronger vertical line marks where a group starts, quieter than the selection bar in both themes, and row lines and the row and column tint run through unbroken; a group label longer than its own tracks takes a second line (owner, 18 Nov 2026). Each group has a leaning boundary and an underline at its label, meeting the upright body rules at the head rule; the shared head height follows the head type, leaving at least --sp-1 above every head tip. No upright rule crosses the head zone, and labels paint above the hover flag and boundaries. Quotes and sources open on demand below the selected institute.
@@ -488,7 +488,7 @@ input[type="checkbox"]:checked::after { content: ""; position: absolute; left: v
 :root:not([data-js]) .info::before { content: none; }
 :root:not([data-js]) .info::after { content: attr(data-tip); font: var(--type-meta); color: var(--muted); }
 :is(.head-line, .eu-head) { white-space: nowrap; text-wrap: balance; } /* a heading and its (i): no break between the last word and the (i), the heading still wraps between its own words */
-:is(.head-line, .eu-head) > :is(h2, h3) { display: inline; white-space: normal; }
+:is(.head-line, .eu-head) > :is(h2, h3, h4) { display: inline; white-space: normal; }
 .info-glue { white-space: nowrap; }
 .legend-entry { display: flex; align-items: first baseline; gap: var(--sp-2); }
 .legend-copy { min-width: 0; display: flex; flex-direction: column; gap: var(--sp-1); }
@@ -881,6 +881,9 @@ table.world.empty-inst [data-col="inst"], table.world.empty-since [data-col="sin
 .fn-phone-functions { list-style: none; padding: 0; margin: 0; }
 .fn-phone-functions > li { --fn-pip-width: 8px; --fn-text-inset: calc(var(--sp-1) + var(--sp-2) + var(--fn-pip-width)); display: flex; flex-wrap: wrap; align-items: baseline; padding-block: var(--sp-2); font: var(--type-body); }
 .fn-phone-detail h4 { margin-top: var(--sp-4); }
+.fn-not-found { margin-top: var(--sp-4); }
+.fn-not-found h4 .fn-pip { margin-inline-end: var(--sp-2); }
+.fn-not-found-names, .fn-not-coded { margin: var(--sp-2) 0 0; font: var(--type-body); color: var(--muted); }
 .fn-function-label { display: flex; flex: 0 1 auto; min-width: 0; align-items: baseline; gap: var(--sp-2); padding: 0 var(--sp-1); font: inherit; color: var(--ink); }
 button.fn-function-label { background: transparent; border: 0; text-align: left; cursor: pointer; }
 button.fn-function-label::before { content: ""; position: absolute; inset-inline: 0; top: 50%; transform: translateY(-50%); height: 100%; min-height: var(--hit); } /* keep the hit area without adding a gap between text baselines */
@@ -3877,7 +3880,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         established: "Established", not_found: "not found", blank_legend: "Blank: no public text found; it may still be done", not_coded: "not yet coded",
         provisional: "The list of functions is provisional.",
         view_grid: "All {count} functions", view_grouped: "By group",
-        show: "{country}, {institute}: show functions", phone_not_found: "No public text found; it may still be done"
+        show: "{country}, {institute}: show functions", phone_not_found: "No public text found; it may still be done",
+        not_found_group: "Not found", phone_not_coded: "Functions not yet coded."
       };
       var names = { activity: ACTIVITY_WORDS.active, mandate: ACTIVITY_WORDS.assigned, both: ACTIVITY_WORDS.active, not_found: FN_COPY.not_found, not_coded: FN_COPY.not_coded };
       var box = $("functions-table"), vocab = m.vocabularies.function || {};
@@ -4068,9 +4072,16 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
             var i = I[button.parentNode.dataset.institute], detail = el("div", "fn-detail fn-phone-detail"), title = panelIdentity("p", "fn-detail-head", J[i.jurisdiction_id], i);
             detail.dataset.j = i.jurisdiction_id; detail.dataset.institute = i.id;
             detail.id = button.getAttribute("aria-controls"); title.id = detail.id + "-head"; detail.setAttribute("role", "region"); detail.setAttribute("aria-labelledby", title.id); detailHeading(detail, title);
-            groups.forEach(function (group) {
+            // Found functions keep their rows under their group; every function not found, from all groups, closes the panel as one
+            // muted run of names in column order, under one "Not found" heading. A group with nothing found has no heading; an
+            // institute with nothing coded shows one line (principle: Functions).
+            var notFound = columns.filter(function (code) { return rows[i.id][code].value === "not_found"; });
+            if (columns.every(function (code) { return rows[i.id][code].value === "not_coded"; })) detail.appendChild(el("p", "fn-not-coded", FN_COPY.phone_not_coded));
+            else groups.forEach(function (group) {
+              var shown = columns.filter(function (code) { return vocab[code].group === group && rows[i.id][code].value !== "not_found"; });
+              if (!shown.length) return;
               var heading = el("h4", null, groupName(group)), functions = el("ul", "fn-phone-functions");
-              columns.filter(function (code) { return vocab[code].group === group; }).forEach(function (code) {
+              shown.forEach(function (code) {
                 var row = rows[i.id][code], li = el("li"), label = el(coded(row.value) ? "button" : "span", "fn-function-label");
                 var pip = mark(row.value, true); // decorative: the status after the name announces the value once
                 var name = el("span", "fn-name", vocab[code].label); label.appendChild(pip); label.appendChild(name);
@@ -4081,7 +4092,15 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
                 if (row.newest) { var latest = fnEntry(row.newest, citations(S, (SOURCE_ORDERS[i.jurisdiction_id] || []).slice(), {}), true); latest.classList.add("fn-preview", "fn-latest"); li.appendChild(latest); }
                 functions.appendChild(li);
               }); detail.appendChild(heading); detail.appendChild(functions);
-            }); button.parentNode.appendChild(detail); detailRow = detail; selected(button);
+            });
+            if (notFound.length) {
+              var closing = el("div", "fn-not-found"), notHead = el("h4"), run = el("p", "fn-not-found-names");
+              notHead.appendChild(mark("not_found", true)); notHead.appendChild(document.createTextNode(FN_COPY.not_found_group));
+              closing.appendChild(notHead); infoAfterHeading(notHead, info(FN_COPY.phone_not_found));
+              run.appendChild(separated(notFound.map(function (code) { return vocab[code].label; })));
+              closing.appendChild(run); detail.appendChild(closing);
+            }
+            button.parentNode.appendChild(detail); detailRow = detail; selected(button);
             glueCitations(detail); externalLinks(detail);
           });
           list.addEventListener("keydown", escapeDetail); box.appendChild(list);
