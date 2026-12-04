@@ -9211,6 +9211,80 @@ def check_world_sort(page) -> list[str]:
     return errors
 
 
+def check_markers_on_base_line(page) -> list[str]:
+    """Lines (owner, 4 Dec 2026, note 10): the selected item's marker in the section bar, each group row and the region
+    tabs lies on its row's base line, replacing that segment of the rule; the bar's and the rows' markers sit the same
+    distance below their text. Sets up its own states (Testing current with its row stuck; a region tab on the tabs'
+    last line pressed) and restores the region and the scroll position."""
+    scroll_y = page.evaluate("scrollY")
+    page.evaluate("() => { const h = document.getElementById('testing'); scrollTo(0, h.getBoundingClientRect().top + scrollY - 40); }")
+    try:
+        page.wait_for_function("() => !!document.querySelector('.group-nav a.active[href=\"#testing\"]') && [...document.querySelectorAll('.secnav a.active:not(.navtitle)')].some(a => a.getClientRects().length)", timeout=5000)
+    except Exception:
+        pass
+    got = page.evaluate(
+        """() => {
+      const marker = a => { const r = a.getBoundingClientRect(), s = getComputedStyle(a, '::after');
+        return s.content === 'none' ? null : { bottom: r.bottom - parseFloat(s.bottom), height: parseFloat(s.height) }; };
+      const textBottom = a => { const g = document.createRange(); g.selectNodeContents(a); return g.getBoundingClientRect().bottom; };
+      const out = { rows: [] };
+      const bar = [...document.querySelectorAll('.secnav')].find(n => n.getClientRects().length), tab = bar && [...bar.querySelectorAll('a.active:not(.navtitle)')].find(n => n.getClientRects().length);
+      if (tab) out.bar = { edge: bar.getBoundingClientRect().bottom, marker: marker(tab), text: textBottom(tab) };
+      for (const row of document.querySelectorAll('.group-nav')) {
+        const a = row.querySelector('a.active');
+        if (a && a.getClientRects().length) out.rows.push({ label: row.getAttribute('aria-label'), edge: row.getBoundingClientRect().bottom, marker: marker(a), text: textBottom(a) });
+      }
+      return out;
+    }"""
+    )
+    page.evaluate("y => scrollTo(0, y)", scroll_y)
+    errors = []
+    def on_edge(name, item):
+        m = item.get("marker")
+        if not m:
+            errors.append(f"{name}: the selected item draws no marker")
+        elif abs(m["bottom"] - item["edge"]) > .75:
+            errors.append(f"{name}: the selected marker ends {item['edge'] - m['bottom']:.1f}px above the row's base line, not on it")
+    bar = got.get("bar")
+    if not bar:
+        errors.append("section bar: no current tab with Testing at the reading top")
+    else:
+        on_edge("section bar", bar)
+    if not got["rows"]:
+        errors.append("group rows: no current item with Testing at the reading top")
+    for row in got["rows"]:
+        on_edge(f"group row {row['label']!r}", row)
+        if bar and bar.get("marker") and row.get("marker"):
+            gap_bar, gap_row = bar["marker"]["bottom"] - bar["text"], row["marker"]["bottom"] - row["text"]
+            if abs(gap_bar - gap_row) > 2:
+                errors.append(f"group row {row['label']!r}: its marker sits {gap_row:.1f}px below the text, the section bar's {gap_bar:.1f}px; one system keeps them within 2px")
+    # Region tabs: press a tab on the tabs' last line, read its marker without focus, then restore the region.
+    chips = page.evaluate(
+        """() => {
+      const box = document.getElementById('region-chips'); if (!box || !box.getClientRects().length) return null;
+      const buttons = [...box.querySelectorAll('button')].filter(b => b.getClientRects().length);
+      const last = Math.max(...buttons.map(b => b.getBoundingClientRect().bottom));
+      const before = buttons.find(b => b.getAttribute('aria-pressed') === 'true');
+      const target = buttons.filter(b => Math.abs(b.getBoundingClientRect().bottom - last) < 1).pop();
+      target.click(); target.blur();
+      const s = getComputedStyle(target), ink = s.color;
+      const out = { region: target.dataset.region, edge: box.getBoundingClientRect().bottom, bottom: target.getBoundingClientRect().bottom,
+                    rule: parseFloat(getComputedStyle(box).borderBottomWidth), shadow: s.boxShadow, ink, pressed: target.getAttribute('aria-pressed') };
+      if (before && before !== target) { before.click(); before.blur(); }
+      return out;
+    }"""
+    )
+    if chips is None:
+        errors.append("region tabs: not rendered")
+    else:
+        rule = chips["rule"]
+        outer = [part.strip() for part in re.split(r",(?![^()]*\))", chips["shadow"]) if "inset" not in part]
+        want = f"{chips['ink']} 0px {rule:g}px 0px 0px"
+        if chips["pressed"] != "true" or abs(chips["bottom"] + rule - chips["edge"]) > .75 or want not in outer:
+            errors.append(f"region tabs: the pressed {chips['region']} tab's marker does not cover its segment of the row's hairline (shadow {chips['shadow']!r})")
+    return errors
+
+
 def check_structural_columns(page, all_inapplicable: bool) -> list[str]:
     """A column structurally inapplicable to every visible row is hidden; otherwise it shows."""
     return page.evaluate(
@@ -10340,8 +10414,10 @@ def funding_layout_errors(got: dict, closed: dict | None = None) -> list[str]:
     tracks = []
     for row in got["rows"]:
         key = row["key"]
-        if not full(row["button"]) or (not row["last"] and not row.get("joined", False) and (row["border"] < 1 or not row["painted"])):
-            errors.append(f"{key}: row hairline/control does not span the full list")
+        if not full(row["button"]):
+            errors.append(f"{key}: row control does not span the full list")
+        if row["painted"] and not row.get("joined", False):  # Lines (owner, 4 Dec 2026): a chart draws no row lines; an open row keeps its selection rule
+            errors.append(f"{key}: Funding row draws a row line; only tables read across keep row lines")
         if row["detail"] and not full(row["detail"]):
             errors.append(f"{key}: opened detail does not span the shared tracks")
         if row["button"]["height"] < 44 - .75:
@@ -11124,7 +11200,7 @@ def interaction_pass(browser, base_url: str, dist: Path, data: dict, screenshots
         for error in check_controls(page):
             errors.append(f"320px {theme}: {error}")
         page.set_viewport_size({"width": width, "height": 1000})
-    for check in (check_controls, check_in_content_controls, check_world_sort):
+    for check in (check_controls, check_in_content_controls, check_world_sort, check_markers_on_base_line):
         for error in check(page):
             require(False, error)
     lap("geometry and controls")
