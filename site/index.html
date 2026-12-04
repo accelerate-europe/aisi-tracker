@@ -2251,7 +2251,13 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   }
   // A None identified state's finding opens with its status in words; wherever the status shows beside it, the finding starts with what was found (rule: nothing restates its context). A generated finding carries its scope ("identified as of October 2026.").
   function findingText(j) { var t = j.status === "none_identified" ? j.summary.replace(/^(?:No qualifying (?:national )?(?:government )?(?:institute|designation)(?: or commitment)? (?:identified|confirmed)[.;]|No qualifying institute identified as of (?:January|February|March|April|May|June|July|August|September|October|November|December) \d{4}\.)\s*/, "") : j.summary; t = t || j.summary; return t.charAt(0).toUpperCase() + t.slice(1); }
-  function asOf(day, lead) { var span = el("span", "date-text", (lead ? lead + " " : "") + "("); span.appendChild(dated(day)); span.appendChild(document.createTextNode(")")); return span; } // the date a figure holds for, in brackets after its lead phrase, if any, and kept with it
+  function asOf(day, lead) {
+    // The date a figure holds for, in brackets after its lead phrase, if any; only the phrase's last word stays on the date's line, so a long phrase wraps at narrow widths.
+    var words = lead ? lead.split(" ") : [], last = words.pop(), span = el("span", "date-text", (last ? last + " " : "") + "(");
+    span.appendChild(dated(day)); span.appendChild(document.createTextNode(")"));
+    if (!words.length) return span;
+    var phrase = el("span", null, words.join(" ") + " "); phrase.appendChild(span); return phrase;
+  }
   function staffValue(st) { var text = st && staffText(st); return text ? qualified(text, [st.as_of ? asOf(st.as_of) : null, confTag(st)]) : null; }
   function datedStaff(st) { var text = st && staffText(st); return text ? text + (st.as_of ? ", " + fmtDate(st.as_of) : "") : ""; }
   function staffCitations(st) { return fieldCitations(st, st && st.total != null ? ["total", "total_qualifier", "technical", "technical_qualifier", "as_of"] : st && st.technical != null ? ["technical", "technical_qualifier", "as_of"] : ["description", "as_of"]); }
