@@ -4537,7 +4537,7 @@ WIDTH_GEOMETRY = {
     (".bar-value", "min-width", "min(var(--bar-min), 100%)"): "minimum visible bar never exceeds its track",
     (":is(.section-foot > details, .section-foot > .foot > details, .card.mini > .foot > details) > summary", "max-width", "calc(100% - var(--foot-action-space))"): "only the fold summary reserves room for its action; opened content keeps the column width",
     **{(selector, prop, "100%"): "fill or cap at the containing track, without an independent measure" for selector, prop in (
-        ("#changes > summary", "width"), (".suggest", "width"), (".worldmap svg", "width"), (".sw svg", "width"),
+        ("#changes > summary, #method-details > summary", "width"), (".suggest", "width"), (".worldmap svg", "width"), (".sw svg", "width"),
         (".region-head", "width"), (".source-footer-line", "max-width"), (".meta-item", "max-width"),
         ("table", "width"), ("th button", "width"), (".field", "max-width"),
         (".search .field", "width"), (".selectwrap .field", "width"), (".fn-scroll", "max-width"),
@@ -9403,7 +9403,7 @@ def check_fold_forms(page) -> list[str]:
         }
       }
       // Accordion rows: the chevron at the far right of the summary, closed and open.
-      for (const id of ['changes']) {
+      for (const id of ['changes', 'method-details']) {
         const d = document.getElementById(id); if (!d) { err(`${id}: missing`); continue; }
         const was = d.open;
         for (const open of [false, true]) {
@@ -9412,15 +9412,22 @@ def check_fold_forms(page) -> list[str]:
           const row = d.getBoundingClientRect(), state = open ? 'open' : 'closed';
           if (!shown(a)) { err(`${id} ${state}: no chevron`); continue; }
           if (a.transform !== (open ? openLook : closed)) err(`${id} ${state}: its chevron differs from the fold chevron`);
-          const count = document.getElementById('changes-latest');
-          const items = count ? [...count.querySelectorAll(':scope > .meta-item')].filter(n => n.getClientRects().length).map(n => n.innerText.trim()) : [];
-          if (!items.length || !/^\\d+ versions?$/.test(items[0]) || getComputedStyle(count).color !== mutedRgb) err(`${id} ${state}: the row does not show its muted "N versions"`);
+          const count = id === 'changes' ? document.getElementById('changes-latest') : null;
+          const items = id !== 'changes' ? null : count ? [...count.querySelectorAll(':scope > .meta-item')].filter(n => n.getClientRects().length).map(n => n.innerText.trim()) : [];
+          if (items === null) { /* the Method fold's label has no count */ }
+          else if (!items.length || !/^\\d+ versions?$/.test(items[0]) || getComputedStyle(count).color !== mutedRgb) err(`${id} ${state}: the row does not show its muted "N versions"`);
           else if (open && items.length > 1) err(`${id} open: the row still shows the version and date`);
           else if (!open && items.length < 3) err(`${id} closed: the row does not show the latest version and date`);
           if (Math.abs(r.right - row.right) > 1) err(`${id} ${open ? 'open' : 'closed'}: the accordion row does not span its block`);
           // The chevron is a pseudo-element: at the far right, its resolved start margin takes all the free space after the text.
-          const last = [...s.children].filter(c => c.getClientRects().length).pop();
-          const lastRight = last ? Math.max(...[...last.getClientRects()].map(x => x.right)) : r.left + parseFloat(ss.paddingLeft);
+          // Its content's right edge: element children by their (clipped) boxes, direct text by a range over each text
+          // node (the Method summary is text only); neither includes the ::after chevron itself.
+          const rects = [...s.childNodes].flatMap(c => {
+            if (c.nodeType === Node.ELEMENT_NODE) return c.getClientRects().length ? [c.getBoundingClientRect()] : [];
+            if (c.nodeType !== Node.TEXT_NODE || !c.textContent.trim()) return [];
+            const range = document.createRange(); range.selectNodeContents(c); return [...range.getClientRects()];
+          }).filter(x => x.width);
+          const lastRight = rects.length ? Math.max(...rects.map(x => x.right)) : r.left + parseFloat(ss.paddingLeft);
           const free = r.right - parseFloat(ss.paddingRight) - lastRight - (parseFloat(ss.columnGap) || 0) - parseFloat(a.width) - parseFloat(a.marginRight);
           if (![free, parseFloat(a.marginLeft)].every(Number.isFinite)) { err(`${id} ${state}: the chevron's position cannot be measured`); continue; }
           if (parseFloat(a.marginLeft) < free - 1.5) err(`${id} ${open ? 'open' : 'closed'}: the chevron sits ${(free - parseFloat(a.marginLeft)).toFixed(0)}px short of the far right`);
@@ -9458,7 +9465,9 @@ WHOLE_ROWS = {".fund-row": "Funding", ".fn-phone-row": "grouped Functions"}
 def whole_row_chevron_errors(page) -> list[str]:
     """Fold forms, whole rows: every grouped Functions row and Funding row has a chevron at its far right, clear of its
     last mark, pointing down when closed and up when open, in the fold chevron's two turns. Checked at the current
-    width and at 320 px, opening and closing the first row of each kind; Functions is switched to its grouped view."""
+    width and at 320 px, opening and closing the first row of each kind; Functions is switched to its grouped view.
+    At 360 px and narrower the phone Functions rows have no chevron (Fold forms, owner, 4 Dec 2026): there it must not
+    paint, and the row must still open."""
     js = """sel => {
       const ink = c => { const m = /rgba?\\(([^)]*)\\)/.exec(c || ''); if (!m) return false; const v = m[1].split(/[ ,\\/]+/).filter(Boolean); return v.length < 4 || parseFloat(v[3]) > 0; };
       const angle = t => { const m = /matrix\\(([^,]+), ([^,]+)/.exec(t); return m ? Math.round(Math.atan2(+m[2], +m[1]) * 180 / Math.PI) : null; };
@@ -9488,8 +9497,11 @@ def whole_row_chevron_errors(page) -> list[str]:
                 errors.append(f"fold forms at {width}px: no {name} row to check")
                 continue
             closed, opened = got["want"]
+            bare = sel == ".fn-phone-row" and width <= 360
 
             def wrong(row, state, want):
+                if bare:
+                    return f"fold forms at {width}px: {name} row ({state}) paints a chevron where its columns leave no room" if row["paints"] else None
                 if not row["paints"] or not 0 <= row["end"] <= 8:
                     return f"fold forms at {width}px: {name} row ({state}) has no chevron at its far right"
                 if row["angle"] != want:
@@ -12640,6 +12652,7 @@ const textRects = (root, exclude = '') => {
 # These controls deliberately span more than their text. Keep the exceptions narrow and explained.
 CLICK_WIDTH_ALLOW = {
     '.card.mini > summary': 'Europe mini cards use the whole finding row as their disclosure control.',
+    '#method-details > summary': 'The Method fold is an accordion row like Version history (Fold forms, owner, 4 Dec 2026).',
     '.fund-detail[open] > summary': 'The open funding fold uses its summary as a full-width sticky identity beside its close.',
     'th[data-k] > button': 'Sortable table headers use the full cell as their target.',
     '#changes > summary': 'Version history fills the row so its label and latest version can truncate.',
