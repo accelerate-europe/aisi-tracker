@@ -120,12 +120,14 @@ BANNER_CSS = """
   font: var(--type-meta, .875rem/1.5 "Segoe UI", Arial, sans-serif); text-align: left; }
 .preview-banner .pv-col { box-sizing: border-box; max-width: var(--pv-measure); margin-inline: auto; padding-inline: var(--pv-gutter); }
 .preview-banner .measure, .preview-banner .pv-col { container: pv / inline-size; }
-.preview-banner .pv-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "title id actions";
+.preview-banner .pv-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; grid-template-areas: "title id index actions";
   column-gap: var(--sp-4, 1rem); align-items: baseline; padding-block: var(--sp-2, .5rem); }
 .preview-banner .pv-title { grid-area: title; font-weight: 600; white-space: nowrap; }
-.preview-banner .pv-id { grid-area: id; color: var(--muted, inherit); display: flex; min-width: 0; white-space: nowrap; }
-.preview-banner .pv-branch { overflow: hidden; text-overflow: ellipsis; min-width: 2ch; flex: 0 1 auto; }
-.preview-banner .pv-build { flex: none; }
+/* In both layouts the identity clips rather than overlaps the link beside it: the branch shrinks first (shrink factor 100), to 2ch at least, and only then the build part. */
+.preview-banner .pv-id { grid-area: id; color: var(--muted, inherit); display: flex; min-width: 0; white-space: nowrap; overflow: hidden; }
+.preview-banner .pv-branch { overflow: hidden; text-overflow: ellipsis; min-width: 2ch; flex: 0 100 auto; }
+.preview-banner .pv-build { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.preview-banner .pv-index { grid-area: index; white-space: nowrap; }
 .preview-banner .pv-actions { grid-area: actions; display: flex; gap: var(--sp-4, 1rem); align-items: baseline; white-space: nowrap; }
 .preview-banner .pv-toggle { font: inherit; color: var(--link, var(--ink, #1A1A1A)); background: none; border: 0; padding: 0; margin: 0; cursor: pointer;
   text-decoration: underline; text-decoration-thickness: var(--underline-width, auto); text-underline-offset: var(--underline-offset, .2em);
@@ -151,8 +153,9 @@ BANNER_CSS = """
 .preview-banner .pv-marker:focus-visible { outline: 2px solid var(--focus, var(--link, currentColor)); outline-offset: 2px; }
 @media print { .preview-banner .pv-marker { display: none; } }
 @container pv (max-width: 40rem) {
-  .preview-banner .pv-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title actions" "id id"; }
-  .preview-banner .pv-actions { justify-self: end; }
+  /* On a phone the label and the actions fill the first line; the link to all previews ends the identity line. */
+  .preview-banner .pv-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title actions" "id index"; }
+  .preview-banner .pv-actions, .preview-banner .pv-index { justify-self: end; }
 }
 """
 
@@ -239,6 +242,7 @@ def banner(meta: dict, logical: str, mail: str, site_column: bool = True) -> str
             '<div class="pv-row"><span class="pv-title">Preview, not published</span>'
             f'<span class="pv-id"><span class="pv-branch" title="{esc(meta["branch"], quote=True)}">{esc(meta["branch"])}</span>'
             f'<span class="pv-build">&nbsp;· {short} · {vienna(meta["built"])}</span></span>'
+            f'<a class="pv-index" href="{esc(preview_base(meta["preview_url"]), quote=True)}">All previews</a>'
             f'<span class="pv-actions"><a href="mailto:{quote(mail, safe="@.+")}?{esc(subject)}">Feedback</a>'
             '<button type="button" class="pv-toggle" aria-expanded="false" aria-controls="preview-details">Details</button></span></div>'
             '<ul class="pv-details" id="preview-details" hidden>'
@@ -505,7 +509,11 @@ def root_page(title: str, body: str, script: str = "") -> str:
 def index_html(manifest: dict, kept: set[str]) -> str:
     esc = html.escape
     rows = []
-    for folder, entry in sorted(manifest["folders"].items()):
+    # Most recent first: by the current build's time, or the last attempt's for a folder without one; equal times by folder.
+    def newest(item):
+        entry = item[1]
+        return (-timestamp((entry.get("current") or {}).get("built") or entry["attempt"]["time"]).timestamp(), item[0])
+    for folder, entry in sorted(manifest["folders"].items(), key=newest):
         attempt, current = entry["attempt"], entry.get("current")
         name = esc(entry["branch"])
         branch = f'<a href="{folder}/">{name}</a>' if current else name

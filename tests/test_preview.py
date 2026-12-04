@@ -139,7 +139,8 @@ def test_banner_template_and_all_pages(dist, tmp_path):
         assert not soup.select('link[rel="canonical"], meta[property="og:url"], script[type="application/ld+json"]')
         assert soup.select_one(".preview-banner [data-preview-path]")["data-preview-path"] == path.relative_to(out).as_posix()
         row = soup.select_one(".preview-banner .pv-row").get_text(" ", strip=True)
-        assert row == "Preview, not published work/<safe>&test · aaaaaaaaaa · 16 Nov 2026, 14:05 CET Feedback Details"
+        assert row == "Preview, not published work/<safe>&test · aaaaaaaaaa · 16 Nov 2026, 14:05 CET All previews Feedback Details"
+        assert soup.select_one(".preview-banner .pv-row a.pv-index")["href"] == preview.PREVIEW_URL
         details = [li.get_text(strip=True) for li in soup.select(".preview-banner .pv-details li")]
         assert details == ["Data as of 16 Nov 2026", "CI run for this build", "Link to this exact build", "Published site"]
         marker = soup.select_one(".preview-banner > .pv-marker")
@@ -508,6 +509,24 @@ def test_version_sentence_missing_fails_loudly(dist, tmp_path):
         transform(dist, tmp_path / "marked")
 
 
+def test_index_lists_the_most_recent_build_first():
+    """Branch rows run by build time, newest first (a folder without a build by its last attempt); equal times by folder."""
+    def folder(branch, attempt, built=None):
+        entry = {"branch": branch, "run_id": 1, "run_attempt": 1,
+                 "attempt": {"commit": SHA, "run_url": RUN, "time": attempt, "status": "built" if built else "build failed"}}
+        if built:
+            entry["current"] = {"commit": SHA, "built": built, "run_url": RUN}
+        return entry
+    manifest = {"frozen": {}, "folders": {
+        "next": folder("next", "2026-11-16T13:00:00Z", "2026-11-16T13:00:00Z"),
+        "b-work": folder("b-work", "2026-11-18T09:00:00Z", "2026-11-17T10:00:00+01:00"),
+        "a-work": folder("a-work", "2026-11-17T09:00:00Z", "2026-11-17T09:00:00Z"),
+        "failed": folder("failed", "2026-11-18T08:00:00Z"),
+    }}
+    rows = BeautifulSoup(preview.index_html(manifest, set()), "html.parser").select("tbody")[0].select("tr")
+    assert [r.td.get_text() for r in rows] == ["failed", "a-work", "b-work", "next"]
+
+
 def test_times_carry_their_zone():
     assert preview.vienna("2026-11-17T00:08:00Z") == "17 Nov 2026, 01:08 CET"
     assert preview.vienna("2026-07-01T10:00:00Z") == "1 Jul 2026, 12:00 CEST"
@@ -529,7 +548,7 @@ def test_news_draft_note(monkeypatch):
     hydration template, as chrome before the list the page script refills; empty, it adds nothing."""
     page = ('<!doctype html><html><head></head><body><header class="masthead"></header><ol id="development-list"></ol>'
             '<template id="page-template"><ol id="development-list"></ol></template></body></html>')
-    meta = {"notice": preview.NOTICE, "branch": "next", "commit": SHA, "built": BUILT, "run_url": RUN, "as_of": "2026-11-16"}
+    meta = {"notice": preview.NOTICE, "branch": "next", "commit": SHA, "built": BUILT, "run_url": RUN, "as_of": "2026-11-16", "preview_url": preview.PREVIEW_URL}
     urls = ("data/aisi.json", "data/package.json", "data/build.json")
     monkeypatch.setattr(preview, "NEWS_DRAFT_NOTE", "Draft wording.")
     soup = BeautifulSoup(preview.mark_html(page, "index.html", meta, "feedback@example.org", urls), "html.parser")

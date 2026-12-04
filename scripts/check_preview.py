@@ -153,7 +153,8 @@ def check_banner(page, meta: dict, logical: str, expected_frozen: str) -> None:
     assert "preview-banner" in page.locator("body > :first-child").get_attribute("class").split()
     row = " ".join(banner.locator(".pv-row").inner_text().split())
     identity = f"{meta['branch']} · {meta['commit'][:10]} · {vienna(meta['built'])}"
-    assert row == f"Preview, not published {identity} Feedback Details", f"band line reads {row!r}"
+    assert row == f"Preview, not published {identity} All previews Feedback Details", f"band line reads {row!r}"
+    assert banner.locator(".pv-row a.pv-index").get_attribute("href") == meta["preview_url"], "All previews does not link the preview index"
     details = [" ".join(t.split()) for t in banner.locator(".pv-details li").all_text_contents()]
     assert details == ["Data as of " + data_date(meta["as_of"]), "CI run for this build", "Link to this exact build", "Published site"], details
     assert re.search(r", \d\d:\d\d CES?T$", identity), f"build time without its zone: {identity!r}"
