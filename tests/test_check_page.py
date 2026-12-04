@@ -808,7 +808,7 @@ def _names_html(gb="AI Security Institute (United Kingdom)", gb_short="UK AISI",
     def funding(jid, iid, short, name):
         state = next(j['name'] for j in _names_data()['jurisdictions'] if j['id'] == jid)
         base = name.removesuffix(f" ({state})")
-        return f'<li class="fund-item" data-j="{jid}" data-institute="{iid}"><button class="fund-row" aria-label="{name} ({short})" aria-description="{name} ({short})"></button><div class="fund-identity"></div><details class="fund-detail" data-institute="{iid}"><summary><span class="fund-head-name" title="{state}, {base}">{state}, {base}</span></summary></details></li>'
+        return f'<li class="fund-item" data-j="{jid}" data-institute="{iid}"><button class="fund-row" aria-label="{name} ({short})"></button><div class="fund-identity"></div><details class="fund-detail" data-institute="{iid}"><summary><span class="fund-head-name" title="{state}, {base}">{state}, {base}</span></summary></details></li>'
     def row(jid, short, full):
         return f'<tr data-j="{jid}"><td data-col="inst"><abbr class="g" data-exp="{full}">{short}</abbr></td></tr>'
     def region(jid, short, full):
@@ -844,12 +844,15 @@ def test_institute_names_pass_and_fail_on_each_rule():
     # A card or table row that disappears, (the funding row cases follow).
     assert any("card has no Institute row" in e for e in check_page.check_institute_names(_names_html().replace('id="c-es"', 'id="c-xx"'), data))
     assert any("ES table cell" in e for e in check_page.check_institute_names(_names_html().replace('<tr data-j="ES">', '<tr data-j="XX">'), data))
-    # Compact Funding openers expose both names on focus; the detail always spells the full name out.
+    # Compact Funding openers expose both names in their accessible name, with no tip; the detail always spells the full name out.
     bad = _names_html().replace('>Spain, AI Security Institute</span>', '>Spain, Spain AISI</span>')
     assert any("funding" in e and "name" in e for e in check_page.check_institute_names(bad, data))
     bad = BeautifulSoup(_names_html(), "html.parser")
-    del bad.select_one(".fund-row")["aria-description"]
-    assert any("funding" in e and "focus" in e for e in check_page.check_institute_names(str(bad), data))
+    bad.select_one(".fund-row")["aria-label"] = "AI Security Institute (Spain)"
+    assert any("funding" in e and "opener" in e for e in check_page.check_institute_names(str(bad), data))
+    tipped = BeautifulSoup(_names_html(), "html.parser")
+    tipped.select_one(".fund-row")["data-tip"] = "AI Security Institute (Spain)"
+    assert any("funding" in e and "opener" in e for e in check_page.check_institute_names(str(tipped), data))
     tab = _names_html().replace('>Spain, AI Security Institute</span>', '>Spain, AI Security Institute<span class="vh"> Opens elsewhere</span></span>')
     assert check_page.check_institute_names(tab, data) == []
     # No funding rows at all is a failure, not a pass.
@@ -1391,7 +1394,7 @@ def interval_html(status="Announced 26 Oct 2023, 7 days earlier", activity="Publ
         '<article class="card" data-j="GB">'
         f'<div class="row" data-track="3"><div class="k">Status</div><div class="v"><span class="qualified"><span class="value-line">Established 2 Nov 2023</span>'
         f'<span class="small qualifiers">{gap}<span class="cites">{links}</span>{"</span>" if status else ""}</span></span></div></div>'
-        f'<div class="row" data-track="11"><div class="k">Known activity</div><div class="v"><span class="smark value activity" title="{activity_caveat}"><span class="activity-kinds">'
+        f'<div class="row" data-track="11"><div class="k"><abbr class="g" tabindex="0" data-tip="{activity_caveat}">Known activity</abbr></div><div class="v"><span class="smark value activity"><span class="activity-kinds">'
         '<span class="qualified activity-kind"><span class="value-line activity-clause" data-kind="published_work">Published work</span>'
         f'<span class="small qualifiers activity-since">since 9 Feb 2024</span>{line}</span></span></span></div></div></article>'
         f'<table><tbody id="world-rows"><tr data-j="GB"><td>{table}</td></tr></tbody></table>'
@@ -1566,7 +1569,7 @@ def test_source_alignment_rejects_zero_comparable_rows(alignment_case):
 def test_source_alignment_unknown_figures_need_missing_marks(alignment_case):
     soup, data = alignment_case
     data['institutes'] = [{'id': 'xx', 'jurisdiction_id': 'XX', 'status': 'planned', 'display': {'budget': None, 'staff': None}}]
-    soup.append(BeautifulSoup('<div id="fund-rows"><div id="fund-records"><details class="fund-detail" data-j="XX" data-institute="xx"><summary>Funding and staff records</summary></details></div></div><span class="missing" data-tip="Unknown">Not published</span>', 'html.parser'))
+    soup.append(BeautifulSoup('<div id="fund-rows"><div id="fund-records"><details class="fund-detail" data-j="XX" data-institute="xx"><summary>Funding and staff records</summary></details></div></div><span class="missing">Not published</span>', 'html.parser'))
     assert check_page.check_source_alignment(str(soup), data) == []
     soup.select_one('.missing:not(.na)').decompose()
     assert 'source_alignment: .missing:not(.na) matched 0' in check_page.check_source_alignment(str(soup), data)

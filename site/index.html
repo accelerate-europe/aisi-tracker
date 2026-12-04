@@ -932,6 +932,7 @@ button.fn-function-label:focus-visible { outline: none; background: var(--highli
 @media (width <= 640px) {
   .fn-phone-head { font: var(--type-fn-group); } /* the phone head's caption size, in px: larger text widens the rows, not the head */
 }
+@media (width <= 400px) { .fn-phone { --fn-group-pad: 6px; } } /* in px: the row chevron's track (Folds) leaves no room at 110% text with 8px; 360px and narrower set their own below */
 /* The narrowest phones: a slightly smaller head and a closer, still fixed, gap keep all four labels on two lines without a
    sideways scroll (owner, 18 Nov 2026: a smaller head size only if 320 fails otherwise; it does). */
 @media (width <= 360px) {
@@ -4354,7 +4355,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         if (!items.length) return;
         var grp = el("div", "group-block"), h = el("h3"); grp.dataset.group = g[0];
         h.textContent = g[0] === "privileged" ? "Privileged access on record" : TITLE[g[0]];
-        grp.appendChild(h); if (g[0] === "privileged") infoAfterHeading(h, info(PRIVILEGED_HELP)); /* a heading's definition is its (i) (Tooltip cues) */ grp.appendChild(markRow(items.map(function (x) { return x[0]; })));
+        grp.appendChild(h); if (g[0] === "privileged") infoAfterHeading(h, info(PRIVILEGED_HELP, "privileged-scope")); /* a heading's definition is its (i) (Tooltip cues) */ grp.appendChild(markRow(items.map(function (x) { return x[0]; })));
         var ul = el("ul", "group-list"); ul.setAttribute("role", "list");
         items.forEach(function (x) {
           var li = el("li"), a = el("a", "standalone", x[0].name); a.href = anchor(x[0].id); li.dataset.state = x[0].id;

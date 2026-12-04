@@ -90,26 +90,30 @@ def display(status="established", outputs=None, lines=(), institute=True):
             for kind, since, o in zip(lines[0::2], lines[1::2], outputs)
         ]
         mark = (
-            f'<span class="smark value activity" data-state="confirmed" data-tip="{caveat}">'
+            '<span class="smark value activity" data-state="confirmed">'
             f'<span class="activity-kinds">{"".join(kinds)}</span></span>'
         )
     else:
         mark = f'<span class="smark value" data-state="not_confirmed" data-tip="{caveat}"><span>None found yet</span></span>'
     if not established:
         mark = NA
+    def label(name):
+        return f'<abbr class="g" tabindex="0" data-tip="{caveat}">{name}</abbr>' if name == "Known activity" else name
+
     values = [
         ("Known activity", "op", mark),
         ("Budget", "budget", missing),
         ("Staff", "staff", missing),
     ]
     card = "".join(
-        f'<div class="row" data-track="{check_page.CARD_TRACKS[name]}"><div class="k">{name}</div><div class="v">{text}</div></div>'
+        # The card label is the dotted term that defines Known activity; its value carries no tip (Tooltip cues).
+        f'<div class="row" data-track="{check_page.CARD_TRACKS[name]}"><div class="k">{label(name)}</div><div class="v">{text}</div></div>'
         for name, _, text in values
         if institute and (established or name != "Known activity")
     )
     cells = "".join(f'<td data-col="{key}">{text}</td>' for _, key, text in values)
     rule = "A published evaluation or joint testing exercise; absence is not evidence of inactivity."
-    html = f'<article class="card" data-j="GB">{card}</article><table class="world"><thead><tr><th data-k="op"><button data-tip="Activity explained here.">Known activity</button></th></tr></thead><tbody id="world-rows"><tr data-j="GB">{cells}</tr></tbody></table><ul id="rules"><li>{rule}</li></ul>'
+    html = f'<article class="card" data-j="GB">{card}</article><table class="world"><thead><tr><th data-k="op"><button>Known activity</button></th></tr></thead><tbody id="world-rows"><tr data-j="GB">{cells}</tr></tbody></table><ul id="rules"><li>{rule}</li></ul>'
     sources = [{"id": sid} for sid in dict.fromkeys(sid for item in outputs for sid in item["source_ids"])]
     return html, {"jurisdictions": [j], "institutes": [inst], "sources": sources}
 
@@ -221,7 +225,7 @@ def test_two_kinds_have_separate_citations():
         (
             'data-tip="Absence is not evidence of inactivity.',
             'data-tip="Old wording',
-            "tooltip lacks finding wording",
+            "label lacks finding wording",
         ),
     ],
 )

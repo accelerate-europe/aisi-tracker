@@ -647,8 +647,10 @@ def check_version_history(page, data: dict) -> list[str]:
     page.evaluate("document.querySelector('#changes').open = false")
     row = page.locator("#changes-latest")
     text = " ".join(row.inner_text().split())
-    if text != f"{latest['version']} {day}":
-        errors.append(f"version history row reads {text[:60]!r}, expected only version and date {latest['version']} \u00b7 {day}")
+    count = len(data["changelog"])
+    want = f"{count} version{'s' if count != 1 else ''} {latest['version']} {day}"  # note 8: the muted count leads the closed row
+    if text != want:
+        errors.append(f"version history row reads {text[:60]!r}, expected {want!r}")
     if page.evaluate("() => { const s = document.querySelector('#changes > summary').getBoundingClientRect(), b = document.querySelector('#changes').getBoundingClientRect(); return s.right > b.right + 1 || s.width > innerWidth; }"):
         errors.append("version history row is wider than its box")
     page.evaluate("document.querySelector('#changes').open = true")
@@ -2130,8 +2132,9 @@ def check_source_alignment(html: str, data: dict) -> list[str]:
             errors.append(
                 "missing-value label does not distinguish unknown from inapplicable"
             )
-        if label == "Not published" and not tip_of(missing).strip():
-            errors.append("missing-value tooltip loses the null definition")
+        # Not published carries no tip: Method (missing-values) defines it (Tooltip cues, owner, 4 Dec 2026).
+        if label == "Not published" and (tip_of(missing).strip() or missing.get("title") or missing.get("tabindex")):
+            errors.append("Not published carries a tip; Method defines it")
     for cell in required("#world-rows td", bool(positive_states)):
         if not cell.get_text(strip=True):
             errors.append("world table has an unexplained empty cell")
@@ -2520,9 +2523,10 @@ def check_interval_output(html: str, data: dict, hand_worked: dict | None = None
         for n in lines:
             if n.select(".cn") or "qualifiers" not in n.get("class", []):
                 errors.append(f"{j['id']}: Known activity interval is not an uncited muted line")
-        mark = activity.select_one(".smark") if activity else None
-        if lines and INTERVAL_CAVEAT not in ((tip_of(mark) or mark.get("title") or "") if mark else ""):
-            errors.append(f"{j['id']}: Known activity tooltip lacks the interval caveat")
+        # The value carries no tip; its card label is the dotted term that defines it (Tooltip cues, owner, 4 Dec 2026).
+        term = activity.select_one(":scope > .k abbr.g") if activity else None
+        if lines and INTERVAL_CAVEAT not in (tip_of(term) if term else ""):
+            errors.append(f"{j['id']}: Known activity label lacks the interval caveat")
     return errors
 
 
@@ -2598,14 +2602,18 @@ def check_operating_output(
                 if not node.select_one(f'.smark[data-state="{state}"]'):
                     errors.append(f"{j['id']}: {view} operational text mark missing")
                 mark = node.select_one(".smark")
-                # The tooltip carries the proxy caveat: no known work is not inactivity.
-                tip = (tip_of(mark) or mark.get("title") or "") if mark else ""
-                if OPERATING_CAVEAT not in tip:
-                    errors.append(
-                        f"{j['id']}: {view} operational tooltip lacks finding wording"
-                    )
-                if evidence and ACTIVITY_SINCE_DEFINITION not in tip:  # None found yet has no since line to define
-                    errors.append(f"{j['id']}: {view} operational tooltip lacks the definition of since")
+                # The value carries no tip (Tooltip cues, owner, 4 Dec 2026): a card's label is the dotted term that
+                # defines it with the proxy caveat; the table's legend line under it does the same.
+                # None found yet keeps its tip until its Method line is approved (UNCUED_TIP_ALLOW, pending owner OK, 4 Dec).
+                if mark is not None and evidence and (mark.has_attr("data-tip") or mark.has_attr("aria-description") or mark.has_attr("title")):
+                    errors.append(f"{j['id']}: {view} Known activity value carries a tip")
+                if view == "card":
+                    term = node.find_parent(class_="row").select_one(":scope > .k abbr.g") if node.find_parent(class_="row") else None
+                    tip = tip_of(term) if term else ""
+                    if OPERATING_CAVEAT not in tip:
+                        errors.append(f"{j['id']}: card Known activity label lacks finding wording")
+                    if evidence and ACTIVITY_SINCE_DEFINITION not in tip:  # None found yet has no since line to define
+                        errors.append(f"{j['id']}: card Known activity label lacks the definition of since")
         if table is not None:
             for label in ("Budget", "Staff"):  # a dash only where the state has no institute (principle: Scope)
                 if (id(table.select_one(f'[data-col="{label.lower()}"]')) in structural) != (institute is None):
@@ -2619,10 +2627,11 @@ def check_operating_output(
                 errors.append(f"{j['id']}: view CSV operational label differs")
             if any((row[key] == "Not applicable") != (institute is None) for key in ("budget", "staff")):
                 errors.append(f"{j['id']}: view CSV applicability differs")
-    # The header has a tooltip; the method rule defines the evidence and its caveat.
+    # The header carries no tip: the legend line under the table defines it (check_absence_wording); the method rule
+    # defines the evidence and its caveat.
     header = soup.select_one('table.world thead th[data-k="op"] button')
-    if not header or not (tip_of(header) or header.get("title") or "").strip():
-        errors.append("Known activity header has no tooltip")
+    if not header or (tip_of(header) or header.get("title") or "").strip():
+        errors.append("Known activity header is missing or carries a tip")
     for selector, wordings in (
         ("#rules", ("published evaluation", "joint testing", OPERATING_CAVEAT)),
     ):
@@ -5802,8 +5811,10 @@ def check_publications_browser(browser, base_url: str, data: dict) -> list[str]:
           return ['developments', 'publications'].every(id => {
             const h = document.getElementById(id), body = h?.closest('section').querySelector(':scope > .section-body');
             if (!body) return false;
-            const b = body.getBoundingClientRect(), r = h.getBoundingClientRect();
-            return fields.every(key => getComputedStyle(h)[key] === style[key]) && Math.abs(r.left - b.left) <= 1 && r.right <= b.right + 1;
+            // A heading with an (i) sits inline in its head line (Tooltip cues), which takes the heading's block place.
+            const box = h.parentElement.classList.contains('head-line') ? h.parentElement : h;
+            const b = body.getBoundingClientRect(), inside = r => Math.abs(r.left - b.left) <= 1 && r.right <= b.right + 1;
+            return fields.every(key => getComputedStyle(key === 'display' ? box : h)[key] === style[key]) && inside(box.getBoundingClientRect()) && inside(h.getBoundingClientRect());
           });
         }""")
         if not styled:
@@ -6361,7 +6372,7 @@ def check_access_fixes(browser, base_url: str) -> list[str]:
     style = page.evaluate("() => { const s = getComputedStyle(document.getElementById('tip')); return [s.maxHeight, s.overflowY, s.pointerEvents]; }")
     # A tooltip taller than a short window scrolls, and scrolling it keeps it open.
     page.set_viewport_size({"width": 800, "height": 220})
-    phrase = page.locator('#world-rows .smark[data-state="confirmed"]').first
+    phrase = page.locator('.card .row > .k > abbr.g').first  # the Known activity label: its value carries no tip (Tooltip cues)
     # Long probe text exercises tooltip scrolling.
     phrase.evaluate("n => { const long = Array(12).fill(n.dataset.tip || n.getAttribute('aria-description') || n.title).join(' '); n.dataset.tip = long; if (n.title) n.title = long; }")
     prepare_pointer_entry(page, phrase, scroll=lambda: phrase.evaluate("n => n.scrollIntoView({ block: 'center', behavior: 'instant' })"))
@@ -6431,7 +6442,7 @@ NOSCRIPT_NOTES_JS = """() => [...document.querySelectorAll('button.info')].map(n
   const visible = n.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && c.clipPath === 'none';
   return { id: n.id, ok: note && visible && !!hit && (hit === n || n.contains(hit)) };
 })"""
-NOSCRIPT_INFO_IDS = ("figures-scope", "staff-scope", "test-scope", "eu-scope", "recheck-line")  # every (i) in the saved page (principle: Supporting text)
+NOSCRIPT_INFO_IDS = ("figures-scope", "staff-scope", "test-scope", "eu-scope", "recheck-line", "publications-scope", "privileged-scope")  # every (i) in the saved page (principle: Supporting text)
 
 
 CONTRAST_JS = """
@@ -7793,7 +7804,8 @@ def check_institute_names(html, data: dict) -> list[str]:
             mark = short.select_one("abbr.g")
             if short.get_text(strip=True) != shorts[iid] or (mark is None) != (hover is None) or (mark is not None and (tip_of(mark) != hover or mark.get("tabindex") != "0")):
                 errors.append(f"{jid} region list short form {shorts[iid]!r} does not give {hover!r} on hover and focus")
-    # Compact Funding rows keep the short institute name on their opener; records retain the full name.
+    # Compact Funding rows keep the short institute name on their opener's accessible name, with no tip (Tooltip cues,
+    # owner, 4 Dec 2026: the list names them); records retain the full name.
     fund_rows = soup.select("#fund-rows .fund-item")
     if not fund_rows:
         errors.append("no funding rows found to check institute names in")
@@ -7804,7 +7816,7 @@ def check_institute_names(html, data: dict) -> list[str]:
         if iid not in names:
             errors.append(f"{jid} funding row: unknown institute {iid!r}")
             continue
-        if opener is None or any(name not in value for name in (shorts[iid], names[iid]) for value in (opener.get("aria-label", ""), tip_of(opener))):
+        if opener is None or any(name not in opener.get("aria-label", "") for name in (shorts[iid], names[iid])) or tip_of(opener) or opener.get("title"):
             errors.append(f"{jid} funding row does not keep short form {shorts[iid]!r} on its focusable opener")
     countries = {j["id"]: j["name"] for j in data["jurisdictions"]}
     base_names = expected_base_names(data)
@@ -11475,26 +11487,13 @@ def interaction_pass(browser, base_url: str, dist: Path, data: dict, screenshots
         ),
         "a native title tooltip survives rendering",
     )
-    # State summaries reach keyboard users: a linked name and an unlinked one both show the tooltip on focus, and Escape dismisses it.
-    scroll = page.evaluate("[scrollX, scrollY]")
+    # State names carry no tip: the link leads to the card, which shows the finding (Tooltip cues, owner, 4 Dec 2026).
     page.locator("#world-status").select_option("")
-    for name_sel in ("#world-rows td:first-child a[aria-description]", "#world-rows td:first-child strong[aria-description]"):
-        name = page.locator(name_sel).first
-        if not name.count():
-            require(False, f"no state name tooltip for {name_sel}")
-            continue
-        page.mouse.move(0, 0)  # a pointer left over the page would hover whatever scrolls under it
-        name.focus()
-        require(
-            page.evaluate("s => { const n = document.querySelector(s), t = document.getElementById('tip'); return n === document.activeElement && t && !t.hidden && t.textContent === (n.dataset.tip || n.getAttribute('aria-description')) && !!n.getAttribute('aria-description'); }", name_sel),
-            f"state summary tooltip not shown on keyboard focus: {name_sel}",
-        )
-        page.keyboard.press("Escape")
-        require(page.evaluate("() => document.getElementById('tip').hidden"), "Escape does not dismiss the state summary tooltip")
-        page.evaluate("document.activeElement.blur()")
+    require(
+        page.evaluate("() => [...document.querySelectorAll('#world-rows td:first-child :is(a, strong, span)')].every(n => !n.dataset.tip && !n.getAttribute('aria-description') && !n.title)"),
+        "a world table state name carries a tip",
+    )
     page.locator("#world-status").select_option("pos")
-    page.evaluate("([x, y]) => scrollTo(x, y)", scroll)
-    page.wait_for_timeout(300)
     page.evaluate("scrollTo(0, 0)")  # the nav strip follows the section in view; at the top it starts at its first item
     settle(page, "document.querySelector('.secnav .measure').scrollLeft === 0")
     require(
