@@ -9173,6 +9173,44 @@ def check_in_content_controls(page) -> list[str]:
     return errors
 
 
+WORLD_FIRST_SORT = {"name": "ascending", "region": "ascending", "status": "descending", "inst": "ascending", "since": "ascending",
+                    "op": "ascending", "eur": "descending", "staff": "descending", "net": "ascending"}
+
+
+def check_world_sort(page) -> list[str]:
+    """The world table's arrows describe the values as shown: each column's first click sorts as Sorting says, and
+    Status descending puts established first (the ladder counts by level)."""
+    result = page.evaluate(
+        """() => {
+      const ths = [...document.querySelectorAll('table.world thead th[data-k]')], out = {};
+      const click = k => document.querySelector(`table.world thead th[data-k="${k}"] button`).click();
+      for (const th of ths) {
+        const k = th.dataset.k;
+        if (k === 'name') { click('status'); }
+        click(k);
+        const row = [...document.querySelectorAll('#world-rows tr')].find(r => r.getClientRects().length);
+        out[k] = { sort: th.getAttribute('aria-sort'), first: row && row.children[2] ? row.children[2].textContent.trim() : null };
+      }
+      click('name');
+      out.restored = document.querySelector('table.world thead th[data-k="name"]').getAttribute('aria-sort');
+      return out;
+    }"""
+    )
+    errors = []
+    for key, want in WORLD_FIRST_SORT.items():
+        got = result.get(key)
+        if got is None:
+            errors.append(f"world table: no sortable column {key!r}")
+        elif got["sort"] != want:
+            errors.append(f"world table: the first click on {key!r} sorts {got['sort']}, not {want}")
+    first = (result.get("status") or {}).get("first")
+    if first and not first.startswith("Established"):
+        errors.append(f"world table: Status sorted descending starts with a row whose status reads {first!r}, not Established")
+    if result.get("restored") != "ascending":
+        errors.append("world table: a click on State after another column does not sort A to Z")
+    return errors
+
+
 def check_structural_columns(page, all_inapplicable: bool) -> list[str]:
     """A column structurally inapplicable to every visible row is hidden; otherwise it shows."""
     return page.evaluate(
@@ -11086,7 +11124,7 @@ def interaction_pass(browser, base_url: str, dist: Path, data: dict, screenshots
         for error in check_controls(page):
             errors.append(f"320px {theme}: {error}")
         page.set_viewport_size({"width": width, "height": 1000})
-    for check in (check_controls, check_in_content_controls):
+    for check in (check_controls, check_in_content_controls, check_world_sort):
         for error in check(page):
             require(False, error)
     lap("geometry and controls")
