@@ -51,13 +51,14 @@ function getComputedStyle(node) {
   return Object.assign(result, node.overrides);
 }
 """ + drawing + dot + check_page.STATUS_DRAWING_JS + r"""
-function mapMark(status, scale, narrow = false, highlight = false) {
+// highlight: '' for the resting dot and its target, 'temp' (hover, focus: 1.35 times) or 'sel' (selected: 1.6 times), each with its name.
+function mapMark(status, scale, narrow = false, highlight = '') {
   const svg = el('svg', narrow ? 'map-narrow' : 'map-wide'); svg.scale = scale;
-  const group = svg.appendChild(el('g', highlight ? 'hl-sel' : ''));
+  const group = svg.appendChild(el('g', highlight ? 'hl-' + highlight : ''));
   const radius = { Europe: 10, Americas: 7.5, Asia: 8, Africa: 8, Oceania: 8, World: 6.5 }[region] * (narrow ? (region === 'World' ? .95 : .72) : 1);
-  const mark = dotMark(group, 20, 30, radius * (highlight ? 1.35 : 1), status);
-  const target = svgEl('circle', { cx: 20, cy: 30, r: highlight ? radius * 1.35 + 2.4 : Math.max(radius + 4, narrow ? 18 : 17), class: highlight ? 'ring' : 'tgt' }, group);
-  target.dataset.j = 'fixture';
+  const mark = dotMark(group, 20, 30, radius * ({ '': 1, temp: 1.35, sel: 1.6 })[highlight], status);
+  if (highlight) svgEl('text', { class: 'hl-name' }, group);
+  else svgEl('circle', { cx: 20, cy: 30, r: Math.max(radius + 4, narrow ? 18 : 17), class: 'tgt' }, group).dataset.j = 'fixture';
   return mark;
 }
 function swatch(status) {
@@ -77,12 +78,18 @@ def test_shared_drawing_at_map_scales_and_in_swatches(harness):
 for (const status of ['established', 'planned', 'proposed', 'exploring', 'none_identified']) {
   assert.equal(measureStatusDrawing(swatch(status), status).drawing, true, status + ' swatch');
   for (region of ['Europe', 'Americas', 'Asia', 'Africa', 'Oceania', 'World']) {
-    for (const narrow of [false, true]) for (const scale of [.73, .835, 1, 1.083, 1.7]) for (const highlight of [false, true]) {
+    for (const narrow of [false, true]) for (const scale of [.73, .835, 1, 1.083, 1.7]) for (const highlight of ['', 'temp', 'sel']) {
       const mark = mapMark(status, scale, narrow, highlight);
       assert.equal(measureStatusDrawing(mark, status).drawing, true, [status, region, narrow, scale, highlight].join(' '));
       const ground = mark.parentElement.children[0];
       assert.equal(+ground.getAttribute('r'), +mark.getAttribute('data-layout-r') * (status === 'none_identified' ? .6 : 1));
+      assert.equal(getComputedStyle(ground).fill, 'none'); // hollow: the country shows through
       if (status !== 'none_identified') assert.equal(getComputedStyle(ground).stroke, 'none');
+      if (highlight) { // the wrong scale for the highlight is refused
+        const other = mapMark(status, scale, narrow, highlight === 'temp' ? 'sel' : 'temp');
+        other.parentElement.setAttribute('class', 'hl-' + highlight);
+        assert.equal(measureStatusDrawing(other, status).drawing, false, ['scale', status, region, narrow, highlight].join(' '));
+      }
     }
   }
 }
@@ -96,7 +103,7 @@ for (const status of ['established', 'planned', 'proposed', 'exploring', 'none_i
     "ground.overrides.strokeWidth = '3'",
     "ground.overrides.strokeWidth = '5'",
     "ground.overrides.vectorEffect = 'none'",
-    "ground.overrides.fill = 'none'",
+    "ground.overrides.fill = '--ground'",
     "ground.overrides.stroke = '--paper'",
     "ground.overrides.opacity = '.5'",
     "ground.overrides.fillOpacity = '0'",
@@ -111,7 +118,7 @@ for (const status of ['established', 'planned', 'proposed', 'exploring', 'none_i
 ])
 def test_gate_rejects_broken_halo_in_map_legend_and_highlight(harness, mutation):
     run(harness, r"""
-for (const mark of [mapMark('none_identified', .835), mapMark('none_identified', 1.083, true), mapMark('none_identified', .835, false, true), swatch('none_identified')]) {
+for (const mark of [mapMark('none_identified', .835), mapMark('none_identified', 1.083, true), mapMark('none_identified', .835, false, 'temp'), mapMark('none_identified', .835, false, 'sel'), swatch('none_identified')]) {
   const ground = mark.previousElementSibling;
 """ + mutation + r""";
   assert.equal(measureStatusDrawing(mark, 'none_identified').drawing, false);

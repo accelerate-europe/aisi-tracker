@@ -6428,11 +6428,14 @@ STATUS_DRAWING_JS = r"""
     const kind = status === 'established' ? 'status-fill' : status === 'none_identified' ? 'status-none' : 'status-ring';
     let drawing = outer.matches('circle.' + kind) && radius > 0 && +outer.getAttribute('data-layout-r') === radius && r === radius * (status === 'none_identified' ? .6 : 1);
     if (!swatch) {
-      const svg = outer.ownerSVGElement, highlighted = !!outer.closest('.hl-temp, .hl-sel');
-      const expected = +(mapLayoutRadius(svg) * (highlighted ? 1.35 : 1)).toFixed(2);
+      // A highlight draws the mark 1.35 times its dot on hover and focus, 1.6 times when selected (owner, 4 Dec 2026).
+      const svg = outer.ownerSVGElement, scale = outer.closest('.hl-sel') ? 1.6 : outer.closest('.hl-temp') ? 1.35 : 1;
+      const expected = +(mapLayoutRadius(svg) * scale).toFixed(2);
       drawing = drawing && radius === expected && ground && ground.matches('circle.dot-ground');
       if (status !== 'none_identified') drawing = drawing && +ground.getAttribute('r') === radius;
     }
+    // Hollow: a mark's empty part shows what lies behind it, the country on the map (owner, 4 Dec 2026).
+    if (ground && ground.matches('.dot-ground')) drawing = drawing && getComputedStyle(ground).fill === 'none';
     drawing = drawing && (swatch ? near(x, 50) && near(y, 50) : near(x, +ground.getAttribute('cx')) && near(y, +ground.getAttribute('cy')));
     if (status === 'established') drawing = drawing && style(outer, '--st-est', '--st-est-edge', 1);
     else drawing = drawing && style(outer, 'none', status === 'none_identified' ? '--st-none-edge' : '--edge', status === 'none_identified' ? 1 : 1.5);
@@ -6454,10 +6457,10 @@ STATUS_DRAWING_JS = r"""
         return [cx - rx, cy - ry, cx + rx, cy + ry];
       };
       const edge = extent(outer), halo = extent(g);
-      drawing = drawing && +g.getAttribute('r') === r && near(x, +g.getAttribute('cx')) && near(y, +g.getAttribute('cy')) && style(g, '--ground', '--ground', 4)
+      drawing = drawing && +g.getAttribute('r') === r && near(x, +g.getAttribute('cx')) && near(y, +g.getAttribute('cy')) && style(g, 'none', '--ground', 4)
         && gs.opacity === '1' && gs.fillOpacity === '1' && gs.strokeOpacity === '1' && gs.visibility === 'visible' && gs.display !== 'none'
         && halo.every((v, i) => near(i < 2 ? edge[i] - v : v - edge[i], 1.5)) && !(before && before.matches('.dot-ground'))
-        && (swatch ? outer.parentElement.childElementCount === 2 : next && next.matches('.tgt, .ring'));
+        && (swatch ? outer.parentElement.childElementCount === 2 : outer.closest('.hl-temp, .hl-sel') ? !next || next.matches('.lab-leader, .hl-name') : next && next.matches('.tgt'));
       if (!swatch && next && next.matches('.tgt')) {
         const hit = Math.max(radius + 4, outer.ownerSVGElement.classList.contains('map-narrow') ? 18 : 17);
         drawing = drawing && near(+next.getAttribute('r'), hit) && near(+next.getAttribute('cx'), x) && near(+next.getAttribute('cy'), y);
@@ -6732,8 +6735,9 @@ def check_none_halos(page) -> list[str]:
 
 def check_status_states(page) -> list[str]:
     """A hovered or keyboard-focused map dot keeps its whole status mark: the highlight draws the same mark (class,
-    fill, stroke colour and width, rising level or smaller empty grey ring) larger, with an ink ring around it; focus also shows a ring
-    on the target. The same holds for the selected state's highlight."""
+    fill, stroke colour and width, rising level or smaller empty grey ring) 1.35 times as large in place of the hidden
+    resting dot, with no ring or pin, and outlines the country in ink at 1px and 55%; focus also shows a ring on the
+    target. The selected state's highlight is the same at 1.6 times, with a 1.6px outline at full ink (owner, 4 Dec 2026)."""
     errors = []
     page.mouse.move(0, 0)
     page.evaluate("scrollTo(0, 0)")
@@ -6753,16 +6757,19 @@ def check_status_states(page) -> list[str]:
               const look = n => { const s = getComputedStyle(n); return [n.getAttribute('class'), s.fill, s.stroke, s.strokeWidth, s.vectorEffect].join(' | '); };
               const detail = n => { const before = n.previousElementSibling; return before && before.matches('.status-level') ? look(before) : ''; };
               const box = t.getBoundingClientRect(), at = { bubbles: true, clientX: box.left + box.width / 2, clientY: box.top + box.height / 2 };
+              const resting = measureStatusDrawing(dot, status).drawing, dotLook = look(dot), dotDetail = detail(dot);
               if (how === 'hover') t.dispatchEvent(new MouseEvent('mousemove', at));
               else if (how === 'focus') t.focus();
               else t.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-              const g = svg.querySelector(how === 'select' ? '.hl-sel' : '.hl-temp'), mark = g && g.querySelector('.dot'), ring = g && g.querySelector('.ring');
+              const g = svg.querySelector(how === 'select' ? '.hl-sel' : '.hl-temp'), mark = g && g.querySelector('.dot'), shape = g && g.querySelector('.hl-shape');
               const ink = (() => { const p = document.createElement('span'); p.style.color = 'var(--ink)'; document.body.appendChild(p); const c = getComputedStyle(p).color; p.remove(); return c; })();
+              const outline = shape && getComputedStyle(shape), strong = how === 'select';
               let error = '';
-              if (!measureStatusDrawing(dot, status).drawing) error = 'its dot has the wrong status geometry';
-              else if (!mark || look(mark) !== look(dot) || detail(mark) !== detail(dot) || !measureStatusDrawing(mark, status).drawing) error = 'its highlight changes the status mark';
-              else if (!(parseFloat(mark.getAttribute('r')) > parseFloat(dot.getAttribute('r')))) error = 'its highlight is not larger than the dot';
-              else if (!ring || getComputedStyle(ring).stroke !== ink || parseFloat(ring.getAttribute('r')) <= parseFloat(mark.getAttribute('r'))) error = 'its highlight has no ink ring around the mark';
+              if (!resting) error = 'its dot has the wrong status geometry';
+              else if (!mark || look(mark) !== dotLook || detail(mark) !== dotDetail || !measureStatusDrawing(mark, status).drawing) error = 'its highlight changes the status mark or is not ' + (strong ? '1.6' : '1.35') + ' times the dot';
+              else if (getComputedStyle(dot).visibility !== 'hidden') error = 'its resting dot shows under the larger, hollow mark';
+              else if (svg.querySelector('.ring, .hl-pin')) error = 'its highlight draws a ring or pin';
+              else if (!outline || outline.fill !== 'none' || outline.stroke !== ink || parseFloat(outline.strokeWidth) !== (strong ? 1.6 : 1) || parseFloat(outline.strokeOpacity) !== (strong ? 1 : .55)) error = 'its country is not outlined in ink alone, 1px at 55% on hover and focus, 1.6px when selected';
               else if (how === 'focus' && (document.activeElement !== t || getComputedStyle(t).stroke === 'none')) error = 'keyboard focus shows no ring on the target';
               if (how === 'hover') t.parentElement.dispatchEvent(new MouseEvent('mouseleave'));
               else if (how === 'focus') t.blur();
@@ -6809,6 +6816,17 @@ def check_map_labels(page, label: str, names: dict[str, str]) -> list[str]:
             errors.append(f"map labels {label}: {jid} is labelled {shown.get(jid)!r}, expected {' or '.join(map(repr, sorted(want)))}")
     for jid in set(shown) - set(names):
         errors.append(f"map labels {label}: an unexpected name {shown[jid]!r} for {jid}")
+    return errors + map_name_geometry(f"map labels {label}", got["dots"], [tuple(n[:4]) for n in got["labels"]])
+
+
+def map_name_geometry(label: str, dots: list, names: list, nearest: set | None = None) -> list[str]:
+    """The rules every name on the map keeps, on the drawing as shown (dots: id, x, y and the radius drawn, a highlighted
+    mark's larger one included; names: id, text, box and leader line or None). No name overlaps another, and no mark covers
+    a name, its own included. Every name (or those of the states in `nearest`: a highlight's moved or shown name), with or
+    without a leader line, lies clearly nearer its own mark than any other dot, edge to edge (box to circle): every other
+    dot at least 1.5 times as far plus 1. A reader matches a name to the nearest dot, so a leader line does not excuse a
+    name sitting next to another state's dot. A leader line runs from the name's own dot to the name and passes no other dot."""
+    errors = []
 
     def seg_distance(line, x, y):
         x1, y1, x2, y2 = line
@@ -6816,26 +6834,201 @@ def check_map_labels(page, label: str, names: dict[str, str]) -> list[str]:
         t = max(0.0, min(1.0, ((x - x1) * dx + (y - y1) * dy) / (dx * dx + dy * dy or 1)))
         return math.hypot(x1 + t * dx - x, y1 + t * dy - y)
 
-    for k, (jid, text, (x0, y0, x1, y1), leader, _) in enumerate(got["labels"]):
+    for k, (jid, text, (x0, y0, x1, y1), leader) in enumerate(names):
         def dist(x, y):
             return math.hypot(max(x0 - x, 0, x - x1), max(y0 - y, 0, y - y1))
-        own = next(((x, y, r) for j, x, y, r in got["dots"] if j == jid), None)
-        for _, other, (a0, b0, a1, b1), _, _ in got["labels"][k + 1:]:
+        own = next(((x, y, r) for j, x, y, r in dots if j == jid), None)
+        for _, other, (a0, b0, a1, b1), _ in names[k + 1:]:
             if x0 < a1 and a0 < x1 and y0 < b1 and b0 < y1:
-                errors.append(f"map labels {label}: {text!r} overlaps {other!r}")
+                errors.append(f"{label}: {text!r} overlaps {other!r}")
+        if own is not None and dist(own[0], own[1]) < own[2]:
+            errors.append(f"{label}: {text!r} lies under its own mark")
         if leader:
             if own is None or math.hypot(leader[0] - own[0], leader[1] - own[1]) > own[2] + 2 or dist(leader[2], leader[3]) > 4:
-                errors.append(f"map labels {label}: the leader line of {text!r} does not run from its own dot to the name")
-        for j, x, y, r in got["dots"]:
+                errors.append(f"{label}: the leader line of {text!r} does not run from its own dot to the name")
+        for j, x, y, r in dots:
             if j == jid:
                 continue
             if dist(x, y) < r:
-                errors.append(f"map labels {label}: {text!r} covers the dot of {j}")
+                errors.append(f"{label}: {text!r} covers the dot of {j}")
             elif leader and seg_distance(leader, x, y) < r:
-                errors.append(f"map labels {label}: the leader line of {text!r} crosses the dot of {j}")
-            elif own is None or dist(x, y) - r < 1.5 * (dist(own[0], own[1]) - own[2]) + 1:
-                errors.append(f"map labels {label}: {text!r} is not clearly nearer its own dot than the dot of {j} (edge to edge: {dist(x, y) - r:.1f} against {dist(own[0], own[1]) - own[2] if own else float('nan'):.1f} to its own{', despite its leader line' if leader else ''})")
+                errors.append(f"{label}: the leader line of {text!r} crosses the dot of {j}")
+            elif (nearest is None or jid in nearest) and (own is None or dist(x, y) - r < 1.5 * (dist(own[0], own[1]) - own[2]) + 1):
+                errors.append(f"{label}: {text!r} is not clearly nearer its own dot than the dot of {j} (edge to edge: {dist(x, y) - r:.1f} against {dist(own[0], own[1]) - own[2] if own else float('nan'):.1f} to its own{', despite its leader line' if leader else ''})")
     return errors
+
+
+# Every state's highlight in one view, hovered and then selected (mode), read off the drawing as shown: each resting dot
+# (hidden or not), each highlight mark, every visible name with its box and leader line, and what stays behind.
+HIGHLIGHT_CASES_JS = """mode => {
+  const svg = [...document.querySelectorAll('#worldmap svg')].find(n => n.getClientRects().length);
+  const shown = n => { const s = getComputedStyle(n); return n.getClientRects().length > 0 && s.visibility === 'visible' && s.display !== 'none' && parseFloat(s.opacity) > 0; };
+  const restDot = t => { let d = t.previousElementSibling; while (d && !d.matches('.dot')) d = d.previousElementSibling; return d; };
+  const line = l => l && shown(l) ? ['x1', 'y1', 'x2', 'y2'].map(a => +l.getAttribute(a)) : null;
+  const tgts = [...svg.querySelectorAll('.tgt')];
+  const read = () => ({
+    dots: tgts.map(t => { const d = restDot(t); return [t.dataset.j, +d.getAttribute('cx'), +d.getAttribute('cy'), +d.getAttribute('data-layout-r'), +d.getAttribute('r'), [...t.parentElement.children].filter(e => !e.matches('.tgt') && Math.abs(+(e.getAttribute('cx') ?? NaN) - +d.getAttribute('cx')) < .01 && Math.abs(+(e.getAttribute('cy') ?? NaN) - +d.getAttribute('cy')) < .01 || e === d.previousElementSibling && e.matches('.status-level')).some(shown)]; }),
+    marks: [...svg.querySelectorAll('.hl-temp .dot, .hl-sel .dot')].map(d => [d.closest('.hl-temp') ? 'temp' : 'sel', +d.getAttribute('cx'), +d.getAttribute('cy'), +d.getAttribute('data-layout-r'), +d.getAttribute('r')]),
+    rings: svg.querySelectorAll('.hl-temp .ring, .hl-sel .ring, .hl-pin').length,
+    names: [...svg.querySelectorAll('.lab, .hl-name')].filter(shown).map(t => { const b = t.getBBox(), hl = t.matches('.hl-name');
+      return [t.dataset.j, [...t.querySelectorAll('tspan')].map(s => s.textContent).join(' ') || t.textContent, [b.x, b.y, b.x + b.width, b.y + b.height],
+        hl ? line(t.parentElement.querySelector('.lab-leader')) : line(svg.querySelector('.lab-leader[data-j="' + t.dataset.j + '"]')), hl]; }),
+    tip: (() => { const tip = document.getElementById('tip'); return tip && !tip.hidden ? tip.textContent : null; })(),
+    caption: [...svg.querySelectorAll('.map-caption')].map(c => { const b = c.getBBox(), s = getComputedStyle(c); return [c.textContent, [b.x, b.y, b.x + b.width, b.y + b.height], shown(c), c.getAttribute('aria-hidden'), c.getAttribute('aria-live') || c.getAttribute('role')]; }),
+    frame: [svg.viewBox.baseVal.width, svg.viewBox.baseVal.height] });
+  if (mode === 'read') return { narrow: svg.classList.contains('map-narrow'), cases: [[null, read()]] };
+  const cases = [];
+  for (const t of tgts) {
+    // Hover as the pointer does it, through the page's own handlers (the dots' mousemove, the document's tooltip mouseover).
+    const box = t.getBoundingClientRect(), at = { bubbles: true, clientX: box.left + box.width / 2, clientY: box.top + box.height / 2 };
+    if (mode === 'hover') { t.dispatchEvent(new MouseEvent('mouseover', at)); t.dispatchEvent(new MouseEvent('mousemove', at)); }
+    else t.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    cases.push([t.dataset.j, read()]);
+    if (mode === 'hover') { t.dispatchEvent(new MouseEvent('mouseout', { bubbles: true })); t.parentElement.dispatchEvent(new MouseEvent('mouseleave')); }
+    else { document.querySelector('#record .record-close').click(); if (document.activeElement) document.activeElement.blur(); }
+    const left = svg.querySelectorAll('.hl-temp, .hl-sel, .hl-name, [class*="hl-under"], [class*="hl-moved"]').length + [...svg.querySelectorAll('.map-caption')].filter(c => c.textContent).length;
+    if (left) cases.push([t.dataset.j, { left }]);
+  }
+  return { narrow: svg.classList.contains('map-narrow'), cases };
+}"""
+
+
+def map_caption_errors(where: str, case: dict, state: dict, dots: list) -> list[str]:
+    """The highlight's caption (owner, 4 Dec 2026): one line, "<state> · <status in the key's words>", inside the drawing,
+    over no dot (as drawn, the larger mark included), name or leader line, and not announced."""
+    want = f"{state['name']} · {STATUS_LABELS[state['status']]}"
+    if len(case["caption"]) != 1:
+        return [f"{where}: {len(case['caption'])} map captions, expected one"]
+    text, (x0, y0, x1, y1), shown, hidden, live = case["caption"][0]
+    if text != want or not shown:
+        return [f"{where}: the caption reads {text!r}{'' if shown else ' (not shown)'}, expected {want!r}"]
+    errors = []
+    if hidden != "true" or live:
+        errors.append(f"{where}: the caption is announced (aria-hidden {hidden!r}, {live!r})")
+    w, h = case["frame"]
+    if x0 < 0 or y0 < 0 or x1 > w or y1 > h:
+        errors.append(f"{where}: the caption {text!r} leaves the drawing")
+    for j, x, y, r in dots:
+        if math.hypot(max(x0 - x, 0, x - x1), max(y0 - y, 0, y - y1)) < r + 1:
+            errors.append(f"{where}: the caption covers the dot of {j}")
+    for j, name, (a0, b0, a1, b1), leader in [tuple(n[:4]) for n in case["names"]]:
+        if x0 < a1 and a0 < x1 and y0 < b1 and b0 < y1:
+            errors.append(f"{where}: the caption covers the name {name!r}")
+        if leader and any(x0 <= leader[0] + t * (leader[2] - leader[0]) <= x1 and y0 <= leader[1] + t * (leader[3] - leader[1]) <= y1 for t in (k / 20 for k in range(21))):
+            errors.append(f"{where}: the caption covers the leader line of {name!r}")
+    return errors
+
+
+def map_highlight_errors(label: str, got: dict, states: dict[str, dict], labelled: bool) -> list[str]:
+    """Judge one view's highlight cases (HIGHLIGHT_CASES_JS): the mark is the state's own status mark, 1.35 times its dot on
+    hover and 1.6 times when selected, in place of the hidden resting dot, with no ring or pin; no tooltip; the caption
+    names the state (map_caption_errors); no name is drawn for it beside the mark, and its own name, where the view shows
+    one, stays once in a known form, moved out where the larger mark needs; and the names on the drawing as shown keep
+    every rule of map_name_geometry, the larger mark included. labelled: the view names its states with a status."""
+    errors, mode = [], label.rsplit(" ", 1)[-1]
+    names = {jid: j["name"] for jid, j in states.items()}
+    scale = {"hover": 1.35, "select": 1.6}[mode]
+    for jid, case in got["cases"]:
+        where = f"map highlight {label} {jid}"
+        if "left" in case:
+            errors.append(f"{where}: {case['left']} highlight parts stay after it ends")
+            continue
+        rest = next(d for d in case["dots"] if d[0] == jid)
+        marks = [m for m in case["marks"] if m[0] == ("temp" if mode == "hover" else "sel")]
+        if len(marks) != 1 or len(case["marks"]) != 1:
+            errors.append(f"{where}: {len(case['marks'])} highlight marks, expected one")
+            continue
+        _, x, y, r, drawn = marks[0]
+        ring = .6 if states[jid]["status"] == "none_identified" else 1  # None identified draws its ring at 0.6 of the layout radius
+        if abs(x - rest[1]) > .06 or abs(y - rest[2]) > .06 or abs(r - rest[3] * scale) > .015 or abs(drawn - rest[3] * scale * ring) > .015:  # radii drawn to two decimals
+            errors.append(f"{where}: the mark is {drawn} (layout {r}) at ({x}, {y}), expected {rest[3] * scale * ring:.2f} ({scale} times the dot) at its dot")
+        if rest[5]:
+            errors.append(f"{where}: the resting dot still shows under the larger, hollow mark")
+        if case["rings"]:
+            errors.append(f"{where}: a ring or pin is drawn")
+        if case["tip"]:
+            errors.append(f"{where}: a tooltip shows ({case['tip']!r})")
+        own = [n for n in case["names"] if n[0] == jid]
+        if labelled and states[jid]["status"] != "none_identified":  # the view's own name, kept once
+            want = {MAP_SHORT_NAMES[names[jid]]} if got["narrow"] and names[jid] in MAP_PHONE_SHORT else {names[jid], MAP_SHORT_NAMES.get(names[jid], names[jid])}
+            if len(own) != 1 or own[0][1] not in want:
+                errors.append(f"{where}: named {[n[1] for n in own]} on the map, expected one of {sorted(want)}")
+        elif own:
+            errors.append(f"{where}: a name is drawn beside the mark ({own[0][1]!r}); the caption names it")
+        others = [n for n in case["names"] if n[0] != jid]
+        if any(n[4] for n in others) or (not labelled and others):
+            errors.append(f"{where}: other states' names change: {[n[1] for n in others if n[4] or not labelled]}")
+        # As drawn, as in check_map_labels: None identified's ring is 0.6 of its layout radius; the highlighted mark at its larger size.
+        dots = [(j, mx, my, drawn if j == jid else dr) for j, mx, my, _, dr, _ in case["dots"]]
+        errors.extend(map_name_geometry(where, dots, [tuple(n[:4]) for n in case["names"]], nearest={jid}))
+        errors.extend(map_caption_errors(where, case, states[jid], dots))
+    return errors
+
+
+def check_map_highlights(browser, base_url: str, data: dict) -> list[str]:
+    """Principle Map, highlight (owner, 4 Dec 2026): every state's hover and selection highlight in every view, in the wide
+    drawing (1280px) and the phone drawing (390px), meets map_highlight_errors. The geometry does not depend on the theme."""
+    errors, states = [], {j["id"]: j for j in data["jurisdictions"]}
+    # A state without a dot in the World view (None identified), chosen through the map's search: outline and caption.
+    dotless = next(j for j in sorted(data["jurisdictions"], key=lambda j: j["id"]) if j["kind"] == "state" and j["status"] == "none_identified")
+    for width in (1280, 390):
+        page = themed_page(browser, "light", viewport={"width": width, "height": 1000})
+        try:
+            hydrated(page, base_url, map_drawn=True)
+            for region in ("World", *LIST_REGIONS):
+                page.locator(f'#region-chips button[data-region="{region}"]').click()
+                map_ready(page)
+                for mode in ("hover", "select"):
+                    got = page.evaluate(HIGHLIGHT_CASES_JS, mode)
+                    errors.extend(map_highlight_errors(f"{region} at {width}px {mode}", got, states, region != "World"))
+                if region == "Europe":
+                    errors.extend(steady_moved_name(page, f"{region} at {width}px"))
+                if region == "World":
+                    page.locator("#map-search").fill(dotless["name"])
+                    page.locator("#map-search").press("ArrowDown")
+                    page.locator("#map-search").press("Enter")
+                    page.wait_for_timeout(50)
+                    case = page.evaluate(HIGHLIGHT_CASES_JS, "read")["cases"][0][1]
+                    where = f"map highlight World at {width}px select {dotless['id']} (no dot)"
+                    if not page.evaluate("() => !![...document.querySelectorAll('#worldmap svg')].find(s => s.getClientRects().length)?.querySelector('.hl-sel .hl-shape')"):
+                        errors.append(f"{where}: no outline")
+                    errors.extend(map_caption_errors(where, case, dotless, [(d[0], d[1], d[2], d[4]) for d in case["dots"]]))
+                    if page.locator("#record .record-close").is_visible():
+                        page.locator("#record .record-close").click()
+                    if view_region := page.locator('#region-chips button[aria-pressed="true"]').get_attribute("data-region"):
+                        if view_region != "World":
+                            errors.append(f"{where}: the search left the World view for {view_region}")
+        finally:
+            page.close()
+    return errors
+
+
+def steady_moved_name(page, label: str) -> list[str]:
+    """A real pointer resting on the edge of a name that the hover moves out (the side nearest its dot) keeps one steady
+    highlight: the name, which listens to the pointer, must not leave the pointer and end its own highlight."""
+    page.locator("#worldmap").scroll_into_view_if_needed()
+    spot = page.evaluate("""() => {
+      const svg = [...document.querySelectorAll('#worldmap svg')].find(n => n.getClientRects().length);
+      for (const lab of svg.querySelectorAll('.lab')) {
+        const t = svg.querySelector('.tgt[data-j="' + lab.dataset.j + '"]');
+        t.dispatchEvent(new FocusEvent('focus')); const moved = lab.matches('.hl-moved-temp'); t.dispatchEvent(new FocusEvent('blur'));
+        if (!moved) continue;
+        const b = lab.getBoundingClientRect(), d = t.getBoundingClientRect(), cx = d.left + d.width / 2, cy = d.top + d.height / 2;
+        return [lab.dataset.j, Math.min(Math.max(cx, b.left + 1), b.right - 1), Math.min(Math.max(cy, b.top + 1), b.bottom - 1)];
+      }
+      return null; }""")
+    if not spot:
+        return [f"map highlight {label}: no name moves out on hover, so the steady pointer is not exercised"]
+    jid, x, y = spot
+    page.mouse.move(x, y)
+    reads = []
+    for _ in range(3):
+        page.wait_for_timeout(120)
+        reads.append(page.evaluate("() => { const g = [...document.querySelectorAll('#worldmap svg')].find(n => n.getClientRects().length).querySelector('.hl-temp'); return g ? g.outerHTML : null; }"))
+    page.mouse.move(0, 0)
+    if not reads[0] or f'data-j="{jid}"' not in reads[0] or len(set(reads)) != 1:
+        return [f"map highlight {label} {jid}: the pointer on the moved name does not hold one steady highlight"]
+    return []
 
 
 def check_first_screen(page, data: dict, theme_invariant: bool = True) -> list[str]:
@@ -12808,6 +13001,7 @@ def browser_jobs(dist: Path, data: dict, screenshots: Path | None) -> list[tuple
         ("interactions", partial(prefixed, "measure: ", check_text_measure), ()),
         ("interactions", check_theme_parity, ()),
         ("interactions", check_highlight_fill, ()),
+        ("interactions", check_map_highlights, (data,)),
         ("interactions", check_anchor_aliases, ()),
         ("interactions", check_format_edges, (data,)),
         ("interactions", check_card_grid_edges, (data,)),
@@ -13162,6 +13356,7 @@ JOB_COST = {
     "interactions/check_fold_value": 120.0,  # Estimate: three widths, both Functions views and every lazy fold.
     "interactions/check_group_rows": 33.9,
     "interactions/check_highlight_fill": 5.5,
+    "interactions/check_map_highlights": 30.0,  # Estimate: every state's hover and selection in six views at two widths (about 20 s locally).
     "interactions/check_published_amount_fallback": 4.6,
     "interactions/check_recovery_page": 4.8,
     "interactions/check_saved_card_heads": 23.6,

@@ -55,9 +55,9 @@
  * Card heads: country, status and download follow Sticky reading heads within their own card in Compare and States, including phones; the one-line name keeps its full accessible text and tooltip, with ellipsis when needed. CSS sizes the shared title track and focus clearance from the label line, hit height, rules and padding, without copies or measurement; the institute stays in its field (check_page check_saved_card_heads, hydration_paint).
  * Alignment: every text row shares its first baseline, including wrapped text, smaller labels, icons and format tags; within a card every field's value starts at one x.
  * Funding charts (owner, 19 Nov 2026, tighter variant B): Budget then Staff, stacked across the content column at every width, each ranked by its own comparable figure descending, with ties by state name then institute ID. Each has its own sticky head and zero-based scale, written as "€0–110m a year" or "0–250 people", with one symbol at the start and the unit suffix on the upper value only; only Budget has the adopted/announced key (check_page check_funding_bars). Established institutes only, with no status marks. Every bar occupies one line: state name, bar, figure. Both charts share content-sized name and figure columns, giving the remaining width to equal bar tracks; rows keep a 44px target. Only enlarged text on the narrowest phones may wrap a name. Figures have one sentence as their tooltip and accessible description, retaining the full period or date, annual basis, bound and commitment; up to, ~ and + stay on the figure. The institute name remains in the opener's accessible name and tooltip. Native currency, confidence and per-resident figures remain in the opened records. Beneath each chart one flowing Not published line lists the missing figures; a separate Not compared line names other published amounts and why they have no bar. No unbarred figures or status markers appear in these lines. Each line links every state name to its card, followed by its reason in brackets where present, comma-separated and wrapping naturally (Secondary tone). Every established institute is reachable once per chart, either as a bar row or a state link. Bar buttons open full-width records beneath their row, one open across both charts, and close returns focus to the exact opener. Figure tooltips act independently. Opened prose cannot size chart columns. Without scripting, the names lines keep their card links and one native Funding and staff records fold per established institute remains beneath Staff (check_page check_funding_outside, check_funding_weights, check_funding_layout_states, check_funding_large_text).
- * Status: orange is reserved for status marks, function marks, the wordmark and favicon; interaction uses ink and neutral fills. Circle plus name, never black and never colour alone: a rising level, with exploring an empty ring, proposed filled from the bottom to one third of the circle's height, planned to two thirds, established a full disc; none identified is an empty grey ring at 0.6 of the other marks' radius, with no bar, distinct from exploring by size and colour (owner, 1 Dec 2026, replacing the bar of the same day). Its ground follows the smaller ring with a 1.5 CSS px halo beyond the ring's outer edge, on land and at sea, in swatches and in enlarged highlights; the halo and ring strokes do not scale (owner, 2 Dec 2026). Only the drawing shrinks: map layout radii and hit targets stay unchanged. The level parts have no stroke and sit beneath the continuous orange ring; swatches use a 13px box, one pixel larger for legibility, with radius 46 in a 100-unit box (27.6 for none identified, about 7.2px across); established discs have a 1px edge, orange rings a 1.5px stroke, grey rings a 1px stroke, all non-scaling; every mark's edge is at least 3:1 on the ground and its text at least 4.5:1 on what is behind it, in both themes (check_page check_status_contrast); each map legend name carries its short definition as a tooltip (hover, focus or tap); a status circle's tooltip takes the map dot's form, the state's name, then its status on a muted line; a card under a status group heading shows no status in its title row, which keeps it in the accessible description; the EU entry shows none either: its dated Status row says it, as on every other card (owner, 5 Nov 2026; check_page check_label_ladder); Known activity shows no status mark, only each kind found on its own line in date order ("Joint testing", with its own citations) and its muted "first <earliest date of that kind>" beneath; its tooltip defines "first"; with nothing found it says "None found yet" on one line; no line breaks mid-phrase.
+ * Status: orange is reserved for status marks, function marks, the wordmark and favicon; interaction uses ink and neutral fills. Circle plus name, never black and never colour alone: a rising level, with exploring an empty ring, proposed filled from the bottom to one third of the circle's height, planned to two thirds, established a full disc; none identified is an empty grey ring at 0.6 of the other marks' radius, with no bar, distinct from exploring by size and colour (owner, 1 Dec 2026, replacing the bar of the same day). Its ground follows the smaller ring with a 1.5 CSS px halo beyond the ring's outer edge, on land and at sea, in swatches and in enlarged highlights; the halo and ring strokes do not scale (owner, 2 Dec 2026). Marks are hollow: a mark's empty part shows what lies behind it, on the map the country (owner, 4 Dec 2026, "hollow empty marks"). Only the drawing shrinks: map layout radii and hit targets stay unchanged. The level parts have no stroke and sit beneath the continuous orange ring; swatches use a 13px box, one pixel larger for legibility, with radius 46 in a 100-unit box (27.6 for none identified, about 7.2px across); established discs have a 1px edge, orange rings a 1.5px stroke, grey rings a 1px stroke, all non-scaling; every mark's edge is at least 3:1 on the ground and its text at least 4.5:1 on what is behind it, in both themes (check_page check_status_contrast); each map legend name carries its short definition as a tooltip (hover, focus or tap); a status circle's tooltip gives the state's name, then its status on a muted line; a card under a status group heading shows no status in its title row, which keeps it in the accessible description; the EU entry shows none either: its dated Status row says it, as on every other card (owner, 5 Nov 2026; check_page check_label_ladder); Known activity shows no status mark, only each kind found on its own line in date order ("Joint testing", with its own citations) and its muted "first <earliest date of that kind>" beneath; its tooltip defines "first"; with nothing found it says "None found yet" on one line; no line breaks mid-phrase.
  * Headline: full width above the map and the region list, following the selected region, World by default: "N of M [European] states have an AI Security Institute. K more are planning, proposing or exploring one." "European" defines the 32-state scope on hover, focus or tap; "AI Security Institute" carries the short definition from DEFINITION_SHORT with "Read the definition" linking to #definition in its tooltip, and links there directly without scripting; no separate definition line. Worded from the data, never activist; each sentence wraps as a unit and a number never ends a line; room for its longest form, so a region switch moves nothing below (check_page check_headline, check_first_screen, check_supporting_text).
- * Map: one geographic map re-centred per region (the World view by default, cropped to the inhabited latitudes and the institutes' longitudes so it fills the shared frame (on phones, where the list sits below the map, the World view has its own shorter frame); Europe is the UN region, its 32-state scope counted and the other European states listed apart under their own subheading, uncounted; the region list's World view row shows only while another region is selected and moves to World), one dot per state near its country's centre, with the Status ladder as round marks drawn by one function (on phones about 12px across in the World view, which has no labels, and as before in region views; owner, 1 Dec 2026); a hover, focus or selection highlight is the same mark, larger, with an ink ring around it, never a changed mark (check_page check_status_states); selecting the EU outlines the members' merged outer border; in region views each state's name sits beside its own dot, clearly nearer it than any other dot, edge to edge (every other dot at least 1.5 times as far), or takes its short name (NL) where the full name has no such place; a thin leader line to a name set further out is allowed only where that name still meets the same rule, since readers match a name to the nearest dot; no name covers another state's dot or name (check_page check_map_labels); vendored d3 and topology (site/assets), no third-party scripts; one drawing for wide screens and one for phones, both saved in the pre-rendered page, so nothing flashes.
+ * Map: one geographic map re-centred per region (the World view by default, cropped to the inhabited latitudes and the institutes' longitudes so it fills the shared frame (on phones, where the list sits below the map, the World view has its own shorter frame); Europe is the UN region, its 32-state scope counted and the other European states listed apart under their own subheading, uncounted; the region list's World view row shows only while another region is selected and moves to World), one dot per state near its country's centre, with the Status ladder as round marks drawn by one function (on phones about 12px across in the World view, which has no labels, and as before in region views; owner, 1 Dec 2026); a hover, focus or selection highlight (owner, 4 Dec 2026: "Outline", "Hover lighter than select") outlines the country in ink with no fill, 1px at 55% on hover and focus and 1.6px at full ink when selected, and draws the same status mark, never a changed one, 1.35 times as large on hover and focus and 1.6 times when selected, in place of the resting dot; no ring around the mark and no pin for small states, where the larger mark is the cue; the dots have no tooltip; every highlight, a state without a dot included, shows one caption line in the drawing's lower left corner, the same place in every view and at every width, naming the state and its status in the key's words ("Austria · None identified"), over no dot or name and not announced, as selection moves focus to the record (owner, 4 Dec 2026, "caption in a map corner"); no name is drawn beside the mark; a name the view already shows stays, moved out by what the larger mark needs so that no mark covers any name, and keeps the rules for names below (check_page check_status_states, check_map_highlights); selecting the EU outlines the members' merged outer border; in region views each state's name sits beside its own dot, clearly nearer it than any other dot, edge to edge (every other dot at least 1.5 times as far), or takes its short name (NL) where the full name has no such place; a thin leader line to a name set further out is allowed only where that name still meets the same rule, since readers match a name to the nearest dot; no name covers another state's dot or name (check_page check_map_labels); vendored d3 and topology (site/assets), no third-party scripts; one drawing for wide screens and one for phones, both saved in the pre-rendered page, so nothing flashes.
  * Supporting text: use an (i) only for an answer of at most two sentences that says what the thing is first; link with words when the answer is a full text elsewhere. The (i) has one fixed size, about body-text size, with a thin stroke in every context, theme and width: --size-info is 1.25rem, with a .72em ring, 1.5px stroke and weight-600 i at .65em in the surrounding text face. Its layout box hugs the ring, follows a word space (.25em of its own size, as in the approved mock; owner, 2 Dec 2026) and centres on the text's x-height; an invisible target of at least 44px square and never less than --hit extends around it without taking layout space. It never sits alone on a line: it shares its line with the last word before it (check_page check_info_lines, check_info_geometry); without scripting the note shows as a muted line in its place (check_page check_access_fixes). The map legend has no (i). The full definition lives at the top of Method; the headline's link offers the short definition on hover, focus and tap (Headline).
  * Anchors: each item has one stable heading anchor (#functions, #testing, #set-up, #funding, #developments, #publications, #europe, #world, #data for Downloads, #method); #news names the News group and lands at its first item below both rows. Map keeps #map, Method keeps #definition and state cards keep #c-<id>. The names used before 1.0.2 and #updates forward through ANCHOR_ALIASES. Item arrivals use their section boxes at the reading top (check_page check_anchor_aliases).
  * Region tabs: one text tab per view on one hairline, World first and selected by default, then the region list's regions; the selected tab in ink with an ink underline, the others muted; a tab only moves to its view; the row sits over the map column with its text on the column edge, and the search fills the list column exactly, so the first screen keeps two column axes; where the list stacks under the map, the tabs (hairline under them only) and the search share the map's column, the search ending on the map's right edge or dropping below at full width; they wrap on phones and are hidden without scripting.
@@ -550,11 +550,15 @@ main section.first { display: flex; flex-direction: column; gap: var(--sp-5); bo
 .worldmap .lab { font: var(--map-label-weight) var(--map-label-size) var(--head); fill: var(--ink); paint-order: stroke; stroke: var(--ground); stroke-width: 3px; stroke-linejoin: round; cursor: pointer; }
 .worldmap .map-narrow .lab { font-size: var(--map-label-size-narrow); }
 .worldmap .lab-leader { stroke: var(--muted); stroke-width: 1; pointer-events: none; }
-.dot-ground { fill: var(--ground); stroke: none; } /* masks land and the smaller unselected mark; None identified shares its ring-sized ground and 1.5px halo with swatches */
+.dot-ground { fill: none; stroke: none; } /* hollow: the country shows through a mark's empty part (owner, 4 Dec 2026); None identified keeps its ring-sized ground for the 1.5px halo shared with swatches */
 .dot-ground.status-none-ground { stroke: var(--ground); stroke-width: 4; vector-effect: non-scaling-stroke; } /* half of 4px extends 1.5px beyond the 1px ring's outer edge, at every drawing scale */
-.ring { fill: none; stroke: var(--ink); stroke-width: 1.5; } .ring.strong { stroke-width: 2; }
-.hl-shape { fill: var(--ink); fill-opacity: .16; stroke: var(--ink); stroke-width: 1; stroke-linejoin: round; } .hl-shape.strong { fill-opacity: .26; stroke-width: 1.4; }
-.hl-pin { fill: none; stroke: var(--ink); stroke-width: 1.4; }
+.hl-shape { fill: none; stroke: var(--ink); stroke-width: 1; stroke-opacity: .55; stroke-linejoin: round; } .hl-shape.strong { stroke-width: 1.6; stroke-opacity: 1; } /* the outline only: hover lighter than select */
+.worldmap .hl-name { font: var(--map-label-weight) var(--map-label-size) var(--head); fill: var(--ink); paint-order: stroke; stroke: var(--ground); stroke-width: 3px; stroke-linejoin: round; }
+.worldmap .map-narrow .hl-name { font-size: var(--map-label-size-narrow); }
+.worldmap .map-caption { font: var(--map-label-weight) var(--map-label-size) var(--head); fill: var(--ink); paint-order: stroke; stroke: var(--ground); stroke-width: 3px; stroke-linejoin: round; overflow-anchor: none; } /* the highlighted state and its status, lower left; never the scroll anchor, as emptying it would make the browser scroll the page mid-click */
+.worldmap .map-narrow .map-caption { font-size: var(--map-label-size-narrow); }
+.worldmap .hl-under-temp, .worldmap .hl-under-sel { visibility: hidden; } /* the resting mark under its larger highlight, which is hollow too */
+.worldmap .hl-moved-temp, .worldmap .hl-moved-sel { opacity: 0; } /* a name drawn again beside a highlight; it keeps its pointer events, so the highlight does not flicker under the pointer */
 .tgt { fill: transparent; cursor: pointer; outline: none; }
 .tgt:focus-visible { stroke: var(--focus); stroke-width: 2; }
 .side { position: relative; min-width: 0; }
@@ -3131,11 +3135,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     function segHitsBox(l, b) { for (var t = 0; t <= 1; t += .1) { var x = l[0] + t * (l[2] - l[0]), y = l[1] + t * (l[3] - l[1]); if (x > b.x0 - 2 && x < b.x1 + 2 && y > b.y0 - 2 && y < b.y1 + 2) return true; } return false; }
     function segsCross(a, b) { var o = function (p, q, r) { return Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])); }, a1 = [a[0], a[1]], a2 = [a[2], a[3]], b1 = [b[0], b[1]], b2 = [b[2], b[3]]; return o(a1, a2, b1) !== o(a1, a2, b2) && o(b1, b2, a1) !== o(b1, b2, a2); }
     function placeLabels(L, nodes, items) {
-      var root = getComputedStyle(document.documentElement), gap = 3, size = parseFloat(root.getPropertyValue(L.k < 1 ? "--map-label-size-narrow" : "--map-label-size")); // the label font of the .lab rules
+      var size = labelSize(L);
       // The most crowded dots choose first (ties in drawing order), so a free dot never takes the only place left to a crowded one.
       var crowd = function (n) { return nodes.filter(function (o) { return o !== n && Math.hypot(o.x - n.x, o.y - n.y) < 6 * n.r; }).length; };
       items = items.map(function (it, k) { return { it: it, c: crowd(it.n), k: k }; }).sort(function (a, b) { return b.c - a.c || a.k - b.k; }).map(function (x) { return x.it; });
-      measure.font = root.getPropertyValue("--map-label-weight").trim() + " " + size + "px " + root.getPropertyValue("--head");
       // Names that fit beside their dots are placed first; only the rest take a leader line, around them. When a name is
       // left in conflict, it goes first, in each of its places in turn, and the layout with the least conflict is kept;
       // then the next name in conflict, up to three.
@@ -3159,14 +3162,41 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       }
       attempt(fixed);
       function place(it, far, force) {
-        var n = it.n, name = it.name || (it.name = it.text.textContent), m = measure.measureText(name), lh = (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent) || size * 1.25;
-        // A name of several words may also take two lines, broken at the space nearest its middle.
-        // A state with a short name ("NL") takes it where the full name has no clean place beside its dot.
-        var forms = [[name]], cut = -1, short = SHORT_NAME[name];
-        name.replace(/ /g, function (_, i) { if (cut < 0 || Math.abs(i - name.length / 2) < Math.abs(cut - name.length / 2)) cut = i; });
-        if (cut > 0) forms.push([name.slice(0, cut), name.slice(cut + 1)]);
-        if (short) forms.push([short]);
-        var side = n.r + gap, diag = n.r * .7 + gap, cands = [], leaders = [], extra = [];
+        var n = it.n, name = it.name || (it.name = it.text.textContent), lh = lineHeight(name, size), short = SHORT_NAME[name];
+        var set = nameCandidates(L, n, n.r, nameForms(name), lh, far), cands = set.cands, first = set.first;
+        var best = null; count = cands.length;
+        cands.forEach(function (c, k) {
+          if (force != null ? k !== force : k >= first && best.bad < 1) return;
+          var s = nameScore(L, nodes, n, n.r, c, placed, lines, short);
+          if (!best || s.bad < best.bad) best = { c: c, b: s.b, bad: s.bad };
+        });
+        if (!far && best.bad >= 1) return false; // fractions only rank the forms: one line before two, beside before a leader
+        placed.push(best.b); it.c = best.c; it.b = best.b; it.lh = lh; // kept for the highlight, which places its name around the others
+        setName(it.text, best.c, lh);
+        var l = best.c[3];
+        if (it.line) { it.line.remove(); it.line = null; }
+        if (l) {
+          lines.push(l);
+          it.line = svgEl("line", { x1: l[0].toFixed(1), y1: l[1].toFixed(1), x2: l[2].toFixed(1), y2: l[3].toFixed(1), "class": "lab-leader", "aria-hidden": "true" });
+          it.line.dataset.j = n.j.id; it.text.parentNode.insertBefore(it.line, it.text.parentNode.firstChild);
+        }
+        return best.bad;
+      }
+    }
+    function labelSize(L) { var root = getComputedStyle(document.documentElement), size = parseFloat(root.getPropertyValue(L.k < 1 ? "--map-label-size-narrow" : "--map-label-size")); measure.font = root.getPropertyValue("--map-label-weight").trim() + " " + size + "px " + root.getPropertyValue("--head"); return size; } // the label font of the .lab rules
+    function lineHeight(name, size) { var m = measure.measureText(name); return (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent) || size * 1.25; }
+    // A name of several words may also take two lines, broken at the space nearest its middle.
+    // A state with a short name ("NL") takes it where the full name has no clean place beside its dot.
+    function nameForms(name) {
+      var forms = [[name]], cut = -1, short = SHORT_NAME[name];
+      name.replace(/ /g, function (_, i) { if (cut < 0 || Math.abs(i - name.length / 2) < Math.abs(cut - name.length / 2)) cut = i; });
+      if (cut > 0) forms.push([name.slice(0, cut), name.slice(cut + 1)]);
+      if (short) forms.push([short]);
+      return forms;
+    }
+    // A name's places beside a mark of radius R, in preference order (first: where the leader lines start; with far only).
+    function nameCandidates(L, n, R, forms, lh, far) {
+        var gap = 3, side = R + gap, diag = R * .7 + gap, cands = [], leaders = [], extra = [];
         forms.forEach(function (f) {
           var w = Math.max.apply(null, f.map(function (t) { return measure.measureText(t).width; })) + 2, h = lh * f.length, at = function (x, y, a, lead) { return [x, y, a, lead, f, w, h]; };
           var right = at(n.x + side, n.y, "start"), left = at(n.x - side, n.y, "end");
@@ -3174,7 +3204,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
             at(n.x + diag, n.y + diag + h / 2, "start"), at(n.x + diag, n.y - diag - h / 2, "start"),
             at(n.x - diag, n.y + diag + h / 2, "end"), at(n.x - diag, n.y - diag - h / 2, "end"),
             at(n.x, n.y + side + h / 2, "middle"), at(n.x, n.y - side - h / 2, "middle"),
-            at(n.x - n.r, n.y - side - h / 2, "start"), at(n.x + n.r, n.y - side - h / 2, "end"), at(n.x - n.r, n.y + side + h / 2, "start"), at(n.x + n.r, n.y + side + h / 2, "end")], // above or below, over the dot's own column
+            at(n.x - R, n.y - side - h / 2, "start"), at(n.x + R, n.y - side - h / 2, "end"), at(n.x - R, n.y + side + h / 2, "start"), at(n.x + R, n.y + side + h / 2, "end")], // above or below, over the dot's own column
             [0, .25, .75, 1].reduce(function (all, t) { return all.concat([at(n.x - t * w, n.y - side - h / 2, "start"), at(n.x - t * w, n.y + side + h / 2, "start")]); }, []),
             [at(n.x + side, n.y - h / 2, "start"), at(n.x + side, n.y + h / 2, "start"), at(n.x - side, n.y - h / 2, "end"), at(n.x - side, n.y + h / 2, "end")])); // the same, slid along the dot's edge
           // Without a free place beside the dot, the name goes further out with a leader line to its dot.
@@ -3189,44 +3219,33 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
             [-.98, .2], [-.83, .56], [-.56, .83], [-.2, .98], [.2, .98], [.56, .83], [.83, .56], [.98, .2]].forEach(function (u) { fine.push([u[0], u[1], 1]); });
           if (far) (L.k < 1 ? [[dirs, leaders], [fine, extra]] : [[dirs, leaders]]).forEach(function (set) { [20, 32, 44, 56].forEach(function (D) { set[0].forEach(function (u) {
             var ux = u[0], uy = u[1], k = u[2], px = n.x + ux * D * k, py = n.y + uy * D * k; // the line ends at the name's nearest corner or edge
-            set[1].push(at(px, py + Math.sign(uy) * h / 2, ux > 0 ? "start" : ux < 0 ? "end" : "middle", [n.x + ux * (n.r + 1) * k, n.y + uy * (n.r + 1) * k, px - ux * 2 * k, py - uy * 2 * k]));
+            set[1].push(at(px, py + Math.sign(uy) * h / 2, ux > 0 ? "start" : ux < 0 ? "end" : "middle", [n.x + ux * (R + 1) * k, n.y + uy * (R + 1) * k, px - ux * 2 * k, py - uy * 2 * k]));
           }); }); });
         });
-        var first = cands.length + leaders.length; cands = cands.concat(leaders, extra);
-        var best = null; count = cands.length;
-        cands.forEach(function (c, k) {
-          if (force != null ? k !== force : k >= first && best.bad < 1) return;
-          // Clear: every other dot's centre at least CLEAR times as far from the name's box as its own. Short of that, a name
-          // is still unambiguous when, edge to edge, every other dot is CLEAR times as far plus 2 (ranked after the clear
-          // places); a name with a leader line must meet that too, since a reader matches a name to the nearest dot, not along the line.
+        return { cands: cands.concat(leaders, extra), first: cands.length + leaders.length };
+    }
+    // How far a place breaks the rules (under 1: clean; fractions only rank the forms). Clear: every other dot's centre at
+    // least CLEAR times as far from the name's box as its own mark (radius R). Short of that, a name is still unambiguous
+    // when, edge to edge, every other dot is CLEAR times as far plus 2 (ranked after the clear places); a name with a leader
+    // line must meet that too, since a reader matches a name to the nearest dot, not along the line.
+    function nameScore(L, nodes, n, R, c, placed, lines, short) {
           var b = labelBox(c[5], c[6], c), own = boxDistance(b, n.x, n.y), lead = c[3], bad = (lead ? .5 : 0) + (c[4].length === (L.k >= 1 && TWO_LINES[n.j.id] ? 1 : 2) ? .25 : 0) + (short && c[4][0] === short ? .3 : 0), near = 0;
           nodes.forEach(function (o) {
-            if (o === n) return;
-            var d = boxDistance(b, o.x, o.y), edge = d - o.r >= (own - n.r) * CLEAR + 2; if (d < o.r + 1.5) bad += 4; else if (!lead && d <= own * CLEAR + 2) { if (edge) near = .4; else bad += 2; } // margins: the drawn glyph box differs slightly from the measured one
+            if (o.j === n.j) return;
+            var d = boxDistance(b, o.x, o.y), edge = d - o.r >= (own - R) * CLEAR + 2; if (d < o.r + 1.5) bad += 4; else if (!lead && d <= own * CLEAR + 2) { if (edge) near = .4; else bad += 2; } // margins: the drawn glyph box differs slightly from the measured one
             else if (lead && !edge) bad += 4;
             if (lead && segDistance(lead[0], lead[1], lead[2], lead[3], o.x, o.y) < o.r + 2) bad += 4; // a leader line reads as joining a name to its own dot only when no other dot is as near the name
           });
           placed.forEach(function (p) { if (b.x0 < p.x1 + 3 && b.x1 > p.x0 - 3 && b.y0 < p.y1 + 3 && b.y1 > p.y0 - 3) bad += 3; if (lead && segHitsBox(lead, p)) bad += 3; });
           lines.forEach(function (l) { if (segHitsBox(l, b) || (lead && segsCross(l, lead))) bad += 3; });
           if (b.x0 < 0 || b.x1 > L.W || b.y0 < 0 || b.y1 > L.H) bad += 1;
-          bad += near;
-          if (!best || bad < best.bad) best = { c: c, b: b, bad: bad };
-        });
-        if (!far && best.bad >= 1) return false; // fractions only rank the forms: one line before two, beside before a leader
-        placed.push(best.b);
-        var x = best.c[0].toFixed(1), f = best.c[4];
-        it.text.setAttribute("x", x); it.text.setAttribute("y", best.c[1].toFixed(1)); it.text.setAttribute("text-anchor", best.c[2]); it.text.textContent = "";
-        if (f.length === 1) it.text.textContent = f[0];
-        else f.forEach(function (t, i) { var ts = svgEl("tspan", { x: x, dy: (i ? lh : -lh * (f.length - 1) / 2).toFixed(1) }, it.text); ts.textContent = t; });
-        var l = best.c[3];
-        if (it.line) { it.line.remove(); it.line = null; }
-        if (l) {
-          lines.push(l);
-          it.line = svgEl("line", { x1: l[0].toFixed(1), y1: l[1].toFixed(1), x2: l[2].toFixed(1), y2: l[3].toFixed(1), "class": "lab-leader", "aria-hidden": "true" });
-          it.line.dataset.j = n.j.id; it.text.parentNode.insertBefore(it.line, it.text.parentNode.firstChild);
-        }
-        return best.bad;
-      }
+          return { b: b, bad: bad + near };
+    }
+    function setName(text, c, lh) {
+      var x = c[0].toFixed(1), f = c[4];
+      text.setAttribute("x", x); text.setAttribute("y", c[1].toFixed(1)); text.setAttribute("text-anchor", c[2]); text.textContent = "";
+      if (f.length === 1) text.textContent = f[0];
+      else f.forEach(function (t, i) { var ts = svgEl("tspan", { x: x, dy: (i ? lh : -lh * (f.length - 1) / 2).toFixed(1) }, text); ts.textContent = t; });
     }
     var MAPS = [];
     function drawLayout(L) {
@@ -3235,7 +3254,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var s = svgEl("svg", { viewBox: "0 0 " + L.W + " " + L.H, "class": L.cls, role: "group", "aria-label": whole ? "World map" : r === "Europe" ? "Map of the European states" : "Map of " + r });
       svgEl("rect", { width: L.W, height: L.H, "class": "sea" }, s);
       if (!whole) svgEl("path", { d: path(G.land), "class": "land" }, s);
-      var M = { svg: s, path: path, geo: G, nodeOf: {}, nodes: [], labels: [], layout: L, over: null };
+      var M = { svg: s, path: path, geo: G, nodeOf: {}, nodes: [], labels: [], layout: L, over: null, hlDrawn: {}, hlFor: {} };
       var inRegion = {}; states.forEach(function (j) { if (REGIONS[r].has(j)) inRegion[j.m49] = j; });
       var shapes = svgEl("g", {}, s);
       // Whole countries are targets too: pointing at one acts on its dot.
@@ -3247,14 +3266,14 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       });
       svgEl("path", { d: path(G.borders), "class": "borders", "pointer-events": "none" }, s);
       var dots = svgEl("g", {}, s); M.hl = svgEl("g", { "pointer-events": "none" }, s); var labels = svgEl("g", {}, s);
+      M.caption = svgEl("text", { x: 6, y: L.H - 6, "class": "map-caption", "aria-hidden": "true", "pointer-events": "none" }, s);
       placeDots(L, r, proj).forEach(function (n) {
         var j = n.j; M.nodeOf[j.id] = n;
-        dotMark(dots, n.x, n.y, n.r, j.status);
-        var inst = j.institute_id && I[j.institute_id];
+        var last = dots.lastChild; dotMark(dots, n.x, n.y, n.r, j.status);
+        n.rest = []; for (var e = last ? last.nextSibling : dots.firstChild; e; e = e.nextSibling) n.rest.push(e); // the resting mark's parts, hidden under its highlight
         n.hit = Math.max(n.r + 4, L.hit); M.nodes.push(n);
         var t = svgEl("circle", { cx: n.x.toFixed(1), cy: n.y.toFixed(1), r: n.hit.toFixed(1), "class": "tgt", role: "button", "aria-controls": "record", "aria-expanded": "false", tabindex: j.status === "none_identified" ? -1 : 0, "aria-label": j.name + ", " + LABEL[j.status] }, dots);
-        t.dataset.j = j.id; t.dataset.tip = j.name; t.dataset.tipSub = LABEL[j.status] + (inst && j.status !== "none_identified" ? " · " + inst.short_name : "");
-        n.tgt = t;
+        t.dataset.j = j.id; n.tgt = t; // no tooltip: the highlight names the state on the map (owner, 4 Dec 2026)
         t.addEventListener("focus", function () { hover(j.id, true); }); t.addEventListener("blur", function () { hover(j.id, false); });
         t.addEventListener("mousedown", function (e) { if (nearestAt(M.svg, e, M.nodes)) e.preventDefault(); }); // the pointer's dot, not the overlapping circle, takes focus below
         t.addEventListener("click", function (e) { pointerPick(M, e, n); });
@@ -3268,7 +3287,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       placeLabels(L, M.nodes, M.labels); M.early = document.fonts.status !== "loaded"; // placed with fallback widths: again once the fonts are in
       // Hit circles overlap where states are close: the pointer acts on the nearest dot whose circle it is in.
       dots.addEventListener("mousemove", function (e) {
-        var near = nearestAt(M.svg, e, M.nodes); if (near && !touchInput) showTip(near.tgt); // also over another dot's overlapping circle
+        var near = nearestAt(M.svg, e, M.nodes); // also over another dot's overlapping circle
         if (near === M.over) return;
         M.over = near; hover(near ? near.j.id : null, !!near);
       });
@@ -3277,32 +3296,75 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       s.addEventListener("click", function (e) { if (!e.target.closest("[data-j]") && view.sel) pick(null); });
       return M;
     }
-    // Highlight: the country tinted and outlined, a pin for states too small to see, and the status mark itself, larger and unchanged, with an ink ring.
+    // Highlight (owner, 4 Dec 2026): the country's outline, lighter on hover than when selected, and the status mark itself,
+    // unchanged and larger (1.35 times on hover, 1.6 when selected), in place of its resting mark; no ring, no pin. The
+    // caption names the state; a name the view already shows moves out by what the larger mark needs and keeps every
+    // rule of the map's names (principle: Map; check_page check_map_highlights).
+    var HL_SCALE = { temp: 1.35, sel: 1.6 };
     function highlight(M, j, strong) {
-      var g = svgEl("g", { "class": strong ? "hl-sel" : "hl-temp" }, M.hl);
+      var mode = strong ? "sel" : "temp", g = svgEl("g", { "class": "hl-" + mode }, M.hl);
+      M.hlFor[mode] = j; caption(M);
       if (j.kind === "supranational") { if (view.region === "Europe" || view.region === "World") svgEl("path", { d: M.path(M.geo.eu), "class": "hl-shape strong" }, g); return g; } // the EU's merged outer border
-      var f = M.geo.byId[j.m49], n = M.nodeOf[j.id];
-      if (f) {
-        var d = M.path(f);
-        if (d) {
-          svgEl("path", { d: d, "class": "hl-shape" + (strong ? " strong" : "") }, g);
-          var b = M.path.bounds(f), c = M.path.centroid(f);
-          if (b[1][0] - b[0][0] < 14 && b[1][1] - b[0][1] < 14 && isFinite(c[0])) {
-            if (n && Math.hypot(c[0] - n.x, c[1] - n.y) > n.r) svgEl("line", { x1: n.x.toFixed(1), y1: n.y.toFixed(1), x2: c[0].toFixed(1), y2: c[1].toFixed(1), "class": "hl-pin" }, g);
-            svgEl("circle", { cx: c[0].toFixed(1), cy: c[1].toFixed(1), r: 4, "class": "hl-pin" }, g);
-          }
-        }
+      var f = M.geo.byId[j.m49], n = M.nodeOf[j.id], d = f && M.path(f);
+      if (d) svgEl("path", { d: d, "class": "hl-shape" + (strong ? " strong" : "") }, g);
+      if (!n) return g; // the World view draws no dot for a state with none identified: its outline alone
+      n.rest.forEach(function (e) { e.classList.add("hl-under-" + mode); });
+      var R = +dotMark(g, n.x, n.y, n.r * HL_SCALE[mode], j.status).getAttribute("r"); // as drawn: None identified's ring is smaller than its layout radius
+      // Around the other names and their lines, every dot as drawn, and the other highlight's mark and name.
+      var own = M.labels.filter(function (l) { return l.n === n; })[0], others = M.labels.filter(function (l) { return l !== own && l.b; }), other = M.hlDrawn[strong ? "temp" : "sel"];
+      var placed = others.map(function (l) { return l.b; }), lines = others.map(function (l) { return l.c[3]; }).filter(Boolean);
+      var nodes = M.nodes.map(function (o) { return o.j.status === "none_identified" ? { j: o.j, x: o.x, y: o.y, r: o.r * .6 } : o; });
+      if (other) {
+        nodes = nodes.map(function (o) { return o.j === other.node.j ? other.node : o; });
+        if (other.box) placed = placed.concat([other.box]); if (other.line) lines = lines.concat([other.line]);
       }
-      if (n) { dotMark(g, n.x, n.y, n.r * 1.35, j.status); svgEl("circle", { cx: n.x.toFixed(1), cy: n.y.toFixed(1), r: (n.r * 1.35 + 2.4).toFixed(2), "class": "ring" + (strong ? " strong" : "") }, g); }
+      var drawn = M.hlDrawn[mode] = { node: { j: j, x: n.x, y: n.y, r: R } };
+      if (!own || !own.b) return g; // a state the view does not name is named by the caption alone
+      var gap = 3, name = own.name, lh = own.lh, short = SHORT_NAME[name], best = null;
+      var at = boxDistance(own.b, n.x, n.y);
+      if (at >= R + gap - .05) return g; // already clear of the larger mark
+      // First the resting place, moved straight out by what the larger mark needs.
+      var px = Math.min(Math.max(n.x, own.b.x0), own.b.x1) - n.x, py = Math.min(Math.max(n.y, own.b.y0), own.b.y1) - n.y, len = Math.hypot(px, py) || 1, need = R + gap - at;
+      if (!own.c[3]) {
+        var c = own.c, moved = [c[0] + px / len * need, c[1] + py / len * need, c[2], null, c[4], c[5], c[6]], s = nameScore(M.layout, nodes, n, R, moved, placed, lines, short);
+        if (s.bad < 1) best = { c: moved, b: s.b, bad: s.bad };
+      }
+      if (!best) { // else placed again as the resting names are: the places beside it first, a leader line only when none is clean
+        labelSize(M.layout); // the measuring font of this drawing
+        var set = nameCandidates(M.layout, n, R, nameForms(name), lh, true);
+        set.cands.forEach(function (c, k) {
+          if (k >= set.first && best.bad < 1) return;
+          var s = nameScore(M.layout, nodes, n, R, c, placed, lines, short);
+          if (!best || s.bad < best.bad) best = { c: c, b: s.b, bad: s.bad };
+        });
+      }
+      var lead = best.c[3];
+      if (lead) { drawn.line = lead; svgEl("line", { x1: lead[0].toFixed(1), y1: lead[1].toFixed(1), x2: lead[2].toFixed(1), y2: lead[3].toFixed(1), "class": "lab-leader", "aria-hidden": "true" }, g); }
+      var text = svgEl("text", { "dominant-baseline": "middle", "class": "hl-name", "aria-hidden": "true" }, g);
+      text.dataset.j = j.id; setName(text, best.c, lh); drawn.box = best.b;
+      [own.text, own.line].forEach(function (e) { if (e) e.classList.add("hl-moved-" + mode); });
       return g;
     }
-    // One target per pointer click: the nearest dot under the pointer is selected, focused and named in the tooltip.
+    function unhighlight(M, mode) {
+      [].forEach.call(M.hl.querySelectorAll(".hl-" + mode), function (g) { g.remove(); });
+      [].forEach.call(M.svg.querySelectorAll(".hl-under-" + mode + ", .hl-moved-" + mode), function (e) { e.classList.remove("hl-under-" + mode, "hl-moved-" + mode); });
+      delete M.hlDrawn[mode]; delete M.hlFor[mode];
+      caption(M);
+    }
+    // The caption (owner, 4 Dec 2026, "caption in a map corner"): one line in the drawing's lower left corner, the same place
+    // in every view, naming the highlighted state and its status in the key's words; the hovered state while there is one,
+    // else the selected one. Not announced: selection moves focus to the record (check_page check_map_highlights).
+    function caption(M) {
+      var j = M.hlFor.temp || M.hlFor.sel;
+      M.caption.textContent = j ? j.name + " · " + LABEL[j.status] : "";
+      M.caption.dataset.j = j ? j.id : "";
+    }
+    // One target per pointer click: the nearest dot under the pointer is selected and focused; its highlight names it.
     function pointerPick(M, e, own, shape) {
       var hit = (!shape && nearestAt(M.svg, e, M.nodes)) || own; // a click on a country's shape acts on that country's dot
       e.stopPropagation(); // the page's tooltip handler would show the topmost circle's tip
       if (e.detail && hit.tgt !== document.activeElement) hit.tgt.focus({ preventScroll: true }); // first, so the record's opener is this dot
       choose(hit.j.id);
-      if (!touchInput) showTip(hit.tgt); // on touch the record that opens names the state
     }
     // The nearest dot whose target holds the pointer (nodes: x, y, hit), not the circle on top; also for the saved drawing.
     function nearestAt(svg, e, nodes) {
@@ -3315,13 +3377,14 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     }
     function hover(id, on) {
       MAPS.forEach(function (M) {
-        [].forEach.call(M.hl.querySelectorAll(".hl-temp"), function (g) { g.remove(); });
+        unhighlight(M, "temp");
         if (on && id && id !== view.sel) highlight(M, J[id], false);
       });
     }
     function syncSelection() {
       MAPS.forEach(function (M) {
-        [].forEach.call(M.hl.querySelectorAll(".hl-sel"), function (g) { g.remove(); });
+        unhighlight(M, "sel");
+        if (M.hlFor.temp && M.hlFor.temp.id === view.sel) unhighlight(M, "temp"); // one highlight per state
         if (view.sel) highlight(M, J[view.sel], true);
         M.nodes.forEach(function (n) { n.tgt.setAttribute("aria-expanded", String(n.j.id === view.sel)); }); // each dot opens the record beside the map
       });
@@ -3350,10 +3413,12 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       MAPS = maps;
       MAPS.forEach(function (M) { box.appendChild(M.svg); });
       syncSelection();
-      if (document.fonts.status === "loaded") { MAPS.forEach(function (M) { if (M.early) placeLabels(M.layout, M.nodes, M.labels); }); box.setAttribute("data-map", "drawn"); return; } // a staged layout drawn before the fonts came
+      // Names placed again once the fonts are in; a highlight drawn before then places its name again too.
+      var replace = function (M) { var temp = M.hlFor.temp; placeLabels(M.layout, M.nodes, M.labels); unhighlight(M, "temp"); if (temp) highlight(M, temp, false); }; // a hover or focus highlight stays
+      if (document.fonts.status === "loaded") { MAPS.forEach(function (M) { if (M.early) replace(M); }); syncSelection(); box.setAttribute("data-map", "drawn"); return; } // a staged layout drawn before the fonts came
       box.setAttribute("data-map", "placing");
       var maps = MAPS; // a later draw sets its own state; this one marks only its own drawing
-      document.fonts.ready.then(function () { if (maps !== MAPS) return; MAPS.forEach(function (M) { placeLabels(M.layout, M.nodes, M.labels); }); box.setAttribute("data-map", "drawn"); });
+      document.fonts.ready.then(function () { if (maps !== MAPS) return; MAPS.forEach(replace); syncSelection(); box.setAttribute("data-map", "drawn"); });
     }
     function drawFirst() { drawHeadline(); drawMap(); syncList(); drawRecord(); }
     // The saved drawing's dots (no drawn map yet): a click opens the record, as on the drawn map (keyboard: the list and search).
