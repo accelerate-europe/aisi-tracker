@@ -140,6 +140,28 @@ def tip_of(node) -> str:
     return node.get("data-tip") or node.get("data-exp") or node.get("aria-description") or ""
 
 
+PUBLISHER_STRIP = re.compile(r",?\s*\(?\s*(?:(?:copy|file)\s+)?(?:hosted by|published by|reproducing)\b.*$", re.I)
+
+
+def publisher_term(publisher: str | None, glossary: dict) -> str | None:
+    """The glossary term a publisher shows as (site/index.html publisherTerm): its bracketed abbreviation, or the key
+    whose dataset-wide expansion is its name; None when there is none."""
+    if not publisher:
+        return None
+    match = re.search(r"\(([A-Z][A-Za-z0-9&.-]{1,12})\)", publisher)
+    if match and isinstance(glossary.get(match.group(1)), str):
+        return match.group(1)
+    base = re.sub(r"[\s,;:]+$", "", re.sub(r"\s*\([^()]*\)", "", PUBLISHER_STRIP.sub("", publisher))).strip()
+    expansions = {value.lower(): key for key, value in glossary.items() if isinstance(value, str)}  # toLowerCase on the page
+    return expansions.get(base.lower()) or (base if isinstance(glossary.get(base), str) else None)
+
+
+def publisher_in_title(src: dict, publisher: str) -> bool:
+    """Whether the source's title or English title names publisher as a whole word (site/index.html publisherInTitle)."""
+    pattern = re.compile(r"(?<![^\W_])" + re.escape(publisher.lower()) + r"(?![^\W_])")
+    return any(title and pattern.search(title.lower()) for title in (src.get("title"), src.get("title_en")))
+
+
 def english_only(node, shown: str) -> bool:
     """Summary text (Naming, originals by layer, owner, 4 Dec 2026): the English form alone, with no hover or focus stop."""
     if node is None:
@@ -2028,6 +2050,12 @@ def check_source_alignment(html: str, data: dict) -> list[str]:
         language = None if src.get("title_en") or src.get("language") == "en" else src.get("language") or None  # the page is lang="en"
         if link.get("lang") != language:
             errors.append(f"source list {sid}: title language {link.get('lang')!r}, expected {language!r}")
+        # Publishers as short forms (owner, 4 Dec 2026): a glossary term stands in for the full name, which Terms gives.
+        short = publisher_term(src.get("publisher"), data.get("dataset", {}).get("glossary") or {})
+        byline = " ".join("".join(t for t in li.find_all(string=True) if not t.find_parent(class_=("vh", "cites", "original", "source-title"))).split())
+        if short and not publisher_in_title(src, short) and (
+                f", {short}" not in byline or (src["publisher"] != short and src["publisher"] in byline)):
+            errors.append(f"source list {sid}: publisher {src['publisher']!r} must show its short form {short!r}")
     # Source catalogues may contain background sources only. Dated status and mini-card findings,
     # however, render their field citations in the page (including the default positive-only table).
     cited_fields = any(

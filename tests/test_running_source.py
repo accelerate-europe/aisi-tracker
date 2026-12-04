@@ -41,3 +41,35 @@ def test_short_title_cuts_at_a_word_boundary_with_an_ellipsis():
     assert cut.endswith("…") and len(cut) <= 81 and title.startswith(cut[:-1]) and title[len(cut) - 1] == " "
     assert not cut[:-1].endswith((",", ";", ":", " "))
     assert call('shortTitle("' + "x" * 81 + '")').endswith("…")
+
+
+def call_publisher(expression: str):
+    """Runs the page's publisher short-form functions (publisherInTitle, shortPublisher, publisherTerm) under node."""
+    text = PAGE.read_text(encoding="utf-8")
+    start, end = text.index("  // The publisher is not printed again"), text.index("  function shortTitle(")
+    result = subprocess.run(["node", "-"], input=text[start:end] + "\nconsole.log(JSON.stringify(" + expression + "));", text=True, capture_output=True, check=True)
+    return json.loads(result.stdout)
+
+
+GLOSSARY = {"BSI": "Federal Office for Information Security", "IMDA": "Infocomm Media Development Authority",
+            "SA": "Straße Agency", "AX": {"XX": "Agency X"}}
+
+
+@pytest.mark.parametrize("publisher", [
+    "Bundesamt für Sicherheit in der Informationstechnik (BSI)", "Infocomm Media Development Authority", "IMDA",
+    "Bulgarian News Agency (BTA)", "Agency X (AX)", "STRASSE Agency", "straße agency", "Infocomm Media Development Authority, hosted by X", "Constructor", "toString", "",
+])
+def test_publisher_term_matches_the_check(publisher):
+    """Publisher short forms (owner, 4 Dec 2026): the page and check_page.publisher_term agree, case rules included."""
+    from scripts import check_page
+    page = call_publisher(f"(usePublisherTerms({json.dumps(GLOSSARY)}), publisherTerm({json.dumps(publisher)}))")
+    assert page == check_page.publisher_term(publisher or None, GLOSSARY)
+
+
+@pytest.mark.parametrize(("title", "named"), [
+    ("BSI guidance on AI", True), ("Guidance (BSI)", True), ("Official website", False), ("BSI-Leitfaden", True), ("TheBSI note", False),
+])
+def test_publisher_in_title_needs_a_whole_word(title, named):
+    from scripts import check_page
+    src = {"title": title, "publisher": "BSI"}
+    assert call_publisher(f"publisherInTitle({json.dumps(src)}, 'BSI')") == named == check_page.publisher_in_title(src, "BSI")

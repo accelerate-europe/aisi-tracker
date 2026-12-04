@@ -2833,3 +2833,16 @@ def test_quote_translations_fold_shows_the_original_muted_and_no_tip():
         (fold.replace('<span class="original small quote-original" lang="de">"prüft Modelle"</span></span>', '</span><span class="original small quote-original" lang="de">"prüft Modelle"</span>'), "muted line after its translation"),
     ):
         assert any(error in e for e in check_page.check_quote_translations(BeautifulSoup(broken, "html.parser"))), broken
+
+
+@pytest.mark.parametrize(("publisher", "short"), [
+    ("Bundesamt für Sicherheit in der Informationstechnik (BSI)", "BSI"),  # a bracketed glossary abbreviation
+    ("Infocomm Media Development Authority", "IMDA"),  # the name is the term's dataset-wide expansion
+    ("IMDA", "IMDA"),  # the name is the term itself
+    ("Bulgarian News Agency (BTA)", None),  # an abbreviation the glossary does not define
+    ("Agency X (AX)", None),  # per-state expansions only: no dataset-wide meaning to give
+    (None, None),
+])
+def test_publisher_term_uses_only_dataset_wide_glossary_terms(publisher, short):
+    glossary = {"BSI": "Federal Office for Information Security", "IMDA": "Infocomm Media Development Authority", "AX": {"XX": "Agency X"}}
+    assert check_page.publisher_term(publisher, glossary) == short

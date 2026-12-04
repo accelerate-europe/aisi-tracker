@@ -1109,8 +1109,8 @@ def test_bilingual_names_and_titles_render_by_layer():
     helpers = source[source.index('  function sourceList('):source.index('  // The producer owns evidence')]
     helpers += source[source.index('  function originalNote('):source.index('  function instShort(')]
     helpers += next(line for line in source.splitlines() if line.startswith('  function rowValue('))
-    helpers += '\n' + next(line for line in source.splitlines() if line.startswith('  function publisherInTitle('))
-    helpers += '\n' + '\n'.join(next(line for line in source.splitlines() if line.startswith(f'  function {name}(')) for name in ('shortPublisher', 'shortTitle'))
+    helpers += '\n' + source[source.index('  // The publisher is not printed again'):source.index('  function shortTitle(')]  # publisherInTitle to publisherTerm
+    helpers += next(line for line in source.splitlines() if line.startswith('  function shortTitle('))
     helpers += source[source.index('  function citations('):source.index('  // None-identified entries (principle:')]
     helpers += source[source.index('  // A body: its name'):source.index('  function bodyGroup(')]
     helpers += next(line for line in source.splitlines() if line.startswith('  function tipText('))
