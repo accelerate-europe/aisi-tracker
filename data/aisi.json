@@ -40,7 +40,7 @@
       },
       {
         "id": "missing-values",
-        "text": "Missing values: an omitted field or null means not known or not published, never zero or false. For budget and staff, Not published means that no figure was found in the sources checked; these searches are not yet logged with dates, unlike those for testing and access."
+        "text": "Missing values: an omitted field or null means not known or not published, never zero or false. For budget and staff, Not published means that no figure was found in the sources checked; these searches are not yet logged with dates, unlike those for testing and access. None found yet: we found no published work or joint testing credited to the institute in the sources we searched; it may still do such work. Not a member: the institute is not on the published member list of the International Network for Advanced AI Measurement, Evaluation and Science. A dash: the state has no institute yet, so the field does not apply."
       },
       {
         "id": "world-population-regions",
@@ -2029,7 +2029,7 @@
         "title": "Missing values",
         "summary": "An empty value means not known or not published. It never means zero or no.",
         "rules": {
-          "missing-values": "bc3cd7c1619905ce58784936ec5a44a79cd9b80900f358b2c5e70b60e87cb756"
+          "missing-values": "5088a0b95613569e947ca390c9f97a61ac676ae4fe8ab1527eb7fb63c9f2d407"
         }
       },
       {
