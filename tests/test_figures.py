@@ -206,7 +206,7 @@ def test_two_figure_gate_reads_each_chart_and_requires_figures(kind, bad):
       <div class="fund-list" data-kind="staff"><div class="fund-staff"><div class="fund-value"><span class="fund-figure"><strong><abbr aria-description="As at 12 Nov 2026, about.">~1,200</abbr></strong></span></div></div></div>
       <table><tbody id="world-rows"><tr><td data-col="budget"><span class="budget-amount">EUR 8.2m</span></td><td data-col="staff">~1,200</td></tr></tbody></table>
       <div class="fund-budget-summary"><div class="fund-value"><strong>~EUR 8.2m (USD 9.1m)</strong></div></div>
-      <div class="fund-staff-summary"><div class="fund-value"><strong>~1,200</strong></div><p class="fund-context">30 technical (2026)</p></div>
+      <div class="fund-staff-summary"><div class="fund-value"><strong>~1,200</strong></div><p class="fund-context">30 in technical roles (2026)</p></div>
       <p class="funding-native"><span class="budget-amount">USD 9.1m</span></p>'''), "html.parser")
     assert check_two_significant_figures(soup) == []
     figure = soup.select_one(f'.fund-list[data-kind="{kind}"] strong')

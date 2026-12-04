@@ -1215,3 +1215,18 @@ console.log(JSON.stringify({names, list, institutes, rows, marks: cite(order),
     assert text(rendered['rows'][2]) == 'Not published'
     assert text(rendered['rows'][3]) == 'Not applicable'
     assert all('aria-description' not in node['attrs'] for node in rendered['rows'][2:])
+
+
+def test_staff_text_joins_a_technical_count_to_its_total():
+    source = PAGE.read_text()
+    helper = source[source.index("  function staffText("):source.index("\n", source.index("  function staffText("))]
+    script = "const assert=require('node:assert/strict');\n" + helper + """
+const text=(total,technical,shown,tech)=>staffText({total,technical,display:{total:shown,technical:tech}});
+assert.equal(text(240,109,'~240','~110'),'~240 people, ~110 of them in technical roles');
+assert.equal(text(1,1,'1','1'),'1 person, 1 of them in technical roles');
+assert.equal(text(1,0,'~1','0'),'~1 person, 0 of them in technical roles');
+assert.equal(text(10,4,'10+','up to 4'),'10+ people, up to 4 of them in technical roles');
+assert.equal(text(null,7,null,'~7'),'~7 in technical roles');
+assert.equal(text(25,null,'25',null),'25');
+"""
+    subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True)

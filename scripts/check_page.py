@@ -1801,7 +1801,7 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 NOT_APPLICABLE = "Not applicable"  # dataset.method/leadership: no institute exists.
 OPERATING_CAVEAT = "not evidence of inactivity"
-ACTIVITY_SINCE_DEFINITION = "earliest known item of that kind"  # the Known activity tooltip defines "first"
+ACTIVITY_SINCE_DEFINITION = "earliest known item of that kind"  # the Known activity tooltip defines "since"
 
 
 def structural_mark_ok(mark) -> bool:
@@ -2319,14 +2319,14 @@ def expected_operating(jurisdiction: dict, institute: dict | None, credit_source
     if institute is None:
         return "Not published"
     clauses = [
-        kind_label(item["kind"], not n) + ", first " + expected_date(item["date"])
+        kind_label(item["kind"], not n) + " since " + expected_date(item["date"])
         for n, item in enumerate(expected_activity(institute, credit_sources))
     ]
     return "; ".join(clauses) or "None found yet"
 
 
 def expected_operating_lines(jurisdiction: dict, institute: dict | None, credit_sources=None, interval=None) -> list[str]:
-    """Independent displayed lines (layout A): each kind found in date order, then "first" and its earliest date;
+    """Independent displayed lines (layout A): each kind found in date order, then "since" and its earliest date;
     on cards, the first qualifying item's interval line (expected_intervals) follows its since line."""
     evidence = expected_activity(institute, credit_sources) if jurisdiction["status"] == "established" and institute else []
     if not evidence:
@@ -2334,7 +2334,7 @@ def expected_operating_lines(jurisdiction: dict, institute: dict | None, credit_
     return [
         line
         for item in evidence
-        for line in (kind_label(item["kind"], True), "first " + expected_date(item["date"]))
+        for line in (kind_label(item["kind"], True), "since " + expected_date(item["date"]))
         + ((f'{kind_label(item["kind"], True)} began {interval["text"]}',) if interval and interval["kind"] == item["kind"] else ())
     ]
 
@@ -2633,7 +2633,7 @@ def check_operating_output(
 
 
 def check_activity_tooltip(page) -> list[str]:
-    """Keyboard reaches the definition of "first"; the tip opens below the whole value, clear of the kind lines; Escape dismisses."""
+    """Keyboard reaches the definition of "since"; the tip opens below the whole value, clear of the kind lines; Escape dismisses."""
     errors = []
     page.mouse.move(0, 0)  # a pointer left over the page would hover whatever scrolls under it
     for where in (f'.card .row[data-track="{CARD_TRACKS["Known activity"]}"]', '#world-rows td[data-col="op"]'):
@@ -2908,7 +2908,7 @@ def check_two_significant_figures(soup) -> list[str]:
         if not any(n.get_text(strip=True) for n in nodes):
             errors.append(f"{selector}: matches no node with text, so the two-figure check would pass vacuously")
         for node in nodes:
-            text = re.sub(r"\bas of .*|\(\s*(?:\d{1,2}\s)?(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s)?\d{4}\s*\).*|\(.*? technical\)", "", node.get_text(" ", strip=True))
+            text = re.sub(r"\bas of .*|\(\s*(?:\d{1,2}\s)?(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s)?\d{4}\s*\).*", "", node.get_text(" ", strip=True))
             if not two_figures(text):
                 errors.append(f"{selector}: {text!r} shows more than two significant figures")
     return errors
@@ -9293,7 +9293,7 @@ def make_format_fixture(data: dict) -> tuple[dict, list[dict]]:
             "date": "2025",
             "since": "2025",
             "budget": "~EUR 0 (GBP 0) a financial year · adopted",
-            "staff": "0 (0 technical) (2025)",
+            "staff": "0 people, 0 of them in technical roles (2025)",
             "figure": "~EUR 0 (GBP 0)",
             "published": "~EUR 0 (GBP 0) a financial year",
         },
@@ -9301,10 +9301,10 @@ def make_format_fixture(data: dict) -> tuple[dict, list[dict]]:
             "date": "2025-03",
             "since": "Mar 2025",
             "budget": "up to ~EUR 11m (GBP 9.0m) a year · 2025–2027 · adopted",
-            "staff": "~12 (4+ technical) (Mar 2025)",
+            "staff": "~12 people, 4+ of them in technical roles (Mar 2025)",
             "figure": "up to ~EUR 11m (GBP 9.0m)",
             "published": "up to ~EUR 11m (GBP 9.0m) a year · 2025–2027 · adopted",
-            "technical": "~7 technical (Apr 2026)",
+            "technical": "~7 in technical roles (Apr 2026)",
         },
         {
             "date": "2025-03-07",
@@ -9317,17 +9317,17 @@ def make_format_fixture(data: dict) -> tuple[dict, list[dict]]:
             "date": "2025-04-09",
             "since": "9 Apr 2025",
             "budget": "Not published",
-            "staff": "10+ (up to 4 technical) (9 Apr 2025)",
+            "staff": "10+ people, up to 4 of them in technical roles (9 Apr 2025)",
             "published": "up to GBP 5m 2027 · proposed",
         },
         {
             "date": "2026-04",
             "since": "Apr 2026",
             "budget": "~EUR 2.8m a year · adopted",
-            "staff": "~7 technical (Apr 2026)",
+            "staff": "~7 in technical roles (Apr 2026)",
             "figure": "~EUR 2.8m",
             "published": "EUR 9m a year",
-            "technical": "~7 technical (Apr 2026)",
+            "technical": "~7 in technical roles (Apr 2026)",
             "annual_once": True,
             "exact_amount": True,
         },
@@ -12083,7 +12083,7 @@ def function_status_parts(row: dict, quotes: dict) -> list[str]:
     dates = [q["source"]["published"] for q in mandates if q["source"].get("published")]
     parts = ["assigned" + (" " + function_month(min(dates)) if dates else "")] if mandates else []
     if any(q["claim"]["basis"] == "activity" and not q["claim"].get("expired") for q in claims):
-        parts.append("active" + (", first " + function_month(row["since"]) if row.get("since") else ""))
+        parts.append("active" + (" since " + function_month(row["since"]) if row.get("since") else ""))
     return parts if row["value"] in ("mandate", "activity", "both") else [FN_NAMES[row["value"]].lower()]
 
 

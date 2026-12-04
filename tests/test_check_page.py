@@ -1393,7 +1393,7 @@ def interval_html(status="Announced 26 Oct 2023, 7 days earlier", activity="Publ
         f'<span class="small qualifiers">{gap}<span class="cites">{links}</span>{"</span>" if status else ""}</span></span></div></div>'
         f'<div class="row" data-track="11"><div class="k">Known activity</div><div class="v"><span class="smark value activity" title="{activity_caveat}"><span class="activity-kinds">'
         '<span class="qualified activity-kind"><span class="value-line activity-clause" data-kind="published_work">Published work</span>'
-        f'<span class="small qualifiers activity-since">first 9 Feb 2024</span>{line}</span></span></span></div></div></article>'
+        f'<span class="small qualifiers activity-since">since 9 Feb 2024</span>{line}</span></span></span></div></div></article>'
         f'<table><tbody id="world-rows"><tr data-j="GB"><td>{table}</td></tr></tbody></table>'
     )
 
@@ -1427,7 +1427,7 @@ def test_interval_oracle_rejects_mutations(html, data, message):
 
 def test_interval_oracle_counts_to_the_institute_credit_date_not_the_lineage_date():
     data = interval_case(credit="2024-05-01", lineage_date="2024-02-09")
-    html = interval_html(activity="Published work began about 6 months after it was established").replace("first 9 Feb 2024", "first 1 May 2024")
+    html = interval_html(activity="Published work began about 6 months after it was established").replace("since 9 Feb 2024", "since 1 May 2024")
     assert check_page.check_interval_output(html, data) == []
 
 
