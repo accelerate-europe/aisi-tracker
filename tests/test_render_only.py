@@ -89,7 +89,7 @@ const staffSummary=()=>el('div','fund-staff-summary'), fu=null;
 const fundingRecord=item=>{const n=el('div','funding-record',item.id);n.dataset.record='funding';n.dataset.recordId=item.id;n.appendChild(el('p','',item.id));return n;};
 const relatedFunding=()=>el('div','related-funding','Related amounts');
 const publishedFunding=item=>item.description;
-const staffText=item=>item.display.total, withPeriod=text=>text, asOf=text=>'as of '+text, confTag=()=>null;
+const staffText=item=>item.display.total, withPeriod=text=>text, asOf=text=>'('+text+')', confTag=()=>null;
 const qualified=(value,parts)=>{const n=el('span','qualified');n.appendChild(el('span','value-line',value));n.appendChild(el('span','qualifiers',parts.filter(Boolean).join(' ')));return n;};
 const fieldCitations=()=>[], staffCitations=()=>[], fundingCites=()=>el('span','cites');
 const sourcesBlock=order=>el('div','srcs',order.join(',')), missing=()=>el('span','missing','Not published');
@@ -105,7 +105,7 @@ assert.equal(body.children.find(n=>n.className==='srcs').text,'own-source,staff-
 const all=node=>[node,...node.children.flatMap(all)];
 assert.ok(all(body).some(n=>n.text.trim()==='Staffing qualification'));  // notes open with a space that collapses at the block's start
 assert.ok(all(body).some(n=>n.text==='target 50'));
-assert.ok(all(body).some(n=>n.text==='as of 2026-10'));
+assert.ok(all(body).some(n=>n.text==='(2026-10)'));
 """
     subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True)
 

@@ -158,7 +158,7 @@ def test_pattern_5_unknown_form_and_missing_basis():
 
 def test_pattern_6_absent_without_mandate_short():
     record = {"id": "XX", "status": "exploring", "status_since": "2026-06-01", "status_basis_event": {"short": "Study."}}
-    assert summaries.summary_text(record, {"name": "Institute"}) == "Exploring since 1 June 2026: Study."
+    assert summaries.summary_text(record, {"name": "Institute"}) == "Exploring 1 June 2026: Study."
 
 
 def checked_record(**fields):
@@ -493,5 +493,5 @@ def test_pattern_6_names_the_institute_below_established():
               "status_basis_event": {"short": "Government AI plan commits to an institute."}}
     institute = {"name": "Institute", "mandate_short": "Will evaluate the most advanced models."}
     assert summaries.summary_text(record, institute) == (
-        "Planned since 21 September 2026: Government AI plan commits to an institute. The institute will evaluate the"
+        "Planned 21 September 2026: Government AI plan commits to an institute. The institute will evaluate the"
         " most advanced models.")

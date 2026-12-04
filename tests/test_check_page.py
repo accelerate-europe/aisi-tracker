@@ -1379,7 +1379,7 @@ def interval_case(credit="2024-02-09", lineage_date=None, kind="published_work")
     return {"dataset": {"as_of": "2026-10-20"}, "jurisdictions": [jurisdiction], "institutes": [institute], "sources": []}
 
 
-def interval_html(status="Announced on 26 Oct 2023, 7 days earlier", activity="Published work began about 3 months after it was established", cites=("designation", "speech"),
+def interval_html(status="Announced 26 Oct 2023, 7 days earlier", activity="Published work began about 3 months after it was established", cites=("designation", "speech"),
                   caveat="It does not measure speed or quality.", table="",
                   activity_caveat="It is not a measure of speed or quality."):
     links = "".join(f'<a class="cn" data-source-id="{sid}">{n}</a>' for n, sid in enumerate(cites, 1))
@@ -1389,25 +1389,25 @@ def interval_html(status="Announced on 26 Oct 2023, 7 days earlier", activity="P
     line = f'<span class="small qualifiers activity-interval">{activity}</span>' if activity else ""
     return (
         '<article class="card" data-j="GB">'
-        f'<div class="row" data-track="3"><div class="k">Status</div><div class="v"><span class="qualified"><span class="value-line">Established since 2 Nov 2023</span>'
+        f'<div class="row" data-track="3"><div class="k">Status</div><div class="v"><span class="qualified"><span class="value-line">Established 2 Nov 2023</span>'
         f'<span class="small qualifiers">{gap}<span class="cites">{links}</span>{"</span>" if status else ""}</span></span></div></div>'
         f'<div class="row" data-track="11"><div class="k">Known activity</div><div class="v"><span class="smark value activity" title="{activity_caveat}"><span class="activity-kinds">'
         '<span class="qualified activity-kind"><span class="value-line activity-clause" data-kind="published_work">Published work</span>'
-        f'<span class="small qualifiers activity-since">since 9 Feb 2024</span>{line}</span></span></span></div></div></article>'
+        f'<span class="small qualifiers activity-since">first 9 Feb 2024</span>{line}</span></span></span></div></div></article>'
         f'<table><tbody id="world-rows"><tr data-j="GB"><td>{table}</td></tr></tbody></table>'
     )
 
 
 def test_interval_oracle_accepts_exact_intervals_with_caveat_and_citations():
-    hand = {"GB": ("Announced on 26 Oct 2023, 7 days earlier", "about 3 months after it was established")}
+    hand = {"GB": ("Announced 26 Oct 2023, 7 days earlier", "about 3 months after it was established")}
     assert check_page.check_interval_output(interval_html(), interval_case(), hand) == []
 
 
 @pytest.mark.parametrize(
     ("html", "data", "message"),
     [
-        (interval_html(status="Proposed on 26 Oct 2023, 7 days earlier"), interval_case(), "Status interval"),
-        (interval_html(status="Announced on 26 Oct 2023, 8 days earlier"), interval_case(), "Status interval"),
+        (interval_html(status="Proposed 26 Oct 2023, 7 days earlier"), interval_case(), "Status interval"),
+        (interval_html(status="Announced 26 Oct 2023, 8 days earlier"), interval_case(), "Status interval"),
         (interval_html(activity="Published work began about 4 months after it was established"), interval_case(), "Known activity interval"),
         (interval_html(activity=None), interval_case(), "Known activity interval"),
         (interval_html(cites=("designation",)), interval_case(), "citations do not cover the announcement"),
@@ -1427,23 +1427,23 @@ def test_interval_oracle_rejects_mutations(html, data, message):
 
 def test_interval_oracle_counts_to_the_institute_credit_date_not_the_lineage_date():
     data = interval_case(credit="2024-05-01", lineage_date="2024-02-09")
-    html = interval_html(activity="Published work began about 6 months after it was established").replace("since 9 Feb 2024", "since 1 May 2024")
+    html = interval_html(activity="Published work began about 6 months after it was established").replace("first 9 Feb 2024", "first 1 May 2024")
     assert check_page.check_interval_output(html, data) == []
 
 
 def test_interval_oracle_keeps_negative_intervals_and_pins_hand_worked_wording():
     since, line, counted = check_page.expected_intervals(*interval_case(credit="2023-09-07")["jurisdictions"], interval_case(credit="2023-09-07")["institutes"][0], "2026-10-20")
-    assert (since, line, counted) == ("Announced on 26 Oct 2023, 7 days earlier", {"kind": "published_work", "text": "56 days before it was established"}, [0, 1])
-    errors = check_page.check_interval_output(interval_html(), interval_case(), {"GB": ("Announced on 26 Oct 2023, 7 days earlier", None)})
+    assert (since, line, counted) == ("Announced 26 Oct 2023, 7 days earlier", {"kind": "published_work", "text": "56 days before it was established"}, [0, 1])
+    errors = check_page.check_interval_output(interval_html(), interval_case(), {"GB": ("Announced 26 Oct 2023, 7 days earlier", None)})
     assert any("differs from the hand-worked" in error for error in errors)
 
 
-@pytest.mark.parametrize("status", ["Announced on Oct 2023, 7 days earlier", "Announced on 2023, 7 days earlier", "Announced on 26 Oct 2023"])
+@pytest.mark.parametrize("status", ["Announced Oct 2023, 7 days earlier", "Announced 2023, 7 days earlier", "Announced 26 Oct 2023"])
 def test_status_qualifier_rejects_inexact_or_missing_interval_wording(status):
     assert any("Status interval" in e for e in check_page.check_interval_output(interval_html(status=status), interval_case()))
 
 
-@pytest.mark.parametrize("status", ["Announced on Mar 2025", "Announced on 2025", "Proposed on 26 Oct 2023"])
+@pytest.mark.parametrize("status", ["Announced Mar 2025", "Announced 2025", "Proposed 26 Oct 2023"])
 def test_status_qualifier_must_be_absent_when_none_is_expected(status):
     data = interval_case()
     data["jurisdictions"][0]["timeline"] = data["jurisdictions"][0]["timeline"][1:]  # no announcement: no qualifier

@@ -774,10 +774,10 @@ def interval_phrase(span, milestone):
 
 
 def announced_qualifier(day, word, span):
-    """The Status qualifier: "Announced on 24 Jan 2024, 28 days earlier"; the interval only when exact, the line only for an exact date."""
+    """The Status qualifier: "Announced 24 Jan 2024, 28 days earlier"; the interval only when exact, the line only for an exact date."""
     if not day or len(day) != 10:
         return None
-    text = f"{word.capitalize()} on {card_date(day)}"
+    text = f"{word.capitalize()} {card_date(day)}"
     amount = interval_amount(span)
     if amount is None:
         return text

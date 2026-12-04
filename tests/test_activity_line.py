@@ -104,7 +104,7 @@ def fixture(case, count=1, status=None):
         j.update(institute_id="institute", status=status or "established",
                  status_since="2026-01-01", status_confidence="medium", status_sources=["status-source"])
         inst = {"id": "institute", "claims": claims, "functions": [{**r, "value": "activity"} for r in rows],
-                "display": {"operating": {"items": []}, "intervals": {"status_since": "Announced on 1 Jan 2025, 365 days earlier"}}}
+                "display": {"operating": {"items": []}, "intervals": {"status_since": "Announced 1 Jan 2025, 365 days earlier"}}}
         data["institutes"] = [inst]
     else:
         j.pop("claims")

@@ -1801,7 +1801,7 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 NOT_APPLICABLE = "Not applicable"  # dataset.method/leadership: no institute exists.
 OPERATING_CAVEAT = "not evidence of inactivity"
-ACTIVITY_SINCE_DEFINITION = "earliest known item of that kind"  # the Known activity tooltip defines "since"
+ACTIVITY_SINCE_DEFINITION = "earliest known item of that kind"  # the Known activity tooltip defines "first"
 
 
 def structural_mark_ok(mark) -> bool:
@@ -2319,14 +2319,14 @@ def expected_operating(jurisdiction: dict, institute: dict | None, credit_source
     if institute is None:
         return "Not published"
     clauses = [
-        kind_label(item["kind"], not n) + " since " + expected_date(item["date"])
+        kind_label(item["kind"], not n) + ", first " + expected_date(item["date"])
         for n, item in enumerate(expected_activity(institute, credit_sources))
     ]
     return "; ".join(clauses) or "None found yet"
 
 
 def expected_operating_lines(jurisdiction: dict, institute: dict | None, credit_sources=None, interval=None) -> list[str]:
-    """Independent displayed lines (layout A): each kind found in date order, then "since" its earliest date;
+    """Independent displayed lines (layout A): each kind found in date order, then "first" and its earliest date;
     on cards, the first qualifying item's interval line (expected_intervals) follows its since line."""
     evidence = expected_activity(institute, credit_sources) if jurisdiction["status"] == "established" and institute else []
     if not evidence:
@@ -2334,7 +2334,7 @@ def expected_operating_lines(jurisdiction: dict, institute: dict | None, credit_
     return [
         line
         for item in evidence
-        for line in (kind_label(item["kind"], True), "since " + expected_date(item["date"]))
+        for line in (kind_label(item["kind"], True), "first " + expected_date(item["date"]))
         + ((f'{kind_label(item["kind"], True)} began {interval["text"]}',) if interval and interval["kind"] == item["kind"] else ())
     ]
 
@@ -2365,21 +2365,21 @@ def operating_lines(node) -> list[str]:
 INTERVAL_CAVEAT = "not a measure of speed or quality"  # Known activity tooltip
 STATUS_INTERVAL_CAVEAT = "It does not measure speed or quality"  # Status since interval tooltip (owner copy, 23 Oct)
 INTERVAL_MONTH = 30.4375
-# Hand-worked card wording for the real records (Status qualifier "Announced on <date>, <interval> earlier", owner 1.0.3) at as_of 2026-10-20 (day counts worked in
+# Hand-worked card wording for the real records (Status qualifier "Announced <date>, <interval> earlier", owner 1.0.3; "on" dropped 4 Dec 2026) at as_of 2026-10-20 (day counts worked in
 # tests/test_intervals.py). New dates change these: update them in a separately reviewed CODE change.
 HAND_WORKED_INTERVALS = {
-    "GB": ("Announced on 26 Oct 2023, 7 days earlier", "about 3 months after it was established"),
+    "GB": ("Announced 26 Oct 2023, 7 days earlier", "about 3 months after it was established"),
     "FR": (None, "about 5 months after it was established"),
-    "DE": ("Announced on 8 Jun 2026, about 3 months earlier", None),
-    "EU": ("Announced on 24 Jan 2024, 28 days earlier", "about 17 months after it was established"),
-    "US": ("Announced on 1 Nov 2023, about 3 months earlier", "about 9 months after it was established"),
-    "CA": ("Proposed on 16 Apr 2024, about 7 months earlier", "about 7 months after it was established"),
-    "JP": ("Announced on 21 Dec 2023, 55 days earlier", "about 14 months after it was established"),
-    "KR": ("Announced on 22 May 2024, about 6 months earlier", "about 7 months after it was established"),
+    "DE": ("Announced 8 Jun 2026, about 3 months earlier", None),
+    "EU": ("Announced 24 Jan 2024, 28 days earlier", "about 17 months after it was established"),
+    "US": ("Announced 1 Nov 2023, about 3 months earlier", "about 9 months after it was established"),
+    "CA": ("Proposed 16 Apr 2024, about 7 months earlier", "about 7 months after it was established"),
+    "JP": ("Announced 21 Dec 2023, 55 days earlier", "about 14 months after it was established"),
+    "KR": ("Announced 22 May 2024, about 6 months earlier", "about 7 months after it was established"),
     "SG": (None, "about 6 months after it was established"),
-    "AU": ("Announced on 25 Nov 2025", None),
+    "AU": ("Announced 25 Nov 2025", None),
     "MY": (None, None),
-    "IN": ("Announced on 30 Jan 2025", None),
+    "IN": ("Announced 30 Jan 2025", None),
 }
 
 
@@ -2422,10 +2422,10 @@ def oracle_phrase(start, end, word: str) -> str | None:
 
 
 def oracle_announced(start, end, word: str) -> str | None:
-    """Status qualifier: "Announced on 24 Jan 2024, 28 days earlier"; the date alone for a range; nothing for an inexact date."""
+    """Status qualifier: "Announced 24 Jan 2024, 28 days earlier"; the date alone for a range; nothing for an inexact date."""
     if start is None or start[0] != start[1]:
         return None
-    text = f"{word.capitalize()} on {start[0].day} {start[0].strftime('%b')} {start[0].year}"
+    text = f"{word.capitalize()} {start[0].day} {start[0].strftime('%b')} {start[0].year}"
     found = oracle_amount(start, end)
     if found is None:
         return text
@@ -2494,8 +2494,8 @@ def check_interval_output(html: str, data: dict, hand_worked: dict | None = None
                 cites.decompose()
             for gap in holder.select(".sep-gap"):
                 gap.replace_with(";")
-            # Any announcement or proposal wording counts, so a month-only or year-only date ("Announced on Mar 2025") cannot slip through.
-            text += re.findall(r"(?:Announced|Proposed) on [^;]+", " ".join(holder.get_text().split()))
+            # Any announcement or proposal wording counts, so a month-only or year-only date ("Announced Mar 2025") cannot slip through.
+            text += re.findall(r"\b(?:Announced|Proposed) [^;]+", " ".join(holder.get_text().split()))
         text = [t.strip() for t in text]
         for node in shown:
             if not node.find_parent(class_="qualifiers") or STATUS_INTERVAL_CAVEAT not in tip_of(node):
@@ -2633,7 +2633,7 @@ def check_operating_output(
 
 
 def check_activity_tooltip(page) -> list[str]:
-    """Keyboard reaches the definition of "since"; the tip opens below the whole value, clear of the kind lines; Escape dismisses."""
+    """Keyboard reaches the definition of "first"; the tip opens below the whole value, clear of the kind lines; Escape dismisses."""
     errors = []
     page.mouse.move(0, 0)  # a pointer left over the page would hover whatever scrolls under it
     for where in (f'.card .row[data-track="{CARD_TRACKS["Known activity"]}"]', '#world-rows td[data-col="op"]'):
@@ -2908,7 +2908,7 @@ def check_two_significant_figures(soup) -> list[str]:
         if not any(n.get_text(strip=True) for n in nodes):
             errors.append(f"{selector}: matches no node with text, so the two-figure check would pass vacuously")
         for node in nodes:
-            text = re.sub(r"\bas of .*|\(.*? technical\)", "", node.get_text(" ", strip=True))
+            text = re.sub(r"\bas of .*|\((?:\d{1,2} )?(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) )?\d{4}\).*|\(.*? technical\)", "", node.get_text(" ", strip=True))
             if not two_figures(text):
                 errors.append(f"{selector}: {text!r} shows more than two significant figures")
     return errors
@@ -7420,7 +7420,7 @@ def check_value_qualifiers(page) -> list[str]:
         const leadText = n => { const copy = n.cloneNode(true); copy.querySelectorAll('.cites, .qualifiers, .vh, .small').forEach(x => x.remove()); return copy.textContent; };
         // Fields that carry qualifiers keep their lead free of them: no separator dot, confidence, advisory, scope or as-of wording.
         const key = field.closest('.row')?.dataset.track || field.closest('td')?.dataset.col;
-        if (['2', '3', '9', '10', 'since', 'budget', 'staff'].includes(key)) { tracked++; if (/·|\bconfidence\b|advisory|supranational|\bas of\b|\breported\b/.test(leadText(field))) errors.push(`qualifier written inline: ${name(field)}`); }
+        if (['2', '3', '9', '10', 'since', 'budget', 'staff'].includes(key)) { tracked++; if (/·|\bconfidence\b|advisory|supranational|\bas of\b|\((?:\d{1,2} )?(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) )?\d{4}\)|\breported\b/.test(leadText(field))) errors.push(`qualifier written inline: ${name(field)}`); }
         const lead = field.querySelector('.value-line, .budget-amount') || (field.matches('.card .v, #world-rows td') ? field : null);
         if (lead && /, (?:\d{1,2} )?(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) )?\d{4}\s*$/.test(leadText(lead))) errors.push(`as-of date written inline: ${name(field)}`);
       }
@@ -9100,7 +9100,7 @@ def make_format_fixture(data: dict) -> tuple[dict, list[dict]]:
             "date": "2025",
             "since": "2025",
             "budget": "~EUR 0 (GBP 0) a financial year · adopted",
-            "staff": "0 (0 technical) as of 2025",
+            "staff": "0 (0 technical) (2025)",
             "figure": "~EUR 0 (GBP 0)",
             "published": "~EUR 0 (GBP 0) a financial year",
         },
@@ -9108,10 +9108,10 @@ def make_format_fixture(data: dict) -> tuple[dict, list[dict]]:
             "date": "2025-03",
             "since": "Mar 2025",
             "budget": "up to ~EUR 11m (GBP 9.0m) a year · 2025–2027 · adopted",
-            "staff": "~12 (4+ technical) as of Mar 2025",
+            "staff": "~12 (4+ technical) (Mar 2025)",
             "figure": "up to ~EUR 11m (GBP 9.0m)",
             "published": "up to ~EUR 11m (GBP 9.0m) a year · 2025–2027 · adopted",
-            "technical": "~7 technical · as of Apr 2026",
+            "technical": "~7 technical (Apr 2026)",
         },
         {
             "date": "2025-03-07",
@@ -9124,17 +9124,17 @@ def make_format_fixture(data: dict) -> tuple[dict, list[dict]]:
             "date": "2025-04-09",
             "since": "9 Apr 2025",
             "budget": "Not published",
-            "staff": "10+ (up to 4 technical) as of 9 Apr 2025",
+            "staff": "10+ (up to 4 technical) (9 Apr 2025)",
             "published": "up to GBP 5m 2027 · proposed",
         },
         {
             "date": "2026-04",
             "since": "Apr 2026",
             "budget": "~EUR 2.8m a year · adopted",
-            "staff": "~7 technical as of Apr 2026",
+            "staff": "~7 technical (Apr 2026)",
             "figure": "~EUR 2.8m",
             "published": "EUR 9m a year",
-            "technical": "~7 technical · as of Apr 2026",
+            "technical": "~7 technical (Apr 2026)",
             "annual_once": True,
             "exact_amount": True,
         },
@@ -9331,11 +9331,11 @@ def check_format_output(html: str, data: dict, cases: list[dict]) -> list[str]:
                     and case["budget_period"] in actual
                 )
             elif key == "since":
-                # The card names the status before its date ("Established since 9 Apr 2025"); the table column holds the date alone.
+                # The card names the status before its date ("Established 9 Apr 2025"); the table column holds the date alone.
                 status = next(j["status"] for j in data["jurisdictions"] if j["id"] == jid)
                 row = card.select_one(f'.row[data-track="{CARD_TRACKS[label]}"]')
                 actual = prose(row.select_one(".v .value-line")) if row else ""
-                matches = actual == f"{STATUS_LABELS[status]} since {case[key]}"
+                matches = actual == f"{STATUS_LABELS[status]} {case[key]}"
                 actual = case[key] if matches else actual
             else:
                 matches = actual == page_currency(case[key])
@@ -11888,7 +11888,7 @@ def function_status_parts(row: dict, quotes: dict) -> list[str]:
     dates = [q["source"]["published"] for q in mandates if q["source"].get("published")]
     parts = ["assigned" + (" " + function_month(min(dates)) if dates else "")] if mandates else []
     if any(q["claim"]["basis"] == "activity" and not q["claim"].get("expired") for q in claims):
-        parts.append("active" + (" since at least " + function_month(row["since"]) if row.get("since") else ""))
+        parts.append("active" + (", first " + function_month(row["since"]) if row.get("since") else ""))
     return parts if row["value"] in ("mandate", "activity", "both") else [FN_NAMES[row["value"]].lower()]
 
 

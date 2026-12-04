@@ -103,7 +103,7 @@ def test_grid_control_names_since_at_month_precision(functions, day, label):
     next(row for row in institute["functions"] if row["code"] == "testing")["since"] = day
     assert check_page.function_month(day) == label
     assert any("coded control/name differs" in e for e in check_page.functions_structure(html, data))
-    html = html.replace('aria-label="Zulu, Testing: active"', 'aria-label="Zulu, Testing: active since at least ' + label + '"')
+    html = html.replace('aria-label="Zulu, Testing: active"', 'aria-label="Zulu, Testing: active, first ' + label + '"')
     assert check_page.functions_structure(html, data) == []
 
 
@@ -118,12 +118,12 @@ def test_grid_control_names_assignment_before_activity_from_bound_source(functio
     data["sources"][0]["published"] = "1999"
     row = next(row for row in institute["functions"] if row["code"] == "testing")
     row["since"] = "2026-07-16"
-    parts = [label, "active since at least Jul 2026"]
+    parts = [label, "active, first Jul 2026"]
     assert check_page.function_status_parts(row, check_page.function_quotes(data)) == parts
     html = html.replace('aria-label="Alpha, Testing: assigned, active"', 'aria-label="Alpha, Testing: ' + ", ".join(parts) + '"')
     html = html.replace('aria-label="Zulu, Advice: assigned"', 'aria-label="Zulu, Advice: assigned 1999"')
     assert check_page.functions_structure(html, data) == []
-    assert any("coded control/name differs" in e for e in check_page.functions_structure(html.replace(", active since", " active since"), data))
+    assert any("coded control/name differs" in e for e in check_page.functions_structure(html.replace(", active, first", " active, first"), data))
     mandate["id"] = "am-later"
     row["claim_ids"] = ["am-later", "am", "aa"]
     institute["claims"].append({"id": "am", "kind": "function", "basis": "mandate"})
@@ -415,9 +415,9 @@ for(const [value,ids,since,status] of [
   ['mandate',['m','m3','m2'],null,['assigned Jun 2022']],
   ['activity',['a'],null,['active']],
   ['both',['m','a'],null,['assigned','active']],
-  ['activity',['a'],'2024-11-20',['active since at least Nov 2024']],
-  ['both',['m','m3','m2','a'],'2024-11',['assigned Jun 2022','active since at least Nov 2024']],
-  ['activity',['a'],'2024',['active since at least 2024']],
+  ['activity',['a'],'2024-11-20',['active, first Nov 2024']],
+  ['both',['m','m3','m2','a'],'2024-11',['assigned Jun 2022','active, first Nov 2024']],
+  ['activity',['a'],'2024',['active, first 2024']],
   ['both',['m2','expired'],null,['assigned Jun 2022']]
 ]) for(const inline of [false,true]) {
   rows.sample.test={value,claim_ids:ids,since};

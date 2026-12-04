@@ -2373,7 +2373,7 @@
                       "string",
                       "null"
                     ],
-                    "description": "The announcement or proposal date, with its interval to the establishment when exact (\"Announced on 24 Jan 2024, 28 days earlier\"), shown under Status while its date is the establishment; null without an exact announcement date."
+                    "description": "The announcement or proposal date, with its interval to the establishment when exact (\"Announced 24 Jan 2024, 28 days earlier\"), shown under Status while its date is the establishment; null without an exact announcement date."
                   },
                   "known_activity": {
                     "type": [

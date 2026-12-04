@@ -315,7 +315,8 @@ def pattern_5(record: dict, institute: dict | None) -> str:
     basis = record.get("status_basis_event")
     if basis is None or not basis.get("short"):
         raise GeneratorError(f"{record['id']}: pattern 5 needs the short line of the event that sets the status")
-    return f"{STATUS_WORDS[status]} since {long_date(record['status_since'])}: {basis['short'].strip().rstrip('.')}."
+    # The date of the act that set the status, without "since" ("Planned 21 September 2026: ...").
+    return f"{STATUS_WORDS[status]} {long_date(record['status_since'])}: {basis['short'].strip().rstrip('.')}."
 
 
 def pattern_6(institute: dict | None, status: str = "established") -> str | None:

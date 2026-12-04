@@ -81,7 +81,7 @@ def display(status="established", outputs=None, lines=(), institute=True):
         links = "".join(f'<a class="cn" data-source-id="{sid}">1</a>' for sid in o["source_ids"])
         return f'<span class="cites">{links}</span>'
 
-    caveat = "Absence is not evidence of inactivity. 'Since' gives the date of the earliest known item of that kind."
+    caveat = "Absence is not evidence of inactivity. 'First' gives the date of the earliest known item of that kind."
     if outputs:
         # Text only, no glyph; each kind line cites its own item; its since line sits beneath, uncited.
         kinds = [
@@ -117,9 +117,9 @@ def display(status="established", outputs=None, lines=(), institute=True):
 @pytest.mark.parametrize(
     ("kind", "day", "since", "label", "clauses"),
     [
-        ("published_work", "2025-03-07", "since 7 Mar 2025", "Published work", "Published work since 7 Mar 2025"),
-        ("joint_testing", "2025-03", "since Mar 2025", "Joint testing", "Joint testing since Mar 2025"),
-        ("published_work", "2025", "since 2025", "Published work", "Published work since 2025"),
+        ("published_work", "2025-03-07", "first 7 Mar 2025", "Published work", "Published work, first 7 Mar 2025"),
+        ("joint_testing", "2025-03", "first Mar 2025", "Joint testing", "Joint testing, first Mar 2025"),
+        ("published_work", "2025", "first 2025", "Published work", "Published work, first 2025"),
     ],
 )
 def test_findings_show_kind_and_since_recorded_date(kind, day, since, label, clauses):
@@ -195,8 +195,8 @@ def test_structural_dash_needs_screen_reader_text():
 
 
 def test_two_kinds_have_separate_citations():
-    clauses = "Published work since 2024; joint testing since Mar 2025"
-    lines = ("Published work", "since 2024", "Joint testing", "since Mar 2025")
+    clauses = "Published work, first 2024; joint testing, first Mar 2025"
+    lines = ("Published work", "first 2024", "Joint testing", "first Mar 2025")
     html, data = display(
         outputs=[
             output(day="2024", source="report"),
@@ -344,11 +344,11 @@ def test_actual_page_renderer_attaches_each_clause_citation(shared_source):
         {"ids": [report_source], "role": "Known activity"},
     ]
     assert actual["kinds"] == [
-        {"kind": "joint_testing", "clauseClass": "value-line activity-clause", "text": "Joint testing", "sources": [["joint"]], "since": "since 2024", "sinceClass": "small qualifiers activity-since"},
-        {"kind": "published_work", "clauseClass": "value-line activity-clause", "text": "Published work", "sources": [[report_source]], "since": "since Mar 2025", "sinceClass": "small qualifiers activity-since"},
+        {"kind": "joint_testing", "clauseClass": "value-line activity-clause", "text": "Joint testing", "sources": [["joint"]], "since": "first 2024", "sinceClass": "small qualifiers activity-since"},
+        {"kind": "published_work", "clauseClass": "value-line activity-clause", "text": "Published work", "sources": [[report_source]], "since": "first Mar 2025", "sinceClass": "small qualifiers activity-since"},
     ]
     assert actual["swatches"] == []  # Known activity stays text, without status circles.
-    assert "'since' gives the earliest known item of that kind" in actual["tooltip"] and len(re.findall(r"[.!?](?:\s|$)", actual["tooltip"])) <= 2  # rule 12: two sentences at most
+    assert "'first' gives the date of the earliest known item of that kind" in actual["tooltip"] and len(re.findall(r"[.!?](?:\s|$)", actual["tooltip"])) <= 2  # rule 12: two sentences at most
 
 
 def test_oracle_rejects_dropped_date_swapped_kinds_and_missing_citation():
@@ -357,33 +357,33 @@ def test_oracle_rejects_dropped_date_swapped_kinds_and_missing_citation():
             output("joint_testing", "2024", "exercise", "joint"),
             output(day="2025-03", lineage="report", source="report"),
         ],
-        lines=("Joint testing", "since 2024", "Published work", "since Mar 2025"),
+        lines=("Joint testing", "first 2024", "Published work", "first Mar 2025"),
     )
     assert check_operating_output(html, data) == []
     mutations = [
         html.replace('data-source-id="joint"', 'data-source-id="temporary"')
         .replace('data-source-id="report"', 'data-source-id="joint"')
         .replace('data-source-id="temporary"', 'data-source-id="report"'),
-        html.replace(">since 2024<", ">since 2023<"),
-        html.replace(">since 2024<", ">since Mar 2025<"),
+        html.replace(">first 2024<", ">first 2023<"),
+        html.replace(">first 2024<", ">first Mar 2025<"),
         html.replace(">Joint testing<", ">Published work<"),
         html.replace('<a class="cn" data-source-id="joint">1</a>', ""),
         html.replace('<a class="cn" data-source-id="report">1</a>', ""),
         html.replace('data-kind="joint_testing"', 'data-kind="published_work"'),
-        html.replace('>since 2024</span>', '>since 2024<span class="cites"><a class="cn" data-source-id="joint">1</a></span></span>'),
+        html.replace('>first 2024</span>', '>first 2024<span class="cites"><a class="cn" data-source-id="joint">1</a></span></span>'),
     ]
     for n, broken in enumerate(mutations):
         assert check_operating_output(broken, data), n
 
 
 def test_oracle_rejects_extra_text_anywhere_in_the_value():
-    html, data = display(outputs=[output()], lines=("Published work", "since 2025"))
+    html, data = display(outputs=[output()], lines=("Published work", "first 2025"))
     assert check_operating_output(html, data) == []
     extra = "<span>Confirmed operational since 2020</span>"
     for broken in (
         html.replace("</div></div><div class=\"row\" data-track=\"9\"><div class=\"k\">Budget", extra + "</div></div><div class=\"row\" data-track=\"9\"><div class=\"k\">Budget"),
         html.replace("</span></span></span></span></td>", "</span></span></span></span>" + extra + "</td>", 1),
-        html.replace("since 2025</span></span></span>", "since 2025</span></span></span>" + extra, 1),
+        html.replace("first 2025</span></span></span>", "first 2025</span></span></span>" + extra, 1),
     ):
         assert broken != html
         assert any("Known activity differs" in e for e in check_operating_output(broken, data))
@@ -392,7 +392,7 @@ def test_oracle_rejects_extra_text_anywhere_in_the_value():
 def test_activity_oracle_uses_catalogue_order_without_relaxing_citation_checks():
     item = output()
     item["source_ids"] = ["second", "first"]
-    html, data = display(outputs=[item], lines=("Published work", "since 2025"))
+    html, data = display(outputs=[item], lines=("Published work", "first 2025"))
     # Independent membership has its old review order; current catalogue order wins.
     check_page.ACTIVITY_CREDIT_SOURCES[("test", "test-work")] = ["first", "second"]
     data["sources"] = [{"id": sid} for sid in ("second", "first", "unrelated")]
