@@ -859,7 +859,8 @@ def test_all_real_funding_disclosures_separate_native_figures_from_source_statem
         # The euro figure cites the rate's source after the amount's own (rule currency-rounding).
         expected_citations = list(dict.fromkeys([sid for field in ("amount", "currency", "amount_qualifier", "period", "commitment", "kind", "coverage") for sid in record.get("citations", {}).get(field, [])] + rate_sources(record, data)))
         assert native["children"][-1]["children"][-1]["text"] == ",".join(expected_citations)
-        assert tree_text(native) == shown + " " + page_currency(" · ".join(record["display"]["native_qualifiers"]))
+        no_rate = [] if record["currency"] == "EUR" or any(r["currency"] == record["currency"] for r in data["dataset"]["exchange_rates"]) else ["no ECB euro rate"]  # its first qualifier (Tooltip cues)
+        assert tree_text(native) == shown + " " + page_currency(" · ".join(no_rate + record["display"]["native_qualifiers"]))
         metadata = next(child for child in tree["children"] if "funding-metadata" in child["className"].split())
         assert page_currency(record.get("notes", "")) in tree_text(metadata)
         statements = [child for child in tree["children"] if child["className"] == "more quiet source-statement"]

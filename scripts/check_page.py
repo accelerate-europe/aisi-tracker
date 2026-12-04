@@ -2633,29 +2633,44 @@ def check_operating_output(
 
 
 def check_activity_tooltip(page) -> list[str]:
-    """Keyboard reaches the definition of "since"; the tip opens below the whole value, clear of the kind lines; Escape dismisses."""
+    """Tooltip cues (owner, 4 Dec 2026): a Known activity value carries no tip; on cards its dotted field label defines
+    "since" and keeps the caveat, reached by keyboard and dismissed by Escape; the table's legend line defines it."""
     errors = []
     page.mouse.move(0, 0)  # a pointer left over the page would hover whatever scrolls under it
-    for where in (f'.card .row[data-track="{CARD_TRACKS["Known activity"]}"]', '#world-rows td[data-col="op"]'):
-        mark = page.locator(f"{where} .smark.value:has(.activity-kind)").first
-        if not mark.count() or not mark.is_visible():
-            continue
-        mark.focus()
+    tipped = page.evaluate("""() => [...document.querySelectorAll('.smark.value.activity')].filter(m => m.dataset.tip || m.getAttribute('aria-description') || m.getAttribute('title') || m.hasAttribute('tabindex')).length""")
+    if tipped:
+        errors.append(f"Known activity: {tipped} values carry a tip with no visible cue; the label and the legend define them")
+    label = page.locator(f'.card .row[data-track="{CARD_TRACKS["Known activity"]}"]:has(.smark.value.activity) > .k abbr.g').first
+    if not label.count():
+        return errors + ["Known activity: no card shows its field label as a term to check"]
+    if not label.is_visible():
+        label.evaluate("n => n.closest('details')?.setAttribute('open', '')")
         page.wait_for_timeout(50)
-        result = mark.evaluate(
-            """m => { const t = document.getElementById('tip'), k = m.querySelector('.activity-kinds');
-              if (!t || t.hidden || m !== document.activeElement) return 'tip not shown on keyboard focus';
-              if (!t.textContent.includes('""" + ACTIVITY_SINCE_DEFINITION + """') || !m.getAttribute('aria-description')) return 'tip or description does not define since';
-              const a = t.getBoundingClientRect(), b = k.getBoundingClientRect();
-              if (a.top < b.bottom - 1 && a.bottom > b.top + 1) return 'tip covers the kinds line';
-              return ''; }"""
-        )
-        if result:
-            errors.append(f"Known activity {where}: {result}")
-        page.keyboard.press("Escape")
-        if not page.evaluate("() => { const t = document.getElementById('tip'); return !t || t.hidden; }"):
-            errors.append(f"Known activity {where}: Escape does not dismiss the tip")
-        page.evaluate("document.activeElement.blur()")
+    label.focus()
+    page.wait_for_timeout(50)
+    result = label.evaluate(
+        """m => { const t = document.getElementById('tip'), d = m.getAttribute('aria-description') || '';
+          if (!t || t.hidden || m !== document.activeElement) return 'tip not shown on keyboard focus';
+          if (m.textContent.trim() !== 'Known activity' || m.tabIndex !== 0) return 'the label is not the focusable term Known activity';
+          if (!t.textContent.includes('""" + ACTIVITY_SINCE_DEFINITION + """') || !d.includes('""" + ACTIVITY_SINCE_DEFINITION + """') || !d.includes('Absence is not evidence of inactivity')) return 'its definition does not define first or lost the caveat';
+          return ''; }"""
+    )
+    if result:
+        errors.append(f"Known activity card label: {result}")
+    # Each card's label defines "began" exactly where its value shows the interval from establishment.
+    wrong = page.evaluate(
+        """() => [...document.querySelectorAll(".card .row[data-track='""" + CARD_TRACKS["Known activity"] + """']")].filter(r => {
+          const term = r.querySelector(':scope > .k abbr.g'), mark = r.querySelector('.smark.value.activity');
+          if (!mark) return false;
+          if (!term) return true;
+          return (term.getAttribute('aria-description') || '').includes("'began'") !== mark.hasAttribute('data-interval'); }).map(r => r.closest('.card')?.id)"""
+    )
+    if wrong:
+        errors.append(f"Known activity card label: its definition and the value's interval disagree in {wrong[:5]}")
+    page.keyboard.press("Escape")
+    if not page.evaluate("() => { const t = document.getElementById('tip'); return !t || t.hidden; }"):
+        errors.append("Known activity card label: Escape does not dismiss the tip")
+    page.evaluate("document.activeElement.blur()")
     return errors
 
 
@@ -2937,8 +2952,13 @@ def check_glyphs(soup) -> list[str]:
 DASH_COLUMNS = ("inst", "since", "op", "eur", "staff")
 
 
+WORLD_LEGEND = "A dash: no institute yet. Known activity: published work or joint testing found, dated by the first known item."
+
+
 def check_absence_wording(soup) -> list[str]:
-    """Absence terms explain their meaning in focusable tooltips on cards and in the table."""
+    """Missing (owner, 4 Dec 2026): Not published carries no tip (Method defines it); the table's dash and Known activity
+    are explained by one legend line under it, not by header tips; None found yet, None identified and a card's dash keep
+    focusable tooltips until Method defines them."""
     errors = []
     places = {"Europe cards": "#entries", "The world": "#world-cards, #world-rows"}
     for place, selector in places.items():
@@ -2947,8 +2967,8 @@ def check_absence_wording(soup) -> list[str]:
         for root in roots:
             for node in root.select(".missing:not(.na)"):
                 found["Not published"] += 1
-                if not tip_of(node).strip() or node.get("tabindex") != "0":
-                    errors.append(f"{place}: a Not published value lacks a non-empty focusable tooltip")
+                if tip_of(node).strip() or node.has_attr("title") or node.has_attr("tabindex"):
+                    errors.append(f"{place}: a Not published value has a tip with no visible cue (Method defines it)")
             for node in root.select('.smark[data-state="not_confirmed"]'):
                 found["None found yet"] += 1
                 if not tip_of(node).strip() or node.get("tabindex") != "0":
@@ -2964,8 +2984,13 @@ def check_absence_wording(soup) -> list[str]:
             errors.append("Europe cards: the None identified heading lacks a non-empty focusable tooltip")
     for key in DASH_COLUMNS:
         button = soup.select_one(f'table.world thead th[data-k="{key}"] button')
-        if not button or not tip_of(button).strip():
-            errors.append(f"table column {key}: header lacks a non-empty tooltip")
+        if not button or tip_of(button).strip() or button.has_attr("title"):
+            errors.append(f"table column {key}: header is missing or has a tip with no visible cue (the legend line explains it)")
+    legend = soup.select_one("#world-legend")
+    scroll = soup.select_one("#world-scroll")
+    box = scroll.find_parent(class_="table-scroll") if scroll else None
+    if not legend or " ".join(legend.get_text().split()) != WORLD_LEGEND or box is None or box.find_next_sibling() is not legend:
+        errors.append(f"the world table lacks its legend line {WORLD_LEGEND!r} directly under it")
     for node in soup.select("#entries .card .missing.na, #world-cards .card .missing.na"):
         if not tip_of(node).strip():
             errors.append("a card dash lacks a non-empty tooltip")
@@ -3320,10 +3345,11 @@ def check_access_groups(soup, data: dict) -> list[str]:
         heading = block.select_one("h3")
         if not heading or not heading.get_text(" ", strip=True):
             errors.append(f"access group {key} heading is missing or empty")
-        if key == "privileged":
-            term = heading.select_one("abbr.g") if heading else None
-            if not term or not term.get_text(strip=True) or not tip_of(term).strip() or term.get("tabindex") != "0":
-                errors.append("privileged access heading lacks a non-empty term and focusable tooltip")
+        if key == "privileged":  # Tooltip cues (owner, 4 Dec 2026): a heading's definition is an (i) after it
+            line = heading.parent if heading else None
+            info = line.select_one(":scope > button.info") if line is not None and "head-line" in (line.get("class") or []) else None
+            if not heading or heading.get_text(" ", strip=True) != "Privileged access on record" or heading.select(".g, abbr") or not info or not tip_of(info).startswith("Privileged access means"):
+                errors.append("privileged access heading lacks its definition in an (i) after it, or still marks a term")
         members = sorted(
             (i for i in data["institutes"] if i["model_access"]["value"] in values),
             key=lambda i: (access_test_rank(i), status_order.index(jurisdictions[i["jurisdiction_id"]]["status"]), jurisdictions[i["jurisdiction_id"]]["name"], i["jurisdiction_id"]),
@@ -3340,9 +3366,8 @@ def check_access_groups(soup, data: dict) -> list[str]:
         marks = [m.get("class", []) for m in block.select(".marks > i")]
         if marks != [["sw", "st-" + jurisdictions[i["jurisdiction_id"]]["status"]] for i in members]:
             errors.append(f"access group {key}: marks {marks} differ from its members' statuses")
-        tips = [(tip_of(m), m.get("data-tip-sub"), m.get("title")) for m in block.select(".marks > i")]
-        if tips != [(jurisdictions[i["jurisdiction_id"]]["name"], STATUS_LABELS[jurisdictions[i["jurisdiction_id"]]["status"]], None) for i in members]:
-            errors.append(f"access group {key}: a status circle's tooltip is not the map dots' form (name, then the status line): {tips}")
+        if any(tip_of(m) or m.get("data-tip-sub") or m.get("title") for m in block.select(".marks > i")):
+            errors.append(f"access group {key}: a status circle has a tip with no visible cue; the list below names each member (Tooltip cues)")
         for li, institute in zip(rows, members):
             jid = institute["jurisdiction_id"]
             link = li.select_one("a")
@@ -3526,14 +3551,20 @@ def check_setup_groups(soup, data: dict) -> list[str]:
     return errors
 
 
+FUND_BAR_NOTE = "Small bars have a minimum width; use the written figure."
+
+
 def check_funding_key(page) -> list[str]:
-    """The funding key labels its swatches adopted and announced; bars carry the minimum-width caveat."""
+    """The funding key labels its swatches adopted and announced; the minimum-width caveat sits in How this is chosen,
+    not in an uncued tip on the bars (Tooltip cues, owner, 4 Dec 2026)."""
     got = page.evaluate("""() => {
       const key = [...document.querySelectorAll('.fund-key .key-item')];
       const clear = key.every(k => { const sw = k.querySelector('.key-swatch').getBoundingClientRect(), r = document.createRange(); r.selectNodeContents(k); r.setStartAfter(k.querySelector('.key-swatch')); const t = r.getBoundingClientRect(); return sw.width > 0 && sw.right <= t.left + .5; });
       return { key: key.map(k => k.textContent.trim()), clear,
         budgetOnly: !!document.querySelector('.fund-budget-head .fund-key') && !document.querySelector('.fund-staff-head .fund-key'),
-        tips: [...document.querySelectorAll('#fund-rows .fund-bar:has(.bar-value)')].map(b => b.dataset.tip || b.getAttribute('aria-description')) };
+        bars: document.querySelectorAll('#fund-rows .fund-bar:has(.bar-value)').length,
+        tips: [...document.querySelectorAll('#fund-rows .fund-bar, #fund-rows .fund-row')].filter(b => b.dataset.tip || b.getAttribute('aria-description') || b.getAttribute('title')).length,
+        how: document.getElementById('fund-how')?.textContent.replace(/\\s+/g, ' ') || '' };
     }""")
     errors = []
     if got["key"] != ["adopted", "announced"]:
@@ -3549,8 +3580,12 @@ def check_funding_key(page) -> list[str]:
     }).map(row => row.dataset.j)""")
     if ragged:
         errors.append(f"funding chart rows lack their own labelled measure: {ragged}")
-    if not got["tips"] or any(not (t or "").strip() for t in got["tips"]):
-        errors.append("funding bars lack a non-empty tooltip")
+    if not got["bars"]:
+        errors.append("funding: no bars to check")
+    if got["tips"]:
+        errors.append(f"funding: {got['tips']} bars or rows carry a tip with no visible cue (Tooltip cues)")
+    if FUND_BAR_NOTE not in got["how"]:
+        errors.append(f"funding: How this is chosen lacks the bar caveat {FUND_BAR_NOTE!r}")
     return errors
 
 
@@ -4028,7 +4063,9 @@ def check_publications(soup, data: dict, *, expanded: bool = False) -> list[str]
         section = news.select_one(f":scope > section#{identity}")
         children = section.find_all(recursive=False) if section else []
         body = section.select_one(":scope > .section-body") if section else None
-        if [(n.name, n.get("id")) for n in children] != [("h2", anchor), ("div", None)] or not body:
+        # A heading with an (i) sits in its .head-line (Supporting text); the line takes the heading's place.
+        heads = [n.select_one(":scope > h2") if "head-line" in (n.get("class") or []) else n for n in children]
+        if [(n.name, n.get("id")) if n is not None else None for n in heads] != [("h2", anchor), ("div", None)] or not body:
             errors.append(f"{identity}: needs h2 then section-body in order")
         children = body.find_all(recursive=False) if body else []
         if [(n.name, n.get("id")) for n in children] != [("ol", list_id), ("button", control_id), ("div", None)] or "section-foot" not in children[-1].get("class", []):
@@ -4036,10 +4073,14 @@ def check_publications(soup, data: dict, *, expanded: bool = False) -> list[str]
     section = news.select_one(":scope > section#publication-section")
     if not section:
         return errors + ["Publications item is missing"]
-    heading = section.select_one(":scope > h2#publications")
-    tip = heading.select_one("abbr.g") if heading else None
-    if not heading or heading.get_text(strip=True) != "Publications" or not tip or tip.get_text(strip=True) != "Publications" or tip.get("tabindex") != "0" or heading.select(".info") or not tip.get("aria-description", "").startswith("Reports, evaluations, tools and other work credited to an institute by name") or len(re.findall(r"[.!?](?:\s|$)", tip.get("aria-description", ""))) > 2:
-        errors.append("Publications needs its heading word as a term carrying the short definition")
+    heading = section.select_one(":scope > h2#publications, :scope > .head-line > h2#publications")
+    line = heading.parent if heading else None
+    info = line.select_one(":scope > button.info#publications-scope") if line is not None and "head-line" in (line.get("class") or []) else None
+    definition = tip_of(info) if info else ""
+    if (not heading or heading.get_text(strip=True) != "Publications" or heading.select(".g, abbr, [aria-description], [data-tip]") or not info
+            or not definition.startswith("Reports, evaluations, tools and other work credited to an institute by name") or len(re.findall(r"[.!?](?:\s|$)", definition)) > 2
+            or info.get("type") != "button" or info.get("aria-label") != "About this: " + definition):
+        errors.append("Publications needs a plain heading with its short definition in an (i) after it (Tooltip cues)")
     development_heading = news.select_one("#development-section > h2#developments")
     tab = soup.select_one('.secnav a[data-sections="developments publications"][href="#news"]')
     if not development_heading or development_heading.get_text(strip=True) != "Developments" or not tab or tab.get_text(strip=True) != "News":
@@ -6492,6 +6533,33 @@ def status_marks(page) -> list[dict]:
     )
 
 
+# Tooltip cues (owner, 4 Dec 2026): a tip shows a cue, an (i) after a heading or the dotted underline of a term in text.
+# These keep an uncued tip, each for a stated reason; anything else with a tip and no cue is an error.
+UNCUED_TIP_ALLOW = {
+    ".ico, a.cn, .close-control": "Symbols: icon controls, citation numbers and the close control name themselves in their tip",
+    ".original-text, .quote-text": "original-language wording, until the detail layer shows it (note 6b)",
+    "#method-details a.source-title": "Method's population sources, with the source lists (note 6b)",
+    "h4.name": "a card's one-line name keeps its full form for when it is cut with an ellipsis (Card heads)",
+    "circle.tgt": "map dots, until the map change removes their tip",
+    '.smark.value[data-state="not_confirmed"], .statusgroup[data-status="none_identified"] > h3 .smark, .card .row > .v > .missing.na, .nonmember': "None found yet, None identified, a card's dash and Not a member: pending owner OK of their Method lines, 4 Dec",
+    "#publications-more": "the Publications extension's 30-day window",
+}
+
+
+def check_uncued_tips(page) -> list[str]:
+    """Tooltip cues (owner, 4 Dec 2026, "an (i) in headings, a dotted underline for a term in text"): every visible
+    element with a tip is an (i), a dotted term, or on UNCUED_TIP_ALLOW."""
+    found = page.evaluate(
+        """allow => [...document.querySelectorAll('[data-tip], [aria-description], [title]')]
+          .filter(n => n.getClientRects().length && !n.closest('#tip, template') && !n.matches('.info, .g'))
+          .filter(n => (n.dataset.tip || n.getAttribute('aria-description') || n.getAttribute('title') || '').trim())
+          .filter(n => !allow.some(sel => n.matches(sel)))
+          .map(n => [n.tagName.toLowerCase() + [...n.classList].map(c => '.' + c).join(''), (n.textContent || '').trim().slice(0, 40)])""",
+        list(UNCUED_TIP_ALLOW),
+    )
+    return [f"tooltip cues: {tag} {text!r} has a tip with no visible cue" for tag, text in found]
+
+
 def check_tooltip_cues(page) -> list[str]:
     """Visible tooltip terms and values must have focusable tooltips."""
     got = page.evaluate("""() => [...document.querySelectorAll('abbr.g, a.g')].filter(n => n.getClientRects().length).map(n =>
@@ -7906,7 +7974,7 @@ def check_former_names(html, data: dict) -> list[str]:
     return errors
 
 
-NO_RATE_TIP = "Shown in the national currency only, because the ECB publishes no euro reference rate for it."  # rule currency-rounding
+NO_RATE_NOTE = "no ECB euro rate"  # rule currency-rounding: printed beside the amount (Tooltip cues, owner, 4 Dec 2026)
 
 
 def check_no_rate_amounts(html, data: dict) -> list[str]:
@@ -7929,8 +7997,10 @@ def check_no_rate_amounts(html, data: dict) -> list[str]:
             for amount in amounts:
                 if "EUR" in amount.get_text() or PAGE_CURRENCY_SYMBOLS["EUR"] in amount.get_text() or not re.search(r"(?<!\w)" + re.escape(page_amount(currency, "")) + r"(?=[\d~])", amount.get_text()):
                     errors.append(f"{identity}: amount must be in {currency} only, got {amount.get_text()!r}")
-                if tip_of(amount) != NO_RATE_TIP or amount.get("tabindex") != "0":
-                    errors.append(f"{identity}: {currency} amount must say on hover and focus why there is no euro figure")
+                qualifiers = amount.find_next_sibling(class_="qualifiers")
+                first = qualifiers.select_one(":scope > .meta-item") if qualifiers is not None else None
+                if tip_of(amount) or amount.has_attr("tabindex") or first is None or first.get_text(strip=True) != NO_RATE_NOTE or "small" not in (qualifiers.get("class") or []):
+                    errors.append(f"{identity}: {currency} amount must say in a muted qualifier beside it, in one element, that there is no ECB euro rate")
     return errors
 
 
@@ -8645,8 +8715,8 @@ def check_reread_lines(html, data: dict) -> list[str]:
             gap = tails[0].find_previous_sibling() if len(tails) == 1 else None
             if lines or shown != tail or gap is None or "sep-gap" not in gap.get("class", []):
                 errors.append(f"source {sid}: re-read caveat {shown!r}, expected {tail!r} and no separate line")
-            elif tails[0].parent is not li or tails[0].get("data-tip") != expected or tails[0].has_attr("aria-description") or full is None or " ".join(full.get_text().split()) != expected:
-                errors.append(f"source {sid}: the caveat's tip or screen reader sentence differs from {expected!r}")
+            elif tails[0].parent is not li or tails[0].has_attr("data-tip") or tails[0].has_attr("aria-description") or tails[0].has_attr("title") or full is None or " ".join(full.get_text().split()) != expected:
+                errors.append(f"source {sid}: the caveat has a tip (the line says it) or its screen reader sentence differs from {expected!r}")
             continue
         text = [" ".join(line.get_text().split()) for line in lines]
         if "fn-sources" in (li.parent.get("class") or []):
@@ -11355,7 +11425,7 @@ def interaction_pass(browser, base_url: str, dist: Path, data: dict, screenshots
         for error in check_controls(page):
             errors.append(f"320px {theme}: {error}")
         page.set_viewport_size({"width": width, "height": 1000})
-    for check in (check_controls, check_in_content_controls, check_world_sort, check_markers_on_base_line, check_fold_forms):
+    for check in (check_controls, check_in_content_controls, check_world_sort, check_markers_on_base_line, check_fold_forms, check_uncued_tips):
         for error in check(page):
             require(False, error)
     lap("geometry and controls")

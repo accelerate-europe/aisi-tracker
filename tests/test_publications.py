@@ -234,10 +234,11 @@ def page(data):
         del control["hidden"]
         control.string = f"{len(rows) - 5} earlier"
     heading = soup.select_one("#publications")
-    heading.string = ""
-    term = soup.new_tag("abbr", attrs={"class": "g", "tabindex": "0", "aria-description": "Reports, evaluations, tools and other work credited to an institute by name, newest first."})
-    term.string = "Publications"
-    heading.append(term)
+    line = soup.new_tag("div", attrs={"class": "head-line"})
+    heading.wrap(line)
+    scope = "Reports, evaluations, tools and other work credited to an institute by name, newest first."
+    info = soup.new_tag("button", attrs={"class": "info", "id": "publications-scope", "type": "button", "data-tip": scope, "aria-label": "About this: " + scope})
+    line.append(info)
     footer = soup.select_one("footer")
     footer.append(soup.new_tag("a", href="feed.xml", attrs={"class": "foot-feed", "data-tip": "Atom feed of developments, publications and releases, for a feed reader"}))
     footer.contents[-1].string = "Follow news"
@@ -267,7 +268,7 @@ def test_gate_accepts_renderer_and_rejects_old_page():
     assert check_page.check_update_links(soup) == []
     assert check_page.check_section_bar(soup) == []
     assert [h["id"] for h in soup.select("main h2")] == list(check_page.SECTION_HEADINGS)
-    assert [(h["id"], h.get_text()) for h in soup.select('#news > section > h2')] == [("developments", "Developments"), ("publications", "Publications")]
+    assert [(h["id"], h.get_text()) for h in soup.select('#news > section > h2, #news > section > .head-line > h2')] == [("developments", "Developments"), ("publications", "Publications")]
     soup.select_one("#publication-section").decompose()
     soup.select_one('.secnav a[href="#news"]').string = "Updates"
     soup.select_one("#developments").string = "Updates"
@@ -276,7 +277,7 @@ def test_gate_accepts_renderer_and_rejects_old_page():
     assert check_page.check_update_links(soup)
 
 
-@pytest.mark.parametrize("mutation", ["order", "date", "name", "url", "title", "language", "dateline-last", "six-visible", "count", "window", "no-info", "intro", "old-tab", "old-heading", "missing-feed", "wrong-download", "no-footer-feed", "producer-and-page",
+@pytest.mark.parametrize("mutation", ["order", "date", "name", "url", "title", "language", "dateline-last", "six-visible", "count", "window", "no-info", "term-heading", "intro", "old-tab", "old-heading", "missing-feed", "wrong-download", "no-footer-feed", "producer-and-page",
                                      "h3-subheading", "h3-developments", "wrong-publications-heading", "reversed-items", "extra-between-items", "missing-body-style", "missing-news-row", "duplicate-news-row", "wrong-news-row-target", "wrong-news-row-name", "old-tab-mapping", "old-tab-target", "foot-before-fold", "shared-foot", "old-one-section"])
 def test_gate_rejects_mutations(mutation):
     data = sample()
@@ -301,8 +302,13 @@ def test_gate_rejects_mutations(mutation):
         else:
             control["data-tip"] = "Earlier publications"
     elif mutation == "no-info":
-        term = soup.select_one("#publications abbr.g")
-        term.replace_with(term.get_text())
+        soup.select_one("#publications-scope").decompose()
+    elif mutation == "term-heading":  # the former form: the heading word as a dotted term
+        heading = soup.select_one("#publications")
+        heading.string = ""
+        term = soup.new_tag("abbr", attrs={"class": "g", "tabindex": "0", "aria-description": "Reports, evaluations, tools and other work credited to an institute by name, newest first."})
+        term.string = "Publications"
+        heading.append(term)
     elif mutation == "intro":
         soup.select_one("#publication-section").insert(0, soup.new_tag("p"))
     elif mutation == "old-tab":
@@ -321,7 +327,7 @@ def test_gate_rejects_mutations(mutation):
     elif mutation in ("h3-subheading", "h3-developments"):
         soup.select_one("#publications" if mutation == "h3-subheading" else "#developments").name = "h3"
     elif mutation == "wrong-publications-heading":
-        soup.select_one("#publications abbr.g").string = "News"
+        soup.select_one("#publications").string = "News"
     elif mutation == "reversed-items":
         soup.select_one("#development-section").insert_before(soup.select_one("#publication-section").extract())
     elif mutation == "extra-between-items":

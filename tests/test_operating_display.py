@@ -335,7 +335,7 @@ def test_actual_page_renderer_attaches_each_clause_citation(shared_source):
       kinds: kinds.children.map(item => { const clause = item.children[0], since = item.children[2];
         return {kind: clause.dataset.kind, clauseClass: clause.className, text: clause.value, sources: clause.children.filter(c => c.className === "cites").map(c => c.sourceIds),
                 since: since.textContent, sinceClass: since.className}; }),
-      swatches: mark.children.filter(c => c.tag === "i").map(c => c.className), tooltip: mark.title}));"""
+      swatches: mark.children.filter(c => c.tag === "i").map(c => c.className), tooltip: mark.title || null, tabIndex: mark.tabIndex ?? null, definition: OPHELP}));"""
     actual = json.loads(subprocess.check_output(["node", "-e", code], text=True))
     assert "activity" in actual["markClass"].split()
     # Each kind line cites its own item, once; the since lines are uncited qualifier lines.
@@ -348,7 +348,8 @@ def test_actual_page_renderer_attaches_each_clause_citation(shared_source):
         {"kind": "published_work", "clauseClass": "value-line activity-clause", "text": "Published work", "sources": [[report_source]], "since": "since Mar 2025", "sinceClass": "small qualifiers activity-since"},
     ]
     assert actual["swatches"] == []  # Known activity stays text, without status circles.
-    assert "'since' gives the date of the earliest known item of that kind" in actual["tooltip"] and len(re.findall(r"[.!?](?:\s|$)", actual["tooltip"])) <= 2  # rule 12: two sentences at most
+    assert actual["tooltip"] is None and actual["tabIndex"] is None  # Tooltip cues (owner, 4 Dec 2026): the value has no tip; the card's label defines it
+    assert "'since' gives the date of the earliest known item of that kind" in actual["definition"] and len(re.findall(r"[.!?](?:\s|$)", actual["definition"])) <= 2  # rule 12: two sentences at most
 
 
 def test_oracle_rejects_dropped_date_swapped_kinds_and_missing_citation():

@@ -1159,7 +1159,7 @@ def _archive_data():
     }
 
 
-ARCHIVE_TAIL = ('<span class="sep-gap"> </span><span class="reread-tail trailing-qualifier" data-tip="Source could not be re-read since 10 Nov 2026; last read 17 Oct 2026.">'
+ARCHIVE_TAIL = ('<span class="sep-gap"> </span><span class="reread-tail trailing-qualifier">'
                 '<span aria-hidden="true"><span class="qualifier-text">last read <span class="date-text">17 Oct 2026</span></span></span>'
                 '<span class="vh"> Source could not be re-read since 10 Nov 2026; last read 17 Oct 2026.</span></span>')
 
@@ -1298,8 +1298,8 @@ def test_reread_caveat_ends_the_source_line():
     assert any("re-read caveat" in e for e in check_page.check_reread_lines(as_line, data))
     no_reader = _archive_html().replace('<span class="vh"> Source could not', '<span> Source could not', 1)
     assert any("re-read caveat" in e or "screen reader" in e for e in check_page.check_reread_lines(no_reader, data))
-    no_tip = _archive_html().replace(' data-tip="Source could not be re-read since 10 Nov 2026; last read 17 Oct 2026."', "", 1)
-    assert any("tip" in e for e in check_page.check_reread_lines(no_tip, data))
+    tipped = _archive_html().replace('class="reread-tail trailing-qualifier"', 'class="reread-tail trailing-qualifier" data-tip="Source could not be re-read since 10 Nov 2026; last read 17 Oct 2026."', 1)
+    assert any("has a tip" in e for e in check_page.check_reread_lines(tipped, data))  # Tooltip cues: the line says it
     found = _archive_html().replace('class="qualifier-text">last read', 'class="qualifier-text">last found', 1)
     assert any("re-read caveat" in e for e in check_page.check_reread_lines(found, data))
 
@@ -2375,10 +2375,13 @@ def test_a_static_failure_is_reported_without_reading_shard_results(rendered, mo
 def test_no_rate_amounts_stay_in_their_currency_and_say_why():
     data = {"dataset": {"exchange_rates": [{"currency": "USD"}]}, "institutes": [{"id": "ke", "display": {"comparison_funding": None},
             "funding": [{"id": "f-ke", "currency": "KES", "amount": 2_000_000_000}, {"id": "f-us", "currency": "USD"}]}]}
-    tip = check_page.NO_RATE_TIP
-    good = f'<span class="budget-value" data-funding-id="f-ke"><span class="budget-amount" data-tip="{tip}" tabindex="0">KES 2.0bn</span></span>'
+    note = f'<span class="small budget-qualifiers qualifiers"><span class="meta-item">{check_page.NO_RATE_NOTE}</span></span>'
+    good = f'<span class="budget-value" data-funding-id="f-ke"><span class="budget-amount">KES 2.0bn</span> {note}</span>'
     assert check_page.check_no_rate_amounts(good, data) == []
-    assert any("why there is no euro figure" in e for e in check_page.check_no_rate_amounts(good.replace(f' data-tip="{tip}"', ""), data))
+    for bad in (good.replace(note, ""), good.replace("no ECB euro rate", "no rate"), good.replace('class="small budget-qualifiers qualifiers"', 'class="budget-qualifiers qualifiers"'),
+                good.replace('class="budget-amount"', 'class="budget-amount" data-tip="Shown in KES only" tabindex="0"'),
+                good.replace('<span class="meta-item">no ECB euro rate</span>', '<span class="meta-item">one-off</span><span class="meta-item">no ECB euro rate</span>')):
+        assert any("muted qualifier" in e for e in check_page.check_no_rate_amounts(bad, data)), bad
     assert any("in KES only" in e for e in check_page.check_no_rate_amounts(good.replace("KES 2.0bn", "~EUR 13m (KES 2.0bn)"), data))
     assert any("not shown" in e for e in check_page.check_no_rate_amounts("<p></p>", data))
     data["institutes"][0]["display"]["comparison_funding"] = "f-ke"
@@ -2389,7 +2392,7 @@ def test_no_rate_amounts_stay_in_their_currency_and_say_why():
 def test_no_rate_symbol_requires_a_left_token_boundary(currency):
     data = {"dataset": {}, "institutes": [{"id": "fixture", "funding": [{"id": "funding", "currency": currency}]}]}
     amount = check_page.page_amount(currency, "10")
-    good = f'<span class="budget-value" data-funding-id="funding"><span class="budget-amount" data-tip="{check_page.NO_RATE_TIP}" tabindex="0">{amount}</span></span>'
+    good = f'<span class="budget-value" data-funding-id="funding"><span class="budget-amount">{amount}</span> <span class="small qualifiers"><span class="meta-item">{check_page.NO_RATE_NOTE}</span></span></span>'
     assert check_page.check_no_rate_amounts(good, data) == []
     wrong = "US$10" if currency == "SGD" else "X" + amount
     assert any(f"in {currency} only" in e for e in check_page.check_no_rate_amounts(good.replace(amount, wrong), data))
