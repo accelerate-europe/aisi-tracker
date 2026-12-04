@@ -12038,26 +12038,37 @@ def function_month(day: str) -> str:
     return f"{calendar.month_abbr[int(day[5:7])]} {day[:4]}" if len(day) > 4 else day
 
 
-def function_summary(vocab: dict, counts: dict, total: int) -> str:
-    """Independent count buckets: vocabulary order within each tie, never split the third-place tie."""
+def function_summary_parts(vocab: dict, counts: dict, total: int) -> tuple[list[str], list[str]]:
+    """Independent count buckets: vocabulary order within each tie, never split the third-place tie. Returns the named
+    functions and their count texts (one shared count when more than three lead)."""
     buckets = defaultdict(list)
     for code in vocab:
         if counts[code]:
             buckets[counts[code]].append(vocab[code]["short"])
     if not buckets:
-        return ""
-    def joined(names):
-        return " and ".join(names) if len(names) < 3 else ", ".join(names[:-1]) + " and " + names[-1]
+        return [], []
     top = max(buckets)
     if len(buckets[top]) > 3:
-        return f"Most common: {joined(buckets[top])} ({top} of {total} institutes each)."
-    named = []
+        return buckets[top], [f" ({top} of {total} institutes each)"]
+    names, figures = [], []
     for count in sorted(buckets, reverse=True):
-        if len(named) + len(buckets[count]) > 3:
+        if len(names) + len(buckets[count]) > 3:
             break
         for name in buckets[count]:
-            named.append(f"{name} ({count}" + (f" of {total} institutes)" if not named else ")"))
-    return f"Most common: {joined(named)}."
+            figures.append(f" ({count}" + (f" of {total} institutes)" if not names else ")"))
+            names.append(name)
+    return names, figures
+
+
+def function_summary(vocab: dict, counts: dict, total: int) -> str:
+    names, figures = function_summary_parts(vocab, counts, total)
+    if not names:
+        return ""
+    def joined(items):
+        return " and ".join(items) if len(items) < 3 else ", ".join(items[:-1]) + " and " + items[-1]
+    if len(figures) == 1 and len(names) > 1:
+        return f"Most common: {joined(names)}{figures[0]}."
+    return f"Most common: {joined([n + f for n, f in zip(names, figures)])}."
 
 
 def function_rows(data: dict) -> list[dict]:
@@ -12225,6 +12236,11 @@ def functions_structure(html: str, data: dict) -> list[str]:
     if marked and summary:
         need(summary.get_text() == function_summary(vocab, counts, len(institutes)), "Functions summary facts differ")
         need(not any(i["name"] in summary.get_text() for i in institutes), "Functions summary names an institute")
+        # Inline emphasis (owner, 4 Dec 2026): each named function is its own medium-weight span, each count a muted one.
+        want_names, want_figures = function_summary_parts(vocab, counts, len(institutes))
+        need([n.get_text() for n in summary.select(":scope > .fn-name")] == want_names
+             and [c.get_text() for c in summary.select(":scope > .fn-count")] == want_figures,
+             "Functions summary must mark each function name (.fn-name) and its count (.fn-count)")
     legend = section.select_one('ul.fn-legend.fn-desktop-only[role="list"]')
     legend_values = ["activity", "mandate", "not_found"] + (["not_coded"] if wanted_counts["not_coded"] else [])
     need(legend and [(li.get("data-value"), li.get_text()) for li in legend.select("li[data-value]")] == [(v, "Blank: no public text found; it may still be done" if v == "not_found" else FN_NAMES[v]) for v in legend_values], "Functions legend differs from its two marks and absent values")

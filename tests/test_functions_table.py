@@ -1,6 +1,7 @@
 """Functions table gate mutations, without starting a browser."""
 
 import copy
+import re
 from pathlib import Path
 
 import pytest
@@ -51,7 +52,7 @@ def functions():
     html = '''<nav class="secnav"><a href="#functions" data-sections="functions testing set-up funding">Compare</a></nav>
     <div class="group"><nav class="group-nav" aria-label="Compare sections"><span class="group-links"><a href="#functions">Functions</a></span></nav>
     <section aria-labelledby="functions"><h2 id="functions">Functions</h2><div id="functions-table">
-    <p class="fn-summary">Most common: testing (2 of 2 institutes), advice (1) and research (1).</p>
+    <p class="fn-summary">Most common: <span class="fn-name">testing</span><span class="fn-count"> (2 of 2 institutes)</span>, <span class="fn-name">advice</span><span class="fn-count"> (1)</span> and <span class="fn-name">research</span><span class="fn-count"> (1)</span>.</p>
     <span id="hint" class="vh">Scrolls sideways</span>
     <div class="fn-scroll" role="region" tabindex="0" aria-labelledby="functions" aria-describedby="hint">
     <table class="fn-table"><caption class="vh">Functions by institute</caption><colgroup></colgroup><colgroup span="2"></colgroup><colgroup span="3"></colgroup><colgroup></colgroup><thead><tr>
@@ -133,6 +134,24 @@ def test_grid_control_names_assignment_before_activity_from_bound_source(functio
     assert check_page.function_status_parts(row, check_page.function_quotes(data)) == ["assigned Feb 2001"]
 
 
+def test_functions_structure_rejects_an_unmarked_summary(functions):
+    data, html = functions
+    plain = re.sub(r'<span class="fn-(?:name|count)">([^<]*)</span>', r"\1", html)
+    assert plain != html
+    assert "Functions summary must mark each function name (.fn-name) and its count (.fn-count)" in check_page.functions_structure(plain, data)
+
+
+
+@pytest.mark.parametrize("old, new", [
+    ('<span class="fn-name">advice</span>', "advice"),
+    ('<span class="fn-count"> (1)</span> and', " (1) and"),
+])
+def test_functions_structure_rejects_one_unmarked_name_or_count(functions, old, new):
+    data, html = functions
+    assert old in html
+    assert "Functions summary must mark each function name (.fn-name) and its count (.fn-count)" in check_page.functions_structure(html.replace(old, new, 1), data)
+
+
 def test_functions_structure_rejects_a_missing_vocabulary_column(functions):
     from bs4 import BeautifulSoup
 
@@ -180,7 +199,7 @@ def test_function_rows_order_by_year_then_name_then_id(functions):
     ('<li data-value="not_coded">not yet coded</li>', '', "legend differs"),
     ('<tr data-institute="z">', '<tr data-institute="a">', "rows/order"),
     ('fn-mark fn-activity', 'fn-mark fn-both', "mark differs"),
-    ('Most common: testing (2 of 2 institutes),', 'Most common: Zulu Institute (2 of 2 institutes),', "summary facts"),
+    ('<span class="fn-name">testing</span>', '<span class="fn-name">Zulu Institute</span>', "summary facts"),
     ('<div id="functions-table">', '<div id="functions-table"><p>It does this (active).</p>', "status word alone in parentheses"),
     ('<div id="functions-table">', '<div id="functions-table"><p class="fn-blank">Old caveat.</p>', "obsolete lede or blank"),
     ('Blank: no public text found; it may still be done', 'Blank: no public text found', "legend differs"),
@@ -253,7 +272,8 @@ def test_functions_structure_keeps_a_group_coded_nowhere(functions):
     assert mandate in html
     html = (html.replace(mandate, '<td data-code="advice" data-value="not_coded" class="fn-group-start"><span class="vh">not yet coded</span></td>')
             .replace('<td data-code="advice">1</td>', '<td data-code="advice">0</td>')
-            .replace("testing (2 of 2 institutes), advice (1) and research (1).", "testing (2 of 2 institutes) and research (1)."))
+            .replace('<span class="fn-count"> (2 of 2 institutes)</span>, <span class="fn-name">advice</span><span class="fn-count"> (1)</span> and',
+                     '<span class="fn-count"> (2 of 2 institutes)</span> and'))
     assert check_page.functions_structure(html, data) == []
 
 

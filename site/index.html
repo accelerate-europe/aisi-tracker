@@ -47,7 +47,7 @@
  * Reading-head spacing: grouped, grid, world and Funding heads, card, panel, mini-card and Funding-detail headers, and record titles all keep --reading-pad inside their moving head. The first text line has the same inset below its sticking edge as it has below its head's top in flow, within 1px. The sticking edge follows Sticky reading heads (check_page reading_head_errors).
  * Close glyph: every closeButton draws the same light cross in a .8em square, relative to the header's label size, with .06em strokes. Its glyph box must be at least .75 times that type size and its target remains at least 44px.
  * Quotation lines: quoteNode keeps every stored line break as an explicit break, including in translated quotations and anchors; numbered and lettered items therefore retain their source lines. Original-language quote tooltips preserve line breaks too (check_page check_claim_quotes).
- * Inline emphasis: inherit the paragraph's size and family, at most medium weight; no run-in heading role.
+ * Inline emphasis: inherit the paragraph's size and family, at most medium weight; no run-in heading role. The Functions lead sentence sets each function name in ink at medium weight and the counts in muted ink, within the same sentence (owner, 4 Dec 2026, "a: medium-weight names"; check_page functions_structure).
  * Sources: a collapsed card ends with the counted sources control alone (muted meta, no top rule, inline hit height); a card reached from the map also ends with "Back to map" before its Sources control; the check date and correction follow the expanded list.
  * Citations: every displayed value a quotation can support carries one (absence and an institute name linking to its own site need none); superscript at value end, three quarters of the text it annotates and never larger than meta (so a big figure keeps small numerals). A single citation links directly; any group of two or more numerals is one control, with only consecutive runs of three or more numerals compressed by an en dash and comma-tight gaps (2–4,7,8). Its spoken name uses "to" only when the whole group is one run of three or more; a pair reads "1 and 2". Its shared tooltip lists each numeral and source's running line in ascending order, each linking to that source (Tooltip cues). Card-local Sources order, first cited then remaining jurisdiction and institute sources in each record's catalogue order; every numeral, including claims and functions in closed folds, names an existing entry at that number in its own card's list and links to the same source. Saved pages without scripting and print keep every numeral as a direct link. Hit area one text line high, never covering adjacent lines or preceding text (check_page check_citation_groups).
  * Members and Partners: a network of existing bodies names its members in Form on a dot-separated short-name line, with the itemised glosses and How they work together behind one quiet fold. Arrival at the card leaves that fold as the reader left it (Folds, part 4); Partners holds the other bodies and disappears when none are left unless the cyber search tail remains. The Members and Partners lines show three names, then "and N more" when two or more would be hidden, and the fold lists every body under a counted label (Folds, part 3). Each closed fold-out groups bodies sharing an explanation, with explicit plural wording and a citation on every name. Groups follow the first body's priority order; names within a group keep that order. Generic explanations that only repeat the partner relation are omitted. Partner glosses omit the generic works-with relation; planned relations stay explicit. Downloads keep every relation.
@@ -817,6 +817,8 @@ table.world.empty-inst [data-col="inst"], table.world.empty-since [data-col="sin
 .fn-mandate { border: var(--rule-strong) solid currentColor; }
 .fn-not_coded, .fn-table td[data-value="not_coded"]::before { height: .12rem; border-radius: 0; background: var(--muted); }
 .fn-table td[data-value="not_coded"]::before { content: ""; display: inline-block; vertical-align: middle; width: .8rem; }
+.fn-summary .fn-name { font-weight: 500; color: var(--ink); } /* lead sentence: the names guide the eye (Inline emphasis), the counts are apparatus */
+.fn-summary .fn-count { color: var(--muted); }
 .fn-legend { list-style: none; padding: 0; font: var(--type-meta); color: var(--muted); display: flex; flex-direction: row; flex-wrap: wrap; gap: var(--sp-1) var(--sp-4); }
 .fn-legend li { display: flex; align-items: baseline; gap: var(--sp-2); white-space: nowrap; }
 .fn-legend .fn-mark { align-self: center; }
@@ -4000,13 +4002,23 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         // Rank by count, then vocabulary order. Take three unless third place splits a tie: stop before that
         // tie. If more than three share the top count, name every leader with one shared count instead.
         var high = Math.max.apply(null, marked.map(function (c) { return counts[c]; })); // the leaders' count, not read by position
-        var top = marked.filter(function (c) { return counts[c] === high; }), limit = Math.min(3, marked.length), text;
-        if (top.length > 3) text = FN_COPY.summary_tied.replace("{functions}", andJoin(top.map(function (c) { return vocab[c].short; }))).replace("{count}", high).replace("{total}", institutes.length);
+        var top = marked.filter(function (c) { return counts[c] === high; }), limit = Math.min(3, marked.length), parts;
+        // Note 1 (owner, 4 Dec 2026): each function name in ink at medium weight, its count muted, so the eye lands on the names.
+        function item(tpl, names, c) {
+          var at = tpl.indexOf("{function"), name = tpl.slice(at).match(/^\{functions?\}/)[0], rest = tpl.slice(at + name.length);
+          return [el("span", "fn-name", names), el("span", "fn-count", rest.replace("{count}", c).replace("{total}", institutes.length))];
+        }
+        if (top.length > 3) parts = [top.map(function (c) { return el("span", "fn-name", vocab[c].short); }), item(FN_COPY.summary_tied, "", high)[1]];
         else {
           if (marked.length > limit && counts[marked[limit - 1]] === counts[marked[limit]]) { var tied = counts[marked[limit]]; while (limit && counts[marked[limit - 1]] === tied) limit--; }
-          text = andJoin(marked.slice(0, limit).map(function (c, n) { return (n ? FN_COPY.summary_next : FN_COPY.summary_first).replace("{function}", vocab[c].short).replace("{count}", counts[c]).replace("{total}", institutes.length); }));
+          parts = marked.slice(0, limit).map(function (c, n) { return item(n ? FN_COPY.summary_next : FN_COPY.summary_first, vocab[c].short, counts[c]); });
         }
-        return FN_COPY.summary.replace("{functions}", text);
+        var p = el("p", "fn-summary"), lead = FN_COPY.summary.split("{functions}");
+        function joined(xs) { xs.forEach(function (x, n) { if (n) p.appendChild(document.createTextNode(n === xs.length - 1 ? " and " : ", ")); [].concat(x).forEach(function (y) { p.appendChild(y); }); }); }
+        p.appendChild(document.createTextNode(lead[0]));
+        if (top.length > 3) { joined(parts[0]); p.appendChild(parts[1]); } else joined(parts);
+        p.appendChild(document.createTextNode(lead[1]));
+        return p;
       }
       function fnSince(row) { return row.since ? " since " + fmtDate(row.since.slice(0, 7)) : ""; }
       function fnStatus(row) {
@@ -4060,7 +4072,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         how.appendChild(el("p", "small running-text", FN_COPY.since));
         how.appendChild(el("p", "small fn-order running-text", order.label));
         how.appendChild(el("p", "small fn-provisional running-text", FN_COPY.provisional));
-        var summary = fnSummary(); if (summary) box.appendChild(el("p", "fn-summary", summary));
+        var summary = fnSummary(); if (summary) box.appendChild(summary);
         // Both choices stay above the table; the grouped view is the default at every width.
         var viewSwitch = el("div", "view-switch fn-view-switch"), initialView = box.dataset.view === "grid" ? "grid" : "grouped";
         viewSwitch.setAttribute("role", "group"); viewSwitch.setAttribute("aria-label", "Functions view");
