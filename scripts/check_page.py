@@ -925,7 +925,7 @@ def check_static_page(dist: Path, data: dict) -> list[str]:
     rows = soup.select("#world-rows > tr, #world-rest > tr")
     if len(rows) != sum(j["kind"] != "supranational" for j in data["jurisdictions"]):
         errors.append(f"static page: expected a table row for every state and territory, got {len(rows)}")
-    if len(soup.select("#figures > .figure")) != 3:
+    if len(soup.select("#figures > .figure")) != 2:
         errors.append("static page: the figures row is missing")
     if uncited := uncited_values(soup):
         errors.append(f"static page: {len(uncited)} displayed values without a citation: {uncited[:10]}")
@@ -1488,10 +1488,6 @@ def check_agent_files(dist: Path) -> list[str]:
 
 FEED_ID = "tag:aisi.accelerate-europe.org,2026:feed"
 FEED_ENTRY_ID = "tag:aisi.accelerate-europe.org,2026:release/{version}"
-
-
-# The median tile's tooltip when the median is a ceiling (site/index.html MEDIAN_CEILING).
-MEDIAN_CEILING = "Some of these budgets are ceilings, so the median is a ceiling too and is rounded up."
 
 
 def check_feed(soup, dist: Path) -> list[str]:
@@ -3371,22 +3367,31 @@ def check_access_groups(soup, data: dict) -> list[str]:
     return errors
 
 
-FIGURE_NAMES = {"GB": "UK"}  # short state names in the figures row, held here independently of the page
+FIGURE_NAMES = {"GB": "UK", "US": "US", "KR": "Korea"}  # short state names in the figures row, held here independently of the page
 
 
-FIGURES_NOTE = "Counts cover the {n} established state institutes."  # owner-approved copy (figures row) when every institute is in one of the numbers; n computed from the data
-FIGURES_NO_BUDGET = "established institutes publish no budget."  # owner copy, 1.0.3
-# The (i) when established institutes show a budget that is not compared, so they count in neither the budget median nor the no-budget figure; reasons as the funding section's.
-FIGURES_LEFT_ONE = FIGURES_NOTE + " {names}'s budget is {reason}, so it counts neither in the budget median nor among those with no budget."
-FIGURES_LEFT_MANY = FIGURES_NOTE + " The budgets of {names} are {reasons}, so they count neither in the budget median nor among those with no budget."
+# The figures row's owner copy (4 Dec 2026, "Typical range"): the range, "where published", the highest named after it.
+FIGURES_TEXT = {"budget": "typical annual budget, where published.", "staff": "typical staff, where published."}
+FIGURES_INFO_IDS = {"budget": "figures-scope", "staff": "staff-scope"}
+FIGURES_PUBLISHED = "Published by {n} of the {counted} established institutes: {values}."
+# The budget (i) names established institutes whose card shows a budget that is not compared; reasons as the funding section's.
+FIGURES_LEFT_ONE = " {names}'s budget is {reason}, so it is not compared."
+FIGURES_LEFT_MANY = " The budgets of {names} are {reasons}, so they are not compared."
+FIGURES_LEFT_MIXED = " The budgets of {names} are not compared."
 FIGURES_REASONS = {"proposal": ("a proposal", "proposals"), "one_off": ("a one-off amount", "one-off amounts"), "other": ("not for the reference year", "not for the reference year")}
+FIGURE_BOUND_WORDS = re.compile(r"~|\b(up to|at least|about|nearly|more than|less than)\b", re.I)
+
+
+def figure_rounding(qualifier):
+    return ROUND_FLOOR if qualifier in ("at_least", "more_than") else ROUND_CEILING if qualifier in ("at_most", "less_than", "nearly") else ROUND_HALF_UP
 
 
 def check_figures_row(soup, data: dict) -> list[str]:
-    """The figures below the map: median budget and staff with n and the highest, and how many established institutes have no budget, from aisi.json and the cards.
-    The note under the row says the counts are of established state institutes, so every median input must be one."""
+    """The figures below the map, from aisi.json and held independently of the producer: the typical budget and staff range over
+    every published value but the highest (dataset.method budget-ratios), the highest after it, and an (i) listing every value.
+    The (i) says the values are of established institutes, so every input must be one."""
     jurisdictions = {j["id"]: j for j in data["jurisdictions"]}
-    bars, totals, counted, upper, lower = [], [], [], False, False
+    bars, totals, counted = [], [], []
     unestablished, left = [], []
     for inst in data["institutes"]:
         if jurisdictions[inst["jurisdiction_id"]]["kind"] == "supranational":
@@ -3394,12 +3399,10 @@ def check_figures_row(soup, data: dict) -> list[str]:
         display = inst["display"]
         funding = display["funding_records"].get(display["comparison_funding"]) if display.get("comparison_funding") else None
         if funding and funding.get("eur_per_year_est") is not None:
-            bars.append((expected_annual_amount(funding, data), inst["id"], inst["jurisdiction_id"], funding["display"]["value"].split(" (")[0]))
-            upper |= funding.get("amount_qualifier") in ("at_most", "less_than", "nearly")
-            lower |= funding.get("amount_qualifier") in ("at_least", "more_than")
+            bars.append((expected_annual_amount(funding, data), inst["id"], inst["jurisdiction_id"], funding["display"]["value"].split(" (")[0], funding.get("amount_qualifier")))
         staff = display["staff_records"].get(display["total_staff"]) if display.get("total_staff") else None
         if staff and staff.get("total") is not None:
-            totals.append((Decimal(staff["total"]), inst["id"], inst["jurisdiction_id"], staff["display"]["total"]))
+            totals.append((Decimal(staff["total"]), inst["id"], inst["jurisdiction_id"], staff["display"]["total"], staff.get("total_qualifier")))
         if inst.get("status") == "established":
             counted.append(inst["jurisdiction_id"])
             shown = display["funding_records"].get(display.get("budget")) if display.get("budget") else None
@@ -3408,8 +3411,15 @@ def check_figures_row(soup, data: dict) -> list[str]:
                 left.append((FIGURE_NAMES.get(inst["jurisdiction_id"], jurisdictions[inst["jurisdiction_id"]]["name"]), reason))
         elif (funding and funding.get("eur_per_year_est") is not None) or (staff and staff.get("total") is not None):
             unestablished.append(inst["id"])
-    def words(node):  # the figure's text without its (i), which joins the last word in one unbreakable box
+
+    def words(node):  # the figure's text without its (i), which joins the last word before it in one unbreakable box
         return " ".join(s.strip() for s in node.find_all(string=True) if s.strip() and not s.find_parent(class_="info"))
+
+    def name(jid):
+        return FIGURE_NAMES.get(jid, jurisdictions[jid]["name"])
+
+    def lower(text):  # a qualifier is part of the figure, so lower case wherever it stands (display.py AMOUNT_PREFIX); held here independently
+        return re.sub(r"^(Up to|At least|About|Nearly|More than|Less than)\b", lambda m: m[0].lower(), text)
 
     figures = soup.select("#figures > .figure")
     if not figures:
@@ -3420,69 +3430,53 @@ def check_figures_row(soup, data: dict) -> list[str]:
             errors.extend(zero_match_errors("figures_row", f"#figures > .figure:nth-child({n}) {selector}", len(tile.select(selector))))
     if errors:
         return errors
-    tiles = [(t.select_one("b").get_text(strip=True), words(t.select_one("span"))) for t in figures]
-    if len(tiles) != 3:
-        return [f"figures row has {len(tiles)} figures, expected budget, staff and no budget"]
-    errors = []
-
-    def middle(rows):
-        values = sorted(r[0] for r in rows)
-        k = len(values) // 2
-        return values[k] if len(values) % 2 else (values[k - 1] + values[k]) / 2
-
-    for (figure, text), rows, label, noun in zip(tiles, (bars, totals), ("budget", "staff"), ("median annual budget", "median staff")):
-        if "~" in figure:
-            errors.append(f"{label} median figure {figure!r} carries ~; medians in the figures row are never marked (dataset.method/currency-rounding)")
-        if len(rows) < 2:
-            errors.append(f"{label} figure shown with fewer than two institutes")
-            continue
-        top = max(rows, key=lambda r: (r[0], r[1]))
-        # A qualifier is part of the figure, so lower case wherever it stands (display.py AMOUNT_PREFIX); held here independently.
-        highest = re.sub(r"^(Up to|At least|About|Nearly|More than|Less than)\b", lambda m: m[0].lower(), top[3])
-        want = page_currency(f"{noun} of {len(rows)} institutes. {FIGURE_NAMES.get(top[2], jurisdictions[top[2]]['name'])} highest at {highest}.")  # owner copy, 1.0.3: the named state is the highest
-        if text != want:
-            errors.append(f"{label} figure text {text!r}, expected {want!r}")
-        # A median over upper-bound budgets is an upper bound and rounds up, over lower bounds a lower bound rounding down (dataset.method budget-ratios).
-        bound = None if label != "budget" else "at_most" if upper and not lower else "at_least" if lower and not upper else None
-        median = half_up_two(middle(rows), bound)
-        if label == "budget":
-            expected = {"at_most": "up to ", "at_least": "at least "}.get(bound, "") + page_amount("EUR", short_amount(median))
-        else:
-            expected = format(int(median) if median == median.to_integral_value() else median.normalize(), ",")
-        if figure != expected:
-            errors.append(f"{label} median figure {figure!r} differs from the data median {expected!r}")
-            continue
-        tile = soup.select("#figures > .figure")[0 if label == "budget" else 1]
-        tip = tile.select_one("b > abbr.g")
-        if bound == "at_most" and (not tip or tip_of(tip) != MEDIAN_CEILING or tip.get_text(strip=True) != figure):
-            errors.append(f"{label} median {figure!r} is a ceiling but lacks the tooltip {MEDIAN_CEILING!r}")
-        elif bound != "at_most" and tip:
-            errors.append(f"{label} median {figure!r} is not a ceiling but carries a tooltip")
-    # No budget: the established state institutes whose card shows the Budget row as Not published.
-    missing = 0
-    cards = Keyed(soup, ".card[data-j]")
-    for jid in counted:
-        row = cards.one(jid, f'.row[data-track="{CARD_TRACKS["Budget"]}"]')
-        value_node = row.select_one(".v") if row else None
-        errors.extend(zero_match_errors("figures_row", f'.card[data-j="{jid}"] .row[data-track="{CARD_TRACKS["Budget"]}"] .v', int(value_node is not None)))
-        value = value_node.get_text(" ", strip=True) if value_node else ""
-        missing += value == MISSING_TEXT
-    want = (f"{missing} of {len(counted)}", FIGURES_NO_BUDGET)
-    if tiles[2] != want:
-        errors.append(f"no-budget figure {tiles[2]}, expected {want}")
-    if unestablished:
-        errors.append(f"figures row medians include institutes that are not established ({', '.join(unestablished)}); the note says counts are of established state institutes")
-    note = soup.select("#figures > .figure:last-child > span > .info-glue:last-child > button.info#figures-scope:last-child")
-    names = [name for name, _ in left]
+    if len(figures) != 2:
+        return [f"figures row has {len(figures)} figures, expected budget and staff"]
+    names = [n for n, _ in left]
     names = " and ".join([", ".join(names[:-1]), names[-1]]) if len(names) > 1 else "".join(names)
     reasons = {reason for _, reason in left}
-    want_note = (
-        FIGURES_NOTE.format(n=len(counted)) if not left
-        else FIGURES_LEFT_ONE.format(n=len(counted), names=names, reason=FIGURES_REASONS[left[0][1]][0]) if len(left) == 1
-        else FIGURES_LEFT_MANY.format(n=len(counted), names=names, reasons=FIGURES_REASONS[left[0][1]][1] if len(reasons) == 1 else "not compared")
+    not_compared = (
+        "" if not left
+        else FIGURES_LEFT_ONE.format(names=names, reason=FIGURES_REASONS[left[0][1]][0]) if len(left) == 1
+        else FIGURES_LEFT_MANY.format(names=names, reasons=FIGURES_REASONS[left[0][1]][1]) if len(reasons) == 1
+        else FIGURES_LEFT_MIXED.format(names=names)
     )
-    if len(note) != 1 or tip_of(note[0]) != want_note or len(soup.select("#figures-scope")) != 1:
-        errors.append(f"figures row: the last figure does not end with one (i) reading {want_note!r}")
+    for tile, rows, label in zip(figures, (bars, totals), ("budget", "staff")):
+        figure = tile.select_one("b").get_text(strip=True)
+        if len(rows) < 3:
+            errors.append(f"{label} figure shown with fewer than three institutes; a range needs two besides the highest")
+            continue
+        rows = sorted(rows, key=lambda r: (r[0], r[1]))
+        ends = [rows[0], rows[-2]]  # all published values but the highest
+        if label == "budget":  # whole millions of euros, a bound rounding the way that keeps it true
+            low, high = ((r[0] / 10**6).quantize(Decimal(1), rounding=figure_rounding(r[4])) for r in ends)
+            expected = page_amount("EUR", f"{low}–{high}m")
+        else:  # two significant figures
+            low, high = (int(half_up_two(r[0], r[4])) for r in ends)
+            expected = f"{low:,}–{high:,}"
+        if low >= high:
+            errors.append(f"{label} typical range ends {low} and {high} meet or cross after rounding; dataset.method has no rule for it")
+        if FIGURE_BOUND_WORDS.search(figure):
+            errors.append(f"{label} figure {figure!r} carries a bound word or ~; a ceiling appears only in the (i) list (dataset.method budget-ratios)")
+        if figure != expected:
+            errors.append(f"{label} figure {figure!r} differs from the data's typical range {expected!r}")
+        top = rows[-1]
+        want = page_currency(f"{FIGURES_TEXT[label]} {name(top[2])} {lower(top[3])}.")
+        text = words(tile.select_one("span"))
+        if text != want:
+            errors.append(f"{label} figure text {text!r}, expected {want!r}")
+        values = ", ".join(f"{name(r[2])} {lower(r[3])}" for r in rows)
+        want_note = page_currency(FIGURES_PUBLISHED.format(n=len(rows), counted=len(counted), values=values) + (not_compared if label == "budget" else ""))
+        ident = FIGURES_INFO_IDS[label]
+        # The (i) follows "where published." in one unbreakable box, before the highest (owner copy, 4 Dec 2026).
+        note = tile.select(f"span > .info-glue > button.info#{ident}:last-child")
+        glue = note[0].parent if note else None
+        if len(note) != 1 or tip_of(note[0]) != want_note or len(soup.select(f"#{ident}")) != 1:
+            errors.append(f"figures row: the {label} figure does not carry one (i) reading {want_note!r}")
+        elif words(glue) != "published." or not glue.find_next_sibling("em"):
+            errors.append(f"figures row: the {label} (i) does not follow 'where published.' before the highest")
+    if unestablished:
+        errors.append(f"figures row includes institutes that are not established ({', '.join(unestablished)}); the (i) says the values are of established institutes")
     return errors
 
 
@@ -3646,19 +3640,23 @@ def check_access_tips(page) -> list[str]:
     return errors
 
 
-FIGURES_NOTE_JS = """() => {
-  const note = document.getElementById('figures-scope');
+FIGURES_NOTE_JS = """ids => ids.map(id => {
+  const note = document.getElementById(id);
   if (!note) return null;
   const r = note.getBoundingClientRect(), ns = getComputedStyle(note);
-  return {visible: r.width > 0 && r.height > 0 && ns.visibility === 'visible' && parseFloat(ns.opacity) > 0};
-}"""
+  return {id, visible: r.width > 0 && r.height > 0 && ns.visibility === 'visible' && parseFloat(ns.opacity) > 0};
+})"""
 
 
-def figures_note_layout_errors(m: dict | None) -> list[str]:
-    """The figures row's counts (i) is shown."""
-    if m is None:
-        return ["figures row: counts (i) missing"]
-    return [] if m["visible"] else ["figures row: counts (i) is not visible"]
+def figures_note_layout_errors(notes: list) -> list[str]:
+    """Each figure's (i) in the figures row is shown."""
+    errors = []
+    for ident, m in zip(FIGURES_INFO_IDS.values(), notes):
+        if m is None:
+            errors.append(f"figures row: (i) {ident} missing")
+        elif not m["visible"]:
+            errors.append(f"figures row: (i) {ident} is not visible")
+    return errors
 
 
 def one_column_errors(name: str, m: dict, width: int) -> list[str]:
@@ -3679,7 +3677,7 @@ def check_access_layout(page, width: int) -> list[str]:
         m = page.evaluate(ACCESS_LAYOUT_JS, sel)
         errors += one_column_errors(name, m, width)
     errors += check_funding_key(page)
-    errors += figures_note_layout_errors(page.evaluate(FIGURES_NOTE_JS))
+    errors += figures_note_layout_errors(page.evaluate(FIGURES_NOTE_JS, list(FIGURES_INFO_IDS.values())))
     if width == 390:  # the phone layout's upper edge
         size = page.viewport_size
         page.set_viewport_size({"width": 640, "height": size["height"]})
@@ -6392,7 +6390,7 @@ NOSCRIPT_NOTES_JS = """() => [...document.querySelectorAll('button.info')].map(n
   const visible = n.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && c.clipPath === 'none';
   return { id: n.id, ok: note && visible && !!hit && (hit === n || n.contains(hit)) };
 })"""
-NOSCRIPT_INFO_IDS = ("figures-scope", "test-scope", "eu-scope", "recheck-line")  # every (i) in the saved page (principle: Supporting text)
+NOSCRIPT_INFO_IDS = ("figures-scope", "staff-scope", "test-scope", "eu-scope", "recheck-line")  # every (i) in the saved page (principle: Supporting text)
 
 
 CONTRAST_JS = """
@@ -8191,8 +8189,8 @@ def check_nonidentified_folds(html, data: dict) -> list[str]:
     return errors
 
 
-MEDIAN_EXCEPTION = "except the medians in the counts row"  # full rules
-READER_MEDIAN_EXCEPTION = "except the medians"  # reader summaries: readers never see "counts row"
+RANGE_EXCEPTION = "except the typical ranges in the counts row"  # full rules
+READER_RANGE_EXCEPTION = "except the typical ranges"  # reader summaries: readers never see "counts row"
 
 
 def check_method_pages(html: str, data: dict, dist: Path) -> list[str]:
@@ -8225,8 +8223,8 @@ def check_method_pages(html: str, data: dict, dist: Path) -> list[str]:
     ids = [node.get("id") for node in full.select("main section")]
     if ids != [r["id"] for r in data["dataset"]["method"]]:
         errors.append("Full method: rule anchors differ from the dataset")
-    # The ~ convention excepts the counts-row medians (check_figures_row); every text stating it says so.
-    marks = [(f"Method summary {s['id']}", s["summary"], READER_MEDIAN_EXCEPTION) for s in summaries] + [(f"Full method rule {r['id']}", r["text"], MEDIAN_EXCEPTION) for r in data["dataset"]["method"]]
+    # The ~ convention excepts the counts-row typical ranges (check_figures_row); every text stating it says so.
+    marks = [(f"Method summary {s['id']}", s["summary"], READER_RANGE_EXCEPTION) for s in summaries] + [(f"Full method rule {r['id']}", r["text"], RANGE_EXCEPTION) for r in data["dataset"]["method"]]
     for where, text, exception in marks:
         if "~ marks" in text and exception not in text:
             errors.append(f"{where}: says what ~ marks without '{exception}'")

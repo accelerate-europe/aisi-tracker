@@ -6,7 +6,7 @@ from decimal import Decimal
 import pytest
 from bs4 import BeautifulSoup
 
-from scripts.check_page import MEDIAN_CEILING, check_figures_row, check_two_significant_figures, expected_staff_total, half_up_two, page_currency, short_amount, two_figures
+from scripts.check_page import check_figures_row, check_two_significant_figures, expected_staff_total, half_up_two, page_currency, short_amount, two_figures
 from scripts.display import allocation_year, funding_label, median, median_bound, money, round2, staff_figure, summary_figures
 
 
@@ -56,34 +56,50 @@ def test_median_odd_and_even():
         median([])
 
 
-def institute(name, jurisdiction, eur=None, staff=None, kind="state"):
-    funding = {"x": {"currency": "EUR", "annual_amount": eur, "eur_per_year_est": eur}} if eur is not None else {}
-    people = {"s": {"total": staff, "display": {"total": str(staff)}}} if staff is not None else {}
+def institute(name, jurisdiction, eur=None, staff=None, kind="state", qualifier=None, staff_qualifier=None):
+    funding = {"x": {"currency": "EUR", "annual_amount": eur, "eur_per_year_est": eur, "amount_qualifier": qualifier}} if eur is not None else {}
+    for record in funding.values():
+        record["display"] = {"value": funding_label(record, annual=True)[0]}
+    people = {"s": {"total": staff, "total_qualifier": staff_qualifier, "display": {"total": staff_figure(staff, staff_qualifier)}}} if staff is not None else {}
     return {"id": name, "jurisdiction_id": jurisdiction, "status": "established", "display": {
         "funding_records": funding, "budget": "x" if funding else None, "comparison_funding": "x" if funding else None,
         "staff_records": people, "total_staff": "s" if people else None}}
 
 
-def budget_cards(data):
-    """Supply the budget values that the no-budget count reads, for this fixture's states."""
-    jurisdictions = {j["id"]: j for j in data["jurisdictions"]}
-    cards = []
-    for institute in data["institutes"]:
-        jid = institute["jurisdiction_id"]
-        if institute["status"] != "established" or jurisdictions[jid]["kind"] == "supranational":
-            continue
-        display = institute["display"]
-        record = display["funding_records"].get(display["budget"])
-        value = record["display"]["value"] if record else "Not published"
-        cards.append(f'<article class="card" data-j="{jid}"><div class="row" data-track="9"><div class="v">{page_currency(value)}</div></div></article>')
-    return "".join(cards)
+NAMES = {"AU": "Australia", "CA": "Canada", "JP": "Japan", "KR": "South Korea", "US": "United States", "GB": "United Kingdom", "FR": "France", "EU": "European Union"}
 
 
-def figures_row(budget, budget_top, staff, staff_top, data):
-    """Two median inputs in states A and B (B highest), with the cards used by the no-budget count."""
-    def fig(figure, text):
-        return f'<div class="figure"><b>{page_currency(figure)}</b><span>{page_currency(text)}</span></div>'
-    return BeautifulSoup('<div id="figures">' + fig(budget, f"median annual budget of 2 institutes. <em>B highest at {budget_top}.</em>") + fig(staff, f"median staff of 2 institutes. <em>B highest at {staff_top}.</em>") + fig("0 of 2", 'established institutes publish no <span class="info-glue">budget.<button type="button" class="info" id="figures-scope" data-tip="Counts cover the 2 established state institutes.">i</button></span>') + '</div>' + budget_cards(data), "html.parser")
+def live_rows():
+    """Shaped like the live data of 4 Dec 2026: five compared budgets, the US one a ceiling; five staff totals; Japan's budget shown but not compared; France with neither."""
+    jp = institute("jp", "JP", staff=31, staff_qualifier="exact")
+    jp["display"].update(budget="y", funding_records={"y": {"kind": "annual", "commitment": "adopted", "display": {"value": "~EUR 52m"}}})
+    return [
+        institute("gb", "GB", 105_042_959, 243, staff_qualifier="exact"),
+        institute("fr", "FR"),
+        institute("us", "US", 8_849_690, 34, qualifier="at_most", staff_qualifier="exact"),
+        institute("ca", "CA", 6_334_220),
+        jp,
+        institute("kr", "KR", 8_019_547, 38, staff_qualifier="exact"),
+        institute("au", "AU", 5_993_971, 29, staff_qualifier="exact"),
+    ]
+
+
+def live_data(rows=None):
+    rows = live_rows() if rows is None else rows
+    return {"dataset": {"exchange_rates": []}, "institutes": rows, "jurisdictions": [{"id": key, "name": name, "kind": "supranational" if key == "EU" else "state"} for key, name in NAMES.items()]}
+
+
+# Hand-worked from live_rows: budgets but the highest run 5,993,971 to 8,849,690 (a ceiling, so up): EUR 6-9m; staff 29 to 38.
+BUDGET_NOTE = ("Published by 5 of the 7 established institutes: Australia ~EUR 6.0m, Canada ~EUR 6.3m, Korea ~EUR 8.0m, US up to ~EUR 8.9m, UK ~EUR 110m."
+               " Japan's budget is not for the reference year, so it is not compared.")
+STAFF_NOTE = "Published by 5 of the 7 established institutes: Australia 29, Japan 31, US 34, Korea 38, UK ~240."
+
+
+def figures_row(budget="EUR 6–9m", staff="29–38", budget_note=BUDGET_NOTE, staff_note=STAFF_NOTE, budget_top="UK ~EUR 110m.", staff_top="UK ~240."):
+    def tile(figure, noun, ident, note, top):
+        return (f'<div class="figure"><b>{page_currency(figure)}</b><span>typical {noun}, where <span class="info-glue">published.'
+                f'<button type="button" class="info" id="{ident}" data-tip="{page_currency(note)}">i</button></span> <em>{page_currency(top)}</em></span></div>')
+    return BeautifulSoup('<div id="figures">' + tile(budget, "annual budget", "figures-scope", budget_note, budget_top) + tile(staff, "staff", "staff-scope", staff_note, staff_top) + "</div>", "html.parser")
 
 
 def counts(rows):
@@ -91,9 +107,11 @@ def counts(rows):
     return summary_figures(data)
 
 
-def test_counts_odd_n_names_the_middle_and_the_highest():
+def test_counts_odd_n_names_the_range_the_middle_and_the_highest():
     result = counts([institute("a", "A", 70_028_600), institute("b", "B", 8_849_690), institute("c", "C", 4_252_700)])
-    assert result["budget"] == {"n": 3, "median": "EUR 8.8m", "highest": "~EUR 70m", "highest_jurisdiction_id": "A"}
+    # Range over all but the highest: 4,252,700 and 8,849,690 round half up to 4 and 9 million.
+    assert result["budget"] == {"n": 3, "typical": "EUR 4–9m", "median": "EUR 8.8m", "highest": "~EUR 70m", "highest_jurisdiction_id": "A",
+                                "published": [{"jurisdiction_id": "C", "value": "~EUR 4.3m"}, {"jurisdiction_id": "B", "value": "~EUR 8.8m"}, {"jurisdiction_id": "A", "value": "~EUR 70m"}]}
 
 
 def test_counts_even_n_averages_the_middle_pair():
@@ -104,25 +122,51 @@ def test_counts_even_n_averages_the_middle_pair():
 
 def test_staff_counts_exclude_the_eu_and_state_median_is_rounded():
     rows = [institute("a", "A", staff=200), institute("b", "B", staff=34), institute("c", "C", staff=31), institute("d", "D", staff=38), institute("eu", "EU", staff=125)]
-    assert counts(rows)["headcount"] == {"n": 4, "median": "36", "highest": "200", "highest_jurisdiction_id": "A"}
+    assert counts(rows)["headcount"] == {"n": 4, "typical": "31–38", "median": "36", "highest": "200", "highest_jurisdiction_id": "A",
+                                         "published": [{"jurisdiction_id": j, "value": v} for j, v in (("C", "31"), ("B", "34"), ("D", "38"), ("A", "200"))]}
 
 
 def test_budget_counts_exclude_the_eu():
-    rows = [institute("a", "A", 70_000_000), institute("b", "B", 8_000_000), institute("eu", "EU", 90_000_000)]
-    assert counts(rows)["budget"] == {"n": 2, "median": "EUR 39m", "highest": "EUR 70m", "highest_jurisdiction_id": "A"}
+    rows = [institute("a", "A", 70_000_000), institute("b", "B", 8_000_000), institute("c", "C", 5_000_000), institute("eu", "EU", 90_000_000)]
+    assert counts(rows)["budget"]["n"] == 3 and counts(rows)["budget"]["highest_jurisdiction_id"] == "A"
+
+
+def test_live_shaped_counts_give_the_approved_figures():
+    """Owner copy, 4 Dec 2026: "€6–9m" and "29–38"; the US ceiling rounds up and keeps its "up to" only in the list."""
+    result = summary_figures(live_data())
+    assert result["budget"]["typical"] == "EUR 6–9m" and result["headcount"]["typical"] == "29–38"
+    assert [(p["jurisdiction_id"], p["value"]) for p in result["budget"]["published"]] == [("AU", "~EUR 6.0m"), ("CA", "~EUR 6.3m"), ("KR", "~EUR 8.0m"), ("US", "up to ~EUR 8.9m"), ("GB", "~EUR 110m")]
+    assert [(p["jurisdiction_id"], p["value"]) for p in result["headcount"]["published"]] == [("AU", "29"), ("JP", "31"), ("US", "34"), ("KR", "38"), ("GB", "~240")]
+    assert (result["budget"]["highest"], result["headcount"]["highest"]) == ("~EUR 110m", "~240")
+
+
+@pytest.mark.parametrize(("eur", "qualifier", "high"), [(8_499_999, None, "8"), (8_500_000, None, "9"), (8_100_000, "at_most", "9"), (8_900_000, "at_least", "8")])
+def test_budget_range_end_rounds_to_whole_millions_keeping_a_bound(eur, qualifier, high):
+    rows = [institute("a", "A", 5_993_971), institute("b", "B", eur, qualifier=qualifier), institute("c", "C", 90_000_000)]
+    assert counts(rows)["budget"]["typical"] == f"EUR 6–{high}m"
+
+
+@pytest.mark.parametrize("low", [(6_100_000, None), (6_100_000, "at_most")])  # equal ends; a ceiling rounding up past the next value (EUR 7-6m)
+def test_range_whose_ends_meet_or_cross_fails(low):
+    rows = [institute("a", "A", low[0], qualifier=low[1]), institute("b", "B", 6_300_000), institute("c", "C", 90_000_000)]
+    with pytest.raises(ValueError, match="meet or cross"):
+        counts(rows)
+    data = live_data(rows)
+    for row in rows:
+        row["jurisdiction_id"] = {"A": "AU", "B": "CA", "C": "GB"}[row["jurisdiction_id"]]
+    assert any("meet or cross" in e for e in check_figures_row(figures_row(), data))
 
 
 def test_highest_budget_keeps_its_bound_and_large_staff_median_has_no_exponent():
-    top = institute("a", "A", 8_849_690)
-    top["display"]["funding_records"]["x"]["amount_qualifier"] = "at_most"
-    result = counts([top, institute("b", "B", 4_000_000)])
+    top = institute("a", "A", 8_849_690, qualifier="at_most")
+    result = counts([top, institute("b", "B", 4_000_000), institute("c", "C", 2_000_000)])
     assert result["budget"]["highest"] == "up to ~EUR 8.9m"
     from scripts.check_page import half_up_two
     assert format(int(half_up_two(150)), ",") == "150"
 
 
-def test_fewer_than_two_gives_no_tile():
-    assert counts([institute("a", "A", 5_000_000)]) == {"budget": None, "headcount": None}
+def test_fewer_than_three_gives_no_tile():
+    assert counts([institute("a", "A", 5_000_000, 10), institute("b", "B", 7_000_000, 20)]) == {"budget": None, "headcount": None}
 
 
 @pytest.mark.parametrize("text", ["EUR 70m", "~EUR 8.1m (USD 9.1m)", "EUR 640k", "36", "31", "~200", "120+", "EUR 1.2bn", "€0–80m a year", "0–250 people"])
@@ -193,34 +237,9 @@ def test_annual_markers_and_highest_summary(currency, amount, qualifier, expecte
     assert funding_label(record, annual=True, rates={"USD": 1})[0].split(" (")[0] == expected
     top = institute("a", "A", amount)
     top["display"]["funding_records"]["x"].update(record)
-    summary = counts([top, institute("b", "B", 1_000_000)])["budget"]
+    summary = counts([top, institute("b", "B", 1_000_000), institute("c", "C", 3_000_000)])["budget"]
     expected_highest = expected[0].lower() + expected[1:] if qualifier else expected
     assert summary["highest"] == expected_highest
-
-
-@pytest.mark.parametrize("staff,expected", [([1, 2], "1.5"), ([1, 1], "1"), ([0, 1], "0.5"), ([1200, 1400], "1,300")])
-def test_staff_median_gate_and_truncation_mutation(staff, expected):
-    from scripts.check_page import check_figures_row
-
-    rows = [institute("a", "A", 1_000_000, staff[0]), institute("b", "B", 1_000_000, staff[1])]
-    for row in rows:
-        row["display"]["funding_records"]["x"]["display"] = {"value": "EUR 1.0m"}
-    data = {"institutes": rows, "jurisdictions": [{"id": key, "name": key, "kind": "state"} for key in "AB"]}
-    soup = figures_row("EUR 1.0m", "EUR 1.0m", expected, staff[1], data)
-    assert counts(rows)["headcount"]["median"] == expected
-    assert check_figures_row(soup, data) == []
-    tile = soup.select("#figures > .figure b")[1]  # Exactly three figures in this fixture; the second is staff.
-    tile.string = "1" if expected == "1.5" else "99"
-    errors = check_figures_row(soup, data)
-    assert any("staff median figure" in error and "differs from the data median" in error for error in errors)
-    assert not any("matched 0" in error for error in errors), errors
-    tile.string = expected
-    assert check_figures_row(soup, data) == []
-    tile.string = "~" + expected
-    errors = check_figures_row(soup, data)
-    assert any("staff median figure" in error and "carries ~" in error for error in errors)
-    assert not any("matched 0" in error for error in errors), errors
-    tile.string = expected
 
 
 @pytest.mark.parametrize(
@@ -388,47 +407,10 @@ def test_annual_display_requires_primary_inputs():
 
 
 def test_summary_median_avoids_export_double_rounding():
-    rows = [institute("a", "A", 1_250_000, 31), institute("b", "B", 1_250_000, 31)]
-    for row in rows:
+    rows = [institute("a", "A", 1_250_000, 31), institute("b", "B", 1_250_000, 31), institute("c", "C", 100_000, 20), institute("d", "D", 90_000_000, 40)]
+    for row in rows[:2]:
         row["display"]["funding_records"]["x"]["annual_amount"] = 1_249_999
     assert counts(rows)["budget"]["median"] == "EUR 1.2m"
-
-    from scripts.check_page import check_figures_row
-
-    for row in rows:
-        row["display"]["funding_records"]["x"]["display"] = {"value": "~EUR 1.2m"}
-    data = {
-        "institutes": rows,
-        "jurisdictions": [{"id": key, "name": key, "kind": "state"} for key in "AB"],
-    }
-    html = str(figures_row("EUR 1.2m", "~EUR 1.2m", "31", "31", data))
-    assert check_figures_row(BeautifulSoup(html, "html.parser"), data) == []
-    broken = html.replace(page_currency("<b>EUR 1.2m</b>"), page_currency("<b>EUR 1.3m</b>"))
-    errors = check_figures_row(BeautifulSoup(broken, "html.parser"), data)
-    assert any(
-        "budget median figure" in e
-        for e in errors
-    )
-    assert not any("matched 0" in e for e in errors), errors
-    assert check_figures_row(BeautifulSoup(html, "html.parser"), data) == []
-
-
-def test_figures_note_names_institutes_in_neither_number():
-    from scripts.check_page import check_figures_row
-
-    rows = [institute("a", "A", 1_000_000, 10), institute("b", "B", 2_000_000, 20), institute("c", "C", None, None)]
-    for row in rows[:2]:
-        row["display"]["funding_records"]["x"]["display"] = {"value": "EUR 1.0m"}
-    rows[2]["display"].update(budget="y", funding_records={"y": {"kind": "one_off", "commitment": "adopted", "display": {"value": "EUR 1.0m one-off"}}})
-    data = {"institutes": rows, "jurisdictions": [{"id": key, "name": key, "kind": "state"} for key in "ABC"]}
-    note = "Counts cover the 3 established state institutes. C's budget is a one-off amount, so it counts neither in the budget median nor among those with no budget."
-    html = str(figures_row("EUR 1.5m", "EUR 1.0m", "15", "20", data)).replace("0 of 2", "0 of 3").replace("Counts cover the 2 established state institutes.", note)
-    assert [e for e in check_figures_row(BeautifulSoup(html, "html.parser"), data) if "figures row" in e] == []
-    assert check_figures_row(BeautifulSoup(html, "html.parser"), data) == []
-    stale = html.replace(note, "Counts cover the 3 established state institutes.")
-    errors = check_figures_row(BeautifulSoup(stale, "html.parser"), data)
-    assert any("(i) reading" in e and note in e for e in errors)
-    assert not any("matched 0" in e for e in errors), errors
 
 
 @pytest.mark.parametrize("value", [8_000_000, 8_020_000, 5_990_000, 10_000_000, 95_000, 1_000_000_000, 640_000, 9_950_000])
@@ -444,31 +426,10 @@ def test_budget_median_over_a_bound_keeps_it_and_rounds_towards_it():
     assert counts(rows)["budget"]["median"] == "up to EUR 8.5m"  # an upper bound rounds up
     rows[2]["display"]["funding_records"]["x"]["amount_qualifier"] = "about"
     assert counts(rows)["budget"]["median"] == "EUR 8.4m"  # about is not a bound
-    # The gate expects the same text and rejects the unbounded one.
-    rows[2]["display"]["funding_records"]["x"]["amount_qualifier"] = "at_most"
-    for row in rows:
-        row["display"]["funding_records"]["x"]["display"] = {"value": "EUR 1.0m"}
-    data = {"institutes": rows, "jurisdictions": [{"id": key, "name": key, "kind": "state"} for key in "ABCD"]}
-    # A ceiling carries the tooltip that says why it can sit above its bar (site/index.html MEDIAN_CEILING).
-    tipped = lambda budget, tip=True: f'<abbr class="g" data-exp="{MEDIAN_CEILING}">{page_currency(budget)}</abbr>' if tip and budget.startswith("up to") else page_currency(budget)  # noqa: E731
-    figures = lambda budget, tip=True: BeautifulSoup(  # noqa: E731
-        '<div id="figures"><div class="figure"><b>' + tipped(budget, tip) + '</b><span>median annual budget of 4 institutes. D EUR 1.0m.</span></div>'
-        '<div class="figure"><b>0</b><span>x</span></div><div class="figure"><b>0 of 0</b><span>established institutes publish no budget.</span></div></div>' + budget_cards(data),
-        "html.parser",
-    )
-    def budget_errors(soup):
-        errors = check_figures_row(soup, data)
-        assert not any("matched 0" in e for e in errors), errors
-        return [e for e in errors if e.startswith("budget median")]
-    assert budget_errors(figures("up to EUR 8.5m")) == []
-    assert budget_errors(figures("up to EUR 8.5m", tip=False)) == [page_currency(f"budget median 'up to EUR 8.5m' is a ceiling but lacks the tooltip {MEDIAN_CEILING!r}")]
-    assert budget_errors(figures("EUR 8.4m")) == [page_currency("budget median figure 'EUR 8.4m' differs from the data median 'up to EUR 8.5m'")]
     # A lower bound rounds down.
     rows[2]["display"]["funding_records"]["x"].update(amount_qualifier="at_least", annual_amount=8_920_000, eur_per_year_est=8_920_000)
     # (8,020,000 + 8,920,000) / 2 = 8,470,000: half up 8.5m, floor 8.4m.
     assert counts(rows)["budget"]["median"] == "at least EUR 8.4m"
-    assert budget_errors(figures("at least EUR 8.4m")) == []
-    assert budget_errors(figures("EUR 8.5m")) == [page_currency("budget median figure 'EUR 8.5m' differs from the data median 'at least EUR 8.4m'")]
 
 
 def test_median_bound_needs_one_direction():
@@ -496,42 +457,79 @@ def test_current_year_allocation_names_its_own_year(period, start, end, expected
     assert funding_label(record, annual=False, context=False)[1] == ["multi-year", period + " (announced)"]
 
 
-def test_figures_note_counts_established_state_institutes():
-    from scripts.check_page import check_figures_row
+def gate_errors(soup, data=None):
+    errors = check_figures_row(soup, live_data() if data is None else data)
+    assert not any("matched 0" in e for e in errors), errors
+    return errors
 
-    rows = [institute("a", "A", 1_000_000, 31), institute("b", "B", 1_000_000, 31)]
-    for row in rows:
-        row["display"]["funding_records"]["x"]["display"] = {"value": "EUR 1.0m"}
-    data = {"institutes": rows, "jurisdictions": [{"id": key, "name": key, "kind": "state"} for key in "AB"]}
-    html = str(figures_row("EUR 1.0m", "EUR 1.0m", "31", "31", data))
-    assert check_figures_row(BeautifulSoup(html, "html.parser"), data) == []
-    wrong = html.replace("the 2 established", "the 11 established")
-    errors = check_figures_row(BeautifulSoup(wrong, "html.parser"), data)
-    assert any("does not end with one (i)" in e for e in errors)
-    assert not any("matched 0" in e for e in errors), errors
-    missing = BeautifulSoup(html, "html.parser")
-    missing.select_one("#figures-scope").decompose()
-    errors = check_figures_row(missing, data)
-    assert any("does not end with one (i)" in e for e in errors)
-    assert not any("matched 0" in e for e in errors), errors
-    moved = BeautifulSoup(html, "html.parser")
-    mark = moved.select_one("#figures-scope").extract()
-    moved.select("#figures > .figure")[1].insert(0, mark)  # in the staff figure, not at the end of the row
-    errors = check_figures_row(moved, data)
-    assert any("does not end with one (i)" in e for e in errors)
-    assert not any("matched 0" in e for e in errors), errors
-    rows[1]["status"] = "planned"  # a planned institute's budget in the medians would make the note false
-    errors = check_figures_row(BeautifulSoup(html.replace("0 of 2", "0 of 1").replace("the 2 established", "the 1 established"), "html.parser"), data)
-    assert any("not established (b)" in e for e in errors)
-    assert not any("matched 0" in e for e in errors), errors
+
+def test_figures_row_gate_accepts_the_hand_worked_row():
+    assert gate_errors(figures_row()) == []
+
+
+@pytest.mark.parametrize(("change", "message"), [
+    ({"budget": "EUR 6–8m"}, "differs from the data's typical range"),  # the US ceiling rounded down
+    ({"budget": "EUR 6.0–8.9m"}, "differs from the data's typical range"),
+    ({"budget": "EUR 6–110m"}, "differs from the data's typical range"),  # the highest is not in the range
+    ({"budget": "up to EUR 6–9m"}, "carries a bound word"),
+    ({"staff": "~29–38"}, "carries a bound word"),
+    ({"staff": "29–34"}, "differs from the data's typical range"),
+    ({"budget_top": "UK highest at ~EUR 110m."}, "budget figure text"),
+    ({"staff_top": "US 34."}, "staff figure text"),
+    ({"budget_note": BUDGET_NOTE.replace("US up to ~EUR 8.9m", "US ~EUR 8.9m")}, "budget figure does not carry one (i)"),  # the ceiling keeps "up to" in the list
+    ({"budget_note": BUDGET_NOTE.split(" Japan")[0]}, "budget figure does not carry one (i)"),  # Japan's sentence kept
+    ({"budget_note": BUDGET_NOTE.replace("of the 7", "of the 11")}, "budget figure does not carry one (i)"),
+    ({"staff_note": STAFF_NOTE.replace("Japan 31, US 34", "US 34, Japan 31")}, "staff figure does not carry one (i)"),  # ascending order
+])
+def test_figures_row_gate_mutations(change, message):
+    errors = gate_errors(figures_row(**change))
+    assert any(message in e for e in errors), errors
+
+
+def test_figures_row_gate_places_each_info_after_where_published():
+    soup = figures_row()
+    soup.select_one("#staff-scope").decompose()
+    assert any("staff figure does not carry one (i)" in e for e in gate_errors(soup))
+    soup = figures_row()
+    mark = soup.select_one("#figures-scope").extract()
+    soup.select_one("#figures > .figure em").append(mark)  # after the highest, not after "where published."
+    assert any("budget figure does not carry one (i)" in e for e in gate_errors(soup))
+    soup = figures_row()
+    soup.select("#figures > .figure")[0].select_one("em").decompose()
+    assert any("budget" in e for e in gate_errors(soup))
+
+
+def test_figures_row_gate_counts_tiles_and_established_inputs():
+    soup = figures_row()
+    soup.select_one("#figures").append(BeautifulSoup('<div class="figure"><b>5 of 11</b><span>established institutes publish no budget.</span></div>', "html.parser"))
+    assert gate_errors(soup) == ["figures row has 3 figures, expected budget and staff"]
+    rows = live_rows()
+    next(r for r in rows if r["id"] == "ca")["status"] = "planned"
+    errors = gate_errors(figures_row(budget_note=BUDGET_NOTE.replace("of the 7", "of the 6")), live_data(rows))
+    assert any("not established (ca)" in e for e in errors), errors
+
+
+@pytest.mark.parametrize(("left", "sentence"), [
+    ([("JP", "annual", "adopted")], " Japan's budget is not for the reference year, so it is not compared."),
+    ([("JP", "one_off", "adopted"), ("FR", "one_off", "adopted")], " The budgets of France and Japan are one-off amounts, so they are not compared."),
+    ([("JP", "annual", "proposed"), ("FR", "one_off", "adopted")], " The budgets of France and Japan are not compared."),
+])
+def test_figures_row_gate_names_budgets_shown_but_not_compared(left, sentence):
+    rows = [r for r in live_rows() if r["jurisdiction_id"] not in ("JP", "FR")]
+    for jid, kind, commitment in sorted(left, key=lambda x: x[0]):
+        row = institute(jid.lower(), jid, staff=31 if jid == "JP" else None, staff_qualifier="exact")
+        row["display"].update(budget="y", funding_records={"y": {"kind": kind, "commitment": commitment, "display": {"value": "EUR 1.0m"}}})
+        rows.append(row)
+    note = BUDGET_NOTE.split(" Japan")[0].replace("of the 7", f"of the {len(rows)}") + sentence
+    assert gate_errors(figures_row(budget_note=note, staff_note=STAFF_NOTE.replace("of the 7", f"of the {len(rows)}")), live_data(rows)) == []
 
 
 def test_figures_note_layout_mutations():
     from scripts.check_page import figures_note_layout_errors
 
-    assert figures_note_layout_errors({"visible": True}) == []
-    assert figures_note_layout_errors(None) == ["figures row: counts (i) missing"]
-    assert any("not visible" in e for e in figures_note_layout_errors({"visible": False}))
+    assert figures_note_layout_errors([{"visible": True}, {"visible": True}]) == []
+    assert figures_note_layout_errors([None, {"visible": True}]) == ["figures row: (i) figures-scope missing"]
+    assert figures_note_layout_errors([{"visible": True}, {"visible": False}]) == ["figures row: (i) staff-scope is not visible"]
 
 
 def test_first_output_line_guards():

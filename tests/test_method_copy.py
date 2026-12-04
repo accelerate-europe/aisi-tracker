@@ -288,11 +288,11 @@ def test_gate_omits_summary_already_shown_as_definition(tmp_path):
     assert "Method summary brief: reader copy differs" in check_method_pages(page, data, tmp_path)
 
 
-def test_gate_requires_the_median_exception_wherever_tilde_is_explained(tmp_path):
-    from scripts.check_page import MEDIAN_EXCEPTION, READER_MEDIAN_EXCEPTION, check_method_pages
+def test_gate_requires_the_range_exception_wherever_tilde_is_explained(tmp_path):
+    from scripts.check_page import RANGE_EXCEPTION, READER_RANGE_EXCEPTION, check_method_pages
 
     data = {"dataset": fixture()}
-    data["dataset"]["method"][1]["text"] = f"Rounding: ~ marks a rounded figure, {MEDIAN_EXCEPTION}."
+    data["dataset"]["method"][1]["text"] = f"Rounding: ~ marks a rounded figure, {RANGE_EXCEPTION}."
     page = (
         '<details id="method-details"><ul id="rules"><li id="method-summary-brief"><span class="method-copy">A summary.</span> '
         '<a href="method.html#first">Full rule</a></li></ul><a href="method.html">Full method</a></details>'
@@ -302,8 +302,8 @@ def test_gate_requires_the_median_exception_wherever_tilde_is_explained(tmp_path
     assert check_method_pages(page, data, tmp_path) == []
     data["dataset"]["method"][1]["text"] = "Rounding: ~ marks a rounded figure."
     (tmp_path / "method.html").write_text(full_method_page(data["dataset"], ""), encoding="utf-8")
-    assert check_method_pages(page, data, tmp_path) == [f"Full method rule internal: says what ~ marks without '{MEDIAN_EXCEPTION}'"]
+    assert check_method_pages(page, data, tmp_path) == [f"Full method rule internal: says what ~ marks without '{RANGE_EXCEPTION}'"]
     data["dataset"]["method_summaries"][0]["summary"] = "~ marks rounded figures."
-    assert f"Method summary brief: says what ~ marks without '{READER_MEDIAN_EXCEPTION}'" in check_method_pages(page.replace("A summary.", "~ marks rounded figures."), data, tmp_path)
-    data["dataset"]["method_summaries"][0]["summary"] = f"~ marks rounded figures, {READER_MEDIAN_EXCEPTION}."
+    assert f"Method summary brief: says what ~ marks without '{READER_RANGE_EXCEPTION}'" in check_method_pages(page.replace("A summary.", "~ marks rounded figures."), data, tmp_path)
+    data["dataset"]["method_summaries"][0]["summary"] = f"~ marks rounded figures, {READER_RANGE_EXCEPTION}."
     assert not [e for e in check_method_pages(page, data, tmp_path) if e.startswith("Method summary brief: says what ~ marks")]

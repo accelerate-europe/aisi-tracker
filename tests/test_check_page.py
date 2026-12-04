@@ -1606,24 +1606,16 @@ def test_interval_output_allows_absent_full_cards_for_none_identified():
 
 @pytest.fixture
 def figures_case():
-    # Reuse the existing small figure inputs and their matching budget cards.
-    from test_figures import figures_row, institute
+    # The hand-worked live-shaped figures row and its data.
+    from test_figures import figures_row, live_data
 
-    rows = [institute('a', 'A', 1_000_000, 31), institute('b', 'B', 1_000_000, 31)]
-    for row in rows:
-        row['display']['funding_records']['x']['display'] = {'value': 'EUR 1.0m'}
-    data = {'institutes': rows, 'jurisdictions': [{'id': key, 'name': key, 'kind': 'state'} for key in 'AB']}
-    soup = figures_row('EUR 1.0m', 'EUR 1.0m', '31', '31', data)
-    return soup, data
+    return figures_row(), live_data()
 
 
 @pytest.mark.parametrize('selector, message', [
     ('#figures > .figure', '#figures > .figure'),
     ('#figures > .figure b', '#figures > .figure:nth-child(1) b'),
     ('#figures > .figure > span', '#figures > .figure:nth-child(1) span'),
-    ('.card', '.card[data-j="A"] .row[data-track="9"] .v'),
-    ('.row', '.card[data-j="A"] .row[data-track="9"] .v'),
-    ('.v', '.card[data-j="A"] .row[data-track="9"] .v'),
 ])
 def test_figures_row_rejects_empty_selections(figures_case, selector, message):
     soup, data = figures_case

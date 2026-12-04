@@ -953,27 +953,27 @@ def test_format_fixture_is_independent_of_input_exchange_rates(dataset):
 
 
 def figures_note(institutes):
-    """Run the page's figures-row block in Node on a synthetic dataset; return the (i) text it builds."""
+    """Run the page's figures-row block in Node on a synthetic dataset; return the budget (i) text it builds."""
     source = PAGE.read_text()
     start = source.index("    // Figures below the map:")
     block = source[start : source.index("    m.display.developments.forEach", start)]
     stub = r"""
-function el(tag,cls,text){return {children:[],textContent:text||'',appendChild(c){this.children.push(c);return c;},querySelector(){return this;},get lastChild(){return this.children[this.children.length-1]||this;}};}
+function el(tag,cls,text){return {children:[],textContent:text||'',appendChild(c){this.children.push(c);return c;},querySelector(){return this;},get lastChild(){return this.children[this.children.length-1];}};}
 const document={createTextNode:t=>el('text','',t)};
-const box=el('div'); const $=()=>box; let note=null;
-function info(text){note=text;return el('button');}
-function infoAfterText(){} function term(t){return document.createTextNode(t);}
-const MEDIAN_CEILING='x';
+const box=el('div'); const $=()=>box; const notes={};
+function info(text,id){notes[id]=text;return el('button');}
+function infoAfterText(){}
 """
     jurisdictions = {i["jurisdiction_id"]: {"id": i["jurisdiction_id"], "name": i.pop("name"), "kind": "state"} for i in institutes}
+    budget = {"n": 2, "typical": "EUR 6–9m", "highest": "EUR 9.0m", "highest_jurisdiction_id": "AA", "published": [{"jurisdiction_id": "AA", "value": "EUR 9.0m"}, {"jurisdiction_id": "BB", "value": "up to EUR 6.0m"}]}
     script = (
         stub
         + currency_helpers(source)
         + "const J=" + json.dumps(jurisdictions) + ";\n"
         + "const d={institutes:" + json.dumps(institutes) + "};\n"
-        + "const m={display:{counts:{}}};\n"
+        + "const m={display:{counts:{budget:" + json.dumps(budget) + "}}};\n"
         + block
-        + "\nconsole.log(JSON.stringify(note));"
+        + "\nconsole.log(JSON.stringify(notes['figures-scope']));"
     )
     result = subprocess.run(["node"], input=script, text=True, capture_output=True)
     assert result.returncode == 0, result.stderr
@@ -991,21 +991,24 @@ def compared(jid, name):
         "budget": "g", "comparison_funding": "g", "funding_records": {"g": {"kind": "annual", "commitment": "adopted"}}}}
 
 
+PUBLISHED = "Published by 2 of the {n} established institutes: Alpha €9.0m, Beta up to €6.0m."
+
+
 @pytest.mark.parametrize(
     "institutes,note",
     [
-        ([compared("AA", "Alpha"), compared("BB", "Beta")], "Counts cover the 2 established state institutes."),
-        ([compared("AA", "Alpha"), leftover("JP", "Japan")], "Counts cover the 2 established state institutes. Japan's budget is a one-off amount, so it counts neither in the budget median nor among those with no budget."),
-        ([leftover("GB", "United Kingdom", commitment="proposed")], "Counts cover the 1 established state institutes. UK's budget is a proposal, so it counts neither in the budget median nor among those with no budget."),
-        ([leftover("JP", "Japan"), leftover("KR", "Korea"), leftover("NO", "Norway")],
-         "Counts cover the 3 established state institutes. The budgets of Japan, Korea and Norway are one-off amounts, so they count neither in the budget median nor among those with no budget."),
-        ([leftover("JP", "Japan"), leftover("SE", "Sweden", kind="annual", commitment="proposed")],
-         "Counts cover the 2 established state institutes. The budgets of Japan and Sweden are not compared, so they count neither in the budget median nor among those with no budget."),
-        ([leftover("JP", "Japan"), leftover("FI", "Finland", kind="annual")],
-         "Counts cover the 2 established state institutes. The budgets of Japan and Finland are not compared, so they count neither in the budget median nor among those with no budget."),
+        ([compared("AA", "Alpha"), compared("BB", "Beta")], PUBLISHED.format(n=2)),
+        ([compared("AA", "Alpha"), compared("BB", "Beta"), leftover("JP", "Japan")], PUBLISHED.format(n=3) + " Japan's budget is a one-off amount, so it is not compared."),
+        ([compared("AA", "Alpha"), compared("BB", "Beta"), leftover("GB", "United Kingdom", commitment="proposed")], PUBLISHED.format(n=3) + " UK's budget is a proposal, so it is not compared."),
+        ([compared("AA", "Alpha"), compared("BB", "Beta"), leftover("JP", "Japan"), leftover("KR", "South Korea"), leftover("NO", "Norway")],
+         PUBLISHED.format(n=5) + " The budgets of Japan, Korea and Norway are one-off amounts, so they are not compared."),
+        ([compared("AA", "Alpha"), compared("BB", "Beta"), leftover("JP", "Japan"), leftover("SE", "Sweden", kind="annual", commitment="proposed")],
+         PUBLISHED.format(n=4) + " The budgets of Japan and Sweden are not compared."),
+        ([compared("AA", "Alpha"), compared("BB", "Beta"), leftover("JP", "Japan"), leftover("FI", "Finland", kind="annual")],
+         PUBLISHED.format(n=4) + " The budgets of Japan and Finland are not compared."),
     ],
 )
-def test_figures_note_names_the_institutes_outside_both_budget_numbers(institutes, note):
+def test_figures_note_lists_published_values_and_budgets_not_compared(institutes, note):
     assert figures_note(institutes) == note
 
 

@@ -755,7 +755,7 @@
                 "headcount"
               ],
               "additionalProperties": false,
-              "description": "Median and highest figures for the page's counts row, rounded to two significant figures by one rule; null when fewer than two institutes qualify. Budget uses the institutes with a comparable annual figure for the reference year; headcount uses state institutes with a published staff total.",
+              "description": "The page's counts row: the typical range over every published figure but the highest, the highest, every published figure in ascending order, and the median (downloads only); null when fewer than three institutes qualify (dataset.method budget-ratios). Budget uses the institutes with a comparable annual figure for the reference year; headcount uses state institutes with a published staff total.",
               "properties": {
                 "budget": {
                   "$ref": "#/$defs/count_summary"
@@ -2904,15 +2904,21 @@
           "type": "object",
           "required": [
             "n",
+            "typical",
             "median",
             "highest",
-            "highest_jurisdiction_id"
+            "highest_jurisdiction_id",
+            "published"
           ],
           "additionalProperties": false,
           "properties": {
             "n": {
               "type": "integer",
-              "minimum": 2
+              "minimum": 3
+            },
+            "typical": {
+              "type": "string",
+              "description": "Lowest to highest of the published figures but the highest, without a bound word: budgets in whole millions of euros, staff at two significant figures."
             },
             "median": {
               "type": "string"
@@ -2922,6 +2928,26 @@
             },
             "highest_jurisdiction_id": {
               "type": "string"
+            },
+            "published": {
+              "type": "array",
+              "description": "Every published figure as shown on its card, in ascending order, then by institute ID.",
+              "items": {
+                "type": "object",
+                "required": [
+                  "jurisdiction_id",
+                  "value"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "jurisdiction_id": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                }
+              }
             }
           }
         },

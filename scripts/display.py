@@ -362,21 +362,37 @@ def median_bound(qualifiers):
     return "at_most" if upper else "at_least" if lower else None
 
 
+def budget_end(row):
+    """A typical-range end for a budget (dataset.method budget-ratios): whole millions of euros, a bound rounding the way that keeps it true."""
+    return Decimal(str(row[0])).scaleb(-6).quantize(Decimal(1), rounding=bound_rounding(row[4]))
+
+
+def staff_end(row):
+    """A typical-range end for staff: two significant figures (round2)."""
+    return round2(row[0], row[4])
+
+
 def summary_figures(data):
-    """Median and highest budget and staff figures for the counts row, from the sets the page already charts."""
+    """The counts row's budget and staff figures, from the sets the page already charts: the typical range over every
+    published value but the highest (no bound word), the highest, every published value in ascending order, and the median (downloads only)."""
     jurisdictions = {j["id"]: j for j in data.get("jurisdictions", [])}
     rates = {r["currency"]: r["eur_per_unit"] for r in data.get("dataset", {}).get("exchange_rates", [])}
 
-    def summary(rows, text):
-        # rows: (value, jurisdiction id, institute id, shown text of that value)
-        if len(rows) < 2:
+    def summary(rows, text, end, typical):
+        # rows: (value, jurisdiction id, institute id, shown text of that value, qualifier)
+        if len(rows) < 3:  # a range needs two values besides the highest
             return None
-        top = max(rows, key=lambda r: (r[0], r[2]))
+        rows = sorted(rows, key=lambda r: (r[0], r[2]))
+        low, high = end(rows[0]), end(rows[-2])
+        if low >= high:  # bound rounding can meet or cross the ends
+            raise ValueError(f"typical range ends {low} and {high} meet or cross; dataset.method has no rule for it")
         return {
             "n": len(rows),
+            "typical": typical.format(low=low, high=high),
             "median": text(median(r[0] for r in rows)),
-            "highest": top[3],
-            "highest_jurisdiction_id": top[1],
+            "highest": rows[-1][3],
+            "highest_jurisdiction_id": rows[-1][1],
+            "published": [{"jurisdiction_id": r[1], "value": r[3]} for r in rows],
         }
 
     budgets, staff, bounds = [], [], set()
@@ -389,7 +405,7 @@ def summary_figures(data):
         if record and record.get("eur_per_year_est") is not None:
             value = display_annual_amount(record, rates)
             text = funding_label(record, annual=True, rates=rates)[0].split(" (")[0]
-            budgets.append((value, institute["jurisdiction_id"], institute["id"], text))
+            budgets.append((value, institute["jurisdiction_id"], institute["id"], text, record.get("amount_qualifier")))
             bounds.add(record.get("amount_qualifier"))
         record = shown["staff_records"].get(shown["total_staff"])
         if record and record.get("total") is not None:
@@ -399,12 +415,13 @@ def summary_figures(data):
                     institute["jurisdiction_id"],
                     institute["id"],
                     record["display"]["total"],
+                    record.get("total_qualifier"),
                 )
             )
     bound = median_bound(bounds)
     return {
-        "budget": summary(budgets, lambda v: AMOUNT_PREFIX.get(bound, "") + "EUR " + money(round2(v, bound))),
-        "headcount": summary(staff, lambda v: format(round2(v), ",")),
+        "budget": summary(budgets, lambda v: AMOUNT_PREFIX.get(bound, "") + "EUR " + money(round2(v, bound)), budget_end, "EUR {low}–{high}m"),
+        "headcount": summary(staff, lambda v: format(round2(v), ","), staff_end, "{low:,}–{high:,}"),
     }
 
 
