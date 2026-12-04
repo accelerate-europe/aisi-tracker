@@ -1,0 +1,23 @@
+
+.cp-key { margin: 0 0 var(--sp-2); }
+.cp-key .row { padding: var(--sp-1) 0; }
+.cp-key .v sup a, .cp-points sup a, .cp-table sup a { text-decoration: none; }
+.cp-points { list-style: none; padding: 0; margin: 0 0 var(--sp-4); max-width: 52rem; font: var(--type-body); }
+.cp-points li { padding: var(--sp-2) 0 var(--sp-2) var(--sp-4); border-left: var(--rule-strong) solid var(--line); margin-bottom: var(--sp-3); }
+.cp-points b { font-weight: var(--weight-emphasis); }
+.cp-cite { font-size: .75em; line-height: 0; margin-left: .1em; }
+.cp-srcs { font: var(--type-meta); margin: 0 0 var(--sp-4); }
+.cp-srcs summary { cursor: pointer; color: var(--muted); }
+.cp-srclist { margin: var(--sp-2) 0 0; padding-left: var(--sp-5); }
+.cp-srclist li { margin: var(--sp-1) 0; }
+.cp-srclist li:target { background: var(--surface); }
+.cp-table .cp-group th { font: var(--type-label); font-size: var(--size-meta); padding-top: var(--sp-4); color: var(--ink); }
+.cp-fn .cp-count { text-align: right; color: var(--muted); white-space: nowrap; padding-right: var(--sp-3); width: auto; }
+.cp-gaprow > * { background: var(--surface); }
+.cp-gaprow > th { box-shadow: inset var(--rule-strong) 0 0 var(--ink); padding-left: var(--sp-3); }
+.cp-gapflag { display: block; font: var(--type-meta); font-weight: var(--weight-emphasis); color: var(--ink); }
+.cp-fnsum { display: block; color: var(--muted); max-width: 22rem; margin-top: var(--sp-1); }
+.cp-outputs { list-style: none; padding: 0; margin: 0; }
+.cp-outputs li { margin: 0 0 var(--sp-2); }
+.cp-outputs .small { display: block; color: var(--muted); }
+@media print { .cp-srcs:not([open]) .cp-srclist { display: block; } }
