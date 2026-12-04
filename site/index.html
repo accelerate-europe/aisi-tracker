@@ -675,7 +675,7 @@ main section.first { display: flex; flex-direction: column; gap: var(--sp-5); bo
 .quote-body { margin: var(--sp-2) 0 0; }
 .quote-excerpt + .quote-excerpt { margin-top: var(--sp-3); }
 .quote-anchor, .quote .reread, .claim > .reread { display: block; font: var(--type-meta); color: var(--muted); }
-.quote-original { display: block; margin-top: var(--sp-1); } /* the translated quote's original, muted, below it (Naming) */
+.quote-original, .quote-anchor > .anchor-copy { display: block; margin-top: var(--sp-1); } /* the translated quote's original, muted, below it (Naming) */
 .srcs ol { padding-left: 0; list-style-position: inside; } /* markers stay inside the panel; wrapped source text shares its left edge */
 .two > .prose-panel > ul { padding-left: 0; list-style-position: inside; } /* narrative items start on the shared text axis, including their markers */
 .correction { color: var(--muted); display: inline-block; width: fit-content; min-height: var(--hit); }
@@ -2053,9 +2053,11 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         if (named) { // the other copy's title, in the quote fold's detail layer: English, then the original muted (Naming)
           var title = el("span", "source-title", named.title_en || named.title);
           if (!named.title_en && named.language && named.language !== "en") title.lang = named.language; // the page is lang="en"
-          line.appendChild(document.createTextNode(" (")); line.appendChild(title);
-          if (named.title_en) { line.appendChild(document.createTextNode(" ")); line.appendChild(originalNote(named.title, named.language)); }
-          line.appendChild(document.createTextNode(")"));
+          // After a translated quote's muted original (a block), the copy's title takes its own line, so no line of the anchor spans that block.
+          var holder = a.gloss ? line.appendChild(el("span", "anchor-copy")) : line;
+          holder.appendChild(document.createTextNode(holder === line ? " (" : "(")); holder.appendChild(title);
+          if (named.title_en) { holder.appendChild(document.createTextNode(" ")); holder.appendChild(originalNote(named.title, named.language)); }
+          holder.appendChild(document.createTextNode(")"));
         }
         block.appendChild(line);
       });
