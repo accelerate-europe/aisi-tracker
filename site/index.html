@@ -368,6 +368,7 @@ a.ico::before { position: static; transform: none; min-height: 0; }
 .group-nav a:focus-visible, .group-nav a.active, .view-switch button[aria-pressed="false"]:focus-visible { color: var(--ink); text-decoration-line: none; }
 @media (hover: hover) { .group-nav a:hover, .view-switch button[aria-pressed="false"]:hover { color: var(--ink); text-decoration-line: none; } }
 .group-nav a.active::after, .view-switch button[aria-pressed="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: var(--rule-strong); background: var(--ink); }
+.group-nav a { padding-bottom: var(--sp-1); } /* like the bar's tabs: below the text a fixed space, so the marker keeps the bar's distance as the type grows */
 .group-nav a.active::after { bottom: calc(-1 * var(--sp-1)); } /* Lines: on the row's base line, the hairline it draws once stuck */
 .view-switch { font: var(--type-meta); color: var(--muted); }
 .view-switch button { position: relative; padding: 0; border: 0; border-radius: 0; background: none; font: inherit; cursor: pointer; white-space: nowrap; }
