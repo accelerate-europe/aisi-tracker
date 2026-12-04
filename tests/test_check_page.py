@@ -863,25 +863,26 @@ WORDS = {"single_point_of_contact": "single point of contact", "market_surveilla
 
 
 @pytest.mark.parametrize("linked", [False, True])
-def test_institute_local_name_is_the_complete_names_tooltip(linked):
+def test_institute_name_is_english_only_in_summary_text(linked):
+    """Originals by layer (Naming, owner, 4 Dec 2026): the card's Institute name shows no name_local, on hover or in text."""
     data = _names_data()
     data["institutes"][0]["name_local"] = "Institut local"
     shown = "AI Security Institute (United Kingdom)"
     soup = BeautifulSoup(_names_html(), "html.parser")
     value = soup.select_one('#c-gb .v')
-    tag = 'a href="https://example.org/institute"' if linked else 'span tabindex="0"'
+    tag = 'a href="https://example.org/institute"' if linked else 'span'
     end = 'a' if linked else 'span'
     value.clear()
-    value.append(BeautifulSoup(f'<{tag} class="original-text" aria-description="Institut local">{shown}</{end}>', "html.parser"))
+    value.append(BeautifulSoup(f'<{tag}>{shown}</{end}>', "html.parser"))
     html = str(soup)
     assert check_page.check_institute_names(html, data) == []
     for broken in (
-        html.replace('aria-description="Institut local"', 'aria-description="Wrong original"'),
-        html.replace('aria-description="Institut local"', 'aria-description="Institut local" data-tip="Wrong override"'),
-        html.replace('href="https://example.org/institute"' if linked else 'tabindex="0"', ''),
-        html.replace('class="original-text"', 'class="old-route"'),
+        html.replace(f'>{shown}<', f' class="original-text" aria-description="Institut local">{shown}<'),  # the former tip route
+        html.replace(f'>{shown}<', f' aria-description="Institut local">{shown}<'),
+        html.replace(f'<span>{shown}<', f'<span tabindex="0">{shown}<') if not linked else html.replace(f'>{shown}<', f'><span tabindex="0">{shown}</span><'),  # a focus stop alone
+        html.replace(f'>{shown}</{end}>', f'>{shown}</{end}> <span class="original small">Institut local</span>'),  # a detail-layer line in summary text
     ):
-        assert any('Institute: the shown name must carry name_local' in e for e in check_page.check_institute_names(broken, data))
+        assert any('Institute: summary text shows the English name alone' in e for e in check_page.check_institute_names(broken, data))
     data['institutes'][0]['name_local'] = shown
     assert check_page.check_institute_names(_names_html(), data) == []
 
@@ -906,7 +907,7 @@ def _authority(name, roles="market-surveillance authority, proposed", original="
             f'{det}</li>')
 
 
-def _fold_html(roles="market-surveillance authority, proposed", det='<span class="det">Proposed market authority.</span>', original=True, label="AI Act authorities", extra=""):
+def _fold_html(roles="market-surveillance authority, proposed", det='<span class="det">Proposed market authority.</span>', original=False, label="AI Act authorities", extra=""):
     orig = 'Комисия за финансов надзор' if original else ""
     return (
         '<details class="card mini" id="c-bg" data-j="BG"><summary><span class="name">Bulgaria</span></summary>'
@@ -921,16 +922,17 @@ def test_nonidentified_folds_pass_and_fail_on_each_rule():
     assert check_page.check_nonidentified_folds(_fold_html(), data) == []
     assert check_page.check_nonidentified_folds(_fold_html(label="Authorities under the AI Act"), data) == []  # the owner may reword a heading
     assert any("heading is empty" in e for e in check_page.check_nonidentified_folds(_fold_html(label=" "), data))
-    assert any("original name in a focusable tooltip" in e for e in check_page.check_nonidentified_folds(_fold_html(original=False), data))
-    for broken in (_fold_html().replace('tabindex="0"', ''), _fold_html().replace('aria-description="Комисия за финансов надзор"', 'aria-description="Wrong original"')):
-        assert any("original name in a focusable tooltip" in e for e in check_page.check_nonidentified_folds(broken, data))
+    # Originals by layer: summary text shows the English name alone; a restored tip or focus stop fails.
+    for broken in (_fold_html(original=True), _fold_html().replace("<span>Financial", '<span aria-description="Комисия за финансов надзор">Financial'),
+                   _fold_html().replace("<span>Financial", '<span tabindex="0">Financial')):
+        assert any("summary text shows the English name alone" in e for e in check_page.check_nonidentified_folds(broken, data))
     assert any("does not name its roles" in e for e in check_page.check_nonidentified_folds(_fold_html(roles="market surveillance, proposed"), data))
     assert any("no inline citation" in e for e in check_page.check_nonidentified_folds(_fold_html().replace('<a class="cn">1</a>', "", 1), data))
     assert any("role text is nowhere" in e for e in check_page.check_nonidentified_folds(_fold_html(det=""), data))
     assert any("removed" in e for e in check_page.check_nonidentified_folds(_fold_html().replace("</summary>", '</summary><p class="related">Listed.</p>'), data))
     gone = {"jurisdictions": [{"id": "BG", "status": "none_identified", "europe_scope": True}], "dataset": {}}
     assert any("entry is missing" in e for e in check_page.check_nonidentified_folds("<ul id='rules'></ul>", gone))
-    alone = _fold_html(original=False).replace("Financial Supervision Commission<", "Комисия за финансов надзор<")
+    alone = _fold_html().replace("Financial Supervision Commission<", "Комисия за финансов надзор<")
     assert check_page.check_nonidentified_folds(alone, data)  # wrong rendered name still blocks
     data["jurisdictions"][0]["related_bodies"][0].pop("name_en")
     assert check_page.check_nonidentified_folds(alone, data) == []  # untranslated names stand as they are
@@ -942,11 +944,11 @@ def test_authority_line_read_across_its_glued_last_word(space):
     data = _fold_data()
     body = data["jurisdictions"][0]["related_bodies"][0]
     body.update(designation_state="designated", designation_basis="law")
-    glued = (f'<li><span class="body-name"><span class="original-text" aria-description="Комисия за финансов надзор" tabindex="0">Financial Supervision Commission</span><span class="body-roles">: market-surveillance authority, designated{space}by{space}'
+    glued = (f'<li><span class="body-name"><span>Financial Supervision Commission</span><span class="body-roles">: market-surveillance authority, designated{space}by{space}'
              '<span class="cite-glue">law<span class="cites"><a class="cn">1</a></span></span></span></span>'
              '<span class="det">Proposed market authority.</span></li>')
     page = _fold_html().replace(_authority("Financial Supervision Commission", "market-surveillance authority, proposed",
-                                            'Комисия за финансов надзор', '<span class="det">Proposed market authority.</span>'), glued)
+                                            "", '<span class="det">Proposed market authority.</span>'), glued)
     assert glued in page
     assert check_page.check_nonidentified_folds(page, data) == []
     assert any("designated by" in e for e in check_page.check_nonidentified_folds(page.replace(">law<", "><"), data))
@@ -1093,7 +1095,7 @@ def _translated_lead_fixture():
                               "closest_body": {"body_id": "lab"}, "claims": [claim]}],
             "sources": [{"id": "s1", "language": "de", "excerpts": [{"text": "prüft Modelle", "gloss": "tests models",
                          "supports": ["/jurisdictions/0/claims/0/text"]}]}]}
-    quote = '<span class="quotation"><span class="quote-text" tabindex="0" aria-description="prüft Modelle">"tests models"</span></span>'
+    quote = '<span class="quotation"><span class="quote-text">"tests models"</span></span>'  # summary text: the translation alone (Naming)
     marker = '<span class="small translation"> translated from German</span>'
     cites = '<span class="cites"><a class="cn" data-source-id="s1">1</a></span>'
     html = (f'<details id="c-xx"><div class="claim" data-claim-id="lead"><span class="claim-text">It says it {quote} with them.{cites}</span>'
@@ -1101,15 +1103,15 @@ def _translated_lead_fixture():
     return data, html, quote, marker, cites
 
 
-def test_quote_translation_sentence_has_no_marker_and_keeps_original_with_citation_glue():
+def test_quote_translation_sentence_has_no_marker_and_shows_the_translation_alone_with_citation_glue():
     data, html, _, _, cites = _translated_lead_fixture()
     assert check_page.check_claim_cards(html, data) == []
     glued = html.replace("them." + cites, '<span class="cite-glue">them.' + cites + '</span>')
     assert check_page.check_claim_cards(glued, data) == []
 
 
-@pytest.mark.parametrize("placement", ["inside-quote", "sentence-end", "after-citations", "missing-original", "missing-focus"])
-def test_quote_translation_rejects_sentence_markers_or_unreachable_original(placement):
+@pytest.mark.parametrize("placement", ["inside-quote", "sentence-end", "after-citations", "original-tip", "focus-stop", "original-line"])
+def test_quote_translation_rejects_sentence_markers_or_an_original_in_summary_text(placement):
     data, html, quote, marker, cites = _translated_lead_fixture()
     if placement == "inside-quote":
         html = html.replace(quote, quote[:-7] + marker + "</span>")
@@ -1117,10 +1119,12 @@ def test_quote_translation_rejects_sentence_markers_or_unreachable_original(plac
         html = html.replace(cites, marker + cites)
     elif placement == "after-citations":
         html = html.replace(cites, cites + marker)
-    elif placement == "missing-original":
-        html = html.replace(' aria-description="prüft Modelle"', "")
-    else:
-        html = html.replace(' tabindex="0"', "")
+    elif placement == "original-tip":  # the former tip route
+        html = html.replace('<span class="quote-text">', '<span class="quote-text" tabindex="0" aria-description="prüft Modelle">')
+    elif placement == "focus-stop":  # a focus stop alone, with no tip left to show
+        html = html.replace('<span class="quote-text">', '<span class="quote-text" tabindex="0">')
+    else:  # the detail layer's original line inside the claim sentence
+        html = html.replace('"tests models"</span>', '"tests models"</span><span class="original small quote-original" lang="de">"prüft Modelle"</span>')
     assert any("translation" in e or "translated" in e for e in check_page.check_claim_cards(html, data))
 
 
@@ -2708,15 +2712,6 @@ def test_the_staff_fixture_names_its_source_and_quote_for_every_entry():
     assert [e["institute_id"] for e in entries if e["quote"] not in excerpts.get(e["source_id"], [])] == []
 
 
-@pytest.mark.parametrize("body, shown", [
-    ({"name": "Agenzia per la cybersicurezza nazionale (ACN)", "name_en": "National Cybersecurity Agency (ACN)"}, "Agenzia per la cybersicurezza nazionale"),
-    ({"name": "Datatilsynet (DT)", "name_en": "Danish Data Protection Agency"}, "Datatilsynet (DT)"),
-    ({"name": "Komisja (KRiBSI)"}, "Komisja (KRiBSI)"),
-])
-def test_original_name_says_a_shared_abbreviation_once(body, shown):
-    assert check_page.shown_original(body) == shown
-
-
 @pytest.mark.parametrize("space", [" ", "\u00a0"])
 def test_authority_line_states_the_recorded_designation(space):
     data = _fold_data()
@@ -2822,3 +2817,19 @@ def test_form_row_names_the_host(text, errors):
 def test_form_row_without_a_host_name(form, text, errors):
     data = {"institutes": [{"jurisdiction_id": "GB", "host": "Cabinet Office", "legal_form": form, "reports_to": {"name": "Cabinet Office"}}]}
     assert len(check_page.check_form_host(BeautifulSoup(form_card("GB", text), "html.parser"), data)) == errors
+
+
+def test_quote_translations_fold_shows_the_original_muted_and_no_tip():
+    """Originals by layer (owner, 4 Dec 2026): in a Quote fold the translation is followed by its original, muted;
+    no quote keeps a tip or a focus stop."""
+    fold = ('<details class="quote" data-translated="Translated from German"><summary aria-label="Quote, translated from German">Quote</summary><div class="quote-body">'
+            '<div class="quote-excerpt"><span class="quotation"><span class="quote-text">"tests models"</span>'
+            '<span class="original small quote-original" lang="de">"prüft Modelle"</span></span></div>'
+            '<span class="quote-translation">Translated from German</span></div></details>')
+    assert check_page.check_quote_translations(BeautifulSoup(fold, "html.parser")) == []
+    for broken, error in (
+        (fold.replace('<span class="quote-text">', '<span class="quote-text" tabindex="0">'), "focus stop"),
+        (fold.replace('<span class="quote-text">', '<span class="quote-text" aria-description="prüft Modelle">'), "as a tip"),
+        (fold.replace('<span class="original small quote-original" lang="de">"prüft Modelle"</span></span>', '</span><span class="original small quote-original" lang="de">"prüft Modelle"</span>'), "muted line after its translation"),
+    ):
+        assert any(error in e for e in check_page.check_quote_translations(BeautifulSoup(broken, "html.parser"))), broken

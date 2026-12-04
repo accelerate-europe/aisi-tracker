@@ -953,17 +953,19 @@ def test_page_oracle_members_only_tail_is_on_partners(rows):
     assert any("Partners: the muted tail" in e for e in errors)
 
 
-def test_reports_to_original_must_be_on_the_complete_focusable_name(rows):
+def test_reports_to_shows_the_english_name_alone(rows):
+    """Originals by layer (Naming, owner, 4 Dec 2026): Reports to is summary text, the English name with no original."""
     rows["institutes"][0]["reports_to"].update(name="Ministère local", name_en="Test ministry")
-    name = '<span class="original-text" aria-description="Ministère local" tabindex="0">Test <span class="cite-glue">ministry' + cite() + '</span></span>'
+    name = '<span>Test <span class="cite-glue">ministry' + cite() + '</span></span>'
     html = card(good_rows().replace('Test ministry' + cite(), name))
     assert page_errors(rows, html) == []
     for broken in (
-        html.replace(' aria-description="Ministère local"', ''),
-        html.replace('Ministère local', 'Wrong original'),
-        html.replace('>Test <span', '></span>Test <span'),
+        html.replace('<span>Test <span', '<span class="original-text" aria-description="Ministère local" tabindex="0">Test <span'),  # the former tip route
+        html.replace('<span>Test <span', '<span aria-description="Ministère local">Test <span'),
+        html.replace('<span>Test <span', '<span tabindex="0">Test <span'),  # a focus stop alone
+        html.replace('</span></span>', '</span></span> <span class="original small">Ministère local</span>', 1),
     ):
-        assert any('Reports to: the English name must carry the original' in e for e in page_errors(rows, broken))
+        assert any('Reports to: summary text shows the English name alone' in e for e in page_errors(rows, broken))
 
 
 @pytest.mark.parametrize(

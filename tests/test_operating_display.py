@@ -94,7 +94,7 @@ def display(status="established", outputs=None, lines=(), institute=True):
             f'<span class="activity-kinds">{"".join(kinds)}</span></span>'
         )
     else:
-        mark = f'<span class="smark value" data-state="not_confirmed" data-tip="{caveat}"><span>None found yet</span></span>'
+        mark = '<span class="smark value" data-state="not_confirmed"><span>None found yet</span></span>'
     if not established:
         mark = NA
     def label(name):

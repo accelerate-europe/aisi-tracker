@@ -1036,8 +1036,9 @@ def test_page_rounding_matches_the_producer():
     assert page_eur_rounded(triples) == [float(round2(Decimal(str(a)) * Decimal(str(r)), q)) for a, r, q in triples]
 
 
-def test_source_lists_show_english_with_the_original_in_the_link_tooltip():
-    """Naming: the source title and its original share one link, including its external tail."""
+def test_source_lists_show_english_then_the_original_muted():
+    """Naming (originals by layer, owner, 4 Dec 2026): a source list is the detail layer: the English title links, then
+    the original follows muted, in its language; the link carries no tip."""
     from scripts.check_page import check_source_alignment
 
     data = {"sources": [{"id": "fr", "url": "https://example.org/fr", "title": "L’annonce", "title_en": "The announcement", "language": "fr"}, {"id": "en", "url": "https://example.org/en"}],
@@ -1048,16 +1049,19 @@ def test_source_lists_show_english_with_the_original_in_the_link_tooltip():
         findings = check_source_alignment(html, data)
         return findings
 
-    item = '<li data-source-id="fr"><a class="original-text" href="https://example.org/fr" aria-description="L’annonce">The <span class="ext-tail">announcement<span class="vh"> (opens in a new tab)</span></span></a><span class="archive-copy"> (<a class="archive" href="x">archived copy</a>)</span></li>'
+    original = '<span class="original small" lang="fr">L’annonce</span>'
+    item = ('<li data-source-id="fr"><a href="https://example.org/fr">The <span class="ext-tail">announcement<span class="vh"> (opens in a new tab)</span></span></a> '
+            + original + '<span class="archive-copy"> (<a class="archive" href="x">archived copy</a>)</span></li>')
     assert errors(item) == []
     for broken in (
-        item.replace(' aria-description="L’annonce"', ''),
-        item.replace(' class="original-text"', ''),
-        item.replace('aria-description="L’annonce"', 'aria-description="Wrong original"'),
-        item.replace('aria-description="L’annonce"', 'aria-description="L’annonce" data-tip="Wrong tooltip"'),
-        item.replace('aria-description=', 'lang="fr" aria-description='),
+        item.replace(original, ''),  # the original is missing
+        item.replace(' lang="fr"', ''),
+        item.replace('L’annonce</span>', 'Wrong original</span>'),
+        item.replace('class="original small"', 'class="original"'),  # not muted
+        item.replace('<a href=', '<a aria-description="L’annonce" href='),  # the former tip route
+        item.replace('<a href=', '<a lang="fr" href='),
         item.replace('announcement<span', 'other title<span'),
-        item.replace('</li>', '<span class="orig">L’annonce</span></li>'),
+        item.replace(' ' + original, '').replace('</li>', original + '</li>'),  # out of place: after the archived copy
         item.replace('</li>', '<span class="title-en"> [The announcement]</span></li>'),
     ):
         assert errors(broken)
@@ -1099,16 +1103,16 @@ for (const state of ['confirmed', 'not_attempted', 'source_gone', 'blocked_or_fa
     subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True)
 
 
-def test_bilingual_names_and_titles_render_through_the_same_tooltip_route():
+def test_bilingual_names_and_titles_render_by_layer():
     """Execute the renderers on supplied forms, including text that looks like markup."""
     source = PAGE.read_text()
     helpers = source[source.index('  function sourceList('):source.index('  // The producer owns evidence')]
-    helpers += source[source.index('  function withOriginal('):source.index('  function instShort(')]
+    helpers += source[source.index('  function originalNote('):source.index('  function instShort(')]
     helpers += next(line for line in source.splitlines() if line.startswith('  function rowValue('))
     helpers += '\n' + next(line for line in source.splitlines() if line.startswith('  function publisherInTitle('))
     helpers += '\n' + '\n'.join(next(line for line in source.splitlines() if line.startswith(f'  function {name}(')) for name in ('shortPublisher', 'shortTitle'))
     helpers += source[source.index('  function citations('):source.index('  // None-identified entries (principle:')]
-    helpers += source[source.index('  function originalName('):source.index('  function bodyGroup(')]
+    helpers += source[source.index('  // A body: its name'):source.index('  function bodyGroup(')]
     helpers += next(line for line in source.splitlines() if line.startswith('  function tipText('))
     helpers += currency_helpers(source)
     stub = r"""
@@ -1143,7 +1147,7 @@ function hostOf(url) { return new URL(url).hostname; }
     script = stub + helpers + '\nconst bodies=' + json.dumps(bodies) + ';\nconst sources=' + json.dumps(sources) + r""";
 const S = Object.fromEntries(sources.map(s => [s.id, s])), order = sources.map(s => s.id);
 const cite = citations(S, order);
-const names = bodies.map(b => bodyItem(b.name_en || b.name, originalName(b), [], [], cite, 'authority role; EUR 5m for "GBP 2m"'));
+const names = bodies.map(b => bodyItem(b.name_en || b.name, null, [], [], cite, 'authority role; EUR 5m for "GBP 2m"'));
 const list = sourceList(order, S, {translated: ['Finding']}, true);
 const DISPLAY_NAME = {translated: 'Institute', same: 'Same name', absent: 'No local name'};
 const institutes = [
@@ -1169,7 +1173,7 @@ console.log(JSON.stringify({names, list, institutes, rows, marks: cite(order),
             return ' · '
         return node.get('text', '') + ''.join(text(child) for child in node.get('children', []))
 
-    assert rendered['nameTips'] == ['Agence <nationale>', 'Agence (locale)', '']
+    assert rendered['nameTips'] == ['', '', '']  # summary text: English only, no hover (Naming, originals by layer)
     for body, item in zip(bodies, rendered['names'], strict=True):
         line = item['children'][0]
         name, roles = line['children']
@@ -1177,11 +1181,8 @@ console.log(JSON.stringify({names, list, institutes, rows, marks: cite(order),
         assert name['tag'] == 'span' and ': authority role; €5m for "GBP 2m"' in text(roles)
         assert 'aria-description' not in line['attrs'] and 'aria-description' not in roles['attrs']
         assert len(item['children']) == 1  # no original on a second line
-        if body.get('name_en'):
-            assert name['tabIndex'] == 0 and body['name'] not in text(item)
-        else:
-            assert name['attrs'] == {} and 'tabIndex' not in name
-    assert rendered['titleTips'] == ['L’annonce <originale>', '', '', '']
+        assert name['attrs'] == {} and 'tabIndex' not in name and (not body.get('name_en') or body['name'] not in text(item))
+    assert rendered['titleTips'] == ['', '', '', '']
     group, fallback = rendered['marks']['children']
     assert group['tag'] == 'button' and text(group) == '1–4'
     assert group['attrs']['aria-label'] == 'Sources 1 to 4'
@@ -1199,19 +1200,16 @@ console.log(JSON.stringify({names, list, institutes, rows, marks: cite(order),
     translated = rendered['list']['children'][0]
     assert [c.get('className', '').split(' ')[0] for c in translated['children']][-2:] == ['archive-copy', 'reread']  # a record's list ends the line with its archived copy
     assert ', supports finding' in text(translated)
-    assert sources[0]['title'] not in text(translated)
-    for name in rendered['institutes'][:2]:
-        assert text(name) == 'Institute'
-        assert name['attrs']['aria-description'] == 'Institut <local>'
-        assert 'original-text' in name['className']
-    assert rendered['institutes'][0]['tabIndex'] == 0
-    assert 'tabIndex' not in rendered['institutes'][1]
+    original = translated['children'][2]  # the link, a space, then the original muted in its language (detail layer)
+    assert translated['children'][1] == {'text': ' '} and original['className'] == 'original small' and original['lang'] == 'fr'
+    assert text(original) == sources[0]['title']
+    assert all('original' not in c.get('className', '').split() for item in rendered['list']['children'][1:] for c in item['children'])
+    assert rendered['institutes'][0] == {'text': 'Institute'}  # summary text: English only, no hover
+    assert text(rendered['institutes'][1]) == 'Institute' and rendered['institutes'][1]['attrs'] == {} and 'tabIndex' not in rendered['institutes'][1]
     assert rendered['institutes'][1]['href'] == 'https://example.org/institute'
     assert rendered['institutes'][2] == {'text': 'Same name'}
     assert rendered['institutes'][3]['attrs'] == {}
-    translated_row = rendered['rows'][0]
-    assert text(translated_row) == 'Ministry' and translated_row['tabIndex'] == 0
-    assert translated_row['attrs']['aria-description'] == 'Ministère <local>'
+    assert rendered['rows'][0] == 'Ministry'  # summary text: the English name alone
     assert rendered['rows'][1] == 'Original ministry'
     assert text(rendered['rows'][2]) == 'Not published'
     assert text(rendered['rows'][3]) == 'Not applicable'

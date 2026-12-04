@@ -140,15 +140,25 @@ def tip_of(node) -> str:
     return node.get("data-tip") or node.get("data-exp") or node.get("aria-description") or ""
 
 
-def original_tip_matches(node, shown: str, original: str) -> bool:
-    """The complete name/title is one focusable target on the shared translation route."""
+def english_only(node, shown: str) -> bool:
+    """Summary text (Naming, originals by layer, owner, 4 Dec 2026): the English form alone, with no hover or focus stop."""
     if node is None:
         return False
-    text = "".join(t for t in node.find_all(string=True) if not t.find_parent(class_=("vh", "cites")))
+    skip = ("vh", "cites", "body-roles")  # a body line's roles follow its name
+    text = "".join(t for t in node.find_all(string=True) if not t.find_parent(class_=skip)).strip()
+    parts = [node, *(n for n in node.find_all(True) if not n.find_parent(class_=skip) and not set(skip) & set(n.get("class", [])))]
+    term = lambda n: n.name == "abbr" and "g" in n.get("class", [])  # noqa: E731  a dotted term keeps its own tip and focus
+    return text == shown and not any(not term(n) and (n.has_attr("aria-description") or (n.name != "a" and n.has_attr("tabindex"))) for n in parts)
+
+
+def original_follows(node, original: str, language: str | None) -> bool:
+    """Detail layer (Naming, originals by layer): the English, then the original muted as the next element, in its language."""
+    if node is None or node.has_attr("aria-description"):
+        return False
+    after = node.find_next_sibling()
     return bool(
-        text == shown and "original-text" in node.get("class", [])
-        and node.get("aria-description") == original and tip_of(node) == original
-        and ((node.name == "a" and node.get("href")) or node.get("tabindex") == "0")
+        after is not None and after.name == "span" and {"original", "small"} <= set(after.get("class", []))
+        and after.get_text() == original and after.get("lang") == (language or None)
     )
 
 
@@ -840,8 +850,9 @@ def check_network_cells(soup, data) -> list[str]:
         mark = td.select_one(".nonmember")
         if td.select_one(".missing"):
             errors.append(f"table: Network cell for {jid} says Not published; the member list is complete")
-        if mark is not None and (mark.get_text(strip=True) != "Not a member" or not tip_of(mark).strip() or mark.get("tabindex") != "0"):
-            errors.append(f"table: Network cell for {jid} lacks 'Not a member' with a non-empty focusable tooltip")
+        # Not a member carries no tip: Method defines it (Tooltip cues, owner, 4 Dec 2026).
+        if mark is not None and (mark.get_text(strip=True) != "Not a member" or tip_of(mark).strip() or mark.get("title") or mark.has_attr("tabindex")):
+            errors.append(f"table: Network cell for {jid} must read 'Not a member', with no tip")
         if (mark is None) != (jid in members):
             errors.append(f"table: Network cell for {jid} disagrees with the recorded memberships")
     return errors
@@ -2012,8 +2023,8 @@ def check_source_alignment(html: str, data: dict) -> list[str]:
         shown = "".join(t for t in link.find_all(string=True) if not t.find_parent(class_="vh"))
         if (title := src.get("title_en") or src.get("title")) and shown != title:
             errors.append(f"source list {sid}: title {shown!r}, expected {title!r}")
-        if src.get("title_en") and not original_tip_matches(link, src["title_en"], src["title"]):
-            errors.append(f"source list {sid}: the English title must carry the original in its tooltip")
+        if src.get("title_en") and not original_follows(link, src["title"], src.get("language")):
+            errors.append(f"source list {sid}: the English title must be followed by the original, muted, in its language")
         language = None if src.get("title_en") or src.get("language") == "en" else src.get("language") or None  # the page is lang="en"
         if link.get("lang") != language:
             errors.append(f"source list {sid}: title language {link.get('lang')!r}, expected {language!r}")
@@ -2604,8 +2615,7 @@ def check_operating_output(
                 mark = node.select_one(".smark")
                 # The value carries no tip (Tooltip cues, owner, 4 Dec 2026): a card's label is the dotted term that
                 # defines it with the proxy caveat; the table's legend line under it does the same.
-                # None found yet keeps its tip until its Method line is approved (UNCUED_TIP_ALLOW, pending owner OK, 4 Dec).
-                if mark is not None and evidence and (mark.has_attr("data-tip") or mark.has_attr("aria-description") or mark.has_attr("title")):
+                if mark is not None and (mark.has_attr("data-tip") or mark.has_attr("aria-description") or mark.has_attr("title")):
                     errors.append(f"{j['id']}: {view} Known activity value carries a tip")
                 if view == "card":
                     term = node.find_parent(class_="row").select_one(":scope > .k abbr.g") if node.find_parent(class_="row") else None
@@ -2980,17 +2990,17 @@ def check_absence_wording(soup) -> list[str]:
                     errors.append(f"{place}: a Not published value has a tip with no visible cue (Method defines it)")
             for node in root.select('.smark[data-state="not_confirmed"]'):
                 found["None found yet"] += 1
-                if not tip_of(node).strip() or node.get("tabindex") != "0":
-                    errors.append(f"{place}: an activity absence value lacks a non-empty focusable tooltip")
+                if tip_of(node).strip() or node.has_attr("title") or node.has_attr("tabindex"):
+                    errors.append(f"{place}: a None found yet value has a tip with no visible cue (Method defines it)")
         for term, count in found.items():
             if not count:
                 errors.append(f"{place}: no {term} value to check its tooltip")
     marks = soup.select('#entries .statusgroup[data-status="none_identified"] > h3 .smark')
     if not marks:
-        errors.append("Europe cards: no None identified group heading to check its tooltip")
-    for mark in marks:
-        if not tip_of(mark).strip() or mark.get("tabindex") != "0":
-            errors.append("Europe cards: the None identified heading lacks a non-empty focusable tooltip")
+        errors.append("Europe cards: no None identified group heading to check")
+    for mark in marks:  # Method defines None identified (Tooltip cues, owner, 4 Dec 2026): no tip
+        if tip_of(mark).strip() or mark.has_attr("title") or mark.has_attr("tabindex"):
+            errors.append("Europe cards: the None identified heading has a tip with no visible cue (Method defines it)")
     for key in DASH_COLUMNS:
         button = soup.select_one(f'table.world thead th[data-k="{key}"] button')
         if not button or tip_of(button).strip() or button.has_attr("title"):
@@ -3001,8 +3011,8 @@ def check_absence_wording(soup) -> list[str]:
     if not legend or " ".join(legend.get_text().split()) != WORLD_LEGEND or box is None or box.find_next_sibling() is not legend:
         errors.append(f"the world table lacks its legend line {WORLD_LEGEND!r} directly under it")
     for node in soup.select("#entries .card .missing.na, #world-cards .card .missing.na"):
-        if not tip_of(node).strip():
-            errors.append("a card dash lacks a non-empty tooltip")
+        if tip_of(node).strip() or node.has_attr("title") or node.has_attr("tabindex"):  # Method defines the dash
+            errors.append("a card dash has a tip with no visible cue (Method defines it)")
     visible = BeautifulSoup(str(soup), "html.parser")
     for node in visible.select("#method-details, #rules, #limits, #changes, template, script, style, .srcs, .card.mini, #tip"):
         node.decompose()
@@ -4105,10 +4115,10 @@ def check_publications(soup, data: dict, *, expanded: bool = False) -> list[str]
         if [child for child in row.children if getattr(child, "name", None)] != [label, text] or not stamp or not name or not link:
             errors.append(f"Publications row {n}: needs a dateline then a title link")
             continue
-        # Naming: the English title shown with the original as its description; an untranslated title carries its language.
+        # Naming (originals by layer): summary text, the English title alone; an untranslated title carries its language.
         actual = (row.get("data-institute"), row.get("data-lineage"), stamp.get("data-date"), stamp.get_text().replace("\xa0", " "), name.get_text(), link.get_text(), link.get("href"), link.get("lang"), link.get("aria-description"), "original-text" in link.get("class", []))
         wanted = (want["institute_id"], want["lineage"], want["date"], expected_date(want["date"]), want["name"], want["title_en"] or want["title"], want["url"],
-                  None if want["title_en"] else want["language"], want["title"] if want["title_en"] else None, bool(want["title_en"]))
+                  None if want["title_en"] else want["language"], None, False)
         if actual != wanted or text.get_text() != link.get_text() or label.get_text() != stamp.get_text() + " " + name.get_text():
             errors.append(f"Publications row {n}: identity, dateline, title, first source or language differs")
         if row.has_attr("hidden") != (n >= 5 and not expanded) or ("earlier" in row.get("class", [])) != (n >= 5):
@@ -6548,11 +6558,8 @@ def status_marks(page) -> list[dict]:
 # These keep an uncued tip, each for a stated reason; anything else with a tip and no cue is an error.
 UNCUED_TIP_ALLOW = {
     ".ico, a.cn, .close-control": "Symbols: icon controls, citation numbers and the close control name themselves in their tip",
-    ".original-text, .quote-text": "original-language wording, until the detail layer shows it (note 6b)",
-    "#method-details a.source-title": "Method's population sources, with the source lists (note 6b)",
     "h4.name": "a card's one-line name keeps its full form for when it is cut with an ellipsis (Card heads)",
     "circle.tgt": "map dots, until the map change removes their tip",
-    '.smark.value[data-state="not_confirmed"], .statusgroup[data-status="none_identified"] > h3 .smark, .card .row > .v > .missing.na, .nonmember': "None found yet, None identified, a card's dash and Not a member: pending owner OK of their Method lines, 4 Dec",
     "#publications-more": "the Publications extension's 30-day window",
 }
 
@@ -6665,7 +6672,7 @@ def check_terms_once(html, data: dict) -> list[str]:
                     errors.append(f"terms once: {name} marks {label!r} where the text spells it out")
                 seen.add(label)
                 continue
-            if not isinstance(node, NavigableString) or isinstance(node, Comment) or node.find_parent(["abbr", "a", "button", "option", "select", "script", "style"]) is not None or node.find_parent(class_=("conf", "original-text")) is not None:
+            if not isinstance(node, NavigableString) or isinstance(node, Comment) or node.find_parent(["abbr", "a", "button", "option", "select", "script", "style"]) is not None or node.find_parent(class_=("conf", "original")) is not None:
                 continue
             text = str(node)
             for match in term.finditer(text):
@@ -7774,8 +7781,8 @@ def check_institute_names(html, data: dict) -> list[str]:
         if text != names[iid]:
             errors.append(f"{jid} card names its institute {text!r}, expected {names[iid]!r}")
         local = next(i.get("name_local") for i in data["institutes"] if i["id"] == iid)
-        if local and local != names[iid] and not original_tip_matches(card.select_one(".original-text"), names[iid], local):
-            errors.append(f"{jid} Institute: the shown name must carry name_local in a focusable tooltip")
+        if local and local != names[iid] and (local in text.replace(names[iid], "") or card.select("[aria-description]:not(abbr.g, h4.name), [tabindex]:not(abbr.g, a, button, h4.name)")):
+            errors.append(f"{jid} Institute: summary text shows the English name alone, with no original on hover")
     # Tight places show the recorded short form; hovering gives the full name.
     rows = {str(r["data-j"]): r for r in soup.select("table.world tbody tr[data-j]")}
     kinds = {j["id"]: j["kind"] for j in data["jurisdictions"]}
@@ -8127,8 +8134,8 @@ def check_leadership_rows(html, data: dict) -> list[str]:
                     errors.append(f"{jid} Members: short names differ")
             reports = institute.get("reports_to") or {}
             if label == "Reports to" and reports.get("state") == "stated" and reports.get("name_en"):
-                if not original_tip_matches(value.select_one(".original-text"), reports["name_en"], reports["name"]):
-                    errors.append(f"{jid} Reports to: the English name must carry the original in a focusable tooltip")
+                if reports["name"] in value.get_text().replace(reports["name_en"], "") or value.select("[aria-description]:not(abbr.g, .cites *), [tabindex]:not(abbr.g, a, .cites *)"):
+                    errors.append(f"{jid} Reports to: summary text shows the English name alone, with no original on hover")
             if label in ("Members", "Partners") and not text:
                 # Citation glue can split a name into spans, so retain text within each item and the gaps between items.
                 clone = copy.copy(value.select_one('.member-list') if label == "Members" else value)
@@ -8253,13 +8260,6 @@ def authority_key(body: dict):
     """Pattern 4's order: the single point of contact first, then the most roles, ties by name."""
     roles = body.get("authority_roles") or []
     return ("single_point_of_contact" not in roles, -len(roles), body.get("name_en") or body["name"])
-
-
-def shown_original(body: dict) -> str:
-    """The original name in the English name's tooltip: a closing "(ABBR)" the English name also ends
-    with is said once, in the English name."""
-    match = re.search(r"\s*(\([^()]+\))$", body["name"])
-    return body["name"][: match.start()] if match and body.get("name_en", "").endswith(match.group(1)) else body["name"]
 
 
 def check_how_we_checked(html: str, data: dict) -> list[str]:
@@ -8414,9 +8414,9 @@ def check_nonidentified_folds(html, data: dict) -> list[str]:
                         errors.append(f"{j['id']}: closest body lacks citation marks for {sorted(missing_sources)}")
                 want = b.get("name_en") or b["name"]
                 if b.get("name_en") and not (key == "closest" and in_summary):
-                    name = li.select_one(".body-name > span")
-                    if not original_tip_matches(name, want, shown_original(b)):
-                        errors.append(f"{j['id']} body {want!r}: the English name alone must carry the original name in a focusable tooltip, without a repeated closing abbreviation")
+                    name = li.select_one(".body-name")
+                    if not english_only(name, want):
+                        errors.append(f"{j['id']} body {want!r}: summary text shows the English name alone, with no original on hover or focus")
                 if key == "authorities":
                     # The citation glue stays inside one .body-roles span. Read every span in order, without the
                     # marks, so a split line is still checked for its words as well as its structure.
@@ -11068,7 +11068,8 @@ def expected_quote_label(data: dict, claim_id: str) -> str:
 
 
 def check_quote_translations(soup) -> list[str]:
-    """Every fold shows Quote, names its languages accessibly and once inside; originals stay focusable."""
+    """Every fold shows Quote and names its languages accessibly and once inside; a translated quote's original is the
+    muted line after it, never a tip (Naming, originals by layer)."""
     errors = []
     if soup.select(".translation"):
         errors.append("a translation marker follows an individual quote")
@@ -11088,11 +11089,20 @@ def check_quote_translations(soup) -> list[str]:
             if ([m.get_text(strip=True) for m in markers] != ([translated] if translated else [])
                     or any(m.parent is not body for m in markers)):
                 errors.append('an opened quote must name its translation once inside the fold')
-    for quote in soup.select(".quote-text[aria-description]"):
-        if quote.get("tabindex") != "0":
-            errors.append("translated quote lacks keyboard focus")
-        fold = quote.find_parent("details", class_="quote")
-        if fold is None or quote.find_parent(class_="claim-text") is not None:
+    # Originals by layer (Naming, owner, 4 Dec 2026): a quote never hides its original in a tip; a translated quote in the
+    # Quote fold is followed by its original, muted; a quote inside a claim sentence is summary text, English only.
+    if soup.select(".quote-text[aria-description], .quote-text[data-tip]"):
+        errors.append("a quote carries its original as a tip")
+    if soup.select(".quote-text[tabindex]"):
+        errors.append("a quote keeps a focus stop with no tip to show")
+    for original in soup.select(".quote-original"):
+        quote = original.find_previous_sibling()
+        if (quote is None or "quote-text" not in quote.get("class", []) or original.find_parent(class_="claim-text") is not None
+                or not {"original", "small"} <= set(original.get("class", []))):
+            errors.append("a quote's original is not the muted line after its translation in the Quote fold")
+            continue
+        fold = original.find_parent("details", class_="quote")
+        if fold is None:
             continue
         summary = fold.find("summary", recursive=False)
         if summary is None or not summary.get('aria-label', '').startswith("Quote, translated from "):
@@ -11148,9 +11158,9 @@ def check_claim_cards(html: str, data: dict) -> list[str]:
             if c is lead:
                 bindings = claim_bindings(data, c["id"])
                 if len(bindings) == 1 and bindings[0][2].get("gloss"):
-                    quotes = line.select(".quote-text[aria-description]")
-                    if len(quotes) != 1 or quotes[0].get("aria-description") != bindings[0][2]["text"]:
-                        errors.append(f"{c['id']}: translated lead lacks its bound original")
+                    quotes = line.select(".quote-text")
+                    if len(quotes) != 1 or quotes[0].has_attr("aria-description") or quotes[0].has_attr("tabindex") or line.select(".quote-original"):
+                        errors.append(f"{c['id']}: a translated lead's quote is summary text: its translation alone")
             fields = ("text", "act", "date") if c["kind"] == "development" else ("text",)
             cited = {n.get("data-source-id") for n in line.select("a.cn")}
             want_sources = {s for leaf in fields for s in c.get("citations", {}).get(leaf, [])}
@@ -11239,7 +11249,7 @@ def multiline_quotes(data: dict) -> list[dict]:
 QUOTE_BREAKS_JS = r"""spans => {
   const errors=[], host=document.createElement('div');host.className='quote-body';document.body.appendChild(host);
   for(const span of spans) {
-    const quote=window.quoteNode(span.text,span.gloss), expected='"'+(span.gloss || span.text)+'"';host.appendChild(quote);
+    const quote=window.quoteNode(span.text,span.gloss,''), expected='"'+(span.gloss || span.text)+'"';host.appendChild(quote);
     const shown=quote.querySelector('.quote-text'), breaks=[...shown.querySelectorAll('br')];
     if(shown.textContent!==expected) errors.push(span.key+': stored quote text changed');
     if(breaks.length!==(expected.match(/\r\n|\r|\n/g)||[]).length) errors.push(span.key+': a stored line break was lost');
@@ -11254,10 +11264,9 @@ QUOTE_BREAKS_JS = r"""spans => {
       a.setStart(before,end-1);a.setEnd(before,end);b.setStart(after,start);b.setEnd(after,start+1);
       if(b.getBoundingClientRect().top<=a.getBoundingClientRect().top+1) errors.push(span.key+': words on either side of a stored break share a line');
     }
-    if(span.gloss && /[\r\n]/.test(span.text)) {
-      shown.focus({preventScroll:true});
-      const tip=document.getElementById('tip');
-      if(!tip || tip.hidden || tip.textContent!==span.text || getComputedStyle(tip).whiteSpace!=='pre-line') errors.push(span.key+': original-language tip loses line breaks');
+    if(span.gloss) { // the fold shows the original muted under its translation, with the same stored breaks
+      const original=quote.querySelector('.quote-original');
+      if(!original || original.textContent!=='"'+span.text+'"' || original.querySelectorAll('br').length!==(span.text.match(/\r\n|\r|\n/g)||[]).length) errors.push(span.key+': the original under its translation loses its text or line breaks');
     }
     quote.remove();
   }
@@ -11302,8 +11311,8 @@ def check_claim_quotes(browser, base_url: str, data: dict) -> list[str]:
                         bound = claim_bindings(payload, lead["id"])
                         original = bound[0][2] if len(bound) == 1 else None  # text has exactly one binding
                         quote = card.locator(f'.claim[data-claim-id="{lead["id"]}"] > .claim-text .quote-text')
-                        if original and original.get("gloss") and (quote.count() != 1 or quote.get_attribute("aria-description") != original["text"]):
-                            errors.append(f"{jid}: saved lead does not carry its bound original")
+                        if original and original.get("gloss") and (quote.count() != 1 or quote.get_attribute("aria-description") is not None or quote.get_attribute("tabindex") is not None):
+                            errors.append(f"{jid}: saved lead's quote must be its translation alone (summary text)")
                     for fold in card.locator("details.quote").all():
                         identity = fold.get_attribute("data-quote-claim")
                         expected = claim_bindings(payload, identity)
@@ -11331,15 +11340,17 @@ def check_claim_quotes(browser, base_url: str, data: dict) -> list[str]:
                             for line, anchor in zip(block.locator(".quote-anchor").all(), excerpt.get("anchors", [])):
                                 if "source_id" in anchor:
                                     named = next(s for s in payload["sources"] if s["id"] == anchor["source_id"])
-                                    if not line.inner_text().endswith(" (" + (named.get("title_en") or named["title"]) + ")"):  # Naming: English shown
+                                    # Naming, detail layer: the English title, then the original muted
+                                    want_title = named["title_en"] + " " + named["title"] if named.get("title_en") else named["title"]
+                                    if not " ".join(line.inner_text().split()).endswith(" (" + " ".join(want_title.split()) + ")"):
                                         errors.append(f"{identity}: other-copy anchor source title is missing")
                                     if anchor.get("gloss") and (named.get("language") or "") and LANGUAGE_NAMES.get(named["language"], named["language"]) not in (fold.locator("summary").get_attribute('aria-label') or ''):
                                         errors.append(f"{identity}: other-copy anchor language is missing from the Quote label")
                             for node, span in zip(block.locator(".quote-text").all(), spans):
-                                if not span.get("gloss"):
-                                    if node.get_attribute("aria-description"):
-                                        errors.append(f"{identity}: English original gained a translation tooltip")
-                                if span.get("gloss") and node.get_attribute("aria-description") != span["text"]:
+                                after = node.evaluate("n => { const o = n.nextElementSibling; return o && o.matches('.quote-original') ? o.textContent : null; }")
+                                if not span.get("gloss") and after is not None:
+                                    errors.append(f"{identity}: English original gained a translation line")
+                                if span.get("gloss") and after != '"' + span["text"] + '"':
                                     errors.append(f"{identity}: original differs from the bound span")
                         fold.evaluate("n => n.open = false")
                         fold.locator("summary").tap() if touch else fold.locator("summary").click()
@@ -11347,17 +11358,6 @@ def check_claim_quotes(browser, base_url: str, data: dict) -> list[str]:
                             errors.append(f"{identity}: quote duplicated on reopening")
                     # The saved lead has no marker; each loaded fold names all its translated languages once.
                     errors.extend(f"{jid}: {e}" for e in check_quote_translations(BeautifulSoup(card.inner_html(), "html.parser")))
-                    for node in card.locator(".quote-text[aria-description]").all():
-                        original = node.get_attribute("aria-description")
-                        node.scroll_into_view_if_needed()
-                        page.keyboard.press("Escape")
-                        if touch:
-                            node.tap()
-                        else:
-                            node.focus()
-                        tip = page.locator("#tip")
-                        if not tip.is_visible() or tip.inner_text() != original:
-                            errors.append(f"{jid}: original unreachable by {'touch' if touch else 'keyboard'}")
             finally:
                 page.close()
     return errors
@@ -12652,10 +12652,10 @@ const textRects = (root, exclude = '') => {
 # These controls deliberately span more than their text. Keep the exceptions narrow and explained.
 CLICK_WIDTH_ALLOW = {
     '.card.mini > summary': 'Europe mini cards use the whole finding row as their disclosure control.',
-    '#method-details > summary': 'The Method fold is an accordion row like Version history (Fold forms, owner, 4 Dec 2026).',
     '.fund-detail[open] > summary': 'The open funding fold uses its summary as a full-width sticky identity beside its close.',
     'th[data-k] > button': 'Sortable table headers use the full cell as their target.',
     '#changes > summary': 'Version history fills the row so its label and latest version can truncate.',
+    '#method-details > summary': 'The Method fold is an accordion row like Version history (Fold forms, owner, 4 Dec 2026).',
     '.dlist a': 'Each Data download is one row link covering the file name and its description.',
     '.fn-phone-row': 'A grouped Functions row is one full-width control over its name and strips.',
     '.fund-row': 'A Funding row is one full-width control; identity, figures and citations are operable siblings.',
@@ -12860,13 +12860,15 @@ const checkClaims = async (detail, cell, key) => {
     need(item.querySelectorAll('.quote-excerpt').length === 1 && block?.dataset.sourceId === q.source.id, key + ': shared quote block differs');
     const shown = block?.querySelector(':scope > .quotation > .quote-text');
     need(shown?.textContent === '"' + (q.excerpt.gloss || q.excerpt.text) + '"', key + ': quote differs');
-    need(!q.excerpt.gloss || shown?.getAttribute('aria-description') === q.excerpt.text, key + ': original differs');
+    const shownOriginal = shown?.nextElementSibling?.matches('.quote-original') ? shown.nextElementSibling.textContent : null;
+    need(q.excerpt.gloss ? shownOriginal === '"' + q.excerpt.text + '"' : shownOriginal === null, key + ': original differs');
     need(!item.querySelector('.translation'), key + ': a translation marker follows a quote');
     const anchors = [...(block?.querySelectorAll('.quote-anchor') || [])];
     need(anchors.length === (q.excerpt.anchors || []).length, key + ': anchor count differs');
     (q.excerpt.anchors || []).forEach((anchor, n) => {
       const quote = anchors[n]?.querySelector('.quote-text');
-      need(quote?.textContent === '"' + (anchor.gloss || anchor.text) + '"' && (!anchor.gloss || quote?.getAttribute('aria-description') === anchor.text), key + ': anchor quote differs');
+      const after = quote?.nextElementSibling?.matches('.quote-original') ? quote.nextElementSibling.textContent : null;
+      need(quote?.textContent === '"' + (anchor.gloss || anchor.text) + '"' && after === (anchor.gloss ? '"' + anchor.text + '"' : null), key + ': anchor quote differs');
     });
     need(!!block?.querySelector('.reread') === ['blocked_or_failed', 'source_gone', 'quote_gone'].includes(q.excerpt.reread?.state), key + ': a quote shows a re-read line only for a failed state');
     const reread = block?.querySelector('.reread');

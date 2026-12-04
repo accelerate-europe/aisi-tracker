@@ -61,7 +61,7 @@ def render_cards(data):
 
     words = currency_helpers(source) + source[source.index("  var ACTIVITY_WORDS ="):source.index("  // Status definitions, short:")]
     helpers = source[source.index("  function qualified("):source.index("  // A None identified state's finding")]
-    helpers += source[source.index("  function withOriginal("):source.index("  // Institute name, linked to its official website")]
+    helpers += source[source.index("  function originalNote("):source.index("  // Institute name, linked to its official website")]
     join = next(line for line in source.splitlines() if line.startswith("  function andJoin("))
     join += "\n" + next(line for line in source.splitlines() if line.startswith("  function closestBodyInSummary("))
     bodies = source[source.index("  var ROLE_ORDER ="):source.index("  // Research notes in one muted block.")]

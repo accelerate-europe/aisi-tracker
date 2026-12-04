@@ -64,7 +64,7 @@
  * Controls: buttons and fields are soft fills (--field-fill) without a drawn edge; a field shows focus on its own edge. Disclosures within records and panels share quiet meta text and one chevron. Every Close uses the shared closeButton builder and .close-control: a bare ×, a square at least 44px, --control and --hit, the focus ring and a contextual accessible name from its head (or Close for the command palette); function panels place it at the top right beside the heading's first line. List-level disclosures share the label-sized .more style; a list extension ("N earlier") is an inline fold in muted meta (Folds). Correction links fit their text and keep their hit height. Plain areas in function panels have no pointer cursor and clicks leave the selection unchanged. Desktop controls stay within 60px of their visible content width, apart from the documented Funding bar rows, whole-row mini cards, sortable table heads, truncating Version history summary and whole-row Data downloads (check_page check_clickable_widths).
  * Region list: beside the map (below it and the map legend at 1100px and narrower, so the legend stays directly under the map (check_page check_legend_place), then at most --region-list wide, so a row's state and institute never drift apart), map and list tops aligned; an accordion whose open region (neutral tint, thin ink rule, turned chevron) lists its institutes with status marks (institute names right-aligned, like the counts above them), the others their heading, "established of all states" count in muted ink (Folds) and one line of names in ink; a divider between Europe and the other regions; the EU AI Office under Europe.
  * Record: a map, list or search pick opens the record beside the map (over the list on wide screens, which it hides while open, under the map on narrow ones) and focuses its heading, in view below the section bar. It says what the body is and what it has done: under the status line, the first three with a known value of Form, Known activity, Budget, Latest (the state's newest Developments item, rendered by the Developments item function) and Staff, so records differ from state to state (comparing is Compare's job); unknown values stay on the card, and a state without an institute shows its Finding. Latest keeps the Developments dateline first, an exception to Values and qualifiers. The heading's institute name links to the institute's website (owner, 1 Dec 2026). Its values are cited and qualified as on the card (status date: advisory recommendation, confidence), never more; "Full record ↓" goes to the card (Arrival), whose "↑ Back to map" returns to the same view with the record open; a state without a card links to its table row. Search uses the page's own suggestion list (floating surface, status mark and region per row, keyboard).
- * Naming: one display name per body (no status suffix; the country in brackets where two bodies share a name, omitted in panel identities that already start with the state); tight places such as table cells use the recorded short form (data field short_name, never a bare generic acronym such as AISI) with the full name on hover; check_page check_institute_names. An institute has one display name and one short form; former names are marked as former ('then', 'former' or 'formerly', or 'now' with the current short form), source titles excepted (check_page check_former_names). Text with an English form shows that form, with the original available on hover, focus and tap through tipText (aria-description on a focusable element), without a second line, brackets or marker; otherwise the original shows as it is, with lang where known. This covers body names, source and publication titles, Reports to (the producer supplies the original separately) and the Institute name (name_local when it differs); check_page check_source_alignment, check_nonidentified_folds, check_leadership_rows, check_institute_names. A related body's original omits a closing abbreviation repeated in English. A translated link's tap opens its tip with a link to the destination. Downloads keep both forms.
+ * Naming: one display name per body (no status suffix; the country in brackets where two bodies share a name, omitted in panel identities that already start with the state); tight places such as table cells use the recorded short form (data field short_name, never a bare generic acronym such as AISI) with the full name on hover; check_page check_institute_names. An institute has one display name and one short form; former names are marked as former ('then', 'former' or 'formerly', or 'now' with the current short form), source titles excepted (check_page check_former_names). Originals by layer (owner, 4 Dec 2026, "summary text in English only, with no hover; the detail layer shows the English, then the original muted"): text with an English form shows that form. In summary text (body names, publication titles, Reports to, the Institute name, quotes inside a claim sentence) it shows alone, with no hover or focus stop. The detail layer shows the English, then the original muted in its own language: a source list's title is followed by its original title, a quote fold's translated quote by its original quote, and a citation's popover gives the original title on its second line. Text without an English form shows as it is, with lang where known; check_page check_originals_by_layer, check_source_alignment, check_nonidentified_folds, check_leadership_rows, check_institute_names. Downloads keep both forms.
  * None-identified entries: three groups, Closest body, AI Act authorities and Other bodies; the closest body's text in body type, its stage only where it does not exist yet and never a reason it is not counted (Method says what qualifies); the AI Act authorities one line per body (name, roles in the summary's words from dataset.display.authority_roles, basis), single point of contact first, folded after three when two or more would be hidden; other bodies' roles in ink, citations inline (owner, 15 Nov 2026); migrated bodies' role claims are separate cited sentences, starting --sp-2 below the name; the closest body's lead stays in the finding, and its group omits the name and stage when a migrated summary already gives them, keeping activity and other role claims (expired ones marked) and disappearing only when nothing remains; the name's citations follow it in the finding; a migrated record's muted How we checked block is generated from its full-check date, search languages, later search passes and next-check date, and names no document read; on phones the name sits above a full-width summary; wording every entry shares lives in Method (check_page check_nonidentified_folds).
  * Claims: current facts, body-role sentences and developments, their citations and closed Quote disclosures are in the saved page; bound excerpts, anchors and source re-read lines are built from page.json only on open. In cards and full records the sentence, Quote label and opened evidence, and in a function's panel the sentence, its source line (ending with the quote control) and the opened evidence (owner, 18 Nov 2026), have one --sp-2 gap between text lines; the label keeps its hit height without adding that height to the visible gap. A fact's sentence ends with " · " and the publication date of its earliest cited source, in muted ink before its citation, unless the sentence already names that year; with no published source date it shows none, never an access date (owner, 23 Nov 2026). Every quote fold shows "Quote" and the chevron. Its accessible name includes every translated quote and anchor language once, "Quote, translated from Norwegian", while the opened body ends with one small "Translated from Norwegian" line; no marker follows an individual quote. Translated quotes follow Naming, including the saved closest-body lead. Languages print by their plain name, never a variant or script (Bokmål and Nynorsk read Norwegian); exact codes stay in the data and downloads (tests/test_language_names.py).
  * Activity line: an ink qualifier after the closest body's name and stage where they are shown, only for live activity claims for that body; institute cards and legacy records show none; words come from ACTIVITY_WORDS and the vocabulary's short.
@@ -83,8 +83,8 @@
  * Figures row: below the map, in the counts row's figure type: the typical budget and the typical staff range (dataset.method budget-ratios), each worded "where published" with the highest named after it ("UK ~€110m."); a range carries no bound word. Each figure's (i), after "where published.", lists every published value as its card shows it, a ceiling with its "up to", and how many of the established state institutes publish one; the budget (i) also names budgets shown but not compared, with the card's reason (check_page check_figures_row).
  * Lines (owner, 4 Dec 2026, "Light"): one hairline above each top-level section heading marks a new section; no rule sits directly under a section heading or opens a group; the grouped lists (Testing and access, Institutional set-up) and the Funding charts separate members by spacing alone, a chart head keeping one hairline and an open Funding row keeping its selection rule where it meets its records; among the main page's tables, lists and charts, row lines stay only in tables read across many columns (the Functions views and the world table); no rule above the figures row. Card heads, mini cards and the Data download list keep their lines for now. The navigation rows (section bar, group rows once stuck, region tabs) keep their hairline, and an indicator that runs along a rule replaces that rule's segment instead of drawing a second line: the selected item's marker lies on its row's base line, and the section bar's and the group rows' markers sit the same distance below their text, so bar and rows read as one system (owner, 4 Dec 2026, "which of the highlight lines could land on the base line to make this really neat and clean?"; check_page check_markers_on_base_line, funding_layout_errors). The view switch has no rule under it; its marker stays under its label.
  * Groups: a grouped list (Testing and access; Institutional set-up, by form with the host as note; the heading alone names the form, with no description on the page) shows a heading, one status circle per member in list order, then each member's name linking to its card with its note in ink; every group and list spans the section body in one column; no rule opens a group or separates its members: the group heading and the gap between groups do (Lines); phones keep one column, each note under its state at one left edge (check_page check_access_groups, check_setup_groups, check_access_layout). Institutional set-up orders circles and list alike by status on the ladder, then name; Testing and access orders circles and list alike (testing: in house, in house and other bodies, other bodies, planned, not published; then status; then name), cites every counterpart from its own source list, so flag-only sources stay off the cards, and explains developers (latest event), provisions and MOU in tooltips (check_page check_access_tips).
- * Tooltip cues (owner, 4 Dec 2026, "an (i) in headings, a dotted underline for a term in text"): a tooltip shows its cue. A heading's definition is an (i) after it (Testing and access, Publications, Privileged access on record), never a dotted heading word. In text the dotted underline marks abbreviations and glossary terms only (abbr.g, a.g, the legend names, "European", "AI Security Institute", MOU, institute short names, a card's Known activity label); at headline size the dots keep the thin rule width and the .2em offset. A tip with no visible cue goes, or its text moves into a legend line or a note: the world table's column heads (one legend line under the table), Not published (Method defines it), Known activity values (their label and that legend), re-read tails (the line says it), a group's status circles and the Funding rows (the list names them), the world table's state names (the link leads to the card and its finding), the Funding bars (How this is chosen); an amount without an ECB euro rate says so as its first muted qualifier. These keep an uncued tip, each named with its reason in check_page UNCUED_TIP_ALLOW: icon controls, citation numbers and the close control (Symbols), original-language wording and Method's population sources (until the detail layer shows originals), names cut with an ellipsis, map dots (until the map change), None found yet, None identified, Not a member and a card's dash (pending the owner's OK of their Method lines, 4 Dec), and the Publications extension's 30-day window (check_page check_uncued_tips). A value tip that remains keeps its tooltip and focus with no underline (owner, 5 Nov 2026; check_page check_tooltip_cues). In a card (its summary row and its body each), or the record panel, a term is marked once, at its first use there, and not at all where that use spells it out (check_page check_terms_once). Every tooltip uses --tooltip-width (26rem), capped by the viewport gutter, a firmer --tip-edge at 35% ink, --sp-2/--sp-3 padding and its own soft --shadow-tip, stronger in dark; forced colours keep a system edge (owner, 2 Dec 2026, variant D). Linked tips use the shared tooltip as a named non-modal dialog: hover, focus or tap opens it, Tab traverses its links then reaches the next page control, Escape closes it and returns focus to its trigger, and a second tap or outside tap closes it. The trigger reports its expanded state; the links are exposed to assistive technology only while open. Hydration preserves the list's open state and the focused source.
- * Missing: absence found by research is written out ("Not published" for unknown values, never zero; "None found yet"); absence by category (no institute yet) is structural: cards omit the row, the table shows a muted dash and hides a column that is inapplicable to every visible row. Not published carries no tooltip: Method defines it (Tooltip cues, owner, 4 Dec 2026). The world table explains its dash and Known activity in one legend line directly under it, not in column-header tips. None found yet, None identified and a card's dash keep their tooltips until Method defines them; a complete list is no research gap, so the Network column says "Not a member" with its own tooltip and sorts it after members (check_page check_absence_wording).
+ * Tooltip cues (owner, 4 Dec 2026, "an (i) in headings, a dotted underline for a term in text"): a tooltip shows its cue. A heading's definition is an (i) after it (Testing and access, Publications, Privileged access on record), never a dotted heading word. In text the dotted underline marks abbreviations and glossary terms only (abbr.g, a.g, the legend names, "European", "AI Security Institute", MOU, institute short names, a card's Known activity label); at headline size the dots keep the thin rule width and the .2em offset. A tip with no visible cue goes, or its text moves into a legend line or a note: the world table's column heads (one legend line under the table), Not published (Method defines it), Known activity values (their label and that legend), re-read tails (the line says it), a group's status circles and the Funding rows (the list names them), the world table's state names (the link leads to the card and its finding), the Funding bars (How this is chosen); an amount without an ECB euro rate says so as its first muted qualifier. These keep an uncued tip, each named with its reason in check_page UNCUED_TIP_ALLOW: icon controls, citation numbers and the close control (Symbols), names cut with an ellipsis, map dots (until the map change) and the Publications extension's 30-day window (check_page check_uncued_tips). A value tip that remains keeps its tooltip and focus with no underline (owner, 5 Nov 2026; check_page check_tooltip_cues). In a card (its summary row and its body each), or the record panel, a term is marked once, at its first use there, and not at all where that use spells it out (check_page check_terms_once). Every tooltip uses --tooltip-width (26rem), capped by the viewport gutter, a firmer --tip-edge at 35% ink, --sp-2/--sp-3 padding and its own soft --shadow-tip, stronger in dark; forced colours keep a system edge (owner, 2 Dec 2026, variant D). Linked tips use the shared tooltip as a named non-modal dialog: hover, focus or tap opens it, Tab traverses its links then reaches the next page control, Escape closes it and returns focus to its trigger, and a second tap or outside tap closes it. The trigger reports its expanded state; the links are exposed to assistive technology only while open. Hydration preserves the list's open state and the focused source.
+ * Missing: absence found by research is written out ("Not published" for unknown values, never zero; "None found yet"); absence by category (no institute yet) is structural: cards omit the row, the table shows a muted dash and hides a column that is inapplicable to every visible row. Not published carries no tooltip: Method defines it (Tooltip cues, owner, 4 Dec 2026). The world table explains its dash and Known activity in one legend line directly under it, not in column-header tips. None found yet, None identified, Not a member and a card's dash carry no tooltip either: Method's missing-values rule defines them (owner, 4 Dec 2026). A complete list is no research gap, so the Network column says "Not a member" and sorts it after members (check_page check_absence_wording).
  * Scope: Testing and access and Institutional set-up cover every institute whatever its status, without introductory sentences repeating that scope (owner, 19 Nov 2026). Funding and staff compares established institutes, with that scope stated once below the charts. Budget and Staff show on every institute's card, record and table row, Not published where nothing is found, and the table's dash means the state has no institute; Known activity stays with established institutes (check_page check_supporting_text, check_operating_output).
  * Figures: page currencies use PAGE_CURRENCY_SYMBOLS, attached without a space and prefixed where ambiguous; other currencies keep their ISO code and a space. Convert only at rendering, including authored prose and accessible text; quotations, excerpts and their glosses, and source titles keep their notation. Data, downloads and the full Method keep ISO codes (check_page check_page_currencies). ~ estimates to two significant figures, + lower bound, "up to" upper bound; a technical count is part of its total ("~240 people, ~110 of them in technical roles") or stands alone ("~7 in technical roles"), and "of them" joins only figures of one record.
  * Values and qualifiers: in cards, the table and opened funding records, a field's value leads on its own line and its qualifiers (date in brackets, scope, basis, confidence: '(Apr 2026)', 'FY2024 supplementary') sit in meta beneath it, in ink; the unit named by the label is not repeated, except the "people" a technical count refers back to. A staff total is labelled "Latest total" only where a technical figure sits beside it. Funding chart figures instead carry their qualifications in an accessible tooltip, leaving each bar on one line (Funding charts; check_page check_funding_key).
@@ -111,7 +111,7 @@
  * Filters: the table's Status select defaults to Has or considers one (every status except none identified); the count line reads "N of M states", or "N of M states and territories" while a territory is tracked; All includes every tracked state and territory.
  * Hero: the wordmark row, section bar and title block share one full-width --surface band, with content in the page measure; the sticky section bar keeps that colour. The band ends after the title block, and the first section sits on --ground. Method shares the head and footer bands. Title and quiet update date with the linked version ("Updated 4 Nov 2026 · v1.0.2"); the Atom feed of developments, publications and releases (feed.xml) is a head alternate link and linked from Developments, Publications, the footer and Data; no lede line; the first screen follows: Headline (only the counts bold, with their "of" and "more": "11 of 193", "5 more", as the owner's mock), Region chips beside the search, then Map and Region list (legend names only, their short definitions on hover, focus or tap); one map view, no population view.
  * Developments: the first item in News; its heading follows Headings. Entries at every width have a small, muted, normal-weight, single-line "date · states" label, then the sentence at body size and colour on the same left edge. Ten entries, three open; earlier entries behind the control at the list's end, followed by the foot row: the feed symbol with "Feed", then the download icon at the right end (Downloads; check_page check_news_layout).
- * Publications: the item after Developments in News; its heading follows Headings. Credited outputs, ordered by credit date newest first, then institute display name, title, institute ID and lineage lexically ascending. Five entries stay open; a counted fold holds the earlier outputs within 30 days before the newest credit date. Partial dates enter that fold only when their whole range fits before the earliest possible newest date; the first five are kept regardless of age. Each entry shares the Developments dateline, date then institute display name, with the title below linking to its first source; an output that credits the institute as a named contributor names that source's publisher instead, then ", with " and the institute's short form (owner, 3 Dec 2026: never the crediting institute as byline), unless the institute published it itself; the feed entry's title uses the same name; a title in another language shows the English title its own document records, the one the Developments line uses, with the original as its tip (Naming); long names wrap on phones. The heading's (i) defines the list in at most two sentences (Tooltip cues); no dotted heading word and no introduction. The list ends with its fold control and foot row (Downloads).
+ * Publications: the item after Developments in News; its heading follows Headings. Credited outputs, ordered by credit date newest first, then institute display name, title, institute ID and lineage lexically ascending. Five entries stay open; a counted fold holds the earlier outputs within 30 days before the newest credit date. Partial dates enter that fold only when their whole range fits before the earliest possible newest date; the first five are kept regardless of age. Each entry shares the Developments dateline, date then institute display name, with the title below linking to its first source; an output that credits the institute as a named contributor names that source's publisher instead, then ", with " and the institute's short form (owner, 3 Dec 2026: never the crediting institute as byline), unless the institute published it itself; the feed entry's title uses the same name; a title in another language shows the English title its own document records, the one the Developments line uses, alone, in summary text (Naming); long names wrap on phones. The heading's (i) defines the list in at most two sentences (Tooltip cues); no dotted heading word and no introduction. The list ends with its fold control and foot row (Downloads).
  * Download placement: a download control ends at its container's right content edge, within 1px: the section foot, full card or record header, mini-card foot, Data file row, menu or palette row. Full cards and mini cards link to the state's API file, labelled "JSON, for scripts and research". Data, menu and palette downloads are full-width text rows; their text and Data's leading symbol stay in reading order inside that row. The compact map record has no download; its Full record link reaches the card (check_page check_state_download_buttons).
  * Focus: one style, the neutral --highlight-fill tint: keyboard focus on a text control other than the wordmark (link, text button, disclosure, tooltip term or value; table headers keep their label underline and ring) shows the tint behind it and a 2px underline in --focus, the page ink (the tint alone is under 3:1 on the ground; the underline is at least 3:1 in both themes); the wordmark uses only an ink outline; a region tab shows the tint alone, as its underline means selected (owner, 5 Nov 2026); boxed controls (buttons, fields) keep their own edge; a heading or other non-control target that a section bar, group row, anchor or palette jump focuses (the Definition paragraph too) shows no ring, only the tint, fading after about 1.5s where motion is allowed; forced colours keep a system outline (check_page shared_links).
  * Arrival: a card reached by a link (the record beside the map, table row or shared link) takes the --highlight-fill tint, as a jumped-to heading does, and no outline; the tint lasts while it is the target, also after the page script takes over, and the card takes keyboard focus; arrival opens only the fold that holds the target (Folds, part 4); motion only adds a brief stronger neutral tint settling into the tint (owner, 5 Nov 2026).
@@ -265,8 +265,8 @@ a:where(:not(.wordmark)):focus-visible { text-decoration-color: currentColor; }
 .popover a, .dlist a, a:has(> abbr.g:only-child) { text-decoration-line: none; } /* a link that is one glossary term keeps only the term's dotted line, not two lines */
 :is(.correction, .popover a):focus-visible { color: var(--ink); text-decoration-line: underline; }
 @media (hover: hover) { :is(.correction, .popover a):hover { color: var(--ink); text-decoration-line: underline; } }
-a, abbr.g, .smark[tabindex], .missing[tabindex], .budget-amount[tabindex], .quote-text[tabindex], .original-text[tabindex] { position: relative; } /* a focusable value mark is a tooltip control like a glossary term */
-a::before, .cite-group::before, abbr.g::before, .smark[tabindex]::before, .missing[tabindex]::before, .budget-amount[tabindex]::before, .quote-text[tabindex]::before, .original-text[tabindex]::before { content: ""; position: absolute; inset-inline: 0; top: 50%; min-height: var(--hit); height: 100%; transform: translateY(-50%); }
+a, abbr.g, .smark[tabindex], .missing[tabindex], .budget-amount[tabindex] { position: relative; } /* a focusable value mark is a tooltip control like a glossary term */
+a::before, .cite-group::before, abbr.g::before, .smark[tabindex]::before, .missing[tabindex]::before, .budget-amount[tabindex]::before { content: ""; position: absolute; inset-inline: 0; top: 50%; min-height: var(--hit); height: 100%; transform: translateY(-50%); }
 /* Inline source links use their text boxes, so tight meta lines cannot steal clicks; the correction link has its own line (.source-after, one hit tall), so it keeps the full hit box. */
 :is(.srcs, .inline-links) a:not(.cn, .correction)::before { content: none; }
 :is(.srcs, .inline-links) li.title-only > a.standalone::before { content: ""; }
@@ -675,7 +675,7 @@ main section.first { display: flex; flex-direction: column; gap: var(--sp-5); bo
 .quote-body { margin: var(--sp-2) 0 0; }
 .quote-excerpt + .quote-excerpt { margin-top: var(--sp-3); }
 .quote-anchor, .quote .reread, .claim > .reread { display: block; font: var(--type-meta); color: var(--muted); }
-.quote-text[aria-description] { cursor: help; }
+.quote-original { display: block; margin-top: var(--sp-1); } /* the translated quote's original, muted, below it (Naming) */
 .srcs ol { padding-left: 0; list-style-position: inside; } /* markers stay inside the panel; wrapped source text shares its left edge */
 .two > .prose-panel > ul { padding-left: 0; list-style-position: inside; } /* narrative items start on the shared text axis, including their markers */
 .correction { color: var(--muted); display: inline-block; width: fit-content; min-height: var(--hit); }
@@ -1580,7 +1580,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var parents = new Set();
     [].forEach.call(root.querySelectorAll("abbr.g[data-gl]"), function (a) { parents.add(a.parentNode); a.replaceWith(document.createTextNode(a.textContent)); });
     parents.forEach(function (p) { p.normalize(); });
-    var walker =document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { return n.parentNode.closest("abbr, a, button, option, select, script, style, .conf, .quotation, .original-text") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
+    var walker =document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { return n.parentNode.closest("abbr, a, button, option, select, script, style, .conf, .quotation, .original") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
     var nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
     // Once per card or record panel (principle: Tooltip cues): a term is marked at its first use there, or not at all where that use spells it out. A folded card's summary row is its own view: its copy of the finding is hidden while the card is open.
     // Text nodes come in document order; a mark another function made (term(), no data-gl) counts only where it comes before the text.
@@ -1645,9 +1645,9 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       });
       tip.appendChild(list); externalLinks(tip);
     }
-    var originalLink = ab.matches("a.original-text[href]"), tipLink = ab.matches("a[data-tip-link][href]");
-    if (ab.dataset.tipSub || originalLink || tipLink) { // explanatory links keep their destination in the touch tip
-      var parts = ab.dataset.tipSub ? ab.dataset.tipSub.split(" · ") : [tipLink ? ab.dataset.tipLink : hostOf(ab.href)], sub = el("span", "tip-sub"), external = "tipExt" in ab.dataset || originalLink;
+    var tipLink = ab.matches("a[data-tip-link][href]");
+    if (ab.dataset.tipSub || tipLink) { // explanatory links keep their destination in the touch tip
+      var parts = ab.dataset.tipSub ? ab.dataset.tipSub.split(" · ") : [tipLink ? ab.dataset.tipLink : hostOf(ab.href)], sub = el("span", "tip-sub"), external = "tipExt" in ab.dataset;
       if ((external || tipLink) && ab.href) { var go = el("a", "", parts.pop()); go.href = ab.href; if (external) { go.target = "_blank"; go.rel = "noopener"; go.tabIndex = -1; } parts.push(go); }
       sub.appendChild(separated(parts)); if (external) bindArrow(sub); tip.appendChild(sub); }
     placeTip(ab);
@@ -1704,7 +1704,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     }
     if (e.detail && e.target.closest && e.target.closest("button[aria-expanded]")) { hideTip(); return; } // a pointer click that opens or closes a row's panel: the row's hover tip would cover the panel's heading (it hid the top of "Korea" in "South Korea")
     var ab = e.target.closest && e.target.closest(TIPSEL); if (!ab) return;
-    if (touchInput && ab.matches("a.cn, a.original-text[href], a[data-tip-link][href]")) { e.preventDefault(); showTip(ab); }
+    if (touchInput && ab.matches("a.cn, a[data-tip-link][href]")) { e.preventDefault(); showTip(ab); }
     else if (touchInput ? !ab.closest(CONTROL) || ab.matches(".info") : !ab.closest("a")) showTip(ab, !touchInput && e.detail === 0 && ab === document.activeElement); // keyboard activation keeps the focus tip; on touch a tap on an (i) opens its note; other controls keep their own action
   });
   // Instant tooltips: move every non-empty native title attribute (slow browser delay, and it stacks on the page's own tooltip) to the description, which is also the tip; data-tip only where there is no description (inside an image) or it says something else.
@@ -1837,26 +1837,24 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (institute) {
       head.appendChild(el("span", "head-separator vh", ", "));
       var base = baseInstituteName(institute), iname = el("span", "head-institute", linked ? null : base);
-      if (linked) { // the original name on hover, as the card's Institute row did (principle: Naming)
+      if (linked) { // English only in the card head (Naming: originals by layer)
         var n = el(institute.website ? "a" : "span", null, base);
         if (institute.website) { n.href = institute.website; n.rel = "noopener"; }
-        iname.appendChild(withOriginal(n, institute.name_local !== DISPLAY_NAME[institute.id] ? institute.name_local : null));
+        iname.appendChild(n);
       }
       head.appendChild(iname);
     }
     head.title = head.textContent;
     return head;
   }
-  // One markerless route for names and titles with an original (principle: Naming).
-  function withOriginal(node, original) {
-    if (original) { node.classList.add("original-text"); node.setAttribute("aria-description", original); if (node.tagName !== "A") node.tabIndex = 0; }
-    return node;
-  }
+  // Originals by layer (Naming, owner, 4 Dec 2026): summary text is English only, with no hover; the detail layer
+  // (source lists, the quote fold, the citation popover) shows the English, then the original muted, in its language.
+  function originalNote(text, lang) { var o = el("span", "original small", text); if (lang) o.lang = lang; return o; }
   // Institute name, linked to its official website when it has one.
   function instName(inst) {
     var label = DISPLAY_NAME[inst.id], original = inst.name_local !== label ? inst.name_local : null;
-    if (!inst.website) return original ? withOriginal(el("span", null, label), original) : document.createTextNode(label);
-    var a = el("a", "standalone", label); a.href = inst.website; a.rel = "noopener"; return withOriginal(a, original);
+    if (!inst.website) return document.createTextNode(label);
+    var a = el("a", "standalone", label); a.href = inst.website; a.rel = "noopener"; return a;
   }
   function instShort(inst, linked) {
     // The hover names what the short form does not already say: the display name, else the local name, else nothing (no dotted mark).
@@ -1872,8 +1870,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   var SOURCE_ORDERS = {};
   var MISSING = "Not published";
   // Absence explained on the term itself (no legend lines): research gaps, the search finding and the structural dash.
-  var NOTHING_FOUND_TIP = "No published work or joint testing found in the sources we searched.", NONE_TIP = "None identified means our searches found nothing, not that nothing exists.", DASH_TIP = "A dash means there is no institute yet.";
-  function explainNone(mark, st) { if (st === "none_identified") { mark.title = NONE_TIP; mark.tabIndex = 0; } return mark; }
+  // None identified, None found yet, Not a member and the dash carry no tip: Method defines them (Tooltip cues, owner, 4 Dec 2026).
   function missing(inapplicable) {
     if (inapplicable) { var na = el("span", "missing na"), dash = el("span", null, "\u2013"); dash.setAttribute("aria-hidden", "true"); na.appendChild(dash); na.appendChild(el("span", "vh", "Not applicable")); return na; }
     var value = el("span", "missing", MISSING);
@@ -1881,9 +1878,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   }
   // Members, Head, Reports to and Partners: the producer supplies state, text, order and labels. Only a stated row has a value; not applicable is a dash, anything else reads Not published.
   // The network's member list is complete (dataset.vocabularies.membership_body): no entry is a known value, not a research gap.
-  var NOT_MEMBER_TIP = "Not a member of the International Network for Advanced AI Measurement, Evaluation and Science, whose member list is complete.";
-  function notMember() { var value = el("span", "nonmember", "Not a member"); value.title = NOT_MEMBER_TIP; value.tabIndex = 0; return value; }
-  function rowValue(r) { return r.state === "stated" && r.text ? (r.original ? withOriginal(el("span", null, r.text), r.original) : r.text) : missing(r.state === "not_applicable"); }
+  function notMember() { return el("span", "nonmember", "Not a member"); }
+  function rowValue(r) { return r.state === "stated" && r.text ? r.text : missing(r.state === "not_applicable"); }
   function partnersValue(p, worksWith) {
     if (p.state !== "stated" || (!p.items.length && !p.tail)) return missing(p.state === "not_applicable");
     var suffix = ", " + worksWith + ")";
@@ -2015,15 +2011,15 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   function languageName(code) { return QUOTE_LANGUAGES[code] || code || "an unknown language"; }
   // The line under a quote says where its context sits in the source (owner, 18 Nov 2026, "say where it is").
   var ANCHOR_LABELS = { heading: "Under the heading", definition: "Earlier in the source:", provision: "In the provision", membership: "On what it is part of:" };
-  function quoteNode(text, gloss) {
+  function quoteNode(text, gloss, lang) { // lang given: the quote fold's detail layer, where a translated quote shows its original muted below
     var box = el("span", "quotation"), quote = el("span", "quote-text");
     // Keep the text itself verbatim for copying and citations; explicit breaks also survive normal inline whitespace rules.
     ('"' + (gloss || text) + '"').split(/(\r\n|\r|\n)/).forEach(function (part) {
       quote.appendChild(document.createTextNode(part));
       if (/^[\r\n]+$/.test(part)) quote.appendChild(el("br"));
     });
-    if (gloss) { quote.setAttribute("aria-description", text); quote.tabIndex = 0; }
     box.appendChild(quote);
+    if (gloss && lang !== undefined) { var original = originalNote("", lang); original.classList.add("quote-original"); ('"' + text + '"').split(/(\r\n|\r|\n)/).forEach(function (part) { original.appendChild(document.createTextNode(part)); if (/^[\r\n]+$/.test(part)) original.appendChild(el("br")); }); box.appendChild(original); } // breaks kept as in the quote above
     return box;
   }
   window.quoteNode = quoteNode;
@@ -2050,14 +2046,16 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (!entry) return body;
     entry.excerpts.forEach(function (bound) {
       var s = bound.source, e = bound.excerpt, block = el("div", "quote-excerpt running-text"); block.dataset.sourceId = s.id; block.dataset.excerptIndex = bound.index;
-      block.appendChild(quoteNode(e.text, e.gloss));
+      block.appendChild(quoteNode(e.text, e.gloss, s.language || ""));
       (e.anchors || []).forEach(function (a) {
         var named = a.source_id && entry.sources[a.source_id], line = el("span", "quote-anchor running-text", ANCHOR_LABELS[a.kind] + " ");
-        line.appendChild(quoteNode(a.text, a.gloss));
-        if (named) { // the other copy's title follows Naming: English shown, the original as its tip
+        line.appendChild(quoteNode(a.text, a.gloss, (named || s).language || ""));
+        if (named) { // the other copy's title, in the quote fold's detail layer: English, then the original muted (Naming)
           var title = el("span", "source-title", named.title_en || named.title);
-          if (named.title_en) withOriginal(title, named.title); else if (named.language && named.language !== "en") title.lang = named.language; // the page is lang="en"
-          line.appendChild(document.createTextNode(" (")); line.appendChild(title); line.appendChild(document.createTextNode(")"));
+          if (!named.title_en && named.language && named.language !== "en") title.lang = named.language; // the page is lang="en"
+          line.appendChild(document.createTextNode(" (")); line.appendChild(title);
+          if (named.title_en) { line.appendChild(document.createTextNode(" ")); line.appendChild(originalNote(named.title, named.language)); }
+          line.appendChild(document.createTextNode(")"));
         }
         block.appendChild(line);
       });
@@ -2187,8 +2185,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     lines.forEach(function (line) {
       var id = line.id, src = line.src, full = line.full, shown = line.shown, publisher = line.publisher, li = el("li", "running-text"); li.dataset.sourceId = id;
       var a = el("a", "standalone source-title", shown); a.href = sourceHref(src); li.appendChild(a);
-      if (shown !== full) { a.setAttribute("aria-label", full); a.dataset.tip = full + (src.title_en ? " (" + src.title + ")" : ""); } // a cut title keeps its full form as name and hover
-      if (src.title_en) withOriginal(a, src.title);
+      if (shown !== full) { a.setAttribute("aria-label", full); a.dataset.tip = full; } // a cut title keeps its full form as name and hover
+      if (src.title_en) { li.appendChild(document.createTextNode(" ")); li.appendChild(originalNote(src.title, src.language)); } // a source list is the detail layer: English, then the original muted (Naming)
       else if (src.language && src.language !== "en") a.lang = src.language; // the page is lang="en"
       if (publisher) li.appendChild(document.createTextNode(", " + publisher));
       if (src.published) { li.appendChild(document.createTextNode(", ")); li.appendChild(dated(src.published)); }
@@ -2395,9 +2393,6 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       // A marker after a separated item moves into it, so the glue never splits the item into two boxes.
       var item = text.parentElement.closest(".meta-item");
       if (item && item !== parent && parent.contains(item)) { item.appendChild(cites); parent = item; }
-      // Keep one focusable name when binding its citation to the last word; extracting across the name would clone its tooltip onto two fragments.
-      var original = text.parentElement.closest(".original-text");
-      if (original && original !== parent && parent.contains(original) && !original.matches("a")) { original.appendChild(cites); parent = original; }
       var host = text.parentElement;
       if (host !== parent && parent.contains(host) && !host.closest("a, abbr") && getComputedStyle(host).fontSize !== getComputedStyle(parent).fontSize) { host.appendChild(cites); parent = host; }
       var range = document.createRange(), atomic = text.parentElement.closest("abbr, a, strong, .missing, .smark, .date-text, .per-person");
@@ -2489,11 +2484,9 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // would be hidden; a fold for one item would hide no more than its own line. Nothing is cut without a count.
   var LIST_SHOWN = 3;
   function shownAndHidden(items) { var hidden = items.length > LIST_SHOWN + 1 ? items.slice(LIST_SHOWN) : []; return [items.slice(0, items.length - hidden.length), hidden]; }
-  // The original name's tooltip omits a closing abbreviation the English name already ends with.
-  function originalName(b) { if (!b.name_en) return ""; var m = /\s*(\([^()]+\))$/.exec(b.name); return m && b.name_en.slice(-m[1].length) === m[1] ? b.name.slice(0, m.index) : b.name; }
   // A body: its name with the original as its tooltip (principle: Naming), followed by roles outside the tooltip.
   function bodyItem(name, original, details, ids, cite, after) {
-    var li = el("li"), line = el("span", "body-name running-text"), text = withOriginal(el("span", null, name), original); line.appendChild(text); li.appendChild(line);
+    var li = el("li"), line = el("span", "body-name running-text"), text = el("span", null, name); line.appendChild(text); li.appendChild(line);
     var roles = after ? el("span", "body-roles", ": " + pageCurrency(after)) : null;
     if (roles) line.appendChild(roles);
     details.filter(Boolean).forEach(function (text, n, all) { var d = el("span", "det running-text", pageCurrency(text)); li.appendChild(d); if (n === all.length - 1) d.appendChild(cite(ids)); });
@@ -2555,7 +2548,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var others = all.filter(function (b) { return !closest || (migrated ? b.id !== closest.body_id : b.name !== closest.name && b.name.indexOf(closest.name + " (") !== 0); });
     var words = (m.display && m.display.authority_roles) || {};
     var acts = others.filter(function (b) { return b.kind === "ai_act_authority"; }).sort(authorityOrder).map(function (b) {
-      return item(b.name_en || b.name, originalName(b), [b.role], b.display.source_links, b.id, authorityLine(b, words));
+      return item(b.name_en || b.name, null, [b.role], b.display.source_links, b.id, authorityLine(b, words));
     });
     if (acts.length) {
       var actParts = shownAndHidden(acts);
@@ -2563,7 +2556,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     }
     var rest = others.filter(function (b) { return b.kind !== "ai_act_authority"; });
     if (rest.length) {
-      var restParts = shownAndHidden(rest.map(function (b) { return item(b.name_en || b.name, originalName(b), [b.role], b.display.source_links, b.id); }));
+      var restParts = shownAndHidden(rest.map(function (b) { return item(b.name_en || b.name, null, [b.role], b.display.source_links, b.id); }));
       groups.push(bodyGroup("Other bodies", restParts[0], restParts[1], restParts[1].length + " more other bodies"));
     }
     return groups;
@@ -2614,7 +2607,6 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var r = el("div", "row"), k = el("div", "k"); r.dataset.track = TRACK[label]; r.appendChild(k);
       if (label === "Known activity") k.appendChild(term(label, value.matches && (value.matches("[data-interval]") || value.querySelector("[data-interval]")) ? OPHELP_INTERVAL : OPHELP)); else k.textContent = label; // the value carries no tip; its label defines it (Tooltip cues)
       var v = el("div", "v"); if (typeof value === "string") v.appendChild(document.createTextNode(nonbreakingDates(pageCurrency(value)))); else v.appendChild(value);
-      if (value.matches && value.matches(".missing.na")) { value.title = DASH_TIP; value.tabIndex = 0; } // a card has no column header to explain its dash
       if (ids && ids.length) citeTarget(v).appendChild(cite(ids, label));
       r.appendChild(v); card.appendChild(r);
       return v;
@@ -2707,7 +2699,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var row = el("li", "publication-row"); row.dataset.institute = item.institute_id; row.dataset.lineage = item.lineage;
     row.appendChild(updateDateline(item.date, item.name));
     var text = el("p", "development-text"), link = el("a", "standalone source-title", item.title_en || item.title); link.href = item.url;
-    if (item.title_en) withOriginal(link, item.title); else if (item.language) link.lang = item.language; // English shown, the original as its tip (principle: Naming)
+    if (!item.title_en && item.language) link.lang = item.language; // summary text: English only, no hover (Naming)
     text.appendChild(link); row.appendChild(text);
     return row;
   }
@@ -2786,7 +2778,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // muted "since <date of the earliest item of that kind>" beneath. The table sorts by the earliest of these dates.
   // On cards, the first qualifying item adds a muted line with the exact interval from establishment (producer wording).
   function operatingMark(op, cite, interval) {
-    if (!op.items.length) { var none = el("span", "smark value"); none.dataset.state = "not_confirmed"; none.appendChild(el("span", null, "None found yet")); none.title = NOTHING_FOUND_TIP + " " + OPHELP_CAVEAT; /* the term first, then the proxy caveat every Known activity tip carries */ none.tabIndex = 0; return none; }
+    if (!op.items.length) { var none = el("span", "smark value"); none.dataset.state = "not_confirmed"; none.appendChild(el("span", null, "None found yet")); return none; }
     var mark = el("span", "smark value activity"); mark.dataset.state = "confirmed";
     if (interval) mark.dataset.interval = ""; // the card's Known activity label then defines "began" too
     var kinds = el("span", "activity-kinds");
@@ -2802,7 +2794,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   }
   function statusGroup(status, count) {
     var group = el("div", "statusgroup"), heading = el("h3"); group.dataset.status = status;
-    heading.appendChild(explainNone(statusMark(status, LABEL[status] + " (" + count + ")"), status));
+    heading.appendChild(statusMark(status, LABEL[status] + " (" + count + ")"));
     group.appendChild(heading); return group;
   }
   function anchor(id) { return "#c-" + id.toLowerCase(); }
@@ -2840,9 +2832,9 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var s = S[id]; if (!s) return;
       if (i) span.appendChild(document.createTextNode(", "));
       var dup = pubs.indexOf(s.publisher) !== pubs.lastIndexOf(s.publisher);
-      var title = s.title_en || s.title; // Naming: English shown, the original follows in the tip
+      var title = s.title_en || s.title; // the link names the publisher and leads to the source; no tip (Tooltip cues)
       var shown = shortPublisher(s.publisher) + (dup ? ": " + shortTitle(title) : ""), full = s.publisher + (dup ? ": " + title : "");
-      var a = el("a", "source-title", shown); a.href = sourceHref(s); a.rel = "noopener"; a.title = title + (s.title_en ? " (" + s.title + ")" : "");
+      var a = el("a", "source-title", shown); a.href = sourceHref(s); a.rel = "noopener";
       if (shown !== full) a.setAttribute("aria-label", full); // an abbreviated running line keeps its full form as the accessible name
       span.appendChild(a); if (rereadTail(span, s)) archiveCopy(span, s); // Method names a source inline: its archived copy only beside its caveat
     });
@@ -2862,7 +2854,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   }
   // Display caveat; the qualification policy lives in dataset.method and decisions in outputs.
   // Two sentences: what counts, then the caveat; the full rule (what does not count, how 'since' and 'after establishment' are dated) is in dataset.method.
-  var OPHELP = "Evaluations, test results, benchmarks and technical reports credited to the institute by name, and named participation in joint testing; 'since' gives the date of the earliest known item of that kind. Absence is not evidence of inactivity, since some institutes test models without publishing.", OPHELP_CAVEAT = OPHELP.slice(OPHELP.indexOf("Absence")), OPHELP_INTERVAL = OPHELP.replace("of that kind.", "of that kind, and 'began' counts from establishment, which is not a measure of speed or quality.");
+  var OPHELP = "Evaluations, test results, benchmarks and technical reports credited to the institute by name, and named participation in joint testing; 'since' gives the date of the earliest known item of that kind. Absence is not evidence of inactivity, since some institutes test models without publishing.", OPHELP_INTERVAL = OPHELP.replace("of that kind.", "of that kind, and 'began' counts from establishment, which is not a measure of speed or quality.");
   // The amount carries the caveat; the other words stay plain text, so a narrow card wraps them and the citation follows the last word. A qualifier with no exact interval is plain text.
   function intervalQualifier(text) {
     var m = /^(.*?)(about \d+ months|\d+ days?|the same day)(.*)$/.exec(text), box = document.createDocumentFragment();
@@ -3491,7 +3483,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       if (inst && !inst.website) citeTarget(name.querySelector(".head-institute")).appendChild(cite(fieldCitations(inst, ["inst"]))); // a name without its own site to link carries its citation (principle: Citations)
       top.appendChild(name); top.appendChild(x); box.appendChild(top);
       box.setAttribute("role", "region"); box.setAttribute("aria-labelledby", name.id);
-      var line = el("p", "record-status"); line.appendChild(explainNone(statusMark(j.status), j.status));
+      var line = el("p", "record-status"); line.appendChild(statusMark(j.status));
       if (j.status !== "none_identified" && j.status_since) {
         line.appendChild(document.createTextNode(" ")); line.appendChild(dated(j.status_since));
         // The card's qualifiers on its date, no more (Values and qualifiers): advisory recommendation, status confidence; the citation ends the line, as on the card.
@@ -4466,7 +4458,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       if (j.kind === "territory") c0.appendChild(el("div", "small qualifiers", "territory"));
       tr.appendChild(c0);
       cell(regionOf(j) || missing());
-      var statusCell = el("td"); statusCell.appendChild(explainNone(statusMark(j.status), j.status));
+      var statusCell = el("td"); statusCell.appendChild(statusMark(j.status));
       if (advisory(j)) statusCell.appendChild(el("div", "small qualifiers", "advisory recommendation"));
       var sc = j.status !== "none_identified" ? statusConfidence(j) : null;
       if (sc) { var scLine = el("div", "small qualifiers"); scLine.appendChild(sc); statusCell.appendChild(scLine); }
