@@ -4067,7 +4067,7 @@ def check_publications(soup, data: dict, *, expanded: bool = False) -> list[str]
     count = max(0, len(expected) - 5)
     if not control or control.get("aria-controls") != "publication-list" or control.has_attr("hidden") != (count == 0) or control.get("aria-expanded") != str(expanded).lower():
         errors.append("Publications fold control has the wrong target, visibility or state")
-    elif count and (control.get_text(strip=True) != ("Show fewer" if expanded else f"Show {count} earlier") or "30 days" not in tip_of(control)):
+    elif count and (control.get_text(strip=True) != f"{count} earlier" or "30 days" not in tip_of(control)):
         errors.append("Publications fold must count its hidden items and name the 30-day window")
     if control and (not control.find_previous_sibling() or control.find_previous_sibling().get("id") != "publication-list" or not control.find_next_sibling(class_="section-foot")):
         errors.append("Publications fold must follow its list and precede the foot row")
@@ -5788,7 +5788,7 @@ def check_publications_browser(browser, base_url: str, data: dict) -> list[str]:
         more = page.locator("#publications-more")
         if len(expected_publications(data)) > 5:
             more.click()
-            if page.locator("#publication-list > li:visible").count() != len(expected_publications(data)) or more.get_attribute("aria-expanded") != "true" or more.inner_text() != "Show fewer":
+            if page.locator("#publication-list > li:visible").count() != len(expected_publications(data)) or more.get_attribute("aria-expanded") != "true" or more.inner_text() != f"{len(expected_publications(data)) - 5} earlier":
                 errors.append(f"Publications {width}: expanding does not reveal the whole expected list")
             if not page.locator("#publication-list > .earlier").first.evaluate("n => n === document.activeElement"):
                 errors.append(f"Publications {width}: expanding does not focus the first revealed item")
@@ -9285,6 +9285,161 @@ def check_markers_on_base_line(page) -> list[str]:
     return errors
 
 
+def check_fold_forms(page) -> list[str]:
+    """Fold forms (owner, 4 Dec 2026, note 8): inline folds have a muted label with the chevron after it; accordion rows
+    put the chevron at the far right in both states; every chevron has one closed and one open look; counts read
+    "N noun", never in parentheses; the world table's Show all is a link in link style."""
+    got = page.evaluate(
+        """() => {
+      const out = { errors: [] }, err = m => out.errors.push(m);
+      const muted = getComputedStyle(document.documentElement).getPropertyValue('--muted').trim();
+      const probe = document.createElement('span'); probe.style.color = muted; document.body.appendChild(probe);
+      const mutedRgb = getComputedStyle(probe).color; probe.remove();
+      const pseudo = (n, which) => getComputedStyle(n, which);
+      // A generated chevron that paints: content, display, a positive box and a visible stroke.
+      const ink = c => { const m = /rgba?\\(([^)]*)\\)/.exec(c || ''); if (!m) return false; const v = m[1].split(/[ ,\\/]+/).filter(Boolean); return v.length < 4 || parseFloat(v[3]) > 0; };
+      const shown = a => a.content !== 'none' && a.content !== 'normal' && a.display !== 'none' && a.visibility === 'visible' && parseFloat(a.opacity) > 0
+        && parseFloat(a.width) > 0 && parseFloat(a.height) > 0
+        && ((parseFloat(a.borderRightWidth) > 0 && a.borderRightStyle !== 'none' && ink(a.borderRightColor)) || (parseFloat(a.borderBottomWidth) > 0 && a.borderBottomStyle !== 'none' && ink(a.borderBottomColor)));
+      // One look: the closed and open chevrons of every fold share the summary chevron's transforms.
+      const ref = document.querySelector('details.more:not([open]) > summary');
+      const closed = ref ? pseudo(ref, '::after').transform : null;
+      const openLook = (() => { const d = document.createElement('details'); d.className = 'more'; d.open = true; d.innerHTML = '<summary>x</summary>'; document.body.appendChild(d);
+        const t = pseudo(d.querySelector('summary'), '::after').transform; d.remove(); return t; })();
+      // Inline folds: the News list extensions.
+      for (const id of ['developments-more', 'publications-more']) {
+        const b = document.getElementById(id); if (!b || b.hidden) continue;
+        const s = getComputedStyle(b);
+        if (s.color !== mutedRgb) err(`${id}: the inline fold's label is not muted`);
+        if (!/^\\d+ earlier$/.test(b.textContent.trim())) err(`${id}: the label reads ${JSON.stringify(b.textContent.trim())}, not "N earlier"`);
+        // Both states: the label stays, so the chevron is the only visible state signal; toggle and restore.
+        for (let k = 0; k < 2; k++) {
+          const open = b.getAttribute('aria-expanded') === 'true', a = pseudo(b, '::after'), t = a.transform;
+          if (!shown(a)) err(`${id} ${open ? 'open' : 'closed'}: no chevron`);
+          else if (t !== (open ? openLook : closed)) err(`${id} ${open ? 'open' : 'closed'}: its chevron differs from the fold chevron (${t})`);
+          b.click();
+        }
+      }
+      // Accordion rows: the chevron at the far right of the summary, closed and open.
+      for (const id of ['changes']) {
+        const d = document.getElementById(id); if (!d) { err(`${id}: missing`); continue; }
+        const was = d.open;
+        for (const open of [false, true]) {
+          d.open = open;
+          const s = d.querySelector(':scope > summary'), r = s.getBoundingClientRect(), a = pseudo(s, '::after'), ss = getComputedStyle(s);
+          const row = d.getBoundingClientRect(), state = open ? 'open' : 'closed';
+          if (!shown(a)) { err(`${id} ${state}: no chevron`); continue; }
+          if (a.transform !== (open ? openLook : closed)) err(`${id} ${state}: its chevron differs from the fold chevron`);
+          const count = document.getElementById('changes-latest');
+          const items = count ? [...count.querySelectorAll(':scope > .meta-item')].filter(n => n.getClientRects().length).map(n => n.innerText.trim()) : [];
+          if (!items.length || !/^\\d+ versions?$/.test(items[0]) || getComputedStyle(count).color !== mutedRgb) err(`${id} ${state}: the row does not show its muted "N versions"`);
+          else if (open && items.length > 1) err(`${id} open: the row still shows the version and date`);
+          else if (!open && items.length < 3) err(`${id} closed: the row does not show the latest version and date`);
+          if (Math.abs(r.right - row.right) > 1) err(`${id} ${open ? 'open' : 'closed'}: the accordion row does not span its block`);
+          // The chevron is a pseudo-element: at the far right, its resolved start margin takes all the free space after the text.
+          const last = [...s.children].filter(c => c.getClientRects().length).pop();
+          const lastRight = last ? Math.max(...[...last.getClientRects()].map(x => x.right)) : r.left + parseFloat(ss.paddingLeft);
+          const free = r.right - parseFloat(ss.paddingRight) - lastRight - (parseFloat(ss.columnGap) || 0) - parseFloat(a.width) - parseFloat(a.marginRight);
+          if (![free, parseFloat(a.marginLeft)].every(Number.isFinite)) { err(`${id} ${state}: the chevron's position cannot be measured`); continue; }
+          if (parseFloat(a.marginLeft) < free - 1.5) err(`${id} ${open ? 'open' : 'closed'}: the chevron sits ${(free - parseFloat(a.marginLeft)).toFixed(0)}px short of the far right`);
+        }
+        d.open = was;
+      }
+      const latest = document.getElementById('changes-latest');
+      if (!latest || !/^\\d+ versions?\\b/.test(latest.textContent.trim()) || getComputedStyle(latest).color !== mutedRgb) err('Version history: the row does not start with a muted "N versions"');
+      // Region panels: muted count; the chevron points down when closed, up when open.
+      for (const h of document.querySelectorAll('#regions .region-head')) {
+        if (!h.getClientRects().length) continue;
+        const c = h.querySelector('.rcount'), v = h.querySelector('.chev');
+        if (!c || !v) { err(`region ${h.dataset.region}: the heading lacks its count or chevron`); continue; }
+        if (getComputedStyle(c).color !== mutedRgb) err(`region ${h.dataset.region}: the count is not muted`);
+        const open = h.getAttribute('aria-expanded') === 'true' || h.getAttribute('aria-pressed') === 'true';
+        const vs = getComputedStyle(v);
+        if (!v.getClientRects().length || !shown({ ...Object.fromEntries(['content', 'display', 'visibility', 'opacity', 'width', 'height', 'borderRightWidth', 'borderBottomWidth', 'borderRightStyle', 'borderBottomStyle', 'borderRightColor', 'borderBottomColor'].map(k => [k, vs[k]])), content: '""' })) err(`region ${h.dataset.region}: no chevron`);
+        else if (vs.transform !== (open ? openLook : closed)) err(`region ${h.dataset.region}: its chevron differs from the fold chevron`);
+      }
+      // Counts never in parentheses in a fold's label.
+      for (const n of document.querySelectorAll('summary, .list-more, .region-head')) {
+        if (/\\(\\d+\\)/.test(n.textContent)) err(`fold label ${JSON.stringify(n.textContent.trim().slice(0, 60))} has a count in parentheses`);
+      }
+      const all = document.querySelector('#world-count .linkbtn');
+      if (all && !getComputedStyle(all).textDecorationLine.includes('underline')) err("the world table's Show all is not in link style");
+      return out;
+    }"""
+    )
+    return got["errors"] + whole_row_chevron_errors(page)
+
+
+WHOLE_ROWS = {".fund-row": "Funding", ".fn-phone-row": "grouped Functions"}
+
+
+def whole_row_chevron_errors(page) -> list[str]:
+    """Fold forms, whole rows: every grouped Functions row and Funding row has a chevron at its far right, clear of its
+    last mark, pointing down when closed and up when open, in the fold chevron's two turns. Checked at the current
+    width and at 320 px, opening and closing the first row of each kind; Functions is switched to its grouped view."""
+    js = """sel => {
+      const ink = c => { const m = /rgba?\\(([^)]*)\\)/.exec(c || ''); if (!m) return false; const v = m[1].split(/[ ,\\/]+/).filter(Boolean); return v.length < 4 || parseFloat(v[3]) > 0; };
+      const angle = t => { const m = /matrix\\(([^,]+), ([^,]+)/.exec(t); return m ? Math.round(Math.atan2(+m[2], +m[1]) * 180 / Math.PI) : null; };
+      const fold = open => { const d = document.createElement('details'); d.className = 'more'; d.open = open; d.innerHTML = '<summary>x</summary>'; document.body.appendChild(d);
+        const t = getComputedStyle(d.querySelector('summary'), '::after').transform; d.remove(); return angle(t); };
+      const rows = [...document.querySelectorAll(sel)].filter(n => n.getClientRects().length);
+      return { want: [fold(false), fold(true)], rows: rows.map(n => { const b = getComputedStyle(n, '::before'), r = n.getBoundingClientRect();
+        const marks = [...n.querySelectorAll('*')].filter(c => c.getClientRects().length && !c.children.length).map(c => c.getBoundingClientRect().right);
+        const paints = b.content !== 'none' && b.content !== 'normal' && b.display !== 'none' && b.visibility === 'visible' && parseFloat(b.opacity) > 0
+          && parseFloat(b.width) > 0 && parseFloat(b.height) > 0
+          && ((parseFloat(b.borderRightWidth) > 0 && b.borderRightStyle !== 'none' && ink(b.borderRightColor)) || (parseFloat(b.borderBottomWidth) > 0 && b.borderBottomStyle !== 'none' && ink(b.borderBottomColor)));
+        return { open: n.getAttribute('aria-expanded') === 'true', paints, content: b.content, w: parseFloat(b.width), angle: angle(b.transform),
+                 gap: r.right - parseFloat(b.right) - parseFloat(b.width) - Math.max(r.left, ...marks), end: parseFloat(b.right) }; }) };
+    }"""
+    errors = []
+    before = page.viewport_size
+    pressed = "() => [...document.querySelectorAll('.fn-view-switch button')].find(n => n.getAttribute('aria-pressed') === 'true')?.textContent.trim() || ''"
+    press = "label => { const b = [...document.querySelectorAll('.fn-view-switch button')].find(n => n.textContent.trim() === label); if (b && b.getAttribute('aria-pressed') !== 'true') b.click(); }"
+    view = page.evaluate(pressed)
+
+    def look(width):
+        for sel, name in WHOLE_ROWS.items():
+            if sel == ".fn-phone-row":
+                page.evaluate(press, "By group")
+            got = page.evaluate(js, sel)
+            if not got["rows"]:
+                errors.append(f"fold forms at {width}px: no {name} row to check")
+                continue
+            closed, opened = got["want"]
+
+            def wrong(row, state, want):
+                if not row["paints"] or not 0 <= row["end"] <= 8:
+                    return f"fold forms at {width}px: {name} row ({state}) has no chevron at its far right"
+                if row["angle"] != want:
+                    return f"fold forms at {width}px: {name} row ({state}): its chevron turns {row['angle']} degrees, not the fold's {want}"
+                if not row["gap"] >= 0:
+                    return f"fold forms at {width}px: {name} row ({state}): its chevron overlaps its last mark"
+                return None
+
+            found = next((e for e in (wrong(row, "closed", closed) for row in got["rows"] if not row["open"]) if e), None)
+            if found:
+                errors.append(found)
+            page.locator(sel).filter(visible=True).first.click()
+            page.wait_for_timeout(120)
+            row = page.evaluate(js, sel)["rows"][0]
+            found = wrong(row, "open", opened) if row["open"] else f"fold forms at {width}px: the first {name} row does not open"
+            if found:
+                errors.append(found)
+            page.locator(sel).filter(visible=True).first.click()
+            page.wait_for_timeout(120)
+
+    look(before["width"])
+    if before["width"] != 320:
+        page.set_viewport_size({"width": 320, "height": before["height"]})
+        page.wait_for_timeout(150)
+        look(320)
+        page.set_viewport_size(before)
+        page.wait_for_timeout(150)
+    if view:
+        page.evaluate(press, view)
+    return errors
+
+
 def check_structural_columns(page, all_inapplicable: bool) -> list[str]:
     """A column structurally inapplicable to every visible row is hidden; otherwise it shows."""
     return page.evaluate(
@@ -11200,7 +11355,7 @@ def interaction_pass(browser, base_url: str, dist: Path, data: dict, screenshots
         for error in check_controls(page):
             errors.append(f"320px {theme}: {error}")
         page.set_viewport_size({"width": width, "height": 1000})
-    for check in (check_controls, check_in_content_controls, check_world_sort, check_markers_on_base_line):
+    for check in (check_controls, check_in_content_controls, check_world_sort, check_markers_on_base_line, check_fold_forms):
         for error in check(page):
             require(False, error)
     lap("geometry and controls")
@@ -11388,13 +11543,13 @@ def interaction_pass(browser, base_url: str, dist: Path, data: dict, screenshots
         require(not page.locator("#development-list > li.earlier").first.evaluate(ring), "a mouse open of the earlier developments shows a focus ring on the first revealed item")
         require(
             page.locator("#development-list > li.earlier").first.is_visible()
-            and bool(more.inner_text().strip()) and more.inner_text().strip() != collapsed_name
+            and more.inner_text().strip() == collapsed_name  # Fold forms: the label stays; aria-expanded and the chevron turn
             and more.get_attribute("aria-expanded") == "true"
             and page.evaluate(after_last),
-            "developments control does not extend the list in place with 'Show fewer' at its end",
+            "developments control does not extend the list in place, keeping its 'N earlier' label at its end",
         )
         more.click()
-        require(not page.locator("#development-list > li.earlier").first.is_visible(), "Show fewer does not collapse the earlier developments")
+        require(not page.locator("#development-list > li.earlier").first.is_visible(), "a second click does not collapse the earlier developments")
         # Keyboard: Enter expands and moves focus to the first revealed item in view, below the sticky section bar; Space collapses with focus on the control in view.
         in_view = "n => { const r = n.getBoundingClientRect(), nav = document.querySelector('.secnav').getBoundingClientRect(); return n === document.activeElement && r.top >= Math.max(0, nav.bottom) && r.bottom <= innerHeight; }"
         more.focus()

@@ -140,12 +140,12 @@ const control={hidden:true,attrs:{},setAttribute(k,v){this.attrs[k]=v;},getAttri
 function $(id){return id==='list'?{querySelectorAll:()=>earlier}:control;}
 ''' + helper + r'''
 updateFold('list','control');
-assert.equal(control.hidden,false);assert.equal(control.textContent,'Show 3 earlier');
+assert.equal(control.hidden,false);assert.equal(control.textContent,'3 earlier');
 assert.equal(control.attrs['aria-expanded'],'false');assert.ok(earlier.every(r=>r.hidden));
-click({detail:1});assert.ok(earlier.every(r=>!r.hidden));assert.equal(control.textContent,'Show fewer');
+click({detail:1});assert.ok(earlier.every(r=>!r.hidden));assert.equal(control.textContent,'3 earlier');
 assert.equal(control.attrs['aria-expanded'],'true');assert.equal(focused,earlier[0]);
 assert.ok(earlier[0].classList.contains('pointer-opened')); // a mouse or tap open: focus moves, no ring
-focused=control;click({detail:1});assert.ok(earlier.every(r=>r.hidden));assert.equal(control.textContent,'Show 3 earlier');
+focused=control;click({detail:1});assert.ok(earlier.every(r=>r.hidden));assert.equal(control.textContent,'3 earlier');
 assert.equal(focused,control);assert.ok(scrolled);assert.equal(control.attrs['aria-expanded'],'false');
 click({detail:0});assert.equal(focused,earlier[0]);assert.ok(!earlier[0].classList.contains('pointer-opened')); // a keyboard open keeps the ring
 '''
@@ -232,7 +232,7 @@ def page(data):
     control = soup.select_one("#publications-more")
     if len(rows) > 5:
         del control["hidden"]
-        control.string = f"Show {len(rows) - 5} earlier"
+        control.string = f"{len(rows) - 5} earlier"
     heading = soup.select_one("#publications")
     heading.string = ""
     term = soup.new_tag("abbr", attrs={"class": "g", "tabindex": "0", "aria-description": "Reports, evaluations, tools and other work credited to an institute by name, newest first."})
