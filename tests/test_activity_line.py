@@ -47,7 +47,7 @@ function claimBlock(c){return el('span','claim',c.text||'Role sentence.');}
 function rereadLine(){return null;}
 function fmtDate(s){return s;}
 function separated(parts){const n=el('span');parts.forEach(p=>n.appendChild(typeof p==='string'?{text:p}:p));return n;}
-function statusSince(j){return j.status+' since '+j.status_since;}
+function statusSince(j){return j.status+' '+j.status_since;}
 function statusConfidence(){return 'Medium confidence';}
 function intervalQualifier(t){return {text:t};}
 function fieldCitations(j, fields){return fields[0]==='text'?(j.citations||{}).text||[]:j.status_sources||[];}

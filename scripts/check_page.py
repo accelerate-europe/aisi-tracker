@@ -2908,7 +2908,7 @@ def check_two_significant_figures(soup) -> list[str]:
         if not any(n.get_text(strip=True) for n in nodes):
             errors.append(f"{selector}: matches no node with text, so the two-figure check would pass vacuously")
         for node in nodes:
-            text = re.sub(r"\bas of .*|\((?:\d{1,2} )?(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) )?\d{4}\).*|\(.*? technical\)", "", node.get_text(" ", strip=True))
+            text = re.sub(r"\bas of .*|\(\s*(?:\d{1,2}\s)?(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s)?\d{4}\s*\).*|\(.*? technical\)", "", node.get_text(" ", strip=True))
             if not two_figures(text):
                 errors.append(f"{selector}: {text!r} shows more than two significant figures")
     return errors
@@ -7420,7 +7420,7 @@ def check_value_qualifiers(page) -> list[str]:
         const leadText = n => { const copy = n.cloneNode(true); copy.querySelectorAll('.cites, .qualifiers, .vh, .small').forEach(x => x.remove()); return copy.textContent; };
         // Fields that carry qualifiers keep their lead free of them: no separator dot, confidence, advisory, scope or as-of wording.
         const key = field.closest('.row')?.dataset.track || field.closest('td')?.dataset.col;
-        if (['2', '3', '9', '10', 'since', 'budget', 'staff'].includes(key)) { tracked++; if (/·|\bconfidence\b|advisory|supranational|\bas of\b|\((?:\d{1,2} )?(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) )?\d{4}\)|\breported\b/.test(leadText(field))) errors.push(`qualifier written inline: ${name(field)}`); }
+        if (['2', '3', '9', '10', 'since', 'budget', 'staff'].includes(key)) { tracked++; if (/·|\bconfidence\b|advisory|supranational|\bas of\b|\(\s*(?:\d{1,2}\s)?(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s)?\d{4}\s*\)|\breported\b/.test(leadText(field))) errors.push(`qualifier written inline: ${name(field)}`); }
         const lead = field.querySelector('.value-line, .budget-amount') || (field.matches('.card .v, #world-rows td') ? field : null);
         if (lead && /, (?:\d{1,2} )?(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) )?\d{4}\s*$/.test(leadText(lead))) errors.push(`as-of date written inline: ${name(field)}`);
       }
@@ -9766,7 +9766,9 @@ def check_label_ladder(page) -> list[str]:
       // The EU entry's dated Status row says its status, so its title row shows none either; the accessible name keeps it.
       for (const card of document.querySelectorAll('.eu-level .card:not(.mini)')) {
         const said = card.querySelector(':scope > .top > .vh'), ids = (card.getAttribute('aria-labelledby') || '').split(' ');
-        const row = card.querySelector('.row[data-track="3"]'), shown = row ? row.querySelector('.v').textContent.trim().split(' since ')[0] : null;
+        const row = card.querySelector('.row[data-track="3"]'), line = row && row.querySelector('.v .value-line'), date = line && line.querySelector('.date-text'), before = date && date.textContent.trim() ? document.createRange() : null;
+        if (before) { before.setStart(line, 0); before.setEndBefore(date); } // all of the value line before its (non-empty) date
+        const shown = before ? before.toString().trim() : null;
         if (!said || !shown || said.textContent !== ', ' + shown || !ids.includes(said.id)) errors.push(`the EU entry's accessible status ${said && said.textContent} does not match its Status row ${shown}`);
       }
       return {errors, counts};
