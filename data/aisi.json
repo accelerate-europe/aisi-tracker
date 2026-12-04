@@ -423,14 +423,14 @@
           "group": "Rules"
         },
         "regulatory_enforcement": {
-          "label": "Enforces AI rules",
+          "label": "Rule enforcement",
           "short": "enforcement",
           "definition": "It enforces AI rules itself: investigates, sanctions or holds legal powers over providers.",
           "summary": "Enforces AI rules itself: can investigate providers and impose penalties.",
           "group": "Rules"
         },
         "regulatory_support": {
-          "label": "Supports regulators",
+          "label": "Regulator support",
           "short": "regulator support",
           "definition": "A text gives it a role supporting regulators or the implementation of AI regulation.",
           "summary": "Gives regulators technical support or helps put AI rules into practice.",
