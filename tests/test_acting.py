@@ -39,3 +39,29 @@ def test_acting_dates_stay_out_of_the_intervals():
     institute = {"status": "established", "outputs": []}
     events = [ev("c", "commitment", "2025-01-01"), ev("a", "acting", "2026-10-23")]
     assert all(value is None for value in intervals(institute, events, "2026-12-05").values())
+
+
+def test_an_acting_event_needs_each_condition_bound_to_an_excerpt():
+    from scripts.claim_checks import ACTING_CONDITIONS, required_claim_pointers
+
+    data = {"jurisdictions": [{"id": "XX", "summary": "s", "timeline": [ACTING[0], {**ACTING[1], "conditions": {}}]}],
+            "institutes": []}
+    assert {f"/jurisdictions/0/timeline/1/conditions/{key}" for key in ACTING_CONDITIONS} <= required_claim_pointers(data)
+    assert not any("/timeline/0/" in pointer for pointer in required_claim_pointers(data))
+
+
+def test_the_schema_requires_conditions_on_acting_events_only():
+    import json
+    from pathlib import Path
+
+    from jsonschema import Draft202012Validator
+
+    schema = json.loads((Path(__file__).parents[1] / "schema/aisi.schema.json").read_text())
+    event = schema["properties"]["jurisdictions"]["items"]["properties"]["timeline"]["items"]
+    validator = Draft202012Validator({**event, "$defs": schema["$defs"]})
+    base = {"id": "a", "date": "2026-10-23", "event": "acting", "instrument": "press_release", "description": "d", "source_ids": ["s"]}
+    assert list(validator.iter_errors(base))
+    conditions = dict.fromkeys(("state_body", "government_text", "self_description", "testing"), "x")
+    assert not list(validator.iter_errors({**base, "conditions": conditions}))
+    assert list(validator.iter_errors({**base, "conditions": {**conditions, "testing": ""}}))
+    assert list(validator.iter_errors({**base, "event": "designated", "conditions": conditions}))

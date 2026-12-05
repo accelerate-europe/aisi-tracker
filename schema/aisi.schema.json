@@ -1308,6 +1308,18 @@
                 "withdraws": {
                   "type": "string"
                 },
+                "conditions": {
+                  "type": "object",
+                  "description": "For an acting event only: one sentence per acting condition of dataset.definition, each bound to the excerpt that shows it (required at validation): the body is part of the state, a government text names it, it or its parent says it is or serves as the country's AI safety or AI security institute, and public texts show it testing such models or holding an agreement with a developer to test them. An acting record has no legal_basis: these bindings show why it counts.",
+                  "required": ["state_body", "government_text", "self_description", "testing"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "state_body": {"type": "string", "minLength": 1},
+                    "government_text": {"type": "string", "minLength": 1},
+                    "self_description": {"type": "string", "minLength": 1},
+                    "testing": {"type": "string", "minLength": 1}
+                  }
+                },
                 "source_ids": {
                   "$ref": "#/$defs/source_ids",
                   "description": "Source associations for an authored act. For a generated first_output event, the union of the selected output\u2019s exact institutional-credit identity and date evidence."
@@ -1328,6 +1340,11 @@
                 }
               },
               "allOf": [
+                {
+                  "if": {"properties": {"event": {"const": "acting"}}, "required": ["event"]},
+                  "then": {"required": ["conditions"]},
+                  "else": {"not": {"required": ["conditions"]}}
+                },
                 {
                   "if": {
                     "properties": {

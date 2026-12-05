@@ -524,7 +524,9 @@ def check_consistency(d: dict, require_roster: bool = False, complete: bool = Fa
                     errors.append(f"jurisdiction {j['id']}: timeline missing")
                 inst = next((i for i in d["institutes"] if i["id"] == j.get("institute_id")), None)
                 required_fields: tuple[str, ...] = ("mandate_short", "placement")
-                if inst and inst["status"] == "established":
+                if inst and inst["status"] == "established" and j.get("status_basis") != "acting":
+                    # An acting body has no government act; its acting event's bound conditions take legal_basis's place
+                    # (claim_checks.required_claim_pointers; owner, 3 Dec 2026, D1).
                     required_fields += ("legal_basis",)
                 for k in required_fields:
                     if inst and not inst.get(k):

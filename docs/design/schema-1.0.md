@@ -116,7 +116,7 @@ The page consumes the generated `display.operating` object: `since`, `first_line
 
 Status and `status_since` are generated from each jurisdiction’s primary `timeline` acts (`timeline_status` in `scripts/published.py`). They are not authored copies. Event codes and their definitions are in `dataset.vocabularies.timeline_event`. The status each code sets:
 
-- `exploration_started`: exploring. `proposed` and `commitment`: announced (one status since 2.0.0). `designated`: established. `acting`: established with `status_basis` acting; a later `designated` replaces it and dates the status.
+- `exploration_started`: exploring. `proposed` and `commitment`: announced (one status since 2.0.0). `designated`: established. `acting`: established with `status_basis` acting; a later `designated` replaces it and dates the status. An acting event carries `conditions`, one sentence per acting condition, each bound to an excerpt; an acting institute has no `legal_basis`, which every institute established by a government act still needs.
 - `launched` and `first_output`: milestones with no status effect.
 - `withdrawn` removes the event named in `withdraws`, and status is recomputed from the surviving events; `closed` returns the status to none_identified unless a later event applies.
 

@@ -127,12 +127,15 @@ def function_rows(institute: dict, vocabularies: dict, text_sources: dict | None
     return rows
 
 
+ACTING_CONDITIONS = ("state_body", "government_text", "self_description", "testing")
+
+
 def required_claim_pointers(d: dict, authored: dict | None = None) -> set[str]:
     """Exact leaves that need a bound excerpt.
 
     Every claim's text, and a development's act and date; the gap of a closest body that names its
     related body (closest_body.body_id) in a migrated record, judged on the authored input (no authored
-    summary); each designation_step's text and date.
+    summary); each designation_step's text and date; each acting condition of an acting event.
     """
     authored_summary = {j["id"]: "summary" in j for j in (d if authored is None else authored)["jurisdictions"]}
     required = set()
@@ -144,6 +147,11 @@ def required_claim_pointers(d: dict, authored: dict | None = None) -> set[str]:
     for n, record in enumerate(d["jurisdictions"]):
         if "body_id" in record.get("closest_body", {}) and not authored_summary.get(record["id"], False):
             required.add(f"/jurisdictions/{n}/closest_body/gap")
+        for k, event in enumerate(record.get("timeline", [])):
+            # An acting event shows each acting condition with its excerpt (owner, 3 Dec 2026, D1): with no government
+            # act, these bindings are why the record counts, in place of legal_basis.
+            if event.get("event") == "acting":
+                required.update(f"/jurisdictions/{n}/timeline/{k}/conditions/{key}" for key in ACTING_CONDITIONS)
         for k, body in enumerate(record.get("related_bodies", [])):
             if "designation_step" in body:
                 required.update(f"/jurisdictions/{n}/related_bodies/{k}/designation_step/{key}" for key in ("text", "date"))
