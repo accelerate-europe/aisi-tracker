@@ -33107,11 +33107,13 @@
             "de-bt-wa-153-2026",
             "de-hib-653-2026",
             "de-bt-8727-2026",
-            "de-bt-9061-2026"
+            "de-bt-9061-2026",
+            "de-bmf-2027-draft-pr"
           ],
           "confidence": "high",
           "commitment": "proposed",
           "funding_source": "national_government",
+          "decision_date": "2026-07-06",
           "annual_amount": 81200000,
           "annual_basis": "Proposed 2027 amount for the whole budget title in the government draft; broader than the institute and not adopted funding or expenditure. The institute's share is not stated.",
           "annual_basis_code": "other",
@@ -136810,6 +136812,73 @@
         "retrieved": "2026-12-05T17:07:03Z",
         "sha256": "8ae81db7c6e90ac1f1e8174900357fd44afd6a867b3b8b6cdb979ab336352382",
         "text_sha256": "d9461ef3a1810fc20b08bb6aaaf67cd84846c7ed7dc5b446cc6a95d6a85e49e0",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "de-bmf-2027-draft-pr",
+      "url": "https://www.bundesfinanzministerium.de/Content/DE/Pressemitteilungen/Finanzpolitik/2026/07/2026-07-06-regierungsentwurf-bundeshaushalt-2027.html",
+      "title": "Bundeshaushalt 2027: Für ein starkes und krisenfestes Deutschland",
+      "title_en": "Federal budget 2027: for a strong and crisis-proof Germany",
+      "publisher": "Bundesministerium der Finanzen",
+      "type": "primary",
+      "published": "2026-07-06",
+      "accessed": "2026-12-05",
+      "language": "de",
+      "origin": "DE",
+      "excerpts": [
+        {
+          "text": "Das Bundeskabinett hat heute den Regierungsentwurf für den Bundeshaushalt 2027 und den Finanzplan bis 2030 beschlossen.",
+          "gloss": "The federal cabinet today adopted the government draft of the 2027 federal budget and the financial plan to 2030.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-4d2b8e6f1a3c47d9b5e0c8a2f6d1b937"
+              },
+              "decision_date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-4d2b8e6f1a3c47d9b5e0c8a2f6d1b937"
+              },
+              "commitment"
+            ]
+          ],
+          "accessed": "2026-12-05"
+        },
+        {
+          "text": "06.07.2026",
+          "gloss": "6 July 2026 (the release's date)",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-4d2b8e6f1a3c47d9b5e0c8a2f6d1b937"
+              },
+              "decision_date"
+            ]
+          ],
+          "accessed": "2026-12-05"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-05T18:11:21Z",
+        "sha256": "55758d9162bb37dad55ffd83a286af23da773fdb40065509b2eab26214ee468e",
+        "text_sha256": "6077a48770d0728f8d3e75518023abffbab8ed8a370021428eaa7626913cd9a4",
         "text_scheme": 1
       }
     }
