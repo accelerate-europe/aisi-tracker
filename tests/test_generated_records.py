@@ -404,7 +404,7 @@ def test_migrated_closest_body_without_role_claim_shows_its_name_and_warns(migra
 
 def test_migrated_body_needs_a_role_claim(migrated):
     d = copy.deepcopy(migrated)
-    d["jurisdictions"][0]["related_bodies"].append({"id": "test-other", "name": "Synthetic lab", "kind": "other", "counts_as_aisi": False,
+    d["jurisdictions"][0]["related_bodies"].append({"id": "test-other", "name": "Synthetic lab", "kind": "other",
                                                     "source_ids": [d["sources"][0]["id"]]})
     assert any("has a role claim or is an AI Act authority" in e for e in build.check_consistency(d))
 
@@ -415,7 +415,7 @@ def test_migrated_idless_body_without_closest_needs_a_role_claim(migrated):
     d["jurisdictions"][0]["claims"][1].pop("lead")
     d["sources"][0]["excerpts"] = [e for e in d["sources"][0]["excerpts"] if not any("/closest_body/" in p for p in e["supports"])]
     assert build.check_consistency(d) == []
-    d["jurisdictions"][0]["related_bodies"].append({"name": "Synthetic lab", "kind": "other", "counts_as_aisi": False, "source_ids": ["gb-source"]})
+    d["jurisdictions"][0]["related_bodies"].append({"name": "Synthetic lab", "kind": "other", "source_ids": ["gb-source"]})
     errors = build.check_consistency(d)
     assert len([e for e in errors if "a related body of a migrated record has a role claim" in e]) == 1, errors
 

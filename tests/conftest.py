@@ -181,7 +181,7 @@ def dataset(build_env):
             "check": {"last_checked": "2026-10-17", "method": "individual"},
             "source_ids": ["gb-source"],
             "memberships": [{"body": "test-network", "since": "2024-11", "source_ids": ["gb-source"]}],
-            "related_bodies": [{"id": "test-regulator", "name": "Synthetic regulator", "kind": "other", "role": "Consumer protection", "counts_as_aisi": False, "source_ids": ["gb-source"]}],
+            "related_bodies": [{"id": "test-regulator", "name": "Synthetic regulator", "kind": "other", "role": "Consumer protection", "source_ids": ["gb-source"]}],
             # Every item the News list shows carries a written line (display.check_news_required); first_output is generated.
             "timeline": [event("commitment", "2023", "plan", news="The government commits to an institute."), event("designated", news="The government designates the institute."),
                          event("first_output", "2024-10", "first-report", instrument="publication", output_lineage="evaluation-report")],

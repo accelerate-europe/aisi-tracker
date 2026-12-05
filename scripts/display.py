@@ -80,7 +80,6 @@ NON_DISPLAY_FIELDS = {
     "institutes[].outputs[].attribution_note": "Audit note on the credit coding, downloads only.",
     "institutes[].outputs[].qualification_note": "Audit note on the Known activity qualification, downloads only.",
     "jurisdictions[].region.subregion_id": "M49 code for downloads; the page groups by its own regions.",
-    "jurisdictions[].related_bodies[].counts_as_aisi": "Classification flag for the checks and downloads.",
     "sources[].instrument_status_checked": "Verification date for the release checks.",
     "sources[].output_role": "Reviewed source role for the credit checks.",
     "sources[].snapshot": "Private-copy metadata, dropped from the page data.",

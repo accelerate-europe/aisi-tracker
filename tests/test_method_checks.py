@@ -984,7 +984,7 @@ def test_quoted_fixture_has_no_unquoted_claims(dataset):
 
 def test_a_european_related_body_with_no_source_is_an_error(dataset):
     d = strict_dataset(dataset)
-    body = {"id": "test-unsourced", "name": "Unsourced centre", "kind": "other", "counts_as_aisi": False, "role": "It advises on AI."}
+    body = {"id": "test-unsourced", "name": "Unsourced centre", "kind": "other", "role": "It advises on AI."}
     d["jurisdictions"][0]["related_bodies"].append(body)
     assert "GB related body 'Unsourced centre': cites no source (Europe scope)" in check_method_rules(d)
     d["jurisdictions"][0]["europe_scope"] = False
@@ -995,7 +995,7 @@ def test_related_body_with_no_source_is_flagged_once(dataset):
     # The Maldives case: a body named as current lead in its role, with no source at all.
     d = strict_dataset(dataset)
     d["jurisdictions"][0]["related_bodies"].append({
-        "id": "test-dissolved", "name": "Dissolved centre (planned)", "kind": "other", "counts_as_aisi": False,
+        "id": "test-dissolved", "name": "Dissolved centre (planned)", "kind": "other",
         "role": "It is reported to lead the AI masterplan.",
     })
     found = unquoted_claims(d)

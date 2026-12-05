@@ -989,9 +989,6 @@
                 "role": {
                   "type": "string"
                 },
-                "counts_as_aisi": {
-                  "type": "boolean"
-                },
                 "source_ids": {
                   "$ref": "#/$defs/source_ids_required"
                 },
@@ -1095,14 +1092,8 @@
                   "then": {
                     "required": [
                       "designation_basis",
-                      "source_ids",
-                      "counts_as_aisi"
-                    ],
-                    "properties": {
-                      "counts_as_aisi": {
-                        "const": false
-                      }
-                    }
+                      "source_ids"
+                    ]
                   },
                   "else": {
                     "not": {

@@ -18,9 +18,9 @@ Jurisdictions have optional `iso3` (ISO 3166 alpha-3), `m49` (three-digit string
 
 Each QID is checked against retrieved Wikidata labels and entity type or institutional parent/country, with the retrieval date and label in the source record and research evidence. A headquarters country is not necessarily the institutional jurisdiction. Builds check syntax, uniqueness across jurisdictions and institutes together, and citations, not the live contents of Wikidata.
 
-Related bodies may carry their own `source_ids`. All newly researched AI Act authority records do so and explicitly set `counts_as_aisi: false`. A proposed designation is described as proposed. No entry in a Commission list is not proof of no national designation.
+Related bodies may carry their own `source_ids`. All newly researched AI Act authority records do so. A proposed designation is described as proposed. No entry in a Commission list is not proof of no national designation.
 
-The authority pass adds optional `designation_state` (`designated` or `proposed`) and `authority_roles` (`market_surveillance`, `notifying`, `single_point_of_contact`). Either structured field requires the body's own sources and `counts_as_aisi: false`. Omission means unresolved or inapplicable, rather than no designation. Role text preserves sector limits and pending provisions; the structured fields do not turn a proposal into an enacted designation. Both fields are included in `related_bodies.csv`.
+The authority pass adds optional `designation_state` (`designated` or `proposed`) and `authority_roles` (`market_surveillance`, `notifying`, `single_point_of_contact`). Either structured field requires the body's own sources. Omission means unresolved or inapplicable, rather than no designation. Role text preserves sector limits and pending provisions; the structured fields do not turn a proposal into an enacted designation. Both fields are included in `related_bodies.csv`.
 
 ## Source excerpts
 
@@ -174,7 +174,7 @@ Every current timeline event and network milestone has `short`: a plain, single-
 
 ## Authority and freshness checks
 
-Every related body requires `kind: ai_act_authority | other`. An authority requires its own sources, `counts_as_aisi: false`, `designation_basis` and optional `designation_state`; EU/EEA authorities also cite the Commission list. Authority metadata on `kind: other` is rejected. Classification is independent of the optional role codes, so deleting designation metadata cannot bypass the checks. The related-body CSV exports the classification. Jurisdiction and institute CSVs export `last_checked_basis` beside the recorded date, retaining the distinction between a documented full check and a historical upper bound.
+Every related body requires `kind: ai_act_authority | other`. An authority requires its own sources, `designation_basis` and optional `designation_state`; EU/EEA authorities also cite the Commission list. Authority metadata on `kind: other` is rejected. Classification is independent of the optional role codes, so deleting designation metadata cannot bypass the checks. The related-body CSV exports the classification. Jurisdiction and institute CSVs export `last_checked_basis` beside the recorded date, retaining the distinction between a documented full check and a historical upper bound.
 
 Every changelog entry requires a plain-language `summary` for readers. Historical summaries describe the changes already recorded for that version; they do not revise historical data.
 

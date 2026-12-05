@@ -664,11 +664,9 @@ def test_authority_designation_requires_explicit_exclusion_and_citations(dataset
     body.update(kind="ai_act_authority", designation_state="designated", designation_basis="law")
     body.update(fields)
     assert list(validator.iter_errors(dataset)) == []
-    body["counts_as_aisi"] = True
+    body["counts_as_aisi"] = False  # removed in 2.0.0: an unknown field fails
     assert list(validator.iter_errors(dataset))
     body.pop("counts_as_aisi")
-    assert list(validator.iter_errors(dataset))
-    body["counts_as_aisi"] = False
     body.pop("source_ids")
     assert list(validator.iter_errors(dataset))
 
@@ -715,7 +713,7 @@ def test_empty_new_catalogues_have_headers_and_dictionaries(dataset, monkeypatch
             assert reader.fieldnames == columns
             assert list(reader) == []
         assert [f["name"] for f in resources[name]["schema"]["fields"]] == columns
-    for table, column in (("events", "scheduled"), ("related_bodies", "counts_as_aisi")):
+    for table, column in (("events", "scheduled"),):
         field = next(f for f in resources[table]["schema"]["fields"] if f["name"] == column)
         assert field["type"] == "boolean"
 
@@ -774,7 +772,7 @@ def test_csv_check_date_retains_its_basis(dataset, table, basis):
     assert "historical_upper_bound" in build.FIELD_DOCS["last_checked_basis"]
 
 
-@pytest.mark.parametrize("missing", ["designation_basis", "source_ids", "counts_as_aisi"])
+@pytest.mark.parametrize("missing", ["designation_basis", "source_ids"])
 def test_authority_kind_requires_designation_contract(dataset, missing):
     from jsonschema import Draft202012Validator
 

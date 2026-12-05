@@ -41,7 +41,7 @@ def lead(dataset):
     state.pop("status_since")
     state["related_bodies"].append({
         "id": "test-authority", "name": "Synthetic telecoms office", "kind": "ai_act_authority", "role": "Proposed market-surveillance authority.",
-        "counts_as_aisi": False, "designation_state": "proposed", "designation_basis": "none_yet", "authority_roles": ["market_surveillance"],
+        "designation_state": "proposed", "designation_basis": "none_yet", "authority_roles": ["market_surveillance"],
         "designation_step": {"text": "bill tabled", "date": "2026-09-24"}, "source_ids": ["gb-source"],
     })
     state["claims"] = [

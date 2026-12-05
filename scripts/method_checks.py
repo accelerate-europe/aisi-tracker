@@ -584,8 +584,6 @@ def check_method_rules(d: dict, *, authored: dict | None = None) -> list[str]:
                 continue
             if not body.get("source_ids"):
                 errors.append(f"{j['id']} {body['name']}: authority needs source_ids")
-            if body.get("counts_as_aisi") is not False:
-                errors.append(f"{j['id']} {body['name']}: authority needs counts_as_aisi false")
             if not body.get("designation_basis"):
                 errors.append(
                     f"{j['id']} {body['name']}: authority needs designation_basis"

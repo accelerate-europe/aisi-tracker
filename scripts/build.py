@@ -821,7 +821,7 @@ def tables(d: dict) -> dict[str, list[dict]]:
         "anchors": json.dumps(excerpt["anchors"], ensure_ascii=False) if excerpt.get("anchors") else "",
     } for source in d["sources"] for excerpt in source.get("excerpts", [])]
     bodies = [{
-        "id": body.get("id", ""), "jurisdiction_id": j["id"], "name": body["name"], "name_en": body.get("name_en", ""), "kind": body["kind"], "role": body["role"], "counts_as_aisi": val(body.get("counts_as_aisi")),
+        "id": body.get("id", ""), "jurisdiction_id": j["id"], "name": body["name"], "name_en": body.get("name_en", ""), "kind": body["kind"], "role": body["role"],
         "designation_state": body.get("designation_state", ""), "authority_roles": join(body.get("authority_roles", [])),
         "designation_step_text": body.get("designation_step", {}).get("text", ""), "designation_step_date": body.get("designation_step", {}).get("date", ""),
         "source_ids": join(body.get("source_ids", [])), "source_urls": links(body.get("source_ids", [])),
@@ -972,7 +972,7 @@ def table_schema(rows: list[dict], schema_doc: dict, columns=None, *, schema_fir
     fields = []
     for col in columns if columns is not None else rows[0]:
         desc = (schema_doc.get(col) or FIELD_DOCS.get(col, "")) if schema_first else (FIELD_DOCS.get(col) or schema_doc.get(col, ""))
-        kind = "boolean" if col in {"scheduled", "counts_as_aisi", "cyber_agency", "legal_text"} else ftype([r[col] for r in rows])
+        kind = "boolean" if col in {"scheduled", "cyber_agency", "legal_text"} else ftype([r[col] for r in rows])
         fields.append({"name": col, "type": kind, **({"description": desc} if desc else {})})
     return {"fields": fields, "missingValues": [""]}
 
@@ -1017,7 +1017,7 @@ EMPTY_COLUMNS = {
     "known_activity": ["id", "institute_id", "kind", "date", "lineage", "source_ids", "source_urls"],
     "network_milestones": ["id", "body", "type", "date", "description", "short", "source_ids", "source_urls"],
     "source_excerpts": ["id", "source_id", "source_url", "text", "gloss", "supports", "url", "accessed", "anchors"],
-    "related_bodies": ["id", "jurisdiction_id", "name", "name_en", "kind", "role", "counts_as_aisi", "designation_state", "authority_roles", "designation_step_text", "designation_step_date", "source_ids", "source_urls"],
+    "related_bodies": ["id", "jurisdiction_id", "name", "name_en", "kind", "role", "designation_state", "authority_roles", "designation_step_text", "designation_step_date", "source_ids", "source_urls"],
     "closest_bodies": ["id", "jurisdiction_id", "name", "stage", "gap", "note", "body_id", "active_in", "source_ids", "source_urls"],
 }
 
