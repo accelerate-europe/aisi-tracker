@@ -681,6 +681,19 @@ def test_authority_codes_export_without_losing_sector_limits(dataset):
     )
 
 
+@pytest.mark.parametrize("name, role, expected", [
+    ("Regulator", "market-surveillance authority", "Regulator (market-surveillance authority)"),
+    ("Regulator", "", "Regulator"),  # no empty brackets
+    ("Federal Office (FO)", "market-surveillance authority", "Federal Office (FO), market-surveillance authority"),  # no doubled brackets
+])
+def test_related_bodies_column_joins_name_and_role_without_empty_or_doubled_brackets(dataset, name, role, expected):
+    j = dataset["jurisdictions"][0]
+    j["related_bodies"] = j["related_bodies"][:1]
+    j["related_bodies"][0].update(name=name, role=role)
+    row = next(r for r in build.tables(dataset)["jurisdictions"] if r["id"] == j["id"])
+    assert row["related_bodies"] == expected
+
+
 def test_name_history_reversal(dataset):
     dataset["institutes"][0]["names"].reverse()
     assert any("names not in date order" in e for e in build.check_consistency(dataset))

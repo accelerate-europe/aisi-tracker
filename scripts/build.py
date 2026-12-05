@@ -35,6 +35,7 @@ if __package__:
     from .published import INTERVAL_KEYS, NO_ECB_RATE, budget_ratios, comparable_funding, annual_eur_estimate as annual_eur_estimate, known_activity as known_activity, output_activity_kind as output_activity_kind, publish, prepared_facts, timeline_status as timeline_status, eur_per_unit as eur_per_unit, significant as significant
     from .shared_claims import check_shared_claims, shared_claim_coverage  # type: ignore[import-not-found]
     from .method_copy import METHOD_TITLE, full_method_page
+    from .row_checks import with_aside
     from .wordmark import fill_wordmarks
     from .method_checks import check_method_rules, UNQUOTED_REPORT, primary_source_warnings, unquoted_claims, unquoted_report, unquoted_warnings, search_log_notes, reader_text_warnings, reader_text_report  # type: ignore[import-not-found]
     from .reader_text import READER_TEXT_REPORT  # type: ignore[import-not-found]
@@ -51,6 +52,7 @@ else:  # Direct script execution.
     from published import INTERVAL_KEYS, NO_ECB_RATE, budget_ratios, comparable_funding, annual_eur_estimate as annual_eur_estimate, known_activity as known_activity, output_activity_kind as output_activity_kind, publish, prepared_facts, timeline_status as timeline_status, eur_per_unit as eur_per_unit, significant as significant
     from shared_claims import check_shared_claims, shared_claim_coverage
     from method_copy import METHOD_TITLE, full_method_page
+    from row_checks import with_aside  # type: ignore[no-redef]
     from wordmark import fill_wordmarks
     from method_checks import check_method_rules, UNQUOTED_REPORT, primary_source_warnings, unquoted_claims, unquoted_report, unquoted_warnings, search_log_notes, reader_text_warnings, reader_text_report
     from reader_text import READER_TEXT_REPORT  # type: ignore[import-not-found, no-redef]
@@ -717,7 +719,7 @@ def tables(d: dict) -> dict[str, list[dict]]:
         "gdp_year": val(j.get("gdp", {}).get("year")), "gdp_source_ids": join(j.get("gdp", {}).get("source_ids", [])),
         "status": j["status"], "status_since": j.get("status_since", ""), "status_confidence": j.get("status_confidence", ""), "institute_id": j.get("institute_id") or "",
         "summary": j["summary"],
-        "related_bodies": join(f"{b['name']} ({b['role']})" for b in j.get("related_bodies", [])),
+        "related_bodies": join(with_aside(b["name"], b["role"]) if b.get("role", "").strip() else b["name"] for b in j.get("related_bodies", [])),  # no empty or doubled brackets
         "next_check": j.get("next_check", {}).get("date", ""), "next_check_reason": j.get("next_check", {}).get("reason", ""),
         "last_checked": j["check"]["last_checked"], "last_checked_basis": j["check"].get("last_checked_basis", ""), "check_method": j["check"]["method"],
         "source_ids": join(j["source_ids"]), "source_urls": links(j["source_ids"]), "notes": j.get("notes", ""),
