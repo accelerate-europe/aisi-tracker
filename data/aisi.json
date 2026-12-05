@@ -29813,6 +29813,10 @@
           {
             "date": "2026-12-02",
             "scope": "Post-release news re-check from 1 December 2026: the institute's blog and research pages (newest 2 December), its GOV.UK organisation page, Cabinet Office and No. 10 news (2 December), the Commons and Lords reports of 1 December and the Commons committee's publications and events. Added the institute's monitorability report of 2 December as an output, its evaluation of a pre-deployment version of GPT-6.2 Astra from 10 to 13 November, reported in its Zero Energy report and OpenAI's system card of 17 November, as an access event, and the Defence Science and Technology Laboratory as a partner. No published G20 standards and no government response to HC 689 were found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-05",
+            "scope": "Post-release news re-check from 2 December 2026: the institute's home, blog and research pages (newest 2 December), its GOV.UK organisation page, Cabinet Office and No. 10 news (4 December), written statements to 3 December and written answers from 2 December, and the Commons science committee's pages. A written answer of 4 December says the institute does not comment on its specific agreements with AI developers for commercial and legal reasons; no access event or agreement follows. No government response to HC 689 and no published G20 standards were found. What the institute's witnesses told the committee on 2 December could not be read, and two written answers were still awaited. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -32487,7 +32491,7 @@
           "kind": "not_institute_specific",
           "amount": 13500000,
           "currency": "EUR",
-          "description": "€13.5m from France 2030 for Inria's AI Evaluation research programme, launched on 22 September 2026 and described as INESIA's scientific roadmap. This funds the programme.",
+          "description": "€13.5m from France 2030 for Inria's AI Evaluation research programme, launched on 22 September 2026 and described as INESIA's scientific roadmap.",
           "source_ids": [
             "r4-fr-inria-evaluation-funding"
           ],
@@ -32590,6 +32594,10 @@
           {
             "date": "2026-12-02",
             "scope": "Post-release news re-check from 1 December 2026: SGDSN publications (newest 27 October), the INESIA page and its 2026 to 2027 roadmap, DGE press and the economy and digital ministers' press (2 December), and DINUM news (30 November) and press (26 November). Nothing new on the institute was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-05",
+            "scope": "Post-release news re-check from 2 December 2026: SGDSN publications (newest 27 October) and its INESIA page, DGE press (2 December), the economy and digital ministry's press (4 December) and DINUM news and press (30 November). The releases of 2 to 4 December on AI adoption funding, the Pionniers de l'IA programme and cyber security credit INESIA with no funding, agreement or output. A research pass read foresight and policy-support aims and a named project partner in the 2026-2027 roadmap, but the roadmap PDF could not be retrieved for a saved copy, so they are not recorded. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -33190,6 +33198,10 @@
           {
             "date": "2026-12-02",
             "scope": "Post-release news re-check from 1 December 2026: BSI's AISI page (newest 1 November), BSI news (27 November) and homepage (2 December), BMDS press (2 December) and the interior ministry's press feed, readable only to 24 November. A federal FAQ of 2 November on the institute's oversight was not found. The Digital Ministers' Conference of 18 November welcomed the institute but gave it no task. Membership of the international network was not confirmed. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-05",
+            "scope": "Post-release news re-check from 2 December 2026: BSI's AISI page (newest digest 1 November), BSI news (27 November) and home page (4 December), and BMDS press (3 December), including the BMDS Agentic AI Framework, which credits the institute with no work. The BMI press listing could not be read on any route. No dated primary text confirming the institute's membership of the international network was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -33699,6 +33711,10 @@
           {
             "date": "2026-12-02",
             "scope": "Post-release news re-check from 1 December 2026: AESIA news (newest 12 November) and studies, La Moncloa press notes (2 December) and the BOE daily summaries of 1 and 2 December. No act constituting the institute and no appointment were found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-05",
+            "scope": "Post-release news re-check from 2 December 2026: AESIA news (newest 3 December), La Moncloa press (3 December) and the BOE daily summaries of 2 to 5 December. The 3 December AESIA item is AESIA's own work, not the planned institute's. No constitutive act or appointment was found. The digital ministry's own press listing could not be read for December. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -34185,6 +34201,10 @@
           {
             "date": "2026-12-02",
             "scope": "Post-release news re-check from 1 December 2026: KI Norge's site and articles (newest 24 September), Digdir news (26 November), the government's and the Prime Minister's office's news (2 December) and the Storting's 2027 budget pages. Added KI Norge's cooperation with Digital Norway, announced on 16 November, under which KI Norge uses Digital Norway's competence platform as a channel for its guidance. A meeting on AI that the Prime Minister announced for 4 December is still to come. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-05",
+            "scope": "Post-release news re-check from 2 December 2026: KI Norge's home, articles and guidance pages (newest dated item 24 September), Digdir news (26 November), the government's news and the digitalisation ministry's and Prime Minister's office listings (4 December), and the Storting's budget pages (updated 3 December). The finance committee's recommendation on the 2027 budget was read; no vote on KI Norge's budget post was found, so the NOK 45.1m stays a proposal. The Prime Minister's calendar for 4 December names KI Norge for a meeting on AI, but no account of the meeting was found. The credit date of KI Norge's chapter in the IT i praksis 2026 report remains unestablished. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -34728,6 +34748,10 @@
           {
             "date": "2026-12-02",
             "scope": "Post-release news re-check from 1 December 2026: the AI Office page, the Commission's digital-strategy library and news (newest 2 December), its press corner (readable only to 3 November) and the Official Journal L and C series of 1 and 2 December. Added the draft addendum to the guidelines on prohibited AI practices of 2 December, whose heading names the AI Office, as an output. The call of 27 November for a workshop on embedded evaluations, to be held in January 2027, is not yet an output. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-05",
+            "scope": "Post-release news re-check from 2 December 2026: the AI Office page, the digital strategy library and news (4 December) and the Official Journal L and C series of 2 to 4 December. The Commission's amendment of 4 December to the Digital Europe work programme plans indicative funding for independent evaluation capacity that supports the AI Office's work, and for an ENISA testing platform; neither is the Office's own budget, and both are left to the budget and staff sweep. No new AI Act act was identified, and the press corner could not be listed completely. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -35670,6 +35694,10 @@
           {
             "date": "2026-12-02",
             "scope": "Post-release news re-check from 1 December 2026: NIST's CAISSI pages, its news (newest 24 November), research blog and guidelines, NIST news (2 December) and Commerce releases (23 November). Nothing new on the institute was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-05",
+            "scope": "Post-release news re-check from 2 December 2026: the institute's home page and news tag (newest 24 November), its research blog (23 March), its guidelines page (updated 30 September), NIST news (2 December) and Commerce press releases (3 December). No new qualifying item was found in the sources read. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -37228,6 +37256,10 @@
           {
             "date": "2026-12-02",
             "scope": "Post-release news re-check from 1 December 2026: the ISED institute page (newest 20 November label), the research programme's newsroom, CIFAR news (25 November), the ISED media room feed (27 November) and NRC stories, whose newest readable item is of 28 October. Nothing new on the institute was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-05",
+            "scope": "Post-release news re-check from 2 December 2026: the institute's page at ISED (newest publication 20 November), the research programme's site and newsroom (6 November), CIFAR news (25 November), NRC stories and the ISED media room (feed to 27 November). A Canadian Press report of 3 December says the minister announced CAD 2m for the institute's research on cyber security defence at a conference that day; no government text giving the amount was found, so it is not recorded. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -38040,6 +38072,10 @@
           {
             "date": "2026-12-02",
             "scope": "Post-release news re-check from 1 December 2026: the institute's activities (newest 1 December) and outputs (18 November), IPA press (13 November), the Cabinet Office AI pages and working group (27 November) and METI press (2 December). The institute's digest of 1 December reports other bodies' work. Nothing new on the institute was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-05",
+            "scope": "Post-release news re-check from 2 December 2026: the institute's activities (newest 4 December) and outputs (18 November), IPA and METI press, and the Cabinet Office AI strategy, expert panel and working group pages. Two notices of 3 December report sessions of the institute's healthcare sub-working group at medical conferences on 8 and 14 November, presenting its evaluation guide; these are one-off events and no function changes. No new output. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -39477,6 +39513,10 @@
           {
             "date": "2026-12-02",
             "scope": "Post-release news re-check from 1 December 2026: the institute's Korean news board (newest 27 November) and English board, MSIT press and korea.kr news (2 December). Added the institute's notice of 27 November that it has recently carried out research on AI risks in democracy and healthcare as a research example. Three attachments to the board's November items could not be read. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-05",
+            "scope": "Post-release news re-check from 2 December 2026: the institute's Korean board (newest 27 November) and English board, MSIT press and its 2027 budget release (3 December), and korea.kr policy news (4 December). The 2027 budget release shows no new allocation for the institute. A seminar proceedings collection of 25 November includes the institute's presentation on its policy research; its PDF could not be read, so it is not recorded. The institute is named among the organisers of an event on 18 December. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -40270,6 +40310,10 @@
           {
             "date": "2026-12-02",
             "scope": "Post-release news re-check from 1 December 2026: the institute's resources (newest 23 July), MDDI news (2 December) and IMDA press releases (24 November). Nothing new on the institute was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-05",
+            "scope": "Post-release news re-check from 2 December 2026: the institute's resources page (newest 23 July), its home and about pages, MDDI's newsroom and IMDA's press releases (both 2 December). No new qualifying item was found in the sources read; one IMDA release of 2 December could not be read. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -40897,6 +40941,10 @@
           {
             "date": "2026-12-02",
             "scope": "Post-release news re-check from 1 December 2026: the institute's page, the department's news (2 December) and publications (25 November), the ministers' media releases, and the department's answers to the Joint Select Committee on AI's written questions of 18 September. Added from those answers that the institute had no early access to GPT-6 Astra, Fable 5.1 and Mythos 5.1, that the government has signed no AI-related memorandum with OpenAI or Google, and that the institute and its technical partners have accessed hundreds of AI models and systems since 1 June 2026. Answers from the Senate estimates hearings could not be read. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-05",
+            "scope": "Post-release news re-check from 2 December 2026: the institute's page, the department's news (3 December) and publications (25 November), the ministers' media centre (4 December), the Senate estimates answers portal and the Joint Select Committee's answers. No new qualifying item was found in the sources read. Answer 138 to the Joint Select Committee, received 16 November, could not be opened, and the Senate portal could not be read. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -41636,6 +41684,10 @@
           {
             "date": "2026-12-02",
             "scope": "Post-release news re-check from 1 December 2026: the institute's page and overview, AI Malaysia news (newest 11 September), Ministry of Digital releases (29 November) and the Dewan Rakyat Hansard of 30 November; later sittings were not yet published. Nothing new on the institute was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-05",
+            "scope": "Post-release news re-check from 2 December 2026: the institute's page and overview, AI Malaysia news (newest 11 September) and the Ministry of Digital's releases (29 November). No new qualifying item was found in the sources read. The Dewan Rakyat Hansards of 1 to 4 December could not be retrieved. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -42010,6 +42062,10 @@
           {
             "date": "2026-12-02",
             "scope": "Post-release news re-check from 1 December 2026: MeitY's What's New (newest 27 November) and PIB's MeitY releases (2 December). IndiaAI's news and research pages served only old copies, and MeitY's consultations page could not be read. Nothing new on the institute was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-05",
+            "scope": "Post-release news re-check from 2 December 2026: MeitY's What's New (newest 2 December) and acts and policies pages, and PIB's MeitY releases (4 December). No new qualifying item was found in the sources read. The IndiaAI news and research listings, MeitY's consultations page and four PIB releases of 2 to 4 December could not be read. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -42363,6 +42419,10 @@
           {
             "date": "2026-12-02",
             "scope": "Post-release news re-check from 1 December 2026: the ICT ministry's news (newest 30 November) and policy documents, Cabinet briefs and despatches (newest readable 9 October) and the order papers of both houses of Parliament for 2 December. No adoption of the draft AI policy and no step to establish the institute was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-05",
+            "scope": "Post-release news re-check from 2 December 2026: the ICT ministry's news (newest 4 December), policy documents and press releases, Cabinet despatches (newest 9 October), and the National Assembly and Senate order papers (3 December). The AI bill is at second reading in the Senate. No act establishing the institute was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
