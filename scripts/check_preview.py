@@ -19,17 +19,27 @@ import threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import unquote, urljoin, urlsplit
 
 from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright
 
 from browser_lock import browser_slot
 from check_page import LOCALE, NOT_RUN, browser_env, chrome_problem, find_chrome
-from preview import NOTICE, REPLACED, replaced_selector, SOURCE_REPO, data_date, frozen_url, index_html, not_found_html, read_json, vienna
+from preview import NOTICE, REPLACED, mark_html, replaced_selector, SOURCE_REPO, data_date, frozen_url, index_html, not_found_html, read_json, vienna
 
 PREFIX = "/aisi-tracker-preview/"
 PAGES = ("index.html", "method.html", "api/v1/index.html")
+
+
+def other_pages(main: Path) -> tuple[str, ...]:
+    """Every other HTML page of the build (mock pages on a mock branch). Instead of being listed in CHANGED_FILES, each
+    must equal the preview transform's own output for the build's page, byte for byte (check_files), and its text is
+    compared as PAGES' is (check_same_text). 404.html has its own reason in CHANGED_FILES."""
+    return tuple(sorted(p.relative_to(main).as_posix() for p in main.rglob("*.html")
+                        if p.relative_to(main).as_posix() not in (*PAGES, "404.html")))
+
+
 ROOT_REFERENCE = re.compile(r'''(?:href|src)\s*=\s*["']/|fetch\(\s*["']/|url\(\s*["']?/''', re.I)
 
 
@@ -332,13 +342,26 @@ def check_files(dist: Path, main: Path) -> None:
 
     names = {p.relative_to(root).as_posix() for root in (dist, main) for p in root.rglob("*") if p.is_file()}
     unexpected = []
-    for name in sorted(names - set(PAGES)):
+    for name in sorted(names - set(PAGES) - set(other_pages(main))):
         a, b = dist / name, main / name
         if a.is_file() and b.is_file() and a.read_bytes() == b.read_bytes():
             continue
         if not any(fnmatch(name, pattern) for pattern in CHANGED_FILES):
             unexpected.append(name)
     assert not unexpected, "files differ from the build without a listed reason: " + ", ".join(unexpected[:20])
+    others = other_pages(main)
+    if others:
+        # The transform's inputs, read back from the preview: its provenance file, and the band's mail and page-data
+        # URLs on the main page. Any other difference from the transform's output fails.
+        extra = read_json(dist / "preview-build.json")
+        soup = BeautifulSoup((dist / "index.html").read_text(encoding="utf-8"), "html.parser")
+        mail = unquote(urlsplit(soup.select_one('.preview-banner a[href^="mailto:"]')["href"]).path)
+        node = soup.select_one('meta[name="aisi-page-data"]')
+        urls = (node["content"], node["data-package"], node["data-build"])
+        # The transform reads text and writes it back, so its output's bytes are mark_html(...) encoded as UTF-8.
+        differ = [name for name in others if not (dist / name).is_file() or (dist / name).read_bytes()
+                  != mark_html((main / name).read_text(encoding="utf-8"), name, extra, mail, urls).encode("utf-8")]
+        assert not differ, "pages differ from the preview transform of the build's page: " + ", ".join(differ[:20])
 
 
 def page_text(browser, url: str, hydrate: bool, blocked: bool, replaced: str = "") -> tuple[list[str], str, str]:
@@ -376,10 +399,10 @@ def self_test(browser) -> None:
         page.close()
 
 
-def check_same_text(browser, base: str, main: str) -> None:
+def check_same_text(browser, base: str, main: str, others: tuple[str, ...] = ()) -> None:
     """The preview shows the page as the build renders it: outside preview chrome, every page's rendered text equals
     the main build's, after hydration and with the page data blocked, and the version line is the build's own."""
-    for logical in PAGES:
+    for logical in (*PAGES, *others):
         for blocked in ((False, True) if logical == "index.html" else (False,)):
             got, got_line, replaced = page_text(browser, base + "next/" + logical, logical == "index.html", blocked)
             want, want_line, _ = page_text(browser, main + logical, logical == "index.html", blocked, replaced)
@@ -416,7 +439,7 @@ def check(dist: Path, shots: Path, chrome: str, main: Path) -> None:
                     try:
                         check_files(dist, main)
                         self_test(browser)
-                        check_same_text(browser, base, f"http://127.0.0.1:{server.server_port}/main-build/")
+                        check_same_text(browser, base, f"http://127.0.0.1:{server.server_port}/main-build/", other_pages(main))
                         for width in (1280, 390):
                             for theme in ("light", "dark"):
                                 for placement in ("next", f"b/{short}"):
