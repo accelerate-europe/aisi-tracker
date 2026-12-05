@@ -12,7 +12,7 @@ We count a body as an AI Security Institute (AISI) if a national government or a
 
 <!-- counts:start -->
 
-Version 1.3.3-dev, data as of 4 December 2026: 195 jurisdictions, 15 AISIs, 151 outputs, 62 agreements, 9 network milestones and 1,370 sources. For the 178 jurisdictions where our searches found no qualifying government step towards an AISI, our confidence in that finding is low for 34, medium for 144 and high for none.
+Version 2.0.0-dev, data as of 4 December 2026: 195 jurisdictions, 15 AISIs, 151 outputs, 62 agreements, 9 network milestones and 1,370 sources. For the 178 jurisdictions where our searches found no qualifying government step towards an AISI, our confidence in that finding is low for 34, medium for 144 and high for none.
 
 <!-- counts:end -->
 
@@ -38,9 +38,9 @@ All paths are relative to [aisi.accelerate-europe.org](https://aisi.accelerate-e
 | --- | --- |
 | Everything in one file | `data/aisi.json`, with field meanings in `data/aisi.schema.json` |
 | Spreadsheets | one CSV per table, listed in `data/datapackage.json` |
-| The list of jurisdictions, with their IDs, status and AISI ID | `api/v1/jurisdictions.json` |
-| One jurisdiction | `api/v1/jurisdictions/GB.json`: the two-letter country code (ISO 3166-1, so GB for the UK and GR for Greece), or EU |
-| One AISI | `api/v1/institutes/gb-aisi.json`: the AISI ID from the jurisdictions list |
+| The list of jurisdictions, with their IDs, status and AISI ID | `api/v2/jurisdictions.json` |
+| One jurisdiction | `api/v2/jurisdictions/GB.json`: the two-letter country code (ISO 3166-1, so GB for the UK and GR for Greece), or EU |
+| One AISI | `api/v2/institutes/gb-aisi.json`: the AISI ID from the jurisdictions list |
 | Guidance for AI agents | `llms.txt` |
 | Developments | `data/news.csv` |
 | Publications | `data/outputs.csv`, the full output catalogue |
@@ -48,7 +48,7 @@ All paths are relative to [aisi.accelerate-europe.org](https://aisi.accelerate-e
 
 Before using a funding figure, check what it covers: some figures are another body's money, part of a budget, or proposed rather than adopted (the `coverage` and `commitment` fields say which). There are two kinds of confidence rating: one for each jurisdiction's status (`status_confidence`), and one for each funding, staff or leadership figure (`confidence`).
 
-Jurisdiction and AISI IDs never change. New codes in `dataset.vocabularies` can appear in a minor version; removing or renaming one is a major version, except fields and vocabularies listed in `dataset.provisional`. Field meanings are in `data/aisi.schema.json`, the download contract is [schema 1.0](docs/design/schema-1.0.md), and the editorial rules are on the [method page](https://aisi.accelerate-europe.org/method.html).
+Jurisdiction and AISI IDs never change. A breaking change bumps the major version, which is also the API folder (`api/v<major>/`), and the changelog gives each breaking change a one-line migration note; the last API of the previous major stays online unchanged for about three months. New codes in `dataset.vocabularies` can appear in a minor version; removing or renaming one is a major version, except fields and vocabularies listed in `dataset.provisional`. Field meanings are in `data/aisi.schema.json`, the download contract is [schema 1.0](docs/design/schema-1.0.md), and the editorial rules are on the [method page](https://aisi.accelerate-europe.org/method.html).
 
 ## Cite
 

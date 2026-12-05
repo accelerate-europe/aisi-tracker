@@ -181,7 +181,9 @@ def orientation(published: dict) -> list[tuple[str, str]]:
          "- Source (`sources`): a document we cite, with the passages we quote from it. Each quoted passage names the facts it supports (`supports`).\n"
          "- Claim (a jurisdiction's or an AISI's `claims`): one sentence with the one quoted passage that supports it, and a code where a code fits. "
          "A state with none identified may have one development claim: an act quoted from the state's own primary sources, with its date (`act`, `date`), coded from `dataset.vocabularies.development`.\n\n"
-         "Jurisdiction and AISI IDs never change. New codes in `dataset.vocabularies` can appear in a minor version; removing or renaming one is a major version, "
+         "Jurisdiction and AISI IDs never change. A breaking change bumps the major version, which is also the API folder (`api/v<major>/`), and the changelog gives each breaking change a one-line migration note; "
+         "the last API of the previous major stays online unchanged for about three months. "
+         "New codes in `dataset.vocabularies` can appear in a minor version; removing or renaming one is a major version, "
          "except fields and vocabularies listed in `dataset.provisional`."),
         ("Sources and dates",
          "The sources behind each field are listed by ID in `citations`; an empty list means we have no quoted passage for that field. "
@@ -612,7 +614,7 @@ def api_index(published: dict) -> dict:
         "dataset": {"name": dataset["name"], "title": dataset["title"], "version": dataset["version"],
                     "as_of": dataset["as_of"], "license": dataset["license"], "license_note": dataset["license_note"], "citation": dataset["citation"]}
         | ({"doi": dataset["doi"]} if dataset.get("doi") else {}),
-        "versioning": f"{root}/ follows the major of dataset.version, which changes only with a breaking schema change; a breaking change will get a new path, and this one is to stay online unchanged.",
+        "versioning": f"{root}/ follows the major of dataset.version, which changes only with a breaking schema change; a breaking change gets a new path, with a one-line migration note per change in the changelog, and the previous major's API stays online unchanged for about three months.",
         "files": [{"path": path, "description": text} for path, text in API_FILES.items()],
         "institute_ids": [i["id"] for i in published["institutes"]],
         "full_dataset": {"path": "../../data/aisi.json", "schema": "../../data/aisi.schema.json", "datapackage": "../../data/datapackage.json"},
