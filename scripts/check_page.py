@@ -2018,7 +2018,16 @@ def check_source_alignment(html: str, data: dict) -> list[str]:
                 cell = table.select_one(f'[data-col="{column}"]')
                 errors.extend(zero_match_errors("source_alignment", f'{jid} #world-rows [data-col="{column}"]', int(cell is not None)))
                 # The card-only activity sentence has its own evidence, checked by the activity-line content family.
-                card_ids = [a.get("data-source-id") for a in row.select(".cn") if not a.find_parent(class_="activity-line")]
+                card_ids = [a.get("data-source-id") for a in row.select(".cn") if not a.find_parent(class_=["activity-line", "latest-line"])]
+                if column == "since":
+                    # The Latest line under an announced status (owner, 3 Dec 2026, D2) cites the latest act, which the table does not show.
+                    jurisdiction = next((j for j in data["jurisdictions"] if j["id"] == jid), None)
+                    shown = (jurisdiction or {}).get("display", {}).get("status_latest") is not None
+                    want = (jurisdiction or {}).get("citations", {}).get("latest", []) if shown else []
+                    lines = row.select(".latest-line")
+                    said = [a.get("data-source-id") for line in lines for a in line.select(".cn")]
+                    if len(lines) != int(shown) or said != want:
+                        errors.append(f"{jid}: {len(lines)} Latest lines citing {said}; expected {int(shown)} citing {want}")
                 if column == "since" and row.select_one(".qualifiers"):
                     # Only the dated announcement's extra sources may differ (dataset.method/intervals).
                     jurisdiction = next((j for j in data["jurisdictions"] if j["id"] == jid), None)

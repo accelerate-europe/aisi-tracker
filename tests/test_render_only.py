@@ -656,6 +656,7 @@ def card_table_citation_gaps(data):
     ]
     label = source[source.index("  var LABEL = {") : source.index("\n", source.index("  var LABEL = {"))]
     stub = label + r"""
+function statusLabel(j){return j.status_basis==='acting'?LABEL.established+', acting':LABEL[j.status];}
 function el(tag,cls,text){return {tag, tagName:tag.toUpperCase(), className:cls||'', classList:{add(){}}, dataset:{}, children:[],
  textContent:text||'', setAttribute(){}, appendChild(child){this.children.push(child);return child;}};}
 const document={createTextNode:text=>el('text','',text)};
@@ -689,6 +690,7 @@ function capture(j,inst,view,label,value,ids){
         + helpers
         + fields
         + "\nfunction activityLineNode(){return null;}\n"  # checked separately in test_activity_line.py
+        + "\nfunction latestLine(){return null;}\n"  # its citations are checked by the gate's source alignment
         + "\nconst d="
         + json.dumps(data)
         + ";\n"

@@ -109,6 +109,11 @@ def status_basis(events: list[dict]) -> tuple[str, str | None, int | None]:
         replaces_acting = e["event"] == "designated" and basis is not None and events[basis]["event"] == "acting"
         if new and (RANK[new] > RANK[status] or replaces_acting):
             status, since, basis = new, e["date"], n
+        elif (new == status and e["event"] != "acting" and basis is not None
+              and date_bounds(e["date"], None)[1] < date_bounds(events[basis]["date"], None)[0]):
+            # Since commitment and proposal share a status, an act certainly earlier than the current one dates it,
+            # whatever the authored order (validation keeps timelines in date order, so this changes no valid record).
+            since, basis = e["date"], n
     if basis is None:
         basis = next(
             (
@@ -151,17 +156,17 @@ def latest_announcing(events: list[dict]) -> int | None:
     proposal since the last closure, while the status is announced; None otherwise.
 
     Latest means the latest first possible day of its recorded date (a year-only date starts on 1 January); a tie goes
-    to the later event in timeline order. Withdrawn acts never count."""
+    to the greater event ID, so the choice does not depend on the authored order. Withdrawn acts never count."""
     if status_basis(events)[0] != "announced":
         return None
     withdrawn = {e.get("withdraws") for e in events if e["event"] == "withdrawn"}
     start = max((n + 1 for n, e in enumerate(events) if e["event"] == "closed"), default=0)
     candidates = [
-        (date_bounds(e["date"], None)[0], n)
+        (date_bounds(e["date"], None)[0], e["id"], n)
         for n, e in enumerate(events)
         if n >= start and e["event"] in ANNOUNCING_EVENTS and e["id"] not in withdrawn
     ]
-    return max(candidates)[1] if candidates else None
+    return max(candidates)[2] if candidates else None
 
 
 def significant(value: Decimal, digits: int, rounding=ROUND_HALF_UP) -> int | float:

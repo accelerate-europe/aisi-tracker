@@ -1502,7 +1502,8 @@
               "small_state",
               "advisory",
               "source_links",
-              "latest_development"
+              "latest_development",
+              "status_latest"
             ],
             "additionalProperties": false,
             "properties": {
@@ -1520,6 +1521,20 @@
                 "anyOf": [
                   {
                     "$ref": "#/properties/dataset/properties/display/properties/developments/items"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "status_latest": {
+                "description": "The Latest line under an announced status: the date and short line of the timeline event that status_latest_event names; null otherwise, or when that event has no short line.",
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "required": ["date", "short"],
+                    "additionalProperties": false,
+                    "properties": {"date": {"type": "string"}, "short": {"type": "string", "minLength": 1}}
                   },
                   {
                     "type": "null"

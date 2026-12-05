@@ -2231,8 +2231,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // The Latest line of an announced status (owner, 3 Dec 2026, D2): the latest commitment or proposal (status_latest_event),
   // dated, in its own short line, so a reader can tell an adopted plan from a pending proposal. A quiet line under the status.
   function latestLine(j, cite) {
-    var ev = j.status_latest_event ? (j.timeline || []).filter(function (e) { return e.id === j.status_latest_event; })[0] : null;
-    if (!ev || !ev.short) return null;
+    var ev = j.display && j.display.status_latest;
+    if (!ev) return null;
     var line = el("span", "small qualifiers latest-line value-aside", "Latest, ");
     line.appendChild(dated(ev.date)); line.appendChild(document.createTextNode(": " + ev.short));
     var ids = fieldCitations(j, ["latest"]);

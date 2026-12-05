@@ -1183,7 +1183,9 @@ def derive_display(published_data):
         if institute:
             institute["citations"]["status"] = list(citations["status"])
         population = jurisdiction.get("population", {}).get("value")
+        latest_event = events[latest] if latest is not None else {}
         jurisdiction["display"] = {
+            "status_latest": {"date": latest_event["date"], "short": latest_event["short"]} if latest_event.get("short") else None,
             "small_state": population is not None and population < 10_000_000,
             "advisory": any(
                 e["date"] == jurisdiction.get("status_since")

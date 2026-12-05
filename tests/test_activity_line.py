@@ -52,6 +52,8 @@ function statusConfidence(){return 'Medium confidence';}
 function intervalQualifier(t){return {text:t};}
 function fieldCitations(j, fields){return fields[0]==='text'?(j.citations||{}).text||[]:j.status_sources||[];}
 const LABEL={established:'Established',announced:'Announced',exploring:'Exploring',none_identified:'None identified'};
+function statusLabel(j){return j.status_basis==='acting'?LABEL.established+', acting':LABEL[j.status];}
+function latestLine(){return null;}  // the Latest line has its own evidence (check_page source alignment)
 """
 
 

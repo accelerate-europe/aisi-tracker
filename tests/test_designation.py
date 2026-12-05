@@ -49,7 +49,7 @@ def document(*, withdrawn=False, replacement=False, closed=False):
 def test_withdrawn_designation_does_not_generate_establishment():
     data = document(withdrawn=True)
     result = materialise_facts(data, strict=True)
-    assert result["institutes"][0]["status"] == "planned"
+    assert result["institutes"][0]["status"] == "announced"
     assert "established" not in result["institutes"][0]
 
 

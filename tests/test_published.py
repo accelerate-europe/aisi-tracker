@@ -51,7 +51,7 @@ def primary(events=None, outputs=None):
                 act("designated", "2024", "b"),
                 act("withdrawn", "2025", "w", withdraws="b"),
             ],
-            ("planned", "2023"),
+            ("announced", "2023"),
         ),
         (
             [act("designated", "2023", "a"), act("closed", "2024", "b")],
@@ -63,7 +63,7 @@ def primary(events=None, outputs=None):
                 act("closed", "2024", "b"),
                 act("commitment", "2025", "c"),
             ],
-            ("planned", "2025"),
+            ("announced", "2025"),
         ),
         (
             [

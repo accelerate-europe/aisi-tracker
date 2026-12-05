@@ -81,7 +81,7 @@ def test_funding_datapackage_preserves_numeric_eur_and_method_description(datase
       event("withdrawn", "2025", "w", withdraws="a")], ("announced", "2024")),
     ([event("designated"), event("closed", "2025", "c")], ("none_identified", None)),
     ([event("designated"), event("closed", "2025", "c"),
-      event("commitment", "2026", "b")], ("planned", "2026")),
+      event("commitment", "2026", "b")], ("announced", "2026")),
     ([event("designated"), event("closed", "2025", "c"),
       event("designated", "2026", "b")], ("established", "2026")),
     ([event("designated"), event("closed", "2025", "c"),
@@ -89,7 +89,7 @@ def test_funding_datapackage_preserves_numeric_eur_and_method_description(datase
     # Equal and overlapping dates keep list order, including closure boundaries.
     ([event("closed", "2024", "c"), event("designated", "2024-01")], ("established", "2024-01")),
     ([event("designated", "2024-01"), event("closed", "2024", "c")], ("none_identified", None)),
-    ([event("closed", "2024", "c"), event("commitment", "2024")], ("planned", "2024")),
+    ([event("closed", "2024", "c"), event("commitment", "2024")], ("announced", "2024")),
     ([event("commitment", "2024"), event("closed", "2024", "c")], ("none_identified", None)),
 ])
 def test_timeline_status(events, expected):
@@ -338,7 +338,7 @@ def test_cli_release_completeness(dataset, monkeypatch, capsys, field, flag):
 
 
 @pytest.mark.parametrize(("status", "kind"), [
-    ("planned", "commitment"), ("proposed", "proposed"), ("exploring", "exploration_started"),
+    ("announced", "commitment"), ("announced", "proposed"), ("exploring", "exploration_started"),
 ])
 def test_nonestablished_release_allows_unknown_legal_basis(dataset, monkeypatch, status, kind):
     jurisdiction = dataset["jurisdictions"][0]
