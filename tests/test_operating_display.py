@@ -155,7 +155,7 @@ def test_no_qualifying_output():
 
 
 @pytest.mark.parametrize(
-    "status", ["planned", "proposed", "exploring", "none_identified"]
+    "status", ["announced", "exploring", "none_identified"]
 )
 def test_all_non_established_states_are_inapplicable_even_with_outputs(status):
     # Known activity is for established institutes only; Budget and Staff cover every institute.

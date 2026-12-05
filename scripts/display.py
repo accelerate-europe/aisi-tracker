@@ -24,11 +24,11 @@ else:
     from summaries import ROLE_WORDS, card_date
 
 if __package__:
-    from .published import INTERVAL_KEYS, RATIO_FIELDS, announcement, annual_eur_amount, annual_estimate, bound_rounding, budget_ratios, comparable_funding, component_indices, date_bounds, first_designation, milestones, naming_act, significant, status_basis
+    from .published import INTERVAL_KEYS, RATIO_FIELDS, announcement, latest_announcing, annual_eur_amount, annual_estimate, bound_rounding, budget_ratios, comparable_funding, component_indices, date_bounds, first_designation, milestones, naming_act, significant, status_basis
     from .row_checks import row_display
     from . import summaries
 else:
-    from published import INTERVAL_KEYS, RATIO_FIELDS, announcement, annual_eur_amount, annual_estimate, bound_rounding, budget_ratios, comparable_funding, component_indices, date_bounds, first_designation, milestones, naming_act, significant, status_basis
+    from published import INTERVAL_KEYS, RATIO_FIELDS, announcement, latest_announcing, annual_eur_amount, annual_estimate, bound_rounding, budget_ratios, comparable_funding, component_indices, date_bounds, first_designation, milestones, naming_act, significant, status_basis
     from row_checks import row_display
     import summaries  # type: ignore[no-redef]
 
@@ -1164,6 +1164,13 @@ def derive_display(published_data):
             else []
         )
         citations["status_since"] = list(citations["since"])
+        latest = latest_announcing(events)
+        # The Latest line of an announced status: the act's date and short line (owner, 3 Dec 2026, D2).
+        citations["latest"] = (
+            union(*(cited(f"{path}/timeline/{latest}/{key}") for key in ("date", "event", "short")))
+            if latest is not None
+            else []
+        )
         citations["status"] = status_ids
         citations["finding"] = cited(f"{path}/summary")
         institute = institutes.get(jurisdiction.get("institute_id"))

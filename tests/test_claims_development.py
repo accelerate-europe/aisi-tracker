@@ -182,7 +182,7 @@ MUTATIONS = {
     "development replaced by a missing code": (lambda d: d["dataset"]["vocabularies"]["development"]["old_duty"].update(replaced_by=["gone"]),
                                                "dataset.vocabularies.development.old_duty: replaced_by 'gone'"),
     "two developments": (lambda d: claims(d).append({**claims(d)[2], "id": "claims-" + "9" * 32}), "at most one development claim"),
-    "development on a state with a status": (lambda d: d["jurisdictions"][0].update(status="planned"),
+    "development on a state with a status": (lambda d: d["jurisdictions"][0].update(status="announced"),
                                              "a development sits only on a jurisdiction with none identified"),
     "development text a sentence": (lambda d: claims(d)[2].update(text="Plans safety tests."), "a development's text is the clause"),
     "development text two sentences": (lambda d: claims(d)[2].update(text="plans safety tests. It also funds a lab"), "a development's text is the clause"),

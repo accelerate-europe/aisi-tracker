@@ -51,7 +51,7 @@ function statusSince(j){return j.status+' '+j.status_since;}
 function statusConfidence(){return 'Medium confidence';}
 function intervalQualifier(t){return {text:t};}
 function fieldCitations(j, fields){return fields[0]==='text'?(j.citations||{}).text||[]:j.status_sources||[];}
-const LABEL={established:'Established',planned:'Planned',proposed:'Proposed',exploring:'Exploring',none_identified:'None identified'};
+const LABEL={established:'Established',announced:'Announced',exploring:'Exploring',none_identified:'None identified'};
 """
 
 
@@ -136,9 +136,9 @@ def test_lists_use_vocabulary_order_and_cite_all_activity_claims(count, work):
     assert len(line.select(".cn")) == count + 1
 
 
-@pytest.mark.parametrize("status", ["established", "planned", "proposed", "exploring", "none_identified"])
+@pytest.mark.parametrize("status", ["established", "announced", "exploring", "none_identified"])
 def test_institute_cards_have_no_line_and_reject_an_added_line(status):
-    # Includes established without published work and planned with activity.
+    # Includes established without published work and announced with activity.
     data = fixture("institute", status=status)
     html = render_cards(data)
     soup = BeautifulSoup(html, "html.parser")

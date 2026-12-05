@@ -25,6 +25,7 @@
   "gdp_source_ids",
   "status",
   "status_since",
+  "status_latest_event",
   "status_confidence",
   "institute_id",
   "summary",

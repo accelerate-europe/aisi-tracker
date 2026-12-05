@@ -470,7 +470,7 @@ def test_not_applicable_rejected_for_established_institute(rows, field):
     )
 
 
-@pytest.mark.parametrize("status", ("exploring", "planned", "none_identified"))
+@pytest.mark.parametrize("status", ("exploring", "announced", "none_identified"))
 def test_not_applicable_passes_without_established_institute(rows, status):
     # Kenya is exploring: a proposal does not establish an institute.
     institute = rows["institutes"][0]

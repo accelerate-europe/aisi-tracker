@@ -56,7 +56,7 @@ THE_NAMES = {"Netherlands", "United Kingdom", "United States", "Philippines", "M
 # Pattern 5: the institute's legal form; the host in brackets for a unit, so no article is needed before it.
 FORM_WORDS = {"new_body": "a new body", "unit_in_existing_body": "a unit within an existing body",
               "federation_of_existing_bodies": "a network of existing bodies", "university_centre": "a university centre"}
-STATUS_WORDS = {"planned": "Planned", "proposed": "Proposed", "exploring": "Exploring"}
+STATUS_WORDS = {"announced": "Announced", "exploring": "Exploring"}
 UNDISCLOSED_FUNDING = {
     "whole_institute": "No budget published for the institute as a whole.",
     "component": "No budget published for this part of the institute.",
@@ -315,7 +315,7 @@ def pattern_5(record: dict, institute: dict | None) -> str:
     basis = record.get("status_basis_event")
     if basis is None or not basis.get("short"):
         raise GeneratorError(f"{record['id']}: pattern 5 needs the short line of the event that sets the status")
-    # The date of the act that set the status, without "since" ("Planned 21 September 2026: ...").
+    # The date of the act that set the status, without "since" ("Announced 21 September 2026: ...").
     return f"{STATUS_WORDS[status]} {long_date(record['status_since'])}: {basis['short'].strip().rstrip('.')}."
 
 

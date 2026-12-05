@@ -648,11 +648,11 @@ def test_required_build_rejects_failed_cancelled_or_unexpectedly_skipped_jobs(br
 
 
 def test_diff_matches_records_by_id_and_reports_new_pointers():
-    old = {"jurisdictions": [{"id": "AT", "status": "exploring"}, {"id": "GB", "status": "planned"}]}
-    new = {"jurisdictions": [{"id": "GB", "status": "established"}, {"id": "FR", "status": "planned"}]}
+    old = {"jurisdictions": [{"id": "AT", "status": "exploring"}, {"id": "GB", "status": "announced"}]}
+    new = {"jurisdictions": [{"id": "GB", "status": "established"}, {"id": "FR", "status": "announced"}]}
     assert check.diff(old, new) == [
-        ("/jurisdictions/0/status", "planned", "established"),
-        ("/jurisdictions/1", None, {"id": "FR", "status": "planned"}),
+        ("/jurisdictions/0/status", "announced", "established"),
+        ("/jurisdictions/1", None, {"id": "FR", "status": "announced"}),
         ("/jurisdictions/0 (removed)", {"id": "AT", "status": "exploring"}, None),
     ]
 

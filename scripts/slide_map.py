@@ -14,7 +14,7 @@
 Boundaries: Natural Earth 1:50m admin-0 countries, downloaded once to work/cache/ (public domain) and checked
 against the pinned NE_SHA256; a changed upstream file fails until the pin is reviewed and updated.
 The SVG is deterministic: no date metadata and a fixed ID salt.
-Categories are deliberately coarse for a slide: established; planned or proposed; none (exploring counts as none).
+Categories are deliberately coarse for a slide: established; announced; none (exploring counts as none).
 Countries outside the 32 tracked European states are drawn faint as context.
 """
 
@@ -78,7 +78,7 @@ def main() -> None:
     d = publish(json.loads((ROOT / "data" / "aisi.json").read_text(encoding="utf-8")))
     europe = {j["id"]: j["status"] for j in d["jurisdictions"] if j.get("europe_scope")}
     est = {k for k, s in europe.items() if s == "established"}
-    soon = {k for k, s in europe.items() if s in ("planned", "proposed")}
+    soon = {k for k, s in europe.items() if s == "announced"}
 
     w = gpd.read_file(f"zip://{boundaries()}")
     iso2 = w["ISO_A2_EH"]  # ISO_A2_EH fills the -99 gaps (France, Norway) of ISO_A2
@@ -104,7 +104,7 @@ def main() -> None:
     ax.set_axis_off()
     y, m, _ = d["dataset"]["as_of"].split("-")
     ax.legend(handles=[Patch(color=ORANGE, label="AISI established"),
-                       Patch(color=SECOND, label="Planned or proposed"),
+                       Patch(color=SECOND, label="Announced"),
                        Patch(color=GREY, label="None")],
               loc="upper center", bbox_to_anchor=(0.5, 0.0), ncol=3, frameon=False, fontsize=17, labelcolor=INK,
               handlelength=1.0, handletextpad=0.5, columnspacing=1.4, borderpad=0.2,
@@ -112,7 +112,7 @@ def main() -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out.with_suffix(".png"), bbox_inches="tight", facecolor=PAPER)
     fig.savefig(out.with_suffix(".svg"), bbox_inches="tight", facecolor=PAPER, metadata={"Date": None})
-    print(f"ok: {len(est)} established, {len(soon)} planned or proposed -> {out}.png/.svg")
+    print(f"ok: {len(est)} established, {len(soon)} announced -> {out}.png/.svg")
 
 
 if __name__ == "__main__":

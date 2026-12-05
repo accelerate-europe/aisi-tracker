@@ -99,7 +99,7 @@ def bound_data():
     claims = [{"id": "fact", "kind": "fact", "text": "A fact.", "citations": {"text": ["s"]}},
               {"id": "development", "kind": "development", "act": "the government acted", "date": "2026-09-01", "text": "assigns tests", "citations": {k: ["s"] for k in ("text", "act", "date")}}]
     prefix = "/jurisdictions/0/claims/"
-    return {"jurisdictions": [{"id": "XX", "status": "planned", "claims": claims}], "institutes": [], "sources": [
+    return {"jurisdictions": [{"id": "XX", "status": "announced", "claims": claims}], "institutes": [], "sources": [
         {"id": "s", "language": "de", "excerpts": [
             {"text": "Fakt", "gloss": "A fact", "supports": [prefix + "0/text"], "anchors": [{"kind": "heading", "text": "Titel", "gloss": "Title"}]},
             {"text": "Testing", "supports": [prefix + "1/text"]},

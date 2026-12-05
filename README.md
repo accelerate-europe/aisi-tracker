@@ -20,7 +20,7 @@ Version 1.3.3-dev, data as of 4 December 2026: 195 jurisdictions, 15 AISIs, 151 
 
 | Entry | What it is |
 | --- | --- |
-| Jurisdiction | One of the 193 UN member states, Taiwan or the EU, with its AISI status: established, planned, proposed, exploring or none identified ([definitions](https://aisi.accelerate-europe.org/method.html)). |
+| Jurisdiction | One of the 193 UN member states, Taiwan or the EU, with its AISI status: established, announced, exploring or none identified ([definitions](https://aisi.accelerate-europe.org/method.html)). |
 | AISI | A body that meets the definition above, or a named body planned or formally proposed for that role. |
 | Related body | A body that could be mistaken for an AISI, such as an AI Act authority. Its record says what it does. Recorded for its jurisdiction, not counted. |
 | Output | A report, joint test, guidance, evaluation, tool or dataset credited to an AISI or a predecessor. Joint work appears under each of the involved AISIs. |

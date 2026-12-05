@@ -20,7 +20,7 @@ def functions():
             "foresight": {"label": "Foresight", "short": "foresight", "definition": "Forecasts.", "group": "Policy"},
             "incidents": {"label": "Incidents", "short": "incidents", "definition": "Responds.", "group": "Policy"},
         }}},
-        "jurisdictions": [{"id": "AA", "name": "Alpha", "status": "proposed", "status_since": "2020-01-01"},
+        "jurisdictions": [{"id": "AA", "name": "Alpha", "status": "announced", "status_since": "2020-01-01"},
                           {"id": "ZZ", "name": "Zulu", "status": "established", "status_since": "2024"}],
         "institutes": [
             {"id": "a", "jurisdiction_id": "AA", "name": "Alpha Institute", "acronym": "AI",

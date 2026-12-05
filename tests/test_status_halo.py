@@ -75,7 +75,7 @@ def run(harness, body):
 
 def test_shared_drawing_at_map_scales_and_in_swatches(harness):
     run(harness, r"""
-for (const status of ['established', 'planned', 'proposed', 'exploring', 'none_identified']) {
+for (const status of ['established', 'announced', 'exploring', 'none_identified']) {
   assert.equal(measureStatusDrawing(swatch(status), status).drawing, true, status + ' swatch');
   for (region of ['Europe', 'Americas', 'Asia', 'Africa', 'Oceania', 'World']) {
     for (const narrow of [false, true]) for (const scale of [.73, .835, 1, 1.083, 1.7]) for (const highlight of ['', 'temp', 'sel']) {

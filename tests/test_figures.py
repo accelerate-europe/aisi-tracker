@@ -504,7 +504,7 @@ def test_figures_row_gate_counts_tiles_and_established_inputs():
     soup.select_one("#figures").append(BeautifulSoup('<div class="figure"><b>5 of 11</b><span>established institutes publish no budget.</span></div>', "html.parser"))
     assert gate_errors(soup) == ["figures row has 3 figures, expected budget and staff"]
     rows = live_rows()
-    next(r for r in rows if r["id"] == "ca")["status"] = "planned"
+    next(r for r in rows if r["id"] == "ca")["status"] = "announced"
     errors = gate_errors(figures_row(budget_note=BUDGET_NOTE.replace("of the 7", "of the 6")), live_data(rows))
     assert any("not established (ca)" in e for e in errors), errors
 

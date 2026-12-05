@@ -209,8 +209,7 @@
           },
           "required": [
             "established",
-            "planned",
-            "proposed",
+            "announced",
             "exploring",
             "none_identified"
           ]
@@ -946,6 +945,10 @@
           },
           "status_since": {
             "$ref": "#/$defs/date_or_partial"
+          },
+          "status_latest_event": {
+            "type": "string",
+            "description": "Generated, only while the status is announced: the permanent ID of the latest surviving commitment or proposal event in this timeline since any closure (latest first possible day of its date, ties to the later event in timeline order). The page names it on the Status row's Latest line."
           },
           "institute_id": {
             "type": [
@@ -2969,11 +2972,11 @@
     "status": {
       "enum": [
         "established",
-        "planned",
-        "proposed",
+        "announced",
         "exploring",
         "none_identified"
-      ]
+      ],
+      "description": "Defined in dataset.status_definitions. Until 2.0.0 announced was two values: planned (a commitment) and proposed (a formal proposal); the timeline's commitment and proposed events keep that distinction."
     },
     "confidence": {
       "enum": [

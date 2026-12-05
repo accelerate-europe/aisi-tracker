@@ -2748,10 +2748,10 @@ def check_state_counts(soup, data: dict) -> list[str]:
     return errors
 
 
-# Headline (decision D5, wording 4 Nov 2026): "N of M [European] states have an AI Security Institute. K more are planning, proposing or exploring one."
+# Headline (decision D5, wording 4 Nov 2026; second sentence 3 Dec 2026, D2): "N of M [European] states have an AI Security Institute. K more have announced or are exploring one."
 HEADLINE_WORDS = {"Europe": "European states", "Americas": "states in the Americas", "Asia": "Asian states", "Africa": "African states", "Oceania": "states in Oceania", "World": "states"}
 LIST_REGIONS = ("Europe", "Americas", "Asia", "Oceania", "Africa")
-MOVING_STATUSES = ("planned", "proposed", "exploring")
+MOVING_STATUSES = ("announced", "exploring")
 
 
 def region_map_pool(data: dict, region: str) -> list[dict]:
@@ -2786,11 +2786,11 @@ def expected_headline(data: dict, region: str) -> str:
     k = sum(j["status"] in MOVING_STATUSES for j in pool)
     one = f"{n} of {len(pool)} {HEADLINE_WORDS[region]} {'has' if n == 1 else 'have'} an AI Security Institute."
     if not k:
-        two = f"No {'other ' if n else ''}state is planning, proposing or exploring one."
+        two = f"No {'other ' if n else ''}state has announced or is exploring one."
     elif n:
-        two = f"{k} more {'is' if k == 1 else 'are'} planning, proposing or exploring one."
+        two = f"{k} more {'has announced or is' if k == 1 else 'have announced or are'} exploring one."
     else:
-        two = f"{k} {'state is' if k == 1 else 'states are'} planning, proposing or exploring one."
+        two = f"{k} {'state has announced or is' if k == 1 else 'states have announced or are'} exploring one."
     return f"{one} {two}"
 
 
@@ -2979,7 +2979,7 @@ def check_two_significant_figures(soup) -> list[str]:
 def check_glyphs(soup) -> list[str]:
     """Every swatch is a status circle, and Known activity is text."""
     errors = []
-    status = re.compile(r"^st-(?:established|planned|proposed|exploring|none_identified)$")
+    status = re.compile(r"^st-(?:established|announced|exploring|none_identified)$")
     for sw in soup.select(".sw"):
         classes = [c for c in sw.get("class", []) if c != "sw"]
         if len(classes) != 1 or not status.match(classes[0]):
@@ -3378,7 +3378,7 @@ def expected_access_note(institute: dict, data: dict) -> tuple[str, list[set]]:
 
 def check_access_groups(soup, data: dict) -> list[str]:
     """Testing and access: group membership, order, marks, links and counterpart or testing text, each from aisi.json here."""
-    errors, status_order = [], ("established", "planned", "proposed", "exploring", "none_identified")
+    errors, status_order = [], ("established", "announced", "exploring", "none_identified")
     jurisdictions = {j["id"]: j for j in data["jurisdictions"]}
     ids = {str(node["id"]) for node in soup.select("[id]")}
     blocks = soup.select("#access .group-block")
@@ -6491,7 +6491,7 @@ CONTRAST_JS = """
   const opaque = c => rgb(c)[3] === 255;
   const token = name => { const probe = document.createElement('span'); probe.style.color = `var(${name})`; document.body.appendChild(probe); const c = getComputedStyle(probe).color; probe.remove(); return c; };
 """
-STATUS_ORDER = ("established", "planned", "proposed", "exploring", "none_identified")
+STATUS_ORDER = ("established", "announced", "exploring", "none_identified")
 STATUS_DRAWING_JS = r"""
   const mapLayoutRadius = svg => {
     const region = document.querySelector('#region-chips [aria-pressed="true"]').dataset.region;
@@ -6529,10 +6529,11 @@ STATUS_DRAWING_JS = r"""
     drawing = drawing && (swatch ? near(x, 50) && near(y, 50) : near(x, +ground.getAttribute('cx')) && near(y, +ground.getAttribute('cy')));
     if (status === 'established') drawing = drawing && style(outer, '--st-est', '--st-est-edge', 1);
     else drawing = drawing && style(outer, 'none', status === 'none_identified' ? '--st-none-edge' : '--edge', status === 'none_identified' ? 1 : 1.5);
-    if (status === 'planned' || status === 'proposed') {
+    if (status === 'announced') {
+      // Announced fills the lower half: the semicircle under the horizontal diameter (owner, 3 Dec 2026, D2).
       if (!previous || !previous.matches('path.status-level')) return { drawing: false, edge: 0, edgeWidth: 0 };
-      const top = y + (status === 'planned' ? -r / 3 : r / 3), d = Math.sqrt(r * r - (top - y) ** 2), s = getComputedStyle(previous);
-      drawing = drawing && path(previous, 'MAZ', [x - d, top, r, r, 0, status === 'planned' ? 1 : 0, 0, x + d, top]) && colour(s.fill, token('--st-est')) && s.stroke === 'none';
+      const s = getComputedStyle(previous);
+      drawing = drawing && path(previous, 'MAZ', [x - r, y, r, r, 0, 0, 0, x + r, y]) && colour(s.fill, token('--st-est')) && s.stroke === 'none';
     } else if (previous && previous.matches('.status-level')) drawing = false;
     if (next && next.matches('.status-level')) drawing = false;
     if (status === 'none_identified') {
@@ -9586,8 +9587,7 @@ def check_structural_columns(page, all_inapplicable: bool) -> list[str]:
 
 STATUS_LABELS = {
     "established": "Established",
-    "planned": "Planned",
-    "proposed": "Proposed",
+    "announced": "Announced",
     "exploring": "Exploring",
     "none_identified": "None identified",
 }
@@ -9647,9 +9647,9 @@ def check_status_filter(page, data: dict) -> list[str]:
     want = f"{len(in_region) - region_none} of {total} {noun}"
     if line() != want:
         errors.append(f"count line in {region} is {line()!r}, expected {want!r}")
-    page.locator("#world-status").select_option("planned")
-    planned = sum(j["status"] == "planned" and j in in_region for j in states)
-    if line() != f"{planned} of {total} {noun}":
+    page.locator("#world-status").select_option("announced")
+    announced = sum(j["status"] == "announced" and j in in_region for j in states)
+    if line() != f"{announced} of {total} {noun}":
         errors.append(f"count line for one status is {line()!r}")
     page.locator("#world-count button").click()
     if page.locator("#world-status").input_value() != "" or page.locator("#world-region").input_value() != "":
@@ -10139,8 +10139,8 @@ def check_funding_outside(html, data: dict, *, saved: bool = False) -> list[str]
     if not heading or year not in heading.get_text():
         errors.append(f"funding chart heading must name the reference year {year}")
     scope = " ".join(n.get_text(" ", strip=True) for n in soup.select("#fund-chart-h, #fund-how")).lower()
-    if scope.count("established institutes") != 1 or "planned" not in scope or "proposed" not in scope:
-        errors.append("funding scope must say once that established institutes are compared and planned and proposed ones remain in their records")
+    if scope.count("established institutes") != 1 or "announced" not in scope:
+        errors.append("funding scope must say once that established institutes are compared and announced ones remain in their records")
     if soup.select_one("#fund-rows .fund-block, #fund-rows [data-band]"):
         errors.append("funding charts must rank figures without status bands")
     if soup.select_one("#fund-rows .sw, #fund-rows .fund-status"):

@@ -153,7 +153,7 @@ def test_pattern_5_unknown_form_and_missing_basis():
     institute = {"name": "Institute", "short_name": "Inst", "established": "2025", "legal_form": "unknown"}
     assert summaries.pattern_5({"id": "XX", "status": "established"}, institute) == "Inst was set up in 2025."
     with pytest.raises(summaries.GeneratorError):
-        summaries.pattern_5({"id": "XX", "status": "planned", "status_since": "2026-01-01"}, None)
+        summaries.pattern_5({"id": "XX", "status": "announced", "status_since": "2026-01-01"}, None)
 
 
 def test_pattern_6_absent_without_mandate_short():
@@ -489,9 +489,9 @@ def test_pattern_4_is_self_contained():
 
 def test_pattern_6_names_the_institute_below_established():
     """Below established, pattern 5 ends on the event's sentence, so "It" would read as the plan (owner, 1 Dec 2026)."""
-    record = {"id": "XX", "status": "planned", "status_since": "2026-09-21",
+    record = {"id": "XX", "status": "announced", "status_since": "2026-09-21",
               "status_basis_event": {"short": "Government AI plan commits to an institute."}}
     institute = {"name": "Institute", "mandate_short": "Will evaluate the most advanced models."}
     assert summaries.summary_text(record, institute) == (
-        "Planned 21 September 2026: Government AI plan commits to an institute. The institute will evaluate the"
+        "Announced 21 September 2026: Government AI plan commits to an institute. The institute will evaluate the"
         " most advanced models.")

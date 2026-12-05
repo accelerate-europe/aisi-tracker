@@ -108,7 +108,7 @@ def test_wordmark_visited_check_refuses_every_visited_rule(selector, fails):
 
 
 def test_legend_definitions_allow_rewording_but_require_every_status_once():
-    statuses = ("established", "planned", "proposed", "exploring", "none_identified")
+    statuses = ("established", "announced", "exploring", "none_identified")
     data = {"dataset": {"status_definitions": dict.fromkeys(statuses, "Full definition."), "definition": "Example.", "version": "1.0.0"}, "jurisdictions": [], "institutes": [], "changelog": [{"date": "2026-11-09"}]}
     entries = {status: f'<div class="legend-entry" data-status="{status}"><i class="sw st-{status}"></i><abbr class="g legend-name" data-exp="Reworded definition.">{status}</abbr></div>' for status in statuses}
     html = '<div id="legend">' + "".join(entries.values()) + '</div>'
@@ -119,7 +119,7 @@ def test_legend_definitions_allow_rewording_but_require_every_status_once():
     assert errors(html) == []
     assert errors(html.replace('</div>', '<button class="info" id="map-info">i</button></div>', 1)) == ['legend must not have an information button']
     for status, entry in entries.items():
-        for replacement in ("", entries["planned" if status == "established" else "established"], entry.replace(f'data-status="{status}"', 'data-status="unknown"')):
+        for replacement in ("", entries["announced" if status == "established" else "established"], entry.replace(f'data-status="{status}"', 'data-status="unknown"')):
             assert "legend must have one entry per dataset status" in errors(html.replace(entry, replacement))
         for replacement in ('data-exp=" \n "', ""):
             assert errors(html.replace(entry, entry.replace('data-exp="Reworded definition."', replacement))) == [f"legend name lacks a non-empty definition tooltip: {status}"]
@@ -201,14 +201,14 @@ def rendered(tmp_path):
     (dist / "data/jurisdictions.csv").write_text("id\nGB\n")
     data = {"jurisdictions": [
         {"id": "GB", "kind": "state", "europe_scope": True, "status": "established"},
-        {"id": "EU", "kind": "supranational", "europe_scope": False, "status": "planned"},
+        {"id": "EU", "kind": "supranational", "europe_scope": False, "status": "announced"},
         {"id": "FR", "kind": "state", "europe_scope": True, "status": "none_identified"},
         {"id": "AU", "kind": "state", "europe_scope": False, "status": "none_identified"},
     ], "sources": [{"id": "source", "url": SOURCE_URL}]}
     html = f"""<!doctype html><html><body>
       <nav><a href="#world">Worldwide</a></nav><h2 id="world">Worldwide</h2>
       <article class="card" data-j="GB"><span class="smark"><i class="st-established"></i>Established</span></article>
-      <article class="card" data-j="EU"><span class="smark"><i class="st-planned"></i>Planned</span></article>
+      <article class="card" data-j="EU"><span class="smark"><i class="st-announced"></i>Announced</span></article>
       <details class="card mini" data-j="FR">None identified</details>
       <input id="map-search" placeholder="Find a state" aria-label="Find a state"><ul id="map-search-list" aria-label="States and territories"></ul>
       <input id="world-filter" placeholder="Search state or institute" aria-label="Search state or institute">
@@ -526,7 +526,7 @@ def test_budget_oracle_rejects_wrong_id_and_missing_value_structure():
 def test_budget_oracle_covers_institutes_before_establishment():
     """Norway's proposed institute shows its selected ~NOK 45m record; Not published there is an error."""
     identity = check_page.EXPECTED_BUDGET_IDS["no-ki-norge"]
-    data = {"jurisdictions": [{"id": "NO", "status": "proposed"}], "institutes": [{"id": "no-ki-norge", "jurisdiction_id": "NO", "funding": []}]}
+    data = {"jurisdictions": [{"id": "NO", "status": "announced"}], "institutes": [{"id": "no-ki-norge", "jurisdiction_id": "NO", "funding": []}]}
     value = f'<span class="budget-value" data-funding-id="{identity}"><span class="budget-amount">~NOK 45m</span><span class="budget-qualifiers"><span class="meta-item">a year</span><span class="sep-gap"> </span><span class="meta-item">2027 budget proposal</span></span></span>'
     html = f'<article class="card" data-j="NO"><div class="row" data-track="9"><div class="k">Budget</div><div class="v">{value}</div></div></article><table><tbody id="world-rows"><tr data-j="NO"><td data-col="budget">{value}</td></tr></tbody></table>'
     assert check_page.check_budget_output(html, data) == []
@@ -543,7 +543,7 @@ def test_funding_charts_rank_their_own_figure_with_state_and_institute_ties(monk
             {"id": jid, "name": name, "status": status}
             for jid, name, status in (("AA", "Alpha", "established"), ("ZZ", "Zulu", "established"),
                                       ("OO", "Own", "established"), ("BB", "Beta", "established"),
-                                      ("PP", "Pending", "planned"), ("NN", "New", "proposed"), ("MM", "Missing", "exploring"))
+                                      ("PP", "Pending", "announced"), ("NN", "New", "announced"), ("MM", "Missing", "exploring"))
         ],
         "institutes": [
             {"id": "missing-b", "jurisdiction_id": "BB", "staff": [{"total": 900, "as_of": "2026"}]},
@@ -570,7 +570,7 @@ def test_funding_charts_rank_their_own_figure_with_state_and_institute_ties(monk
 def funding_rows_case():
     data = {
         "dataset": {"as_of": "2026-11-19"},
-        "jurisdictions": [{"id": "XX", "name": "Example", "status": "established"}, {"id": "YY", "name": "Another", "status": "established"}, {"id": "ZZ", "name": "Pending", "status": "proposed"}],
+        "jurisdictions": [{"id": "XX", "name": "Example", "status": "established"}, {"id": "YY", "name": "Another", "status": "established"}, {"id": "ZZ", "name": "Pending", "status": "announced"}],
         "institutes": [
             {"id": "xx", "jurisdiction_id": "XX", "staff": [{"total": 140, "total_qualifier": "at_least", "as_of": "2026-10"}], "display": {"staff_records": {}}},
             {"id": "yy", "jurisdiction_id": "YY", "staff": [], "display": {"staff_records": {}}},
@@ -586,7 +586,7 @@ def funding_rows_case():
         entries = [f'<span class="fund-name" data-institute="{iid}" data-j="{iid.upper()}"><a href="#c-{iid}">{names[iid]}</a></span>' for iid in ids]
         return '<div class="fund-missing-line inline-links">Not published: ' + ", ".join(entries) + '</div>'
 
-    html = ('<p id="fund-chart-h">Established institutes only; planned and proposed ones remain in their records. Reference year 2026</p><div id="fund-rows">'
+    html = ('<p id="fund-chart-h">Established institutes only; announced ones remain in their records. Reference year 2026</p><div id="fund-rows">'
             '<div class="fund-list" data-kind="budget"><div class="fund-budget-head"><h3>Budget</h3></div><ul class="fund-chart-rows"></ul>'
             '<div class="fund-other"></div>' + missing_line(("xx", "yy")) + '</div>'
             '<div class="fund-list" data-kind="staff"><div class="fund-staff-head"><h3>Staff</h3></div><ul class="fund-chart-rows">'
@@ -749,7 +749,7 @@ def test_funding_names_line_mutants_reject_broken_structure_and_links(funding_ro
 def test_setup_groups_cover_institutes_before_establishment():
     """Institutional set-up lists every institute whatever its status, each circle in its state's status colour."""
     data = {
-        "jurisdictions": [{"id": "GB", "name": "United Kingdom", "status": "established"}, {"id": "NO", "name": "Norway", "status": "proposed"}],
+        "jurisdictions": [{"id": "GB", "name": "United Kingdom", "status": "established"}, {"id": "NO", "name": "Norway", "status": "announced"}],
         "institutes": [
             {"id": "gb", "jurisdiction_id": "GB", "legal_form": "new_body", "host": None, "citations": {"legal_form": [], "host": []}},
             {"id": "no", "jurisdiction_id": "NO", "legal_form": "new_body", "host": None, "citations": {"legal_form": [], "host": []}},
@@ -760,15 +760,15 @@ def test_setup_groups_cover_institutes_before_establishment():
         items = "".join(f'<li data-state="{jid}"><a href="#c-{jid.lower()}">x</a><span class="group-note"><span class="missing">Not published</span></span></li>' for jid, _ in states)
         cards = "".join(f'<article id="c-{jid.lower()}"></article>' for jid, _ in states)
         return BeautifulSoup(f'<h2 id="set-up">Institutional set-up</h2><div id="setup"><div class="groups-short"></div><div class="groups-long"><div class="group-block" data-form="new_body"><div class="marks">{marks}</div><ul class="group-list">{items}</ul></div></div></div>{cards}', "html.parser")
-    assert check_page.check_setup_groups(page([("GB", "established"), ("NO", "proposed")]), data) == []
-    renamed = page([("GB", "established"), ("NO", "proposed")])
+    assert check_page.check_setup_groups(page([("GB", "established"), ("NO", "announced")]), data) == []
+    renamed = page([("GB", "established"), ("NO", "announced")])
     renamed.select_one("#set-up").string = "How institutes are organised"
     assert check_page.check_setup_groups(renamed, data) == []
     renamed.select_one("#set-up").string = " \n "
     assert check_page.check_setup_groups(renamed, data) == ["set-up heading is missing or empty"]
     renamed.select_one("#set-up").decompose()
     assert check_page.check_setup_groups(renamed, data) == ["set-up heading is missing or empty"]
-    assert any("lists" in error for error in check_page.check_setup_groups(page([("NO", "proposed"), ("GB", "established")]), data))  # status on the ladder first, then name
+    assert any("lists" in error for error in check_page.check_setup_groups(page([("NO", "announced"), ("GB", "established")]), data))  # status on the ladder first, then name
     assert any("lists" in error for error in check_page.check_setup_groups(page([("GB", "established")]), data))
     assert any("marks differ" in error for error in check_page.check_setup_groups(page([("GB", "established"), ("NO", "established")]), data))
 
@@ -1529,14 +1529,14 @@ def test_source_footer_gate_checks_card_markers(cited_card):
 @pytest.fixture
 def alignment_case():
     data = {"sources": [{"id": "s", "url": SOURCE_URL}], "institutes": [], "jurisdictions": [{
-        "id": "XX", "kind": "state", "status": "planned", "status_since": "2026-01-01",
+        "id": "XX", "kind": "state", "status": "announced", "status_since": "2026-01-01",
         "source_ids": ["s"], "citations": {"since": ["s"]},
     }]}
     cite = f'<span class="cites"><a class="cn" data-source-id="s" href="{SOURCE_URL}">1</a></span>'
     html = (
-        '<article class="card" data-j="XX"><div class="row" data-track="3"><div class="v">Planned ' + cite + '</div></div>'
+        '<article class="card" data-j="XX"><div class="row" data-track="3"><div class="v">Announced ' + cite + '</div></div>'
         f'<details class="srcs"><ol><li data-source-id="s"><a href="{SOURCE_URL}">Source</a></li></ol></details></article>'
-        '<table><tbody id="world-rows"><tr data-j="XX"><td><span class="smark"><i class="sw"></i>Planned</span></td>'
+        '<table><tbody id="world-rows"><tr data-j="XX"><td><span class="smark"><i class="sw"></i>Announced</span></td>'
         '<td data-col="since">1 Jan 2026 ' + cite + '</td>'
         '<td data-col="budget"><span class="missing na"><span aria-hidden="true">–</span><span class="vh">Not applicable</span></span></td></tr></tbody></table>'
     )
@@ -1572,7 +1572,7 @@ def test_source_alignment_rejects_zero_comparable_rows(alignment_case):
 
 def test_source_alignment_unknown_figures_need_missing_marks(alignment_case):
     soup, data = alignment_case
-    data['institutes'] = [{'id': 'xx', 'jurisdiction_id': 'XX', 'status': 'planned', 'display': {'budget': None, 'staff': None}}]
+    data['institutes'] = [{'id': 'xx', 'jurisdiction_id': 'XX', 'status': 'announced', 'display': {'budget': None, 'staff': None}}]
     soup.append(BeautifulSoup('<div id="fund-rows"><div id="fund-records"><details class="fund-detail" data-j="XX" data-institute="xx"><summary>Funding and staff records</summary></details></div></div><span class="missing">Not published</span>', 'html.parser'))
     assert check_page.check_source_alignment(str(soup), data) == []
     soup.select_one('.missing:not(.na)').decompose()

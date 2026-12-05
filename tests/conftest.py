@@ -22,7 +22,7 @@ from scripts import agent_files, build, release_checks  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 FLAG_SEARCH = {"date": "2026-10-17", "query": "Synthetic institute testing and access", "language": "en", "sources_read": ["https://example.org/gb-source"]}
 SOURCE_URL = "https://data.worldbank.org/indicator/SP.POP.TOTL"
-STATUSES = ("established", "planned", "proposed", "exploring", "none_identified")
+STATUSES = ("established", "announced", "exploring", "none_identified")
 EVENTS = (
     "exploration_started", "proposed", "commitment", "designated", "launched",
     "first_output", "withdrawn", "closed", "mandate_changed",

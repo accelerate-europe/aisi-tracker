@@ -69,7 +69,7 @@ def test_closest_body_valid_codes(closest, stage, gap):
     assert build.tables(closest)["jurisdictions"][0]["status"] == "none_identified"
 
 
-@pytest.mark.parametrize("status", ["established", "planned", "proposed", "exploring"])
+@pytest.mark.parametrize("status", ["established", "announced", "exploring"])
 def test_closest_body_requires_negative_jurisdiction(closest, status):
     closest["jurisdictions"][0]["status"] = status
     assert any(

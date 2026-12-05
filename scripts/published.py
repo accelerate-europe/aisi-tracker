@@ -23,18 +23,19 @@ else:
 
 AUTHORING_STRICT = True  # Production accepts primary facts and stable bindings only.
 
+# A commitment and a formal proposal both announce a body (owner, 3 Dec 2026, decision D2): one status, dated from the
+# first announcing act; the latest one is named on the Latest line.
 IMPLIES = {
     "exploration_started": "exploring",
-    "proposed": "proposed",
-    "commitment": "planned",
+    "proposed": "announced",
+    "commitment": "announced",
     "designated": "established",
 }
 RANK = {
     "none_identified": 0,
     "exploring": 1,
-    "proposed": 2,
-    "planned": 3,
-    "established": 4,
+    "announced": 2,
+    "established": 3,
 }
 
 
@@ -128,6 +129,24 @@ def timeline_status(events: list[dict]) -> tuple[str, str | None]:
     """Withdrawn acts drop out; closure resets the uninterrupted status run."""
     status, since, _ = status_basis(events)
     return status, since
+
+
+def latest_announcing(events: list[dict]) -> int | None:
+    """The Latest line of an announced status (owner, 3 Dec 2026, decision D2): the latest surviving commitment or
+    proposal since the last closure, while the status is announced; None otherwise.
+
+    Latest means the latest first possible day of its recorded date (a year-only date starts on 1 January); a tie goes
+    to the later event in timeline order. Withdrawn acts never count."""
+    if status_basis(events)[0] != "announced":
+        return None
+    withdrawn = {e.get("withdraws") for e in events if e["event"] == "withdrawn"}
+    start = max((n + 1 for n, e in enumerate(events) if e["event"] == "closed"), default=0)
+    candidates = [
+        (date_bounds(e["date"], None)[0], n)
+        for n, e in enumerate(events)
+        if n >= start and e["event"] in ANNOUNCING_EVENTS and e["id"] not in withdrawn
+    ]
+    return max(candidates)[1] if candidates else None
 
 
 def significant(value: Decimal, digits: int, rounding=ROUND_HALF_UP) -> int | float:
@@ -653,6 +672,8 @@ def materialise_facts(data: dict, *, strict: bool = False) -> dict:
         status, since = timeline_status(jurisdiction.get("timeline", []))
         derived(jurisdiction, "status", status, where)
         derived(jurisdiction, "status_since", since, where, optional=True)
+        latest = latest_announcing(jurisdiction.get("timeline", []))
+        derived(jurisdiction, "status_latest_event", jurisdiction["timeline"][latest]["id"] if latest is not None else None, where, optional=True)
 
     for institute in result.get("institutes", []):
         where = f"institutes/{institute['id']}"

@@ -429,7 +429,7 @@ def check_consistency(d: dict, require_roster: bool = False, complete: bool = Fa
                 errors.append(f"jurisdiction {j['id']}: a positive status needs an individual check")
             if not any(src_type.get(s) == "primary" for s in j["source_ids"]):
                 errors.append(f"jurisdiction {j['id']}: a positive status needs at least one primary source")
-        if j["status"] in ("established", "planned", "proposed") and not iid:
+        if j["status"] in ("established", "announced") and not iid:
             errors.append(f"jurisdiction {j['id']}: status '{j['status']}' needs an institute record")
     for i in d["institutes"]:
         refs(f"institute {i['id']}", i["source_ids"])
@@ -717,7 +717,7 @@ def tables(d: dict) -> dict[str, list[dict]]:
         "population_source_ids": join(j.get("population", {}).get("source_ids", [])),
         "gdp": val(j.get("gdp", {}).get("value")), "gdp_currency": j.get("gdp", {}).get("currency", ""),
         "gdp_year": val(j.get("gdp", {}).get("year")), "gdp_source_ids": join(j.get("gdp", {}).get("source_ids", [])),
-        "status": j["status"], "status_since": j.get("status_since", ""), "status_confidence": j.get("status_confidence", ""), "institute_id": j.get("institute_id") or "",
+        "status": j["status"], "status_since": j.get("status_since", ""), "status_latest_event": j.get("status_latest_event", ""), "status_confidence": j.get("status_confidence", ""), "institute_id": j.get("institute_id") or "",
         "summary": j["summary"],
         "related_bodies": join(f"{b['name']} ({b['role']})" for b in j.get("related_bodies", [])),
         "next_check": j.get("next_check", {}).get("date", ""), "next_check_reason": j.get("next_check", {}).get("reason", ""),
@@ -912,7 +912,7 @@ FIELD_DOCS = {
     "share_of_gdp_est": "Compared funding record only: annual_amount as a fraction (not a percentage) of the jurisdiction's GDP, in the budget currency when it is the GDP currency, otherwise both converted to EUR at the ECB 2025 rates; 6 significant figures, rounded as eur_per_person_est; amount_qualifier applies unchanged. Empty on other rows or without GDP. Rule budget-ratios in dataset.method.",
     "status_confidence": "Confidence in the status: high, medium or low (rule in dataset.method).",
     "legal_basis": "Act giving the institute its qualifying mandate: law, decree, cabinet_decision, ministerial_act, administrative or none_found.",
-    "legal_basis_state": "in_force, or foreseen for planned and proposed institutes.",
+    "legal_basis_state": "in_force, or foreseen for announced institutes.",
     "head_state": "State of the head row: stated, not_published or not_applicable (schema: institutes[].head).",
     "head_person_id": "ID of the institute's head in people.csv (top executive by published title, chair excluded); empty unless head_state is stated.",
     "reports_to_state": "State of the reporting-line row: stated, not_published or not_applicable.",

@@ -325,7 +325,7 @@ def test_fact_needs_a_status():
             {"id": FACT, "kind": "fact", "text": "A quoted fact.", "source_ids": ["x"]}]}],
     }
     assert any("a fact claim sits only on an institute" in e for e in claim_checks.check_claims(d))
-    d["jurisdictions"][0]["status"] = "planned"
+    d["jurisdictions"][0]["status"] = "announced"
     assert claim_checks.check_claims(d) == []
 
 
