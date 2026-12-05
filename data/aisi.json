@@ -29825,6 +29825,10 @@
           {
             "date": "2026-12-05",
             "scope": "Post-release news re-check from 2 December 2026: the institute's home, blog and research pages (newest 2 December), its GOV.UK organisation page, Cabinet Office and No. 10 news (4 December), written statements to 3 December and written answers from 2 December, and the Commons science committee's pages. A written answer of 4 December says the institute does not comment on its specific agreements with AI developers for commercial and legal reasons; no access event or agreement follows. No government response to HC 689 and no published G20 standards were found. What the institute's witnesses told the committee on 2 December could not be read, two written answers (UIN 48009 and 48010) could not be found, and one of 3 December (UIN 48008) was read only in a secondary copy. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-05",
+            "scope": "Budget, staff and head check: DSIT's Main Estimate memorandum for 2026-27, its Supplementary Estimates collection (no 2026-27 Supplementary Estimate yet), its annual report and accounts for 2025-26, the written answers of 15 October, 19 October, 2 November and 6 November 2026, and the institute's About page. No figure newer than the GBP 360m allocation for 2026-27 to 2029-30 and the headcount of 243 at 12 October 2026 was found. The About page still names Henry de Zoete as Director. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -32606,6 +32610,10 @@
           {
             "date": "2026-12-05",
             "scope": "Post-release news re-check from 2 December 2026: SGDSN publications (newest 27 October) and its INESIA page, DGE press (2 December), the economy and digital ministry's press (4 December) and DINUM news (30 November) and press (26 November). The releases of 2 to 4 December on AI adoption funding, the Pionniers de l'IA programme and cyber security credit INESIA with no funding, agreement or output. A research pass read foresight and policy-support aims and a named project partner in the 2026-2027 roadmap, but the roadmap PDF could not be retrieved for a saved copy, so they are not recorded. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-05",
+            "scope": "Budget, staff and head check: the 2026 finance law, the 2027 finance bill's performance annexes for the SGDSN (programme 129) and economy (programme 134) missions, the National Assembly's and Senate's special reports on them of October and November 2026, and the research policy annex. None gives an amount, staff count or head for the institute; the research annex repeats the EUR 13.5m programme already recorded. An official vacancy for a director of the institute was found; no appointment was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -33098,7 +33106,8 @@
           "source_ids": [
             "de-bt-wa-153-2026",
             "de-hib-653-2026",
-            "de-bt-8727-2026"
+            "de-bt-8727-2026",
+            "de-bt-9061-2026"
           ],
           "confidence": "high",
           "commitment": "proposed",
@@ -33110,9 +33119,35 @@
             "start": "2027-01-01",
             "end": "2027-12-31"
           },
-          "notes": "The government's written answer of 5 October 2026 names the title as the institute's 2027 funding source, and says organisational and budget questions that shape staffing are still being settled within government. The amount for the title is from the Bundestag press service's summary of the draft (2026: EUR 89m), which gives the title by name; the title number is from the written answer. The answer of 19 October 2026 leaves budget questions under discussion.",
+          "notes": "The government's written answer of 5 October 2026 names the title as the institute's 2027 funding source, and says organisational and budget questions that shape staffing are still being settled within government. The amount for the title is from the Bundestag press service's summary of the draft (2026: EUR 89m), which gives the title by name; the title number is from the written answer. The answer of 19 October 2026 leaves budget questions under discussion. The Budget Committee's decisions of 20 November 2026 replace this draft amount; the amount as passed is listed separately.",
           "coverage": "not_institute_specific",
           "id": "funding-4d2b8e6f1a3c47d9b5e0c8a2f6d1b937"
+        },
+        {
+          "kind": "not_institute_specific",
+          "amount": 68473000,
+          "currency": "EUR",
+          "period": "2027 federal budget as passed by the Bundestag",
+          "description": "EUR 68.5m for the BMDS budget title Souveräne Dateninfrastruktur, Datenverfügbarkeit und Künstliche Intelligenz (2401 686 12) in the 2027 budget passed by the Bundestag on 27 November 2026, down from EUR 81.2m in the government draft; the institute is to be funded from this title in 2027, and the line is broader than the institute.",
+          "source_ids": [
+            "de-bt-9061-2026",
+            "de-br-687-2026",
+            "de-bt-wa-153-2026"
+          ],
+          "confidence": "high",
+          "commitment": "adopted",
+          "funding_source": "national_government",
+          "decision_date": "2026-11-27",
+          "annual_amount": 68473000,
+          "annual_basis": "Amount for the whole budget title for 2027 as set by the Budget Committee and passed by the Bundestag; broader than the institute and not expenditure. The institute's share is not stated.",
+          "annual_basis_code": "other",
+          "annual_period": {
+            "start": "2027-01-01",
+            "end": "2027-12-31"
+          },
+          "notes": "The Budget Committee's decisions of 20 November 2026 (printed paper 21/9061, p. 325) set the title at EUR 68,473 thousand against EUR 81,212 thousand in the draft. The Bundestag passed the 2027 budget law on 27 November 2026 with the budget sections as the committee recommended; the Bundesrat's deadline for its second passage is 18 December 2026, and the law had not been promulgated when checked. The government's written answer of 5 October 2026 names the title as the institute's 2027 funding source.",
+          "coverage": "not_institute_specific",
+          "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
         }
       ],
       "check": {
@@ -33210,6 +33245,10 @@
           {
             "date": "2026-12-05",
             "scope": "Post-release news re-check from 2 December 2026: BSI's AISI page (newest digest 1 November), BSI news (27 November) and home page (4 December), and BMDS press (3 December), including the BMDS Agentic AI Framework, which credits the institute with no work. The BMI press listing could not be read on any route. No dated primary text confirming the institute's membership of the international network was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-05",
+            "scope": "Budget, staff and head check: the 2026 federal budget and the 2027 budget at each stage: the government draft, the Budget Committee's decisions of 20 November 2026 and the law passed by the Bundestag on 27 November. The budget title from which the institute is to be funded in 2027 falls from EUR 81.2m in the draft to EUR 68.5m as passed; no amount for the institute itself is stated. The interior ministry's budgets for BSI name no posts for the institute, and no head is named on BSI's or BMDS's pages. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -33265,7 +33304,9 @@
         "de-bsi-agentic-release-2026",
         "de-bsi-llm-benchmarking-2026",
         "de-bsi-llm-benchmarking-news-2026",
-        "de-bmftr-ai-cyber-competition-2026"
+        "de-bmftr-ai-cyber-competition-2026",
+        "de-bt-9061-2026",
+        "de-br-687-2026"
       ],
       "notes": "Intends to take an active part in the international network. The BSI institute page describes AISI Deutschland as still being set up. BSI publishes a digest, 'Aktuelle KI-Sicherheitsthemen' (issues 08, 09 and 10/2026), as part of setting up the institute; the August issue names AISI Deutschland as recommending in-depth investigation of frontier models but not their broad deployment. The digests are BSI's, not counted as institute outputs. The government's answer of 19 October 2026 leaves the institute's further design, remit, organisational and legal form, staffing, technical equipment and budget under discussion. Parliamentary scrutiny runs through the responsible ministries. The federal government's AI taskforce report of 2 November 2026 calls the current stage an initiation phase and plans to expand the institute step by step into an independent national competence and evaluation institute (build-up phase II).",
       "name_local": "AI Safety and Security Institute Deutschland",
@@ -34760,6 +34801,10 @@
           {
             "date": "2026-12-05",
             "scope": "Post-release news re-check from 2 December 2026: the AI Office page, the digital strategy library and news (4 December) and the Official Journal L and C series of 2 to 4 December. The Commission's amendment of 4 December to the Digital Europe work programme plans indicative funding for independent evaluation capacity that supports the AI Office's work, and for an ENISA testing platform; neither is the Office's own budget, and neither is recorded. No new act under the AI Act was identified, and the press corner could not be listed completely. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-05",
+            "scope": "Budget, staff and head check: the EU budgets for 2026 and 2027, the Commission's working document on human resources in the draft 2027 budget, the Digital Europe work programme amendment of 4 December 2026, the Official Directory of 1 December 2026 and the Office's own page. No budget for the Office as a whole and no staff figure newer than more than 140 (June 2026) were found. The draft 2027 budget proposes more external staff for the Office, a planned increase that is not recorded; the work programme amendment plans grants for independent evaluation capacity that supports the Office, which are not the Office's own budget. The directory confirms Lucilla Sioli as Director. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -35531,7 +35576,8 @@
           "description": "Up to USD 15m for CAISI (now CAISSI) in FY2027 in the House Appropriations Committee report, including a grant programme on AI chip security.",
           "source_ids": [
             "us-hrpt-119-652",
-            "r11-us-fiscal-year"
+            "r11-us-fiscal-year",
+            "us-senate-cjs-2027-explstmt"
           ],
           "confidence": "high",
           "commitment": "proposed",
@@ -35544,7 +35590,7 @@
             "start": "2026-10-01",
             "end": "2027-09-30"
           },
-          "notes": "Committee report language accompanying the House bill, not an enacted appropriation. No Senate or enacted FY2027 figure was found on 24 October 2026.",
+          "notes": "Committee report language accompanying the House bill, not an enacted appropriation. No Senate or enacted FY2027 figure was found on 24 October 2026. The Senate committee's proposal of November 2026 is recorded separately.",
           "coverage": "whole_institute",
           "id": "funding-8d2f4b6a1c9e47f3b05a7e3c1d6f2b98"
         },
@@ -35563,6 +35609,33 @@
           "notes": "One-off investment from the Technology Modernization Fund, outside the annual appropriation. The announcement states no funding period, so no annual figure is derived.",
           "coverage": "whole_institute",
           "id": "funding-3a7c9e1f5b2d48a6c4e0f8b2d6a1c973"
+        },
+        {
+          "kind": "annual",
+          "amount": 25000000,
+          "amount_qualifier": "at_least",
+          "currency": "USD",
+          "period": "FY2027 Senate Appropriations Committee explanatory statement",
+          "description": "No less than USD 25m for CAISI (now CAISSI) in FY2027 in the Senate Appropriations Committee's explanatory statement, to advance AI research, safety, standards and testing.",
+          "source_ids": [
+            "us-senate-cjs-2027-explstmt",
+            "r11-us-fiscal-year",
+            "us-hrpt-119-652",
+            "r5-us-fy2027-request"
+          ],
+          "confidence": "high",
+          "commitment": "proposed",
+          "funding_source": "national_government",
+          "annual_amount": 25000000,
+          "annual_basis": "Proposed FY2027 floor in a Senate committee explanatory statement; not enacted funding or expenditure.",
+          "annual_basis_code": "other",
+          "annual_period": {
+            "start": "2026-10-01",
+            "end": "2027-09-30"
+          },
+          "notes": "Committee language accompanying the Senate bill, not an enacted appropriation. The House committee report proposes up to USD 15m and the President's request USD 27m for the same year. The statement gives no date, so no decision date is recorded.",
+          "coverage": "whole_institute",
+          "id": "funding-93ffdfa6fc7b429c8f777ff8a00f8d75"
         }
       ],
       "staff": [
@@ -35706,6 +35779,10 @@
           {
             "date": "2026-12-05",
             "scope": "Post-release news re-check from 2 December 2026: the institute's home page and news tag (newest 24 November), its research blog (23 March), its guidelines page (updated 30 September), NIST news (2 December) and Commerce press releases (3 December). No new qualifying item was found in the sources read. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-05",
+            "scope": "Budget, staff and head check: the FY2026 explanatory statement, NIST's FY2027 budget justification, the House committee report and the Senate committee's explanatory statement for FY2027, and the Congressional Research Service's note of 18 November 2026 on continuing appropriations. Adds the Senate committee's proposal of no less than USD 25m for FY2027; NIST runs on a continuing resolution to 11 December 2026, and no enacted full-year FY2027 amount for the institute was found in the sources checked. The justification proposes more staff for the institute, a planned increase that is not recorded; no newer headcount and no change of head were found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -35794,7 +35871,8 @@
         "fix-output-us-entry-9",
         "fix-output-us-entry-4",
         "us-commerce-2024-02",
-        "us-uplift-practices-2026"
+        "us-uplift-practices-2026",
+        "us-senate-cjs-2027-explstmt"
       ],
       "notes": "The current NIST pages use CAISSI. The name-history start is the earliest archived use of the name found, NIST's super intelligence page as captured on 30 September 2026. Executive Order 14434 of 29 September 2026, which directs the executive branch to use 'Super Intelligence' in place of 'Artificial Intelligence', is the likely trigger, but it does not name this centre or set a date for its rename. The current ministerial basis refers to the June 2025 CAISI decision; the retained establishment date refers to its US AISI predecessor. Canada's CAISI, the Canadian AI Safety Institute, is a different body.",
       "mandate_short": "Leads national security evaluations of superintelligence (SI) systems and develops guidelines to measure and improve their security.",
@@ -37268,6 +37346,10 @@
           {
             "date": "2026-12-05",
             "scope": "Post-release news re-check from 2 December 2026: the institute's page at ISED (newest publication 20 November), the research programme's site and newsroom (6 November), CIFAR news (25 November), NRC stories and the ISED media room (feed to 27 November). A Canadian Press report of 3 December says the minister announced CAD 2m for the institute's research on cyber security defence at a conference that day; no government text giving the amount was found, so it is not recorded. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-05",
+            "scope": "Budget, staff and head check: Budget 2025, Budget 2026 of 5 November 2026, the 2026-27 Main and Supplementary Estimates, ISED's departmental plan for 2026-27 and its results report for 2025-26. No whole-institute figure newer than those recorded was found; the CAD 6m a year for the CIFAR component is repeated. A press report of a funding announcement on 3 December 2026 has no government text giving the amount. No headcount and no newer source on the head were found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -38084,6 +38166,10 @@
           {
             "date": "2026-12-05",
             "scope": "Post-release news re-check from 2 December 2026: the institute's activities (newest 4 December) and outputs (18 November), IPA and METI press, and the Cabinet Office AI strategy, expert panel and working group pages. Two notices of 3 December report sessions of the institute's healthcare sub-working group at medical conferences on 8 and 14 November, presenting its evaluation guide. A research pass proposed these sessions as capacity building and the institute's AI news bulletin of 4 December as risk monitoring. Neither is recorded: capacity building needs a named programme, not a single event, and risk monitoring is already shown as activity. No new output. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-05",
+            "scope": "Budget, staff and head check: the FY2026 budget and supplementary budget, the FY2027 budget requests of the Cabinet Office and METI, IPA's annual plan for FY2026 and its self-evaluation for FY2025, and the institute's own pages. METI's FY2027 request includes a proposed component for safety evaluation of multimodal foundation models through IPA and the institute; the request document could not be retrieved for a saved copy, so it is not recorded. No headcount newer than 31 in April 2026 and no change of head were found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -39525,6 +39611,10 @@
           {
             "date": "2026-12-05",
             "scope": "Post-release news re-check from 2 December 2026: the institute's Korean board (newest 27 November) and English board, MSIT press and its 2027 budget release (3 December), and korea.kr policy news (4 December). The 2027 budget release does not state the institute's 2027 amount. A seminar proceedings collection of 25 November includes the institute's presentation on its policy research; its PDF could not be read, so it is not recorded. The institute is named among the organisers of an event on 18 December. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-05",
+            "scope": "Budget, staff and head check: the 2026 budget, the National Assembly Budget Office's analysis of the 2027 budget of 30 October 2026, and MSIT's release of 3 December 2026 that the National Assembly passed the 2027 budget on 2 December. The release does not state the institute's final 2027 amount, so the recorded KRW 15.9bn stays a proposal. No newer headcount and no change of head were found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -40322,6 +40412,10 @@
           {
             "date": "2026-12-05",
             "scope": "Post-release news re-check from 2 December 2026: the institute's resources page (newest 23 July), its home and about pages, MDDI's newsroom and IMDA's press releases (both 2 December). No new qualifying item was found in the sources read; one IMDA release of 2 December could not be read. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-05",
+            "scope": "Budget, staff and head check: Singapore's FY2026 budget estimates, MDDI's Committee of Supply statements and parliamentary answers of 2026, IMDA's annual report for FY2024/25 (the FY2025/26 report was not read), and the Digital Trust Centre's and institute's pages. No allocation for the institute was found beyond the recorded related funding; an undated university page lists an IMDA-funded SGD 10m project led by the institute's head, not recorded because its recipient and decision date are unclear; no staff count was found, and Lam Kwok Yan is still named Executive Director. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -40953,6 +41047,10 @@
           {
             "date": "2026-12-05",
             "scope": "Post-release news re-check from 2 December 2026: the institute's page, the department's news (3 December) and publications (25 November), the ministers' media centre (4 December), the Senate estimates answers portal and the Joint Select Committee's answers. No new qualifying item was found in the sources read. Answer 138 to the Joint Select Committee, received 16 November, could not be opened, and the Senate portal could not be read. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-05",
+            "scope": "Budget, staff and head check: the 2026-27 Budget papers and the department's Portfolio Budget Statements, the Mid-Year Economic and Fiscal Outlook 2025-26, the department's annual report for 2025-26, the Senate estimates hearing of 29 October 2026 and the department's organisation chart effective 16 November 2026. No figure newer than the recorded AUD 29.8m over four years and 29 staff at 29 October 2026 was found. Kate Conroy is still named General Manager; the Senate answers portal could not be read. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -41696,6 +41794,10 @@
           {
             "date": "2026-12-05",
             "scope": "Post-release news re-check from 2 December 2026: the institute's page and overview, AI Malaysia news (newest 11 September) and the Ministry of Digital's releases (29 November). No new qualifying item was found in the sources read. The Dewan Rakyat Hansards of 1 to 4 December could not be retrieved. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-05",
+            "scope": "Budget, staff and head check: the Ministry of Digital's estimates for 2026 and 2027, the Budget 2027 speech and its annex, and the Dewan Rakyat's records to 26 November 2026, when it passed the 2027 Supply Bill. None gives an amount or staff for the institute. A ministry statement of 27 November 2026 names a Chief Executive Officer of AI Malaysia, the parent body, but no head of the institute. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -42074,6 +42176,10 @@
           {
             "date": "2026-12-05",
             "scope": "Post-release news re-check from 2 December 2026: MeitY's What's New (newest 2 December) and acts and policies pages, and PIB's MeitY releases (4 December). No new qualifying item was found in the sources read. The IndiaAI news and research listings, MeitY's consultations page and four PIB releases of 2 to 4 December could not be read. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-05",
+            "scope": "Budget, staff and head check: the Union Budget 2026-27 and MeitY's demands for grants and outcome framework, the parliamentary standing committee's report of March 2026, and Rajya Sabha and Lok Sabha answers of February and July 2026. None gives an amount for the institute; the IndiaAI Mission's safe and trusted AI pillar amount is repeated. No staff count and no appointed head were found; a vacancy for a director was advertised in May 2026. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -97908,6 +98014,17 @@
                 "id": "funding-f3b3fb7fc53a5ab4a7f73be9d93358c9"
               },
               "annual_amount"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "funding",
+              {
+                "id": "funding-93ffdfa6fc7b429c8f777ff8a00f8d75"
+              },
+              "notes"
             ]
           ]
         },
@@ -102308,6 +102425,17 @@
               },
               "annual_period",
               "end"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "funding",
+              {
+                "id": "funding-93ffdfa6fc7b429c8f777ff8a00f8d75"
+              },
+              "annual_period"
             ]
           ],
           "accessed": "2026-10-18"
@@ -102410,6 +102538,17 @@
               },
               "annual_period",
               "end"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "funding",
+              {
+                "id": "funding-93ffdfa6fc7b429c8f777ff8a00f8d75"
+              },
+              "annual_period"
             ]
           ],
           "accessed": "2026-10-18"
@@ -115825,6 +115964,17 @@
                 "id": "funding-8d2f4b6a1c9e47f3b05a7e3c1d6f2b98"
               },
               "coverage"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "funding",
+              {
+                "id": "funding-93ffdfa6fc7b429c8f777ff8a00f8d75"
+              },
+              "notes"
             ]
           ],
           "accessed": "2026-10-24"
@@ -118899,6 +119049,28 @@
                 "id": "funding-4d2b8e6f1a3c47d9b5e0c8a2f6d1b937"
               },
               "period"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "description"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "notes"
             ]
           ],
           "accessed": "2026-10-24"
@@ -118925,6 +119097,28 @@
               "funding",
               {
                 "id": "funding-4d2b8e6f1a3c47d9b5e0c8a2f6d1b937"
+              },
+              "notes"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "description"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
               },
               "notes"
             ]
@@ -118976,6 +119170,28 @@
               "funding",
               {
                 "id": "funding-4d2b8e6f1a3c47d9b5e0c8a2f6d1b937"
+              },
+              "notes"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "description"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
               },
               "notes"
             ]
@@ -136006,6 +136222,596 @@
           "accessed": "2026-12-03"
         }
       ]
+    },
+    {
+      "id": "de-bt-9061-2026",
+      "url": "https://dserver.bundestag.de/btd/21/090/2109061.pdf",
+      "title": "Ergänzung zu den Beschlussempfehlungen des Haushaltsausschusses (8. Ausschuss) zu dem Entwurf eines Gesetzes über die Feststellung des Bundeshaushaltsplans für das Haushaltsjahr 2027 (Drucksache 21/9061)",
+      "title_en": "Supplement to the Budget Committee's recommendations on the draft 2027 federal budget law (printed paper 21/9061)",
+      "publisher": "Deutscher Bundestag",
+      "type": "primary",
+      "published": "2026-11-20",
+      "accessed": "2026-12-05",
+      "language": "de",
+      "origin": "DE",
+      "excerpts": [
+        {
+          "text": "Künstliche Intelligenz 81 212 Tit. 686 12 Souveräne Dateninfrastruktur, Datenverfügbarkeit und Künstliche Intelligenz 68 473",
+          "gloss": "Artificial intelligence 81,212 / Title 686 12 Sovereign data infrastructure, data availability and artificial intelligence 68,473 (draft against the committee's decisions, in thousand euros; p. 325)",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "amount"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "annual_amount"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "description"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "notes"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-4d2b8e6f1a3c47d9b5e0c8a2f6d1b937"
+              },
+              "notes"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "coverage"
+            ]
+          ],
+          "accessed": "2026-12-05"
+        },
+        {
+          "text": "Geldansätze bei Einnahmen und Ausgaben sowie bei Verpflichtungsermächtigungen in 1 000 €",
+          "gloss": "Amounts of revenue, expenditure and commitment appropriations in thousand euros (p. 325)",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "amount"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "annual_amount"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "currency"
+            ]
+          ],
+          "accessed": "2026-12-05"
+        },
+        {
+          "text": "Bundeshaushaltsplans für das Haushaltsjahr 2027",
+          "gloss": "federal budget for the 2027 financial year",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "period"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "annual_period"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "annual_basis"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "funding_source"
+            ]
+          ],
+          "accessed": "2026-12-05"
+        },
+        {
+          "text": "Beschlüsse des 8. Ausschusses",
+          "gloss": "Decisions of the 8th committee (the Budget Committee): the column with 68 473 (p. 325; the other column is headed Entwurf, draft)",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "amount"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "annual_amount"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "description"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "notes"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-4d2b8e6f1a3c47d9b5e0c8a2f6d1b937"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-05"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-05T17:05:31Z",
+        "sha256": "327ffc524cbe9fc9e3085494d61a2582a6941ff400b0cf066122d35b1c677007",
+        "text_sha256": "16f40e9128f02f95d1a40d68c21f4e27914eb08e99cbef817f6d03437e4f4086",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "de-br-687-2026",
+      "url": "https://dserver.bundestag.de/brd/2026/0687-26.pdf",
+      "title": "Gesetzesbeschluss des Deutschen Bundestages: Gesetz über die Feststellung des Bundeshaushaltsplans für das Haushaltsjahr 2027 (Haushaltsgesetz 2027 – HG 2027) (Drucksache 687/26)",
+      "title_en": "Law passed by the Bundestag: 2027 federal budget law (Bundesrat printed paper 687/26)",
+      "publisher": "Bundesrat",
+      "type": "primary",
+      "published": "2026-11-27",
+      "accessed": "2026-12-05",
+      "language": "de",
+      "origin": "DE",
+      "excerpts": [
+        {
+          "text": "Der Deutsche Bundestag hat in seiner 113. Sitzung am 27. November 2026",
+          "gloss": "The Bundestag, in its 113th sitting on 27 November 2026, [passed the law]",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "decision_date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "description"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-05"
+        },
+        {
+          "text": "im Übrigen unverändert angenommen",
+          "gloss": "otherwise adopted unchanged",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "commitment"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "period"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-05"
+        },
+        {
+          "text": "Den Einzelplänen hat der Deutsche Bundestag in der Fassung der Beschlussempfehlungen des Haushaltsausschusses – Drucksachen 21/9002, 21/9032, 21/9061 und 21/9301 Buchstabe a – zugestimmt.",
+          "gloss": "The Bundestag approved the budget sections in the version recommended by the Budget Committee (printed papers 21/9002, 21/9032, 21/9061 and 21/9301 letter a).",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "commitment"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "amount"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "annual_amount"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-05"
+        },
+        {
+          "text": "Fristablauf: 18.12.26",
+          "gloss": "Deadline: 18 December 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-05"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-05T17:06:29Z",
+        "sha256": "0dde1b2806ce0a06a4eccf4dbf489c31c7a92d5a21355ecde2cf848773f0f795",
+        "text_sha256": "4bdfe44a7542ad8a6f3d2df22760bd038a744f3fbe10462c43a701aaa8eaaf89",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "us-senate-cjs-2027-explstmt",
+      "url": "https://www.appropriations.senate.gov/imo/media/doc/cjs_explanatory_stmt.pdf",
+      "title": "Explanatory Statement for Commerce, Justice, Science, and Related Agencies Appropriations Bill, 2027",
+      "publisher": "U.S. Senate, Committee on Appropriations",
+      "type": "primary",
+      "published": "2026-11-12",
+      "accessed": "2026-12-05",
+      "language": "en",
+      "origin": "US",
+      "access_note": "Direct retrieval on 5 December 2026 returned an access-denied page; the full text was read through a rendered copy (r.jina.ai) the same day, which gives the file's publication time as 12 November 2026.",
+      "excerpts": [
+        {
+          "text": "the Committee provides no less than $25,000,000 for the U.S. Center for AI Standards and In-novation [CAISI] to advance AI research, safety, standards, and testing",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "funding",
+              {
+                "id": "funding-93ffdfa6fc7b429c8f777ff8a00f8d75"
+              },
+              "amount"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "funding",
+              {
+                "id": "funding-93ffdfa6fc7b429c8f777ff8a00f8d75"
+              },
+              "amount_qualifier"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "funding",
+              {
+                "id": "funding-93ffdfa6fc7b429c8f777ff8a00f8d75"
+              },
+              "annual_amount"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "funding",
+              {
+                "id": "funding-93ffdfa6fc7b429c8f777ff8a00f8d75"
+              },
+              "description"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "funding",
+              {
+                "id": "funding-93ffdfa6fc7b429c8f777ff8a00f8d75"
+              },
+              "coverage"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "funding",
+              {
+                "id": "funding-93ffdfa6fc7b429c8f777ff8a00f8d75"
+              },
+              "commitment"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "funding",
+              {
+                "id": "funding-93ffdfa6fc7b429c8f777ff8a00f8d75"
+              },
+              "notes"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "funding",
+              {
+                "id": "funding-8d2f4b6a1c9e47f3b05a7e3c1d6f2b98"
+              },
+              "notes"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "funding",
+              {
+                "id": "funding-93ffdfa6fc7b429c8f777ff8a00f8d75"
+              },
+              "currency"
+            ]
+          ],
+          "accessed": "2026-12-05"
+        },
+        {
+          "text": "EXPLANATORY STATEMENT FOR COMMERCE, JUSTICE, SCIENCE, AND RELATED AGENCIES APPROPRIATIONS BILL, 2027",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "funding",
+              {
+                "id": "funding-93ffdfa6fc7b429c8f777ff8a00f8d75"
+              },
+              "period"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "funding",
+              {
+                "id": "funding-93ffdfa6fc7b429c8f777ff8a00f8d75"
+              },
+              "commitment"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "funding",
+              {
+                "id": "funding-93ffdfa6fc7b429c8f777ff8a00f8d75"
+              },
+              "annual_basis"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "funding",
+              {
+                "id": "funding-93ffdfa6fc7b429c8f777ff8a00f8d75"
+              },
+              "funding_source"
+            ]
+          ],
+          "accessed": "2026-12-05"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-05T17:07:03Z",
+        "sha256": "8ae81db7c6e90ac1f1e8174900357fd44afd6a867b3b8b6cdb979ab336352382",
+        "text_sha256": "d9461ef3a1810fc20b08bb6aaaf67cd84846c7ed7dc5b446cc6a95d6a85e49e0",
+        "text_scheme": 1
+      }
     }
   ],
   "changelog": [
