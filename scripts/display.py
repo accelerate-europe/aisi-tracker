@@ -52,6 +52,7 @@ DOWNLOAD_ONLY_FIELDS = {
 # their citations out of the card's marker; dotted schema paths cover only that branch and change no citation.
 NON_DISPLAY_FIELDS = {
     "id": "Stable record key for links and downloads.",
+    "jurisdictions[].timeline[].conditions": "Why an acting record counts, each condition bound to its excerpt; in downloads and the API, while the page shows the acting event and its citations.",
     "lineage": "Stable output key for credit checks and downloads.",
     "source_ids": "Citation bindings; the page draws source links.",
     "identifier_source_ids": "Evidence for identifiers, in downloads and the API.",
