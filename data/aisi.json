@@ -10825,7 +10825,6 @@
       "id": "NZ",
       "name": "New Zealand",
       "kind": "state",
-      "summary": "No qualifying institute identified. The 2025 AI strategy takes a light-touch, adoption-focused approach without a dedicated safety body.",
       "next_check": {
         "date": "2027-10-16",
         "reason": "Routine yearly re-check of a state where an institute is plausible (in Europe, the G20 or the OECD, or a signatory of the Bletchley Declaration)."
@@ -10877,7 +10876,8 @@
           "nz-mbie-strategy-2025",
           "nz-cabinet-2024"
         ],
-        "governance_note": "The national strategy and Cabinet minute describe a light-touch, principles-based approach using existing regulation and coordinated agency work."
+        "governance_note": "The national strategy and Cabinet minute describe a light-touch, principles-based approach using existing regulation and coordinated agency work.",
+        "log": []
       },
       "source_ids": [
         "nz-mbie-strategy-2025",
@@ -10907,7 +10907,9 @@
       "identifier_source_ids": [
         "un-m49",
         "wikidata-jurisdiction-identifiers"
-      ]
+      ],
+      "related_bodies": [],
+      "claims": []
     },
     {
       "id": "MN",
@@ -10999,16 +11001,7 @@
       "id": "PG",
       "name": "Papua New Guinea",
       "kind": "state",
-      "summary": "No qualifying institute identified. A draft national AI strategy under consultation proposes a digital economy regulator that would also cover AI safety.",
-      "related_bodies": [
-        {
-          "name": "National Digital Economy Authority (proposed)",
-          "role": "Its proposed tasks include AI safety standards, risk classification and certification. The draft strategy proposes it as a regulator.",
-          "counts_as_aisi": false,
-          "kind": "other",
-          "id": "related_bodies-1458eaef386b52a78baae45405d8383d"
-        }
-      ],
+      "related_bodies": [],
       "next_check": {
         "date": "2027-11-15",
         "reason": "Routine re-check on a two-year rotation of states with no reported plans."
@@ -11059,7 +11052,8 @@
         "governance_source_ids": [
           "negative-second-pg-2026"
         ],
-        "governance_note": "DICT states that AI principles should sit within existing digital laws and governance frameworks, rather than a standalone AI law."
+        "governance_note": "DICT states that AI principles should sit within existing digital laws and governance frameworks, rather than a standalone AI law.",
+        "log": []
       },
       "source_ids": [
         "pg-dict-strategy-2026",
@@ -11090,7 +11084,7 @@
         "un-m49",
         "wikidata-jurisdiction-identifiers"
       ],
-      "notes": "In September 2026, DICT described a preference for incorporating AI principles into existing digital legislation. The regulator discussed in an earlier draft was not established by that announcement. English-language searches for a government-designated AI safety institute with a remit to evaluate advanced models included a separate search of ict.gov.pg."
+      "claims": []
     },
     {
       "id": "BN",
@@ -11746,19 +11740,7 @@
     {
       "id": "FJ",
       "name": "Fiji",
-      "summary": "No qualifying institute identified. Fiji is developing AI governance within its National Digital Strategy and takes part in an Australian-funded programme on responsible AI adoption, but no national AI evaluation body was found.",
-      "related_bodies": [
-        {
-          "name": "Pacific Islands Forum (regional AI principles and planned governance framework)",
-          "role": "Leaders endorsed regional AI principles in September 2026 and a regional AI Governance Framework is to be considered in 2027; this is a regional process, not a national body.",
-          "counts_as_aisi": false,
-          "source_ids": [
-            "recheck-eap-pina-leaders-2026"
-          ],
-          "kind": "other",
-          "id": "related_bodies-25bbc00e0d165c859ff1ac720f1435b3"
-        }
-      ],
+      "related_bodies": [],
       "next_check": {
         "date": "2027-04-30",
         "reason": "Whether a national AI strategy or any national AI evaluation body is adopted."
@@ -11807,7 +11789,8 @@
         "governance_source_ids": [
           "fj-un-statement-2026"
         ],
-        "governance_note": "Fiji's national UN statement says a National AI Framework is to be developed within its digital and cybersecurity strategy programme. The regional Standards Australia project is not used as country-governance proof."
+        "governance_note": "Fiji's national UN statement says a National AI Framework is to be developed within its digital and cybersecurity strategy programme. The regional Standards Australia project is not used as country-governance proof.",
+        "log": []
       },
       "source_ids": [
         "fj-un-statement-2026",
@@ -11817,7 +11800,6 @@
         "recheck-eap-pina-leaders-2026",
         "eap-pina-2026"
       ],
-      "notes": "Searched in English for national AI strategy, AI agency or regulator and AI safety or testing institute (2024 to 2026); none found. Fiji is one of six governments in the Standards Australia responsible-AI project (June 2026 to March 2027).",
       "region": {
         "id": "009",
         "name": "Oceania",
@@ -11843,31 +11825,13 @@
       "identifier_source_ids": [
         "un-m49",
         "wikidata-jurisdiction-identifiers"
-      ]
+      ],
+      "claims": []
     },
     {
       "id": "FM",
       "name": "Federated States of Micronesia",
-      "summary": "No qualifying institute or commitment identified. The government describes Digital FSM as a connectivity, digital public services and digital-economy governance project.",
-      "related_bodies": [
-        {
-          "name": "Digital FSM project",
-          "role": "It is a government programme for digital connectivity, government services and enabling legal and regulatory arrangements; no advanced AI model-evaluation mandate was identified.",
-          "counts_as_aisi": false,
-          "source_ids": [
-            "fm-recheck2-digital-fsm"
-          ],
-          "kind": "other",
-          "id": "related_bodies-16342f8ad7e95394b95c416127a09f32"
-        },
-        {
-          "name": "Pacific Islands Forum (regional AI principles and planned governance framework)",
-          "role": "Leaders endorsed regional AI principles in September 2026 and a regional AI Governance Framework is to be considered in 2027; this is a regional process, not a national body.",
-          "counts_as_aisi": false,
-          "kind": "other",
-          "id": "related_bodies-a56976099d345577a543884b464ec135"
-        }
-      ],
+      "related_bodies": [],
       "next_check": {
         "date": "2027-04-30",
         "reason": "Whether a national AI strategy or any national AI evaluation body is adopted."
@@ -11949,7 +11913,8 @@
         ],
         "independent_source_ids": [],
         "language_note": "English is an official language or an official language of national administration; it is a practical national search language for this check. Other national or official languages were not exhaustively searched. Search source_ids identify registered source URLs matched in the retrieved result set, which may include irrelevant hits. An empty list means no registered source URL was matched, not that the web response was empty. The earlier audit used independent_source_ids for substantive corroboration; governance_source_ids, where present, identifies the selected primary governance evidence. On 24 October 2026 the record was searched again in English; the result links of each query were matched against registered sources in the same way.",
-        "independence_note": "Historical audit under the superseded two-independent-sources rule: Two substantively independent evidence origins were not established. Multiple pages from one owner, mirrors, reports of the same underlying announcement and general regional coverage are not counted as independent corroboration."
+        "independence_note": "Historical audit under the superseded two-independent-sources rule: Two substantively independent evidence origins were not established. Multiple pages from one owner, mirrors, reports of the same underlying announcement and general regional coverage are not counted as independent corroboration.",
+        "log": []
       },
       "source_ids": [
         "fm-recheck2-digital-fsm",
@@ -11957,7 +11922,6 @@
         "eap-pina-2026",
         "recheck-eap-devpolicy-2025"
       ],
-      "notes": "English national-government searches were supplemented by local-name searches. These state-name probes do not constitute a full Chuukese, Pohnpeian, Kosraean or Yapese review. Read the Department of Finance and Administration Digital FSM archive (https://dofa.gov.fm/project-link/digital-fsm/), which describes \"digital government services\" and the legal and regulatory environment. Its linked project page later timed out. College of Micronesia search results describe educational AI adoption, not national model evaluation; the page timed out on detailed retrieval and is not used as mandate evidence. No qualifying institute, named-institute commitment, formal proposal or government study of that option was found. Earlier regional sources remain context; the negative conclusion is bounded by these searches.",
       "kind": "state",
       "status_confidence": "low",
       "region": {
@@ -11983,31 +11947,13 @@
       "identifier_source_ids": [
         "un-m49",
         "wikidata-jurisdiction-identifiers"
-      ]
+      ],
+      "claims": []
     },
     {
       "id": "KI",
       "name": "Kiribati",
-      "summary": "No qualifying institute or commitment identified. The 2019 National ICT Policy encourages AI applications alongside connectivity, government services and cyber safeguards, without assigning evaluation of advanced models to an institute.",
-      "related_bodies": [
-        {
-          "name": "Ministry of Information, Communication, Transport and Tourism Development",
-          "role": "It issued the 2019 National ICT Policy, covering digital services, connectivity and cyber safeguards; no qualifying model-evaluation designation was found.",
-          "counts_as_aisi": false,
-          "source_ids": [
-            "ki-recheck2-ict-policy-2019"
-          ],
-          "kind": "other",
-          "id": "related_bodies-41a6512fdda457f3b85f1065e0f09503"
-        },
-        {
-          "name": "Pacific Islands Forum (regional AI principles and planned governance framework)",
-          "role": "Leaders endorsed regional AI principles in September 2026 and a regional AI Governance Framework is to be considered in 2027; this is a regional process, not a national body.",
-          "counts_as_aisi": false,
-          "kind": "other",
-          "id": "related_bodies-072696e8fd915118825f6a5f7ce3b4ca"
-        }
-      ],
+      "related_bodies": [],
       "next_check": {
         "date": "2027-04-30",
         "reason": "Whether a national AI strategy or any national AI evaluation body is adopted."
@@ -12082,7 +12028,8 @@
         ],
         "independent_source_ids": [],
         "language_note": "English is an official language or an official language of national administration; it is a practical national search language for this check. Other national or official languages were not exhaustively searched. Search source_ids identify registered source URLs matched in the retrieved result set, which may include irrelevant hits. An empty list means no registered source URL was matched, not that the web response was empty. The earlier audit used independent_source_ids for substantive corroboration; governance_source_ids, where present, identifies the selected primary governance evidence. On 24 October 2026 the record was searched again in English; the result links of each query were matched against registered sources in the same way.",
-        "independence_note": "Historical audit under the superseded two-independent-sources rule: Two substantively independent evidence origins were not established. Multiple pages from one owner, mirrors, reports of the same underlying announcement and general regional coverage are not counted as independent corroboration."
+        "independence_note": "Historical audit under the superseded two-independent-sources rule: Two substantively independent evidence origins were not established. Multiple pages from one owner, mirrors, reports of the same underlying announcement and general regional coverage are not counted as independent corroboration.",
+        "log": []
       },
       "source_ids": [
         "ki-recheck2-ict-policy-2019",
@@ -12090,7 +12037,6 @@
         "eap-pina-2026",
         "recheck-eap-devpolicy-2025"
       ],
-      "notes": "Earlier local-language probes used an AI phrase observed in indexed Gilbertese text; no official institute result emerged, and local-language coverage remains limited. Opened and read the government National ICT Policy 2019 (https://www.mict.gov.ki/sites/default/files/publications/National%20ICT%20Policy_4.pdf), including the ministerial foreword, cyber-security section and implementation framework. The foreword encourages \"artificial intelligence (AI)\" applications in sectors such as education, health and finance. These are adoption goals rather than an AISI proposal. No qualifying institute, commitment, proposal or government study of creating an institute to evaluate advanced models found. The 2019 policy is historical primary context, not evidence that no later AI policy exists.",
       "kind": "state",
       "status_confidence": "low",
       "region": {
@@ -12116,31 +12062,13 @@
       "identifier_source_ids": [
         "un-m49",
         "wikidata-jurisdiction-identifiers"
-      ]
+      ],
+      "claims": []
     },
     {
       "id": "MH",
       "name": "Marshall Islands",
-      "summary": "No qualifying institute or commitment identified. Digital RMI documents describe digital government platforms, cybersecurity, skills and telecommunications reform, without a national mandate to evaluate advanced models.",
-      "related_bodies": [
-        {
-          "name": "Digital RMI project",
-          "role": "It is a government programme for telecommunications reform, digital government, cybersecurity and digital skills; no qualifying AI institute was identified.",
-          "counts_as_aisi": false,
-          "source_ids": [
-            "mh-recheck2-digital-rmi-2021"
-          ],
-          "kind": "other",
-          "id": "related_bodies-7d734d29691e5dc8925294f3605fe96f"
-        },
-        {
-          "name": "Pacific Islands Forum (regional AI principles and planned governance framework)",
-          "role": "Leaders endorsed regional AI principles in September 2026 and a regional AI Governance Framework is to be considered in 2027; this is a regional process, not a national body.",
-          "counts_as_aisi": false,
-          "kind": "other",
-          "id": "related_bodies-c523719cba8a5c0392dce5b56bb407c2"
-        }
-      ],
+      "related_bodies": [],
       "next_check": {
         "date": "2027-04-30",
         "reason": "Whether a national AI strategy or any national AI evaluation body is adopted."
@@ -12214,7 +12142,8 @@
         ],
         "independent_source_ids": [],
         "language_note": "English is an official language or an official language of national administration; it is a practical national search language for this check. Other national or official languages were not exhaustively searched. Search source_ids identify registered source URLs matched in the retrieved result set, which may include irrelevant hits. An empty list means no registered source URL was matched, not that the web response was empty. The earlier audit used independent_source_ids for substantive corroboration; governance_source_ids, where present, identifies the selected primary governance evidence. On 24 October 2026 the record was searched again in English; the result links of each query were matched against registered sources in the same way.",
-        "independence_note": "Historical audit under the superseded two-independent-sources rule: Two substantively independent evidence origins were not established. Multiple pages from one owner, mirrors, reports of the same underlying announcement and general regional coverage are not counted as independent corroboration."
+        "independence_note": "Historical audit under the superseded two-independent-sources rule: Two substantively independent evidence origins were not established. Multiple pages from one owner, mirrors, reports of the same underlying announcement and general regional coverage are not counted as independent corroboration.",
+        "log": []
       },
       "source_ids": [
         "mh-recheck2-digital-rmi-2021",
@@ -12222,7 +12151,6 @@
         "eap-pina-2026",
         "recheck-eap-devpolicy-2025"
       ],
-      "notes": "Earlier local-name probes did not yield a substantive official Marshallese AI-institute text; they are not a fluent full-language review. Read the Finance Ministry Digital RMI page (https://mof.gov.mh/dida-digital-rmi/) and its linked 14 June 2021 Environmental and Social Management Plan (https://mof.gov.mh/wp-content/uploads/2024/12/DIGITAL-RMI-ESMP-June-2021_FINAL.pdf), especially components 2 and 3: \"Digital Government Platforms, Cybersecurity and Digital Skills\". This establishes the programme scope, not absence of a later institute. No AI Security Institute, commitment, formal proposal or government study of that option found.",
       "kind": "state",
       "status_confidence": "low",
       "region": {
@@ -12248,31 +12176,13 @@
       "identifier_source_ids": [
         "un-m49",
         "wikidata-jurisdiction-identifiers"
-      ]
+      ],
+      "claims": []
     },
     {
       "id": "NR",
       "name": "Nauru",
-      "summary": "No qualifying institute or commitment identified. The 2025-2030 digital transformation strategy assigns digital services and cybersecurity work to ICT authorities; no body to evaluate advanced models was found.",
-      "related_bodies": [
-        {
-          "name": "Department of ICT",
-          "role": "It has a central technical and implementation role in the 2025-2030 digital transformation strategy, including digital government services and cybersecurity; no mandate to evaluate advanced models was identified.",
-          "counts_as_aisi": false,
-          "source_ids": [
-            "nr-recheck2-digital-strategy-2025"
-          ],
-          "kind": "other",
-          "id": "related_bodies-5afa24eb26415a80811bda5350d390e3"
-        },
-        {
-          "name": "Pacific Islands Forum (regional AI principles and planned governance framework)",
-          "role": "Leaders endorsed regional AI principles in September 2026 and a regional AI Governance Framework is to be considered in 2027; this is a regional process, not a national body.",
-          "counts_as_aisi": false,
-          "kind": "other",
-          "id": "related_bodies-2fc9b4d29ab7529a85cb77358d0897a0"
-        }
-      ],
+      "related_bodies": [],
       "next_check": {
         "date": "2027-04-30",
         "reason": "Whether a national AI strategy or any national AI evaluation body is adopted."
@@ -12347,7 +12257,8 @@
         ],
         "independent_source_ids": [],
         "language_note": "English is an official language or an official language of national administration; it is a practical national search language for this check. Other national or official languages were not exhaustively searched. Search source_ids identify registered source URLs matched in the retrieved result set, which may include irrelevant hits. An empty list means no registered source URL was matched, not that the web response was empty. The earlier audit used independent_source_ids for substantive corroboration; governance_source_ids, where present, identifies the selected primary governance evidence. On 24 October 2026 the record was searched again in English; the result links of each query were matched against registered sources in the same way.",
-        "independence_note": "Historical audit under the superseded two-independent-sources rule: Two substantively independent evidence origins were not established. Multiple pages from one owner, mirrors, reports of the same underlying announcement and general regional coverage are not counted as independent corroboration."
+        "independence_note": "Historical audit under the superseded two-independent-sources rule: Two substantively independent evidence origins were not established. Multiple pages from one owner, mirrors, reports of the same underlying announcement and general regional coverage are not counted as independent corroboration.",
+        "log": []
       },
       "source_ids": [
         "nr-recheck2-digital-strategy-2025",
@@ -12355,7 +12266,6 @@
         "eap-pina-2026",
         "recheck-eap-devpolicy-2025"
       ],
-      "notes": "Earlier mixed-language searches retained English AI terminology; no official Nauruan-language institute evidence was found, so native-language coverage is limited. Read the government 2025-2030 National Digital Transformation Strategy (https://www.nauru.gov.nr/media/204028/nndts_final_version_2025.pdf) via direct PDF text extraction after browser timeout, including the initiative to \"Develop a National Cybersecurity Framework\", the digital-services task force and implementation responsibilities. These concern digital services and cybersecurity, not frontier-model evaluation. Search hits for artificial intelligence in gazettes concern trademark classes, not institute designations. No qualifying institute, named commitment, formal proposal or government study of an AISI found.",
       "kind": "state",
       "status_confidence": "low",
       "region": {
@@ -12381,31 +12291,13 @@
       "identifier_source_ids": [
         "un-m49",
         "wikidata-jurisdiction-identifiers"
-      ]
+      ],
+      "claims": []
     },
     {
       "id": "PW",
       "name": "Palau",
-      "summary": "No qualifying institute or commitment identified. The national development plan and July 2026 cybersecurity legislative record concern digital services and cyber protection, without identifying a national institute to evaluate advanced models.",
-      "related_bodies": [
-        {
-          "name": "Standing Committee on Cybersecurity, Telecommunications and Technology, Olbiil Era Kelulau",
-          "role": "It is a parliamentary committee assigned the cybersecurity legislation; no national mandate for an institute to evaluate advanced models was identified.",
-          "counts_as_aisi": false,
-          "source_ids": [
-            "pw-recheck2-cybersecurity-act-2026"
-          ],
-          "kind": "other",
-          "id": "related_bodies-8c92543be05b506c9f2a74d4bd55028a"
-        },
-        {
-          "name": "Pacific Islands Forum (regional AI principles and planned governance framework)",
-          "role": "Leaders endorsed regional AI principles in September 2026 and a regional AI Governance Framework is to be considered in 2027; this is a regional process, not a national body.",
-          "counts_as_aisi": false,
-          "kind": "other",
-          "id": "related_bodies-d6bf6445df1656289a62e943a7a52d43"
-        }
-      ],
+      "related_bodies": [],
       "next_check": {
         "date": "2027-04-30",
         "reason": "Whether a national AI strategy or any national AI evaluation body is adopted."
@@ -12479,7 +12371,8 @@
         ],
         "independent_source_ids": [],
         "language_note": "English is an official language or an official language of national administration; it is a practical national search language for this check. Other national or official languages were not exhaustively searched. Search source_ids identify registered source URLs matched in the retrieved result set, which may include irrelevant hits. An empty list means no registered source URL was matched, not that the web response was empty. The earlier audit used independent_source_ids for substantive corroboration; governance_source_ids, where present, identifies the selected primary governance evidence. On 24 October 2026 the record was searched again in English; the result links of each query were matched against registered sources in the same way.",
-        "independence_note": "Historical audit under the superseded two-independent-sources rule: Two substantively independent evidence origins were not established. Multiple pages from one owner, mirrors, reports of the same underlying announcement and general regional coverage are not counted as independent corroboration."
+        "independence_note": "Historical audit under the superseded two-independent-sources rule: Two substantively independent evidence origins were not established. Multiple pages from one owner, mirrors, reports of the same underlying announcement and general regional coverage are not counted as independent corroboration.",
+        "log": []
       },
       "source_ids": [
         "pw-recheck2-development-plan",
@@ -12488,7 +12381,6 @@
         "eap-pina-2026",
         "recheck-eap-devpolicy-2025"
       ],
-      "notes": "No official Palauan-language institute result was found; earlier local-name probes were not a fluent full-language review. Read the government Palau Development Plan 2023-2026 (https://www.palaugov.pw/wp-content/uploads/Palau-Development-Plan-PDP-2023-2026.pdf), ICT section and results framework, and the OEK legislative record (https://palauoek.org/bills/creation-comprehensive-cybersecurity-system-palau/), which reports passage on 21 July 2026 to \"create a comprehensive cybersecurity system\". The linked signed-act PDF returned no extractable text and was not used for detailed mandates. These sources do not designate a body to evaluate advanced models. No qualifying institute, commitment, proposal or official study of establishing one found.",
       "kind": "state",
       "status_confidence": "low",
       "region": {
@@ -12514,24 +12406,13 @@
       "identifier_source_ids": [
         "un-m49",
         "wikidata-jurisdiction-identifiers"
-      ]
+      ],
+      "claims": []
     },
     {
       "id": "SB",
       "name": "Solomon Islands",
-      "summary": "No qualifying institute identified. No national AI strategy or evaluation body was found, though the government takes part in an Australian-funded programme on responsible AI adoption (June 2026 to March 2027).",
-      "related_bodies": [
-        {
-          "name": "Pacific Islands Forum (regional AI principles and planned governance framework)",
-          "role": "Leaders endorsed regional AI principles in September 2026 and a regional AI Governance Framework is to be considered in 2027; this is a regional process, not a national body. This was reported by Pacific Islands News Association (PINA).",
-          "counts_as_aisi": false,
-          "source_ids": [
-            "recheck-eap-pina-leaders-2026"
-          ],
-          "kind": "other",
-          "id": "related_bodies-cb3c17e868965f47bfb7504f11b0f249"
-        }
-      ],
+      "related_bodies": [],
       "next_check": {
         "date": "2027-04-30",
         "reason": "Whether a national AI strategy or any national AI evaluation body is adopted."
@@ -12614,7 +12495,8 @@
         ],
         "independent_source_ids": [],
         "language_note": "English is an official language or an official language of national administration; it is a practical national search language for this check. Other national or official languages were not exhaustively searched. Search source_ids identify registered source URLs matched in the retrieved result set, which may include irrelevant hits. An empty list means no registered source URL was matched, not that the web response was empty. The earlier audit used independent_source_ids for substantive corroboration; governance_source_ids, where present, identifies the selected primary governance evidence. On 24 October 2026 the record was searched again in English; the result links of each query were matched against registered sources in the same way.",
-        "independence_note": "Historical audit under the superseded two-independent-sources rule: Two substantively independent evidence origins were not established. Multiple pages from one owner, mirrors, reports of the same underlying announcement and general regional coverage are not counted as independent corroboration."
+        "independence_note": "Historical audit under the superseded two-independent-sources rule: Two substantively independent evidence origins were not established. Multiple pages from one owner, mirrors, reports of the same underlying announcement and general regional coverage are not counted as independent corroboration.",
+        "log": []
       },
       "source_ids": [
         "recheck-eap-standards-au-2026",
@@ -12622,7 +12504,6 @@
         "eap-pina-2026",
         "recheck-eap-devpolicy-2025"
       ],
-      "notes": "Cited foreign sources for the governance context: Standards Australia; Pacific Islands News Association (PINA); Devpolicy Blog, Australian National University. Searched in English for national AI strategy, AI agency or regulator and AI safety or testing institute (2024 to 2026); none found.",
       "region": {
         "id": "009",
         "name": "Oceania",
@@ -12648,24 +12529,13 @@
       "identifier_source_ids": [
         "un-m49",
         "wikidata-jurisdiction-identifiers"
-      ]
+      ],
+      "claims": []
     },
     {
       "id": "TO",
       "name": "Tonga",
-      "summary": "No qualifying institute identified. Tonga completed a Digital Readiness Assessment and is building AI tools into digital-first government services, and takes part in an Australian-funded responsible-AI programme, but no national AI evaluation body was found.",
-      "related_bodies": [
-        {
-          "name": "Pacific Islands Forum (regional AI principles and planned governance framework)",
-          "role": "Leaders endorsed regional AI principles in September 2026 and a regional AI Governance Framework is to be considered in 2027; this is a regional process, not a national body. This was reported by Pacific Islands News Association (PINA).",
-          "counts_as_aisi": false,
-          "source_ids": [
-            "recheck-eap-pina-leaders-2026"
-          ],
-          "kind": "other",
-          "id": "related_bodies-a132855dfe3e5956aff06caf05f1edf3"
-        }
-      ],
+      "related_bodies": [],
       "next_check": {
         "date": "2027-04-30",
         "reason": "Whether a national AI strategy or any national AI evaluation body is adopted."
@@ -12748,7 +12618,8 @@
         ],
         "independent_source_ids": [],
         "language_note": "English is an official language or an official language of national administration; it is a practical national search language for this check. Other national or official languages were not exhaustively searched. Search source_ids identify registered source URLs matched in the retrieved result set, which may include irrelevant hits. An empty list means no registered source URL was matched, not that the web response was empty. The earlier audit used independent_source_ids for substantive corroboration; governance_source_ids, where present, identifies the selected primary governance evidence. On 24 October 2026 the record was searched again in English; the result links of each query were matched against registered sources in the same way.",
-        "independence_note": "Historical audit under the superseded two-independent-sources rule: The UNDP and Standards Australia sources concern regional readiness and adoption programmes; meaningful Tonga-specific institute evidence from two independent origins was not established. Confidence was low under that rule; none_identified is a bounded search finding, not proof of absence."
+        "independence_note": "Historical audit under the superseded two-independent-sources rule: The UNDP and Standards Australia sources concern regional readiness and adoption programmes; meaningful Tonga-specific institute evidence from two independent origins was not established. Confidence was low under that rule; none_identified is a bounded search finding, not proof of absence.",
+        "log": []
       },
       "source_ids": [
         "recheck-eap-undp-pacific-2026",
@@ -12756,7 +12627,6 @@
         "recheck-eap-pina-leaders-2026",
         "eap-pina-2026"
       ],
-      "notes": "Cited foreign sources for the governance context: UNDP Pacific Office; Standards Australia; Pacific Islands News Association (PINA). Searched in English for national AI strategy, AI agency or regulator and AI safety or testing institute (2024 to 2026); none found.",
       "region": {
         "id": "009",
         "name": "Oceania",
@@ -12782,31 +12652,13 @@
       "identifier_source_ids": [
         "un-m49",
         "wikidata-jurisdiction-identifiers"
-      ]
+      ],
+      "claims": []
     },
     {
       "id": "TV",
       "name": "Tuvalu",
-      "summary": "No qualifying institute or commitment identified. The government 2021 ICT policy recognises AI applications and proposes a computer emergency response team for cyber threats; these do not establish an institute to evaluate advanced models.",
-      "related_bodies": [
-        {
-          "name": "Tuvalu Computer Emergency Response Team (proposed in the 2021 ICT policy)",
-          "role": "The 2021 policy proposes a cyber task force.",
-          "counts_as_aisi": false,
-          "source_ids": [
-            "tv-recheck2-ict-policy-2021"
-          ],
-          "kind": "other",
-          "id": "related_bodies-ee71c79e9eeb561784841f46c7837bc3"
-        },
-        {
-          "name": "Pacific Islands Forum (regional AI principles and planned governance framework)",
-          "role": "Leaders endorsed regional AI principles in September 2026 and a regional AI Governance Framework is to be considered in 2027; this is a regional process, not a national body.",
-          "counts_as_aisi": false,
-          "kind": "other",
-          "id": "related_bodies-bf93d326854758808672ba36a426be5c"
-        }
-      ],
+      "related_bodies": [],
       "next_check": {
         "date": "2027-04-30",
         "reason": "Whether a national AI strategy or any national AI evaluation body is adopted."
@@ -12880,7 +12732,8 @@
         ],
         "independent_source_ids": [],
         "language_note": "English is an official language or an official language of national administration; it is a practical national search language for this check. Other national or official languages were not exhaustively searched. Search source_ids identify registered source URLs matched in the retrieved result set, which may include irrelevant hits. An empty list means no registered source URL was matched, not that the web response was empty. The earlier audit used independent_source_ids for substantive corroboration; governance_source_ids, where present, identifies the selected primary governance evidence. On 24 October 2026 the record was searched again in English; the result links of each query were matched against registered sources in the same way.",
-        "independence_note": "Historical audit under the superseded two-independent-sources rule: Two substantively independent evidence origins were not established. Multiple pages from one owner, mirrors, reports of the same underlying announcement and general regional coverage are not counted as independent corroboration."
+        "independence_note": "Historical audit under the superseded two-independent-sources rule: Two substantively independent evidence origins were not established. Multiple pages from one owner, mirrors, reports of the same underlying announcement and general regional coverage are not counted as independent corroboration.",
+        "log": []
       },
       "source_ids": [
         "tv-recheck2-ict-policy-2021",
@@ -12888,7 +12741,6 @@
         "recheck-eap-pina-leaders-2026",
         "eap-pina-2026"
       ],
-      "notes": "Indexed Tuvaluan text uses the English term artificial intelligence, but no national institute source emerged; this remains limited local-language coverage. Read the Finance Ministry-hosted National ICT Policy 2021 (https://finance.gov.tv/wp-content/uploads/2022/08/National-ICT-Policy-2021.pdf), sections 6.4.4 and 6.5, including \"ESTABLISH A TUVALU COMPUTER EMERGENCY RESPONSE TEAM (CERT)\". This is a cyber-response proposal, not a qualifying AI institute. The newer ICT Department PDF (https://ict.gov.tv/wp-content/uploads/2025/01/Tuvalu-National-ICT-Policy_final-y.pdf), its discovered 2024/11 version and https://ict.gov.tv/policies/ failed direct opening; one attempt to retrieve a text copy for the 2025 PDF and one for the policies page also failed. The older document is not treated as the latest policy. No qualifying institute, commitment, formal proposal or government study of that option identified.",
       "kind": "state",
       "status_confidence": "low",
       "region": {
@@ -12914,33 +12766,13 @@
       "identifier_source_ids": [
         "un-m49",
         "wikidata-jurisdiction-identifiers"
-      ]
+      ],
+      "claims": []
     },
     {
       "id": "VU",
       "name": "Vanuatu",
-      "summary": "No qualifying institute identified. In August 2026 Vanuatu said it is arranging to develop a National AI Strategy and called for binding consent protections for traditional knowledge in the regional AI framework.",
-      "related_bodies": [
-        {
-          "name": "Department of Communications and Digital Transformation",
-          "role": "In 2021 the Council of Ministers approved turning the Office of the Government Chief Information Officer into the department; it oversees the implementation of the Digital Transformation Masterplan under the Digital Transformation Act 2025; no AI evaluation role was found.",
-          "counts_as_aisi": false,
-          "source_ids": [
-            "vu-dailypost-2026-08-primary-proposal",
-            "vu-dt-act-2025",
-            "vu-pmo-newsletter-2024-11"
-          ],
-          "kind": "other",
-          "id": "related_bodies-ee1a3672dad05a60a16f1c7493f8652e"
-        },
-        {
-          "name": "Pacific Islands Forum (regional AI principles and planned governance framework)",
-          "role": "Leaders endorsed regional AI principles in September 2026 and a regional AI Governance Framework is to be considered in 2027; this is a regional process, not a national body.",
-          "counts_as_aisi": false,
-          "kind": "other",
-          "id": "related_bodies-b2e1556e4a3b518fb29cf72cbfbda067"
-        }
-      ],
+      "related_bodies": [],
       "next_check": {
         "date": "2027-04-30",
         "reason": "Whether a national AI strategy or any national AI evaluation body is adopted."
@@ -12992,7 +12824,8 @@
         "governance_source_ids": [
           "vu-dailypost-2026-08-primary-proposal"
         ],
-        "governance_note": "The government's account states that Vanuatu is procuring development of its National AI Strategy and asks regional assistance to complement national work already underway. The governance finding rests on that country-specific procurement, not on participation in the Pacific principles or the Standards Australia regional project."
+        "governance_note": "The government's account states that Vanuatu is procuring development of its National AI Strategy and asks regional assistance to complement national work already underway. The governance finding rests on that country-specific procurement, not on participation in the Pacific principles or the Standards Australia regional project.",
+        "log": []
       },
       "source_ids": [
         "vu-dailypost-2026-08-primary-proposal",
@@ -13003,7 +12836,6 @@
         "vu-dt-act-2025",
         "vu-pmo-newsletter-2024-11"
       ],
-      "notes": "The strategy statement rests on a newspaper report of the delegation's speech (secondary); the PMO release on the same speech was only partly readable. Vanuatu is one of six governments in the Standards Australia responsible-AI project. English and French-term searches.",
       "region": {
         "id": "009",
         "name": "Oceania",
@@ -13029,24 +12861,13 @@
       "identifier_source_ids": [
         "un-m49",
         "wikidata-jurisdiction-identifiers"
-      ]
+      ],
+      "claims": []
     },
     {
       "id": "WS",
       "name": "Samoa",
-      "summary": "No qualifying institute identified. Samoa has done a Digital Readiness Assessment (per UNDP) and takes part in an Australian-funded responsible-AI programme, but no national AI strategy or evaluation body was found.",
-      "related_bodies": [
-        {
-          "name": "Pacific Islands Forum (regional AI principles and planned governance framework)",
-          "role": "Leaders endorsed regional AI principles in September 2026 and a regional AI Governance Framework is to be considered in 2027; this is a regional process, not a national body. This was reported by Pacific Islands News Association (PINA).",
-          "counts_as_aisi": false,
-          "source_ids": [
-            "recheck-eap-pina-leaders-2026"
-          ],
-          "kind": "other",
-          "id": "related_bodies-a3a9881288075614b4c16c73f963b9e7"
-        }
-      ],
+      "related_bodies": [],
       "next_check": {
         "date": "2027-04-30",
         "reason": "Whether a national AI strategy or any national AI evaluation body is adopted."
@@ -13118,7 +12939,8 @@
           "ws-mcit-ict-policy-2026",
           "ws-mcit-ict-policy-launch-2026"
         ],
-        "governance_note": "The National ICT Policy 2025/26-2030/31, launched by the government in April 2026, commits to using AI responsibly to maximise public value and to strengthening and updating regulatory frameworks for emerging technologies, AI among them, in coordination with the regulator, to manage risks while enabling innovation. It names no body to evaluate advanced models."
+        "governance_note": "The National ICT Policy 2025/26-2030/31, launched by the government in April 2026, commits to using AI responsibly to maximise public value and to strengthening and updating regulatory frameworks for emerging technologies, AI among them, in coordination with the regulator, to manage risks while enabling innovation. It names no body to evaluate advanced models.",
+        "log": []
       },
       "source_ids": [
         "r3-ws-mcit-ai-risk-workshop",
@@ -13129,7 +12951,6 @@
         "ws-mcit-ict-policy-2026",
         "ws-mcit-ict-policy-launch-2026"
       ],
-      "notes": "MCIT announced an AI-risk workshop with UNDP in November 2025 covering cyberattacks, fraud and misinformation. UNDP and Standards Australia report the digital-readiness and regional-programme context. No qualifying national evaluation body was identified in the bounded search; workshop activity does not establish one. The earlier search covered English terms for a national AI strategy, AI agency or regulator, and AI safety or testing institute in 2024-2026; other national languages were not comprehensively searched. The earlier ministry-homepage check found no AI policy and the UNDP Samoa AI page was blocked; the later ministry workshop page supplies the additional evidence described here.",
       "region": {
         "id": "009",
         "name": "Oceania",
@@ -13155,7 +12976,8 @@
       "identifier_source_ids": [
         "un-m49",
         "wikidata-jurisdiction-identifiers"
-      ]
+      ],
+      "claims": []
     },
     {
       "id": "AD",
@@ -53625,21 +53447,7 @@
       "published": "2025-07",
       "accessed": "2026-10-17",
       "language": "en",
-      "excerpts": [
-        {
-          "text": "New Zealand is taking a light-touch and principles-based approach to AI policy.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "NZ"
-              },
-              "summary"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        }
-      ],
+      "excerpts": [],
       "origin": "NZ",
       "snapshot": {
         "retrieved": "2026-10-17T14:20:04Z",
@@ -58673,58 +58481,7 @@
       "accessed": "2026-10-17",
       "language": "en",
       "archive_url": "https://web.archive.org/web/20261017010351/https://pina.com.fj/2026/09/06/pacific-leaders-set-ai-rules-push-stronger-digital-connectivity/",
-      "excerpts": [
-        {
-          "text": "leaders endorsed the Pacific Digital and Artificial Intelligence Technology Principles as the region’s first collective regional position on AI and responsible digital technologies.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "FJ"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-25bbc00e0d165c859ff1ac720f1435b3"
-              },
-              "role"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "SB"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-cb3c17e868965f47bfb7504f11b0f249"
-              },
-              "role"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "TO"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-a132855dfe3e5956aff06caf05f1edf3"
-              },
-              "role"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "WS"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-a3a9881288075614b4c16c73f963b9e7"
-              },
-              "role"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        }
-      ],
+      "excerpts": [],
       "origin": "FJ",
       "snapshot": {
         "retrieved": "2026-10-17T14:21:23Z",
@@ -70069,25 +69826,7 @@
       "accessed": "2026-10-17",
       "language": "en",
       "archive_url": "https://web.archive.org/web/20260615084544/https://dofa.gov.fm/project-link/digital-fsm/",
-      "excerpts": [
-        {
-          "text": "Aims at enhancing digital connectivity by fostering digital government services, and strengthening the legal and regulatory environment for the digital economy in the FSM.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "FM"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-16342f8ad7e95394b95c416127a09f32"
-              },
-              "role"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        }
-      ],
+      "excerpts": [],
       "origin": "FM",
       "snapshot": {
         "retrieved": "2026-10-17T14:23:20Z",
@@ -70105,25 +69844,7 @@
       "accessed": "2026-10-17",
       "language": "en",
       "published": "2019",
-      "excerpts": [
-        {
-          "text": "The Ministry of Information, Communication, Transport and Tourism Development will become a member of the National Disaster Committee.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "KI"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-41a6512fdda457f3b85f1065e0f09503"
-              },
-              "name"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        }
-      ],
+      "excerpts": [],
       "origin": "KI",
       "snapshot": {
         "retrieved": "2026-10-17T14:23:21Z",
@@ -70141,25 +69862,7 @@
       "accessed": "2026-10-17",
       "language": "en",
       "published": "2021-06-14",
-      "excerpts": [
-        {
-          "text": "establish the critical foundations for digital government services and the RMI digital economy.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "MH"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-7d734d29691e5dc8925294f3605fe96f"
-              },
-              "role"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        }
-      ],
+      "excerpts": [],
       "origin": "MH",
       "snapshot": {
         "retrieved": "2026-10-17T14:23:21Z",
@@ -70178,25 +69881,7 @@
       "language": "en",
       "published": "2025",
       "access_note": "A source copy was read on 17 October 2026 for the attached excerpts. Earlier access limitations: Browser retrieval later timed out. The PDF was retrieved directly and text extracted with pdftotext; no model-evaluation institute found in the reviewed governance and implementation provisions. On 19 October 2026 the linked Wayback capture of 18 September 2026 was checked against this URL, the document title and every bound quotation.",
-      "excerpts": [
-        {
-          "text": "The Department of ICT will serve a dual role: it will provide technical support and expertise to the lead Government departments",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "NR"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-5afa24eb26415a80811bda5350d390e3"
-              },
-              "role"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        }
-      ],
+      "excerpts": [],
       "origin": "NR",
       "snapshot": {
         "retrieved": "2026-10-17T15:10:49Z",
@@ -70232,25 +69917,7 @@
       "language": "en",
       "access_note": "A source copy was read on 17 October 2026 for the attached excerpts. Earlier access limitations: Legislative record read. The linked signed-act PDF was image-only in the automated text reader and was not relied upon for detailed institutional provisions.",
       "published": "2026-07-21",
-      "excerpts": [
-        {
-          "text": "Assigned to Committee Standing Committee on Cybersecurity, Telecommunications & Technology",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "PW"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-8c92543be05b506c9f2a74d4bd55028a"
-              },
-              "role"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        }
-      ],
+      "excerpts": [],
       "origin": "PW",
       "snapshot": {
         "retrieved": "2026-10-17T14:23:22Z",
@@ -70270,25 +69937,7 @@
       "published": "2021",
       "access_note": "Read the Finance Ministry-hosted 2021 policy, including sections 6.4.4 and 6.5. The later ICT Department-hosted policy versions could not be opened; this older document is not represented as the latest policy. On 19 October 2026 the linked Wayback capture of 22 August 2025 was checked against this URL and every bound quotation; the recorded title was compared with the document by hand.",
       "origin": "TV",
-      "excerpts": [
-        {
-          "text": "The Government will form a cyber taskforce",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "TV"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-ee71c79e9eeb561784841f46c7837bc3"
-              },
-              "role"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        }
-      ],
+      "excerpts": [],
       "snapshot": {
         "retrieved": "2026-10-17T14:18:34.377693+00:00",
         "sha256": "752d5869b2233d207e2bb942a6251f47c67d02702d9cb6c72d0e882d33888573",
@@ -70718,25 +70367,7 @@
       "accessed": "2026-10-17",
       "language": "en",
       "published": "2026-08-06",
-      "excerpts": [
-        {
-          "text": "Ministers adopted the Digital Technologies and AI Principles for the Pacific, a unified regional framework for ethical AI adoption",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "VU"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-ee1a3672dad05a60a16f1c7493f8652e"
-              },
-              "role"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        }
-      ],
+      "excerpts": [],
       "origin": "VU",
       "snapshot": {
         "retrieved": "2026-10-17T14:23:28Z",
@@ -85951,20 +85582,7 @@
       "type": "primary",
       "accessed": "2026-10-17",
       "language": "en",
-      "excerpts": [
-        {
-          "text": "AI should instead be covered under existing digital frameworks.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "PG"
-              },
-              "notes"
-            ]
-          ]
-        }
-      ],
+      "excerpts": [],
       "origin": "PG",
       "snapshot": {
         "retrieved": "2026-10-17T14:26:49Z",
@@ -95242,34 +94860,7 @@
       "accessed": "2026-10-17",
       "published": "2025-11-24",
       "access_note": "Earlier automated retrieval failed. Original publisher HTML was subsequently retrieved and retained on 17 October 2026. Direct inspection of the retained bytes confirms the substantive article about the two-day AI risk workshop in Apia on 13–14 November 2025; the earlier statement that full original response bytes were not preserved is superseded.",
-      "excerpts": [
-        {
-          "text": "build awareness, share knowledge, and develop practical strategies for AI trust and safety",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "WS"
-              },
-              "notes"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        },
-        {
-          "text": "The Ministry of Communications and Information Technology (MCIT), in partnership with UNDP in Samoa, Cook Islands, Tokelau & Niue, is taking action to address the fast-growing risks linked to Artificial Intelligence, including cyberattacks, fraud, and misinformation.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "WS"
-              },
-              "notes"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        }
-      ],
+      "excerpts": [],
       "snapshot": {
         "retrieved": "2026-10-17T14:50:31Z",
         "sha256": "437e5d0b8f7b7be26f1af2275610832004970eb45481c3a38cdf1147a9e7fbb9",
@@ -133822,42 +133413,7 @@
         "text_sha256": "67784e4dcd54ca0fda51bb9e10e25d6a2b3ce90d8f24a24769ad36d0513167d7",
         "text_scheme": 1
       },
-      "excerpts": [
-        {
-          "text": "Department means the Department of Communications and Digital Transformation;",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "VU"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-ee1a3672dad05a60a16f1c7493f8652e"
-              },
-              "name"
-            ]
-          ],
-          "accessed": "2026-12-02"
-        },
-        {
-          "text": "to oversee the implementation of the Digital Transformation Initiatives to implement the Digital Transformation Masterplan;",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "VU"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-ee1a3672dad05a60a16f1c7493f8652e"
-              },
-              "role"
-            ]
-          ],
-          "accessed": "2026-12-02"
-        }
-      ]
+      "excerpts": []
     },
     {
       "id": "vu-pmo-newsletter-2024-11",
@@ -133875,25 +133431,7 @@
         "text_sha256": "742b735bd6b6c55c4f5e17e375aeb84f7179aad1f8f229f6cd2a816394d96f38",
         "text_scheme": 1
       },
-      "excerpts": [
-        {
-          "text": "In 2021, the Council of Ministers approved the transformation of OGCIO into the Department of Communication and Digital Transformation",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "VU"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-ee1a3672dad05a60a16f1c7493f8652e"
-              },
-              "role"
-            ]
-          ],
-          "accessed": "2026-12-02"
-        }
-      ]
+      "excerpts": []
     },
     {
       "id": "co-conpes-4144",
