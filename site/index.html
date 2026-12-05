@@ -4840,7 +4840,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     $("fund-rows").addEventListener("keydown", function (event) { if (event.key === "Escape" && fundOpen && !event.defaultPrevented) { event.preventDefault(); closeFund(true); } });
     // Reference year: the calendar year of the data date (dataset.method, Annual funding).
     var refYear = m.as_of.slice(0, 4);
-    $("fund-chart-h").textContent = "Established institutes only; planned and proposed ones are in their own records. Budget bars compare committed funding for " + refYear + ". Staff bars show dated totals; dates and qualifications differ."; $("ref-year").textContent = refYear;
+    $("fund-chart-h").textContent = "Established institutes only; planned and proposed ones are in their own records. Budget bars compare adopted or announced whole-institute funding for a year overlapping " + refYear + ". Staff bars show dated totals; dates and qualifications differ."; $("ref-year").textContent = refYear;
     // The rate year comes from the cited rates; the build checks that every row shares one period.
     $("fx-year").textContent = m.exchange_rates.map(function (r) { return r.period.start.slice(0, 4); })[0];
 
