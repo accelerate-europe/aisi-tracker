@@ -1362,7 +1362,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // Acting (owner, 3 Dec 2026, D1): Established with the basis acting (status_basis), not a fifth status; the words say
   // "Established, acting" wherever the status is said. The mark is the owner's pick between two forms: A, its own heavy
   // ring; B, Established's dot with "acting" in words only. Until he picks, B (no new mark).
-  var ACTING_MARK = "B";
+  var ACTING_MARK = "A";
   function statusLabel(j) { return j.status_basis === "acting" ? LABEL.established + ", acting" : LABEL[j.status]; }
   function markOf(j) { return j.status_basis === "acting" && ACTING_MARK === "A" ? "acting" : j.status; }
   // Words for what a body does, one home for the functions table (Compare) and the cards' activity line (owner, 15 Nov 2026; copy sheet C10, C11).
