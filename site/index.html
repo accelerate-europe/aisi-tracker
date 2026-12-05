@@ -1882,8 +1882,9 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   function rowValue(r) { return r.state === "stated" && r.text ? r.text : missing(r.state === "not_applicable"); }
   function partnersValue(p, worksWith) {
     if (p.state !== "stated" || (!p.items.length && !p.tail)) return missing(p.state === "not_applicable");
-    var suffix = ", " + worksWith + ")";
-    var parts = p.items.map(function (item) { return item.text.endsWith(suffix) ? item.text.slice(0, -suffix.length) + ")" : item.text; }); // omit the generic relation on the page; keep the published text intact
+    var suffix = ", " + worksWith;
+    // Omit the generic relation on the page; keep the published text intact. A name that ends in brackets takes its descriptor after a comma, so its text has no closing bracket to keep.
+    var parts = p.items.map(function (item) { return item.text.endsWith(suffix + ")") ? item.text.slice(0, -suffix.length - 1) + ")" : item.text.endsWith(suffix) ? item.text.slice(0, -suffix.length) : item.text; });
     if ((p.fold_items || p.items).length > p.items.length) parts.push(moreCount(p)); // nothing cut without a count (principle: Folds)
     if (p.tail) parts.push(el("span", "partners-none", p.tail)); // the producer words it, from the vocabulary
     var line = el("span", "partners"); line.appendChild(separated(parts)); return line;

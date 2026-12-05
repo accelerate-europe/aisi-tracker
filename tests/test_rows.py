@@ -355,6 +355,25 @@ def test_member_passes_for_a_federation(rows):
     assert problems(rows) == []
 
 
+def test_a_name_ending_in_brackets_takes_its_descriptor_after_a_comma(rows):
+    for body in partners(rows)["entries"]:
+        del body["acronym"]
+        body["name"] += " (Synthetic subcommittee)"
+    assert check_rows(rows) == []
+    assert [item["text"] for item in publish(rows)["institutes"][0]["display"]["rows"]["partners"]["items"]] == [
+        "Synthetic body sca (Synthetic subcommittee), synthetic public body, works with",
+        "Synthetic body lab (Synthetic subcommittee), synthetic public body, planned",
+    ]
+    assert row_checks.with_aside("SCA", "synthetic public body") == "SCA (synthetic public body)"
+
+
+def test_a_descriptor_in_brackets_is_refused(rows):
+    partners(rows)["entries"][1]["what"] = "(synthetic) public body"
+    assert check_rows(rows) == [
+        "gb-test: partner np-test-sca: the card label doubles its parentheses: 'SCA ((synthetic) public body)'"
+    ]
+
+
 def test_member_error_names_the_institute_and_entry(rows):
     partners(rows)["entries"][1]["relation"] = "member"
     assert check_rows(rows) == [

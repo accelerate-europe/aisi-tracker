@@ -61,12 +61,22 @@ def partner_name(entry: dict) -> str:
     return entry.get("acronym") or entry.get("name_en") or entry["name"]
 
 
+DOUBLED_PARENTHESES = re.compile(r"\)\s*\(|\(\(|\)\)")
+
+
+def with_aside(name: str, words: str) -> str:
+    """A name with its descriptor in brackets; a name that already ends in brackets takes it after a comma,
+    so the label never shows two bracket groups in a row ("National AI Committee (Safety and Trust
+    Subcommittee), national AI policy committee")."""
+    return f"{name}, {words}" if name.rstrip().endswith(")") else f"{name} ({words})"
+
+
 def partner_text(entry: dict, vocabularies: dict) -> str:
     """Members need only their descriptor; other relation words come from the vocabulary."""
     if entry["relation"] == "member":
-        return f"{partner_name(entry)} ({entry['what']})"
+        return with_aside(partner_name(entry), entry["what"])
     relation = vocabularies["partner_relation"][entry["relation"]]["label"]
-    return f"{partner_name(entry)} ({entry['what']}, {relation})"
+    return with_aside(partner_name(entry), f"{entry['what']}, {relation}")
 
 
 def required_row_pointers(d: dict) -> set[str]:
@@ -216,6 +226,9 @@ def check_rows(d: dict) -> list[str]:
                 errors.append(
                     f"{where}: member is reserved for an institute whose legal_form is federation_of_existing_bodies"
                 )
+            label = with_aside(partner_name(entry), entry["what"])
+            if DOUBLED_PARENTHESES.search(label):
+                errors.append(f"{where}: the card label doubles its parentheses: {label!r}")
     if any(authored.values()):
         relation_vocabulary = set(vocabularies.get("partner_relation", {}))
         if relation_vocabulary != set(RELATIONS):

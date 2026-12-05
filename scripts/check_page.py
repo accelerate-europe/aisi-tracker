@@ -7949,7 +7949,8 @@ def expected_leadership(data: dict) -> dict[str, dict[str, tuple[str, list[str],
                         description = e["what"]
                         if label == "Partners" and e["relation"] != "works_with":
                             description += ", " + vocabularies["partner_relation"][e["relation"]]["label"]
-                        texts.append(f"{name} ({description})")
+                        # A name that already ends in brackets takes its descriptor after a comma: never two bracket groups in a row.
+                        texts.append(f"{name}, {description}" if name.rstrip().endswith(")") else f"{name} ({description})")
                     hows = [
                         (e.get("acronym") or e.get("name_en") or e["name"], e["how"],
                          row_sources(data, n, [f"national_partners/entries/{k}/{field}" for field in ("name", "how")]))
