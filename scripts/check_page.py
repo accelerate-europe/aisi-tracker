@@ -3145,6 +3145,9 @@ def check_figure_grades(soup, data: dict) -> list[str]:
                 got = [w for w in FIGURE_LABELS if tech_lines and w in tech_lines[0]]
                 if got != ([expected_tech] if expected_tech else []):
                     errors.append(f"{jid}: funding technical staff shows grade {got}, expected {expected_tech}")
+                # One record, one date: a technical count from the total's own record leaves the date to the total's line.
+                if tech.get("id") == total.get("id") and tech_lines and re.search(r"\(\s*(?:\d{1,2}\s+)?(?:[A-Z][a-z]{2}\s+)?\d{4}\s*\)", tech_lines[0]):
+                    errors.append(f"{jid}: funding technical staff repeats its record's date: {tech_lines[0]!r}")
     if checked < 10:
         errors.append(f"figure grade check covered only {checked} cells")
     return errors

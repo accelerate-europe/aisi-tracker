@@ -2700,6 +2700,25 @@ def test_staff_totals_come_from_the_reviewed_fixture_not_the_producer():
         assert len(errors) == 1 and "staff total shown as '26', expected '25'" in errors[0]
 
 
+@pytest.mark.parametrize("technical_id, tech_line, repeated", [
+    ("st-1", "~110 of them in technical roles", False),
+    ("st-1", "~110 of them in technical roles ( 12 Oct 2026 )", True),
+    ("st-2", "~110 in technical roles (12 Oct 2026)", False),  # a technical count from another record keeps its own date
+])
+def test_a_technical_count_from_the_totals_record_does_not_repeat_its_date(technical_id, tech_line, repeated):
+    html = (
+        '<div id="fund-rows"><details class="fund-detail" data-j="GB"><div class="fund-staff-summary">'
+        '<div class="fund-value"><strong>~240</strong></div><p class="fund-context">Latest total (12 Oct 2026)</p>'
+        f'<p class="fund-context">{tech_line}</p></div></details></div>'
+    )
+    records = {"st-1": {"id": "st-1", "total": 243, "technical": 109, "as_of": "2026-10-12", "confidence": "high"},
+               "st-2": {"id": "st-2", "technical": 109, "as_of": "2026-10-12", "confidence": "high"}}
+    data = {"jurisdictions": [{"id": "GB"}], "institutes": [{"id": "gb-aisi", "jurisdiction_id": "GB", "display": {
+        "total_staff": "st-1", "technical_staff": technical_id, "staff_records": records}}]}
+    errors = [e for e in check_page.check_figure_grades(BeautifulSoup(html, "html.parser"), data) if "repeats its record's date" in e]
+    assert bool(errors) is repeated, errors
+
+
 def test_the_staff_fixture_names_its_source_and_quote_for_every_entry():
     import json
 
