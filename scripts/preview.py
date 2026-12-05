@@ -22,8 +22,10 @@ from xml.etree import ElementTree as ET
 from zoneinfo import ZoneInfo
 
 if __package__:
+    from .frozen_api import frozen_roots
     from .wordmark import WORDMARK_CSS, WORDMARK_HTML
 else:
+    from frozen_api import frozen_roots
     from wordmark import WORDMARK_CSS, WORDMARK_HTML
 
 # Each preview text says what it stands in for and what happens to it at release (owner, 17 Nov 2026).
@@ -412,6 +414,10 @@ def transform(dist: Path, out: Path, *, branch: str, sha: str, run_url: str, bui
         target = Path(tmp) / "site"
         shutil.copytree(dist, target)
         (target / "sitemap.xml").unlink(missing_ok=True)
+        # The frozen copy of the last major's API is the published site's own, live identifiers included; a preview
+        # serves only what this build made (scripts/frozen_api.py).
+        for root in frozen_roots(dataset["version"]):
+            shutil.rmtree(target / root, ignore_errors=True)
         write_json(target / "data/aisi.json", transformed)
         (target / "data/page.json").write_text(page_text, encoding="utf-8")
         (target / "data/datapackage.json").write_text(package_text, encoding="utf-8")

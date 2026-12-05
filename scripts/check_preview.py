@@ -26,10 +26,20 @@ from playwright.sync_api import sync_playwright
 
 from browser_lock import browser_slot
 from check_page import LOCALE, NOT_RUN, browser_env, chrome_problem, find_chrome
+from frozen_api import frozen_roots
 from preview import NOTICE, REPLACED, replaced_selector, SOURCE_REPO, data_date, frozen_url, index_html, not_found_html, read_json, vienna
 
 PREFIX = "/aisi-tracker-preview/"
-PAGES = ("index.html", "method.html", "api/v1/index.html")
+
+
+def api_root(dist: Path) -> str:
+    """The build's current API folder, api/v<major>/ by dataset.version (agent_files.api_root)."""
+    return f"api/v{read_json(dist / 'data/aisi.json')['dataset']['version'].split('.')[0]}/"
+
+
+def pages(dist: Path) -> tuple[str, ...]:
+    """The three checked pages: the page, the method page and the current API's landing page."""
+    return ("index.html", "method.html", api_root(dist) + "index.html")
 ROOT_REFERENCE = re.compile(r'''(?:href|src)\s*=\s*["']/|fetch\(\s*["']/|url\(\s*["']?/''', re.I)
 
 
@@ -314,10 +324,10 @@ CHANGED_FILES = {
     "data/aisi.json": "citation, the dataset DOI and the description marked as an unpublished preview",
     "data/page.json": "the same, read by the page; its cache mark follows",
     "data/datapackage.json": "the dataset DOI (id) removed, preview provenance added",
-    "api/v1/index.json": "citation and dataset DOI replaced, preview provenance added",
-    "api/v1/jurisdictions.json": "citation and dataset DOI replaced, preview provenance added",
-    "api/v1/jurisdictions/*.json": "citation and dataset DOI replaced, preview provenance added",
-    "api/v1/institutes/*.json": "citation and dataset DOI replaced, preview provenance added",
+    "{api}index.json": "citation and dataset DOI replaced, preview provenance added",
+    "{api}jurisdictions.json": "citation and dataset DOI replaced, preview provenance added",
+    "{api}jurisdictions/*.json": "citation and dataset DOI replaced, preview provenance added",
+    "{api}institutes/*.json": "citation and dataset DOI replaced, preview provenance added",
     "llms.txt": "citation replaced, live links to the frozen copy, the version sentence says preview",
     "feed.xml": "live links and ids to the frozen copy, title and citation marked",
     "robots.txt": "the live crawl rules replaced by Disallow",
@@ -331,12 +341,16 @@ def check_files(dist: Path, main: Path) -> None:
     from fnmatch import fnmatch
 
     names = {p.relative_to(root).as_posix() for root in (dist, main) for p in root.rglob("*") if p.is_file()}
+    version = read_json(main / "data/aisi.json")["dataset"]["version"]
+    changed = [pattern.format(api=api_root(main)) for pattern in CHANGED_FILES]
+    # The frozen copy of the last major's API carries the published identifiers, so a preview leaves it out.
+    changed += [root + "*" for root in frozen_roots(version)]
     unexpected = []
-    for name in sorted(names - set(PAGES)):
+    for name in sorted(names - set(pages(main))):
         a, b = dist / name, main / name
         if a.is_file() and b.is_file() and a.read_bytes() == b.read_bytes():
             continue
-        if not any(fnmatch(name, pattern) for pattern in CHANGED_FILES):
+        if not any(fnmatch(name, pattern) for pattern in changed):
             unexpected.append(name)
     assert not unexpected, "files differ from the build without a listed reason: " + ", ".join(unexpected[:20])
 
@@ -376,10 +390,10 @@ def self_test(browser) -> None:
         page.close()
 
 
-def check_same_text(browser, base: str, main: str) -> None:
+def check_same_text(browser, base: str, main: str, logical_pages: tuple[str, ...]) -> None:
     """The preview shows the page as the build renders it: outside preview chrome, every page's rendered text equals
     the main build's, after hydration and with the page data blocked, and the version line is the build's own."""
-    for logical in PAGES:
+    for logical in logical_pages:
         for blocked in ((False, True) if logical == "index.html" else (False,)):
             got, got_line, replaced = page_text(browser, base + "next/" + logical, logical == "index.html", blocked)
             want, want_line, _ = page_text(browser, main + logical, logical == "index.html", blocked, replaced)
@@ -416,17 +430,17 @@ def check(dist: Path, shots: Path, chrome: str, main: Path) -> None:
                     try:
                         check_files(dist, main)
                         self_test(browser)
-                        check_same_text(browser, base, f"http://127.0.0.1:{server.server_port}/main-build/")
+                        check_same_text(browser, base, f"http://127.0.0.1:{server.server_port}/main-build/", pages(dist))
                         for width in (1280, 390):
                             for theme in ("light", "dark"):
                                 for placement in ("next", f"b/{short}"):
-                                    for logical in PAGES:
+                                    for logical in pages(dist):
                                         check_page(browser, base, placement, logical, meta, width, theme, shots, requests)
                                     check_page(browser, base, placement, "index.html", meta, width, theme, shots, requests, blocked=True)
                         # Directory URLs must use the same logical path as explicit index.html URLs.
                         with browser.new_context(locale=LOCALE) as context:
                             for placement in ("next", f"b/{short}"):
-                                for logical in ("index.html", "api/v1/index.html"):
+                                for logical in ("index.html", api_root(dist) + "index.html"):
                                     page = context.new_page()
                                     errors = []
                                     watch_requests(page, base + placement + "/", requests, errors)

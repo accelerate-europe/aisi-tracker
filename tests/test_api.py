@@ -739,3 +739,24 @@ def test_feed_ids_survive_a_site_move_and_the_gate_rejects_wrong_entries(dataset
     first = re.search(r"<entry>.*?</entry>\n", good, flags=re.S)[0]
     (built / "feed.xml").write_text(good.replace(first, first + first, 1), encoding="utf-8")
     assert any("repeat" in e for e in unrendered(check_page.check_feed(page, built)))
+
+
+def test_the_last_major_api_is_served_frozen_and_unlisted(site):
+    """Stability policy: at a new major the last release of the old major keeps its API online byte for byte, as the
+    archive holds it, and the sitemap lists only the current API."""
+    import tarfile
+
+    from scripts import frozen_api
+
+    version = load(site / "data/aisi.json")["dataset"]["version"]
+    majors = frozen_api.frozen_majors(version)
+    sitemap = (site / "sitemap.xml").read_text(encoding="utf-8")
+    for major in majors:
+        with tarfile.open(frozen_api.archive_path(major), mode="r:gz") as tar:
+            members = [m for m in tar.getmembers() if m.isfile()]
+            assert members
+            for member in members:
+                assert (site / member.name).read_bytes() == tar.extractfile(member).read(), member.name
+        served = {p.relative_to(site).as_posix() for p in (site / f"api/v{major}").rglob("*") if p.is_file()}
+        assert served == {m.name for m in members}
+        assert f"/api/v{major}/" not in sitemap
