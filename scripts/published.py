@@ -30,6 +30,10 @@ IMPLIES = {
     "proposed": "announced",
     "commitment": "announced",
     "designated": "established",
+    # Acting (owner, 3 Dec 2026, decision D1): a state body meeting the four acting conditions in dataset.method is
+    # established with the basis acting, not a fifth status. Only a government designation (or the act's withdrawal,
+    # a lapsed condition) ends it, so progress never shows as a downgrade.
+    "acting": "established",
 }
 RANK = {
     "none_identified": 0,
@@ -101,7 +105,9 @@ def status_basis(events: list[dict]) -> tuple[str, str | None, int | None]:
             status, since, basis = "none_identified", None, n
             continue
         new = IMPLIES.get(e["event"])
-        if new and RANK[new] > RANK[status]:
+        # A designation replaces an acting basis at the same level, dated from the government act.
+        replaces_acting = e["event"] == "designated" and basis is not None and events[basis]["event"] == "acting"
+        if new and (RANK[new] > RANK[status] or replaces_acting):
             status, since, basis = new, e["date"], n
     if basis is None:
         basis = next(
@@ -113,6 +119,15 @@ def status_basis(events: list[dict]) -> tuple[str, str | None, int | None]:
             None,
         )
     return status, since, basis
+
+
+def status_ground(events: list[dict]) -> str | None:
+    """What the status rests on, for the download field status_basis: acting while an acting event sets an established
+    status, government for every other status a timeline act sets, None for none identified."""
+    status, _, basis = status_basis(events)
+    if status == "none_identified":
+        return None
+    return "acting" if events[basis]["event"] == "acting" else "government"
 
 
 def first_designation(events: list[dict]) -> int | None:
@@ -672,6 +687,7 @@ def materialise_facts(data: dict, *, strict: bool = False) -> dict:
         status, since = timeline_status(jurisdiction.get("timeline", []))
         derived(jurisdiction, "status", status, where)
         derived(jurisdiction, "status_since", since, where, optional=True)
+        derived(jurisdiction, "status_basis", status_ground(jurisdiction.get("timeline", [])), where, optional=True)
         latest = latest_announcing(jurisdiction.get("timeline", []))
         derived(jurisdiction, "status_latest_event", jurisdiction["timeline"][latest]["id"] if latest is not None else None, where, optional=True)
 
@@ -680,6 +696,7 @@ def materialise_facts(data: dict, *, strict: bool = False) -> dict:
         jurisdiction = jurisdictions[institute["jurisdiction_id"]]
         timeline = jurisdiction.get("timeline", [])
         derived(institute, "status", jurisdiction["status"], where)
+        derived(institute, "status_basis", jurisdiction.get("status_basis"), where, optional=True)
         designation = first_designation(timeline)
         established = timeline[designation]["date"] if designation is not None else None
         for output in institute.get("outputs", []):

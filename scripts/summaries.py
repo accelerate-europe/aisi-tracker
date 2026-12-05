@@ -295,8 +295,19 @@ def pattern_4(record: dict) -> str | None:
     return line + "."
 
 
+def acting(record: dict) -> bool:
+    """Established with the basis acting (owner, 3 Dec 2026, D1): the event that sets the status is an acting event."""
+    return record["status"] == "established" and (record.get("status_basis_event") or {}).get("event") == "acting"
+
+
 def pattern_5(record: dict, institute: dict | None) -> str:
     status = record["status"]
+    if acting(record):
+        # No government act dates an acting body, so the line is the acting event's own, as below established.
+        basis = record["status_basis_event"]
+        if not basis.get("short"):
+            raise GeneratorError(f"{record['id']}: an acting status needs the short line of its acting event")
+        return f"Established, acting {long_date(record['status_since'])}: {basis['short'].strip().rstrip('.')}."
     if status == "established":
         if institute is None or not institute.get("established"):
             raise GeneratorError(f"{record['id']}: an established state needs its institute's established date")
@@ -336,7 +347,7 @@ def summary_text(record: dict, institute: dict | None = None) -> str:
     if record["status"] == "none_identified":
         follow = pattern_2(record) or pattern_3(record) or pattern_4(record)
         return " ".join(x for x in (pattern_1(record), follow) if x)
-    return " ".join(x for x in (pattern_5(record, institute), pattern_6(institute, record["status"])) if x)
+    return " ".join(x for x in (pattern_5(record, institute), pattern_6(institute, "acting" if acting(record) else record["status"])) if x)
 
 
 def summary_leaves(record: dict, institute: dict | None, basis: int | None) -> list[tuple[str, str]]:
@@ -345,7 +356,8 @@ def summary_leaves(record: dict, institute: dict | None, basis: int | None) -> l
     the timeline event that sets the status (published.status_basis), for pattern 5 below established."""
     claims = record.get("claims", [])
     if record["status"] != "none_identified":
-        if record["status"] == "established":
+        timeline = record.get("timeline", [])
+        if record["status"] == "established" and not (basis is not None and timeline[basis]["event"] == "acting"):
             leaves = [("institute", key) for key in ("established", "legal_form", "host")]
         else:
             leaves = [("jurisdiction", f"timeline/{basis}")] if basis is not None else []

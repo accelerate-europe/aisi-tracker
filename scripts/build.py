@@ -717,7 +717,7 @@ def tables(d: dict) -> dict[str, list[dict]]:
         "population_source_ids": join(j.get("population", {}).get("source_ids", [])),
         "gdp": val(j.get("gdp", {}).get("value")), "gdp_currency": j.get("gdp", {}).get("currency", ""),
         "gdp_year": val(j.get("gdp", {}).get("year")), "gdp_source_ids": join(j.get("gdp", {}).get("source_ids", [])),
-        "status": j["status"], "status_since": j.get("status_since", ""), "status_latest_event": j.get("status_latest_event", ""), "status_confidence": j.get("status_confidence", ""), "institute_id": j.get("institute_id") or "",
+        "status": j["status"], "status_since": j.get("status_since", ""), "status_basis": j.get("status_basis", ""), "status_latest_event": j.get("status_latest_event", ""), "status_confidence": j.get("status_confidence", ""), "institute_id": j.get("institute_id") or "",
         "summary": j["summary"],
         "related_bodies": join(f"{b['name']} ({b['role']})" for b in j.get("related_bodies", [])),
         "next_check": j.get("next_check", {}).get("date", ""), "next_check_reason": j.get("next_check", {}).get("reason", ""),
@@ -727,7 +727,7 @@ def tables(d: dict) -> dict[str, list[dict]]:
     inst = [{
         "id": i["id"], "name": i["name"], "name_local": i.get("name_local", ""), "acronym": i.get("acronym", ""), "short_name": i["short_name"],
         "wikidata": val(i.get("wikidata")), "identifier_source_ids": join(i.get("identifier_source_ids", [])), "identifier_notes": i.get("identifier_notes", ""),
-        "jurisdiction_id": i["jurisdiction_id"], "status": i["status"], "announced": i.get("announced") or "",
+        "jurisdiction_id": i["jurisdiction_id"], "status": i["status"], "status_basis": i.get("status_basis", ""), "announced": i.get("announced") or "",
         "established": i.get("established", ""),
         **{f"{key}_days_{end}": interval_bound(i, key, end) for key in INTERVAL_KEYS for end in ("min", "max")},
         "host": i["host"], "legal_form": i["legal_form"],

@@ -417,8 +417,9 @@ def check_dom(html: str, data: dict, dist: Path, base_url: str) -> list[str]:
         eu_level = card.find_parent(class_="eu-level") is not None  # the EU entry: its dated Status row says it, so the title row has no mark either (owner, 5 Nov 2026)
         if jid in positive and not (
             group.get("data-status") == positive[jid]["status"] and card.select_one(".top > .vh")
-            if group else (lambda said: said is not None and said.get_text() == ", " + STATUS_LABELS[positive[jid]["status"]])(card.select_one(".top > .vh")) and not card.select_one(".top > .smark") if eu_level
-            else card.select_one(f".smark .st-{positive[jid]['status']}")
+            if group else (lambda said: said is not None and said.get_text() == ", " + status_label(positive[jid]))(card.select_one(".top > .vh")) and not card.select_one(".top > .smark") if eu_level
+            else card.select_one(f".smark .st-{positive[jid]['status']}") or (
+                positive[jid].get("status_basis") == "acting" and card.select_one(".smark .st-acting"))  # mark A, if chosen
         ):
             errors.append(f"card {jid}: missing or incorrect status mark")
 
@@ -2784,7 +2785,9 @@ def expected_headline(data: dict, region: str) -> str:
     pool = [j for j in region_pool(data, region) if j["kind"] == "state"]  # counts are of states; a territory is mapped and listed, not counted
     n = sum(j["status"] == "established" for j in pool)
     k = sum(j["status"] in MOVING_STATUSES for j in pool)
-    one = f"{n} of {len(pool)} {HEADLINE_WORDS[region]} {'has' if n == 1 else 'have'} an AI Security Institute."
+    acting = sum(j.get("status_basis") == "acting" for j in pool)  # counted among the n (owner, 3 Dec 2026, D1)
+    clause = f", {'one' if acting == 1 else acting} acting without a government designation" if acting else ""
+    one = f"{n} of {len(pool)} {HEADLINE_WORDS[region]} {'has' if n == 1 else 'have'} an AI Security Institute{clause}."
     if not k:
         two = f"No {'other ' if n else ''}state has announced or is exploring one."
     elif n:
@@ -2979,7 +2982,7 @@ def check_two_significant_figures(soup) -> list[str]:
 def check_glyphs(soup) -> list[str]:
     """Every swatch is a status circle, and Known activity is text."""
     errors = []
-    status = re.compile(r"^st-(?:established|announced|exploring|none_identified)$")
+    status = re.compile(r"^st-(?:established|announced|exploring|none_identified|acting)$")
     for sw in soup.select(".sw"):
         classes = [c for c in sw.get("class", []) if c != "sw"]
         if len(classes) != 1 or not status.match(classes[0]):
@@ -3407,7 +3410,7 @@ def check_access_groups(soup, data: dict) -> list[str]:
             errors.append(f"access group {key} lists {shown}, expected {[i['jurisdiction_id'] for i in members]}")
             continue
         mark_row = block.select_one(".marks")
-        label = f"{len(members)} institute{'' if len(members) == 1 else 's'}: " + "; ".join(f"{jurisdictions[i['jurisdiction_id']]['name']}, {STATUS_LABELS[jurisdictions[i['jurisdiction_id']]['status']].lower()}" for i in members)
+        label = f"{len(members)} institute{'' if len(members) == 1 else 's'}: " + "; ".join(f"{jurisdictions[i['jurisdiction_id']]['name']}, {status_label(jurisdictions[i['jurisdiction_id']]).lower()}" for i in members)
         if not mark_row or mark_row.get("role") != "img" or mark_row.get("aria-label") != label:
             errors.append(f"access group {key}: marks are not one image named with every member's status")
         marks = [m.get("class", []) for m in block.select(".marks > i")]
@@ -4911,8 +4914,8 @@ def check_card_grid_edges(browser, base_url: str, data: dict) -> list[str]:
                 f"{width}px: missing-field fixture did not render five placeholders"
             )
         status_row = card.locator('.row[data-track="3"]')
-        if status_row.count() != 1 or " ".join(status_row.locator(".v").inner_text().split()) != STATUS_LABELS[target["status"]]:
-            errors.append(f"{width}px: missing-field fixture Status row does not read {STATUS_LABELS[target['status']]!r} without a date")
+        if status_row.count() != 1 or " ".join(status_row.locator(".v").inner_text().split()) != status_label(target):
+            errors.append(f"{width}px: missing-field fixture Status row does not read {status_label(target)!r} without a date")
         if (
             not card.locator(".row")
             .first.locator(".v")
@@ -7011,7 +7014,7 @@ HIGHLIGHT_CASES_JS = """mode => {
 def map_caption_errors(where: str, case: dict, state: dict, dots: list) -> list[str]:
     """The highlight's caption (owner, 4 Dec 2026): one line, "<state> · <status in the key's words>", inside the drawing,
     over no dot (as drawn, the larger mark included), name or leader line, and not announced."""
-    want = f"{state['name']} · {STATUS_LABELS[state['status']]}"
+    want = f"{state['name']} · {status_label(state)}"
     if len(case["caption"]) != 1:
         return [f"{where}: {len(case['caption'])} map captions, expected one"]
     text, (x0, y0, x1, y1), shown, hidden, live = case["caption"][0]
@@ -7772,7 +7775,7 @@ def check_card_names(html, data: dict) -> list[str]:
         ids = [name.get('id')]
         if not mini and card.find_parent(class_=('statusgroup', 'eu-level')):
             status = card.select_one(':scope > .top > .vh')
-            if status is None or status.get_text() != ', ' + STATUS_LABELS[state['status']]:
+            if status is None or status.get_text() != ', ' + status_label(state):
                 errors.append(f'{jid}: grouped card must retain its status')
             ids.append(status.get('id') if status else None)
         if not all(ids) or card.get('aria-labelledby', '').split() != ids or card.has_attr('aria-describedby'):
@@ -9591,6 +9594,13 @@ STATUS_LABELS = {
     "exploring": "Exploring",
     "none_identified": "None identified",
 }
+
+
+def status_label(jurisdiction: dict) -> str:
+    """The page's words for a status: "Established, acting" for the basis acting (owner, 3 Dec 2026, D1)."""
+    if jurisdiction.get("status_basis") == "acting":
+        return f"{STATUS_LABELS['established']}, acting"
+    return STATUS_LABELS[jurisdiction["status"]]
 
 
 def check_status_filter(page, data: dict) -> list[str]:

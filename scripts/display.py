@@ -495,7 +495,7 @@ def news_agreement_text(record, owner, pair):
 # by the News collector and the events download's news_kind classification.
 NEWS_KINDS = (
     {"kind": "status", "owners": "jurisdictions", "origin": "timeline", "date": "date",
-     "where": {"event": {"commitment", "proposed", "designated", "launched", "first_output", "exploration_started", "withdrawn", "closed"}},
+     "where": {"event": {"commitment", "proposed", "designated", "acting", "launched", "first_output", "exploration_started", "withdrawn", "closed"}},
      "text": news_timeline_text, "fields": ("description", "short", "date", "event"), "owner_fields": ()},
     {"kind": "mandate_or_name", "owners": "jurisdictions", "origin": "timeline", "date": "date",
      "where": {"event": {"mandate_changed", "named"}},

@@ -946,6 +946,13 @@
           "status_since": {
             "$ref": "#/$defs/date_or_partial"
           },
+          "status_basis": {
+            "enum": [
+              "government",
+              "acting"
+            ],
+            "description": "Generated, present unless the status is none_identified: what the status rests on. government: a government act in the timeline. acting: only for established, a state body meeting the acting conditions of the definition (dataset.method qualifying-body), with no government designation; it ends only with a government designation (basis government) or when a condition lapses (the acting event withdrawn). Added in 2.0.0."
+          },
           "status_latest_event": {
             "type": "string",
             "description": "Generated, only while the status is announced: the permanent ID of the latest surviving commitment or proposal event in this timeline since any closure (latest first possible day of its date, ties to the later event in timeline order). The page names it on the Status row's Latest line."
@@ -1584,6 +1591,13 @@
           },
           "status": {
             "$ref": "#/$defs/status"
+          },
+          "status_basis": {
+            "enum": [
+              "government",
+              "acting"
+            ],
+            "description": "Generated, present unless the status is none_identified: what the status rests on. government: a government act in the timeline. acting: only for established, a state body meeting the acting conditions of the definition (dataset.method qualifying-body), with no government designation; it ends only with a government designation (basis government) or when a condition lapses (the acting event withdrawn). Added in 2.0.0."
           },
           "announced": {
             "anyOf": [
