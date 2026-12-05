@@ -17,7 +17,7 @@ from scripts.published import publish
 
 
 ROOT = Path(__file__).resolve().parents[1]
-STATUS_KINDS = ("commitment", "proposed", "designated", "launched", "first_output", "exploration_started", "withdrawn", "closed")
+STATUS_KINDS = ("commitment", "proposed", "designated", "acting", "launched", "first_output", "exploration_started", "withdrawn", "closed")
 
 
 def union(*groups):

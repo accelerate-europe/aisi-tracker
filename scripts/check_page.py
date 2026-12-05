@@ -3887,7 +3887,7 @@ def expected_news_groups(data: dict) -> list[dict]:
     for jid, jurisdiction in jurisdictions.items():
         for event in sorted(jurisdiction.get("timeline", []), key=lambda e: e["id"]):
             if event["event"] not in {
-                "commitment", "proposed", "designated", "launched", "first_output",
+                "commitment", "proposed", "designated", "acting", "launched", "first_output",
                 "exploration_started", "withdrawn", "closed", "named", "mandate_changed",
             }:
                 continue
@@ -7174,6 +7174,8 @@ def check_first_screen(page, data: dict, theme_invariant: bool = True) -> list[s
     page.mouse.move(0, 0)
     page.evaluate("scrollTo(0, 0)")
     status = {j["id"]: j["status"] for j in data["jurisdictions"]}
+    said = {j["id"]: status_label(j) for j in data["jurisdictions"]}  # "Established, acting" for the basis acting
+    acting = {j["id"] for j in data["jurisdictions"] if j.get("status_basis") == "acting"}
     institute_names = expected_base_names(data)
     head_names = {j['id']: j['name'] + (', ' + institute_names[j['institute_id']] if j.get('institute_id') else '')
                   for j in data['jurisdictions']}
@@ -7249,11 +7251,12 @@ def check_first_screen(page, data: dict, theme_invariant: bool = True) -> list[s
             errors.append(f"first screen {label}: map dots differ from the region's states: extra {sorted({d[0] for d in dots} - {j['id'] for j in pool})}, missing {sorted({j['id'] for j in pool} - {d[0] for d in dots})}")
         for jid, cls, near, aria in dots:
             tokens = cls.split()  # "dot st-<status>" plus the drawing's own class (status-fill, status-ring, status-none)
-            if "dot" not in tokens or [t for t in tokens if t.startswith("st-")] != [f"st-{status[jid]}"]:
+            marks = [t for t in tokens if t.startswith("st-")]  # mark A draws an acting record as st-acting
+            if "dot" not in tokens or len(marks) != 1 or marks[0] not in {f"st-{status[jid]}"} | ({"st-acting"} if jid in acting else set()):
                 errors.append(f"first screen {label}: dot {jid} is drawn as {cls!r}, not its status {status[jid]}")
             if not near:
                 errors.append(f"first screen {label}: dot {jid} sits away from its country")
-            if not aria or not aria.endswith(", " + STATUS_LABELS[status[jid]]):
+            if not aria or not aria.endswith(", " + said[jid]):
                 errors.append(f"first screen {label}: dot {jid} lacks its accessible name and status")
         if region != "World":
             errors.extend(check_map_labels(page, f"{region} at {page.evaluate('innerWidth')}px", {j["id"]: j["name"] for j in pool if j["status"] != "none_identified"}))
@@ -9937,10 +9940,10 @@ def check_format_output(html: str, data: dict, cases: list[dict]) -> list[str]:
                 )
             elif key == "since":
                 # The card names the status before its date ("Established 9 Apr 2025"); the table column holds the date alone.
-                status = next(j["status"] for j in data["jurisdictions"] if j["id"] == jid)
+                record = next(j for j in data["jurisdictions"] if j["id"] == jid)
                 row = card.select_one(f'.row[data-track="{CARD_TRACKS[label]}"]')
                 actual = prose(row.select_one(".v .value-line")) if row else ""
-                matches = actual == f"{STATUS_LABELS[status]} {case[key]}"
+                matches = actual == f"{status_label(record)} {case[key]}"
                 actual = case[key] if matches else actual
             else:
                 matches = actual == page_currency(case[key])
@@ -10359,14 +10362,16 @@ def label_ladder_match_errors(data: dict, counts: dict[str, int]) -> list[str]:
 def check_label_ladder(page) -> list[str]:
     """Cards retain their accessible status and required labels."""
     data = checked_page_data(page)
-    result = page.evaluate("""selectors => {
+    acting = sorted(j["id"] for j in data["jurisdictions"] if j.get("status_basis") == "acting")
+    result = page.evaluate("""([selectors, acting]) => {
       const errors = [], visible = n => n.getClientRects().length > 0;
       const counts = Object.fromEntries(selectors.map(s => [s, [...document.querySelectorAll(s.replace(/:visible$/, ''))].filter(n => !s.endsWith(':visible') || visible(n)).length]));
       // A grouped card's accessible name includes its status after the state.
       for (const card of document.querySelectorAll('.statusgroup .card:not(.mini)')) {
         const said = card.querySelector(':scope > .top > .vh'), ids = (card.getAttribute('aria-labelledby') || '').split(' ');
         const want = ', ' + card.closest('.statusgroup').querySelector(':scope > h3 .smark > span').textContent.replace(/ \\(\\d+\\)$/, '');
-        if (!said || said.textContent !== want || !ids.includes(said.id)) errors.push(`card in a status group lacks its accessible status name: ${card.id}`);
+        const words = acting.includes(card.dataset.j) ? want + ', acting' : want;  // "Established, acting" (owner, 3 Dec 2026, D1)
+        if (!said || said.textContent !== words || !ids.includes(said.id)) errors.push(`card in a status group lacks its accessible status name: ${card.id}`);
       }
       // The EU entry's dated Status row says its status, so its title row shows none either; the accessible name keeps it.
       for (const card of document.querySelectorAll('.eu-level .card:not(.mini)')) {
@@ -10377,7 +10382,7 @@ def check_label_ladder(page) -> list[str]:
         if (!said || !shown || said.textContent !== ', ' + shown || !ids.includes(said.id)) errors.push(`the EU entry's accessible status ${said && said.textContent} does not match its Status row ${shown}`);
       }
       return {errors, counts};
-    }""", label_ladder_selectors(data))
+    }""", [label_ladder_selectors(data), acting])
     return label_ladder_match_errors(data, result["counts"]) + result["errors"]
 
 
