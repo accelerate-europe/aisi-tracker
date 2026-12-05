@@ -141,7 +141,7 @@ def test_currency_symbols_are_page_only_and_exports_keep_iso(site):
     full = load(site / "data/aisi.json")
     page = load(site / "data/page.json")
     root = site / f"api/v{full['dataset']['version'].split('.')[0]}"
-    with (site / "data/funding.csv").open(newline="") as stream:
+    with (site / "data/funding.csv").open(newline="", encoding="utf-8-sig") as stream:
         rows = {row["id"]: row for row in csv.DictReader(stream)}
     inputs = {record["id"]: record for institute in authored["institutes"] for record in institute.get("funding", [])}
     pages = {institute["id"]: institute for institute in page["institutes"]}

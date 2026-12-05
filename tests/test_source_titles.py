@@ -34,7 +34,7 @@ def test_source_titles_survive_json_and_csv_export(dataset, monkeypatch):
     build.main()
     exported = json.loads((build.DIST / "data/aisi.json").read_text())
     assert exported["sources"] == dataset["sources"]
-    with (build.DIST / "data/sources.csv").open(newline="", encoding="utf-8") as stream:
+    with (build.DIST / "data/sources.csv").open(newline="", encoding="utf-8-sig") as stream:
         rows = list(csv.DictReader(stream))
     assert rows[0]["title"] == source["title"]
     assert rows[0]["title_en"] == source["title_en"]

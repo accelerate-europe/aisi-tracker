@@ -108,7 +108,7 @@ def test_conversion_is_pure_and_published_consistently(dataset, monkeypatch):
     build.main()
     published = json.loads((build.DIST / "data/aisi.json").read_text())
     assert published["institutes"][0]["funding"][0]["eur_per_year_est"] == 10
-    with (build.DIST / "data/funding.csv").open() as stream:
+    with (build.DIST / "data/funding.csv").open(encoding="utf-8-sig") as stream:
         assert next(csv.DictReader(stream))["eur_per_year_est"] == "10"
 
 

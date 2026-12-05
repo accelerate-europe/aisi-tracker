@@ -1242,7 +1242,8 @@ def main() -> None:
             columns = list(rows[0]) if rows else EMPTY_COLUMNS.get(name)
             if columns is None:
                 continue
-            with (out / f"{name}.csv").open("w", newline="", encoding="utf-8") as f:
+            # A byte-order mark first, so spreadsheet programs read the UTF-8 (owner, 14 Nov 2026; breaking, 2.0.0).
+            with (out / f"{name}.csv").open("w", newline="", encoding="utf-8-sig") as f:
                 w = csv.DictWriter(f, fieldnames=columns)
                 w.writeheader()
                 w.writerows(rows)

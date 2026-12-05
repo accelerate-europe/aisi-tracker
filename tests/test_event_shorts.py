@@ -68,7 +68,7 @@ def test_event_short_exports_and_dictionary(dataset, monkeypatch):
     resources = {r["name"]: r for r in package["resources"]}
     dataset = build.export_dataset(dataset)
     for name in ("timeline", "events", "network_milestones"):
-        with (out / f"{name}.csv").open(newline="") as stream:
+        with (out / f"{name}.csv").open(newline="", encoding="utf-8-sig") as stream:
             reader = csv.DictReader(stream)
             columns = reader.fieldnames
             rows = list(reader)

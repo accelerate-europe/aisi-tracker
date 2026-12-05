@@ -154,7 +154,7 @@ def test_closest_body_download(closest, monkeypatch):
     monkeypatch.setattr(sys, "argv", ["build.py"])
     build.main()
     out = build.DIST / "data"
-    with (out / "closest_bodies.csv").open(newline="") as stream:
+    with (out / "closest_bodies.csv").open(newline="", encoding="utf-8-sig") as stream:
         rows = list(csv.DictReader(stream))
     assert rows == [
         {

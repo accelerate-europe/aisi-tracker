@@ -272,7 +272,7 @@ def llms_txt(published: dict) -> str:
     links = [
         ("Full dataset", "data/aisi.json", None, "every jurisdiction, AISI and source in one file"),
         ("Schema", "data/aisi.schema.json", None, "what each field means"),
-        ("Data package", "data/datapackage.json", None, "every download, including one CSV per table, with column descriptions"),
+        ("Data package", "data/datapackage.json", None, "every download, including one CSV per table (UTF-8 with a byte-order mark), with column descriptions"),
         ("Jurisdictions list", f"{api}/jurisdictions.json", None, "each jurisdiction's ID, name, status, status date and AISI ID"),
         ("One jurisdiction", f"{api}/jurisdictions/{{id}}.json", gb and f"{gb}.json",
          "the ID is the two-letter ISO 3166-1 code (GB for the UK, GR for Greece) or EU. Holds the jurisdiction (`record`), its AISI where there is one "

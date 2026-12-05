@@ -56,7 +56,7 @@ def test_funding_datapackage_preserves_numeric_eur_and_method_description(datase
     assert field["type"] == "number"
     assert "rounded to 6 significant figures: up for an upper-bound amount_qualifier, down for a lower bound, otherwise half up" in field["description"]
     assert "dataset.exchange_rates" in field["description"]
-    with (out / "funding.csv").open() as stream:
+    with (out / "funding.csv").open(encoding="utf-8-sig") as stream:
         assert next(csv.DictReader(stream))["eur_per_year_est"] == "1.25"
 
 
@@ -444,7 +444,7 @@ def test_csv_datapackage_columns_and_descriptions(dataset, monkeypatch):
     resources = {r["name"]: r for r in package["resources"] if r["format"] == "csv"}
     assert resources.keys() == tables.keys() == contract.keys()
     for name, resource in resources.items():
-        with (out / resource["path"]).open(newline="", encoding="utf-8") as stream:
+        with (out / resource["path"]).open(newline="", encoding="utf-8-sig") as stream:
             reader = csv.DictReader(stream)
             rows = list(reader)
             fields = resource["schema"]["fields"]
@@ -709,7 +709,8 @@ def test_empty_new_catalogues_have_headers_and_dictionaries(dataset, monkeypatch
     package = json.loads((out / "datapackage.json").read_text())
     resources = {r["name"]: r for r in package["resources"]}
     for name, columns in build.EMPTY_COLUMNS.items():
-        with (out / f"{name}.csv").open(newline="") as stream:
+        assert (out / f"{name}.csv").read_bytes().startswith("\ufeff".encode())  # the byte-order mark (2.0.0)
+        with (out / f"{name}.csv").open(newline="", encoding="utf-8-sig") as stream:
             reader = csv.DictReader(stream)
             assert reader.fieldnames == columns
             assert list(reader) == []

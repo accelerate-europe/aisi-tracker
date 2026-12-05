@@ -11855,7 +11855,9 @@ def interaction_pass(browser, base_url: str, dist: Path, data: dict, screenshots
             menu.get_attribute("open") is None,
             "CSV choice leaves Download open",
         )
-        csv_text = Path(download.value.path()).read_text()
+        csv_bytes = Path(download.value.path()).read_bytes()
+        require(csv_bytes.startswith("\ufeff".encode()), "table CSV lacks the byte-order mark the downloads carry")
+        csv_text = csv_bytes.decode("utf-8-sig")
         csv_rows = list(csv.DictReader(io.StringIO(csv_text)))
         for error in check_operating_output(
             page.content(), data, csv_rows
@@ -14063,7 +14065,7 @@ def expected_budget_ratios(record, jurisdiction, data):
 def check_budget_ratio_downloads(dist: Path, data: dict) -> list[str]:
     """Per person and share of GDP in aisi.json and funding.csv equal the oracle on a state's compared record, and appear nowhere else."""
     jurisdictions = {j["id"]: j for j in data["jurisdictions"]}
-    rows = {(r["institute_id"], r["id"]): r for r in csv.DictReader(io.StringIO((dist / "data/funding.csv").read_text(encoding="utf-8")))}
+    rows = {(r["institute_id"], r["id"]): r for r in csv.DictReader(io.StringIO((dist / "data/funding.csv").read_text(encoding="utf-8-sig")))}
     errors, compared = [], 0
     for inst in data["institutes"]:
         jurisdiction = jurisdictions[inst["jurisdiction_id"]]

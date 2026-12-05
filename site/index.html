@@ -4642,7 +4642,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     $("world-csv").addEventListener("click", function () {
       var lines = [["id", "name", "kind", "un_region", "un_subregion", "status", "since", "operational", "budget", "staff", "network", "institute", "last_checked", "check_method", "summary"].join(",")];
       shown.forEach(function (r) { var j = r.j; lines.push([j.id, j.name, j.kind, r.cont, r.region, j.status, r.x.since, r.x.operational, r.x.budget, r.x.staff, r.x.network, r.inst, j.check.last_checked, j.check.method, j.summary].map(csvCell).join(",")); });
-      saveText("aisi-states-" + m.version + ".csv", lines.join("\n") + "\n", "text/csv");
+      saveText("aisi-states-" + m.version + ".csv", "\ufeff" + lines.join("\n") + "\n", "text/csv"); // a byte-order mark, as in the downloads
       $("world-download").open = false; $("world-download").querySelector("summary").focus();
     });
 

@@ -241,7 +241,7 @@ def test_empty_activity_export_keeps_its_dictionary(dataset, monkeypatch):
     monkeypatch.setattr(sys, "argv", ["build.py"])
     build.main()
     out = build.DIST / "data"
-    with (out / "known_activity.csv").open() as stream:
+    with (out / "known_activity.csv").open(encoding="utf-8-sig") as stream:
         csv_file = csv.DictReader(stream)
         assert csv_file.fieldnames == [
             "id",
