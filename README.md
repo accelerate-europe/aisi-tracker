@@ -6,7 +6,7 @@ This tracker shows which states have an AI Security Institute (AISI) and, where 
 
 <!-- definition:start -->
 
-We count a body as an AI Security Institute (AISI) if a national government or an international organisation, such as the EU, has tasked it with testing general-purpose or frontier AI models for their capabilities and risks, or has named it its AI safety institute or its AI security institute. Being a regulator, certification body or cyber security agency is not enough on its own. A state body that a government text names, that says in its own text or its parent's that it is or serves as its country's AI safety or AI security institute, and that public texts show testing such models or holding an agreement with a developer to test them counts as acting, until a government designates an institute or one of these conditions lapses. [What counts](https://aisi.accelerate-europe.org/method.html#qualifying-body)
+We count a body as an AI Security Institute (AISI) if a national government or an international organisation, such as the EU, has tasked it with testing general-purpose or frontier AI models for their capabilities and risks, or has named it its AI safety institute or its AI security institute. Being a regulator, certification body or cyber security agency is not enough on its own. We also count a state body, marked acting, if a government text names it, it or its parent says it is or serves as its country's AI safety or AI security institute, and public texts show it testing such models or holding an agreement with a developer to test them. It stays acting until a government designates an institute or one of these conditions lapses. [What counts](https://aisi.accelerate-europe.org/method.html#qualifying-body)
 
 <!-- definition:end -->
 
