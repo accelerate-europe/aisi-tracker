@@ -1299,7 +1299,10 @@ def main() -> None:
         (build / "sitemap.xml").write_text(sitemap_xml(d, built), encoding="utf-8")
         (build / "robots.txt").write_text(robots_txt(), encoding="utf-8")
         # The last major's API, unchanged and outside the sitemap (stability policy; scripts/frozen_api.py).
-        unpack_frozen(d, build)
+        try:
+            unpack_frozen(d, build)
+        except (OSError, RuntimeError, ValueError) as exc:  # a failed fetch or a changed copy: no fallback
+            fail([str(exc)])
         if target.exists():
             shutil.rmtree(target)
         shutil.move(str(build), target)
