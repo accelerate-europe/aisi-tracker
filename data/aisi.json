@@ -12772,7 +12772,17 @@
     {
       "id": "VU",
       "name": "Vanuatu",
-      "related_bodies": [],
+      "related_bodies": [
+        {
+          "name": "Department of Communications and Digital Transformation",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "vu-dt-act-2025"
+          ],
+          "kind": "other",
+          "id": "related_bodies-ee1a3672dad05a60a16f1c7493f8652e"
+        }
+      ],
       "next_check": {
         "date": "2027-04-30",
         "reason": "Whether a national AI strategy or any national AI evaluation body is adopted."
@@ -12862,7 +12872,30 @@
         "un-m49",
         "wikidata-jurisdiction-identifiers"
       ],
-      "claims": []
+      "claims": [
+        {
+          "id": "claims-b80311396e894e5dbd3ae5e7389b1061",
+          "kind": "function",
+          "code": "adoption",
+          "basis": "mandate",
+          "body_id": "related_bodies-ee1a3672dad05a60a16f1c7493f8652e",
+          "text": "The Digital Transformation Act 2025 tasks it with promoting the research, development and responsible adoption of emerging digital technologies, including AI.",
+          "source_ids": [
+            "vu-dt-act-2025"
+          ]
+        },
+        {
+          "id": "claims-d716bc51bfbf43dea1bcef81db1a7d39",
+          "kind": "development",
+          "code": "public_body",
+          "date": "2025-12-17",
+          "act": "the Digital Transformation Act No. 42 of 2025 came into force",
+          "text": "gives the Department of Communications and Digital Transformation the function to develop and enforce national ICT standards, data governance, cybersecurity and AI frameworks",
+          "source_ids": [
+            "vu-dt-act-2025"
+          ]
+        }
+      ]
     },
     {
       "id": "WS",
@@ -133413,7 +133446,107 @@
         "text_sha256": "67784e4dcd54ca0fda51bb9e10e25d6a2b3ce90d8f24a24769ad36d0513167d7",
         "text_scheme": 1
       },
-      "excerpts": []
+      "excerpts": [
+        {
+          "text": "Department means the Department of Communications and Digital Transformation;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "VU"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ee1a3672dad05a60a16f1c7493f8652e"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-02"
+        },
+        {
+          "text": "to promote research, development, and responsible adoption of emerging digital technologies, including AI, data analytics, automation, and innovation frameworks;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "VU"
+              },
+              "claims",
+              {
+                "id": "claims-b80311396e894e5dbd3ae5e7389b1061"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-02",
+          "anchors": [
+            {
+              "text": "The Department has the following functions:",
+              "kind": "heading"
+            },
+            {
+              "text": "Department means the Department of Communications and Digital Transformation;",
+              "kind": "definition"
+            }
+          ]
+        },
+        {
+          "text": "Assent: Commencement: 12/12/2025 17/12/2025",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "VU"
+              },
+              "claims",
+              {
+                "id": "claims-d716bc51bfbf43dea1bcef81db1a7d39"
+              },
+              "act"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "VU"
+              },
+              "claims",
+              {
+                "id": "claims-d716bc51bfbf43dea1bcef81db1a7d39"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-02"
+        },
+        {
+          "text": "to develop and enforce national ICT standards, data governance, cybersecurity, and Artificial Intelligence (AI) frameworks;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "VU"
+              },
+              "claims",
+              {
+                "id": "claims-d716bc51bfbf43dea1bcef81db1a7d39"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-02",
+          "anchors": [
+            {
+              "text": "The Department has the following functions:",
+              "kind": "heading"
+            },
+            {
+              "text": "Department means the Department of Communications and Digital Transformation;",
+              "kind": "definition"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "vu-pmo-newsletter-2024-11",
