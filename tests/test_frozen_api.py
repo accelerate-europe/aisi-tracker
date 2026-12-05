@@ -117,3 +117,23 @@ def test_a_truncated_response_is_retried_then_reported(monkeypatch):
     with pytest.raises(http.client.HTTPException):
         frozen_api.download("https://example.invalid/api/v1/index.json")
     assert len(calls) == 3
+
+
+def test_the_sitemap_check_leaves_out_the_frozen_api_and_nothing_else(tmp_path):
+    from scripts import check_page
+
+    for page in ("index.html", "method.html", "api/v2/index.html", "api/v1/index.html"):
+        (tmp_path / page).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / page).write_text("<html></html>")
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data/aisi.json").write_text(json.dumps({"dataset": {"version": "2.0.0-dev"}}))
+    (tmp_path / "robots.txt").write_text("User-agent: *\nAllow: /\n")
+
+    def sitemap(*paths):
+        locs = "".join(f"<url><loc>https://example.org/{p}</loc></url>" for p in paths)
+        (tmp_path / "sitemap.xml").write_text(f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{locs}</urlset>')
+        return [e for e in check_page.check_crawl_files(tmp_path) if e.startswith("sitemap.xml")]
+
+    assert sitemap("", "method.html", "api/v2/") == []
+    assert sitemap("", "method.html", "api/v2/", "api/v1/")
+    assert sitemap("", "method.html")

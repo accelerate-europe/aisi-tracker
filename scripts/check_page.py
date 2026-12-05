@@ -41,6 +41,7 @@ from bs4 import BeautifulSoup, Comment, NavigableString
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from agent_files import AI_CRAWLERS  # noqa: E402
+from frozen_api import frozen_roots  # noqa: E402
 from browser_lock import browser_slot, lock_path  # noqa: E402
 from host_checks import INSTALL_CHROME, chrome_problem as missing_chrome, default_jobs as host_default_jobs, jobs_problem, memory_gib, playwright_version  # noqa: E402
 from display import GENERIC_FIELDS, money, record_sources as entry_sources  # noqa: E402
@@ -1618,9 +1619,12 @@ def check_crawl_files(dist: Path) -> list[str]:
     locs = [loc.text or "" for loc in root.iter(f"{ns}loc")]
     site = min(locs, key=len) if locs else ""
     pages = {"" if p == dist / "index.html" else p.relative_to(dist).as_posix().removesuffix("index.html") for p in dist.rglob("*.html")} - {"404.html"}
+    # The previous major's frozen API is served but never listed (stability policy; scripts/frozen_api.py).
+    version = json.loads((dist / "data/aisi.json").read_text(encoding="utf-8"))["dataset"]["version"]
+    pages = {page for page in pages if not any(page.startswith(root) for root in frozen_roots(version))}
     listed = [loc[len(site):] for loc in locs if loc.startswith(site)]
     if not site.endswith("/") or len(listed) != len(locs) or sorted(listed) != sorted(pages):
-        errors.append(f"sitemap.xml: expected the HTML pages {sorted(pages)} except 404.html once under one address, got {sorted(locs)}")
+        errors.append(f"sitemap.xml: expected the HTML pages {sorted(pages)} except 404.html and the frozen API once under one address, got {sorted(locs)}")
     try:
         robots = (dist / "robots.txt").read_text(encoding="utf-8")
     except OSError:

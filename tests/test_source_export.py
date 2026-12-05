@@ -214,7 +214,7 @@ def test_markdown_scan_reports_git_errors_other_than_missing_checkout(
 
 
 def test_build_check_works_from_source_export(tmp_path, monkeypatch):
-    for folder in ("scripts", "data", "schema"):
+    for folder in ("scripts", "data", "schema", "frozen"):  # frozen/: the old major's API manifest (2.0.0)
         shutil.copytree(
             ROOT / folder,
             tmp_path / folder,
