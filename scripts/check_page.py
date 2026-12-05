@@ -1934,7 +1934,7 @@ def check_citation_ends(soup) -> list[str]:
                 or (n.name == "li" or "pname" in n.get("class", [])) and n.find_parent(class_="value-aside")  # each item and name in a block under a value ends its own citations
                 or "member-names" in n.get("class", [])
                 or n.has_attr("data-record")
-                or bool(set(n.get("class", [])) & {"v", "fund-figure", "fund-value", "fund-context", "activity-clause", "activity-since", "claim-text", "value-aside"})  # compact figures and claim sentences have their own boundary, before qualifiers or Quote; so has every block under a value (value-aside)
+                or bool(set(n.get("class", [])) & {"v", "fund-figure", "fund-value", "fund-context", "activity-clause", "activity-since", "claim-text", "value-aside", "related-funding-item"})  # compact figures and claim sentences have their own boundary, before qualifiers or Quote; so has every block under a value (value-aside) and each Related funding record
             )
         )
         if host:
