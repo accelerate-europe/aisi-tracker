@@ -33099,34 +33099,6 @@
         },
         {
           "kind": "not_institute_specific",
-          "amount": 81200000,
-          "currency": "EUR",
-          "period": "2027 government draft budget",
-          "description": "EUR 81.2m in the 2027 government draft for the BMDS budget title Souveräne Dateninfrastruktur, Datenverfügbarkeit und Künstliche Intelligenz (2401 686 12), from which the institute is to be funded in 2027; the line is broader than the institute.",
-          "source_ids": [
-            "de-bt-wa-153-2026",
-            "de-hib-653-2026",
-            "de-bt-8727-2026",
-            "de-bt-9061-2026",
-            "de-bmf-2027-draft-pr"
-          ],
-          "confidence": "high",
-          "commitment": "proposed",
-          "funding_source": "national_government",
-          "decision_date": "2026-07-06",
-          "annual_amount": 81200000,
-          "annual_basis": "Proposed 2027 amount for the whole budget title in the government draft; broader than the institute and not adopted funding or expenditure. The institute's share is not stated.",
-          "annual_basis_code": "other",
-          "annual_period": {
-            "start": "2027-01-01",
-            "end": "2027-12-31"
-          },
-          "notes": "The government's written answer of 5 October 2026 names the title as the institute's 2027 funding source, and says organisational and budget questions that shape staffing are still being settled within government. The amount for the title is from the Bundestag press service's summary of the draft (2026: EUR 89m), which gives the title by name; the title number is from the written answer. The answer of 19 October 2026 leaves budget questions under discussion. The Budget Committee's decisions of 20 November 2026 replace this draft amount; the amount as passed is listed separately.",
-          "coverage": "not_institute_specific",
-          "id": "funding-4d2b8e6f1a3c47d9b5e0c8a2f6d1b937"
-        },
-        {
-          "kind": "not_institute_specific",
           "amount": 68473000,
           "currency": "EUR",
           "period": "2027 federal budget as passed by the Bundestag",
@@ -33134,7 +33106,10 @@
           "source_ids": [
             "de-bt-9061-2026",
             "de-br-687-2026",
-            "de-bt-wa-153-2026"
+            "de-bt-wa-153-2026",
+            "de-hib-653-2026",
+            "de-bt-8727-2026",
+            "de-bmf-2027-draft-pr"
           ],
           "confidence": "high",
           "commitment": "adopted",
@@ -33147,7 +33122,7 @@
             "start": "2027-01-01",
             "end": "2027-12-31"
           },
-          "notes": "The Budget Committee's decisions of 20 November 2026 (printed paper 21/9061, p. 325) set the title at EUR 68,473 thousand against EUR 81,212 thousand in the draft. The Bundestag passed the 2027 budget law on 27 November 2026 with the budget sections as the committee recommended; the Bundesrat's deadline for its second passage is 18 December 2026, and the law had not been promulgated when checked. The government's written answer of 5 October 2026 names the title as the institute's 2027 funding source.",
+          "notes": "The Budget Committee's decisions of 20 November 2026 (printed paper 21/9061, p. 325) set the title at EUR 68,473 thousand against EUR 81,212 thousand in the draft. The Bundestag passed the 2027 budget law on 27 November 2026 with the budget sections as the committee recommended; the Bundesrat's deadline for its second passage is 18 December 2026, and the law had not been promulgated when checked. The government's written answer of 5 October 2026 names the title as the institute's 2027 funding source and says organisational and budget questions that shape staffing are still being settled within government; its answer of 19 October 2026 leaves budget questions under discussion. The government draft, adopted by the cabinet on 6 July 2026, had EUR 81.2m for the title (2026: EUR 89m), as the Bundestag press service's summary of the draft gives it.",
           "coverage": "not_institute_specific",
           "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
         }
@@ -119026,39 +119001,6 @@
               },
               "funding",
               {
-                "id": "funding-4d2b8e6f1a3c47d9b5e0c8a2f6d1b937"
-              },
-              "description"
-            ],
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
-                "id": "funding-4d2b8e6f1a3c47d9b5e0c8a2f6d1b937"
-              },
-              "notes"
-            ],
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
-                "id": "funding-4d2b8e6f1a3c47d9b5e0c8a2f6d1b937"
-              },
-              "period"
-            ],
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
                 "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
               },
               "description"
@@ -119080,28 +119022,6 @@
         {
           "text": "2401 686 12",
           "supports": [
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
-                "id": "funding-4d2b8e6f1a3c47d9b5e0c8a2f6d1b937"
-              },
-              "description"
-            ],
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
-                "id": "funding-4d2b8e6f1a3c47d9b5e0c8a2f6d1b937"
-              },
-              "notes"
-            ],
             [
               "institutes",
               {
@@ -119139,7 +119059,7 @@
               },
               "funding",
               {
-                "id": "funding-4d2b8e6f1a3c47d9b5e0c8a2f6d1b937"
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
               },
               "notes"
             ]
@@ -119164,17 +119084,6 @@
         {
           "text": "Antwort des Parlamentarischen Staatssekretärs Thomas Jarzombek vom 5. Oktober 2026",
           "supports": [
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
-                "id": "funding-4d2b8e6f1a3c47d9b5e0c8a2f6d1b937"
-              },
-              "notes"
-            ],
             [
               "institutes",
               {
@@ -119211,7 +119120,7 @@
               },
               "funding",
               {
-                "id": "funding-4d2b8e6f1a3c47d9b5e0c8a2f6d1b937"
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
               },
               "notes"
             ]
@@ -119265,29 +119174,7 @@
               },
               "funding",
               {
-                "id": "funding-4d2b8e6f1a3c47d9b5e0c8a2f6d1b937"
-              },
-              "amount"
-            ],
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
-                "id": "funding-4d2b8e6f1a3c47d9b5e0c8a2f6d1b937"
-              },
-              "annual_amount"
-            ],
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
-                "id": "funding-4d2b8e6f1a3c47d9b5e0c8a2f6d1b937"
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
               },
               "description"
             ],
@@ -119298,7 +119185,7 @@
               },
               "funding",
               {
-                "id": "funding-4d2b8e6f1a3c47d9b5e0c8a2f6d1b937"
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
               },
               "notes"
             ]
@@ -119316,62 +119203,22 @@
               },
               "funding",
               {
-                "id": "funding-4d2b8e6f1a3c47d9b5e0c8a2f6d1b937"
-              },
-              "period"
-            ],
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
-                "id": "funding-4d2b8e6f1a3c47d9b5e0c8a2f6d1b937"
-              },
-              "commitment"
-            ],
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
-                "id": "funding-4d2b8e6f1a3c47d9b5e0c8a2f6d1b937"
-              },
-              "annual_basis"
-            ],
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
-                "id": "funding-4d2b8e6f1a3c47d9b5e0c8a2f6d1b937"
-              },
-              "annual_period"
-            ]
-          ],
-          "accessed": "2026-10-24"
-        },
-        {
-          "text": "Für das Bundesministerium für Digitales und Staatsmodernisierung (BMDS) sind im Regierungsentwurf für den Bundeshaushalt 2027 Ausgaben in Höhe von rund 1,44 Milliarden Euro vorgesehen.",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
-                "id": "funding-4d2b8e6f1a3c47d9b5e0c8a2f6d1b937"
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
               },
               "description"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "notes"
             ]
           ],
-          "gloss": "The government draft federal budget for 2027 provides expenditure of around €1.44 billion for the Federal Ministry for Digitalisation and State Modernisation (BMDS).",
           "accessed": "2026-10-24"
         }
       ],
@@ -120433,17 +120280,6 @@
               "notes"
             ],
             [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
-                "id": "funding-4d2b8e6f1a3c47d9b5e0c8a2f6d1b937"
-              },
-              "notes"
-            ],
-            [
               "jurisdictions",
               {
                 "id": "DE"
@@ -120481,17 +120317,6 @@
               "funding",
               {
                 "id": "funding-ec218d998f89595bba604d03e1c3f308"
-              },
-              "notes"
-            ],
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
-                "id": "funding-4d2b8e6f1a3c47d9b5e0c8a2f6d1b937"
               },
               "notes"
             ],
@@ -120537,23 +120362,23 @@
               "notes"
             ],
             [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
-                "id": "funding-4d2b8e6f1a3c47d9b5e0c8a2f6d1b937"
-              },
-              "notes"
-            ],
-            [
               "jurisdictions",
               {
                 "id": "DE"
               },
               "next_check",
               "reason"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "notes"
             ]
           ],
           "accessed": "2026-11-02"
@@ -120619,17 +120444,6 @@
               "funding",
               {
                 "id": "funding-ec218d998f89595bba604d03e1c3f308"
-              },
-              "notes"
-            ],
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
-                "id": "funding-4d2b8e6f1a3c47d9b5e0c8a2f6d1b937"
               },
               "notes"
             ]
@@ -120745,6 +120559,24 @@
               "reason"
             ]
           ],
+          "accessed": "2026-11-02"
+        },
+        {
+          "text": "vom 19. Oktober 2026 übermittelt",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "notes"
+            ]
+          ],
+          "gloss": "(the answer was) sent on 19 October 2026",
           "accessed": "2026-11-02"
         }
       ],
@@ -136292,17 +136124,6 @@
               },
               "funding",
               {
-                "id": "funding-4d2b8e6f1a3c47d9b5e0c8a2f6d1b937"
-              },
-              "notes"
-            ],
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
                 "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
               },
               "coverage"
@@ -136446,17 +136267,6 @@
               "funding",
               {
                 "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
-              },
-              "notes"
-            ],
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
-                "id": "funding-4d2b8e6f1a3c47d9b5e0c8a2f6d1b937"
               },
               "notes"
             ]
@@ -136838,20 +136648,9 @@
               },
               "funding",
               {
-                "id": "funding-4d2b8e6f1a3c47d9b5e0c8a2f6d1b937"
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
               },
-              "decision_date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
-                "id": "funding-4d2b8e6f1a3c47d9b5e0c8a2f6d1b937"
-              },
-              "commitment"
+              "notes"
             ]
           ],
           "accessed": "2026-12-05"
@@ -136867,9 +136666,9 @@
               },
               "funding",
               {
-                "id": "funding-4d2b8e6f1a3c47d9b5e0c8a2f6d1b937"
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
               },
-              "decision_date"
+              "notes"
             ]
           ],
           "accessed": "2026-12-05"
