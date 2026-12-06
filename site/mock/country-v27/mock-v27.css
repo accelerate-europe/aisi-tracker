@@ -34,3 +34,8 @@
   .cp-fn thead th { position: sticky; top: calc(var(--secnav-height) + var(--cp-nav-h, var(--hit))); z-index: 2; background: var(--ground); font: var(--type-meta); }
   .cp-fn .cp-ownwords { font-size: .75em; }
 }
+
+
+@media (max-width: 40rem) {
+  .cp-fn .cp-ownwords { white-space: normal; display: block; line-height: 1.1; overflow-wrap: anywhere; font-size: .65em; }
+}
