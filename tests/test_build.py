@@ -213,6 +213,19 @@ def test_glossary_known_jurisdictions_and_shared_expansion(dataset):
     assert build.check_consistency(dataset) == []
 
 
+@pytest.mark.parametrize(("name", "name_en", "fails"), [
+    ("Secrétariat général", "General Secretariat for Defence and National Security (SGDSN)", False),  # the glossary's name, its country tag aside
+    ("Secrétariat général", "Secretariat-General for Defence and National Security (SGDSN)", True),
+    ("Secrétariat général (SGDSN)", "Secretariat-General for Defence and National Security", True),  # the acronym on the original
+    ("Secrétariat général", "Secretariat-General for Defence and National Security", False),  # no acronym: not linked
+])
+def test_glossary_names_match_records(name, name_en, fails):
+    data = {"dataset": {"glossary": {"SGDSN": "General Secretariat for Defence and National Security (France)", "AISI": "AI Security Institute. Our term."}},
+            "jurisdictions": [{"id": "FR", "related_bodies": [{"id": "b", "name": name, "name_en": name_en}]}],
+            "institutes": [{"id": "in", "jurisdiction_id": "IN", "name": "IndiaAI Safety Institute", "acronym": "AISI"}]}  # the tracker's own term
+    assert bool(build.check_glossary_names(data)) == fails
+
+
 @pytest.mark.parametrize(("dates", "ordered"), [
     (["2024", "2024-01", "2024-01-01"], True),
     (["2024-01-01", "2024", "2024-01"], True),
