@@ -1288,3 +1288,22 @@ def test_partners_without_acronym_sort_ties_by_authored_order():
         "np-test-bb",
         "np-test-z",
     ]
+
+
+@pytest.mark.parametrize(("hows", "fails"), [
+    # The DE kind: one shared fact restated around the other member's name.
+    (["Forms the virtual nucleus with Beta in a first phase, taking on security.", "Forms the virtual nucleus with Alpha in a first phase, taking on safety."], True),
+    # A group-list source: identical hows are one true relation, which the page shows once.
+    (["Is listed among the institute's partners.", "Is listed among the institute's partners."], False),
+    (["Takes on the security side of the division of tasks with Beta.", "Takes on the safety side of the division of tasks with Alpha."], False),
+    # Overlapping names and a name holding punctuation are masked whole, before clauses are split.
+    (["Forms the virtual nucleus with Beta in a first phase, taking on security.", "Forms the virtual nucleus with Alpha, Inc. in a first phase, taking on safety."], True),
+    (["Forms the virtual nucleus with Beta in a first phase, taking on security.", "Forms the virtual nucleus with Alpha in a first phase, taking on safety."], True),
+    # A name's closing full stop is part of the name, never a sentence break that detaches distinct verbs.
+    (["Audits Beta AI systems for public services.", "Develops Alpha, Inc. AI systems for public services."], False),
+])
+def test_partner_hows_do_not_restate_a_shared_fact(hows, fails):
+    names = ("Alpha", "Beta")
+    entries = [{"id": f"np-{n}", "name": name, "how": how} for n, (name, how) in enumerate(zip(names, hows))]
+    entries[0]["name_en"] = "Alpha, Inc."  # overlaps "Alpha" in the other test cases' masking
+    assert bool(row_checks.shared_how_errors([{"id": "x", "national_partners": {"entries": entries}}])) == fails

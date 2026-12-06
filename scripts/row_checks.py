@@ -104,6 +104,48 @@ def required_row_pointers(d: dict) -> set[str]:
     return required
 
 
+SHARED_CLAUSE_WORDS = 4  # shorter clauses ("with the institute") repeat by nature
+
+
+def how_clauses(how: str, names: set[str]) -> set[str]:
+    """A how text's sentences and clauses, case-folded, with the institute's partner names masked."""
+    found = set()
+    text = how
+    if names:  # one pass, longest name first, before splitting: a name may hold punctuation ("Alpha, Inc.")
+        # A name ending in a full stop ("Inc.") takes it along, so a sentence ending on such a name runs into the next:
+        # a possible miss, never a false refusal (no partner name ends so as of 6 Dec 2026).
+        alternatives = "|".join(re.escape(n) for n in sorted(names, key=len, reverse=True))
+        text = re.sub(r"(?<!\w)(?:" + alternatives + r")(?!\w)", "\0", how, flags=re.IGNORECASE)
+    text = text.casefold()
+    for sentence in re.split(r"(?<=[.!?])\s+", text):
+        for part in [sentence, *re.split(r",\s+|;\s+", sentence)]:
+            text = re.sub(r"\s+", " ", re.sub(r"[^\w\0 ]", " ", part)).replace("\0", "<body>").strip()
+            if len(text.split()) >= SHARED_CLAUSE_WORDS:
+                found.add(text)
+    return found
+
+
+def shared_how_errors(institutes: list[dict]) -> list[str]:
+    """Each partner's how says its own part; a fact about several partners lives once, where the record holds it (a
+    claim, the legal form), not restated in each how around the other's name. Identical hows pass: a source naming a
+    group gives each body the same relation, and the page shows such entries as one group line (hub, 6 Dec 2026)."""
+    errors = []
+    for institute in institutes:
+        entries = (institute.get("national_partners") or {}).get("entries", [])
+        names = {n for e in entries for n in (e.get("name"), e.get("name_en"), e.get("acronym")) if n}
+        holders: dict[str, list[dict]] = {}
+        for entry in entries:
+            for clause in how_clauses(entry["how"], names):
+                holders.setdefault(clause, []).append(entry)
+        for clause, held in sorted(holders.items()):
+            if len({entry["how"] for entry in held}) > 1:
+                errors.append(
+                    f"{institute['id']}: partners {', '.join(e['id'] for e in held)} restate {clause!r} in different hows; "
+                    "keep each partner's own part and state the shared fact once"
+                )
+    return errors
+
+
 def check_rows(d: dict) -> list[str]:
     """Cross-field checks JSON Schema cannot express; shape and states are the schema's."""
     errors: list[str] = []
@@ -229,6 +271,7 @@ def check_rows(d: dict) -> list[str]:
             label = with_aside(partner_name(entry), entry["what"])
             if DOUBLED_PARENTHESES.search(label):
                 errors.append(f"{where}: the card label doubles its parentheses: {label!r}")
+    errors += shared_how_errors(institutes)
     if any(authored.values()):
         relation_vocabulary = set(vocabularies.get("partner_relation", {}))
         if relation_vocabulary != set(RELATIONS):

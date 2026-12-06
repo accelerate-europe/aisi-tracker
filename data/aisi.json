@@ -33445,7 +33445,7 @@
             "what": "federal information security agency",
             "relation": "member",
             "cyber_agency": true,
-            "how": "Forms the institute's virtual nucleus with BNetzA in a first phase, taking on the cybersecurity side of the division of tasks.",
+            "how": "Takes on the cybersecurity side of the institute's division of tasks with BNetzA.",
             "source_ids": [
               "de-bmds",
               "de-bsi-aisi",
@@ -33459,7 +33459,7 @@
             "acronym": "BNetzA",
             "what": "federal network agency",
             "relation": "member",
-            "how": "Forms the institute's virtual nucleus with BSI in a first phase, taking on the safety side of the division of tasks.",
+            "how": "Takes on the safety side of the institute's division of tasks with BSI.",
             "source_ids": [
               "de-bmds",
               "de-bsi-aisi"
@@ -41884,7 +41884,7 @@
             "acronym": "MCMC",
             "what": "communications and multimedia commission",
             "relation": "planned",
-            "how": "Is to sit with the AI Trust Function on a committee supporting the Ministry of Digital as lead, and to collaborate on AI risk communications.",
+            "how": "Is to collaborate with the AI Trust Function on communicating how emerging AI risks are mitigated.",
             "source_ids": [
               "my-aisafe-overview",
               "my-plan-2026"
