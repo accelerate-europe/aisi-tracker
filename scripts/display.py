@@ -208,11 +208,15 @@ AMOUNT_PREFIX = {
 
 
 def original_amount(record, annual):
-    """The stated-currency annual figure beside its EUR conversion: " (USD 9.1m)"."""
+    """The stated-currency annual figure beside its EUR conversion: " (USD 9.1m)". A yearly average of a multi-year
+    amount is our estimate in its own currency too, so its bracket carries ~ (" (~GBP 90m)"), unless a stated qualifier
+    already hedges the figure (one hedge per figure; dataset.method currency-rounding)."""
     currency, stated = record.get("currency"), record.get("annual_amount")
     if not annual or not currency or currency == "EUR" or stated is None:
         return ""
-    return f" ({currency} {money(round2(stated, record.get('amount_qualifier')))})"
+    bound = record.get("amount_qualifier")
+    marker = "~" if record.get("annual_basis_code") == "period_mean" and not AMOUNT_PREFIX.get(bound) else ""
+    return f" ({marker}{currency} {money(round2(stated, bound))})"
 
 
 def display_annual_amount(record, rates):

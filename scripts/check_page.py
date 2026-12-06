@@ -10549,7 +10549,10 @@ def check_funding_bars(page, data: dict, expected_ids=None) -> list[str]:
         bracket = ""
         if currency and currency != "EUR" and stated is not None:
             kept = half_up_two(stated, funding.get("amount_qualifier"))
-            bracket = f" ({page_amount(currency, short_amount(kept))})"  # the stated amount, rounded: no ~
+            # The stated amount, rounded, carries no ~; a yearly average of a multi-year amount is ours in its own
+            # currency too and carries ~, unless a stated qualifier hedges the figure (one hedge per figure).
+            ours = funding.get("annual_basis_code") == "period_mean" and funding.get("amount_qualifier") not in {"about", "at_least", "at_most", "nearly", "more_than", "less_than"}
+            bracket = f" ({'~' if ours else ''}{page_amount(currency, short_amount(kept))})"
         detail_figure = page.locator(f'.fund-detail[data-institute="{institute["id"]}"] .fund-budget-summary strong').inner_text()
         if (bracket and not detail_figure.endswith(bracket)) or (not bracket and "(" in detail_figure):
             errors.append(f"{jid}: original-currency figure differs from the data in the opened records")

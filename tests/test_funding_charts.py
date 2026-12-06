@@ -212,7 +212,7 @@ def test_chart_period_uses_the_cards_and_records_formatter(period, basis, expect
 
 @pytest.mark.parametrize("commitment", ["adopted", "announced"])
 @pytest.mark.parametrize("bound,value,figure,words", [
-    (None, "~EUR 110m (GBP 90m)", "~EUR 110m", ""),
+    (None, "~EUR 110m (~GBP 90m)", "~EUR 110m", ""),  # a period mean is our estimate in both currencies
     ("about", "about EUR 110m (GBP 90m)", "about EUR 110m", ", about"),
     ("at_least", "at least EUR 110m (GBP 90m)", "EUR 110m+", ", at least"),
     ("at_most", "up to EUR 110m (GBP 90m)", "up to EUR 110m", ", up to"),
