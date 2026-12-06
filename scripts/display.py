@@ -785,7 +785,8 @@ def check_news_required(data):
 
     First-output events and newer credited outputs use generated wording. Older developments
     outside both selections may keep their template or timeline short. Every shown line,
-    generated or authored, stays within NEWS_MAX_WORDS words. method_checks checks quote bindings.
+    generated or authored, and every generated line, shown or not, stays within NEWS_MAX_WORDS words.
+    method_checks checks quote bindings.
     """
     jurisdictions, institutes = data.get("jurisdictions", []), data.get("institutes", [])
     owners = {"timeline": {j["id"]: j for j in jurisdictions}, "funding": {i["id"]: i for i in institutes}, "agreements": {i["id"]: i for i in institutes}}
@@ -805,6 +806,16 @@ def check_news_required(data):
                     errors.append(f"{identity}: shown in {where} without an authored news line bound to a quote; write one ({NEWS_RULE})")
             if len(words := text.split()) > NEWS_MAX_WORDS:
                 errors.append(f"{identity}: News line has {len(words)} words, over the limit of {NEWS_MAX_WORDS}; shorten it ({NEWS_RULE})")
+    # A generated line has no author to shorten it when it comes into view, so every one is held to the limit now:
+    # each first-output line and each credited output's Latest line, shown or not.
+    by_source = {source["id"]: source for source in data.get("sources", [])}
+    generated = [(f"timeline:{j['id']}:{e['id']}", e["description"]) for j in jurisdictions for e in j.get("timeline", [])
+                 if e.get("event") == "first_output" and isinstance(e.get("description"), str)]
+    generated += [(f"outputs:{i['id']}:{o['lineage']}", output_work_text(i, [o], by_source, "New")[1])
+                  for i in institutes for o in i.get("outputs", []) if o.get("credit")]
+    for identity, text in generated:
+        if len(words := text.split()) > NEWS_MAX_WORDS and not any(e.startswith(f"{identity}: News line") for e in errors):
+            errors.append(f"{identity}: generated News line has {len(words)} words, over the limit of {NEWS_MAX_WORDS}; shorten its wording ({NEWS_RULE})")
     return errors
 
 MONTH_DAYS = Decimal("30.4375")  # average Gregorian month
