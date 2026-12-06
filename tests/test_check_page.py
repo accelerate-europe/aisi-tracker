@@ -2460,7 +2460,7 @@ def test_annual_budget_summary_keeps_the_source_record_separate_and_cites_both_s
     data = {"dataset": {"exchange_rates": [{"currency": "USD", "eur_per_unit": 0.9, "source_ids": ["rate-source"]}]},
             "institutes": [{"id": "institute", "display": {"comparison_funding": "multi-year"}, "funding": [record]}]}
     good = '''<details class="fund-detail" data-institute="institute"><div class="fund-budget-summary" data-source-funding-id="multi-year">
-      <div class="fund-value"><strong>~EUR 27m (USD 30m)</strong><span class="qualifiers"><span class="meta-item">a year</span><span class="sep-gap"> </span><span class="meta-item">average over period</span>
+      <div class="fund-value"><strong>~EUR 27m (~USD 30m)</strong><span class="qualifiers"><span class="meta-item">a year</span><span class="sep-gap"> </span><span class="meta-item">average over period</span>
       <a class="cn" data-source-id="amount-source">1</a><a class="cn" data-source-id="rate-source">2</a></span></div></div>
       <div class="funding-record" data-record-id="multi-year"><p class="funding-native"><span class="budget-amount">~EUR 110m (USD 120m)</span>
       <a class="cn" data-source-id="amount-source">1</a><a class="cn" data-source-id="rate-source">2</a></p></div></details>'''
@@ -2470,8 +2470,8 @@ def test_annual_budget_summary_keeps_the_source_record_separate_and_cites_both_s
         good.replace('data-source-funding-id="multi-year"', 'data-source-funding-id="wrong"'),
         good.replace('data-source-funding-id=', 'data-record-id='),
         good.replace('data-source-funding-id=', 'data-funding-id='),
-        good.replace('~EUR 27m (USD 30m)', '~EUR 110m (USD 120m)'),
-        good.replace('<strong>~EUR 27m (USD 30m)</strong>', ''),
+        good.replace('~EUR 27m (~USD 30m)', '~EUR 110m (USD 120m)'),
+        good.replace('<strong>~EUR 27m (~USD 30m)</strong>', ''),
         good.replace('<a class="cn" data-source-id="amount-source">1</a>', '', 1),
         good.replace('<a class="cn" data-source-id="rate-source">2</a>', '', 1),
     ):

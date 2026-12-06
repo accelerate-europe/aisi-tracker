@@ -2287,10 +2287,11 @@ def rate_sources(record, data):
     return own + list(rate.get("source_ids", []))
 
 
-def expected_shown_funding_value(record, data):
+def expected_shown_funding_value(record, data, *, ours: bool = False):
     """Independent text of a non-compared amount: every amount in a currency with an ECB rate is also shown in euros,
     "~EUR 52m (JPY 8.8bn)", converted at the data's rate and rounded to two figures (rule currency-rounding).
-    EUR, and a currency with no ECB rate (KES), keep the native text."""
+    EUR, and a currency with no ECB rate (KES), keep the native text. With ours (a yearly average of a multi-year
+    amount), the native figure is our estimate too and its bracket carries ~ unless a stated qualifier hedges it."""
     native = expected_native_funding_value(record)
     rate = ecb_rate(record, data)
     if rate is None:
@@ -2301,7 +2302,7 @@ def expected_shown_funding_value(record, data):
         eur = half_up_two(Decimal(str(record["amount"])) * Decimal(str(rate["eur_per_unit"])), qualifier)
     prefix = {"about": "about ", "at_most": "up to ", "at_least": "at least ", "nearly": "nearly ", "more_than": "more than ", "less_than": "less than "}.get(qualifier, "")
     figure = short_amount(eur) if eur >= 1000 else format(eur.normalize(), "f")
-    return (prefix or "~") + "EUR " + figure + " (" + native[len(prefix):] + ")"
+    return (prefix or "~") + "EUR " + figure + " (" + ("~" if ours and not prefix else "") + native[len(prefix):] + ")"
 
 
 def detail_citation_sources(record, kind):
@@ -4035,8 +4036,11 @@ def news_title_links(text, data: dict, jid: str, item: str, line_sources: list[s
             errors.append(f"news line title {title!r} must link to its document {sid}, not {href}")
         linked.append(sid)
     for a in anchors:
-        before, after = a.previous_sibling, a.next_sibling
-        if not (isinstance(before, str) and before.endswith(("\"", "“")) and isinstance(after, str) and after.startswith(("\"", "”"))):
+        # The text next to the link in reading order: a closing mark may sit in a wrapper (the cite glue that keeps
+        # the line's last characters with its citations), so siblings alone do not tell.
+        before = next((s for s in a.previous_elements if isinstance(s, str) and s), "")
+        after = next((s for s in a.next_elements if isinstance(s, str) and s and a not in s.parents), "")
+        if not (before.endswith(("\"", "“")) and after.startswith(("\"", "”"))):
             errors.append(f"news line title {a.get_text()!r} must link inside its quotation marks")
     return errors, linked
 
@@ -8184,7 +8188,7 @@ def check_euro_amounts(html, data: dict) -> list[str]:
             if summary and identity == compared:
                 figure = summary.select_one(".fund-value strong")
                 annual = {**record, "amount": expected_annual_native(record)}
-                expected_annual = page_currency(expected_shown_funding_value(annual, data))
+                expected_annual = page_currency(expected_shown_funding_value(annual, data, ours=record.get("annual_basis_code") == "period_mean"))
                 if figure is None or figure.get_text(strip=True) != expected_annual:
                     errors.append(f"{identity}: annual budget summary must show {expected_annual!r}")
                 cited = {a.get("data-source-id") for a in summary.select(".fund-value .cn")}
