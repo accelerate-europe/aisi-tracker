@@ -156,7 +156,7 @@
       },
       {
         "id": "currency-rounding",
-        "text": "Currency and rounding: Budgets published in other currencies are converted to euros at the ECB's annual-average rates for 2025, without inflation or purchasing-power adjustment. Every amount in a currency with an ECB reference rate is also shown in euros at these rates, followed by the stated amount, as in ~EUR 52m (JPY 8.8bn), whether or not it is compared; the conversion does not make an amount comparable. Amounts in a currency for which the ECB publishes no reference rate, such as the Kenyan shilling, are shown in that currency only, are not converted to euros and are never compared. Budget and staff figures are shown at two significant figures, and ~ marks a figure that is converted or changed by rounding, except the typical ranges in the counts row. The exact values are in the downloads."
+        "text": "Currency and rounding: Budgets published in other currencies are converted to euros at the ECB's annual-average rates for 2025, without inflation or purchasing-power adjustment. Every amount in a currency with an ECB reference rate is also shown in euros at these rates, followed by the stated amount, as in ~EUR 52m (JPY 8.8bn), whether or not it is compared; the conversion does not make an amount comparable. Amounts in a currency for which the ECB publishes no reference rate, such as the Kenyan shilling, are shown in that currency only, are not converted to euros and are never compared. Budget and staff figures are shown at two significant figures, and ~ marks a figure that is converted or changed by rounding, unless a qualifier such as about, up to or at least already marks it as inexact, and except the typical ranges in the counts row. The exact values are in the downloads."
       },
       {
         "id": "budget-display",
@@ -2149,9 +2149,9 @@
       {
         "id": "currency-rounding",
         "title": "Currency and rounding",
-        "summary": "Amounts in a currency with an ECB rate are converted to euros at the ECB's 2025 average rates, with no adjustment for inflation or purchasing power, and shown in euros whether or not they are compared. Amounts in a currency the ECB publishes no rate for, such as the Kenyan shilling, stay in that currency and are not compared. Budget and staff figures are rounded to two significant figures, and ~ marks converted figures and figures changed by rounding, except the typical ranges.",
+        "summary": "Amounts in a currency with an ECB rate are converted to euros at the ECB's 2025 average rates, with no adjustment for inflation or purchasing power, and shown in euros whether or not they are compared. Amounts in a currency the ECB publishes no rate for, such as the Kenyan shilling, stay in that currency and are not compared. Budget and staff figures are rounded to two significant figures, and ~ marks converted figures and figures changed by rounding, unless a qualifier such as up to already marks them, except the typical ranges.",
         "rules": {
-          "currency-rounding": "b89afbebef7e653e24d008be73cbb4b5b3321d6f3ebf07e8d41828310a26ae4a"
+          "currency-rounding": "c2f564d65076a11eb6a971ba28decee2c6efee4c74c49e01e314456ee8f36d54"
         }
       },
       {

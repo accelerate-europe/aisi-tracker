@@ -1,7 +1,12 @@
 """Page-only currency formatting, with the ISO logic and source quotations intact."""
 
+import json
 import subprocess
 from pathlib import Path
+
+import pytest
+
+from scripts.display import funding_label
 
 
 PAGE = Path(__file__).resolve().parents[1] / "site/index.html"
@@ -10,6 +15,28 @@ PAGE = Path(__file__).resolve().parents[1] / "site/index.html"
 def run_node(script):
     result = subprocess.run(["node", "-e", script], capture_output=True, text=True)
     assert result.returncode == 0, result.stderr
+
+
+@pytest.mark.parametrize("qualifier,expected", [
+    (None, "~EUR 630 (~USD 1.3k)"),
+    ("exact", "~EUR 630 (~USD 1.3k)"),
+    ("about", "about EUR 630 (~USD 1.3k)"),
+    ("at_most", "up to EUR 630 (~USD 1.3k)"),
+    ("at_least", "at least EUR 620 (~USD 1.2k)"),
+    ("nearly", "nearly EUR 630 (~USD 1.3k)"),
+    ("more_than", "more than EUR 620 (~USD 1.2k)"),
+    ("less_than", "less than EUR 630 (~USD 1.3k)"),
+])
+def test_converted_amount_keeps_one_hedge_and_independent_native_rounding(qualifier, expected):
+    source = PAGE.read_text()
+    helpers = source[source.index("  var RATED ="):source.index("  function publishedFunding(")]
+    helpers += source[source.index("  function money("):source.index("\n", source.index("  function money("))]
+    record = {"currency": "USD", "amount": 1250, "amount_qualifier": qualifier}
+    native = funding_label(record, annual=False)[0]
+    run_node("const assert=require('node:assert/strict');\n" + helpers + f"""
+useRates([{{currency:'USD',eur_per_unit:0.5}}]);
+assert.equal(shownAmount({json.dumps(record)}, {json.dumps(native)}), {json.dumps(expected)});
+""")
 
 
 def test_render_boundary_keeps_conversion_native_detection_and_download_text_iso():

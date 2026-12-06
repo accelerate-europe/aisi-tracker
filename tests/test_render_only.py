@@ -886,7 +886,7 @@ def test_all_real_funding_disclosures_separate_native_figures_from_source_statem
         (9_150_000, None, "EUR", "~EUR 9.2m"),
         # Another currency is also shown in euros, here at 0.5 EUR per USD (rule currency-rounding).
         (10, None, "USD", "~EUR 5 (USD 10)"),
-        (9_150_000, "about", "USD", "about EUR 4.6m (USD 9.2m)"),
+        (9_150_000, "about", "USD", "about EUR 4.6m (~USD 9.2m)"),
     ],
 )
 def test_native_funding_gate_rejects_wrong_amount_and_wrong_field_evidence(
@@ -950,7 +950,7 @@ def test_format_fixture_is_independent_of_input_exchange_rates(dataset):
         institute["display"]["comparison_funding"]
     ]
     assert record["eur_per_year_est"] == 10_800_000
-    assert record["display"]["value"] == case["figure"] == "up to ~EUR 11m (GBP 9.0m)"
+    assert record["display"]["value"] == case["figure"] == "up to EUR 11m (GBP 9.0m)"
 
 
 def figures_note(institutes):

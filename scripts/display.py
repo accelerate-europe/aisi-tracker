@@ -172,16 +172,23 @@ def median(values):
 
 
 def changed(value, rounded):
-    """True when rounding altered a stated figure, so it must be marked with ~ rather than read as exact."""
+    """True when rounding altered a stated figure, requiring ~ unless a qualifier already marks it."""
     return Decimal(str(value)) != Decimal(str(rounded))
 
 
+def hedge(prefix, marker):
+    """A stated qualifier replaces the approximation mark."""
+    return prefix or marker
+
+
 def staff_figure(value, qualifier=None):
-    """A staff count at two significant figures with its qualifier; ~ marks a count that rounding changed."""
+    """A staff count at two significant figures; ~ means about or marks rounding without a bound."""
     rounded = round2(value, qualifier)
     number = format(rounded, ",")
     mark = "~" if changed(value, rounded) else ""
-    return {"about": "~" + number, "at_least": mark + number + "+", "at_most": "up to " + mark + number}.get(qualifier, mark + number)
+    prefix = {"about": "~", "at_least": "+"}.get(qualifier, AMOUNT_PREFIX.get(qualifier, ""))
+    mark = hedge(prefix, mark)
+    return number + mark if qualifier == "at_least" else mark + number
 
 
 # Period-label wording that already states a commitment, so the qualifier line does not repeat it.
@@ -192,7 +199,7 @@ COMMITMENT_STATED = {
 }
 
 
-# A figure's qualifier is part of the figure, so it is lower case wherever the figure stands, like "up to ~1,300" staff.
+# A qualifier belongs to its figure, so it stays lower case ("up to 1,300" staff) and replaces ~.
 AMOUNT_PREFIX = {
     "about": "about ",
     "at_most": "up to ",
@@ -240,15 +247,13 @@ def funding_label(record, annual=None, context=True, *, rates=None):
         marker = marker or ("~" if changed(amount, rounded) else "")
         amount = rounded
     prefix = AMOUNT_PREFIX.get(record.get("amount_qualifier"), "")
-    if bound == "about":
-        marker = ""
-    value = prefix + (
-        marker
+    value = (
+        hedge(prefix, marker)
         + ("EUR " if annual else (record.get("currency") or "") + " ")
         + money(amount)
         + original_amount(record, annual)
         if amount is not None
-        else "Not published"
+        else prefix + "Not published"
     )
     qualifiers = []
     if annual:
@@ -317,8 +322,8 @@ def ratio_citations(funding, fc, jurisdiction, jn, cited, union, rates, path):
 def per_person_label(record, jurisdiction, rates):
     """The compared figure per person at two significant figures, from unrounded inputs, keeping the amount's qualifier.
 
-    "~EUR 1.0 per person", "up to ~EUR 0.026 per person"; None without a population. ~ follows the
-    funding label: a converted figure or one that rounding changed, except after "about"."""
+    "~EUR 1.0 per person", "up to EUR 0.026 per person"; None without a population. ~ follows the
+    funding label: a converted figure or one that rounding changed, without a qualifier."""
     value = budget_ratios(record, jurisdiction, rates)["eur_per_person"]
     if value is None:
         return None
@@ -331,9 +336,7 @@ def per_person_label(record, jurisdiction, rates):
         rounded = value
     marker = "~" if record.get("currency") != "EUR" or rounded != value else ""
     prefix = AMOUNT_PREFIX.get(bound, "")
-    if bound == "about":
-        marker = ""
-    return f"{prefix}{marker}EUR {format(rounded, ',f')} per person"
+    return f"{hedge(prefix, marker)}EUR {format(rounded, ',f')} per person"
 
 
 FIGURE_SOURCE = {"secondary_sources": "secondary sources", "press_report": "press report", "our_estimate": "our estimate"}

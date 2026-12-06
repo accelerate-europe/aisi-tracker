@@ -574,7 +574,7 @@ def test_structured_budget_bounds_survive_annual_conversion(qualifier, prefix):
         ),
         rates={"USD": 1},
     )
-    assert value == prefix + ("" if qualifier == "about" else "~") + "EUR 10m (USD 10m)"
+    assert value == prefix + "EUR 10m (USD 10m)"
     assert qualifiers == ["a year", "FY2026 enacted"]  # the period label already states the commitment
 
 

@@ -135,7 +135,7 @@ def test_period_mean_is_recomputed_not_read_from_its_float_export():
     row = compared(doc)["compared"]
     assert row["annual_amount"] == 33.333333333333336
     assert (row["eur_per_person_est"], row["share_of_gdp_est"]) == (100, 0.1)
-    assert per_person_label(row, {"population": {"value": 1}}, {"AUD": 3}) == "up to ~EUR 100 per person"
+    assert per_person_label(row, {"population": {"value": 1}}, {"AUD": 3}) == "up to EUR 100 per person"
 
 
 @pytest.mark.parametrize(
@@ -143,8 +143,8 @@ def test_period_mean_is_recomputed_not_read_from_its_float_export():
     [
         # EUR 10,000,041 / 10m people = 1.0000041: half up 1, an upper bound rounds up.
         (None, 1, "~EUR 1.0 per person"),
-        ("at_most", 1.00001, "up to ~EUR 1.1 per person"),
-        ("at_least", 1, "at least ~EUR 1.0 per person"),
+        ("at_most", 1.00001, "up to EUR 1.1 per person"),
+        ("at_least", 1, "at least EUR 1.0 per person"),
         ("about", 1, "about EUR 1.0 per person"),
     ],
 )

@@ -2264,10 +2264,10 @@ def expected_native_funding_value(record):
     """Independent decimal formatting of the primary amount at two significant figures, without conversion."""
     qualifier = record.get("amount_qualifier")
     amount = half_up_two(record["amount"], qualifier)
-    marker = "~" if qualifier != "about" and amount != Decimal(str(record["amount"])) else ""
+    marker = "~" if amount != Decimal(str(record["amount"])) else ""
     number = short_amount(amount) if amount >= 1000 else format(amount.normalize(), "f")
     prefix = {"about": "about ", "at_most": "up to ", "at_least": "at least ", "nearly": "nearly ", "more_than": "more than ", "less_than": "less than "}.get(qualifier, "")
-    return prefix + marker + record["currency"] + " " + number
+    return (prefix or marker) + record["currency"] + " " + number
 
 
 def ecb_rate(record, data):
@@ -2301,7 +2301,8 @@ def expected_shown_funding_value(record, data):
         eur = half_up_two(Decimal(str(record["amount"])) * Decimal(str(rate["eur_per_unit"])), qualifier)
     prefix = {"about": "about ", "at_most": "up to ", "at_least": "at least ", "nearly": "nearly ", "more_than": "more than ", "less_than": "less than "}.get(qualifier, "")
     figure = short_amount(eur) if eur >= 1000 else format(eur.normalize(), "f")
-    return prefix + ("" if qualifier == "about" else "~") + "EUR " + figure + " (" + native[len(prefix):] + ")"
+    native_mark = "~" if half_up_two(record["amount"], qualifier) != Decimal(str(record["amount"])) else ""
+    return (prefix or "~") + "EUR " + figure + " (" + native_mark + native[len(prefix):].removeprefix("~") + ")"
 
 
 def detail_citation_sources(record, kind):
@@ -2886,11 +2887,11 @@ TWO_FIGURE_SELECTORS = ('.fund-list[data-kind="budget"] .fund-budget .fund-figur
 
 
 def expected_staff_total(record) -> str:
-    """Independent two-figure staff text: ~ when rounding changed the count, bounds rounded the way that keeps them true."""
+    """Independent two-figure staff text: one hedge, with bounds rounded the way that keeps them true."""
     qualifier, count = record.get("total_qualifier"), Decimal(record["total"])
     kept = half_up_two(count, qualifier)
     number, mark = format(int(kept), ","), "~" if kept != count else ""
-    return {"about": "~" + number, "at_least": mark + number + "+", "at_most": "up to " + mark + number}.get(qualifier, mark + number)
+    return {"about": "~" + number, "at_least": number + "+", "at_most": "up to " + number}.get(qualifier, mark + number)
 
 
 STAFF_FIGURES = ROOT / "tests" / "fixtures" / "staff_figures.json"  # hand-worked from the quotations, never the export
@@ -9693,10 +9694,10 @@ def make_format_fixture(data: dict) -> tuple[dict, list[dict]]:
         {
             "date": "2025-03",
             "since": "Mar 2025",
-            "budget": "up to ~EUR 11m (GBP 9.0m) a year · 2025–2027 · adopted",
+            "budget": "up to EUR 11m (GBP 9.0m) a year · 2025–2027 · adopted",
             "staff": "~12 people, 4+ of them in technical roles (Mar 2025)",
-            "figure": "up to ~EUR 11m (GBP 9.0m)",
-            "published": "up to ~EUR 11m (GBP 9.0m) a year · 2025–2027 · adopted",
+            "figure": "up to EUR 11m (GBP 9.0m)",
+            "published": "up to EUR 11m (GBP 9.0m) a year · 2025–2027 · adopted",
             "technical": "~7 in technical roles (Apr 2026)",
         },
         {
@@ -10449,7 +10450,8 @@ def check_funding_bars(page, data: dict, expected_ids=None) -> list[str]:
         rounded = half_up_two(raw, funding.get("amount_qualifier"))
         if amount != rounded:
             errors.append(f"{jid}: comparison figure differs from selected record")
-        marked = currency != "EUR" or rounded != raw or funding.get("amount_qualifier") == "about"
+        qualifier = funding.get("amount_qualifier")
+        marked = qualifier == "about" or (qualifier not in {"at_least", "at_most", "nearly", "more_than", "less_than"} and (currency != "EUR" or rounded != raw))
         if ("~" + page_amount("EUR", "") in figure) != marked:
             errors.append(f"{jid}: comparison approximation marker differs from selected record")
         if (figure.endswith("+")) != (funding.get("amount_qualifier") == "at_least") or figure.startswith("up to ") != (funding.get("amount_qualifier") == "at_most"):
@@ -14040,8 +14042,8 @@ def expected_budget_ratios(record, jurisdiction, data):
             if per_person and two.adjusted() != per_person.adjusted():
                 two = two.quantize(Decimal(1).scaleb(two.adjusted() - 1))
             prefix = {"about": "about ", "at_most": "up to ", "at_least": "at least ", "nearly": "nearly ", "more_than": "more than ", "less_than": "less than "}.get(record.get("amount_qualifier"), "")
-            mark = "" if record.get("amount_qualifier") == "about" or (record["currency"] == "EUR" and two == per_person) else "~"
-            label = f"{prefix}{mark}EUR {two:,f} per person"
+            mark = "" if record["currency"] == "EUR" and two == per_person else "~"
+            label = f"{prefix or mark}EUR {two:,f} per person"
         return six(per_person), six(share), label
 
 

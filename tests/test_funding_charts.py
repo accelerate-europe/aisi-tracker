@@ -214,8 +214,11 @@ def test_chart_period_uses_the_cards_and_records_formatter(period, basis, expect
 @pytest.mark.parametrize("bound,value,figure,words", [
     (None, "~EUR 110m (GBP 90m)", "~EUR 110m", ""),
     ("about", "about EUR 110m (GBP 90m)", "~EUR 110m", ", about"),
-    ("at_least", "at least ~EUR 110m (GBP 90m)", "~EUR 110m+", ", at least"),
-    ("at_most", "up to ~EUR 110m (GBP 90m)", "up to ~EUR 110m", ", up to"),
+    ("at_least", "at least EUR 110m (GBP 90m)", "EUR 110m+", ", at least"),
+    ("at_most", "up to EUR 110m (GBP 90m)", "up to EUR 110m", ", up to"),
+    ("nearly", "nearly EUR 110m (GBP 90m)", "nearly EUR 110m", ", nearly"),
+    ("more_than", "more than EUR 110m (GBP 90m)", "more than EUR 110m", ", more than"),
+    ("less_than", "less than EUR 110m (GBP 90m)", "less than EUR 110m", ", less than"),
 ])
 def test_budget_figure_keeps_bounds_and_full_period_in_accessible_tooltip(commitment, bound, value, figure, words):
     source = PAGE.read_text()

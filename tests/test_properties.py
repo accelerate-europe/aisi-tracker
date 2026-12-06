@@ -139,7 +139,7 @@ def test_money_conversion_and_shown_amounts(ecb):
         assert_rounding(shown, exact, 2, qualifier, case)
         assert shown_digits(token) <= 2, (case, label)
         mark = "~" if currency != "EUR" or shown != exact else ""
-        assert prefix == PREFIXES[qualifier] + ("" if qualifier == "about" else mark), case
+        assert prefix == (PREFIXES[qualifier] or mark), case
         if currency == "EUR":
             assert tail == "", case
         else:
@@ -271,7 +271,7 @@ def test_budget_ratios_from_exact_quotients(ecb):
         assert_rounding(shown, exact["eur_per_person"], 2, qualifier, case)
         assert shown_digits(token) <= 2 and tail == " per person", (case, label)
         mark = "~" if currency != "EUR" or shown != exact["eur_per_person"] else ""
-        assert prefix == PREFIXES[qualifier] + ("" if qualifier == "about" else mark), case
+        assert prefix == (PREFIXES[qualifier] or mark), case
 
 
 def month_lengths(year):

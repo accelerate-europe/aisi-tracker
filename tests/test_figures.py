@@ -7,7 +7,7 @@ import pytest
 from bs4 import BeautifulSoup
 
 from scripts.check_page import check_figures_row, check_two_significant_figures, expected_staff_total, half_up_two, page_currency, short_amount, two_figures
-from scripts.display import allocation_year, funding_label, median, median_bound, money, round2, staff_figure, summary_figures
+from scripts.display import AMOUNT_PREFIX, allocation_year, funding_label, median, median_bound, money, per_person_label, round2, staff_figure, summary_figures
 
 
 @pytest.mark.parametrize(
@@ -39,13 +39,43 @@ def test_money_text(value, text):
 
 
 def test_staff_figure_keeps_qualifier_and_rounds_to_two_figures():
-    assert [staff_figure(200, "about"), staff_figure(125, "at_least"), staff_figure(31, "exact"), staff_figure(1234)] == ["~200", "~120+", "31", "~1,200"]
+    assert [staff_figure(200, "about"), staff_figure(125, "at_least"), staff_figure(31, "exact"), staff_figure(1234)] == ["~200", "120+", "31", "~1,200"]
 
 
 @pytest.mark.parametrize(("total", "qualifier"), [(200, "about"), (125, "at_least"), (31, "exact"), (1234, None), (1250, "at_most"), (1234, "about"), (34, "exact")])
 def test_gate_oracle_agrees_with_the_producer_on_staff_text(total, qualifier):
     assert expected_staff_total({"total": total, "total_qualifier": qualifier}) == staff_figure(total, qualifier)
-    assert staff_figure(1250, "at_most") == "up to ~1,300"
+    assert staff_figure(1250, "at_most") == "up to 1,300"
+
+
+@pytest.mark.parametrize("qualifier", [*AMOUNT_PREFIX, None, "exact"])
+@pytest.mark.parametrize("currency,amount", [("EUR", 1250), ("USD", 1200), ("USD", 1250)])
+def test_figures_use_one_hedge(qualifier, currency, amount):
+    record = {"currency": currency, "amount": amount, "annual_amount": amount, "amount_qualifier": qualifier}
+    labels = [
+        funding_label(record, annual=True, rates={"USD": 0.5})[0].split(" (")[0],
+        per_person_label(record, {"population": {"value": 1000}}, {"USD": 0.5}),
+    ]
+    for label in labels:
+        if qualifier in AMOUNT_PREFIX:
+            assert label.startswith(AMOUNT_PREFIX[qualifier])
+            assert "~" not in label
+        else:
+            assert label.startswith("~")
+    native = funding_label(record, annual=False)[0]
+    staff = staff_figure(amount, qualifier)
+    if qualifier in AMOUNT_PREFIX:
+        assert native.startswith(AMOUNT_PREFIX[qualifier]) and "~" not in native
+        if qualifier == "about":
+            assert staff.startswith("~") and staff.count("~") == 1
+        else:
+            assert "~" not in staff
+            if qualifier == "at_least":
+                assert staff.endswith("+")
+            else:
+                assert staff.startswith(AMOUNT_PREFIX[qualifier])
+    else:
+        assert native.startswith("~") == staff.startswith("~") == (amount == 1250)
 
 
 def test_median_odd_and_even():
@@ -90,7 +120,7 @@ def live_data(rows=None):
 
 
 # Hand-worked from live_rows: budgets but the highest run 5,993,971 to 8,849,690 (a ceiling, so up): EUR 6-9m; staff 29 to 38.
-BUDGET_NOTE = ("Published by 5 of the 7 established institutes: Australia ~EUR 6.0m, Canada ~EUR 6.3m, Korea ~EUR 8.0m, US up to ~EUR 8.9m, UK ~EUR 110m."
+BUDGET_NOTE = ("Published by 5 of the 7 established institutes: Australia ~EUR 6.0m, Canada ~EUR 6.3m, Korea ~EUR 8.0m, US up to EUR 8.9m, UK ~EUR 110m."
                " Japan's budget is not for the reference year, so it is not compared.")
 STAFF_NOTE = "Published by 5 of the 7 established institutes: Australia 29, Japan 31, US 34, Korea 38, UK ~240."
 
@@ -135,7 +165,7 @@ def test_live_shaped_counts_give_the_approved_figures():
     """Owner copy, 4 Dec 2026: "€6–9m" and "29–38"; the US ceiling rounds up and keeps its "up to" only in the list."""
     result = summary_figures(live_data())
     assert result["budget"]["typical"] == "EUR 6–9m" and result["headcount"]["typical"] == "29–38"
-    assert [(p["jurisdiction_id"], p["value"]) for p in result["budget"]["published"]] == [("AU", "~EUR 6.0m"), ("CA", "~EUR 6.3m"), ("KR", "~EUR 8.0m"), ("US", "up to ~EUR 8.9m"), ("GB", "~EUR 110m")]
+    assert [(p["jurisdiction_id"], p["value"]) for p in result["budget"]["published"]] == [("AU", "~EUR 6.0m"), ("CA", "~EUR 6.3m"), ("KR", "~EUR 8.0m"), ("US", "up to EUR 8.9m"), ("GB", "~EUR 110m")]
     assert [(p["jurisdiction_id"], p["value"]) for p in result["headcount"]["published"]] == [("AU", "29"), ("JP", "31"), ("US", "34"), ("KR", "38"), ("GB", "~240")]
     assert (result["budget"]["highest"], result["headcount"]["highest"]) == ("~EUR 110m", "~240")
 
@@ -160,7 +190,7 @@ def test_range_whose_ends_meet_or_cross_fails(low):
 def test_highest_budget_keeps_its_bound_and_large_staff_median_has_no_exponent():
     top = institute("a", "A", 8_849_690, qualifier="at_most")
     result = counts([top, institute("b", "B", 4_000_000), institute("c", "C", 2_000_000)])
-    assert result["budget"]["highest"] == "up to ~EUR 8.9m"
+    assert result["budget"]["highest"] == "up to EUR 8.9m"
     from scripts.check_page import half_up_two
     assert format(int(half_up_two(150)), ",") == "150"
 
@@ -188,7 +218,7 @@ def test_rounded_native_figures_are_marked_and_exact_ones_are_not():
     assert shown(13_500_000, currency="EUR") == "~EUR 14m"
     assert shown(8_800_000_000) == "KRW 8.8bn"
     assert shown(9_000_000, amount_qualifier="at_most") == "up to KRW 9.0m"
-    assert shown(9_150_000, amount_qualifier="at_most") == "up to ~KRW 9.2m"
+    assert shown(9_150_000, amount_qualifier="at_most") == "up to KRW 9.2m"
     converted = {**base, "currency": "USD", "annual_amount": 10_000_000, "eur_per_year_est": 8_849_690, "kind": "annual"}
     assert funding_label(converted, annual=True, rates={"USD": 0.884969})[0] == "~EUR 8.8m (USD 10m)"
     converted["annual_amount"] = 12_875_000
@@ -251,8 +281,8 @@ def test_annual_markers_and_highest_summary(currency, amount, qualifier, expecte
         ("EUR", 9_150_000, "about", "about EUR 9.2m"),
         ("USD", 9_000_000, "about", "about EUR 9m"),
         ("EUR", 1_249_999, None, "~EUR 1.2m"),
-        ("EUR", 1_299_999, "at_least", "at least ~EUR 1.2m"),
-        ("EUR", 1_200_001, "at_most", "up to ~EUR 1.3m"),
+        ("EUR", 1_299_999, "at_least", "at least EUR 1.2m"),
+        ("EUR", 1_200_001, "at_most", "up to EUR 1.3m"),
     ],
 )
 def test_funding_gate_approximation_marker_mutation(currency, amount, qualifier, figure):
@@ -325,8 +355,8 @@ def test_funding_gate_approximation_marker_mutation(currency, amount, qualifier,
     [
         (1_249_999, None, "~EUR 1.2m"),
         (1_299_999, None, "~EUR 1.3m"),
-        (1_299_999, "at_least", "at least ~EUR 1.2m"),
-        (1_200_001, "at_most", "up to ~EUR 1.3m"),
+        (1_299_999, "at_least", "at least EUR 1.2m"),
+        (1_200_001, "at_most", "up to EUR 1.3m"),
         (1_300_000, "at_least", "at least EUR 1.3m"),
         (1_200_000, "at_most", "up to EUR 1.2m"),
     ],
@@ -362,9 +392,9 @@ def test_annual_display_rounds_primary_amount_once(amount, qualifier, expected):
             "at_least",
             "1299999.0",
             1_299_990,  # a lower bound exports rounded down, never up to 1.3m
-            "at least ~EUR 1.2m (~USD 2.5m)",
+            "at least EUR 1.2m (~USD 2.5m)",
         ),
-        (2_400_002, "at_most", "1200001.0", 1_200_010, "up to ~EUR 1.3m (~USD 2.5m)"),
+        (2_400_002, "at_most", "1200001.0", 1_200_010, "up to EUR 1.3m (~USD 2.5m)"),
     ],
 )
 def test_converted_boundary_uses_raw_product(
@@ -393,8 +423,8 @@ def test_converted_boundary_uses_raw_product(
         shown["native_value"]
         == {
             None: "~USD 2.5m",
-            "at_least": "at least ~USD 2.5m",
-            "at_most": "up to ~USD 2.5m",
+            "at_least": "at least USD 2.5m",
+            "at_most": "up to USD 2.5m",
         }[qualifier]
     )
 
@@ -476,7 +506,7 @@ def test_figures_row_gate_accepts_the_hand_worked_row():
     ({"staff": "29–34"}, "differs from the data's typical range"),
     ({"budget_top": "UK highest at ~EUR 110m."}, "budget figure text"),
     ({"staff_top": "US 34."}, "staff figure text"),
-    ({"budget_note": BUDGET_NOTE.replace("US up to ~EUR 8.9m", "US ~EUR 8.9m")}, "budget figure does not carry one (i)"),  # the ceiling keeps "up to" in the list
+    ({"budget_note": BUDGET_NOTE.replace("US up to EUR 8.9m", "US ~EUR 8.9m")}, "budget figure does not carry one (i)"),  # the ceiling keeps "up to" in the list
     ({"budget_note": BUDGET_NOTE.split(" Japan")[0]}, "budget figure does not carry one (i)"),  # Japan's sentence kept
     ({"budget_note": BUDGET_NOTE.replace("of the 7", "of the 11")}, "budget figure does not carry one (i)"),
     ({"staff_note": STAFF_NOTE.replace("Japan 31, US 34", "US 34, Japan 31")}, "staff figure does not carry one (i)"),  # ascending order

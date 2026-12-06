@@ -2318,11 +2318,14 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     return Number(q.toString() + "e" + (drop + exp));
   }
   function converted(fu, text) { return !!(text && fu.amount != null && fu.currency && fu.currency !== "EUR" && RATES[fu.currency] && !/\bEUR\b/.test(text)); }
+  function hedge(prefix, marker) { return prefix || marker; }
   function shownAmount(fu, text) {
     if (!converted(fu, text)) return text;
     var prefix = (text.match(/^(?:about|up to|at least|nearly|more than|less than) /) || [""])[0];
     var eur = eurRounded(fu.amount, RATES[fu.currency].eur_per_unit, fu.amount_qualifier);
-    return prefix + (fu.amount_qualifier === "about" ? "" : "~") + "EUR " + money(eur) + " (" + text.slice(prefix.length) + ")";
+    // The bracketed figure has no qualifier, so it needs its own rounding mark.
+    var nativeMark = eurRounded(fu.amount, 1, fu.amount_qualifier) !== fu.amount ? "~" : "";
+    return hedge(prefix, "~") + "EUR " + money(eur) + " (" + hedge("", nativeMark) + text.slice(prefix.length).replace(/^~/, "") + ")";
   }
   // A euro figure rests on the amount and the rate: ids gains the amount's and the rate's sources, once each.
   function withRateCitations(ids, fu, text) {

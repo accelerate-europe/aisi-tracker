@@ -3518,7 +3518,7 @@
             },
             "per_person": {
               "type": "string",
-              "description": "Compared record only: the annual figure per person at two significant figures from unrounded inputs, with the amount's qualifier, for example \"up to ~EUR 0.026 per person\"; absent without a population."
+              "description": "Compared record only: the annual figure per person at two significant figures from unrounded inputs, with the amount's qualifier, for example \"up to EUR 0.026 per person\"; absent without a population."
             },
             "generated_description": {
               "type": "boolean",
