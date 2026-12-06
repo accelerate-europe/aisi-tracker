@@ -39,7 +39,7 @@ def test_money_text(value, text):
 
 
 def test_staff_figure_keeps_qualifier_and_rounds_to_two_figures():
-    assert [staff_figure(200, "about"), staff_figure(125, "at_least"), staff_figure(31, "exact"), staff_figure(1234)] == ["~200", "120+", "31", "~1,200"]
+    assert [staff_figure(200, "about"), staff_figure(125, "at_least"), staff_figure(31, "exact"), staff_figure(1234)] == ["about 200", "120+", "31", "1,200"]
 
 
 @pytest.mark.parametrize(("total", "qualifier"), [(200, "about"), (125, "at_least"), (31, "exact"), (1234, None), (1250, "at_most"), (1234, "about"), (34, "exact")])
@@ -56,26 +56,17 @@ def test_figures_use_one_hedge(qualifier, currency, amount):
         funding_label(record, annual=True, rates={"USD": 0.5})[0].split(" (")[0],
         per_person_label(record, {"population": {"value": 1000}}, {"USD": 0.5}),
     ]
-    for label in labels:
+    for label in labels:  # ~ marks only our estimate (here the conversion), and a stated qualifier replaces it
         if qualifier in AMOUNT_PREFIX:
-            assert label.startswith(AMOUNT_PREFIX[qualifier])
-            assert "~" not in label
+            assert label.startswith(AMOUNT_PREFIX[qualifier]) and "~" not in label
         else:
-            assert label.startswith("~")
+            assert label.startswith("~") == (currency != "EUR")
     native = funding_label(record, annual=False)[0]
     staff = staff_figure(amount, qualifier)
+    assert "~" not in native and "~" not in staff  # rounding alone never marks a figure
     if qualifier in AMOUNT_PREFIX:
-        assert native.startswith(AMOUNT_PREFIX[qualifier]) and "~" not in native
-        if qualifier == "about":
-            assert staff.startswith("~") and staff.count("~") == 1
-        else:
-            assert "~" not in staff
-            if qualifier == "at_least":
-                assert staff.endswith("+")
-            else:
-                assert staff.startswith(AMOUNT_PREFIX[qualifier])
-    else:
-        assert native.startswith("~") == staff.startswith("~") == (amount == 1250)
+        assert native.startswith(AMOUNT_PREFIX[qualifier])
+        assert staff.endswith("+") if qualifier == "at_least" else staff.startswith(AMOUNT_PREFIX[qualifier])
 
 
 def test_median_odd_and_even():
@@ -119,13 +110,13 @@ def live_data(rows=None):
     return {"dataset": {"exchange_rates": []}, "institutes": rows, "jurisdictions": [{"id": key, "name": name, "kind": "supranational" if key == "EU" else "state"} for key, name in NAMES.items()]}
 
 
-# Hand-worked from live_rows: budgets but the highest run 5,993,971 to 8,849,690 (a ceiling, so up): EUR 6-9m; staff 29 to 38.
-BUDGET_NOTE = ("Published by 5 of the 7 established institutes: Australia ~EUR 6.0m, Canada ~EUR 6.3m, Korea ~EUR 8.0m, US up to EUR 8.9m, UK ~EUR 110m."
+# Hand-worked from live_rows (euro amounts, so no ~: rounding alone never marks a figure): budgets but the highest run 5,993,971 to 8,849,690 (a ceiling, so up): EUR 6-9m; staff 29 to 38.
+BUDGET_NOTE = ("Published by 5 of the 7 established institutes: Australia EUR 6.0m, Canada EUR 6.3m, Korea EUR 8.0m, US up to EUR 8.9m, UK EUR 110m."
                " Japan's budget is not for the reference year, so it is not compared.")
-STAFF_NOTE = "Published by 5 of the 7 established institutes: Australia 29, Japan 31, US 34, Korea 38, UK ~240."
+STAFF_NOTE = "Published by 5 of the 7 established institutes: Australia 29, Japan 31, US 34, Korea 38, UK 240."
 
 
-def figures_row(budget="EUR 6–9m", staff="29–38", budget_note=BUDGET_NOTE, staff_note=STAFF_NOTE, budget_top="UK ~EUR 110m.", staff_top="UK ~240."):
+def figures_row(budget="EUR 6–9m", staff="29–38", budget_note=BUDGET_NOTE, staff_note=STAFF_NOTE, budget_top="UK EUR 110m.", staff_top="UK 240."):
     def tile(figure, noun, ident, note, top):
         return (f'<div class="figure"><b>{page_currency(figure)}</b><span>typical {noun}, where <span class="info-glue">published.'
                 f'<button type="button" class="info" id="{ident}" data-tip="{page_currency(note)}">i</button></span> <em>{page_currency(top)}</em></span></div>')
@@ -140,8 +131,8 @@ def counts(rows):
 def test_counts_odd_n_names_the_range_the_middle_and_the_highest():
     result = counts([institute("a", "A", 70_028_600), institute("b", "B", 8_849_690), institute("c", "C", 4_252_700)])
     # Range over all but the highest: 4,252,700 and 8,849,690 round half up to 4 and 9 million.
-    assert result["budget"] == {"n": 3, "typical": "EUR 4–9m", "median": "EUR 8.8m", "highest": "~EUR 70m", "highest_jurisdiction_id": "A",
-                                "published": [{"jurisdiction_id": "C", "value": "~EUR 4.3m"}, {"jurisdiction_id": "B", "value": "~EUR 8.8m"}, {"jurisdiction_id": "A", "value": "~EUR 70m"}]}
+    assert result["budget"] == {"n": 3, "typical": "EUR 4–9m", "median": "EUR 8.8m", "highest": "EUR 70m", "highest_jurisdiction_id": "A",
+                                "published": [{"jurisdiction_id": "C", "value": "EUR 4.3m"}, {"jurisdiction_id": "B", "value": "EUR 8.8m"}, {"jurisdiction_id": "A", "value": "EUR 70m"}]}
 
 
 def test_counts_even_n_averages_the_middle_pair():
@@ -165,9 +156,9 @@ def test_live_shaped_counts_give_the_approved_figures():
     """Owner copy, 4 Dec 2026: "€6–9m" and "29–38"; the US ceiling rounds up and keeps its "up to" only in the list."""
     result = summary_figures(live_data())
     assert result["budget"]["typical"] == "EUR 6–9m" and result["headcount"]["typical"] == "29–38"
-    assert [(p["jurisdiction_id"], p["value"]) for p in result["budget"]["published"]] == [("AU", "~EUR 6.0m"), ("CA", "~EUR 6.3m"), ("KR", "~EUR 8.0m"), ("US", "up to EUR 8.9m"), ("GB", "~EUR 110m")]
-    assert [(p["jurisdiction_id"], p["value"]) for p in result["headcount"]["published"]] == [("AU", "29"), ("JP", "31"), ("US", "34"), ("KR", "38"), ("GB", "~240")]
-    assert (result["budget"]["highest"], result["headcount"]["highest"]) == ("~EUR 110m", "~240")
+    assert [(p["jurisdiction_id"], p["value"]) for p in result["budget"]["published"]] == [("AU", "EUR 6.0m"), ("CA", "EUR 6.3m"), ("KR", "EUR 8.0m"), ("US", "up to EUR 8.9m"), ("GB", "EUR 110m")]
+    assert [(p["jurisdiction_id"], p["value"]) for p in result["headcount"]["published"]] == [("AU", "29"), ("JP", "31"), ("US", "34"), ("KR", "38"), ("GB", "240")]
+    assert (result["budget"]["highest"], result["headcount"]["highest"]) == ("EUR 110m", "240")
 
 
 @pytest.mark.parametrize(("eur", "qualifier", "high"), [(8_499_999, None, "8"), (8_500_000, None, "9"), (8_100_000, "at_most", "9"), (8_900_000, "at_least", "8")])
@@ -209,20 +200,20 @@ def test_gate_rejects_three_or_more_figures(text):
     assert not two_figures(text)
 
 
-def test_rounded_native_figures_are_marked_and_exact_ones_are_not():
+def test_stated_figures_are_rounded_without_a_mark_and_conversions_are_marked():
     base = {"kind": "one_off", "currency": "KRW", "commitment": "adopted"}
     def shown(amount, **extra):
         return funding_label({**base, "amount": amount, **extra}, annual=False, context=False)[0]
 
-    assert shown(3_975_000_000) == "~KRW 4.0bn"
-    assert shown(13_500_000, currency="EUR") == "~EUR 14m"
+    assert shown(3_975_000_000) == "KRW 4.0bn"  # rounding alone never marks a figure
+    assert shown(13_500_000, currency="EUR") == "EUR 14m"
     assert shown(8_800_000_000) == "KRW 8.8bn"
     assert shown(9_000_000, amount_qualifier="at_most") == "up to KRW 9.0m"
     assert shown(9_150_000, amount_qualifier="at_most") == "up to KRW 9.2m"
     converted = {**base, "currency": "USD", "annual_amount": 10_000_000, "eur_per_year_est": 8_849_690, "kind": "annual"}
     assert funding_label(converted, annual=True, rates={"USD": 0.884969})[0] == "~EUR 8.8m (USD 10m)"
     converted["annual_amount"] = 12_875_000
-    assert funding_label(converted, annual=True, rates={"USD": 0.884969})[0] == "~EUR 11m (~USD 13m)"
+    assert funding_label(converted, annual=True, rates={"USD": 0.884969})[0] == "~EUR 11m (USD 13m)"
 
 
 def test_two_figure_gate_fails_when_a_selector_matches_nothing():
@@ -250,7 +241,7 @@ def test_two_figure_gate_reads_each_chart_and_requires_figures(kind, bad):
 
 @pytest.mark.parametrize("currency,amount,qualifier,expected", [
     ("EUR", 9_000_000, None, "EUR 9.0m"),
-    ("EUR", 9_150_000, None, "~EUR 9.2m"),
+    ("EUR", 9_150_000, None, "EUR 9.2m"),
     ("USD", 9_000_000, None, "~EUR 9.0m"),
     ("EUR", 9_000_000, "about", "about EUR 9.0m"),
     ("EUR", 9_150_000, "about", "about EUR 9.2m"),
@@ -276,11 +267,12 @@ def test_annual_markers_and_highest_summary(currency, amount, qualifier, expecte
     "currency,amount,qualifier,figure",
     [
         ("EUR", 9_000_000, None, "EUR 9m"),
-        ("EUR", 9_150_000, None, "~EUR 9.2m"),
+        ("EUR", 9_150_000, None, "EUR 9.2m"),
         ("USD", 9_000_000, None, "~EUR 9m"),
+        ("USD", 9_000_000, "exact", "~EUR 9m"),  # exact is no hedge: the conversion keeps its ~
         ("EUR", 9_150_000, "about", "about EUR 9.2m"),
         ("USD", 9_000_000, "about", "about EUR 9m"),
-        ("EUR", 1_249_999, None, "~EUR 1.2m"),
+        ("EUR", 1_249_999, None, "EUR 1.2m"),
         ("EUR", 1_299_999, "at_least", "at least EUR 1.2m"),
         ("EUR", 1_200_001, "at_most", "up to EUR 1.3m"),
     ],
@@ -309,7 +301,7 @@ def test_funding_gate_approximation_marker_mutation(currency, amount, qualifier,
             return [] if self.soup is None else [{"institute": "a", "track": 160, "width": record["eur_per_year_est"] / 10_000_000 * 160,
                                                   "minimum": 0, "stated_value": record["eur_per_year_est"], "stated_scale": 10_000_000}]
 
-    chart_figure = figure.replace("about ", "~").replace("at least ", "") + ("+" if qualifier == "at_least" else "")
+    chart_figure = figure.replace("at least ", "") + ("+" if qualifier == "at_least" else "")
     soup = BeautifulSoup(page_currency('<div class="fund-budget-head"><span class="fund-scale">EUR 0–10m a year</span></div><div class="fund-staff-head"><span class="fund-scale">0–50 people</span></div>'
                          f'<div id="fund-rows"><div class="fund-list" data-kind="budget"><li class="fund-item" data-j="A" data-institute="a" data-funding-id="x"><div class="fund-budget"><div class="fund-value"><strong>{chart_figure}</strong></div><div class="bar-value"></div></div></li></div><details class="fund-detail" data-institute="a"><div class="fund-budget-summary"><strong>{figure}</strong></div></details></div>'), "html.parser")
     record = {
@@ -332,14 +324,13 @@ def test_funding_gate_approximation_marker_mutation(currency, amount, qualifier,
         from scripts.check_page import short_amount, half_up_two
 
         stated = short_amount(half_up_two(amount))
-        mark = "~" if half_up_two(amount) != amount else ""
-        figure += f" ({mark}USD {stated})"
+        figure += f" (USD {stated})"
         soup.select_one(".fund-budget-summary strong").string = page_currency(figure)
     assert check_funding_bars(Node(soup), data, {"A": "x"}) == []
     figure = chart_figure
     strong = soup.select_one(".fund-budget strong")
     strong.string = page_currency(figure.replace("~EUR", "EUR") if "~EUR" in figure else figure.replace("EUR", "~EUR"))
-    assert check_funding_bars(Node(soup), data, {"A": "x"}) == ["A: comparison approximation marker differs from selected record"]
+    assert check_funding_bars(Node(soup), data, {"A": "x"}) == ["A: comparison estimate marker differs from selected record"]
     strong.string = page_currency(figure)
     assert check_funding_bars(Node(soup), data, {"A": "x"}) == []
     for kind, old in [("budget", page_currency("0 to EUR 10m a year")), ("staff", "0 to 50 people")]:
@@ -353,8 +344,8 @@ def test_funding_gate_approximation_marker_mutation(currency, amount, qualifier,
 @pytest.mark.parametrize(
     "amount,qualifier,expected",
     [
-        (1_249_999, None, "~EUR 1.2m"),
-        (1_299_999, None, "~EUR 1.3m"),
+        (1_249_999, None, "EUR 1.2m"),
+        (1_299_999, None, "EUR 1.3m"),
         (1_299_999, "at_least", "at least EUR 1.2m"),
         (1_200_001, "at_most", "up to EUR 1.3m"),
         (1_300_000, "at_least", "at least EUR 1.3m"),
@@ -386,15 +377,15 @@ def test_annual_display_rounds_primary_amount_once(amount, qualifier, expected):
 @pytest.mark.parametrize(
     "amount,qualifier,raw,exported,expected",
     [
-        (2_499_998, None, "1249999.0", 1_250_000, "~EUR 1.2m (~USD 2.5m)"),
+        (2_499_998, None, "1249999.0", 1_250_000, "~EUR 1.2m (USD 2.5m)"),
         (
             2_599_998,
             "at_least",
             "1299999.0",
             1_299_990,  # a lower bound exports rounded down, never up to 1.3m
-            "at least EUR 1.2m (~USD 2.5m)",
+            "at least EUR 1.2m (USD 2.5m)",
         ),
-        (2_400_002, "at_most", "1200001.0", 1_200_010, "up to EUR 1.3m (~USD 2.5m)"),
+        (2_400_002, "at_most", "1200001.0", 1_200_010, "up to EUR 1.3m (USD 2.5m)"),
     ],
 )
 def test_converted_boundary_uses_raw_product(
@@ -422,7 +413,7 @@ def test_converted_boundary_uses_raw_product(
     assert (
         shown["native_value"]
         == {
-            None: "~USD 2.5m",
+            None: "USD 2.5m",
             "at_least": "at least USD 2.5m",
             "at_most": "up to USD 2.5m",
         }[qualifier]

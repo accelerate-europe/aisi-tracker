@@ -142,7 +142,7 @@ def test_period_mean_is_recomputed_not_read_from_its_float_export():
     ("qualifier", "expected", "label"),
     [
         # EUR 10,000,041 / 10m people = 1.0000041: half up 1, an upper bound rounds up.
-        (None, 1, "~EUR 1.0 per person"),
+        (None, 1, "EUR 1.0 per person"),  # a euro amount: rounding alone makes no ~
         ("at_most", 1.00001, "up to EUR 1.1 per person"),
         ("at_least", 1, "at least EUR 1.0 per person"),
         ("about", 1, "about EUR 1.0 per person"),
@@ -158,11 +158,11 @@ def test_bounds_round_the_way_that_keeps_them_true(qualifier, expected, label):
 @pytest.mark.parametrize(
     ("amount", "export", "label"),
     [
-        (12_345_650, 1.23457, "~EUR 1.2 per person"),  # half up at the sixth figure
-        (1_250_000, 0.125, "~EUR 0.13 per person"),  # half up at the second figure
-        (10_000_000, 1, "EUR 1.0 per person"),  # exact EUR figure: no ~, two figures kept
+        (12_345_650, 1.23457, "EUR 1.2 per person"),  # half up at the sixth figure
+        (1_250_000, 0.125, "EUR 0.13 per person"),  # half up at the second figure
+        (10_000_000, 1, "EUR 1.0 per person"),  # two figures kept
         (0, 0, "EUR 0 per person"),  # a zero budget stays zero
-        (99_600_000, 9.96, "~EUR 10 per person"),  # rounds into the next decade, still two figures
+        (99_600_000, 9.96, "EUR 10 per person"),  # rounds into the next decade, still two figures
     ],
 )
 def test_rounding_boundaries(amount, export, label):

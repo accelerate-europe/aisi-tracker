@@ -35,7 +35,7 @@ for (const qualifier of ['exact','about','at_least','at_most','more_than','less_
 }
 const zero={total:0,as_of:'2026-10',display:{total:'0'}};
 assert.equal(comparedStaff(institute(zero)),zero);
-assert.equal(staffBound({display:{total:'~240'}}),'about');
+assert.equal(staffBound({display:{total:'240'}}),null);
 for (const [value,scale,wanted] of [[140,250,'56.00000000000001%'],[50,100,'50%'],[0,250,'0%'],[1,250,'0.4%']]) {
   const track=measureBar(value,scale,false);
   assert.equal(track.dataset.value,value);assert.equal(track.dataset.scale,scale);
@@ -883,10 +883,10 @@ def test_all_real_funding_disclosures_separate_native_figures_from_source_statem
     [
         (10, None, "EUR", "EUR 10"),
         (9_150_000, "about", "EUR", "about EUR 9.2m"),
-        (9_150_000, None, "EUR", "~EUR 9.2m"),
+        (9_150_000, None, "EUR", "EUR 9.2m"),
         # Another currency is also shown in euros, here at 0.5 EUR per USD (rule currency-rounding).
         (10, None, "USD", "~EUR 5 (USD 10)"),
-        (9_150_000, "about", "USD", "about EUR 4.6m (~USD 9.2m)"),
+        (9_150_000, "about", "USD", "about EUR 4.6m (USD 9.2m)"),
     ],
 )
 def test_native_funding_gate_rejects_wrong_amount_and_wrong_field_evidence(

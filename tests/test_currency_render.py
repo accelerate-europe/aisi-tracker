@@ -18,16 +18,16 @@ def run_node(script):
 
 
 @pytest.mark.parametrize("qualifier,expected", [
-    (None, "~EUR 630 (~USD 1.3k)"),
-    ("exact", "~EUR 630 (~USD 1.3k)"),
-    ("about", "about EUR 630 (~USD 1.3k)"),
-    ("at_most", "up to EUR 630 (~USD 1.3k)"),
-    ("at_least", "at least EUR 620 (~USD 1.2k)"),
-    ("nearly", "nearly EUR 630 (~USD 1.3k)"),
-    ("more_than", "more than EUR 620 (~USD 1.2k)"),
-    ("less_than", "less than EUR 630 (~USD 1.3k)"),
+    (None, "~EUR 630 (USD 1.3k)"),
+    ("exact", "~EUR 630 (USD 1.3k)"),
+    ("about", "about EUR 630 (USD 1.3k)"),
+    ("at_most", "up to EUR 630 (USD 1.3k)"),
+    ("at_least", "at least EUR 620 (USD 1.2k)"),
+    ("nearly", "nearly EUR 630 (USD 1.3k)"),
+    ("more_than", "more than EUR 620 (USD 1.2k)"),
+    ("less_than", "less than EUR 630 (USD 1.3k)"),
 ])
-def test_converted_amount_keeps_one_hedge_and_independent_native_rounding(qualifier, expected):
+def test_converted_amount_keeps_one_hedge_and_an_unmarked_native_figure(qualifier, expected):
     source = PAGE.read_text()
     helpers = source[source.index("  var RATED ="):source.index("  function publishedFunding(")]
     helpers += source[source.index("  function money("):source.index("\n", source.index("  function money("))]

@@ -642,7 +642,7 @@ def test_multiyear_budget_fallback_keeps_native_total_without_comparison():
 def test_native_funding_amount_is_rounded_to_two_significant_figures():
     from scripts.display import funding_label
     record = {"kind": "one_off", "amount": 12_345_678, "currency": "USD", "commitment": "adopted"}
-    assert funding_label(record, annual=False, context=False)[0] == "~USD 12m"
+    assert funding_label(record, annual=False, context=False)[0] == "USD 12m"  # a stated amount, rounded: no ~
 
 
 def test_compact_budget_keeps_notes_for_the_disclosure():

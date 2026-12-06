@@ -171,24 +171,21 @@ def median(values):
     return ordered[middle] if len(ordered) % 2 else (ordered[middle - 1] + ordered[middle]) / 2
 
 
-def changed(value, rounded):
-    """True when rounding altered a stated figure, requiring ~ unless a qualifier already marks it."""
-    return Decimal(str(value)) != Decimal(str(rounded))
-
-
 def hedge(prefix, marker):
-    """A stated qualifier replaces the approximation mark."""
+    """A stated qualifier replaces the estimate mark: one hedge per figure."""
     return prefix or marker
 
 
+def our_estimate(record):
+    """~ marks only our own estimates: a currency conversion or a per-year mean of a multi-year amount, never rounding
+    (dataset.method currency-rounding)."""
+    return record.get("currency") != "EUR" or record.get("annual_basis_code") == "period_mean"
+
+
 def staff_figure(value, qualifier=None):
-    """A staff count at two significant figures; ~ means about or marks rounding without a bound."""
-    rounded = round2(value, qualifier)
-    number = format(rounded, ",")
-    mark = "~" if changed(value, rounded) else ""
-    prefix = {"about": "~", "at_least": "+"}.get(qualifier, AMOUNT_PREFIX.get(qualifier, ""))
-    mark = hedge(prefix, mark)
-    return number + mark if qualifier == "at_least" else mark + number
+    """A staff count at two significant figures with its stated qualifier: "about 240", "120+", "up to 1,300"."""
+    number = format(round2(value, qualifier), ",")
+    return number + "+" if qualifier == "at_least" else AMOUNT_PREFIX.get(qualifier, "") + number
 
 
 # Period-label wording that already states a commitment, so the qualifier line does not repeat it.
@@ -215,8 +212,7 @@ def original_amount(record, annual):
     currency, stated = record.get("currency"), record.get("annual_amount")
     if not annual or not currency or currency == "EUR" or stated is None:
         return ""
-    rounded = round2(stated, record.get("amount_qualifier"))
-    return f" ({'~' if changed(stated, rounded) else ''}{currency} {money(rounded)})"
+    return f" ({currency} {money(round2(stated, record.get('amount_qualifier')))})"
 
 
 def display_annual_amount(record, rates):
@@ -241,11 +237,9 @@ def funding_label(record, annual=None, context=True, *, rates=None):
     annual = annual_estimate(record) if annual is None else annual
     amount = display_annual_amount(record, rates or {}) if annual else record.get("amount")
     bound = record.get("amount_qualifier")
-    marker = "~" if annual and record.get("currency") != "EUR" else ""
+    marker = "~" if annual and our_estimate(record) else ""
     if amount is not None:
-        rounded = round2(amount, bound)
-        marker = marker or ("~" if changed(amount, rounded) else "")
-        amount = rounded
+        amount = round2(amount, bound)
     prefix = AMOUNT_PREFIX.get(record.get("amount_qualifier"), "")
     value = (
         hedge(prefix, marker)
@@ -323,7 +317,7 @@ def per_person_label(record, jurisdiction, rates):
     """The compared figure per person at two significant figures, from unrounded inputs, keeping the amount's qualifier.
 
     "~EUR 1.0 per person", "up to EUR 0.026 per person"; None without a population. ~ follows the
-    funding label: a converted figure or one that rounding changed, without a qualifier."""
+    funding label: our estimate (a conversion or a per-year mean), without a qualifier."""
     value = budget_ratios(record, jurisdiction, rates)["eur_per_person"]
     if value is None:
         return None
@@ -334,7 +328,7 @@ def per_person_label(record, jurisdiction, rates):
             rounded = rounded.quantize(Decimal(1).scaleb(rounded.adjusted() - 1))
     else:
         rounded = value
-    marker = "~" if record.get("currency") != "EUR" or rounded != value else ""
+    marker = "~" if our_estimate(record) else ""
     prefix = AMOUNT_PREFIX.get(bound, "")
     return f"{hedge(prefix, marker)}EUR {format(rounded, ',f')} per person"
 

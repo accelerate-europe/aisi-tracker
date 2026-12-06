@@ -213,7 +213,7 @@ def test_chart_period_uses_the_cards_and_records_formatter(period, basis, expect
 @pytest.mark.parametrize("commitment", ["adopted", "announced"])
 @pytest.mark.parametrize("bound,value,figure,words", [
     (None, "~EUR 110m (GBP 90m)", "~EUR 110m", ""),
-    ("about", "about EUR 110m (GBP 90m)", "~EUR 110m", ", about"),
+    ("about", "about EUR 110m (GBP 90m)", "about EUR 110m", ", about"),
     ("at_least", "at least EUR 110m (GBP 90m)", "EUR 110m+", ", at least"),
     ("at_most", "up to EUR 110m (GBP 90m)", "up to EUR 110m", ", up to"),
     ("nearly", "nearly EUR 110m (GBP 90m)", "nearly EUR 110m", ", nearly"),
@@ -240,7 +240,7 @@ assert.equal(figure.attrs['aria-description'],{json.dumps("A year, average over 
 
 
 @pytest.mark.parametrize("bound,value,words", [
-    ("about", "~240", ", about"), ("at_least", "140+", ", at least"),
+    ("about", "about 240", ", about"), ("at_least", "140+", ", at least"),
     ("at_most", "up to 50", ", up to"), (None, "34", ""),
 ])
 def test_staff_figure_explanation_keeps_date_and_bound(bound, value, words):
