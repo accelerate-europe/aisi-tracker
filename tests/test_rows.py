@@ -1311,6 +1311,8 @@ BETA = {"name": "Beta", "name_en": "Beta, Inc."}
     ({"name": "İstanbul Research"}, ["İstanbul Research runs independent evaluations.", "Istanbul Research runs independent evaluations, with Alpha."], True),
     # Hows that differ only by naming their own body pass.
     (BETA, ["Works with the institute on synthetic evaluation task alpha.", "Works with the institute on synthetic evaluation task beta."], False),
+    # A shared phrase that names no partner is no shared fact.
+    (BETA, ["Runs model evaluations, as part of the national network.", "Provides compute, as part of the national network."], False),
     # A name's closing full stop is part of the name, never a sentence break that detaches distinct verbs.
     (BETA, ["Audits Beta, Inc. AI systems for public services.", "Develops Alpha, Inc. AI systems for public services."], False),
 ])

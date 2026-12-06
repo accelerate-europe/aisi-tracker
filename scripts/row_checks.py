@@ -108,9 +108,9 @@ SHARED_CLAUSE_WORDS = 4  # shorter clauses ("with the institute") repeat by natu
 
 
 def how_clauses(how: str, named: dict[str, int], own: set[str] | None = None) -> set[str]:
-    """A how text's sentences and clauses, case-folded. Without own, each partner name becomes its partner's number
-    (named maps every name, English name and acronym to its partner, so aliases read alike). With own (the entry's own
-    names), every partner name becomes <body>, and only clauses naming another partner are kept."""
+    """A how text's sentences and clauses that name a partner, case-folded. Without own, each partner name becomes its
+    partner's number (named maps every name, English name and acronym to its partner, so aliases read alike). With own
+    (the entry's own names), every partner name becomes <body>, and only clauses naming another partner are kept."""
     found = set()
     tokens = {n: ("\2" if n in own else "\0") if own is not None else f"\1{index}\1" for n, index in named.items()}
     text = how
@@ -123,7 +123,7 @@ def how_clauses(how: str, named: dict[str, int], own: set[str] | None = None) ->
     text = text.casefold()
     for sentence in re.split(r"(?<=[.!?])\s+", text):
         for part in [sentence, *re.split(r",\s+|;\s+", sentence)]:
-            if own is not None and "\0" not in part:
+            if ("\0" if own is not None else "\1") not in part:  # a clause naming no partner is no shared fact
                 continue
             text = re.sub(r"\s+", " ", re.sub(r"[^\w\0\1\2 ]", " ", part))
             text = text.replace("\0", "<body>").replace("\2", "<body>").replace("\1", "#").strip()
