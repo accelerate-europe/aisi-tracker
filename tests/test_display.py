@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from scripts.published import assign_credit_provenance
+from scripts.published import assign_credit_provenance, credit_date
 
 from scripts.display import (
     DOWNLOAD_ONLY_FIELDS,
@@ -14,6 +14,8 @@ from scripts.display import (
     derive_display,
     first_sentence,
     funding_selection,
+    latest_developments,
+    recent_developments,
     record_sources,
     staff_selection,
 )
@@ -740,21 +742,75 @@ def test_off_card_fields_exclude_both_catalogue_links_and_field_citations():
         assert record_sources(record) == ["card"], field
 
 
-def test_latest_development_is_each_states_newest_news_group():
+def test_latest_development_is_each_states_newest_development_or_credited_outputs():
     from scripts.published import publish
 
     data = publish(json.loads((Path(__file__).parents[1] / "data/aisi.json").read_text()), strict=True)
     latest = {j["id"]: j["display"]["latest_development"] for j in data["jurisdictions"]}
     assert all(group is None or group["jurisdiction"] == jid for jid, group in latest.items())
-    # A state's newest group in the Developments section is its latest development: nothing newer is left out.
-    seen = set()
-    for group in data["dataset"]["display"]["developments"]:
-        if group["jurisdiction"] not in seen:
-            seen.add(group["jurisdiction"])
-            assert latest[group["jurisdiction"]] == group, group["jurisdiction"]
-    # A state with no dated timeline, funding or agreement record has none; older items come from beyond Developments' ten entries.
+    assert latest["DE"]["date"] == "2026-11-27"
+    assert all(item.startswith("outputs:") for item in latest["DE"]["items"])
+    assert latest["GB"]["date"] == "2026-12-02"
+    assert len(latest["GB"]["items"]) == len(latest["GB"]["texts"]) == 2
+    assert all(item.startswith("outputs:") for item in latest["GB"]["items"])
+    candidates = {jid: [] for jid in latest}
+    for group in recent_developments(data["jurisdictions"], lambda *groups: [], data["institutes"], data["dataset"]["shared_claims"], limit=None):
+        candidates[group["jurisdiction"]].append(group["date"])
+    for institute in data["institutes"]:
+        candidates[institute["jurisdiction_id"]].extend(credit_date(output) for output in institute.get("outputs", []))
+    for jid, dates in candidates.items():
+        assert (latest[jid]["date"] if latest[jid] else None) == max(dates, default=None), jid
     assert any(group is None for group in latest.values())
     assert any(group is not None and group not in data["dataset"]["display"]["developments"] for group in latest.values())
+
+
+def test_latest_development_wins_an_equal_output_credit_date():
+    data = document()
+    institute, = data["institutes"]
+    institute["outputs"] = [{"lineage": "work", "date": "2023", "credit": {"date": "2024"}}]
+    group, = recent_developments(data["jurisdictions"], lambda *groups: [], data["institutes"], limit=None)
+    assert latest_developments(data["jurisdictions"], lambda *groups: [], data["institutes"]) == {"GB": group}
+    assert group["items"] == ["timeline:GB:designation"]
+
+
+def test_latest_outputs_group_all_institutes_by_credit_date_and_lineage():
+    from scripts.agent_files import cited_ids
+
+    data = document()
+    institute, = data["institutes"]
+    institute["outputs"] = [
+        {"lineage": "z", "date": "2025-01-01", "credit": {"date": "2026"}, "title": "Last!", "attribution": "named_contributor", "source_ids": ["z", "shared"]},
+        {"lineage": "old", "date": "2026-12-01", "credit": {"date": "2025"}, "title": "Older credit", "attribution": "own_publication", "source_ids": ["old"]},
+    ]
+    other = {**institute, "id": "other", "short_name": "", "name": "Other institute", "outputs": [
+        {"lineage": "a", "date": "2025", "credit": {"date": "2026"}, "title": "Original", "attribution": "own_publication", "source_ids": ["shared", "a"]},
+        {"lineage": "z", "date": "2025", "credit": {"date": "2026"}, "title": "Same lineage", "attribution": "own_publication", "source_ids": ["shared"]},
+    ]}
+    data["institutes"].append(other)
+    for inst in data["institutes"]:
+        for output in inst["outputs"]:
+            output["qualifies_as"] = "none"
+    data["sources"] = [{"id": "z"}, {"id": "a", "output_lineage": "a", "output_role": "document", "title": "Original", "title_en": "English title"}, {"id": "shared"}]
+    data["sources"].append({"id": "old"})
+    for entry in data["sources"]:
+        entry["url"] = f"https://example.org/{entry['id']}"
+    before = copy.deepcopy(data)
+    group = derive_display(data)["jurisdictions"][0]["display"]["latest_development"]
+    assert group == {
+        "jurisdiction": "GB", "name": "United Kingdom", "date": "2026", "events": [],
+        "items": ["outputs:other:a", "outputs:institute:z", "outputs:other:z"],
+        "texts": ['New work of Other institute: "English title".', 'New work with Institute as a contributor: "Last!"', 'New work of Other institute: "Same lineage".'],
+        "pairs": [None, None, None], "line_source_ids": [["shared", "a"], ["z", "shared"], ["shared"]],
+        "source_ids": ["z", "a", "shared"], "order": "outputs:other:a", "citations": {"display": ["z", "a", "shared"]},
+    }
+    assert cited_ids({"display": {"latest_development": group}}) == {"z", "a", "shared"}
+    assert data == before
+    data["institutes"].reverse()
+    for inst in data["institutes"]:
+        inst["outputs"].reverse()
+    assert derive_display(data)["jurisdictions"][0]["display"]["latest_development"] == group
+    data["jurisdictions"][0]["timeline"] = []
+    assert derive_display(data)["jurisdictions"][0]["display"]["latest_development"] == group
 
 
 @pytest.mark.parametrize("field", ["claims", "functions"])

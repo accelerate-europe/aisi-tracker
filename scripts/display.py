@@ -12,9 +12,9 @@ from collections import Counter
 from decimal import Decimal, ROUND_HALF_UP
 
 if __package__:
-    from .published import output_titles_en
+    from .published import credit_date, output_titles_en, output_work_text
 else:
-    from published import output_titles_en
+    from published import credit_date, output_titles_en, output_work_text
 
 if __package__:  # one home for the rule heading: method.html headings and the page's "Full rules on" links
     from .method_copy import rule_label
@@ -613,6 +613,51 @@ def recent_developments(jurisdictions, union, institutes=(), shared_claims=(), *
     return selected
 
 
+def latest_developments(jurisdictions, union, institutes=(), shared_claims=(), sources=()):
+    """Each state's newest Developments group or newer credited outputs, in the same shape.
+
+    Dates compare lexically, as in Developments; developments win equal dates.
+    Outputs sharing the newest credit date have one line each, ordered by lineage
+    with institute ID breaking ties. Citation unions use the caller's source order.
+    """
+    latest = {}
+    for group in recent_developments(jurisdictions, union, institutes, shared_claims, limit=None):
+        latest.setdefault(group["jurisdiction"], group)
+    by_source = {source["id"]: source for source in sources}
+    for jurisdiction in jurisdictions:
+        jid = jurisdiction["id"]
+        works = [(institute, output) for institute in institutes if institute["jurisdiction_id"] == jid
+                 for output in institute.get("outputs", [])]
+        if not works:
+            continue
+        day = max(credit_date(output) for _, output in works)
+        if jid in latest and latest[jid]["date"] >= day:
+            continue
+        newest = sorted(((institute, output) for institute, output in works if credit_date(output) == day),
+                        key=lambda pair: (pair[1]["lineage"], pair[0]["id"]))
+        items, texts, line_source_ids = [], [], []
+        for institute, output in newest:
+            items.append(f"outputs:{institute['id']}:{output['lineage']}")
+            _, text = output_work_text(institute, [output], by_source, "New")
+            texts.append(text)
+            line_source_ids.append(list(output["source_ids"]))
+        source_ids = union(*line_source_ids)
+        latest[jid] = {
+            "jurisdiction": jid,
+            "name": jurisdiction.get("name", jid),
+            "date": day,
+            "events": [],
+            "items": items,
+            "texts": texts,
+            "pairs": [None] * len(items),
+            "line_source_ids": line_source_ids,
+            "source_ids": source_ids,
+            "order": items[0],
+            "citations": {"display": list(source_ids)},
+        }
+    return latest
+
+
 NEWS_TOKEN = re.compile(r"[A-Z][A-Z0-9-]{2,}")
 
 
@@ -719,21 +764,17 @@ def check_output_titles(data):
 
 
 def check_news_required(data):
-    """Every item the page's Developments list shows (its NEWS_ROWS entries and their pair mirrors in the feed) carries an
-    authored news line. Older items may keep the generated template (or a timeline short), and so may first_output
-    events, which the build generates from the output catalogue and which have no authored record to carry a line; those
-    show in the events download and feed and, as a state's newest item (display.latest_development), in its map record.
-    Each state's newest group, which its map record shows as Latest, is held to the same rule wherever it falls in the
-    list. A shown line stays within NEWS_MAX_WORDS words of the text the page shows. That the line is bound to a quote
-    is method_checks' required excerpt pointer."""
+    """Shown Developments and each state's Latest need authored news, except generated output lines.
+
+    First-output events and newer credited outputs use generated wording. Older developments
+    outside both selections may keep their template or timeline short. Every shown line,
+    generated or authored, stays within NEWS_MAX_WORDS words. method_checks checks quote bindings.
+    """
     jurisdictions, institutes = data.get("jurisdictions", []), data.get("institutes", [])
     owners = {"timeline": {j["id"]: j for j in jurisdictions}, "funding": {i["id"]: i for i in institutes}, "agreements": {i["id"]: i for i in institutes}}
     shared = data.get("dataset", {}).get("shared_claims", [])
     shown = recent_developments(jurisdictions, lambda *groups: [], institutes, shared)
-    # Each state's newest group, as display.latest_development selects it (the full list is newest first).
-    latest = {}
-    for group in recent_developments(jurisdictions, lambda *groups: [], institutes, shared, limit=None):
-        latest.setdefault(group["jurisdiction"], group)
+    latest = latest_developments(jurisdictions, lambda *groups: [], institutes, shared, data.get("sources", []))
     seen = {tuple(group["items"]) for group in shown}
     errors = []
     checked = [(group, "Developments") for group in shown]
@@ -741,9 +782,10 @@ def check_news_required(data):
     for group, where in checked:
         for identity, text in zip(group["items"], group["texts"], strict=True):
             origin, owner, record_id = identity.split(":", 2)
-            record = next(r for r in owners[origin][owner].get(origin, []) if r["id"] == record_id)
-            if "news" not in record and not (origin == "timeline" and record["event"] == "first_output"):
-                errors.append(f"{identity}: shown in {where} without an authored news line bound to a quote; write one ({NEWS_RULE})")
+            if origin != "outputs":
+                record = next(r for r in owners[origin][owner].get(origin, []) if r["id"] == record_id)
+                if "news" not in record and not (origin == "timeline" and record["event"] == "first_output"):
+                    errors.append(f"{identity}: shown in {where} without an authored news line bound to a quote; write one ({NEWS_RULE})")
             if len(words := text.split()) > NEWS_MAX_WORDS:
                 errors.append(f"{identity}: News line has {len(words)} words, over the limit of {NEWS_MAX_WORDS}; shorten it ({NEWS_RULE})")
     return errors
@@ -1283,11 +1325,7 @@ def derive_display(published_data):
             ]
         ),
     }
-    # Each state's newest Developments group from the same selection (the map record's latest development); the full list is
-    # newest first, so a state's first group is its latest.
-    latest = {}
-    for group in recent_developments(data.get("jurisdictions", []), union, data.get("institutes", []), metadata.get("shared_claims", []), limit=None):
-        latest.setdefault(group["jurisdiction"], group)
+    latest = latest_developments(data.get("jurisdictions", []), union, data.get("institutes", []), metadata.get("shared_claims", []), data.get("sources", []))
     for jurisdiction in data.get("jurisdictions", []):
         jurisdiction["display"]["latest_development"] = latest.get(jurisdiction["id"])
     return data

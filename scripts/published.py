@@ -42,7 +42,7 @@ def output_titles_en(output: dict, sources: dict) -> list[str]:
     """The English title of an output, from its own document: the title_en of each cited source with output_role
     "document" for the output's lineage whose recorded title is the output's title. Sorted, so no consumer depends on
     source order; more than one is a conflict the caller reports, none means the recorded title is shown as it is.
-    The Developments line and the Publications list both name a work by this title (principle: Naming)."""
+    Developments, Latest and Publications name a work by this title (principle: Naming)."""
     return sorted({
         source["title_en"]
         for sid in output["source_ids"]
@@ -51,6 +51,29 @@ def output_titles_en(output: dict, sources: dict) -> list[str]:
         and source.get("title") == output["title"]
         and source.get("title_en")
     })
+
+
+def output_work_text(institute: dict, works: list[dict], sources: dict, lead: str) -> tuple[str, str]:
+    """Short and full wording for a nonempty, lineage-ordered set of credited works.
+
+    First-output events and Latest share attribution, English titles and punctuation;
+    only the lead words differ. English-title conflicts are checked before publication.
+    """
+    titles = []
+    for work in works:
+        english = output_titles_en(work, sources)
+        titles.append(english[0] if english else work["title"])
+    name = institute.get("short_name") or institute["name"]
+    relation = f"with {name} as a contributor" if all(work["attribution"] == "named_contributor" for work in works) else f"of {name}"
+    short = f'{lead} {"work" if len(works) == 1 else "works"} {relation}.'
+    line = f'{short[:-1]}: "{titles[0]}"'
+    if len(works) == 2:
+        line += f' and "{titles[1]}"'
+    elif len(works) > 2:
+        line += f" and {summaries.count(len(works) - 1)} more"
+    if len(works) > 2 or not titles[-1].endswith((".", "?", "!")):
+        line += "."
+    return short, line
 
 
 def output_activity_kind(output: dict) -> str | None:
@@ -854,22 +877,11 @@ def materialise_facts(data: dict, *, strict: bool = False) -> dict:
                 key=lambda work: (credit_date(work), work["lineage"]),
             )
             sources = {source["id"]: source for source in result.get("sources", [])}
-            titles = []
             for work in works:
                 english = output_titles_en(work, sources)
                 if len(english) > 1:
                     errors.append(f"{where}: output {work['lineage']} has conflicting English titles {english}")
-                titles.append(english[0] if english else work["title"])
-            name = institute.get("short_name") or institute["name"]
-            relation = f"with {name} as a contributor" if all(work["attribution"] == "named_contributor" for work in works) else f"of {name}"
-            short = f'First known {"work" if len(works) == 1 else "works"} {relation}.'
-            line = f'{short[:-1]}: "{titles[0]}"'
-            if len(works) == 2:
-                line += f' and "{titles[1]}"'
-            elif len(works) > 2:
-                line += f" and {summaries.count(len(works) - 1)} more"
-            if len(works) > 2 or not titles[-1].endswith((".", "?", "!")):
-                line += "."
+            short, line = output_work_text(institute, works, sources, "First known")
             event = {
                 "id": stored[0]["id"]
                 if stored

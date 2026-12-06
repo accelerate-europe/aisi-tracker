@@ -10876,8 +10876,12 @@ def check_access_edges(browser, base_url: str, data: dict) -> list[str]:
     return errors
 
 
-def latest_news_errors(latest, news, group: dict, entry: dict) -> list[str]:
-    """Compare rendered items; only the canonical pair projection may shorten Developments."""
+def latest_news_errors(latest, news, group: dict, entry: dict | None) -> list[str]:
+    """Check Latest's shared rendering, comparing Developments when it has the same group.
+
+    Only the canonical pair projection may shorten Developments. Newer output
+    groups and older Latest groups need no counterpart in the Developments list.
+    """
     errors = []
 
     def normalise(text):
@@ -10885,8 +10889,10 @@ def latest_news_errors(latest, news, group: dict, entry: dict) -> list[str]:
 
     full, = expected_news_page([group])
     copies = []
-    for label, node, names, lines in (("Latest", latest, full["name"], group["texts"]),
-                                      ("Developments", news, entry["name"], entry["texts"])):
+    rendered = [("Latest", latest, full["name"], group["texts"])]
+    if entry is not None:
+        rendered.append(("Developments", news, entry["name"], entry["texts"]))
+    for label, node, names, lines in rendered:
         node = BeautifulSoup(str(node), "html.parser")
         for citation in node.select(".cites"):
             citation.decompose()
@@ -10897,7 +10903,7 @@ def latest_news_errors(latest, news, group: dict, entry: dict) -> list[str]:
         clock = item.select_one(".development-date")
         if (item.get("data-j") != group["jurisdiction"] or item.get("data-events") is None
                 or item["data-events"].split() != group["events"] or not clock or clock.get("data-date") != group["date"]):
-            errors.append(f"{label} item identity differs from its latest Developments group")
+            errors.append(f"{label} item identity differs from its Latest group")
         children = item.find_all(recursive=False)
         if (len(children) != 2 or "development-label" not in children[0].get("class", [])
                 or "development-text" not in children[1].get("class", [])):
@@ -10907,17 +10913,17 @@ def latest_news_errors(latest, news, group: dict, entry: dict) -> list[str]:
             errors.append(f"{label} dateline differs from date and states for its retained lines")
         if (not body or [normalise(n.get_text()) for n in body.select(":scope > .meta-item")] != [normalise(page_currency(line)) for line in lines]
                 or normalise(body.get_text()) != normalise(page_currency(" ".join(lines)))):
-            errors.append(f"{label} lines differ from the Developments group in order")
+            errors.append(f"{label} lines differ from the Latest group in order")
         if normalise(node.get_text()) != normalise(item.get_text()) or any(n.strip() for n in item.find_all(string=True, recursive=False)):
             errors.append(f"{label} has text outside the Developments dateline and lines")
         copies.append(normalise(node.get_text()))
-    if len(copies) == 2 and group["texts"] == entry["texts"] and copies[0] != copies[1]:
+    if len(copies) == 2 and entry is not None and group["texts"] == entry["texts"] and copies[0] != copies[1]:
         errors.append("Latest text differs from the same Developments item without citation markers")
     return errors
 
 
 def check_latest_news(browser, base_url: str, data: dict) -> list[str]:
-    """Latest uses Developments's dateline and lines, including where Developments already showed a pair."""
+    """Every rendered Latest uses the shared dateline and lines, including newer outputs and paired developments."""
     # Partial-date funding and agreement groups can share a state, date and empty events. Canonical item IDs
     # select the row in Developments order; latest_news_errors still requires its rendered event IDs, state and date.
     entries = {tuple(g["items"]): (n, g) for n, g in enumerate(expected_news_page(expected_news_groups(data)))}
@@ -10928,7 +10934,7 @@ def check_latest_news(browser, base_url: str, data: dict) -> list[str]:
         news_rows = BeautifulSoup(page.locator("#development-list").inner_html(), "html.parser").select(".development-row")
         for state in data["jurisdictions"]:
             group = state.get("display", {}).get("latest_development")
-            if not group or tuple(group["items"]) not in entries:
+            if not group:
                 continue
             search = page.locator("#map-search")
             search.fill(state["name"])
@@ -10940,11 +10946,14 @@ def check_latest_news(browser, base_url: str, data: dict) -> list[str]:
             latest = next((dt.find_next_sibling("dd") for dt in record.select(".record-rows dt") if dt.get_text() == "Latest"), None)
             if latest is None:
                 continue
-            position, entry = entries[tuple(group["items"])]
-            if position >= len(news_rows):
-                errors.append(f"Latest/Developments {state['id']}: latest item is missing from Developments")
-                continue
-            errors.extend(f"Latest/Developments {state['id']}: {error}" for error in latest_news_errors(latest, news_rows[position], group, entry))
+            news, entry = None, None
+            if tuple(group["items"]) in entries:
+                position, entry = entries[tuple(group["items"])]
+                if position >= len(news_rows):
+                    errors.append(f"Latest/Developments {state['id']}: latest item is missing from Developments")
+                    continue
+                news = news_rows[position]
+            errors.extend(f"Latest/Developments {state['id']}: {error}" for error in latest_news_errors(latest, news, group, entry))
             compared += 1
     finally:
         page.close()

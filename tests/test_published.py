@@ -8,7 +8,7 @@ import pytest
 
 from scripts.migrate_facts import migrate
 from scripts.migrate_references import migrate as migrate_references
-from scripts.published import materialise_facts, timeline_status
+from scripts.published import materialise_facts, output_work_text, timeline_status
 from scripts.references import materialise_references
 from scripts.shared_claims import resolve
 
@@ -370,6 +370,18 @@ def test_first_output_title_punctuation_and_full_name(punctuation, size):
     titles = " and ".join([f'"Which work{punctuation}"'] * size)
     assert event["description"] == f'First known {"work" if size == 1 else "works"} of Test Institute: {titles}'
     assert event["short"] == event["description"].split(": ", 1)[0] + "."  # the 12-word short names no work
+
+
+@pytest.mark.parametrize("lead", ["First known", "New"])
+@pytest.mark.parametrize("attribution,relation", [("named_contributor", "with Test as a contributor"), ("own_publication", "of Test")])
+@pytest.mark.parametrize("title", ["English title", "English title.", "English title?", "English title!"])
+def test_output_wording_shares_lead_attribution_english_title_and_punctuation(lead, attribution, relation, title):
+    work = output("a", "2025", title="Original", attribution=attribution)
+    sources = {"source": {"output_lineage": "a", "output_role": "document", "title": "Original", "title_en": title}}
+    short, text = output_work_text({"short_name": "Test", "name": "Full name"}, [work], sources, lead)
+    assert short == f"{lead} work {relation}."
+    ending = "" if title.endswith((".", "?", "!")) else "."
+    assert text == f'{lead} work {relation}: "{title}"{ending}'
 
 
 def test_first_output_conflicting_english_titles_fail():

@@ -675,14 +675,14 @@
                   },
                   "events": {
                     "type": "array",
-                    "description": "Timeline event IDs only, in the order of their lines; budget and agreement lines do not add an event ID.",
+                    "description": "Timeline event IDs only, in the order of their lines; budget, agreement and Latest output lines do not add an event ID.",
                     "items": {
                       "type": "string"
                     }
                   },
                   "items": {
                     "type": "array",
-                    "description": "Events-download row IDs in the same order as texts, including timeline, funding and agreement rows.",
+                    "description": "Stable IDs in the same order as texts: events-download row IDs for timeline, funding and agreement rows, or outputs:<institute id>:<lineage> for credited outputs in a state's Latest group.",
                     "items": {
                       "type": "string"
                     }
@@ -724,7 +724,7 @@
                   },
                   "order": {
                     "type": "string",
-                    "description": "Stable ID of the first line, used to identify a partial-date Developments item: the event ID for timeline lines, the scoped events-download ID for funding and agreement lines. Equally dated group ties still use the first line's bare record ID. Existing timeline groups retain their event ID when funding or agreement lines join."
+                    "description": "Stable ID of the first line, used to identify a partial-date Developments item: the event ID for timeline lines, the scoped events-download ID for funding and agreement lines, or the outputs:<institute id>:<lineage> ID for a Latest output group. Equally dated Developments group ties still use the first line's bare record ID. Existing timeline groups retain their event ID when funding or agreement lines join."
                   },
                   "citations": {
                     "$ref": "#/$defs/citations"
@@ -1506,7 +1506,7 @@
                 "$ref": "#/$defs/source_ids"
               },
               "latest_development": {
-                "description": "The state's newest Developments group from the same selection as dataset.display.developments, without its ten-entry limit; null when the state has none. The map record shows it.",
+                "description": "The state's newest dated item: its newest Developments group or, when newer, its newest credited outputs; null when the state has neither. The Developments candidate uses the same selection as dataset.display.developments without its ten-entry limit and wins equal dates. All outputs sharing the newest credit date form one group, ordered by lineage then institute ID. The map record shows it.",
                 "anyOf": [
                   {
                     "$ref": "#/properties/dataset/properties/display/properties/developments/items"
