@@ -3578,6 +3578,7 @@ def check_setup_groups(soup, data: dict) -> list[str]:
         return errors + [f"set-up groups {[b.get('data-form') for b in blocks]} (short column, then long), expected {order[1:] + order[:1]}"]
     blocks = [blocks[-1]] + blocks[:-1]  # back to size order
     by_id = Keyed(soup, "[id]", "id")
+    leadership = expected_leadership(data) if any(i.get("national_partners") for i in data["institutes"]) else {}
     for block, form in zip(blocks, order):
         # Squares and list alike by status on the ladder, then name (principle: Groups).
         members = sorted(groups[form], key=lambda i: (STATUS_ORDER.index(jurisdictions[i["jurisdiction_id"]]["status"]), jurisdictions[i["jurisdiction_id"]]["name"], i["jurisdiction_id"]))
@@ -3596,9 +3597,19 @@ def check_setup_groups(soup, data: dict) -> list[str]:
             cites = [{a.get("data-source-id") for a in c.select("a.cn")} for c in note.select(".cites")] if note else []
             for c in note.select(".cites") if note else []:
                 c.decompose()
-            want_cites = [set(inst["citations"]["legal_form"]) | set(inst["citations"]["host"])]
-            if not note or note.get_text().strip() != (inst["host"] or MISSING_TEXT) or cites != [c for c in want_cites if c]:
-                errors.append(f"set-up group {form}: {jid} note or citations differ from the host record")
+            members = leadership.get(inst["id"], {}).get("Members")
+            if members:
+                # A network's note names its members as its card's Form does (principle: Groups; check_leadership_rows).
+                _, _, member_cites, hows, *cut = members
+                hidden = cut[0] if cut else 0
+                want_text = [name for name, _, _ in hows][:len(hows) - hidden] + ([f"and {hidden} more"] if hidden else [])
+                got_text = [" ".join(item.get_text().split()) for item in note.select(":scope > .meta-item")] if note else None
+                want_cites = [set(inst["citations"]["legal_form"]) | set(member_cites)]
+            else:
+                want_text, got_text = inst["host"] or MISSING_TEXT, note.get_text().strip() if note else None
+                want_cites = [set(inst["citations"]["legal_form"]) | set(inst["citations"]["host"])]
+            if not note or got_text != want_text or cites != [c for c in want_cites if c]:
+                errors.append(f"set-up group {form}: {jid} note or citations differ from its {'members' if members else 'host record'}")
     return errors
 
 
