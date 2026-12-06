@@ -4099,9 +4099,11 @@ def check_news(soup, data: dict) -> list[str]:
             errors.append("development ordering, grouping, date or jurisdiction differs from data")
         if group["pair_ids"] and (not name or name.get_text() != group["name"]):
             errors.append("Developments pair entry must name both states in registration order")
-        cited = []
-        for line, (line_item, line_sources) in zip(text.select(":scope > .meta-item") if text else [], group["kept_lines"]):
-            link_errors, linked = news_title_links(line, data, group["jurisdiction"], line_item, line_sources)
+        # Every retained line's sources, less those its linked titles carry; a line the page fails to render
+        # separately is the summary check's finding below, and its sources still count here.
+        cited, rendered = [], text.select(":scope > .meta-item") if text else []
+        for n, (line_item, line_sources) in enumerate(group["kept_lines"]):
+            link_errors, linked = news_title_links(rendered[n], data, group["jurisdiction"], line_item, line_sources) if n < len(rendered) else ([], [])
             errors += [f"Developments {group['jurisdiction']}: {error}" for error in link_errors]
             cited += [sid for sid in line_sources if sid not in linked]
         if [a.get("data-source-id") for a in row.select(".cn")] != in_numeral_order(list(dict.fromkeys(cited)), orders.get(group["jurisdiction"], [])):
