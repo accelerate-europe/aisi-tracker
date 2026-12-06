@@ -10462,7 +10462,7 @@ def check_funding_bars(page, data: dict, expected_ids=None) -> list[str]:
         bracket = ""
         if currency and currency != "EUR" and stated is not None:
             kept = half_up_two(stated, funding.get("amount_qualifier"))
-            bracket = f" ({'~' if kept != Decimal(str(stated)) else ''}{page_amount(currency, short_amount(kept))})"
+            bracket = f" ({page_amount(currency, short_amount(kept))})"  # the stated amount, rounded: no ~
         detail_figure = page.locator(f'.fund-detail[data-institute="{institute["id"]}"] .fund-budget-summary strong').inner_text()
         if (bracket and not detail_figure.endswith(bracket)) or (not bracket and "(" in detail_figure):
             errors.append(f"{jid}: original-currency figure differs from the data in the opened records")
