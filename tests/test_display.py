@@ -801,6 +801,10 @@ def test_latest_outputs_group_all_institutes_by_credit_date_and_lineage():
         "items": ["outputs:other:a", "outputs:institute:z", "outputs:other:z"],
         "texts": ['New work of Other institute: "English title".', 'New work with Institute as a contributor: "Last!"', 'New work of Other institute: "Same lineage".'],
         "pairs": [None, None, None], "line_source_ids": [["shared", "a"], ["z", "shared"], ["shared"]],
+        # A title links to its own document source, else the work's first source (published.work_link).
+        "line_links": [[{"title": "English title", "source_id": "a", "language": None}],
+                       [{"title": "Last!", "source_id": "z", "language": None}],
+                       [{"title": "Same lineage", "source_id": "shared", "language": None}]],
         "source_ids": ["z", "a", "shared"], "order": "outputs:other:a", "citations": {"display": ["z", "a", "shared"]},
     }
     assert cited_ids({"display": {"latest_development": group}}) == {"z", "a", "shared"}

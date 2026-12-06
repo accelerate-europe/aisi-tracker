@@ -110,7 +110,7 @@
  * Phone: Region and Columns keep their visible labels; icon-only controls follow Symbols at every width; the theme toggle sits in the header, not in the section bar.
  * Filters: the table's Status select defaults to Has or considers one (every status except none identified); the count line reads "N of M states", or "N of M states and territories" while a territory is tracked; All includes every tracked state and territory.
  * Hero: the wordmark row, section bar and title block share one full-width --surface band, with content in the page measure; the sticky section bar keeps that colour. The band ends after the title block, and the first section sits on --ground. Method shares the head and footer bands. Title and quiet update date with the linked version ("Updated 4 Nov 2026 · v1.0.2"); the Atom feed of developments, publications and releases (feed.xml) is a head alternate link and linked from Developments, Publications, the footer and Data; no lede line; the first screen follows: Headline (only the counts bold, with their "of" and "more": "11 of 193", "5 more", as the owner's mock), Region chips beside the search, then Map and Region list (legend names only, their short definitions on hover, focus or tap); one map view, no population view.
- * Developments: the first item in News; its heading follows Headings. Entries at every width have a small, muted, normal-weight, single-line "date · states" label, then the sentence at body size and colour on the same left edge. Ten entries, three open; earlier entries behind the control at the list's end, followed by the foot row: the feed symbol with "Feed", then the download icon at the right end (Downloads; check_page check_news_layout).
+ * Developments: the first item in News; its heading follows Headings. Entries at every width have a small, muted, normal-weight, single-line "date · states" label, then the sentence at body size and colour on the same left edge. A work's quoted title, here and in a map record's Latest, links to its document (published.work_link: a PDF, arXiv or DOI copy first, else its first document source) and that source carries no number (Citation links; owner, 6 Dec 2026). Ten entries, three open; earlier entries behind the control at the list's end, followed by the foot row: the feed symbol with "Feed", then the download icon at the right end (Downloads; check_page check_news_layout).
  * Publications: the item after Developments in News; its heading follows Headings. Credited outputs, ordered by credit date newest first, then institute display name, title, institute ID and lineage lexically ascending. Five entries stay open; a counted fold holds the earlier outputs within 30 days before the newest credit date. Partial dates enter that fold only when their whole range fits before the earliest possible newest date; the first five are kept regardless of age. Each entry shares the Developments dateline, date then institute display name, with the title below linking to its first source; an output that credits the institute as a named contributor names that source's publisher instead, then ", with " and the institute's short form (owner, 3 Dec 2026: never the crediting institute as byline), unless the institute published it itself; the feed entry's title uses the same name; a title in another language shows the English title its own document records, the one the Developments line uses, alone, in summary text (Naming); long names wrap on phones. The heading's (i) defines the list in at most two sentences (Tooltip cues); no dotted heading word and no introduction. The list ends with its fold control and foot row (Downloads).
  * Download placement: a download control ends at its container's right content edge, within 1px: the section foot, full card or record header, mini-card foot, Data file row, menu or palette row. Full cards and mini cards link to the state's API file, labelled "JSON, for scripts and research". Data, menu and palette downloads are full-width text rows; their text and Data's leading symbol stay in reading order inside that row. The compact map record has no download; its Full record link reaches the card (check_page check_state_download_buttons).
  * Focus: one style, the neutral --highlight-fill tint: keyboard focus on a text control other than the wordmark (link, text button, disclosure, tooltip term or value; table headers keep their label underline and ring) shows the tint behind it and a 2px underline in --focus, the page ink (the tint alone is under 3:1 on the ground; the underline is at least 3:1 in both themes); the wordmark uses only an ink outline; a region tab shows the tint alone, as its underline means selected (owner, 5 Nov 2026); boxed controls (buttons, fields) keep their own edge; a heading or other non-control target that a section bar, group row, anchor or palette jump focuses (the Definition paragraph too) shows no ring, only the tint, fading after about 1.5s where motion is allowed; forced colours keep a system outline (check_page shared_links).
@@ -2041,7 +2041,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     }); });
     return index;
   }
-  var CLAIM_INDEX = {};
+  var CLAIM_INDEX = {}, SOURCE_INDEX = {};
   function claimQuoteBody(id) {
     var body = el("div", "quote-body"), entry = CLAIM_INDEX[id];
     if (!entry) return body;
@@ -2684,9 +2684,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   function developmentItem(group, cite, lines, tag) {
     var texts = [], sourceIds = [], pairIds = [], states = [], names = [];
     (lines || group.texts.map(function (_, n) { return n; })).forEach(function (n) {
-      var pair = (group.pairs || [])[n];
-      texts.push(group.texts[n]);
-      if (group.line_source_ids) sourceIds = sourceIds.concat(group.line_source_ids[n]);
+      var pair = (group.pairs || [])[n], linked = [];
+      texts.push(developmentText(group.texts[n], (group.line_links || [])[n] || [], linked));
+      // A title that links to its document carries no number for that source (Citation links); the line's other sources keep theirs.
+      if (group.line_source_ids) sourceIds = sourceIds.concat(group.line_source_ids[n].filter(function (id) { return linked.indexOf(id) < 0; }));
       if (pair) {
         pairIds.push(pair.id);
         pair.states.forEach(function (state, k) {
@@ -2697,15 +2698,22 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (states.indexOf(group.jurisdiction) < 0) names.push(group.name);
     var row = el(tag || "div", "development-row"); row.dataset.j = group.jurisdiction; row.dataset.events = group.events.join(" "); row.dataset.pairs = pairIds.join(" ");
     row.appendChild(updateDateline(group.date, andJoin(names)));
-    var text = el("p", "development-text running-text"); text.appendChild(separated(texts.map(developmentText)));
+    var text = el("p", "development-text running-text"); text.appendChild(separated(texts));
     text.appendChild(cite(group.line_source_ids ? sourceIds : fieldCitations(group, ["display"]))); row.appendChild(text);
     return row;
   }
-  function developmentText(text) {
-    // Output lines include source titles in quotation marks; only the surrounding prose is ours.
-    var fragment = document.createDocumentFragment();
+  function developmentText(text, links, linked) {
+    // Output lines include source titles in quotation marks; only the surrounding prose is ours. A work's quoted title
+    // links to its document (display.py line_links, in quotation order) inside the marks, as a Publications title does;
+    // each entry is used once, in order, and linked collects the sources linked.
+    var fragment = document.createDocumentFragment(), rest = links.slice();
     quotedParts(text).forEach(function (part, index) {
-      fragment.appendChild(index % 2 ? el("span", "source-title", part) : document.createTextNode(pageCurrency(part)));
+      if (!(index % 2)) { fragment.appendChild(document.createTextNode(pageCurrency(part))); return; }
+      var title = part.slice(1, -1), k = rest.findIndex(function (l) { return l.title === title; }), link = k < 0 ? null : rest.splice(k, 1)[0], src = link && SOURCE_INDEX[link.source_id];
+      if (!src) { fragment.appendChild(el("span", "source-title", part)); return; }
+      var a = el("a", "standalone source-title", title); a.href = sourceHref(src); linked.push(link.source_id);
+      if (link.language) a.lang = link.language;
+      fragment.appendChild(document.createTextNode(part.charAt(0))); fragment.appendChild(a); fragment.appendChild(document.createTextNode(part.slice(-1)));
     });
     return fragment;
   }
@@ -2890,7 +2898,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var m = d.dataset;
     useRates(m.exchange_rates); usePublisherTerms(m.glossary);
     var S = {}; d.sources.forEach(function (s) { S[s.id] = s; });
-    CLAIM_INDEX = claimIndex(d);
+    SOURCE_INDEX = S; CLAIM_INDEX = claimIndex(d);
     var I = {}; d.institutes.forEach(function (i) { I[i.id] = i; });
     var J = {}; d.jurisdictions.forEach(function (j) { J[j.id] = j; });
     nameInstitutes(d.dataset.display.institute_names);

@@ -12,9 +12,9 @@ from collections import Counter
 from decimal import Decimal, ROUND_HALF_UP
 
 if __package__:
-    from .published import credit_date, output_titles_en, output_work_text
+    from .published import credit_date, first_output_works, output_titles_en, output_work_links, output_work_text
 else:
-    from published import credit_date, output_titles_en, output_work_text
+    from published import credit_date, first_output_works, output_titles_en, output_work_links, output_work_text
 
 if __package__:  # one home for the rule heading: method.html headings and the page's "Full rules on" links
     from .method_copy import rule_label
@@ -521,14 +521,15 @@ NEWS_RULE = "docs/research-passes.md#news-lines"
 NEWS_MAX_WORDS = 40  # a shown line's hard limit, counted on the text the page shows
 
 
-def recent_developments(jurisdictions, union, institutes=(), shared_claims=(), *, limit=NEWS_ROWS):
+def recent_developments(jurisdictions, union, institutes=(), shared_claims=(), *, limit=NEWS_ROWS, sources=()):
     """Per-state groups covering limit page entries, plus their pair counterparts.
 
     limit=None exposes the full selection for audits. The feed keeps both sides.
+    line_links: per line, the quoted work titles it links (published.output_work_links); the page cites the rest.
     """
     groups = {}
 
-    def add(jurisdiction, record, day, item_id, text, source_ids, pair, *, timeline=False):
+    def add(jurisdiction, record, day, item_id, text, source_ids, pair, links, *, timeline=False):
         # Partial dates identify individual records, never an inferred shared day.
         key = (jurisdiction["id"], day, None if len(day) == 10 else item_id)
         if key not in groups:
@@ -541,6 +542,7 @@ def recent_developments(jurisdictions, union, institutes=(), shared_claims=(), *
                 "texts": [],
                 "pairs": [],
                 "line_source_ids": [],
+                "line_links": [],
                 "source_ids": [],
                 "order": record["id"] if timeline else item_id,
             }
@@ -551,7 +553,21 @@ def recent_developments(jurisdictions, union, institutes=(), shared_claims=(), *
         group["texts"].append(text)
         group["pairs"].append(pair)
         group["line_source_ids"].append(source_ids)
+        group["line_links"].append(links)
         group["source_ids"] = union(group["source_ids"], source_ids)
+
+    by_source = {source["id"]: source for source in sources}
+
+    def first_output_links(jurisdiction, record, cited):
+        # The generated first-output line quotes the works first_output_works names (published.py builds its text;
+        # the event is never authored, so it has no news line of its own).
+        if record.get("event") != "first_output":
+            return []
+        for institute in institutes:
+            works = first_output_works(institute) if institute["jurisdiction_id"] == jurisdiction["id"] else []
+            if works and credit_date(works[0]) == record["date"] and record.get("output_lineage") in {w["lineage"] for w in works}:
+                return output_work_links(works, by_source, cited)
+        return []
 
     def cited(record, *fields):
         return union(*(record.get("citations", {}).get(field, []) for field in fields))
@@ -583,8 +599,9 @@ def recent_developments(jurisdictions, union, institutes=(), shared_claims=(), *
                 pair = pairs.get((owner["id"], record["id"])) if origin == "agreements" else None
                 source_ids = cited(record, "news") if "news" in record else union(cited(record, *rule["fields"]), cited(owner, *rule["owner_fields"]))
                 text = record["news"] if "news" in record else rule["text"](record, owner, pair)
+                links = first_output_links(jurisdiction, record, source_ids) if origin == "timeline" else []
                 add(jurisdiction, record, record[rule["date"]], f"{origin}:{owner['id']}:{record['id']}",
-                    text, source_ids, pair, timeline=origin == "timeline")
+                    text, source_ids, pair, links, timeline=origin == "timeline")
     # The first line follows kind, owner and record order above. Keep its bare
     # record ID as the tie-break even when the partial-date feed ID is scoped.
     ordered = sorted(groups.values(), key=lambda g: (g["jurisdiction"], g["items"][0].split(":", 2)[2], g["items"]))
@@ -615,7 +632,7 @@ def latest_developments(jurisdictions, union, institutes=(), shared_claims=(), s
     with institute ID breaking ties. Citation unions use the caller's source order.
     """
     latest = {}
-    for group in recent_developments(jurisdictions, union, institutes, shared_claims, limit=None):
+    for group in recent_developments(jurisdictions, union, institutes, shared_claims, limit=None, sources=sources):
         latest.setdefault(group["jurisdiction"], group)
     by_source = {source["id"]: source for source in sources}
     for jurisdiction in jurisdictions:
@@ -629,12 +646,13 @@ def latest_developments(jurisdictions, union, institutes=(), shared_claims=(), s
             continue
         newest = sorted(((institute, output) for institute, output in works if credit_date(output) == day),
                         key=lambda pair: (pair[1]["lineage"], pair[0]["id"]))
-        items, texts, line_source_ids = [], [], []
+        items, texts, line_source_ids, line_links = [], [], [], []
         for institute, output in newest:
             items.append(f"outputs:{institute['id']}:{output['lineage']}")
             _, text = output_work_text(institute, [output], by_source, "New")
             texts.append(text)
             line_source_ids.append(list(output["source_ids"]))
+            line_links.append(output_work_links([output], by_source, output["source_ids"]))
         source_ids = union(*line_source_ids)
         latest[jid] = {
             "jurisdiction": jid,
@@ -645,6 +663,7 @@ def latest_developments(jurisdictions, union, institutes=(), shared_claims=(), s
             "texts": texts,
             "pairs": [None] * len(items),
             "line_source_ids": line_source_ids,
+            "line_links": line_links,
             "source_ids": source_ids,
             "order": items[0],
             "citations": {"display": list(source_ids)},
@@ -1298,7 +1317,7 @@ def derive_display(published_data):
         reverse=True,
     )
     metadata["display"] = {
-        "developments": recent_developments(data.get("jurisdictions", []), union, data.get("institutes", []), metadata.get("shared_claims", [])),
+        "developments": recent_developments(data.get("jurisdictions", []), union, data.get("institutes", []), metadata.get("shared_claims", []), sources=data.get("sources", [])),
         "publications": recent_publications(data),
         "institute_names": institute_names(data),
         "maintainers": sorted(

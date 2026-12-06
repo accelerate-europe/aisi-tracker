@@ -9,6 +9,7 @@ import math
 from datetime import date, timedelta
 from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR, ROUND_HALF_UP, localcontext
 from functools import cmp_to_key
+from urllib.parse import urlsplit
 
 if __package__:
     from . import summaries
@@ -53,16 +54,62 @@ def output_titles_en(output: dict, sources: dict) -> list[str]:
     })
 
 
+def work_title(work: dict, sources: dict) -> str:
+    """The title a news line quotes for a work: its own document's English title, else its recorded title."""
+    english = output_titles_en(work, sources)
+    return english[0] if english else work["title"]
+
+
+def direct_document(url: str) -> bool:
+    """A link to the document itself: a PDF by its path, or an arXiv or DOI address."""
+    parts = urlsplit(url)
+    host = (parts.hostname or "").lower()
+    return parts.path.lower().endswith(".pdf") or any(host == h or host.endswith("." + h) for h in ("arxiv.org", "doi.org"))
+
+
+def work_link(work: dict, sources: dict, cited: list[str]) -> str | None:
+    """The source a news line's quoted title links to (owner, 6 Dec 2026), among the work's sources that the line
+    cites (so the link adds no source to the record): the first of the work's own document sources (its lineage, role
+    document) that is the document itself (direct_document), else the first of them, else the first of those sources."""
+    pool = [sid for sid in work["source_ids"] if sid in cited]
+    own = [sid for sid in pool if sources.get(sid, {}).get("output_lineage") == work["lineage"]
+           and sources[sid].get("output_role") == "document"]
+    if not own:
+        return pool[0] if pool else None
+    return next((sid for sid in own if direct_document(sources.get(sid, {}).get("url", ""))), own[0])
+
+
+def output_work_links(works: list[dict], sources: dict, cited: list[str]) -> list[dict]:
+    """The quoted titles of output_work_text's line, in its order, each with the source it links to (work_link, among
+    the line's sources, cited) and, for a title shown untranslated, the language of a cited source whose own title it
+    is (as Publications). A work none of whose sources the line cites keeps its title unlinked."""
+    links = []
+    for work in works if len(works) <= 2 else works[:1]:
+        if (link := work_link(work, sources, cited)) is None:
+            continue
+        titled = [] if output_titles_en(work, sources) else [
+            sources[sid] for sid in work["source_ids"] if sources.get(sid, {}).get("title") == work["title"]]
+        links.append({"title": work_title(work, sources), "source_id": link,
+                      "language": titled[0].get("language") if titled else None})
+    return links
+
+
+def first_output_works(institute: dict) -> list[dict]:
+    """Every work credited on the institute's first credit date, in lineage order: the works its first-output line names."""
+    output = first_output(institute)
+    if output is None:
+        return []
+    return sorted((work for work in institute["outputs"] if credit_date(work) == credit_date(output)),
+                  key=lambda work: (credit_date(work), work["lineage"]))
+
+
 def output_work_text(institute: dict, works: list[dict], sources: dict, lead: str) -> tuple[str, str]:
     """Short and full wording for a nonempty, lineage-ordered set of credited works.
 
     First-output events and Latest share attribution, English titles and punctuation;
     only the lead words differ. English-title conflicts are checked before publication.
     """
-    titles = []
-    for work in works:
-        english = output_titles_en(work, sources)
-        titles.append(english[0] if english else work["title"])
+    titles = [work_title(work, sources) for work in works]
     name = institute.get("short_name") or institute["name"]
     relation = f"with {name} as a contributor" if all(work["attribution"] == "named_contributor" for work in works) else f"of {name}"
     short = f'{lead} {"work" if len(works) == 1 else "works"} {relation}.'
@@ -872,10 +919,7 @@ def materialise_facts(data: dict, *, strict: bool = False) -> dict:
             # Owner, 1 Dec 2026, item 10: the line names the institute and its works; output_activity_kind remains for
             # Known activity. short keeps its 12-word contract and names the institute; description adds the works and
             # is the News line (display.news_timeline_text).
-            works = sorted(
-                (work for work in institute["outputs"] if credit_date(work) == credit_date(output)),
-                key=lambda work: (credit_date(work), work["lineage"]),
-            )
+            works = first_output_works(institute)
             sources = {source["id"]: source for source in result.get("sources", [])}
             for work in works:
                 english = output_titles_en(work, sources)

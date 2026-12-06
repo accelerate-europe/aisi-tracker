@@ -722,6 +722,23 @@
                       "$ref": "#/$defs/source_ids"
                     }
                   },
+                  "line_links": {
+                    "type": "array",
+                    "description": "Parallel to texts: the work titles each line quotes, in quotation order, each with the source the page links it to (the work's own document, a PDF, arXiv or DOI copy first) and, for a title shown untranslated, its language. The page gives that source no citation number on that line.",
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": ["title", "source_id", "language"],
+                        "additionalProperties": false,
+                        "properties": {
+                          "title": {"type": "string"},
+                          "source_id": {"type": "string"},
+                          "language": {"type": ["string", "null"]}
+                        }
+                      }
+                    }
+                  },
                   "order": {
                     "type": "string",
                     "description": "Stable ID of the first line, used to identify a partial-date Developments item: the event ID for timeline lines, the scoped events-download ID for funding and agreement lines, or the outputs:<institute id>:<lineage> ID for a Latest output group. Equally dated Developments group ties still use the first line's bare record ID. Existing timeline groups retain their event ID when funding or agreement lines join."

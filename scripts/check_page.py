@@ -3962,6 +3962,74 @@ def expected_news_groups(data: dict) -> list[dict]:
     return sorted(ordered, key=lambda g: g["date"], reverse=True)
 
 
+def news_title_links(text, data: dict, jid: str, item: str, line_sources: list[str]) -> tuple[list[str], list[str]]:
+    """A quoted work title in a news line links to its document and that source has no number (principle: Developments).
+
+    Independent of the producer, the line's item names its works: outputs:<institute>:<lineage> one work, a first-output
+    event every work its state's institute was first credited with on that date, in lineage order; other lines name none.
+    Each quoted title that is a work's shown title is a link inside its quotation marks to one of the work's sources the
+    line cites: its first document source that is a PDF, arXiv or DOI copy, else its first document source, else the
+    first of them (or that source's archived copy); a work the line cites no source of stays unlinked. Returns errors
+    and linked ids.
+    """
+    sources = {s["id"]: s for s in data.get("sources", [])}
+
+    def direct(url):
+        parts = urlsplit(url)
+        host = (parts.hostname or "").lower()
+        return parts.path.lower().endswith(".pdf") or any(host == h or host.endswith("." + h) for h in ("arxiv.org", "doi.org"))
+
+    def credited(work):
+        return (work.get("credit") or {}).get("date", work.get("credited_from", work["date"]))
+
+    named = []
+    origin, owner, record = item.split(":", 2)
+    for institute in data.get("institutes", []):
+        outputs = [w for w in institute.get("outputs", []) if w.get("source_ids")]
+        if origin == "outputs" and institute["id"] == owner:
+            named = [w for w in outputs if w["lineage"] == record]
+        elif origin == "timeline" and institute["jurisdiction_id"] == jid and outputs:
+            event = next((e for e in next(j for j in data["jurisdictions"] if j["id"] == jid).get("timeline", []) if e.get("id") == record), {})
+            first = min(credited(w) for w in outputs)
+            # The event's institute is the one whose first credited work is the event's output lineage on its date.
+            if (event.get("event") == "first_output" and event.get("date") == first
+                    and any(w["lineage"] == event.get("output_lineage") and credited(w) == first for w in outputs)):
+                named = sorted((w for w in outputs if credited(w) == first), key=lambda w: w["lineage"])
+                break  # the first such institute in data order, as display.first_output_links takes it
+    works = []
+    for work in named:
+        mine = [sid for sid in work["source_ids"] if sources.get(sid, {}).get("output_lineage") == work["lineage"] and sources[sid].get("output_role") == "document"]
+        english = {sources[sid]["title_en"] for sid in mine if sources[sid].get("title") == work["title"] and sources[sid].get("title_en")}
+        pool = [sid for sid in work["source_ids"] if sid in line_sources]
+        own = [sid for sid in pool if sid in mine]
+        if not pool:
+            continue
+        sid = next((sid for sid in own if direct(sources[sid]["url"])), own[0]) if own else pool[0]
+        works.append((english.pop() if len(english) == 1 else work["title"], sid))
+    errors, linked = [], []
+    quoted = [part[1:-1] for part in re.findall(r'"[^"]*"|“[^”]*”', text.get_text())]
+    anchors = text.select("a.source-title")
+    want = []
+    for title in quoted:  # each work once, in quotation order
+        match = next((w for w in works if w[0] == title), None)
+        if match:
+            want.append(match)
+            works.remove(match)
+    got = [(a.get_text(), a.get("href")) for a in anchors]
+    if [title for title, _ in want] != [title for title, _ in got]:
+        errors.append(f"news line titles {[t for t, _ in want]} must each link to their document, linked {[t for t, _ in got]}")
+    for (title, sid), (_, href) in zip(want, got):
+        source = sources[sid]
+        if not href or href not in {url for url in (source.get("url"), source.get("archive_url")) if url}:
+            errors.append(f"news line title {title!r} must link to its document {sid}, not {href}")
+        linked.append(sid)
+    for a in anchors:
+        before, after = a.previous_sibling, a.next_sibling
+        if not (isinstance(before, str) and before.endswith(("\"", "“")) and isinstance(after, str) and after.startswith(("\"", "”"))):
+            errors.append(f"news line title {a.get_text()!r} must link inside its quotation marks")
+    return errors, linked
+
+
 def expected_news_page(groups: list[dict]) -> list[dict]:
     """Project canonical groups using each pair's first position, not page metadata."""
     first = {}
@@ -3983,7 +4051,8 @@ def expected_news_page(groups: list[dict]) -> list[dict]:
         labels = list(names.values())
         label = ", ".join(labels[:-1]) + " and " + labels[-1] if len(labels) > 1 else labels[0]
         sources = list(dict.fromkeys(sid for n in keep for sid in group["line_source_ids"][n]))
-        entries.append({**group, "position": pos, "name": label, "texts": [group["texts"][n] for n in keep], "source_ids": sources, "pair_ids": [p["id"] for p in pairs]})
+        entries.append({**group, "position": pos, "name": label, "texts": [group["texts"][n] for n in keep], "source_ids": sources, "pair_ids": [p["id"] for p in pairs],
+                        "kept_lines": [(group["items"][n], group["line_source_ids"][n]) for n in keep]})
     return entries[:10]
 
 
@@ -4019,7 +4088,12 @@ def check_news(soup, data: dict) -> list[str]:
             errors.append("development ordering, grouping, date or jurisdiction differs from data")
         if group["pair_ids"] and (not name or name.get_text() != group["name"]):
             errors.append("Developments pair entry must name both states in registration order")
-        if [a.get("data-source-id") for a in row.select(".cn")] != in_numeral_order(group["source_ids"], orders.get(group["jurisdiction"], [])):
+        cited = []
+        for line, (line_item, line_sources) in zip(text.select(":scope > .meta-item") if text else [], group["kept_lines"]):
+            link_errors, linked = news_title_links(line, data, group["jurisdiction"], line_item, line_sources)
+            errors += [f"Developments {group['jurisdiction']}: {error}" for error in link_errors]
+            cited += [sid for sid in line_sources if sid not in linked]
+        if [a.get("data-source-id") for a in row.select(".cn")] != in_numeral_order(list(dict.fromkeys(cited)), orders.get(group["jurisdiction"], [])):
             errors.append("development citations differ from retained Developments line sources")
         if text:
             for cites in text.select(".cites"):
@@ -10902,7 +10976,7 @@ def check_access_edges(browser, base_url: str, data: dict) -> list[str]:
     return errors
 
 
-def latest_news_errors(latest, news, group: dict, entry: dict | None) -> list[str]:
+def latest_news_errors(latest, news, group: dict, entry: dict | None, data: dict | None = None) -> list[str]:
     """Check Latest's shared rendering, comparing Developments when it has the same group.
 
     Only the canonical pair projection may shorten Developments. Newer output
@@ -10940,6 +11014,9 @@ def latest_news_errors(latest, news, group: dict, entry: dict | None) -> list[st
         if (not body or [normalise(n.get_text()) for n in body.select(":scope > .meta-item")] != [normalise(page_currency(line)) for line in lines]
                 or normalise(body.get_text()) != normalise(page_currency(" ".join(lines)))):
             errors.append(f"{label} lines differ from the Latest group in order")
+        if label == "Latest" and body and data is not None:
+            for line, line_item, line_sources in zip(body.select(":scope > .meta-item"), group["items"], group["line_source_ids"]):
+                errors += [f"{label}: {error}" for error in news_title_links(line, data, group["jurisdiction"], line_item, line_sources)[0]]
         if normalise(node.get_text()) != normalise(item.get_text()) or any(n.strip() for n in item.find_all(string=True, recursive=False)):
             errors.append(f"{label} has text outside the Developments dateline and lines")
         copies.append(normalise(node.get_text()))
@@ -10979,7 +11056,7 @@ def check_latest_news(browser, base_url: str, data: dict) -> list[str]:
                     errors.append(f"Latest/Developments {state['id']}: latest item is missing from Developments")
                     continue
                 news = news_rows[position]
-            errors.extend(f"Latest/Developments {state['id']}: {error}" for error in latest_news_errors(latest, news, group, entry))
+            errors.extend(f"Latest/Developments {state['id']}: {error}" for error in latest_news_errors(latest, news, group, entry, data))
             compared += 1
     finally:
         page.close()

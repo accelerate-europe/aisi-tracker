@@ -367,13 +367,13 @@ function el(tag, cls, text) {
 const document={createTextNode:text=>({text}),createDocumentFragment:()=>el('#fragment')};
 function esc(x){return String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');}
 function html(n){if('text' in n)return esc(n.text);if(n.tag==='#fragment')return n.children.map(html).join('');
-  return '<'+n.tag+(n.className?' class="'+esc(n.className)+'"':'')+(n.hidden?' hidden':'')+
+  return '<'+n.tag+(n.className?' class="'+esc(n.className)+'"':'')+(n.hidden?' hidden':'')+(n.href?' href="'+esc(n.href)+'"':'')+(n.lang?' lang="'+esc(n.lang)+'"':'')+
   Object.entries(n.attrs).map(([k,v])=>' '+k+'="'+esc(v)+'"').join('')+
   Object.entries(n.dataset).map(([k,v])=>' data-'+k.replace(/[A-Z]/g,c=>'-'+c.toLowerCase())+'="'+esc(v)+'"').join('')+
   '>'+n.children.map(html).join('')+'</'+n.tag+'>';}
 const payload=JSON.parse(require('fs').readFileSync(0,'utf8'));
 const m={display:{developments:payload.groups}}, J=Object.fromEntries(payload.jurisdictions.map(j=>[j.id,j]));
-const S=Object.fromEntries(payload.sources.map(s=>[s.id,s])), SOURCE_ORDERS=payload.orders;
+const S=Object.fromEntries(payload.sources.map(s=>[s.id,s])), SOURCE_ORDERS=payload.orders, SOURCE_INDEX=S;
 const list=el('ul');list.setAttribute('id','development-list');
 function $(id){if(id!=='development-list')throw new Error(id);return list;}
 function recordSources(){return [];}
@@ -655,8 +655,10 @@ def test_latest_output_group_renders_and_is_checked_without_a_developments_row(m
     group_schema = schema["properties"]["dataset"]["properties"]["display"]["properties"]["developments"]["items"]
     Draft202012Validator(schema).evolve(schema=group_schema).validate(group)
     latest = BeautifulSoup(news_html(data, latest=group, citation_order=["a", "b"]), "html.parser").select_one(".development-row")
-    assert [a["data-source-id"] for a in latest.select(".cn")] == ["a", "b"]
-    assert check_page.latest_news_errors(latest, None, group, None) == []
+    # Each title links to its work's only source, which then carries no number (principle: Developments).
+    assert [(a.get_text(), a["href"]) for a in latest.select("a.source-title")] == [("Work a", "https://example.org/a"), ("Work b", "https://example.org/b")]
+    assert latest.select(".cn") == []
+    assert check_page.latest_news_errors(latest, None, group, None, data) == []
     record = f'<dl class="record-rows"><dt>Latest</dt><dd>{latest}</dd></dl>'
     selectors = {
         "#development-list": SimpleNamespace(inner_html=lambda: ""),
