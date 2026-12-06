@@ -42602,7 +42602,7 @@
           ],
           "lineage": "network-multilingual-2025",
           "attribution": "named_contributor",
-          "attribution_note": "The February summary and June full report are one lineage, dated from the summary. The full report names this institute as a contributor; Singapore AISI dates its full-report page 26 June 2025. Credit begins with that dated version, rather than the later Japanese publication notice.",
+          "attribution_note": "The February summary and June full report are one lineage, dated from the summary. The full report names this institute as a contributor; Singapore AISI dates its full-report page 26 June 2025. Credit begins with that dated version, rather than the later Japanese publication notice. The full report credits 'Kenya AISI' and does not say which Kenyan body made the contribution; it may mean Kenya's delegation to the network, and no source read links it to the planned institute.",
           "qualifies_as": "joint_testing",
           "qualification_note": "The cited exercise names the institute as a testing participant. Classified as joint testing even when the institute also authored the report. Use the recorded credit date, not an earlier version without established institute credit.",
           "credit": {
@@ -42626,7 +42626,7 @@
           ],
           "lineage": "network-agentic-2025",
           "attribution": "named_contributor",
-          "attribution_note": "The original report names the institute as a contributing organisation or, for the EU AI Office, as a participant running cybersecurity evaluations. Documented in the international network report.",
+          "attribution_note": "The original report names the institute as a contributing organisation or, for the EU AI Office, as a participant running cybersecurity evaluations. Documented in the international network report. For Kenya, the report credits Kenya and 'Kenya AISI' and does not say which Kenyan body made the contribution; it may mean Kenya's delegation to the network, and no source read links it to the planned institute.",
           "qualifies_as": "joint_testing",
           "qualification_note": "The cited exercise names the institute as a testing participant. Classified as joint testing even when the institute also authored the report.",
           "credit": {
