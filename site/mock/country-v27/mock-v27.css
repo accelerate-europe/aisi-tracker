@@ -1,0 +1,36 @@
+
+
+
+.cp-cmp td[data-label="Form"], .cp-cmp td[data-label="Evaluation work"] { white-space: normal; min-width: 8rem; }
+
+
+.cp-bym { display: none; list-style: none; margin: 0; padding: 0; }
+.cp-bym > li { margin: 0 0 var(--sp-3); }
+.cp-bym > li > b { display: block; font-weight: var(--weight-emphasis); }
+.cp-bym-own { font-weight: var(--weight-emphasis); }
+.cp-bym-sep { color: var(--muted); }
+.cp-bym-count { padding-bottom: var(--sp-3); border-bottom: var(--rule) solid var(--line); }
+
+
+.cp-none { margin: var(--sp-2) 0 0; }
+
+
+.cp-subk { font: var(--type-meta); color: var(--muted); margin: 0; }
+.cp-members { list-style: none; margin: 0 0 var(--sp-3); padding: 0; }
+.cp-members > li { margin: 0 0 var(--sp-2); scroll-margin-top: calc(var(--secnav-height) + var(--cp-nav-h, var(--hit)) + var(--sp-2)); }
+.cp-members > li:target { background: var(--highlight-fill); }
+
+@media (max-width: 40rem) {
+  .cp-scroll:has(> .cp-cmp), .cp-under { display: none; }
+  .cp-bym { display: block; }
+
+  
+  .cp-scroll:has(> .cp-fn) { overflow: visible; }
+  .cp-fade:has(.cp-fn)::after { display: none; }
+  .cp-table.cp-fn { table-layout: fixed; width: 100%; min-width: 0; }
+  .cp-fn tbody th, .cp-table.cp-fn thead th:first-child { width: var(--cp-fnw, 7rem); min-width: 0; max-width: none; white-space: normal; padding-right: var(--sp-2); }
+  .cp-fn tbody th[scope="row"] { position: static; }
+  .cp-fn td, .cp-fn thead th:not(:first-child) { width: auto; padding-left: 0; padding-right: 0; }
+  .cp-fn thead th { position: sticky; top: calc(var(--secnav-height) + var(--cp-nav-h, var(--hit))); z-index: 2; background: var(--ground); font: var(--type-meta); }
+  .cp-fn .cp-ownwords { font-size: .75em; }
+}
