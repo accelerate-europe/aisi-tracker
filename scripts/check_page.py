@@ -16,6 +16,7 @@ import csv
 import faulthandler
 import hashlib
 import io
+import itertools
 import json
 import math
 import os
@@ -6677,6 +6678,15 @@ def spelt_out(glossary: dict, label: str, state: str | None) -> str | None:
     return re.split(r"[;(]|\.(?=\s|$)", expansion)[0].strip().lower() + " (" if expansion else None
 
 
+# A spelling may run across these inline text elements ("Enterprise <span class="cite-glue">(DGE)"); any other element
+# breaks the run, and text inside anything but these and plain blocks never supplies it.
+INLINE_TEXT = {"span", "a", "abbr", "b", "i", "em", "strong", "small", "sup", "sub", "time", "q", "cite", "code", "mark",
+               "bdi", "bdo", "dfn", "s", "u", "data", "var", "kbd", "samp"}
+TEXT_BLOCKS = INLINE_TEXT | {"div", "p", "li", "ul", "ol", "dl", "dt", "dd", "section", "article", "aside", "header",
+                             "footer", "nav", "main", "details", "summary", "h1", "h2", "h3", "h4", "h5", "h6",
+                             "blockquote", "figure", "figcaption", "table", "thead", "tbody", "tr", "th", "td", "caption"}
+
+
 def check_terms_once(html, data: dict) -> list[str]:
     """Principle Tooltip cues, on the saved page: in each card (its summary row and its body each) and the record
     panel, a glossary term's first use is marked unless it spells the term out ("... Institute (AISI)"), and no later
@@ -6693,7 +6703,22 @@ def check_terms_once(html, data: dict) -> list[str]:
         state = host["data-j"] if host else None
         seen: set[str] = set()
         name = box.get("id") or (box.find_parent(class_="card") or box).get("id") or "record"
+        hidden_scope = any(p.has_attr("hidden") or p.get("aria-hidden") == "true" for p in [box, *box.parents] if getattr(p, "name", None))
+        before, last_block = "", None  # the scope's text so far: a spelt-out name may end in another node ("Enterprise <span>(DGE)")
         for node in box.descendants:
+            if isinstance(node, NavigableString):
+                # Only this scope's plainly shown text (plain strings: no comment, processing instruction or CDATA) joins the run; any other text breaks it, so it can neither supply
+                # a spelling nor be skipped over.
+                parents = list(itertools.takewhile(lambda parent: parent is not box, node.parents))
+                shown = (type(node) is NavigableString and not hidden_scope and term_scope(node) is box and all(parent.name in TEXT_BLOCKS for parent in parents)
+                         and not any(parent.has_attr("hidden") or parent.get("aria-hidden") == "true" for parent in parents))
+                block = next((parent for parent in node.parents if parent.name not in INLINE_TEXT), None)
+                if block is not last_block:  # leaving or entering a block breaks the run as well
+                    before, last_block = before + "\0", block
+                # a string outside the run reads only its own text, as before this check ran across nodes
+                preceding, before = (before if shown else "\0"), (before + (str(node) if shown else "\0"))[-400:]
+            elif getattr(node, "name", None) and node.name not in INLINE_TEXT:
+                before += "\0"
             if term_scope(node) is not box:
                 continue
             if getattr(node, "name", None) == "abbr" and "g" in node.get("class", []) and "val" not in node.get("class", []):
@@ -6715,7 +6740,7 @@ def check_terms_once(html, data: dict) -> list[str]:
                 if not expansion or label in seen:
                     continue
                 seen.add(label)
-                if not text[:start].lower().endswith(spelt_out(glossary, label, state)):
+                if not (preceding + text[:start]).lower().endswith(spelt_out(glossary, label, state)):
                     errors.append(f"terms once: {name} leaves the first use of {label!r} unmarked")
     return errors
 
