@@ -101,7 +101,7 @@
  * Theme parity: control fill, control border, selection and hairlines keep a similar contrast step from the ground in light and dark; floating surfaces (paper) are exempt.
  * Highlight: the current item in a list or menu (the selected or hovered search suggestion, a hovered download menu item, table row or download) takes the neutral --highlight-fill (paper mixed with ink), at least 1.17:1 from the paper in both themes and within 0.1 of the other theme's step, with every text on it at least 4.5:1; buttons and pressed states keep --selected-fill (check_page check_highlight_fill).
  * Controls: boxed only when standalone (toolbar, filters, menus): they share height, radius, border and focus; neutral fill, quiet neutral selection. Controls inside content (table headers, list extensions, disclosures) take the context's type and colour, with hover/focus feedback.
- * Table header: label-role text aligned with the cell padding, one strong rule under the header, muted sort arrows with the active one in full ink; underline on hover/focus; still buttons.
+ * Table header: label-role text aligned with the cell padding, one strong rule under the header; every sortable head shows its arrow at all widths (no hover-only cue), smaller than the label and in the quieter --link-line tone, with the active column's ↑ or ↓ in full ink; underline on hover/focus; still buttons.
  * Floating surfaces: tooltips and menus share paper fill and small radius; menus keep the hairline border (--line, #E0D9D0 in light) and pop shadow, while tooltips follow Tooltip cues. Offset from their trigger by the smallest gap; a tooltip stays while the pointer crosses to it or rests on it and scrolls within the window's height (check_page check_access_fixes); a value mark's tooltip opens below the whole value, never over its later lines.
  * Inline controls: inherit the line's type role; extend hit areas invisibly without adding visual gaps.
  * Toolbar: full-width search, one action row, one scrolling status row; the table's Download disclosure (this view or the full data) sits in its foot row (Downloads).
@@ -729,7 +729,7 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 th button { font: inherit; color: inherit; background: none; border: 0; border-radius: 0; display: flex; align-items: first baseline; gap: var(--sp-1); width: 100%; padding: var(--sp-3); text-align: inherit; white-space: nowrap; cursor: pointer; }
 th button:focus-visible > .sort-label { text-decoration-line: underline; text-decoration-thickness: var(--underline-width); text-underline-offset: var(--underline-offset); } /* the label only, not the arrow */
 @media (hover: hover) { th button:hover > .sort-label { text-decoration-line: underline; text-decoration-thickness: var(--underline-width); text-underline-offset: var(--underline-offset); } }
-th button::after { content: "\2195"; color: var(--muted); }
+th button::after { content: "\2195"; color: var(--link-line); font-size: .8em; font-weight: var(--weight-meta); } /* smaller and quieter than the label; always shown, so touch has the cue too */
 th[aria-sort="ascending"] button::after { content: "\2191"; color: var(--ink); }
 th[aria-sort="descending"] button::after { content: "\2193"; color: var(--ink); }
 table.world tbody a { color: var(--link); }
