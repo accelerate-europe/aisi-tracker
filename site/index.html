@@ -2231,10 +2231,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   }
   // Staff counts arrive as text from the producer (two significant figures, qualifier included).
   function staffText(st) { return st.display.total != null ? st.display.total + (st.display.technical != null ? (Number(st.total) === 1 ? " person, " : " people, ") + st.display.technical + " of them in technical roles" : "") : st.display.technical != null ? st.display.technical + " in technical roles" : st.description || ""; } // the technical count as part of the total it belongs to, in the record's words; "people" names what "of them" counts
-  // The mandate line states the task without modality (data rule); where the institute is not yet established, every view of the
-  // mandate adds one muted mark by rule (owner, 8 Dec 2026). The condition and the mark's words each have one home here; the words
-  // await the owner, and while MANDATE_MARK is null nothing is added.
-  var MANDATE_MARK = null;
+  // The mandate line states only assigned tasks, so it carries no modality (data rule); where the institute is not yet established, every view of the
+  // mandate adds one muted mark by rule (owner, 8 Dec 2026). The condition has its one home here; the mark's words are the functions
+  // display's, never a status word (owner, 8 Dec 2026).
+  var MANDATE_MARK = ACTIVITY_WORDS.notYet;
   function mandateNotEstablished(j, inst) { return !!inst && j.status !== "established"; }
   // Value first, then its qualifiers on one ink line; citations follow the qualifiers.
   function qualified(value, qualifiers) {
@@ -3996,7 +3996,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var box = $("functions-table"), vocab = m.vocabularies.function || {};
       var codes = Object.keys(vocab).filter(function (code) { return !vocab[code].deprecated; });
       var groups = []; codes.forEach(function (code) { if (groups.indexOf(vocab[code].group) < 0) groups.push(vocab[code].group); });
-      function pending(i) { return J[i.jurisdiction_id].status !== "established"; }
+      function pending(i) { return mandateNotEstablished(J[i.jurisdiction_id], i); } // one condition with the mandate mark
       function displayName(i) { return i.name.replace(/\s*\((?:planned|proposed|exploring|announced)\)$/i, ""); } // only the trailing status suffix; the recorded name stays unchanged
       function capital(text) { return text.charAt(0).toUpperCase() + text.slice(1); }
       function year(j) { return j.status_since ? Number(j.status_since.slice(0, 4)) : Infinity; } // no date: last in its block
