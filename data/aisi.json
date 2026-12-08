@@ -42036,7 +42036,7 @@
       "jurisdiction_id": "IN",
       "host": "IndiaAI Mission, Ministry of Electronics and Information Technology (MeitY), with partner institutions in a hub-and-spoke model",
       "legal_form": "unknown",
-      "mandate": "Its announced role includes indigenous AI research through a partner network. The guidelines propose risk assessment, testing and evaluation of AI systems; draft standards, metrics and testing frameworks; advice to policymakers and industry; and international collaboration.",
+      "mandate": "It provides the technical expertise needed to conduct research, develop draft standards and perform safety testing. Its announced tasks include research and development on indigenous tools, benchmarks and measurement systems to mitigate AI risks, training and awareness programmes, and a hub-and-spoke network of research, academic and private-sector partners. It is responsible for promoting the safe, secure, inclusive and trustworthy development, deployment and adoption of AI in India.",
       "website": null,
       "funding": [
         {
@@ -42204,7 +42204,7 @@
         "in-dic-director-jd"
       ],
       "notes": "Announced by the IT minister in January 2025; the November 2025 India AI Governance Guidelines call it recently established and propose testing and evaluation of AI systems for risks. The 9 May date concerns a call for partner institutions, not a verified designation date. The exact founding date remains unknown. Not a member of the international network. Projects funded under the IndiaAI Mission's safe and trusted AI pillar are mission grants, not output credited to the institute. A Hindustan Times explainer of 8 August 2026 says the institute is yet to be formally set up.",
-      "mandate_short": "Conducting research and risk assessment, testing AI systems and drafting standards.",
+      "mandate_short": "Conducting research, developing draft standards and performing safety testing.",
       "legal_basis": {
         "type": "administrative",
         "state": "in_force",
@@ -42331,7 +42331,7 @@
           "kind": "function",
           "code": "model_testing",
           "basis": "mandate",
-          "text": "Should test and evaluate AI systems for risks.",
+          "text": "Provides the technical expertise needed to perform safety testing.",
           "source_ids": [
             "in-guidelines-2025"
           ]
@@ -42351,37 +42351,7 @@
           "kind": "function",
           "code": "standards_guidance",
           "basis": "mandate",
-          "text": "The national AI governance guidelines recommend resourcing it to develop draft standards and provide technical guidance to regulators and industry.",
-          "source_ids": [
-            "in-guidelines-2025"
-          ]
-        },
-        {
-          "id": "claims-cd4e3c781bb8419aa01f547962211a18",
-          "kind": "function",
-          "code": "regulatory_support",
-          "basis": "mandate",
-          "text": "The national AI governance guidelines recommend resourcing it to provide technical guidance to regulators.",
-          "source_ids": [
-            "in-guidelines-2025"
-          ]
-        },
-        {
-          "id": "claims-ccfdba5cb8ef48dea4f5c32de099a15b",
-          "kind": "function",
-          "code": "policy_advice",
-          "basis": "mandate",
-          "text": "Should advise policymakers and industry actors on AI safety.",
-          "source_ids": [
-            "in-guidelines-2025"
-          ]
-        },
-        {
-          "id": "claims-a56175f3fa3247d89cab92cc2e568333",
-          "kind": "function",
-          "code": "international_cooperation",
-          "basis": "mandate",
-          "text": "Should anchor India's participation in global forums such as the International Network of AI Safety Institutes.",
+          "text": "Provides the technical expertise needed to develop draft standards.",
           "source_ids": [
             "in-guidelines-2025"
           ]
@@ -42414,16 +42384,6 @@
           "text": "Is responsible for promoting the safe, secure, inclusive and trustworthy development, deployment and adoption of AI in India.",
           "source_ids": [
             "in-pib-2026-07-27"
-          ]
-        },
-        {
-          "id": "claims-1859ac5e328e48f5b4eecd0f5b26b258",
-          "kind": "function",
-          "code": "foresight",
-          "basis": "mandate",
-          "text": "Its suggested functions include conducting forecasting research on the potential impact of AI and issues in online safety, privacy, data governance, labour and competition.",
-          "source_ids": [
-            "in-guidelines-2025"
           ]
         }
       ]
@@ -55380,6 +55340,35 @@
                 "id": "in-aisi"
               },
               "mandate_short"
+            ],
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "mandate"
+            ],
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-0c61be81bf5343eca02c81f51c1f5aa1"
+              },
+              "text"
+            ],
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-48510410ae62492887c2d7f97e44c9df"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-10-17"
@@ -55489,20 +55478,6 @@
               {
                 "id": "in-aisi"
               },
-              "mandate_short"
-            ],
-            [
-              "institutes",
-              {
-                "id": "in-aisi"
-              },
-              "mandate"
-            ],
-            [
-              "institutes",
-              {
-                "id": "in-aisi"
-              },
               "notes"
             ],
             [
@@ -55519,28 +55494,6 @@
               },
               "testing_capacity",
               "state"
-            ],
-            [
-              "institutes",
-              {
-                "id": "in-aisi"
-              },
-              "claims",
-              {
-                "id": "claims-0c61be81bf5343eca02c81f51c1f5aa1"
-              },
-              "text"
-            ],
-            [
-              "institutes",
-              {
-                "id": "in-aisi"
-              },
-              "claims",
-              {
-                "id": "claims-ccfdba5cb8ef48dea4f5c32de099a15b"
-              },
-              "text"
             ]
           ],
           "anchors": [
@@ -55549,111 +55502,6 @@
               "kind": "definition"
             }
           ]
-        },
-        {
-          "text": "Develop draft guidelines, codes, standards, respective evaluation metrics and testing frameworks in collaboration with relevant agencies and sectoral regulators.",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "in-aisi"
-              },
-              "mandate_short"
-            ],
-            [
-              "institutes",
-              {
-                "id": "in-aisi"
-              },
-              "mandate"
-            ]
-          ],
-          "accessed": "2026-10-19"
-        },
-        {
-          "text": "The AISI should also anchor India’s participation in global forums and facilitate collaborations, such as in the International Network of AI Safety Institutes.",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "in-aisi"
-              },
-              "mandate"
-            ],
-            [
-              "institutes",
-              {
-                "id": "in-aisi"
-              },
-              "claims",
-              {
-                "id": "claims-a56175f3fa3247d89cab92cc2e568333"
-              },
-              "text"
-            ]
-          ],
-          "accessed": "2026-10-19",
-          "anchors": [
-            {
-              "text": "The recently established AI Safety Institute (AISI)",
-              "kind": "definition"
-            }
-          ]
-        },
-        {
-          "text": "Provide adequate resources to the IndiaAI Safety Institute to conduct research, develop draft standards and their evaluation metrics and testing methods and benchmarks, collaborate with international bodies, national standard making bodies and provide technical guidance to regulators and industry.",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "in-aisi"
-              },
-              "claims",
-              {
-                "id": "claims-48510410ae62492887c2d7f97e44c9df"
-              },
-              "text"
-            ],
-            [
-              "institutes",
-              {
-                "id": "in-aisi"
-              },
-              "claims",
-              {
-                "id": "claims-cd4e3c781bb8419aa01f547962211a18"
-              },
-              "text"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        },
-        {
-          "text": "Conduct forecasting research on the potential impact of AI and issues in online safety, privacy, data governance, labour, and competition.",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "in-aisi"
-              },
-              "claims",
-              {
-                "id": "claims-1859ac5e328e48f5b4eecd0f5b26b258"
-              },
-              "text"
-            ]
-          ],
-          "anchors": [
-            {
-              "text": "Key functions of the AISI are suggested as follows:",
-              "kind": "heading"
-            },
-            {
-              "text": "The recently established AI Safety Institute (AISI)",
-              "kind": "definition"
-            }
-          ],
-          "accessed": "2026-10-17"
         }
       ],
       "origin": "IN",
@@ -56126,6 +55974,13 @@
                 "id": "claims-2dce8dac197d4dd990af3d35147c9938"
               },
               "text"
+            ],
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "mandate"
             ]
           ],
           "accessed": "2026-10-17",
@@ -56144,6 +55999,13 @@
                 "id": "claims-0d84e7a94b694c27878e455980ca8454"
               },
               "text"
+            ],
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "mandate"
             ]
           ],
           "accessed": "2026-10-17",
@@ -112933,6 +112795,13 @@
                 "id": "claims-51c485e110c84c559876506dcd425b52"
               },
               "text"
+            ],
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "mandate"
             ]
           ],
           "accessed": "2026-10-21"

@@ -23,7 +23,7 @@ A claim sits in `jurisdictions[].claims[]` or `institutes[].claims[]`:
 | `id` | all | `claims-` plus a new UUID hex; permanent, never reused. `claims` joins `ID_COLLECTIONS` (`scripts/references.py:20-31`), so excerpts bind it by identity. |
 | `kind` | all | `function`, `development` or `fact` ([kinds](#claim-kinds)). |
 | `code` | function, development | A code from `dataset.vocabularies.function` or `.development`; none for `fact`. |
-| `basis` | function | `mandate` (a founding, legal, plan or announcement text assigns it) or `activity` (a text shows it done; for an institute, work that exists: a named piece of work or programme, or work the text reports as done). Evidence of both is two claims. |
+| `basis` | function | `mandate` (a founding, legal, plan or announcement text assigns it, or states it in the present tense as the body's role; a recommendation does not assign: owner, 8 December) or `activity` (a text shows it done; for an institute, work that exists: a named piece of work or programme, or work the text reports as done). Evidence of both is two claims. |
 | `body_id` | function on a jurisdiction | The `related_bodies` id the claim is about. A function claim on an institute is about the institute and has no `body_id`. |
 | `text` | all | One sentence saying no more than its quote. For a development, the clause that completes the one generated sentence of pattern 3 (lower-case start, no date). |
 | `act`, `date` | development | Who did what to which instrument ("the government adopted the national AI strategy to 2030") and the act's date. |
@@ -124,7 +124,7 @@ Each code has a one-line test a reviewer applies to the bound quote. Owner wordi
 
 ### Functions (18 codes: round 4 wording, plus two added on 14 November)
 
-General rules (round 4 brief R1-R7, abridged): being hosted inside a ministry, a committee seat or one staff member's role never meets a test; conditional wording ("may include", "will explore") is not a mandate; work counts only where the text names the body as doing, leading, hosting, chairing or coordinating it; residual research last.
+General rules (round 4 brief R1-R7, abridged): being hosted inside a ministry, a committee seat or one staff member's role never meets a test; conditional wording ("may include", "will explore") is not a mandate; nor is a recommendation ("should", "suggested functions", "provide resources to the institute to ..."): a task stays a mandate only where a text assigns it or states it in the present tense as the body's role (owner, 8 December); work counts only where the text names the body as doing, leading, hosting, chairing or coordinating it; residual research last.
 
 **Current evidence** (owner, 24 November, "Keep all, show since + newest"; this wording is the hub's, to be confirmed by the owner on the preview). We keep every entry. When an institute publishes newer work on a function, we add a new entry and leave the older ones in place. The page shows the newest entry first. 'Active since at least' is the date of the oldest dated entry. The page leaves that date out when we know of older work that has no entry yet.
 
