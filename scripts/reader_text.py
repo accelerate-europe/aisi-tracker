@@ -71,7 +71,7 @@ def reader_text(obj, path=()):
             and path[0] == "dataset"
             and path[1] in {"status_definitions", "vocabularies", "glossary"}
         )
-        if field in PROSE_FIELDS or definitions or path in {("dataset", "title"), ("dataset", "definition")} or (path[:2] == ("dataset", "method") and field == "text"):
+        if field in PROSE_FIELDS or definitions or path in {("dataset", "title"), ("dataset", "definition"), ("dataset", "definition_short")} or (path[:2] == ("dataset", "method") and field == "text"):
             yield path, obj
 
 

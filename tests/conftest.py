@@ -145,7 +145,7 @@ def dataset(build_env):
     """One jurisdiction, institute and cited source, with a row in every export."""
     d = {
         "dataset": {
-            "name": "test-aisi", "title": "Synthetic tracker", "description": "Test data.", "definition": "Synthetic definition.",
+            "name": "test-aisi", "title": "Synthetic tracker", "description": "Test data.", "definition": "Synthetic definition.", "definition_short": "A synthetic body.",
             "version": "1.0.0", "as_of": "2026-10-17", "license": "CC BY 4.0",
             "license_note": "The licence covers our own compilation, text and data. Quotations from sources remain with their rights holders.",
             "publisher": "Test publisher", "maintainers": [{"name": "Tester", "affiliation": "Test"}],

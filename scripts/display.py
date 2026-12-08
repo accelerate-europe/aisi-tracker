@@ -12,9 +12,9 @@ from collections import Counter
 from decimal import Decimal, ROUND_HALF_UP
 
 if __package__:
-    from .published import output_titles_en
+    from .published import credit_date, first_output_works, output_titles_en, output_work_links, output_work_text
 else:
-    from published import output_titles_en
+    from published import credit_date, first_output_works, output_titles_en, output_work_links, output_work_text
 
 if __package__:  # one home for the rule heading: method.html headings and the page's "Full rules on" links
     from .method_copy import rule_label
@@ -171,17 +171,21 @@ def median(values):
     return ordered[middle] if len(ordered) % 2 else (ordered[middle - 1] + ordered[middle]) / 2
 
 
-def changed(value, rounded):
-    """True when rounding altered a stated figure, so it must be marked with ~ rather than read as exact."""
-    return Decimal(str(value)) != Decimal(str(rounded))
+def hedge(prefix, marker):
+    """A stated qualifier replaces the estimate mark: one hedge per figure."""
+    return prefix or marker
+
+
+def our_estimate(record):
+    """~ marks only our own estimates: a currency conversion or a per-year mean of a multi-year amount, never rounding
+    (dataset.method currency-rounding)."""
+    return record.get("currency") != "EUR" or record.get("annual_basis_code") == "period_mean"
 
 
 def staff_figure(value, qualifier=None):
-    """A staff count at two significant figures with its qualifier; ~ marks a count that rounding changed."""
-    rounded = round2(value, qualifier)
-    number = format(rounded, ",")
-    mark = "~" if changed(value, rounded) else ""
-    return {"about": "~" + number, "at_least": mark + number + "+", "at_most": "up to " + mark + number}.get(qualifier, mark + number)
+    """A staff count at two significant figures with its stated qualifier: "about 240", "120+", "up to 1,300"."""
+    number = format(round2(value, qualifier), ",")
+    return number + "+" if qualifier == "at_least" else AMOUNT_PREFIX.get(qualifier, "") + number
 
 
 # Period-label wording that already states a commitment, so the qualifier line does not repeat it.
@@ -192,7 +196,7 @@ COMMITMENT_STATED = {
 }
 
 
-# A figure's qualifier is part of the figure, so it is lower case wherever the figure stands, like "up to ~1,300" staff.
+# A qualifier belongs to its figure, so it stays lower case ("up to 1,300" staff) and replaces ~.
 AMOUNT_PREFIX = {
     "about": "about ",
     "at_most": "up to ",
@@ -204,12 +208,15 @@ AMOUNT_PREFIX = {
 
 
 def original_amount(record, annual):
-    """The stated-currency annual figure beside its EUR conversion: " (USD 9.1m)"."""
+    """The stated-currency annual figure beside its EUR conversion: " (USD 9.1m)". A yearly average of a multi-year
+    amount is our estimate in its own currency too, so its bracket carries ~ (" (~GBP 90m)"), unless a stated qualifier
+    already hedges the figure (one hedge per figure; dataset.method currency-rounding)."""
     currency, stated = record.get("currency"), record.get("annual_amount")
     if not annual or not currency or currency == "EUR" or stated is None:
         return ""
-    rounded = round2(stated, record.get("amount_qualifier"))
-    return f" ({'~' if changed(stated, rounded) else ''}{currency} {money(rounded)})"
+    bound = record.get("amount_qualifier")
+    marker = "~" if record.get("annual_basis_code") == "period_mean" and not AMOUNT_PREFIX.get(bound) else ""
+    return f" ({marker}{currency} {money(round2(stated, bound))})"
 
 
 def display_annual_amount(record, rates):
@@ -234,21 +241,17 @@ def funding_label(record, annual=None, context=True, *, rates=None):
     annual = annual_estimate(record) if annual is None else annual
     amount = display_annual_amount(record, rates or {}) if annual else record.get("amount")
     bound = record.get("amount_qualifier")
-    marker = "~" if annual and record.get("currency") != "EUR" else ""
+    marker = "~" if annual and our_estimate(record) else ""
     if amount is not None:
-        rounded = round2(amount, bound)
-        marker = marker or ("~" if changed(amount, rounded) else "")
-        amount = rounded
+        amount = round2(amount, bound)
     prefix = AMOUNT_PREFIX.get(record.get("amount_qualifier"), "")
-    if bound == "about":
-        marker = ""
-    value = prefix + (
-        marker
+    value = (
+        hedge(prefix, marker)
         + ("EUR " if annual else (record.get("currency") or "") + " ")
         + money(amount)
         + original_amount(record, annual)
         if amount is not None
-        else "Not published"
+        else prefix + "Not published"
     )
     qualifiers = []
     if annual:
@@ -317,8 +320,8 @@ def ratio_citations(funding, fc, jurisdiction, jn, cited, union, rates, path):
 def per_person_label(record, jurisdiction, rates):
     """The compared figure per person at two significant figures, from unrounded inputs, keeping the amount's qualifier.
 
-    "~EUR 1.0 per person", "up to ~EUR 0.026 per person"; None without a population. ~ follows the
-    funding label: a converted figure or one that rounding changed, except after "about"."""
+    "~EUR 1.0 per person", "up to EUR 0.026 per person"; None without a population. ~ follows the
+    funding label: our estimate (a conversion or a per-year mean), without a qualifier."""
     value = budget_ratios(record, jurisdiction, rates)["eur_per_person"]
     if value is None:
         return None
@@ -329,11 +332,9 @@ def per_person_label(record, jurisdiction, rates):
             rounded = rounded.quantize(Decimal(1).scaleb(rounded.adjusted() - 1))
     else:
         rounded = value
-    marker = "~" if record.get("currency") != "EUR" or rounded != value else ""
+    marker = "~" if our_estimate(record) else ""
     prefix = AMOUNT_PREFIX.get(bound, "")
-    if bound == "about":
-        marker = ""
-    return f"{prefix}{marker}EUR {format(rounded, ',f')} per person"
+    return f"{hedge(prefix, marker)}EUR {format(rounded, ',f')} per person"
 
 
 FIGURE_SOURCE = {"secondary_sources": "secondary sources", "press_report": "press report", "our_estimate": "our estimate"}
@@ -524,14 +525,15 @@ NEWS_RULE = "docs/research-passes.md#news-lines"
 NEWS_MAX_WORDS = 40  # a shown line's hard limit, counted on the text the page shows
 
 
-def recent_developments(jurisdictions, union, institutes=(), shared_claims=(), *, limit=NEWS_ROWS):
+def recent_developments(jurisdictions, union, institutes=(), shared_claims=(), *, limit=NEWS_ROWS, sources=()):
     """Per-state groups covering limit page entries, plus their pair counterparts.
 
     limit=None exposes the full selection for audits. The feed keeps both sides.
+    line_links: per line, the quoted work titles it links (published.output_work_links); the page cites the rest.
     """
     groups = {}
 
-    def add(jurisdiction, record, day, item_id, text, source_ids, pair, *, timeline=False):
+    def add(jurisdiction, record, day, item_id, text, source_ids, pair, links, *, timeline=False):
         # Partial dates identify individual records, never an inferred shared day.
         key = (jurisdiction["id"], day, None if len(day) == 10 else item_id)
         if key not in groups:
@@ -544,6 +546,7 @@ def recent_developments(jurisdictions, union, institutes=(), shared_claims=(), *
                 "texts": [],
                 "pairs": [],
                 "line_source_ids": [],
+                "line_links": [],
                 "source_ids": [],
                 "order": record["id"] if timeline else item_id,
             }
@@ -554,7 +557,21 @@ def recent_developments(jurisdictions, union, institutes=(), shared_claims=(), *
         group["texts"].append(text)
         group["pairs"].append(pair)
         group["line_source_ids"].append(source_ids)
+        group["line_links"].append(links)
         group["source_ids"] = union(group["source_ids"], source_ids)
+
+    by_source = {source["id"]: source for source in sources}
+
+    def first_output_links(jurisdiction, record, cited):
+        # The generated first-output line quotes the works first_output_works names (published.py builds its text;
+        # the event is never authored, so it has no news line of its own).
+        if record.get("event") != "first_output":
+            return []
+        for institute in institutes:
+            works = first_output_works(institute) if institute["jurisdiction_id"] == jurisdiction["id"] else []
+            if works and credit_date(works[0]) == record["date"] and record.get("output_lineage") in {w["lineage"] for w in works}:
+                return output_work_links(works, by_source, cited)
+        return []
 
     def cited(record, *fields):
         return union(*(record.get("citations", {}).get(field, []) for field in fields))
@@ -586,8 +603,9 @@ def recent_developments(jurisdictions, union, institutes=(), shared_claims=(), *
                 pair = pairs.get((owner["id"], record["id"])) if origin == "agreements" else None
                 source_ids = cited(record, "news") if "news" in record else union(cited(record, *rule["fields"]), cited(owner, *rule["owner_fields"]))
                 text = record["news"] if "news" in record else rule["text"](record, owner, pair)
+                links = first_output_links(jurisdiction, record, source_ids) if origin == "timeline" else []
                 add(jurisdiction, record, record[rule["date"]], f"{origin}:{owner['id']}:{record['id']}",
-                    text, source_ids, pair, timeline=origin == "timeline")
+                    text, source_ids, pair, links, timeline=origin == "timeline")
     # The first line follows kind, owner and record order above. Keep its bare
     # record ID as the tie-break even when the partial-date feed ID is scoped.
     ordered = sorted(groups.values(), key=lambda g: (g["jurisdiction"], g["items"][0].split(":", 2)[2], g["items"]))
@@ -608,6 +626,53 @@ def recent_developments(jurisdictions, union, institutes=(), shared_claims=(), *
             # A pair in the tenth row still has a per-state feed item for its mirror.
             selected.append(group)
     return selected
+
+
+def latest_developments(jurisdictions, union, institutes=(), shared_claims=(), sources=()):
+    """Each state's newest Developments group or newer credited outputs, in the same shape.
+
+    Dates compare lexically, as in Developments; developments win equal dates.
+    Outputs sharing the newest credit date have one line each, ordered by lineage
+    with institute ID breaking ties. Citation unions use the caller's source order.
+    """
+    latest = {}
+    for group in recent_developments(jurisdictions, union, institutes, shared_claims, limit=None, sources=sources):
+        latest.setdefault(group["jurisdiction"], group)
+    by_source = {source["id"]: source for source in sources}
+    for jurisdiction in jurisdictions:
+        jid = jurisdiction["id"]
+        works = [(institute, output) for institute in institutes if institute["jurisdiction_id"] == jid
+                 for output in institute.get("outputs", [])]
+        if not works:
+            continue
+        day = max(credit_date(output) for _, output in works)
+        if jid in latest and latest[jid]["date"] >= day:
+            continue
+        newest = sorted(((institute, output) for institute, output in works if credit_date(output) == day),
+                        key=lambda pair: (pair[1]["lineage"], pair[0]["id"]))
+        items, texts, line_source_ids, line_links = [], [], [], []
+        for institute, output in newest:
+            items.append(f"outputs:{institute['id']}:{output['lineage']}")
+            _, text = output_work_text(institute, [output], by_source, "New")
+            texts.append(text)
+            line_source_ids.append(list(output["source_ids"]))
+            line_links.append(output_work_links([output], by_source, output["source_ids"]))
+        source_ids = union(*line_source_ids)
+        latest[jid] = {
+            "jurisdiction": jid,
+            "name": jurisdiction.get("name", jid),
+            "date": day,
+            "events": [],
+            "items": items,
+            "texts": texts,
+            "pairs": [None] * len(items),
+            "line_source_ids": line_source_ids,
+            "line_links": line_links,
+            "source_ids": source_ids,
+            "order": items[0],
+            "citations": {"display": list(source_ids)},
+        }
+    return latest
 
 
 NEWS_TOKEN = re.compile(r"[A-Z][A-Z0-9-]{2,}")
@@ -716,21 +781,18 @@ def check_output_titles(data):
 
 
 def check_news_required(data):
-    """Every item the page's Developments list shows (its NEWS_ROWS entries and their pair mirrors in the feed) carries an
-    authored news line. Older items may keep the generated template (or a timeline short), and so may first_output
-    events, which the build generates from the output catalogue and which have no authored record to carry a line; those
-    show in the events download and feed and, as a state's newest item (display.latest_development), in its map record.
-    Each state's newest group, which its map record shows as Latest, is held to the same rule wherever it falls in the
-    list. A shown line stays within NEWS_MAX_WORDS words of the text the page shows. That the line is bound to a quote
-    is method_checks' required excerpt pointer."""
+    """Shown Developments and each state's Latest need authored news, except generated output lines.
+
+    First-output events and newer credited outputs use generated wording. Older developments
+    outside both selections may keep their template or timeline short. Every shown line,
+    generated or authored, and every generated line, shown or not, stays within NEWS_MAX_WORDS words.
+    method_checks checks quote bindings.
+    """
     jurisdictions, institutes = data.get("jurisdictions", []), data.get("institutes", [])
     owners = {"timeline": {j["id"]: j for j in jurisdictions}, "funding": {i["id"]: i for i in institutes}, "agreements": {i["id"]: i for i in institutes}}
     shared = data.get("dataset", {}).get("shared_claims", [])
     shown = recent_developments(jurisdictions, lambda *groups: [], institutes, shared)
-    # Each state's newest group, as display.latest_development selects it (the full list is newest first).
-    latest = {}
-    for group in recent_developments(jurisdictions, lambda *groups: [], institutes, shared, limit=None):
-        latest.setdefault(group["jurisdiction"], group)
+    latest = latest_developments(jurisdictions, lambda *groups: [], institutes, shared, data.get("sources", []))
     seen = {tuple(group["items"]) for group in shown}
     errors = []
     checked = [(group, "Developments") for group in shown]
@@ -738,11 +800,22 @@ def check_news_required(data):
     for group, where in checked:
         for identity, text in zip(group["items"], group["texts"], strict=True):
             origin, owner, record_id = identity.split(":", 2)
-            record = next(r for r in owners[origin][owner].get(origin, []) if r["id"] == record_id)
-            if "news" not in record and not (origin == "timeline" and record["event"] == "first_output"):
-                errors.append(f"{identity}: shown in {where} without an authored news line bound to a quote; write one ({NEWS_RULE})")
+            if origin != "outputs":
+                record = next(r for r in owners[origin][owner].get(origin, []) if r["id"] == record_id)
+                if "news" not in record and not (origin == "timeline" and record["event"] == "first_output"):
+                    errors.append(f"{identity}: shown in {where} without an authored news line bound to a quote; write one ({NEWS_RULE})")
             if len(words := text.split()) > NEWS_MAX_WORDS:
                 errors.append(f"{identity}: News line has {len(words)} words, over the limit of {NEWS_MAX_WORDS}; shorten it ({NEWS_RULE})")
+    # A generated line has no author to shorten it when it comes into view, so every one is held to the limit now:
+    # each first-output line and each credited output's Latest line, shown or not.
+    by_source = {source["id"]: source for source in data.get("sources", [])}
+    generated = [(f"timeline:{j['id']}:{e['id']}", e["description"]) for j in jurisdictions for e in j.get("timeline", [])
+                 if e.get("event") == "first_output" and isinstance(e.get("description"), str)]
+    generated += [(f"outputs:{i['id']}:{o['lineage']}", output_work_text(i, [o], by_source, "New")[1])
+                  for i in institutes for o in i.get("outputs", []) if o.get("credit")]
+    for identity, text in generated:
+        if len(words := text.split()) > NEWS_MAX_WORDS and not any(e.startswith(f"{identity}: News line") for e in errors):
+            errors.append(f"{identity}: generated News line has {len(words)} words, over the limit of {NEWS_MAX_WORDS}; shorten its wording ({NEWS_RULE})")
     return errors
 
 MONTH_DAYS = Decimal("30.4375")  # average Gregorian month
@@ -1259,7 +1332,7 @@ def derive_display(published_data):
         reverse=True,
     )
     metadata["display"] = {
-        "developments": recent_developments(data.get("jurisdictions", []), union, data.get("institutes", []), metadata.get("shared_claims", [])),
+        "developments": recent_developments(data.get("jurisdictions", []), union, data.get("institutes", []), metadata.get("shared_claims", []), sources=data.get("sources", [])),
         "publications": recent_publications(data),
         "institute_names": institute_names(data),
         "maintainers": sorted(
@@ -1280,11 +1353,7 @@ def derive_display(published_data):
             ]
         ),
     }
-    # Each state's newest Developments group from the same selection (the map record's latest development); the full list is
-    # newest first, so a state's first group is its latest.
-    latest = {}
-    for group in recent_developments(data.get("jurisdictions", []), union, data.get("institutes", []), metadata.get("shared_claims", []), limit=None):
-        latest.setdefault(group["jurisdiction"], group)
+    latest = latest_developments(data.get("jurisdictions", []), union, data.get("institutes", []), metadata.get("shared_claims", []), data.get("sources", []))
     for jurisdiction in data.get("jurisdictions", []):
         jurisdiction["display"]["latest_development"] = latest.get(jurisdiction["id"])
     return data

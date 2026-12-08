@@ -367,13 +367,13 @@ function el(tag, cls, text) {
 const document={createTextNode:text=>({text}),createDocumentFragment:()=>el('#fragment')};
 function esc(x){return String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');}
 function html(n){if('text' in n)return esc(n.text);if(n.tag==='#fragment')return n.children.map(html).join('');
-  return '<'+n.tag+(n.className?' class="'+esc(n.className)+'"':'')+(n.hidden?' hidden':'')+
+  return '<'+n.tag+(n.className?' class="'+esc(n.className)+'"':'')+(n.hidden?' hidden':'')+(n.href?' href="'+esc(n.href)+'"':'')+(n.lang?' lang="'+esc(n.lang)+'"':'')+
   Object.entries(n.attrs).map(([k,v])=>' '+k+'="'+esc(v)+'"').join('')+
   Object.entries(n.dataset).map(([k,v])=>' data-'+k.replace(/[A-Z]/g,c=>'-'+c.toLowerCase())+'="'+esc(v)+'"').join('')+
   '>'+n.children.map(html).join('')+'</'+n.tag+'>';}
 const payload=JSON.parse(require('fs').readFileSync(0,'utf8'));
 const m={display:{developments:payload.groups}}, J=Object.fromEntries(payload.jurisdictions.map(j=>[j.id,j]));
-const S=Object.fromEntries(payload.sources.map(s=>[s.id,s])), SOURCE_ORDERS=payload.orders;
+const S=Object.fromEntries(payload.sources.map(s=>[s.id,s])), SOURCE_ORDERS=payload.orders, SOURCE_INDEX=S;
 const list=el('ul');list.setAttribute('id','development-list');
 function $(id){if(id!=='development-list')throw new Error(id);return list;}
 function recordSources(){return [];}
@@ -638,6 +638,42 @@ def test_latest_gate_distinguishes_partial_dates_without_timeline_events(monkeyp
     assert any("Latest lacks the shared Developments item" in error for error in check_page.check_latest_news(browser, "https://example.org", data))
 
 
+def test_latest_output_group_renders_and_is_checked_without_a_developments_row(monkeypatch):
+    from types import SimpleNamespace
+
+    data = sample()
+    data["institutes"][0]["outputs"] = [
+        {"lineage": lineage, "date": "2026-10-01", "title": f"Work {lineage}", "attribution": "own_publication", "source_ids": [lineage]}
+        for lineage in ("a", "b")
+    ]
+    data["sources"] = [{"id": sid, "url": f"https://example.org/{sid}", "title": f"Work {sid}"} for sid in ("a", "b")]
+    with_news(data)
+    group = display.latest_developments(data["jurisdictions"], union, data["institutes"], sources=data["sources"])["GB"]
+    data["jurisdictions"][0]["display"] = {"latest_development": group}
+    assert data["dataset"]["display"]["developments"] == []
+    schema = json.loads((ROOT / "schema/aisi.schema.json").read_text())
+    group_schema = schema["properties"]["dataset"]["properties"]["display"]["properties"]["developments"]["items"]
+    Draft202012Validator(schema).evolve(schema=group_schema).validate(group)
+    latest = BeautifulSoup(news_html(data, latest=group, citation_order=["a", "b"]), "html.parser").select_one(".development-row")
+    # Each title links to its work's only source, which then carries no number (principle: Developments).
+    assert [(a.get_text(), a["href"]) for a in latest.select("a.source-title")] == [("Work a", "https://example.org/a"), ("Work b", "https://example.org/b")]
+    assert latest.select(".cn") == []
+    assert check_page.latest_news_errors(latest, None, group, None, data) == []
+    record = f'<dl class="record-rows"><dt>Latest</dt><dd>{latest}</dd></dl>'
+    selectors = {
+        "#development-list": SimpleNamespace(inner_html=lambda: ""),
+        "#record": SimpleNamespace(get_attribute=lambda name: "GB", inner_html=lambda: record),
+        "#map-search": SimpleNamespace(fill=lambda name: None, press=lambda key: None),
+    }
+    monkeypatch.setattr(check_page, "hydrated", lambda page, url: None)
+    page = SimpleNamespace(locator=lambda selector: selectors[selector], close=lambda: None)
+    browser = SimpleNamespace(new_page=lambda **kwargs: page)
+    assert check_page.check_latest_news(browser, "https://example.org", data) == []
+    latest.select_one(".development-text > .meta-item").decompose()
+    record = f'<dl class="record-rows"><dt>Latest</dt><dd>{latest}</dd></dl>'
+    assert any("lines differ" in error for error in check_page.check_latest_news(browser, "https://example.org", data))
+
+
 def test_page_unregistered_mirror_stays_under_each_state():
     data = paired_sample()
     data["dataset"]["shared_claims"] = []
@@ -893,17 +929,32 @@ def test_news_required_for_shown_items_only():
 
 
 def test_news_required_for_each_state_latest_item():
-    """A state's newest item is its map record's Latest line, so it needs an authored line even past the ten rows."""
+    """Latest needs authored news even past the ten rows, unless generated from outputs."""
     data = sample()
     data["jurisdictions"][0]["timeline"] = [event(str(n), f"2026-10-{n:02d}", news="The institute is designated.") for n in range(1, 12)]
     data["jurisdictions"].append({"id": "FR", "name": "France", "timeline": [event("fr-old", "2026-01-05"), event("fr-older", "2025-06-01")]})
     assert display.check_news_required(data) == [
         f"timeline:FR:fr-old: shown in its state's map record as Latest without an authored news line bound to a quote; write one ({display.NEWS_RULE})"]
+    data["institutes"].append({"id": "fr-test", "jurisdiction_id": "FR", "name": "Test", "outputs": [
+        {"lineage": "work", "date": "2025", "credit": {"date": "2026-01-06"}, "title": "Recent work", "attribution": "own_publication", "source_ids": []},
+    ]})
+    assert display.check_news_required(data) == []  # Latest is now an output; the older development is not shown.
+    data["institutes"].pop()
     data["jurisdictions"][1]["timeline"][0]["news"] = "The institute is designated."
     assert display.check_news_required(data) == []  # the state's older item keeps the template
     data["jurisdictions"][1]["timeline"][0]["event"] = "first_output"
     data["jurisdictions"][1]["timeline"][0].pop("news")
     assert display.check_news_required(data) == []  # generated from the output list, so no authored line
+
+
+def test_latest_output_lines_need_no_authored_news_but_obey_word_limit():
+    data = sample()
+    work = {"lineage": "work", "date": "2026-10-01", "title": " ".join(["word"] * 35), "attribution": "own_publication", "source_ids": []}
+    data["institutes"][0]["outputs"] = [work]
+    assert display.check_news_required(data) == []  # five lead words and a 35-word title
+    work["title"] += " more"
+    assert display.check_news_required(data) == [
+        f"outputs:gb-test:work: News line has 41 words, over the limit of 40; shorten it ({display.NEWS_RULE})"]
 
 
 def test_news_required_holds_for_the_dataset():

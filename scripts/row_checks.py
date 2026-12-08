@@ -64,6 +64,12 @@ def partner_name(entry: dict) -> str:
 DOUBLED_PARENTHESES = re.compile(r"\)\s*\(|\(\(|\)\)")
 
 
+def in_words(joined: str) -> str:
+    """Bodies stored joined with "; " (schema) as a list in words: "A and B", "A, B and C"."""
+    parts = joined.split("; ")
+    return parts[0] if len(parts) < 2 else ", ".join(parts[:-1]) + " and " + parts[-1]
+
+
 def with_aside(name: str, words: str) -> str:
     """A name with its descriptor in brackets; a name that already ends in brackets takes it after a comma,
     so the label never shows two bracket groups in a row ("National AI Committee (Safety and Trust
@@ -102,6 +108,59 @@ def required_row_pointers(d: dict) -> set[str]:
                 and (STRICT_PARTNER_DETAILS or key not in ("cyber_agency", "what"))
             )
     return required
+
+
+SHARED_CLAUSE_WORDS = 4  # shorter clauses ("with the institute") repeat by nature
+
+
+def how_clauses(how: str, named: dict[str, int], own: set[str] | None = None) -> set[str]:
+    """A how text's sentences and clauses that name a partner, case-folded. Without own, each partner name becomes its
+    partner's number (named maps every name, English name and acronym to its partner, so aliases read alike). With own
+    (the entry's own names), every partner name becomes <body>, and only clauses naming another partner are kept."""
+    found = set()
+    tokens = {n: ("\2" if n in own else "\0") if own is not None else f"\1{index}\1" for n, index in named.items()}
+    text = how
+    if tokens:  # one pass, longest name first, before splitting: a name may hold punctuation ("Alpha, Inc.")
+        # A name ending in a full stop ("Inc.") takes it along, so a sentence ending on such a name runs into the next:
+        # a possible miss, never a false refusal (no partner name ends so as of 6 Dec 2026).
+        written = sorted(tokens, key=len, reverse=True)  # matched as written (IGNORECASE cannot fold ß to ss), by group
+        pattern = "|".join(f"(?P<n{index}>{re.escape(n)})" for index, n in enumerate(written))
+        text = re.sub(r"(?<!\w)(?:" + pattern + r")(?!\w)", lambda m: tokens[written[int(m.lastgroup[1:])]], how, flags=re.IGNORECASE)
+    text = text.casefold()
+    for sentence in re.split(r"(?<=[.!?])\s+", text):
+        for part in [sentence, *re.split(r",\s+|;\s+", sentence)]:
+            if ("\0" if own is not None else "\1") not in part:  # a clause naming no partner is no shared fact
+                continue
+            text = re.sub(r"\s+", " ", re.sub(r"[^\w\0\1\2 ]", " ", part))
+            text = text.replace("\0", "<body>").replace("\2", "<body>").replace("\1", "#").strip()
+            if len(text.split()) >= SHARED_CLAUSE_WORDS:
+                found.add(text)
+    return found
+
+
+def shared_how_errors(institutes: list[dict]) -> list[str]:
+    """Each partner's how says its own part; a fact about several partners lives once, where the record holds it (a
+    claim, the legal form), not restated in each how around the other's name. Identical hows pass: a source naming a
+    group gives each body the same relation, and the page shows such entries as one group line (hub, 6 Dec 2026)."""
+    errors = []
+    for institute in institutes:
+        entries = (institute.get("national_partners") or {}).get("entries", [])
+        names = {e["id"]: {n for n in (e.get("name"), e.get("name_en"), e.get("acronym")) if n} for e in entries}
+        every = {n: index for index, e in enumerate(entries) for n in names[e["id"]]}
+        holders: dict[str, list[dict]] = {}
+        for entry in entries:
+            # Two readings: names masked, for clauses that name another partner (a fact about both, whoever is named
+            # first; a how naming only its own body says its own part), and names as partners, for a sentence repeated
+            # word for word whichever partner it names.
+            for clause in how_clauses(entry["how"], every, names[entry["id"]]) | how_clauses(entry["how"], every):
+                holders.setdefault(clause, []).append(entry)
+        for clause, held in sorted(holders.items()):
+            if len({entry["how"] for entry in held}) > 1:
+                errors.append(
+                    f"{institute['id']}: partners {', '.join(e['id'] for e in held)} restate {clause!r} in different hows; "
+                    "keep each partner's own part and state the shared fact once"
+                )
+    return errors
 
 
 def check_rows(d: dict) -> list[str]:
@@ -229,6 +288,7 @@ def check_rows(d: dict) -> list[str]:
             label = with_aside(partner_name(entry), entry["what"])
             if DOUBLED_PARENTHESES.search(label):
                 errors.append(f"{where}: the card label doubles its parentheses: {label!r}")
+    errors += shared_how_errors(institutes)
     if any(authored.values()):
         relation_vocabulary = set(vocabularies.get("partner_relation", {}))
         if relation_vocabulary != set(RELATIONS):
@@ -273,7 +333,7 @@ def row_display(institute: dict, vocabularies: dict) -> dict | None:
     if reports:
         text = None
         if reports["state"] == "stated":
-            text = reports.get("name_en") or reports["name"]
+            text = in_words(reports.get("name_en") or reports["name"])
         out["reports_to"] = {
             "state": reports["state"],
             "text": text,

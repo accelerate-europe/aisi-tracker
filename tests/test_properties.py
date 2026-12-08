@@ -138,8 +138,8 @@ def test_money_conversion_and_shown_amounts(ecb):
         prefix, shown, token, tail = read_euros(label)
         assert_rounding(shown, exact, 2, qualifier, case)
         assert shown_digits(token) <= 2, (case, label)
-        mark = "~" if currency != "EUR" or shown != exact else ""
-        assert prefix == PREFIXES[qualifier] + ("" if qualifier == "about" else mark), case
+        mark = "~" if currency != "EUR" else ""  # ~ marks our conversion only, never rounding
+        assert prefix == (PREFIXES[qualifier] or mark), case
         if currency == "EUR":
             assert tail == "", case
         else:
@@ -151,7 +151,7 @@ def test_money_conversion_and_shown_amounts(ecb):
             }[suffix]
             assert_rounding(native_shown, amount, 2, qualifier, case)
             assert shown_digits(token) <= 2, (case, label)
-            assert mark == ("~" if native_shown != amount else ""), case
+            assert mark == "", case  # the stated amount is the source's, rounded: no ~
 
 
 @pytest.mark.parametrize("qualifier", QUALIFIERS)
@@ -270,8 +270,8 @@ def test_budget_ratios_from_exact_quotients(ecb):
         prefix, shown, token, tail = read_euros(label)
         assert_rounding(shown, exact["eur_per_person"], 2, qualifier, case)
         assert shown_digits(token) <= 2 and tail == " per person", (case, label)
-        mark = "~" if currency != "EUR" or shown != exact["eur_per_person"] else ""
-        assert prefix == PREFIXES[qualifier] + ("" if qualifier == "about" else mark), case
+        mark = "~" if currency != "EUR" or record.get("annual_basis_code") == "period_mean" else ""  # our estimates only
+        assert prefix == (PREFIXES[qualifier] or mark), case
 
 
 def month_lengths(year):

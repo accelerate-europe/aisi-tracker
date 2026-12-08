@@ -237,9 +237,20 @@ BANNER_JS = """
 OWN_COLUMN = "--pv-measure: 45rem; --pv-gutter: 1.5rem"
 
 
-def banner(meta: dict, logical: str, mail: str, site_column: bool = True) -> str:
+# The Feedback mail's body: the page's exact-build address, then prompts with room to answer (RFC 6068 line breaks).
+FEEDBACK_PROMPTS = ("What would you change before using this page in a briefing?", "What is missing, wrong or confusing?")
+
+
+def feedback_query(meta: dict, logical: str, title: str) -> str:
+    """The mailto query: a subject that names the page and a short plain-text body, nothing internal."""
+    page = preview_base(meta["preview_url"]) + f"b/{commit_id(meta['commit'])}/" + re.sub(r"(^|/)index\.html$", r"\1", logical)
+    body = "\r\n\r\n".join((page, *(f"{prompt}\r\n" for prompt in FEEDBACK_PROMPTS)))
+    return urlencode({"subject": f"Preview feedback: {title}", "body": body}, quote_via=quote)
+
+
+def banner(meta: dict, logical: str, mail: str, site_column: bool, title: str) -> str:
     short = commit_id(meta["commit"])
-    subject = urlencode({"subject": f"AISI preview {meta['branch']} {short}"}, quote_via=quote)
+    subject = feedback_query(meta, logical, title)
     esc = html.escape
     outer, inner = ("preview-banner pv-chrome gutter", "measure") if site_column else ("preview-banner pv-chrome", "pv-col")
     style = "" if site_column else f' style="{OWN_COLUMN}"'
@@ -293,9 +304,10 @@ def mark_html(text: str, logical: str, meta: dict, mail: str, data_urls: tuple[s
     # The saved body is replaced during hydration. Both copies need the same first element. Pages with the site's
     # header use its column classes; the others get their main column.
     site_column = soup.find(class_="masthead") is not None
-    soup.body.insert(0, BeautifulSoup(banner(meta, logical, mail, site_column), "html.parser").aside)
+    title = (" ".join(soup.title.get_text().split()) if soup.title else "") or logical  # the path names a page without a title
+    soup.body.insert(0, BeautifulSoup(banner(meta, logical, mail, site_column, title), "html.parser").aside)
     for template in soup.select('template[id="page-template"]'):
-        template.insert(0, BeautifulSoup(banner(meta, logical, mail, site_column), "html.parser").aside)
+        template.insert(0, BeautifulSoup(banner(meta, logical, mail, site_column, title), "html.parser").aside)
     if logical == "404.html":
         for node in soup.select('[href="/favicon.svg"], [href="/"]'):
             node["href"] = "favicon.svg" if node["href"].endswith("favicon.svg") else "./"

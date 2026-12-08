@@ -21,6 +21,7 @@
         "contact",
         "description",
         "definition",
+        "definition_short",
         "exchange_rates",
         "license",
         "license_note",
@@ -52,7 +53,12 @@
         "definition": {
           "type": "string",
           "minLength": 1,
-          "description": "The short definition of an AI Security Institute, shown under the page headline and at the top of the README. The full rule is the method's Qualifying body (method.html#qualifying-body)."
+          "description": "The definition of an AI Security Institute, opening Method on the page and at the top of the README. The full rule is the method's Qualifying body (method.html#qualifying-body)."
+        },
+        "definition_short": {
+          "type": "string",
+          "minLength": 1,
+          "description": "One sentence defining an AI Security Institute, shown when the headline's term is hovered, focused or tapped, with a link to the definition. Shorter than definition, never the same text."
         },
         "version": {
           "type": "string",
@@ -675,14 +681,14 @@
                   },
                   "events": {
                     "type": "array",
-                    "description": "Timeline event IDs only, in the order of their lines; budget and agreement lines do not add an event ID.",
+                    "description": "Timeline event IDs only, in the order of their lines; budget, agreement and Latest output lines do not add an event ID.",
                     "items": {
                       "type": "string"
                     }
                   },
                   "items": {
                     "type": "array",
-                    "description": "Events-download row IDs in the same order as texts, including timeline, funding and agreement rows.",
+                    "description": "Stable IDs in the same order as texts: events-download row IDs for timeline, funding and agreement rows, or outputs:<institute id>:<lineage> for credited outputs in a state's Latest group.",
                     "items": {
                       "type": "string"
                     }
@@ -722,9 +728,26 @@
                       "$ref": "#/$defs/source_ids"
                     }
                   },
+                  "line_links": {
+                    "type": "array",
+                    "description": "Parallel to texts: the work titles each line quotes, in quotation order, each with the source the page links it to (the work's own document, a PDF, arXiv or DOI copy first) and, for a title shown untranslated, its language. The page gives that source no citation number on that line.",
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": ["title", "source_id", "language"],
+                        "additionalProperties": false,
+                        "properties": {
+                          "title": {"type": "string"},
+                          "source_id": {"type": "string"},
+                          "language": {"type": ["string", "null"]}
+                        }
+                      }
+                    }
+                  },
                   "order": {
                     "type": "string",
-                    "description": "Stable ID of the first line, used to identify a partial-date Developments item: the event ID for timeline lines, the scoped events-download ID for funding and agreement lines. Equally dated group ties still use the first line's bare record ID. Existing timeline groups retain their event ID when funding or agreement lines join."
+                    "description": "Stable ID of the first line, used to identify a partial-date Developments item: the event ID for timeline lines, the scoped events-download ID for funding and agreement lines, or the outputs:<institute id>:<lineage> ID for a Latest output group. Equally dated Developments group ties still use the first line's bare record ID. Existing timeline groups retain their event ID when funding or agreement lines join."
                   },
                   "citations": {
                     "$ref": "#/$defs/citations"
@@ -1506,7 +1529,7 @@
                 "$ref": "#/$defs/source_ids"
               },
               "latest_development": {
-                "description": "The state's newest Developments group from the same selection as dataset.display.developments, without its ten-entry limit; null when the state has none. The map record shows it.",
+                "description": "The state's newest dated item: its newest Developments group or, when newer, its newest credited outputs; null when the state has neither. The Developments candidate uses the same selection as dataset.display.developments without its ten-entry limit and wins equal dates. All outputs sharing the newest credit date form one group, ordered by lineage then institute ID. The map record shows it.",
                 "anyOf": [
                   {
                     "$ref": "#/properties/dataset/properties/display/properties/developments/items"
@@ -1822,7 +1845,7 @@
           },
           "mandate_short": {
             "type": "string",
-            "description": "One plain line of about 15 words for the page card. Where the body's remit is wider than the tracked function, the line says so."
+            "description": "One plain line of about 15 words for the page card, stating the assigned task as an -ing phrase (\"Testing frontier AI models ...\"). It carries no modality or attribution (will, would, planned, proposed, guidelines propose): the status says whether the task is assigned or only planned. Where the body's remit is wider than the tracked function, the line says so."
           },
           "legal_basis": {
             "type": "object",
@@ -3518,7 +3541,7 @@
             },
             "per_person": {
               "type": "string",
-              "description": "Compared record only: the annual figure per person at two significant figures from unrounded inputs, with the amount's qualifier, for example \"up to ~EUR 0.026 per person\"; absent without a population."
+              "description": "Compared record only: the annual figure per person at two significant figures from unrounded inputs, with the amount's qualifier, for example \"up to EUR 0.026 per person\"; absent without a population."
             },
             "generated_description": {
               "type": "boolean",

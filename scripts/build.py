@@ -318,6 +318,56 @@ def check_budget_ratio_inputs(d: dict) -> list[str]:
     return errors
 
 
+# The glossary's AISI is the tracker's own term for every institute (dataset.glossary), not one body's name.
+TRACKER_TERMS = {"AISI"}
+NAMED_ACRONYM = re.compile(r"^(.*\S)\s+\(([^()]+)\)$")
+
+
+def glossary_base(expansion: str) -> str:
+    """A glossary expansion's name: up to its first ';', '(' or sentence end, as the page's glossify reads it."""
+    return re.split(r"[;(]|\.(?=\s|$)", expansion)[0].strip()
+
+
+def check_glossary_names(d: dict) -> list[str]:
+    """A body named in a record by a glossary acronym carries the glossary's English name, so the two cannot drift.
+
+    The acronym is the record's acronym field or a trailing "(ACR)" on its English or original name; a reports_to
+    entry's bodies are joined with '; '. Rule none-identified: the English name is the body's own, where it publishes
+    one, else our faithful translation, and the glossary and the record give the same one."""
+    glossary = d["dataset"].get("glossary", {})
+    bodies = []
+    for j in d["jurisdictions"]:
+        for body in j.get("related_bodies", []):
+            bodies.append((j["id"], f"jurisdiction {j['id']} related body {body.get('id')}", body.get("name_en") or body["name"], body["name"], None))
+    for i in d["institutes"]:
+        jid = i["jurisdiction_id"]
+        bodies.append((jid, f"institute {i['id']} name", i["name"], None, i.get("acronym")))
+        for entry in (i.get("national_partners") or {}).get("entries", []):
+            bodies.append((jid, f"institute {i['id']} partner {entry['id']}", entry.get("name_en") or entry["name"], entry["name"], entry.get("acronym")))
+        reports = i.get("reports_to") or {}
+        if reports.get("name"):
+            english, original = (reports.get("name_en") or reports["name"]).split("; "), reports["name"].split("; ")
+            for n, part in enumerate(english):
+                bodies.append((jid, f"institute {i['id']} reports_to", part, original[n] if len(original) == len(english) else None, None))
+    errors = []
+    for jid, where, english, original, acronym in bodies:
+        name, match = english, NAMED_ACRONYM.match(english)
+        if match and match.group(2) in glossary:
+            name, acronym = match.group(1), acronym or match.group(2)
+        elif not acronym and original and (match := NAMED_ACRONYM.match(original)) and match.group(2) in glossary:
+            acronym = match.group(2)
+        if not acronym or acronym not in glossary or acronym in TRACKER_TERMS:
+            continue
+        expansion = glossary[acronym]
+        if isinstance(expansion, dict):
+            if jid not in expansion:
+                continue
+            expansion = expansion[jid]
+        if glossary_base(expansion).casefold() != name.casefold():
+            errors.append(f"{where}: {acronym} is named {name!r}, the glossary {glossary_base(expansion)!r}; give both the body's own English name (rule none-identified)")
+    return errors
+
+
 def check_consistency(d: dict, require_roster: bool = False, complete: bool = False, *, strict: bool | None = None, materialised: bool = False, authored: dict | None = None, as_of: str | None = None) -> list[str]:
     """Checks JSON Schema cannot express: unique ids, references, links in both directions, scope."""
     metadata_input = authored if authored is not None else d
@@ -362,6 +412,7 @@ def check_consistency(d: dict, require_roster: bool = False, complete: bool = Fa
     for term, ex in d["dataset"].get("glossary", {}).items():
         if isinstance(ex, dict) and set(ex) - jids:
             errors.append(f"glossary '{term}': unknown jurisdiction ids {sorted(set(ex) - jids)}")
+    errors += check_glossary_names(d)
     for n, ov in enumerate(d["dataset"].get("other_overviews", [])):
         refs(f"dataset.other_overviews[{n}]", ov["source_ids"])
     for n, rate in enumerate(d["dataset"].get("exchange_rates", [])):

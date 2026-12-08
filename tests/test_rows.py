@@ -1288,3 +1288,34 @@ def test_partners_without_acronym_sort_ties_by_authored_order():
         "np-test-bb",
         "np-test-z",
     ]
+
+
+BETA = {"name": "Beta", "name_en": "Beta, Inc."}
+
+
+@pytest.mark.parametrize(("beta", "hows", "fails"), [
+    # The DE kind: one shared fact restated around the other member's name.
+    (BETA, ["Forms the virtual nucleus with Beta in a first phase, taking on security.", "Forms the virtual nucleus with Alpha in a first phase, taking on safety."], True),
+    # A name holding punctuation, overlapping a shorter one, is masked whole before clauses are split.
+    (BETA, ["Forms the virtual nucleus with Beta in a first phase, taking on security.", "Forms the virtual nucleus with Alpha, Inc. in a first phase, taking on safety."], True),
+    # A group-list source: identical hows are one true relation, which the page shows once.
+    (BETA, ["Is listed among the institute's partners.", "Is listed among the institute's partners."], False),
+    (BETA, ["Takes on the security side of the division of tasks with Beta.", "Takes on the safety side of the division of tasks with Alpha."], False),
+    # The same fact told collectively, each naming both.
+    (BETA, ["Alpha and Beta form the institute's virtual nucleus. Handles security.", "Beta and Alpha form the institute's virtual nucleus. Handles safety."], True),
+    # A sentence repeated word for word is caught whichever partner it names.
+    (BETA, ["Beta leads the institute's testing work. Provides advice.", "Beta leads the institute's testing work. Runs evaluations."], True),
+    # Aliases of one partner read alike; names match as written (ß) and by group (İ against I).
+    ({"name": "Groß Research", "acronym": "GR"}, ["GR leads the institute's testing work. Provides advice.", "Groß Research leads the institute's testing work. Runs evaluations."], True),
+    ({"name": "Groß Research"}, ["Forms the virtual nucleus with Groß Research, providing advice.", "Forms the virtual nucleus with Alpha, running evaluations."], True),
+    ({"name": "İstanbul Research"}, ["İstanbul Research runs independent evaluations.", "Istanbul Research runs independent evaluations, with Alpha."], True),
+    # Hows that differ only by naming their own body pass.
+    (BETA, ["Works with the institute on synthetic evaluation task alpha.", "Works with the institute on synthetic evaluation task beta."], False),
+    # A shared phrase that names no partner is no shared fact.
+    (BETA, ["Runs model evaluations, as part of the national network.", "Provides compute, as part of the national network."], False),
+    # A name's closing full stop is part of the name, never a sentence break that detaches distinct verbs.
+    (BETA, ["Audits Beta, Inc. AI systems for public services.", "Develops Alpha, Inc. AI systems for public services."], False),
+])
+def test_partner_hows_do_not_restate_a_shared_fact(beta, hows, fails):
+    entries = [{"id": "np-a", "name": "Alpha", "name_en": "Alpha, Inc.", "how": hows[0]}, {"id": "np-b", **beta, "how": hows[1]}]
+    assert bool(row_checks.shared_how_errors([{"id": "x", "national_partners": {"entries": entries}}])) == fails

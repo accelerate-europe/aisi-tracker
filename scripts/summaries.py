@@ -320,11 +320,13 @@ def pattern_5(record: dict, institute: dict | None) -> str:
 
 
 def pattern_6(institute: dict | None, status: str = "established") -> str | None:
-    """The mandate after pattern 5. Below established, pattern 5 ends on the event's own sentence ("Government AI plan
-    commits to ..."), where "It" would read as the plan or budget, so the subject is named (owner, 1 Dec 2026)."""
+    """The mandate after pattern 5. mandate_short is an -ing phrase without modality (owner, 3 Dec 2026), so the frame
+    says whether the task is assigned or only foreseen. Below established, pattern 5 ends on the event's own sentence
+    ("Government AI plan commits to ..."), where "It" would read as the plan or budget, so the subject is named
+    (owner, 1 Dec 2026)."""
     text = (institute or {}).get("mandate_short", "").strip()
-    subject = "It" if status == "established" else "The institute"
-    return f"{subject} {text[:1].lower()}{text[1:]}" if text else None
+    frame = "It is tasked with" if status == "established" else "The institute would be tasked with"
+    return f"{frame} {text[:1].lower()}{text[1:]}" if text else None
 
 
 def summary_text(record: dict, institute: dict | None = None) -> str:

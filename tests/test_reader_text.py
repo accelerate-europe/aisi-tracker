@@ -57,6 +57,8 @@ def test_dataset_definition_is_reader_text(dataset):
     """The definition under the page headline obeys the copy rules like other authored prose."""
     dataset["dataset"]["definition"] = "We count a body.  Then more."
     assert "/dataset/definition: reader-facing text contains double spaces" in build.check_consistency(dataset)
+    dataset["dataset"]["definition_short"] = "A body.  Then more."
+    assert "/dataset/definition_short: reader-facing text contains double spaces" in build.check_consistency(dataset)
 
 
 CLAIM = "It says it develops \"methods for generating, analyzing  and auditing models — case_study\"."

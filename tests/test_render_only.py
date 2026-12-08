@@ -35,7 +35,7 @@ for (const qualifier of ['exact','about','at_least','at_most','more_than','less_
 }
 const zero={total:0,as_of:'2026-10',display:{total:'0'}};
 assert.equal(comparedStaff(institute(zero)),zero);
-assert.equal(staffBound({display:{total:'~240'}}),'about');
+assert.equal(staffBound({display:{total:'240'}}),null);
 for (const [value,scale,wanted] of [[140,250,'56.00000000000001%'],[50,100,'50%'],[0,250,'0%'],[1,250,'0.4%']]) {
   const track=measureBar(value,scale,false);
   assert.equal(track.dataset.value,value);assert.equal(track.dataset.scale,scale);
@@ -655,7 +655,9 @@ def card_table_citation_gaps(data):
         )
     ]
     label = source[source.index("  var LABEL = {") : source.index("\n", source.index("  var LABEL = {"))]
-    stub = label + r"""
+    # The table ranks a budget only when it is the Funding chart's compared record (one rule): the page's own helper.
+    compared = source[source.index("    function comparedBudget(") : source.index("\n", source.index("    function comparedBudget("))]
+    stub = label + "\n" + compared + r"""
 function el(tag,cls,text){return {tag, tagName:tag.toUpperCase(), className:cls||'', classList:{add(){}}, dataset:{}, children:[],
  textContent:text||'', setAttribute(){}, appendChild(child){this.children.push(child);return child;}};}
 const document={createTextNode:text=>el('text','',text)};
@@ -883,7 +885,7 @@ def test_all_real_funding_disclosures_separate_native_figures_from_source_statem
     [
         (10, None, "EUR", "EUR 10"),
         (9_150_000, "about", "EUR", "about EUR 9.2m"),
-        (9_150_000, None, "EUR", "~EUR 9.2m"),
+        (9_150_000, None, "EUR", "EUR 9.2m"),
         # Another currency is also shown in euros, here at 0.5 EUR per USD (rule currency-rounding).
         (10, None, "USD", "~EUR 5 (USD 10)"),
         (9_150_000, "about", "USD", "about EUR 4.6m (USD 9.2m)"),
@@ -950,7 +952,7 @@ def test_format_fixture_is_independent_of_input_exchange_rates(dataset):
         institute["display"]["comparison_funding"]
     ]
     assert record["eur_per_year_est"] == 10_800_000
-    assert record["display"]["value"] == case["figure"] == "up to ~EUR 11m (GBP 9.0m)"
+    assert record["display"]["value"] == case["figure"] == "up to EUR 11m (GBP 9.0m)"
 
 
 def figures_note(institutes):

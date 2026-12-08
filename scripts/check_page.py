@@ -16,6 +16,7 @@ import csv
 import faulthandler
 import hashlib
 import io
+import itertools
 import json
 import math
 import os
@@ -2264,10 +2265,9 @@ def expected_native_funding_value(record):
     """Independent decimal formatting of the primary amount at two significant figures, without conversion."""
     qualifier = record.get("amount_qualifier")
     amount = half_up_two(record["amount"], qualifier)
-    marker = "~" if qualifier != "about" and amount != Decimal(str(record["amount"])) else ""
     number = short_amount(amount) if amount >= 1000 else format(amount.normalize(), "f")
     prefix = {"about": "about ", "at_most": "up to ", "at_least": "at least ", "nearly": "nearly ", "more_than": "more than ", "less_than": "less than "}.get(qualifier, "")
-    return prefix + marker + record["currency"] + " " + number
+    return prefix + record["currency"] + " " + number  # a stated amount is the source's, rounded: no ~
 
 
 def ecb_rate(record, data):
@@ -2287,10 +2287,11 @@ def rate_sources(record, data):
     return own + list(rate.get("source_ids", []))
 
 
-def expected_shown_funding_value(record, data):
+def expected_shown_funding_value(record, data, *, ours: bool = False):
     """Independent text of a non-compared amount: every amount in a currency with an ECB rate is also shown in euros,
     "~EUR 52m (JPY 8.8bn)", converted at the data's rate and rounded to two figures (rule currency-rounding).
-    EUR, and a currency with no ECB rate (KES), keep the native text."""
+    EUR, and a currency with no ECB rate (KES), keep the native text. With ours (a yearly average of a multi-year
+    amount), the native figure is our estimate too and its bracket carries ~ unless a stated qualifier hedges it."""
     native = expected_native_funding_value(record)
     rate = ecb_rate(record, data)
     if rate is None:
@@ -2301,7 +2302,7 @@ def expected_shown_funding_value(record, data):
         eur = half_up_two(Decimal(str(record["amount"])) * Decimal(str(rate["eur_per_unit"])), qualifier)
     prefix = {"about": "about ", "at_most": "up to ", "at_least": "at least ", "nearly": "nearly ", "more_than": "more than ", "less_than": "less than "}.get(qualifier, "")
     figure = short_amount(eur) if eur >= 1000 else format(eur.normalize(), "f")
-    return prefix + ("" if qualifier == "about" else "~") + "EUR " + figure + " (" + native[len(prefix):] + ")"
+    return (prefix or "~") + "EUR " + figure + " (" + ("~" if ours and not prefix else "") + native[len(prefix):] + ")"
 
 
 def detail_citation_sources(record, kind):
@@ -2886,11 +2887,12 @@ TWO_FIGURE_SELECTORS = ('.fund-list[data-kind="budget"] .fund-budget .fund-figur
 
 
 def expected_staff_total(record) -> str:
-    """Independent two-figure staff text: ~ when rounding changed the count, bounds rounded the way that keeps them true."""
+    """Independent two-figure staff text: the stated qualifier only (no ~: a count is never our estimate), with bounds
+    rounded the way that keeps them true."""
     qualifier, count = record.get("total_qualifier"), Decimal(record["total"])
-    kept = half_up_two(count, qualifier)
-    number, mark = format(int(kept), ","), "~" if kept != count else ""
-    return {"about": "~" + number, "at_least": mark + number + "+", "at_most": "up to " + mark + number}.get(qualifier, mark + number)
+    number = format(int(half_up_two(count, qualifier)), ",")
+    prefix = {"about": "about ", "at_most": "up to ", "nearly": "nearly ", "more_than": "more than ", "less_than": "less than "}.get(qualifier, "")
+    return number + "+" if qualifier == "at_least" else prefix + number
 
 
 STAFF_FIGURES = ROOT / "tests" / "fixtures" / "staff_figures.json"  # hand-worked from the quotations, never the export
@@ -2916,8 +2918,8 @@ def established_funding_institutes(data: dict) -> list[dict]:
 
 
 def check_staff_figures(soup, data: dict, expected: dict | None = None) -> list[str]:
-    """Each chart row's staff total is the hand-worked figure (tests/fixtures/staff_figures.json) at two figures, marked
-    ~ exactly when rounding changed it. The expectation is read from the quotation that supports the latest staff
+    """Each chart row's staff total is the hand-worked figure (tests/fixtures/staff_figures.json) at two figures with
+    its stated qualifier and no ~ (a count is never our estimate). The expectation is read from the quotation that supports the latest staff
     record, never from display.total_staff; an institute with a staff total and no entry, or whose latest record no
     longer matches its entry, fails with its key until the fixture is reviewed."""
     if expected is None:
@@ -3153,27 +3155,20 @@ def check_figure_grades(soup, data: dict) -> list[str]:
     return errors
 
 
-def headline_definition_short(soup, data: dict) -> tuple[str, list[str]]:
-    """Read the owner copy from the checked page, so saved and live checks use its one home."""
-    values = [value for script in soup.find_all("script", src=False)
-              for value in re.findall(r'^\s*var DEFINITION_SHORT\s*=\s*("(?:[^"\\]|\\.)*");\s*$', script.string or "", re.M)]
-    if len(values) != 1:
-        return "", ["headline: DEFINITION_SHORT must be declared once as a JSON string"]
-    try:
-        text = json.loads(values[0])
-    except json.JSONDecodeError:
-        return "", ["headline: DEFINITION_SHORT must be a valid JSON string"]
+def headline_definition_short(data: dict) -> tuple[str, list[str]]:
+    """The headline term's tip text: its one home is dataset.definition_short."""
+    text = data["dataset"].get("definition_short") or ""
     errors = []
     if not text.strip():
-        errors.append("headline: DEFINITION_SHORT must be non-empty")
+        errors.append("headline: dataset.definition_short must be non-empty")
     if " ".join(text.split()) == " ".join(data["dataset"]["definition"].split()):
-        errors.append("headline: DEFINITION_SHORT must differ from dataset.definition")
+        errors.append("headline: dataset.definition_short must differ from dataset.definition")
     return text, errors
 
 
 def check_supporting_text(soup, data: dict) -> list[str]:
     """The headline offers the short definition; Method keeps the full dataset definitions."""
-    short, errors = headline_definition_short(soup, data)
+    short, errors = headline_definition_short(data)
     for region in HEADLINE_WORDS:
         version = soup.select_one(f'#headline .hl-version[data-region="{region}"]')
         links = version.select('a.g[href="#definition"]') if version else []
@@ -3181,7 +3176,7 @@ def check_supporting_text(soup, data: dict) -> list[str]:
                 or tip_of(links[0]) != short
                 or links[0].get("data-tip-link") != "Read the definition"
                 or links[0].get("tabindex", "0") != "0" or soup.find(id="definition") is None):
-            errors.append(f"headline {region}: the institute term must be a focusable glossary link to #definition with DEFINITION_SHORT and 'Read the definition' in its tip")
+            errors.append(f"headline {region}: the institute term must be a focusable glossary link to #definition with dataset.definition_short and 'Read the definition' in its tip")
     full = soup.select_one("#method-sec .section-body > #definition:first-child")
     links = full.select("a") if full else []
     texts = [t for t in full.find_all(string=True) if t.strip()] if full else []
@@ -3577,6 +3572,7 @@ def check_setup_groups(soup, data: dict) -> list[str]:
         return errors + [f"set-up groups {[b.get('data-form') for b in blocks]} (short column, then long), expected {order[1:] + order[:1]}"]
     blocks = [blocks[-1]] + blocks[:-1]  # back to size order
     by_id = Keyed(soup, "[id]", "id")
+    leadership = expected_leadership(data) if any(i.get("national_partners") for i in data["institutes"]) else {}
     for block, form in zip(blocks, order):
         # Squares and list alike by status on the ladder, then name (principle: Groups).
         members = sorted(groups[form], key=lambda i: (STATUS_ORDER.index(jurisdictions[i["jurisdiction_id"]]["status"]), jurisdictions[i["jurisdiction_id"]]["name"], i["jurisdiction_id"]))
@@ -3595,9 +3591,19 @@ def check_setup_groups(soup, data: dict) -> list[str]:
             cites = [{a.get("data-source-id") for a in c.select("a.cn")} for c in note.select(".cites")] if note else []
             for c in note.select(".cites") if note else []:
                 c.decompose()
-            want_cites = [set(inst["citations"]["legal_form"]) | set(inst["citations"]["host"])]
-            if not note or note.get_text().strip() != (inst["host"] or MISSING_TEXT) or cites != [c for c in want_cites if c]:
-                errors.append(f"set-up group {form}: {jid} note or citations differ from the host record")
+            members = leadership.get(inst["id"], {}).get("Members")
+            if members:
+                # A network's note names its members as its card's Form does (principle: Groups; check_leadership_rows).
+                _, _, member_cites, hows, *cut = members
+                hidden = cut[0] if cut else 0
+                want_text = [name for name, _, _ in hows][:len(hows) - hidden] + ([f"and {hidden} more"] if hidden else [])
+                got_text = [" ".join(item.get_text().split()) for item in note.select(":scope > .meta-item")] if note else None
+                want_cites = [set(inst["citations"]["legal_form"]) | set(member_cites)]
+            else:
+                want_text, got_text = inst["host"] or MISSING_TEXT, note.get_text().strip() if note else None
+                want_cites = [set(inst["citations"]["legal_form"]) | set(inst["citations"]["host"])]
+            if not note or got_text != want_text or cites != [c for c in want_cites if c]:
+                errors.append(f"set-up group {form}: {jid} note or citations differ from its {'members' if members else 'host record'}")
     return errors
 
 
@@ -3961,6 +3967,77 @@ def expected_news_groups(data: dict) -> list[dict]:
     return sorted(ordered, key=lambda g: g["date"], reverse=True)
 
 
+def news_title_links(text, data: dict, jid: str, item: str, line_sources: list[str]) -> tuple[list[str], list[str]]:
+    """A quoted work title in a news line links to its document and that source has no number (principle: Developments).
+
+    Independent of the producer, the line's item names its works: outputs:<institute>:<lineage> one work, a first-output
+    event every work its state's institute was first credited with on that date, in lineage order; other lines name none.
+    Each quoted title that is a work's shown title is a link inside its quotation marks to one of the work's sources the
+    line cites: its first document source that is a PDF, arXiv or DOI copy, else its first document source, else the
+    first of them (or that source's archived copy); a work the line cites no source of stays unlinked. Returns errors
+    and linked ids.
+    """
+    sources = {s["id"]: s for s in data.get("sources", [])}
+
+    def direct(url):
+        parts = urlsplit(url)
+        host = (parts.hostname or "").lower()
+        return parts.path.lower().endswith(".pdf") or any(host == h or host.endswith("." + h) for h in ("arxiv.org", "doi.org"))
+
+    def credited(work):
+        return (work.get("credit") or {}).get("date", work.get("credited_from", work["date"]))
+
+    named = []
+    origin, owner, record = item.split(":", 2)
+    for institute in data.get("institutes", []):
+        outputs = [w for w in institute.get("outputs", []) if w.get("source_ids")]
+        if origin == "outputs" and institute["id"] == owner:
+            named = [w for w in outputs if w["lineage"] == record]
+        elif origin == "timeline" and institute["jurisdiction_id"] == jid and outputs:
+            event = next((e for e in next(j for j in data["jurisdictions"] if j["id"] == jid).get("timeline", []) if e.get("id") == record), {})
+            first = min(credited(w) for w in outputs)
+            # The event's institute is the one whose first credited work is the event's output lineage on its date.
+            if (event.get("event") == "first_output" and event.get("date") == first
+                    and any(w["lineage"] == event.get("output_lineage") and credited(w) == first for w in outputs)):
+                named = sorted((w for w in outputs if credited(w) == first), key=lambda w: w["lineage"])
+                break  # the first such institute in data order, as display.first_output_links takes it
+    works = []
+    for work in named:
+        mine = [sid for sid in work["source_ids"] if sources.get(sid, {}).get("output_lineage") == work["lineage"] and sources[sid].get("output_role") == "document"]
+        english = {sources[sid]["title_en"] for sid in mine if sources[sid].get("title") == work["title"] and sources[sid].get("title_en")}
+        pool = [sid for sid in work["source_ids"] if sid in line_sources]
+        own = [sid for sid in pool if sid in mine]
+        if not pool:
+            continue
+        sid = next((sid for sid in own if direct(sources[sid]["url"])), own[0]) if own else pool[0]
+        works.append((english.pop() if len(english) == 1 else work["title"], sid))
+    errors, linked = [], []
+    quoted = [part[1:-1] for part in re.findall(r'"[^"]*"|“[^”]*”', text.get_text())]
+    anchors = text.select("a.source-title")
+    want = []
+    for title in quoted:  # each work once, in quotation order
+        match = next((w for w in works if w[0] == title), None)
+        if match:
+            want.append(match)
+            works.remove(match)
+    got = [(a.get_text(), a.get("href")) for a in anchors]
+    if [title for title, _ in want] != [title for title, _ in got]:
+        errors.append(f"news line titles {[t for t, _ in want]} must each link to their document, linked {[t for t, _ in got]}")
+    for (title, sid), (_, href) in zip(want, got):
+        source = sources[sid]
+        if not href or href not in {url for url in (source.get("url"), source.get("archive_url")) if url}:
+            errors.append(f"news line title {title!r} must link to its document {sid}, not {href}")
+        linked.append(sid)
+    for a in anchors:
+        # The text next to the link in reading order: a closing mark may sit in a wrapper (the cite glue that keeps
+        # the line's last characters with its citations), so siblings alone do not tell.
+        before = next((s for s in a.previous_elements if isinstance(s, str) and s), "")
+        after = next((s for s in a.next_elements if isinstance(s, str) and s and a not in s.parents), "")
+        if not (before.endswith(("\"", "“")) and after.startswith(("\"", "”"))):
+            errors.append(f"news line title {a.get_text()!r} must link inside its quotation marks")
+    return errors, linked
+
+
 def expected_news_page(groups: list[dict]) -> list[dict]:
     """Project canonical groups using each pair's first position, not page metadata."""
     first = {}
@@ -3982,7 +4059,8 @@ def expected_news_page(groups: list[dict]) -> list[dict]:
         labels = list(names.values())
         label = ", ".join(labels[:-1]) + " and " + labels[-1] if len(labels) > 1 else labels[0]
         sources = list(dict.fromkeys(sid for n in keep for sid in group["line_source_ids"][n]))
-        entries.append({**group, "position": pos, "name": label, "texts": [group["texts"][n] for n in keep], "source_ids": sources, "pair_ids": [p["id"] for p in pairs]})
+        entries.append({**group, "position": pos, "name": label, "texts": [group["texts"][n] for n in keep], "source_ids": sources, "pair_ids": [p["id"] for p in pairs],
+                        "kept_lines": [(group["items"][n], group["line_source_ids"][n]) for n in keep]})
     return entries[:10]
 
 
@@ -4018,7 +4096,14 @@ def check_news(soup, data: dict) -> list[str]:
             errors.append("development ordering, grouping, date or jurisdiction differs from data")
         if group["pair_ids"] and (not name or name.get_text() != group["name"]):
             errors.append("Developments pair entry must name both states in registration order")
-        if [a.get("data-source-id") for a in row.select(".cn")] != in_numeral_order(group["source_ids"], orders.get(group["jurisdiction"], [])):
+        # Every retained line's sources, less those its linked titles carry; a line the page fails to render
+        # separately is the summary check's finding below, and its sources still count here.
+        cited, rendered = [], text.select(":scope > .meta-item") if text else []
+        for n, (line_item, line_sources) in enumerate(group["kept_lines"]):
+            link_errors, linked = news_title_links(rendered[n], data, group["jurisdiction"], line_item, line_sources) if n < len(rendered) else ([], [])
+            errors += [f"Developments {group['jurisdiction']}: {error}" for error in link_errors]
+            cited += [sid for sid in line_sources if sid not in linked]
+        if [a.get("data-source-id") for a in row.select(".cn")] != in_numeral_order(list(dict.fromkeys(cited)), orders.get(group["jurisdiction"], [])):
             errors.append("development citations differ from retained Developments line sources")
         if text:
             for cites in text.select(".cites"):
@@ -6278,7 +6363,7 @@ def check_headline_definition(browser, base_url: str, data: dict) -> list[str]:
                 page.evaluate("document.fonts.ready")
                 term = page.locator(selector)
                 label = f"headline definition {width}px {theme}"
-                short, definition_errors = headline_definition_short(BeautifulSoup(page.content(), "html.parser"), data)
+                short, definition_errors = headline_definition_short(data)
                 errors.extend(f"{label}: {error}" for error in definition_errors)
                 if term.count() != 1:
                     errors.append(f"{label}: no single definition term in the current headline")
@@ -6296,7 +6381,7 @@ def check_headline_definition(browser, base_url: str, data: dict) -> list[str]:
                         continue
                     text = tip.evaluate("n => [...n.childNodes].filter(c => c.nodeType === Node.TEXT_NODE).map(c => c.textContent).join('')")
                     if text != short or link.count() != 1 or link.inner_text() != "Read the definition":
-                        errors.append(f"{label}: {action} tip lacks DEFINITION_SHORT or its 'Read the definition' link")
+                        errors.append(f"{label}: {action} tip lacks dataset.definition_short or its 'Read the definition' link")
                         continue
                     if page.evaluate("location.hash") == "#definition":
                         errors.append(f"{label}: {action} follows the term before the tip link is used")
@@ -6676,6 +6761,15 @@ def spelt_out(glossary: dict, label: str, state: str | None) -> str | None:
     return re.split(r"[;(]|\.(?=\s|$)", expansion)[0].strip().lower() + " (" if expansion else None
 
 
+# A spelling may run across these inline text elements ("Enterprise <span class="cite-glue">(DGE)"); any other element
+# breaks the run, and text inside anything but these and plain blocks never supplies it.
+INLINE_TEXT = {"span", "a", "abbr", "b", "i", "em", "strong", "small", "sup", "sub", "time", "q", "cite", "code", "mark",
+               "bdi", "bdo", "dfn", "s", "u", "data", "var", "kbd", "samp"}
+TEXT_BLOCKS = INLINE_TEXT | {"div", "p", "li", "ul", "ol", "dl", "dt", "dd", "section", "article", "aside", "header",
+                             "footer", "nav", "main", "details", "summary", "h1", "h2", "h3", "h4", "h5", "h6",
+                             "blockquote", "figure", "figcaption", "table", "thead", "tbody", "tr", "th", "td", "caption"}
+
+
 def check_terms_once(html, data: dict) -> list[str]:
     """Principle Tooltip cues, on the saved page: in each card (its summary row and its body each) and the record
     panel, a glossary term's first use is marked unless it spells the term out ("... Institute (AISI)"), and no later
@@ -6692,7 +6786,22 @@ def check_terms_once(html, data: dict) -> list[str]:
         state = host["data-j"] if host else None
         seen: set[str] = set()
         name = box.get("id") or (box.find_parent(class_="card") or box).get("id") or "record"
+        hidden_scope = any(p.has_attr("hidden") or p.get("aria-hidden") == "true" for p in [box, *box.parents] if getattr(p, "name", None))
+        before, last_block = "", None  # the scope's text so far: a spelt-out name may end in another node ("Enterprise <span>(DGE)")
         for node in box.descendants:
+            if isinstance(node, NavigableString):
+                # Only this scope's plainly shown text (plain strings: no comment, processing instruction or CDATA) joins the run; any other text breaks it, so it can neither supply
+                # a spelling nor be skipped over.
+                parents = list(itertools.takewhile(lambda parent: parent is not box, node.parents))
+                shown = (type(node) is NavigableString and not hidden_scope and term_scope(node) is box and all(parent.name in TEXT_BLOCKS for parent in parents)
+                         and not any(parent.has_attr("hidden") or parent.get("aria-hidden") == "true" for parent in parents))
+                block = next((parent for parent in node.parents if parent.name not in INLINE_TEXT), None)
+                if block is not last_block:  # leaving or entering a block breaks the run as well
+                    before, last_block = before + "\0", block
+                # a string outside the run reads only its own text, as before this check ran across nodes
+                preceding, before = (before if shown else "\0"), (before + (str(node) if shown else "\0"))[-400:]
+            elif getattr(node, "name", None) and node.name not in INLINE_TEXT:
+                before += "\0"
             if term_scope(node) is not box:
                 continue
             if getattr(node, "name", None) == "abbr" and "g" in node.get("class", []) and "val" not in node.get("class", []):
@@ -6714,7 +6823,7 @@ def check_terms_once(html, data: dict) -> list[str]:
                 if not expansion or label in seen:
                     continue
                 seen.add(label)
-                if not text[:start].lower().endswith(spelt_out(glossary, label, state)):
+                if not (preceding + text[:start]).lower().endswith(spelt_out(glossary, label, state)):
                     errors.append(f"terms once: {name} leaves the first use of {label!r} unmarked")
     return errors
 
@@ -7924,7 +8033,8 @@ def expected_leadership(data: dict) -> dict[str, dict[str, tuple[str, list[str],
         reports = institute.get("reports_to")
         if reports:
             if reports["state"] == "stated":
-                text = reports.get("name_en") or reports["name"]
+                bodies = (reports.get("name_en") or reports["name"]).split("; ")  # stored joined with "; ", shown in words
+                text = bodies[0] if len(bodies) < 2 else ", ".join(bodies[:-1]) + " and " + bodies[-1]
                 rows["Reports to"] = (text, [], row_sources(data, n, ["reports_to/name"]), [])
             else:
                 rows["Reports to"] = ("NA" if reports["state"] == "not_applicable" else MISSING_TEXT, [], [], [])
@@ -8072,7 +8182,7 @@ def check_euro_amounts(html, data: dict) -> list[str]:
             if summary and identity == compared:
                 figure = summary.select_one(".fund-value strong")
                 annual = {**record, "amount": expected_annual_native(record)}
-                expected_annual = page_currency(expected_shown_funding_value(annual, data))
+                expected_annual = page_currency(expected_shown_funding_value(annual, data, ours=record.get("annual_basis_code") == "period_mean"))
                 if figure is None or figure.get_text(strip=True) != expected_annual:
                     errors.append(f"{identity}: annual budget summary must show {expected_annual!r}")
                 cited = {a.get("data-source-id") for a in summary.select(".fund-value .cn")}
@@ -9693,11 +9803,11 @@ def make_format_fixture(data: dict) -> tuple[dict, list[dict]]:
         {
             "date": "2025-03",
             "since": "Mar 2025",
-            "budget": "up to ~EUR 11m (GBP 9.0m) a year · 2025–2027 · adopted",
-            "staff": "~12 people, 4+ of them in technical roles (Mar 2025)",
-            "figure": "up to ~EUR 11m (GBP 9.0m)",
-            "published": "up to ~EUR 11m (GBP 9.0m) a year · 2025–2027 · adopted",
-            "technical": "~7 in technical roles (Apr 2026)",
+            "budget": "up to EUR 11m (GBP 9.0m) a year · 2025–2027 · adopted",
+            "staff": "about 12 people, 4+ of them in technical roles (Mar 2025)",
+            "figure": "up to EUR 11m (GBP 9.0m)",
+            "published": "up to EUR 11m (GBP 9.0m) a year · 2025–2027 · adopted",
+            "technical": "about 7 in technical roles (Apr 2026)",
         },
         {
             "date": "2025-03-07",
@@ -9716,11 +9826,11 @@ def make_format_fixture(data: dict) -> tuple[dict, list[dict]]:
         {
             "date": "2026-04",
             "since": "Apr 2026",
-            "budget": "~EUR 2.8m a year · adopted",
-            "staff": "~7 in technical roles (Apr 2026)",
-            "figure": "~EUR 2.8m",
+            "budget": "EUR 2.8m a year · adopted",
+            "staff": "about 7 in technical roles (Apr 2026)",
+            "figure": "EUR 2.8m",
             "published": "EUR 9m a year",
-            "technical": "~7 in technical roles (Apr 2026)",
+            "technical": "about 7 in technical roles (Apr 2026)",
             "annual_once": True,
             "exact_amount": True,
         },
@@ -9963,7 +10073,7 @@ def check_format_output(html: str, data: dict, cases: list[dict]) -> list[str]:
         ):
             errors.append(f"format fixture {jid}: annual unit is repeated")
         if case.get("exact_amount") and not any(
-            page_currency("~EUR 1.2m") in text for text in records
+            page_currency("EUR 1.2m") in text for text in records
         ):
             errors.append(f"format fixture {jid}: source amount is not shown at two significant figures")
     for jurisdiction in data["jurisdictions"]:
@@ -10269,7 +10379,7 @@ def check_funding_outside(html, data: dict, *, saved: bool = False) -> list[str]
                 bound = {"about": "about", "at_least": "at least", "at_most": "up to", "more_than": "more than", "less_than": "less than", "nearly": "nearly"}.get(funding.get("amount_qualifier"))
                 if bound and bound not in description:
                     errors.append(f"{iid}: Budget bound {bound!r} must be stated in words in its explanation")
-                symbol = {"about": "~", "at_least": "+", "at_most": "up to "}.get(funding.get("amount_qualifier"))
+                symbol = {"about": "about ", "at_least": "+", "at_most": "up to "}.get(funding.get("amount_qualifier"))
                 if symbol and symbol not in text:
                     errors.append(f"{iid}: Budget figure must retain its {symbol!r} bound marker")
             if kind == "staff":
@@ -10437,21 +10547,27 @@ def check_funding_bars(page, data: dict, expected_ids=None) -> list[str]:
         bracket = ""
         if currency and currency != "EUR" and stated is not None:
             kept = half_up_two(stated, funding.get("amount_qualifier"))
-            bracket = f" ({'~' if kept != Decimal(str(stated)) else ''}{page_amount(currency, short_amount(kept))})"
+            # The stated amount, rounded, carries no ~; a yearly average of a multi-year amount is ours in its own
+            # currency too and carries ~, unless a stated qualifier hedges the figure (one hedge per figure).
+            ours = funding.get("annual_basis_code") == "period_mean" and funding.get("amount_qualifier") not in {"about", "at_least", "at_most", "nearly", "more_than", "less_than"}
+            bracket = f" ({'~' if ours else ''}{page_amount(currency, short_amount(kept))})"
         detail_figure = page.locator(f'.fund-detail[data-institute="{institute["id"]}"] .fund-budget-summary strong').inner_text()
         if (bracket and not detail_figure.endswith(bracket)) or (not bracket and "(" in detail_figure):
             errors.append(f"{jid}: original-currency figure differs from the data in the opened records")
         if "(" in figure:
             errors.append(f"{jid}: chart figure retains the native-currency note")
-        match = re.fullmatch(r"(?:up to |nearly |more than |less than )?~?" + re.escape(page_amount("EUR", "")) + r"([0-9.,]+)(k|m|bn)?\+?", figure)
+        match = re.fullmatch(r"(?:about |up to |nearly |more than |less than )?~?" + re.escape(page_amount("EUR", "")) + r"([0-9.,]+)(k|m|bn)?\+?", figure)
         amount = Decimal(match[1].replace(",", "")) * {None: 1, "k": 10**3, "m": 10**6, "bn": 10**9}[match[2]] if match else None
         raw = expected_annual_amount(funding, data)
         rounded = half_up_two(raw, funding.get("amount_qualifier"))
         if amount != rounded:
             errors.append(f"{jid}: comparison figure differs from selected record")
-        marked = currency != "EUR" or rounded != raw or funding.get("amount_qualifier") == "about"
+        qualifier = funding.get("amount_qualifier")
+        # ~ marks only our estimates (a conversion or a per-year mean), and a stated qualifier replaces it
+        hedged = qualifier in {"about", "at_least", "at_most", "nearly", "more_than", "less_than"}  # "exact" is no hedge
+        marked = not hedged and (currency != "EUR" or funding.get("annual_basis_code") == "period_mean")
         if ("~" + page_amount("EUR", "") in figure) != marked:
-            errors.append(f"{jid}: comparison approximation marker differs from selected record")
+            errors.append(f"{jid}: comparison estimate marker differs from selected record")
         if (figure.endswith("+")) != (funding.get("amount_qualifier") == "at_least") or figure.startswith("up to ") != (funding.get("amount_qualifier") == "at_most"):
             errors.append(f"{jid}: comparison bound marker differs from selected record")
         pending = row.locator(".fund-budget .bar-value.pending").count() == 1
@@ -10874,8 +10990,12 @@ def check_access_edges(browser, base_url: str, data: dict) -> list[str]:
     return errors
 
 
-def latest_news_errors(latest, news, group: dict, entry: dict) -> list[str]:
-    """Compare rendered items; only the canonical pair projection may shorten Developments."""
+def latest_news_errors(latest, news, group: dict, entry: dict | None, data: dict | None = None) -> list[str]:
+    """Check Latest's shared rendering, comparing Developments when it has the same group.
+
+    Only the canonical pair projection may shorten Developments. Newer output
+    groups and older Latest groups need no counterpart in the Developments list.
+    """
     errors = []
 
     def normalise(text):
@@ -10883,8 +11003,10 @@ def latest_news_errors(latest, news, group: dict, entry: dict) -> list[str]:
 
     full, = expected_news_page([group])
     copies = []
-    for label, node, names, lines in (("Latest", latest, full["name"], group["texts"]),
-                                      ("Developments", news, entry["name"], entry["texts"])):
+    rendered = [("Latest", latest, full["name"], group["texts"])]
+    if entry is not None:
+        rendered.append(("Developments", news, entry["name"], entry["texts"]))
+    for label, node, names, lines in rendered:
         node = BeautifulSoup(str(node), "html.parser")
         for citation in node.select(".cites"):
             citation.decompose()
@@ -10895,7 +11017,7 @@ def latest_news_errors(latest, news, group: dict, entry: dict) -> list[str]:
         clock = item.select_one(".development-date")
         if (item.get("data-j") != group["jurisdiction"] or item.get("data-events") is None
                 or item["data-events"].split() != group["events"] or not clock or clock.get("data-date") != group["date"]):
-            errors.append(f"{label} item identity differs from its latest Developments group")
+            errors.append(f"{label} item identity differs from its Latest group")
         children = item.find_all(recursive=False)
         if (len(children) != 2 or "development-label" not in children[0].get("class", [])
                 or "development-text" not in children[1].get("class", [])):
@@ -10905,17 +11027,20 @@ def latest_news_errors(latest, news, group: dict, entry: dict) -> list[str]:
             errors.append(f"{label} dateline differs from date and states for its retained lines")
         if (not body or [normalise(n.get_text()) for n in body.select(":scope > .meta-item")] != [normalise(page_currency(line)) for line in lines]
                 or normalise(body.get_text()) != normalise(page_currency(" ".join(lines)))):
-            errors.append(f"{label} lines differ from the Developments group in order")
+            errors.append(f"{label} lines differ from the Latest group in order")
+        if label == "Latest" and body and data is not None:
+            for line, line_item, line_sources in zip(body.select(":scope > .meta-item"), group["items"], group["line_source_ids"]):
+                errors += [f"{label}: {error}" for error in news_title_links(line, data, group["jurisdiction"], line_item, line_sources)[0]]
         if normalise(node.get_text()) != normalise(item.get_text()) or any(n.strip() for n in item.find_all(string=True, recursive=False)):
             errors.append(f"{label} has text outside the Developments dateline and lines")
         copies.append(normalise(node.get_text()))
-    if len(copies) == 2 and group["texts"] == entry["texts"] and copies[0] != copies[1]:
+    if len(copies) == 2 and entry is not None and group["texts"] == entry["texts"] and copies[0] != copies[1]:
         errors.append("Latest text differs from the same Developments item without citation markers")
     return errors
 
 
 def check_latest_news(browser, base_url: str, data: dict) -> list[str]:
-    """Latest uses Developments's dateline and lines, including where Developments already showed a pair."""
+    """Every rendered Latest uses the shared dateline and lines, including newer outputs and paired developments."""
     # Partial-date funding and agreement groups can share a state, date and empty events. Canonical item IDs
     # select the row in Developments order; latest_news_errors still requires its rendered event IDs, state and date.
     entries = {tuple(g["items"]): (n, g) for n, g in enumerate(expected_news_page(expected_news_groups(data)))}
@@ -10926,7 +11051,7 @@ def check_latest_news(browser, base_url: str, data: dict) -> list[str]:
         news_rows = BeautifulSoup(page.locator("#development-list").inner_html(), "html.parser").select(".development-row")
         for state in data["jurisdictions"]:
             group = state.get("display", {}).get("latest_development")
-            if not group or tuple(group["items"]) not in entries:
+            if not group:
                 continue
             search = page.locator("#map-search")
             search.fill(state["name"])
@@ -10938,11 +11063,14 @@ def check_latest_news(browser, base_url: str, data: dict) -> list[str]:
             latest = next((dt.find_next_sibling("dd") for dt in record.select(".record-rows dt") if dt.get_text() == "Latest"), None)
             if latest is None:
                 continue
-            position, entry = entries[tuple(group["items"])]
-            if position >= len(news_rows):
-                errors.append(f"Latest/Developments {state['id']}: latest item is missing from Developments")
-                continue
-            errors.extend(f"Latest/Developments {state['id']}: {error}" for error in latest_news_errors(latest, news_rows[position], group, entry))
+            news, entry = None, None
+            if tuple(group["items"]) in entries:
+                position, entry = entries[tuple(group["items"])]
+                if position >= len(news_rows):
+                    errors.append(f"Latest/Developments {state['id']}: latest item is missing from Developments")
+                    continue
+                news = news_rows[position]
+            errors.extend(f"Latest/Developments {state['id']}: {error}" for error in latest_news_errors(latest, news, group, entry, data))
             compared += 1
     finally:
         page.close()
@@ -14040,8 +14168,8 @@ def expected_budget_ratios(record, jurisdiction, data):
             if per_person and two.adjusted() != per_person.adjusted():
                 two = two.quantize(Decimal(1).scaleb(two.adjusted() - 1))
             prefix = {"about": "about ", "at_most": "up to ", "at_least": "at least ", "nearly": "nearly ", "more_than": "more than ", "less_than": "less than "}.get(record.get("amount_qualifier"), "")
-            mark = "" if record.get("amount_qualifier") == "about" or (record["currency"] == "EUR" and two == per_person) else "~"
-            label = f"{prefix}{mark}EUR {two:,f} per person"
+            mark = "~" if record["currency"] != "EUR" or record.get("annual_basis_code") == "period_mean" else ""
+            label = f"{prefix or mark}EUR {two:,f} per person"
         return six(per_person), six(share), label
 
 
