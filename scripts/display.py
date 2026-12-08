@@ -140,26 +140,40 @@ def staff_selection(records):
     return staff, total, technical
 
 
-def round2(value, qualifier=None):
-    """The one rounding rule for every budget and staff figure the page shows: two significant figures.
-
-    Qualifiers that state a bound round the way that keeps the bound true: "125+" shows as "120+", "up to 125" as "130"."""
-    return significant(Decimal(str(value)), 2, bound_rounding(qualifier))
+SOURCE_FIGURES, OUR_FIGURES = 3, 2  # significant figures shown (dataset.method currency-rounding)
 
 
-def money(value):
-    """Short text for an amount already rounded to two significant figures: 640k, 8.1m, 8.0m, 1.2bn.
+def rounded(value, qualifier=None, *, ours):
+    """The one rounding rule for every budget and staff figure the page shows (dataset.method currency-rounding): a
+    figure the record states at three significant figures, our own figure (a conversion, a yearly average, a ratio or
+    a typical range) at two. Returns the rounded value and the figures its text must show: three where rounding changed
+    a stated figure (26,999,545 shows as "27.0m", 26.999545 as "27.0"), else None (money's own form: "8.0m", "50m", "5").
 
-    A single-digit multiple keeps its second figure ("8.0m", not "8m")."""
-    if value != int(value):
-        return format(Decimal(str(value)), ",f")
-    for size, suffix in ((1_000_000_000, "bn"), (1_000_000, "m"), (1_000, "k")):
-        if value >= size:
-            short = (Decimal(str(value)) / size).normalize()
-            if short < 10 and short == short.to_integral_value():
-                short = short.quantize(Decimal("0.1"))
-            return format(short, "f") + suffix
-    return f"{int(value):,}"
+    Qualifiers that state a bound round the way that keeps the bound true: "1,234+" shows as "1,230+", "up to 1,235" as "1,240"."""
+    exact = Decimal(str(value))
+    figures = OUR_FIGURES if ours else SOURCE_FIGURES
+    result = significant(exact, figures, bound_rounding(qualifier))
+    return result, SOURCE_FIGURES if not ours and Decimal(str(result)) != exact else None
+
+
+def money(value, figures=None):
+    """Short text for a rounded amount: 640k, 8.1m, 1.2bn; a single-digit multiple keeps its second figure ("8.0m").
+    With `figures`, at least that many significant figures show at any size ("27.0m", "27.0"). Pads, never rounds."""
+    number, suffix, least = Decimal(str(value)), "", figures or 0
+    if value == int(value):
+        for size, name in ((1_000_000_000, "bn"), (1_000_000, "m"), (1_000, "k")):
+            if value >= size:
+                number, suffix, least = number / size, name, max(least, OUR_FIGURES)
+                break
+    number = number.normalize()
+    if number and len(number.as_tuple().digits) < least:
+        number = number.quantize(Decimal(1).scaleb(min(0, number.adjusted() - least + 1)))
+    return format(number, "f" if suffix else ",f") + suffix  # "1000bn", as before; grouping only for an unsuffixed amount
+
+
+def amount_text(value, qualifier=None, *, ours):
+    """A budget amount rounded by the one rule and written short."""
+    return money(*rounded(value, qualifier, ours=ours))
 
 
 def median(values):
@@ -183,8 +197,8 @@ def our_estimate(record):
 
 
 def staff_figure(value, qualifier=None):
-    """A staff count at two significant figures with its stated qualifier: "about 240", "120+", "up to 1,300"."""
-    number = format(round2(value, qualifier), ",")
+    """A staff count the record states, at three significant figures with its stated qualifier: "about 243", "125+", "up to 1,240"."""
+    number = format(rounded(value, qualifier, ours=False)[0], ",")
     return number + "+" if qualifier == "at_least" else AMOUNT_PREFIX.get(qualifier, "") + number
 
 
@@ -215,8 +229,9 @@ def original_amount(record, annual):
     if not annual or not currency or currency == "EUR" or stated is None:
         return ""
     bound = record.get("amount_qualifier")
-    marker = "~" if record.get("annual_basis_code") == "period_mean" and not AMOUNT_PREFIX.get(bound) else ""
-    return f" ({marker}{currency} {money(round2(stated, bound))})"
+    average = record.get("annual_basis_code") == "period_mean"
+    marker = "~" if average and not AMOUNT_PREFIX.get(bound) else ""
+    return f" ({marker}{currency} {amount_text(stated, bound, ours=average)})"
 
 
 def display_annual_amount(record, rates):
@@ -241,14 +256,13 @@ def funding_label(record, annual=None, context=True, *, rates=None):
     annual = annual_estimate(record) if annual is None else annual
     amount = display_annual_amount(record, rates or {}) if annual else record.get("amount")
     bound = record.get("amount_qualifier")
-    marker = "~" if annual and our_estimate(record) else ""
-    if amount is not None:
-        amount = round2(amount, bound)
+    ours = bool(annual) and our_estimate(record)  # otherwise the figure the record states
+    marker = "~" if ours else ""
     prefix = AMOUNT_PREFIX.get(record.get("amount_qualifier"), "")
     value = (
         hedge(prefix, marker)
         + ("EUR " if annual else (record.get("currency") or "") + " ")
-        + money(amount)
+        + amount_text(amount, bound, ours=ours)
         + original_amount(record, annual)
         if amount is not None
         else prefix + "Not published"
@@ -369,8 +383,8 @@ def budget_end(row):
 
 
 def staff_end(row):
-    """A typical-range end for staff: two significant figures (round2)."""
-    return round2(row[0], row[4])
+    """A typical-range end for staff: our figure, at two significant figures."""
+    return rounded(row[0], row[4], ours=True)[0]
 
 
 def summary_figures(data):
@@ -421,8 +435,8 @@ def summary_figures(data):
             )
     bound = median_bound(bounds)
     return {
-        "budget": summary(budgets, lambda v: AMOUNT_PREFIX.get(bound, "") + "EUR " + money(round2(v, bound)), budget_end, "EUR {low}–{high}m"),
-        "headcount": summary(staff, lambda v: format(round2(v), ","), staff_end, "{low:,}–{high:,}"),
+        "budget": summary(budgets, lambda v: AMOUNT_PREFIX.get(bound, "") + "EUR " + amount_text(v, bound, ours=True), budget_end, "EUR {low}–{high}m"),
+        "headcount": summary(staff, lambda v: format(rounded(v, ours=True)[0], ","), staff_end, "{low:,}–{high:,}"),
     }
 
 

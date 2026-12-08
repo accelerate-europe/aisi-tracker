@@ -2635,7 +2635,7 @@ MOVED_TO_CONTENT = {  # content family module -> the check_page helpers it now r
     "funding": ("check_budget_output", "check_funding_outside", "check_interval_output", "check_per_person", "check_no_rate_amounts", "check_euro_amounts"),
     "sources": ("check_source_alignment", "check_generic_sources"),
     "record_rows": ("check_leadership_rows", "check_access_groups", "check_setup_groups"),
-    "summary": ("check_summary_data", "check_figures_row", "check_two_significant_figures"),
+    "summary": ("check_summary_data", "check_figures_row", "check_significant_figures"),
     "activity": ("check_operating_output",),
     "names": ("check_section_bar", "check_institute_names", "check_former_names", "check_nonidentified_folds", "check_terms_once"),
     "staff": ("check_staff_figures",),

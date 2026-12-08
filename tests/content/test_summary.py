@@ -12,7 +12,7 @@ from scripts import check_page
 FAMILY = {
     "hero, legend and developments": lambda html, data: check_page.check_summary_data(html, data),
     "figures row": lambda html, data: check_page.check_figures_row(check_page.BeautifulSoup(html, "html.parser"), data),
-    "two significant figures": lambda html, data: check_page.check_two_significant_figures(check_page.BeautifulSoup(html, "html.parser")),
+    "significant figures": lambda html, data: check_page.check_significant_figures(check_page.BeautifulSoup(html, "html.parser")),
 }
 
 

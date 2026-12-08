@@ -1025,9 +1025,9 @@ def page_eur_rounded(triples):
 
 
 def test_page_rounding_matches_the_producer():
-    """The page's euro figure rounds amount x rate with display.round2's rule (rule currency-rounding)."""
+    """The page's euro figure, ours, rounds amount x rate with display.rounded's rule (rule currency-rounding)."""
     from decimal import Decimal
-    from scripts.display import round2
+    from scripts.display import rounded
     from scripts.published import publish
 
     data = publish(json.loads((PAGE.parents[1] / "data/aisi.json").read_text()), strict=True)
@@ -1037,7 +1037,7 @@ def test_page_rounding_matches_the_producer():
     triples += [(x, 1, q) for x in (0.455, 1.25, 2.65, 95, 99.5, 125, 135, 8.05e6, 1.15e9) for q in (None, "at_most", "at_least")]
     # A remainder past twelve digits still rounds a bound outward (float snapping used to drop it).
     triples += [(52_000_000_004, 0.001, q) for q in (None, "at_most", "at_least")]
-    assert page_eur_rounded(triples) == [float(round2(Decimal(str(a)) * Decimal(str(r)), q)) for a, r, q in triples]
+    assert page_eur_rounded(triples) == [float(rounded(Decimal(str(a)) * Decimal(str(r)), q, ours=True)[0]) for a, r, q in triples]
 
 
 def test_source_lists_show_english_then_the_original_muted():

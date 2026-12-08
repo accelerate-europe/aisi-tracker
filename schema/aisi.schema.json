@@ -3641,7 +3641,7 @@
             "target"
           ],
           "additionalProperties": false,
-          "description": "Generated text of the counts at two significant figures with their qualifiers, for rendering; null where the count is absent.",
+          "description": "Generated text of the counts as the record states them, at three significant figures, with their qualifiers, for rendering; null where the count is absent.",
           "properties": {
             "total": {
               "type": [

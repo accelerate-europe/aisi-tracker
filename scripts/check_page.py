@@ -2261,11 +2261,11 @@ def expected_funding_statement(record):
     return re.sub(symbols[currency], currency + " ", description) if currency in symbols else description
 
 
-def expected_native_funding_value(record):
-    """Independent decimal formatting of the primary amount at two significant figures, without conversion."""
+def expected_native_funding_value(record, *, ours: bool = False):
+    """Independent decimal formatting of the primary amount without conversion: three significant figures, as the
+    record states it, or two where it is our yearly average (ours)."""
     qualifier = record.get("amount_qualifier")
-    amount = half_up_two(record["amount"], qualifier)
-    number = short_amount(amount) if amount >= 1000 else format(amount.normalize(), "f")
+    number = figure_text(record["amount"], qualifier, ours=ours)
     prefix = {"about": "about ", "at_most": "up to ", "at_least": "at least ", "nearly": "nearly ", "more_than": "more than ", "less_than": "less than "}.get(qualifier, "")
     return prefix + record["currency"] + " " + number  # a stated amount is the source's, rounded: no ~
 
@@ -2292,16 +2292,16 @@ def expected_shown_funding_value(record, data, *, ours: bool = False):
     "~EUR 52m (JPY 8.8bn)", converted at the data's rate and rounded to two figures (rule currency-rounding).
     EUR, and a currency with no ECB rate (KES), keep the native text. With ours (a yearly average of a multi-year
     amount), the native figure is our estimate too and its bracket carries ~ unless a stated qualifier hedges it."""
-    native = expected_native_funding_value(record)
+    native = expected_native_funding_value(record, ours=ours)
     rate = ecb_rate(record, data)
     if rate is None:
         return native
     qualifier = record.get("amount_qualifier")
     with localcontext() as context:
         context.prec = 50
-        eur = half_up_two(Decimal(str(record["amount"])) * Decimal(str(rate["eur_per_unit"])), qualifier)
+        eur = Decimal(str(record["amount"])) * Decimal(str(rate["eur_per_unit"]))
     prefix = {"about": "about ", "at_most": "up to ", "at_least": "at least ", "nearly": "nearly ", "more_than": "more than ", "less_than": "less than "}.get(qualifier, "")
-    figure = short_amount(eur) if eur >= 1000 else format(eur.normalize(), "f")
+    figure = figure_text(eur, qualifier, ours=True)
     return (prefix or "~") + "EUR " + figure + " (" + ("~" if ours and not prefix else "") + native[len(prefix):] + ")"
 
 
@@ -2833,32 +2833,51 @@ def check_headline(soup, data: dict) -> list[str]:
     return errors + errors_cell
 
 
-def two_figures(text: str) -> bool:
-    """Independent test of the display rule: every amount or count in the text has at most two significant figures."""
-    for token in re.findall(r"(?<![\w.])(\d[\d,]*(?:\.\d+)?)(?:bn|m|k)?(?![\w])", text):
-        digits = token.replace(",", "")
+def within_figures(text: str) -> bool:
+    """Independent test of the display rule: every amount or count in the text has at most three significant figures,
+    and at most two where ~ marks it as our estimate."""
+    for match in re.finditer(r"(?<![\w.])(\d[\d,]*(?:\.\d+)?)(?:bn|m|k)?(?![\w])", text):
+        digits = match[1].replace(",", "")
+        ours = re.search(r"~(?:[A-Z]{3} |[^\d\s]{0,4})$", text[: match.start()])  # "~EUR 110m", "~€110m", "~US$9.1m", "~240"
         mantissa = digits.replace(".", "").lstrip("0")
         if "." not in digits:
             mantissa = mantissa.rstrip("0")
-        if len(mantissa) > 2:
+        if len(mantissa) > (2 if ours else 3):
             return False
     return True
 
 
-def half_up_two(value, qualifier=None) -> Decimal:
-    """Independent two-significant-figure rounding: half up, floor for a lower bound, ceiling for an upper bound."""
+def half_up(value, qualifier=None, figures=2) -> Decimal:
+    """Independent rounding to significant figures: half up, floor for a lower bound, ceiling for an upper bound."""
     rounding = ROUND_FLOOR if qualifier in ("at_least", "more_than") else ROUND_CEILING if qualifier in ("at_most", "less_than", "nearly") else ROUND_HALF_UP
     value = Decimal(str(value))
-    return value.quantize(Decimal(1).scaleb(value.adjusted() - 1), rounding=rounding) if value else value
+    return value.quantize(Decimal(1).scaleb(value.adjusted() - figures + 1), rounding=rounding) if value else value
 
 
-def short_amount(value: Decimal) -> str:
-    """A two-significant-figure amount in k, m or bn; below ten the second figure is a decimal ("8.0m")."""
+def short_amount(value: Decimal, figures=2) -> str:
+    """An amount in k, m or bn showing at least `figures` significant figures: "8.0m", "27.0m", "3.98bn"."""
     for size, suffix in ((10**9, "bn"), (10**6, "m"), (10**3, "k")):
         if value >= size:
-            scaled = value / size
-            return (f"{scaled:.1f}" if scaled < 10 else format(scaled.normalize(), "f")) + suffix
+            scaled = (Decimal(value) / size).normalize()
+            if len(scaled.as_tuple().digits) < figures:
+                scaled = scaled.quantize(Decimal(1).scaleb(min(0, scaled.adjusted() - figures + 1)))
+            return format(scaled, "f") + suffix
     return format(value.normalize(), "f")
+
+
+def figure_text(value, qualifier=None, *, ours: bool = False) -> str:
+    """Independent text of a budget figure (rule currency-rounding): three significant figures for a figure the record
+    states, two for our own (a conversion or a yearly average); a stated figure that rounding changed shows all three
+    at any size ("27.0m" for 26,999,545, "27.0" for 26.999545), otherwise a k/m/bn amount at least two ("8.0m", "50m")."""
+    figures = 2 if ours else 3
+    exact = Decimal(str(value))
+    kept = half_up(exact, qualifier, figures)
+    all_three = not ours and kept != exact
+    if kept >= 1000:
+        return short_amount(kept, 3 if all_three else 2)
+    if all_three:  # three figures from the rounded magnitude: 9.999 rounds to 10.00, shown "10.0"
+        return format(kept.quantize(Decimal(1).scaleb(kept.adjusted() - 2)), "f")
+    return format(kept.normalize(), "f")
 
 
 def expected_annual_native(record):
@@ -2883,14 +2902,14 @@ def expected_annual_amount(record, data):
         return amount * Decimal(str(rates[record["currency"]]))
 
 
-TWO_FIGURE_SELECTORS = ('.fund-list[data-kind="budget"] .fund-budget .fund-figure strong', '.fund-list[data-kind="staff"] .fund-staff .fund-figure strong', "#world-rows td[data-col=budget] .budget-amount", "#world-rows td[data-col=staff]", ".fund-staff-summary .fund-value strong", ".fund-budget-summary .fund-value strong", ".funding-native .budget-amount", ".fund-staff-summary .fund-context")
+FIGURE_SELECTORS = ('.fund-list[data-kind="budget"] .fund-budget .fund-figure strong', '.fund-list[data-kind="staff"] .fund-staff .fund-figure strong', "#world-rows td[data-col=budget] .budget-amount", "#world-rows td[data-col=staff]", ".fund-staff-summary .fund-value strong", ".fund-budget-summary .fund-value strong", ".funding-native .budget-amount", ".fund-staff-summary .fund-context")
 
 
 def expected_staff_total(record) -> str:
-    """Independent two-figure staff text: the stated qualifier only (no ~: a count is never our estimate), with bounds
-    rounded the way that keeps them true."""
+    """Independent staff text: three significant figures, as the record states the count, with the stated qualifier
+    only (no ~: a count is never our estimate), and bounds rounded the way that keeps them true."""
     qualifier, count = record.get("total_qualifier"), Decimal(record["total"])
-    number = format(int(half_up_two(count, qualifier)), ",")
+    number = format(int(half_up(count, qualifier, 3)), ",")
     prefix = {"about": "about ", "at_most": "up to ", "nearly": "nearly ", "more_than": "more than ", "less_than": "less than "}.get(qualifier, "")
     return number + "+" if qualifier == "at_least" else prefix + number
 
@@ -2918,7 +2937,7 @@ def established_funding_institutes(data: dict) -> list[dict]:
 
 
 def check_staff_figures(soup, data: dict, expected: dict | None = None) -> list[str]:
-    """Each chart row's staff total is the hand-worked figure (tests/fixtures/staff_figures.json) at two figures with
+    """Each chart row's staff total is the hand-worked figure (tests/fixtures/staff_figures.json) at three figures with
     its stated qualifier and no ~ (a count is never our estimate). The expectation is read from the quotation that supports the latest staff
     record, never from display.total_staff; an institute with a staff total and no entry, or whose latest record no
     longer matches its entry, fails with its key until the fixture is reviewed."""
@@ -2962,19 +2981,20 @@ def check_staff_figures(soup, data: dict, expected: dict | None = None) -> list[
     return errors
 
 
-def check_two_significant_figures(soup) -> list[str]:
-    """No displayed budget or staff figure carries more than two significant figures (not the source statements and related-funding lines, which quote sources).
+def check_significant_figures(soup) -> list[str]:
+    """No displayed budget or staff figure carries more than three significant figures, or more than two where ~ marks
+    our estimate (not the source statements and related-funding lines, which quote sources).
 
     Every selector must match: a selector that finds nothing would pass without checking anything."""
     errors = []
-    for selector in TWO_FIGURE_SELECTORS:
+    for selector in FIGURE_SELECTORS:
         nodes = soup.select(selector)
         if not any(n.get_text(strip=True) for n in nodes):
-            errors.append(f"{selector}: matches no node with text, so the two-figure check would pass vacuously")
+            errors.append(f"{selector}: matches no node with text, so the figures check would pass vacuously")
         for node in nodes:
             text = re.sub(r"\bas of .*|\(\s*(?:\d{1,2}\s)?(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s)?\d{4}\s*\).*", "", node.get_text(" ", strip=True))
-            if not two_figures(text):
-                errors.append(f"{selector}: {text!r} shows more than two significant figures")
+            if not within_figures(text):
+                errors.append(f"{selector}: {text!r} shows more significant figures than the rule allows")
     return errors
 
 
@@ -3522,7 +3542,7 @@ def check_figures_row(soup, data: dict) -> list[str]:
             low, high = ((r[0] / 10**6).quantize(Decimal(1), rounding=figure_rounding(r[4])) for r in ends)
             expected = page_amount("EUR", f"{low}–{high}m")
         else:  # two significant figures
-            low, high = (int(half_up_two(r[0], r[4])) for r in ends)
+            low, high = (int(half_up(r[0], r[4])) for r in ends)
             expected = f"{low:,}–{high:,}"
         if low >= high:
             errors.append(f"{label} typical range ends {low} and {high} meet or cross after rounding; dataset.method has no rule for it")
@@ -9828,7 +9848,7 @@ def make_format_fixture(data: dict) -> tuple[dict, list[dict]]:
             "since": "Apr 2026",
             "budget": "EUR 2.8m a year · adopted",
             "staff": "about 7 in technical roles (Apr 2026)",
-            "figure": "EUR 2.8m",
+            "figure": "EUR 2.83m",
             "published": "EUR 9m a year",
             "technical": "about 7 in technical roles (Apr 2026)",
             "annual_once": True,
@@ -10073,9 +10093,9 @@ def check_format_output(html: str, data: dict, cases: list[dict]) -> list[str]:
         ):
             errors.append(f"format fixture {jid}: annual unit is repeated")
         if case.get("exact_amount") and not any(
-            page_currency("EUR 1.2m") in text for text in records
+            page_currency("EUR 1.23m") in text for text in records
         ):
-            errors.append(f"format fixture {jid}: source amount is not shown at two significant figures")
+            errors.append(f"format fixture {jid}: source amount is not shown at three significant figures")
     for jurisdiction in data["jurisdictions"]:
         if jurisdiction.get("institute_id"):
             continue
@@ -10546,11 +10566,11 @@ def check_funding_bars(page, data: dict, expected_ids=None) -> list[str]:
         stated, currency = funding.get("annual_amount"), funding.get("currency")
         bracket = ""
         if currency and currency != "EUR" and stated is not None:
-            kept = half_up_two(stated, funding.get("amount_qualifier"))
-            # The stated amount, rounded, carries no ~; a yearly average of a multi-year amount is ours in its own
-            # currency too and carries ~, unless a stated qualifier hedges the figure (one hedge per figure).
-            ours = funding.get("annual_basis_code") == "period_mean" and funding.get("amount_qualifier") not in {"about", "at_least", "at_most", "nearly", "more_than", "less_than"}
-            bracket = f" ({'~' if ours else ''}{page_amount(currency, short_amount(kept))})"
+            # The stated amount, at three figures, carries no ~; a yearly average of a multi-year amount is ours in its
+            # own currency too, at two figures, and carries ~ unless a stated qualifier hedges the figure (one hedge per figure).
+            average = funding.get("annual_basis_code") == "period_mean"
+            ours = average and funding.get("amount_qualifier") not in {"about", "at_least", "at_most", "nearly", "more_than", "less_than"}
+            bracket = f" ({'~' if ours else ''}{page_amount(currency, figure_text(stated, funding.get('amount_qualifier'), ours=average))})"
         detail_figure = page.locator(f'.fund-detail[data-institute="{institute["id"]}"] .fund-budget-summary strong').inner_text()
         if (bracket and not detail_figure.endswith(bracket)) or (not bracket and "(" in detail_figure):
             errors.append(f"{jid}: original-currency figure differs from the data in the opened records")
@@ -10559,7 +10579,7 @@ def check_funding_bars(page, data: dict, expected_ids=None) -> list[str]:
         match = re.fullmatch(r"(?:about |up to |nearly |more than |less than )?~?" + re.escape(page_amount("EUR", "")) + r"([0-9.,]+)(k|m|bn)?\+?", figure)
         amount = Decimal(match[1].replace(",", "")) * {None: 1, "k": 10**3, "m": 10**6, "bn": 10**9}[match[2]] if match else None
         raw = expected_annual_amount(funding, data)
-        rounded = half_up_two(raw, funding.get("amount_qualifier"))
+        rounded = half_up(raw, funding.get("amount_qualifier"), 2 if currency != "EUR" or funding.get("annual_basis_code") == "period_mean" else 3)
         if amount != rounded:
             errors.append(f"{jid}: comparison figure differs from selected record")
         qualifier = funding.get("amount_qualifier")

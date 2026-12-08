@@ -136,8 +136,9 @@ def test_money_conversion_and_shown_amounts(ecb):
                         qualifier, case)
         label, _ = display.funding_label(record, annual=True, rates=rates)
         prefix, shown, token, tail = read_euros(label)
-        assert_rounding(shown, exact, 2, qualifier, case)
-        assert shown_digits(token) <= 2, (case, label)
+        figures = 2 if currency != "EUR" else 3  # a conversion is ours; a euro amount is the record's own
+        assert_rounding(shown, exact, figures, qualifier, case)
+        assert shown_digits(token) <= figures, (case, label)
         mark = "~" if currency != "EUR" else ""  # ~ marks our conversion only, never rounding
         assert prefix == (PREFIXES[qualifier] or mark), case
         if currency == "EUR":
@@ -149,8 +150,8 @@ def test_money_conversion_and_shown_amounts(ecb):
             native_shown = Fraction(token.replace(",", "")) * {
                 None: 1, "k": 1000, "m": 10**6, "bn": 10**9
             }[suffix]
-            assert_rounding(native_shown, amount, 2, qualifier, case)
-            assert shown_digits(token) <= 2, (case, label)
+            assert_rounding(native_shown, amount, 3, qualifier, case)
+            assert shown_digits(token) <= 3, (case, label)
             assert mark == "", case  # the stated amount is the source's, rounded: no ~
 
 
@@ -158,7 +159,7 @@ def test_money_conversion_and_shown_amounts(ecb):
 def test_qualified_rounding(qualifier):
     """100 non-negative values per qualifier, 0..1e12, grid as fine as 1e-8.
 
-    Currency-independent two-figure rounding, including generated half ties
+    Currency-independent rounding to two figures (ours) and three (the record's own), including generated half ties
     and values just below decade changes; inputs have at most eight figures.
     Exact/about/absent use half up, lower bounds floor, upper bounds ceiling.
     """
@@ -173,20 +174,22 @@ def test_qualified_rounding(qualifier):
         else:
             value = rng.randint(1, 10**8) * power10(rng.randint(-8, 4))
         case = (n, str(decimal(value)), qualifier)
-        # Both producer and gate are subjects; neither supplies the expected result.
-        for actual in (display.round2(decimal(value), qualifier),
-                       check_page.half_up_two(decimal(value), qualifier)):
-            assert_rounding(actual, value, 2, qualifier, case)
-        token = display.money(display.round2(decimal(value), qualifier))
-        number = token.removesuffix("bn").removesuffix("m").removesuffix("k")
-        assert shown_digits(number) <= 2, (case, token)
-        scale = {"bn": 10**9, "m": 10**6, "k": 10**3}.get(token[len(number):], 1)
-        assert Fraction(number) * scale == rounded(value, 2, qualifier), (case, token)  # the text keeps the rounded amount
-        assert check_page.two_figures(token) is True, (case, token)
+        for figures in (2, 3):
+            ours = figures == 2
+            # Both producer and gate are subjects; neither supplies the expected result.
+            for actual in (display.rounded(decimal(value), qualifier, ours=ours)[0],
+                           check_page.half_up(decimal(value), qualifier, figures)):
+                assert_rounding(actual, value, figures, qualifier, case)
+            token = display.amount_text(decimal(value), qualifier, ours=ours)
+            number = token.removesuffix("bn").removesuffix("m").removesuffix("k")
+            assert shown_digits(number) <= figures, (case, token)
+            scale = {"bn": 10**9, "m": 10**6, "k": 10**3}.get(token[len(number):], 1)
+            assert Fraction(number) * scale == rounded(value, figures, qualifier), (case, token)  # the text keeps the rounded amount
+            assert check_page.within_figures(("~" if ours else "") + token) is True, (case, token)
 
 
-def test_two_figures_accepts_only_the_allowed_precision():
-    """100 currency-independent decimal tokens, 0..1e9, 0..8 decimal places.
+def test_figures_gate_accepts_only_the_allowed_precision():
+    """100 currency-independent decimal tokens, 0..1e10, 0..8 decimal places: at most three figures, two after ~.
 
     Includes k/m/bn suffixes and comma grouping; fractional trailing zeros
     count, integer trailing zeros do not. Invalid numeric syntax is excluded.
@@ -204,10 +207,11 @@ def test_two_figures_accepts_only_the_allowed_precision():
             # Rejected fractional zeros: e.g. 0.0100 has four written places.
             value = Decimal(rng.randint(1, 99) * 100).scaleb(-rng.randint(3, 8))
         else:
-            value = Decimal(rng.randint(100, 999)).scaleb(-rng.randint(0, 8))
+            value = Decimal(rng.randint(100, 9999)).scaleb(-rng.randint(0, 8))
         token = format(value, ",f" if n % 2 else "f")
-        text = "EUR " + token + rng.choice(("", "k", "m", "bn"))
-        assert check_page.two_figures(text) == (shown_digits(token) <= 2), (n, text)
+        ours = n % 3 == 0
+        text = ("~" if ours else "") + "EUR " + token + rng.choice(("", "k", "m", "bn"))
+        assert check_page.within_figures(text) == (shown_digits(token) <= (2 if ours else 3)), (n, text)
 
 
 def test_budget_ratios_from_exact_quotients(ecb):
