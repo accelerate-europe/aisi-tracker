@@ -248,6 +248,20 @@ def test_stated_figures_are_rounded_without_a_mark_and_conversions_are_marked():
     assert funding_label(averaged, annual=True, rates={"USD": 0.884969})[0] == "~EUR 11m (~USD 13m)"
 
 
+def test_a_figure_recorded_as_our_estimate_is_ours_in_its_own_currency():
+    """Owner, 8 Dec 2026: Korea's sum of KRW 8.9bn and 3.975bn (figure_source our_estimate) shows "(~KRW 13bn)"."""
+    from scripts.check_page import expected_native_funding_value
+
+    record = {"kind": "annual", "currency": "KRW", "amount": 12_875_000_000, "annual_amount": 12_875_000_000, "commitment": "adopted",
+              "confidence": "low", "figure_source": "our_estimate"}
+    assert funding_label(record, annual=True, context=False, rates={"KRW": 0.000621})[0] == "~EUR 8.0m (~KRW 13bn)"
+    assert funding_label(record, annual=False, context=False)[0] == "~KRW 13bn" == expected_native_funding_value(record)
+    assert funding_label({**record, "amount_qualifier": "at_most"}, annual=False, context=False)[0] == "up to KRW 13bn"  # one hedge
+    assert funding_label({**record, "currency": "EUR"}, annual=False, context=False)[0] == "~EUR 13bn"
+    stated = {**record, "figure_source": None, "confidence": "high"}
+    assert funding_label(stated, annual=True, context=False, rates={"KRW": 0.000621})[0] == "~EUR 8.0m (KRW 12.9bn)"
+
+
 def test_figures_gate_fails_when_a_selector_matches_nothing():
     errors = check_significant_figures(BeautifulSoup("<p>nothing here</p>", "html.parser"))
     assert errors and all("matches no node" in e for e in errors)

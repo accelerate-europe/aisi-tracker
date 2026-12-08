@@ -193,7 +193,13 @@ def hedge(prefix, marker):
 def our_estimate(record):
     """~ marks only our own estimates: a currency conversion or a per-year mean of a multi-year amount, never rounding
     (dataset.method currency-rounding)."""
-    return record.get("currency") != "EUR" or record.get("annual_basis_code") == "period_mean"
+    return record.get("currency") != "EUR" or record.get("annual_basis_code") == "period_mean" or recorded_estimate(record)
+
+
+def recorded_estimate(record):
+    """A figure recorded as our estimate (figure_source our_estimate, such as our sum of stated parts) is ours in its own
+    currency too: two significant figures with ~ (owner, 8 Dec 2026)."""
+    return record.get("figure_source") == "our_estimate"
 
 
 def staff_figure(value, qualifier=None):
@@ -229,9 +235,9 @@ def original_amount(record, annual):
     if not annual or not currency or currency == "EUR" or stated is None:
         return ""
     bound = record.get("amount_qualifier")
-    average = record.get("annual_basis_code") == "period_mean"
-    marker = "~" if average and not AMOUNT_PREFIX.get(bound) else ""
-    return f" ({marker}{currency} {amount_text(stated, bound, ours=average)})"
+    ours = record.get("annual_basis_code") == "period_mean" or recorded_estimate(record)
+    marker = "~" if ours and not AMOUNT_PREFIX.get(bound) else ""
+    return f" ({marker}{currency} {amount_text(stated, bound, ours=ours)})"
 
 
 def display_annual_amount(record, rates):
@@ -256,7 +262,7 @@ def funding_label(record, annual=None, context=True, *, rates=None):
     annual = annual_estimate(record) if annual is None else annual
     amount = display_annual_amount(record, rates or {}) if annual else record.get("amount")
     bound = record.get("amount_qualifier")
-    ours = bool(annual) and our_estimate(record)  # otherwise the figure the record states
+    ours = recorded_estimate(record) or (bool(annual) and our_estimate(record))  # otherwise the figure the record states
     marker = "~" if ours else ""
     prefix = AMOUNT_PREFIX.get(record.get("amount_qualifier"), "")
     value = (

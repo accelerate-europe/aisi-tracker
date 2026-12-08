@@ -2332,8 +2332,9 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (!converted(fu, text)) return text;
     var prefix = (text.match(/^(?:about|up to|at least|nearly|more than|less than) /) || [""])[0];
     var eur = eurRounded(fu.amount, RATES[fu.currency].eur_per_unit, fu.amount_qualifier);
-    // ~ marks our conversion; the bracketed stated figure carries none (it is the source's, at three figures). Only a stated amount
-    // reaches here: a yearly average arrives from display.funding_label already converted, its bracket marked ~ there.
+    // ~ marks our conversion; the bracketed stated figure carries none (it is the source's, at three figures), unless the record is our
+    // estimate, whose native text display.funding_label already marks ("~KRW 13bn"). A yearly average arrives from display.funding_label
+    // already converted, its bracket marked ~ there.
     return hedge(prefix, "~") + "EUR " + money(eur) + " (" + text.slice(prefix.length) + ")";
   }
   // A euro figure rests on the amount and the rate: ids gains the amount's and the rate's sources, once each.

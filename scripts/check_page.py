@@ -2261,13 +2261,20 @@ def expected_funding_statement(record):
     return re.sub(symbols[currency], currency + " ", description) if currency in symbols else description
 
 
+def own_estimate(record) -> bool:
+    """Our figure in its own currency: a yearly average of a multi-year amount, or a figure recorded as our estimate
+    (figure_source our_estimate; owner, 8 Dec 2026). Two significant figures, with ~ unless a stated qualifier hedges it."""
+    return record.get("annual_basis_code") == "period_mean" or record.get("figure_source") == "our_estimate"
+
+
 def expected_native_funding_value(record, *, ours: bool = False):
     """Independent decimal formatting of the primary amount without conversion: three significant figures, as the
-    record states it, or two where it is our yearly average (ours)."""
+    record states it, or two where it is our yearly average (ours) or recorded as our estimate (then marked ~)."""
     qualifier = record.get("amount_qualifier")
-    number = figure_text(record["amount"], qualifier, ours=ours)
+    recorded = record.get("figure_source") == "our_estimate"
+    number = figure_text(record["amount"], qualifier, ours=ours or recorded)
     prefix = {"about": "about ", "at_most": "up to ", "at_least": "at least ", "nearly": "nearly ", "more_than": "more than ", "less_than": "less than "}.get(qualifier, "")
-    return prefix + record["currency"] + " " + number  # a stated amount is the source's, rounded: no ~
+    return (prefix or ("~" if recorded else "")) + record["currency"] + " " + number  # a stated amount is the source's, rounded: no ~
 
 
 def ecb_rate(record, data):
@@ -2302,7 +2309,8 @@ def expected_shown_funding_value(record, data, *, ours: bool = False):
         eur = Decimal(str(record["amount"])) * Decimal(str(rate["eur_per_unit"]))
     prefix = {"about": "about ", "at_most": "up to ", "at_least": "at least ", "nearly": "nearly ", "more_than": "more than ", "less_than": "less than "}.get(qualifier, "")
     figure = figure_text(eur, qualifier, ours=True)
-    return (prefix or "~") + "EUR " + figure + " (" + ("~" if ours and not prefix else "") + native[len(prefix):] + ")"
+    native = native[len(prefix):]
+    return (prefix or "~") + "EUR " + figure + " (" + ("~" if ours and not prefix and not native.startswith("~") else "") + native + ")"
 
 
 def detail_citation_sources(record, kind):
@@ -8202,7 +8210,7 @@ def check_euro_amounts(html, data: dict) -> list[str]:
             if summary and identity == compared:
                 figure = summary.select_one(".fund-value strong")
                 annual = {**record, "amount": expected_annual_native(record)}
-                expected_annual = page_currency(expected_shown_funding_value(annual, data, ours=record.get("annual_basis_code") == "period_mean"))
+                expected_annual = page_currency(expected_shown_funding_value(annual, data, ours=own_estimate(record)))
                 if figure is None or figure.get_text(strip=True) != expected_annual:
                     errors.append(f"{identity}: annual budget summary must show {expected_annual!r}")
                 cited = {a.get("data-source-id") for a in summary.select(".fund-value .cn")}
@@ -10568,7 +10576,7 @@ def check_funding_bars(page, data: dict, expected_ids=None) -> list[str]:
         if currency and currency != "EUR" and stated is not None:
             # The stated amount, at three figures, carries no ~; a yearly average of a multi-year amount is ours in its
             # own currency too, at two figures, and carries ~ unless a stated qualifier hedges the figure (one hedge per figure).
-            average = funding.get("annual_basis_code") == "period_mean"
+            average = own_estimate(funding)
             ours = average and funding.get("amount_qualifier") not in {"about", "at_least", "at_most", "nearly", "more_than", "less_than"}
             bracket = f" ({'~' if ours else ''}{page_amount(currency, figure_text(stated, funding.get('amount_qualifier'), ours=average))})"
         detail_figure = page.locator(f'.fund-detail[data-institute="{institute["id"]}"] .fund-budget-summary strong').inner_text()
@@ -10579,13 +10587,13 @@ def check_funding_bars(page, data: dict, expected_ids=None) -> list[str]:
         match = re.fullmatch(r"(?:about |up to |nearly |more than |less than )?~?" + re.escape(page_amount("EUR", "")) + r"([0-9.,]+)(k|m|bn)?\+?", figure)
         amount = Decimal(match[1].replace(",", "")) * {None: 1, "k": 10**3, "m": 10**6, "bn": 10**9}[match[2]] if match else None
         raw = expected_annual_amount(funding, data)
-        rounded = half_up(raw, funding.get("amount_qualifier"), 2 if currency != "EUR" or funding.get("annual_basis_code") == "period_mean" else 3)
+        rounded = half_up(raw, funding.get("amount_qualifier"), 2 if currency != "EUR" or own_estimate(funding) else 3)
         if amount != rounded:
             errors.append(f"{jid}: comparison figure differs from selected record")
         qualifier = funding.get("amount_qualifier")
         # ~ marks only our estimates (a conversion or a per-year mean), and a stated qualifier replaces it
         hedged = qualifier in {"about", "at_least", "at_most", "nearly", "more_than", "less_than"}  # "exact" is no hedge
-        marked = not hedged and (currency != "EUR" or funding.get("annual_basis_code") == "period_mean")
+        marked = not hedged and (currency != "EUR" or own_estimate(funding))
         if ("~" + page_amount("EUR", "") in figure) != marked:
             errors.append(f"{jid}: comparison estimate marker differs from selected record")
         if (figure.endswith("+")) != (funding.get("amount_qualifier") == "at_least") or figure.startswith("up to ") != (funding.get("amount_qualifier") == "at_most"):
@@ -14188,7 +14196,7 @@ def expected_budget_ratios(record, jurisdiction, data):
             if per_person and two.adjusted() != per_person.adjusted():
                 two = two.quantize(Decimal(1).scaleb(two.adjusted() - 1))
             prefix = {"about": "about ", "at_most": "up to ", "at_least": "at least ", "nearly": "nearly ", "more_than": "more than ", "less_than": "less than "}.get(record.get("amount_qualifier"), "")
-            mark = "~" if record["currency"] != "EUR" or record.get("annual_basis_code") == "period_mean" else ""
+            mark = "~" if record["currency"] != "EUR" or own_estimate(record) else ""
             label = f"{prefix or mark}EUR {two:,f} per person"
         return six(per_person), six(share), label
 
