@@ -141,11 +141,11 @@ def test_pattern_4_proposed_step_and_unconfirmed():
 def test_pattern_5_forms(form, host, words, date, when):
     """The present form and host do not describe the founding act; the mandate still refers to the institute."""
     institute = {"name": "Institute", "established": date, "legal_form": form,
-                 "mandate_short": "Tests models.", **({"host": host} if host else {})}
+                 "mandate_short": "Testing models.", **({"host": host} if host else {})}
     record = {"id": "XX", "status": "established"}
     expected = f"Institute, set up {when}, is {words}."  # today's form and host, never the set-up's (owner, 1 Dec 2026)
     assert summaries.pattern_5(record, institute) == expected
-    assert summaries.summary_text(record, institute) == expected + " It tests models."
+    assert summaries.summary_text(record, institute) == expected + " It is tasked with testing models."
     assert ". The institute is " not in summaries.summary_text(record, institute)
 
 
@@ -491,7 +491,7 @@ def test_pattern_6_names_the_institute_below_established():
     """Below established, pattern 5 ends on the event's sentence, so "It" would read as the plan (owner, 1 Dec 2026)."""
     record = {"id": "XX", "status": "planned", "status_since": "2026-09-21",
               "status_basis_event": {"short": "Government AI plan commits to an institute."}}
-    institute = {"name": "Institute", "mandate_short": "Will evaluate the most advanced models."}
+    institute = {"name": "Institute", "mandate_short": "Evaluating the most advanced models."}
     assert summaries.summary_text(record, institute) == (
-        "Planned 21 September 2026: Government AI plan commits to an institute. The institute will evaluate the"
-        " most advanced models.")
+        "Planned 21 September 2026: Government AI plan commits to an institute. The institute would be tasked with"
+        " evaluating the most advanced models.")

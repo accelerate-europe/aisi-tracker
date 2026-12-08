@@ -1839,7 +1839,7 @@
           },
           "mandate_short": {
             "type": "string",
-            "description": "One plain line of about 15 words for the page card. Where the body's remit is wider than the tracked function, the line says so."
+            "description": "One plain line of about 15 words for the page card, stating the assigned task as an -ing phrase (\"Testing frontier AI models ...\"). It carries no modality or attribution (will, would, planned, proposed, guidelines propose): the status says whether the task is assigned or only planned. Where the body's remit is wider than the tracked function, the line says so."
           },
           "legal_basis": {
             "type": "object",
