@@ -1365,6 +1365,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     notDesignated: "Not designated.", // a closest body's activity line opens with the designation state
     activeIn: "Active in", more: function (n) { return "and " + n + " more"; }
   };
+  var MANDATE_MARK = ACTIVITY_WORDS.notYet; // the mandate mark uses these words, never a status word (owner, 8 Dec 2026)
   var HOW_WORDS = { title: "How we checked", earlier: function (n) { return n + (n === 1 ? " earlier search" : " earlier searches"); } };
   var HOW_SHOWN = 3; // Generated notes order: full check, next check when shown, searches newest first (authored order for ties); only earlier searches fold. The gate holds this limit.
   // Status definitions, short: the map legend shows each once, the full text is in Method.
@@ -2232,9 +2233,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // Staff counts arrive as text from the producer (two significant figures, qualifier included).
   function staffText(st) { return st.display.total != null ? st.display.total + (st.display.technical != null ? (Number(st.total) === 1 ? " person, " : " people, ") + st.display.technical + " of them in technical roles" : "") : st.display.technical != null ? st.display.technical + " in technical roles" : st.description || ""; } // the technical count as part of the total it belongs to, in the record's words; "people" names what "of them" counts
   // The mandate line states only assigned tasks, so it carries no modality (data rule); where the institute is not yet established, every view of the
-  // mandate adds one muted mark by rule (owner, 8 Dec 2026). The condition has its one home here; the mark's words are the functions
-  // display's, never a status word (owner, 8 Dec 2026).
-  var MANDATE_MARK = ACTIVITY_WORDS.notYet;
+  // mandate adds one muted mark by rule (owner, 8 Dec 2026), MANDATE_MARK beside the functions display's words. The condition has its
+  // one home here.
   function mandateNotEstablished(j, inst) { return !!inst && j.status !== "established"; }
   // Value first, then its qualifiers on one ink line; citations follow the qualifiers.
   function qualified(value, qualifiers) {
