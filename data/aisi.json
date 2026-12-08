@@ -30447,7 +30447,6 @@
           "source_ids": [
             "fix-output-international-safety-report-about",
             "fix-output-international-safety-report-interim",
-            "depth-gb-blog",
             "fix-output-international-safety-report-2025"
           ],
           "lineage": "international-ai-safety-report-2025",
@@ -82097,35 +82096,6 @@
           "accessed": "2026-10-17"
         },
         {
-          "text": "International Scientific Report on the Safety of Advanced AI: Interim Report Blog Organisation • May 17, 2024",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "international-ai-safety-report-2025"
-              },
-              "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "international-ai-safety-report-2025"
-              },
-              "credit",
-              "date"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        },
-        {
           "text": "Research Agenda Blog Organisation • May 6, 2025",
           "supports": [
             [
@@ -91947,6 +91917,35 @@
       "language": "en",
       "published": "2024-05-17",
       "excerpts": [
+        {
+          "text": "May 17, 2024",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "international-ai-safety-report-2025"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "international-ai-safety-report-2025"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-08"
+        },
         {
           "text": "The report is chaired by Yoshua Bengio and coordinated by AISI.",
           "supports": [
@@ -121096,7 +121095,7 @@
           "accessed": "2026-11-07"
         },
         {
-          "text": "Across a dual-track set of frontier and Korean-optimized models, we find a consistent suppression effect in Korean variants",
+          "text": "Across 14 frontier and Korean-optimized models, we find a consistent suppression effect in Korean variants",
           "supports": [
             [
               "institutes",
@@ -121110,14 +121109,14 @@
               "qualification_note"
             ]
           ],
-          "accessed": "2026-11-07"
+          "accessed": "2026-12-08"
         }
       ],
       "accessed": "2026-11-07",
       "snapshot": {
-        "retrieved": "2026-11-07T23:46:21Z",
-        "sha256": "851e9fc6885e3ef4706316bd0c8e8f929e496a8f70d072ba50977ba1d38e54fa",
-        "text_sha256": "5b0e43d756945f147ece69c86bf5b5ba774ace1d60bff899624a80b020872687",
+        "retrieved": "2026-12-08T08:32:33Z",
+        "sha256": "bf73998d8ce739e6c485f5a4cc48eb854ab951799486ec0d83c4b9e3a830b2e1",
+        "text_sha256": "be2cc1c4f6c303b1623bbe8e266660a0a2260a54109ef563ef7f25f643c942e8",
         "text_scheme": 1
       }
     },
