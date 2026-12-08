@@ -320,8 +320,9 @@ def pattern_5(record: dict, institute: dict | None) -> str:
 
 
 def pattern_6(institute: dict | None, status: str = "established") -> str | None:
-    """The mandate after pattern 5. mandate_short is an -ing phrase without modality (owner, 3 Dec 2026), so the frame
-    says whether the task is assigned or only foreseen. Below established, pattern 5 ends on the event's own sentence
+    """The mandate after pattern 5 (frame: owner, 8 Dec 2026). mandate_short states only assigned tasks as an -ing phrase
+    (owner, 3 Dec 2026; recommendations excluded, owner, 8 Dec 2026), so it needs no modality; whether the institute is
+    established is shown by the page's mark (owner, 8 Dec 2026). Below established, pattern 5 ends on the event's own sentence
     ("Government AI plan commits to ..."), where "It" would read as the plan or budget, so the subject is named
     (owner, 1 Dec 2026)."""
     text = (institute or {}).get("mandate_short", "").strip()
