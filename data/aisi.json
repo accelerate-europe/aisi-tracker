@@ -30084,7 +30084,7 @@
           "id": "people-c3ad711b9ec148e59500d70fb5eaf762"
         }
       ],
-      "mandate_short": "Testing frontier AI models for security and safety risks.",
+      "mandate_short": "Evaluating frontier AI models for security risks.",
       "legal_basis": {
         "type": "administrative",
         "state": "in_force",
@@ -30447,7 +30447,6 @@
           "source_ids": [
             "fix-output-international-safety-report-about",
             "fix-output-international-safety-report-interim",
-            "depth-gb-blog",
             "fix-output-international-safety-report-2025"
           ],
           "lineage": "international-ai-safety-report-2025",
@@ -32678,7 +32677,7 @@
         "r3-gb-network-best-practice-release"
       ],
       "notes": "Adopted a 2026-27 roadmap in Feb 2026. Other French testing work is credited to Inria, LNE and PEReN rather than to INESIA.\n\nOn 10 November 2026 the French presidency announced the handover of the report of the expert commission on generative AI and vulnerabilities; the report recommends strengthening INESIA's mandate and resources, with lasting funding and recruitment of experts. These are recommendations.",
-      "mandate_short": "Building public expertise in evaluating and securing advanced AI, and supporting AI Act implementation.",
+      "mandate_short": "Analysing systemic risks to national security, supporting the implementation of AI regulation and evaluating AI models.",
       "legal_basis": {
         "type": "administrative",
         "state": "in_force",
@@ -33404,7 +33403,7 @@
       "reports_to": {
         "state": "stated",
         "name": "Bundesministerium für Digitales und Staatsmodernisierung; Bundesministerium des Innern",
-        "name_en": "Federal Ministry for Digital Transformation and Government Modernisation; Federal Ministry of the Interior",
+        "name_en": "Federal Ministry for Digital Transformation and Government Modernisation (BMDS); Federal Ministry of the Interior (BMI)",
         "source_ids": [
           "de-bmds",
           "de-bsi-aisi"
@@ -35435,7 +35434,7 @@
       "jurisdiction_id": "US",
       "host": "National Institute of Standards and Technology (NIST)",
       "legal_form": "unit_in_existing_body",
-      "mandate": "Makes voluntary agreements with developers and evaluators of superintelligence (SI) systems and leads unclassified evaluations of SI capabilities that may pose national security risks, focusing on cybersecurity, biosecurity and chemical weapons.",
+      "mandate": "Makes voluntary agreements with developers and evaluators of superintelligence (SI) systems and leads unclassified evaluations of SI capabilities that may pose national security risks, focusing on cybersecurity, biosecurity and chemical weapons. With NIST, it is to develop guidelines and best practices to measure and improve the security of SI systems.",
       "website": "https://www.nist.gov/caissi",
       "names": [
         {
@@ -40849,7 +40848,7 @@
       "jurisdiction_id": "AU",
       "host": "Department of Industry, Science and Resources",
       "legal_form": "unit_in_existing_body",
-      "mandate": "Analyses and tests new AI models and applications; part of the Department of Industry, Science and Resources.",
+      "mandate": "Analyses and tests new AI models and applications, and supports regulators and agencies in responding to emerging AI capabilities, risks and harms; part of the Department of Industry, Science and Resources.",
       "website": "https://www.industry.gov.au/science-technology-and-innovation/technology/artificial-intelligence/ai-safety-institute",
       "funding": [
         {
@@ -42036,7 +42035,7 @@
       "jurisdiction_id": "IN",
       "host": "IndiaAI Mission, Ministry of Electronics and Information Technology (MeitY), with partner institutions in a hub-and-spoke model",
       "legal_form": "unknown",
-      "mandate": "Its announced role includes indigenous AI research through a partner network. The guidelines propose risk assessment, testing and evaluation of AI systems; draft standards, metrics and testing frameworks; advice to policymakers and industry; and international collaboration.",
+      "mandate": "It provides the technical expertise needed to conduct research, develop draft standards and perform safety testing. Its announced tasks include research and development on indigenous tools, benchmarks and measurement systems to mitigate AI risks, training and awareness programmes, and a hub-and-spoke network of research, academic and private-sector partners. It is responsible for promoting the safe, secure, inclusive and trustworthy development, deployment and adoption of AI in India.",
       "website": null,
       "funding": [
         {
@@ -42204,7 +42203,7 @@
         "in-dic-director-jd"
       ],
       "notes": "Announced by the IT minister in January 2025; the November 2025 India AI Governance Guidelines call it recently established and propose testing and evaluation of AI systems for risks. The 9 May date concerns a call for partner institutions, not a verified designation date. The exact founding date remains unknown. Not a member of the international network. Projects funded under the IndiaAI Mission's safe and trusted AI pillar are mission grants, not output credited to the institute. A Hindustan Times explainer of 8 August 2026 says the institute is yet to be formally set up.",
-      "mandate_short": "Conducting research and risk assessment, testing AI systems and drafting standards.",
+      "mandate_short": "Conducting research, developing draft standards and performing safety testing.",
       "legal_basis": {
         "type": "administrative",
         "state": "in_force",
@@ -42331,7 +42330,7 @@
           "kind": "function",
           "code": "model_testing",
           "basis": "mandate",
-          "text": "Should test and evaluate AI systems for risks.",
+          "text": "Provides the technical expertise needed to perform safety testing.",
           "source_ids": [
             "in-guidelines-2025"
           ]
@@ -42351,37 +42350,7 @@
           "kind": "function",
           "code": "standards_guidance",
           "basis": "mandate",
-          "text": "The national AI governance guidelines recommend resourcing it to develop draft standards and provide technical guidance to regulators and industry.",
-          "source_ids": [
-            "in-guidelines-2025"
-          ]
-        },
-        {
-          "id": "claims-cd4e3c781bb8419aa01f547962211a18",
-          "kind": "function",
-          "code": "regulatory_support",
-          "basis": "mandate",
-          "text": "The national AI governance guidelines recommend resourcing it to provide technical guidance to regulators.",
-          "source_ids": [
-            "in-guidelines-2025"
-          ]
-        },
-        {
-          "id": "claims-ccfdba5cb8ef48dea4f5c32de099a15b",
-          "kind": "function",
-          "code": "policy_advice",
-          "basis": "mandate",
-          "text": "Should advise policymakers and industry actors on AI safety.",
-          "source_ids": [
-            "in-guidelines-2025"
-          ]
-        },
-        {
-          "id": "claims-a56175f3fa3247d89cab92cc2e568333",
-          "kind": "function",
-          "code": "international_cooperation",
-          "basis": "mandate",
-          "text": "Should anchor India's participation in global forums such as the International Network of AI Safety Institutes.",
+          "text": "Provides the technical expertise needed to develop draft standards.",
           "source_ids": [
             "in-guidelines-2025"
           ]
@@ -42414,16 +42383,6 @@
           "text": "Is responsible for promoting the safe, secure, inclusive and trustworthy development, deployment and adoption of AI in India.",
           "source_ids": [
             "in-pib-2026-07-27"
-          ]
-        },
-        {
-          "id": "claims-1859ac5e328e48f5b4eecd0f5b26b258",
-          "kind": "function",
-          "code": "foresight",
-          "basis": "mandate",
-          "text": "Its suggested functions include conducting forecasting research on the potential impact of AI and issues in online safety, privacy, data governance, labour and competition.",
-          "source_ids": [
-            "in-guidelines-2025"
           ]
         }
       ]
@@ -42552,7 +42511,7 @@
         "gb-joint-testing"
       ],
       "notes": "The 2025 strategy and July 2026 consultation draft plan a national institute. Section 8.5 of the June 2025 multilingual testing report explicitly credits 'Kenya AISI', rather than only Kenya. No government designation of that institute was located; the credit may identify the participating delegation. The planned status and the named contribution are recorded separately. The sources do not specify a legal form for the planned institute. The July 2026 draft policy names the State Department responsible for Science, Research, Technology and Innovation as lead for establishing the institute, with the ICT ministry (MICDE) among the supporting bodies; the draft is not adopted, so the host entry is unchanged (noted 24 October 2026).",
-      "mandate_short": "Leading research, oversight and capacity building in AI safety.",
+      "mandate_short": "Conducting AI safety research, testing, evaluation and red-teaming, and supporting regulators.",
       "placement": {
         "host_type": "unknown",
         "source_ids": [
@@ -43240,13 +43199,6 @@
           "accessed": "2026-10-18",
           "url": "https://www.aisi.gov.uk/about",
           "supports": [
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "mandate_short"
-            ],
             [
               "institutes",
               {
@@ -44130,6 +44082,13 @@
                 "id": "fr-inesia"
               },
               "mandate"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "mandate_short"
             ]
           ],
           "accessed": "2026-10-24",
@@ -47279,6 +47238,13 @@
                 "id": "us-caissi"
               },
               "mandate_short"
+            ],
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "mandate"
             ]
           ]
         },
@@ -50383,19 +50349,6 @@
           "accessed": "2026-10-17"
         },
         {
-          "text": "Analyse and test new AI models and applications. Support regulators and agencies in responding to emerging AI capabilities, risks and harms.",
-          "accessed": "2026-11-16",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "au-aisi"
-              },
-              "mandate_short"
-            ]
-          ]
-        },
-        {
           "text": "Analyse and test new AI models and applications.",
           "supports": [
             [
@@ -50404,6 +50357,13 @@
                 "id": "au-aisi"
               },
               "mandate_short"
+            ],
+            [
+              "institutes",
+              {
+                "id": "au-aisi"
+              },
+              "mandate"
             ]
           ],
           "accessed": "2026-10-19"
@@ -50417,6 +50377,13 @@
                 "id": "au-aisi"
               },
               "mandate_short"
+            ],
+            [
+              "institutes",
+              {
+                "id": "au-aisi"
+              },
+              "mandate"
             ]
           ],
           "accessed": "2026-11-16"
@@ -55380,6 +55347,35 @@
                 "id": "in-aisi"
               },
               "mandate_short"
+            ],
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "mandate"
+            ],
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-0c61be81bf5343eca02c81f51c1f5aa1"
+              },
+              "text"
+            ],
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-48510410ae62492887c2d7f97e44c9df"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-10-17"
@@ -55489,20 +55485,6 @@
               {
                 "id": "in-aisi"
               },
-              "mandate_short"
-            ],
-            [
-              "institutes",
-              {
-                "id": "in-aisi"
-              },
-              "mandate"
-            ],
-            [
-              "institutes",
-              {
-                "id": "in-aisi"
-              },
               "notes"
             ],
             [
@@ -55519,28 +55501,6 @@
               },
               "testing_capacity",
               "state"
-            ],
-            [
-              "institutes",
-              {
-                "id": "in-aisi"
-              },
-              "claims",
-              {
-                "id": "claims-0c61be81bf5343eca02c81f51c1f5aa1"
-              },
-              "text"
-            ],
-            [
-              "institutes",
-              {
-                "id": "in-aisi"
-              },
-              "claims",
-              {
-                "id": "claims-ccfdba5cb8ef48dea4f5c32de099a15b"
-              },
-              "text"
             ]
           ],
           "anchors": [
@@ -55549,111 +55509,6 @@
               "kind": "definition"
             }
           ]
-        },
-        {
-          "text": "Develop draft guidelines, codes, standards, respective evaluation metrics and testing frameworks in collaboration with relevant agencies and sectoral regulators.",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "in-aisi"
-              },
-              "mandate_short"
-            ],
-            [
-              "institutes",
-              {
-                "id": "in-aisi"
-              },
-              "mandate"
-            ]
-          ],
-          "accessed": "2026-10-19"
-        },
-        {
-          "text": "The AISI should also anchor India’s participation in global forums and facilitate collaborations, such as in the International Network of AI Safety Institutes.",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "in-aisi"
-              },
-              "mandate"
-            ],
-            [
-              "institutes",
-              {
-                "id": "in-aisi"
-              },
-              "claims",
-              {
-                "id": "claims-a56175f3fa3247d89cab92cc2e568333"
-              },
-              "text"
-            ]
-          ],
-          "accessed": "2026-10-19",
-          "anchors": [
-            {
-              "text": "The recently established AI Safety Institute (AISI)",
-              "kind": "definition"
-            }
-          ]
-        },
-        {
-          "text": "Provide adequate resources to the IndiaAI Safety Institute to conduct research, develop draft standards and their evaluation metrics and testing methods and benchmarks, collaborate with international bodies, national standard making bodies and provide technical guidance to regulators and industry.",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "in-aisi"
-              },
-              "claims",
-              {
-                "id": "claims-48510410ae62492887c2d7f97e44c9df"
-              },
-              "text"
-            ],
-            [
-              "institutes",
-              {
-                "id": "in-aisi"
-              },
-              "claims",
-              {
-                "id": "claims-cd4e3c781bb8419aa01f547962211a18"
-              },
-              "text"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        },
-        {
-          "text": "Conduct forecasting research on the potential impact of AI and issues in online safety, privacy, data governance, labour, and competition.",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "in-aisi"
-              },
-              "claims",
-              {
-                "id": "claims-1859ac5e328e48f5b4eecd0f5b26b258"
-              },
-              "text"
-            ]
-          ],
-          "anchors": [
-            {
-              "text": "Key functions of the AISI are suggested as follows:",
-              "kind": "heading"
-            },
-            {
-              "text": "The recently established AI Safety Institute (AISI)",
-              "kind": "definition"
-            }
-          ],
-          "accessed": "2026-10-17"
         }
       ],
       "origin": "IN",
@@ -56126,6 +55981,13 @@
                 "id": "claims-2dce8dac197d4dd990af3d35147c9938"
               },
               "text"
+            ],
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "mandate"
             ]
           ],
           "accessed": "2026-10-17",
@@ -56144,6 +56006,13 @@
                 "id": "claims-0d84e7a94b694c27878e455980ca8454"
               },
               "text"
+            ],
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "mandate"
             ]
           ],
           "accessed": "2026-10-17",
@@ -56573,13 +56442,6 @@
                 "id": "ke-2025-roadmap"
               },
               "event"
-            ],
-            [
-              "institutes",
-              {
-                "id": "ke-ai-safety-institute"
-              },
-              "mandate_short"
             ]
           ],
           "accessed": "2026-10-19"
@@ -56832,6 +56694,13 @@
                 "id": "claims-d38857cf4bde4164841919a81b93c441"
               },
               "text"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ke-ai-safety-institute"
+              },
+              "mandate_short"
             ]
           ],
           "accessed": "2026-10-17"
@@ -58408,48 +58277,11 @@
           "gloss": "SGDSN represents France within the network of AI Safety Institutes."
         },
         {
-          "text": "Créé en 2025, l’Institut national pour l’évaluation et la sécurité de l’intelligence artificielle (INESIA) structure une capacité publique d’expertise sur l’évaluation et la sécurité des IA avancées.",
-          "accessed": "2026-10-18",
-          "url": "https://web.archive.org/web/20261017005049/https://www.sgdsn.gouv.fr/nos-missions/anticiper-et-prevenir/evaluer-et-securiser-lia",
-          "gloss": "Created in 2025, the National Institute for AI Evaluation and Security (INESIA) organises public expertise in the evaluation and security of advanced AI.",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "fr-inesia"
-              },
-              "mandate_short"
-            ]
-          ]
-        },
-        {
-          "text": "Des points de situation réguliers permettront de suivre les travaux normatifs accompagnant la mise en œuvre du règlement européen sur l’intelligence artificielle (RIA) (Projet n°2.).",
-          "accessed": "2026-10-18",
-          "url": "https://web.archive.org/web/20261017005049/https://www.sgdsn.gouv.fr/nos-missions/anticiper-et-prevenir/evaluer-et-securiser-lia",
-          "gloss": "Regular updates will track standards work accompanying implementation of the European AI regulation (project 2).",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "fr-inesia"
-              },
-              "mandate_short"
-            ]
-          ]
-        },
-        {
           "text": "Pôle 1 – Appui à la régulation : pour participer à une mise en œuvre efficace du cadre réglementaire de l’IA, qui protège les citoyens et soutienne l’innovation.",
           "accessed": "2026-10-18",
           "url": "https://web.archive.org/web/20261017005049/https://www.sgdsn.gouv.fr/nos-missions/anticiper-et-prevenir/evaluer-et-securiser-lia",
           "gloss": "Pillar 1, regulatory support: to contribute to effective implementation of the AI regulatory framework, protecting citizens and supporting innovation.",
           "supports": [
-            [
-              "institutes",
-              {
-                "id": "fr-inesia"
-              },
-              "mandate_short"
-            ],
             [
               "institutes",
               {
@@ -82264,35 +82096,6 @@
           "accessed": "2026-10-17"
         },
         {
-          "text": "International Scientific Report on the Safety of Advanced AI: Interim Report Blog Organisation • May 17, 2024",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "international-ai-safety-report-2025"
-              },
-              "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "international-ai-safety-report-2025"
-              },
-              "credit",
-              "date"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        },
-        {
           "text": "Research Agenda Blog Organisation • May 6, 2025",
           "supports": [
             [
@@ -92114,6 +91917,35 @@
       "language": "en",
       "published": "2024-05-17",
       "excerpts": [
+        {
+          "text": "May 17, 2024",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "international-ai-safety-report-2025"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "international-ai-safety-report-2025"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-08"
+        },
         {
           "text": "The report is chaired by Yoshua Bengio and coordinated by AISI.",
           "supports": [
@@ -112933,6 +112765,13 @@
                 "id": "claims-51c485e110c84c559876506dcd425b52"
               },
               "text"
+            ],
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "mandate"
             ]
           ],
           "accessed": "2026-10-21"
@@ -121256,7 +121095,7 @@
           "accessed": "2026-11-07"
         },
         {
-          "text": "Across a dual-track set of frontier and Korean-optimized models, we find a consistent suppression effect in Korean variants",
+          "text": "Across 14 frontier and Korean-optimized models, we find a consistent suppression effect in Korean variants",
           "supports": [
             [
               "institutes",
@@ -121270,14 +121109,14 @@
               "qualification_note"
             ]
           ],
-          "accessed": "2026-11-07"
+          "accessed": "2026-12-08"
         }
       ],
       "accessed": "2026-11-07",
       "snapshot": {
-        "retrieved": "2026-11-07T23:46:21Z",
-        "sha256": "851e9fc6885e3ef4706316bd0c8e8f929e496a8f70d072ba50977ba1d38e54fa",
-        "text_sha256": "5b0e43d756945f147ece69c86bf5b5ba774ace1d60bff899624a80b020872687",
+        "retrieved": "2026-12-08T08:32:33Z",
+        "sha256": "bf73998d8ce739e6c485f5a4cc48eb854ab951799486ec0d83c4b9e3a830b2e1",
+        "text_sha256": "be2cc1c4f6c303b1623bbe8e266660a0a2260a54109ef563ef7f25f643c942e8",
         "text_scheme": 1
       }
     },

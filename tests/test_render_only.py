@@ -604,7 +604,7 @@ def test_fixture_refresh_rebinds_evidence_and_flags_at_current_positions():
 def test_mandate_cites_the_short_text_that_is_rendered():
     source = PAGE.read_text()
     expression = re.search(
-        r'row\("Mandate", mandate \|\| missing\(\), (.+)\);', source
+        r'row\("Mandate", .*, (fieldCitations\(inst, .+\))\);', source  # the citations, however the value is rendered
     )[1]
     helpers = source[
         source.index("  function fieldCitations(") : source.index(
@@ -657,7 +657,9 @@ def card_table_citation_gaps(data):
     label = source[source.index("  var LABEL = {") : source.index("\n", source.index("  var LABEL = {"))]
     # The table ranks a budget only when it is the Funding chart's compared record (one rule): the page's own helper.
     compared = source[source.index("    function comparedBudget(") : source.index("\n", source.index("    function comparedBudget("))]
-    stub = label + "\n" + compared + r"""
+    # The mandate mark's words are the functions display's (one home each): the page's own lines.
+    words = source[source.index("  var ACTIVITY_WORDS = {") : source.index("\n", source.index("  var MANDATE_MARK ="))]
+    stub = label + "\n" + words + "\n" + compared + r"""
 function el(tag,cls,text){return {tag, tagName:tag.toUpperCase(), className:cls||'', classList:{add(){}}, dataset:{}, children:[],
  textContent:text||'', setAttribute(){}, appendChild(child){this.children.push(child);return child;}};}
 const document={createTextNode:text=>el('text','',text)};
