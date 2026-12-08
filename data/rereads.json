@@ -1,5 +1,5 @@
 {
- "checked_to": "2026-12-07",
+ "checked_to": "2026-12-08",
  "runs": [
   "20261110T065843Z-077e58",
   "20261116T040027Z-60544e",
@@ -14,7 +14,8 @@
   "20261130T212912Z-da3883",
   "20261130T213324Z-51c312",
   "20261201T051202Z-876867",
-  "20261207T040010Z-586883"
+  "20261207T040010Z-586883",
+  "20261208T083247Z-52bbc4"
  ],
  "sources": {
   "gb-rename": {
@@ -6950,12 +6951,6 @@
     "since": null,
     "last_attempt": "2026-12-07"
    },
-   "sha256:de3cc0bceb975263aafc1c81ae56f06b9841650ed47b11772447d4fa7ad6c284": {
-    "state": "quote_gone",
-    "last_found": "2026-11-30",
-    "since": "2026-12-07",
-    "last_attempt": "2026-12-07"
-   },
    "sha256:e7e1563f14a1990813380f24fa21992c5999518cfcb8364e0249a62550aad810": {
     "state": "confirmed",
     "last_found": "2026-12-07",
@@ -8572,9 +8567,15 @@
   "fix-output-international-safety-report-interim": {
    "sha256:6fa489c9ff5274326ad9664b7459a205533876a58f2d3ad59fc56d33ee5a9f43": {
     "state": "confirmed",
-    "last_found": "2026-12-07",
+    "last_found": "2026-12-08",
     "since": null,
-    "last_attempt": "2026-12-07"
+    "last_attempt": "2026-12-08"
+   },
+   "sha256:a2fee460ef0bccb70f6caea6ce18d6d00e7786f61fe173dfdfcaa4a8a5919045": {
+    "state": "confirmed",
+    "last_found": "2026-12-08",
+    "since": null,
+    "last_attempt": "2026-12-08"
    }
   },
   "fix-output-ca-caisi-evaluation-reporting-guidance": {
@@ -13566,23 +13567,23 @@
    }
   },
   "kr-rok-fortress-arxiv-2026": {
+   "sha256:0b780a3a42c5c017466d1af8547dfd8b9d73e8f6218256018c8deca1b6ac9221": {
+    "state": "confirmed",
+    "last_found": "2026-12-08",
+    "since": null,
+    "last_attempt": "2026-12-08"
+   },
    "sha256:54bc5dcde6cc9bb07f4321da1d473e7b7c4e1f119e86ab12377318674c3fb780": {
     "state": "confirmed",
-    "last_found": "2026-12-07",
+    "last_found": "2026-12-08",
     "since": null,
-    "last_attempt": "2026-12-07"
-   },
-   "sha256:8ffad4debb7b8d8762640c30c720955aab032bfc530d6f8276c08d59d7f708f7": {
-    "state": "quote_gone",
-    "last_found": "2026-11-30",
-    "since": "2026-12-07",
-    "last_attempt": "2026-12-07"
+    "last_attempt": "2026-12-08"
    },
    "sha256:bb594d6e690a299781ff3b211e0767e8bdd29e43c8c5258eae19360fb74a5e02": {
     "state": "confirmed",
-    "last_found": "2026-12-07",
+    "last_found": "2026-12-08",
     "since": null,
-    "last_attempt": "2026-12-07"
+    "last_attempt": "2026-12-08"
    }
   },
   "kr-aire-risk-update-2026": {
