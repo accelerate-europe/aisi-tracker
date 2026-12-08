@@ -604,7 +604,7 @@ def test_fixture_refresh_rebinds_evidence_and_flags_at_current_positions():
 def test_mandate_cites_the_short_text_that_is_rendered():
     source = PAGE.read_text()
     expression = re.search(
-        r'row\("Mandate", mandate \|\| missing\(\), (.+)\);', source
+        r'row\("Mandate", .*, (fieldCitations\(inst, .+\))\);', source  # the citations, however the value is rendered
     )[1]
     helpers = source[
         source.index("  function fieldCitations(") : source.index(
