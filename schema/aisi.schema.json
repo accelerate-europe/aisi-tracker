@@ -1845,7 +1845,7 @@
           },
           "mandate_short": {
             "type": "string",
-            "description": "One plain line of about 15 words for the page card, stating only the assigned tasks as an -ing phrase (\"Testing frontier AI models ...\"); a task a text only recommends is not assigned. It therefore needs no modality or attribution (will, would, planned, proposed): whether the institute is established is shown on the page, by its status. Where the body's remit is wider than the tracked function, the line says so."
+            "description": "One plain line of about 15 words for the page card, stating only the assigned tasks as an -ing phrase (\"Testing frontier AI models ...\"); a task a text only recommends is not assigned. It therefore needs no modality or attribution (will, would, planned, proposed): whether the institute is established is shown on the page by a mark after the line. Where the body's remit is wider than the tracked function, the line says so."
           },
           "legal_basis": {
             "type": "object",
