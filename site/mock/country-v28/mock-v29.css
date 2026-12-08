@@ -63,6 +63,7 @@
 .cp-me { box-shadow: inset var(--rule-strong) 0 0 var(--focus); padding: 0 var(--sp-1) 0 calc(var(--rule-strong) + var(--sp-1));
   -webkit-box-decoration-break: clone; box-decoration-break: clone; border-radius: 0; }
 .cp-me .cp-bym-own, p.cp-count .cp-me, .cp-pop .cp-me { font-weight: var(--weight-emphasis); color: var(--ink); }
+p.cp-count .cp-me, .cp-pop .cp-me { white-space: nowrap; }  
 @media (forced-colors: active) { .cp-cmp tr.cp-own > th, .cp-me, .cp-table.cp-fn thead th.cp-this { forced-color-adjust: none; box-shadow: inset var(--rule-strong) 0 0 CanvasText; } }
 @media (max-width: 40rem) {
   .cp-cmp tr.cp-own { background: var(--selected-fill); box-shadow: inset var(--rule-strong) 0 0 var(--focus); }
