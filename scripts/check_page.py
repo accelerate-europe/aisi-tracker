@@ -8040,7 +8040,8 @@ def expected_leadership(data: dict) -> dict[str, dict[str, tuple[str, list[str],
         reports = institute.get("reports_to")
         if reports:
             if reports["state"] == "stated":
-                text = reports.get("name_en") or reports["name"]
+                bodies = (reports.get("name_en") or reports["name"]).split("; ")  # stored joined with "; ", shown in words
+                text = bodies[0] if len(bodies) < 2 else ", ".join(bodies[:-1]) + " and " + bodies[-1]
                 rows["Reports to"] = (text, [], row_sources(data, n, ["reports_to/name"]), [])
             else:
                 rows["Reports to"] = ("NA" if reports["state"] == "not_applicable" else MISSING_TEXT, [], [], [])

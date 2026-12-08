@@ -64,6 +64,12 @@ def partner_name(entry: dict) -> str:
 DOUBLED_PARENTHESES = re.compile(r"\)\s*\(|\(\(|\)\)")
 
 
+def in_words(joined: str) -> str:
+    """Bodies stored joined with "; " (schema) as a list in words: "A and B", "A, B and C"."""
+    parts = joined.split("; ")
+    return parts[0] if len(parts) < 2 else ", ".join(parts[:-1]) + " and " + parts[-1]
+
+
 def with_aside(name: str, words: str) -> str:
     """A name with its descriptor in brackets; a name that already ends in brackets takes it after a comma,
     so the label never shows two bracket groups in a row ("National AI Committee (Safety and Trust
@@ -327,7 +333,7 @@ def row_display(institute: dict, vocabularies: dict) -> dict | None:
     if reports:
         text = None
         if reports["state"] == "stated":
-            text = reports.get("name_en") or reports["name"]
+            text = in_words(reports.get("name_en") or reports["name"])
         out["reports_to"] = {
             "state": reports["state"],
             "text": text,
