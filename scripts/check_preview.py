@@ -177,7 +177,8 @@ def check_banner(page, meta: dict, logical: str, expected_frozen: str, width: in
     assert exact.get_attribute("href") == expected_frozen
     # The body opens with this page's exact-build address (a folder's index page as the folder), then questions with room to answer.
     body = query["body"][0].split("\r\n")
-    assert body[0] == re.sub(r"(^|/)index\.html$", r"\1", expected_frozen.split("#")[0]), f"Feedback body address {body[0]!r}"
+    built = "b/" + urlsplit(expected_frozen).path.rsplit("/b/", 1)[1]  # the checked copy is served locally; the mail names the public preview
+    assert body[0] == meta["preview_url"] + re.sub(r"(^|/)index\.html$", r"\1", built), f"Feedback body address {body[0]!r}"
     assert [line for line in body[1:] if line] and all(line.endswith("?") for line in body[1:] if line), f"Feedback body {body!r}"
     assert page.locator('meta[name="robots"]').get_attribute("content") == "noindex, nofollow"
     assert page.locator('link[rel="canonical"]').count() == 0
