@@ -89,7 +89,7 @@ def test_news_budget_keeps_card_amount_qualifiers_and_native_currency():
     data["institutes"][0]["funding"] = [budget(amount_qualifier="at_least")]
     assert collect(data)[0]["texts"] == ["Budget announced: at least GBP 120m."]
     data["institutes"][0]["funding"][0].update(amount=125_000_000, amount_qualifier="about")
-    assert collect(data)[0]["texts"] == ["Budget announced: about GBP 130m."]
+    assert collect(data)[0]["texts"] == ["Budget announced: about GBP 125m."]  # the stated amount at three figures
 
 
 @pytest.mark.parametrize("state", ["signed", "announced", "pledged"])

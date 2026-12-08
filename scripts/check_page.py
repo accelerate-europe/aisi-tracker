@@ -9846,7 +9846,7 @@ def make_format_fixture(data: dict) -> tuple[dict, list[dict]]:
         {
             "date": "2026-04",
             "since": "Apr 2026",
-            "budget": "EUR 2.8m a year · adopted",
+            "budget": "EUR 2.83m a year · adopted",
             "staff": "about 7 in technical roles (Apr 2026)",
             "figure": "EUR 2.83m",
             "published": "EUR 9m a year",

@@ -886,11 +886,11 @@ def test_all_real_funding_disclosures_separate_native_figures_from_source_statem
     "amount,qualifier,currency,label",
     [
         (10, None, "EUR", "EUR 10"),
-        (9_150_000, "about", "EUR", "about EUR 9.2m"),
-        (9_150_000, None, "EUR", "EUR 9.2m"),
+        (9_150_000, "about", "EUR", "about EUR 9.15m"),
+        (9_150_000, None, "EUR", "EUR 9.15m"),
         # Another currency is also shown in euros, here at 0.5 EUR per USD (rule currency-rounding).
         (10, None, "USD", "~EUR 5 (USD 10)"),
-        (9_150_000, "about", "USD", "about EUR 4.6m (USD 9.2m)"),
+        (9_150_000, "about", "USD", "about EUR 4.6m (USD 9.15m)"),  # the conversion is ours (two figures), the stated amount three
     ],
 )
 def test_native_funding_gate_rejects_wrong_amount_and_wrong_field_evidence(
