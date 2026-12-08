@@ -1916,8 +1916,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     groups.forEach(function (group) {
       var li = el("li", "running-text");
       group.items.forEach(function (item, n) {
-        if (n) li.appendChild(document.createTextNode(n === group.items.length - 1 ? " and " : ", "));
-        var pname = el("span", "pname", item.name); pname.appendChild(cite(item.cited, label)); li.appendChild(pname);
+        if (n) li.appendChild(document.createTextNode(n === group.items.length - 1 ? " and " : " "));
+        var pname = el("span", "pname", item.name);
+        if (n < group.items.length - 2) pname.appendChild(document.createTextNode(",")); // the citation follows the comma, as it follows a full stop
+        pname.appendChild(cite(item.cited, label)); li.appendChild(pname);
       });
       if (GENERIC_HOW.indexOf(group.how) < 0) {
         li.appendChild(document.createTextNode(" "));

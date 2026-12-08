@@ -8315,7 +8315,7 @@ def check_leadership_rows(html, data: dict) -> list[str]:
                         fold_cites.append(sorted({a.get("data-source-id") for a in name.select(".cn")}))
                         for mark in name.select(".cites"):
                             mark.decompose()
-                        names.append(" ".join(name.get_text().split()))
+                        names.append(" ".join(name.get_text().split()).removesuffix(","))  # a list comma sits before the citation
                     how = clone.select_one(".phow")
                     folded.append((names, " ".join(how.get_text().split()) if how else ""))
                 grouped = {}
