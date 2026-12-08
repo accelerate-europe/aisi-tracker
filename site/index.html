@@ -4342,7 +4342,15 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var TV = m.vocabularies.testing_capacity, order = [], cite = citations(S, order, {});
       var box = $("access"), left = el("div", "groups-short"), right = el("div", "groups-long");
       function cited(text, ids) { var s = el("span", null, text); if (ids && ids.length) s.appendChild(cite(ids)); return s; }
-      function joined(parts) { var f = document.createDocumentFragment(); parts.forEach(function (p, n) { if (n) f.appendChild(document.createTextNode(", ")); f.appendChild(p); }); return f; }
+      function joined(parts) { // a citation follows the list comma, as it follows a full stop: "OpenAI,¹ Anthropic²"
+        var f = document.createDocumentFragment();
+        parts.forEach(function (p, n) {
+          if (n) f.appendChild(document.createTextNode(" "));
+          if (n < parts.length - 1) { var last = p.lastChild, comma = document.createTextNode(","); if (last && last.classList && last.classList.contains("cites")) p.insertBefore(comma, last); else p.appendChild(comma); }
+          f.appendChild(p);
+        });
+        return f;
+      }
       // Counterpart: the developers of the access events (latest first), the legal provision or the agreement's developer and date.
       function counterpart(i) {
         var a = i.model_access, f = document.createDocumentFragment();
@@ -4350,12 +4358,13 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
           var latest = {};
           a.access_events.forEach(function (e) { if (!latest[e.developer] || e.date > latest[e.developer].date) latest[e.developer] = e; });
           var devs = Object.keys(latest).sort(function (x, y) { return latest[x].date < latest[y].date ? 1 : latest[x].date > latest[y].date ? -1 : x.localeCompare(y); });
-          f.appendChild(joined(devs.map(function (dev) {
+          var devParts = devs.map(function (dev) {
             var e = latest[dev], kind = EVENT_KIND[e.kind], tip = kind.charAt(0).toUpperCase() + kind.slice(1) + " to " + e.model + " is the latest on record, on or before " + fmtDate(e.date) + ".", name = term(dev, tip, "developer val"), box = el("span");
             name.setAttribute("aria-label", dev + ". " + tip); // the visible name, then its tip
             box.appendChild(name); box.appendChild(cite(fieldCitations(e, ["developer", "kind", "model", "date"]))); return box;
-          })));
-          if (a.value === "earlier_access") { var last = a.access_events.filter(function (e) { return e.date === a.latest_event; })[0]; f.appendChild(cited(m.vocabularies.model_access.earlier_access.label.replace(/^Yes/, "").replace("<year>", a.latest_event.slice(0, 4)), fieldCitations(last, ["date"]))); }
+          });
+          if (a.value === "earlier_access") { var last = a.access_events.filter(function (e) { return e.date === a.latest_event; })[0]; devParts.push(cited(m.vocabularies.model_access.earlier_access.label.replace(/^Yes, /, "").replace("<year>", a.latest_event.slice(0, 4)), fieldCitations(last, ["date"]))); } // the year joins the list, so its comma precedes the last developer's citation
+          f.appendChild(joined(devParts));
         } else if (a.value === "by_law") {
           var lp = a.legal_power;
           var law = (ACT_SHORT[lp.act] || lp.act) + " " + lp.provision.replace(/^Article /, "Art. "), help = LAW_HELP[lp.act + " " + lp.provision], lawBox = el("span");
