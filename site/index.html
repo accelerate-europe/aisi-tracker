@@ -2231,6 +2231,11 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   }
   // Staff counts arrive as text from the producer (two significant figures, qualifier included).
   function staffText(st) { return st.display.total != null ? st.display.total + (st.display.technical != null ? (Number(st.total) === 1 ? " person, " : " people, ") + st.display.technical + " of them in technical roles" : "") : st.display.technical != null ? st.display.technical + " in technical roles" : st.description || ""; } // the technical count as part of the total it belongs to, in the record's words; "people" names what "of them" counts
+  // The mandate line states the task without modality (data rule); where the institute is not yet established, every view of the
+  // mandate adds one muted mark by rule (owner, 8 Dec 2026). The condition and the mark's words each have one home here; the words
+  // await the owner, and while MANDATE_MARK is null nothing is added.
+  var MANDATE_MARK = null;
+  function mandateNotEstablished(j, inst) { return !!inst && j.status !== "established"; }
   // Value first, then its qualifiers on one ink line; citations follow the qualifiers.
   function qualified(value, qualifiers) {
     var box = el("span", "qualified"), line = el("span", "value-line");
@@ -2661,7 +2666,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         bodiesRow("Partners", rr.partners);
       }
       var mandate = inst.mandate_short || inst.mandate;
-      row("Mandate", mandate || missing(), fieldCitations(inst, [inst.mandate_short ? "mandate_short" : "mandate"]));
+      row("Mandate", mandate ? qualified(mandate, [mandateNotEstablished(j, inst) ? MANDATE_MARK : null]) : missing(), fieldCitations(inst, [inst.mandate_short ? "mandate_short" : "mandate"]));
       // Cards keep Budget and Staff for every institute (principle: Scope); Known activity is for established institutes only.
       field("Budget"); field("Staff");
       if (fields["Known activity"].shown) field("Known activity");
