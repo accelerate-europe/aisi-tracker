@@ -21,6 +21,7 @@
         "contact",
         "description",
         "definition",
+        "definition_short",
         "exchange_rates",
         "license",
         "license_note",
@@ -52,7 +53,12 @@
         "definition": {
           "type": "string",
           "minLength": 1,
-          "description": "The short definition of an AI Security Institute, shown under the page headline and at the top of the README. The full rule is the method's Qualifying body (method.html#qualifying-body)."
+          "description": "The definition of an AI Security Institute, opening Method on the page and at the top of the README. The full rule is the method's Qualifying body (method.html#qualifying-body)."
+        },
+        "definition_short": {
+          "type": "string",
+          "minLength": 1,
+          "description": "One sentence defining an AI Security Institute, shown when the headline's term is hovered, focused or tapped, with a link to the definition. Shorter than definition, never the same text."
         },
         "version": {
           "type": "string",
