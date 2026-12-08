@@ -169,11 +169,16 @@ def check_banner(page, meta: dict, logical: str, expected_frozen: str, width: in
     assert page.locator(".pv-note, .pv-note-line").count() == 0, "the preview adds a version note"
     mail = banner.locator('a[href^="mailto:"]').get_attribute("href")
     from urllib.parse import parse_qs
-    assert parse_qs(urlsplit(mail).query)["subject"] == [f"AISI preview {meta['branch']} {meta['commit'][:10]}"]
+    query = parse_qs(urlsplit(mail).query)
+    assert query["subject"] == [f"Preview feedback: {' '.join(page.title().split()) or logical}"], f"Feedback subject {query['subject']!r}"
     # The capture listener updates href before this handler cancels navigation.
     exact = banner.locator("[data-preview-frozen]")
     exact.evaluate("link => { link.addEventListener('click', e => e.preventDefault(), {once: true}); link.click(); }")
     assert exact.get_attribute("href") == expected_frozen
+    # The body opens with this page's exact-build address (a folder's index page as the folder), then questions with room to answer.
+    body = query["body"][0].split("\r\n")
+    assert body[0] == re.sub(r"(^|/)index\.html$", r"\1", expected_frozen.split("#")[0]), f"Feedback body address {body[0]!r}"
+    assert [line for line in body[1:] if line] and all(line.endswith("?") for line in body[1:] if line), f"Feedback body {body!r}"
     assert page.locator('meta[name="robots"]').get_attribute("content") == "noindex, nofollow"
     assert page.locator('link[rel="canonical"]').count() == 0
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "horizontal overflow"

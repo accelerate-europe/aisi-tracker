@@ -7,7 +7,7 @@ import re
 import shutil
 from contextlib import contextmanager
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 from xml.etree import ElementTree as ET
 
 import pytest
@@ -151,7 +151,13 @@ def test_banner_template_and_all_pages(dist, tmp_path):
         assert soup.select_one(".preview-banner .pv-details").has_attr("hidden")
         assert soup.select_one(".preview-banner .pv-toggle")["aria-expanded"] == "false"
         assert soup.select_one(".preview-banner .pv-id").find("a") is None  # the commit is plain text
-        assert soup.select_one(".preview-banner a[href^='mailto:']")["href"].startswith("mailto:override@example.org?")
+        mail = soup.select_one(".preview-banner a[href^='mailto:']")["href"]
+        assert mail.startswith("mailto:override@example.org?")
+        query = parse_qs(urlsplit(mail).query)
+        name = (" ".join(soup.title.get_text().split()) if soup.title else "") or path.relative_to(out).as_posix()  # a page without a title is named by its path
+        assert query["subject"] == [f"Preview feedback: {name}"]
+        page = re.sub(r"(^|/)index\.html$", r"\1", path.relative_to(out).as_posix())
+        assert query["body"] == [f"{preview.PREVIEW_URL}b/aaaaaaaaaa/{page}\r\n\r\nWhat would you change before using this page in a briefing?\r\n\r\n\r\nWhat is missing, wrong or confusing?\r\n"]
         assert "work/<safe>&test" in soup.select_one(".preview-banner").get_text()
         assert soup.select_one("safe") is None
         for cite in soup.find_all(id="cite"):
