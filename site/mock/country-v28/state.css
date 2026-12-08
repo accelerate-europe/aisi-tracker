@@ -604,7 +604,7 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 th button { font: inherit; color: inherit; background: none; border: 0; border-radius: 0; display: flex; align-items: first baseline; gap: var(--sp-1); width: 100%; padding: var(--sp-3); text-align: inherit; white-space: nowrap; cursor: pointer; }
 th button:focus-visible > .sort-label { text-decoration-line: underline; text-decoration-thickness: var(--underline-width); text-underline-offset: var(--underline-offset); } 
 @media (hover: hover) { th button:hover > .sort-label { text-decoration-line: underline; text-decoration-thickness: var(--underline-width); text-underline-offset: var(--underline-offset); } }
-th button::after { content: "\2195"; color: var(--muted); }
+th button::after { content: "\2195"; color: var(--link-line); font-size: .8em; font-weight: var(--weight-meta); } 
 th[aria-sort="ascending"] button::after { content: "\2191"; color: var(--ink); }
 th[aria-sort="descending"] button::after { content: "\2193"; color: var(--ink); }
 table.world tbody a { color: var(--link); }
