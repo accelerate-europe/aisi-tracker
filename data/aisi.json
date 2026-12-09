@@ -34909,7 +34909,8 @@
         "eu-sci-panel-special-2026",
         "eu-sci-panel-second-2026",
         "eu-draft-addendum-prohibited-ncii-2026",
-        "eu-nudification-ban-2026"
+        "eu-nudification-ban-2026",
+        "eu-office-structure-2024"
       ],
       "staff": [
         {
@@ -35474,6 +35475,16 @@
           "text": "Its requests for information to OpenAI and Anthropic on recent loss-of-control incidents include questions from the AI Act's scientific panel.",
           "source_ids": [
             "eu-sci-panel-second-2026"
+          ]
+        },
+        {
+          "id": "claims-1ea86f245f1941938df2925e2886c2b7",
+          "kind": "function",
+          "code": "adoption",
+          "basis": "activity",
+          "text": "Its Excellence in AI and Robotics Unit coordinates the GenAI4EU initiative, stimulating the development of models and their integration into innovative applications.",
+          "source_ids": [
+            "eu-office-structure-2024"
           ]
         }
       ],
@@ -39421,6 +39432,16 @@
           "text": "Has given lectures and conducted training.",
           "source_ids": [
             "catalogue-jp-20-2"
+          ]
+        },
+        {
+          "id": "claims-75b310dc7fe54a11a7d8d4ccab6b3403",
+          "kind": "function",
+          "code": "risk_monitoring",
+          "basis": "activity",
+          "text": "Published an overview of known attacks on AI systems and their impacts.",
+          "source_ids": [
+            "catalogue-jp-5-6"
           ]
         }
       ]
@@ -74353,6 +74374,29 @@
             }
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "Excellence in AI and Robotics Unit that supports and funds research and development to foster an ecosystem of excellence. It coordinates the GenAI4EU initiative, stimulating the development of models and their integration into innovative applications;",
+          "anchors": [
+            {
+              "text": "The AI office is composed of:",
+              "kind": "heading"
+            }
+          ],
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "claims",
+              {
+                "id": "claims-1ea86f245f1941938df2925e2886c2b7"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-09"
         }
       ],
       "origin": "EU",
@@ -77174,6 +77218,17 @@
               },
               "credit",
               "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-75b310dc7fe54a11a7d8d4ccab6b3403"
+              },
+              "text"
             ]
           ]
         }
