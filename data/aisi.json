@@ -17491,6 +17491,10 @@
           {
             "date": "2026-11-09",
             "scope": "Checked the Government Gazette after the 5 November 2026 general election, up to No. 57 of 6 November 2026: no new assignment of AI policy and no commencement notice for the Digital Transformation Agency Act. Partial check; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-09",
+            "scope": "Checked the Government Gazette after the November 2026 election: Nos. 57 and 62 in full and the first parts of Nos. 59 and 61 hold no notice assigning AI policy or digital transformation; Nos. 58 and 60 could not be opened. Searched in English for a Grenadian body for AI safety, AI security or the testing of AI models; none was found. News reports of 16 and 20 November 2026 name a Minister of State in the Office of the Prime Minister with responsibility for ICT, digital transformation, artificial intelligence and innovation. Partial check; the last full-check date is unchanged."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -17551,8 +17555,8 @@
       ],
       "notes": "The Cabinet Office ICT division page lists 'AI-Powered Government Tools' among its services. The minister for digital transformation appointed in June 2026 has AI policy in his portfolio (Government Gazette No. 26 of 2026; NOW Grenada). The Digital Transformation Agency Act 2026 (Act No. 10 of 2026, assented on 31 August 2026) establishes an agency to lead, coordinate and oversee digital transformation across the public sector, and lets it audit public bodies' operations against the Government's digital transformation initiatives; no provision names artificial intelligence. It comes into operation on a day the minister appoints by notice in the Gazette. The CTU report (July 2026) lists 'None reported' for a national AI strategy. This is an absence of findings.",
       "next_check": {
-        "date": "2026-12-07",
-        "reason": "Look for the post-election assignment of AI policy and digital transformation in the Government Gazette."
+        "date": "2027-01-15",
+        "reason": "Gazette Nos. 58 and 60 of November 2026, the rest of Nos. 59 and 61 and S.R.&O. No. 28 of 2026, none read in full on 9 December; any gazetted assignment of AI policy or digital transformation after the 2026 election; and the Gazette basis of the June 2026 AI policy portfolio, not found again."
       },
       "region": {
         "id": "019",
@@ -99761,7 +99765,7 @@
         "text_scheme": 1
       },
       "published": "2026-02-27",
-      "access_note": "The displayed page date is 2026-02-27, despite 20260225 in the URL. Original speech date and speaker are not identified on the retrieved page; its reference to a March earthquake also makes the chronology unclear. Used only for the explicitly attributed government-support claim, not as a designation act or a foundation date. On 30 November 2026 the page returned HTTP 404; no archived capture or relocated copy was found, and the copy read on 17 October 2026 remains the evidence.",
+      "access_note": "The displayed page date is 2026-02-27, despite 20260225 in the URL. Original speech date and speaker are not identified on the retrieved page; its reference to a March earthquake also makes the chronology unclear. Used only for the explicitly attributed government-support claim, not as a designation act or a foundation date. On 30 November 2026 the page returned HTTP 404; no archived capture or relocated copy was found, and the copy read on 17 October 2026 remains the evidence. A search on 9 December 2026 found no relocated copy or original WeChat article, and the web archive could not be queried; the same title and a matching opening sentence appear in the table of contents of the journal 中国经贸导刊 (2025, No. 23); the full article could not be read.",
       "title_en": "Coordinating development and safety to create a new future for artificial intelligence",
       "excerpts": [
         {
