@@ -29837,7 +29837,7 @@
           },
           {
             "date": "2026-12-09",
-            "scope": "Source re-check after the change monitor's run of 7 December: the blog index lists only its newest 100 posts, so its lines for 21 outputs, mostly their dates, are now quoted from each post's own page, which shows the date the index gave. The About page now gives Nate Burnikell's title as Director of Research, as recorded. Inspect's date, the GOV.UK launch of 10 May 2024, is left for review: its blog post displays 21 April 2024, the day a package release came out that names no institute. Partial check, not a full record re-check."
+            "scope": "Source re-check after the change monitor's run of 7 December: the blog index lists only its newest 100 posts, so its lines for 21 outputs, mostly their dates, are now quoted from each post's own page, which shows the date the index gave. The About page now gives Nate Burnikell's title as Director of Research, as recorded. Inspect's date is now 21 April 2024, the date its blog post displays; the GOV.UK announcement of 10 May 2024 stays as the date of the institute's credit. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -29961,7 +29961,6 @@
         "gb-taskforce-rename",
         "depth-uk-us-mou",
         "depth-gb-deepmind",
-        "depth-gb-blog",
         "depth-de-uk-statement",
         "depth-uk-extra-22",
         "depth-uk-extra-37",
@@ -30194,8 +30193,7 @@
           "date": "2025-12-11",
           "scope": "Research MOU for joint work, data and idea sharing on alignment, societal effects and economic impacts, building on frontier-model testing.",
           "source_ids": [
-            "depth-gb-deepmind",
-            "depth-gb-blog"
+            "depth-gb-deepmind"
           ],
           "participation": "institute_party",
           "domestic_interagency": false,
@@ -30236,8 +30234,7 @@
           "date": "2026-05-05",
           "scope": "Joint research on high-risk capabilities, safeguard evaluation and societal resilience.",
           "source_ids": [
-            "depth-uk-extra-22",
-            "depth-gb-blog"
+            "depth-uk-extra-22"
           ],
           "participation": "institute_party",
           "domestic_interagency": false,
@@ -30250,8 +30247,7 @@
           "date": "2026-02-18",
           "scope": "Research partnership agreement on voice AI safety and security, emerging risks, mitigations and best practices.",
           "source_ids": [
-            "depth-uk-extra-37",
-            "depth-gb-blog"
+            "depth-uk-extra-37"
           ],
           "participation": "institute_party",
           "domestic_interagency": false,
@@ -30264,8 +30260,7 @@
           "date": "2024-02-29",
           "scope": "Partnership to advance AI safety research.",
           "source_ids": [
-            "depth-uk-france-2024",
-            "depth-gb-blog"
+            "depth-uk-france-2024"
           ],
           "participation": "institute_party",
           "domestic_interagency": false,
@@ -30437,7 +30432,7 @@
           }
         },
         {
-          "date": "2024-05-10",
+          "date": "2024-04-21",
           "type": "tool",
           "title": "Inspect: AI safety evaluation platform",
           "source_ids": [
@@ -30446,7 +30441,7 @@
           ],
           "lineage": "inspect-ai-safety-evaluation-platform",
           "attribution": "own_publication",
-          "attribution_note": "AISI publishes its original evaluation framework. The dated GOV.UK launch on 10 May 2024 is the public release used here. The institute's own blog post displays 21 April 2024.",
+          "attribution_note": "AISI publishes its original evaluation framework. Its blog post displays 21 April 2024, the date used here. The GOV.UK announcement of the open release on 10 May 2024 is the date of the institute's credit.",
           "qualifies_as": "published_work",
           "qualification_note": "Institute-published platform for running AI safety evaluations; an evaluation artefact rather than a general software tool.",
           "credit": {
@@ -32711,7 +32706,7 @@
         "r4-fr-inria-evaluation-funding",
         "fr-sgdsn-aisi",
         "j7-fr-inria-about",
-        "j8-fr-anssi-home-render",
+        "fr-anssi-agence",
         "fr-elysee-commission-ia-2026",
         "fr-commission-ia-report-2026",
         "r3-gb-network-best-practice-release"
@@ -32866,7 +32861,7 @@
             "how": "Is first among the national evaluation and security bodies the institute federates without a new legal structure.",
             "source_ids": [
               "fr-dge",
-              "j8-fr-anssi-home-render"
+              "fr-anssi-agence"
             ]
           },
           {
@@ -41339,8 +41334,7 @@
           "title": "Epistemic safety in scalable oversight",
           "source_ids": [
             "au-oversight-report-2026",
-            "au-oversight-news-2026",
-            "depth-au-home"
+            "au-oversight-news-2026"
           ],
           "lineage": "epistemic-safety-scalable-oversight",
           "attribution": "own_publication",
@@ -72956,17 +72950,6 @@
               {
                 "lineage": "inspect-ai-safety-evaluation-platform"
               },
-              "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "inspect-ai-safety-evaluation-platform"
-              },
               "credit",
               "date"
             ]
@@ -74058,25 +74041,7 @@
       "accessed": "2026-10-17",
       "language": "en",
       "access_note": "The retrieved homepage lists the named report under Oct 2026. The news body lacks a visible exact publication date; its archived capture date is not used as a publication date. Review of excerpts in a text copy on 17 October 2026: The quoted sentence is the summary directly beneath the linked new research report, not a generic navigation heading. It supports attribution to the Australian institute. The direct cached response was unavailable (unreachable). The quoted passages were checked in the retained text copy; no obvious spoken accessibility expansion was observed. Original displayed typography was not independently verified, so it remains flagged as evidence checked only in a text copy. The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://www.industry.gov.au/.",
-      "excerpts": [
-        {
-          "text": "Australia’s AI Safety Institute has released new research to better understand emerging risks associated with AI systems.",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "au-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "epistemic-safety-scalable-oversight"
-              },
-              "attribution_note"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        }
-      ],
+      "excerpts": [],
       "origin": "AU",
       "output_role": "context",
       "snapshot": {
@@ -107647,17 +107612,17 @@
       }
     },
     {
-      "id": "j8-fr-anssi-home-render",
-      "url": "https://cyber.gouv.fr/",
-      "title": "Au cœur d'un collectif, pour une nation cyber-résiliente",
+      "id": "fr-anssi-agence",
+      "url": "https://cyber.gouv.fr/nous-connaitre/lagence/",
+      "title": "L'agence",
       "publisher": "Agence nationale de la sécurité des systèmes d'information",
       "type": "primary",
-      "accessed": "2026-10-20",
+      "accessed": "2026-12-09",
       "language": "fr",
       "origin": "FR",
       "excerpts": [
         {
-          "text": "Autorité nationale en matière de cybersécurité et de cyberdéfense en France, l'ANSSI",
+          "text": "l’Agence nationale de la sécurité des systèmes d’information (ANSSI) est l’autorité nationale en matière de cybersécurité et de cyberdéfense en France",
           "supports": [
             [
               "institutes",
@@ -107672,15 +107637,15 @@
               "cyber_agency"
             ]
           ],
-          "accessed": "2026-10-20",
-          "gloss": "ANSSI, the national authority for cybersecurity and cyber defence in France"
+          "accessed": "2026-12-09",
+          "gloss": "the National Cybersecurity Agency of France (ANSSI) is the national authority for cybersecurity and cyber defence in France"
         }
       ],
-      "access_note": "Direct requests returned an Incapsula challenge. The saved copy is a text rendering from https://r.jina.ai/https://cyber.gouv.fr/.",
+      "access_note": "Direct requests returned an Incapsula challenge. The saved copy is a text rendering from https://r.jina.ai/https://cyber.gouv.fr/nous-connaitre/lagence/.",
       "snapshot": {
-        "retrieved": "2026-10-20T08:44:43.608699+00:00",
-        "sha256": "4acdc656ca351ae0a16927367e8383f39f60468b7b05bcac0287dc24b0fc47df",
-        "text_sha256": "aff2ac0c8844dc1fdfc6502f3a700f1e86d80f600d3aa3fdef12020b1346c39a",
+        "retrieved": "2026-12-09T10:56:47Z",
+        "sha256": "0dfa07d2d801958f7fd8e2de8394c83e4d9eebb7b8e7ace2383e91885b09f3f5",
+        "text_sha256": "df85a8e056847546f8a30abd5c0a18d4ebf08c6fbc4453704a7f833088cab106",
         "text_scheme": 1
       }
     },
@@ -136955,6 +136920,17 @@
                 "lineage": "inspect-ai-safety-evaluation-platform"
               },
               "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "inspect-ai-safety-evaluation-platform"
+              },
+              "date"
             ]
           ],
           "accessed": "2026-12-09"
