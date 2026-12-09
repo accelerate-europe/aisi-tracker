@@ -10919,7 +10919,9 @@ FUNDING_LAYOUT_JS = r"""() => {
   });
   const targets=[...list.querySelectorAll('.fund-row')].filter(visible).map(n=>({key:n.closest('.fund-list').dataset.kind+':'+n.dataset.institute,box:rect(n)}));
   const coverage=(""" + FUNDING_COVERAGE_JS + r""")();
-  return {list:rect(list),heads,rows,targets,coverage,panels:[...list.querySelectorAll('.fund-detail[open]')].map(rect),overflow:[...new Set(overflow)],oneLineNames:parseFloat(getComputedStyle(document.documentElement).fontSize)<=16.01};
+  // Above 1100px Budget and Staff sit side by side (owner, 9 Dec 2026): each chart's rows, heads and records span their own chart.
+  const sideBySide=matchMedia('(width > 1100px)').matches,lists=sideBySide?Object.fromEntries([...list.querySelectorAll(':scope > .fund-list')].map(n=>[n.dataset.kind,rect(n)])):{};
+  return {list:rect(list),lists,sideBySide,heads,rows,targets,coverage,panels:[...list.querySelectorAll('.fund-detail[open]')].map(rect),panelKinds:[...list.querySelectorAll('.fund-detail[open]')].map(n=>n.closest('.fund-list')?.dataset.kind),overflow:[...new Set(overflow)],oneLineNames:parseFloat(getComputedStyle(document.documentElement).fontSize)<=16.01};
 }"""
 
 
@@ -10931,34 +10933,39 @@ def funding_layout_errors(got: dict, closed: dict | None = None) -> list[str]:
     def same(a, b):
         return abs(a - b) <= .75
 
-    def full(box):
-        return all(same(box[edge], got["list"][edge]) for edge in ("left", "right"))
+    def full(box, kind=None):
+        own = got.get("lists", {}).get(kind) or got["list"]
+        return all(same(box[edge], own[edge]) for edge in ("left", "right"))
     targets = got.get("targets", [])
     for index, target in enumerate(targets):
         box = target["box"]
-        if box["height"] < 44 - .75 or not full(box):
+        if box["height"] < 44 - .75 or not full(box, target["key"].split(":")[0]):
             errors.append(f"{target['key']}: Funding target must span the full list and be at least 44px high")
         for other in targets[index + 1:]:
             b = other["box"]
             if min(box["right"], b["right"]) - max(box["left"], b["left"]) > .5 and min(box["bottom"], b["bottom"]) - max(box["top"], b["top"]) > .5:
                 errors.append(f"Funding targets overlap: {target['key']} / {other['key']}")
-    if any(not full(panel) for panel in got.get("panels", [])):
+    if any(not full(panel, kind) for panel, kind in zip(got.get("panels", []), got.get("panelKinds", []) or [None] * len(got.get("panels", [])))):
         errors.append("funding: opened records beneath a bar must span the full list")
     for kind, head in got["heads"].items():
-        if not full(head["box"]) or not head["opaque"]:
+        if not full(head["box"], kind) or not head["opaque"]:
             errors.append(f"funding {kind}: sticky head needs an opaque ground across the full list")
         if kind == "budget" and not head["commitmentVisible"]:
             errors.append("funding Budget key must show both commitment words without clipping")
-    if got["heads"]["staff"]["box"]["top"] < got["heads"]["budget"]["box"]["bottom"]-.75:
+    budget_box, staff_box = got["heads"]["budget"]["box"], got["heads"]["staff"]["box"]
+    if got.get("sideBySide"):  # above 1100px: two columns, Budget first
+        if staff_box["left"] < budget_box["right"] - .75:  # tops may differ while one head is pinned and the other released
+            errors.append("funding: above 1100px Budget and Staff must sit side by side, Budget on the left")
+    elif staff_box["top"] < budget_box["bottom"] - .75:
         errors.append("funding: charts must stack Budget before Staff")
     tracks = []
     for row in got["rows"]:
         key = row["key"]
-        if not full(row["button"]):
+        if not full(row["button"], row["kind"]):
             errors.append(f"{key}: row control does not span the full list")
         if row["painted"] and not row.get("joined", False):  # Lines (owner, 4 Dec 2026): a chart draws no row lines; an open row keeps its selection rule
             errors.append(f"{key}: Funding row draws a row line; only tables read across keep row lines")
-        if row["detail"] and not full(row["detail"]):
+        if row["detail"] and not full(row["detail"], row["kind"]):
             errors.append(f"{key}: opened detail does not span the shared tracks")
         if row["button"]["height"] < 44 - .75:
             errors.append(f"{key}: row must retain its 44px hit target")
