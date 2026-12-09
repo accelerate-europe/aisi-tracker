@@ -12421,13 +12421,15 @@ def shared_links(browser, base_url: str, dist: Path) -> list[str]:
     # underline in the focus colour at 3:1 or more on the ground, in both themes (principle: Focus).
     for scheme in ("light", "dark"):
         set_theme(page, scheme)
-        page.locator('.secnav a[href="#functions"]').focus(timeout=5_000)
-        page.keyboard.press("Enter")
-        settle(page, "document.activeElement.id === 'functions'")
-        # The tint is read at the start of its fade, paused there: sampled later, a slow run would see it faded.
-        got = page.evaluate("() => {" + CONTRAST_JS + PIN_FOCUS_FADE + " const n = document.activeElement, faded = pinFade(n), c = getComputedStyle(n); return [n.id, n.tagName, c.outlineStyle, rgb(c.backgroundColor).join() === rgb(token('--highlight-fill')).join(), faded]; }")
-        if got != ["functions", "H2", "none", True, True]:
-            errors.append(f"{scheme}: after a jump to Functions the focused heading is {got} (expected the #functions h2 with the tint, no outline and its fade)")
+        # The section bar and the group rows land through one function (principle: Arrival), so both must give the tint.
+        for link, want in (('.secnav a[href="#functions"]', "functions"), ('.group-nav a[href="#funding"]', "funding")):
+            page.locator(link).focus(timeout=5_000)
+            page.keyboard.press("Enter")
+            settle(page, f"document.activeElement.id === '{want}'")
+            # The tint is read at the start of its fade, paused there: sampled later, a slow run would see it faded.
+            got = page.evaluate("() => {" + CONTRAST_JS + PIN_FOCUS_FADE + " const n = document.activeElement, faded = pinFade(n), c = getComputedStyle(n); return [n.id, n.tagName, c.outlineStyle, rgb(c.backgroundColor).join() === rgb(token('--highlight-fill')).join(), faded]; }")
+            if got != [want, "H2", "none", True, True]:
+                errors.append(f"{scheme}: after a jump from {link} the focused heading is {got} (expected the #{want} h2 with the tint, no outline and its fade)")
         # The palette's Definition destination is a paragraph, not a control: the same tint, no ring.
         got = page.evaluate("() => {" + CONTRAST_JS + PIN_FOCUS_FADE + " const n = document.getElementById('definition'); n.tabIndex = -1; n.focus({ preventScroll: true }); pinFade(n); const c = getComputedStyle(n); return [c.outlineStyle, rgb(c.backgroundColor).join() === rgb(token('--highlight-fill')).join()]; }")
         if got != ["none", True]:

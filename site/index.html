@@ -114,7 +114,7 @@
  * Publications: the item after Developments in News; its heading follows Headings. Credited outputs, ordered by credit date newest first, then institute display name, title, institute ID and lineage lexically ascending. Five entries stay open; a counted fold holds the earlier outputs within 30 days before the newest credit date. Partial dates enter that fold only when their whole range fits before the earliest possible newest date; the first five are kept regardless of age. Each entry shares the Developments dateline, date then institute display name, with the title below linking to its first source; an output that credits the institute as a named contributor names that source's publisher instead, then ", with " and the institute's short form (owner, 3 Dec 2026: never the crediting institute as byline), unless the institute published it itself; the feed entry's title uses the same name; a title in another language shows the English title its own document records, the one the Developments line uses, alone, in summary text (Naming); long names wrap on phones. The heading's (i) defines the list in at most two sentences (Tooltip cues); no dotted heading word and no introduction. The list ends with its fold control and foot row (Downloads).
  * Download placement: a download control ends at its container's right content edge, within 1px: the section foot, full card or record header, mini-card foot, Data file row, menu or palette row. Full cards and mini cards link to the state's API file, labelled "JSON, for scripts and research". Data, menu and palette downloads are full-width text rows; their text and Data's leading symbol stay in reading order inside that row. The compact map record has no download; its Full record link reaches the card (check_page check_state_download_buttons).
  * Focus: one style, the neutral --highlight-fill tint: keyboard focus on a text control other than the wordmark (link, text button, disclosure, tooltip term or value; table headers keep their label underline and ring) shows the tint behind it and a 2px underline in --focus, the page ink (the tint alone is under 3:1 on the ground; the underline is at least 3:1 in both themes); the wordmark uses only an ink outline; a region tab shows the tint alone, as its underline means selected (owner, 5 Nov 2026); boxed controls (buttons, fields) keep their own edge; a heading or other non-control target that a section bar, group row, anchor or palette jump focuses (the Definition paragraph too) shows no ring, only the tint, fading after about 1.5s where motion is allowed; forced colours keep a system outline (check_page shared_links).
- * Arrival: a card reached by a link (the record beside the map, table row or shared link) takes the --highlight-fill tint, as a jumped-to heading does, and no outline; the tint lasts while it is the target, also after the page script takes over, and the card takes keyboard focus; arrival opens only the fold that holds the target (Folds, part 4); motion only adds a brief stronger neutral tint settling into the tint (owner, 5 Nov 2026).
+ * Arrival: a card reached by a link (the record beside the map, table row or shared link) takes the --highlight-fill tint, as a jumped-to heading does, and no outline; every jump (section bar, group rows, palette, in-page link) lands through one function, which focuses the card or heading and so gives it the tint (check_page shared_links); the tint lasts while it is the target, also after the page script takes over, and the card takes keyboard focus; arrival opens only the fold that holds the target (Folds, part 4); motion only adds a brief stronger neutral tint settling into the tint (owner, 5 Nov 2026).
  * Disclosures: a control that extends a list with more of the same items sits after the list and keeps its place there ("N earlier", the same in both states as its chevron turns); a control that reveals different content (sources, records, method) sits after what it explains, at the end of its block: a card's counted Sources control or a section's foot row. Grouped Functions and Funding use the whole row as the control for records immediately beneath it; Funding retains its native records fold without the page script (owner, 19 Nov 2026).
  * Fold forms (owner, 4 Dec 2026, "Two forms", "make both folding and unfolding visually consistent"): a fold inside a block is an inline fold, its label in muted meta with the chevron right after it (Quote, N sources, N earlier, How the N partners work together, How this is coded or chosen); a fold whose summary is a whole row is an accordion row, its heading, any count in muted ink and the chevron at the far right (Version history, the Method fold (owner, 4 Dec 2026), the region panels, mini cards, and the grouped Functions and Funding rows, whose chevron has its own narrow track). At 360px and narrower the phone Functions rows have no chevron, as their columns leave no room; the row stays a button with aria-expanded and keeps its open-row highlight (owner, 4 Dec 2026). Counts read "N noun" in muted ink, never in parentheses; "N of M" only where a filter or a part shows a subset of a whole. Every fold has one look: the chevron points down while closed and up while open, and does not move. The world table's Show all resets a filter and stays a link in link style (check_page check_fold_forms).
  * Folds (owner, 18 Nov 2026, "one rule, all four"): (1) a source list of more than three sits behind a counted fold, "N sources", and lists only the sources cited in the part it belongs to (a funding row's records number their own sources); three or fewer may stay open. (2) A fold's label names what is inside and carries a count whenever it hides a list ("Funding and staff records", "How the 13 partners work together", "How the 4 members work together", "Version history" with its muted "14 versions"). (3) A list of like items shows three, then a counted control or "and N more" when two or more would be hidden (AI Act authorities, Other bodies, the Members and Partners lines); How we checked shows its first three paragraphs and folds every later search, even one, behind "N earlier searches"; nothing is cut without a count. Publications uses its own five-entry limit (Publications). (4) Every fold starts closed; a link opens the fold that holds its target, and the folds around it, and no other; a fold the reader opened stays open while they are on the page. (5) A fold adds content beyond its line: at least three new content words, a new number, a figure, a link with a new content word or destination, or a button or other control with a new content word. A control that only repeats the line's words adds nothing, whatever it opens; put those links on the line itself. Compare a summary or block-level button with its own text; an inline control shares its line's surrounding text, excluding other blocks (check_page check_fold_value); reading a sweep also judges whether that addition is useful (docs/release.md#reading-a-sweep).
@@ -3724,11 +3724,9 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         if (it.stay) { if (it.keep) q.value = ""; it.run(); fill(it.keep || it.id); return; } // theme and copy: the palette stays, the row says what changed; after a theme switch the full list, on the state just left
         restore = false; box.close(); it.run();
       }
-      function jump(id) { // as an anchor link does; the heading takes focus, as from the section bar
-        var t = $(id); if (!t) return;
+      function jump(id) { // as an anchor link does: openTarget lands it and focuses it (principle: Arrival)
+        if (!$(id)) return;
         if (location.hash === "#" + id) openTarget(false); else location.hash = id;
-        if (!t.hasAttribute("tabindex")) t.tabIndex = -1;
-        t.focus({ preventScroll: true });
       }
       function region(r) { // as the region tab does; the tab takes focus, the first screen brought into view first
         var tab = document.querySelector('#region-chips button[data-region="' + r + '"]'); if (!tab) return;
@@ -3828,11 +3826,18 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       }
       var target = anchorTarget(t);
       scrollTarget(target);
-      if (card) card.focus({ preventScroll: true });
+      arrive(card || (t.classList.contains("group") ? target.querySelector("h2") : t)); // a group lands on its first item's heading
       var section = target.closest("section");
       var index = -1; groups.forEach(function (sections, n) { if (sections.indexOf(section) >= 0) index = n; });
       navChoice = index >= 0 ? { index: index, y: window.scrollY, target: target } : null;
       scheduleSpy();
+    }
+    // The one landing for every jump (section bar, group rows, palette, links): a card or a heading takes focus, and so the
+    // arrival tint (principle: Arrival); other targets are only scrolled to.
+    function arrive(t) {
+      if (!t.classList.contains("card") && !t.matches("h2, h3, p")) return;
+      if (!t.hasAttribute("tabindex")) t.tabIndex = -1;
+      t.focus({ preventScroll: true });
     }
     window.addEventListener("hashchange", function () { openTarget(false); });
     // The same hash again fires no hashchange, and the browser's own anchor scroll aims at the heading, not the item's
@@ -3924,8 +3929,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     navLinks.forEach(function (a, n) { a.addEventListener("click", function (e) {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault(); history.pushState(null, "", a.getAttribute("href")); markArrival(null); // no hashchange, so the card arrival ends here
-      var heading = groups[n][0].querySelector("h2"); heading.tabIndex = -1; heading.focus({ preventScroll: true });
       scrollTarget(groups[n][0]);
+      arrive(groups[n][0].querySelector("h2"));
       navChoice = { index: n, y: window.scrollY }; scheduleSpy();
     }); });
     function clearNavChoice() { navChoice = null; scheduleSpy(); }
