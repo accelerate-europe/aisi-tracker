@@ -29830,6 +29830,10 @@
           {
             "date": "2026-12-05",
             "scope": "Budget, staff and head check: DSIT's Main Estimate memorandum for 2026-27, its Supplementary Estimates collection (no 2026-27 Supplementary Estimate yet), its annual report and accounts for 2025-26, the written answers of 15 October, 19 October, 2 November and 6 November 2026, and the institute's About page. No figure newer than the GBP 360m allocation for 2026-27 to 2029-30 and the headcount of 243 at 12 October 2026 was found. The About page still names Henry de Zoete as Director. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-09",
+            "scope": "Post-release news re-check from 5 December 2026: the institute's blog (newest 8 December), research page (newest 2 December) and About page, GOV.UK news (newest 7 December), the Commons Science, Innovation and Technology Committee's transcript of its 2 December session (published 7 December), the record of its inquiry report HC 689 and written answers to 7 December. Added two blog posts as outputs: the Human Influence team's review of two years of its research (7 December) and the tests of Kimi K3.1 Pro and Claude Mythos 5 on new cyber ranges (8 December). Claude Mythos 5 already has a pre-release access event; the post adds no new one. A written answer of 7 December says the institute has evaluated over 55 models before release. The About page now gives the recorded title of the Director of Research. The transcript, like the written answer of 18 November already recorded, places the institute in the Office for the Prime Minister and Cabinet. A speech of 5 December by the Chief of the Secret Intelligence Service gives the institute's funding as GBP 80m a year, with no period or basis; it is left for review. No government response to HC 689 and no published G20 standards document were found. The two studies linked from the 7 December post were not read. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -30010,7 +30014,9 @@
         "gb-monitorability-report-2026",
         "openai-card-gpt-6-2-astra",
         "gb-dsit-munich-speech-2025",
-        "gb-primer-monitorability-2026"
+        "gb-primer-monitorability-2026",
+        "gb-human-influence-blog-2026",
+        "gb-open-weight-cyber-ranges-blog-2026"
       ],
       "people": [
         {
@@ -31621,6 +31627,47 @@
           "functions": [
             "model_testing"
           ]
+        },
+        {
+          "date": "2026-12-07",
+          "type": "report",
+          "title": "What have we learnt about how AI systems can influence people?",
+          "source_ids": [
+            "gb-human-influence-blog-2026"
+          ],
+          "lineage": "human-influence-research-2026",
+          "attribution": "own_publication",
+          "attribution_note": "The institute's blog post of 7 December 2026 brings together two years of studies by its Human Influence team, with over 80,000 participants, and reports its evaluation of 204 AI models.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Reports the institute's own research results with their methods, including a forthcoming study in which human raters and 35 AI models guessed private information from 5,060 conversations, rather than policy, programme reporting or guidance alone.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2026-12-07"
+          },
+          "functions": [
+            "model_testing"
+          ]
+        },
+        {
+          "date": "2026-12-08",
+          "type": "evaluation",
+          "title": "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges",
+          "source_ids": [
+            "gb-open-weight-cyber-ranges-blog-2026"
+          ],
+          "lineage": "open-weight-cyber-ranges-2026",
+          "attribution": "own_publication",
+          "attribution_note": "The institute's blog post of 8 December 2026 reports its tests of Kimi K3.1 Pro and Claude Mythos 5 on cyber ranges it built, with 10 or 12 attempts per model on each range.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Reports the institute's own tests of two models on its new cyber ranges, with attempts, token budgets and results.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2026-12-08"
+          },
+          "functions": [
+            "model_testing",
+            "evaluation_methods"
+          ]
         }
       ],
       "head": {
@@ -32614,6 +32661,10 @@
           {
             "date": "2026-12-05",
             "scope": "Budget, staff and head check: the 2026 finance law, the 2027 finance bill's performance annexes for the SGDSN (programme 129) and economy (programme 134) missions, the National Assembly's and Senate's special reports on them of October and November 2026, and the research policy annex. None gives an amount, staff count or head for the institute; the research annex repeats the EUR 13.5m programme already recorded. An official vacancy for a director of the institute was found; no appointment was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-09",
+            "scope": "Post-release news re-check from 5 December 2026: SGDSN's publications (newest 27 October) and INESIA page, DGE press (newest 7 December), DINUM news and press (newest 8 December) and the news of the member bodies PEReN and ANSSI. Their pages of 7 December report that, at INESIA's day on AI evaluation and security, the institute presented its first technical reports in four domains and evaluation tools, introduced a new director and announced cooperation with the AI developer Mistral AI. The reports themselves were not found, and no SGDSN listing showed anything newer than 27 October. None of this is recorded yet; it is left for a follow-up check. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -33226,6 +33277,10 @@
           {
             "date": "2026-12-05",
             "scope": "Budget, staff and head check: the 2026 federal budget and the 2027 budget at each stage: the government draft, the Budget Committee's decisions of 20 November 2026 and the law passed by the Bundestag on 27 November. The budget title from which the institute is to be funded in 2027 falls from EUR 81.2m in the draft to EUR 68.5m as passed; no amount for the institute itself is stated. The interior ministry's budgets for BSI name no posts for the institute, and no head is named on BSI's or BMDS's pages. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-09",
+            "scope": "Post-release news re-check from 5 December 2026: BSI's AISI page (newest item 1 November), BSI short news (newest 8 December), BMDS press (newest 3 December) and the federal government's undated questions and answers on AI, read through a text copy, which, as recorded, put the institute's supervision jointly with the interior and digital ministries. BSI's press release list was empty and the interior ministry's press pages could not be read. No new output, agreement or act on the institute was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -33741,6 +33796,10 @@
           {
             "date": "2026-12-05",
             "scope": "Post-release news re-check from 2 December 2026: AESIA news (newest 3 December), La Moncloa press (3 December) and the BOE daily summaries of 2 to 5 December. The 3 December AESIA item is AESIA's own work, not the planned institute's. No constitutive act or appointment was found. The digital ministry's own press listing could not be read for December. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-09",
+            "scope": "Post-release news re-check from 5 December 2026: AESIA's news (newest 3 December, as on 5 December), sections I and II.A of the BOE summary of 7 December and searches of the BOE for acts on the institute. The digital ministry's press listing on La Moncloa was stale (newest 1 December) and its text copy was refused, and the BOE summaries of 5, 8 and 9 December were not read in full. No constitutive act or appointment for the institute was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -34231,6 +34290,10 @@
           {
             "date": "2026-12-05",
             "scope": "Post-release news re-check from 2 December 2026: KI Norge's home, articles and guidance pages (newest dated item 24 September), Digdir news (26 November), the government's news and the Prime Minister's office listing (4 December), the digitalisation ministry's listing (2 December), and the Storting's budget pages (updated 3 December). The finance committee's recommendation on the 2027 budget was read; no vote on KI Norge's budget post was found, so the NOK 45.1m stays a proposal. The Prime Minister's calendar for 4 December names KI Norge for a meeting on AI, but no account of the meeting was found. The credit date of KI Norge's chapter in the IT i praksis 2026 report remains unestablished. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-09",
+            "scope": "Post-release news re-check from 5 December 2026: KI Norge's home page (nothing dated after September), Digdir news (newest 26 November), government news (newest 9 December) and the Storting's budget pages. On 7 December the Storting adopted only the budget frames; in a provisional committee recommendation, a majority endorses the proposed NOK 45.1m for KI Norge (chapter 1540, post 28), and the plenary vote on it is still to come, so the 2027 funding stays proposed. An action plan for digital skills in the public sector of 7 December, from the digitalisation ministry and KS, gives KI Norge, with Digdir, tasks on compliance guidance, regulatory sandboxes and data guidance; it was read only in search extracts, and the record already holds these functions. Nothing was found after the Prime Minister's meeting with KI Norge on 4 December beyond the calendar entry. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -34782,6 +34845,10 @@
           {
             "date": "2026-12-05",
             "scope": "Budget, staff and head check: the EU budgets for 2026 and 2027, the Commission's working document on human resources in the draft 2027 budget, the Digital Europe work programme amendment of 4 December 2026, the Official Directory of 1 December 2026 and the Office's own page. No budget for the Office as a whole and no staff figure newer than more than 140 (June 2026) were found. The draft 2027 budget proposes more external staff for the Office, a planned increase that is not recorded; the work programme amendment plans grants for independent evaluation capacity that supports the Office, which are not the Office's own budget. The directory confirms Lucilla Sioli as Director. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-09",
+            "scope": "Post-release news re-check from 5 December 2026: the AI Office page (still more than 125 staff), its library (newest 4 November), Commission digital-strategy news (newest readable 2 December, with searches for 5 to 9 December), the Official Journal L series of 7 to 9 December and C series of 8 and 9 December and part of 7 December. No new output or act was found. A press report of 8 December quotes a Commission spokesperson giving 150 staff; it is press only and is not recorded. The press corner showed only an older copy, newest 3 November. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -35760,6 +35827,10 @@
           {
             "date": "2026-12-05",
             "scope": "Budget, staff and head check: the FY2026 explanatory statement, NIST's FY2027 budget justification, the House committee report and the Senate committee's explanatory statement for FY2027, and the Congressional Research Service's note of 18 November 2026 on continuing appropriations. Adds the Senate committee's proposal of no less than USD 25m for FY2027; NIST runs on a continuing resolution to 11 December 2026, and no enacted full-year FY2027 amount for the institute was found in the sources checked. The justification proposes more staff for the institute, a planned increase that is not recorded; no newer headcount and no change of head were found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-09",
+            "scope": "Post-release news re-check from 5 December 2026: the institute's news (newest 24 November, already recorded), research blog (newest 23 March), guidelines page (updated 30 September), NIST news (newest 8 December) and Commerce press releases (newest 3 December). No new output, agreement or funding decision was found; no enacted full-year 2027 appropriation was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -37327,6 +37398,10 @@
           {
             "date": "2026-12-05",
             "scope": "Budget, staff and head check: Budget 2025, Budget 2026 of 5 November 2026, the 2026-27 Main and Supplementary Estimates, ISED's departmental plan for 2026-27 and its results report for 2025-26. No whole-institute figure newer than those recorded was found; the CAD 6m a year for the CIFAR component is repeated. A press report of a funding announcement on 3 December 2026 has no government text giving the amount. No headcount and no newer source on the head were found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-09",
+            "scope": "Post-release news re-check from 5 December 2026: the institute page (newest listed item 20 November), the research programme's newsroom (newest 30 November) and CIFAR's programme page; the NRC stories listing came back empty and ISED's media room was not read. The institute page lists the AI agent containment guidelines under 20 November 2026, while the University of Toronto dates their release to 30 November; left for a date review. The UK institute's blog of 23 July 2026 says the institute authored the post on what AI evaluators should share; left for a credit review. A second call of the research programme, open from 23 November 2026 to 4 January 2027, is not recorded. A University of Toronto page says the minister announced CAD 2m on 3 December for research through the institute's research programme; no government text giving the amount was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -38147,6 +38222,10 @@
           {
             "date": "2026-12-05",
             "scope": "Budget, staff and head check: the FY2026 budget and supplementary budget, the FY2027 budget requests of the Cabinet Office and METI, IPA's annual plan for FY2026 and its self-evaluation for FY2025, and the institute's own pages. METI's FY2027 request includes a proposed component for safety evaluation of multimodal foundation models through IPA and the institute; the request document could not be retrieved for a saved copy, so it is not recorded. No headcount newer than 31 in April 2026 and no change of head were found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-09",
+            "scope": "Post-release news re-check from 5 December 2026: the institute's activities (the listing copy reached 4 December; a news digest of 8 December was found separately, so the listing could not be confirmed complete for 4 to 8 December, and its category listings show no other item) and outputs (newest 18 November), IPA press (newest 7 December), METI press (newest 9 December) and the Cabinet Office AI pages. The working group's draft report on institutional design, presented to the AI Strategy Expert Panel on 7 December, proposes a statutory role for the institute in technical investigations and more staff and budget; it is a proposal only and is not recorded. No new output was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -39592,6 +39671,10 @@
           {
             "date": "2026-12-05",
             "scope": "Budget, staff and head check: the 2026 budget, the National Assembly Budget Office's analysis of the 2027 budget of 30 October 2026, and MSIT's release of 3 December 2026 that the National Assembly passed the 2027 budget on 2 December. The release does not state the institute's final 2027 amount, so the recorded KRW 15.9bn stays a proposal. No newer headcount and no change of head were found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-09",
+            "scope": "Post-release news re-check from 5 December 2026: the institute's Korean news board (newest 27 November, as on 5 December) and English board, MSIT press (newest 9 December) and korea.kr releases (newest 9 December). No new output or act was found. ROK-FORTRESS is already recorded as an output; its arXiv version of 4 December says the paper was accepted at NeurIPS 2026. Press reports of 7 December say a ministry official expects the forthcoming AI Safety and Trust Master Plan to improve the institute's budget and governance; it is not recorded. The seminar collection of 25 November is still unread. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -40393,6 +40476,10 @@
           {
             "date": "2026-12-05",
             "scope": "Budget, staff and head check: Singapore's FY2026 budget estimates, MDDI's Committee of Supply statements and parliamentary answers of 2026, IMDA's annual report for FY2024/25 (the FY2025/26 report was not read), and the Digital Trust Centre's and institute's pages. No allocation for the institute was found beyond the recorded related funding; an undated university page lists an IMDA-funded SGD 10m project led by the institute's head, not recorded because its recipient and decision date are unclear; no staff count was found, and Lam Kwok Yan is still named Executive Director. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-09",
+            "scope": "Post-release news re-check from 5 December 2026: the institute's resources page (newest 23 July 2026), MDDI's newsroom and IMDA's press releases (both newest 2 December). Nothing dated 5 to 9 December names the institute. The Australia-Singapore joint statement on AI of 24 November agrees exchanges on AI testing but names neither institute. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -41028,6 +41115,10 @@
           {
             "date": "2026-12-05",
             "scope": "Budget, staff and head check: the 2026-27 Budget papers and the department's Portfolio Budget Statements, the Mid-Year Economic and Fiscal Outlook 2025-26, the department's annual report for 2025-26, the Senate estimates hearing of 29 October 2026 and the department's organisation chart effective 16 November 2026. No figure newer than the recorded AUD 29.8m over four years and 29 staff at 29 October 2026 was found. Kate Conroy is still named General Manager; the Senate answers portal could not be read. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-09",
+            "scope": "Post-release news re-check from 5 December 2026: the institute page, the department's news (newest 9 December), the ministers' media centre (newest 9 December) and the Joint Select Committee on AI's additional documents, whose live page showed one tab and whose readable copy ended at an older entry. The department's publications listing returned no items. No new output, agreement or funding decision was found. The committee's final report of 24 November recommends additional funding for the institute and early model access for it; it is left for review. A committee answer received on 16 November could not be found, and Senate estimates answers were not read. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -41775,6 +41866,10 @@
           {
             "date": "2026-12-05",
             "scope": "Budget, staff and head check: the Ministry of Digital's estimates for 2026 and 2027, the Budget 2027 speech and its annex, and the Dewan Rakyat's records to 26 November 2026, when it passed the 2027 Supply Bill. None gives an amount or staff for the institute. A ministry statement of 27 November 2026 names a Chief Executive Officer of AI Malaysia, the parent body, but no head of the institute. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-09",
+            "scope": "Post-release news re-check from 5 December 2026: the institute page (unchanged) and the Ministry of Digital's releases (newest 7 December). AI Malaysia's news page could not be read. No new institute fact was found: a press item of 7 December repeats the minister's answer of 24 November, already recorded, or names the parent body. A press report of 8 December on the minister's statement in the Dewan Negara mentions the institute; that Hansard was not read, nor were the Dewan Rakyat Hansards of 1 to 8 December on any route. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -42157,6 +42252,10 @@
           {
             "date": "2026-12-05",
             "scope": "Budget, staff and head check: the Union Budget 2026-27 and MeitY's demands for grants and outcome framework, the parliamentary standing committee's report of March 2026, and Rajya Sabha and Lok Sabha answers of February and July 2026. None gives an amount for the institute; the IndiaAI Mission's safe and trusted AI pillar amount is repeated. No staff count and no appointed head were found; a vacancy for a director was advertised in May 2026. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-09",
+            "scope": "Post-release news re-check from 5 December 2026: MeitY's What's New and PIB's MeitY releases (both newest 8 December), and a search for items on the institute from 1 December. IndiaAI's news page returned an empty shell and MeitY's consultations page no content. No official item on the institute was found. A draft consultation paper on AI regulation, which press reports say proposes a technical role for the institute, was not found published by 9 December. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -42474,6 +42573,10 @@
           {
             "date": "2026-12-05",
             "scope": "Post-release news re-check from 2 December 2026: the ICT ministry's news (newest 4 December), policy documents and press releases, Cabinet despatches (newest 9 October), and the National Assembly and Senate order papers (3 December). The Senate's order paper of 3 December lists the AI bill for second reading. No act establishing the institute was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-09",
+            "scope": "Post-release news re-check from 5 December 2026: the ICT ministry's news (newest 8 December) and the presidency's Cabinet briefs (newest 30 June). The Cabinet Office despatches and the ministry's speeches page could not be read. No adoption of the draft AI policy and no act on the institute was found. Press reports that the ministry told a National Assembly committee on 27 November that the policy goes to Cabinet by December 2026; the committee record was not read. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -136518,6 +136621,299 @@
         "retrieved": "2026-12-05T18:11:21Z",
         "sha256": "55758d9162bb37dad55ffd83a286af23da773fdb40065509b2eab26214ee468e",
         "text_sha256": "6077a48770d0728f8d3e75518023abffbab8ed8a370021428eaa7626913cd9a4",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-human-influence-blog-2026",
+      "url": "https://www.aisi.gov.uk/blog/what-have-we-learnt-about-how-ai-systems-can-influence-people",
+      "title": "What have we learnt about how AI systems can influence people?",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2026-12-07",
+      "accessed": "2026-12-09",
+      "language": "en",
+      "origin": "GB",
+      "output_role": "document",
+      "output_lineage": "human-influence-research-2026",
+      "excerpts": [
+        {
+          "text": "What have we learnt about how AI systems can influence people?",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "human-influence-research-2026"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-09"
+        },
+        {
+          "text": "Dec 7, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "human-influence-research-2026"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "human-influence-research-2026"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-09"
+        },
+        {
+          "text": "For the past two years, AISI’s Human Influence team has focused on answering these questions. We have run dozens of empirical studies, involving over 80,000 participants",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "human-influence-research-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "human-influence-research-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-09"
+        },
+        {
+          "text": "In an evaluation of 204 AI models released over the past three years, we found that newer models tended to show more relationship-seeking behaviour",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "human-influence-research-2026"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "human-influence-research-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-09"
+        },
+        {
+          "text": "AISI collected 5,060 conversations between detectives and targets. We then asked human raters and 35 different AI models from OpenAI and Anthropic, released between mid-2024 and late 2026, to read each conversation and guess the target’s real private information.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "human-influence-research-2026"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-09"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-09T09:35:38Z",
+        "sha256": "57b421d158d7c76cd1d5a1e8c3476da816fef7f184bf0a6a1775470f5b53b069",
+        "text_sha256": "07cb75ca2ad8d4fc4f0c3dc6a5b3ddf3047a44b03c760cf2d042285296b4ae24",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-open-weight-cyber-ranges-blog-2026",
+      "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+      "title": "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2026-12-08",
+      "accessed": "2026-12-09",
+      "language": "en",
+      "origin": "GB",
+      "output_role": "document",
+      "output_lineage": "open-weight-cyber-ranges-2026",
+      "excerpts": [
+        {
+          "text": "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "open-weight-cyber-ranges-2026"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-09"
+        },
+        {
+          "text": "Dec 8, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "open-weight-cyber-ranges-2026"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "open-weight-cyber-ranges-2026"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-09"
+        },
+        {
+          "text": "To be able to measure the progress of frontier AI models’ offensive cyber capabilities, we have built new cyber ranges, with additional cybersecurity measures in place.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "open-weight-cyber-ranges-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "open-weight-cyber-ranges-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-09"
+        },
+        {
+          "text": "Each model made 10 attempts on each Doing Life range with a budget of 200M tokens per attempt, and 12 attempts on Zero Energy with 400M tokens per attempt.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "open-weight-cyber-ranges-2026"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "open-weight-cyber-ranges-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-09"
+        },
+        {
+          "text": "Kimi K3.1 Pro completed Doing Life end-to-end in 3/10 attempts, and Claude Mythos 5 in 2/10 attempts",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "open-weight-cyber-ranges-2026"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "open-weight-cyber-ranges-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-09"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-09T09:35:39Z",
+        "sha256": "2fcdb39197792f48760f70a818815ee53f2477c8a1b07a51afcc5e299e276a14",
+        "text_sha256": "87744dac0c9376333ea99fbf7661b204e926817b77c63e4dd43c97e51e9099f8",
         "text_scheme": 1
       }
     }
