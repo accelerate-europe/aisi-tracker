@@ -3534,7 +3534,7 @@
                 "type": "string"
               },
               "maxItems": 2,
-              "description": "Generated. The qualifiers shown beside the value in a card or table cell: at most two, chosen by priority from the note that the currency has no ECB euro rate, a non-primary source type, one-off or multi-year, the period and the commitment; never the unit a year or what ~ already says (a yearly average, our estimate). The opened record shows qualifiers in full."
+              "description": "Generated. The qualifiers shown beside the value in a card or table cell: at most two, chosen by priority from the note that the currency has no ECB euro rate, a non-primary source type, proposed, one-off or multi-year, the period and any other commitment; never the unit a year or what ~ already says (a yearly average, our estimate). The opened record shows qualifiers in full."
             },
             "native_value": {
               "type": "string"
