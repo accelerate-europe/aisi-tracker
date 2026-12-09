@@ -3038,7 +3038,7 @@ def check_glyphs(soup) -> list[str]:
 DASH_COLUMNS = ("inst", "since", "op", "eur", "staff")
 
 
-WORLD_LEGEND = "A dash: no institute yet. Known activity: published work or joint testing found, dated by the first known item."
+WORLD_LEGEND = 'A dash means no institute yet. Under Known activity, "since" is the date of the earliest published work or joint testing we found.'
 
 
 def check_absence_wording(soup) -> list[str]:
@@ -12764,7 +12764,7 @@ def functions_structure(html: str, data: dict) -> list[str]:
              "Functions summary must mark each function name (.fn-name) and its count (.fn-count)")
     legend = section.select_one('ul.fn-legend.fn-desktop-only[role="list"]')
     legend_values = ["activity", "mandate", "not_found"] + (["not_coded"] if wanted_counts["not_coded"] else [])
-    need(legend and [(li.get("data-value"), li.get_text()) for li in legend.select("li[data-value]")] == [(v, "Blank: no public text found; it may still be done" if v == "not_found" else FN_NAMES[v]) for v in legend_values], "Functions legend differs from its two marks and absent values")
+    need(legend and [(li.get("data-value"), li.get_text()) for li in legend.select("li[data-value]")] == [(v, "Blank: not found in public texts, which may not cover all of an institute's work" if v == "not_found" else FN_NAMES[v]) for v in legend_values], "Functions legend differs from its two marks and absent values")
     need(not section.select('.fn-intro, .fn-blank'), "Functions obsolete lede or blank sentence is present")
     order = section.select_one('.fn-order')
     need(order and order.get_text() == "Rows: by the year the institute's current status began, oldest first.", "Functions row order explanation missing")
@@ -13177,7 +13177,7 @@ def functions_phone_structure(html: str, data: dict) -> list[str]:
         wanted_values.append("not_coded")
     need([li.get("data-value") for li in legend] == wanted_values, "Functions phone legend values/order differ")
     for item, value in zip(legend, wanted_values):
-        label = "No public text found; it may still be done" if value == "not_found" else FN_NAMES[value]
+        label = "Not found in public texts, which may not cover all of an institute's work" if value == "not_found" else FN_NAMES[value]
         need(item.get_text() == label and item.select_one('.fn-pip.fn-' + value), "Functions phone legend label/mark differs")
     need(not box.select('.fn-pip-note') and "One pip per function" not in box.get_text(), "Functions obsolete phone pip note is present")
     need(not box.select('.fn-blank'), "Functions obsolete blank sentence is present")
@@ -13381,7 +13381,7 @@ def check_functions_phone(browser, base_url: str, data: dict, widths=PHONE_WIDTH
                     if (absent.length) {
                       const c = closing[0], line = c?.querySelector(':scope > .head-line'), h = line?.querySelector(':scope > h4'), info = line?.querySelector(':scope > button.info'), run = c?.querySelector(':scope > .fn-not-found-names');
                       need(closing.length === 1 && detail.lastElementChild === c && c.children.length === 2 && c.firstElementChild === line && line.children.length === 2 && line.firstElementChild === h && line.lastElementChild === info && line.nextElementSibling === run, key + ': the Not found group is not one closing group of heading, (i) and names');
-                      need(h?.textContent === 'Not found' && h.children.length === 1 && h.firstElementChild.matches('.fn-mark.fn-pip.fn-not_found') && h.firstElementChild.getAttribute('aria-hidden') === 'true' && info?.dataset.tip === 'No public text found; it may still be done', key + ': the Not found heading, mark or (i) differs');
+                      need(h?.textContent === 'Not found' && h.children.length === 1 && h.firstElementChild.matches('.fn-mark.fn-pip.fn-not_found') && h.firstElementChild.getAttribute('aria-hidden') === 'true' && info?.dataset.tip === "Not found in public texts, which may not cover all of an institute's work", key + ': the Not found heading, mark or (i) differs');
                       need(same([...(run?.querySelectorAll(':scope > .meta-item') || [])].map(n => n.textContent), absent.map(f => f.label)) && !run?.querySelector('button, a'), key + ': the Not found names or their order differ');
                       if (run) {
                         const probe = document.createElement('span'); probe.style.color = 'var(--muted)'; run.appendChild(probe);

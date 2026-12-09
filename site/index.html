@@ -1273,7 +1273,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     <h2 id="developments">Developments</h2><div class="section-body">
     <ol class="development-list" id="development-list"></ol>
     <button type="button" class="list-more" id="developments-more" aria-controls="development-list" aria-expanded="false" hidden></button>
-    <div class="section-foot news-links"><span class="section-foot-actions"><a class="standalone feed-link ico i-feed" id="news-feed" href="feed.xml" data-tip="Atom feed of developments, publications and releases, for a feed reader">Feed</a><a class="standalone section-dl ico i-dl" id="news-download" href="data/news.csv" download="news.csv" data-tip="Developments as CSV. For every event with every field, see All events under Data."><span class="vh">Developments as CSV. For every event with every field, see All events under Data.</span></a></span></div>
+    <div class="section-foot news-links"><span class="section-foot-actions"><a class="standalone feed-link ico i-feed" id="news-feed" href="feed.xml" data-tip="Atom feed of developments, publications and releases, for a feed reader">Feed</a><a class="standalone section-dl ico i-dl" id="news-download" href="data/news.csv" download="news.csv" data-tip="Developments as CSV. Every event with every field is under Data &gt; All events."><span class="vh">Developments as CSV. Every event with every field is under Data &gt; All events.</span></a></span></div>
     </div></section>
 
   <section id="publication-section" aria-labelledby="publications">
@@ -1309,7 +1309,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       <thead><tr><th data-k="name" aria-sort="ascending"><button type="button"><span class="sort-label">State</span></button></th><th data-k="region" data-col="region"><button type="button"><span class="sort-label">Region (UN)</span></button></th><th data-k="status"><button type="button"><span class="sort-label">Status</span></button></th><th data-k="inst" data-col="inst"><button type="button"><span class="sort-label">Institute</span></button></th><th data-k="since" data-col="since"><button type="button"><span class="sort-label">Status since</span></button></th><th data-k="op" data-col="op"><button type="button"><span class="sort-label">Known activity</span></button></th><th data-k="eur" data-col="budget"><button type="button"><span class="sort-label">Annual budget</span></button></th><th data-k="staff" data-col="staff"><button type="button"><span class="sort-label">Staff</span></button></th><th data-k="net" data-col="net"><button type="button"><span class="sort-label">Network</span></button></th></tr></thead>
       <tbody id="world-rows"></tbody>
     </table></div></div>
-    <p class="small running-text table-legend" id="world-legend">A dash: no institute yet. Known activity: published work or joint testing found, dated by the first known item.</p>
+    <p class="small running-text table-legend" id="world-legend">A dash means no institute yet. Under Known activity, "since" is the date of the earliest published work or joint testing we found.</p>
     <div class="section-foot"><div class="section-foot-actions"><details class="download-menu" id="world-download"><summary class="section-dl ico i-dl" aria-label="Download" data-tip="Download: this view as CSV, or the full dataset"><span class="control-label vh">Download</span></summary><div class="popover"><button type="button" id="world-csv">This view (CSV)</button><a href="#data">Full dataset…</a></div></details></div></div>
   </div></section>
   </div>
@@ -2878,9 +2878,9 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     states.forEach(function (j) { row.appendChild(statusSwatch(j.status)); }); // no tips: the list below names each member (Tooltip cues)
     return row;
   }
-  var ACCESS_SCOPE = "Privileged access to leading developers' models counts only where published sources confirm it.";
+  var ACCESS_SCOPE = "Privileged access to leading developers' models counts only where a published source confirms it.";
   var PRIVILEGED_HELP = "Privileged access means access before public release, or with safeguards reduced or removed.";
-  var RECHECK_NOTE = "Every state has a planned re-check date, sooner where a decision is pending; the dates are in the downloads."; // owner decision 24 Oct
+  var RECHECK_NOTE = "Every state has a planned re-check date, earlier where a decision is pending. The dates are in the downloads."; // owner decision 24 Oct
   var SETUP_UNKNOWN = "Legal form not published";
   var PER_PERSON_TIP = "Annual budget divided by population. For scale only, since budgets cover different work and costs differ between states.";
   var STATE_DL = "JSON, for scripts and research";
@@ -3965,7 +3965,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     // The EU is not a state: its own entry leads Europe, state by state and is in no status group or count.
     d.jurisdictions.filter(function (j) { return j.kind === "supranational"; }).forEach(function (j) {
       var group = el("div", "eu-level"), head = el("div", "eu-head"), heading = el("h3", null, "EU level"); head.appendChild(heading); group.appendChild(head);
-      head.appendChild(info("The EU AI Office tests the most capable general-purpose models for all EU members, alongside the national institutes. As the EU is not a state, it is not counted among the states.", "eu-scope"));
+      head.appendChild(info("The EU AI Office tests the most capable general-purpose models for all EU members, alongside the national institutes. State counts do not include the EU.", "eu-scope"));
       var cards = el("div", "cards"); cards.appendChild(instituteCard(j, j.institute_id ? I[j.institute_id] : null, S, m, true));
       group.appendChild(cards); $("entries").appendChild(group);
     });
@@ -4016,10 +4016,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         how: "We read each institute's founding, legal and plan texts and its own published work, and recorded a function only where a quote meets that function's test. {active}: a public text reports the institute doing it. {assigned}: a government text gives it the function. Last searched for every function: {date}. Each institute's values are in functions.csv and claims.csv under {data}.",
         since: "'Since' after active is the date of the oldest published text in which we found this work. We leave the date out when we know of older work that we have not added yet.",
         data: "Data", caption: "Functions by institute", institute: "Institute", scroll_hint: "Scrolls sideways",
-        established: "Established", not_found: "not found", blank_legend: "Blank: no public text found; it may still be done", not_coded: "not yet coded",
+        established: "Established", not_found: "not found", blank_legend: "Blank: not found in public texts, which may not cover all of an institute's work", not_coded: "not yet coded",
         provisional: "The list of functions is provisional.",
         view_grid: "All {count} functions", view_grouped: "By group",
-        show: "{country}, {institute}: show functions", phone_not_found: "No public text found; it may still be done",
+        show: "{country}, {institute}: show functions", phone_not_found: "Not found in public texts, which may not cover all of an institute's work",
         not_found_group: "Not found", phone_not_coded: "Functions not yet coded."
       };
       var names = { activity: ACTIVITY_WORDS.active, mandate: ACTIVITY_WORDS.assigned, both: ACTIVITY_WORDS.active, not_found: FN_COPY.not_found, not_coded: FN_COPY.not_coded };
@@ -4902,7 +4902,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     $("fund-rows").addEventListener("keydown", function (event) { if (event.key === "Escape" && fundOpen && !event.defaultPrevented) { event.preventDefault(); closeFund(true); } });
     // Reference year: the calendar year of the data date (dataset.method, Annual funding).
     var refYear = m.as_of.slice(0, 4);
-    $("fund-chart-h").textContent = "Established institutes only; planned and proposed ones are in their own records. Budget bars compare adopted or announced whole-institute funding for a year overlapping " + refYear + ". Staff bars show dated totals; dates and qualifications differ."; $("ref-year").textContent = refYear;
+    $("fund-chart-h").textContent = "Established institutes only; planned and proposed ones are in their cards. Budget bars compare adopted or announced funding for the whole institute, for a year overlapping " + refYear + ". Staff bars show dated totals; the dates differ, and so does who each total includes."; $("ref-year").textContent = refYear;
     // The rate year comes from the cited rates; the build checks that every row shares one period.
     $("fx-year").textContent = m.exchange_rates.map(function (r) { return r.period.start.slice(0, 4); })[0];
 

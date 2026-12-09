@@ -79,7 +79,7 @@ def functions():
     <td data-code="foresight" data-value="not_found"><span class="vh">not found</span></td>
     <td data-code="incidents" data-value="not_found"><span class="vh">not found</span></td><td class="fn-pad" aria-hidden="true"></td></tr>
     </tbody></table></div>
-    <ul class="fn-legend fn-desktop-only" role="list"><li data-value="activity">Active</li><li data-value="mandate">Assigned</li><li data-value="not_found">Blank: no public text found; it may still be done</li><li data-value="not_coded">not yet coded</li></ul>
+    <ul class="fn-legend fn-desktop-only" role="list"><li data-value="activity">Active</li><li data-value="mandate">Assigned</li><li data-value="not_found">Blank: not found in public texts, which may not cover all of an institute's work</li><li data-value="not_coded">not yet coded</li></ul>
     <div class="section-foot"><details class="more quiet prose-panel fn-how"><summary>How this is coded</summary>
     <p class="small fn-use fn-desktop-only">Select a mark to see the quote and source.</p>
     <p class="small fn-use fn-phone-only">Select a country to see its functions, then a function for its quote and source.</p>
@@ -202,8 +202,8 @@ def test_function_rows_order_by_year_then_name_then_id(functions):
     ('<span class="fn-name">testing</span>', '<span class="fn-name">Zulu Institute</span>', "summary facts"),
     ('<div id="functions-table">', '<div id="functions-table"><p>It does this (active).</p>', "status word alone in parentheses"),
     ('<div id="functions-table">', '<div id="functions-table"><p class="fn-blank">Old caveat.</p>', "obsolete lede or blank"),
-    ('Blank: no public text found; it may still be done', 'Blank: no public text found', "legend differs"),
-    ('Blank: no public text found; it may still be done', 'Blank: it may still be done', "legend differs"),
+    ("Blank: not found in public texts, which may not cover all of an institute's work", 'Blank: no public text found', "legend differs"),
+    ("Blank: not found in public texts, which may not cover all of an institute's work", 'Blank: it may still be done', "legend differs"),
     ('The list of functions is provisional.', '', "provisional line"),
     ('<tbody>', '<tbody><tr class="fn-detail-row"><td>We tested model X.</td></tr>', "quote was pre-rendered"),
 ])
@@ -360,7 +360,7 @@ def functions_phone(functions):
     <div class="fn-phone-block"><h3>Not yet established</h3><ul role="list"><li data-institute="a">
     <button type="button" class="fn-phone-row" aria-label="Alpha, Alpha Institute: show functions" aria-expanded="false" aria-controls="fn-phone-detail-a"></button><span class="fn-phone-country" aria-hidden="true">Alpha</span><span class="fn-pips" aria-hidden="true"><span class="fn-mark fn-activity fn-pip" aria-hidden="true"></span><span class="fn-mark fn-activity fn-pip" aria-hidden="true"></span></span><span class="fn-pips" aria-hidden="true"><span class="fn-mark fn-not_coded fn-pip" aria-hidden="true"></span><span class="fn-mark fn-not_found fn-pip" aria-hidden="true"></span><span class="fn-mark fn-not_found fn-pip" aria-hidden="true"></span></span>
     </li></ul></div></div>
-    <ul class="fn-legend fn-phone-only" role="list"><li data-value="activity"><span class="fn-mark fn-activity fn-pip" aria-hidden="true"></span>Active</li><li data-value="mandate"><span class="fn-mark fn-mandate fn-pip" aria-hidden="true"></span>Assigned</li><li data-value="not_found"><span class="fn-mark fn-not_found fn-pip" aria-hidden="true"></span>No public text found; it may still be done</li><li data-value="not_coded"><span class="fn-mark fn-not_coded fn-pip" aria-hidden="true"></span>not yet coded</li></ul>
+    <ul class="fn-legend fn-phone-only" role="list"><li data-value="activity"><span class="fn-mark fn-activity fn-pip" aria-hidden="true"></span>Active</li><li data-value="mandate"><span class="fn-mark fn-mandate fn-pip" aria-hidden="true"></span>Assigned</li><li data-value="not_found"><span class="fn-mark fn-not_found fn-pip" aria-hidden="true"></span>Not found in public texts, which may not cover all of an institute's work</li><li data-value="not_coded"><span class="fn-mark fn-not_coded fn-pip" aria-hidden="true"></span>not yet coded</li></ul>
     </div></section>'''
     return data, html
 
@@ -564,8 +564,8 @@ assert.equal(normal.children[1].className,'quote');
     ('class="fn-mark fn-not_found fn-pip"', 'class="fn-mark fn-activity fn-pip"', "pip mark differs"),
     ('class="fn-mark fn-activity fn-pip"', 'class="fn-mark fn-both fn-pip"', "pip mark differs"),
     ('class="fn-mark fn-activity fn-pip"', 'class="fn-mark fn-activity fn-mandate fn-pip"', "pip mark differs"),
-    ('No public text found; it may still be done</li>', 'No public text found</li>', "legend label/mark"),
-    ('No public text found; it may still be done</li>', 'It may still be done</li>', "legend label/mark"),
+    ("Not found in public texts, which may not cover all of an institute's work</li>", 'No public text found</li>', "legend label/mark"),
+    ("Not found in public texts, which may not cover all of an institute's work</li>", 'It may still be done</li>', "legend label/mark"),
 ])
 def test_functions_phone_structure_rejects_mutations(functions_phone, old, new, finding):
     data, html = functions_phone
