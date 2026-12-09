@@ -10241,8 +10241,10 @@ def check_format_output(html: str, data: dict, cases: list[dict]) -> list[str]:
                     f"format fixture {jid}: undisplayed Since date leaked into All view"
                 )
             continue
-        funding = soup.select_one(f'.fund-detail[data-j="{jid}"]')
-        if not card or not table or not funding:
+        # Focused per chart (owner, 9 Dec 2026): funding records in the Budget fold, staff records in the Staff fold.
+        funding = soup.select_one(f'.fund-detail[data-j="{jid}"][data-chart="budget"]')
+        staff_fold = soup.select_one(f'.fund-detail[data-j="{jid}"][data-chart="staff"]')
+        if not card or not table or not funding or not staff_fold:
             errors.append(f"format fixture {jid}: a view is missing")
             continue
         values = {
@@ -10299,9 +10301,9 @@ def check_format_output(html: str, data: dict, cases: list[dict]) -> list[str]:
             )
         if "technical" in case and not any(
             case["technical"].replace(" · ", " ") in prose(p).replace(" · ", " ")  # a record's qualifiers may be separated by space alone
-            for p in funding.select('[data-record="staff"]')
+            for p in staff_fold.select('[data-record="staff"]')
         ):
-            errors.append(f"format fixture {jid}: latest technical-only record is lost (shown: {[prose(p) for p in funding.select('[data-record=staff]')]})")
+            errors.append(f"format fixture {jid}: latest technical-only record is lost (shown: {[prose(p) for p in staff_fold.select('[data-record=staff]')]})")
         records = [prose(p.select_one(".funding-native") or p) for p in funding.select('[data-record="funding"]')]
         if case.get("annual_once") and (
             not records
