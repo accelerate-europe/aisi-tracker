@@ -3499,8 +3499,15 @@ FIGURES_PUBLISHED = "Published by {n} of the {counted} established institutes: {
 FIGURES_LEFT_ONE = " {names}'s budget is {reason}, so it is not compared."
 FIGURES_LEFT_MANY = " The budgets of {names} are {reasons}, so they are not compared."
 FIGURES_LEFT_MIXED = " The budgets of {names} are not compared."
-FIGURES_REASONS = {"proposal": ("a proposal", "proposals"), "one_off": ("a one-off amount", "one-off amounts"), "no_rate": ("an amount without a euro rate", "amounts without a euro rate"), "other": ("not for the reference year", "not for the reference year")}
+FIGURES_REASONS = {"proposal": ("a proposal", "proposals"), "one_off": ("a one-off amount", "one-off amounts"), "no_rate": ("an amount without a euro rate", "amounts without a euro rate"), "other": ("an amount for another period", "amounts for other periods")}
 FIGURE_BOUND_WORDS = re.compile(r"~|\b(up to|at least|about|nearly|more than|less than)\b", re.I)
+
+
+def expected_not_compared(shown, data):
+    """Why a shown Budget has no bar, held here independently of display.budget_not_compared: a one-off sum first (it is
+    never a year's budget), then no euro rate, then a proposal, else another period."""
+    rated = shown.get("currency") == "EUR" or shown.get("currency") in {r["currency"] for r in data["dataset"]["exchange_rates"]}
+    return "one_off" if shown.get("kind") == "one_off" else "no_rate" if not rated else "proposal" if shown.get("commitment") == "proposed" else "other"
 
 
 def figure_rounding(qualifier):
@@ -3528,9 +3535,7 @@ def check_figures_row(soup, data: dict) -> list[str]:
             counted.append(inst["jurisdiction_id"])
             shown = display["funding_records"].get(display.get("budget")) if display.get("budget") else None
             if shown and not display.get("comparison_funding"):
-                # Held here independently: a one-off sum first (it is never a year's budget), then no euro rate, then a proposal.
-                rated = shown.get("currency") == "EUR" or shown.get("currency") in {r["currency"] for r in data["dataset"]["exchange_rates"]}
-                reason = "one_off" if shown.get("kind") == "one_off" else "no_rate" if not rated else "proposal" if shown.get("commitment") == "proposed" else "other"
+                reason = expected_not_compared(shown, data)
                 left.append((FIGURE_NAMES.get(inst["jurisdiction_id"], jurisdictions[inst["jurisdiction_id"]]["name"]), reason))
         elif (funding and funding.get("eur_per_year_est") is not None) or (staff and staff.get("total") is not None):
             unestablished.append(inst["id"])
@@ -8310,6 +8315,8 @@ def check_no_rate_amounts(html, data: dict) -> list[str]:
             amounts = soup.select(f'.funding-record[data-record-id="{identity}"] .budget-amount')
             if institute["id"] not in EXPECTED_ONE_OFF_ONLY:  # a One-off only cell shows no amount (check_budget_output)
                 amounts += soup.select(f'.budget-value[data-funding-id="{identity}"] .budget-amount')
+            elif institute.get("status") != "established":
+                continue  # no opened record outside the Funding chart, so its one-off sum is in the downloads only (owner, 9 Dec 2026)
             if not amounts:
                 errors.append(f"{identity}: {currency} amount is not shown")
             for amount in amounts:
@@ -10349,7 +10356,10 @@ def check_budget_output(html, data, expected=None):
             if wanted is None and node and not node.select_one(".missing"):
                 errors.append(f"{jid}: {view} Budget must be Not published")
             if identity in EXPECTED_ONE_OFF_ONLY:
-                if selected is None or selected.get_text(" ", strip=True) != ONE_OFF_ONLY_LABEL:
+                words = copy.deepcopy(selected) if selected else None
+                for cites in words.select(".cites") if words else []:
+                    cites.decompose()
+                if words is None or words.get_text(" ", strip=True) != ONE_OFF_ONLY_LABEL:
                     errors.append(f"{jid}: {view} Budget must read {ONE_OFF_ONLY_LABEL!r}, with no figure or qualifiers: its only figure is a one-off sum")
             else:
                 if selected and (not selected.select_one(".budget-amount") or not selected.select_one(".budget-qualifiers")):
@@ -10567,8 +10577,10 @@ def check_funding_outside(html, data: dict, *, saved: bool = False) -> list[str]
             for name in line.select(".fund-name"):
                 iid = str(name.get("data-institute"))
                 record = next((r for r in by_id.get(iid, {}).get("funding", []) if r["id"] == EXPECTED_BUDGET_IDS.get(iid)), {})
-                if kind == "budget" and record.get("kind") == "one_off" and "(one-off amount)" not in name.get_text():
-                    errors.append(f"{iid}: Not compared must identify the one-off amount")
+                # The figures note's words, without the article: one wording for both (sweep finding 8).
+                words = re.sub(r"^an? ", "", FIGURES_REASONS[expected_not_compared(record, data)][0]) if kind == "budget" and record else None
+                if words and f"({words})" not in name.get_text():
+                    errors.append(f"{iid}: Not compared must give the reason {words!r}, as the figures note does")
     errors += funding_coverage_errors(coverage, data)
     download = soup.select_one('#funding-download a[href="data/funding.csv"], a#funding-download[href="data/funding.csv"]')
     guidance = soup.select_one("#funding-download")

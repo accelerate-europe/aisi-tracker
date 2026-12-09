@@ -139,7 +139,7 @@ def live_data(rows=None):
 
 # Hand-worked from live_rows (euro amounts the records state, so three figures and no ~): budgets but the highest run 5,993,971 to 8,849,690 (a ceiling, so up): EUR 6-9m; staff 29 to 38.
 BUDGET_NOTE = ("Published by 5 of the 7 established institutes: Australia EUR 5.99m, Canada EUR 6.33m, Korea EUR 8.02m, US up to EUR 8.85m, UK EUR 105m."
-               " Japan's budget is not for the reference year, so it is not compared.")
+               " Japan's budget is an amount for another period, so it is not compared.")
 STAFF_NOTE = "Published by 5 of the 7 established institutes: Australia 29, Japan 31, US 34, Korea 38, UK 243."
 
 
@@ -577,7 +577,7 @@ def test_figures_row_gate_counts_tiles_and_established_inputs():
 
 
 @pytest.mark.parametrize(("left", "sentence"), [
-    ([("JP", "annual", "adopted")], " Japan's budget is not for the reference year, so it is not compared."),
+    ([("JP", "annual", "adopted")], " Japan's budget is an amount for another period, so it is not compared."),
     ([("JP", "one_off", "adopted"), ("FR", "one_off", "adopted")], " The budgets of France and Japan are one-off amounts, so they are not compared."),
     ([("JP", "annual", "proposed"), ("FR", "one_off", "adopted")], " The budgets of France and Japan are not compared."),
     # A one-off sum comes first, even as a proposal without a euro rate: its cell reads One-off only.

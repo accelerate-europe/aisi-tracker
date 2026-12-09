@@ -980,6 +980,7 @@ function info(text,id){notes[id]=text;return el('button');}
         + "const J=" + json.dumps(jurisdictions) + ";\n"
         + "const d={institutes:" + json.dumps(institutes) + "};\n"
         + "const m={display:{counts:{budget:" + json.dumps(budget) + "}}};\n"
+        + next(line for line in source.splitlines() if line.startswith("  var NOT_COMPARED_WORDS = ")) + "\n"
         + block
         + "\nconsole.log(JSON.stringify(notes['figures-scope']));"
     )

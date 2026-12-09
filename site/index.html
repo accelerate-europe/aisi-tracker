@@ -2408,6 +2408,9 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // A one-off sum is never a year's budget: where it is the only figure, the cell reads One-off only, with no figure, and
   // the sum and its qualifiers stay in the opened record (display.py budget_not_compared; owner, 9 Dec 2026).
   var ONE_OFF_ONLY = "One-off only";
+  // Why a shown Budget has no bar, one set of words for the figures note and the Funding chart's Not compared line, keyed
+  // by display.budget_not_compared: [singular with its article, plural] (sweep finding 8).
+  var NOT_COMPARED_WORDS = { one_off: ["a one-off amount", "one-off amounts"], no_rate: ["an amount without a euro rate", "amounts without a euro rate"], proposal: ["a proposal", "proposals"], other: ["an amount for another period", "amounts for other periods"] };
   function oneOffOnly(inst) { return inst.display.budget_not_compared === "one_off"; }
   function budgetText(fu, inst) { return oneOffOnly(inst) ? ONE_OFF_ONLY : [shownAmount(fu, fu.display.value)].concat(fu.display.qualifiers).join("; "); }
   function budgetValue(fu, inst) {
@@ -4499,15 +4502,14 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         t.appendChild(b); t.appendChild(span); box.appendChild(t);
       }
       // Budgets shown on a card but not compared (dataset.method annual-funding) are named with the card's reason.
-      var REASON = { proposal: ["a proposal", "proposals"], one_off: ["a one-off amount", "one-off amounts"], no_rate: ["an amount without a euro rate", "amounts without a euro rate"], other: ["not for the reference year", "not for the reference year"] };
       var left = counted.filter(function (i) { return i.display.budget_not_compared; }).map(function (i) {
         return { name: short(i.jurisdiction_id), reason: i.display.budget_not_compared }; // one rule with the cell and the chart (display.py budget_not_compared)
       });
       var names = left.map(function (r) { return r.name; }), same = left.every(function (r) { return r.reason === left[0].reason; });
       var list = names.length > 1 ? names.slice(0, -1).join(", ") + " and " + names[names.length - 1] : names[0];
       var notCompared = !left.length ? ""
-        : left.length === 1 ? " " + list + "'s budget is " + REASON[left[0].reason][0] + ", so it is not compared."
-        : " The budgets of " + list + " are " + (same ? REASON[left[0].reason][1] + ", so they are not compared." : "not compared.");
+        : left.length === 1 ? " " + list + "'s budget is " + NOT_COMPARED_WORDS[left[0].reason][0] + ", so it is not compared."
+        : " The budgets of " + list + " are " + (same ? NOT_COMPARED_WORDS[left[0].reason][1] + ", so they are not compared." : "not compared.");
       if (c.budget) fig(c.budget, "typical annual budget, where published.", "figures-scope", notCompared);
       if (c.headcount) fig(c.headcount, "typical staff, where published.", "staff-scope");
     })();
@@ -4877,7 +4879,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       if (kind === "budget") {
         // The cell's rule (display.py budget_not_compared); a compared record without a scaled amount has no reason there.
         var reason = i.display.budget_not_compared || (record.currency !== "EUR" && !RATES[record.currency] ? "no_rate" : "other");
-        return { one_off: "one-off amount", no_rate: "amount without a euro rate", proposal: "proposal", other: "amount for another period" }[reason];
+        return NOT_COMPARED_WORDS[reason][0].replace(/^an? /, ""); // the figures note's words, without the article
       }
       if (record.total != null) return "undated total";
       if (record.technical != null) return "technical staff";
