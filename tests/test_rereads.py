@@ -223,3 +223,61 @@ def test_monitor_writes_the_file(tmp_path):
     assert monitor.main(["--data", str(data), "--directory", str(tmp_path / "store"), "--checks", str(checks),
                          "--rereads", "--rereads-out", str(out)]) == 0
     assert json.loads(out.read_text())["sources"]["s1"][QA]["last_found"] == "2026-10-10"
+
+
+def test_changes_counts_transitions_between_exports():
+    old = file(a=entry("confirmed"), b=entry("confirmed"), c=entry("blocked_or_failed", "2026-11-01"), d=entry("confirmed"))
+    old["sources"]["s2"] = {"x": entry("source_gone", "2026-11-01")}
+    new = file(a=entry("quote_gone", "2026-12-18"), b=entry("blocked_or_failed", "2026-12-18"), c=entry("confirmed"),
+               e=entry("blocked_or_failed", "2026-12-18"))
+    new["sources"]["s2"] = {"x": entry("confirmed")}
+    new["sources"]["s3"] = {"y": entry("source_gone", "2026-12-18")}
+    assert rereads.changes(old, new) == [
+        "Re-read export: checked to 2026-12-18, 6 quotes in 3 sources",
+        "Since data/rereads.json (checked to 2026-12-18): 1 quote newly not found, 1 source newly offline, 1 back online",
+        "1 quote newly not re-readable (2 in all), 1 readable again; 2 hashes added, 1 dropped",
+    ]
+
+
+def test_changes_counts_only_found_quotes_as_recoveries():
+    old = file(a=entry("blocked_or_failed", "2026-11-01"))
+    old["sources"]["s2"] = {"x": entry("source_gone", "2026-11-01")}
+    new = file(a=entry("source_gone", "2026-12-18"))
+    new["sources"]["s2"] = {"y": entry("blocked_or_failed", "2026-12-18")}
+    since, access = rereads.changes(old, new)[1:]
+    assert since.endswith("1 source newly offline, 0 back online")
+    assert access.startswith("0 quotes newly not re-readable (1 in all), 0 readable again")
+
+
+def test_outside_links_are_what_the_page_links_except_saved_sources():
+    from scripts.outside_links import outside_links
+    data = {"sources": [{"id": "s1", "url": "https://a.org/", "archive_url": "https://web.archive.org/web/1/https://a.org/"},
+                        {"id": "s2", "url": "https://b.org/"}],
+            "institutes": [{"id": "i1", "website": "https://b.org/"}, {"id": "i2", "website": "https://c.org/"}],
+            "dataset": {"repository": "https://github.com/o/r", "doi": "10.1/x"}}
+    page = '<a href="https://d.org/?a=1&amp;b=2">x</a> <a href="https://aisi.accelerate-europe.org/method.html">m</a>'
+    assert [(link["url"], link["kind"], link["of"]) for link in outside_links(data, page)] == [
+        ("https://c.org/", "website", ["i2"]),
+        ("https://d.org/?a=1&b=2", "page", ["page"]),
+        ("https://doi.org/10.1/x", "page", ["page"]),
+        ("https://github.com/o/r/blob/main/data/aisi.json", "page", ["page"]),
+        ("https://github.com/o/r/issues/new?template=correction.yml", "page", ["page"]),
+        ("https://web.archive.org/web/1/https://a.org/", "archive", ["s1"]),
+    ]
+
+
+def test_a_link_is_unreachable_from_its_second_failed_check_in_a_row():
+    link = {"url": "https://x.org/", "kind": "website", "of": ["i1"]}
+    def checks(*classes):
+        rows = [{"url": link["url"], "checked": f"2026-12-{day:02d}T04:00:00Z", "class": c} for day, c in enumerate(classes, 1)]
+        return rereads.export_links([link], rows)[link["url"]]
+    assert checks("reached", "gone")["state"] == "reachable"
+    assert checks("reached", "gone", "blocked", "failed") == {
+        "kind": "website", "of": ["i1"], "state": "unreachable", "since": "2026-12-04", "last_reached": "2026-12-01",
+        "last_attempt": "2026-12-04"}
+    assert checks("gone", "gone", "reached")["state"] == "reachable"
+    assert checks("gone", "reached", "gone")["state"] == "reachable"
+    assert checks("blocked", "gone")["state"] == "unconfirmed"  # never reached
+    same_day = [{"url": link["url"], "checked": f"2026-12-01T0{hour}:00:00Z", "class": "gone"} for hour in (4, 5)]
+    assert rereads.export_links([link], same_day)[link["url"]]["state"] == "unconfirmed"  # a re-check the same day
+    assert rereads.export_links([link], []) == {}

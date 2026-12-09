@@ -34,7 +34,10 @@ class Run:
         self.data_path = tmp_path / "data.json"
         self.checks = tmp_path / "checks"
         self.report = tmp_path / "report"
+        self.page = tmp_path / "page.html"  # the page whose outside links are checked: none unless a test adds them
+        self.page.write_text("")
         self.responses = {"direct": 403, "headless": 403, "jina": 403, "wayback": None}
+        self.url_responses = {}  # a response for one URL, before its route's
         self.calls, self.browsers, self.digests = [], [], []
         self.on_fetch = None
         self.busy = False
@@ -73,7 +76,7 @@ class Run:
                 }}
                 response = {"body": json.dumps({"archived_snapshots": capture}).encode(), "content_type": "application/json"}
             else:
-                response = self.responses[route]
+                response = self.url_responses.get(url, self.responses[route])
             return self.write_response(fetcher.entry(url), url, route, response)
 
         def browser(urls, out, **kwargs):
@@ -111,7 +114,7 @@ class Run:
     def run(self, *extra):
         return monitor.main([
             "--data", str(self.data_path), "--directory", str(self.store),
-            "--checks", str(self.checks), "--report", str(self.report), "--workers", "1", *extra,
+            "--checks", str(self.checks), "--report", str(self.report), "--workers", "1", "--page", str(self.page), *extra,
         ])
 
     def rows(self):
@@ -546,6 +549,7 @@ def test_signal_cancels_pending_sources_and_resume_keeps_written_rows(tmp_path, 
     run.responses["direct"] = OLD
     def interrupt(route, url):
         if url.endswith("/1"):
+            (run.report / "rereads.json").write_text("{}")  # another run's export, written after this one began
             os.kill(os.getpid(), signum)
             time.sleep(0.05)
     run.on_fetch = interrupt
@@ -554,16 +558,48 @@ def test_signal_cancels_pending_sources_and_resume_keeps_written_rows(tmp_path, 
     first, = run.rows()
     assert first["source_id"] == "src0"
     assert run.digests[0]["interrupted"] and not run.digests[0]["complete"]
+    assert not (run.report / "rereads.json").exists()
+    assert run.digests[0]["export"]["lines"] == ["Re-read export not written: the run is not complete"]
     run.on_fetch = None
     assert run.resume("--digest") == 0
     assert len(run.rows()) == 5
+    assert run.digests[1]["export"]["written"] and (run.report / "rereads.json").is_file()
     assert [r for r in run.rows() if r["source_id"] == "src0"] == [first]
 
 
 def test_deadline_stops_new_fetches(run):
+    run.report.mkdir()
+    (run.report / "rereads.json").write_text("{}")  # an earlier run's export
     assert run.run("--deadline-hours", "0", "--digest") == 1
     assert not run.calls and not run.rows()
     assert run.digests[0]["error"] == "deadline" and run.digests[0]["interrupted"]
+    assert not (run.report / "rereads.json").exists()
+    assert "Re-read export not written: the run is not complete" in monitor_digest.build(run.digests[0])[1]
+
+
+def test_complete_run_writes_the_export_beside_its_report(run):
+    run.responses["direct"] = OLD
+    assert run.run("--digest") == 0
+    replay = run.root / "replay.json"
+    assert run.run("--rereads", "--rereads-out", str(replay)) == 0
+    assert (run.report / "rereads.json").read_bytes() == replay.read_bytes()
+    first, since, hashes = run.digests[0]["export"]["lines"]
+    assert first.startswith("Re-read export: checked to 20") and first.endswith("2 quotes in 1 source")
+    assert hashes.endswith("2 hashes added, 0 dropped")
+    assert since in (run.report / "monitor.md").read_text() and since in monitor_digest.build(run.digests[0])[1]
+    assert run.events()[-2]["export"] == str(run.report / "rereads.json")
+
+
+def test_failed_export_write_is_saved_in_the_report(run, monkeypatch):
+    run.responses["direct"] = OLD
+    def full(path, text):
+        raise OSError("disk full")
+    monkeypatch.setattr(monitor, "write_atomic", full)
+    assert run.run("--digest") == 1
+    assert not (run.report / "rereads.json").exists()
+    saved = json.loads((run.report / "monitor.json").read_text())
+    assert saved["export"] == {"written": False, "lines": ["Re-read export not written: disk full"]}
+    assert run.digests[0]["export"] == saved["export"] and "disk full" in run.digests[0]["error"]
 
 
 def test_unexpected_error_sends_error_digest(run, monkeypatch):
@@ -1036,3 +1072,85 @@ def test_response_index_follows_the_direct_cache_override_and_resume(run):
     assert run.resume("--cache", str(cache)) == 0
     entry = json.loads((run.report / "responses.json").read_text())["src0"]
     assert entry["cache"]["direct"] == str(cache / hashlib.sha256(URL.encode()).hexdigest())
+
+
+
+def test_report_stage_holds_the_report_lock_and_a_failed_report_has_no_export(run, monkeypatch):
+    run.responses["direct"] = OLD
+    held = []
+    save = monitor.save_report
+    def checked_save(args, *rest):
+        with pytest.raises(RuntimeError, match="run already active"):
+            with monitor.file_lock(run.report / "report.lock", blocking=False):
+                pass
+        held.append(True)
+        save(args, *rest)
+        raise OSError("report folder full")  # monitor.json is saved; monitor.md is not
+    monkeypatch.setattr(monitor, "save_report", checked_save)
+    assert run.run("--digest") == 1
+    assert held and not (run.report / "rereads.json").exists()
+    saved = json.loads((run.report / "monitor.json").read_text())
+    assert not saved["export"]["written"] and saved["error"] == "report folder full"
+    assert not run.digests[0]["export"]["written"]
+
+def test_failed_report_event_leaves_no_export(run, monkeypatch):
+    run.responses["direct"] = OLD
+    event = monitor.CheckLog.event
+    def failing(self, run_id, name, **fields):
+        if name == "report_written":
+            raise OSError("journal full")
+        event(self, run_id, name, **fields)
+    monkeypatch.setattr(monitor.CheckLog, "event", failing)
+    assert run.run() == 1
+    assert not (run.report / "rereads.json").exists()
+    assert not json.loads((run.report / "monitor.json").read_text())["export"]["written"]
+
+
+LINK = "https://example.org/partner"
+
+
+def test_outside_links_are_checked_after_the_sources_and_exported(run, monkeypatch):
+    run.page.write_text(f'<a href="{LINK}">Partner</a>')
+    run.responses["direct"] = OLD
+    run.url_responses[LINK] = 404
+    assert run.run("--digest") == 0
+    link, = monitor.CheckLog(run.checks).read("links")
+    assert (link["url"], link["kind"], link["class"], link["reason"]) == (LINK, "page", "gone", "HTTP 404")
+    assert not [p for p in run.report.rglob("*") if p.is_file() and "links" in p.parts]  # no copy kept
+    assert run.digests[0]["links"] == {"total": 1, "checked": 1, "reached": 0, "refused": 0}
+    assert "Outside links checked: 1 of 1; reached 0, refused 0, failed 1" in monitor_digest.build(run.digests[0])[1]
+    export = json.loads((run.report / "rereads.json").read_text())
+    assert export["links"][LINK]["state"] == "unconfirmed"  # one failed check is not enough, and it was never reached
+    monkeypatch.setattr(monitor, "utc_now", lambda: "2099-01-08T04:00:00Z")  # the next week
+    # --failed-only checks the link again and no source (the source was reached).
+    other = "https://example.org/never-checked"  # a link without a check is not a failed one
+    run.page.write_text(f'<a href="{LINK}">Partner</a> <a href="{other}">Other</a>')
+    assert run.run("--failed-only") == 0
+    assert [r["url"] for r in monitor.CheckLog(run.checks).read("links")] == [LINK, LINK]
+    assert len(run.rows()) == 1
+    export = json.loads((run.report / "rereads.json").read_text())
+    assert export["links"][LINK]["state"] == "unreachable"
+    replay = run.root / "replay.json"
+    assert run.run("--rereads", "--rereads-out", str(replay)) == 0
+    assert replay.read_bytes() == (run.report / "rereads.json").read_bytes()
+
+
+def test_deadline_in_the_link_pass_leaves_the_run_complete(run, monkeypatch):
+    run.page.write_text(f'<a href="{LINK}">Partner</a>')
+    run.responses["direct"] = OLD
+    def deadline(link, fetcher, control):
+        control.deadline = 0
+        control.check()
+    monkeypatch.setattr(monitor, "link_result", deadline)
+    assert run.run("--digest") == 0
+    assert run.digests[0]["complete"] and run.digests[0]["links"] == {"total": 1, "checked": 0, "reached": 0, "refused": 0}
+    assert run.digests[0]["export"]["written"] and not monitor.CheckLog(run.checks).read("links")
+
+
+def test_a_challenge_page_does_not_reach_a_link(run):
+    run.page.write_text(f'<a href="{LINK}">Partner</a>')
+    run.responses["direct"] = OLD
+    run.url_responses[LINK] = {"body": b"<html>x</html>", "status": "login_or_challenge"}
+    assert run.run() == 0
+    link, = monitor.CheckLog(run.checks).read("links")
+    assert (link["class"], link["reason"]) == ("blocked", "login_or_challenge")
