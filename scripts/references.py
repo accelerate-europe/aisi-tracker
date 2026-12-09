@@ -39,6 +39,12 @@ def excerpt_identity(excerpt):
     ).hexdigest()
 
 
+def span_language(span, source, sources):
+    """A quoted span's language: its own `language` where given, else that of the source whose copy holds it."""
+    holder = sources.get(span["source_id"], {}) if "source_id" in span else source
+    return span.get("language") or holder.get("language")
+
+
 def excerpt_spans(excerpt):
     """The excerpt's text and anchors in its own copy (docs/design/claims-1.1.md, section 4)."""
     return [excerpt["text"], *(a["text"] for a in excerpt.get("anchors", []) if "source_id" not in a)]

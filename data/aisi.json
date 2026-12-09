@@ -5,7 +5,7 @@
     "description": "Which states have an AI Security Institute (AISI), covering all 193 UN member states plus Taiwan and the EU AI Office, with funding, staff and leadership where published. Every record cites its sources.",
     "definition": "We count a body as an AI Security Institute (AISI) if a national government or an international organisation, such as the EU, has tasked it with testing general-purpose or frontier AI models for their capabilities and risks, or has named it its AI safety institute or its AI security institute. Being a regulator, certification body or cyber security agency is not enough on its own.",
     "definition_short": "A body that a government, or the EU, has tasked with testing advanced AI models for their risks, or has named its AI safety or AI security institute.",
-    "version": "1.4.1-dev",
+    "version": "1.5.0-dev",
     "as_of": "2026-12-08",
     "license": "CC BY 4.0",
     "license_note": "The licence covers our own compilation, text and data. Quotations from sources remain with their rights holders.",
@@ -1638,7 +1638,7 @@
         "subject": "au-aisi",
         "metric": "annual funding",
         "unit": "AUD",
-        "period": "From 2029-30 (ongoing)",
+        "period": "from 2029-30 (ongoing)",
         "scope": "announced annual nominal amount; not expenditure",
         "source_ids": [
           "au-myefo-2025-26"
@@ -8796,7 +8796,7 @@
       "kind": "supranational",
       "europe_scope": false,
       "institute_id": "eu-ai-office",
-      "summary": "The EU AI Office evaluates general-purpose AI models with systemic risk for all 27 member states.",
+      "summary": "The EU AI Office is tasked with developing tools to evaluate general-purpose AI models, in particular very large models with systemic risks, and with conducting evaluations.",
       "next_check": {
         "date": "2027-04-16",
         "reason": "Routine full re-check of an institute record, every six months."
@@ -17491,6 +17491,10 @@
           {
             "date": "2026-11-09",
             "scope": "Checked the Government Gazette after the 5 November 2026 general election, up to No. 57 of 6 November 2026: no new assignment of AI policy and no commencement notice for the Digital Transformation Agency Act. Partial check; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-09",
+            "scope": "Checked the Government Gazette after the November 2026 election: Nos. 57 and 62 in full and the first parts of Nos. 59 and 61 hold no notice assigning AI policy or digital transformation; Nos. 58 and 60 could not be opened. Searched in English for a Grenadian body for AI safety, AI security or the testing of AI models; none was found. Partial check; the last full-check date is unchanged."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -17532,6 +17536,13 @@
             "source_ids": [
               "gd-gazette-26-2026"
             ]
+          },
+          {
+            "date": "2026-12-09",
+            "language": "en",
+            "query": "Grenada government artificial intelligence policy strategy 2026 AI safety security testing of AI models",
+            "national_or_official": true,
+            "source_ids": []
           }
         ],
         "independent_source_ids": [],
@@ -17551,8 +17562,8 @@
       ],
       "notes": "The Cabinet Office ICT division page lists 'AI-Powered Government Tools' among its services. The minister for digital transformation appointed in June 2026 has AI policy in his portfolio (Government Gazette No. 26 of 2026; NOW Grenada). The Digital Transformation Agency Act 2026 (Act No. 10 of 2026, assented on 31 August 2026) establishes an agency to lead, coordinate and oversee digital transformation across the public sector, and lets it audit public bodies' operations against the Government's digital transformation initiatives; no provision names artificial intelligence. It comes into operation on a day the minister appoints by notice in the Gazette. The CTU report (July 2026) lists 'None reported' for a national AI strategy. This is an absence of findings.",
       "next_check": {
-        "date": "2026-12-07",
-        "reason": "Look for the post-election assignment of AI policy and digital transformation in the Government Gazette."
+        "date": "2027-01-15",
+        "reason": "Gazette Nos. 58 and 60 of November 2026, the rest of Nos. 59 and 61 and S.R.&O. No. 28 of 2026, none read in full on 9 December; any gazetted assignment of AI policy or digital transformation after the 2026 election; and the Gazette basis of the June 2026 AI policy portfolio, not found again."
       },
       "region": {
         "id": "019",
@@ -22525,7 +22536,7 @@
           ]
         }
       ],
-      "notes": "The CAIT site was unreachable. Secondary reports disagree on finalisation of the national AI strategy. The UNDP/CAIT assessment covers the AI ecosystem, government use, regulation and ethics; its findings were not available in the retrieved release.\n\nCITRA solicited public comments on responsible AI-adoption guidance. Searches covered indexed public English and Arabic sources for a government-designated AI safety institute with a remit to evaluate advanced models.",
+      "notes": "The CAIT site was unreachable. The UNDP/CAIT assessment covers the AI ecosystem, government use, regulation and ethics; its findings were not available in the retrieved release.\n\nCITRA solicited public comments on responsible AI-adoption guidance. Searches covered indexed public English and Arabic sources for a government-designated AI safety institute with a remit to evaluate advanced models.",
       "next_check": {
         "date": "2027-04-15",
         "reason": "Publication of the UNDP assessment and any national AI strategy or governance body."
@@ -33135,8 +33146,8 @@
           "kind": "not_institute_specific",
           "amount": 68473000,
           "currency": "EUR",
-          "period": "2027 federal budget as passed by the Bundestag",
-          "description": "EUR 68.5m for the BMDS budget title Souveräne Dateninfrastruktur, Datenverfügbarkeit und Künstliche Intelligenz (2401 686 12) in the 2027 budget passed by the Bundestag on 27 November 2026, down from EUR 81.2m in the government draft; the institute is to be funded from this title in 2027, and the line is broader than the institute.",
+          "period": "2027 federal budget",
+          "description": "EUR 68.5m for the BMDS budget title \"Souveräne Dateninfrastruktur, Datenverfügbarkeit und Künstliche Intelligenz\" (2401 686 12) in the 2027 budget passed by the Bundestag on 27 November 2026, down from EUR 81.2m in the government draft; the institute is to be funded from this title in 2027, and the line is broader than the institute.",
           "source_ids": [
             "de-bt-9061-2026",
             "de-br-687-2026",
@@ -33156,7 +33167,7 @@
             "start": "2027-01-01",
             "end": "2027-12-31"
           },
-          "notes": "The Budget Committee's decisions of 20 November 2026 (printed paper 21/9061, p. 325) set the title at EUR 68,473 thousand against EUR 81,212 thousand in the draft. The Bundestag passed the 2027 budget law on 27 November 2026 with the budget sections as the committee recommended; the Bundesrat's deadline for its second passage is 18 December 2026, and the law had not been promulgated when checked. The government's written answer of 5 October 2026 names the title as the institute's 2027 funding source and says organisational and budget questions that shape staffing are still being settled within government; its answer of 19 October 2026 leaves budget questions under discussion. The government draft, adopted by the cabinet on 6 July 2026, had EUR 81.2m for the title (2026: EUR 89m), as the Bundestag press service's summary of the draft gives it.",
+          "notes": "The Budget Committee's recommendation (printed paper 21/9061 of 20 November 2026, p. 325) set the title at EUR 68,473 thousand against EUR 81,212 thousand in the draft. The Bundestag passed the 2027 budget law on 27 November 2026 with the budget sections as the committee recommended; the Bundesrat's deadline for its second passage is 18 December 2026. The government's written answer of 5 October 2026 names the title as the institute's 2027 funding source and says organisational and budget questions that shape staffing are still being settled within government; its answer of 19 October 2026 leaves budget questions under discussion. The government draft, adopted by the cabinet on 6 July 2026, had EUR 81.2m for the title (2026: EUR 89m), as the Bundestag press service's summary of the draft gives it.",
           "coverage": "not_institute_specific",
           "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
         }
@@ -33583,7 +33594,7 @@
           "de-bmds",
           "de-bt-8727-2026"
         ],
-        "notes": "In the first phase BSI covers (cyber) security and BNetzA safety, and other security-sector bodies are to be closely involved; a second phase is to expand the institute's capacity. The government's answer of 19 October 2026 confirms that no separate posts are allocated for the first phase: the virtual BSI/BNetzA nucleus uses the two bodies' existing resources and expertise. This is not a staff count."
+        "notes": "In the first phase BSI covers (cyber) security and BNetzA safety, and other security-sector bodies are to be closely involved; a second phase is to expand the institute's capacity. The government's answer of 19 October 2026 confirms that no separate posts are allocated for the first phase, which builds on the existing resources and expertise of BSI and BNetzA. This is not a staff count."
       },
       "claims": [
         {
@@ -34892,7 +34903,8 @@
         "eu-sci-panel-special-2026",
         "eu-sci-panel-second-2026",
         "eu-draft-addendum-prohibited-ncii-2026",
-        "eu-nudification-ban-2026"
+        "eu-nudification-ban-2026",
+        "eu-office-structure-2024"
       ],
       "staff": [
         {
@@ -35456,6 +35468,16 @@
           "text": "Its requests for information to OpenAI and Anthropic on recent loss-of-control incidents include questions from the AI Act's scientific panel.",
           "source_ids": [
             "eu-sci-panel-second-2026"
+          ]
+        },
+        {
+          "id": "claims-1ea86f245f1941938df2925e2886c2b7",
+          "kind": "function",
+          "code": "adoption",
+          "basis": "activity",
+          "text": "Its Excellence in AI and Robotics Unit coordinates the GenAI4EU initiative, stimulating the development of models and their integration into innovative applications.",
+          "source_ids": [
+            "eu-office-structure-2024"
           ]
         }
       ],
@@ -39408,6 +39430,16 @@
           "source_ids": [
             "catalogue-jp-20-2"
           ]
+        },
+        {
+          "id": "claims-75b310dc7fe54a11a7d8d4ccab6b3403",
+          "kind": "function",
+          "code": "risk_monitoring",
+          "basis": "activity",
+          "text": "Published an overview of known attacks on AI systems and their impacts.",
+          "source_ids": [
+            "catalogue-jp-5-6"
+          ]
         }
       ]
     },
@@ -40234,16 +40266,6 @@
           ]
         },
         {
-          "id": "claims-6f0581aa2bab422ca5b7cca604e45e67",
-          "kind": "function",
-          "code": "model_testing",
-          "basis": "mandate",
-          "text": "With Anthropic, it is to work on AI model and autonomous AI agent safety evaluations to secure AI safety.",
-          "source_ids": [
-            "kr-msit-anthropic-2026"
-          ]
-        },
-        {
           "id": "claims-27e877612eca411c93c9b8684cad36cd",
           "kind": "function",
           "code": "model_testing",
@@ -40361,7 +40383,7 @@
           "id": "funding-aa4eb9dd0f8e5c199d30dbd5b4354075",
           "coverage": "not_institute_specific",
           "years": 5,
-          "period": "Five years from 1 October 2022",
+          "period": "five years from 1 October 2022",
           "annual_basis": "Arithmetic mean of the SGD 50m grant over the five years NTU states, counted from the grant's start on 1 October 2022; annual disbursements are not stated. Related funding for the Digital Trust Centre before its designation, not the institute budget.",
           "annual_basis_code": "period_mean",
           "annual_period": {
@@ -40989,7 +41011,7 @@
           "commitment": "announced",
           "amount": 7900000,
           "currency": "AUD",
-          "period": "From 2029-30 (ongoing)",
+          "period": "from 2029-30 (ongoing)",
           "annual_amount": 7900000,
           "annual_basis": "Published ongoing annual allocation from 2029-30; future funding, not current expenditure.",
           "description": "AUD 7.9m per year ongoing from 2029-30",
@@ -42134,7 +42156,7 @@
           "amount": 204600000,
           "currency": "INR",
           "years": 5,
-          "period": "IndiaAI Mission outlay over 5 years from March 2024",
+          "period": "the IndiaAI Mission's five years from March 2024",
           "description": "INR 204.6m (Rs 20.46 crore) for the IndiaAI Mission's Safe & Trusted AI pillar over the mission's five years.",
           "source_ids": [
             "in-rs-usq-1668-2026",
@@ -42151,7 +42173,7 @@
           "id": "funding-c93e1a7d5b2f4e80a6d4b9c1e7f3a512"
         }
       ],
-      "staffing_profile": "A contract director post covering model evaluation and red-teaming was advertised in May 2026 and a general manager post to build out the institute in September 2026; no appointment found.",
+      "staffing_profile": "A contract director post covering model evaluation and red-teaming was advertised in May 2026 and a general manager post to build out the institute, advertised with applications due by 21 September 2026; no appointment found.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -42282,7 +42304,9 @@
         "in-rs-usq-1668-2026",
         "in-ht-explainer-2026-08",
         "in-pib-2026-07-27",
-        "in-dic-director-jd"
+        "in-dic-director-jd",
+        "in-aisi-director-advert-2026",
+        "in-ls-q1645-2026"
       ],
       "notes": "Announced by the IT minister in January 2025; the November 2025 India AI Governance Guidelines call it recently established and propose testing and evaluation of AI systems for risks. The 9 May date concerns a call for partner institutions, not a verified designation date. The exact founding date remains unknown. Not a member of the international network. Projects funded under the IndiaAI Mission's safe and trusted AI pillar are mission grants, not output credited to the institute. A Hindustan Times explainer of 8 August 2026 says the institute is yet to be formally set up.",
       "mandate_short": "Conducting research, developing draft standards and performing safety testing.",
@@ -42324,11 +42348,11 @@
       },
       "testing_capacity": {
         "state": "planned",
-        "notes": "The guidelines' section on the institute is recommendatory ('should'): a published government document setting a future task. The May 2025 call says 'The various IndiaAI Safety Institute Cells will function as decentralised capacity of the IndiaAI Safety Institute, executing the assigned technical mandate', but names no partner and assigns no testing. The institute 'oversees the implementation of projects selected under the two rounds of Expressions of Interest (EoIs) under the Safe & Trusted AI pillar', which is oversight of grant projects, not testing for the institute. India is not a member of the international network, so no joint testing is credited.",
+        "notes": "The government told the Lok Sabha on 29 July 2026 that the institute is among the mechanisms initiated under the November 2025 guidelines 'to undertake safety research, develop standards, test AI systems and evaluate emerging risks': a task, not testing reported as done. The May 2025 call says 'The various IndiaAI Safety Institute Cells will function as decentralised capacity of the IndiaAI Safety Institute, executing the assigned technical mandate', but names no partner and assigns no testing. The institute 'oversees the implementation of projects selected under the two rounds of Expressions of Interest (EoIs) under the Safe & Trusted AI pillar', which is oversight of grant projects, not testing for the institute. India is not a member of the international network, so no joint testing is credited.",
         "source_ids": [
-          "in-guidelines-2025",
           "in-indiaai-partners-2025",
-          "in-pib-2026-07-27"
+          "in-pib-2026-07-27",
+          "in-ls-q1645-2026"
         ]
       },
       "model_access": {
@@ -42465,6 +42489,16 @@
           "text": "Is responsible for promoting the safe, secure, inclusive and trustworthy development, deployment and adoption of AI in India.",
           "source_ids": [
             "in-pib-2026-07-27"
+          ]
+        },
+        {
+          "id": "claims-1baea36d71124dc0b06190de055007bd",
+          "kind": "function",
+          "code": "model_testing",
+          "basis": "mandate",
+          "text": "Is to test AI systems.",
+          "source_ids": [
+            "in-ls-q1645-2026"
           ]
         }
       ]
@@ -49201,20 +49235,6 @@
           "accessed": "2026-10-17"
         },
         {
-          "text": "We design and conduct technical testing to develop evaluation tools and common best practices, as well as to understand AI risks better and improve testing methodologies.",
-          "accessed": "2026-10-18",
-          "url": "https://sgaisi.sg/about-us/",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "sg-aisi"
-              },
-              "mandate_short"
-            ]
-          ]
-        },
-        {
           "text": "IMDA is the overall government agency for the Singapore AISI",
           "supports": [
             [
@@ -50990,20 +51010,6 @@
           "accessed": "2026-10-17"
         },
         {
-          "text": "We study how advanced AI systems work and provide tools to ensure that the Government of Canada is well positioned to address AI safety risks as they arise.",
-          "accessed": "2026-10-18",
-          "url": "https://ised-isde.canada.ca/site/ised/en/canadian-artificial-intelligence-safety-institute",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "ca-caisi"
-              },
-              "mandate_short"
-            ]
-          ]
-        },
-        {
           "text": "CAISI is led by Innovation, Science and Economic Development Canada",
           "supports": [
             [
@@ -51615,34 +51621,6 @@
             ]
           ],
           "accessed": "2026-10-17"
-        },
-        {
-          "text": "Investigating AI safety, examination of evaluation methods, and creating standard.",
-          "accessed": "2026-10-18",
-          "url": "https://aisi.go.jp/assets/pdf/20260708_AISI_en.pdf",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "jp-aisi"
-              },
-              "mandate_short"
-            ]
-          ]
-        },
-        {
-          "text": "Collaborating with international AI safety institutions and other International organizations.",
-          "accessed": "2026-10-18",
-          "url": "https://aisi.go.jp/assets/pdf/20260708_AISI_en.pdf",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "jp-aisi"
-              },
-              "mandate_short"
-            ]
-          ]
         },
         {
           "text": "The secretariat is set within the IPA, under the jurisdiction of the METI* and the Digital Agency.",
@@ -52366,7 +52344,7 @@
             ]
           ],
           "accessed": "2026-10-18",
-          "gloss": "Sector regulators should organise AI entities to classify and grade AI safety risks under their respective standards."
+          "language": "en"
         }
       ]
     },
@@ -53402,7 +53380,7 @@
             {
               "text": "AI Safety Research & Evaluation",
               "kind": "heading",
-              "gloss": "AI Safety Research & Evaluation"
+              "language": "en"
             }
           ],
           "supports": [
@@ -55560,14 +55538,6 @@
                 "id": "IN"
               },
               "summary"
-            ],
-            [
-              "institutes",
-              {
-                "id": "in-aisi"
-              },
-              "testing_capacity",
-              "state"
             ]
           ],
           "anchors": [
@@ -55576,6 +55546,37 @@
               "kind": "definition"
             }
           ]
+        },
+        {
+          "text": "Provide adequate resources to the IndiaAI Safety Institute to conduct research",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-6e6d3f865072561abd59e69a6074094e"
+              },
+              "description"
+            ]
+          ],
+          "accessed": "2026-12-09"
+        },
+        {
+          "text": "while sector regulators continue to exercise enforcement powers",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "model_access",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-09"
         }
       ],
       "origin": "IN",
@@ -56160,7 +56161,47 @@
       "accessed": "2026-10-17",
       "archive_url": "https://web.archive.org/web/20261017002253/https://dic.gov.in/jobs/general-manager-safe-trust-ai-pillar/",
       "language": "en",
-      "excerpts": [],
+      "excerpts": [
+        {
+          "text": "Last Date 21st September 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "staffing_profile"
+            ]
+          ],
+          "accessed": "2026-12-09"
+        },
+        {
+          "text": "Support the establishment and build-out of the India AI Safety Institute (AISI)",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "staffing_profile"
+            ]
+          ],
+          "accessed": "2026-12-09"
+        },
+        {
+          "text": "Position General Manager – Safe & Trust (AI Pillar)",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "staffing_profile"
+            ]
+          ],
+          "accessed": "2026-12-09"
+        }
+      ],
       "origin": "IN",
       "snapshot": {
         "retrieved": "2026-10-17T14:20:36Z",
@@ -56597,6 +56638,13 @@
                 "id": "ke-2026-draft-policy"
               },
               "news"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ke-ai-safety-institute"
+              },
+              "mandate"
             ]
           ],
           "accessed": "2026-10-17"
@@ -56768,6 +56816,13 @@
                 "id": "ke-ai-safety-institute"
               },
               "mandate_short"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ke-ai-safety-institute"
+              },
+              "mandate"
             ]
           ],
           "accessed": "2026-10-17"
@@ -59216,7 +59271,7 @@
             ]
           ],
           "accessed": "2026-10-18",
-          "gloss": "AI CyberLab"
+          "language": "en"
         },
         {
           "text": "Výskumné organizácie vyvíjajú nové poznatky, modely a metodiky, pričom AI CyberLab zabezpečí ich overenie, testovanie a implementačnú podporu pri zavádzaní do informačných systémov verejnej správy z pohľadu kybernetickej bezpečnosti.",
@@ -64811,7 +64866,7 @@
               "text": "INESIA - the French AISI",
               "kind": "definition",
               "source_id": "fix-output-fr-inesia-evaluation-prioritisation-guidance",
-              "gloss": "INESIA - the French AISI"
+              "language": "en"
             }
           ]
         }
@@ -67571,17 +67626,6 @@
               {
                 "id": "kr-aisi"
               },
-              "claims",
-              {
-                "id": "claims-6f0581aa2bab422ca5b7cca604e45e67"
-              },
-              "text"
-            ],
-            [
-              "institutes",
-              {
-                "id": "kr-aisi"
-              },
               "agreements",
               {
                 "id": "agreements-9600eed74a855bb4bdd43019181c980e"
@@ -68758,19 +68802,6 @@
           "accessed": "2026-10-17"
         },
         {
-          "text": "general-purpose AI models",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "EU"
-              },
-              "summary"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        },
-        {
           "text": "The European Artificial Intelligence Office (the ‘Office’) is established.",
           "accessed": "2026-10-17",
           "url": "https://r.jina.ai/https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:C_202401459",
@@ -68838,6 +68869,13 @@
                 "id": "eu-ai-office"
               },
               "mandate_short"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "summary"
             ]
           ],
           "accessed": "2026-10-19"
@@ -68851,6 +68889,13 @@
                 "id": "eu-ai-office"
               },
               "mandate_short"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "summary"
             ]
           ],
           "accessed": "2026-10-19"
@@ -74390,6 +74435,29 @@
             }
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "Excellence in AI and Robotics Unit that supports and funds research and development to foster an ecosystem of excellence. It coordinates the GenAI4EU initiative, stimulating the development of models and their integration into innovative applications;",
+          "anchors": [
+            {
+              "text": "The AI office is composed of:",
+              "kind": "heading"
+            }
+          ],
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "claims",
+              {
+                "id": "claims-1ea86f245f1941938df2925e2886c2b7"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-09"
         }
       ],
       "origin": "EU",
@@ -77211,6 +77279,17 @@
               },
               "credit",
               "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-75b310dc7fe54a11a7d8d4ccab6b3403"
+              },
+              "text"
             ]
           ]
         }
@@ -91892,7 +91971,7 @@
       "language": "fr",
       "published": "2026-07-08",
       "archive_url": "https://web.archive.org/web/20260922162018/https://www.sgdsn.gouv.fr/publications/what-should-evaluators-prioritise-when-resources-are-limited",
-      "access_note": "The page content, named INESIA publication credit and date were retrieved through the search index. Direct opening subsequently returned the SGDSN cookie or JavaScript challenge, and the single attempt to retrieve a text copy failed. The article title and institutional-credit sentence are in English, while the decisive publication-date metadata is in French. The source is tagged fr for that metadata; the English excerpts have unchanged English renderings. The linked Wayback capture of 22 September 2026 carries all three quoted passages and is held privately as the cited copy. On 21 October 2026 automated requests to the live page returned HTTP 404 or a cookie or JavaScript challenge, while one browser-like request returned the article.",
+      "access_note": "The page content, named INESIA publication credit and date were retrieved through the search index. Direct opening subsequently returned the SGDSN cookie or JavaScript challenge, and the single attempt to retrieve a text copy failed. The article title and institutional-credit sentence are in English, while the decisive publication-date metadata is in French. The source is tagged fr for that metadata; the English excerpts name their own language. The linked Wayback capture of 22 September 2026 carries all three quoted passages and is held privately as the cited copy. On 21 October 2026 automated requests to the live page returned HTTP 404 or a cookie or JavaScript challenge, while one browser-like request returned the article.",
       "excerpts": [
         {
           "text": "What should evaluators prioritise when resources are limited?",
@@ -91910,7 +91989,7 @@
             ]
           ],
           "accessed": "2026-10-17",
-          "gloss": "What should evaluators prioritise when resources are limited?"
+          "language": "en"
         },
         {
           "text": "INESIA - the French AISI - has published a blog post on evaluators' priorities.",
@@ -91928,7 +92007,7 @@
             ]
           ],
           "accessed": "2026-10-17",
-          "gloss": "INESIA - the French AISI - has published a blog post on evaluators' priorities."
+          "language": "en"
         },
         {
           "text": "08 juillet 2026",
@@ -91963,8 +92042,8 @@
               "text"
             ]
           ],
-          "gloss": "In the context of the evaluation work carried out by the International Network for Advanced AI Measurement, Evaluation and Science (NAAIMES), INESIA - the French AISI - has published a blog post on evaluators' priorities.",
-          "accessed": "2026-10-21"
+          "accessed": "2026-10-21",
+          "language": "en"
         }
       ],
       "origin": "FR",
@@ -99421,7 +99500,7 @@
         "text_scheme": 1
       },
       "published": "2026-02-27",
-      "access_note": "The displayed page date is 2026-02-27, despite 20260225 in the URL. Original speech date and speaker are not identified on the retrieved page; its reference to a March earthquake also makes the chronology unclear. Used only for the explicitly attributed government-support claim, not as a designation act or a foundation date. On 30 November 2026 the page returned HTTP 404; no archived capture or relocated copy was found, and the copy read on 17 October 2026 remains the evidence.",
+      "access_note": "The displayed page date is 2026-02-27, despite 20260225 in the URL. Original speech date and speaker are not identified on the retrieved page; its reference to a March earthquake also makes the chronology unclear. Used only for the explicitly attributed government-support claim, not as a designation act or a foundation date. On 30 November 2026 the page returned HTTP 404; no archived capture or relocated copy was found, and the copy read on 17 October 2026 remains the evidence. A search on 9 December 2026 found no relocated copy or original WeChat article, and the web archive could not be queried; the same title and a matching opening sentence appear in the table of contents of the journal 中国经贸导刊 (2025, No. 23); the full article could not be read.",
       "title_en": "Coordinating development and safety to create a new future for artificial intelligence",
       "excerpts": [
         {
@@ -112726,6 +112805,20 @@
             ]
           ],
           "accessed": "2026-10-21"
+        },
+        {
+          "text": "It also oversees the implementation of projects selected under the two rounds of Expressions of Interest (EoIs) under the Safe & Trusted AI pillar.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "testing_capacity",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-09"
         }
       ]
     },
@@ -116998,6 +117091,78 @@
         "retrieved": "2026-10-24T11:28:25Z",
         "sha256": "577a8474ac0514ab8156e6480d8b94ab551dd82989b810d8c3cc99e50ddd7d06",
         "text_sha256": "02b215711ce74d877ac1f257322427c04e7917605f3d9523e22d7cc03d0d30f0",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "in-ls-q1645-2026",
+      "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1645_Bh5k9F.pdf",
+      "title": "Lok Sabha Unstarred Question No. 1645, Legislation for Artificial Intelligence, answered 29 July 2026",
+      "publisher": "Ministry of Electronics and Information Technology, Lok Sabha",
+      "type": "primary",
+      "published": "2026-07-29",
+      "accessed": "2026-12-09",
+      "language": "en",
+      "origin": "IN",
+      "excerpts": [
+        {
+          "text": "AI Safety Institute (AISI), to undertake safety research, develop standards, test AI systems and evaluate emerging risks.",
+          "anchors": [
+            {
+              "text": "Pursuant to the Guidelines, the following institutional mechanisms have been initiated:",
+              "kind": "heading"
+            }
+          ],
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-1baea36d71124dc0b06190de055007bd"
+              },
+              "text"
+            ],
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "mandate_short"
+            ],
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "mandate"
+            ],
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "testing_capacity",
+              "state"
+            ],
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "testing_capacity",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-09"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-09T09:39:49Z",
+        "sha256": "93c90fa5d188b3c0fe428b00a8294861cf4750d6413c8637032faa0fc7341b14",
+        "text_sha256": "af54ef1da3be6c0b0429bd496d57cd997ebeb514029ff34c5d6f0f2cfa381c88",
         "text_scheme": 1
       }
     },
@@ -126094,8 +126259,8 @@
               "text"
             ]
           ],
-          "gloss": "The cooperation between the Korea AI Safety Institute at ETRI and the AI Safety Research Center at NASK strengthens our joint commitment to safe and trustworthy artificial intelligence.",
-          "accessed": "2026-11-15"
+          "accessed": "2026-11-15",
+          "language": "en"
         }
       ]
     },
@@ -129245,9 +129410,42 @@
                 "id": "claims-05eb0f44ebc64a3c955d10a0eba34ba5"
               },
               "text"
+            ],
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "staffing_profile"
             ]
           ],
           "accessed": "2026-11-14"
+        },
+        {
+          "text": "Web Advertisement 19.05.2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "staffing_profile"
+            ]
+          ],
+          "accessed": "2026-12-09"
+        },
+        {
+          "text": "Oversee design and execution of AI model evaluation, red-teaming and risk assessment programmes",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "staffing_profile"
+            ]
+          ],
+          "accessed": "2026-12-09"
         }
       ],
       "snapshot": {
@@ -131558,7 +131756,7 @@
             ]
           ],
           "accessed": "2026-11-25",
-          "gloss": "K-AISI's quarterly 'AI Safety Forecast Report' is a strategic analysis that examines global AI safety trends to project future scenarios. This report extracted 249 keywords and 970 connections from 98 key news articles selected by PhD-level experts between May-July 2025."
+          "language": "en"
         }
       ],
       "snapshot": {
@@ -136063,6 +136261,24 @@
             ]
           ],
           "accessed": "2026-12-05"
+        },
+        {
+          "text": "20.11.2026",
+          "gloss": "20 Nov. 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-09"
         }
       ],
       "snapshot": {

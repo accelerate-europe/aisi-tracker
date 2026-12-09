@@ -84,6 +84,14 @@ def build(summary: dict) -> tuple[str, str]:
     if gaps:
         long = sorted(f"{g['source_id']} ({g['runs']} runs)" for g in gaps if g["marked"])
         tail.append(f"Live page not compared: {len(gaps)}" + (f"; marked: {', '.join(long[:5])}" if long else ""))
+    links = summary.get("links", {})
+    if links.get("total"):
+        # Reachability of the page's outside links; an unreachable one is a re-read alert below.
+        failed = links["checked"] - links.get("reached", 0) - links.get("refused", 0)
+        tail.append(f"Outside links checked: {links['checked']} of {links['total']}; reached {links.get('reached', 0)}, "
+                    f"refused {links.get('refused', 0)}, failed {failed}")
+    # The end-of-run export (monitor_sources.export_summary): written with its three lines, or why not.
+    tail.extend(summary.get("export", {}).get("lines", []))
     # Maintenance alerts from the re-read states (scripts/rereads.py): the count and the first three, shortened.
     alerts = summary.get("reread_alerts", [])
     if alerts:

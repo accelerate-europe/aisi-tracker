@@ -11246,7 +11246,7 @@ def expected_quote_label(data: dict, claim_id: str) -> str:
     sources, names = {s["id"]: s for s in data.get("sources", [])}, []
     for s, _, e in claim_bindings(data, claim_id):
         for span in [e, *e.get("anchors", [])]:
-            lang = sources.get(span.get("source_id"), s).get("language") if span.get("source_id") else s.get("language")
+            lang = span.get("language") or (sources.get(span.get("source_id"), s).get("language") if span.get("source_id") else s.get("language"))
             name = span.get("gloss") and LANGUAGE_NAMES.get(lang, lang or "an unknown language")
             if name and name not in names:
                 names.append(name)
@@ -11532,7 +11532,7 @@ def check_claim_quotes(browser, base_url: str, data: dict) -> list[str]:
                                     want_title = named["title_en"] + " " + named["title"] if named.get("title_en") else named["title"]
                                     if not " ".join(line.inner_text().split()).endswith(" (" + " ".join(want_title.split()) + ")"):
                                         errors.append(f"{identity}: other-copy anchor source title is missing")
-                                    if anchor.get("gloss") and (named.get("language") or "") and LANGUAGE_NAMES.get(named["language"], named["language"]) not in (fold.locator("summary").get_attribute('aria-label') or ''):
+                                    if anchor.get("gloss") and (anchor.get("language") or named.get("language") or "") and LANGUAGE_NAMES.get(anchor.get("language") or named["language"], anchor.get("language") or named["language"]) not in (fold.locator("summary").get_attribute('aria-label') or ''):
                                         errors.append(f"{identity}: other-copy anchor language is missing from the Quote label")
                             for node, span in zip(block.locator(".quote-text").all(), spans):
                                 after = node.evaluate("n => { const o = n.nextElementSibling; return o && o.matches('.quote-original') ? o.textContent : null; }")
