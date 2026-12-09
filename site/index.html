@@ -1651,25 +1651,29 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       tip.addEventListener("mouseenter", function () { clearTimeout(tipTimer); });
       tip.addEventListener("mouseleave", function (e) { if (!(e.relatedTarget && tipFor && tipFor.contains(e.relatedTarget))) hideTipSoon(); }); }
     if (tipFor && tipFor !== ab) hideTip();
-    clearTimeout(tipTimer); tipFor = ab; tipFromFocus = !!fromFocus; tipY = window.scrollY; tip.textContent = tipText(ab); tip.hidden = false;
+    clearTimeout(tipTimer); tipFor = ab; tipFromFocus = !!fromFocus; tipY = window.scrollY;
+    // Citations (owner, 9 Dec 2026): one renderer for one source or several, the numbered list of titles with their running lines.
+    var citeSources = ab.matches(".cite-group") ? [].slice.call(ab.parentNode.querySelectorAll("a.cn")) : ab.matches(".cites > a.cn") ? [ab] : null;
+    tip.textContent = citeSources ? "" : tipText(ab); tip.hidden = false;
     tip.setAttribute("role", linkedTip(ab) ? "dialog" : "tooltip"); tip.removeAttribute("aria-label");
     if (linkedTip(ab)) { tip.setAttribute("aria-label", ab.getAttribute("aria-label") || ab.textContent); ab.setAttribute("aria-expanded", "true"); ab.setAttribute("aria-controls", "tip"); }
     tip.className = ab.matches('.quote-text') ? 'quote-tip' : '';
-    if (ab.matches(".cite-group")) {
-      var list = el("ol", "tip-sources"); list.setAttribute("role", "list");
-      [].forEach.call(ab.parentNode.querySelectorAll("a.cn"), function (source) {
+    if (citeSources) {
+      var list = el("ol", "tip-sources quiet-links"); list.setAttribute("role", "list");
+      citeSources.forEach(function (source) {
         // Before the data arrives the saved links carry only their name ("Source 1: <title>, opens in a new tab"): the line takes the title from it.
         var name = source.getAttribute("aria-label") || "", title = source.dataset.tip || name.replace(/^Source \d+: /, "").replace(/, opens in a new tab$/, "");
         var item = el("li"), link = el("a", "source-title", source.textContent + ". " + title);
         link.href = source.href; link.dataset.sourceId = source.dataset.sourceId;
         link.setAttribute("aria-label", name);
         if (source.dataset.tipSub) { var detail = el("span", "tip-sub", source.dataset.tipSub); bindArrow(detail); link.appendChild(detail); }
+        if (source === ab) link.tabIndex = -1; // a lone citation's tip is a tooltip: its link is the citation itself
         item.appendChild(link); list.appendChild(item);
       });
       tip.appendChild(list); externalLinks(tip);
     }
     var tipLink = ab.matches("a[data-tip-link][href]");
-    if (ab.dataset.tipSub || tipLink) { // explanatory links keep their destination in the touch tip
+    if (!citeSources && (ab.dataset.tipSub || tipLink)) { // explanatory links keep their destination in the touch tip
       var parts = ab.dataset.tipSub ? ab.dataset.tipSub.split(" · ") : [tipLink ? ab.dataset.tipLink : hostOf(ab.href)], sub = el("span", "tip-sub"), external = "tipExt" in ab.dataset;
       if ((external || tipLink) && ab.href) { var go = el("a", "", parts.pop()); go.href = ab.href; if (external) { go.target = "_blank"; go.rel = "noopener"; go.tabIndex = -1; } parts.push(go); }
       sub.appendChild(separated(parts)); if (external) bindArrow(sub); tip.appendChild(sub); }

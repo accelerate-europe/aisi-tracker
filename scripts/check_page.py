@@ -6350,6 +6350,14 @@ def check_citation_groups(browser, base_url: str, data: dict) -> list[str]:
                     if (sources.some(a => a.href !== new URL(urls[a.dataset.sourceId], document.baseURI).href)) errors.push('citation destination differs from sourceHref');
                     if (!group) {
                       if (sources.some(a => !a.dataset.tip || !a.dataset.tipSub || !('tipExt' in a.dataset))) errors.push('single citation lost its own tip');
+                      // Citations (owner, 9 Dec 2026): one renderer for one source or several.
+                      const lone = sources[0];
+                      if (lone && lone.checkVisibility()) {
+                        lone.dispatchEvent(new FocusEvent('focusin', {bubbles:true}));
+                        const tip = document.getElementById('tip'), items = [...tip?.querySelectorAll(':scope > ol.tip-sources > li > a.source-title') || []];
+                        if (!tip || tip.hidden || items.length !== 1 || items[0].href !== lone.href || !items[0].textContent.startsWith(lone.textContent + '. ' + lone.dataset.tip) || !items[0].querySelector('.tip-sub')) errors.push('a single citation does not show the numbered source list a group shows');
+                        document.body.dispatchEvent(new PointerEvent('pointerdown', {bubbles:true, pointerType:'mouse'}));
+                      }
                       continue;
                     }
                     group.dispatchEvent(new FocusEvent('focusin', {bubbles:true}));
