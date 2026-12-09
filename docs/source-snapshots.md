@@ -80,4 +80,12 @@ The Monday step, after the digest arrives: on a branch from `next`, copy the run
 uv run --locked scripts/monitor_sources.py --rereads
 ```
 
+### Outside links
+
+The same run then checks every outside link the page shows, for reachability only: every web address the page links to that is not a saved source (saved sources are re-read above) and not the site itself. `scripts/outside_links.py` generates the list from the dataset and the page (each source's archived copy, each institute's website, the correction form, the dataset file in the repository, the DOI and every address the page's markup links); run it to print the list. Each check is one plain request, with no fallback route and no copy kept, and appends a line to `checks/links.jsonl` (run, URL, kind, time, class and reason). A response below HTTP 400 reaches the link, unless it is a challenge or login page; a site that answers but refuses automated readers (401, 403, 429, 451, a challenge or login page) counts neither way; anything else fails. Links run after the sources: the deadline can end the link pass without failing the run, and the digest says how many were checked ("Outside links checked: N of M").
+
+The export's `links` section gives, per URL, its kind, the records that link it, `state` (`reachable` or `unreachable`), `since`, `last_reached` and `last_attempt`. A link is unreachable from its second failed check in a row (`since` is that check's day) until a check reaches it again; one failure alone changes nothing. Each unreachable link is a re-read alert in the digest and the build's warnings.
+
+`--failed-only` checks only the sources whose latest check reached no live copy (gone, blocked, failed or archived) and the links whose latest check did not reach them (a link never checked is not selected). Like `--only`, a run of it is complete when its selection is, and writes the export, which replays the whole log.
+
 `--lead URL` checks a page that discovery read but did not cite against a private seen-leads ledger (`discovery-leads.jsonl` beside the snapshot directory): new, changed or skip (text hash unchanged). Add `--verdict irrelevant|not_primary|duplicate|candidate --reason "..."` (and `--duplicate-of SOURCE_ID`) to record a reading.

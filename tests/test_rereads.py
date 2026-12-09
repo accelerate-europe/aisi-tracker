@@ -247,3 +247,34 @@ def test_changes_counts_only_found_quotes_as_recoveries():
     since, access = rereads.changes(old, new)[1:]
     assert since.endswith("1 source newly offline, 0 back online")
     assert access.startswith("0 quotes newly not re-readable (1 in all), 0 readable again")
+
+
+def test_outside_links_are_what_the_page_links_except_saved_sources():
+    from scripts.outside_links import outside_links
+    data = {"sources": [{"id": "s1", "url": "https://a.org/", "archive_url": "https://web.archive.org/web/1/https://a.org/"},
+                        {"id": "s2", "url": "https://b.org/"}],
+            "institutes": [{"id": "i1", "website": "https://b.org/"}, {"id": "i2", "website": "https://c.org/"}],
+            "dataset": {"repository": "https://github.com/o/r", "doi": "10.1/x"}}
+    page = '<a href="https://d.org/?a=1&amp;b=2">x</a> <a href="https://aisi.accelerate-europe.org/method.html">m</a>'
+    assert [(link["url"], link["kind"], link["of"]) for link in outside_links(data, page)] == [
+        ("https://c.org/", "website", ["i2"]),
+        ("https://d.org/?a=1&b=2", "page", ["page"]),
+        ("https://doi.org/10.1/x", "page", ["page"]),
+        ("https://github.com/o/r/blob/main/data/aisi.json", "page", ["page"]),
+        ("https://github.com/o/r/issues/new?template=correction.yml", "page", ["page"]),
+        ("https://web.archive.org/web/1/https://a.org/", "archive", ["s1"]),
+    ]
+
+
+def test_a_link_is_unreachable_from_its_second_failed_check_in_a_row():
+    link = {"url": "https://x.org/", "kind": "website", "of": ["i1"]}
+    def checks(*classes):
+        rows = [{"url": link["url"], "checked": f"2026-12-{day:02d}T04:00:00Z", "class": c} for day, c in enumerate(classes, 1)]
+        return rereads.export_links([link], rows)[link["url"]]
+    assert checks("reached", "gone")["state"] == "reachable"
+    assert checks("reached", "gone", "blocked", "failed") == {
+        "kind": "website", "of": ["i1"], "state": "unreachable", "since": "2026-12-04", "last_reached": "2026-12-01",
+        "last_attempt": "2026-12-04"}
+    assert checks("gone", "gone", "reached")["state"] == "reachable"
+    assert checks("gone", "reached", "gone")["state"] == "reachable"
+    assert rereads.export_links([link], []) == {}
