@@ -546,6 +546,7 @@ def test_signal_cancels_pending_sources_and_resume_keeps_written_rows(tmp_path, 
     run.responses["direct"] = OLD
     def interrupt(route, url):
         if url.endswith("/1"):
+            (run.report / "rereads.json").write_text("{}")  # another run's export, written after this one began
             os.kill(os.getpid(), signum)
             time.sleep(0.05)
     run.on_fetch = interrupt
@@ -554,16 +555,48 @@ def test_signal_cancels_pending_sources_and_resume_keeps_written_rows(tmp_path, 
     first, = run.rows()
     assert first["source_id"] == "src0"
     assert run.digests[0]["interrupted"] and not run.digests[0]["complete"]
+    assert not (run.report / "rereads.json").exists()
+    assert run.digests[0]["export"]["lines"] == ["Re-read export not written: the run is not complete"]
     run.on_fetch = None
     assert run.resume("--digest") == 0
     assert len(run.rows()) == 5
+    assert run.digests[1]["export"]["written"] and (run.report / "rereads.json").is_file()
     assert [r for r in run.rows() if r["source_id"] == "src0"] == [first]
 
 
 def test_deadline_stops_new_fetches(run):
+    run.report.mkdir()
+    (run.report / "rereads.json").write_text("{}")  # an earlier run's export
     assert run.run("--deadline-hours", "0", "--digest") == 1
     assert not run.calls and not run.rows()
     assert run.digests[0]["error"] == "deadline" and run.digests[0]["interrupted"]
+    assert not (run.report / "rereads.json").exists()
+    assert "Re-read export not written: the run is not complete" in monitor_digest.build(run.digests[0])[1]
+
+
+def test_complete_run_writes_the_export_beside_its_report(run):
+    run.responses["direct"] = OLD
+    assert run.run("--digest") == 0
+    replay = run.root / "replay.json"
+    assert run.run("--rereads", "--rereads-out", str(replay)) == 0
+    assert (run.report / "rereads.json").read_bytes() == replay.read_bytes()
+    first, since, hashes = run.digests[0]["export"]["lines"]
+    assert first.startswith("Re-read export: checked to 20") and first.endswith("2 quotes in 1 source")
+    assert hashes.endswith("2 hashes added, 0 dropped")
+    assert since in (run.report / "monitor.md").read_text() and since in monitor_digest.build(run.digests[0])[1]
+    assert run.events()[-2]["export"] == str(run.report / "rereads.json")
+
+
+def test_failed_export_write_is_saved_in_the_report(run, monkeypatch):
+    run.responses["direct"] = OLD
+    def full(path, text):
+        raise OSError("disk full")
+    monkeypatch.setattr(monitor, "write_atomic", full)
+    assert run.run("--digest") == 1
+    assert not (run.report / "rereads.json").exists()
+    saved = json.loads((run.report / "monitor.json").read_text())
+    assert saved["export"] == {"written": False, "lines": ["Re-read export not written: disk full"]}
+    assert run.digests[0]["export"] == saved["export"] and "disk full" in run.digests[0]["error"]
 
 
 def test_unexpected_error_sends_error_digest(run, monkeypatch):
@@ -1036,3 +1069,35 @@ def test_response_index_follows_the_direct_cache_override_and_resume(run):
     assert run.resume("--cache", str(cache)) == 0
     entry = json.loads((run.report / "responses.json").read_text())["src0"]
     assert entry["cache"]["direct"] == str(cache / hashlib.sha256(URL.encode()).hexdigest())
+
+
+def test_report_stage_holds_the_report_lock_and_a_failed_report_has_no_export(run, monkeypatch):
+    run.responses["direct"] = OLD
+    held = []
+    save = monitor.save_report
+    def checked_save(args, *rest):
+        with pytest.raises(RuntimeError, match="run already active"):
+            with monitor.file_lock(run.report / "report.lock", blocking=False):
+                pass
+        held.append(True)
+        save(args, *rest)
+        raise OSError("report folder full")  # monitor.json is saved; monitor.md is not
+    monkeypatch.setattr(monitor, "save_report", checked_save)
+    assert run.run("--digest") == 1
+    assert held and not (run.report / "rereads.json").exists()
+    saved = json.loads((run.report / "monitor.json").read_text())
+    assert not saved["export"]["written"] and saved["error"] == "report folder full"
+    assert not run.digests[0]["export"]["written"]
+
+
+def test_failed_report_event_leaves_no_export(run, monkeypatch):
+    run.responses["direct"] = OLD
+    event = monitor.CheckLog.event
+    def failing(self, run_id, name, **fields):
+        if name == "report_written":
+            raise OSError("journal full")
+        event(self, run_id, name, **fields)
+    monkeypatch.setattr(monitor.CheckLog, "event", failing)
+    assert run.run() == 1
+    assert not (run.report / "rereads.json").exists()
+    assert not json.loads((run.report / "monitor.json").read_text())["export"]["written"]

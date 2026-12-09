@@ -84,6 +84,8 @@ def build(summary: dict) -> tuple[str, str]:
     if gaps:
         long = sorted(f"{g['source_id']} ({g['runs']} runs)" for g in gaps if g["marked"])
         tail.append(f"Live page not compared: {len(gaps)}" + (f"; marked: {', '.join(long[:5])}" if long else ""))
+    # The end-of-run export (monitor_sources.export_summary): written with its three lines, or why not.
+    tail.extend(summary.get("export", {}).get("lines", []))
     # Maintenance alerts from the re-read states (scripts/rereads.py): the count and the first three, shortened.
     alerts = summary.get("reread_alerts", [])
     if alerts:

@@ -127,6 +127,43 @@ def export(data: dict, rows: list[dict], *, is_archive) -> dict:
             "runs": sorted({row["run_id"] for row in rows}), "sources": result}
 
 
+def changes(old: dict, new: dict) -> list[str]:
+    """Three lines on what an export changes against the previous one: losses, access, hashes.
+
+    A quote is a (source id, quote hash) pair. Losses and access count quotes in both files that changed state;
+    a source is offline while any of its quotes is source_gone, back online when none is and one is found again.
+    Readable again: an access failure now found.
+    """
+    def flat(file: dict) -> dict[tuple[str, str], str]:
+        return {(sid, qid): e["state"] for sid, quotes in file.get("sources", {}).items() for qid, e in quotes.items()}
+
+    def offline(states: dict) -> set[str]:
+        return {sid for (sid, _), state in states.items() if state == "source_gone"}
+
+    def online(states: dict) -> set[str]:
+        return {sid for (sid, _), state in states.items() if state == "confirmed"}
+
+    before, after = flat(old), flat(new)
+    both = before.keys() & after.keys()
+    gone = sum(after[k] == "quote_gone" != before[k] for k in both)
+    down = sum(after[k] == "blocked_or_failed" != before[k] for k in both)
+    up = sum(before[k] == "blocked_or_failed" and after[k] == "confirmed" for k in both)
+    blocked = sum(state == "blocked_or_failed" for state in after.values())
+    listed_now = set(new.get("sources", {}))
+
+    def count(number: int, word: str, words: str = "") -> str:
+        return f"{number} {word if number == 1 else words or word + 's'}"
+
+    return [
+        f"Re-read export: checked to {new.get('checked_to')}, {count(len(after), 'quote')} in {count(len(listed_now), 'source')}",
+        f"Since data/rereads.json: {count(gone, 'quote')} newly not found, "
+        f"{count(len(offline(after) - offline(before)), 'source')} newly offline, "
+        f"{len((offline(before) - offline(after)) & online(after))} back online",
+        f"{count(down, 'quote')} newly not re-readable ({blocked} in all), {up} readable again; "
+        f"{count(len(after.keys() - before.keys()), 'hash', 'hashes')} added, {len(before.keys() - after.keys())} dropped",
+    ]
+
+
 def load(path: Path = REREADS) -> dict:
     if not path.is_file():
         return {"checked_to": None, "runs": [], "sources": {}}

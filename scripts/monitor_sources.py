@@ -27,7 +27,8 @@ so a later search skips them until their text hash changes.
     uv run --locked scripts/monitor_sources.py --report work/monitor
 
 --rereads fetches nothing: it replays the check log into the tracked data/rereads.json, the per-quote re-read
-states and dates the build publishes (scripts/rereads.py).
+states and dates the build publishes (scripts/rereads.py). A complete run writes the same export beside its report
+(rereads.json) with three summary lines for the digest; it never writes the tracked file itself.
 """
 
 from __future__ import annotations
@@ -46,7 +47,7 @@ import time
 import uuid
 from collections import Counter, defaultdict, deque
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
-from contextlib import contextmanager
+from contextlib import contextmanager, suppress
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from urllib.parse import quote, urlsplit
@@ -952,6 +953,8 @@ def markdown(report: dict, sources: dict[str, dict], cites: dict[str, list[str]]
         "",
         f"Queued searches: {len(report['discovery'])} (recorded queries to rerun, not findings).",
         "",
+        *(f"{line}." for line in report.get("export", {}).get("lines", [])),
+        "",
     ]
 
     def quote_lines(src: dict, qids) -> list[str]:
@@ -1229,6 +1232,7 @@ def digest_summary(report: dict, path: Path) -> dict:
                          for r in report.get("not_compared", [])],
         "next_checks_due": [r["id"] for r in report["next_checks"] if r["due"]], "report": str(path),
         "reread_alerts": report.get("reread_alerts", []),
+        "export": report.get("export", {"written": False, "lines": ["Re-read export not written: no report"]}),
     }
 
 
@@ -1302,6 +1306,7 @@ def run_monitor(args) -> int:
         caches["direct"] = args.cache
     destinations = [*log_paths(args.checks), args.checks / "runs" / f"{run_id}.lock",
                     args.report, args.report / "monitor.json", args.report / "monitor.md", args.report / "responses.json",
+                    args.report / EXPORT, args.report / (EXPORT + ".tmp"), args.report / "report.lock",
                     cache_root, *(cache_root / route for route in ROUTES), *caches.values(),
                     caches["headless"] / "urls.txt"]
     for source in selected:
@@ -1312,6 +1317,9 @@ def run_monitor(args) -> int:
     validate_write_paths(destinations, protected)
     log = CheckLog(args.checks, protected=protected)
     with file_lock(args.checks / "runs" / f"{run_id}.lock", blocking=False):
+        # An earlier run's export must never pass for this one's; a complete run writes its own at the end.
+        with file_lock(args.report / "report.lock"):
+            (args.report / EXPORT).unlink(missing_ok=True)
         events = [e for e in log.read("runs") if e["run_id"] == run_id]
         if args.resume:
             starts = [e for e in events if e["event"] == "start"]
@@ -1351,22 +1359,48 @@ def run_monitor(args) -> int:
                 error = str(exc) or type(exc).__name__
                 log.event(run_id, "interrupted", error=error)
                 rows = log.rows(run_id, sources, args.directory, ROOT / "work/snapshots")
-            report = build_report(args, data, start, rows, time.monotonic() - clock, error, interrupted, log.read("checks"))
+            history = log.read("checks")
+            report = build_report(args, data, start, rows, time.monotonic() - clock, error, interrupted, history)
+            states = None
             try:
-                report["reread_alerts"] = reread_alerts(data, log.read("checks"), args.today.isoformat())
+                states = rereads.export(data, history, is_archive=archive_snapshot)
+                report["reread_alerts"] = reread_alerts(data, history, args.today.isoformat(), states)
             except (KeyError, ValueError, TypeError, IndexError, ArithmeticError) as exc:
                 report["reread_alerts"] = [f"re-read alerts not computed: {type(exc).__name__}: {exc}"]
+            export_path = args.report / EXPORT
+            report["export"] = export_summary(args, report, states)
             try:
                 args.report.mkdir(parents=True, exist_ok=True)
-                (args.report / "monitor.json").write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-                (args.report / "responses.json").write_text(json.dumps(
-                    response_index(rows, args.checks, cache_root, args.cache), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-                report_path.write_text(markdown(report, sources, citing_records(data)), encoding="utf-8")
-                log.event(run_id, "report_written", report=str(report_path))
+                # One critical section per report folder: another run's export never stands beside this run's report.
+                # The export goes last, so a report that failed to save has none, and a failed export is saved as such.
+                with file_lock(args.report / "report.lock"):
+                    try:
+                        export_path.unlink(missing_ok=True)
+                        save_report(args, report, rows, sources, data, cache_root)
+                        if report["export"]["written"]:
+                            try:
+                                write_atomic(export_path, export_text(states))
+                            except OSError as exc:
+                                error = f"export not written: {exc}"
+                                report.update(error=error, export={
+                                    "written": False, "lines": [f"Re-read export not written: {exc}"]})
+                                save_report(args, report, rows, sources, data, cache_root)
+                        log.event(run_id, "report_written", report=str(report_path),
+                                  **({"export": str(export_path)} if report["export"]["written"] else {}))
+                    except BaseException as exc:
+                        # No export, and the saved report says so where it can still be written.
+                        export_path.unlink(missing_ok=True)
+                        report.update(error=str(exc) or type(exc).__name__, export={
+                            "written": False, "lines": ["Re-read export not written: the report failed"]})
+                        with suppress(Exception):
+                            (args.report / "monitor.json").write_text(
+                                json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+                        raise
             except (Exception, KeyboardInterrupt) as exc:
                 error = str(exc) or type(exc).__name__
                 interrupted = interrupted or isinstance(exc, KeyboardInterrupt)
-                report.update(error=error, interrupted=interrupted)
+                report.update(error=error, interrupted=interrupted,
+                              export={"written": False, "lines": ["Re-read export not written: the report failed"]})
                 log.event(run_id, "interrupted", error=error)
             if args.digest:
                 try:
@@ -1406,21 +1440,56 @@ def run_monitor(args) -> int:
                 signal.signal(sig, handler)
 
 
-def reread_alerts(data: dict, rows: list[dict], today: str) -> list[str]:
+def reread_alerts(data: dict, rows: list[dict], today: str, states: dict | None = None) -> list[str]:
     """The digest's maintenance alerts: the whole log, this run included, joined into the dataset as of today,
-    which is what data/rereads.json and the build would say now (claims included)."""
-    states = rereads.export(data, rows, is_archive=archive_snapshot)
+    which is what data/rereads.json and the build would say now (claims included). states: the log's export,
+    when the caller has it."""
+    states = states if states is not None else rereads.export(data, rows, is_archive=archive_snapshot)
     facts = rereads.join(fact_pipeline.prepared_facts(data), states, as_of=today)
     return rereads.alerts(facts, states, today)
 
 
+EXPORT = "rereads.json"  # the end-of-run export, beside monitor.md
+
+
+def export_text(states: dict) -> str:
+    return json.dumps(states, ensure_ascii=False, indent=1) + "\n"
+
+
+def write_atomic(path: Path, text: str) -> None:
+    temporary = path.with_name(path.name + ".tmp")
+    temporary.write_text(text, encoding="utf-8")
+    os.replace(temporary, path)
+
+
+def export_summary(args, report: dict, states: dict | None) -> dict:
+    """Whether this run writes <report>/rereads.json, and the digest's lines on it.
+
+    Only a complete run without an error writes it: the file then equals what --rereads makes from the same log and
+    dataset. The lines compare it with the checkout's data/rereads.json, the export it would replace."""
+    why = ("the run is not complete" if not report["complete"] else "the run was interrupted" if report["interrupted"]
+           else "the run failed" if report["error"] else "the re-read states could not be computed" if states is None
+           else None)
+    if why:
+        return {"written": False, "lines": [f"Re-read export not written: {why}"]}
+    return {"written": True, "lines": rereads.changes(rereads.load(args.data.with_name("rereads.json")), states)}
+
+
+def save_report(args, report: dict, rows: list[dict], sources: dict, data: dict, cache_root: Path) -> None:
+    (args.report / "monitor.json").write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    (args.report / "responses.json").write_text(json.dumps(
+        response_index(rows, args.checks, cache_root, args.cache), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    (args.report / "monitor.md").write_text(markdown(report, sources, citing_records(data)), encoding="utf-8")
+
+
 def write_rereads(args) -> int:
-    """The only writer of data/rereads.json: states and dates, never the private log's paths or texts."""
+    """Writes data/rereads.json from the whole check log: states and dates, never the private log's paths or texts.
+    A complete weekly run writes the same export beside its report (export_summary)."""
     data = json.loads(args.data.read_text(encoding="utf-8"))
     with file_lock(args.checks / "checks.lock"):
         rows = read_lines(args.checks / "checks.jsonl")
     result = rereads.export(data, rows, is_archive=archive_snapshot)
-    args.rereads_out.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    write_atomic(args.rereads_out, export_text(result))
     states = Counter(e["state"] for quotes in result["sources"].values() for e in quotes.values())
     print(f"{args.rereads_out}: runs {', '.join(result['runs']) or 'none'}, checked to {result['checked_to']}; "
           + ", ".join(f"{k} {v}" for k, v in sorted(states.items())))

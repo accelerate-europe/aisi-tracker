@@ -223,3 +223,27 @@ def test_monitor_writes_the_file(tmp_path):
     assert monitor.main(["--data", str(data), "--directory", str(tmp_path / "store"), "--checks", str(checks),
                          "--rereads", "--rereads-out", str(out)]) == 0
     assert json.loads(out.read_text())["sources"]["s1"][QA]["last_found"] == "2026-10-10"
+
+
+def test_changes_counts_transitions_between_exports():
+    old = file(a=entry("confirmed"), b=entry("confirmed"), c=entry("blocked_or_failed", "2026-11-01"), d=entry("confirmed"))
+    old["sources"]["s2"] = {"x": entry("source_gone", "2026-11-01")}
+    new = file(a=entry("quote_gone", "2026-12-18"), b=entry("blocked_or_failed", "2026-12-18"), c=entry("confirmed"),
+               e=entry("blocked_or_failed", "2026-12-18"))
+    new["sources"]["s2"] = {"x": entry("confirmed")}
+    new["sources"]["s3"] = {"y": entry("source_gone", "2026-12-18")}
+    assert rereads.changes(old, new) == [
+        "Re-read export: checked to 2026-12-18, 6 quotes in 3 sources",
+        "Since data/rereads.json: 1 quote newly not found, 1 source newly offline, 1 back online",
+        "1 quote newly not re-readable (2 in all), 1 readable again; 2 hashes added, 1 dropped",
+    ]
+
+
+def test_changes_counts_only_found_quotes_as_recoveries():
+    old = file(a=entry("blocked_or_failed", "2026-11-01"))
+    old["sources"]["s2"] = {"x": entry("source_gone", "2026-11-01")}
+    new = file(a=entry("source_gone", "2026-12-18"))
+    new["sources"]["s2"] = {"y": entry("blocked_or_failed", "2026-12-18")}
+    since, access = rereads.changes(old, new)[1:]
+    assert since.endswith("1 source newly offline, 0 back online")
+    assert access.startswith("0 quotes newly not re-readable (1 in all), 0 readable again")
