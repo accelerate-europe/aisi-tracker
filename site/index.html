@@ -2066,10 +2066,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (!entry) return body;
     entry.excerpts.forEach(function (bound) {
       var s = bound.source, e = bound.excerpt, block = el("div", "quote-excerpt running-text"); block.dataset.sourceId = s.id; block.dataset.excerptIndex = bound.index;
-      block.appendChild(quoteNode(e.text, e.gloss, s.language || ""));
+      block.appendChild(quoteNode(e.text, e.gloss, e.language || s.language || "")); // a quote may carry its own language
       (e.anchors || []).forEach(function (a) {
         var named = a.source_id && entry.sources[a.source_id], line = el("span", "quote-anchor running-text", ANCHOR_LABELS[a.kind] + " ");
-        line.appendChild(quoteNode(a.text, a.gloss, (named || s).language || ""));
+        line.appendChild(quoteNode(a.text, a.gloss, a.language || (named || s).language || ""));
         if (named) { // the other copy's title, in the quote fold's detail layer: English, then the original muted (Naming)
           var title = el("span", "source-title", named.title_en || named.title);
           if (!named.title_en && named.language && named.language !== "en") title.lang = named.language; // the page is lang="en"
