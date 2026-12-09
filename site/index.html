@@ -72,7 +72,7 @@
  * Archived copies (owner, 18 Nov 2026, "only when needed"): a source that could not be re-read ends its source line with " · archived copy" after its caveat, wherever it is named; a record's source list (the counted sources, a full record's Sources, a group's sources) also ends every other source that has an archive URL with it; a claim's own source line and Method's inline links give no other archived copy. Quiet link in muted ink with a muted underline, no arrow, never broken across lines; superscript citations never carry one (check_page check_archive_links). A source that is offline links to its archived copy wherever it is linked (hub, 24 Nov 2026); downloads keep its address.
  * Re-read line: a source list item whose source has a quotation with a re-read state shows that state once, from its quotations' states (docs/design/claims-1.1.md section 4). A source that could not be re-read (worst state offline, unreadable or quote not found; the earliest start, then offline before not found, then the earliest last found) ends its source line with " · last read {date}" (" · quote last found {date}" for a quote not found, as the source was read), then " · archived copy" where a copy exists; the full sentence is what a screen reader reads; no tip, as the line says it (Tooltip cues): "Source offline since {date}; last read {date}.", "Source could not be re-read since {date}; last read {date}.", "Not found in the source on {date}; last found {date}; under review." (with ": N of M quotes" after the first date when some quotations are still found) (owner, 18 Nov 2026). In a record's source list (the counted sources, a full record, a group's or a funding row's sources) any other source ends with one line of its own in the list's muted ink: "Last re-read {date}." (owner, 1 Dec 2026); nowhere else (owner, 18 Nov 2026, "source lists only"). A quotation or claim shown on its own shows only a failed state, its own, never its source's, as the full sentence with its archived copy; in a function's panel the claim's source line carries it instead; the page never says "verified" (check_page check_reread_lines).
  * Sorting: every table column sorts values by meaning, then values without a comparable figure (a Budget the Funding chart does not compare, such as a one-off amount: shown, not ranked; owner, 6 Dec 2026), research gaps, structural absence; gaps stay last in both directions; ties by state name. The arrow describes the values as shown: ↑ when they grow down the column (A to Z, earliest first, smallest first), ↓ for the reverse; status counts by its level on the ladder, established highest. A column's first click gives what a reader wants first: State, Region and Institute A to Z, Status established first (↓), Status since and Known activity earliest first, Budget and Staff largest first (↓), Network members first (owner, 4 Dec 2026, "why is that an "arrow up" sort? (rethink other sort as well to be sure)"; check_page check_world_sort).
- * Links: links followed from text, lists and tables have a thin neutral underline (--link-line) at rest, .06em wide and .15em below the text, including state names linking to cards, institute websites, source titles, correction links, Back to map and Feed / Follow news; hover and keyboard focus use currentColor. On tinted grounds and on the head and footer bands the underline uses currentColor to keep at least 3:1. Citation numbers, navigation, the wordmark, icon-only downloads and menu entries (download menus and lists, palette rows and search suggestions) stay plain at rest: their position or symbol marks them, with hover and keyboard focus feedback. Hover restyling applies only where the device hovers. The wordmark never changes colour or gains an underline; keyboard focus gives it an ink outline. None identified names take the card title's type. Developments names share the quiet date label.
+ * Links: links followed from running text have a thin neutral underline (--link-line) at rest, .06em wide and .15em below the text, including institute websites, correction links, Back to map and Feed / Follow news; hover and keyboard focus use currentColor. Quiet lists (owner, 9 Dec 2026, "quiet in tables/lists"): in a table, grid or list whose items are all the same kind of link or hover note (the worldwide table's rows, state lists by region, the access and set-up lists, the funding names lines, source lists), links and dotted terms show no line at rest and show it on hover and keyboard focus (class quiet-links). On tinted grounds and on the head and footer bands the underline uses currentColor to keep at least 3:1. Citation numbers, navigation, the wordmark, icon-only downloads and menu entries (download menus and lists, palette rows and search suggestions) stay plain at rest: their position or symbol marks them, with hover and keyboard focus feedback. Hover restyling applies only where the device hovers. The wordmark never changes colour or gains an underline; keyboard focus gives it an ink outline. None identified names take the card title's type. Developments names share the quiet date label.
  * Symbols (owner, 18 Nov 2026, "no key, one rule"): a symbol stands alone only if it is the close ×, a fold chevron, the external-link arrow or the download symbol, and then names itself on hover and for screen readers; any other symbol carries its word (the feed symbol with "Feed" or "Follow news", Columns with its label at every width). Quote folds show their word with the chevron. Data marks (function cells, map dots) keep their legend. There is no symbols key. Two named exceptions stay icon-only, each named on hover and for screen readers: the theme switch and the (i) notes (owner, 18 Nov 2026).
  * Downloads (owner, 18 Nov 2026): every section or subsection that shows a table or list (Functions, Testing and access, Institutional set-up, Funding and staff, Developments, Publications, The world) ends with one foot row: its explanation or sources fold, if any, at the left and its download alone at the right end, the download symbol named on hover, focus and for screen readers with what it holds and its format. One format per icon; where several exist (The world) the icon opens its menu, which opens upward over the table. Developments and Publications add the feed symbol with "Feed" left of its icon; the footer keeps the feed symbol and "Follow news". The main and Method footers share a full-width --surface band without a top rule, their content in the page measure: AE's wordmark links to AE's site as in the head, above the existing muted meta lines in one left-aligned identity block, capped at --text-width and filling the available width on phones. The main page's credit begins "Compiled by" and names the maintainers, followed by the licences, Full method and Follow news; the quotation-rights note stays on its own line. Data lists the files, then "For programs and agents" (API index, llms.txt, feed), each a row with a one-line description. A state's record keeps its icon-only JSON in its card head (check_page check_controls, check_news_layout, check_agent_files).
  * External markers: marked links end in a compact SVG arrow with body-weight stroke and retain accessible new-tab text in every theme.
@@ -261,7 +261,11 @@ p, li, .legend-definition, .group-note { text-wrap: pretty; }
 a { color: var(--link); text-decoration: underline; text-decoration-thickness: var(--underline-width); text-underline-offset: var(--underline-offset); text-decoration-color: var(--underline-colour); }
 a:where(:not(.wordmark)):focus-visible { text-decoration-color: currentColor; }
 @media (hover: hover) { a:where(:not(.wordmark)):hover { text-decoration-color: currentColor; } }
-.popover a, .dlist a, a:has(> abbr.g:only-child) { text-decoration-line: none; } /* a link that is one glossary term keeps only the term's dotted line, not two lines */
+.popover a, .dlist a, a:has(> abbr.g:only-child) { text-decoration-line: none; }
+/* Quiet lists (owner, 9 Dec 2026): in a table, grid or list whose items are all the same kind of link or hover note, nothing is underlined at rest (principle: Links). */
+.quiet-links :is(a, .g) { text-decoration-line: none; }
+.quiet-links :is(a:not(:has(> abbr.g:only-child)), .g):focus-visible, .quiet-links a:focus-visible > abbr.g:only-child { text-decoration-line: underline; } /* a link that is one term shows only the term's dotted line */
+@media (hover: hover) { .quiet-links :is(a:not(:has(> abbr.g:only-child)), .g):hover, .quiet-links a:hover > abbr.g:only-child { text-decoration-line: underline; } } /* a link that is one glossary term keeps only the term's dotted line, not two lines */
 :is(.correction, .popover a):focus-visible { color: var(--ink); text-decoration-line: underline; }
 @media (hover: hover) { :is(.correction, .popover a):hover { color: var(--ink); text-decoration-line: underline; } }
 a, abbr.g, .smark[tabindex], .missing[tabindex], .budget-amount[tabindex] { position: relative; } /* a focusable value mark is a tooltip control like a glossary term */
@@ -1307,7 +1311,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     <p class="scroll-hint running-text" id="world-scroll-hint" hidden>Scroll sideways for more columns →</p>
     <div class="table-scroll"><div class="scroll" id="world-scroll" tabindex="0" role="group" aria-label="Worldwide table" aria-describedby="world-scroll-hint"><table class="world">
       <thead><tr><th data-k="name" aria-sort="ascending"><button type="button"><span class="sort-label">State</span></button></th><th data-k="region" data-col="region"><button type="button"><span class="sort-label">Region (UN)</span></button></th><th data-k="status"><button type="button"><span class="sort-label">Status</span></button></th><th data-k="inst" data-col="inst"><button type="button"><span class="sort-label">Institute</span></button></th><th data-k="since" data-col="since"><button type="button"><span class="sort-label">Status since</span></button></th><th data-k="op" data-col="op"><button type="button"><span class="sort-label">Known activity</span></button></th><th data-k="eur" data-col="budget"><button type="button"><span class="sort-label">Annual budget</span></button></th><th data-k="staff" data-col="staff"><button type="button"><span class="sort-label">Staff</span></button></th><th data-k="net" data-col="net"><button type="button"><span class="sort-label">Network</span></button></th></tr></thead>
-      <tbody id="world-rows"></tbody>
+      <tbody id="world-rows" class="quiet-links"></tbody>
     </table></div></div>
     <p class="small running-text table-legend" id="world-legend">A dash means no institute yet. Under Known activity, "since" is the date of the earliest published work or joint testing we found.</p>
     <div class="section-foot"><div class="section-foot-actions"><details class="download-menu" id="world-download"><summary class="section-dl ico i-dl" aria-label="Download" data-tip="Download: this view as CSV, or the full dataset"><span class="control-label vh">Download</span></summary><div class="popover"><button type="button" id="world-csv">This view (CSV)</button><a href="#data">Full dataset…</a></div></details></div></div>
@@ -2194,7 +2198,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // A source line: title, publisher, date, roles; a source that could not be re-read ends with its caveat and archived
   // copy. A record's source list (record: true) also gives every other archived copy; a claim's own sources do not.
   function sourceList(order, S, roles, record) {
-    var ol = el("ol", "prose-panel"), groups = {};
+    var ol = el("ol", "prose-panel quiet-links"), groups = {};
     var lines = order.map(function (id) {
       var src = S[id];
       var full = src.title_en || src.title, shown = record ? full : shortTitle(full), publisher = publisherTerm(src.publisher) || (record ? src.publisher : shortPublisher(src.publisher));
@@ -3019,7 +3023,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     function regionGroup(r) {
       var g = el("div", "region"); g.dataset.region = r;
       var list = states.filter(function (j) { return REGIONS[r].counted(j) && j.status !== "none_identified"; }).sort(sortFn).concat(r === "Europe" && EU ? [EU] : []);
-      var head = regionHead(r, r), brief = el("p", "region-brief"), rows = el("ul", "region-rows"); rows.id = "region-rows-" + r.toLowerCase(); rows.setAttribute("role", "list");
+      var head = regionHead(r, r), brief = el("p", "region-brief"), rows = el("ul", "region-rows quiet-links"); rows.id = "region-rows-" + r.toLowerCase(); rows.setAttribute("role", "list");
       head.setAttribute("aria-controls", rows.id);
       list.forEach(function (j, n) {
         var quiet = pickButton(j, "linkbtn"); quiet.textContent = itemName(j); brief.appendChild(quiet);
@@ -3035,7 +3039,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       // States on the region's map but not in its counts (Europe: the European states outside the 32), every one listed, under their own subheading; shown only while the region is in view.
       var apart = states.filter(function (j) { return REGIONS[r].has(j) && !REGIONS[r].counted(j); }).sort(sortFn);
       if (apart.length) {
-        var box = el("div", "region-elsewhere"), sub = el("p", "region-sub", ELSEWHERE), more = el("ul", "region-rows"); more.setAttribute("role", "list"); more.setAttribute("aria-label", ELSEWHERE);
+        var box = el("div", "region-elsewhere"), sub = el("p", "region-sub", ELSEWHERE), more = el("ul", "region-rows quiet-links"); more.setAttribute("role", "list"); more.setAttribute("aria-label", ELSEWHERE);
         apart.forEach(function (j) {
           var li = el("li"), b = pickButton(j, "pick"), sw = statusSwatch(j.status); sw.setAttribute("aria-hidden", "true");
           b.appendChild(sw); b.appendChild(el("span", "pname", itemName(j))); b.setAttribute("aria-label", itemName(j) + ", " + LABEL[j.status]); li.appendChild(b); more.appendChild(li);
@@ -4422,7 +4426,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         var grp = el("div", "group-block"), h = el("h3"); grp.dataset.group = g[0];
         h.textContent = g[0] === "privileged" ? "Privileged access on record" : TITLE[g[0]];
         grp.appendChild(h); if (g[0] === "privileged") infoAfterHeading(h, info(PRIVILEGED_HELP, "privileged-scope")); /* a heading's definition is its (i) (Tooltip cues) */ grp.appendChild(markRow(items.map(function (x) { return x[0]; })));
-        var ul = el("ul", "group-list"); ul.setAttribute("role", "list");
+        var ul = el("ul", "group-list quiet-links"); ul.setAttribute("role", "list");
         items.forEach(function (x) {
           var li = el("li"), a = el("a", "standalone", x[0].name); a.href = anchor(x[0].id); li.dataset.state = x[0].id;
           var note = el("span", "group-note running-text"); note.appendChild(g[0] === "none" ? testing(x[1]) : counterpart(x[1]));
@@ -4446,7 +4450,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         var grp = el("div", "group-block"); grp.dataset.form = f;
         grp.appendChild(el("h3", null, LEGAL_FORM[f] || SETUP_UNKNOWN)); // the heading alone names the form; no description on the page
         grp.appendChild(markRow(items.map(function (x) { return x[0]; })));
-        var ul = el("ul", "group-list stacked"); ul.setAttribute("role", "list");
+        var ul = el("ul", "group-list stacked quiet-links"); ul.setAttribute("role", "list");
         items.forEach(function (x) {
           var li = el("li"), a = el("a", "standalone", x[0].name); a.href = anchor(x[0].id); li.dataset.state = x[0].id;
           // A network's note lists its members, from the data its card's Form uses; any other institute's note is its host.
@@ -4838,7 +4842,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     }
     function fundNamesLine(category, entries) {
       var label = category === "missing" ? "Not published: " : "Not compared: ";
-      var line = el("div", "fund-" + category + "-line inline-links", label);
+      var line = el("div", "fund-" + category + "-line inline-links quiet-links", label);
       entries.forEach(function (entry, index) {
         var i = entry.institute, j = J[i.jurisdiction_id], name = el("span", "fund-name"), link = el("a", "standalone", j.name);
         name.dataset.institute = i.id; name.dataset.j = j.id; link.href = anchor(j.id);
