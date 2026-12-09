@@ -40270,16 +40270,6 @@
           ]
         },
         {
-          "id": "claims-6f0581aa2bab422ca5b7cca604e45e67",
-          "kind": "function",
-          "code": "model_testing",
-          "basis": "mandate",
-          "text": "With Anthropic, it is to work on AI model and autonomous AI agent safety evaluations to secure AI safety.",
-          "source_ids": [
-            "kr-msit-anthropic-2026"
-          ]
-        },
-        {
           "id": "claims-27e877612eca411c93c9b8684cad36cd",
           "kind": "function",
           "code": "model_testing",
@@ -49241,20 +49231,6 @@
           "accessed": "2026-10-17"
         },
         {
-          "text": "We design and conduct technical testing to develop evaluation tools and common best practices, as well as to understand AI risks better and improve testing methodologies.",
-          "accessed": "2026-10-18",
-          "url": "https://sgaisi.sg/about-us/",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "sg-aisi"
-              },
-              "mandate_short"
-            ]
-          ]
-        },
-        {
           "text": "IMDA is the overall government agency for the Singapore AISI",
           "supports": [
             [
@@ -51057,20 +51033,6 @@
             ]
           ],
           "accessed": "2026-10-17"
-        },
-        {
-          "text": "We study how advanced AI systems work and provide tools to ensure that the Government of Canada is well positioned to address AI safety risks as they arise.",
-          "accessed": "2026-10-18",
-          "url": "https://ised-isde.canada.ca/site/ised/en/canadian-artificial-intelligence-safety-institute",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "ca-caisi"
-              },
-              "mandate_short"
-            ]
-          ]
         },
         {
           "text": "CAISI is led by Innovation, Science and Economic Development Canada",
@@ -56729,6 +56691,13 @@
                 "id": "ke-2026-draft-policy"
               },
               "news"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ke-ai-safety-institute"
+              },
+              "mandate"
             ]
           ],
           "accessed": "2026-10-17"
@@ -56900,6 +56869,13 @@
                 "id": "ke-ai-safety-institute"
               },
               "mandate_short"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ke-ai-safety-institute"
+              },
+              "mandate"
             ]
           ],
           "accessed": "2026-10-17"
@@ -67520,17 +67496,6 @@
         {
           "text": "On AI safety, the two sides agreed that Korea’s AI Safety Institute (AISI) and Anthropic will actively work together to secure AI safety through AI model and autonomous AI agent safety evaluations.",
           "supports": [
-            [
-              "institutes",
-              {
-                "id": "kr-aisi"
-              },
-              "claims",
-              {
-                "id": "claims-6f0581aa2bab422ca5b7cca604e45e67"
-              },
-              "text"
-            ],
             [
               "institutes",
               {
