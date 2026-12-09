@@ -867,7 +867,7 @@ def tables(d: dict) -> dict[str, list[dict]]:
         "source_ids": join(m["source_ids"]), "source_urls": links(m["source_ids"]),
     } for m in d["dataset"].get("network_milestones", [])]
     excerpts = [{
-        "id": excerpt_identity(excerpt), "source_id": source["id"], "source_url": source["url"], "text": excerpt["text"], "gloss": excerpt.get("gloss", ""),
+        "id": excerpt_identity(excerpt), "source_id": source["id"], "source_url": source["url"], "text": excerpt["text"], "gloss": excerpt.get("gloss", ""), "language": excerpt.get("language", ""),
         "supports": json.dumps(excerpt["supports"], ensure_ascii=False), "url": excerpt.get("url", ""), "accessed": excerpt.get("accessed", ""),
         "anchors": json.dumps(excerpt["anchors"], ensure_ascii=False) if excerpt.get("anchors") else "",
     } for source in d["sources"] for excerpt in source.get("excerpts", [])]
@@ -1067,7 +1067,7 @@ EMPTY_COLUMNS = {
     "outputs": ["id", "institute_id", "date", "credited_from", "credit_institute_id", "credit_date", "type", "title", "lineage", "attribution", "qualifies_as", "qualification_note", "source_ids", "source_urls"],
     "known_activity": ["id", "institute_id", "kind", "date", "lineage", "source_ids", "source_urls"],
     "network_milestones": ["id", "body", "type", "date", "description", "short", "source_ids", "source_urls"],
-    "source_excerpts": ["id", "source_id", "source_url", "text", "gloss", "supports", "url", "accessed", "anchors"],
+    "source_excerpts": ["id", "source_id", "source_url", "text", "gloss", "language", "supports", "url", "accessed", "anchors"],
     "related_bodies": ["id", "jurisdiction_id", "name", "name_en", "kind", "role", "counts_as_aisi", "designation_state", "authority_roles", "designation_step_text", "designation_step_date", "source_ids", "source_urls"],
     "closest_bodies": ["id", "jurisdiction_id", "name", "stage", "gap", "note", "body_id", "active_in", "source_ids", "source_urls"],
 }

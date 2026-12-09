@@ -556,6 +556,8 @@ def test_excerpt_gloss(dataset):
     source["excerpts"][0].pop("gloss")
     source["excerpts"][0]["language"] = "en"
     assert build.check_excerpts(dataset) == []
+    rows = build.tables(build.export_dataset(dataset))["source_excerpts"]
+    assert any(r["text"] == source["excerpts"][0]["text"] and r["language"] == "en" for r in rows)  # the CSV carries it
     source["language"], source["excerpts"][0]["language"] = "en", "fr"
     assert any("English gloss" in e for e in build.check_excerpts(dataset))
 
