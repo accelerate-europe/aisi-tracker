@@ -754,7 +754,7 @@ def test_funding_names_line_mutants_reject_broken_structure_and_links(funding_ro
 
 
 def test_setup_groups_cover_institutes_before_establishment():
-    """Institutional set-up lists every institute whatever its status, each circle in its state's status colour."""
+    """Set-up lists every institute whatever its status, each circle in its state's status colour."""
     data = {
         "jurisdictions": [{"id": "GB", "name": "United Kingdom", "status": "established"}, {"id": "NO", "name": "Norway", "status": "proposed"}],
         "institutes": [
@@ -766,7 +766,7 @@ def test_setup_groups_cover_institutes_before_establishment():
         marks = "".join(f'<i class="sw st-{status}"></i>' for _, status in states)
         items = "".join(f'<li data-state="{jid}"><a href="#c-{jid.lower()}">x</a><span class="group-note"><span class="missing">Not published</span></span></li>' for jid, _ in states)
         cards = "".join(f'<article id="c-{jid.lower()}"></article>' for jid, _ in states)
-        return BeautifulSoup(f'<h2 id="set-up">Institutional set-up</h2><div id="setup"><div class="groups-short"></div><div class="groups-long"><div class="group-block" data-form="new_body"><div class="marks">{marks}</div><ul class="group-list">{items}</ul></div></div></div>{cards}', "html.parser")
+        return BeautifulSoup(f'<h2 id="set-up">Set-up</h2><div id="setup"><div class="groups-short"></div><div class="groups-long"><div class="group-block" data-form="new_body"><div class="marks">{marks}</div><ul class="group-list">{items}</ul></div></div></div>{cards}', "html.parser")
     assert check_page.check_setup_groups(page([("GB", "established"), ("NO", "proposed")]), data) == []
     renamed = page([("GB", "established"), ("NO", "proposed")])
     renamed.select_one("#set-up").string = "How institutes are organised"
@@ -2710,7 +2710,9 @@ def test_staff_totals_come_from_the_reviewed_fixture_not_the_producer():
 @pytest.mark.parametrize("technical_id, tech_line, repeated", [
     ("st-1", "~110 of them in technical roles", False),
     ("st-1", "~110 of them in technical roles ( 12 Oct 2026 )", True),
-    ("st-2", "~110 in technical roles (12 Oct 2026)", False),  # a technical count from another record keeps its own date
+    ("st-2", "~110 in technical roles (12 Oct 2026)", True),  # another record's count stays in its own entry (owner, 9 Dec 2026)
+    ("st-1", "~110 of them in technical roles · 12 Oct 2026", True),  # dates lost their brackets (owner, 9 Dec 2026)
+    ("st-2", "~110 in technical roles · 12 Oct 2026", True),
 ])
 def test_a_technical_count_from_the_totals_record_does_not_repeat_its_date(technical_id, tech_line, repeated):
     html = (
@@ -2722,7 +2724,7 @@ def test_a_technical_count_from_the_totals_record_does_not_repeat_its_date(techn
                "st-2": {"id": "st-2", "technical": 109, "as_of": "2026-10-12", "confidence": "high"}}
     data = {"jurisdictions": [{"id": "GB"}], "institutes": [{"id": "gb-aisi", "jurisdiction_id": "GB", "display": {
         "total_staff": "st-1", "technical_staff": technical_id, "staff_records": records}}]}
-    errors = [e for e in check_page.check_figure_grades(BeautifulSoup(html, "html.parser"), data) if "repeats its record's date" in e]
+    errors = [e for e in check_page.check_figure_grades(BeautifulSoup(html, "html.parser"), data) if "repeats" in e]
     assert bool(errors) is repeated, errors
 
 

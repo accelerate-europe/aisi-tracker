@@ -2127,12 +2127,13 @@ def check_source_alignment(html: str, data: dict) -> list[str]:
                         errors.append(f"{jid}: component funding needs its visible identity beside its amount")
                 if kind == "funding" and record.get("amount") is not None:
                     for selector, fields in (
-                        (".funding-native", ["amount", "currency", "amount_qualifier", "period", "commitment", "kind", "coverage"]),
+                        # Opened records (owner, 9 Dec 2026): the date and confidence join the value's one qualifier line; notes follow the fold.
+                        (".funding-native", ["amount", "currency", "amount_qualifier", "period", "commitment", "kind", "coverage", "as_of", "confidence"]),
                         (".source-statement", ["description"]),
-                        (".funding-metadata", ["as_of", "confidence", "notes"]),
+                        (".funding-metadata", ["notes"]),
                     ):
                         part = rendered.select_one(selector)
-                        if part is None and selector == ".source-statement":
+                        if part is None and (selector == ".source-statement" or (selector == ".funding-metadata" and not record.get("notes"))):
                             continue
                         actual = [a.get("data-source-id") for a in part.select(".cn")] if part else None
                         wanted = citation_fields(record, fields) + (rate_sources(record, data) if selector == ".funding-native" else [])
@@ -3038,7 +3039,7 @@ def check_glyphs(soup) -> list[str]:
 DASH_COLUMNS = ("inst", "since", "op", "eur", "staff")
 
 
-WORLD_LEGEND = "A dash: no institute yet. Known activity: published work or joint testing found, dated by the first known item."
+WORLD_LEGEND = 'A dash means no institute yet. Under Known activity, "since" is the date of the earliest published work or joint testing we found.'
 
 
 def check_absence_wording(soup) -> list[str]:
@@ -3174,21 +3175,31 @@ def check_figure_grades(soup, data: dict) -> list[str]:
         if total and not chart and any(r.select_one(f'[data-j="{jid}"]') for r in soup.select("#fund-rows")):
             errors.append(f"{jid}: funding Staff cell not found")
         if chart and total:
-            context = " ".join(chart.select_one(".fund-context").get_text(" ").split()) if chart.select_one(".fund-context") else ""
+            # Opened records (owner, 9 Dec 2026): the compared mark adds only the count; grades and dates stay on each record's own line.
+            def record_line(record):
+                line = chart_rows.one(jid, f'[data-record="staff"][data-record-id="{record.get("id")}"]')
+                return " ".join(line.get_text(" ").split()) if line else ""
+            context = record_line(total)
             found = [w.replace("\\b", "").replace("(?! )", "") for w in words if re.search(w, context)]
             want = [figure_grade(total)] if figure_grade(total) else []
             if found != want:
-                errors.append(f"{jid}: funding Staff shows grade {found}, expected {want}")
-            # Source grades belong to the opened records; the compact figure describes its date and bound.
+                errors.append(f"{jid}: funding Staff record shows grade {found}, expected {want}")
+            if chart.select(".fund-context") and any(re.search(w, " ".join(n.get_text(" ") for n in chart.select(".fund-context"))) for w in words):
+                errors.append(f"{jid}: funding compared staff mark repeats its record's grade")
             tech = shown.get("technical")
             tech_lines = [" ".join(n.get_text(" ").split()) for n in chart.select(".fund-context") if "technical" in n.get_text()]
             if tech:
                 expected_tech = figure_grade(tech)
-                got = [w for w in FIGURE_LABELS if tech_lines and w in tech_lines[0]]
+                tech_record = record_line(tech)
+                got = [w for w in FIGURE_LABELS if w in tech_record]
                 if got != ([expected_tech] if expected_tech else []):
-                    errors.append(f"{jid}: funding technical staff shows grade {got}, expected {expected_tech}")
-                # One record, one date: a technical count from the total's own record leaves the date to the total's line.
-                if tech.get("id") == total.get("id") and tech_lines and re.search(r"\(\s*(?:\d{1,2}\s+)?(?:[A-Z][a-z]{2}\s+)?\d{4}\s*\)", tech_lines[0]):
+                    errors.append(f"{jid}: funding technical staff record shows grade {got}, expected {expected_tech}")
+                if tech.get("id") == total.get("id") and not tech_lines:
+                    errors.append(f"{jid}: funding compared staff mark loses its record's technical count")
+                if tech.get("id") != total.get("id") and tech_lines:
+                    errors.append(f"{jid}: funding compared staff mark repeats another record's technical count")
+                # One record, one date: the mark leaves the date to the record's own line.
+                if tech_lines and re.search(r"(?:\(|·)\s*(?:\d{1,2}\s+)?(?:[A-Z][a-z]{2}\s+)?\d{4}\b", tech_lines[0]):  # bracketed or after a separator
                     errors.append(f"{jid}: funding technical staff repeats its record's date: {tech_lines[0]!r}")
     if checked < 10:
         errors.append(f"figure grade check covered only {checked} cells")
@@ -3590,14 +3601,14 @@ def check_figures_row(soup, data: dict) -> list[str]:
     return errors
 
 
-# Institutional set-up (decisions: copy from Bahadir's feedback): every institute by form (principle: Scope), host as the note.
+# Set-up (owner decisions on its copy): every institute by form (principle: Scope), host as the note.
 FORM_LABELS = {"unit_in_existing_body": "Unit in an existing body", "federation_of_existing_bodies": "Network of existing bodies", "university_centre": "University centre", "new_body": "New body"}
 FORM_UNKNOWN = "Legal form not published"
 PER_PERSON_TIP = "Annual budget divided by population. For scale only, since budgets cover different work and costs differ between states."
 
 
 def check_setup_groups(soup, data: dict) -> list[str]:
-    """Institutional set-up: heading, groups by form (larger first, Legal form not published last), members, marks, links, host notes and citations, from aisi.json."""
+    """Set-up: heading, groups by form (larger first, Legal form not published last), members, marks, links, host notes and citations, from aisi.json."""
     errors, jurisdictions = [], {j["id"]: j for j in data["jurisdictions"]}
     heading = soup.select_one("#set-up")
     if not heading or not heading.get_text(strip=True):
@@ -3707,11 +3718,10 @@ def check_per_person(soup, data: dict) -> list[str]:
         if (node.get_text() if node else None) != want:
             errors.append(f"{jurisdiction['id']}: per resident {node.get_text() if node else None!r}, expected {want!r}")
         if node:
-            qualifiers = copy.deepcopy(row.select_one(".qualifiers"))
-            for citation in qualifiers.select(".cites"):
-                citation.decompose()
-            if not qualifiers.get_text().strip().endswith(node.get_text().strip()):
-                errors.append(f"{jurisdiction['id']}: per resident must remain the last Budget qualifier in the records")
+            # Opened records (owner, 9 Dec 2026): the per-resident figure describes only the compared figure, so it is its own last line under it.
+            line = node.find_parent(class_="fund-per-resident")
+            if line is None or line.parent is not row or row.find_all(recursive=False)[-1] is not line or line.get_text().strip() != node.get_text().strip():
+                errors.append(f"{jurisdiction['id']}: per resident must be the compared Budget figure's own last line in the records")
         shown += want is not None
     if not shown:
         errors.append("no per-person figure shown")
@@ -4830,8 +4840,18 @@ def check_design_roles(page) -> list[str]:
       document.querySelectorAll('a, .cite-group').forEach(n => {
         if (!visible(n) || n.matches(':hover, :focus-visible')) return;
         const s = getComputedStyle(n);
-        const plain = n.matches('.cn, .cite-group, .wordmark, .tile, .secnav a, .group-nav a, .popover a, .dlist a, .state-dl, .section-dl, a:has(> abbr.g:only-child)');
+        const plain = n.matches('.cn, .cite-group, .wordmark, .tile, .secnav a, .group-nav a, .popover a, .dlist a, .state-dl, .section-dl, a:has(> abbr.g:only-child), .quiet-links a');
         if (s.textDecorationLine !== (plain ? 'none' : 'underline')) errors.push(`wrong resting link decoration: ${n.className} ${n.textContent.slice(0,40)}`);
+      });
+      // Rhythm (owner, 9 Dec 2026): a section foot follows its section's content at the row gap, so it belongs to the section above.
+      const gapProbe = document.body.appendChild(document.createElement('div')); gapProbe.style.marginTop = 'var(--gap-row)';
+      const rowGap = parseFloat(getComputedStyle(gapProbe).marginTop); gapProbe.remove();
+      document.querySelectorAll('.section-foot').forEach(f => {
+        if (!visible(f)) return;
+        const above = [...f.parentElement.children].filter(n => n !== f && (n.compareDocumentPosition(f) & Node.DOCUMENT_POSITION_FOLLOWING) && visible(n) && !['absolute', 'fixed'].includes(getComputedStyle(n).position)); // in-flow content only
+        if (!above.length) return;
+        const gap = f.getBoundingClientRect().top - Math.max(...above.map(n => n.getBoundingClientRect().bottom));
+        if (Math.abs(gap - rowGap) > 1) errors.push(`section foot is ${gap.toFixed(1)}px below its content, not the row gap ${rowGap}px: ${f.textContent.trim().slice(0, 40)}`);
       });
       document.querySelectorAll('.secnav a').forEach(n => {
         if (!n.classList.contains('active')) return;
@@ -5855,6 +5875,65 @@ STICKY_SCAN_JS = r"""async ({selector}) => {
 }""".replace('/* FRAME_ERRORS */', STICKY_FRAME_ERRORS_JS)
 
 
+STICKY_EDGE_JS = r"""async head => {
+  const settle = () => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(done, 100))));
+  // Lines (owner, 9 Dec 2026): a head pinned under a stuck group row draws no second line at the row's edge.
+  const h = document.querySelector(head); if (!h) return ['no ' + head];
+  const box = h.parentElement, bar = () => document.querySelector('.group-nav.stuck');
+  scrollBy(0, box.getBoundingClientRect().top); await settle();
+  let row = bar(); if (!row) return ['no stuck group row over ' + head];
+  scrollBy(0, box.getBoundingClientRect().top - row.getBoundingClientRect().bottom + 120); await settle(); // 120px into the head's owner
+  row = bar(); if (!row) return ['no stuck group row over ' + head];
+  const r = row.getBoundingClientRect(), t = h.getBoundingClientRect();
+  if (Math.abs(t.top - r.bottom) > 1) return [head + ' is not pinned at the group row (' + t.top.toFixed(1) + ' vs ' + r.bottom.toFixed(1) + ')'];
+  const errors = [], hs = getComputedStyle(h);
+  if (parseFloat(hs.borderTopWidth)) errors.push(head + ' draws a top border under the group row');
+  // A pseudo-element's lines (its borders, or a fill 3px high or less), measured from the row's edge, must not reach into the first 3px below it.
+  const paints = c => c !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(c);
+  for (const ps of ['::before', '::after']) {
+    const s = getComputedStyle(h, ps); if (s.content === 'none' || s.position !== 'absolute') continue;
+    const px = v => parseFloat(v) || 0, top = t.top - r.bottom + px(s.top) - px(hs.borderTopWidth), bt = px(s.borderTopWidth), bb = px(s.borderBottomWidth);
+    const outer = s.boxSizing === 'border-box' ? px(s.height) : bt + px(s.paddingTop) + px(s.height) + px(s.paddingBottom) + bb, bottom = top + outer, lines = [];
+    if (bt) lines.push([top, top + bt]);
+    if (bb) lines.push([bottom - bb, bottom]);
+    if (outer - bt - bb <= 3 && paints(s.backgroundColor)) lines.push([top + bt, bottom - bb]);
+    if (lines.some(([a, b]) => b > 0 && a < 3)) errors.push(head + ps + ' draws a line in the first 3px under the group row');
+  }
+  // Paint order: with the head's layers made hit-testable, the row is still on top just above its edge.
+  const probe = document.head.appendChild(document.createElement('style'));
+  probe.textContent = head + '::before, ' + head + '::after { pointer-events: auto !important; }';
+  const x = (Math.max(t.left, r.left) + Math.min(t.right, r.right)) / 2;
+  for (const y of [r.bottom - .5, r.bottom - 1.5]) {
+    const top = document.elementFromPoint(x, y);
+    if (!top || !row.contains(top)) errors.push(head + ': the group row does not own the line at its edge (' + (top ? top.tagName + '.' + top.className : 'nothing') + ' paints on top)');
+  }
+  probe.remove();
+  return errors;
+}"""
+
+
+def check_sticky_edge_line(browser, base_url: str) -> list[str]:
+    """Lines: one line at a stuck group row's edge, whichever reading head is pinned under it, at 1440 and 390."""
+    errors = []
+    for width in (1440, 390):
+        page = browser.new_page(viewport={"width": width, "height": 900})
+        try:
+            hydrated(page, base_url, fn_view="default")
+            page.evaluate("document.fonts.ready")
+            cases = [(".cards:not(.minis) .card > .top", None)]
+            cases.append((".fund-detail[open] > summary", ".fund-row"))
+            cases.append((".fn-detail-top", ".fn-phone-row"))
+            for head, opener in cases:
+                if opener:
+                    page.locator(opener).first.evaluate("b => { b.scrollIntoView({block: 'center'}); b.click(); }")
+                layout_settled(page)
+                found = page.evaluate(STICKY_EDGE_JS, head)
+                errors.extend(f"sticky edge {width}: {e}" for e in found)
+        finally:
+            page.close()
+    return errors
+
+
 def check_sticky_stack(browser, base_url: str) -> list[str]:
     """Sticky reading heads: scan group lifetimes and head replacement in 40px steps, including release tails."""
     errors = []
@@ -6093,6 +6172,25 @@ def check_highlight_fill(browser, base_url: str) -> list[str]:
                 errors.append(f"{theme}: text on the active suggestion is {min(got['texts']):.2f}:1, below 4.5:1")
             if got["selected"] == got["list"]:  # the active suggestion cannot be seen
                 errors.append(f"{theme}: the active suggestion has the list's own fill ({got['list']})")
+            # Functions views (owner, 9 Dec 2026): a block band is one full-width band; no group line or lit column's tint crosses it.
+            if page.locator(".fn-phone-band").count():
+                errors.append(f"{theme}: the grouped view's block bands still carry group-line cells")
+            page.locator('#functions-table .view-switch button[data-view="grid"]').click()
+            page.locator(".fn-table tbody:last-of-type .fn-cell").first.click()
+            band = page.evaluate("""() => {
+              const cells = [...document.querySelectorAll('.fn-table tr.fn-group > :is(th, td)')], ground = getComputedStyle(cells[0]).backgroundColor;
+              if (!document.querySelector('.fn-table .fn-col-lit')) return ['no lit column to test'];
+              const litBody = [...document.querySelectorAll('.fn-table tbody tr:not(.fn-group) > td.fn-col-lit')].filter(c => getComputedStyle(c).boxShadow !== 'none');
+              if (litBody.length) return ['a lit column keeps its group line or hairline in ' + litBody.length + ' body cells'];
+              return cells.flatMap(c => {
+                const s = getComputedStyle(c), a = getComputedStyle(c, '::after'), out = [];
+                if (s.boxShadow !== 'none') out.push('a group line crosses the block band at ' + (c.dataset.code || c.tagName));
+                if (c.tagName === 'TD' && s.backgroundColor !== ground && s.backgroundColor !== 'rgba(0, 0, 0, 0)') out.push('a lit column tints the block band at ' + c.dataset.code);
+                if (a.content !== 'none' && a.content !== 'normal') out.push('a lit column bridges into the block band at ' + c.dataset.code);
+                return out;
+              });
+            }""")
+            errors.extend(f"{theme}: {e}" for e in dict.fromkeys(band))
         finally:
             page.close()
     return [f"highlight: {e}" for e in errors]
@@ -6262,6 +6360,14 @@ def check_citation_groups(browser, base_url: str, data: dict) -> list[str]:
                     if (sources.some(a => a.href !== new URL(urls[a.dataset.sourceId], document.baseURI).href)) errors.push('citation destination differs from sourceHref');
                     if (!group) {
                       if (sources.some(a => !a.dataset.tip || !a.dataset.tipSub || !('tipExt' in a.dataset))) errors.push('single citation lost its own tip');
+                      // Citations (owner, 9 Dec 2026): one renderer for one source or several.
+                      const lone = sources[0];
+                      if (lone && lone.checkVisibility()) {
+                        lone.dispatchEvent(new FocusEvent('focusin', {bubbles:true}));
+                        const tip = document.getElementById('tip'), items = [...tip?.querySelectorAll(':scope > ol.tip-sources > li > a.source-title') || []];
+                        if (!tip || tip.hidden || items.length !== 1 || items[0].href !== lone.href || !items[0].textContent.startsWith(lone.textContent + '. ' + lone.dataset.tip) || !items[0].querySelector('.tip-sub')) errors.push('a single citation does not show the numbered source list a group shows');
+                        document.body.dispatchEvent(new PointerEvent('pointerdown', {bubbles:true, pointerType:'mouse'}));
+                      }
                       continue;
                     }
                     group.dispatchEvent(new FocusEvent('focusin', {bubbles:true}));
@@ -7572,7 +7678,7 @@ def check_first_screen(page, data: dict, theme_invariant: bool = True) -> list[s
     # Germany has unknowns to leave out.
     shown = page.evaluate("""() => { const r = document.getElementById('record');
       return { rows: [...r.querySelectorAll('.record-rows dt')].map(n => n.textContent), unknown: [...r.querySelectorAll('.missing, [data-state="not_confirmed"]')].map(n => n.textContent) }; }""")
-    order = ["Form", "Known activity", "Budget", "Latest", "Staff"]
+    order = ["Form", "Known activity", "Annual budget", "Latest", "Staff"]
     if not 1 <= len(shown["rows"]) <= 3 or shown["rows"][0] != "Form" or [label for label in order if label in shown["rows"]] != shown["rows"] or shown["unknown"]:
         errors.append(f"record: Germany's record does not show one to three known values in the order {order}, Form first ({shown})")
     page.locator("#record .cites > :is(a.cn, .cite-group)").first.focus()
@@ -9854,7 +9960,7 @@ def make_format_fixture(data: dict) -> tuple[dict, list[dict]]:
             "staff": "about 12 people, 4+ of them in technical roles (Mar 2025)",
             "figure": "up to EUR 11m (GBP 9.0m)",
             "published": "up to EUR 11m (GBP 9.0m) a year · 2025–2027 · adopted",
-            "technical": "about 7 in technical roles (Apr 2026)",
+            "technical": "about 7 in technical roles · Apr 2026",  # no brackets around dates (owner, 9 Dec 2026)
         },
         {
             "date": "2025-03-07",
@@ -9877,7 +9983,7 @@ def make_format_fixture(data: dict) -> tuple[dict, list[dict]]:
             "staff": "about 7 in technical roles (Apr 2026)",
             "figure": "EUR 2.83m",
             "published": "EUR 9m a year",
-            "technical": "about 7 in technical roles (Apr 2026)",
+            "technical": "about 7 in technical roles · Apr 2026",  # no brackets around dates (owner, 9 Dec 2026)
             "annual_once": True,
             "exact_amount": True,
         },
@@ -10109,10 +10215,10 @@ def check_format_output(html: str, data: dict, cases: list[dict]) -> list[str]:
                 f"format fixture {jid}: published funding loses its period or upper bound"
             )
         if "technical" in case and not any(
-            prose(p) == case["technical"]
-            for p in funding.select(".fund-staff-summary .fund-context")
+            case["technical"].replace(" · ", " ") in prose(p).replace(" · ", " ")  # a record's qualifiers may be separated by space alone
+            for p in funding.select('[data-record="staff"]')
         ):
-            errors.append(f"format fixture {jid}: latest technical-only record is lost")
+            errors.append(f"format fixture {jid}: latest technical-only record is lost (shown: {[prose(p) for p in funding.select('[data-record=staff]')]})")
         records = [prose(p.select_one(".funding-native") or p) for p in funding.select('[data-record="funding"]')]
         if case.get("annual_once") and (
             not records
@@ -10823,7 +10929,9 @@ FUNDING_LAYOUT_JS = r"""() => {
   });
   const targets=[...list.querySelectorAll('.fund-row')].filter(visible).map(n=>({key:n.closest('.fund-list').dataset.kind+':'+n.dataset.institute,box:rect(n)}));
   const coverage=(""" + FUNDING_COVERAGE_JS + r""")();
-  return {list:rect(list),heads,rows,targets,coverage,panels:[...list.querySelectorAll('.fund-detail[open]')].map(rect),overflow:[...new Set(overflow)],oneLineNames:parseFloat(getComputedStyle(document.documentElement).fontSize)<=16.01};
+  // Above 1100px Budget and Staff sit side by side (owner, 9 Dec 2026): each chart's rows, heads and records span their own chart.
+  const sideBySide=matchMedia('(width > 1100px)').matches,lists=sideBySide?Object.fromEntries([...list.querySelectorAll(':scope > .fund-list')].map(n=>[n.dataset.kind,rect(n)])):{};
+  return {list:rect(list),lists,sideBySide,heads,rows,targets,coverage,panels:[...list.querySelectorAll('.fund-detail[open]')].map(rect),panelKinds:[...list.querySelectorAll('.fund-detail[open]')].map(n=>n.closest('.fund-list')?.dataset.kind),overflow:[...new Set(overflow)],oneLineNames:parseFloat(getComputedStyle(document.documentElement).fontSize)<=16.01};
 }"""
 
 
@@ -10835,34 +10943,39 @@ def funding_layout_errors(got: dict, closed: dict | None = None) -> list[str]:
     def same(a, b):
         return abs(a - b) <= .75
 
-    def full(box):
-        return all(same(box[edge], got["list"][edge]) for edge in ("left", "right"))
+    def full(box, kind=None):
+        own = got.get("lists", {}).get(kind) or got["list"]
+        return all(same(box[edge], own[edge]) for edge in ("left", "right"))
     targets = got.get("targets", [])
     for index, target in enumerate(targets):
         box = target["box"]
-        if box["height"] < 44 - .75 or not full(box):
+        if box["height"] < 44 - .75 or not full(box, target["key"].split(":")[0]):
             errors.append(f"{target['key']}: Funding target must span the full list and be at least 44px high")
         for other in targets[index + 1:]:
             b = other["box"]
             if min(box["right"], b["right"]) - max(box["left"], b["left"]) > .5 and min(box["bottom"], b["bottom"]) - max(box["top"], b["top"]) > .5:
                 errors.append(f"Funding targets overlap: {target['key']} / {other['key']}")
-    if any(not full(panel) for panel in got.get("panels", [])):
+    if any(not full(panel, kind) for panel, kind in zip(got.get("panels", []), got.get("panelKinds", []) or [None] * len(got.get("panels", [])))):
         errors.append("funding: opened records beneath a bar must span the full list")
     for kind, head in got["heads"].items():
-        if not full(head["box"]) or not head["opaque"]:
+        if not full(head["box"], kind) or not head["opaque"]:
             errors.append(f"funding {kind}: sticky head needs an opaque ground across the full list")
         if kind == "budget" and not head["commitmentVisible"]:
             errors.append("funding Budget key must show both commitment words without clipping")
-    if got["heads"]["staff"]["box"]["top"] < got["heads"]["budget"]["box"]["bottom"]-.75:
+    budget_box, staff_box = got["heads"]["budget"]["box"], got["heads"]["staff"]["box"]
+    if got.get("sideBySide"):  # above 1100px: two columns, Budget first
+        if staff_box["left"] < budget_box["right"] - .75:  # tops may differ while one head is pinned and the other released
+            errors.append("funding: above 1100px Budget and Staff must sit side by side, Budget on the left")
+    elif staff_box["top"] < budget_box["bottom"] - .75:
         errors.append("funding: charts must stack Budget before Staff")
     tracks = []
     for row in got["rows"]:
         key = row["key"]
-        if not full(row["button"]):
+        if not full(row["button"], row["kind"]):
             errors.append(f"{key}: row control does not span the full list")
         if row["painted"] and not row.get("joined", False):  # Lines (owner, 4 Dec 2026): a chart draws no row lines; an open row keeps its selection rule
             errors.append(f"{key}: Funding row draws a row line; only tables read across keep row lines")
-        if row["detail"] and not full(row["detail"]):
+        if row["detail"] and not full(row["detail"], row["kind"]):
             errors.append(f"{key}: opened detail does not span the shared tracks")
         if row["button"]["height"] < 44 - .75:
             errors.append(f"{key}: row must retain its 44px hit target")
@@ -12124,6 +12237,24 @@ def interaction_pass(browser, base_url: str, dist: Path, data: dict, screenshots
     require(hint.is_visible() == overflow, "scroll hint does not reflect table overflow")
     if hint.is_visible():
         require(bool(hint.inner_text().strip()), "visible scroll hint is empty")
+    # Sideways scrollers (owner, 9 Dec 2026): every table that may scroll sideways shares one helper and one set of affordances.
+    grid_switch = page.locator('#functions-table .view-switch button[data-view="grid"]')
+    if grid_switch.count() and grid_switch.first.is_visible():
+        grid_switch.first.click()  # the grouped view is the default; the grid is the scroller under test
+    for scroller_id, hint_id in (("world-scroll", "world-scroll-hint"), (None, "fn-scroll-hint")):
+        same = page.evaluate("""([sid, hid]) => {
+          const s = sid ? document.getElementById(sid) : document.querySelector('.fn-scroll'), h = document.getElementById(hid);
+          if (!s || !s.getClientRects().length) return null;
+          const t = s.querySelector('table'), more = t.getBoundingClientRect().width > s.clientWidth + 1;
+          return {wrap: s.parentElement.classList.contains('table-scroll'), role: s.getAttribute('role'), fits: s.classList.contains('fits') === !more,
+                  hint: !!h && (getComputedStyle(h).display !== 'none' && !h.hidden) === more, label: !!(s.getAttribute('aria-label') || s.getAttribute('aria-labelledby'))};
+        }""", [scroller_id, hint_id])
+        require(same is not None or scroller_id is None and width <= 640, f"{hint_id}: scroller not shown")
+        if same is not None:
+            require(same["wrap"] and same["role"] == "region" and same["label"], f"{hint_id}: a sideways scroller needs the shared .table-scroll box and a labelled region")
+            require(same["fits"] and same["hint"], f"{hint_id}: fits and the visible hint must follow the table's overflow")
+    if grid_switch.count() and grid_switch.first.is_visible():
+        page.locator('#functions-table .view-switch button[data-view="grouped"]').first.click()  # back to the default view for the checks that follow
     if width <= 640:
         require(
             page.locator(".dlist li").first.evaluate(
@@ -12764,7 +12895,7 @@ def functions_structure(html: str, data: dict) -> list[str]:
              "Functions summary must mark each function name (.fn-name) and its count (.fn-count)")
     legend = section.select_one('ul.fn-legend.fn-desktop-only[role="list"]')
     legend_values = ["activity", "mandate", "not_found"] + (["not_coded"] if wanted_counts["not_coded"] else [])
-    need(legend and [(li.get("data-value"), li.get_text()) for li in legend.select("li[data-value]")] == [(v, "Blank: no public text found; it may still be done" if v == "not_found" else FN_NAMES[v]) for v in legend_values], "Functions legend differs from its two marks and absent values")
+    need(legend and [(li.get("data-value"), li.get_text()) for li in legend.select("li[data-value]")] == [(v, "Blank: not found in public texts, which may not cover all of an institute's work" if v == "not_found" else FN_NAMES[v]) for v in legend_values], "Functions legend differs from its two marks and absent values")
     need(not section.select('.fn-intro, .fn-blank'), "Functions obsolete lede or blank sentence is present")
     order = section.select_one('.fn-order')
     need(order and order.get_text() == "Rows: by the year the institute's current status began, oldest first.", "Functions row order explanation missing")
@@ -13177,7 +13308,7 @@ def functions_phone_structure(html: str, data: dict) -> list[str]:
         wanted_values.append("not_coded")
     need([li.get("data-value") for li in legend] == wanted_values, "Functions phone legend values/order differ")
     for item, value in zip(legend, wanted_values):
-        label = "No public text found; it may still be done" if value == "not_found" else FN_NAMES[value]
+        label = "Not found in public texts, which may not cover all of an institute's work" if value == "not_found" else FN_NAMES[value]
         need(item.get_text() == label and item.select_one('.fn-pip.fn-' + value), "Functions phone legend label/mark differs")
     need(not box.select('.fn-pip-note') and "One pip per function" not in box.get_text(), "Functions obsolete phone pip note is present")
     need(not box.select('.fn-blank'), "Functions obsolete blank sentence is present")
@@ -13207,6 +13338,24 @@ FN_PHONE_BOUNDS_JS = """
 PHONE_WIDTHS = (320, 360, 390, 430, 640)
 
 
+# Forced colours drop backgrounds and gradients unless a mark opts out: Active must stay a filled dot, Assigned a ring and not
+# found a small dot, in the strips and their legend alike (principle: Functions table).
+FN_FORCED_MARKS = r"""() => {
+  const errors = [], clear = c => c === 'transparent' || /^rgba\([^)]*,\s*0\)$/.test(c);
+  const marks = [...document.querySelectorAll('#functions-table :is(.fn-pip, .fn-legend .fn-mark)')];
+  for (const shape of ['activity', 'mandate', 'not_found']) if (!marks.some(n => n.classList.contains('fn-' + shape))) errors.push('no ' + shape + ' mark to check');
+  for (const node of marks) {
+    const style = getComputedStyle(node), name = node.className;
+    // Computed colours are reported before forcing, so the opt-out itself is what keeps the drawn shapes.
+    if (style.forcedColorAdjust !== 'none') errors.push(name + ': mark does not keep its own colours (forced-color-adjust: none)');
+    if (node.classList.contains('fn-activity') && clear(style.backgroundColor)) errors.push(name + ': Active mark is not filled');
+    if (node.classList.contains('fn-mandate') && !(parseFloat(style.borderLeftWidth) >= 1 && clear(style.backgroundColor))) errors.push(name + ': Assigned mark is not a ring');
+    if (node.classList.contains('fn-not_found') && !/radial-gradient/.test(style.backgroundImage)) errors.push(name + ': not-found mark is not a small dot');
+  }
+  return [...new Set(errors)];
+}"""
+
+
 def check_functions_phone(browser, base_url: str, data: dict, widths=PHONE_WIDTHS, *, inject: bool = False) -> list[str]:
     """Phone words, gutters, alignment, values, evidence and focus; real keyboard and touch."""
     page = browser.new_page(viewport={"width": 360, "height": 1000})
@@ -13216,6 +13365,11 @@ def check_functions_phone(browser, base_url: str, data: dict, widths=PHONE_WIDTH
         page.route(PAGE_DATA, lambda route: route.fulfill(json=data))
     hydrated(page, base_url)
     page.evaluate("document.fonts.ready")
+    page.emulate_media(forced_colors="active")
+    try:
+        errors += ["Functions phone, forced colours: " + error for error in page.evaluate(FN_FORCED_MARKS)]
+    finally:
+        page.emulate_media(forced_colors="none")
     payload = {"data": data, "quotes": function_quotes(data), "names": FN_NAMES, "model": function_phone_model(data), "groupLabels": FN_GROUP_LABELS,
                "orders": card_source_orders(BeautifulSoup(page.content(), "html.parser"), data)}
     for width in widths:
@@ -13358,7 +13512,7 @@ def check_functions_phone(browser, base_url: str, data: dict, widths=PHONE_WIDTH
                     if (absent.length) {
                       const c = closing[0], line = c?.querySelector(':scope > .head-line'), h = line?.querySelector(':scope > h4'), info = line?.querySelector(':scope > button.info'), run = c?.querySelector(':scope > .fn-not-found-names');
                       need(closing.length === 1 && detail.lastElementChild === c && c.children.length === 2 && c.firstElementChild === line && line.children.length === 2 && line.firstElementChild === h && line.lastElementChild === info && line.nextElementSibling === run, key + ': the Not found group is not one closing group of heading, (i) and names');
-                      need(h?.textContent === 'Not found' && h.children.length === 1 && h.firstElementChild.matches('.fn-mark.fn-pip.fn-not_found') && h.firstElementChild.getAttribute('aria-hidden') === 'true' && info?.dataset.tip === 'No public text found; it may still be done', key + ': the Not found heading, mark or (i) differs');
+                      need(h?.textContent === 'Not found' && h.children.length === 1 && h.firstElementChild.matches('.fn-mark.fn-pip.fn-not_found') && h.firstElementChild.getAttribute('aria-hidden') === 'true' && info?.dataset.tip === "Not found in public texts, which may not cover all of an institute's work", key + ': the Not found heading, mark or (i) differs');
                       need(same([...(run?.querySelectorAll(':scope > .meta-item') || [])].map(n => n.textContent), absent.map(f => f.label)) && !run?.querySelector('button, a'), key + ': the Not found names or their order differ');
                       if (run) {
                         const probe = document.createElement('span'); probe.style.color = 'var(--muted)'; run.appendChild(probe);
@@ -13583,6 +13737,7 @@ def browser_jobs(dist: Path, data: dict, screenshots: Path | None) -> list[tuple
         ("interactions", check_theme_default, (dist,)),
         ("interactions", check_wide_layout, ()),
         ("interactions", check_sticky_stack, ()),
+        ("interactions", check_sticky_edge_line, ()),
         ("interactions", check_content_grid, ()),
         ("interactions", check_item_headings, ()),
         ("interactions", partial(prefixed, "measure: ", check_text_measure), ()),

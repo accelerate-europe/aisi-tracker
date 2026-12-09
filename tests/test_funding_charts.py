@@ -166,24 +166,27 @@ def test_annual_summary_renders_source_identity_and_amount_and_rate_citations():
     source = PAGE.read_text()
     helpers = source[source.index("  function fieldCitations("):source.index("  // Citations follow the last word;")]
     start = source.index('        var body = el("div", "fund-detail-body");')
-    summary = source[start:source.index("        body.appendChild(staffSummary());", start)]
+    summary = source[start:source.index("        var staffMarked = comparedStaff(i)", start)]
     run_node("""
 const assert=require('node:assert/strict');
 function el(tag,className,text){return {tag,className:className||'',text:text||'',dataset:{},children:[],
   appendChild(n){this.children.push(n);return n;},get lastElementChild(){return this.children.at(-1);}};}
 const document={createTextNode:text=>el('text','',text)};
 const confTerms=parts=>parts, separated=parts=>el('span','',parts.join(' '));
-const citeTarget=box=>box.lastElementChild, fundingCites=ids=>el('span','cites',ids.join(','));
+const citeTarget=box=>box.lastElementChild, fundingCites=ids=>el('span','cites',ids.join(',')), COMPARED_LABEL='In the chart:';
 const fu={id:'multi-year',amount:120000000,currency:'USD',
   citations:{amount:['amount-source'],currency:['amount-source']},
   display:{value:'~EUR 27m (USD 30m)',qualifiers:['a year','average over period'],budget_citations:['amount-source','rate-source']}};
 """ + helpers + """
 useRates([{currency:'USD',citations:{eur_per_unit:['rate-source']}}]);
 """ + summary + """
-const saved=body.children[0];
-assert.equal(saved.className,'fund-budget-summary');
+// The compared figure is a mark placed inside its record (owner, 9 Dec 2026), not a block of the body.
+const saved=budgetSummary;
+assert.equal(body.children.length,0);
+assert.equal(saved.className,'fund-budget-summary fund-compared');
 assert.deepEqual(saved.dataset,{sourceFundingId:'multi-year'});
-assert.equal(budgetFigure.children[0].text,'~€27m (US$30m)');
+assert.equal(budgetFigure.children[0].text,'In the chart: ');
+assert.equal(budgetFigure.children[1].text,'~€27m (US$30m)');
 assert.equal(units.children.at(-1).text,'amount-source,rate-source');
 """)
 

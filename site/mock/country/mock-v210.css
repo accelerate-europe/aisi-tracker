@@ -1,1 +1,12 @@
 
+
+
+.cp-body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+.cp-body > main { flex: 1 0 auto; }
+
+
+.cp-scroll > table > thead { position: relative; z-index: 2; transform: translateY(var(--sticky-shift, 0px)); }
+.cp-scroll > table > thead th { background: var(--ground); }
+.cp-fn > thead.cp-pinned th { box-shadow: inset 0 calc(-1 * var(--rule)) 0 var(--line); } 
+@media (max-width: 40rem) { .cp-fn thead th { position: relative; top: auto; } .cp-fn thead th:first-child { position: relative; } }
+@media print { .cp-scroll > table > thead { transform: none; } }
