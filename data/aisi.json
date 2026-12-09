@@ -1638,7 +1638,7 @@
         "subject": "au-aisi",
         "metric": "annual funding",
         "unit": "AUD",
-        "period": "From 2029-30 (ongoing)",
+        "period": "from 2029-30 (ongoing)",
         "scope": "announced annual nominal amount; not expenditure",
         "source_ids": [
           "au-myefo-2025-26"
@@ -8796,7 +8796,7 @@
       "kind": "supranational",
       "europe_scope": false,
       "institute_id": "eu-ai-office",
-      "summary": "The EU AI Office evaluates general-purpose AI models with systemic risk for all 27 member states.",
+      "summary": "The EU AI Office is tasked with evaluating general-purpose AI models, in particular those with systemic risk.",
       "next_check": {
         "date": "2027-04-16",
         "reason": "Routine full re-check of an institute record, every six months."
@@ -22525,7 +22525,7 @@
           ]
         }
       ],
-      "notes": "The CAIT site was unreachable. Secondary reports disagree on finalisation of the national AI strategy. The UNDP/CAIT assessment covers the AI ecosystem, government use, regulation and ethics; its findings were not available in the retrieved release.\n\nCITRA solicited public comments on responsible AI-adoption guidance. Searches covered indexed public English and Arabic sources for a government-designated AI safety institute with a remit to evaluate advanced models.",
+      "notes": "The CAIT site was unreachable. The UNDP/CAIT assessment covers the AI ecosystem, government use, regulation and ethics; its findings were not available in the retrieved release.\n\nCITRA solicited public comments on responsible AI-adoption guidance. Searches covered indexed public English and Arabic sources for a government-designated AI safety institute with a remit to evaluate advanced models.",
       "next_check": {
         "date": "2027-04-15",
         "reason": "Publication of the UNDP assessment and any national AI strategy or governance body."
@@ -33152,8 +33152,8 @@
           "kind": "not_institute_specific",
           "amount": 68473000,
           "currency": "EUR",
-          "period": "2027 federal budget as passed by the Bundestag",
-          "description": "EUR 68.5m for the BMDS budget title Souveräne Dateninfrastruktur, Datenverfügbarkeit und Künstliche Intelligenz (2401 686 12) in the 2027 budget passed by the Bundestag on 27 November 2026, down from EUR 81.2m in the government draft; the institute is to be funded from this title in 2027, and the line is broader than the institute.",
+          "period": "2027 federal budget",
+          "description": "EUR 68.5m for the BMDS budget title \"Souveräne Dateninfrastruktur, Datenverfügbarkeit und Künstliche Intelligenz\" (2401 686 12) in the 2027 budget passed by the Bundestag on 27 November 2026, down from EUR 81.2m in the government draft; the institute is to be funded from this title in 2027, and the line is broader than the institute.",
           "source_ids": [
             "de-bt-9061-2026",
             "de-br-687-2026",
@@ -33173,7 +33173,7 @@
             "start": "2027-01-01",
             "end": "2027-12-31"
           },
-          "notes": "The Budget Committee's decisions of 20 November 2026 (printed paper 21/9061, p. 325) set the title at EUR 68,473 thousand against EUR 81,212 thousand in the draft. The Bundestag passed the 2027 budget law on 27 November 2026 with the budget sections as the committee recommended; the Bundesrat's deadline for its second passage is 18 December 2026, and the law had not been promulgated when checked. The government's written answer of 5 October 2026 names the title as the institute's 2027 funding source and says organisational and budget questions that shape staffing are still being settled within government; its answer of 19 October 2026 leaves budget questions under discussion. The government draft, adopted by the cabinet on 6 July 2026, had EUR 81.2m for the title (2026: EUR 89m), as the Bundestag press service's summary of the draft gives it.",
+          "notes": "The Budget Committee's recommendation (printed paper 21/9061 of 20 November 2026, p. 325) set the title at EUR 68,473 thousand against EUR 81,212 thousand in the draft. The Bundestag passed the 2027 budget law on 27 November 2026 with the budget sections as the committee recommended; the Bundesrat's deadline for its second passage is 18 December 2026. The government's written answer of 5 October 2026 names the title as the institute's 2027 funding source and says organisational and budget questions that shape staffing are still being settled within government; its answer of 19 October 2026 leaves budget questions under discussion. The government draft, adopted by the cabinet on 6 July 2026, had EUR 81.2m for the title (2026: EUR 89m), as the Bundestag press service's summary of the draft gives it.",
           "coverage": "not_institute_specific",
           "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
         }
@@ -33600,7 +33600,7 @@
           "de-bmds",
           "de-bt-8727-2026"
         ],
-        "notes": "In the first phase BSI covers (cyber) security and BNetzA safety, and other security-sector bodies are to be closely involved; a second phase is to expand the institute's capacity. The government's answer of 19 October 2026 confirms that no separate posts are allocated for the first phase: the virtual BSI/BNetzA nucleus uses the two bodies' existing resources and expertise. This is not a staff count."
+        "notes": "In the first phase BSI covers (cyber) security and BNetzA safety, and other security-sector bodies are to be closely involved; a second phase is to expand the institute's capacity. The government's answer of 19 October 2026 confirms that no separate posts are allocated for the first phase, which builds on the existing resources and expertise of BSI and BNetzA. This is not a staff count."
       },
       "claims": [
         {
@@ -40376,7 +40376,7 @@
           "id": "funding-aa4eb9dd0f8e5c199d30dbd5b4354075",
           "coverage": "not_institute_specific",
           "years": 5,
-          "period": "Five years from 1 October 2022",
+          "period": "five years from 1 October 2022",
           "annual_basis": "Arithmetic mean of the SGD 50m grant over the five years NTU states, counted from the grant's start on 1 October 2022; annual disbursements are not stated. Related funding for the Digital Trust Centre before its designation, not the institute budget.",
           "annual_basis_code": "period_mean",
           "annual_period": {
@@ -41005,7 +41005,7 @@
           "commitment": "announced",
           "amount": 7900000,
           "currency": "AUD",
-          "period": "From 2029-30 (ongoing)",
+          "period": "from 2029-30 (ongoing)",
           "annual_amount": 7900000,
           "annual_basis": "Published ongoing annual allocation from 2029-30; future funding, not current expenditure.",
           "description": "AUD 7.9m per year ongoing from 2029-30",
@@ -42151,7 +42151,7 @@
           "amount": 204600000,
           "currency": "INR",
           "years": 5,
-          "period": "IndiaAI Mission outlay over 5 years from March 2024",
+          "period": "the IndiaAI Mission's five years from March 2024",
           "description": "INR 204.6m (Rs 20.46 crore) for the IndiaAI Mission's Safe & Trusted AI pillar over the mission's five years.",
           "source_ids": [
             "in-rs-usq-1668-2026",
@@ -42168,7 +42168,7 @@
           "id": "funding-c93e1a7d5b2f4e80a6d4b9c1e7f3a512"
         }
       ],
-      "staffing_profile": "A contract director post covering model evaluation and red-teaming was advertised in May 2026 and a general manager post to build out the institute in September 2026; no appointment found.",
+      "staffing_profile": "A contract director post covering model evaluation and red-teaming was advertised in May 2026 and a general manager post to build out the institute with applications due by 21 September 2026; no appointment found.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -42299,7 +42299,8 @@
         "in-rs-usq-1668-2026",
         "in-ht-explainer-2026-08",
         "in-pib-2026-07-27",
-        "in-dic-director-jd"
+        "in-dic-director-jd",
+        "in-aisi-director-advert-2026"
       ],
       "notes": "Announced by the IT minister in January 2025; the November 2025 India AI Governance Guidelines call it recently established and propose testing and evaluation of AI systems for risks. The 9 May date concerns a call for partner institutions, not a verified designation date. The exact founding date remains unknown. Not a member of the international network. Projects funded under the IndiaAI Mission's safe and trusted AI pillar are mission grants, not output credited to the institute. A Hindustan Times explainer of 8 August 2026 says the institute is yet to be formally set up.",
       "mandate_short": "Conducting research, developing draft standards and performing safety testing.",
@@ -55612,6 +55613,37 @@
               "kind": "definition"
             }
           ]
+        },
+        {
+          "text": "Provide adequate resources to the IndiaAI Safety Institute to conduct research",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-6e6d3f865072561abd59e69a6074094e"
+              },
+              "description"
+            ]
+          ],
+          "accessed": "2026-12-09"
+        },
+        {
+          "text": "while sector regulators continue to exercise enforcement powers",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "model_access",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-09"
         }
       ],
       "origin": "IN",
@@ -56196,7 +56228,47 @@
       "accessed": "2026-10-17",
       "archive_url": "https://web.archive.org/web/20261017002253/https://dic.gov.in/jobs/general-manager-safe-trust-ai-pillar/",
       "language": "en",
-      "excerpts": [],
+      "excerpts": [
+        {
+          "text": "Last Date 21st September 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "staffing_profile"
+            ]
+          ],
+          "accessed": "2026-12-09"
+        },
+        {
+          "text": "Support the establishment and build-out of the India AI Safety Institute (AISI)",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "staffing_profile"
+            ]
+          ],
+          "accessed": "2026-12-09"
+        },
+        {
+          "text": "Position General Manager – Safe & Trust (AI Pillar)",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "staffing_profile"
+            ]
+          ],
+          "accessed": "2026-12-09"
+        }
+      ],
       "origin": "IN",
       "snapshot": {
         "retrieved": "2026-10-17T14:20:36Z",
@@ -68616,19 +68688,6 @@
           "accessed": "2026-10-17"
         },
         {
-          "text": "general-purpose AI models",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "EU"
-              },
-              "summary"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        },
-        {
           "text": "The European Artificial Intelligence Office (the ‘Office’) is established.",
           "accessed": "2026-10-17",
           "url": "https://r.jina.ai/https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:C_202401459",
@@ -68696,6 +68755,13 @@
                 "id": "eu-ai-office"
               },
               "mandate_short"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "summary"
             ]
           ],
           "accessed": "2026-10-19"
@@ -68709,6 +68775,13 @@
                 "id": "eu-ai-office"
               },
               "mandate_short"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "summary"
             ]
           ],
           "accessed": "2026-10-19"
@@ -112878,6 +112951,20 @@
             ]
           ],
           "accessed": "2026-10-21"
+        },
+        {
+          "text": "It also oversees the implementation of projects selected under the two rounds of Expressions of Interest (EoIs) under the Safe & Trusted AI pillar.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "testing_capacity",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-09"
         }
       ]
     },
@@ -129397,9 +129484,42 @@
                 "id": "claims-05eb0f44ebc64a3c955d10a0eba34ba5"
               },
               "text"
+            ],
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "staffing_profile"
             ]
           ],
           "accessed": "2026-11-14"
+        },
+        {
+          "text": "Web Advertisement 19.05.2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "staffing_profile"
+            ]
+          ],
+          "accessed": "2026-12-09"
+        },
+        {
+          "text": "Oversee design and execution of AI model evaluation, red-teaming and risk assessment programmes",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "staffing_profile"
+            ]
+          ],
+          "accessed": "2026-12-09"
         }
       ],
       "snapshot": {
@@ -136215,6 +136335,24 @@
             ]
           ],
           "accessed": "2026-12-05"
+        },
+        {
+          "text": "20.11.2026",
+          "gloss": "20 Nov. 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-09"
         }
       ],
       "snapshot": {
