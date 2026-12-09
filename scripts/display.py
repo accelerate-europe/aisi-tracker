@@ -210,7 +210,7 @@ def staff_figure(value, qualifier=None):
 
 # Period-label wording that already states a commitment, so the qualifier line does not repeat it.
 COMMITMENT_STATED = {
-    "adopted": r"\b(?:adopted|enacted)\b",
+    "adopted": r"\b(?:adopted|enacted|as passed by)\b",  # a budget "as passed by the Bundestag" is the adopted one
     "announced": r"\bannounced\b",
     "proposed": r"\b(?:propos\w*|request\w*)\b",
 }
