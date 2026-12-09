@@ -2864,3 +2864,19 @@ def test_quote_translations_fold_shows_the_original_muted_and_no_tip():
 def test_publisher_term_uses_only_dataset_wide_glossary_terms(publisher, short):
     glossary = {"BSI": "Federal Office for Information Security", "IMDA": "Infocomm Media Development Authority", "AX": {"XX": "Agency X"}}
     assert check_page.publisher_term(publisher, glossary) == short
+
+
+def _box(left, right, top, bottom):
+    return {'left': left, 'right': right, 'top': top, 'bottom': bottom}
+
+
+def test_access_groups_stand_in_two_columns_above_1100_and_one_column_below():
+    short, beside, below = _box(0, 500, 0, 300), _box(560, 1060, 0, 600), _box(0, 1060, 340, 900)
+    two = {'short': short, 'long': beside, 'groups': [_box(0, 500, 0, 120), _box(0, 500, 160, 300), beside]}
+    one = {'short': short, 'long': below, 'groups': [_box(0, 500, 0, 120), _box(0, 500, 160, 300), below]}
+    assert check_page.one_column_errors('access', two, 1440) == []
+    assert check_page.one_column_errors('access', one, 1000) == []
+    assert any('to the right' in e for e in check_page.one_column_errors('access', one, 1440))
+    assert any('overlaps the short ones' in e for e in check_page.one_column_errors('access', two, 1000))
+    overlapping = {**two, 'groups': [_box(0, 500, 0, 200), _box(0, 500, 150, 300), beside]}
+    assert any('two access groups overlap' in e for e in check_page.one_column_errors('access', overlapping, 1440))

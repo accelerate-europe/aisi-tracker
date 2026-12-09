@@ -3734,9 +3734,9 @@ def check_state_download_buttons(html: str, dist: Path, data: dict) -> list[str]
 
 ACCESS_LAYOUT_JS = """(sel) => {
   const box = document.querySelector(sel), short = box.querySelector('.groups-short'), long = box.querySelector('.groups-long');
-  const sr = short.getBoundingClientRect(), lr = long.getBoundingClientRect();
-  const groups = [...box.querySelectorAll('.group-block')].map(g => { const r = g.getBoundingClientRect(); return { top: r.top, bottom: r.bottom }; });
-  return { groups, shortBottom: sr.bottom, longTop: lr.top };
+  const rect = n => { const r = n.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top, bottom: r.bottom }; };
+  const groups = [...box.querySelectorAll('.group-block')].map(rect);
+  return { groups, short: rect(short), long: rect(long) };
 }"""
 
 
@@ -3788,18 +3788,25 @@ def figures_note_layout_errors(notes: list) -> list[str]:
 
 
 def one_column_errors(name: str, m: dict, width: int) -> list[str]:
-    """The short and long groups must not overlap."""
+    """Groups (owner, 9 Dec 2026): above 1100px the long group stands to the right of the short ones; at 1100px and
+    below it follows them in one column. No two groups overlap at any width."""
+    def overlap(a, b):
+        return a["left"] < b["right"] - 1 and b["left"] < a["right"] - 1 and a["top"] < b["bottom"] - 1 and b["top"] < a["bottom"] - 1
+
     errors = []
-    if m["longTop"] < m["shortBottom"] - 1:  # overlapping groups cannot be read
-        errors.append(f"{width}px: the long {name} group overlaps the short ones (short bottom {m['shortBottom']}, long top {m['longTop']})")
+    short, long = m["short"], m["long"]
+    if width > 1100 and long["left"] < short["right"] - 1:
+        errors.append(f"{width}px: the long {name} group does not stand to the right of the short ones (short right {short['right']}, long left {long['left']})")
+    if width <= 1100 and long["top"] < short["bottom"] - 1:
+        errors.append(f"{width}px: the long {name} group overlaps the short ones (short bottom {short['bottom']}, long top {long['top']})")
     groups = m["groups"]
-    if any(g["top"] < p["bottom"] - 1 for p, g in zip(groups, groups[1:])):
-        errors.append(f"{width}px: a {name} group starts above the end of the one before (overlap): {[(round(g['top']), round(g['bottom'])) for g in groups]}")
+    if any(overlap(a, b) for n, a in enumerate(groups) for b in groups[n + 1:]):
+        errors.append(f"{width}px: two {name} groups overlap: {[(round(g['left']), round(g['top']), round(g['bottom'])) for g in groups]}")
     return errors
 
 
 def check_access_layout(page, width: int) -> list[str]:
-    """Testing and access and Set-up stack full-width groups and row lists at every width."""
+    """Testing and access and Set-up: two columns of groups above 1100px, one column at and below it (one_column_errors)."""
     errors = []
     for name, sel in (("access", "#access"), ("set-up", "#setup")):
         m = page.evaluate(ACCESS_LAYOUT_JS, sel)
