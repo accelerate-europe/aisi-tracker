@@ -12238,6 +12238,18 @@ def interaction_pass(browser, base_url: str, dist: Path, data: dict, screenshots
     require(hint.is_visible() == overflow, "scroll hint does not reflect table overflow")
     if hint.is_visible():
         require(bool(hint.inner_text().strip()), "visible scroll hint is empty")
+    # Sideways scrollers (owner, 9 Dec 2026): every table that may scroll sideways shares one helper and one set of affordances.
+    for scroller_id, hint_id in (("world-scroll", "world-scroll-hint"), (None, "fn-scroll-hint")):
+        same = page.evaluate("""([sid, hid]) => {
+          const s = sid ? document.getElementById(sid) : document.querySelector('.fn-scroll'), h = document.getElementById(hid);
+          if (!s || !s.getClientRects().length) return null;
+          const t = s.querySelector('table'), more = t.getBoundingClientRect().width > s.clientWidth + 1;
+          return {wrap: s.parentElement.classList.contains('table-scroll'), role: s.getAttribute('role'), fits: s.classList.contains('fits') === !more,
+                  hint: !!h && (getComputedStyle(h).display !== 'none' && !h.hidden) === more, label: !!(s.getAttribute('aria-label') || s.getAttribute('aria-labelledby'))};
+        }""", [scroller_id, hint_id])
+        if same is not None:
+            require(same["wrap"] and same["role"] == "region" and same["label"], f"{hint_id}: a sideways scroller needs the shared .table-scroll box and a labelled region")
+            require(same["fits"] and same["hint"], f"{hint_id}: fits and the visible hint must follow the table's overflow")
     if width <= 640:
         require(
             page.locator(".dlist li").first.evaluate(
