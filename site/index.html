@@ -2086,7 +2086,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var entry = CLAIM_INDEX[id], langs = [];
     (entry ? entry.excerpts : []).forEach(function (bound) {
       [bound.excerpt].concat(bound.excerpt.anchors || []).forEach(function (span) {
-        var named = span.source_id && entry.sources[span.source_id], name = span.gloss && languageName((named || bound.source).language);
+        var named = span.source_id && entry.sources[span.source_id], name = span.gloss && languageName(span.language || (named || bound.source).language);
         if (name && langs.indexOf(name) < 0) langs.push(name);
       });
     });
