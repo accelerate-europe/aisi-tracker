@@ -208,6 +208,7 @@ def orientation(published: dict) -> list[tuple[str, str]]:
          "The `display` fields pick the current figures, the ones the page shows, by ID (null when none qualifies):\n\n"
          "- `display.budget`: the funding entry shown as the budget\n"
          "- `display.comparison_funding`: the annual funding entry used to compare AISIs; its euro estimate is `eur_per_year_est`\n"
+         "- `display.budget_not_compared`: why the budget entry is not compared (`one_off`, `no_rate`, `proposal`, `other`); a one-off amount is never a year's budget, so the page shows it as One-off only\n"
          "- `display.staff`: the staff entry shown on the page\n"
          "- `display.total_staff` and `display.technical_staff`: the latest total and technical staff counts\n\n"
          "Not every amount is the AISI's own adopted budget. A figure can be another body's or a wider programme's money (`coverage`: not_institute_specific), "

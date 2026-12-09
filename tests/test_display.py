@@ -531,6 +531,26 @@ def test_fallback_own_allocation_uses_source_dates_and_ids_only():
     assert funding_selection([wider, component, future], "2026-10-18") == (None, None)
 
 
+def test_one_off_supplies_budget_only_when_nothing_else_qualifies():
+    """Owner, 9 Dec 2026: a one-off sum is never a year's budget, so any other own amount, a proposal included, wins."""
+    from scripts.display import budget_not_compared
+    one_off = funding("one-off", kind="one_off", amount=8800, currency="JPY", decision_date="2026-09-01")
+    older = funding("older", kind="multi_year", amount=50, currency="CAD", decision_date="2024-01-01")
+    proposal = funding("proposal", kind="annual", amount=27, currency="USD", commitment="proposed")
+    for rows in ([one_off, older], [older, one_off]):
+        assert rows[funding_selection(rows, "2026-10-18")[1]]["id"] == "older"
+    for rows in ([one_off, proposal], [proposal, one_off]):
+        assert rows[funding_selection(rows, "2026-10-18")[1]]["id"] == "proposal"
+    assert funding_selection([one_off], "2026-10-18") == (None, 0)
+    # The reason, in order: one-off before a missing rate and a proposal; compared or absent gives none.
+    assert budget_not_compared(dict(one_off, commitment="proposed"), False, False) == "one_off"
+    assert budget_not_compared(proposal, False, False) == "no_rate"
+    assert budget_not_compared(proposal, False, True) == "proposal"
+    assert budget_not_compared(older, False, True) == "other"
+    assert budget_not_compared(older, True, True) is None
+    assert budget_not_compared(None, False, True) is None
+
+
 def test_fallback_keeps_announced_future_period_and_excludes_future_decision():
     """Owner rule: only a decision date wholly after the dataset date excludes a record."""
     current = funding("current", kind="one_off", amount=10, currency="AUD", annual_period={"start": "2025-07-01", "end": "2026-06-30"})

@@ -518,16 +518,24 @@ def test_every_browser_starts_without_a_session_bus(monkeypatch, tmp_path):
 
 
 def test_budget_oracle_rejects_wrong_id_and_missing_value_structure():
+    """Japan's only own figures are one-off sums, so its Budget reads One-off only with no figure (owner, 9 Dec 2026)."""
     data = {"jurisdictions": [{"id": "JP", "status": "established"}], "institutes": [{"id": "jp-aisi", "jurisdiction_id": "JP", "funding": []}]}
     identity = "funding-7d0b36a48cc65315865a6d6ec83ddeb6"
-    value = f'<span class="budget-value" data-funding-id="{identity}"><span class="budget-amount">~EUR 52m (JPY 8.8bn)</span><span class="budget-qualifiers"><span class="meta-item">one-off</span><span class="sep-gap"> </span><span class="meta-item">FY2025 supplementary</span><span class="sep-gap"> </span><span class="meta-item">adopted</span></span></span>'
-    value = check_page.page_currency(value)
+    value = f'<span class="budget-value" data-funding-id="{identity}"><span class="budget-amount">One-off only</span></span>'
     html = f'<article class="card" data-j="JP"><div class="row" data-track="9"><div class="k">Budget</div><div class="v">{value}</div></div></article><table><tbody id="world-rows"><tr data-j="JP"><td data-col="budget">{value}</td></tr></tbody></table><div id="fund-rows"><div class="fund-list" data-kind="budget"><div class="fund-other-line">Not compared: <span class="fund-name" data-institute="jp-aisi" data-j="JP"><a href="#c-jp">Japan</a> (one-off amount)</span></div></div></div>'
     assert check_page.check_budget_output(html, data) == []
     assert any("wrong funding ID" in error for error in check_page.check_budget_output(html.replace(identity, "older-record"), data))
+    figure = check_page.page_currency('<span class="budget-amount">~EUR 52m (JPY 8.8bn)</span><span class="budget-qualifiers"><span class="meta-item">one-off</span></span>')
+    assert any("must read 'One-off only'" in error for error in check_page.check_budget_output(html.replace('<span class="budget-amount">One-off only</span>', figure), data))
+    # An institute with another own figure shows it, its amount and qualifiers apart, and never One-off only.
+    gb = check_page.EXPECTED_BUDGET_IDS["gb-aisi"]
+    data = {"jurisdictions": [{"id": "GB", "status": "planned"}], "institutes": [{"id": "gb-aisi", "jurisdiction_id": "GB", "funding": []}]}
+    value = f'<span class="budget-value" data-funding-id="{gb}"><span class="budget-amount">~EUR 110m</span><span class="budget-qualifiers"><span class="meta-item">announced</span></span></span>'
+    html = f'<article class="card" data-j="GB"><div class="row" data-track="9"><div class="k">Budget</div><div class="v">{value}</div></div></article><table><tbody id="world-rows"><tr data-j="GB"><td data-col="budget">{value}</td></tr></tbody></table>'
+    assert check_page.check_budget_output(html, data) == []
     assert any("separate amount and qualifiers" in error for error in check_page.check_budget_output(html.replace("budget-qualifiers", "removed"), data))
-    assert any(check_page.page_currency("latest own JPY 8.8bn") in error for error in check_page.check_budget_output(html.replace(check_page.page_currency("~EUR 52m (JPY 8.8bn)"), check_page.page_currency("~EUR 2.2m (JPY 380m)")), data))
-    assert any(check_page.page_currency("latest own JPY 8.8bn") in error for error in check_page.check_budget_output(html.replace(check_page.page_currency("~EUR 52m (JPY 8.8bn)"), check_page.page_currency("JPY 8.8bn")), data))
+    one_off = f'<span class="budget-value" data-funding-id="{gb}"><span class="budget-amount">One-off only</span></span>'
+    assert any("another own figure" in error for error in check_page.check_budget_output(html.replace(value, one_off), data))
 
 
 def test_budget_oracle_covers_institutes_before_establishment():

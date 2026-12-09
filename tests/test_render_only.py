@@ -354,7 +354,7 @@ def test_annual_format_uses_supplied_classification():
             helpers
             + "\nconsole.log(JSON.stringify("
             + json.dumps(records)
-            + ".map(budgetText)));",
+            + ".map(function (fu) { return budgetText(fu, {display: {budget_not_compared: null}}); })));",
         ],
         capture_output=True,
         text=True,
@@ -991,12 +991,14 @@ function info(text,id){notes[id]=text;return el('button');}
 def leftover(jid, name, kind="one_off", commitment="adopted"):
     """An established institute whose card shows a budget that is not compared."""
     return {"jurisdiction_id": jid, "name": name, "status": "established", "display": {
-        "budget": "f", "comparison_funding": None, "funding_records": {"f": {"kind": kind, "commitment": commitment}}}}
+        "budget": "f", "comparison_funding": None, "funding_records": {"f": {"kind": kind, "commitment": commitment}},
+        # display.budget_not_compared's order, written out: a one-off amount first, then a proposal (all rated here).
+        "budget_not_compared": "one_off" if kind == "one_off" else "proposal" if commitment == "proposed" else "other"}}
 
 
 def compared(jid, name):
     return {"jurisdiction_id": jid, "name": name, "status": "established", "display": {
-        "budget": "g", "comparison_funding": "g", "funding_records": {"g": {"kind": "annual", "commitment": "adopted"}}}}
+        "budget": "g", "comparison_funding": "g", "funding_records": {"g": {"kind": "annual", "commitment": "adopted"}}, "budget_not_compared": None}}
 
 
 PUBLISHED = "Published by 2 of the {n} established institutes: Alpha €9.0m, Beta up to €6.0m."
@@ -1007,7 +1009,9 @@ PUBLISHED = "Published by 2 of the {n} established institutes: Alpha €9.0m, Be
     [
         ([compared("AA", "Alpha"), compared("BB", "Beta")], PUBLISHED.format(n=2)),
         ([compared("AA", "Alpha"), compared("BB", "Beta"), leftover("JP", "Japan")], PUBLISHED.format(n=3) + " Japan's budget is a one-off amount, so it is not compared."),
-        ([compared("AA", "Alpha"), compared("BB", "Beta"), leftover("GB", "United Kingdom", commitment="proposed")], PUBLISHED.format(n=3) + " UK's budget is a proposal, so it is not compared."),
+        ([compared("AA", "Alpha"), compared("BB", "Beta"), leftover("GB", "United Kingdom", kind="annual", commitment="proposed")], PUBLISHED.format(n=3) + " UK's budget is a proposal, so it is not compared."),
+        # A one-off proposal is a one-off amount first, as its cell reads One-off only.
+        ([compared("AA", "Alpha"), compared("BB", "Beta"), leftover("KE", "Kenya", commitment="proposed")], PUBLISHED.format(n=3) + " Kenya's budget is a one-off amount, so it is not compared."),
         ([compared("AA", "Alpha"), compared("BB", "Beta"), leftover("JP", "Japan"), leftover("KR", "South Korea"), leftover("NO", "Norway")],
          PUBLISHED.format(n=5) + " The budgets of Japan, Korea and Norway are one-off amounts, so they are not compared."),
         ([compared("AA", "Alpha"), compared("BB", "Beta"), leftover("JP", "Japan"), leftover("SE", "Sweden", kind="annual", commitment="proposed")],

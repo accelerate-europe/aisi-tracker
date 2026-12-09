@@ -95,8 +95,10 @@ NON_DISPLAY_FIELDS = {
 
 def funding_selection(records, as_of):
     """One Budget choice: annual comparison, else latest committed own funding,
-    else latest own proposal. Equal dates keep permanent record ID order, the
-    tie-break that dataset.method's Budget display rule leaves to the code."""
+    else latest own proposal, and a one-off amount only when nothing else
+    qualifies (it is never a year's budget: budget_not_compared). Equal dates
+    keep permanent record ID order, the tie-break that dataset.method's Budget
+    display rule leaves to the code."""
     comparison = comparable_funding(records, as_of)
     candidates = [
         n
@@ -111,6 +113,7 @@ def funding_selection(records, as_of):
     candidates.sort(key=lambda n: records[n]["id"])
     candidates.sort(key=lambda n: funding_date(records[n]), reverse=True)
     candidates.sort(key=lambda n: records[n]["commitment"] == "proposed")
+    candidates.sort(key=lambda n: records[n]["kind"] == "one_off")
     return comparison, comparison if comparison is not None else next(
         iter(candidates), None
     )
@@ -272,6 +275,23 @@ def funding_label(record, annual=None, context=True, *, rates=None):
 CELL_QUALIFIERS = 2
 CELL_PRIORITY = ("no_rate", "source", "kind", "proposal", "period", "commitment")
 NO_RATE_NOTE = "no ECB euro rate"
+
+
+# Why a shown Budget has no bar in the Funding chart, one rule for the card, map record and table cell, the chart's
+# Not compared line and the figures note. A one-off sum is never converted to a yearly figure, so it comes first: its
+# cell reads "One-off only" with no figure, and the sum stays in the opened record (owner, 9 Dec 2026). None when the
+# Budget is the compared figure or there is no Budget.
+NOT_COMPARED_REASONS = ("one_off", "no_rate", "proposal", "other")
+
+
+def budget_not_compared(record, compared, rated):
+    if record is None or compared:
+        return None
+    if record.get("kind") == "one_off":
+        return "one_off"
+    if not rated:
+        return "no_rate"
+    return "proposal" if record.get("commitment") == "proposed" else "other"
 
 
 def cell_qualifiers(record, annual, rated, *, rates=None):
@@ -1358,6 +1378,12 @@ def derive_display(published_data):
             # A migrated record's undisclosed funding has a generated description, which is no source statement.
             if row.get("kind") == "none_disclosed" and row.get("description") in summaries.UNDISCLOSED_FUNDING.values():
                 row["display"]["generated_description"] = True
+        shown = institute["display"]["funding_records"].get(institute["display"]["budget"] or "")
+        institute["display"]["budget_not_compared"] = budget_not_compared(
+            shown,
+            shown is not None and shown["id"] == institute["display"]["comparison_funding"],
+            shown is not None and (shown.get("currency") == "EUR" or shown.get("currency") in rate_values),
+        )
     for jurisdiction in data.get("jurisdictions", []):
         jurisdiction["display"]["source_links"] = union(record_sources(jurisdiction))
         # A related body's or closest candidate's own sources, for the marker after its entry (catalogue links, not field evidence).

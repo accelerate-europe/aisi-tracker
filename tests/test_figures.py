@@ -120,7 +120,7 @@ NAMES = {"AU": "Australia", "CA": "Canada", "JP": "Japan", "KR": "South Korea", 
 def live_rows():
     """Shaped like the live data of 4 Dec 2026: five compared budgets, the US one a ceiling; five staff totals; Japan's budget shown but not compared; France with neither."""
     jp = institute("jp", "JP", staff=31, staff_qualifier="exact")
-    jp["display"].update(budget="y", funding_records={"y": {"kind": "annual", "commitment": "adopted", "display": {"value": "~EUR 52m"}}})
+    jp["display"].update(budget="y", funding_records={"y": {"kind": "annual", "commitment": "adopted", "currency": "EUR", "display": {"value": "~EUR 52m"}}})
     return [
         institute("gb", "GB", 105_042_959, 243, staff_qualifier="exact"),
         institute("fr", "FR"),
@@ -580,12 +580,15 @@ def test_figures_row_gate_counts_tiles_and_established_inputs():
     ([("JP", "annual", "adopted")], " Japan's budget is not for the reference year, so it is not compared."),
     ([("JP", "one_off", "adopted"), ("FR", "one_off", "adopted")], " The budgets of France and Japan are one-off amounts, so they are not compared."),
     ([("JP", "annual", "proposed"), ("FR", "one_off", "adopted")], " The budgets of France and Japan are not compared."),
+    # A one-off sum comes first, even as a proposal without a euro rate: its cell reads One-off only.
+    ([("JP", "one_off", "proposed", "KES")], " Japan's budget is a one-off amount, so it is not compared."),
+    ([("JP", "annual", "proposed", "KES")], " Japan's budget is an amount without a euro rate, so it is not compared."),
 ])
 def test_figures_row_gate_names_budgets_shown_but_not_compared(left, sentence):
     rows = [r for r in live_rows() if r["jurisdiction_id"] not in ("JP", "FR")]
-    for jid, kind, commitment in sorted(left, key=lambda x: x[0]):
+    for jid, kind, commitment, *currency in sorted(left, key=lambda x: x[0]):
         row = institute(jid.lower(), jid, staff=31 if jid == "JP" else None, staff_qualifier="exact")
-        row["display"].update(budget="y", funding_records={"y": {"kind": kind, "commitment": commitment, "display": {"value": "EUR 1.0m"}}})
+        row["display"].update(budget="y", funding_records={"y": {"kind": kind, "commitment": commitment, "currency": (currency or ["EUR"])[0], "display": {"value": "EUR 1.0m"}}})
         rows.append(row)
     note = BUDGET_NOTE.split(" Japan")[0].replace("of the 7", f"of the {len(rows)}") + sentence
     assert gate_errors(figures_row(budget_note=note, staff_note=STAFF_NOTE.replace("of the 7", f"of the {len(rows)}")), live_data(rows)) == []

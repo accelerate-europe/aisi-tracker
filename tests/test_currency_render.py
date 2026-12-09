@@ -56,9 +56,12 @@ const record={id:'budget',amount:10000000,currency:'USD',description:'US$10m for
 const before=JSON.stringify(record);
 assert.equal(publishedFunding(record),'USD 10m for tests');
 assert.equal(shownAmount(record,record.display.value),'~EUR 5.0m (USD 10m)');
-assert.equal(budgetText(record),'~EUR 5.0m (USD 10m); a year');
+const shownInst={display:{budget_not_compared:null}}, oneOffInst={display:{budget_not_compared:'one_off'}};
+assert.equal(budgetText(record,shownInst),'~EUR 5.0m (USD 10m); a year');
+assert.equal(budgetText(record,oneOffInst),'One-off only');
+assert.equal(words(budgetValue(record,oneOffInst)),'One-off only');  // a one-off sum is never a year's budget (display.budget_not_compared)
 assert.equal(converted(record,'~EUR 5.0m (USD 10m)'),false);
-assert.equal(words(budgetValue(record)),'~€5.0m (US$10m)');  // a cell never repeats its unit (display.cell_qualifiers)
+assert.equal(words(budgetValue(record,shownInst)),'~€5.0m (US$10m)');  // a cell never repeats its unit (display.cell_qualifiers)
 const inst={display:{related_funding_ids:['budget'],funding_records:{budget:record}}};
 assert.equal(words(relatedFunding(inst,cite)),'~€5.0m: US$10m for tests');
 assert.equal(JSON.stringify(record),before);
@@ -78,5 +81,5 @@ record.description='Supports tests';
 assert.equal(words(relatedFunding(inst,cite)),'~€5.0m (US$10m): Supports tests');
 record.display.value='~EUR 5.0m (USD 10m)';
 assert.equal(shownAmount(record,record.display.value),record.display.value);
-assert.equal(words(budgetValue(record)),'~€5.0m (US$10m)');  // a cell never repeats its unit (display.cell_qualifiers)
+assert.equal(words(budgetValue(record,shownInst)),'~€5.0m (US$10m)');  // a cell never repeats its unit (display.cell_qualifiers)
 """)
