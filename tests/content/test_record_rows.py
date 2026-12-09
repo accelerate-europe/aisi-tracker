@@ -1,5 +1,5 @@
 """Record rows on the saved page (test strategy D2, family 3): Head, Reports to and Partners rows, the Testing and
-access groups and the Institutional set-up groups, against the data.
+access groups and the Set-up groups, against the data.
 
 The checks are check_page.py's own, with their expectations from the data; here they read the saved, pre-rendered
 page once instead of the hydrated page in the browser gate. Their parity on both pages, today and with planted

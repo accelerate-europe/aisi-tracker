@@ -754,7 +754,7 @@ def test_funding_names_line_mutants_reject_broken_structure_and_links(funding_ro
 
 
 def test_setup_groups_cover_institutes_before_establishment():
-    """Institutional set-up lists every institute whatever its status, each circle in its state's status colour."""
+    """Set-up lists every institute whatever its status, each circle in its state's status colour."""
     data = {
         "jurisdictions": [{"id": "GB", "name": "United Kingdom", "status": "established"}, {"id": "NO", "name": "Norway", "status": "proposed"}],
         "institutes": [
@@ -766,7 +766,7 @@ def test_setup_groups_cover_institutes_before_establishment():
         marks = "".join(f'<i class="sw st-{status}"></i>' for _, status in states)
         items = "".join(f'<li data-state="{jid}"><a href="#c-{jid.lower()}">x</a><span class="group-note"><span class="missing">Not published</span></span></li>' for jid, _ in states)
         cards = "".join(f'<article id="c-{jid.lower()}"></article>' for jid, _ in states)
-        return BeautifulSoup(f'<h2 id="set-up">Institutional set-up</h2><div id="setup"><div class="groups-short"></div><div class="groups-long"><div class="group-block" data-form="new_body"><div class="marks">{marks}</div><ul class="group-list">{items}</ul></div></div></div>{cards}', "html.parser")
+        return BeautifulSoup(f'<h2 id="set-up">Set-up</h2><div id="setup"><div class="groups-short"></div><div class="groups-long"><div class="group-block" data-form="new_body"><div class="marks">{marks}</div><ul class="group-list">{items}</ul></div></div></div>{cards}', "html.parser")
     assert check_page.check_setup_groups(page([("GB", "established"), ("NO", "proposed")]), data) == []
     renamed = page([("GB", "established"), ("NO", "proposed")])
     renamed.select_one("#set-up").string = "How institutes are organised"

@@ -3601,14 +3601,14 @@ def check_figures_row(soup, data: dict) -> list[str]:
     return errors
 
 
-# Institutional set-up (decisions: copy from Bahadir's feedback): every institute by form (principle: Scope), host as the note.
+# Set-up (owner decisions on its copy): every institute by form (principle: Scope), host as the note.
 FORM_LABELS = {"unit_in_existing_body": "Unit in an existing body", "federation_of_existing_bodies": "Network of existing bodies", "university_centre": "University centre", "new_body": "New body"}
 FORM_UNKNOWN = "Legal form not published"
 PER_PERSON_TIP = "Annual budget divided by population. For scale only, since budgets cover different work and costs differ between states."
 
 
 def check_setup_groups(soup, data: dict) -> list[str]:
-    """Institutional set-up: heading, groups by form (larger first, Legal form not published last), members, marks, links, host notes and citations, from aisi.json."""
+    """Set-up: heading, groups by form (larger first, Legal form not published last), members, marks, links, host notes and citations, from aisi.json."""
     errors, jurisdictions = [], {j["id"]: j for j in data["jurisdictions"]}
     heading = soup.select_one("#set-up")
     if not heading or not heading.get_text(strip=True):
@@ -3718,11 +3718,10 @@ def check_per_person(soup, data: dict) -> list[str]:
         if (node.get_text() if node else None) != want:
             errors.append(f"{jurisdiction['id']}: per resident {node.get_text() if node else None!r}, expected {want!r}")
         if node:
-            qualifiers = copy.deepcopy(row.select_one(".qualifiers"))
-            for citation in qualifiers.select(".cites"):
-                citation.decompose()
-            if not qualifiers.get_text().strip().endswith(node.get_text().strip()):
-                errors.append(f"{jurisdiction['id']}: per resident must remain the last Budget qualifier in the records")
+            # Opened records (owner, 9 Dec 2026): the per-resident figure describes only the compared figure, so it is its own last line under it.
+            line = node.find_parent(class_="fund-per-resident")
+            if line is None or line.parent is not row or row.find_all(recursive=False)[-1] is not line or line.get_text().strip() != node.get_text().strip():
+                errors.append(f"{jurisdiction['id']}: per resident must be the compared Budget figure's own last line in the records")
         shown += want is not None
     if not shown:
         errors.append("no per-person figure shown")
@@ -12239,6 +12238,9 @@ def interaction_pass(browser, base_url: str, dist: Path, data: dict, screenshots
     if hint.is_visible():
         require(bool(hint.inner_text().strip()), "visible scroll hint is empty")
     # Sideways scrollers (owner, 9 Dec 2026): every table that may scroll sideways shares one helper and one set of affordances.
+    grid_switch = page.locator('#functions-table .view-switch button[data-view="grid"]')
+    if grid_switch.count() and grid_switch.first.is_visible():
+        grid_switch.first.click()  # the grouped view is the default; the grid is the scroller under test
     for scroller_id, hint_id in (("world-scroll", "world-scroll-hint"), (None, "fn-scroll-hint")):
         same = page.evaluate("""([sid, hid]) => {
           const s = sid ? document.getElementById(sid) : document.querySelector('.fn-scroll'), h = document.getElementById(hid);
@@ -12247,9 +12249,12 @@ def interaction_pass(browser, base_url: str, dist: Path, data: dict, screenshots
           return {wrap: s.parentElement.classList.contains('table-scroll'), role: s.getAttribute('role'), fits: s.classList.contains('fits') === !more,
                   hint: !!h && (getComputedStyle(h).display !== 'none' && !h.hidden) === more, label: !!(s.getAttribute('aria-label') || s.getAttribute('aria-labelledby'))};
         }""", [scroller_id, hint_id])
+        require(same is not None or scroller_id is None and width <= 640, f"{hint_id}: scroller not shown")
         if same is not None:
             require(same["wrap"] and same["role"] == "region" and same["label"], f"{hint_id}: a sideways scroller needs the shared .table-scroll box and a labelled region")
             require(same["fits"] and same["hint"], f"{hint_id}: fits and the visible hint must follow the table's overflow")
+    if grid_switch.count() and grid_switch.first.is_visible():
+        page.locator('#functions-table .view-switch button[data-view="grouped"]').first.click()  # back to the default view for the checks that follow
     if width <= 640:
         require(
             page.locator(".dlist li").first.evaluate(

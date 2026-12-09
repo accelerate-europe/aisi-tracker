@@ -166,7 +166,7 @@ def test_annual_summary_renders_source_identity_and_amount_and_rate_citations():
     source = PAGE.read_text()
     helpers = source[source.index("  function fieldCitations("):source.index("  // Citations follow the last word;")]
     start = source.index('        var body = el("div", "fund-detail-body");')
-    summary = source[start:source.index("        var staffMarked = latest, staffMark", start)]
+    summary = source[start:source.index("        var staffMarked = comparedStaff(i)", start)]
     run_node("""
 const assert=require('node:assert/strict');
 function el(tag,className,text){return {tag,className:className||'',text:text||'',dataset:{},children:[],
