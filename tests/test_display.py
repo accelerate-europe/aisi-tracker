@@ -830,3 +830,35 @@ def test_claim_sources_enter_card_links_in_catalogue_order(side):
     after = derive_display(data)[side][0]["display"]["source_links"]
     assert after == ["z-claim", "decoy", "a-function"]
     assert [sid for sid in after if sid in before] == before
+
+
+@pytest.mark.parametrize(
+    ("extra", "shown"),
+    [
+        ({"period": "2026-27 to 2029-30", "commitment": "announced"}, ["2026-27 to 2029-30", "announced"]),
+        ({"period": "2027 budget proposal", "commitment": "proposed"}, ["2027 budget proposal"]),
+        ({"period": "FY2026 enacted"}, ["FY2026 enacted"]),
+        ({"period": "2027 federal budget as passed by the Bundestag"}, ["2027 federal budget as passed by the Bundestag"]),
+        ({"period": "2026", "confidence": "medium", "figure_source": "press_report"}, ["2026", "indirect or secondary"]),
+        ({"kind": "multi_year", "period": "2026-27 to 2029-30", "commitment": "announced"}, ["multi-year", "2026-27 to 2029-30"]),
+    ],
+)
+def test_cell_qualifiers_keep_at_most_two_by_priority(extra, shown):
+    from scripts.display import cell_qualifiers
+    record = {"amount": 5_000_000, "currency": "EUR", "kind": "annual", "coverage": "whole_institute", "commitment": "adopted", **extra}
+    assert cell_qualifiers(record, False, True) == shown
+
+
+def test_cell_qualifiers_put_the_missing_rate_first_then_one_off_over_proposed():
+    from scripts.display import cell_qualifiers
+    record = {"amount": 2_000_000_000, "currency": "KES", "kind": "one_off", "commitment": "proposed", "period": "2026"}
+    assert cell_qualifiers(record, False, False) == ["no ECB euro rate", "one-off"]
+
+
+def test_cell_qualifiers_never_repeat_the_unit_or_what_the_tilde_says():
+    from scripts.display import cell_qualifiers, funding_parts
+    record = {"amount": 40_000_000, "currency": "EUR", "kind": "annual", "coverage": "whole_institute", "commitment": "adopted",
+              "figure_source": "our_estimate", "period": "2026 total", "annual_period": {"start": "2026-01-01", "end": "2026-12-31"}}
+    value, parts = funding_parts(record)
+    assert value.startswith("~") and ("unit", "a year") in parts
+    assert cell_qualifiers(record, None, True) == ["2026 total", "adopted"]

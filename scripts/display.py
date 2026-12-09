@@ -266,10 +266,11 @@ def funding_label(record, annual=None, context=True, *, rates=None):
 # At most two qualifiers beside a Budget value in a card or table cell (owner, 9 Dec 2026, "Yes, max two"). Never the
 # column's own unit ("a year") or what ~ already says (a yearly average, our estimate); then, by priority: the note that
 # there is no euro rate (owner, 4 Dec 2026) and a non-primary source type (Figure grades), which every cell must show,
-# then "proposed", since a proposal is not a budget; then what keeps the figure out of the comparison (one-off,
-# multi-year), the period, any other commitment. They show in their usual order; the opened record keeps them all.
+# then what keeps the figure out of the comparison (one-off, multi-year), since a one-off sum must not read as a year's
+# budget (owner, 9 Dec 2026); then "proposed", since a proposal is not a budget; the period, any other commitment. They
+# show in their usual order; the opened record keeps them all.
 CELL_QUALIFIERS = 2
-CELL_PRIORITY = ("no_rate", "source", "proposal", "kind", "period", "commitment")
+CELL_PRIORITY = ("no_rate", "source", "kind", "proposal", "period", "commitment")
 NO_RATE_NOTE = "no ECB euro rate"
 
 
