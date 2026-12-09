@@ -16,6 +16,7 @@ FAMILY = {
     "per-person figures": lambda html, data: check_page.check_per_person(check_page.BeautifulSoup(html, "html.parser"), data),
     "amounts without a rate": lambda html, data: check_page.check_no_rate_amounts(html, data),
     "euro amounts": lambda html, data: check_page.check_euro_amounts(html, data),
+    "opened records focused per chart": lambda html, data: check_page.check_funding_focus(check_page.BeautifulSoup(html, "html.parser"), data),
 }
 
 

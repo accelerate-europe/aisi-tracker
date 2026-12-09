@@ -594,7 +594,7 @@ def funding_rows_case():
     }
 
     def opener(iid):
-        return f'<button class="fund-row" data-institute="{iid}" data-j="{iid.upper()}" aria-label="Funding and staff records: {iid}" aria-expanded="false" aria-controls="records-{iid}"></button>'
+        return f'<button class="fund-row" data-institute="{iid}" data-j="{iid.upper()}" aria-label="Staff records: {iid}" aria-expanded="false" aria-controls="staff-records-{iid}"></button>'
 
     def missing_line(ids):
         names = {"xx": "Example", "yy": "Another"}
@@ -608,7 +608,7 @@ def funding_rows_case():
             '<li class="fund-item" data-j="XX" data-institute="xx">' + opener("xx")
             + '<div class="fund-measure fund-staff"><div class="fund-bar"><span class="bar-value"></span></div><div class="fund-value"><span class="fund-figure"><strong><abbr class="g val" tabindex="0" aria-description="As at Oct 2026, at least.">140+</abbr></strong></span></div></div></li></ul>'
             '<div class="fund-other"></div>' + missing_line(("yy",)) + '</div>'
-            '<div id="fund-records">' + ''.join(f'<details class="fund-detail" data-institute="{iid}" id="records-{iid}"><summary>Funding and staff records</summary></details>' for iid in ("xx", "yy"))
+            '<div id="fund-records">' + ''.join(f'<details class="fund-detail" data-institute="{iid}" data-chart="{chart}" id="{chart}-records-{iid}"><summary>{label}</summary></details>' for iid in ("xx", "yy") for chart, label in (("budget", "Budget records"), ("staff", "Staff records")))
             + '</div></div><a id="funding-download" href="data/funding.csv" download data-tip="Staff records are in staff.csv">Funding CSV</a>')
     return BeautifulSoup(html, "html.parser"), data
 
@@ -639,6 +639,7 @@ def test_budget_explanation_keeps_period_basis_and_commitment(funding_rows_case,
     row = copy.deepcopy(soup.select_one(".fund-item"))
     row["data-funding-id"] = "budget"
     row.select_one(".fund-measure")["class"] = "fund-measure fund-budget"
+    row.select_one(".fund-row")["aria-controls"], row.select_one(".fund-row")["aria-label"] = "budget-records-xx", "Budget records: xx"  # each chart opens its own fold
     figure = row.select_one(".fund-figure abbr")
     figure["aria-description"] = shown.format(commitment=commitment)
     figure.string = check_page.page_currency("EUR 100")
@@ -657,7 +658,7 @@ def test_budget_explanation_keeps_period_basis_and_commitment(funding_rows_case,
     ("staff-bound", "must be stated in words"),
     ("missing-list", "Not published list"),
     ("partial-clause", "recorded date"),
-    ("duplicate-records", "canonical records"),
+    ("duplicate-records", "one Budget records and one Staff records fold"),
     ("no-tooltip", "focusable tooltip"),
     ("different-tooltip", "accessible description"),
     ("pending", "each institute once"),
@@ -2656,7 +2657,7 @@ def test_skip_static_is_only_for_detector_runs(args, ok):
 MOVED_TO_CONTENT = {  # content family module -> the check_page helpers it now runs
     "claims": ("check_claim_cards",),
     "functions": ("functions_structure", "functions_forms_structure"),
-    "funding": ("check_budget_output", "check_funding_outside", "check_interval_output", "check_per_person", "check_no_rate_amounts", "check_euro_amounts"),
+    "funding": ("check_budget_output", "check_funding_outside", "check_interval_output", "check_per_person", "check_no_rate_amounts", "check_euro_amounts", "check_funding_focus"),
     "sources": ("check_source_alignment", "check_generic_sources"),
     "record_rows": ("check_leadership_rows", "check_access_groups", "check_setup_groups"),
     "summary": ("check_summary_data", "check_figures_row", "check_significant_figures"),
@@ -2693,7 +2694,7 @@ def test_each_moved_content_family_has_one_home(monkeypatch):
 
 
 def test_staff_totals_come_from_the_reviewed_fixture_not_the_producer():
-    row = '<div id="fund-rows"><div class="fund-list" data-kind="staff"><li class="fund-item" data-j="AU" data-institute="au-aisi"><div class="fund-staff"><span class="fund-value"><strong>25</strong></span></div><details class="fund-detail" data-institute="au-aisi"><summary>Funding and staff records</summary><div class="fund-staff-summary"><span class="fund-value"><strong>25</strong></span></div></details></li></div>'
+    row = '<div id="fund-rows"><div class="fund-list" data-kind="staff"><li class="fund-item" data-j="AU" data-institute="au-aisi"><div class="fund-staff"><span class="fund-value"><strong>25</strong></span></div><details class="fund-detail" data-institute="au-aisi" data-chart="staff"><summary>Staff records</summary><div class="fund-staff-summary"><span class="fund-value"><strong>25</strong></span></div></details></li></div>'
     soup = BeautifulSoup(row, "html.parser")
     entry = {"institute_id": "au-aisi", "as_of": "2026-09-18", "total": 25, "total_qualifier": "exact"}
     data = {"jurisdictions": [{"id": "AU", "status": "established"}], "institutes": [{"id": "au-aisi", "jurisdiction_id": "AU", "staff": [{"total": 25, "total_qualifier": "exact", "as_of": "2026-09-18"}],
@@ -2898,3 +2899,35 @@ def test_access_groups_stand_in_two_columns_above_1100_and_one_column_below():
     assert any('overlaps the short ones' in e for e in check_page.one_column_errors('access', two, 1000))
     overlapping = {**two, 'groups': [_box(0, 500, 0, 200), _box(0, 500, 150, 300), beside]}
     assert any('two access groups overlap' in e for e in check_page.one_column_errors('access', overlapping, 1440))
+
+
+def focus_case():
+    """One established institute with an own and a proposed funding record and one staff record, both folds well formed."""
+    data = {"jurisdictions": [{"id": "AA", "name": "Alpha", "status": "established"}],
+            "institutes": [{"id": "aa", "jurisdiction_id": "AA", "funding": [{"id": "own"}, {"id": "prop", "commitment": "proposed"}], "staff": [{"id": "st"}]}]}
+
+    def fold(chart, groups, other):
+        body = "".join(f'<div class="fund-record-group" data-group="{g}"><h4>{g}</h4>'
+                       + "".join(f'<div data-record="{k}" data-record-id="{r}"></div>' for k, r in records) + "</div>" for g, records in groups)
+        tail = (f'<div class="srcs"></div><p class="correction"></p><p class="fund-all-records"><a href="#fund-{other}-detail-aa">'
+                f'{check_page.FOLD_LABELS[other]}</a> · <a href="#c-aa">Alpha card</a></p>')
+        return f'<details class="fund-detail" data-institute="aa" data-chart="{chart}"><summary></summary><div class="fund-detail-body">{body}{tail}</div></details>'
+
+    budget = fold("budget", [("Own funding", [("funding", "own")]), ("Proposals", [("funding", "prop")])], "staff")
+    staff = fold("staff", [("Staff records", [("staff", "st")])], "budget")
+    lists = ('<ul class="fund-list" data-kind="budget"><li class="fund-item" data-institute="aa"></li></ul>'
+             '<ul class="fund-list" data-kind="staff"><li class="fund-item" data-institute="aa"></li></ul>')
+    return data, lists + budget + staff
+
+
+def test_funding_focus_rejects_a_record_in_the_wrong_group_and_a_fold_without_a_host():
+    data, html = focus_case()
+    assert check_page.check_funding_focus(BeautifulSoup(html, "html.parser"), data) == []
+    moved = html.replace('data-group="Proposals"><h4>Proposals</h4><div data-record="funding" data-record-id="prop"></div>',
+                         'data-group="Proposals"><h4>Proposals</h4>').replace('data-record-id="own"></div>', 'data-record-id="own"></div><div data-record="funding" data-record-id="prop"></div>')
+    assert any("group 'Own funding'" in e for e in check_page.check_funding_focus(BeautifulSoup(moved, "html.parser"), data))
+    ungrouped = html.replace('<div class="fund-record-group" data-group="Proposals"><h4>Proposals</h4><div data-record="funding" data-record-id="prop"></div></div>',
+                             '<div data-record="funding" data-record-id="prop"></div>')
+    assert ungrouped != html and any("group 'Proposals'" in e for e in check_page.check_funding_focus(BeautifulSoup(ungrouped, "html.parser"), data))
+    hostless = html.replace('<ul class="fund-list" data-kind="staff"><li class="fund-item" data-institute="aa"></li></ul>', '<ul class="fund-list" data-kind="staff"></ul>')
+    assert any("neither a row nor a names-line entry" in e for e in check_page.check_funding_focus(BeautifulSoup(hostless, "html.parser"), data))

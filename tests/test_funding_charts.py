@@ -138,7 +138,7 @@ for (const [kind,maximum,expected] of [
 def test_funding_headers_render_full_names_before_any_disclosure_opens():
     source = PAGE.read_text()
     names = source[source.index("  var DISPLAY_NAME ="):source.index("  // Originals by layer (Naming")]
-    header = source[source.index('      var det = el("details", "more quiet fund-detail"'):source.index('      var close = closeButton(function () { closeFund(true); }, identity)')]
+    header = source[source.index('        var det = el("details", "more quiet fund-detail"'):source.index('        var close = closeButton(function () { closeFund(true); }, identity)')]
     authored = json.loads((PAGE.parents[1] / "data/aisi.json").read_text())
     data = {
         "institutes": [{key: i[key] for key in ("id", "name", "jurisdiction_id")} for i in authored["institutes"]],
@@ -149,7 +149,7 @@ const assert=require('node:assert/strict');
 function el(tag,className,text){return {tag,className,text,dataset:{},children:[],
   get textContent(){return (this.text||'')+this.children.map(n=>n.textContent).join('');},
   setAttribute(k,v){this[k]=v;},appendChild(n){this.children.push(n);}};}
-const FUND_DETAIL='Funding and staff records';
+const FUND_DETAIL={budget:'Budget records',staff:'Staff records'}, kind='budget';
 """ + names + "\nconst data=" + json.dumps({key: data[key] for key in ("institutes", "jurisdictions")}) + ";\n"
     script += "const expected=" + json.dumps(check_page.expected_base_names(data)) + ";\n"
     script += "const J=Object.fromEntries(data.jurisdictions.map(j=>[j.id,j])); nameInstitutes(" + json.dumps(institute_names(data)) + ");\n"
@@ -166,14 +166,14 @@ def test_annual_summary_renders_source_identity_and_amount_and_rate_citations():
     source = PAGE.read_text()
     helpers = source[source.index("  function fieldCitations("):source.index("  // Citations follow the last word;")]
     start = source.index('        var body = el("div", "fund-detail-body");')
-    summary = source[start:source.index("        var staffMarked = comparedStaff(i)", start)]
+    summary = source[start:source.index('        var staffMarked = kind === "staff" ? comparedStaff(i) : null', start)]
     run_node("""
 const assert=require('node:assert/strict');
 function el(tag,className,text){return {tag,className:className||'',text:text||'',dataset:{},children:[],
   appendChild(n){this.children.push(n);return n;},get lastElementChild(){return this.children.at(-1);}};}
 const document={createTextNode:text=>el('text','',text)};
 const confTerms=parts=>parts, separated=parts=>el('span','',parts.join(' '));
-const citeTarget=box=>box.lastElementChild, fundingCites=ids=>el('span','cites',ids.join(',')), COMPARED_LABEL='In the chart:';
+const citeTarget=box=>box.lastElementChild, fundingCites=ids=>el('span','cites',ids.join(',')), COMPARED_LABEL='In the chart:', kind='budget';
 const fu={id:'multi-year',amount:120000000,currency:'USD',
   citations:{amount:['amount-source'],currency:['amount-source']},
   display:{value:'~EUR 27m (USD 30m)',qualifiers:['a year','average over period'],budget_citations:['amount-source','rate-source']}};

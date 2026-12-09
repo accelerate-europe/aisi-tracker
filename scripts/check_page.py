@@ -2084,81 +2084,81 @@ def check_source_alignment(html: str, data: dict) -> list[str]:
         if scope is not None:  # a section with its own source list (Testing and access): numbered from that list
             jid, order = str(scope["data-source-scope"]), [li.get("data-source-id") for li in scope.select(".srcs li")]
         fund = cite.find_parent(class_="fund-detail") or cite.find_parent(class_="fund-item")
-        if fund is not None:  # Both charts use their institute's one records source list.
-            detail = soup.select_one(f'.fund-detail[data-institute="{fund.get("data-institute")}"]')
+        if fund is not None:  # a chart's row and its opened record share that record's source list (Funding, focused per chart)
+            chart = fund.get("data-chart") if "fund-detail" in (fund.get("class") or []) else (fund.find_parent(class_="fund-list") or {}).get("data-kind")
+            detail = soup.select_one(f'.fund-detail[data-institute="{fund.get("data-institute")}"][data-chart="{chart}"]')
             order = [li.get("data-source-id") for li in detail.select(".srcs li[data-source-id]")] if detail else []
         if sid not in order or cite.get_text(strip=True) != str(order.index(sid) + 1):
             errors.append(f"{jid}: citation {sid} differs from card source numbering")
         if sid not in sources or cite.get("href") != source_href(sources[sid]):
             errors.append(f"{jid}: citation {sid} URL does not match data")
-    fund_items = Keyed(soup, ".fund-detail[data-institute]", "data-institute")
-    for institute in established_funding_institutes(data):
+    for institute, kind, host in funding_folds(soup, data):
         jid = institute["jurisdiction_id"]
-        host = fund_items.one(institute["id"])
+        chart = FOLD_CHART[kind]
         if not host:
-            errors.append(f"{jid}: missing funding entry")
+            errors.append(f"{jid}: missing {chart} records fold")
             continue
-        # Its own list: exactly the sources the funding and staff shown cite, each once (principle: Folds, part 1).
+        # Its own list: exactly the sources its records and its chart's row cite, each once (principle: Folds, part 1).
         ids = [li.get("data-source-id") for li in host.select(".srcs li[data-source-id]")]
         cited = {a.get("data-source-id") for a in host.select(".cn")}
-        cited.update(a.get("data-source-id") for row in soup.select(f'.fund-item[data-institute="{institute["id"]}"]') for a in row.select(":scope > .fund-measure .cn"))
+        cited.update(a.get("data-source-id") for row in soup.select(f'.fund-list[data-kind="{chart}"] .fund-item[data-institute="{institute["id"]}"]') for a in row.select(":scope > .fund-measure .cn"))
         if len(ids) != len(set(ids)) or set(ids) != cited:
-            errors.append(f"{jid}: funding source list is not exactly the sources its funding and staff cite")
+            errors.append(f"{jid}: {chart} records source list is not exactly the sources its records and its chart row cite")
         fund_order = ids
-        for kind in ("funding", "staff"):
-            records = host.select(f'[data-record="{kind}"]')
-            expected = institute.get(kind, [])
-            if Counter(r.get("data-record-id") for r in records) != Counter(r["id"] for r in expected):
-                errors.append(f"{jid}: missing {kind} records")
-            by_id = {record["id"]: record for record in expected}
-            for rendered in records:
-                record = by_id.get(rendered.get("data-record-id"))
-                if record is None:
-                    errors.append(f"{jid}: {kind} record has unknown identity")
-                    continue
-                if kind == "funding" and (record.get("display") or {}).get("generated_description") and rendered.select_one(".source-statement"):
-                    errors.append(f"{jid}: a generated undisclosed-funding line is shown as a source statement")
-                if kind == "funding" and record.get("coverage") == "component":
-                    label = rendered.select_one(".fund-component")
-                    # Inline glossary/citation spans add no spaces to the text the reader sees.
-                    text = " ".join(label.get_text().split()) if label else ""
-                    description = " ".join(page_currency(expected_funding_statement(record) or "").split())
-                    if "Component" not in text or (description and description not in text):
-                        errors.append(f"{jid}: component funding needs its visible identity beside its amount")
-                if kind == "funding" and record.get("amount") is not None:
-                    for selector, fields in (
-                        # Opened records (owner, 9 Dec 2026): the date and confidence join the value's one qualifier line; notes follow the fold.
-                        (".funding-native", ["amount", "currency", "amount_qualifier", "period", "commitment", "kind", "coverage", "as_of", "confidence"]),
-                        (".source-statement", ["description"]),
-                        (".funding-metadata", ["notes"]),
-                    ):
-                        part = rendered.select_one(selector)
-                        if part is None and (selector == ".source-statement" or (selector == ".funding-metadata" and not record.get("notes"))):
-                            continue
-                        actual = [a.get("data-source-id") for a in part.select(".cn")] if part else None
-                        wanted = citation_fields(record, fields) + (rate_sources(record, data) if selector == ".funding-native" else [])
-                        if actual != in_numeral_order(list(dict.fromkeys(wanted)), fund_order):
-                            errors.append(f"{jid}: funding {selector} citations differ from data")
-                    statement = rendered.select_one(".source-statement")
-                    expected_statement = expected_funding_statement(record)
-                    needs_statement = bool(expected_statement) and expected_statement != expected_native_funding_value(record)
-                    if bool(statement) != needs_statement:
-                        errors.append(f"{jid}: funding source statement missing or redundant")
-                    elif statement:
-                        text = copy.deepcopy(statement.select_one("p"))
-                        if text:
-                            for cite in text.select(".cites, .cn"):
-                                cite.decompose()
-                        if text is None or " ".join(text.get_text().split()) != " ".join(page_currency(expected_statement).split()):
-                            errors.append(f"{jid}: funding source statement loses source wording")
-                    amount = rendered.select_one(".funding-native .budget-amount")
-                    if amount is None or amount.get_text(strip=True) != page_currency(expected_shown_funding_value(record, data)):
-                        errors.append(f"{jid}: native funding amount differs from primary value")
-                    continue
-                actual = [a.get("data-source-id") for a in rendered.select(".cn")]
-                wanted = in_numeral_order(detail_citation_sources(record, kind), fund_order)
-                if actual != wanted:
-                    errors.append(f"{jid}: {kind} record citations differ from data")
+        # One kind of record per fold (check_funding_focus).
+        records = host.select(f'[data-record="{kind}"]')
+        expected = institute.get(kind, [])
+        if Counter(r.get("data-record-id") for r in records) != Counter(r["id"] for r in expected):
+            errors.append(f"{jid}: missing {kind} records")
+        by_id = {record["id"]: record for record in expected}
+        for rendered in records:
+            record = by_id.get(rendered.get("data-record-id"))
+            if record is None:
+                errors.append(f"{jid}: {kind} record has unknown identity")
+                continue
+            if kind == "funding" and (record.get("display") or {}).get("generated_description") and rendered.select_one(".source-statement"):
+                errors.append(f"{jid}: a generated undisclosed-funding line is shown as a source statement")
+            if kind == "funding" and record.get("coverage") == "component":
+                label = rendered.select_one(".fund-component")
+                # Inline glossary/citation spans add no spaces to the text the reader sees.
+                text = " ".join(label.get_text().split()) if label else ""
+                description = " ".join(page_currency(expected_funding_statement(record) or "").split())
+                if "Component" not in text or (description and description not in text):
+                    errors.append(f"{jid}: component funding needs its visible identity beside its amount")
+            if kind == "funding" and record.get("amount") is not None:
+                for selector, fields in (
+                    # Opened records (owner, 9 Dec 2026): the date and confidence join the value's one qualifier line; notes follow the fold.
+                    (".funding-native", ["amount", "currency", "amount_qualifier", "period", "commitment", "kind", "coverage", "as_of", "confidence"]),
+                    (".source-statement", ["description"]),
+                    (".funding-metadata", ["notes"]),
+                ):
+                    part = rendered.select_one(selector)
+                    if part is None and (selector == ".source-statement" or (selector == ".funding-metadata" and not record.get("notes"))):
+                        continue
+                    actual = [a.get("data-source-id") for a in part.select(".cn")] if part else None
+                    wanted = citation_fields(record, fields) + (rate_sources(record, data) if selector == ".funding-native" else [])
+                    if actual != in_numeral_order(list(dict.fromkeys(wanted)), fund_order):
+                        errors.append(f"{jid}: funding {selector} citations differ from data")
+                statement = rendered.select_one(".source-statement")
+                expected_statement = expected_funding_statement(record)
+                needs_statement = bool(expected_statement) and expected_statement != expected_native_funding_value(record)
+                if bool(statement) != needs_statement:
+                    errors.append(f"{jid}: funding source statement missing or redundant")
+                elif statement:
+                    text = copy.deepcopy(statement.select_one("p"))
+                    if text:
+                        for cite in text.select(".cites, .cn"):
+                            cite.decompose()
+                    if text is None or " ".join(text.get_text().split()) != " ".join(page_currency(expected_statement).split()):
+                        errors.append(f"{jid}: funding source statement loses source wording")
+                amount = rendered.select_one(".funding-native .budget-amount")
+                if amount is None or amount.get_text(strip=True) != page_currency(expected_shown_funding_value(record, data)):
+                    errors.append(f"{jid}: native funding amount differs from primary value")
+                continue
+            actual = [a.get("data-source-id") for a in rendered.select(".cn")]
+            wanted = in_numeral_order(detail_citation_sources(record, kind), fund_order)
+            if actual != wanted:
+                errors.append(f"{jid}: {kind} record citations differ from data")
     # dataset.method/missing-values requires Not published for unknown figures.
     positive_states = [j for j in data["jurisdictions"] if j.get("kind") != "supranational" and j["status"] != "none_identified"]
     unknown_figures = any("display" in i and (i["display"].get("budget") is None or i["display"].get("staff") is None) for i in data["institutes"])
@@ -2948,6 +2948,78 @@ def latest_staff_total(institute: dict) -> tuple[dict | None, bool]:
     return latest, bool(rivals)
 
 
+# Funding, focused per chart (owner, 9 Dec 2026): each established institute has two opened-record folds, Budget's with
+# its funding records and Staff's with its staff records; data-record names the kind, data-chart the chart.
+FOLD_CHART = {"funding": "budget", "staff": "staff"}
+FOLD_LABELS = {"budget": "Budget records", "staff": "Staff records"}
+FOLD_GROUPS = {"budget": {"Own funding", "Proposals", "Related funding"}, "staff": {"Staff records"}}
+
+
+def check_funding_focus(soup, data: dict) -> list[str]:
+    """Focused per chart (owner, 9 Dec 2026): a chart's opened record holds only the records behind that chart's figure.
+    Budget's holds own funding, proposals and related funding with the Budget mark and per-resident line; Staff's holds
+    the staff records, the staffing note and the Staff mark; each record appears once across the two. Each ends with its
+    sources, the correction link and one line linking the other chart's records fold and the state's card (owner, 9 Dec
+    2026, "Sibling + card"). Held from aisi.json."""
+    errors = []
+    jurisdictions = {j["id"]: j for j in data["jurisdictions"]}
+    other = {"budget": ('[data-record="staff"]', ".fund-staff-summary", ".staffing-note"),
+             "staff": ('[data-record="funding"]', ".funding-record", ".related-funding", ".fund-budget-summary", ".fund-per-resident")}
+    for institute, kind, fold in funding_folds(soup, data):
+        chart, jid = FOLD_CHART[kind], institute["jurisdiction_id"]
+        if fold is None:
+            continue  # check_funding_outside names the missing fold
+        groups = [g.get("data-group") for g in fold.select(".fund-detail-body > .fund-record-group")]
+        if not groups or not set(groups) <= FOLD_GROUPS[chart] or len(groups) != len(set(groups)):
+            errors.append(f"{jid}: {chart} records fold has groups {groups}, expected only {sorted(FOLD_GROUPS[chart])}")
+        for selector in other[chart]:
+            if fold.select_one(selector):
+                errors.append(f"{jid}: {chart} records fold shows {selector}, which belongs to the other chart")
+        if chart == "staff" and institute.get("staffing_profile") and not fold.select_one(".staffing-note"):
+            errors.append(f"{jid}: staff records fold lacks the staffing note")
+        if Counter(r.get("data-record-id") for r in fold.select(f'[data-record="{kind}"]')) != Counter(r["id"] for r in institute.get(kind, [])):
+            errors.append(f"{jid}: {chart} records fold does not show each of its records once")
+        # Every allowed group, present or not, holds exactly its records; with the count above, no record sits outside a group.
+        for name in sorted(FOLD_GROUPS[chart]):
+            group = fold.select_one(f'.fund-detail-body > .fund-record-group[data-group="{name}"]')
+            shown = Counter(r.get("data-record-id") for r in group.select(f'[data-record="{kind}"]')) if group else Counter()
+            expected = Counter(r["id"] for r in institute.get(kind, []) if fold_group(kind, r) == name)
+            if shown != expected:
+                errors.append(f"{jid}: {chart} records group {name!r} shows {sorted(shown)}, expected {sorted(expected)}")
+        # The sibling link opens this fold in its own chart: beneath its row, or beneath the names line naming the state.
+        hosts = soup.select(f'.fund-list[data-kind="{chart}"] .fund-item[data-institute="{institute["id"]}"], '
+                            f'.fund-list[data-kind="{chart}"] .fund-name[data-institute="{institute["id"]}"]')
+        if not hosts:
+            errors.append(f"{jid}: the {chart} chart has neither a row nor a names-line entry to open its records beneath")
+        body = fold.select_one(".fund-detail-body")
+        kids = body.find_all(recursive=False) if body else []
+        classes = [k.get("class") or [] for k in kids[-3:]]
+        ordered = len(classes) == 3 and "srcs" in classes[0] and "correction" in classes[1] and "fund-all-records" in classes[2]
+        other_chart = "staff" if chart == "budget" else "budget"
+        links = [(a.get("href"), a.get_text(strip=True)) for a in kids[-1].select("a")] if kids else []
+        wanted = [(f"#fund-{other_chart}-detail-{institute['id']}", FOLD_LABELS[other_chart]), ("#c-" + jid.lower(), jurisdictions[jid]["name"] + " card")]
+        if not ordered or links != wanted:
+            errors.append(f"{jid}: {chart} records fold must end with its sources, the correction link and the links {wanted}, got {links}")
+    return errors
+
+
+def fold_group(kind: str, record: dict) -> str:
+    """The group a record belongs to in its fold, read from aisi.json: related funding is not institute-specific, a
+    proposal is proposed, the rest is own funding; staff records have one group."""
+    if kind == "staff":
+        return "Staff records"
+    if record.get("coverage") == "not_institute_specific":
+        return "Related funding"
+    return "Proposals" if record.get("commitment") == "proposed" else "Own funding"
+
+
+def funding_folds(soup, data):
+    """(institute, record kind, its fold or None) for every established state institute and both kinds."""
+    for institute in established_funding_institutes(data):
+        for kind, chart in FOLD_CHART.items():
+            yield institute, kind, soup.select_one(f'.fund-detail[data-institute="{institute["id"]}"][data-chart="{chart}"]')
+
+
 def established_funding_institutes(data: dict) -> list[dict]:
     """The comparison's scope, independently read from the jurisdiction status."""
     statuses = {j["id"]: j.get("status") for j in data["jurisdictions"]}
@@ -2963,7 +3035,7 @@ def check_staff_figures(soup, data: dict, expected: dict | None = None) -> list[
         expected = {e["institute_id"]: e for e in json.loads(STAFF_FIGURES.read_text(encoding="utf-8"))["staff"]}
     errors = []
     chart_rows = Keyed(soup, '#fund-rows .fund-list[data-kind="staff"] .fund-item[data-institute]', "data-institute")
-    details = Keyed(soup, '#fund-rows .fund-detail[data-institute]', "data-institute")
+    details = Keyed(soup, '#fund-rows .fund-detail[data-institute][data-chart="staff"]', "data-institute")
     known = {inst["id"] for inst in data["institutes"]}
     compared = {inst["id"] for inst in established_funding_institutes(data)}
     errors += [f"{iid}: staff fixture entry for an institute the data does not have" for iid in sorted(set(expected) - known)]
@@ -3713,7 +3785,7 @@ def check_per_person(soup, data: dict) -> list[str]:
         if node.name != "abbr" or "g" not in node.get("class", []) or tip_of(node) != PER_PERSON_TIP or node.get("tabindex") != "0":
             errors.append(f"per-person figure {node.get_text()!r} lacks the focusable caveat tooltip {PER_PERSON_TIP!r}")
     shown = 0
-    fund_items = Keyed(soup, ".fund-detail[data-j]")
+    fund_items = Keyed(soup, ".fund-detail[data-chart=\"budget\"][data-j]")
     for inst in established_funding_institutes(data):
         jurisdiction = jurisdictions[inst["jurisdiction_id"]]
         record = inst["display"]["funding_records"].get(inst["display"].get("comparison_funding") or "")
@@ -10439,12 +10511,13 @@ def check_funding_outside(html, data: dict, *, saved: bool = False) -> list[str]
     expected_rows = expected_funding_rows(data)
     coverage = {}
     details = soup.select("#fund-rows details.fund-detail[data-institute]")
-    if Counter(d.get("data-institute") for d in details) != Counter(by_id.keys()):
-        errors.append("funding must retain one canonical records fold per established institute")
+    # Focused per chart (owner, 9 Dec 2026): a Budget records and a Staff records fold per established institute.
+    if Counter((d.get("data-institute"), d.get("data-chart")) for d in details) != Counter((iid, chart) for iid in by_id for chart in FOLD_LABELS):
+        errors.append("funding must retain one Budget records and one Staff records fold per established institute")
     for detail in details:
         summary = detail.select_one(":scope > summary")
-        if summary is None or "Funding and staff records" not in summary.get_text():
-            errors.append(f"{detail.get('data-institute')}: missing native Funding and staff records fallback")
+        if summary is None or FOLD_LABELS.get(detail.get("data-chart"), "?") not in summary.get_text():
+            errors.append(f"{detail.get('data-institute')}: missing native {FOLD_LABELS.get(detail.get('data-chart'), 'records')} fallback")
     for kind in ("budget", "staff"):
         charts = soup.select(f'#fund-rows > .fund-list[data-kind="{kind}"]')
         if len(charts) != 1:
@@ -10503,7 +10576,8 @@ def check_funding_outside(html, data: dict, *, saved: bool = False) -> list[str]
         for opener in openers:
             iid = str(opener.get("data-institute"))
             detail = soup.find(id=opener.get("aria-controls"))
-            if iid not in by_id or detail is None or detail.get("data-institute") != iid or opener.get("aria-expanded") != "false" or "Funding and staff records" not in (opener.get("aria-label") or ""):
+            # Each chart's opener controls that chart's own records fold (focused per chart, owner, 9 Dec 2026).
+            if iid not in by_id or detail is None or detail.get("data-institute") != iid or detail.get("data-chart") != kind or opener.get("aria-expanded") != "false" or FOLD_LABELS[kind] not in (opener.get("aria-label") or ""):
                 errors.append(f"{iid}: {kind} opener does not name and control its records")
             if opener.select("a, button, [tabindex]"):
                 errors.append(f"{iid}: {kind} opener contains an interactive control")

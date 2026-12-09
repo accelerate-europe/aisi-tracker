@@ -71,7 +71,7 @@ def test_page_ratio_uses_resident_and_the_population_year(year):
     data["jurisdictions"][0]["population"]["year"] = year
     data["institutes"][0]["display"] = {"comparison_funding": "compared", "funding_records": {"compared": record(eur_per_year_est=10_000_000)}}
     amount = check_page.page_currency(f"EUR 1.0 per resident ({year})")
-    html = f'<article class="fund-detail" data-j="XX"><div class="fund-budget-summary"><div class="fund-value"><span class="qualifiers">a year</span></div><p class="small qualifiers fund-per-resident"><abbr class="g per-person val" tabindex="0" aria-description="{check_page.PER_PERSON_TIP}">{amount}</abbr></p></div></article>'
+    html = f'<article class="fund-detail" data-j="XX" data-chart="budget"><div class="fund-budget-summary"><div class="fund-value"><span class="qualifiers">a year</span></div><p class="small qualifiers fund-per-resident"><abbr class="g per-person val" tabindex="0" aria-description="{check_page.PER_PERSON_TIP}">{amount}</abbr></p></div></article>'
     def check(text):
         return check_page.check_per_person(BeautifulSoup(text, "html.parser"), data)
 

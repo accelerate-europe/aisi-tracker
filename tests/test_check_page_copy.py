@@ -40,7 +40,7 @@ def test_renamed_card_fields_still_compare_their_citations_with_the_table():
 
 
 def test_funding_charts_share_only_the_sources_the_institute_cites():
-    """Both charts use one records source list; the card keeps its own, longer list."""
+    """Each chart's row uses its own opened record's source list (focused per chart); the card keeps its own, longer list."""
     data = {"sources": [{"id": s, "url": f"https://example.org/{s}"} for s in ("one", "two", "three")],
             "jurisdictions": [{"id": "XX", "status": "established"}], "institutes": [{"id": "xx-i", "status": "established", "jurisdiction_id": "XX", "funding": [], "staff": []}]}
     card = ('<article class="card" data-j="XX"><ol class="srcs">' + "".join(f'<li data-source-id="{s}"><a href="https://example.org/{s}">{s}</a></li>' for s in ("one", "two", "three"))
@@ -52,10 +52,12 @@ def test_funding_charts_share_only_the_sources_the_institute_cites():
             for kind, shown in (("budget", number), ("staff", number if staff_number is None else staff_number))
         )
         return ('<div id="fund-rows">' + charts
-                + '<div id="fund-records"><details class="fund-detail" data-j="XX" data-institute="xx-i"><summary>Funding and staff records</summary><div class="srcs"><ol>'
-                + "".join(f'<li data-source-id="{s}"><a href="https://example.org/{s}">{s}</a></li>' for s in listed) + '</ol></div></details></div></div>')
+                + '<div id="fund-records">' + "".join(
+                    f'<details class="fund-detail" data-j="XX" data-institute="xx-i" data-chart="{kind}"><summary>{label}</summary><div class="srcs"><ol>'
+                    + "".join(f'<li data-source-id="{s}"><a href="https://example.org/{s}">{s}</a></li>' for s in listed) + '</ol></div></details>'
+                    for kind, label in (("budget", "Budget records"), ("staff", "Staff records"))) + '</div></div>')
     errors = lambda html: [e for e in check_page.check_source_alignment(html, data) if e.startswith("XX")]  # noqa: E731
     assert errors(card + fund("two", 1, ["two"])) == []
-    assert "XX: funding source list is not exactly the sources its funding and staff cite" in errors(card + fund("two", 1, ["one", "two", "three"]))
+    assert "XX: budget records source list is not exactly the sources its records and its chart row cite" in errors(card + fund("two", 1, ["one", "two", "three"]))
     assert "XX: citation two differs from card source numbering" in errors(card + fund("two", 2, ["two"]))
     assert "XX: citation two differs from card source numbering" in errors(card + fund("two", 1, ["two"], staff_number=2))

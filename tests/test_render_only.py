@@ -15,6 +15,9 @@ from page_helpers import currency_helpers
 PAGE = Path(__file__).resolve().parents[1] / "site/index.html"
 
 
+# Focused per chart (owner, 9 Dec 2026): the institute's Staff records fold, empty here, beside the Budget one.
+STAFF_FOLD = '<li class="fund-detail" data-j="XX" data-institute="institute" data-chart="staff"><div class="srcs"><ol></ol></div></li>'
+
 def test_staff_bars_require_a_dated_total_and_keep_bounds_and_zero():
     source = PAGE.read_text()
     helpers = source[source.index("  function selectedRecord("):source.index("  // Staff counts arrive")]
@@ -51,7 +54,7 @@ assert.equal(measureBar(5,10,true).children[0].className,'bar-value pending');
 def test_empty_staff_records_do_not_become_a_target_and_dated_targets_win():
     source = PAGE.read_text()
     helper = source[source.index("  function selectedRecord("):source.index("  // Staff counts arrive")]
-    choice = source[source.index('      var latest = selectedRecord(i, "staff", "total_staff")'):source.index("      function staffSummary()")]
+    choice = source[source.index('      var latest = selectedRecord(i, "staff", "total_staff")'):source.index("      function staffSummary(fundingCites)")]
     script = """
 const assert=require('node:assert/strict'), comparedStaff=()=>null;
 """ + helper + "\nfunction choose(i){\n" + choice + "\nreturn described;\n}\n" + """
@@ -67,13 +70,14 @@ assert.equal(choose(institute([empty,z,a])),a);
 
 def test_funding_detail_keeps_each_record_in_its_own_group():
     source = PAGE.read_text()
-    helper = source[source.index("      function detailsBody() {"):source.index('      var det = el("details", "more quiet fund-detail"')]
+    helper = source[source.index("      function detailsBody(kind, fundingCites, fundOrder) {"):source.index("      function fold(kind) {")]
     script = """
 const assert=require('node:assert/strict');
 function el(tag,className,text){return {tag,className:className||'',text:text||'',dataset:{},children:[],
   appendChild(n){this.children.push(n);return n;},insertBefore(n,before){this.children.splice(this.children.indexOf(before),0,n);},
   get firstChild(){return this.children[0];},get lastChild(){return this.children[this.children.length-1];}};}
-const document={createTextNode:text=>el('text','',text)}, S={}, m={}, j={};
+const document={createTextNode:text=>el('text','',text)}, S={}, m={repository:'r'}, j={id:'XX',name:'Example'};
+const correctionLink=()=>el('a','correction','Suggest a correction'), anchor=id=>'#c-'+id.toLowerCase(), FUND_DETAIL={budget:'Budget records',staff:'Staff records'};
 const funding=[
   {id:'own',coverage:'whole_institute',commitment:'adopted',amount:100},
   {id:'component',coverage:'component',commitment:'adopted',amount:50,description:'Shared computing programme'},
@@ -82,9 +86,8 @@ const funding=[
 ];
 const staff=[{id:'total',total:25,display:{total:'25'},as_of:'2026-10',notes:'Staffing qualification'},
   {id:'target',target:50,display:{target:'50'},as_of:'2027'}];
-const i={staffing_profile:'Staff are seconded.',display:{funding_ids:funding.map(r=>r.id),funding_records:Object.fromEntries(funding.map(r=>[r.id,r])),
+const i={id:'inst',staffing_profile:'Staff are seconded.',display:{funding_ids:funding.map(r=>r.id),funding_records:Object.fromEntries(funding.map(r=>[r.id,r])),
   staff_ids:staff.map(r=>r.id),staff_records:Object.fromEntries(staff.map(r=>[r.id,r]))}};
-const fundOrder=['own-source','staff-source'];
 const staffSummary=()=>el('div','fund-staff-summary'), fu=null, latest=staff[0], described=null, comparedStaff=()=>latest;
 const fundingRecord=item=>{const n=el('div','funding-record',item.id);n.dataset.record='funding';n.dataset.recordId=item.id;n.appendChild(el('p','',item.id));return n;};
 const relatedFunding=()=>el('div','related-funding','Related amounts');
@@ -94,19 +97,34 @@ const qualified=(value,parts)=>{const n=el('span','qualified');n.appendChild(el(
 const fieldCitations=()=>[], staffCitations=()=>[], fundingCites=()=>el('span','cites');
 const sourcesBlock=order=>el('div','srcs',order.join(',')), missing=()=>el('span','missing','Not published');
 """ + currency_helpers(source) + next(line for line in source.splitlines() if line.startswith("  function recordMetadata(")) + "\n" + helper + """
-const body=detailsBody(), groups=body.children.filter(n=>n.dataset.group);
-assert.deepEqual(groups.map(n=>n.dataset.group),['Own funding','Proposals','Related funding','Staff records']);
+// Focused per chart (owner, 9 Dec 2026): each chart's opened record holds only the records behind its figure.
+const budget=detailsBody('budget',fundingCites,['own-source']), staffBody=detailsBody('staff',fundingCites,['staff-source']);
+const groupsOf=body=>body.children.filter(n=>n.dataset.group), groups=groupsOf(budget), staffGroups=groupsOf(staffBody);
+assert.deepEqual(groups.map(n=>n.dataset.group),['Own funding','Proposals','Related funding']);
+assert.deepEqual(staffGroups.map(n=>n.dataset.group),['Staff records']);
 const ids=group=>group.children.filter(n=>n.dataset.record).map(n=>n.dataset.recordId);
-assert.deepEqual(groups.map(ids),[['own','component'],['proposal'],['related'],['total','target']]);
+assert.deepEqual(groups.map(ids),[['own','component'],['proposal'],['related']]);
+assert.deepEqual(staffGroups.map(ids),[['total','target']]);
 assert.equal(groups[0].children.find(n=>n.dataset.recordId==='component').firstChild.text,'Component: Shared computing programme');
 assert.ok(groups[2].children.some(n=>n.className==='related-funding'));
-assert.equal(body.children.find(n=>n.className.split(' ').includes('staffing-note')).text,'Staff are seconded.');
-assert.equal(body.children.find(n=>n.className==='srcs').text,'own-source,staff-source');
 const all=node=>[node,...node.children.flatMap(all)];
-assert.ok(all(body).some(n=>n.text.trim()==='Staffing qualification'));  // notes open with a space that collapses at the block's start
-assert.ok(all(body).some(n=>n.text==='target 50'));
-assert.ok(all(body).some(n=>n.className==='date-text'&&n.text==='2026-10'));  // dates without brackets (owner, 9 Dec 2026)
-assert.equal(groups[3].children.filter(n=>n.className==='fund-staff-summary').length,1);  // the compared staff figure, marked inside its group, once
+assert.ok(!all(budget).some(n=>/staffing-note|fund-staff-summary/.test(n.className)));
+assert.equal(staffBody.children.find(n=>n.className.split(' ').includes('staffing-note')).text,'Staff are seconded.');
+// Each ends with its own sources, the correction link and the link to the state's card.
+for (const [body,order] of [[budget,'own-source'],[staffBody,'staff-source']]) {
+  assert.deepEqual(body.children.slice(-3).map(n=>n.className.split(' ')[0]),['srcs','correction','fund-all-records']);
+  assert.equal(body.children.find(n=>n.className==='srcs').text,order);
+  const links=body.children[body.children.length-1].children.filter(n=>n.tag==='a').map(n=>[n.text,n.href]);
+  assert.deepEqual(links,[[body===budget?'Staff records':'Budget records',(body===budget?'#fund-staff-detail-':'#fund-budget-detail-')+'inst'],['Example card','#c-xx']]);
+}
+assert.ok(all(staffBody).some(n=>n.text.trim()==='Staffing qualification'));  // notes open with a space that collapses at the block's start
+assert.ok(all(staffBody).some(n=>n.text==='target 50'));
+assert.ok(all(staffBody).some(n=>n.className==='date-text'&&n.text==='2026-10'));  // dates without brackets (owner, 9 Dec 2026)
+assert.equal(staffGroups[0].children.filter(n=>n.className==='fund-staff-summary').length,1);  // the compared staff figure, marked inside its group, once
+// A state without records for a chart says Not published there.
+i.display.funding_ids=[]; i.display.staff_ids=[];
+assert.deepEqual(groupsOf(detailsBody('budget',fundingCites,[])).map(g=>g.children.map(n=>n.text)),[['Own funding','Not published']]);
+assert.deepEqual(groupsOf(detailsBody('staff',fundingCites,[])).map(g=>g.children.filter(n=>n.className!=='fund-staff-summary').map(n=>n.text)),[['Staff records','Not published']]);  // this stub's comparedStaff always marks
 """
     subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True)
 
@@ -489,7 +507,7 @@ def test_detail_oracle_rejects_reordered_and_duplicate_citations():
             f'<a class="cn" data-source-id="{sid}" href="https://example.org/{sid}">{[s["id"] for s in sources].index(sid) + 1}</a>'
             for sid in ids
         )
-        html = source_alignment_card(source_list) + f'<li class="fund-detail" data-j="XX" data-institute="institute">{source_list}<p data-record="funding" data-record-id="budget">Published budget<span class="cites">{cites}</span></p></li>'
+        html = source_alignment_card(source_list) + f'<li class="fund-detail" data-j="XX" data-institute="institute" data-chart="budget">{source_list}<p data-record="funding" data-record-id="budget">Published budget<span class="cites">{cites}</span></p></li>' + STAFF_FOLD
         findings = check_source_alignment(html, data)
         assert all("record citations differ" in e for e in findings), findings
         return findings
@@ -824,7 +842,7 @@ def test_funding_gate_rejects_a_source_statement_for_undisclosed_funding():
             "institutes": [{"id": "institute", "jurisdiction_id": "XX", "funding": [record], "staff": []}]}
     listing = '<div class="srcs"><ol></ol></div>'
     statement = '<details class="source-statement"><summary>Source statement</summary><p>Generated negative.</p></details>'
-    html = source_alignment_card(listing) + f'<li class="fund-detail" data-j="XX" data-institute="institute">{listing}<div data-record="funding" data-record-id="budget"><p>Not published</p>{statement}</div></li>'
+    html = source_alignment_card(listing) + f'<li class="fund-detail" data-j="XX" data-institute="institute" data-chart="budget">{listing}<div data-record="funding" data-record-id="budget"><p>Not published</p>{statement}</div></li>' + STAFF_FOLD
     assert check_source_alignment(html.replace(statement, ""), data) == []
     assert check_source_alignment(html, data) == ["XX: a generated undisclosed-funding line is shown as a source statement"]
     record["display"] = {}  # a legacy record's authored description may show as a statement
@@ -844,7 +862,7 @@ def test_component_name_check_accepts_published_currency_words_but_requires_the_
             "jurisdictions": [{"id": "XX", "kind": "state", "status": "established", "source_ids": []}],
             "institutes": [{"id": "institute", "jurisdiction_id": "XX", "funding": [record], "staff": []}]}
     listing = '<div class="srcs"><ol><li data-source-id="source"><a href="https://example.org/source">Source</a></li></ol></div>'
-    html = source_alignment_card(listing) + f'<li class="fund-detail" data-j="XX" data-institute="institute">{listing}<div data-record="funding" data-record-id="component"><p class="fund-component">{label}<span class="cites"><a class="cn" data-source-id="source" href="https://example.org/source">1</a></span></p></div></li>'
+    html = source_alignment_card(listing) + f'<li class="fund-detail" data-j="XX" data-institute="institute" data-chart="budget">{listing}<div data-record="funding" data-record-id="component"><p class="fund-component">{label}<span class="cites"><a class="cn" data-source-id="source" href="https://example.org/source">1</a></span></p></div></li>' + STAFF_FOLD
     assert check_source_alignment(html, data) == []
     assert any("component" in error for error in check_source_alignment(html.replace(label, "Component"), data))
     assert any("component" in error for error in check_source_alignment(html.replace(label, "Component: £240m"), data))
@@ -905,7 +923,7 @@ def test_native_funding_gate_rejects_wrong_amount_and_wrong_field_evidence(
     record = {"id": "budget", "amount": amount, "amount_qualifier": qualifier, "currency": currency, "description": "A sourced statement.", "source_ids": ["amount", "statement"], "citations": {"amount": ["amount"], "description": ["statement"]}}
     data = {"dataset": {"exchange_rates": [{"currency": "USD", "eur_per_unit": 0.5}]}, "sources": [{"id": identity, "url": "https://example.org/" + identity} for identity in ("amount", "statement")], "jurisdictions": [{"id": "XX", "kind": "state", "status": "established", "source_ids": []}], "institutes": [{"id": "institute", "jurisdiction_id": "XX", "funding": [record], "staff": []}]}
     listing = '<div class="srcs"><ol><li data-source-id="amount"><a href="https://example.org/amount">Amount</a></li><li data-source-id="statement"><a href="https://example.org/statement">Statement</a></li></ol></div>'
-    html = source_alignment_card(listing) + f'<li class="fund-detail" data-j="XX" data-institute="institute">{listing}<div data-record="funding" data-record-id="budget"><p class="funding-native"><span class="budget-amount">{label}</span><span class="cites"><a class="cn" data-source-id="amount" href="https://example.org/amount">1</a></span></p><details class="source-statement"><summary>Source statement</summary><p>A sourced statement.<span class="cites"><a class="cn" data-source-id="statement" href="https://example.org/statement">2</a></span></p></details><p class="funding-metadata"></p></div></li>'
+    html = source_alignment_card(listing) + f'<li class="fund-detail" data-j="XX" data-institute="institute" data-chart="budget">{listing}<div data-record="funding" data-record-id="budget"><p class="funding-native"><span class="budget-amount">{label}</span><span class="cites"><a class="cn" data-source-id="amount" href="https://example.org/amount">1</a></span></p><details class="source-statement"><summary>Source statement</summary><p>A sourced statement.<span class="cites"><a class="cn" data-source-id="statement" href="https://example.org/statement">2</a></span></p></details><p class="funding-metadata"></p></div></li>' + STAFF_FOLD
     def errors(text):
         findings = check_source_alignment(text, data)
         assert not any("matched 0" in error for error in findings), findings
