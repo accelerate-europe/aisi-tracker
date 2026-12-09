@@ -2127,12 +2127,13 @@ def check_source_alignment(html: str, data: dict) -> list[str]:
                         errors.append(f"{jid}: component funding needs its visible identity beside its amount")
                 if kind == "funding" and record.get("amount") is not None:
                     for selector, fields in (
-                        (".funding-native", ["amount", "currency", "amount_qualifier", "period", "commitment", "kind", "coverage"]),
+                        # Opened records (owner, 9 Dec 2026): the date and confidence join the value's one qualifier line; notes follow the fold.
+                        (".funding-native", ["amount", "currency", "amount_qualifier", "period", "commitment", "kind", "coverage", "as_of", "confidence"]),
                         (".source-statement", ["description"]),
-                        (".funding-metadata", ["as_of", "confidence", "notes"]),
+                        (".funding-metadata", ["notes"]),
                     ):
                         part = rendered.select_one(selector)
-                        if part is None and selector == ".source-statement":
+                        if part is None and (selector == ".source-statement" or (selector == ".funding-metadata" and not record.get("notes"))):
                             continue
                         actual = [a.get("data-source-id") for a in part.select(".cn")] if part else None
                         wanted = citation_fields(record, fields) + (rate_sources(record, data) if selector == ".funding-native" else [])
@@ -3174,21 +3175,31 @@ def check_figure_grades(soup, data: dict) -> list[str]:
         if total and not chart and any(r.select_one(f'[data-j="{jid}"]') for r in soup.select("#fund-rows")):
             errors.append(f"{jid}: funding Staff cell not found")
         if chart and total:
-            context = " ".join(chart.select_one(".fund-context").get_text(" ").split()) if chart.select_one(".fund-context") else ""
+            # Opened records (owner, 9 Dec 2026): the compared mark adds only the count; grades and dates stay on each record's own line.
+            def record_line(record):
+                line = chart_rows.one(jid, f'[data-record="staff"][data-record-id="{record.get("id")}"]')
+                return " ".join(line.get_text(" ").split()) if line else ""
+            context = record_line(total)
             found = [w.replace("\\b", "").replace("(?! )", "") for w in words if re.search(w, context)]
             want = [figure_grade(total)] if figure_grade(total) else []
             if found != want:
-                errors.append(f"{jid}: funding Staff shows grade {found}, expected {want}")
-            # Source grades belong to the opened records; the compact figure describes its date and bound.
+                errors.append(f"{jid}: funding Staff record shows grade {found}, expected {want}")
+            if chart.select(".fund-context") and any(re.search(w, " ".join(n.get_text(" ") for n in chart.select(".fund-context"))) for w in words):
+                errors.append(f"{jid}: funding compared staff mark repeats its record's grade")
             tech = shown.get("technical")
             tech_lines = [" ".join(n.get_text(" ").split()) for n in chart.select(".fund-context") if "technical" in n.get_text()]
             if tech:
                 expected_tech = figure_grade(tech)
-                got = [w for w in FIGURE_LABELS if tech_lines and w in tech_lines[0]]
+                tech_record = record_line(tech)
+                got = [w for w in FIGURE_LABELS if w in tech_record]
                 if got != ([expected_tech] if expected_tech else []):
-                    errors.append(f"{jid}: funding technical staff shows grade {got}, expected {expected_tech}")
-                # One record, one date: a technical count from the total's own record leaves the date to the total's line.
-                if tech.get("id") == total.get("id") and tech_lines and re.search(r"\(\s*(?:\d{1,2}\s+)?(?:[A-Z][a-z]{2}\s+)?\d{4}\s*\)", tech_lines[0]):
+                    errors.append(f"{jid}: funding technical staff record shows grade {got}, expected {expected_tech}")
+                if tech.get("id") == total.get("id") and not tech_lines:
+                    errors.append(f"{jid}: funding compared staff mark loses its record's technical count")
+                if tech.get("id") != total.get("id") and tech_lines:
+                    errors.append(f"{jid}: funding compared staff mark repeats another record's technical count")
+                # One record, one date: the mark leaves the date to the record's own line.
+                if tech_lines and re.search(r"(?:\(|·)\s*(?:\d{1,2}\s+)?(?:[A-Z][a-z]{2}\s+)?\d{4}\b", tech_lines[0]):  # bracketed or after a separator
                     errors.append(f"{jid}: funding technical staff repeats its record's date: {tech_lines[0]!r}")
     if checked < 10:
         errors.append(f"figure grade check covered only {checked} cells")
@@ -9950,7 +9961,7 @@ def make_format_fixture(data: dict) -> tuple[dict, list[dict]]:
             "staff": "about 12 people, 4+ of them in technical roles (Mar 2025)",
             "figure": "up to EUR 11m (GBP 9.0m)",
             "published": "up to EUR 11m (GBP 9.0m) a year · 2025–2027 · adopted",
-            "technical": "about 7 in technical roles (Apr 2026)",
+            "technical": "about 7 in technical roles · Apr 2026",  # no brackets around dates (owner, 9 Dec 2026)
         },
         {
             "date": "2025-03-07",
@@ -9973,7 +9984,7 @@ def make_format_fixture(data: dict) -> tuple[dict, list[dict]]:
             "staff": "about 7 in technical roles (Apr 2026)",
             "figure": "EUR 2.83m",
             "published": "EUR 9m a year",
-            "technical": "about 7 in technical roles (Apr 2026)",
+            "technical": "about 7 in technical roles · Apr 2026",  # no brackets around dates (owner, 9 Dec 2026)
             "annual_once": True,
             "exact_amount": True,
         },
@@ -10205,10 +10216,10 @@ def check_format_output(html: str, data: dict, cases: list[dict]) -> list[str]:
                 f"format fixture {jid}: published funding loses its period or upper bound"
             )
         if "technical" in case and not any(
-            prose(p) == case["technical"]
-            for p in funding.select(".fund-staff-summary .fund-context")
+            case["technical"].replace(" · ", " ") in prose(p).replace(" · ", " ")  # a record's qualifiers may be separated by space alone
+            for p in funding.select('[data-record="staff"]')
         ):
-            errors.append(f"format fixture {jid}: latest technical-only record is lost")
+            errors.append(f"format fixture {jid}: latest technical-only record is lost (shown: {[prose(p) for p in funding.select('[data-record=staff]')]})")
         records = [prose(p.select_one(".funding-native") or p) for p in funding.select('[data-record="funding"]')]
         if case.get("annual_once") and (
             not records

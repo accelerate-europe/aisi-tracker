@@ -85,12 +85,12 @@ const staff=[{id:'total',total:25,display:{total:'25'},as_of:'2026-10',notes:'St
 const i={staffing_profile:'Staff are seconded.',display:{funding_ids:funding.map(r=>r.id),funding_records:Object.fromEntries(funding.map(r=>[r.id,r])),
   staff_ids:staff.map(r=>r.id),staff_records:Object.fromEntries(staff.map(r=>[r.id,r]))}};
 const fundOrder=['own-source','staff-source'];
-const staffSummary=()=>el('div','fund-staff-summary'), fu=null;
+const staffSummary=()=>el('div','fund-staff-summary'), fu=null, latest=staff[0], described=null;
 const fundingRecord=item=>{const n=el('div','funding-record',item.id);n.dataset.record='funding';n.dataset.recordId=item.id;n.appendChild(el('p','',item.id));return n;};
 const relatedFunding=()=>el('div','related-funding','Related amounts');
 const publishedFunding=item=>item.description;
-const staffText=item=>item.display.total, withPeriod=text=>text, asOf=text=>'('+text+')', confTag=()=>null;
-const qualified=(value,parts)=>{const n=el('span','qualified');n.appendChild(el('span','value-line',value));n.appendChild(el('span','qualifiers',parts.filter(Boolean).join(' ')));return n;};
+const staffText=item=>item.display.total, withPeriod=text=>text, dated=text=>el('span','date-text',text), confTag=()=>null;
+const qualified=(value,parts)=>{const n=el('span','qualified');n.appendChild(el('span','value-line',value));const q=n.appendChild(el('span','qualifiers'));parts.filter(Boolean).forEach(p=>q.appendChild(typeof p==='string'?el('text','',p):p));return n;};
 const fieldCitations=()=>[], staffCitations=()=>[], fundingCites=()=>el('span','cites');
 const sourcesBlock=order=>el('div','srcs',order.join(',')), missing=()=>el('span','missing','Not published');
 """ + currency_helpers(source) + next(line for line in source.splitlines() if line.startswith("  function recordMetadata(")) + "\n" + helper + """
@@ -105,7 +105,8 @@ assert.equal(body.children.find(n=>n.className==='srcs').text,'own-source,staff-
 const all=node=>[node,...node.children.flatMap(all)];
 assert.ok(all(body).some(n=>n.text.trim()==='Staffing qualification'));  // notes open with a space that collapses at the block's start
 assert.ok(all(body).some(n=>n.text==='target 50'));
-assert.ok(all(body).some(n=>n.text==='(2026-10)'));
+assert.ok(all(body).some(n=>n.className==='date-text'&&n.text==='2026-10'));  // dates without brackets (owner, 9 Dec 2026)
+assert.equal(groups[3].children.filter(n=>n.className==='fund-staff-summary').length,1);  // the compared staff figure, marked inside its group, once
 """
     subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True)
 
@@ -769,6 +770,7 @@ function separated(parts){const n=el('span','');parts.forEach((part,index)=>{
 function confTag(r){return el('span','confidence',r.confidence);}
 function confTerms(qualifiers){return qualifiers;}
 function fmtDate(text){return text;}
+function dated(text){return el('span','date-text',text);}
 function cite(ids){return el('span','cites',ids.join(','));}
 """
     result = subprocess.run(["node", "-e", stub + helpers + "\nuseRates(" + json.dumps(list(rates)) + ");\nconsole.log(JSON.stringify(fundingRecord(" + json.dumps(record) + ",cite)));"], capture_output=True, text=True, check=True)
@@ -793,7 +795,7 @@ def test_undisclosed_funding_has_no_source_statement_and_keeps_evidence(bound):
     tree = funding_record_tree(record)
     assert all("source-statement" not in child["className"] for child in tree["children"])
     native = next(child for child in tree["children"] if "funding-native" in child["className"].split())
-    assert tree_text(native).strip() == "Not published"
+    assert tree_text(native).strip() == "Not published high"  # the value, then its one qualifier line: here the confidence alone (owner, 9 Dec 2026)
     assert native["children"][-1]["children"][-1]["text"] == ("evidence" if bound else "")
     metadata = next(child for child in tree["children"] if "funding-metadata" in child["className"].split())
     assert record["notes"] in tree_text(metadata)
@@ -861,12 +863,14 @@ def test_all_real_funding_disclosures_separate_native_figures_from_source_statem
         shown = page_currency(expected_shown_funding_value(record, data))
         assert native["children"][0]["text"] == shown
         # The euro figure cites the rate's source after the amount's own (rule currency-rounding).
-        expected_citations = list(dict.fromkeys([sid for field in ("amount", "currency", "amount_qualifier", "period", "commitment", "kind", "coverage") for sid in record.get("citations", {}).get(field, [])] + rate_sources(record, data)))
+        # The date and confidence join the value's one qualifier line, so their citations end it too (owner, 9 Dec 2026).
+        expected_citations = list(dict.fromkeys([sid for field in ("amount", "currency", "amount_qualifier", "period", "commitment", "kind", "coverage") for sid in record.get("citations", {}).get(field, [])] + rate_sources(record, data) + [sid for field in ("as_of", "confidence") for sid in record.get("citations", {}).get(field, [])]))
         assert native["children"][-1]["children"][-1]["text"] == ",".join(expected_citations)
         no_rate = [] if record["currency"] == "EUR" or any(r["currency"] == record["currency"] for r in data["dataset"]["exchange_rates"]) else ["no ECB euro rate"]  # its first qualifier (Tooltip cues)
-        assert tree_text(native) == shown + " " + page_currency(" · ".join(no_rate + record["display"]["native_qualifiers"]))
-        metadata = next(child for child in tree["children"] if "funding-metadata" in child["className"].split())
-        assert page_currency(record.get("notes", "")) in tree_text(metadata)
+        line = [page_currency(q) for q in no_rate + record["display"]["native_qualifiers"]] + ([record["as_of"]] if record.get("as_of") else []) + [record.get("confidence") or ""]
+        assert tree_text(native) == shown + " " + " · ".join(line)
+        metadata = [child for child in tree["children"] if "funding-metadata" in child["className"].split()]
+        assert len(metadata) == bool(record.get("notes")) and all(page_currency(record["notes"]) in tree_text(m) for m in metadata)
         statements = [child for child in tree["children"] if child["className"] == "more quiet source-statement"]
         normalised = record.get("description", "")
         for symbol, currency in (("£", "GBP"), ("¥", "JPY"), ("S$", "SGD"), ("€", "EUR"), ("₩", "KRW")):
