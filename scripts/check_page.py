@@ -3164,6 +3164,9 @@ def check_figure_grades(soup, data: dict) -> list[str]:
             text = " ".join(node.get_text(" ").split())
             found = [w.replace("\\b", "").replace("(?! )", "") for w in words if re.search(w, text)]
             want = [figure_grade(record)] if figure_grade(record) else []
+            # A Budget cell never repeats what ~ says (owner, 9 Dec 2026): our estimate shows as the ~ alone; the opened record names it.
+            if kind == "Budget" and want == ["our estimate"] and text.startswith("~"):
+                want = []
             if found != want:
                 errors.append(f"{jid}: {place} shows grade {found}, expected {want}")
         chart = chart_rows.one(jid, ".fund-staff-summary")

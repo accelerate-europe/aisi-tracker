@@ -259,6 +259,33 @@ def allocation_year(annual_period, period=""):
 
 def funding_label(record, annual=None, context=True, *, rates=None):
     """Structured amount and caveats; never extract facts from description prose."""
+    value, parts = funding_parts(record, annual, context, rates=rates)
+    return value, [text for _, text in parts]
+
+
+# At most two qualifiers beside a Budget value in a card or table cell (owner, 9 Dec 2026, "Yes, max two"). Never the
+# column's own unit ("a year") or what ~ already says (a yearly average, our estimate); then, by priority: the note that
+# there is no euro rate (owner, 4 Dec 2026) and a non-primary source type (Figure grades), which every cell must show and
+# which therefore always fit, then what keeps the figure out of the comparison (one-off, multi-year), the period, the
+# commitment. They show in their usual order; the opened record keeps them all.
+CELL_QUALIFIERS = 2
+CELL_PRIORITY = ("no_rate", "source", "kind", "period", "commitment")
+NO_RATE_NOTE = "no ECB euro rate"
+
+
+def cell_qualifiers(record, annual, rated, *, rates=None):
+    value, parts = funding_parts(record, annual, True, rates=rates)
+    if record.get("currency") and not rated:
+        parts = [("no_rate", NO_RATE_NOTE), *parts]
+    marked = value.startswith("~")
+    kept = [(role, text) for role, text in parts
+            if role in CELL_PRIORITY and not (role == "source" and record.get("figure_source") == "our_estimate" and marked)]
+    chosen = sorted(kept, key=lambda part: CELL_PRIORITY.index(part[0]))[:CELL_QUALIFIERS]
+    return [text for role, text in kept if (role, text) in chosen]
+
+
+def funding_parts(record, annual=None, context=True, *, rates=None):
+    """The amount and its qualifiers, each with its role: unit, kind, mean, period, commitment or source."""
     annual = annual_estimate(record) if annual is None else annual
     amount = display_annual_amount(record, rates or {}) if annual else record.get("amount")
     bound = record.get("amount_qualifier")
@@ -274,42 +301,33 @@ def funding_label(record, annual=None, context=True, *, rates=None):
         else prefix + "Not published"
     )
     qualifiers = []
+    per_year = "a financial year" if "financial year" in (record.get("period") or "").lower() else "a year"
     if annual:
-        qualifiers.append(
-            "a financial year"
-            if "financial year" in (record.get("period") or "").lower()
-            else "a year"
-        )
+        qualifiers.append(("unit", per_year))
         if record.get("annual_basis_code") == "period_mean":
-            qualifiers.append("average over period")
+            qualifiers.append(("mean", "average over period"))
+    elif record.get("kind") == "annual":
+        qualifiers.append(("unit", per_year))
     else:
-        qualifiers.append(
-            {
-                "one_off": "one-off",
-                "multi_year": "multi-year",
-                "annual": "a financial year"
-                if "financial year" in (record.get("period") or "").lower()
-                else "a year",
-            }.get(record.get("kind"), "")
-        )
+        qualifiers.append(("kind", {"one_off": "one-off", "multi_year": "multi-year"}.get(record.get("kind"), "")))
     period = record.get("period") or ""
     if annual and record.get("annual_basis_code") == "allocation_current_year" and record.get("annual_period"):
         # The figure is one year's allocation, not the whole profile's period, whose label is then not shown.
-        qualifiers.append(allocation_year(record["annual_period"], period) + " allocation")
+        qualifiers.append(("period", allocation_year(record["annual_period"], period) + " allocation"))
         period = ""
     elif period and not re.fullmatch(
         r"(?:per|a|each) (?:financial )?year|annual(?:ly)?", period, re.I
     ):
-        qualifiers.append(period)
+        qualifiers.append(("period", period))
     # The commitment is shown unless the shown period label already states it ("2027 budget proposal", "FY2026 enacted").
     if record.get("commitment") in COMMITMENT_STATED and not re.search(
         COMMITMENT_STATED[record["commitment"]], period, re.I
     ):
-        qualifiers.append(record["commitment"])
+        qualifiers.append(("commitment", record["commitment"]))
     # Figure source type, in plain words, only when the figure is not from a primary source.
     if context:
-        qualifiers.append(figure_source(record))
-    return value, [text for text in qualifiers if text]
+        qualifiers.append(("source", figure_source(record)))
+    return value, [(role, text) for role, text in qualifiers if text]
 
 
 def ratio_citations(funding, fc, jurisdiction, jn, cited, union, rates, path):
@@ -1313,6 +1331,7 @@ def derive_display(published_data):
             native_value, native_qualifiers = funding_label(
                 row, annual=False, context=False
             )
+            rated = row.get("currency") == "EUR" or row.get("currency") in rate_values
             fields = (
                 ["eur_per_year_est", "annual_basis_code"]
                 if comparison
@@ -1326,6 +1345,7 @@ def derive_display(published_data):
             row["display"].update(
                 value=value,
                 qualifiers=qualifiers,
+                cell_qualifiers=cell_qualifiers(row, comparison, rated, rates=rate_values),
                 native_value=native_value,
                 native_qualifiers=native_qualifiers,
                 budget_citations=union(
