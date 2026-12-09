@@ -898,7 +898,12 @@ table.world.empty-inst [data-col="inst"], table.world.empty-since [data-col="sin
 @supports (color: light-dark(white, black)) {
   .fn-pip.fn-not_found { --fn-none: light-dark(color-mix(in srgb, var(--muted) 55%, var(--ground)), color-mix(in srgb, var(--muted) 68%, var(--ground))); } /* the grey dot must stay visible on a highlighted row */
 }
-@media (forced-colors: active) { .fn-pip.fn-not_found { --fn-none: GrayText; forced-color-adjust: none; } } /* forced colours drop gradients: keep the dot in the system's grey */
+@media (forced-colors: active) {
+  /* Forced colours drop backgrounds and gradients: every function mark keeps its own shape in system colours, so Active stays a filled dot, Assigned a ring, not found a small grey dot and not coded a grey dash. */
+  .fn-mark, .fn-table td[data-value="not_coded"]::before { forced-color-adjust: none; color: CanvasText; }
+  .fn-not_coded, .fn-table td[data-value="not_coded"]::before { background: GrayText; }
+  .fn-pip.fn-not_found { --fn-none: GrayText; }
+}
 .fn-pip.fn-not_coded { height: 2px; align-self: center; }
 .fn-phone-detail { grid-column: 1 / -1; grid-row: 2; position: static; min-width: 0; width: 100%; max-width: 100%; contain: inline-size; } /* its long definitions never widen the strips' tracks */
 .fn-phone-functions { list-style: none; padding: 0; margin: 0; }

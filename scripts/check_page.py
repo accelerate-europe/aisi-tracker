@@ -13207,6 +13207,24 @@ FN_PHONE_BOUNDS_JS = """
 PHONE_WIDTHS = (320, 360, 390, 430, 640)
 
 
+# Forced colours drop backgrounds and gradients unless a mark opts out: Active must stay a filled dot, Assigned a ring and not
+# found a small dot, in the strips and their legend alike (principle: Functions table).
+FN_FORCED_MARKS = r"""() => {
+  const errors = [], clear = c => c === 'transparent' || /^rgba\([^)]*,\s*0\)$/.test(c);
+  const marks = [...document.querySelectorAll('#functions-table :is(.fn-pip, .fn-legend .fn-mark)')];
+  for (const shape of ['activity', 'mandate', 'not_found']) if (!marks.some(n => n.classList.contains('fn-' + shape))) errors.push('no ' + shape + ' mark to check');
+  for (const node of marks) {
+    const style = getComputedStyle(node), name = node.className;
+    // Computed colours are reported before forcing, so the opt-out itself is what keeps the drawn shapes.
+    if (style.forcedColorAdjust !== 'none') errors.push(name + ': mark does not keep its own colours (forced-color-adjust: none)');
+    if (node.classList.contains('fn-activity') && clear(style.backgroundColor)) errors.push(name + ': Active mark is not filled');
+    if (node.classList.contains('fn-mandate') && !(parseFloat(style.borderLeftWidth) >= 1 && clear(style.backgroundColor))) errors.push(name + ': Assigned mark is not a ring');
+    if (node.classList.contains('fn-not_found') && !/radial-gradient/.test(style.backgroundImage)) errors.push(name + ': not-found mark is not a small dot');
+  }
+  return [...new Set(errors)];
+}"""
+
+
 def check_functions_phone(browser, base_url: str, data: dict, widths=PHONE_WIDTHS, *, inject: bool = False) -> list[str]:
     """Phone words, gutters, alignment, values, evidence and focus; real keyboard and touch."""
     page = browser.new_page(viewport={"width": 360, "height": 1000})
@@ -13216,6 +13234,11 @@ def check_functions_phone(browser, base_url: str, data: dict, widths=PHONE_WIDTH
         page.route(PAGE_DATA, lambda route: route.fulfill(json=data))
     hydrated(page, base_url)
     page.evaluate("document.fonts.ready")
+    page.emulate_media(forced_colors="active")
+    try:
+        errors += ["Functions phone, forced colours: " + error for error in page.evaluate(FN_FORCED_MARKS)]
+    finally:
+        page.emulate_media(forced_colors="none")
     payload = {"data": data, "quotes": function_quotes(data), "names": FN_NAMES, "model": function_phone_model(data), "groupLabels": FN_GROUP_LABELS,
                "orders": card_source_orders(BeautifulSoup(page.content(), "html.parser"), data)}
     for width in widths:
