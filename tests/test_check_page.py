@@ -162,6 +162,14 @@ def test_information_marks_after_text_of_one_size_have_equal_boxes_and_strokes(i
     assert check_page.info_mark_errors(marks(.26)) == [f'information marks at 20px differ in {field} by more than 0.5px']
 
 
+def test_information_marks_in_two_faces_of_one_size_may_differ(information_mark):
+    # Body text and labels use faces with different cap heights: each face's marks are compared among themselves.
+    serif = {**information_mark, 'family': 'Source Sans 3'}
+    sans = {**information_mark, 'family': 'Inter', 'cap': 15.4, 'height': 15.4, 'width': 15.4, 'boxWidth': 15.4, 'boxHeight': 15.4}
+    assert check_page.info_mark_errors([serif, sans]) == []
+    assert check_page.info_mark_errors([serif, {**sans, 'family': 'Source Sans 3'}]) != []
+
+
 @pytest.mark.parametrize('size', [16, 32])
 def test_information_size_is_its_texts_size(information_mark, size):
     mark = {**information_mark, 'font': size, 'textFont': size, 'cap': .72 * size, 'width': .72 * size, 'height': .72 * size,

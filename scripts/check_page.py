@@ -539,7 +539,7 @@ INFO_MARK_JS = r"""
         probe.textContent=' '; space=probe.getBoundingClientRect().width; probe.remove();
         gap=r.left-last.right;
       }
-      return {id:n.id, font:parseFloat(style.fontSize), textFont:parseFloat(p.fontSize), cap,
+      return {id:n.id, font:parseFloat(style.fontSize), family:style.fontFamily, textFont:parseFloat(p.fontSize), cap,
         boxWidth:box.width, boxHeight:box.height, height:parseFloat(ring.height), width:parseFloat(ring.width), stroke:parseFloat(ring.borderTopWidth), dpr:devicePixelRatio,
         face:!!l && l.fontFamily===p.fontFamily && l.fontStyle==='normal' && l.fontWeight==='600',
         scale:!!l && Math.abs(parseFloat(l.fontSize)/parseFloat(ring.height)-.9)<.02,
@@ -562,11 +562,11 @@ def info_mark_errors(marks: list[dict]) -> list[str]:
     errors = []
     if not marks:
         return ['no information marks measured']
-    # Marks after text of one size are one size: the same box and stroke.
-    by_size: dict[float, list[dict]] = {}
+    # Marks after text of one face and size are one size: the same box and stroke (faces differ in cap height).
+    by_size: dict[tuple, list[dict]] = {}
     for mark in marks:
-        by_size.setdefault(round(mark['font'], 1), []).append(mark)
-    for size, group in by_size.items():
+        by_size.setdefault((mark.get('family', ''), round(mark['font'], 1)), []).append(mark)
+    for (_, size), group in by_size.items():
         for field in ('boxWidth', 'boxHeight', 'stroke'):
             values = [mark[field] for mark in group]
             if max(values) - min(values) > .5:
@@ -646,7 +646,7 @@ def check_info_geometry(browser, base_url: str) -> list[str]:
             errors.append(f"{width}px: #test-scope is not visible, so the mutation probes cannot run")
         button.evaluate("n => n.scrollIntoView({block:'center', behavior:'instant'})")
         old_box = page.add_style_tag(content='.info { width:44px; height:44px; margin-left:4px; vertical-align:baseline; }')
-        if not any('ring gap' in e for e in info_mark_errors([button.evaluate(measure)])):
+        if not any('capitals' in e for e in info_mark_errors([button.evaluate(measure)])):
             errors.append(f"{width}px: spacing check accepts the former 44px layout box")
         old_box.evaluate('n => n.remove()')
         shifted = page.add_style_tag(content='.info { top:4px; }')
@@ -9842,7 +9842,7 @@ def make_format_fixture(data: dict) -> tuple[dict, list[dict]]:
         {
             "date": "2025",
             "since": "2025",
-            "budget": "~EUR 0 (GBP 0) a financial year · adopted",
+            "budget": "~EUR 0 (GBP 0) adopted",  # a cell never repeats its unit (owner, 9 Dec 2026)
             "staff": "0 people, 0 of them in technical roles (2025)",
             "figure": "~EUR 0 (GBP 0)",
             "published": "~EUR 0 (GBP 0) a financial year",
@@ -9850,7 +9850,7 @@ def make_format_fixture(data: dict) -> tuple[dict, list[dict]]:
         {
             "date": "2025-03",
             "since": "Mar 2025",
-            "budget": "up to EUR 11m (GBP 9.0m) a year · 2025–2027 · adopted",
+            "budget": "up to EUR 11m (GBP 9.0m) 2025–2027 · adopted",
             "staff": "about 12 people, 4+ of them in technical roles (Mar 2025)",
             "figure": "up to EUR 11m (GBP 9.0m)",
             "published": "up to EUR 11m (GBP 9.0m) a year · 2025–2027 · adopted",
@@ -9873,7 +9873,7 @@ def make_format_fixture(data: dict) -> tuple[dict, list[dict]]:
         {
             "date": "2026-04",
             "since": "Apr 2026",
-            "budget": "EUR 2.83m a year · adopted",
+            "budget": "EUR 2.83m adopted",
             "staff": "about 7 in technical roles (Apr 2026)",
             "figure": "EUR 2.83m",
             "published": "EUR 9m a year",

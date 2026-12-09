@@ -52,13 +52,13 @@ const cite=()=>el('span','cites');
 const words=n=>n.text+n.children.map(words).join('');
 """ + helpers + """
 useRates([{currency:'USD',eur_per_unit:0.5}]);
-const record={id:'budget',amount:10000000,currency:'USD',description:'US$10m for tests',display:{value:'USD 10m',qualifiers:['a year'],native_value:'USD 10m'}};
+const record={id:'budget',amount:10000000,currency:'USD',description:'US$10m for tests',display:{value:'USD 10m',qualifiers:['a year'],cell_qualifiers:[],native_value:'USD 10m'}};
 const before=JSON.stringify(record);
 assert.equal(publishedFunding(record),'USD 10m for tests');
 assert.equal(shownAmount(record,record.display.value),'~EUR 5.0m (USD 10m)');
 assert.equal(budgetText(record),'~EUR 5.0m (USD 10m); a year');
 assert.equal(converted(record,'~EUR 5.0m (USD 10m)'),false);
-assert.equal(words(budgetValue(record)),'~€5.0m (US$10m) a year');
+assert.equal(words(budgetValue(record)),'~€5.0m (US$10m)');  // a cell never repeats its unit (display.cell_qualifiers)
 const inst={display:{related_funding_ids:['budget'],funding_records:{budget:record}}};
 assert.equal(words(relatedFunding(inst,cite)),'~€5.0m: US$10m for tests');
 assert.equal(JSON.stringify(record),before);
@@ -78,5 +78,5 @@ record.description='Supports tests';
 assert.equal(words(relatedFunding(inst,cite)),'~€5.0m (US$10m): Supports tests');
 record.display.value='~EUR 5.0m (USD 10m)';
 assert.equal(shownAmount(record,record.display.value),record.display.value);
-assert.equal(words(budgetValue(record)),'~€5.0m (US$10m) a year');
+assert.equal(words(budgetValue(record)),'~€5.0m (US$10m)');  // a cell never repeats its unit (display.cell_qualifiers)
 """)

@@ -1064,6 +1064,7 @@ html[data-prerendered] .fn-scroll.fits thead { position: static; }
 @media (width > 640px) {
   .group-list:not(.stacked) { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: var(--sp-5); max-width: var(--pair-width); }
   .group-list:not(.stacked) > li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; column-gap: normal; } /* the list's gap */
+  .group-list:not(.stacked) > li > * { justify-self: start; } /* a name's link is as wide as its words, not its column */
 }
 .group-note { font: var(--type-meta); color: var(--ink); }
 @media (width <= 640px) { .group-list > li { flex-direction: column; align-items: flex-start; justify-content: flex-start; } } /* phones: every note starts at one left edge, under its state */
@@ -3848,7 +3849,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     // The one landing for every jump (section bar, group rows, palette, links): a card or a heading takes focus, and so the
     // arrival tint (principle: Arrival); other targets are only scrolled to.
     function arrive(t) {
-      if (!t.classList.contains("card") && !t.matches("h2, h3, p")) return;
+      if (!t || (!t.classList.contains("card") && !t.matches("h2, h3, p"))) return;
       if (!t.hasAttribute("tabindex")) t.tabIndex = -1;
       t.focus({ preventScroll: true });
     }

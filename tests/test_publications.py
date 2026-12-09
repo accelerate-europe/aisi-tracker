@@ -168,7 +168,7 @@ def test_news_palette_and_shared_arrival():
     helpers = source[source.index("    var aliasedHash ="):source.index('    window.addEventListener("hashchange", function () { openTarget(false); });')]
     script = r'''
 const assert=require('node:assert/strict');
-let scrolled=null, scheduled=false, navChoice=null;
+let scrolled=null, scheduled=false, navChoice=null, focused=null;
 const window={scrollY:1500,scrollTo(x,y){scrolled=[x,y];this.scrollY=y;}}, location={hash:''}, history={state:null,replaceState(state,title,hash){location.hash=hash;}};
 const sections=Object.fromEntries(['developments','publications'].map((id,i)=>[id,{
  tagName:'SECTION',documentTop:2000+i*600,getBoundingClientRect(){return {top:this.documentTop-window.scrollY};},
@@ -176,8 +176,10 @@ const sections=Object.fromEntries(['developments','publications'].map((id,i)=>[i
 }]));
 const nodes=Object.fromEntries(Object.entries(sections).map(([id,section])=>[id,{
  id,tagName:'H2',parentElement:section,classList:{contains:()=>false},
- matches:()=>false,closest:selector=>selector==='section'?section:null,scrollIntoView(){scrolled=this;}
+ matches:selector=>selector.split(',').map(s=>s.trim()).includes('h2'),closest:selector=>selector==='section'?section:null,scrollIntoView(){scrolled=this;},
+ hasAttribute:()=>false,focus(){focused=this;}
 }]));
+Object.entries(sections).forEach(([id,section])=>{section.querySelector=selector=>selector==='h2'?nodes[id]:null;});
 nodes.news={id:'news',tagName:'DIV',classList:{contains:c=>c==='group'},matches:s=>s==='.group',
  querySelector:s=>s==='.group-nav'?{getBoundingClientRect:()=>({height:36})}:sections.developments,
  closest:()=>null,scrollIntoView(){scrolled=this;}};
@@ -187,7 +189,7 @@ function markArrival(card){assert.equal(card,null);}
 function scheduleSpy(){scheduled=true;}
 ''' + "const ANCHOR_ALIASES=" + json.dumps(aliases) + ";\n" + anchor_target + helpers + r'''
 for(const id of ['updates','news','developments','publications','developments-h']){
- location.hash='#'+id;scrolled=null;scheduled=false;navChoice=null;
+ location.hash='#'+id;scrolled=null;scheduled=false;navChoice=null;focused=null;
  openTarget(false);
  const canonical=ANCHOR_ALIASES[id]||id;
  assert.equal(location.hash,'#'+canonical);
@@ -195,6 +197,7 @@ for(const id of ['updates','news','developments','publications','developments-h'
  const y=section.documentTop-96;
  assert.deepEqual(scrolled,[0,y]);
  assert.deepEqual(navChoice,{index:1,y,target:section});assert.ok(scheduled);
+ assert.equal(focused,nodes[canonical==='news'?'developments':canonical]);  // one arrival: the item's heading takes focus
 }
 '''
     subprocess.run(["node", "-e", script], check=True, capture_output=True, text=True)
