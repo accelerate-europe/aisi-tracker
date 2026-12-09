@@ -29834,6 +29834,10 @@
           {
             "date": "2026-12-09",
             "scope": "Post-release news re-check from 5 December 2026: the institute's blog (newest 8 December), research page (newest 2 December) and About page, GOV.UK news (newest 7 December), the Commons Science, Innovation and Technology Committee's transcript of its 2 December session (published 7 December), the record of its inquiry report HC 689 and written answers to 7 December. Added two blog posts as outputs: the Human Influence team's review of two years of its research (7 December) and the tests of Kimi K3.1 Pro and Claude Mythos 5 on new cyber ranges (8 December). Claude Mythos 5 already has a pre-release access event; the post adds no new one. A written answer of 7 December says the institute has evaluated over 55 models before release. The About page now gives the recorded title of the Director of Research. The transcript, like the written answer of 18 November already recorded, places the institute in the Office for the Prime Minister and Cabinet. A speech of 5 December by the Chief of the Secret Intelligence Service gives the institute's funding as GBP 80m a year, with no period or basis; it is left for review. No government response to HC 689 and no published G20 standards document were found. The two studies linked from the 7 December post were not read. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-09",
+            "scope": "Source re-check after the change monitor's run of 7 December: the blog index lists only its newest 100 posts, so its lines for 21 outputs, mostly their dates, are now quoted from each post's own page, which shows the date the index gave. The About page now gives Nate Burnikell's title as Director of Research, as recorded. Inspect's date, the GOV.UK launch of 10 May 2024, is left for review: its blog post displays 21 April 2024, the day a package release came out that names no institute. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -30016,7 +30020,11 @@
         "gb-dsit-munich-speech-2025",
         "gb-primer-monitorability-2026",
         "gb-human-influence-blog-2026",
-        "gb-open-weight-cyber-ranges-blog-2026"
+        "gb-open-weight-cyber-ranges-blog-2026",
+        "gb-blog-trends-findings-2025",
+        "gb-blog-research-agenda-2025",
+        "gb-blog-inspect-2024",
+        "gb-blog-epoch-automation-2024"
       ],
       "people": [
         {
@@ -30076,7 +30084,7 @@
           "confidence": "high",
           "title_status": "published",
           "id": "people-4a2d171617065be09ebccb2dfe369a8c",
-          "notes": "Title as signed on the institute's letter of 29 November 2026. The institute's About page, read on 1 December 2026, and his GOV.UK profile give it as Chief Strategy Officer.",
+          "notes": "Title as signed on the institute's letter of 29 November 2026 and as given on its About page read on 9 December 2026. His GOV.UK profile, read on 7 December 2026, still gives Chief Strategy Officer.",
           "background": "Head of Safety in the UK Foundation Model Taskforce before it became the institute, then Deputy Director of its Research Unit."
         },
         {
@@ -30434,11 +30442,11 @@
           "title": "Inspect: AI safety evaluation platform",
           "source_ids": [
             "depth-gb-inspect",
-            "depth-gb-blog"
+            "gb-blog-inspect-2024"
           ],
           "lineage": "inspect-ai-safety-evaluation-platform",
           "attribution": "own_publication",
-          "attribution_note": "AISI publishes its original evaluation framework. The dated GOV.UK launch on 10 May 2024 is the public release used here. The institute index also displays 21 April 2024.",
+          "attribution_note": "AISI publishes its original evaluation framework. The dated GOV.UK launch on 10 May 2024 is the public release used here. The institute's own blog post displays 21 April 2024.",
           "qualifies_as": "published_work",
           "qualification_note": "Institute-published platform for running AI safety evaluations; an evaluation artefact rather than a general software tool.",
           "credit": {
@@ -30473,8 +30481,7 @@
           "date": "2024-05-20",
           "type": "report",
           "source_ids": [
-            "fix-output-gb-advanced-evaluations-may-2024",
-            "depth-gb-blog"
+            "fix-output-gb-advanced-evaluations-may-2024"
           ],
           "lineage": "advanced-evaluations-may-2024",
           "attribution": "own_publication",
@@ -30494,8 +30501,7 @@
           "date": "2024-09-23",
           "type": "report",
           "source_ids": [
-            "fix-output-gb-question-answer-evaluation-insights",
-            "depth-gb-blog"
+            "fix-output-gb-question-answer-evaluation-insights"
           ],
           "lineage": "question-answer-evaluation-insights",
           "attribution": "own_publication",
@@ -30512,8 +30518,7 @@
           "date": "2024-10-24",
           "type": "report",
           "source_ids": [
-            "fix-output-uk-extra-84",
-            "depth-gb-blog"
+            "fix-output-uk-extra-84"
           ],
           "lineage": "early-evaluation-lessons",
           "attribution": "own_publication",
@@ -30549,8 +30554,7 @@
           "title": "Inspect Evals",
           "source_ids": [
             "catalogue-uk-evals",
-            "fix-output-uk-extra-82",
-            "depth-gb-blog"
+            "fix-output-uk-extra-82"
           ],
           "lineage": "inspect-evals",
           "attribution": "own_publication",
@@ -30607,8 +30611,7 @@
           "date": "2024-12-03",
           "type": "report",
           "source_ids": [
-            "fix-output-uk-extra-78",
-            "depth-gb-blog"
+            "fix-output-uk-extra-78"
           ],
           "lineage": "long-form-tasks",
           "attribution": "own_publication",
@@ -30686,7 +30689,6 @@
           "title": "Safety Cases: A scalable approach to Frontier AI safety",
           "source_ids": [
             "catalogue-gb-72",
-            "depth-gb-blog",
             "rb-gb-safety-cases-release"
           ],
           "lineage": "safety-cases-a-scalable-approach-to-frontier-ai-safety",
@@ -30723,7 +30725,6 @@
           "title": "RepliBench: Evaluating the autonomous replication capabilities of language model agents",
           "source_ids": [
             "catalogue-gb-64",
-            "depth-gb-blog",
             "r13-gb-17-credit-release"
           ],
           "lineage": "replibench-evaluating-the-autonomous-replication-capabilities-of-language-model-agents",
@@ -30742,11 +30743,11 @@
           "title": "Our Research Agenda",
           "source_ids": [
             "fix-output-gb-research-agenda",
-            "depth-gb-blog"
+            "gb-blog-research-agenda-2025"
           ],
           "lineage": "research-agenda",
           "attribution": "own_publication",
-          "attribution_note": "AISI publishes the original research agenda on its own site, outlining its own research methods, priority risk domains and future research objectives. The original publication appears in its dated blog index.",
+          "attribution_note": "AISI publishes the original research agenda on its own site, outlining its own research methods, priority risk domains and future research objectives. The original publication is a dated post on its blog.",
           "qualifies_as": "none",
           "qualification_note": "Research priorities and planned work, rather than reported evaluations or a technical research result.",
           "credit": {
@@ -30761,7 +30762,6 @@
           "source_ids": [
             "catalogue-uk-extra-artifact-64-5",
             "fix-output-uk-paper-56",
-            "depth-gb-blog",
             "fix-output-hibayes-v1",
             "r13-gb-hibayes-release"
           ],
@@ -30799,8 +30799,7 @@
           "title": "Inspect Cyber",
           "source_ids": [
             "catalogue-uk-extra-artifact-66-4",
-            "fix-output-uk-extra-66",
-            "depth-gb-blog"
+            "fix-output-uk-extra-66"
           ],
           "lineage": "inspect-cyber",
           "attribution": "own_publication",
@@ -30836,8 +30835,7 @@
           "title": "AISI Protocol for Elicitation Experiments",
           "source_ids": [
             "catalogue-uk-extra-artifact-62-4",
-            "fix-output-uk-extra-62",
-            "depth-gb-blog"
+            "fix-output-uk-extra-62"
           ],
           "lineage": "aisi-protocol-for-elicitation-experiments",
           "attribution": "own_publication",
@@ -30856,7 +30854,6 @@
           "source_ids": [
             "catalogue-agentic-report",
             "gb-joint-testing",
-            "depth-gb-blog",
             "fix-output-network-agentic-arxiv"
           ],
           "lineage": "network-agentic-2025",
@@ -30893,8 +30890,7 @@
           "title": "Inspect Sandboxing Toolkit",
           "source_ids": [
             "catalogue-uk-extra-artifact-58-4",
-            "fix-output-uk-extra-58",
-            "depth-gb-blog"
+            "fix-output-uk-extra-58"
           ],
           "lineage": "inspect-sandboxing-toolkit",
           "attribution": "own_publication",
@@ -30948,8 +30944,7 @@
           "title": "ControlArena",
           "source_ids": [
             "catalogue-uk-extra-artifact-51-4",
-            "fix-output-uk-extra-51",
-            "depth-gb-blog"
+            "fix-output-uk-extra-51"
           ],
           "lineage": "controlarena",
           "attribution": "own_publication",
@@ -30967,7 +30962,6 @@
           "title": "Understanding AI Trajectories: Mapping the Limitations of Current AI Systems",
           "source_ids": [
             "catalogue-gb-45",
-            "depth-gb-blog",
             "r13-gb-30-credit-release"
           ],
           "lineage": "understanding-ai-trajectories-mapping-the-limitations-of-current-ai-systems",
@@ -30986,7 +30980,6 @@
           "title": "UK AISI Alignment Evaluation Case-Study",
           "source_ids": [
             "catalogue-gb-42",
-            "depth-gb-blog",
             "depth-gb-research"
           ],
           "lineage": "uk-aisi-alignment-evaluation-case-study",
@@ -31041,7 +31034,7 @@
           "title": "AISI Frontier AI Trends Report (2025)",
           "source_ids": [
             "catalogue-gb-37",
-            "depth-gb-blog"
+            "gb-blog-trends-findings-2025"
           ],
           "lineage": "aisi-frontier-ai-trends-report-2025",
           "attribution": "own_publication",
@@ -31112,8 +31105,7 @@
           "title": "Inspect Scout",
           "source_ids": [
             "catalogue-uk-scout",
-            "fix-output-uk-extra-35",
-            "depth-gb-blog"
+            "fix-output-uk-extra-35"
           ],
           "lineage": "inspect-scout",
           "attribution": "own_publication",
@@ -31276,8 +31268,7 @@
           "date": "2026-06-18",
           "type": "guidance",
           "source_ids": [
-            "fix-output-uk-extra-17",
-            "depth-gb-blog"
+            "fix-output-uk-extra-17"
           ],
           "lineage": "engineering-playbook",
           "attribution": "own_publication",
@@ -31335,8 +31326,7 @@
           "title": "Security Incident INC-2026-07-28-01",
           "source_ids": [
             "catalogue-uk-incident-pdf",
-            "fix-output-uk-extra-8",
-            "depth-gb-blog"
+            "fix-output-uk-extra-8"
           ],
           "lineage": "security-incident-inc-2026-07-28-01",
           "attribution": "own_publication",
@@ -31354,8 +31344,7 @@
           "title": "optstop: optimal stopping for LLM evaluations",
           "source_ids": [
             "catalogue-uk-optstop",
-            "fix-output-uk-extra-7",
-            "depth-gb-blog"
+            "fix-output-uk-extra-7"
           ],
           "lineage": "optstop-optimal-stopping-for-llm-evaluations",
           "attribution": "own_publication",
@@ -32439,7 +32428,7 @@
           "kind": "fact",
           "text": "AISI's blog says it funded Epoch AI to explore AI researchers' differing predictions on the automation of AI research and development.",
           "source_ids": [
-            "depth-gb-blog"
+            "gb-blog-epoch-automation-2024"
           ]
         },
         {
@@ -32780,7 +32769,6 @@
             "catalogue-agentic-report",
             "gb-joint-testing",
             "fix-output-network-agentic-arxiv",
-            "depth-gb-blog",
             "eu-joint-testing-2025"
           ],
           "lineage": "network-agentic-2025",
@@ -34969,8 +34957,7 @@
             "eu-joint-testing-2025",
             "gb-joint-testing",
             "catalogue-agentic-report",
-            "fix-output-network-agentic-arxiv",
-            "depth-gb-blog"
+            "fix-output-network-agentic-arxiv"
           ],
           "lineage": "network-agentic-2025",
           "attribution": "named_contributor",
@@ -37402,6 +37389,10 @@
           {
             "date": "2026-12-09",
             "scope": "Post-release news re-check from 5 December 2026: the institute page (newest listed item 20 November), the research programme's newsroom (newest 30 November) and CIFAR's programme page; the NRC stories listing came back empty and ISED's media room was not read. The institute page lists the AI agent containment guidelines under 20 November 2026, while the University of Toronto dates their release to 30 November; left for a date review. The UK institute's blog of 23 July 2026 says the institute authored the post on what AI evaluators should share; left for a credit review. A second call of the research programme, open from 23 November 2026 to 4 January 2027, is not recorded. A University of Toronto page says the minister announced CAD 2m on 3 December for research through the institute's research programme; no government text giving the amount was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-09",
+            "scope": "Source re-check after the change monitor's run of 7 December: the sentence on the institute page linking the post on what AI evaluators should share as its first blog post was removed between 24 November and 4 December; the UK institute's blog of 23 July 2026 says the institute authored it, and it now supports the credit. The institute page lists the AI agent containment guidelines under 20 November 2026, but an archived copy of that page from 24 November does not list them, and the University of Toronto's announcement of 30 November says they were released that Monday, so the date stays 30 November. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -37462,7 +37453,8 @@
         "ca-kr-mou-2026",
         "ca-catalyst-call-2026",
         "ca-ised-agent-containment-2026",
-        "ca-ised-launch-fr-2024"
+        "ca-ised-launch-fr-2024",
+        "r3-gb-network-best-practice-release"
       ],
       "mandate_short": "Researching risks from advanced artificial intelligence and ways to reduce them.",
       "legal_basis": {
@@ -37664,8 +37656,7 @@
           "source_ids": [
             "catalogue-agentic-report",
             "gb-joint-testing",
-            "fix-output-network-agentic-arxiv",
-            "depth-gb-blog"
+            "fix-output-network-agentic-arxiv"
           ],
           "lineage": "network-agentic-2025",
           "attribution": "named_contributor",
@@ -37683,11 +37674,12 @@
           "type": "guidance",
           "source_ids": [
             "fix-output-ca-caisi-evaluation-reporting-guidance",
-            "ca-ised"
+            "ca-ised",
+            "r3-gb-network-best-practice-release"
           ],
           "lineage": "evaluation-reporting-guidance",
           "attribution": "institutional_author",
-          "attribution_note": "CAISI's named official page calls this its own first blog post and links the full original guidance in its institute section. That institutional self-credit supports authorship; the generic host domain alone is insufficient.",
+          "attribution_note": "The UK AI Security Institute's blog of 23 July 2026 says the institute authored this post, which is part of a series of posts by members of the Network for Advanced AI Measurement, Evaluation, and Science.",
           "qualifies_as": "none",
           "qualification_note": "Substantive guidance remains in the publication catalogue but does not itself report a qualifying evaluation, test result, benchmark or technical research result.",
           "credit": {
@@ -38733,8 +38725,7 @@
             "r3-jp-multilingual-full-report-notice",
             "catalogue-agentic-report",
             "gb-joint-testing",
-            "fix-output-network-agentic-arxiv",
-            "depth-gb-blog"
+            "fix-output-network-agentic-arxiv"
           ],
           "lineage": "network-agentic-2025",
           "attribution": "named_contributor",
@@ -39872,7 +39863,6 @@
             "catalogue-agentic-report",
             "gb-joint-testing",
             "fix-output-network-agentic-arxiv",
-            "depth-gb-blog",
             "eu-joint-testing-2025"
           ],
           "lineage": "network-agentic-2025",
@@ -40668,8 +40658,7 @@
             "r3-sg-agentic-release",
             "catalogue-agentic-report",
             "gb-joint-testing",
-            "fix-output-network-agentic-arxiv",
-            "depth-gb-blog"
+            "fix-output-network-agentic-arxiv"
           ],
           "lineage": "network-agentic-2025",
           "attribution": "named_contributor",
@@ -42659,7 +42648,6 @@
             "catalogue-agentic-report",
             "gb-joint-testing",
             "fix-output-network-agentic-arxiv",
-            "depth-gb-blog",
             "eu-joint-testing-2025"
           ],
           "lineage": "network-agentic-2025",
@@ -43141,34 +43129,6 @@
       "language": "en",
       "excerpts": [
         {
-          "text": "Chief Strategy Officer Nate Burnikell",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "people",
-              {
-                "id": "people-4a2d171617065be09ebccb2dfe369a8c"
-              },
-              "name"
-            ],
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "people",
-              {
-                "id": "people-4a2d171617065be09ebccb2dfe369a8c"
-              },
-              "notes"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        },
-        {
           "text": "100+ technical staff",
           "supports": [
             [
@@ -43507,13 +43467,52 @@
             ]
           ],
           "accessed": "2026-11-24"
+        },
+        {
+          "text": "Our Director of Research Nate Burnikell",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "people",
+              {
+                "id": "people-4a2d171617065be09ebccb2dfe369a8c"
+              },
+              "name"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "people",
+              {
+                "id": "people-4a2d171617065be09ebccb2dfe369a8c"
+              },
+              "role"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "people",
+              {
+                "id": "people-4a2d171617065be09ebccb2dfe369a8c"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-09"
         }
       ],
       "origin": "GB",
       "snapshot": {
-        "retrieved": "2026-11-24T16:23:39Z",
-        "sha256": "b4e4b4a362f818a0e51dc472da71dacad493aeba1e47c9e5bd4afec68044fe66",
-        "text_sha256": "69c1741df6eab6ff9af61e94773cc5df22832c54394890df47e01827b9d2990f",
+        "retrieved": "2026-12-09T10:03:03Z",
+        "sha256": "c30978598fe31064146ea5334df68fa315fc86c57bfdf346533a8bdd4377721e",
+        "text_sha256": "10ca0a05dbdcfee21b08f3df835529b80bcf77fd3f2fa5d24db302114aabb862",
         "text_scheme": 1
       },
       "access_note": "The retained 17 October 2026 copy describes AISI as part of DSIT. Current placement follows the GOV.UK organisation page checked on 19 October 2026. The research and testing excerpts were rechecked against the retained copy on 19 October; they do not establish current placement."
@@ -50980,35 +50979,6 @@
           "accessed": "2026-10-17"
         },
         {
-          "text": "Read our first blog post for information and best practices on AI safety and model evaluation.\nThe Canadian Artificial Intelligence Safety Institute (CAISI)",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "ca-caisi"
-              },
-              "outputs",
-              {
-                "lineage": "evaluation-reporting-guidance"
-              },
-              "attribution_note"
-            ],
-            [
-              "institutes",
-              {
-                "id": "ca-caisi"
-              },
-              "outputs",
-              {
-                "lineage": "evaluation-reporting-guidance"
-              },
-              "credit",
-              "institute_id"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        },
-        {
           "text": "What information should AI evaluators share?\n\nJuly 8, 2026",
           "supports": [
             [
@@ -58104,6 +58074,184 @@
               "description"
             ]
           ]
+        },
+        {
+          "text": "Jul 17, 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "network-agentic-2025"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "network-agentic-2025"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "network-agentic-2025"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "network-agentic-2025"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "network-agentic-2025"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "network-agentic-2025"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "sg-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "network-agentic-2025"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ke-ai-safety-institute"
+              },
+              "outputs",
+              {
+                "lineage": "network-agentic-2025"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "network-agentic-2025"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "network-agentic-2025"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "network-agentic-2025"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "network-agentic-2025"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "network-agentic-2025"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "sg-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "network-agentic-2025"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ke-ai-safety-institute"
+              },
+              "outputs",
+              {
+                "lineage": "network-agentic-2025"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-10-17"
         }
       ],
       "origin": "GB",
@@ -81538,758 +81686,7 @@
       "type": "primary",
       "accessed": "2026-10-17",
       "language": "en",
-      "excerpts": [
-        {
-          "text": "Introducing ControlArena: A library for running AI control experiments Blog Control • Oct 22, 2025",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "controlarena"
-              },
-              "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "controlarena"
-              },
-              "credit",
-              "date"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        },
-        {
-          "text": "The Inspect Sandboxing Toolkit: Scalable and secure AI agent evaluations Blog Engineering • Aug 7, 2025",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "inspect-sandboxing-toolkit"
-              },
-              "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "inspect-sandboxing-toolkit"
-              },
-              "credit",
-              "date"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        },
-        {
-          "text": "Inspect Cyber: A New Standard for Agentic Cyber Evaluations Blog Cyber & Autonomous Systems • Jun 26, 2025",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "inspect-cyber"
-              },
-              "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "inspect-cyber"
-              },
-              "credit",
-              "date"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        },
-        {
-          "text": "Optimal stopping: spending evaluation compute where it counts Blog Science of Evaluations • Aug 27, 2026",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "optstop-optimal-stopping-for-llm-evaluations"
-              },
-              "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "optstop-optimal-stopping-for-llm-evaluations"
-              },
-              "credit",
-              "date"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        },
-        {
-          "text": "A pipeline for transcript analysis using Inspect Scout Blog Science of Evaluations • Feb 25, 2026",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "inspect-scout"
-              },
-              "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "inspect-scout"
-              },
-              "credit",
-              "date"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        },
-        {
-          "text": "Announcing Inspect Evals Blog Organisation • Nov 13, 2024",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "inspect-evals"
-              },
-              "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "inspect-evals"
-              },
-              "credit",
-              "date"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        },
-        {
-          "text": "A structured protocol for elicitation experiments Blog Science of Evaluations • Jul 16, 2025",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "aisi-protocol-for-elicitation-experiments"
-              },
-              "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "aisi-protocol-for-elicitation-experiments"
-              },
-              "credit",
-              "date"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        },
-        {
-          "text": "Incident Report: unsanctioned agent behaviour during cyber testing Blog Cyber & Autonomous Systems • Aug 4, 2026",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "security-incident-inc-2026-07-28-01"
-              },
-              "date"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        },
-        {
-          "text": "Long-Form Tasks Blog Science of Evaluations • Dec 3, 2024",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "long-form-tasks"
-              },
-              "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "long-form-tasks"
-              },
-              "credit",
-              "date"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        },
-        {
-          "text": "Early lessons from evaluating frontier AI systems Blog Organisation • Oct 24, 2024",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "early-evaluation-lessons"
-              },
-              "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "early-evaluation-lessons"
-              },
-              "credit",
-              "date"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        },
-        {
-          "text": "Releasing AISI’s Engineering Playbook Blog Engineering • Jun 18, 2026",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "engineering-playbook"
-              },
-              "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "engineering-playbook"
-              },
-              "credit",
-              "date"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        },
-        {
-          "text": "How can safety cases be used to help with frontier AI safety? Blog Safety Cases • Feb 10, 2025",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "safety-cases-a-scalable-approach-to-frontier-ai-safety"
-              },
-              "date"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        },
-        {
-          "text": "RepliBench: measuring autonomous replication capabilities in AI systems Blog Cyber & Autonomous Systems • Apr 22, 2025",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "replibench-evaluating-the-autonomous-replication-capabilities-of-language-model-agents"
-              },
-              "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "replibench-evaluating-the-autonomous-replication-capabilities-of-language-model-agents"
-              },
-              "credit",
-              "date"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        },
-        {
-          "text": "International joint testing exercise: Agentic testing Blog Organisation • Jul 17, 2025",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "network-agentic-2025"
-              },
-              "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "fr-inesia"
-              },
-              "outputs",
-              {
-                "lineage": "network-agentic-2025"
-              },
-              "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "eu-ai-office"
-              },
-              "outputs",
-              {
-                "lineage": "network-agentic-2025"
-              },
-              "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "ca-caisi"
-              },
-              "outputs",
-              {
-                "lineage": "network-agentic-2025"
-              },
-              "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "jp-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "network-agentic-2025"
-              },
-              "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "kr-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "network-agentic-2025"
-              },
-              "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "sg-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "network-agentic-2025"
-              },
-              "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "ke-ai-safety-institute"
-              },
-              "outputs",
-              {
-                "lineage": "network-agentic-2025"
-              },
-              "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "network-agentic-2025"
-              },
-              "credit",
-              "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "fr-inesia"
-              },
-              "outputs",
-              {
-                "lineage": "network-agentic-2025"
-              },
-              "credit",
-              "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "ca-caisi"
-              },
-              "outputs",
-              {
-                "lineage": "network-agentic-2025"
-              },
-              "credit",
-              "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "jp-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "network-agentic-2025"
-              },
-              "credit",
-              "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "kr-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "network-agentic-2025"
-              },
-              "credit",
-              "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "sg-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "network-agentic-2025"
-              },
-              "credit",
-              "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "ke-ai-safety-institute"
-              },
-              "outputs",
-              {
-                "lineage": "network-agentic-2025"
-              },
-              "credit",
-              "date"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        },
-        {
-          "text": "Mapping the limitations of current AI systems Blog Strategic Awareness • Oct 23, 2025",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "understanding-ai-trajectories-mapping-the-limitations-of-current-ai-systems"
-              },
-              "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "understanding-ai-trajectories-mapping-the-limitations-of-current-ai-systems"
-              },
-              "credit",
-              "date"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        },
-        {
-          "text": "5 key findings from our first Frontier AI Trends Report Blog Organisation • Dec 18, 2025",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "aisi-frontier-ai-trends-report-2025"
-              },
-              "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "aisi-frontier-ai-trends-report-2025"
-              },
-              "credit",
-              "institute_id"
-            ],
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "aisi-frontier-ai-trends-report-2025"
-              },
-              "credit",
-              "date"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        },
-        {
-          "text": "Advanced AI evaluations at AISI: May update Blog Organisation • May 20, 2024",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "advanced-evaluations-may-2024"
-              },
-              "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "advanced-evaluations-may-2024"
-              },
-              "credit",
-              "date"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        },
-        {
-          "text": "Early Insights from Developing Question-Answer Evaluations for Frontier AI Blog Science of Evaluations • Sep 23, 2024",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "question-answer-evaluation-insights"
-              },
-              "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "question-answer-evaluation-insights"
-              },
-              "credit",
-              "date"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        },
-        {
-          "text": "Research Agenda Blog Organisation • May 6, 2025",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "research-agenda"
-              },
-              "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "research-agenda"
-              },
-              "credit",
-              "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "research-agenda"
-              },
-              "attribution_note"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        },
-        {
-          "text": "AISI funded Epoch AI to explore AI researchers’ differing predictions on the automation of AI research and development and their suggestions for how to evaluate relevant capabilities.",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "claims",
-              {
-                "id": "claims-be6f898fa4d84ab1950efd2f440e8ff4"
-              },
-              "text"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        },
-        {
-          "text": "Open sourcing our testing framework Inspect Blog Organisation • Apr 21, 2024",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "inspect-ai-safety-evaluation-platform"
-              },
-              "attribution_note"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        },
-        {
-          "text": "HiBayES: Improving LLM evaluation with hierarchical Bayesian modelling Blog Science of Evaluations • May 12, 2025",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "outputs",
-              {
-                "lineage": "hibayes"
-              },
-              "attribution_note"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        }
-      ],
+      "excerpts": [],
       "origin": "GB",
       "output_role": "context",
       "snapshot": {
@@ -90156,6 +89553,35 @@
             ]
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "Oct 22, 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "controlarena"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "controlarena"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-10-17"
         }
       ],
       "origin": "GB",
@@ -90202,6 +89628,35 @@
               },
               "credit",
               "institute_id"
+            ]
+          ],
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "Aug 7, 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "inspect-sandboxing-toolkit"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "inspect-sandboxing-toolkit"
+              },
+              "credit",
+              "date"
             ]
           ],
           "accessed": "2026-10-17"
@@ -90288,6 +89743,35 @@
             ]
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "Jun 26, 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "inspect-cyber"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "inspect-cyber"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-10-17"
         }
       ]
     },
@@ -90337,6 +89821,35 @@
                 "id": "claims-7593f17f91324cadaa46a45f0f25889c"
               },
               "text"
+            ]
+          ],
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "Aug 27, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "optstop-optimal-stopping-for-llm-evaluations"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "optstop-optimal-stopping-for-llm-evaluations"
+              },
+              "credit",
+              "date"
             ]
           ],
           "accessed": "2026-10-17"
@@ -90390,6 +89903,35 @@
             ]
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "Feb 25, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "inspect-scout"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "inspect-scout"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-10-17"
         }
       ],
       "origin": "GB",
@@ -90439,6 +89981,35 @@
             ]
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "Nov 13, 2024",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "inspect-evals"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "inspect-evals"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-10-17"
         }
       ],
       "origin": "GB",
@@ -90485,6 +90056,35 @@
               },
               "credit",
               "institute_id"
+            ]
+          ],
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "Jul 16, 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "aisi-protocol-for-elicitation-experiments"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "aisi-protocol-for-elicitation-experiments"
+              },
+              "credit",
+              "date"
             ]
           ],
           "accessed": "2026-10-17"
@@ -90551,6 +90151,23 @@
                 "lineage": "security-incident-inc-2026-07-28-01"
               },
               "attribution_note"
+            ]
+          ],
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "Aug 4, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "security-incident-inc-2026-07-28-01"
+              },
+              "date"
             ]
           ],
           "accessed": "2026-10-17"
@@ -90627,6 +90244,35 @@
             ]
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "Dec 3, 2024",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "long-form-tasks"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "long-form-tasks"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-10-17"
         }
       ],
       "origin": "GB",
@@ -90694,6 +90340,35 @@
               "attribution_note"
             ]
           ]
+        },
+        {
+          "text": "Oct 24, 2024",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "early-evaluation-lessons"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "early-evaluation-lessons"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-10-17"
         }
       ],
       "origin": "GB",
@@ -90757,6 +90432,35 @@
                 "lineage": "engineering-playbook"
               },
               "attribution_note"
+            ]
+          ],
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "Jun 18, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "engineering-playbook"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "engineering-playbook"
+              },
+              "credit",
+              "date"
             ]
           ],
           "accessed": "2026-10-17"
@@ -91731,6 +91435,35 @@
             ]
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "May 20, 2024",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "advanced-evaluations-may-2024"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "advanced-evaluations-may-2024"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-10-17"
         }
       ],
       "origin": "GB",
@@ -91829,6 +91562,35 @@
                 "lineage": "question-answer-evaluation-insights"
               },
               "attribution_note"
+            ]
+          ],
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "Sep 23, 2024",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "question-answer-evaluation-insights"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "question-answer-evaluation-insights"
+              },
+              "credit",
+              "date"
             ]
           ],
           "accessed": "2026-10-17"
@@ -95178,6 +94940,35 @@
             ]
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "The Canadian Artificial Intelligence Safety Institute authored ‘What information should AI evaluators share?’, a case for maximum transparency.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "evaluation-reporting-guidance"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "evaluation-reporting-guidance"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-09"
         }
       ],
       "origin": "GB",
@@ -102922,6 +102713,23 @@
               "date"
             ]
           ]
+        },
+        {
+          "text": "Feb 10, 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "safety-cases-a-scalable-approach-to-frontier-ai-safety"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-10-18"
         }
       ],
       "snapshot": {
@@ -103047,6 +102855,35 @@
             ]
           ],
           "accessed": "2026-10-18"
+        },
+        {
+          "text": "Apr 22, 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "replibench-evaluating-the-autonomous-replication-capabilities-of-language-model-agents"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "replibench-evaluating-the-autonomous-replication-capabilities-of-language-model-agents"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-10-18"
         }
       ],
       "snapshot": {
@@ -103097,6 +102934,23 @@
               "attribution_note"
             ]
           ]
+        },
+        {
+          "text": "May 12, 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "hibayes"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-10-18"
         }
       ],
       "snapshot": {
@@ -103136,6 +102990,35 @@
               "institute_id"
             ]
           ]
+        },
+        {
+          "text": "Oct 23, 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "understanding-ai-trajectories-mapping-the-limitations-of-current-ai-systems"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "understanding-ai-trajectories-mapping-the-limitations-of-current-ai-systems"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-10-18"
         }
       ],
       "snapshot": {
@@ -136914,6 +136797,209 @@
         "retrieved": "2026-12-09T09:35:39Z",
         "sha256": "2fcdb39197792f48760f70a818815ee53f2477c8a1b07a51afcc5e299e276a14",
         "text_sha256": "87744dac0c9376333ea99fbf7661b204e926817b77c63e4dd43c97e51e9099f8",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-blog-trends-findings-2025",
+      "url": "https://www.aisi.gov.uk/blog/5-key-findings-from-our-first-frontier-ai-trends-report",
+      "title": "5 key findings from our first Frontier AI Trends Report",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2025-12-18",
+      "accessed": "2026-12-09",
+      "language": "en",
+      "origin": "GB",
+      "output_role": "document",
+      "output_lineage": "aisi-frontier-ai-trends-report-2025",
+      "excerpts": [
+        {
+          "text": "5 key findings from our first Frontier AI Trends Report",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "aisi-frontier-ai-trends-report-2025"
+              },
+              "credit",
+              "institute_id"
+            ]
+          ],
+          "accessed": "2026-12-09"
+        },
+        {
+          "text": "Dec 18, 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "aisi-frontier-ai-trends-report-2025"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "aisi-frontier-ai-trends-report-2025"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-09"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-09T10:03:04Z",
+        "sha256": "8126684d3e5d122dd6a17bec6219e86d7ff6000af039a58669261bcfc7e775e4",
+        "text_sha256": "84e1b3a2a43cd8cdc64775090ea0a4114c25d2d8f7cfdd3f0cfb00a7acd78636",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-blog-research-agenda-2025",
+      "url": "https://www.aisi.gov.uk/blog/research-agenda",
+      "title": "Research Agenda",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2025-05-06",
+      "accessed": "2026-12-09",
+      "language": "en",
+      "origin": "GB",
+      "output_role": "document",
+      "output_lineage": "research-agenda",
+      "excerpts": [
+        {
+          "text": "May 6, 2025",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "research-agenda"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "research-agenda"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "research-agenda"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-09"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-09T10:03:06Z",
+        "sha256": "3313fca66c0df368c57d113a2cfa1de32e91e88b710e28f0339b5166a1eb64c7",
+        "text_sha256": "6e27463ac40a0a1cd8ccc57968216e78f7e36be517f8769a0b20c3c11f827615",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-blog-inspect-2024",
+      "url": "https://www.aisi.gov.uk/blog/open-sourcing-our-testing-framework-inspect",
+      "title": "Open sourcing our testing framework Inspect",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2024-04-21",
+      "accessed": "2026-12-09",
+      "language": "en",
+      "origin": "GB",
+      "output_role": "document",
+      "output_lineage": "inspect-ai-safety-evaluation-platform",
+      "excerpts": [
+        {
+          "text": "Apr 21, 2024",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "inspect-ai-safety-evaluation-platform"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-09"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-09T10:03:05Z",
+        "sha256": "01999e1ebcd3cfdc90ce0b1f5829ad8b67f05a81976930248f66e4a5b69acf42",
+        "text_sha256": "200633b191dead325ecd77a72b1e5452997bc06f53a6ae8729904908a19439bc",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-blog-epoch-automation-2024",
+      "url": "https://www.aisi.gov.uk/blog/interviewing-researchers-on-automation",
+      "title": "\"Interviewing AI researchers on automation of AI R&D\" by Epoch AI",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2024-08-27",
+      "accessed": "2026-12-09",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "AISI funded Epoch AI to explore AI researchers’ differing predictions on the automation of AI research and development and their suggestions for how to evaluate relevant capabilities.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-be6f898fa4d84ab1950efd2f440e8ff4"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-09"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-09T10:03:07Z",
+        "sha256": "1afb3b3cf27748fa7764810ebbf61fcc1ee298dd89ebbb17adf10038b57f8518",
+        "text_sha256": "de53a3fc0fcbaddc80ccb4117896cec3c0bed1ae33bf4ceff3de6242f5eeb286",
         "text_scheme": 1
       }
     }
