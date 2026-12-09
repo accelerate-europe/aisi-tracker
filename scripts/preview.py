@@ -378,8 +378,26 @@ def regular_tree(root: Path) -> None:
         raise ValueError(f"symlinks are not allowed in {root.name}")
 
 
+def declared_entry(path: Path, site: Path) -> dict:
+    """A branch's preview.json: a title and an entry page inside the built site, shown as the branch's main link in the
+    preview index (owner, 9 Dec 2026, "title + entry page"). Branches without the file are listed by name as before."""
+    value = read_json(path)
+    if not isinstance(value, dict) or set(value) != {"title", "entry"}:
+        raise ValueError("preview.json must hold exactly a title and an entry")
+    title, entry = value["title"], value["entry"]
+    if not isinstance(title, str) or not title.strip() or len(title) > 80 or re.search(r"[\x00-\x1f\x7f-\x9f\u2028\u2029]", title):
+        raise ValueError("preview.json: title must be one line of at most 80 characters")
+    parts = entry.split("/") if isinstance(entry, str) else []
+    if not parts or entry.startswith("/") or any(part in ("", ".", "..") for part in parts) or re.search(r"[\s?#\\]", entry):
+        raise ValueError("preview.json: entry must be a plain relative path inside the site")
+    if not (site / entry).is_file():
+        raise ValueError(f"preview.json: entry {entry!r} is not a file of the built site")
+    return {"title": title.strip(), "entry": entry}
+
+
 def transform(dist: Path, out: Path, *, branch: str, sha: str, run_url: str, built: str,
-              as_of: str | None = None, feedback_mail: str | None = None, preview_url: str = PREVIEW_URL) -> dict:
+              as_of: str | None = None, feedback_mail: str | None = None, preview_url: str = PREVIEW_URL,
+              declared: Path | None = None) -> dict:
     # Import only in the project environment; the browser checker uses its own locked environment.
     if __package__:
         from .build import content_mark, page_data, versioned
@@ -442,6 +460,8 @@ def transform(dist: Path, out: Path, *, branch: str, sha: str, run_url: str, bui
         feed = target / "feed.xml"
         feed.write_text(mark_feed(feed.read_text(encoding="utf-8"), frozen, dataset["citation"]), encoding="utf-8")
         (target / "robots.txt").write_text(ROBOTS, encoding="utf-8")
+        if declared:
+            extra.update(declared_entry(declared, target))
         write_json(target / "preview-build.json", extra)
         problems = oracle(target, dataset.get("doi", ""))
         if problems:
@@ -535,6 +555,9 @@ def index_html(manifest: dict, kept: set[str]) -> str:
         attempt, current = entry["attempt"], entry.get("current")
         name = esc(entry["branch"])
         branch = f'<a href="{folder}/">{name}</a>' if current else name
+        if current and current.get("entry"):  # a declared entry page leads; the branch name stays as the link to its root
+            branch = (f'<a href="{folder}/{quote(current["entry"])}">{esc(current["title"])}</a>'
+                      f'<br>{branch}')
         build = f'{current["commit"][:10]}<br>{vienna(current["built"])}' if current else "No build yet"
         rows.append(f'<tr><td>{branch}</td><td>{build}</td><td>{esc(attempt["status"])}<br>{attempt["commit"][:10]}<br>{vienna(attempt["time"])}<br>'
                     f'<a data-run="{entry["run_id"]}" href="{esc(attempt["run_url"])}">CI run</a></td></tr>')
@@ -755,6 +778,7 @@ def main() -> None:
     mark.add_argument("--built", required=True)
     mark.add_argument("--as-of")
     mark.add_argument("--feedback-mail")
+    mark.add_argument("--declared", type=Path, help="the branch's preview.json, when it has one")
     for name in ("publish", "push"):
         command = commands.add_parser(name)
         if name == "publish":

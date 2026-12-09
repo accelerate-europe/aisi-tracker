@@ -495,9 +495,12 @@ jobs:
         run: |
           mkdir "$RUNNER_TEMP/preview-input"
           tar -C "$RUNNER_TEMP/preview-input" -xf "$RUNNER_TEMP/site.tar"
+          # A branch may declare a title and entry page for the preview index (docs/preview.md).
+          set --
+          if [ -f preview.json ]; then set -- --declared preview.json; fi
           uv run --locked scripts/preview.py transform "$RUNNER_TEMP/preview-input" "$RUNNER_TEMP/preview-marked" \
             --branch "$BRANCH" --sha "$SHA" --run-url "$RUN_URL" --built "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
-            --feedback-mail "$FEEDBACK_MAIL" --preview-url "$PREVIEW_URL"
+            --feedback-mail "$FEEDBACK_MAIL" --preview-url "$PREVIEW_URL" "$@"
           if [ -d "$RUNNER_TEMP/preview-marked" ]; then echo "ready=true" >> "$GITHUB_OUTPUT"; fi
       - if: steps.enabled.outputs.publish == 'true' && steps.transform.outputs.ready == 'true'
         run: uv run --locked -q scripts/check_page.py --install-chrome
