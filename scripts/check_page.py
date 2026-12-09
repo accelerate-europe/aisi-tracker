@@ -13260,6 +13260,14 @@ def check_functions_phone(browser, base_url: str, data: dict, widths=PHONE_WIDTH
                            name + ': last pip enters page gutter');
                     }
                   };
+                  // Not found (owner, 9 Dec 2026): no border on any side and one radial gradient whose opaque centre ends at 50 to 65% of
+                  // the pip's radius, so it reads as a smaller filled dot than Active and never as a ring.
+                  const smallDot = style => {
+                    if (['Top', 'Right', 'Bottom', 'Left'].some(side => parseFloat(style['border' + side + 'Width']) !== 0)) return false;
+                    const m = /^radial-gradient\((?:circle )?closest-side(?: at [^,]*)?, ((?:rgba?|color)\([^)]*\)) (\d+(?:\.\d+)?)%, ((?:rgba?|color)\([^)]*\)) (\d+(?:\.\d+)?)%\)$/.exec(style.backgroundImage);
+                    if (!m || transparent(m[1]) || !transparent(m[3])) return false;
+                    return Number(m[2]) >= 50 && Number(m[2]) <= 65 && Number(m[4]) > Number(m[2]) && Number(m[4]) <= 75;
+                  };
                   const pip = (node, value, key, detail = false) => {
                     if (!node) { errors.push(key + ': missing pip'); return; }
                     const style = getComputedStyle(node), rect = node.getBoundingClientRect();
@@ -13268,7 +13276,8 @@ def check_functions_phone(browser, base_url: str, data: dict, widths=PHONE_WIDTH
                     need(node.getAttribute('aria-hidden') === 'true', key + ': pip must be decorative; the status follows the name');
                     need(Math.abs(rect.width - 8) <= 1 && Math.abs(rect.height - (value === 'not_coded' ? 2 : 8)) <= 1, key + ': pip dimensions differ');
                     if (value === 'activity' || value === 'both') need(!transparent(style.backgroundColor), key + ': active pip is not filled');
-                    else if (value === 'mandate' || value === 'not_found') need(transparent(style.backgroundColor) && parseFloat(style.borderLeftWidth) >= 1, key + ': pip outline missing');
+                    else if (value === 'mandate') need(transparent(style.backgroundColor) && parseFloat(style.borderLeftWidth) >= 1, key + ': pip outline missing');
+                    else if (value === 'not_found') need(transparent(style.backgroundColor) && smallDot(style), key + ': not-found pip is not a small filled dot without an outline');
                     else need(!transparent(style.backgroundColor) && style.backgroundColor === getComputedStyle(box.querySelector('.fn-legend.fn-phone-only')).color, key + ': uncoded dash is not muted');
                   };
                   const buttons = [...phone.querySelectorAll('.fn-phone-row')];
@@ -13298,7 +13307,7 @@ def check_functions_phone(browser, base_url: str, data: dict, widths=PHONE_WIDTH
                     }
                   }
                   const ring = box.querySelector('.fn-legend.fn-phone-only .fn-mandate'), empty = box.querySelector('.fn-legend.fn-phone-only .fn-not_found');
-                  need(ring && empty && getComputedStyle(ring).borderLeftColor !== getComputedStyle(empty).borderLeftColor, 'not-found outline is not fainter than Assigned');
+                  need(ring && empty && parseFloat(getComputedStyle(ring).borderLeftWidth) >= 1 && smallDot(getComputedStyle(empty)), 'not-found mark is not a small grey dot, distinct from the Assigned ring without colour');
                   overflow('closed rows');
                   for (const [n, button] of buttons.entries()) {
                     const expected = model.rows[n]; if (!expected) continue;
