@@ -7572,7 +7572,7 @@ def check_first_screen(page, data: dict, theme_invariant: bool = True) -> list[s
     # Germany has unknowns to leave out.
     shown = page.evaluate("""() => { const r = document.getElementById('record');
       return { rows: [...r.querySelectorAll('.record-rows dt')].map(n => n.textContent), unknown: [...r.querySelectorAll('.missing, [data-state="not_confirmed"]')].map(n => n.textContent) }; }""")
-    order = ["Form", "Known activity", "Budget", "Latest", "Staff"]
+    order = ["Form", "Known activity", "Annual budget", "Latest", "Staff"]
     if not 1 <= len(shown["rows"]) <= 3 or shown["rows"][0] != "Form" or [label for label in order if label in shown["rows"]] != shown["rows"] or shown["unknown"]:
         errors.append(f"record: Germany's record does not show one to three known values in the order {order}, Form first ({shown})")
     page.locator("#record .cites > :is(a.cn, .cite-group)").first.focus()
