@@ -4833,6 +4833,16 @@ def check_design_roles(page) -> list[str]:
         const plain = n.matches('.cn, .cite-group, .wordmark, .tile, .secnav a, .group-nav a, .popover a, .dlist a, .state-dl, .section-dl, a:has(> abbr.g:only-child), .quiet-links a');
         if (s.textDecorationLine !== (plain ? 'none' : 'underline')) errors.push(`wrong resting link decoration: ${n.className} ${n.textContent.slice(0,40)}`);
       });
+      // Rhythm (owner, 9 Dec 2026): a section foot follows its section's content at the row gap, so it belongs to the section above.
+      const gapProbe = document.body.appendChild(document.createElement('div')); gapProbe.style.marginTop = 'var(--gap-row)';
+      const rowGap = parseFloat(getComputedStyle(gapProbe).marginTop); gapProbe.remove();
+      document.querySelectorAll('.section-foot').forEach(f => {
+        if (!visible(f)) return;
+        const above = [...f.parentElement.children].filter(n => n !== f && (n.compareDocumentPosition(f) & Node.DOCUMENT_POSITION_FOLLOWING) && visible(n) && !['absolute', 'fixed'].includes(getComputedStyle(n).position)); // in-flow content only
+        if (!above.length) return;
+        const gap = f.getBoundingClientRect().top - Math.max(...above.map(n => n.getBoundingClientRect().bottom));
+        if (Math.abs(gap - rowGap) > 1) errors.push(`section foot is ${gap.toFixed(1)}px below its content, not the row gap ${rowGap}px: ${f.textContent.trim().slice(0, 40)}`);
+      });
       document.querySelectorAll('.secnav a').forEach(n => {
         if (!n.classList.contains('active')) return;
         const line = getComputedStyle(n, '::after');
