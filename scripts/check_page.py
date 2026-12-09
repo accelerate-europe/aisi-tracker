@@ -5865,6 +5865,65 @@ STICKY_SCAN_JS = r"""async ({selector}) => {
 }""".replace('/* FRAME_ERRORS */', STICKY_FRAME_ERRORS_JS)
 
 
+STICKY_EDGE_JS = r"""async head => {
+  const settle = () => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(done, 100))));
+  // Lines (owner, 9 Dec 2026): a head pinned under a stuck group row draws no second line at the row's edge.
+  const h = document.querySelector(head); if (!h) return ['no ' + head];
+  const box = h.parentElement, bar = () => document.querySelector('.group-nav.stuck');
+  scrollBy(0, box.getBoundingClientRect().top); await settle();
+  let row = bar(); if (!row) return ['no stuck group row over ' + head];
+  scrollBy(0, box.getBoundingClientRect().top - row.getBoundingClientRect().bottom + 120); await settle(); // 120px into the head's owner
+  row = bar(); if (!row) return ['no stuck group row over ' + head];
+  const r = row.getBoundingClientRect(), t = h.getBoundingClientRect();
+  if (Math.abs(t.top - r.bottom) > 1) return [head + ' is not pinned at the group row (' + t.top.toFixed(1) + ' vs ' + r.bottom.toFixed(1) + ')'];
+  const errors = [], hs = getComputedStyle(h);
+  if (parseFloat(hs.borderTopWidth)) errors.push(head + ' draws a top border under the group row');
+  // A pseudo-element's lines (its borders, or a fill 3px high or less), measured from the row's edge, must not reach into the first 3px below it.
+  const paints = c => c !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(c);
+  for (const ps of ['::before', '::after']) {
+    const s = getComputedStyle(h, ps); if (s.content === 'none' || s.position !== 'absolute') continue;
+    const px = v => parseFloat(v) || 0, top = t.top - r.bottom + px(s.top) - px(hs.borderTopWidth), bt = px(s.borderTopWidth), bb = px(s.borderBottomWidth);
+    const outer = s.boxSizing === 'border-box' ? px(s.height) : bt + px(s.paddingTop) + px(s.height) + px(s.paddingBottom) + bb, bottom = top + outer, lines = [];
+    if (bt) lines.push([top, top + bt]);
+    if (bb) lines.push([bottom - bb, bottom]);
+    if (outer - bt - bb <= 3 && paints(s.backgroundColor)) lines.push([top + bt, bottom - bb]);
+    if (lines.some(([a, b]) => b > 0 && a < 3)) errors.push(head + ps + ' draws a line in the first 3px under the group row');
+  }
+  // Paint order: with the head's layers made hit-testable, the row is still on top just above its edge.
+  const probe = document.head.appendChild(document.createElement('style'));
+  probe.textContent = head + '::before, ' + head + '::after { pointer-events: auto !important; }';
+  const x = (Math.max(t.left, r.left) + Math.min(t.right, r.right)) / 2;
+  for (const y of [r.bottom - .5, r.bottom - 1.5]) {
+    const top = document.elementFromPoint(x, y);
+    if (!top || !row.contains(top)) errors.push(head + ': the group row does not own the line at its edge (' + (top ? top.tagName + '.' + top.className : 'nothing') + ' paints on top)');
+  }
+  probe.remove();
+  return errors;
+}"""
+
+
+def check_sticky_edge_line(browser, base_url: str) -> list[str]:
+    """Lines: one line at a stuck group row's edge, whichever reading head is pinned under it, at 1440 and 390."""
+    errors = []
+    for width in (1440, 390):
+        page = browser.new_page(viewport={"width": width, "height": 900})
+        try:
+            hydrated(page, base_url, fn_view="default")
+            page.evaluate("document.fonts.ready")
+            cases = [(".cards:not(.minis) .card > .top", None)]
+            cases.append((".fund-detail[open] > summary", ".fund-row"))
+            cases.append((".fn-detail-top", ".fn-phone-row"))
+            for head, opener in cases:
+                if opener:
+                    page.locator(opener).first.evaluate("b => { b.scrollIntoView({block: 'center'}); b.click(); }")
+                layout_settled(page)
+                found = page.evaluate(STICKY_EDGE_JS, head)
+                errors.extend(f"sticky edge {width}: {e}" for e in found)
+        finally:
+            page.close()
+    return errors
+
+
 def check_sticky_stack(browser, base_url: str) -> list[str]:
     """Sticky reading heads: scan group lifetimes and head replacement in 40px steps, including release tails."""
     errors = []
@@ -13616,6 +13675,7 @@ def browser_jobs(dist: Path, data: dict, screenshots: Path | None) -> list[tuple
         ("interactions", check_theme_default, (dist,)),
         ("interactions", check_wide_layout, ()),
         ("interactions", check_sticky_stack, ()),
+        ("interactions", check_sticky_edge_line, ()),
         ("interactions", check_content_grid, ()),
         ("interactions", check_item_headings, ()),
         ("interactions", partial(prefixed, "measure: ", check_text_measure), ()),
