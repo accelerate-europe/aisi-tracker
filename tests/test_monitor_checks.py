@@ -1109,17 +1109,19 @@ def test_failed_report_event_leaves_no_export(run, monkeypatch):
 LINK = "https://example.org/partner"
 
 
-def test_outside_links_are_checked_after_the_sources_and_exported(run):
+def test_outside_links_are_checked_after_the_sources_and_exported(run, monkeypatch):
     run.page.write_text(f'<a href="{LINK}">Partner</a>')
     run.responses["direct"] = OLD
     run.url_responses[LINK] = 404
     assert run.run("--digest") == 0
     link, = monitor.CheckLog(run.checks).read("links")
     assert (link["url"], link["kind"], link["class"], link["reason"]) == (LINK, "page", "gone", "HTTP 404")
-    assert run.digests[0]["links"] == {"total": 1, "checked": 1}
-    assert "Outside links checked: 1 of 1" in monitor_digest.build(run.digests[0])[1]
+    assert not [p for p in run.report.rglob("*") if p.is_file() and "links" in p.parts]  # no copy kept
+    assert run.digests[0]["links"] == {"total": 1, "checked": 1, "reached": 0, "refused": 0}
+    assert "Outside links checked: 1 of 1; reached 0, refused 0, failed 1" in monitor_digest.build(run.digests[0])[1]
     export = json.loads((run.report / "rereads.json").read_text())
-    assert export["links"][LINK]["state"] == "reachable"  # one failed check is not enough
+    assert export["links"][LINK]["state"] == "unconfirmed"  # one failed check is not enough, and it was never reached
+    monkeypatch.setattr(monitor, "utc_now", lambda: "2099-01-08T04:00:00Z")  # the next week
     # --failed-only checks the link again and no source (the source was reached).
     other = "https://example.org/never-checked"  # a link without a check is not a failed one
     run.page.write_text(f'<a href="{LINK}">Partner</a> <a href="{other}">Other</a>')
@@ -1141,7 +1143,7 @@ def test_deadline_in_the_link_pass_leaves_the_run_complete(run, monkeypatch):
         control.check()
     monkeypatch.setattr(monitor, "link_result", deadline)
     assert run.run("--digest") == 0
-    assert run.digests[0]["complete"] and run.digests[0]["links"] == {"total": 1, "checked": 0}
+    assert run.digests[0]["complete"] and run.digests[0]["links"] == {"total": 1, "checked": 0, "reached": 0, "refused": 0}
     assert run.digests[0]["export"]["written"] and not monitor.CheckLog(run.checks).read("links")
 
 

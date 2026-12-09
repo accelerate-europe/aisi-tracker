@@ -87,7 +87,9 @@ def build(summary: dict) -> tuple[str, str]:
     links = summary.get("links", {})
     if links.get("total"):
         # Reachability of the page's outside links; an unreachable one is a re-read alert below.
-        tail.append(f"Outside links checked: {links['checked']} of {links['total']}")
+        failed = links["checked"] - links.get("reached", 0) - links.get("refused", 0)
+        tail.append(f"Outside links checked: {links['checked']} of {links['total']}; reached {links.get('reached', 0)}, "
+                    f"refused {links.get('refused', 0)}, failed {failed}")
     # The end-of-run export (monitor_sources.export_summary): written with its three lines, or why not.
     tail.extend(summary.get("export", {}).get("lines", []))
     # Maintenance alerts from the re-read states (scripts/rereads.py): the count and the first three, shortened.

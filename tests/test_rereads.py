@@ -234,7 +234,7 @@ def test_changes_counts_transitions_between_exports():
     new["sources"]["s3"] = {"y": entry("source_gone", "2026-12-18")}
     assert rereads.changes(old, new) == [
         "Re-read export: checked to 2026-12-18, 6 quotes in 3 sources",
-        "Since data/rereads.json: 1 quote newly not found, 1 source newly offline, 1 back online",
+        "Since data/rereads.json (checked to 2026-12-18): 1 quote newly not found, 1 source newly offline, 1 back online",
         "1 quote newly not re-readable (2 in all), 1 readable again; 2 hashes added, 1 dropped",
     ]
 
@@ -277,4 +277,7 @@ def test_a_link_is_unreachable_from_its_second_failed_check_in_a_row():
         "last_attempt": "2026-12-04"}
     assert checks("gone", "gone", "reached")["state"] == "reachable"
     assert checks("gone", "reached", "gone")["state"] == "reachable"
+    assert checks("blocked", "gone")["state"] == "unconfirmed"  # never reached
+    same_day = [{"url": link["url"], "checked": f"2026-12-01T0{hour}:00:00Z", "class": "gone"} for hour in (4, 5)]
+    assert rereads.export_links([link], same_day)[link["url"]]["state"] == "unconfirmed"  # a re-check the same day
     assert rereads.export_links([link], []) == {}

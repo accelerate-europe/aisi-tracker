@@ -42,7 +42,7 @@ REGENERATE = "the monitor's --rereads export, docs/source-snapshots.md#change-mo
 # A link check's class: reached, or as a source's direct route (gone, blocked, failed). A site that answers but refuses
 # automated readers (blocked) says nothing about whether a reader reaches the link.
 LINK_FAILURES = {"gone", "failed"}
-LINK_FAILED_CHECKS = 2  # failed checks in a row before a link is unreachable: no "temporarily down" state
+LINK_FAILED_CHECKS = 2  # days with a failed check, in a row, before a link is unreachable: no "temporarily down" state
 
 
 def quote_id(text: str) -> str:
@@ -134,25 +134,26 @@ def export(data: dict, rows: list[dict], *, is_archive) -> dict:
 def export_links(links: list[dict], rows: list[dict]) -> dict:
     """URL -> {kind, of, state, since, last_reached, last_attempt} for each listed outside link with a check.
 
-    Replays the link check rows oldest first. A link is unreachable from its second failed check in a row (`since`
-    is that check's day) until a check reaches it again."""
+    Replays the link check rows oldest first. A link is `unconfirmed` until a check first reaches it, then
+    `reachable`; it is `unreachable` from its second failed check in a row on a later day (`since` is that day) until
+    a check reaches it again, so a re-check on the day of a failure never makes it unreachable."""
     by_url: dict[str, list[dict]] = {}
     for row in sorted(rows, key=lambda r: r["checked"]):
         by_url.setdefault(row["url"], []).append(row)
     result = {}
     for link in links:
-        entry = {"kind": link["kind"], "of": link["of"], "state": "reachable", "since": None, "last_reached": None,
+        entry = {"kind": link["kind"], "of": link["of"], "state": "unconfirmed", "since": None, "last_reached": None,
                  "last_attempt": None}
-        failures = 0
+        failed_days: list[str] = []
         for row in by_url.get(link["url"], []):
             day = row["checked"][:10]
             entry["last_attempt"] = day
             if row["class"] == "reached":
                 entry.update(state="reachable", since=None, last_reached=day)
-                failures = 0
-            elif row["class"] in LINK_FAILURES:
-                failures += 1
-                if failures == LINK_FAILED_CHECKS:
+                failed_days = []
+            elif row["class"] in LINK_FAILURES and day not in failed_days:
+                failed_days.append(day)
+                if len(failed_days) == LINK_FAILED_CHECKS:
                     entry.update(state="unreachable", since=day)
         if entry["last_attempt"]:
             result[link["url"]] = entry
@@ -190,7 +191,7 @@ def changes(old: dict, new: dict) -> list[str]:
 
     return [
         f"Re-read export: checked to {new.get('checked_to')}, {count(len(after), 'quote')} in {count(len(listed_now), 'source')}",
-        f"Since data/rereads.json: {count(gone, 'quote')} newly not found, "
+        f"Since data/rereads.json (checked to {old.get('checked_to')}): {count(gone, 'quote')} newly not found, "
         f"{count(len(offline(after) - offline(before)), 'source')} newly offline, "
         f"{len((offline(before) - offline(after)) & online(after))} back online"
         + (f"; outside links unreachable {len(down_links)} ({len(down_links - was_down)} new)" if "links" in new else ""),

@@ -39,9 +39,11 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import signal
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 import uuid
@@ -902,6 +904,7 @@ def pooled(selected: list, work, workers: int, control: RunControl):
         pool.shutdown(wait=True, cancel_futures=True)
 
 
+ARCHIVE_DELAY = 5  # seconds between requests to the Wayback Machine
 LINK_REFUSALS = {"login_or_challenge", "error_or_challenge"}  # pages that stand in for the one linked
 
 
@@ -931,24 +934,35 @@ def check_links(args, links: list[dict], log: CheckLog, run_id: str, control: Ru
     if not links:
         return
     cache.mkdir(parents=True, exist_ok=True)
-    fetcher = MonitorFetcher(cache, delay=args.delay, timeout=args.timeout, control=control)
+    # A link check keeps no copy: the responses go to a folder removed when the pass ends.
+    folder = Path(tempfile.mkdtemp(dir=cache))
+    # The Wayback Machine refuses connections from a client paced at the usual delay; its own route's pace holds.
+    fetchers = {kind: MonitorFetcher(folder / kind, delay=max(ARCHIVE_DELAY, args.delay) if kind == "archive" else args.delay,
+                                     timeout=args.timeout, control=control) for kind in ("archive", "other")}
     try:
-        for link, result in pooled(links, lambda link: link_result(link, fetcher, control), args.workers, control):
+        for link, result in pooled(links, lambda link: link_result(
+                link, fetchers["archive" if link["kind"] == "archive" else "other"], control), args.workers, control):
             log.record_link(run_id, link, result)
     except StopRun:
         if control.reason != "deadline":
             raise
+    finally:
+        shutil.rmtree(folder, ignore_errors=True)
 
 
 def select_links(args, data: dict, history: list[dict]) -> list[dict]:
-    """The outside links this run checks: all of them, none with --only, the failed ones with --failed-only."""
+    """The outside links this run checks: all of them, none with --only, the failed ones with --failed-only.
+
+    In the order a deadline should cut last: the few website and page links first, then the archived copies, each
+    by its latest check, never checked first, so a cut pass reaches different links the next week."""
     if args.only:
         return []
-    links = outside_links(data, args.page.read_text(encoding="utf-8"))
-    if not args.failed_only:
-        return links
     latest = {row["url"]: row for row in sorted(history, key=lambda r: r["checked"])}
-    return [link for link in links if link["url"] in latest and latest[link["url"]]["class"] != "reached"]
+    links = outside_links(data, args.page.read_text(encoding="utf-8"))
+    if args.failed_only:
+        links = [link for link in links if link["url"] in latest and latest[link["url"]]["class"] != "reached"]
+    return sorted(links, key=lambda link: (link["kind"] == "archive", latest.get(link["url"], {}).get("checked", ""),
+                                           link["url"]))
 
 
 def failed_sources(selected: list[dict], history: list[dict]) -> list[dict]:
@@ -1314,7 +1328,7 @@ def check_sources(args, selected: list[dict], log: CheckLog, start: dict, contro
         path.mkdir(parents=True, exist_ok=True)
     direct = MonitorFetcher(caches["direct"], delay=args.delay, timeout=args.timeout, control=control)
     jina = MonitorFetcher(caches["jina"], delay=max(3, args.delay), timeout=args.timeout, control=control)
-    archive = MonitorFetcher(caches["wayback"], delay=max(5, args.delay), timeout=args.timeout, control=control)
+    archive = MonitorFetcher(caches["wayback"], delay=max(ARCHIVE_DELAY, args.delay), timeout=args.timeout, control=control)
     fallback = ROOT / "work/snapshots"
     pending = []
     for source, result in direct_results(selected, direct, args.directory, fallback, args.workers, control, sources):
@@ -1575,8 +1589,9 @@ def full_export(args, data: dict, rows: list[dict], link_rows: list[dict]) -> di
 
 
 def link_report(links: list[dict], rows: list[dict]) -> dict:
-    """This run's link checks: how many of its links were checked, and each that was not reached."""
-    return {"total": len(links), "checked": len(rows),
+    """This run's link checks: how many of its links were checked, reached and refused, and each not reached."""
+    return {"total": len(links), "checked": len(rows), "reached": sum(r["class"] == "reached" for r in rows),
+            "refused": sum(r["class"] == "blocked" for r in rows),
             "not_reached": [{k: r[k] for k in ("url", "kind", "class", "reason")}
                             for r in sorted(rows, key=lambda r: r["url"]) if r["class"] != "reached"]}
 
