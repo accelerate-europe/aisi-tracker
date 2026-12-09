@@ -635,7 +635,8 @@ main section.first { display: flex; flex-direction: column; gap: var(--sp-5); bo
 .card { display: flex; flex-direction: column; min-width: 0; }
 .card .top { display: flex; flex-wrap: nowrap; flex-shrink: 0; justify-content: flex-start; align-items: first baseline; gap: var(--sp-1) var(--sp-3); border-top: var(--rule-strong) solid var(--ink); padding-top: var(--sp-3); margin-bottom: var(--gap-header); }
 .cards:not(.minis) .card { --card-bars: var(--reading-top); scroll-margin-top: var(--card-bars); }
-.cards .card > .top { min-width: 0; height: var(--card-head-height); border-bottom: var(--rule) solid var(--line); position: sticky; top: var(--card-bars); z-index: 3; background: var(--ground); }
+.cards .card > .top { min-width: 0; height: calc(var(--card-head-height) - var(--rule-strong)); border-bottom: var(--rule) solid var(--line); position: sticky; top: var(--card-bars); z-index: 3; background: var(--ground);
+  border-top: 0; margin-top: var(--rule-strong); box-shadow: 0 calc(-1 * var(--rule-strong)) 0 0 var(--ink); } /* Lines: the card's opening rule sits just above the head's box, so a pinned head tucks it under the group row and the row's own line is the only one at that edge */
 .card .top > .name { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .card .top > :is(.smark, .state-dl) { flex-shrink: 0; }
 .cards:not(.minis) .card :is(a, button, summary, [tabindex], input, select, textarea) { scroll-margin-top: calc(var(--card-bars) + var(--card-head-height) + var(--sp-2)); }
