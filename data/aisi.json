@@ -42300,7 +42300,8 @@
         "in-ht-explainer-2026-08",
         "in-pib-2026-07-27",
         "in-dic-director-jd",
-        "in-aisi-director-advert-2026"
+        "in-aisi-director-advert-2026",
+        "in-ls-q1645-2026"
       ],
       "notes": "Announced by the IT minister in January 2025; the November 2025 India AI Governance Guidelines call it recently established and propose testing and evaluation of AI systems for risks. The 9 May date concerns a call for partner institutions, not a verified designation date. The exact founding date remains unknown. Not a member of the international network. Projects funded under the IndiaAI Mission's safe and trusted AI pillar are mission grants, not output credited to the institute. A Hindustan Times explainer of 8 August 2026 says the institute is yet to be formally set up.",
       "mandate_short": "Conducting research, developing draft standards and performing safety testing.",
@@ -42342,11 +42343,11 @@
       },
       "testing_capacity": {
         "state": "planned",
-        "notes": "The guidelines' section on the institute is recommendatory ('should'): a published government document setting a future task. The May 2025 call says 'The various IndiaAI Safety Institute Cells will function as decentralised capacity of the IndiaAI Safety Institute, executing the assigned technical mandate', but names no partner and assigns no testing. The institute 'oversees the implementation of projects selected under the two rounds of Expressions of Interest (EoIs) under the Safe & Trusted AI pillar', which is oversight of grant projects, not testing for the institute. India is not a member of the international network, so no joint testing is credited.",
+        "notes": "The government told the Lok Sabha on 29 July 2026 that the institute is among the mechanisms initiated under the November 2025 guidelines 'to undertake safety research, develop standards, test AI systems and evaluate emerging risks': a task, not testing reported as done. The May 2025 call says 'The various IndiaAI Safety Institute Cells will function as decentralised capacity of the IndiaAI Safety Institute, executing the assigned technical mandate', but names no partner and assigns no testing. The institute 'oversees the implementation of projects selected under the two rounds of Expressions of Interest (EoIs) under the Safe & Trusted AI pillar', which is oversight of grant projects, not testing for the institute. India is not a member of the international network, so no joint testing is credited.",
         "source_ids": [
-          "in-guidelines-2025",
           "in-indiaai-partners-2025",
-          "in-pib-2026-07-27"
+          "in-pib-2026-07-27",
+          "in-ls-q1645-2026"
         ]
       },
       "model_access": {
@@ -42483,6 +42484,16 @@
           "text": "Is responsible for promoting the safe, secure, inclusive and trustworthy development, deployment and adoption of AI in India.",
           "source_ids": [
             "in-pib-2026-07-27"
+          ]
+        },
+        {
+          "id": "claims-1baea36d71124dc0b06190de055007bd",
+          "kind": "function",
+          "code": "model_testing",
+          "basis": "mandate",
+          "text": "Is to test AI systems.",
+          "source_ids": [
+            "in-ls-q1645-2026"
           ]
         }
       ]
@@ -55597,14 +55608,6 @@
                 "id": "IN"
               },
               "summary"
-            ],
-            [
-              "institutes",
-              {
-                "id": "in-aisi"
-              },
-              "testing_capacity",
-              "state"
             ]
           ],
           "anchors": [
@@ -117237,6 +117240,78 @@
         "retrieved": "2026-10-24T11:28:25Z",
         "sha256": "577a8474ac0514ab8156e6480d8b94ab551dd82989b810d8c3cc99e50ddd7d06",
         "text_sha256": "02b215711ce74d877ac1f257322427c04e7917605f3d9523e22d7cc03d0d30f0",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "in-ls-q1645-2026",
+      "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1645_Bh5k9F.pdf",
+      "title": "Lok Sabha Unstarred Question No. 1645, Legislation for Artificial Intelligence, answered 29 July 2026",
+      "publisher": "Ministry of Electronics and Information Technology, Lok Sabha",
+      "type": "primary",
+      "published": "2026-07-29",
+      "accessed": "2026-12-09",
+      "language": "en",
+      "origin": "IN",
+      "excerpts": [
+        {
+          "text": "AI Safety Institute (AISI), to undertake safety research, develop standards, test AI systems and evaluate emerging risks.",
+          "anchors": [
+            {
+              "text": "Pursuant to the Guidelines, the following institutional mechanisms have been initiated:",
+              "kind": "heading"
+            }
+          ],
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-1baea36d71124dc0b06190de055007bd"
+              },
+              "text"
+            ],
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "mandate_short"
+            ],
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "mandate"
+            ],
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "testing_capacity",
+              "state"
+            ],
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "testing_capacity",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-09"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-09T09:39:49Z",
+        "sha256": "93c90fa5d188b3c0fe428b00a8294861cf4750d6413c8637032faa0fc7341b14",
+        "text_sha256": "af54ef1da3be6c0b0429bd496d57cd997ebeb514029ff34c5d6f0f2cfa381c88",
         "text_scheme": 1
       }
     },
