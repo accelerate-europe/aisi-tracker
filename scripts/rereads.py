@@ -39,6 +39,10 @@ DEADLINE_MONTHS = {"quote_gone": 1, "source_gone": 1, "blocked_or_failed": 6}
 BLOCKED_ALERT_MONTHS = 5
 DEVELOPMENT_YEARS = 3
 REGENERATE = "the monitor's --rereads export, docs/source-snapshots.md#change-monitor"
+# A link check's class: reached, or as a source's direct route (gone, blocked, failed). A site that answers but refuses
+# automated readers (blocked) says nothing about whether a reader reaches the link.
+LINK_FAILURES = {"gone", "failed"}
+LINK_FAILED_CHECKS = 2  # days with a failed check, in a row, before a link is unreachable: no "temporarily down" state
 
 
 def quote_id(text: str) -> str:
@@ -125,6 +129,75 @@ def export(data: dict, rows: list[dict], *, is_archive) -> dict:
     stamps = [row["checked"] for row in rows if row.get("checked")]
     return {"checked_to": max(stamps)[:10] if stamps else None,
             "runs": sorted({row["run_id"] for row in rows}), "sources": result}
+
+
+def export_links(links: list[dict], rows: list[dict]) -> dict:
+    """URL -> {kind, of, state, since, last_reached, last_attempt} for each listed outside link with a check.
+
+    Replays the link check rows oldest first. A link is `unconfirmed` until a check first reaches it, then
+    `reachable`; it is `unreachable` from its second failed check in a row on a later day (`since` is that day) until
+    a check reaches it again, so a re-check on the day of a failure never makes it unreachable."""
+    by_url: dict[str, list[dict]] = {}
+    for row in sorted(rows, key=lambda r: r["checked"]):
+        by_url.setdefault(row["url"], []).append(row)
+    result = {}
+    for link in links:
+        entry = {"kind": link["kind"], "of": link["of"], "state": "unconfirmed", "since": None, "last_reached": None,
+                 "last_attempt": None}
+        failed_days: list[str] = []
+        for row in by_url.get(link["url"], []):
+            day = row["checked"][:10]
+            entry["last_attempt"] = day
+            if row["class"] == "reached":
+                entry.update(state="reachable", since=None, last_reached=day)
+                failed_days = []
+            elif row["class"] in LINK_FAILURES and day not in failed_days:
+                failed_days.append(day)
+                if len(failed_days) == LINK_FAILED_CHECKS:
+                    entry.update(state="unreachable", since=day)
+        if entry["last_attempt"]:
+            result[link["url"]] = entry
+    return result
+
+
+def changes(old: dict, new: dict) -> list[str]:
+    """Three lines on what an export changes against the previous one: losses, access, hashes.
+
+    A quote is a (source id, quote hash) pair. Losses and access count quotes in both files that changed state;
+    a source is offline while any of its quotes is source_gone, back online when none is and one is found again.
+    Readable again: an access failure now found.
+    """
+    def flat(file: dict) -> dict[tuple[str, str], str]:
+        return {(sid, qid): e["state"] for sid, quotes in file.get("sources", {}).items() for qid, e in quotes.items()}
+
+    def offline(states: dict) -> set[str]:
+        return {sid for (sid, _), state in states.items() if state == "source_gone"}
+
+    def online(states: dict) -> set[str]:
+        return {sid for (sid, _), state in states.items() if state == "confirmed"}
+
+    before, after = flat(old), flat(new)
+    both = before.keys() & after.keys()
+    gone = sum(after[k] == "quote_gone" != before[k] for k in both)
+    down = sum(after[k] == "blocked_or_failed" != before[k] for k in both)
+    up = sum(before[k] == "blocked_or_failed" and after[k] == "confirmed" for k in both)
+    blocked = sum(state == "blocked_or_failed" for state in after.values())
+    listed_now = set(new.get("sources", {}))
+    down_links = {url for url, link in new.get("links", {}).items() if link["state"] == "unreachable"}
+    was_down = {url for url, link in old.get("links", {}).items() if link["state"] == "unreachable"}
+
+    def count(number: int, word: str, words: str = "") -> str:
+        return f"{number} {word if number == 1 else words or word + 's'}"
+
+    return [
+        f"Re-read export: checked to {new.get('checked_to')}, {count(len(after), 'quote')} in {count(len(listed_now), 'source')}",
+        f"Since data/rereads.json (checked to {old.get('checked_to')}): {count(gone, 'quote')} newly not found, "
+        f"{count(len(offline(after) - offline(before)), 'source')} newly offline, "
+        f"{len((offline(before) - offline(after)) & online(after))} back online"
+        + (f"; outside links unreachable {len(down_links)} ({len(down_links - was_down)} new)" if "links" in new else ""),
+        f"{count(down, 'quote')} newly not re-readable ({blocked} in all), {up} readable again; "
+        f"{count(len(after.keys() - before.keys()), 'hash', 'hashes')} added, {len(before.keys() - after.keys())} dropped",
+    ]
 
 
 def load(path: Path = REREADS) -> dict:
@@ -268,6 +341,9 @@ def alerts(data: dict, rereads: dict, as_of: str) -> list[str]:
                      f"had no re-read attempt for {NOT_ATTEMPTED_DAYS} days: {listed(sorted(unattempted))}")
     if unmonitored:
         lines.append(f"{unmonitored} {'quote is' if unmonitored == 1 else 'quotes are'} on a page the monitor does not re-read yet")
+    for url, link in sorted(rereads.get("links", {}).items()):
+        if link["state"] == "unreachable":
+            lines.append(f"outside link ({link['kind']} of {listed(link['of'], 3)}) unreachable since {link['since']}: {url}")
     last = previous_release(data)
     for pointer, claim in claim_owners(data):
         if "reread" not in claim and claim.get("kind") != "development":

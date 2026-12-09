@@ -27,7 +27,8 @@ so a later search skips them until their text hash changes.
     uv run --locked scripts/monitor_sources.py --report work/monitor
 
 --rereads fetches nothing: it replays the check log into the tracked data/rereads.json, the per-quote re-read
-states and dates the build publishes (scripts/rereads.py).
+states and dates the build publishes (scripts/rereads.py). A complete run writes the same export beside its report
+(rereads.json) with three summary lines for the digest; it never writes the tracked file itself.
 """
 
 from __future__ import annotations
@@ -38,15 +39,17 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import signal
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 import uuid
 from collections import Counter, defaultdict, deque
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
-from contextlib import contextmanager
+from contextlib import contextmanager, suppress
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from urllib.parse import quote, urlsplit
@@ -67,6 +70,7 @@ try:
     from .verify_excerpts import EXTRACTION_VERSION, Fetcher, content_problem, extract_text, literal_match, normalise
     from . import rereads
     from . import published as fact_pipeline
+    from .outside_links import PAGE, outside_links
     from .references import source_spans
 except ImportError:
     from snapshot_sources import (  # type: ignore[no-redef]  # Direct script entry point.
@@ -84,6 +88,7 @@ except ImportError:
     from verify_excerpts import EXTRACTION_VERSION, Fetcher, content_problem, extract_text, literal_match, normalise  # type: ignore[no-redef]
     import rereads  # type: ignore[no-redef]
     import published as fact_pipeline  # type: ignore[no-redef]
+    from outside_links import PAGE, outside_links  # type: ignore[no-redef]
     from references import source_spans  # type: ignore[no-redef]
 
 MONITOR_VERSION = 1
@@ -646,7 +651,7 @@ def validate_write_paths(paths, protected: tuple[Path, ...]) -> None:
 
 def log_paths(directory: Path) -> list[Path]:
     return [directory, *(directory / name for name in (
-        "responses", "checks.lock", "checks.jsonl", "runs.lock", "runs.jsonl", "runs",
+        "responses", "checks.lock", "checks.jsonl", "runs.lock", "runs.jsonl", "runs", "links.lock", "links.jsonl",
     ))]
 
 
@@ -715,6 +720,17 @@ class CheckLog:
                     else self.save_response(result["_body"], result["_mime"])
                 )
             append_line(self.directory / "checks.jsonl", row)
+        return row
+
+    def record_link(self, run_id: str, link: dict, result: dict) -> dict:
+        """One reachability check of an outside link, in links.jsonl: no copy is kept."""
+        row = {"run_id": run_id, "url": link["url"], "kind": link["kind"], "checked": result["checked"],
+               "class": result["class"], "reason": result["reason"], "http": result.get("http"),
+               "final_url": result.get("final_url")}
+        with file_lock(self.directory / "links.lock"):
+            if any(r["run_id"] == run_id and r["url"] == link["url"] for r in read_lines(self.directory / "links.jsonl")):
+                raise ValueError(f"duplicate link row for run {run_id}: {link['url']}")
+            append_line(self.directory / "links.jsonl", row)
         return row
 
     def rows(self, run_id: str, sources: dict, directory: Path, fallback: Path) -> list[dict]:
@@ -851,16 +867,20 @@ def finish_routes(source: dict, cited: tuple[dict, Path], direct: dict, headless
 
 
 def direct_results(selected: list[dict], fetcher: Fetcher, directory: Path, fallback: Path, workers: int, control: RunControl, sources=()):
-    """Bound queued work; cancellation never starts the remaining source list."""
-    pool = ThreadPoolExecutor(workers)
-    jobs = {}
-    remaining = iter(selected)
     def work(source):
         control.check()
         try:
             return compare(source, fetcher, directory, fallback, sources)
         except Exception as exc:  # noqa: BLE001 - interruption is a BaseException, not a source failure
             return source_failure(source, "direct", exc)
+    return pooled(selected, work, workers, control)
+
+
+def pooled(selected: list, work, workers: int, control: RunControl):
+    """(item, work(item)) as each finishes; bound queued work, so cancellation never starts the remaining list."""
+    pool = ThreadPoolExecutor(workers)
+    jobs = {}
+    remaining = iter(selected)
 
     def submit():
         source = next(remaining, None)
@@ -882,6 +902,73 @@ def direct_results(selected: list[dict], fetcher: Fetcher, directory: Path, fall
             job.cancel()
         # In-flight requests use --timeout; the unit leaves an hour between the 4 h deadline and 5 h ceiling.
         pool.shutdown(wait=True, cancel_futures=True)
+
+
+ARCHIVE_DELAY = 5  # seconds between requests to the Wayback Machine
+LINK_REFUSALS = {"login_or_challenge", "error_or_challenge"}  # pages that stand in for the one linked
+
+
+def link_result(link: dict, fetcher: Fetcher, control: RunControl) -> dict:
+    """Reachability only: a response below 400 reaches the link unless it is a challenge or login page (blocked:
+    the site answered but refused); otherwise the direct route's class and reason."""
+    control.check()
+    checked = utc_now()
+    try:
+        meta = fetcher.fetch(link["url"])
+    except Exception as exc:  # noqa: BLE001 - interruption is a BaseException, not a link failure
+        return {"checked": checked, "class": "failed", "reason": f"{type(exc).__name__}: {exc}"}
+    http = meta.get("http_status")
+    if meta.get("status") in LINK_REFUSALS:
+        klass, reason = "blocked", meta["status"]
+    elif isinstance(http, int) and http < 400:
+        klass, reason = "reached", f"HTTP {http}"
+    else:
+        klass, reason = fetch_class(meta)
+    return {"checked": checked, "class": klass or "reached", "reason": reason, "http": http,
+            "final_url": meta.get("final_url")}
+
+
+def check_links(args, links: list[dict], log: CheckLog, run_id: str, control: RunControl, cache: Path) -> None:
+    """Checks the links this run has no row for. The deadline ends the pass without failing the run: the sources
+    decide whether a run is complete, and an unchecked link keeps its earlier state."""
+    if not links:
+        return
+    cache.mkdir(parents=True, exist_ok=True)
+    # A link check keeps no copy: the responses go to a folder removed when the pass ends.
+    folder = Path(tempfile.mkdtemp(dir=cache))
+    # The Wayback Machine refuses connections from a client paced at the usual delay; its own route's pace holds.
+    fetchers = {kind: MonitorFetcher(folder / kind, delay=max(ARCHIVE_DELAY, args.delay) if kind == "archive" else args.delay,
+                                     timeout=args.timeout, control=control) for kind in ("archive", "other")}
+    try:
+        for link, result in pooled(links, lambda link: link_result(
+                link, fetchers["archive" if link["kind"] == "archive" else "other"], control), args.workers, control):
+            log.record_link(run_id, link, result)
+    except StopRun:
+        if control.reason != "deadline":
+            raise
+    finally:
+        shutil.rmtree(folder, ignore_errors=True)
+
+
+def select_links(args, data: dict, history: list[dict]) -> list[dict]:
+    """The outside links this run checks: all of them, none with --only, the failed ones with --failed-only.
+
+    In the order a deadline should cut last: the few website and page links first, then the archived copies, each
+    by its latest check, never checked first, so a cut pass reaches different links the next week."""
+    if args.only:
+        return []
+    latest = {row["url"]: row for row in sorted(history, key=lambda r: r["checked"])}
+    links = outside_links(data, args.page.read_text(encoding="utf-8"))
+    if args.failed_only:
+        links = [link for link in links if link["url"] in latest and latest[link["url"]]["class"] != "reached"]
+    return sorted(links, key=lambda link: (link["kind"] == "archive", latest.get(link["url"], {}).get("checked", ""),
+                                           link["url"]))
+
+
+def failed_sources(selected: list[dict], history: list[dict]) -> list[dict]:
+    """--failed-only: the sources whose latest check did not reach a live copy (gone, blocked, failed, archived)."""
+    latest = {row["source_id"]: row for row in sorted(history, key=lambda r: r.get("checked") or "")}
+    return [s for s in selected if latest.get(s["id"], {}).get("class") in {"gone", "blocked", "failed", "archived"}]
 
 
 def due_checks(data: dict, today: date, horizon: int) -> list[dict]:
@@ -951,6 +1038,8 @@ def markdown(report: dict, sources: dict[str, dict], cites: dict[str, list[str]]
         f"Live page not compared: {len(report.get('not_compared', []))} sources (see below; neither a loss nor a pass).",
         "",
         f"Queued searches: {len(report['discovery'])} (recorded queries to rerun, not findings).",
+        "",
+        *(f"{line}." for line in report.get("export", {}).get("lines", [])),
         "",
     ]
 
@@ -1229,6 +1318,8 @@ def digest_summary(report: dict, path: Path) -> dict:
                          for r in report.get("not_compared", [])],
         "next_checks_due": [r["id"] for r in report["next_checks"] if r["due"]], "report": str(path),
         "reread_alerts": report.get("reread_alerts", []),
+        "links": {k: v for k, v in report.get("links", {}).items() if k != "not_reached"},
+        "export": report.get("export", {"written": False, "lines": ["Re-read export not written: no report"]}),
     }
 
 
@@ -1237,7 +1328,7 @@ def check_sources(args, selected: list[dict], log: CheckLog, start: dict, contro
         path.mkdir(parents=True, exist_ok=True)
     direct = MonitorFetcher(caches["direct"], delay=args.delay, timeout=args.timeout, control=control)
     jina = MonitorFetcher(caches["jina"], delay=max(3, args.delay), timeout=args.timeout, control=control)
-    archive = MonitorFetcher(caches["wayback"], delay=max(5, args.delay), timeout=args.timeout, control=control)
+    archive = MonitorFetcher(caches["wayback"], delay=max(ARCHIVE_DELAY, args.delay), timeout=args.timeout, control=control)
     fallback = ROOT / "work/snapshots"
     pending = []
     for source, result in direct_results(selected, direct, args.directory, fallback, args.workers, control, sources):
@@ -1297,12 +1388,13 @@ def run_monitor(args) -> int:
     protected = (args.directory, ROOT / "work/snapshots")
     cache_root = args.report / f"cache-{run_id}"
     invocation = uuid.uuid4().hex[:6]
-    caches = {route: cache_root / route / invocation for route in ROUTES}
+    caches = {route: cache_root / route / invocation for route in (*ROUTES, "links")}
     if args.cache:
         caches["direct"] = args.cache
     destinations = [*log_paths(args.checks), args.checks / "runs" / f"{run_id}.lock",
                     args.report, args.report / "monitor.json", args.report / "monitor.md", args.report / "responses.json",
-                    cache_root, *(cache_root / route for route in ROUTES), *caches.values(),
+                    args.report / EXPORT, args.report / (EXPORT + ".tmp"), args.report / "report.lock",
+                    cache_root, *(cache_root / route for route in (*ROUTES, "links")), *caches.values(),
                     caches["headless"] / "urls.txt"]
     for source in selected:
         for route in ("direct", "headless", "jina"):
@@ -1312,6 +1404,9 @@ def run_monitor(args) -> int:
     validate_write_paths(destinations, protected)
     log = CheckLog(args.checks, protected=protected)
     with file_lock(args.checks / "runs" / f"{run_id}.lock", blocking=False):
+        # An earlier run's export must never pass for this one's; a complete run writes its own at the end.
+        with file_lock(args.report / "report.lock"):
+            (args.report / EXPORT).unlink(missing_ok=True)
         events = [e for e in log.read("runs") if e["run_id"] == run_id]
         if args.resume:
             starts = [e for e in events if e["event"] == "start"]
@@ -1323,10 +1418,16 @@ def run_monitor(args) -> int:
             if args.only and set(args.only) != set(start["sources"]):
                 raise ValueError("cannot change --only on resume")
             selected = [sources[sid] for sid in start["sources"]]
+            # A run started before outside links were checked has none to finish.
+            links = [link for link in outside_links(data, args.page.read_text(encoding="utf-8"))
+                     if link["url"] in set(start.get("links", []))]
         else:
+            if args.failed_only:
+                selected = failed_sources(selected, log.read("checks"))
+            links = select_links(args, data, log.read("links"))
             start = {"run_id": run_id, "time": utc_now(), "dataset_revision": revision,
-                     "sources": [s["id"] for s in selected], "routes": list(ROUTES)}
-            log.event(run_id, "start", **{k: start[k] for k in ("dataset_revision", "sources", "routes")})
+                     "sources": [s["id"] for s in selected], "routes": list(ROUTES), "links": [link["url"] for link in links]}
+            log.event(run_id, "start", **{k: start[k] for k in ("dataset_revision", "sources", "routes", "links")})
         control = RunControl(args.deadline_hours)
         previous = {sig: signal.signal(sig, control.signal) for sig in (signal.SIGINT, signal.SIGTERM)}
         clock = time.monotonic()
@@ -1345,28 +1446,58 @@ def run_monitor(args) -> int:
                     raise RuntimeError("not every source has a durable row")
                 if not any(e["event"] == "lines_done" for e in events):
                     log.event(run_id, "lines_done", **statistics(rows))
+                done = {r["url"] for r in log.read("links") if r["run_id"] == run_id}
+                check_links(args, [link for link in links if link["url"] not in done], log, run_id, control, caches["links"])
             except (Exception, KeyboardInterrupt) as exc:
                 control.stopped.set()
                 interrupted = isinstance(exc, KeyboardInterrupt)
                 error = str(exc) or type(exc).__name__
                 log.event(run_id, "interrupted", error=error)
                 rows = log.rows(run_id, sources, args.directory, ROOT / "work/snapshots")
-            report = build_report(args, data, start, rows, time.monotonic() - clock, error, interrupted, log.read("checks"))
+            history = log.read("checks")
+            report = build_report(args, data, start, rows, time.monotonic() - clock, error, interrupted, history)
+            link_rows = log.read("links")
+            report["links"] = link_report(links, [r for r in link_rows if r["run_id"] == run_id])
+            states = None
             try:
-                report["reread_alerts"] = reread_alerts(data, log.read("checks"), args.today.isoformat())
+                states = full_export(args, data, history, link_rows)
+                report["reread_alerts"] = reread_alerts(data, history, args.today.isoformat(), states)
             except (KeyError, ValueError, TypeError, IndexError, ArithmeticError) as exc:
                 report["reread_alerts"] = [f"re-read alerts not computed: {type(exc).__name__}: {exc}"]
+            export_path = args.report / EXPORT
+            report["export"] = export_summary(args, report, states)
             try:
                 args.report.mkdir(parents=True, exist_ok=True)
-                (args.report / "monitor.json").write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-                (args.report / "responses.json").write_text(json.dumps(
-                    response_index(rows, args.checks, cache_root, args.cache), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-                report_path.write_text(markdown(report, sources, citing_records(data)), encoding="utf-8")
-                log.event(run_id, "report_written", report=str(report_path))
+                # One critical section per report folder: another run's export never stands beside this run's report.
+                # The export goes last, so a report that failed to save has none, and a failed export is saved as such.
+                with file_lock(args.report / "report.lock"):
+                    try:
+                        export_path.unlink(missing_ok=True)
+                        save_report(args, report, rows, sources, data, cache_root)
+                        if report["export"]["written"]:
+                            try:
+                                write_atomic(export_path, export_text(states))
+                            except OSError as exc:
+                                error = f"export not written: {exc}"
+                                report.update(error=error, export={
+                                    "written": False, "lines": [f"Re-read export not written: {exc}"]})
+                                save_report(args, report, rows, sources, data, cache_root)
+                        log.event(run_id, "report_written", report=str(report_path),
+                                  **({"export": str(export_path)} if report["export"]["written"] else {}))
+                    except BaseException as exc:
+                        # No export, and the saved report says so where it can still be written.
+                        export_path.unlink(missing_ok=True)
+                        report.update(error=str(exc) or type(exc).__name__, export={
+                            "written": False, "lines": ["Re-read export not written: the report failed"]})
+                        with suppress(Exception):
+                            (args.report / "monitor.json").write_text(
+                                json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+                        raise
             except (Exception, KeyboardInterrupt) as exc:
                 error = str(exc) or type(exc).__name__
                 interrupted = interrupted or isinstance(exc, KeyboardInterrupt)
-                report.update(error=error, interrupted=interrupted)
+                report.update(error=error, interrupted=interrupted,
+                              export={"written": False, "lines": ["Re-read export not written: the report failed"]})
                 log.event(run_id, "interrupted", error=error)
             if args.digest:
                 try:
@@ -1406,21 +1537,75 @@ def run_monitor(args) -> int:
                 signal.signal(sig, handler)
 
 
-def reread_alerts(data: dict, rows: list[dict], today: str) -> list[str]:
+def reread_alerts(data: dict, rows: list[dict], today: str, states: dict | None = None) -> list[str]:
     """The digest's maintenance alerts: the whole log, this run included, joined into the dataset as of today,
-    which is what data/rereads.json and the build would say now (claims included)."""
-    states = rereads.export(data, rows, is_archive=archive_snapshot)
+    which is what data/rereads.json and the build would say now (claims included). states: the log's export,
+    when the caller has it."""
+    states = states if states is not None else rereads.export(data, rows, is_archive=archive_snapshot)
     facts = rereads.join(fact_pipeline.prepared_facts(data), states, as_of=today)
     return rereads.alerts(facts, states, today)
 
 
+EXPORT = "rereads.json"  # the end-of-run export, beside monitor.md
+
+
+def export_text(states: dict) -> str:
+    return json.dumps(states, ensure_ascii=False, indent=1) + "\n"
+
+
+def write_atomic(path: Path, text: str) -> None:
+    temporary = path.with_name(path.name + ".tmp")
+    temporary.write_text(text, encoding="utf-8")
+    os.replace(temporary, path)
+
+
+def export_summary(args, report: dict, states: dict | None) -> dict:
+    """Whether this run writes <report>/rereads.json, and the digest's lines on it.
+
+    Only a complete run without an error writes it: the file then equals what --rereads makes from the same log and
+    dataset. The lines compare it with the checkout's data/rereads.json, the export it would replace."""
+    why = ("the run is not complete" if not report["complete"] else "the run was interrupted" if report["interrupted"]
+           else "the run failed" if report["error"] else "the re-read states could not be computed" if states is None
+           else None)
+    if why:
+        return {"written": False, "lines": [f"Re-read export not written: {why}"]}
+    return {"written": True, "lines": rereads.changes(rereads.load(args.data.with_name("rereads.json")), states)}
+
+
+def save_report(args, report: dict, rows: list[dict], sources: dict, data: dict, cache_root: Path) -> None:
+    (args.report / "monitor.json").write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    (args.report / "responses.json").write_text(json.dumps(
+        response_index(rows, args.checks, cache_root, args.cache), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    (args.report / "monitor.md").write_text(markdown(report, sources, citing_records(data)), encoding="utf-8")
+
+
+def full_export(args, data: dict, rows: list[dict], link_rows: list[dict]) -> dict:
+    """The re-read states of every bound quote, then (when any was checked) of every outside link the page shows."""
+    states = rereads.export(data, rows, is_archive=archive_snapshot)
+    links = rereads.export_links(outside_links(data, args.page.read_text(encoding="utf-8")), link_rows)
+    if links:
+        states["links"] = links
+    return states
+
+
+def link_report(links: list[dict], rows: list[dict]) -> dict:
+    """This run's link checks: how many of its links were checked, reached and refused, and each not reached."""
+    return {"total": len(links), "checked": len(rows), "reached": sum(r["class"] == "reached" for r in rows),
+            "refused": sum(r["class"] == "blocked" for r in rows),
+            "not_reached": [{k: r[k] for k in ("url", "kind", "class", "reason")}
+                            for r in sorted(rows, key=lambda r: r["url"]) if r["class"] != "reached"]}
+
+
 def write_rereads(args) -> int:
-    """The only writer of data/rereads.json: states and dates, never the private log's paths or texts."""
+    """Writes data/rereads.json from the whole check log: states and dates, never the private log's paths or texts.
+    A complete weekly run writes the same export beside its report (export_summary)."""
     data = json.loads(args.data.read_text(encoding="utf-8"))
     with file_lock(args.checks / "checks.lock"):
         rows = read_lines(args.checks / "checks.jsonl")
-    result = rereads.export(data, rows, is_archive=archive_snapshot)
-    args.rereads_out.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    with file_lock(args.checks / "links.lock"):
+        link_rows = read_lines(args.checks / "links.jsonl")
+    result = full_export(args, data, rows, link_rows)
+    write_atomic(args.rereads_out, export_text(result))
     states = Counter(e["state"] for quotes in result["sources"].values() for e in quotes.values())
     print(f"{args.rereads_out}: runs {', '.join(result['runs']) or 'none'}, checked to {result['checked_to']}; "
           + ", ".join(f"{k} {v}" for k, v in sorted(states.items())))
@@ -1443,6 +1628,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--only", nargs="+", action="extend", help="source IDs (a list, or the option repeated)")
     parser.add_argument("--checks", type=Path, help="default: checks beside the snapshot directory")
     parser.add_argument("--resume", metavar="RUN_ID")
+    parser.add_argument("--failed-only", action="store_true",
+                        help="check only the sources and outside links whose latest check failed")
+    parser.add_argument("--page", type=Path, default=PAGE, help="the page whose outside links are checked")
     parser.add_argument("--browser-wait", type=float, default=5400, help="whole-run browser lock wait budget in seconds")
     parser.add_argument("--deadline-hours", type=float, default=4)
     parser.add_argument("--digest", action="store_true")

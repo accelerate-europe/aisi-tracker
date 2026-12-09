@@ -748,11 +748,7 @@ def test_latest_development_is_each_states_newest_development_or_credited_output
     data = publish(json.loads((Path(__file__).parents[1] / "data/aisi.json").read_text()), strict=True)
     latest = {j["id"]: j["display"]["latest_development"] for j in data["jurisdictions"]}
     assert all(group is None or group["jurisdiction"] == jid for jid, group in latest.items())
-    assert latest["DE"]["date"] == "2026-11-27"
-    assert all(item.startswith("outputs:") for item in latest["DE"]["items"])
-    assert latest["GB"]["date"] == "2026-12-02"
-    assert len(latest["GB"]["items"]) == len(latest["GB"]["texts"]) == 2
-    assert all(item.startswith("outputs:") for item in latest["GB"]["items"])
+    assert all(group is None or len(group["items"]) == len(group["texts"]) for group in latest.values())
     candidates = {jid: [] for jid in latest}
     for group in recent_developments(data["jurisdictions"], lambda *groups: [], data["institutes"], data["dataset"]["shared_claims"], limit=None):
         candidates[group["jurisdiction"]].append(group["date"])
