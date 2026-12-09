@@ -8796,7 +8796,7 @@
       "kind": "supranational",
       "europe_scope": false,
       "institute_id": "eu-ai-office",
-      "summary": "The EU AI Office is tasked with evaluating general-purpose AI models, in particular those with systemic risk.",
+      "summary": "The EU AI Office is tasked with developing tools to evaluate general-purpose AI models, in particular very large models with systemic risks, and with conducting evaluations.",
       "next_check": {
         "date": "2027-04-16",
         "reason": "Routine full re-check of an institute record, every six months."
@@ -17494,7 +17494,7 @@
           },
           {
             "date": "2026-12-09",
-            "scope": "Checked the Government Gazette after the November 2026 election: Nos. 57 and 62 in full and the first parts of Nos. 59 and 61 hold no notice assigning AI policy or digital transformation; Nos. 58 and 60 could not be opened. Searched in English for a Grenadian body for AI safety, AI security or the testing of AI models; none was found. News reports of 16 and 20 November 2026 name a Minister of State in the Office of the Prime Minister with responsibility for ICT, digital transformation, artificial intelligence and innovation. Partial check; the last full-check date is unchanged."
+            "scope": "Checked the Government Gazette after the November 2026 election: Nos. 57 and 62 in full and the first parts of Nos. 59 and 61 hold no notice assigning AI policy or digital transformation; Nos. 58 and 60 could not be opened. Searched in English for a Grenadian body for AI safety, AI security or the testing of AI models; none was found. Partial check; the last full-check date is unchanged."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -17536,6 +17536,13 @@
             "source_ids": [
               "gd-gazette-26-2026"
             ]
+          },
+          {
+            "date": "2026-12-09",
+            "language": "en",
+            "query": "Grenada government artificial intelligence policy strategy 2026 AI safety security testing of AI models",
+            "national_or_official": true,
+            "source_ids": []
           }
         ],
         "independent_source_ids": [],
@@ -42183,7 +42190,7 @@
           "id": "funding-c93e1a7d5b2f4e80a6d4b9c1e7f3a512"
         }
       ],
-      "staffing_profile": "A contract director post covering model evaluation and red-teaming was advertised in May 2026 and a general manager post to build out the institute with applications due by 21 September 2026; no appointment found.",
+      "staffing_profile": "A contract director post covering model evaluation and red-teaming was advertised in May 2026 and a general manager post to build out the institute, advertised with applications due by 21 September 2026; no appointment found.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
