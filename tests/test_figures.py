@@ -145,8 +145,8 @@ STAFF_NOTE = "Published by 5 of the 7 established institutes: Australia 29, Japa
 
 def figures_row(budget="EUR 6–9m", staff="29–38", budget_note=BUDGET_NOTE, staff_note=STAFF_NOTE, budget_top="UK EUR 105m.", staff_top="UK 243."):
     def tile(figure, noun, ident, note, top):
-        return (f'<div class="figure"><b>{page_currency(figure)}</b><span>typical {noun}, where <span class="info-glue">published.'
-                f'<button type="button" class="info" id="{ident}" data-tip="{page_currency(note)}">i</button></span> <em>{page_currency(top)}</em></span></div>')
+        return (f'<div class="figure"><b>{page_currency(figure)}</b><span>typical {noun}, where published. <span class="info-glue"><em>{page_currency(top)}</em>'
+                f'<button type="button" class="info" id="{ident}" data-tip="{page_currency(note)}">i</button></span></span></div>')
     return BeautifulSoup('<div id="figures">' + tile(budget, "annual budget", "figures-scope", budget_note, budget_top) + tile(staff, "staff", "staff-scope", staff_note, staff_top) + "</div>", "html.parser")
 
 
@@ -553,13 +553,13 @@ def test_figures_row_gate_mutations(change, message):
     assert any(message in e for e in errors), errors
 
 
-def test_figures_row_gate_places_each_info_after_where_published():
+def test_figures_row_gate_places_each_info_at_the_end_of_its_caption():
     soup = figures_row()
     soup.select_one("#staff-scope").decompose()
     assert any("staff figure does not carry one (i)" in e for e in gate_errors(soup))
     soup = figures_row()
     mark = soup.select_one("#figures-scope").extract()
-    soup.select_one("#figures > .figure em").append(mark)  # after the highest, not after "where published."
+    soup.select_one("#figures > .figure .info-glue").insert_before(mark)  # after "where published.", not at the caption's end (owner, 9 Dec 2026)
     assert any("budget figure does not carry one (i)" in e for e in gate_errors(soup))
     soup = figures_row()
     soup.select("#figures > .figure")[0].select_one("em").decompose()

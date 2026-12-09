@@ -967,7 +967,6 @@ function el(tag,cls,text){return {children:[],textContent:text||'',appendChild(c
 const document={createTextNode:t=>el('text','',t)};
 const box=el('div'); const $=()=>box; const notes={};
 function info(text,id){notes[id]=text;return el('button');}
-function infoAfterText(){}
 """
     jurisdictions = {i["jurisdiction_id"]: {"id": i["jurisdiction_id"], "name": i.pop("name"), "kind": "state"} for i in institutes}
     budget = {"n": 2, "typical": "EUR 6–9m", "highest": "EUR 9.0m", "highest_jurisdiction_id": "AA", "published": [{"jurisdiction_id": "AA", "value": "EUR 9.0m"}, {"jurisdiction_id": "BB", "value": "up to EUR 6.0m"}]}

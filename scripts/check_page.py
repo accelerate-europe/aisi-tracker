@@ -524,32 +524,32 @@ INFO_MARK_JS = r"""
         previous=previous.previousSibling;
       }
       const p=getComputedStyle(text ? text.parentElement : n.parentElement);
-      let gap=null, space=null, centre=null;
+      let gap=null, space=null, base=null, cap=null;
       if (text && r) {
         const range=document.createRange(), end=text.textContent.trimEnd().length;
         range.setStart(text,end-1); range.setEnd(text,end);
         const last=range.getBoundingClientRect();
-        // A zero-width ex box gives the preceding text's baseline and x-height without using the button's geometry.
+        // A zero-width cap box gives the preceding text's baseline and cap height without using the button's geometry.
         const probe=document.createElement('span');
-        probe.style.cssText='display:inline-block;width:0;height:1ex;padding:0;margin:0;border:0;vertical-align:baseline;';
+        probe.style.cssText='display:inline-block;width:0;height:1cap;padding:0;margin:0;border:0;vertical-align:baseline;';
         text.parentNode.insertBefore(probe,text.nextSibling);
-        const ex=probe.getBoundingClientRect();
-        centre=r.top+r.height/2-(ex.top+ex.height/2);
+        const capBox=probe.getBoundingClientRect();
+        base=r.bottom-capBox.bottom; cap=capBox.height;
         probe.style.cssText='position:absolute;white-space:pre;padding:0;margin:0;border:0;font:inherit;';
         probe.textContent=' '; space=probe.getBoundingClientRect().width; probe.remove();
         gap=r.left-last.right;
       }
-      return {id:n.id, font:parseFloat(style.fontSize), rem:parseFloat(getComputedStyle(document.documentElement).fontSize),
-        boxWidth:box.width, boxHeight:box.height, height:parseFloat(ring.height), width:parseFloat(ring.width), stroke:parseFloat(ring.borderTopWidth),
+      return {id:n.id, font:parseFloat(style.fontSize), textFont:parseFloat(p.fontSize), cap,
+        boxWidth:box.width, boxHeight:box.height, height:parseFloat(ring.height), width:parseFloat(ring.width), stroke:parseFloat(ring.borderTopWidth), dpr:devicePixelRatio,
         face:!!l && l.fontFamily===p.fontFamily && l.fontStyle==='normal' && l.fontWeight==='600',
-        scale:!!l && Math.abs(parseFloat(l.fontSize)/parseFloat(style.fontSize)-.65)<.01,
-        gap, space, centre, target:infoTarget(n, allowOverlays)};
+        scale:!!l && Math.abs(parseFloat(l.fontSize)/parseFloat(ring.height)-.9)<.02,
+        gap, space, base, target:infoTarget(n, allowOverlays)};
   };
 """
 
 
 def check_info_lines(page, width: int) -> list[str]:
-    """Supporting text: information marks share their text's line, spacing and x-height."""
+    """Supporting text: information marks share their text's line, size, spacing and baseline."""
     marks = page.evaluate("() => {" + BROWSER_GEOMETRY + INFO_TARGET_JS + INFO_MARK_JS + """
       return [...document.querySelectorAll('.info')].filter(n=>n.checkVisibility({contentVisibilityAuto:true})).map(n=>infoMark(n, true));
     }""")
@@ -557,32 +557,41 @@ def check_info_lines(page, width: int) -> list[str]:
 
 
 def info_mark_errors(marks: list[dict]) -> list[str]:
+    """Supporting text (owner, 9 Dec 2026): the (i) reads as a letter of the text it ends: its size is the text's, its ring
+    as tall as the text's capitals on the text's baseline, its stroke .08em (at least 1px)."""
     errors = []
     if not marks:
         return ['no information marks measured']
-    for field in ('boxWidth', 'boxHeight', 'stroke'):
-        values = [mark[field] for mark in marks]
-        if max(values) - min(values) > .5:
-            errors.append(f'information marks differ in {field} by more than 0.5px')
+    # Marks after text of one size are one size: the same box and stroke.
+    by_size: dict[float, list[dict]] = {}
+    for mark in marks:
+        by_size.setdefault(round(mark['font'], 1), []).append(mark)
+    for size, group in by_size.items():
+        for field in ('boxWidth', 'boxHeight', 'stroke'):
+            values = [mark[field] for mark in group]
+            if max(values) - min(values) > .5:
+                errors.append(f'information marks at {size}px differ in {field} by more than 0.5px')
     for mark in marks:
         size = mark['font']
-        if abs(size - 1.25 * mark['rem']) > .1:
-            errors.append(f"{mark['id']}: information size is not fixed at 1.25rem")
-        if abs(mark['height'] - .72 * size) > .5 or abs(mark['width'] - mark['height']) > .1:
-            errors.append('information ring is not a .72em circle')
+        if mark['textFont'] is None or abs(size - mark['textFont']) > .1:
+            errors.append(f"{mark['id']}: information mark is {size}px, not its text's size ({mark['textFont']}px)")
+        if mark['cap'] is None or abs(mark['height'] - mark['cap']) > .75 or abs(mark['width'] - mark['height']) > .1:
+            errors.append(f"{mark['id']}: information ring is not a circle as tall as its text's capitals ({mark['height']}px, capitals {mark['cap']}px)")
         if abs(mark['boxWidth'] - mark['width']) > .5 or abs(mark['boxHeight'] - mark['height']) > .5:
             errors.append(f"{mark['id']}: information layout box does not hug its ring")
-        if abs(mark['stroke'] - 1.5) > .5:
-            errors.append('information ring stroke is not 1.5px within pixel rounding')
+        # Chromium floors a border to whole device pixels (2.56px is drawn 2px at DPR 1), so the snapped width also passes.
+        stroke, dpr = max(1, .08 * size), mark.get('dpr', 1)
+        if abs(mark['stroke'] - stroke) > .5 and abs(mark['stroke'] - max(1 / dpr, math.floor(stroke * dpr + 1e-6) / dpr)) > .01:
+            errors.append(f"{mark['id']}: information ring stroke {mark['stroke']}px does not scale with its text (.08em, at least 1px)")
         if not mark['face'] or not mark['scale']:
-            errors.append('information i does not use the surrounding face at .65em and weight 600')
-        # A word space before the mark (owner, 2 Dec 2026): .25em of its fixed size, or the text's own word space where
-        # that is wider (after a heading), plus at most 1px for sub-pixel rounding; a mark that drifts away still fails.
+            errors.append(f"{mark['id']}: information i does not use the surrounding face at weight 600 and .9 of the ring")
+        # A word space before the mark (owner, 2 Dec 2026): .25em of the text, or the text's own word space where that is
+        # wider (after a heading), plus at most 1px for sub-pixel rounding; a mark that drifts away still fails.
         limit = None if mark['space'] is None else max(mark['space'], .25 * size) + 1
         if mark['gap'] is None or limit is None or not -.5 <= mark['gap'] <= limit:
             errors.append(f"{mark['id']}: information ring gap {mark['gap']}px exceeds one word space ({limit}px), or overlaps its text")
-        if mark['centre'] is None or abs(mark['centre']) > 2:
-            errors.append(f"{mark['id']}: information ring is not centred on its text's x-height ({mark['centre']}px)")
+        if mark['base'] is None or abs(mark['base']) > 1:
+            errors.append(f"{mark['id']}: information ring does not sit on its text's baseline ({mark['base']}px)")
         errors.extend(mark['target']['errors'])
     return errors
 
@@ -641,7 +650,7 @@ def check_info_geometry(browser, base_url: str) -> list[str]:
             errors.append(f"{width}px: spacing check accepts the former 44px layout box")
         old_box.evaluate('n => n.remove()')
         shifted = page.add_style_tag(content='.info { top:4px; }')
-        if not any('x-height' in e for e in info_mark_errors([button.evaluate(measure)])):
+        if not any('baseline' in e for e in info_mark_errors([button.evaluate(measure)])):
             errors.append(f"{width}px: alignment check accepts a ring shifted down by 4px")
         shifted.evaluate('n => n.remove()')
         no_hit = page.add_style_tag(content=':root[data-js] .info::after { pointer-events:none; }')
@@ -3566,13 +3575,13 @@ def check_figures_row(soup, data: dict) -> list[str]:
         values = ", ".join(f"{name(r[2])} {lower(r[3])}" for r in rows)
         want_note = page_currency(FIGURES_PUBLISHED.format(n=len(rows), counted=len(counted), values=values) + (not_compared if label == "budget" else ""))
         ident = FIGURES_INFO_IDS[label]
-        # The (i) follows "where published." in one unbreakable box, before the highest (owner copy, 4 Dec 2026).
-        note = tile.select(f"span > .info-glue > button.info#{ident}:last-child")
+        # The (i) ends the caption it explains: after the highest, in one unbreakable box with it (owner, 9 Dec 2026).
+        note = tile.select(f"span > .info-glue:last-child > button.info#{ident}:last-child")
         glue = note[0].parent if note else None
         if len(note) != 1 or tip_of(note[0]) != want_note or len(soup.select(f"#{ident}")) != 1:
             errors.append(f"figures row: the {label} figure does not carry one (i) reading {want_note!r}")
-        elif words(glue) != "published." or not glue.find_next_sibling("em"):
-            errors.append(f"figures row: the {label} (i) does not follow 'where published.' before the highest")
+        elif words(glue) != page_currency(f"{name(top[2])} {lower(top[3])}.") or not glue.select_one(":scope > em"):
+            errors.append(f"figures row: the {label} (i) does not end the caption, after the highest")
     if unestablished:
         errors.append(f"figures row includes institutes that are not established ({', '.join(unestablished)}); the (i) says the values are of established institutes")
     return errors
