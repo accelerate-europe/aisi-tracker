@@ -186,7 +186,7 @@ def orientation(published: dict) -> list[tuple[str, str]]:
         ("Sources and dates",
          "The sources behind each field are listed by ID in `citations`; an empty list means we have no quoted passage for that field. "
          "Each source has a title, its address (`url`), a copy saved in a web archive where one exists (`archive_url`) and the passages we quote from it (`excerpts`), "
-         "each with an English translation when the source is in another language (`gloss`). The data date is `dataset.as_of`. "
+         "each with an English translation when it is in another language (`gloss`; a passage's own `language`, where given, overrides its source's). The data date is `dataset.as_of`. "
          "To let others check an answer drawn from this data, give the data date and each source's title and address. "
          "Each jurisdiction and AISI records the date of its last full re-check (`check.last_checked`; see the freshness rule in `dataset.method`). "
          "Where `check.last_checked_basis` is historical_upper_bound, the last check was on or before that date."),

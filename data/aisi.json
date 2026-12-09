@@ -5,7 +5,7 @@
     "description": "Which states have an AI Security Institute (AISI), covering all 193 UN member states plus Taiwan and the EU AI Office, with funding, staff and leadership where published. Every record cites its sources.",
     "definition": "We count a body as an AI Security Institute (AISI) if a national government or an international organisation, such as the EU, has tasked it with testing general-purpose or frontier AI models for their capabilities and risks, or has named it its AI safety institute or its AI security institute. Being a regulator, certification body or cyber security agency is not enough on its own.",
     "definition_short": "A body that a government, or the EU, has tasked with testing advanced AI models for their risks, or has named its AI safety or AI security institute.",
-    "version": "1.4.1-dev",
+    "version": "1.5.0-dev",
     "as_of": "2026-12-08",
     "license": "CC BY 4.0",
     "license_note": "The licence covers our own compilation, text and data. Quotations from sources remain with their rights holders.",
@@ -52435,7 +52435,7 @@
             ]
           ],
           "accessed": "2026-10-18",
-          "gloss": "Sector regulators should organise AI entities to classify and grade AI safety risks under their respective standards."
+          "language": "en"
         }
       ]
     },
@@ -53471,7 +53471,7 @@
             {
               "text": "AI Safety Research & Evaluation",
               "kind": "heading",
-              "gloss": "AI Safety Research & Evaluation"
+              "language": "en"
             }
           ],
           "supports": [
@@ -59170,7 +59170,7 @@
             ]
           ],
           "accessed": "2026-10-18",
-          "gloss": "AI CyberLab"
+          "language": "en"
         },
         {
           "text": "Výskumné organizácie vyvíjajú nové poznatky, modely a metodiky, pričom AI CyberLab zabezpečí ich overenie, testovanie a implementačnú podporu pri zavádzaní do informačných systémov verejnej správy z pohľadu kybernetickej bezpečnosti.",
@@ -64765,7 +64765,7 @@
               "text": "INESIA - the French AISI",
               "kind": "definition",
               "source_id": "fix-output-fr-inesia-evaluation-prioritisation-guidance",
-              "gloss": "INESIA - the French AISI"
+              "language": "en"
             }
           ]
         }
@@ -92296,7 +92296,7 @@
       "language": "fr",
       "published": "2026-07-08",
       "archive_url": "https://web.archive.org/web/20260922162018/https://www.sgdsn.gouv.fr/publications/what-should-evaluators-prioritise-when-resources-are-limited",
-      "access_note": "The page content, named INESIA publication credit and date were retrieved through the search index. Direct opening subsequently returned the SGDSN cookie or JavaScript challenge, and the single attempt to retrieve a text copy failed. The article title and institutional-credit sentence are in English, while the decisive publication-date metadata is in French. The source is tagged fr for that metadata; the English excerpts have unchanged English renderings. The linked Wayback capture of 22 September 2026 carries all three quoted passages and is held privately as the cited copy. On 21 October 2026 automated requests to the live page returned HTTP 404 or a cookie or JavaScript challenge, while one browser-like request returned the article.",
+      "access_note": "The page content, named INESIA publication credit and date were retrieved through the search index. Direct opening subsequently returned the SGDSN cookie or JavaScript challenge, and the single attempt to retrieve a text copy failed. The article title and institutional-credit sentence are in English, while the decisive publication-date metadata is in French. The source is tagged fr for that metadata; the English excerpts name their own language. The linked Wayback capture of 22 September 2026 carries all three quoted passages and is held privately as the cited copy. On 21 October 2026 automated requests to the live page returned HTTP 404 or a cookie or JavaScript challenge, while one browser-like request returned the article.",
       "excerpts": [
         {
           "text": "What should evaluators prioritise when resources are limited?",
@@ -92314,7 +92314,7 @@
             ]
           ],
           "accessed": "2026-10-17",
-          "gloss": "What should evaluators prioritise when resources are limited?"
+          "language": "en"
         },
         {
           "text": "INESIA - the French AISI - has published a blog post on evaluators' priorities.",
@@ -92332,7 +92332,7 @@
             ]
           ],
           "accessed": "2026-10-17",
-          "gloss": "INESIA - the French AISI - has published a blog post on evaluators' priorities."
+          "language": "en"
         },
         {
           "text": "08 juillet 2026",
@@ -92367,8 +92367,8 @@
               "text"
             ]
           ],
-          "gloss": "In the context of the evaluation work carried out by the International Network for Advanced AI Measurement, Evaluation and Science (NAAIMES), INESIA - the French AISI - has published a blog post on evaluators' priorities.",
-          "accessed": "2026-10-21"
+          "accessed": "2026-10-21",
+          "language": "en"
         }
       ],
       "origin": "FR",
@@ -126463,8 +126463,8 @@
               "text"
             ]
           ],
-          "gloss": "The cooperation between the Korea AI Safety Institute at ETRI and the AI Safety Research Center at NASK strengthens our joint commitment to safe and trustworthy artificial intelligence.",
-          "accessed": "2026-11-15"
+          "accessed": "2026-11-15",
+          "language": "en"
         }
       ]
     },
@@ -131960,7 +131960,7 @@
             ]
           ],
           "accessed": "2026-11-25",
-          "gloss": "K-AISI's quarterly 'AI Safety Forecast Report' is a strategic analysis that examines global AI safety trends to project future scenarios. This report extracted 249 keywords and 970 connections from 98 key news articles selected by PhD-level experts between May-July 2025."
+          "language": "en"
         }
       ],
       "snapshot": {
