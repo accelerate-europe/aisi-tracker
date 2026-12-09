@@ -6162,6 +6162,25 @@ def check_highlight_fill(browser, base_url: str) -> list[str]:
                 errors.append(f"{theme}: text on the active suggestion is {min(got['texts']):.2f}:1, below 4.5:1")
             if got["selected"] == got["list"]:  # the active suggestion cannot be seen
                 errors.append(f"{theme}: the active suggestion has the list's own fill ({got['list']})")
+            # Functions views (owner, 9 Dec 2026): a block band is one full-width band; no group line or lit column's tint crosses it.
+            if page.locator(".fn-phone-band").count():
+                errors.append(f"{theme}: the grouped view's block bands still carry group-line cells")
+            page.locator('#functions-table .view-switch button[data-view="grid"]').click()
+            page.locator(".fn-table tbody:last-of-type .fn-cell").first.click()
+            band = page.evaluate("""() => {
+              const cells = [...document.querySelectorAll('.fn-table tr.fn-group > :is(th, td)')], ground = getComputedStyle(cells[0]).backgroundColor;
+              if (!document.querySelector('.fn-table .fn-col-lit')) return ['no lit column to test'];
+              const litBody = [...document.querySelectorAll('.fn-table tbody tr:not(.fn-group) > td.fn-col-lit')].filter(c => getComputedStyle(c).boxShadow !== 'none');
+              if (litBody.length) return ['a lit column keeps its group line or hairline in ' + litBody.length + ' body cells'];
+              return cells.flatMap(c => {
+                const s = getComputedStyle(c), a = getComputedStyle(c, '::after'), out = [];
+                if (s.boxShadow !== 'none') out.push('a group line crosses the block band at ' + (c.dataset.code || c.tagName));
+                if (c.tagName === 'TD' && s.backgroundColor !== ground && s.backgroundColor !== 'rgba(0, 0, 0, 0)') out.push('a lit column tints the block band at ' + c.dataset.code);
+                if (a.content !== 'none' && a.content !== 'normal') out.push('a lit column bridges into the block band at ' + c.dataset.code);
+                return out;
+              });
+            }""")
+            errors.extend(f"{theme}: {e}" for e in dict.fromkeys(band))
         finally:
             page.close()
     return [f"highlight: {e}" for e in errors]
