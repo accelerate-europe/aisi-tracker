@@ -2956,3 +2956,17 @@ def test_funding_focus_rejects_a_record_in_the_wrong_group_and_a_fold_without_a_
     assert ungrouped != html and any("group 'Proposals'" in e for e in check_page.check_funding_focus(BeautifulSoup(ungrouped, "html.parser"), data))
     hostless = html.replace('<ul class="fund-list" data-kind="staff"><li class="fund-item" data-institute="aa"></li></ul>', '<ul class="fund-list" data-kind="staff"></ul>')
     assert any("neither a row nor a names-line entry" in e for e in check_page.check_funding_focus(BeautifulSoup(hostless, "html.parser"), data))
+
+
+def test_an_absence_carries_no_citation():
+    cited = '<li data-state="XX"><a>X</a><span class="group-note"><span class="missing">Not published</span><sup class="cites"><a class="cn">1</a></sup></span></li>'
+    glued = '<p><span class="cite-glue"><span class="missing">Not published</span><sup class="cites"><a class="cn">1</a></sup></span></p>'
+    clean = '<li data-state="XX"><a>X</a><sup class="cites"><a class="cn">1</a></sup><span class="group-note"><span class="missing">Not published</span></span></li>'
+    assert check_page.check_absence_uncited(BeautifulSoup(cited, "html.parser"))
+    assert check_page.check_absence_uncited(BeautifulSoup(glued, "html.parser"))
+    assert check_page.check_absence_uncited(BeautifulSoup(clean, "html.parser")) == []
+    separate = '<p><span class="missing">Not published</span> <span>Established in 2024<sup class="cites"><a class="cn">1</a></sup></span></p>'
+    between = '<p><span class="missing">Not published</span>; set up by law<sup class="cites"><a class="cn">1</a></sup></p>'
+    assert check_page.check_absence_uncited(BeautifulSoup(separate, "html.parser")) == []
+    assert check_page.check_absence_uncited(BeautifulSoup(between, "html.parser")) == []
+    assert check_page.check_absence_uncited(BeautifulSoup("<p></p>", "html.parser")) == ["no Not published mark to check for a citation"]

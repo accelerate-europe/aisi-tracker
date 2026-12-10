@@ -4484,8 +4484,11 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
           // A network's note lists its members, from the data its card's Form uses; any other institute's note is its host.
           var members = x[1].display.rows && x[1].display.rows.members, note = el("span", "group-note running-text");
           note.appendChild(members ? memberLine(members) : x[1].host ? document.createTextNode(x[1].host) : missing());
-          note.appendChild(cite(fieldCitations(x[1], members ? ["legal_form"] : ["legal_form", "host"]).concat(members ? members.cited : [])));
-          li.appendChild(a); li.appendChild(note); ul.appendChild(li);
+          // Citations: an absence takes none, so with no host the form's citation follows the state's name, not "Not published".
+          var form = cite(fieldCitations(x[1], members ? ["legal_form"] : ["legal_form", "host"]).concat(members ? members.cited : []));
+          li.appendChild(a);
+          if (members || x[1].host) note.appendChild(form); else li.appendChild(cite(fieldCitations(x[1], ["legal_form"])));
+          li.appendChild(note); ul.appendChild(li);
         });
         grp.appendChild(ul); (right.childElementCount ? left : right).appendChild(grp);
       });

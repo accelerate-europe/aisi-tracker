@@ -3115,6 +3115,26 @@ DASH_COLUMNS = ("inst", "since", "op", "eur", "staff")
 WORLD_LEGEND = 'A dash means no institute yet. Under Known activity, "since" is the date of the earliest published work or joint testing we found.'
 
 
+def check_absence_uncited(soup) -> list[str]:
+    """Citations: an absence takes none. No citation follows a Not published mark, beside it or glued to it (sweep finding 22:
+    a Set-up row with no host put its form's citation after Not published)."""
+    errors, seen = [], 0
+    for node in soup.select(".missing"):
+        seen += 1
+        # The next node, past whitespace only, is a citation group; text or other content in between is a separate claim.
+        after = node.next_sibling
+        while after is not None and isinstance(after, str) and not after.strip():
+            after = after.next_sibling
+        glued = node.parent if node.parent and "cite-glue" in (node.parent.get("class") or []) else None
+        cited_after = after is not None and not isinstance(after, str) and "cites" in (after.get("class") or [])
+        if cited_after or (glued is not None and glued.select_one("a.cn") is not None):
+            where = node.find_parent(attrs={"data-state": True}) or node.find_parent(id=True)
+            errors.append(f"an absence carries a citation{' in ' + (where.get('data-state') or where.get('id')) if where else ''}: {node.parent.get_text(' ', strip=True)[:80]!r}")
+    if not seen:
+        errors.append("no Not published mark to check for a citation")
+    return errors
+
+
 def check_absence_wording(soup) -> list[str]:
     """Missing (owner, 4 Dec 2026): Not published carries no tip (Method defines it); the table's dash and Known activity
     are explained by one legend line under it, not by header tips; None found yet, None identified and a card's dash keep
@@ -4421,6 +4441,7 @@ def check_summary_data(html: str, data: dict) -> list[str]:
     errors.extend(check_figure_grades(soup, data))
     errors.extend(check_glyphs(soup))
     errors.extend(check_absence_wording(soup))
+    errors.extend(check_absence_uncited(soup))
     errors.extend(check_download_groups(soup, set()))
     updated = soup.select_one("#updated")
     version = soup.select_one('#updated a[href="#changes"]')
