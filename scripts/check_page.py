@@ -4313,7 +4313,8 @@ def check_news(soup, data: dict) -> list[str]:
         if text:
             for cites in text.select(".cites"):
                 cites.decompose()
-            parts = [item.get_text() for item in text.select(':scope > .meta-item')]
+            # Dates in our prose are joined by no-break spaces (prose(), sweep finding 13): compared word by word.
+            parts = [item.get_text().replace("\u00a0", " ") for item in text.select(':scope > .meta-item')]
             fallback_events = [(part, event) for part, event in zip(parts, group["timeline"]) if "news" not in event]
             errors += first_output_part_errors([part for part, _ in fallback_events], [event for _, event in fallback_events], data, group["jurisdiction"])
             if parts != [page_currency(line) for line in group["texts"]]:

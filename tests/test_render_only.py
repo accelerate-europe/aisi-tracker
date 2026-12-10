@@ -10,7 +10,7 @@ import pytest
 from bs4 import BeautifulSoup
 
 from scripts.check_page import GENERIC_PARTNER_HOW, PLURAL_PARTNER_HOW, expected_activity, page_currency, page_amount
-from page_helpers import and_join, currency_helpers
+from page_helpers import and_join, currency_helpers, dates_line
 
 PAGE = Path(__file__).resolve().parents[1] / "site/index.html"
 
@@ -781,7 +781,7 @@ def test_funding_descriptions_never_append_bracketed_periods(record, description
 
 def funding_record_tree(record, rates=()):
     source = PAGE.read_text()
-    helpers = source[source.index("  function fieldCitations("):source.index("  // Citations follow the last word;")]
+    helpers = dates_line(source) + source[source.index("  function fieldCitations("):source.index("  // Citations follow the last word;")]
     stub = """
 function el(tag, className, text) { return {tag, className:className||'', text:text||'', dataset:{}, children:[], appendChild(child){this.children.push(child); return child;}}; }
 const document={createTextNode:text=>el('text','',text)};
@@ -901,9 +901,9 @@ def test_all_real_funding_disclosures_separate_native_figures_from_source_statem
             assert statements[0]["tag"] == "details"
             assert statements[0]["children"][0]["text"] == "Source statement"
             assert not statements[0].get("open")
-            # Stored source wording survives; only currency symbols are normalised.
+            # Stored source wording survives; only currency symbols are normalised, and a date keeps to one line (prose()).
             statement = tree_text(statements[0]["children"][1])
-            assert statement == page_currency(normalised)
+            assert statement.replace("\u00a0", " ") == page_currency(normalised)
             assert " (" + (record.get("period") or "") + ")" not in statement
 
 

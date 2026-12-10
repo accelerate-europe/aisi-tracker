@@ -302,14 +302,16 @@ def test_generated_notes_render_three_paragraphs_and_a_closed_fold_without_citat
     tree = how_checked_tree(record)
     heading, *children = tree["how"]["children"]
     assert heading["text"] == "How we checked"
-    assert [p["text"] for p in children[:3]] == [
+    # Our own prose keeps a date on one line (prose(), sweep finding 13); the words are the generated note's.
+    assert "16\u00a0Oct\u00a02026" in children[0]["text"]
+    assert [p["text"].replace("\u00a0", " ") for p in children[:3]] == [
         "Last full check by 16 Oct 2026.",
         "Next check by 16 Nov 2026.",
         "On 3 November 2026 we searched NASK's site and the official journals in Polish and English, for information on head and budget.",
     ]
     fold = children[3]
     assert fold["tag"] == "details" and not fold.get("open")
-    assert [node_text(c) for c in fold["children"]] == [
+    assert [node_text(c).replace("\u00a0", " ") for c in fold["children"]] == [
         "2 earlier searches",
         "On 2 November 2026 we searched NASK's site and the official journals in Polish and English, for information on head and budget.",
         "On 1 November 2026 we searched NASK's site and the official journals in Polish and English, for information on head and budget.",

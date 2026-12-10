@@ -2177,10 +2177,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var line = el("span", "claim-text running-text"), entry = CLAIM_INDEX[c.id];
     var bound = entry && entry.excerpts.find(function (b) { return (b.excerpt.supports || []).indexOf(entry.pointer + "/text") >= 0; }); // exactly one text binding, checked by the producer
     var quoted = c.lead && /["“]([^"”]+)["”]/.exec(text);
-    if (!quoted || !bound) { line.textContent = nonbreakingDates(pageCurrency(text)); return line; }
-    line.appendChild(document.createTextNode(pageCurrency(text.slice(0, quoted.index))));
+    if (!quoted || !bound) { line.textContent = prose(text); return line; }
+    line.appendChild(document.createTextNode(prose(text.slice(0, quoted.index))));
     line.appendChild(quoteNode(bound.excerpt.gloss ? bound.excerpt.text : quoted[1], bound.excerpt.gloss ? quoted[1] : null));
-    line.appendChild(document.createTextNode(pageCurrency(text.slice(quoted.index + quoted[0].length))));
+    line.appendChild(document.createTextNode(prose(text.slice(quoted.index + quoted[0].length))));
     return line;
   }
   function claimBlock(c, cite, text, date, options) {
@@ -2218,10 +2218,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var leadText = lead ? lead.text.trim() : "";
     if (lead && rest.indexOf(leadText) >= 0) {
       var at = rest.indexOf(leadText), before = rest.slice(0, at).trim(), after = rest.slice(at + leadText.length).trim();
-      if (before) { var intro = el("p", "running-text", pageCurrency(before)); if (closestSources.length) intro.appendChild(cite(closestSources)); card.appendChild(intro); }
+      if (before) { var intro = el("p", "running-text", prose(before)); if (closestSources.length) intro.appendChild(cite(closestSources)); card.appendChild(intro); }
       card.appendChild(claimBlock(lead, cite));
-      if (after) card.appendChild(el("p", "small running-text", pageCurrency(after)));
-    } else { var finding = el("p", "running-text", pageCurrency(rest)); finding.appendChild(cite(fieldCitations(j, ["finding"]).concat(closestSources).filter(function (id, n, ids) { return ids.indexOf(id) === n; }))); card.appendChild(finding); }
+      if (after) card.appendChild(el("p", "small running-text", prose(after)));
+    } else { var finding = el("p", "running-text", prose(rest)); finding.appendChild(cite(fieldCitations(j, ["finding"]).concat(closestSources).filter(function (id, n, ids) { return ids.indexOf(id) === n; }))); card.appendChild(finding); }
     if (development) card.appendChild(claimBlock(development, cite, developmentSentence(development)));
   }
   function developmentSentence(c) { return "On " + fmtDate(c.date) + " " + c.act + ", which " + c.text.replace(/\.$/, "") + "."; } // summary pattern 3
@@ -2294,7 +2294,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // Value first, then its qualifiers on one ink line; citations follow the qualifiers.
   function qualified(value, qualifiers) {
     var box = el("span", "qualified"), line = el("span", "value-line");
-    line.appendChild(typeof value === "string" ? document.createTextNode(pageCurrency(value)) : value); box.appendChild(line);
+    line.appendChild(typeof value === "string" ? document.createTextNode(prose(value)) : value); box.appendChild(line);
     qualifiers = qualifiers.filter(Boolean).map(pageCurrency);
     if (qualifiers.length) { box.appendChild(document.createTextNode(" ")); var q = el("span", "small qualifiers"); q.appendChild(separated(qualifiers)); box.appendChild(q); }
     return box;
@@ -2354,6 +2354,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       return index % 2 ? part : part.replace(/\b([A-Z]{3}) (?=[\d~])/g, function (_, currency) { return pageAmount(currency, ""); });
     }).join("") : text;
   }
+  // Our own running prose (not quotations or titles): page currency symbols, and a date that does not break across lines (sweep finding 13).
+  function prose(text) { return typeof text === "string" ? nonbreakingDates(pageCurrency(text)) : text; }
   // Currencies with an ECB euro reference rate in the data; an amount in any other currency is shown in that currency only (rule: currency-rounding).
   var RATED = { EUR: true };
   var NO_RATE_NOTE = "no ECB euro rate";
@@ -2413,7 +2415,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var description = publishedFunding(item);
     if (!item.display.generated_description && item.description && description !== item.display.native_value) {
       var statement = el("details", "more quiet source-statement"); statement.appendChild(el("summary", null, "Source statement"));
-      var text = el("p", "running-text", pageCurrency(description)); text.appendChild(cite(fieldCitations(item, ["description"]))); statement.appendChild(text); record.appendChild(statement);
+      var text = el("p", "running-text", prose(description)); text.appendChild(cite(fieldCitations(item, ["description"]))); statement.appendChild(text); record.appendChild(statement);
     }
     if (parts.notes) { var metadata = el("p", "funding-metadata running-text"); metadata.appendChild(parts.notes); parts.notes.appendChild(cite(fieldCitations(item, ["notes"]))); record.appendChild(metadata); }
     return record;
@@ -2444,8 +2446,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var record = inst.display.funding_records[identity], line = el("span", "related-funding-item running-text"); line.dataset.fundingId = identity;
       // The source wording, led by the euro figure for an amount in another currency (rule currency-rounding).
       var stated = publishedFunding(record);
-      if (converted(record, record.display.value)) { var eur = shownAmount(record, record.display.value); var statesNative = stated && new RegExp("\\b" + record.currency + " \\d").test(stated); line.appendChild(el("span", "related-funding-eur", pageCurrency(statesNative ? eur.replace(/ \([^()]*\)$/, "") : eur))); if (stated) line.appendChild(document.createTextNode(": " + nonbreakingDates(pageCurrency(stated)))); } // the euro figure drops its bracket only when the source wording itself states the native amount (Korea's does not)
-      else line.appendChild(document.createTextNode(nonbreakingDates(pageCurrency(stated || record.display.value))));
+      if (converted(record, record.display.value)) { var eur = shownAmount(record, record.display.value); var statesNative = stated && new RegExp("\\b" + record.currency + " \\d").test(stated); line.appendChild(el("span", "related-funding-eur", pageCurrency(statesNative ? eur.replace(/ \([^()]*\)$/, "") : eur))); if (stated) line.appendChild(document.createTextNode(": " + prose(stated))); } // the euro figure drops its bracket only when the source wording itself states the native amount (Korea's does not)
+      else line.appendChild(document.createTextNode(prose(stated || record.display.value)));
       line.appendChild(cite(withRateCitations(publishedCitations(record), record, record.display.value), "Related funding")); box.appendChild(line);
     });
     return box;
@@ -2582,7 +2584,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // A body: its name with the original as its tooltip (principle: Naming), followed by roles outside the tooltip.
   function bodyItem(name, original, details, ids, cite, after) {
     var li = el("li"), line = el("span", "body-name running-text"), text = el("span", null, name); line.appendChild(text); li.appendChild(line);
-    var roles = after ? el("span", "body-roles", ": " + pageCurrency(after)) : null;
+    var roles = after ? el("span", "body-roles", ": " + prose(after)) : null;
     if (roles) line.appendChild(roles);
     details.filter(Boolean).forEach(function (text, n, all) { var d = el("span", "det running-text", pageCurrency(text)); li.appendChild(d); if (n === all.length - 1) d.appendChild(cite(ids)); });
     if (!details.filter(Boolean).length) (roles || line).appendChild(cite(ids));
@@ -2663,11 +2665,11 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var generated = (j.notes || "").split(/\n\s*\n/).map(function (text) { return text.trim(); }).filter(Boolean);
       if (!generated.length) return null;
       var block = el("div", "how"); block.appendChild(el("p", "gl", HOW_WORDS.title));
-      generated.slice(0, HOW_SHOWN).forEach(function (text) { block.appendChild(el("p", "running-text", pageCurrency(text))); });
+      generated.slice(0, HOW_SHOWN).forEach(function (text) { block.appendChild(el("p", "running-text", prose(text))); });
       if (generated.length > HOW_SHOWN) {
         var earlier = el("details", "more quiet how-earlier");
         earlier.appendChild(el("summary", null, HOW_WORDS.earlier(generated.length - HOW_SHOWN)));
-        generated.slice(HOW_SHOWN).forEach(function (text) { earlier.appendChild(el("p", "running-text", pageCurrency(text))); });
+        generated.slice(HOW_SHOWN).forEach(function (text) { earlier.appendChild(el("p", "running-text", prose(text))); });
         block.appendChild(earlier);
       }
       return block;
@@ -2680,7 +2682,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (langs) paragraphs.unshift("Searched in " + langs + ".");
     if (!paragraphs.length) return null;
     var box = el("div", "how"); box.appendChild(el("p", "gl", "How we checked"));
-    paragraphs.forEach(function (text) { box.appendChild(el("p", "running-text", pageCurrency(text))); });
+    paragraphs.forEach(function (text) { box.appendChild(el("p", "running-text", prose(text))); });
     box.lastElementChild.appendChild(cite(fieldCitations(j, ["notes"])));
     return box;
   }
@@ -2701,7 +2703,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       if (value == null || !(typeof value === "string" ? value : value.textContent).trim()) return null;
       var r = el("div", "row"), k = el("div", "k"); r.dataset.track = TRACK[label]; r.appendChild(k);
       if (label === "Known activity") k.appendChild(term(label, value.matches && (value.matches("[data-interval]") || value.querySelector("[data-interval]")) ? OPHELP_INTERVAL : OPHELP)); else k.textContent = SHOWN_LABEL[label] || label; // the value carries no tip; its label defines it (Tooltip cues)
-      var v = el("div", "v"); if (typeof value === "string") v.appendChild(document.createTextNode(nonbreakingDates(pageCurrency(value)))); else v.appendChild(value);
+      var v = el("div", "v"); if (typeof value === "string") v.appendChild(document.createTextNode(prose(value))); else v.appendChild(value);
       if (ids && ids.length) citeTarget(v).appendChild(cite(ids, label));
       r.appendChild(v); card.appendChild(r);
       return v;
@@ -2783,7 +2785,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     // each entry is used once, in order, and linked collects the sources linked.
     var fragment = document.createDocumentFragment(), rest = links.slice();
     quotedParts(text).forEach(function (part, index) {
-      if (!(index % 2)) { fragment.appendChild(document.createTextNode(pageCurrency(part))); return; }
+      if (!(index % 2)) { fragment.appendChild(document.createTextNode(prose(part))); return; }
       var title = part.slice(1, -1), k = rest.findIndex(function (l) { return l.title === title; }), link = k < 0 ? null : rest.splice(k, 1)[0], src = link && SOURCE_INDEX[link.source_id];
       if (!src) { fragment.appendChild(el("span", "source-title", part)); return; }
       var a = el("a", "standalone source-title", title); a.href = sourceHref(src); linked.push(link.source_id);
@@ -3616,7 +3618,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       box.appendChild(line);
       var rows = el("dl", "record-rows");
       function row(label, value, ids) {
-        var dd = el("dd"); dd.appendChild(typeof value === "string" ? document.createTextNode(nonbreakingDates(pageCurrency(value))) : value);
+        var dd = el("dd"); dd.appendChild(typeof value === "string" ? document.createTextNode(prose(value)) : value);
         if (ids && ids.length) citeTarget(dd).appendChild(cite(ids));
         rows.appendChild(el("dt", null, SHOWN_LABEL[label] || label)); rows.appendChild(dd);
         return dd;
@@ -4045,13 +4047,13 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         // The group heading already says "None identified": drop the repeated opening sentence.
         var summary = findingText(j);
         var first = firstSentence(summary);
-        top.appendChild(el("span", "find running-text", pageCurrency(first))); card.appendChild(top);
+        top.appendChild(el("span", "find running-text", prose(first))); card.appendChild(top);
         var rest = summary; // the open summary keeps only the name; the complete finding appears once beneath it
         foldClose(card);
         var order = SOURCE_ORDERS[j.id] = recordSources(j).filter(function (id, n, ids) { return S[id] && ids.indexOf(id) === n; }), roles = {}, cite = citations(S, order, roles);
         order.forEach(function (id) { roles[id] = []; });
         if ("claims" in j) migratedFinding(card, j, rest, cite);
-        else { card.appendChild(el("p", "running-text", pageCurrency(rest))); citeTarget(card.lastElementChild).appendChild(cite(fieldCitations(j, ["finding"]))); }
+        else { card.appendChild(el("p", "running-text", prose(rest))); citeTarget(card.lastElementChild).appendChild(cite(fieldCitations(j, ["finding"]))); }
         nonIdentifiedBodies(j, cite, m).forEach(function (group) { card.appendChild(group); });
         var how = howWeChecked(j, cite); if (how) card.appendChild(how);
         var foot = sourceFooter(j, m, order, S, roles, how); foot.appendChild(stateDownload(j, m)); card.appendChild(foot); // a mini card's download sits in its fold, never in the summary row
@@ -4880,7 +4882,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
               var record = fundingRecord(item, fundingCites);
               if (fu && item.id === fu.id) { record.insertBefore(budgetSummary, record.firstChild.nextSibling); budgetPlaced = true; } // after the value line
               if (item.coverage === "component") {
-                var component = el("p", "fund-component running-text", "Component: " + pageCurrency(publishedFunding(item))); component.appendChild(fundingCites(fieldCitations(item, ["description", "coverage"]))); record.insertBefore(component, record.firstChild);
+                var component = el("p", "fund-component running-text", "Component: " + prose(publishedFunding(item))); component.appendChild(fundingCites(fieldCitations(item, ["description", "coverage"]))); record.insertBefore(component, record.firstChild);
               }
               col.appendChild(record); return;
             }
@@ -4904,7 +4906,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
           if (pair[2] === "staff" && staffMarked && !staffPlaced) { col.insertBefore(staffMark, col.firstChild.nextSibling); staffPlaced = true; }
           if (!pair[1].length) col.appendChild(missing()); body.appendChild(col);
         });
-        if (kind === "staff" && i.staffing_profile) body.appendChild(el("p", "staffing-note running-text", pageCurrency(i.staffing_profile)));
+        if (kind === "staff" && i.staffing_profile) body.appendChild(el("p", "staffing-note running-text", prose(i.staffing_profile)));
         body.appendChild(sourcesBlock(fundOrder, S));
         if (m.repository) body.appendChild(correctionLink(j, m));
         // The other chart's records open in their own chart; the state's card is the full record (owner, 9 Dec 2026, "Sibling + card").
@@ -5082,7 +5084,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     function changeText(c) { return c.summary || c.changes.join(" "); }
     m.display.changelog.forEach(function (c) {
       var li = el("li"), head = el("div", "change-head"); head.appendChild(separated([el("span", null, c.version), dated(c.date)])); li.appendChild(head);
-      li.appendChild(el("p", "running-text", pageCurrency(changeText(c)))); $("changelog").appendChild(li);
+      li.appendChild(el("p", "running-text", prose(changeText(c)))); $("changelog").appendChild(li);
     });
     var latest = m.display.latest_change;
     // The collapsed row: version and date only; the notes are in the open list.

@@ -6,5 +6,11 @@ def and_join(source):
     return next(line for line in source.splitlines() if line.startswith("  function andJoin(")) + "\n"
 
 
+def dates_line(source):
+    """The page's nonbreakingDates, one line, which prose() calls."""
+    return next(line for line in source.splitlines() if line.startswith("  function nonbreakingDates(")) + "\n"
+
+
 def currency_helpers(source):
-    return source[source.index("  var PAGE_CURRENCY_SYMBOLS ="):source.index("  // Currencies with an ECB")]
+    """The page's currency helpers and prose(), with the nonbreakingDates line prose() calls."""
+    return dates_line(source) + source[source.index("  var PAGE_CURRENCY_SYMBOLS ="):source.index("  // Currencies with an ECB")]
