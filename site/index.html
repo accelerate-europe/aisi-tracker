@@ -589,6 +589,7 @@ main section.first { display: flex; flex-direction: column; gap: var(--sp-5); bo
 .region-head .rname { flex: 1; }
 .region-head:focus-visible .rname { text-decoration-line: underline; text-underline-offset: var(--underline-offset); }
 @media (hover: hover) { .region-head:hover .rname { text-decoration-line: underline; text-underline-offset: var(--underline-offset); } }
+.statusgroup > h3 .gcount { font: var(--type-meta); color: var(--muted); font-variant-numeric: tabular-nums; }
 .region-head .rcount { font: var(--type-meta); color: var(--muted); display: inline-flex; align-items: first baseline; gap: var(--sp-1); font-variant-numeric: tabular-nums; }
 .region-head .chev { flex: none; width: var(--sp-2); height: var(--sp-2); border-right: var(--rule) solid var(--muted); border-bottom: var(--rule) solid var(--muted); transform: rotate(45deg) translateY(calc(-1 * var(--sp-1) / 2)); align-self: first baseline; margin-inline: var(--sp-1); } /* the fold chevron: down when closed */
 .region.open .region-head .chev, .region-world .region-head[aria-pressed="true"] .chev { transform: rotate(-135deg); }
@@ -1190,6 +1191,8 @@ html[data-prerendered] :is(.scroll, .fn-scroll).fits thead { position: static; }
 }
 :is(table, .fund-item, .card, .updated, .srcs, #changelog), :is(table, .fund-item, .card, .updated, .srcs, #changelog) * { font-variant-numeric: tabular-nums; }
 /* Arrival: the tint lasts while the card is the target (class set by the script, so it survives the swap of the saved page; :target only until then, as history navigation leaves it stale); the fade is motion only. One ring when the card also has keyboard focus. */
+#world-rows tr.arrived { outline: none; } #world-rows tr.arrived > * { background-color: var(--highlight-fill); } /* Arrival: a table row reached from a map record */
+@media (forced-colors: active) { #world-rows tr.arrived { outline: var(--rule-strong) solid CanvasText; } }
 [data-prerendered] .card:target, .card.arrived { --underline-colour: currentColor; outline: none; background-color: var(--highlight-fill); box-shadow: 0 0 0 var(--sp-2) var(--highlight-fill); border-radius: var(--r-sm); }
 [data-prerendered] .cards .card:target > :is(.top, summary), .cards .card.arrived > :is(.top, summary) { background: linear-gradient(var(--highlight-fill), var(--highlight-fill)), var(--ground); } /* full and mini heads keep an opaque copy of their card's tint */
 @keyframes arrive { from { background-color: color-mix(in srgb, var(--ink) .4%, var(--highlight-fill)); } to { background-color: var(--highlight-fill); } } /* a brief, barely stronger neutral tint settling into the highlight; kept this quiet by the owner's choice (30 Nov 2026) */
@@ -2888,7 +2891,9 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   }
   function statusGroup(status, count) {
     var group = el("div", "statusgroup"), heading = el("h3"); group.dataset.status = status;
-    heading.appendChild(statusMark(status, LABEL[status] + " (" + count + ")"));
+    // Fold forms: a count reads "N noun" in muted ink, never in parentheses (sweep finding 25).
+    heading.appendChild(statusMark(status, LABEL[status])); heading.appendChild(document.createTextNode(" "));
+    heading.appendChild(el("span", "gcount", count + (count === 1 ? " state" : " states")));
     group.appendChild(heading); return group;
   }
   function anchor(id) { return "#c-" + id.toLowerCase(); }
@@ -4630,7 +4635,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       $("world-filter").value = j.name; sv = ""; wr.value = ""; draw();
       var row = document.querySelector('#world-rows tr[data-j="' + j.id + '"]'); if (!row) return;
       row.scrollIntoView({ block: "center" });
-      var name = row.querySelector("a, [tabindex]"); if (name) name.focus({ preventScroll: true });
+      // Arrival: the row itself takes focus and the tint, as a card does; its first link may be an institute's own site, and a
+      // state with no institute has none, so focus no longer goes to a link inside it (sweep finding 25).
+      [].forEach.call(document.querySelectorAll("#world-rows tr.arrived"), function (r) { r.classList.remove("arrived"); });
+      row.classList.add("arrived"); row.tabIndex = -1; row.focus({ preventScroll: true });
     }
     function draw() {
       hideTip();

@@ -2749,9 +2749,10 @@ def check_state_counts(soup, data: dict) -> list[str]:
     errors.extend(region_partition_errors(data))
     for group in soup.select(".statusgroup[data-status]"):
         shown = group.select(".card")
-        match = re.search(r"\((\d+)\)", group.select_one("h3").get_text())
-        if not match or int(match.group(1)) != len(shown):
-            errors.append(f"group {group['data-status']}: heading count differs from its {len(shown)} cards")
+        # Fold forms (sweep finding 25): the count reads "N states" in its own muted span, never in parentheses.
+        count, want = group.select_one("h3 .gcount"), f"{len(shown)} state{'' if len(shown) == 1 else 's'}"
+        if not count or count.get_text(strip=True) != want or "(" in group.select_one("h3").get_text():
+            errors.append(f"group {group['data-status']}: heading count is not '{want}' in its muted count")
         for card in shown:
             if card.get("data-j") == "EU" or any(j["id"] == card.get("data-j") and j["kind"] == "supranational" for j in jurisdictions):
                 errors.append(f"group {group['data-status']}: holds the EU, which is not a state")
@@ -7967,6 +7968,10 @@ def check_first_screen(page, data: dict, theme_invariant: bool = True) -> list[s
     page.wait_for_timeout(100)
     if not page.locator(f'#world-rows tr[data-j="{nocard["id"]}"]').is_visible() or not page.evaluate("() => { const r = document.querySelector('#world-scroll').getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }"):
         errors.append(f"record: the table link does not bring {nocard['id']}'s row into view")
+    # Arrival (sweep finding 25): the row itself takes focus and the tint, not a link inside it.
+    got = page.evaluate("() => { const a = document.activeElement; return [a.tagName, a.dataset.j || '', a.classList.contains('arrived')]; }")
+    if got != ["TR", nocard["id"], True]:
+        errors.append(f"record: the table link does not move focus to {nocard['id']}'s row (focus: {got})")
     page.fill("#world-filter", "")
     page.select_option("#world-status", "pos")
     page.evaluate("scrollTo(0, 0)")
