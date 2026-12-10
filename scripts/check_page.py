@@ -1079,6 +1079,23 @@ def mapless_controls(page, failed: bool) -> list[str]:
     shown = page.evaluate("() => [...document.querySelectorAll('table.world tbody tr')].filter(r => r.getClientRects().length).map(r => r.dataset.j)")
     if not shown or "FR" not in shown or len(shown) > 3:
         errors.append(f"the table filter 'fra' shows {shown}")
+    # Sweep finding 6: the table filter matches as the map search and palette do: an accented name typed without its
+    # accents, and an institute's former name, each find their state (cases taken from the page's data).
+    cases = page.evaluate(r"""async () => {
+      const d = await (await fetch('data/page.json')).json(), fold = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      const accented = d.jurisdictions.find(j => j.kind !== 'supranational' && fold(j.name) !== j.name.toLowerCase());
+      const inst = d.institutes.find(i => (i.names || []).some(n => ![i.name, i.short_name, i.acronym].includes(n.name)));
+      const former = inst && inst.names.find(n => ![inst.name, inst.short_name, inst.acronym].includes(n.name));
+      return [accented && [fold(accented.name), accented.id], former && [former.name, inst.jurisdiction_id]].filter(Boolean);
+    }""")
+    if len(cases) < 2:
+        errors.append(f"the table filter test found no accented state name or former institute name in the data: {cases}")
+    page.evaluate("""() => { for (const id of ['world-region', 'world-status']) { const s = document.getElementById(id); if (s && s.value) { s.value = ''; s.dispatchEvent(new Event('change')); } } }""")
+    for query, want in cases:
+        page.locator("#world-filter").fill(query)
+        shown = page.evaluate("() => [...document.querySelectorAll('table.world tbody tr')].filter(r => r.getClientRects().length).map(r => r.dataset.j)")
+        if want not in shown:
+            errors.append(f"the table filter {query!r} does not show {want} (shows {shown[:5]})")
     page.locator("#world-filter").fill("")
     return errors
 

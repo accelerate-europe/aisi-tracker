@@ -4638,7 +4638,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
                s: { name: sortKey(j.name), region: sortKey(regionOf(j) || null), status: sortKey(ORDER.length - 1 - ORDER.indexOf(j.status)), inst: sortKey(instLabel ? instLabel.textContent : null, false, true),
                     since: sortKey(since || null, false, na.since), op: sortKey(earliest, false, na.op), eur: sortKey(eur, !!btxt && !oneOffOnly(inst), na.budget), staff: sortKey(staff, !!stxt, na.staff), net: sortKey(net ? 1 : null, !net) },
                x: { since: since, operational: opv, budget: btxt || (inst ? MISSING : "Not applicable"), staff: stxt || (inst ? MISSING : "Not applicable"), network: net ? "member" : "" },
-               q: (j.name + " " + j.id + " " + regionOf(j) + " " + (inst ? DISPLAY_NAME[inst.id] + " " + inst.name + " " + inst.short_name + " " + (inst.acronym || "") : "")).toLowerCase() };
+               // matched as the map search and palette match: accents folded, former institute names included (sweep finding 6)
+               q: fold(j.name + " " + j.id + " " + regionOf(j) + " " + (inst ? DISPLAY_NAME[inst.id] + " " + inst.name + " " + inst.short_name + " " + (inst.acronym || "") + " " + (inst.names || []).map(function (n) { return n.name; }).join(" ") : "")) };
     });
     var ws = $("world-status"), wr = $("world-region");
     // Status select; "pos" (every status except none identified) is the default, "" shows all.
@@ -4672,7 +4673,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     }
     function draw() {
       hideTip();
-      var q = $("world-filter").value.trim().toLowerCase(), rv = wr.value;
+      var q = fold($("world-filter").value.trim()), rv = wr.value;
       wr.parentNode.classList.toggle("is-filtered", !!rv);
       wr.setAttribute("aria-label", "Region: " + (rv ? wr.options[wr.selectedIndex].textContent : "All regions"));
       var base = W.filter(function (r) { return (!q || r.q.indexOf(q) >= 0) && (!rv || (rv.slice(0, 2) === "c:" ? r.cont === rv.slice(2) : r.region === rv.slice(2))); });
