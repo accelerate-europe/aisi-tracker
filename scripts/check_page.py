@@ -6031,6 +6031,15 @@ PIN_NTH_JS = r"""async ([head, n]) => {
 }"""
 
 
+def pinned_cards_ink(page, head: str, first: int = 0) -> list[str]:
+    """Pin each card head in turn and check its painted edge; the first failure is enough."""
+    for n in range(first, page.evaluate("h => document.querySelectorAll(h).length", head)):
+        page.evaluate(PIN_NTH_JS, [head, n])
+        if painted := edge_strip_ink(page, head, n):
+            return [f"card {n + 1}: {painted}"]
+    return []
+
+
 def edge_strip_ink(page, head: str, n: int = 0) -> str | None:
     """The painted strip under a stuck group row's edge, over the nth head (pinned by the caller): an error when an ink
     line shows in it, or when that head cannot be checked."""
@@ -6041,9 +6050,9 @@ def edge_strip_ink(page, head: str, n: int = 0) -> str | None:
         return f"{head} #{n + 1}: too narrow to check its painted edge"
     png = page.screenshot(clip=found["clip"], animations="disabled", caret="hide")
     seen = page.evaluate(INK_RUNS_JS, [base64.b64encode(png).decode(), found["ink"]])
-    for n, run in enumerate(seen["runs"]):
+    for below, run in enumerate(seen["runs"], 1):
         if run > seen["width"] / 4:
-            return f"{head}: an ink line {run}px wide shows {n + 1}px below the group row's edge (painted, though laid out under the row)"
+            return f"{head}: an ink line {run}px wide shows {below}px below the group row's edge (painted, though laid out under the row)"
     return None
 
 
@@ -6093,12 +6102,15 @@ def check_sticky_edge_line(browser, base_url: str) -> list[str]:
                 if not found and (painted := edge_strip_ink(page, head)):
                     errors.append(f"sticky edge {width}: {painted}")
                 if not found and opener is None:  # every card in turn: each lies at its own fractional y
-                    for n in range(1, page.evaluate("h => document.querySelectorAll(h).length", head)):
-                        page.evaluate(PIN_NTH_JS, [head, n])
-                        if painted := edge_strip_ink(page, head, n):
-                            errors.append(f"sticky edge {width}: card {n + 1}: {painted}")
-                            break
+                    errors.extend(f"sticky edge {width} light: {e}" for e in pinned_cards_ink(page, head, first=1))
             errors.extend(f"heavy rules {width}: {e}" for e in page.evaluate(THEAD_HEAVY_RULE_JS))  # sweep finding 2
+            # The painted edge in the other themes: ink is light in dark mode, and forced colours drop the row's cover.
+            set_theme(page, "dark")
+            errors.extend(f"sticky edge {width} dark: {e}" for e in pinned_cards_ink(page, cases[0][0]))
+            set_theme(page, "light")
+            page.emulate_media(forced_colors="active")
+            errors.extend(f"sticky edge {width} forced colours: {e}" for e in pinned_cards_ink(page, cases[0][0]))
+            page.emulate_media(forced_colors="none")
         finally:
             page.close()
     return errors
