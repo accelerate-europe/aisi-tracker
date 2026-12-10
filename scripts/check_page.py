@@ -10052,6 +10052,21 @@ def check_fold_forms(page) -> list[str]:
       const closed = ref ? pseudo(ref, '::after').transform : null;
       const openLook = (() => { const d = document.createElement('details'); d.className = 'more'; d.open = true; d.innerHTML = '<summary>x</summary>'; document.body.appendChild(d);
         const t = pseudo(d.querySelector('summary'), '::after').transform; d.remove(); return t; })();
+      // No jump (sweep finding 11): the V's two strokes, moved by the computed transform about the box centre, are centred on the
+      // box in both looks, so opening a fold turns its chevron without moving it; and no chevron animates its turn.
+      // The painted V: the right and bottom strokes of the border box, inner corners included, moved by the computed transform
+      // about the box centre; its vertical centre must be the box centre in both looks, so it never moves when opened.
+      const vCentre = (t, side, stroke) => { const m = /matrix\\(([^)]*)\\)/.exec(t); if (!m) return null; const [, b, , d, , f] = m[1].split(',').map(Number);
+        const h = side / 2, ys = [[h, -h], [h, h], [-h, h], [h - stroke, -h], [-h, h - stroke]].map(([x, y]) => b * x + d * y + f); return (Math.min(...ys) + Math.max(...ys)) / 2; };
+      // The square's border box: transform percentages and the strokes' outer edges both use it.
+      const outer = st => parseFloat(st.width) + (st.boxSizing === 'content-box' ? parseFloat(st.borderLeftWidth) + parseFloat(st.borderRightWidth) : 0);
+      const refBox = ref && pseudo(ref, '::after'), side = refBox ? outer(refBox) : 0, stroke = refBox ? parseFloat(refBox.borderRightWidth) : 0;
+      const centres = [['closed', closed], ['open', openLook]].map(([look, t]) => [look, vCentre(t, side, stroke)]);
+      for (const [look, y] of centres)
+        if (y === null || Math.abs(y) > .5) err(`fold chevron ${look}: its V sits ${y === null ? 'unmeasured' : y.toFixed(1) + 'px'} off its box centre`);
+      if (centres.every(([, y]) => y !== null) && Math.abs(centres[0][1] - centres[1][1]) > .5) err(`fold chevron: its V moves ${(centres[1][1] - centres[0][1]).toFixed(1)}px when the fold opens`);
+      const regionChev = document.querySelector('.region-head .chev');
+      if (regionChev && getComputedStyle(regionChev).transitionDuration.split(',').some(v => parseFloat(v) > 0)) err('region chevron: it animates its turn; no chevron does');
       // Inline folds: the News list extensions.
       for (const id of ['developments-more', 'publications-more']) {
         const b = document.getElementById(id); if (!b || b.hidden) continue;
@@ -10143,7 +10158,11 @@ def whole_row_chevron_errors(page) -> list[str]:
         const paints = b.content !== 'none' && b.content !== 'normal' && b.display !== 'none' && b.visibility === 'visible' && parseFloat(b.opacity) > 0
           && parseFloat(b.width) > 0 && parseFloat(b.height) > 0
           && ((parseFloat(b.borderRightWidth) > 0 && b.borderRightStyle !== 'none' && ink(b.borderRightColor)) || (parseFloat(b.borderBottomWidth) > 0 && b.borderBottomStyle !== 'none' && ink(b.borderBottomColor)));
-        return { open: n.getAttribute('aria-expanded') === 'true', paints, content: b.content, w: parseFloat(b.width), angle: angle(b.transform),
+        // The V's centre, from the computed transform about the box centre; the box's top sits at the row's middle, so a V on the
+        // row's middle is half a box above the box centre, in both states (sweep finding 11: no jump).
+        const mt = /matrix\\(([^)]*)\\)/.exec(b.transform), side = parseFloat(b.width) + (b.boxSizing === 'content-box' ? parseFloat(b.borderLeftWidth) + parseFloat(b.borderRightWidth) : 0), stroke = parseFloat(b.borderRightWidth), hs = side / 2;
+        const lift = mt ? (() => { const [, bb, , dd, , ff] = mt[1].split(',').map(Number); const ys = [[hs, -hs], [hs, hs], [-hs, hs], [hs - stroke, -hs], [-hs, hs - stroke]].map(([x, y]) => bb * x + dd * y + ff); return (Math.min(...ys) + Math.max(...ys)) / 2 + hs; })() : null;
+        return { open: n.getAttribute('aria-expanded') === 'true', paints, content: b.content, w: parseFloat(b.width), angle: angle(b.transform), lift,
                  gap: r.right - parseFloat(b.right) - parseFloat(b.width) - Math.max(r.left, ...marks), end: parseFloat(b.right) }; }) };
     }"""
     errors = []
@@ -10170,6 +10189,8 @@ def whole_row_chevron_errors(page) -> list[str]:
                     return f"fold forms at {width}px: {name} row ({state}) has no chevron at its far right"
                 if row["angle"] != want:
                     return f"fold forms at {width}px: {name} row ({state}): its chevron turns {row['angle']} degrees, not the fold's {want}"
+                if row["lift"] is None or abs(row["lift"]) > 0.25:  # so closed and open differ by at most half a pixel
+                    return f"fold forms at {width}px: {name} row ({state}): its chevron sits {row['lift']}px off the row's middle, so it moves when the row opens"
                 if not row["gap"] >= 0:
                     return f"fold forms at {width}px: {name} row ({state}): its chevron overlaps its last mark"
                 return None

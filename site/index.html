@@ -214,6 +214,7 @@
   --reading-pad: var(--sp-3);
   --shadow-pop: 0 var(--rule-strong) var(--sp-2) var(--shadow-ink);
   --shadow-tip: 0 6px 24px var(--shadow-ink);
+  --chev-lift: calc(var(--sp-2) / -2.828427); /* Fold forms: the fold chevron's V centred on its box (side over 2 root 2) */
 }
 /* Custom properties accept unsupported functions, so guard the modern palette. */
 @supports (color: color-mix(in srgb, white, black)) {
@@ -420,10 +421,10 @@ footer .measure { font: var(--type-meta); padding-block: var(--sp-4) var(--sp-7)
 summary { cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }
 .more > summary { font: var(--type-label); display: flex; align-items: first baseline; gap: var(--sp-2); width: fit-content; min-height: var(--control); color: var(--ink); }
-.list-more::after, .more > summary::after, .quote > summary::after, .srcs > summary::after, .mini > summary::after, .selectwrap::after { content: ""; flex: none; width: var(--sp-2); height: var(--sp-2); border-right: var(--rule) solid var(--muted); border-bottom: var(--rule) solid var(--muted); transform: rotate(45deg) translateY(calc(-1 * var(--sp-1) / 2)); margin-left: var(--sp-1); margin-right: var(--sp-1); } /* the rotated square reaches past its box; the margin keeps it inside its control */
-details[open] > summary::after, .list-more[aria-expanded="true"]::after { transform: rotate(-135deg); }
-:is(.fn-phone-row, .fund-row)::before { content: ""; position: absolute; inset-inline-end: var(--sp-1); top: 50%; width: var(--sp-2); height: var(--sp-2); border-right: var(--rule) solid var(--muted); border-bottom: var(--rule) solid var(--muted); transform: translateY(-75%) rotate(45deg); pointer-events: none; } /* Folds: the whole-row chevron, at the far right in its own track (::after is the selection bar) */
-:is(.fn-phone-row, .fund-row)[aria-expanded="true"]::before { transform: translateY(-25%) rotate(-135deg); }
+.list-more::after, .more > summary::after, .quote > summary::after, .srcs > summary::after, .mini > summary::after, .selectwrap::after { content: ""; flex: none; width: var(--sp-2); height: var(--sp-2); border-right: var(--rule) solid var(--muted); border-bottom: var(--rule) solid var(--muted); transform: translateY(var(--chev-lift)) rotate(45deg); margin-left: var(--sp-1); margin-right: var(--sp-1); } /* the rotated square reaches past its box; the margin keeps it inside its control. Fold forms: the painted V (the two strokes, inner corners included) sits its content side over 2 root 2 from the box centre, below when closed and above when open; lifted and lowered by that (--chev-lift) it is centred both ways, so it does not move when opened, and it never animates (sweep finding 11) */
+details[open] > summary::after, .list-more[aria-expanded="true"]::after { transform: translateY(calc(-1 * var(--chev-lift))) rotate(-135deg); }
+:is(.fn-phone-row, .fund-row)::before { content: ""; position: absolute; inset-inline-end: var(--sp-1); top: 50%; width: var(--sp-2); height: var(--sp-2); border-right: var(--rule) solid var(--muted); border-bottom: var(--rule) solid var(--muted); transform: translateY(calc(-50% + var(--chev-lift))) rotate(45deg); pointer-events: none; } /* Folds: the whole-row chevron, at the far right in its own track (::after is the selection bar) */
+:is(.fn-phone-row, .fund-row)[aria-expanded="true"]::before { transform: translateY(calc(-50% - var(--chev-lift))) rotate(-135deg); } /* top: 50% less half the box, then the fold's lift */
 .list-more { font: var(--type-meta); color: var(--muted); display: flex; align-items: first baseline; gap: var(--sp-2); width: fit-content; min-height: var(--control); margin-top: var(--gap-row); padding: 0; background: none; border: 0; cursor: pointer; }
 .more[open] > summary { margin-bottom: var(--sp-4); }
 #changes-latest { flex: 1; min-width: 0; color: var(--muted); } /* the collapsed row: the muted count, version and date */
@@ -587,8 +588,8 @@ main section.first { display: flex; flex-direction: column; gap: var(--sp-5); bo
 @media (hover: hover) { .region-head:hover .rname { text-decoration-line: underline; text-underline-offset: var(--underline-offset); } }
 .statusgroup > h3 .gcount { font: var(--type-meta); color: var(--muted); font-variant-numeric: tabular-nums; }
 .region-head .rcount { font: var(--type-meta); color: var(--muted); display: inline-flex; align-items: first baseline; gap: var(--sp-1); font-variant-numeric: tabular-nums; }
-.region-head .chev { flex: none; width: var(--sp-2); height: var(--sp-2); border-right: var(--rule) solid var(--muted); border-bottom: var(--rule) solid var(--muted); transform: rotate(45deg) translateY(calc(-1 * var(--sp-1) / 2)); align-self: first baseline; margin-inline: var(--sp-1); } /* the fold chevron: down when closed */
-.region.open .region-head .chev, .region-world .region-head[aria-pressed="true"] .chev { transform: rotate(-135deg); }
+.region-head .chev { flex: none; box-sizing: content-box; width: var(--sp-2); height: var(--sp-2); border-right: var(--rule) solid var(--muted); border-bottom: var(--rule) solid var(--muted); transform: translateY(var(--chev-lift)) rotate(45deg); align-self: first baseline; margin-inline: var(--sp-1); } /* the fold chevron: down when closed */
+.region.open .region-head .chev, .region-world .region-head[aria-pressed="true"] .chev { transform: translateY(calc(-1 * var(--chev-lift))) rotate(-135deg); }
 .region-world:has(.region-head[aria-pressed="true"]) { --underline-colour: currentColor; background: var(--highlight-fill); box-shadow: inset var(--rule-strong) 0 var(--ink); }
 .region-brief { font: var(--type-meta); color: var(--ink); margin: calc(-1 * var(--sp-1)) 0 0; }
 .region-brief .linkbtn { color: var(--ink); }
@@ -1198,7 +1199,6 @@ html[data-prerendered] :is(.scroll, .fn-scroll).fits thead { position: static; }
 }
 @keyframes arrive { from { background-color: color-mix(in srgb, var(--ink) .4%, var(--highlight-fill)); } to { background-color: var(--highlight-fill); } } /* a brief, barely stronger neutral tint settling into the highlight; kept this quiet by the owner's choice (30 Nov 2026) */
 @media (prefers-reduced-motion: no-preference) {
-  .region-head .chev { transition: transform var(--motion-short) ease; }
   [data-prerendered] .card:target, .card.arrived { animation: arrive var(--motion-arrival) ease-out; }
 }
 html :is(a, summary, abbr.g, button.info, .cite-group, .linkbtn, .list-more, .popover button, .region-chips button, .view-switch button, .region-head, .pick, [data-tip][tabindex="0"], [aria-description][tabindex="0"]):not(.btn, .field, .wordmark):focus-visible {
