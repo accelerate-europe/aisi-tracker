@@ -268,8 +268,8 @@ a:where(:not(.wordmark)):focus-visible { text-decoration-color: currentColor; }
 @media (hover: hover) { .quiet-links :is(a:not(:has(> abbr.g:only-child)), .g):hover, .quiet-links a:hover > abbr.g:only-child { text-decoration-line: underline; } } /* a link that is one glossary term keeps only the term's dotted line, not two lines */
 :is(.correction, .popover a):focus-visible { color: var(--ink); text-decoration-line: underline; }
 @media (hover: hover) { :is(.correction, .popover a):hover { color: var(--ink); text-decoration-line: underline; } }
-a, abbr.g, .smark[tabindex], .missing[tabindex], .budget-amount[tabindex] { position: relative; } /* a focusable value mark is a tooltip control like a glossary term */
-a::before, .cite-group::before, abbr.g::before, .smark[tabindex]::before, .missing[tabindex]::before, .budget-amount[tabindex]::before { content: ""; position: absolute; inset-inline: 0; top: 50%; min-height: var(--hit); height: 100%; transform: translateY(-50%); }
+a, abbr.g { position: relative; } /* the anchor of the hit area below */
+a::before, .cite-group::before, abbr.g::before { content: ""; position: absolute; inset-inline: 0; top: 50%; min-height: var(--hit); height: 100%; transform: translateY(-50%); }
 /* Inline source links use their text boxes, so tight meta lines cannot steal clicks; the correction link has its own line (.source-after, one hit tall), so it keeps the full hit box. */
 :is(.srcs, .inline-links) a:not(.cn, .correction)::before { content: none; }
 :is(.srcs, .inline-links) li.title-only > a.standalone::before { content: ""; }
@@ -449,7 +449,6 @@ details[open] > summary::after, .list-more[aria-expanded="true"]::after { transf
 :where(:not(.cn, .cites, .cite-group, .cite-fallback)) { --cite-line: 1lh; } /* each element's own line height, computed there and inherited by citations */
 .cite-group::before, .cn::before { min-height: 0; height: max(1.2em, calc(var(--cite-line) * .8)); top: calc(50% + .4em); } /* four fifths of the surrounding line, so it never reaches adjacent lines; .cites raises the numeral by .4em, so undo that; 1.2em where @property is unsupported */ /* inline target: one surrounding line high (WCAG 2.5.8 inline exception), never covering adjacent lines */
 .cite-group:focus-visible, .cn:focus-visible { outline: none; }
-.cite-group:focus-visible::before, .cn:focus-visible::before { outline: var(--rule-strong) solid var(--focus); outline-offset: var(--sp-1); }
 @media print { .cite-group, #tip { display: none !important; } .cite-group + .cite-fallback { display: inline; } }
 abbr.g, a.g { display: inline; text-decoration: underline dotted var(--muted); text-underline-offset: .2em; cursor: help; }
 abbr.g.val { text-decoration: none; }
@@ -566,16 +565,14 @@ main section.first { display: flex; flex-direction: column; gap: var(--sp-5); bo
 .worldmap .land-in { fill: var(--map-land); }
 .worldmap .borders { fill: none; stroke: var(--map-border); stroke-width: .7; stroke-linejoin: round; }
 .worldmap .hit { fill: transparent; cursor: pointer; }
-.worldmap .lab { font: var(--map-label-weight) var(--map-label-size) var(--head); fill: var(--ink); paint-order: stroke; stroke: var(--ground); stroke-width: 3px; stroke-linejoin: round; cursor: pointer; }
-.worldmap .map-narrow .lab { font-size: var(--map-label-size-narrow); }
+.worldmap :is(.lab, .hl-name, .map-caption) { font: var(--map-label-weight) var(--map-label-size) var(--head); fill: var(--ink); paint-order: stroke; stroke: var(--ground); stroke-width: 3px; stroke-linejoin: round; } /* map text: labels, the highlighted name and the caption */
+.worldmap .map-narrow :is(.lab, .hl-name, .map-caption) { font-size: var(--map-label-size-narrow); }
+.worldmap .lab { cursor: pointer; }
 .worldmap .lab-leader { stroke: var(--muted); stroke-width: 1; pointer-events: none; }
 .dot-ground { fill: none; stroke: none; } /* hollow: the country shows through a mark's empty part (owner, 4 Dec 2026); None identified keeps its ring-sized ground for the 1.5px halo shared with swatches */
 .dot-ground.status-none-ground { stroke: var(--ground); stroke-width: 4; vector-effect: non-scaling-stroke; } /* half of 4px extends 1.5px beyond the 1px ring's outer edge, at every drawing scale */
 .hl-shape { fill: none; stroke: var(--ink); stroke-width: 1; stroke-opacity: .55; stroke-linejoin: round; } .hl-shape.strong { stroke-width: 1.6; stroke-opacity: 1; } /* the outline only: hover lighter than select */
-.worldmap .hl-name { font: var(--map-label-weight) var(--map-label-size) var(--head); fill: var(--ink); paint-order: stroke; stroke: var(--ground); stroke-width: 3px; stroke-linejoin: round; }
-.worldmap .map-narrow .hl-name { font-size: var(--map-label-size-narrow); }
-.worldmap .map-caption { font: var(--map-label-weight) var(--map-label-size) var(--head); fill: var(--ink); paint-order: stroke; stroke: var(--ground); stroke-width: 3px; stroke-linejoin: round; overflow-anchor: none; } /* the highlighted state and its status, lower left; never the scroll anchor, as emptying it would make the browser scroll the page mid-click */
-.worldmap .map-narrow .map-caption { font-size: var(--map-label-size-narrow); }
+.worldmap .map-caption { overflow-anchor: none; } /* the highlighted state and its status, lower left; never the scroll anchor, as emptying it would make the browser scroll the page mid-click */
 .worldmap .hl-under-temp, .worldmap .hl-under-sel { visibility: hidden; } /* the resting mark under its larger highlight, which is hollow too */
 .worldmap .hl-moved-temp, .worldmap .hl-moved-sel { opacity: 0; } /* a name drawn again beside a highlight; it keeps its pointer events, so the highlight does not flicker under the pointer */
 .tgt { fill: transparent; cursor: pointer; outline: none; }
@@ -672,7 +669,7 @@ main section.first { display: flex; flex-direction: column; gap: var(--sp-5); bo
 .meta-item { display: inline-block; baseline-source: first; max-width: 100%; white-space: normal; } /* one item of a dot-separated line: an atomic box, so lines break only between items; it wraps inside only when it alone is wider than its container, aligned by its first line */
 .meta-tail { white-space: nowrap; }
 .srcs { font: var(--type-meta); }
-.srcs ol { margin: var(--sp-2) 0 0; padding-left: var(--sp-5); display: flex; flex-direction: column; gap: var(--sp-2); color: var(--muted); }
+.srcs ol { margin: var(--sp-2) 0 0; display: flex; flex-direction: column; gap: var(--sp-2); color: var(--muted); }
 .srcs li { overflow-wrap: anywhere; }
 .srcs .role { font-style: italic; }
 .srcs .reread { display: block; } /* principle: Re-read line */
@@ -1008,7 +1005,7 @@ html[data-prerendered] :is(.scroll, .fn-scroll).fits thead { position: static; }
 .fund-bar { grid-column: 1; grid-row: 1; align-self: start; position: relative; display: block; width: 100%; height: var(--sp-3); margin-top: calc((var(--size-body) * var(--leading-body) - var(--sp-3)) / 2); background: var(--line); }
 .fund-bar:empty { background: transparent; }
 .bar-value, .key-swatch { background: var(--ink); }
-.bar-value { display: block; height: 100%; min-width: min(var(--bar-min), 100%); max-width: 100%; background: var(--ink); }
+.bar-value { display: block; height: 100%; min-width: min(var(--bar-min), 100%); max-width: 100%; }
 .fund-bar[data-value="0"] > .bar-value { min-width: 0; }
 /* Full ink gives announced amounts the solid bars' weight. A 16px square tile keeps each diagonal repeat on whole pixels at 1x and 2x, avoiding drift along long bars; its 2px horizontal gaps stay visible. */
 .bar-value.pending, .key-swatch.pending { background: repeating-linear-gradient(135deg, var(--ink) 0% 43.75%, var(--ground) 43.75% 50%) 0 0 / 16px 16px; }
@@ -1166,7 +1163,6 @@ html[data-prerendered] :is(.scroll, .fn-scroll).fits thead { position: static; }
   .panel .measure { padding-top: var(--sp-6); }
   .worldmap .map-wide { display: none; }
   .worldmap .map-narrow { display: block; }
-  .two, .fund-detail-body { grid-template-columns: minmax(0, 1fr); }
   .cards { --columns: 1; }
   .card-row > .card { display: flex; grid-row: auto; align-items: stretch; }
   .navtitle .long { display: none; }
@@ -1182,7 +1178,6 @@ html[data-prerendered] :is(.scroll, .fn-scroll).fits thead { position: static; }
   .card.mini > summary { flex-wrap: wrap; row-gap: 0; }
   .card.mini > summary .name { flex-basis: 100%; }
   .figures, .access, .setup { grid-template-columns: minmax(0, 1fr); }
-  .groups-long .group-list { columns: 1; }
   .dlist a { display: grid; grid-template-columns: var(--sp-3) minmax(0, 1fr) auto; gap: var(--sp-1) var(--sp-3); }
   .dlist a::before { grid-column: 1; grid-row: 1; }
   .dlist .dl-title { grid-column: 2; grid-row: 1; white-space: normal; }
@@ -1195,17 +1190,24 @@ html[data-prerendered] :is(.scroll, .fn-scroll).fits thead { position: static; }
 @media (forced-colors: active) { #world-rows tr.arrived { outline: var(--rule-strong) solid CanvasText; } }
 [data-prerendered] .card:target, .card.arrived { --underline-colour: currentColor; outline: none; background-color: var(--highlight-fill); box-shadow: 0 0 0 var(--sp-2) var(--highlight-fill); border-radius: var(--r-sm); }
 [data-prerendered] .cards .card:target > :is(.top, summary), .cards .card.arrived > :is(.top, summary) { background: linear-gradient(var(--highlight-fill), var(--highlight-fill)), var(--ground); } /* full and mini heads keep an opaque copy of their card's tint */
+/* Without color-mix the recessive tones fall back to their base colour (the palette's own guard is at :root). */
+@supports not (color: color-mix(in srgb, white, black)) {
+  .worldmap .land { fill: var(--map-land); }
+  .fn { --fn-hairline: var(--line); --fn-group-line: var(--line); --fn-tint: var(--highlight-fill); }
+  .fn-pip.fn-not_found { --fn-none: var(--muted); }
+}
 @keyframes arrive { from { background-color: color-mix(in srgb, var(--ink) .4%, var(--highlight-fill)); } to { background-color: var(--highlight-fill); } } /* a brief, barely stronger neutral tint settling into the highlight; kept this quiet by the owner's choice (30 Nov 2026) */
 @media (prefers-reduced-motion: no-preference) {
   .region-head .chev { transition: transform var(--motion-short) ease; }
   [data-prerendered] .card:target, .card.arrived { animation: arrive var(--motion-arrival) ease-out; }
 }
-html :is(a, summary, abbr.g, button.info, .cite-group, .linkbtn, .list-more, .popover button, .region-chips button, .view-switch button, .region-head, .pick, .smark[tabindex], .missing[tabindex], .budget-amount[tabindex], [data-tip][tabindex="0"], [aria-description][tabindex="0"]):not(.btn, .field, .wordmark):focus-visible {
+html :is(a, summary, abbr.g, button.info, .cite-group, .linkbtn, .list-more, .popover button, .region-chips button, .view-switch button, .region-head, .pick, [data-tip][tabindex="0"], [aria-description][tabindex="0"]):not(.btn, .field, .wordmark):focus-visible {
   outline: none; background-color: var(--highlight-fill); box-shadow: 0 0 0 var(--sp-1) var(--highlight-fill); border-radius: var(--r-sm);
   text-decoration: underline var(--rule-strong) var(--focus); text-underline-offset: var(--underline-offset);
 }
 html :is(.cn, .cite-group):focus-visible::before { outline: none; }
 html .region-chips button[aria-pressed]:not(.btn):focus-visible { text-decoration: none; }
+html :is(.secnav a.active, .group-nav a.active, .dlist a):not(.btn):focus-visible { text-decoration: none; } /* their own marker (the current line, the title's link colour) shows focus beside the tint; never a second underline */
 html .region-chips button[aria-pressed="true"]:not(.btn):focus-visible { box-shadow: inset 0 calc(var(--rule) - var(--rule-strong)) var(--ink), 0 var(--rule) var(--ink), 0 0 0 var(--sp-1) var(--highlight-fill); }
 html .view-switch button[aria-pressed="true"]:not(.btn):focus-visible { text-decoration: none; } /* the current marker stays below the focus tint */
 html :is(h2, h3)[tabindex="-1"] { width: fit-content; flex: 0 1 auto; } /* Arrival (10 Dec 2026, on the owner's note "slight inconsistency in highlighting"): a jumped-to heading's tint hugs its text, whatever sits beside it, as an inline heading's beside its (i) already did; never the column's width. Left-aligned, so nothing moves when it is set; a heading wrapped over lines stays as wide as its column; the map record's name no longer grows (space-between keeps its close button at the end). A jumped-to paragraph (Definition) keeps its measure's block */

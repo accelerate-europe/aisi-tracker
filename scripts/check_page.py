@@ -12933,6 +12933,32 @@ def shared_links(browser, base_url: str, dist: Path) -> list[str]:
                 line: c.textDecorationLine, inset: /inset/.test(c.boxShadow) }; }""")
             if not (look["visible"] and look["outline"] == "none" and look["tint"] and look["line"] == "none" and look["inset"] == (pressed == "true")):
                 errors.append(f"{scheme}: a focused {'selected' if pressed == 'true' else 'unselected'} region tab is not the tint {'with' if pressed == 'true' else 'without'} the selection underline: {look}")
+        # A link with its own marker (the current section's line, a download row's title colour) takes the tint and no second
+        # underline when focused (sweep finding 16).
+        page.keyboard.press("Shift")
+        looks = page.evaluate("() => {" + CONTRAST_JS + """
+          return ['.secnav a[href="#news"]', '.group-nav a', '.dlist a'].map(sel => {
+            const n = document.querySelector(sel); if (!n) return [sel, 'missing'];
+            const was = n.classList.contains('active'); if (!sel.startsWith('.dlist')) n.classList.add('active');
+            n.focus({ preventScroll: true }); const c = getComputedStyle(n);
+            const got = [sel, n.matches(':focus-visible'), rgb(c.backgroundColor).join() === rgb(token('--highlight-fill')).join(), c.textDecorationLine];
+            if (!was) n.classList.remove('active'); n.blur(); return got; }); }""")
+        for look in looks:
+            if look[1:] != [True, True, "none"]:
+                errors.append(f"{scheme}: a focused current or download link shows a second underline or no tint: {look}")
+    # In forced colours the tint is gone; the outline the forced-colours focus rule gives every link shows focus instead.
+    page.emulate_media(forced_colors="active")
+    page.keyboard.press("Shift")
+    looks = page.evaluate("""() => ['.secnav a[href="#news"]', '.group-nav a', '.dlist a'].map(sel => {
+      const n = document.querySelector(sel); if (!n) return [sel, 'missing'];
+      const was = n.classList.contains('active'); if (!sel.startsWith('.dlist')) n.classList.add('active');
+      n.focus({ preventScroll: true }); const c = getComputedStyle(n);
+      const got = [sel, n.matches(':focus-visible'), c.outlineStyle, parseFloat(c.outlineWidth) >= 2];
+      if (!was) n.classList.remove('active'); n.blur(); return got; })""")
+    page.emulate_media(forced_colors="none")
+    for look in looks:
+        if look[1:] != [True, "solid", True]:
+            errors.append(f"forced colours: a focused current or download link has no focus outline: {look}")
     # Without motion the jumped-to heading keeps the tint while focused and has no fade.
     page.emulate_media(reduced_motion="reduce")
     page.locator('.secnav a[href="#data"]').focus(timeout=5_000)
