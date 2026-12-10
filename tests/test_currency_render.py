@@ -47,7 +47,7 @@ const assert=require('node:assert/strict');
 function el(tag,cls,text){return {tag,className:cls||'',text:text||'',dataset:{},children:[],
   appendChild(n){this.children.push(n);return n;}};}
 const document={createTextNode:text=>el('text','',text)};
-const nonbreakingDates=t=>t, confTerms=t=>t, separated=parts=>el('span','',parts.join('; '));
+const nonbreakingDates=t=>t, confTerms=t=>t, separated=parts=>{const s=el('span'); parts.forEach((p,i)=>{ if (i) s.appendChild(el('text','','; ')); s.appendChild(typeof p==='string'?el('text','',p):p); }); return s;};
 const cite=()=>el('span','cites');
 const words=n=>n.text+n.children.map(words).join('');
 """ + helpers + """
@@ -59,7 +59,8 @@ assert.equal(shownAmount(record,record.display.value),'~EUR 5.0m (USD 10m)');
 const shownInst={display:{budget_not_compared:null}}, oneOffInst={display:{budget_not_compared:'one_off'}};
 assert.equal(budgetText(record,shownInst),'~EUR 5.0m (USD 10m); a year');
 assert.equal(budgetText(record,oneOffInst),'One-off only');
-assert.equal(words(budgetValue(record,oneOffInst)),'One-off only');  // a one-off sum is never a year's budget (display.budget_not_compared)
+assert.equal(words(budgetValue(record,oneOffInst)),'One-off only ~€5.0m (US$10m)');  // a one-off sum is never a year's budget: it follows beneath (owner, 10 Dec 2026)
+assert.equal(words(budgetValue({...record,display:{...record.display,cell_qualifiers:['one-off','FY2025 supplementary']}},oneOffInst)),'One-off only ~€5.0m (US$10m); FY2025 supplementary');  // the value already says one-off
 assert.equal(converted(record,'~EUR 5.0m (USD 10m)'),false);
 assert.equal(words(budgetValue(record,shownInst)),'~€5.0m (US$10m)');  // a cell never repeats its unit (display.cell_qualifiers)
 const inst={display:{related_funding_ids:['budget'],funding_records:{budget:record}}};

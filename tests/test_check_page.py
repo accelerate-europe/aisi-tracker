@@ -518,15 +518,22 @@ def test_every_browser_starts_without_a_session_bus(monkeypatch, tmp_path):
 
 
 def test_budget_oracle_rejects_wrong_id_and_missing_value_structure():
-    """Japan's only own figures are one-off sums, so its Budget reads One-off only with no figure (owner, 9 Dec 2026)."""
+    """Japan's only own figures are one-off sums, so its Budget reads One-off only, the sum on the line beneath (owner, 10 Dec 2026)."""
     data = {"jurisdictions": [{"id": "JP", "status": "established"}], "institutes": [{"id": "jp-aisi", "jurisdiction_id": "JP", "funding": []}]}
     identity = "funding-7d0b36a48cc65315865a6d6ec83ddeb6"
-    value = f'<span class="budget-value" data-funding-id="{identity}"><span class="budget-amount">One-off only</span></span>'
+    line = '<span class="small budget-qualifiers qualifiers budget-sum"><span class="meta-item"><span class="budget-amount">~EUR 52m (JPY 8.8bn)</span></span><span class="sep-gap"> </span><span class="meta-item">FY2025 supplementary</span></span>'
+    value = f'<span class="budget-value" data-funding-id="{identity}"><span class="value-line budget-one-off">One-off only</span> {line}</span>'
     html = f'<article class="card" data-j="JP"><div class="row" data-track="9"><div class="k">Budget</div><div class="v">{value}</div></div></article><table><tbody id="world-rows"><tr data-j="JP"><td data-col="budget">{value}</td></tr></tbody></table><div id="fund-rows"><div class="fund-list" data-kind="budget"><div class="fund-other-line">Not compared: <span class="fund-name" data-institute="jp-aisi" data-j="JP"><a href="#c-jp">Japan</a> (one-off amount)</span></div></div></div>'
+    html = check_page.page_currency(html)
     assert check_page.check_budget_output(html, data) == []
     assert any("wrong funding ID" in error for error in check_page.check_budget_output(html.replace(identity, "older-record"), data))
     figure = check_page.page_currency('<span class="budget-amount">~EUR 52m (JPY 8.8bn)</span><span class="budget-qualifiers"><span class="meta-item">one-off</span></span>')
-    assert any("must read 'One-off only'" in error for error in check_page.check_budget_output(html.replace('<span class="budget-amount">One-off only</span>', figure), data))
+    yearly = html.replace('<span class="value-line budget-one-off">One-off only</span> ' + check_page.page_currency(line), figure)
+    assert any("must read 'One-off only'" in error for error in check_page.check_budget_output(yearly, data))
+    for bad in (html.replace(check_page.page_currency(line), ""), html.replace("FY2025 supplementary", "one-off"),
+                html.replace('<span class="meta-item">FY2025', '<span class="meta-item">a</span><span class="meta-item">b</span><span class="meta-item">FY2025'),
+                html.replace("small budget-qualifiers", "budget-qualifiers")):
+        assert any("on the muted line beneath" in error for error in check_page.check_budget_output(bad, data)), bad
     # An institute with another own figure shows it, its amount and qualifiers apart, and never One-off only.
     gb = check_page.EXPECTED_BUDGET_IDS["gb-aisi"]
     data = {"jurisdictions": [{"id": "GB", "status": "planned"}], "institutes": [{"id": "gb-aisi", "jurisdiction_id": "GB", "funding": []}]}
@@ -534,7 +541,7 @@ def test_budget_oracle_rejects_wrong_id_and_missing_value_structure():
     html = f'<article class="card" data-j="GB"><div class="row" data-track="9"><div class="k">Budget</div><div class="v">{value}</div></div></article><table><tbody id="world-rows"><tr data-j="GB"><td data-col="budget">{value}</td></tr></tbody></table>'
     assert check_page.check_budget_output(html, data) == []
     assert any("separate amount and qualifiers" in error for error in check_page.check_budget_output(html.replace("budget-qualifiers", "removed"), data))
-    one_off = f'<span class="budget-value" data-funding-id="{gb}"><span class="budget-amount">One-off only</span></span>'
+    one_off = f'<span class="budget-value" data-funding-id="{gb}"><span class="value-line budget-one-off">One-off only</span> <span class="small budget-qualifiers qualifiers budget-sum"><span class="meta-item"><span class="budget-amount">~EUR 110m</span></span></span></span>'
     assert any("another own figure" in error for error in check_page.check_budget_output(html.replace(value, one_off), data))
 
 
@@ -2401,6 +2408,12 @@ def test_no_rate_amounts_stay_in_their_currency_and_say_why():
     note = f'<span class="small budget-qualifiers qualifiers"><span class="meta-item">{check_page.NO_RATE_NOTE}</span></span>'
     good = f'<span class="budget-value" data-funding-id="f-ke"><span class="budget-amount">KES 2.0bn</span> {note}</span>'
     assert check_page.check_no_rate_amounts(good, data) == []
+    # One-off only (owner, 10 Dec 2026): the sum leads the muted line beneath, and the note follows it there.
+    one_off = (f'<span class="budget-value" data-funding-id="f-ke"><span class="value-line budget-one-off">One-off only</span> <span class="small budget-qualifiers qualifiers budget-sum">'
+               f'<span class="meta-item"><span class="budget-amount">KES 2.0bn</span></span><span class="sep-gap"> </span><span class="meta-item">{check_page.NO_RATE_NOTE}</span></span></span>')
+    assert check_page.check_no_rate_amounts(one_off, data) == []
+    for bad in (one_off.replace(check_page.NO_RATE_NOTE, "no rate"), one_off.replace("small budget-qualifiers", "budget-qualifiers")):
+        assert any("muted qualifier" in e for e in check_page.check_no_rate_amounts(bad, data)), bad
     for bad in (good.replace(note, ""), good.replace("no ECB euro rate", "no rate"), good.replace('class="small budget-qualifiers qualifiers"', 'class="budget-qualifiers qualifiers"'),
                 good.replace('class="budget-amount"', 'class="budget-amount" data-tip="Shown in KES only" tabindex="0"'),
                 good.replace('<span class="meta-item">no ECB euro rate</span>', '<span class="meta-item">one-off</span><span class="meta-item">no ECB euro rate</span>')):

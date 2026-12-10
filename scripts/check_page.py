@@ -8410,11 +8410,7 @@ def check_no_rate_amounts(html, data: dict) -> list[str]:
             identity = record["id"]
             if record.get("eur_per_year_est") is not None or display.get("comparison_funding") == identity:
                 errors.append(f"{identity}: {currency} has no ECB rate, so the amount is never converted or compared")
-            amounts = soup.select(f'.funding-record[data-record-id="{identity}"] .budget-amount')
-            if institute["id"] not in EXPECTED_ONE_OFF_ONLY:  # a One-off only cell shows no amount (check_budget_output)
-                amounts += soup.select(f'.budget-value[data-funding-id="{identity}"] .budget-amount')
-            elif institute.get("status") != "established":
-                continue  # no opened record outside the Funding chart, so its one-off sum is in the downloads only (owner, 9 Dec 2026)
+            amounts = soup.select(f'.funding-record[data-record-id="{identity}"] .budget-amount, .budget-value[data-funding-id="{identity}"] .budget-amount')
             if not amounts:
                 errors.append(f"{identity}: {currency} amount is not shown")
             for amount in amounts:
@@ -8422,6 +8418,9 @@ def check_no_rate_amounts(html, data: dict) -> list[str]:
                     errors.append(f"{identity}: amount must be in {currency} only, got {amount.get_text()!r}")
                 qualifiers = amount.find_next_sibling(class_="qualifiers")
                 first = qualifiers.select_one(":scope > .meta-item") if qualifiers is not None else None
+                if amount.find_parent(class_="budget-sum"):  # One-off only: the sum leads its own qualifier line, the note next
+                    qualifiers = amount.find_parent(class_="budget-sum")
+                    first = next(iter(m for m in qualifiers.select(":scope > .meta-item") if not m.select_one(".budget-amount")), None)
                 if tip_of(amount) or amount.has_attr("tabindex") or first is None or first.get_text(strip=True) != NO_RATE_NOTE or "small" not in (qualifiers.get("class") or []):
                     errors.append(f"{identity}: {currency} amount must say in a muted qualifier beside it, in one element, that there is no ECB euro rate")
     return errors
@@ -8453,7 +8452,7 @@ def check_euro_amounts(html, data: dict) -> list[str]:
             expected_iso = expected_shown_funding_value(record, data)
             expected = page_currency(expected_iso)
             figures = soup.select(f'.funding-record[data-record-id="{identity}"] .budget-amount, .related-funding-item[data-funding-id="{identity}"] .related-funding-eur')
-            if identity != compared and institute["id"] not in EXPECTED_ONE_OFF_ONLY:  # a One-off only cell shows no amount
+            if identity != compared:
                 figures += soup.select(f'.budget-value[data-funding-id="{identity}"] .budget-amount')
             statement = expected_funding_statement(record) or record["currency"] + " " + money(record["amount"])
             states_native = re.search(r"\b" + re.escape(record["currency"]) + r" \d", statement)
@@ -10424,8 +10423,8 @@ EXPECTED_BUDGET_IDS = {
     "in-aisi": None, "ke-ai-safety-institute": "funding-b60809279d92488ebf5dcea4813d9da9",
 }
 # Hand-worked from the records: institutes whose only own budget figures are one-off sums. Their Budget cell reads
-# "One-off only", with no figure, since a one-off sum is never a year's budget (owner, 9 Dec 2026); the sum stays in the
-# opened record. Japan: the FY2024 and FY2025 supplementary allocations; Kenya: the 2026 proposal.
+# "One-off only", since a one-off sum is never a year's budget (owner, 9 Dec 2026), with the sum leading the muted
+# qualifier line beneath it, never "one-off" again (owner, 10 Dec 2026). Japan: the FY2024 and FY2025 supplementary allocations; Kenya: the 2026 proposal.
 ONE_OFF_ONLY_LABEL = "One-off only"
 EXPECTED_ONE_OFF_ONLY = {"jp-aisi", "ke-ai-safety-institute"}
 
@@ -10459,12 +10458,17 @@ def check_budget_output(html, data, expected=None):
                 words = copy.deepcopy(selected) if selected else None
                 for cites in words.select(".cites") if words else []:
                     cites.decompose()
-                if words is None or words.get_text(" ", strip=True) != ONE_OFF_ONLY_LABEL:
-                    errors.append(f"{jid}: {view} Budget must read {ONE_OFF_ONLY_LABEL!r}, with no figure or qualifiers: its only figure is a one-off sum")
+                lead = words.select_one(":scope > .value-line") if words else None
+                line = words.select_one(":scope > .budget-sum.qualifiers.small") if words else None
+                items = [m.get_text(" ", strip=True) for m in line.select(":scope > .meta-item")] if line else []
+                if lead is None or lead.get_text(" ", strip=True) != ONE_OFF_ONLY_LABEL or words.select_one(":scope > .budget-amount"):
+                    errors.append(f"{jid}: {view} Budget must read {ONE_OFF_ONLY_LABEL!r}, never as a yearly figure: its only figure is a one-off sum")
+                if line is None or not line.select_one(":scope > .meta-item:first-child > .budget-amount") or len(items) > 3 or "one-off" in items[1:]:
+                    errors.append(f"{jid}: {view} Budget must give the one-off sum, then at most two qualifiers but not \"one-off\", on the muted line beneath {ONE_OFF_ONLY_LABEL!r}")
             else:
                 if selected and (not selected.select_one(".budget-amount") or not selected.select_one(".budget-qualifiers")):
                     errors.append(f"{jid}: {view} Budget must separate amount and qualifiers")
-                if selected and selected.get_text(" ", strip=True) == ONE_OFF_ONLY_LABEL:
+                if selected and (selected.get_text(" ", strip=True) == ONE_OFF_ONLY_LABEL or selected.select_one(".budget-sum")):
                     errors.append(f"{jid}: {view} Budget reads {ONE_OFF_ONLY_LABEL!r}, but the institute has another own figure")
         if card and any(row.get("coverage") == "not_institute_specific" for row in institute.get("funding", [])):
             if not card.select_one(f'.row[data-track="{CARD_TRACKS["Related funding"]}"]'):

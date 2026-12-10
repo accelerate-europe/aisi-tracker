@@ -279,7 +279,7 @@ NO_RATE_NOTE = "no ECB euro rate"
 
 # Why a shown Budget has no bar in the Funding chart, one rule for the card, map record and table cell, the chart's
 # Not compared line and the figures note. A one-off sum is never converted to a yearly figure, so it comes first: its
-# cell reads "One-off only" with no figure, and the sum stays in the opened record (owner, 9 Dec 2026). None when the
+# cell reads "One-off only" with the sum on the line beneath, never as a yearly figure (owner, 10 Dec 2026). None when the
 # Budget is the compared figure or there is no Budget.
 NOT_COMPARED_REASONS = ("one_off", "no_rate", "proposal", "other")
 
