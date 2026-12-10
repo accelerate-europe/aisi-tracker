@@ -471,7 +471,7 @@ abbr.g.val { text-decoration: none; }
 .status-ring { fill: none; stroke: var(--edge); stroke-width: 1.5; }
 .status-none { fill: none; stroke: var(--st-none-edge); stroke-width: 1; }
 .status-fill, .status-ring, .status-none { vector-effect: non-scaling-stroke; }
-@media print { .sw, .worldmap { print-color-adjust: exact; } }
+@media print { .sw, .worldmap, .fn-mark, .fn-table td[data-value="not_coded"]::before { print-color-adjust: exact; } } /* marks drawn by a background survive printing without backgrounds (sweep finding 20) */
 @media (forced-colors: active) {
   .sw, .worldmap { --st-est: CanvasText; --st-est-edge: CanvasText; --edge: CanvasText; --st-none-edge: CanvasText; --ground: Canvas; }
   .sw svg, .worldmap :is(.status-fill, .status-level, .status-ring, .status-none, .dot-ground) { forced-color-adjust: none; }

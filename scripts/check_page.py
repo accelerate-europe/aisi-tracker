@@ -6263,6 +6263,17 @@ def check_panel_tips(browser, base_url: str) -> list[str]:
           .map(l => l.tagName + (l.id ? '#' + l.id : '') + '.' + [...l.classList].join('.')).filter((v, i, a) => a.indexOf(v) === i).slice(0, 5)""")
         if bare:
             errors.append(f"panel tips: lists without markers lack role=list: {bare}")
+        # Sweep finding 20: in print, a small mark whose meaning is its background (status swatch, Functions mark) keeps it
+        # when the browser prints without backgrounds (the default).
+        page.emulate_media(media="print")
+        lost = page.evaluate("""() => [...document.querySelectorAll('body *:not(input, select, textarea)')].filter(e => {
+            const s = getComputedStyle(e), r = e.getBoundingClientRect();
+            return r.width > 0 && r.width <= 20 && r.height <= 20 && !e.textContent.trim() && !e.querySelector('svg, img')
+              && (s.backgroundColor !== 'rgba(0, 0, 0, 0)' || s.backgroundImage !== 'none') && s.printColorAdjust !== 'exact';
+          }).map(e => e.tagName + '.' + [...e.classList].join('.')).filter((v, i, a) => a.indexOf(v) === i).slice(0, 6)""")
+        page.emulate_media(media="screen")
+        if lost:
+            errors.append(f"panel tips: marks drawn by a background vanish in print: {lost}")
         raw = page.evaluate("() => [...document.querySelectorAll('.fn-detail [title]')].filter(n => n.title && !n.dataset.tip && n.getAttribute('aria-description') !== n.title).map(n => n.tagName + '.' + n.className).slice(0, 3)")
         if raw:
             errors.append(f"panel tips: a Functions panel keeps native title tooltips the page did not take over: {raw}")
