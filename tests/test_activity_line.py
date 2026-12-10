@@ -50,6 +50,7 @@ function separated(parts){const n=el('span');parts.forEach(p=>n.appendChild(type
 function statusSince(j){return j.status+' '+j.status_since;}
 function statusConfidence(){return 'Medium confidence';}
 function intervalQualifier(t){return {text:t};}
+function advisory(j){return (j.display||{}).advisory;}
 function fieldCitations(j, fields){return fields[0]==='text'?(j.citations||{}).text||[]:j.status_sources||[];}
 const LABEL={established:'Established',planned:'Planned',proposed:'Proposed',exploring:'Exploring',none_identified:'None identified'};
 """
@@ -65,7 +66,9 @@ def render_cards(data):
     join = next(line for line in source.splitlines() if line.startswith("  function andJoin("))
     join += "\n" + next(line for line in source.splitlines() if line.startswith("  function closestBodyInSummary("))
     bodies = source[source.index("  var ROLE_ORDER ="):source.index("  // Research notes in one muted block.")]
-    start = source.index("      if (j.status_since) {", source.index("  function instituteCard("))
+    qualifiers = source.index("  function statusQualifiers(")
+    helpers += source[qualifiers:source.index("\n  }\n", qualifiers) + 5]
+    start = source.index("      var gap = j.status_since ? inst.display.intervals.status_since", source.index("  function instituteCard("))
     status = source[start:source.index("      var fields = instituteFields(", start)]
     script = DOM + words + helpers + join + bodies + "\nconst data=" + json.dumps(data) + ";\n" + """
 const m=data.dataset,I=Object.fromEntries(data.institutes.map(i=>[i.id,i]));
