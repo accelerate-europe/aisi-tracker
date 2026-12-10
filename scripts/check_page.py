@@ -10,6 +10,7 @@ when Playwright's Chromium is missing, so callers can tell "not run" from "passe
 """
 
 import argparse
+import base64
 import calendar
 import copy
 import csv
@@ -5991,6 +5992,61 @@ STICKY_EDGE_JS = r"""async head => {
 }"""
 
 
+# Lines (owner, 9 Dec 2026, heavy rules): what is painted, not only laid out. A pinned head's line can sit wholly under
+# the group row in layout yet show a pixel row below its edge, where the head lies at a fractional y and paint snaps it
+# (a card's opening rule at 1000px, beside the tab marker). The 3px strip under the row's edge is screenshotted and
+# decoded here: no ink run wider than a quarter of the head may show in it.
+EDGE_STRIP_JS = r"""([head, n]) => {
+  const row = document.querySelector('.group-nav.stuck'); if (!row) return {error: 'no stuck group row'};
+  const r = row.getBoundingClientRect(), h = document.querySelectorAll(head)[n];  // the head the caller pinned
+  if (!h || Math.abs(h.getBoundingClientRect().top - r.bottom) > 1) return {error: 'not pinned at the group row'};
+  const t = h.getBoundingClientRect();
+  const probe = document.body.appendChild(document.createElement('i')); probe.style.color = 'var(--ink)';
+  const ink = getComputedStyle(probe).color; probe.remove();
+  const x = Math.ceil(Math.max(t.left, r.left)), right = Math.floor(Math.min(t.right, r.right));
+  return {clip: {x, y: Math.ceil(r.bottom), width: right - x, height: 3}, ink};
+}"""
+INK_RUNS_JS = r"""async ([png, ink]) => {
+  const img = new Image(); img.src = 'data:image/png;base64,' + png; await img.decode();
+  const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+  const g = c.getContext('2d'); g.drawImage(img, 0, 0);
+  const want = ink.match(/[\d.]+/g).map(Number), data = g.getImageData(0, 0, c.width, c.height).data, runs = [];
+  for (let y = 0; y < c.height; y++) {
+    let run = 0, best = 0;
+    for (let x = 0; x < c.width; x++) {
+      const i = (y * c.width + x) * 4, near = Math.abs(data[i] - want[0]) + Math.abs(data[i + 1] - want[1]) + Math.abs(data[i + 2] - want[2]) < 60;
+      run = near ? run + 1 : 0; best = Math.max(best, run);
+    }
+    runs.push(best);
+  }
+  return {width: c.width, runs};
+}"""
+
+PIN_NTH_JS = r"""async ([head, n]) => {
+  const settle = () => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+  const box = document.querySelectorAll(head)[n].parentElement;
+  scrollBy(0, box.getBoundingClientRect().top); await settle();
+  const row = document.querySelector('.group-nav.stuck'); if (!row) return;
+  scrollBy(0, box.getBoundingClientRect().top - row.getBoundingClientRect().bottom + 120); await settle();
+}"""
+
+
+def edge_strip_ink(page, head: str, n: int = 0) -> str | None:
+    """The painted strip under a stuck group row's edge, over the nth head (pinned by the caller): an error when an ink
+    line shows in it, or when that head cannot be checked."""
+    found = page.evaluate(EDGE_STRIP_JS, [head, n])
+    if "error" in found:
+        return f"{head} #{n + 1}: {found['error']}, so its painted edge was not checked"
+    if found["clip"]["width"] < 8:
+        return f"{head} #{n + 1}: too narrow to check its painted edge"
+    png = page.screenshot(clip=found["clip"], animations="disabled", caret="hide")
+    seen = page.evaluate(INK_RUNS_JS, [base64.b64encode(png).decode(), found["ink"]])
+    for n, run in enumerate(seen["runs"]):
+        if run > seen["width"] / 4:
+            return f"{head}: an ink line {run}px wide shows {n + 1}px below the group row's edge (painted, though laid out under the row)"
+    return None
+
+
 # Lines (owner, 9 Dec 2026, heavy rules): no table head draws a heavy rule (--rule-strong or more), so a pinned head never
 # stacks one under the section bar's marker (sweep finding 2). The general list of allowed heavy rules is owed (round 3).
 THEAD_HEAVY_RULE_JS = r"""() => {
@@ -6017,9 +6073,10 @@ THEAD_HEAVY_RULE_JS = r"""() => {
 
 
 def check_sticky_edge_line(browser, base_url: str) -> list[str]:
-    """Lines: one line at a stuck group row's edge, whichever reading head is pinned under it, at 1440 and 390."""
+    """Lines: one line at a stuck group row's edge, whichever reading head is pinned under it, at 1440, 1000 and 390 (the
+    page's layouts; 1000 is where a card's opening rule showed a pixel row below the edge)."""
     errors = []
-    for width in (1440, 390):
+    for width in (1440, 1000, 390):
         page = browser.new_page(viewport={"width": width, "height": 900})
         try:
             hydrated(page, base_url, fn_view="default")
@@ -6033,6 +6090,14 @@ def check_sticky_edge_line(browser, base_url: str) -> list[str]:
                 layout_settled(page)
                 found = page.evaluate(STICKY_EDGE_JS, head)
                 errors.extend(f"sticky edge {width}: {e}" for e in found)
+                if not found and (painted := edge_strip_ink(page, head)):
+                    errors.append(f"sticky edge {width}: {painted}")
+                if not found and opener is None:  # every card in turn: each lies at its own fractional y
+                    for n in range(1, page.evaluate("h => document.querySelectorAll(h).length", head)):
+                        page.evaluate(PIN_NTH_JS, [head, n])
+                        if painted := edge_strip_ink(page, head, n):
+                            errors.append(f"sticky edge {width}: card {n + 1}: {painted}")
+                            break
             errors.extend(f"heavy rules {width}: {e}" for e in page.evaluate(THEAD_HEAVY_RULE_JS))  # sweep finding 2
         finally:
             page.close()
