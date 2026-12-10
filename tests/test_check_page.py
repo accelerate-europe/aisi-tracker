@@ -622,7 +622,7 @@ def funding_rows_case():
             '<div class="fund-other"></div>' + missing_line(("xx", "yy")) + '</div>'
             '<div class="fund-list" data-kind="staff"><div class="fund-staff-head"><h3>Staff</h3></div><ul class="fund-chart-rows">'
             '<li class="fund-item" data-j="XX" data-institute="xx">' + opener("xx")
-            + '<div class="fund-measure fund-staff"><div class="fund-bar"><span class="bar-value"></span></div><div class="fund-value"><span class="fund-figure"><strong><abbr class="g val" tabindex="0" aria-description="As at Oct 2026, at least.">140+</abbr></strong></span></div></div></li></ul>'
+            + '<div class="fund-measure fund-staff"><div class="fund-bar"><span class="bar-value"></span></div><div class="fund-value"><span class="fund-figure"><strong><abbr class="g val" tabindex="0" aria-description="Staff (Oct 2026), at least.">140+</abbr></strong></span></div></div></li></ul>'
             '<div class="fund-other"></div>' + missing_line(("yy",)) + '</div>'
             '<div id="fund-records">' + ''.join(f'<details class="fund-detail" data-institute="{iid}" data-chart="{chart}" id="{chart}-records-{iid}"><summary>{label}</summary></details>' for iid in ("xx", "yy") for chart, label in (("budget", "Budget records"), ("staff", "Staff records")))
             + '</div></div><a id="funding-download" href="data/funding.csv" download data-tip="Staff records are in staff.csv">Funding CSV</a>')
@@ -693,11 +693,11 @@ def test_funding_row_mutants_cannot_drop_coverage_or_qualifications(funding_rows
     elif mutation == 'staff-date':
         data["institutes"][0]["staff"][0].pop("as_of")
     elif mutation == 'staff-bound':
-        row.select_one(".fund-figure abbr")["aria-description"] = "As at Oct 2026."
+        row.select_one(".fund-figure abbr")["aria-description"] = "Staff (Oct 2026)."
     elif mutation == 'missing-list':
         soup.select_one('.fund-list[data-kind="budget"] .fund-missing-line .fund-name').extract()
     elif mutation == 'partial-clause':
-        row.select_one(".fund-figure abbr")["aria-description"] = "As at, at least."
+        row.select_one(".fund-figure abbr")["aria-description"] = "Staff, at least."
     elif mutation == 'duplicate-records':
         detail = soup.select_one(".fund-detail")
         detail.insert_after(BeautifulSoup(str(detail), "html.parser"))

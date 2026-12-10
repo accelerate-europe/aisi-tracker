@@ -4759,7 +4759,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       return years ? (years.start.slice(0, 4) === years.end.slice(0, 4) ? years.start.slice(0, 4) : fmtDate(years.start) + " to " + fmtDate(years.end)) : "";
     }
     function fundExplanation(record, kind) {
-      if (kind === "staff") return ["As at " + fmtDate(record.as_of), staffBound(record)].filter(Boolean).join(", ") + ".";
+      if (kind === "staff") return ["Staff (" + fmtDate(record.as_of) + ")", staffBound(record)].filter(Boolean).join(", ") + "."; // the date in brackets, as on the cards (sweep finding 23)
       var period = fundPeriod(record), bound = {about: "about", at_least: "at least", at_most: "up to", more_than: "more than", less_than: "less than", nearly: "nearly"}[record.amount_qualifier];
       return ["A year", record.annual_basis_code === "period_mean" ? "average over " + period : period, bound, record.commitment].filter(Boolean).join(", ") + ".";
     }

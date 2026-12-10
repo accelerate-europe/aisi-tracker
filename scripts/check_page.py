@@ -10959,7 +10959,7 @@ def check_funding_outside(html, data: dict, *, saved: bool = False) -> list[str]
                     bound = {"about": "about", "at_least": "at least", "at_most": "up to", "more_than": "more than", "less_than": "less than", "nearly": "nearly"}.get(total.get("total_qualifier"))
                     if bound and bound not in description:
                         errors.append(f"{iid}: Staff bound {bound!r} must be stated in words")
-                    if not description.startswith("As at " + expected_date(total["as_of"])):
+                    if not description.startswith("Staff (" + expected_date(total["as_of"]) + ")"):
                         errors.append(f"{iid}: Staff explanation needs its recorded date")
                     if text != expected_staff_total(total):
                         errors.append(f"{iid}: Staff figure must retain its count and bound markers")

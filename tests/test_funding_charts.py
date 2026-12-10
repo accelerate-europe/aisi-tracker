@@ -258,5 +258,5 @@ const term=(value,description)=>({value,description});
 """ + helper + f"""
 const figure=fundFigure({json.dumps(record)},'staff');
 assert.equal(figure.value,{json.dumps(value)});
-assert.equal(figure.description,{json.dumps("As at 12 Oct 2026" + words + ".")});
+assert.equal(figure.description,{json.dumps("Staff (12 Oct 2026)" + words + ".")});
 """)
