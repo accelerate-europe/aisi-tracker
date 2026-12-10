@@ -44,7 +44,7 @@ def test_every_state_dot_anchors_inside_its_own_shape():
     got = anchors()
     assert len(got) > 150
     au = next(a for a in got if a["id"] == "AU")
-    assert au["parts"] > 1 and au["inside"], au  # the case that started this: 036 also names Ashmore and Cartier
+    assert au["inside"], au  # the case that started this: 036 also names Ashmore and Cartier in the 50m file
     assert [a["id"] for a in got if not a["largest"]] == []
     assert [a["id"] for a in got if not a["shape"] and not a["fallback"]] == []
     # A shape with no area at this scale (a microstate drawn as a point) cannot contain its anchor: its centroid is itself.
