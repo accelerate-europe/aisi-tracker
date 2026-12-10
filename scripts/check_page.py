@@ -6081,6 +6081,63 @@ THEAD_HEAVY_RULE_JS = r"""() => {
 }"""
 
 
+# Arrival (10 Dec 2026, on the owner's note): a jumped-to heading's tint hugs its text, the same for a heading alone on its line and one
+# beside its (i). The tint is the focused element's own box (background), so its width must equal its text's.
+ARRIVAL_HREFS_JS = r"""() => {
+  const hrefs = [...new Set([...document.querySelectorAll('a[href^="#"]')].map(a => a.getAttribute('href')))]
+    .filter(h => h.length > 1 && document.getElementById(h.slice(1)));
+  return hrefs;
+}"""
+ARRIVAL_BOX_JS = r"""() => {
+  const n = document.activeElement;
+  if (!n || !n.matches('h2, h3') || n.classList.contains('vh')) return null;  // a paragraph keeps its measure's block
+  const box = n.getBoundingClientRect(), text = document.createRange(); text.selectNodeContents(n);
+  // A heading wrapped over lines keeps one rectangle (block) as wide as its column; only a one-line heading can hug.
+  const lines = new Set([...text.getClientRects()].filter(r => r.width > 0).map(r => Math.round(r.top))).size;
+  return {id: n.id, tag: n.tagName, box: box.width, text: lines > 1 ? box.width : text.getBoundingClientRect().width};
+}"""
+
+
+def check_arrival_tint_width(browser, base_url: str) -> list[str]:
+    """Arrival: every one-line heading a jump lands on takes a tint as wide as its text, at 1440, 1000 and 390."""
+    errors = []
+    for width in (1440, 1000, 390):
+        page = browser.new_page(viewport={"width": width, "height": 900})
+        try:
+            hydrated(page, base_url)
+            page.evaluate("document.fonts.ready")
+            seen = set()
+            for href in page.evaluate(ARRIVAL_HREFS_JS):
+                page.evaluate("h => { history.replaceState(null, '', ' '); location.hash = h; }", href)
+                layout_settled(page)
+                got = page.evaluate(ARRIVAL_BOX_JS)
+                if not got or got["id"] in seen:
+                    continue
+                seen.add(got["id"])
+                if abs(got["box"] - got["text"]) > 2:
+                    errors.append(f"arrival {width}: the tint on {got['tag'].lower()}#{got['id']} is {got['box']:.0f}px wide, its text {got['text']:.0f}px (the tint hugs the text)")
+            # The map record's name takes focus when a record opens (the same tint): the United Kingdom's, by its record ID.
+            picks = page.locator('.pick[data-pick="GB"]')
+            if picks.count() != 1:
+                errors.append(f"arrival {width}: expected one map list entry for GB, found {picks.count()}")
+                continue
+            picks.click()
+            settle(page, "document.activeElement && document.activeElement.id === 'record-name'")
+            got = page.evaluate(ARRIVAL_BOX_JS)
+            if got:
+                seen.add("record-name")
+            if got and abs(got["box"] - got["text"]) > 2:
+                errors.append(f"arrival {width}: the tint on the map record's name is {got['box']:.0f}px wide, its text {got['text']:.0f}px (the tint hugs the text)")
+            close = page.evaluate("() => { const t = document.querySelector('.record-top').getBoundingClientRect(), b = document.querySelector('.record-top > button').getBoundingClientRect(); return t.right - b.right; }")
+            if not -1 <= close <= 24:
+                errors.append(f"arrival {width}: the map record's close button left the end of its head ({close:.0f}px from it)")
+            if not {"set-up", "testing", "record-name"} <= seen:
+                errors.append(f"arrival {width}: Set-up, Testing and access or the map record's name was not reached ({sorted(seen)})")
+        finally:
+            page.close()
+    return errors
+
+
 def check_sticky_edge_line(browser, base_url: str) -> list[str]:
     """Lines: one line at a stuck group row's edge, whichever reading head is pinned under it, at 1440, 1000 and 390 (the
     page's layouts; 1000 is where a card's opening rule showed a pixel row below the edge)."""
@@ -13955,6 +14012,7 @@ def browser_jobs(dist: Path, data: dict, screenshots: Path | None) -> list[tuple
         ("interactions", check_wide_layout, ()),
         ("interactions", check_sticky_stack, ()),
         ("interactions", check_sticky_edge_line, ()),
+        ("interactions", check_arrival_tint_width, ()),
         ("interactions", check_content_grid, ()),
         ("interactions", check_item_headings, ()),
         ("interactions", partial(prefixed, "measure: ", check_text_measure), ()),
