@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 from scripts import check_page
+from page_helpers import and_join
 
 
 @pytest.fixture
@@ -483,7 +484,7 @@ def test_function_entries_use_bound_dates_card_citations_and_assignment_marker()
     helpers += source[source.index('      function fnSince('):source.index('      function appendClaims(')]
     helpers += source[source.index('  var MON ='):source.index('  // A date inside running text')]
     helpers += source[source.index('  function dated('):source.index('  function nonbreakingDates(')]
-    helpers += source[source.index('  function citations('):source.index('  // None-identified entries')]
+    helpers += source[source.index('  function citations('):source.index('  // None-identified entries')] + and_join(source)
     helpers += source[source.index('  function fieldCitations('):source.index('  // The Status row value')]
     script = """
 const assert=require('node:assert/strict');

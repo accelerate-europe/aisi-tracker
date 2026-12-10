@@ -2548,7 +2548,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   }
   function citationName(numbers) {
     if (numbers.length >= 3 && numbers[numbers.length - 1] - numbers[0] === numbers.length - 1) return numbers[0] + " to " + numbers[numbers.length - 1];
-    return numbers.length < 2 ? numbers.join("") : numbers.slice(0, -1).join(", ") + " and " + numbers[numbers.length - 1];
+    return andJoin(numbers);
   }
   // The publisher is not printed again where the source's own title already names it as a whole word (principle: Sources).
   function publisherInTitle(src, publisher) {
@@ -2607,7 +2607,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   function authorityOrder(a, b) {
     var spoc = function (x) { return (x.authority_roles || []).indexOf("single_point_of_contact") >= 0 ? 0 : 1; };
     var name = function (x) { return x.name_en || x.name; };
-    return spoc(a) - spoc(b) || (b.authority_roles || []).length - (a.authority_roles || []).length || (name(a) < name(b) ? -1 : name(a) > name(b) ? 1 : 0);
+    return spoc(a) - spoc(b) || (b.authority_roles || []).length - (a.authority_roles || []).length || (name(a) < name(b) ? -1 : name(a) > name(b) ? 1 : 0); // code-point order, as summaries.lead_authority breaks the same tie
   }
   function nonIdentifiedBodies(j, cite, m) {
     var groups = [], closest = j.closest_body, all = j.related_bodies || [];
@@ -3070,6 +3070,14 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       b.addEventListener("click", function () { setRegion(r); });
       return b;
     }
+    // One row of a region's list (counted states and those listed apart alike): status, name and the institute's short form.
+    function regionRow(j) {
+      var li = el("li"), b = pickButton(j, "pick"), sw = statusSwatch(j.status); sw.setAttribute("aria-hidden", "true");
+      b.appendChild(sw); b.appendChild(el("span", "pname", itemName(j))); b.setAttribute("aria-label", itemName(j) + ", " + LABEL[j.status]); li.appendChild(b);
+      var inst = j.institute_id && I[j.institute_id];
+      if (inst && j.kind !== "supranational" && inst.short_name !== j.name) { var sn = el("span", "small"); sn.appendChild(instShort(inst)); li.appendChild(sn); } // the helper's full-name tooltip, also where the short form is cut off
+      return li;
+    }
     function regionGroup(r) {
       var g = el("div", "region"); g.dataset.region = r;
       var list = states.filter(function (j) { return REGIONS[r].counted(j) && j.status !== "none_identified"; }).sort(sortFn).concat(r === "Europe" && EU ? [EU] : []);
@@ -3078,11 +3086,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       list.forEach(function (j, n) {
         var quiet = pickButton(j, "linkbtn"); quiet.textContent = itemName(j); brief.appendChild(quiet);
         if (n < list.length - 1) brief.appendChild(document.createTextNode(", "));
-        var li = el("li"), b = pickButton(j, "pick"), sw = statusSwatch(j.status); sw.setAttribute("aria-hidden", "true");
-        b.appendChild(sw); b.appendChild(el("span", "pname", itemName(j))); b.setAttribute("aria-label", itemName(j) + ", " + LABEL[j.status]); li.appendChild(b);
-        var inst = j.institute_id && I[j.institute_id];
-        if (inst && j.kind !== "supranational" && inst.short_name !== j.name) { var sn = el("span", "small"); sn.appendChild(instShort(inst)); li.appendChild(sn); } // the helper's full-name tooltip, also where the short form is cut off
-        rows.appendChild(li);
+        rows.appendChild(regionRow(j));
       });
       if (!list.length) brief.textContent = "No institute or plan found";
       g.appendChild(head); g.appendChild(brief); g.appendChild(rows);
@@ -3090,10 +3094,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var apart = states.filter(function (j) { return REGIONS[r].has(j) && !REGIONS[r].counted(j); }).sort(sortFn);
       if (apart.length) {
         var box = el("div", "region-elsewhere"), sub = el("p", "region-sub", ELSEWHERE), more = el("ul", "region-rows quiet-links"); more.setAttribute("role", "list"); more.setAttribute("aria-label", ELSEWHERE);
-        apart.forEach(function (j) {
-          var li = el("li"), b = pickButton(j, "pick"), sw = statusSwatch(j.status); sw.setAttribute("aria-hidden", "true");
-          b.appendChild(sw); b.appendChild(el("span", "pname", itemName(j))); b.setAttribute("aria-label", itemName(j) + ", " + LABEL[j.status]); li.appendChild(b); more.appendChild(li);
-        });
+        apart.forEach(function (j) { more.appendChild(regionRow(j)); });
         box.appendChild(sub); box.appendChild(more); box.hidden = true; g.appendChild(box);
       }
       return g;
@@ -4059,7 +4060,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       sec.appendChild(cards); $("entries").appendChild(sec);
     });
 
-    var others = d.jurisdictions.filter(function (j) { return !j.europe_scope && j.kind !== "supranational" && j.status !== "none_identified"; }).sort(function (a, b) { return ORDER.indexOf(a.status) - ORDER.indexOf(b.status) || a.name.localeCompare(b.name) || a.id.localeCompare(b.id); });
+    var others = d.jurisdictions.filter(function (j) { return !j.europe_scope && j.kind !== "supranational" && j.status !== "none_identified"; }).sort(sortFn);
     var all = d.jurisdictions.filter(function (j) { return j.kind !== "supranational"; });
     var allPos = all.filter(function (j) { return j.status !== "none_identified"; });
     ORDER.forEach(function (s) {
@@ -4545,7 +4546,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         return { name: short(i.jurisdiction_id), reason: i.display.budget_not_compared }; // one rule with the cell and the chart (display.py budget_not_compared)
       });
       var names = left.map(function (r) { return r.name; }), same = left.every(function (r) { return r.reason === left[0].reason; });
-      var list = names.length > 1 ? names.slice(0, -1).join(", ") + " and " + names[names.length - 1] : names[0];
+      var list = andJoin(names);
       var notCompared = !left.length ? ""
         : left.length === 1 ? " " + list + "'s budget is " + NOT_COMPARED_WORDS[left[0].reason][0] + ", so it is not compared."
         : " The budgets of " + list + " are " + (same ? NOT_COMPARED_WORDS[left[0].reason][1] + ", so they are not compared." : "not compared.");
@@ -4886,8 +4887,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
             var description = pair[2] === "funding" ? publishedFunding(item) : item.description || "";
             if (!description && pair[2] === "staff") {
               var counts = [];
-              if (item.total != null) counts.push(staffText(item));
-              else if (item.technical != null) counts.push(staffText(item));
+              if (item.total != null || item.technical != null) counts.push(staffText(item));
               if (item.target != null) counts.push("target " + item.display.target);
               description = counts.join("; ");
             }

@@ -10,7 +10,7 @@ import pytest
 from bs4 import BeautifulSoup
 
 from scripts.check_page import GENERIC_PARTNER_HOW, PLURAL_PARTNER_HOW, expected_activity, page_currency, page_amount
-from page_helpers import currency_helpers
+from page_helpers import and_join, currency_helpers
 
 PAGE = Path(__file__).resolve().parents[1] / "site/index.html"
 
@@ -997,6 +997,7 @@ function info(text,id){notes[id]=text;return el('button');}
     budget = {"n": 2, "typical": "EUR 6–9m", "highest": "EUR 9.0m", "highest_jurisdiction_id": "AA", "published": [{"jurisdiction_id": "AA", "value": "EUR 9.0m"}, {"jurisdiction_id": "BB", "value": "up to EUR 6.0m"}]}
     script = (
         stub
+        + and_join(source)
         + currency_helpers(source)
         + "const J=" + json.dumps(jurisdictions) + ";\n"
         + "const d={institutes:" + json.dumps(institutes) + "};\n"

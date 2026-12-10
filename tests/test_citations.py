@@ -5,6 +5,7 @@ import subprocess
 from pathlib import Path
 
 import pytest
+from page_helpers import and_join
 
 PAGE = Path(__file__).resolve().parents[1] / "site/index.html"
 DOM = r"""
@@ -33,7 +34,7 @@ const sourceHref=s=>s.archive_url || s.url, hostOf=url=>new URL(url).hostname;
 
 def run(expression):
     source = PAGE.read_text()
-    helpers = source[source.index("  function citations("):source.index("  // None-identified entries")]
+    helpers = source[source.index("  function citations("):source.index("  // None-identified entries")] + and_join(source)
     script = DOM + helpers + "\nconsole.log(JSON.stringify(" + expression + "));"
     return json.loads(subprocess.run(["node", "-"], input=script, text=True, capture_output=True, check=True).stdout)
 
