@@ -1619,15 +1619,16 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var keys = Object.keys(G || {}).sort(function (a, b) { return b.length - a.length; });
     if (!keys.length) return;
     var re = new RegExp("(^|[^A-Za-z0-9-])(" + keys.map(function (k) { return k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|") + ")(?![A-Za-z0-9-])", "g");
+    // A panel's heading (.panel-identity) is a name, as a card's is: never marked.
     // A run over content an earlier run marked (data-gl) first takes its own marks out, so marking is decided from the text alone and a rerun gives the same marks.
     var parents = new Set();
     [].forEach.call(root.querySelectorAll("abbr.g[data-gl]"), function (a) { parents.add(a.parentNode); a.replaceWith(document.createTextNode(a.textContent)); });
     parents.forEach(function (p) { p.normalize(); });
-    var walker =document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { return n.parentNode.closest("abbr, a, button, option, select, script, style, .conf, .quotation, .original") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
+    var walker =document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { return n.parentNode.closest("abbr, a, button, option, select, script, style, .conf, .quotation, .original, .panel-identity") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
     var nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
     // Once per card or record panel (principle: Tooltip cues): a term is marked at its first use there, or not at all where that use spells it out. A folded card's summary row is its own view: its copy of the finding is hidden while the card is open.
     // Text nodes come in document order; a mark another function made (term(), no data-gl) counts only where it comes before the text.
-    var SCOPE = ".card > summary, .card, #record, .development-row", seenIn = new Map();
+    var SCOPE = ".card > summary, .card, #record, .fn-detail, .development-row", seenIn = new Map(); // a Functions panel is a record panel too
     var markedBefore = function (box, term, node) { return [].some.call(box.querySelectorAll("abbr.g:not(.val)"), function (a) { return a.textContent.trim() === term && a.parentNode.closest(SCOPE) === box && (a.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING); }); };
     nodes.forEach(function (n) {
       var t = n.nodeValue, last = 0, m, frag = null, box = n.parentNode.closest(SCOPE), seen = null; re.lastIndex = 0;

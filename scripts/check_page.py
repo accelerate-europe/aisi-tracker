@@ -6212,6 +6212,16 @@ def check_panel_tips(browser, base_url: str) -> list[str]:
         page.keyboard.press("Escape")
         if page.evaluate("() => !!document.querySelector('.fund-detail[open]')"):
             errors.append("panel tips: the second Escape does not close the Funding record")
+        repeated = page.evaluate("""async () => { document.querySelector('.fn').fnView('grouped'); const rows = [...document.querySelectorAll('.fn-phone-row')], out = [];
+          if (!rows.length) return ['no grouped Functions rows'];
+          for (const r of rows) {
+          r.click(); await new Promise(x => setTimeout(x, 100)); const d = document.querySelector('.fn-detail'); if (!d) continue;
+          const words = [...d.querySelectorAll('abbr.g[data-gl]')].map(a => a.textContent.trim()); const twice = words.filter((w, i) => words.indexOf(w) !== i);
+          if (twice.length) out.push(r.getAttribute('aria-controls') + ': ' + twice.join(', '));
+          if (d.querySelector('.panel-identity abbr.g[data-gl]')) out.push(r.getAttribute('aria-controls') + ': a glossary mark in the panel heading'); r.click(); await new Promise(x => setTimeout(x, 50)); }
+          return out; }""")
+        if repeated:
+            errors.append(f"panel tips: a Functions panel marks a glossary term more than once, or in its heading (Tooltip cues: once per panel; a name is never marked): {repeated[:3]}")
         page.locator(".fn-phone-row").first.evaluate("b => { b.scrollIntoView({block: 'center'}); b.click(); }")
         settle(page, "!!document.querySelector('.fn-detail')")
         raw = page.evaluate("() => [...document.querySelectorAll('.fn-detail [title]')].filter(n => n.title && !n.dataset.tip && n.getAttribute('aria-description') !== n.title).map(n => n.tagName + '.' + n.className).slice(0, 3)")
