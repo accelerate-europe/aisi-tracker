@@ -6189,6 +6189,74 @@ def check_panel_tips(browser, base_url: str) -> list[str]:
     return errors
 
 
+TINT_JS = """(sel) => { const n = document.querySelector(sel); if (!n) return 'missing';
+  return rgb(getComputedStyle(n).backgroundColor).join() === rgb(token('--highlight-fill')).join(); }"""
+
+
+def check_highlight_tint(browser, base_url: str) -> list[str]:
+    """Sweep finding 1 (principle: Highlight): a Funding row, a grouped Functions row (its list item, as the button lies under
+    its cells), a function button and a download row take the one --highlight-fill tint on hover and on keyboard focus; the
+    theme toggle on hover, and an open region, take it too."""
+    errors = []
+    page = browser.new_page(viewport={"width": 1440, "height": 900})
+
+    def tinted(sel: str):
+        return page.evaluate("s => {" + CONTRAST_JS + " return (" + TINT_JS + ")(s); }", sel)
+
+    def point_at(selector: str) -> bool:
+        box = page.evaluate("""s => { const n = [...document.querySelectorAll(s)].find(x => x.checkVisibility()); if (!n) return null;
+          n.scrollIntoView({ block: 'center' }); const r = n.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }""", selector)
+        if not box:
+            errors.append(f"highlight: no visible {selector}")
+            return False
+        page.wait_for_timeout(300)
+        page.mouse.move(*page.evaluate("""s => { const n = [...document.querySelectorAll(s)].find(x => x.checkVisibility()); const r = n.getBoundingClientRect();
+          return [r.x + r.width / 2, r.y + r.height / 2]; }""", selector))
+        page.wait_for_timeout(150)
+        return True
+    try:
+        hydrated(page, base_url)
+        page.evaluate("document.querySelector('.fn').fnView('grouped')")
+        cases = [(".fund-row", ".fund-row{}"), (".fn-phone-row", ".fn-phone-block > ul > li:has(> .fn-phone-row{})"), (".dlist a", ".dlist a{}"), ("#theme-toggle", "#theme-toggle{}")]
+        for target, painted in cases:
+            if not point_at(target):
+                continue
+            if tinted(painted.format(":hover")) is not True:
+                errors.append(f"highlight: hovering {target} does not give {painted.format('')} the --highlight-fill tint")
+            page.mouse.move(0, 0)
+            if target == "#theme-toggle":
+                continue
+            page.keyboard.press("Shift")
+            page.evaluate("s => [...document.querySelectorAll(s)].find(x => x.checkVisibility()).focus({ preventScroll: true })", target)
+            page.wait_for_timeout(150)
+            if tinted(painted.format(":focus-visible")) is not True:
+                errors.append(f"highlight: keyboard focus on {target} does not give {painted.format('')} the --highlight-fill tint")
+            page.evaluate("document.activeElement.blur()")
+        # An open row, hovered and keyboard-focused at once: its button rises above the cells, so it must stay transparent
+        # (the list item carries the ground) and the cells keep showing.
+        page.evaluate("[...document.querySelectorAll('.fn-phone-row')].find(x => x.checkVisibility()).click()")
+        page.wait_for_timeout(300)
+        if point_at(".fn-phone-row[aria-expanded='true']"):
+            page.keyboard.press("Shift")
+            page.evaluate("document.querySelector(\".fn-phone-row[aria-expanded='true']\").focus({ preventScroll: true })")
+            page.wait_for_timeout(150)
+            open_row = page.evaluate("""() => { const b = document.querySelector(".fn-phone-row[aria-expanded='true']"), c = getComputedStyle(b);
+              return [b.matches(':hover'), b.matches(':focus-visible'), c.backgroundColor === 'rgba(0, 0, 0, 0)']; }""")
+            if open_row != [True, True, True]:
+                errors.append(f"highlight: an open Functions row, hovered and focused, fills its button over its cells (hover, focus, transparent): {open_row}")
+            if tinted(".fn-phone-block > ul > li:has(> .fn-phone-row[aria-expanded='true'])") is not True:
+                errors.append("highlight: an open Functions row's list item does not take the --highlight-fill ground")
+        if point_at("button.fn-function-label") and tinted("button.fn-function-label:hover") is not True:
+            errors.append("highlight: hovering a function button does not give it the --highlight-fill tint")
+        page.evaluate("[...document.querySelectorAll('.region:not(.region-world) .region-head')].find(x => x.checkVisibility()).click()")
+        page.wait_for_timeout(300)
+        if tinted(".region.open") is not True:
+            errors.append("highlight: an open region does not take the --highlight-fill tint")
+    finally:
+        page.close()
+    return errors
+
+
 def check_sticky_edge_line(browser, base_url: str) -> list[str]:
     """Lines: one line at a stuck group row's edge, whichever reading head is pinned under it, at 1440, 1000 and 390 (the
     page's layouts; 1000 is where a card's opening rule showed a pixel row below the edge)."""
@@ -14094,6 +14162,7 @@ def browser_jobs(dist: Path, data: dict, screenshots: Path | None) -> list[tuple
         ("interactions", check_sticky_stack, ()),
         ("interactions", check_sticky_edge_line, ()),
         ("interactions", check_panel_tips, ()),
+        ("interactions", check_highlight_tint, ()),
         ("interactions", check_arrival_tint_width, ()),
         ("interactions", check_content_grid, ()),
         ("interactions", check_item_headings, ()),

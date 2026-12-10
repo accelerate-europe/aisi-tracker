@@ -319,8 +319,8 @@ a.ico::before { position: static; transform: none; min-height: 0; }
 .btn.theme-toggle { display: none; width: var(--control); padding: 0; align-items: center; } /* shown only where it works (light-dark() and scripting) */
 .theme-toggle.ico::before { width: var(--theme-icon); height: var(--theme-icon); }
 .btn.ico.theme-toggle, .btn.ico.theme-toggle[aria-pressed="true"] { border-color: transparent; background: none; box-shadow: none; } /* a bare icon button in both themes: no box, no pressed marker line; the hit area stays var(--control) */
-.btn.ico.theme-toggle:focus-visible { background: color-mix(in srgb, var(--ground) 92%, var(--ink)); }
-@media (hover: hover) { .btn.ico.theme-toggle:hover { background: color-mix(in srgb, var(--ground) 92%, var(--ink)); } }
+.btn.ico.theme-toggle:focus-visible { background: var(--highlight-fill); }
+@media (hover: hover) { .btn.ico.theme-toggle:hover { background: var(--highlight-fill); } }
 /* One toggle: at the right end of the sticky section bar, in the header on phones (up to 430px), where the bar holds only the five tabs; the page script moves the one element, and these rules keep it hidden in the other place until it does. */
 .secnav .btn.theme-toggle { margin-left: auto; align-self: center; height: max(var(--hit), 2 * var(--sp-1) + var(--size-label) * var(--leading-label)); min-height: 0; } /* as tall as a bar link, so the bar keeps its height */
 @media (width <= 430px) { :root[data-js] .secnav .btn.theme-toggle { display: none; } }
@@ -527,7 +527,6 @@ main section.first { display: flex; flex-direction: column; gap: var(--sp-5); bo
 .suggest li, .palette-option { display: flex; align-items: first baseline; gap: var(--sp-2); min-height: var(--control); padding: var(--sp-2) var(--sp-3); cursor: pointer; }
 .suggest li .sname, .palette-option .sname { flex: 1; min-width: 0; }
 .suggest li .small, .palette-option .small { flex: none; }
-@media (hover: hover) { .suggest li:hover, .palette-option:hover { background: var(--highlight-fill); } }
 .suggest-empty { font: var(--type-meta); color: var(--muted); padding: var(--sp-2) var(--sp-3); }
 .palette-hint { position: absolute; right: var(--sp-2); top: calc((var(--control) - var(--hit)) / 2); height: var(--hit); display: flex; align-items: center; padding: 0; border: 0; background: none; cursor: pointer; }
 .palette-hint kbd, .palette-keys kbd { font: var(--type-meta); color: var(--muted); background: var(--paper); border: var(--rule) solid var(--line); border-radius: var(--r-sm); padding: 0 var(--sp-1); }
@@ -581,7 +580,7 @@ main section.first { display: flex; flex-direction: column; gap: var(--sp-5); bo
 .regions { display: flex; flex-direction: column; }
 .region-divider { border: 0; border-top: var(--rule) solid var(--line); margin: var(--sp-2) 0; }
 .region { padding: 0 var(--sp-3) var(--sp-2); border-radius: 0 var(--r-sm) var(--r-sm) 0; }
-.region.open { --underline-colour: currentColor; background: color-mix(in srgb, var(--ground) 95%, var(--ink)); box-shadow: inset var(--rule-strong) 0 var(--ink); }
+.region.open { --underline-colour: currentColor; background: var(--highlight-fill); box-shadow: inset var(--rule-strong) 0 var(--ink); }
 .region-head { font: var(--type-label); display: flex; align-items: first baseline; gap: var(--sp-2); width: 100%; min-height: var(--control); padding: var(--sp-2) 0; background: none; border: 0; color: var(--ink); cursor: pointer; text-align: left; }
 .region-head .rname { flex: 1; }
 .region-head:focus-visible .rname { text-decoration-line: underline; text-underline-offset: var(--underline-offset); }
@@ -590,7 +589,7 @@ main section.first { display: flex; flex-direction: column; gap: var(--sp-5); bo
 .region-head .rcount { font: var(--type-meta); color: var(--muted); display: inline-flex; align-items: first baseline; gap: var(--sp-1); font-variant-numeric: tabular-nums; }
 .region-head .chev { flex: none; width: var(--sp-2); height: var(--sp-2); border-right: var(--rule) solid var(--muted); border-bottom: var(--rule) solid var(--muted); transform: rotate(45deg) translateY(calc(-1 * var(--sp-1) / 2)); align-self: first baseline; margin-inline: var(--sp-1); } /* the fold chevron: down when closed */
 .region.open .region-head .chev, .region-world .region-head[aria-pressed="true"] .chev { transform: rotate(-135deg); }
-.region-world:has(.region-head[aria-pressed="true"]) { --underline-colour: currentColor; background: color-mix(in srgb, var(--ground) 95%, var(--ink)); box-shadow: inset var(--rule-strong) 0 var(--ink); }
+.region-world:has(.region-head[aria-pressed="true"]) { --underline-colour: currentColor; background: var(--highlight-fill); box-shadow: inset var(--rule-strong) 0 var(--ink); }
 .region-brief { font: var(--type-meta); color: var(--ink); margin: calc(-1 * var(--sp-1)) 0 0; }
 .region-brief .linkbtn { color: var(--ink); }
 .region-brief .linkbtn:focus-visible { color: var(--ink); }
@@ -773,7 +772,6 @@ table.world.empty-inst [data-col="inst"], table.world.empty-since [data-col="sin
 
 .download-menu .popover > button, .download-menu .popover > a { font: inherit; display: flex; align-items: first baseline; min-height: var(--control); padding: var(--sp-1) var(--sp-2); white-space: nowrap; }
 .download-menu .popover > button { color: var(--ink); background: none; border: 0; text-align: left; cursor: pointer; }
-@media (hover: hover) { .download-menu .popover > :hover { background: var(--highlight-fill); } }
 
 /* Functions table (Compare) */
 :root { --size-fn-group: 11px; --leading-fn-group: var(--leading-meta); --type-fn-group: var(--weight-meta) var(--size-fn-group)/var(--leading-fn-group) var(--body); }
@@ -888,7 +886,7 @@ table.world.empty-inst [data-col="inst"], table.world.empty-since [data-col="sin
 .fn-phone-country { grid-column: 1; padding-block: calc(var(--sp-3) + var(--sp-1)); padding-inline-start: var(--sp-1); font: var(--type-body); }
 .fn-pips { display: flex; justify-content: flex-start; align-items: center; gap: 2px; min-width: max-content; } /* .fn-mark keeps every pip from shrinking */
 .fn-phone-block > ul > li > .fn-pips { align-self: stretch; } /* full row height, so the group line is unbroken */
-.fn-phone-row:focus-visible { z-index: 2; } /* the ring paints above the group lines; the button is transparent, so the lines still show */
+.fn-phone-row:focus-visible { z-index: 2; outline-offset: var(--rule-strong); } /* the ring paints above the group lines, at the rows' offset; the button stays transparent, so the lines and cells still show, and its row takes the tint (Highlight) */
 .fn-pip { width: 8px; height: 8px; box-sizing: border-box; }
 .fn-pip.fn-mandate { border-width: 1.5px; }
 /* Not found: a small grey dot, about 0.6 of the Active dot, in the pip's own box (owner, 9 Dec 2026, "Small grey dot"), so dot, ring and
@@ -980,7 +978,6 @@ html[data-prerendered] :is(.scroll, .fn-scroll).fits thead { position: static; }
 .fund-item { position: relative; min-width: 0; }
 .fund-row { grid-column: 1 / -1; grid-row: 1; position: relative; padding: 0; min-height: var(--close-size); width: 100%; border: 0; border-bottom: var(--rule) solid transparent; border-radius: 0; background: transparent; color: var(--ink); cursor: pointer; }
 .fund-row:focus-visible { background: var(--highlight-fill); }
-@media (hover: hover) { .fund-row:hover { background: var(--highlight-fill); } }
 .fund-row:focus-visible { outline: var(--rule-strong) solid var(--focus); outline-offset: var(--rule-strong); }
 .fund-identity, .fund-measure { grid-row: 1; min-width: 0; padding-block: var(--sp-2); position: relative; z-index: 1; pointer-events: none; align-self: center; }
 :is(.fund-identity, .fund-measure) :is(a, [tabindex]) { pointer-events: auto; }
@@ -1042,12 +1039,16 @@ html[data-prerendered] :is(.scroll, .fn-scroll).fits thead { position: static; }
 :is(.fn-detail-top, .record-top) :is(button, [tabindex]), .fold-close, :is(.card.mini, .fund-detail) > summary { scroll-margin-top: calc(var(--reading-top) + var(--sp-2)); }
 @media print { .fn-phone-head, .fund-axis, .fn-detail-top, .record-top, .fits:is(.scroll, .fn-scroll) thead, :is(.card.mini, .fund-detail)[open] > summary { position: static !important; transform: none !important; visibility: visible !important; box-shadow: none; } .scroll thead, .fn-scroll thead { transform: none !important; visibility: visible !important; } .fold-close { display: none; } }
 /* One selected state for all openers. The grid colours the row behind its cell; the marker still identifies the selected cell. */
-.fn-phone-row[aria-expanded="true"], button.fn-function-label[aria-expanded="true"], .fund-row[aria-expanded="true"], .suggest li[aria-selected="true"], .palette-option[aria-selected="true"] { background-color: var(--selection-ground); }
+.fn-phone-block > ul > li:has(> .fn-phone-row[aria-expanded="true"]), button.fn-function-label[aria-expanded="true"], .fund-row[aria-expanded="true"], .suggest li[aria-selected="true"], .palette-option[aria-selected="true"] { background-color: var(--selection-ground); }
 .fn-table tr:has(.fn-cell[aria-expanded="true"]) > :is(th, td) { --underline-colour: currentColor; background-color: var(--highlight-fill); border-bottom-color: transparent; }
 :is(.fn-phone-row, .fund-row)[aria-expanded="true"] { border-bottom-color: var(--selection-rule); }
 .fn-detail, .fund-detail[open] { --underline-colour: currentColor; background-color: var(--selection-detail-ground); }
 .fn-detail-top, .fund-detail.more[open] > summary { background: linear-gradient(var(--selection-detail-ground), var(--selection-detail-ground)), var(--ground); } /* the moving head and its inherited full-width backing paint both layers themselves */
-@media (hover: hover) { :is(.fn-phone-row, button.fn-function-label, .fund-row)[aria-expanded="true"]:hover, .suggest li[aria-selected="true"]:hover, .palette-option[aria-selected="true"]:hover { background-color: var(--highlight-fill); } }
+/* Highlight: every row, option and menu item takes one tint on hover and keyboard focus (sweep finding 1). A Functions row's
+   button lies under its cells, and rises above them when focused, so its list item takes the tint and the open ground. */
+.fn-phone-block > ul > li:has(> .fn-phone-row:focus-visible) { background-color: var(--highlight-fill); }
+@media (hover: hover) { :is(.suggest li, .palette-option, .download-menu .popover > *, .dlist a, .fund-row, button.fn-function-label):hover, .fn-phone-block > ul > li:has(> .fn-phone-row:hover) { background-color: var(--highlight-fill); } }
+@media (hover: hover) { :is(button.fn-function-label, .fund-row)[aria-expanded="true"]:hover, .suggest li[aria-selected="true"]:hover, .palette-option[aria-selected="true"]:hover { background-color: var(--highlight-fill); } }
 /* Every other highlight or selection ground: an underline on it takes the text colour, as the neutral one is under 3:1 there (Links) */
 :is(.suggest li, .palette-option, .download-menu .popover > *, .dlist a, .fund-row, .fn-phone-row, button.fn-function-label):is(:focus-visible, [aria-selected="true"], [aria-expanded="true"]) { --underline-colour: currentColor; }
 @media (hover: hover) { :is(.suggest li, .palette-option, .download-menu .popover > *, .dlist a, .fund-row, .fn-phone-row, button.fn-function-label):hover { --underline-colour: currentColor; } }
@@ -1119,7 +1120,6 @@ html[data-prerendered] :is(.scroll, .fn-scroll).fits thead { position: static; }
 .dlist .dl-title { font: var(--type-body); white-space: nowrap; }
 .dlist .dl-file, .dlist .d { font: var(--type-meta); color: var(--muted); min-width: 0; }
 .dlist .dl-file { white-space: nowrap; }
-@media (hover: hover) { .dlist a:hover { background: var(--highlight-fill); } }
 .dlist a:focus-visible { text-decoration-line: none; }
 @media (hover: hover) { .dlist a:hover { text-decoration-line: none; } }
 .dlist a:focus-visible .dl-title { color: var(--link); }
