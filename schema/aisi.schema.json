@@ -3312,7 +3312,7 @@
             "number",
             "null"
           ],
-          "description": "Published annual_amount multiplied by the currency eur_per_unit in dataset.exchange_rates (EUR uses 1), rounded to 6 significant figures: up for an upper-bound amount_qualifier, down for a lower bound, otherwise half up; absent or null only when annual_amount is unknown; see dataset.method for limitations.",
+          "description": "Published annual_amount multiplied by the currency eur_per_unit in dataset.exchange_rates (EUR uses 1), rounded to 6 significant figures: up for an upper-bound amount_qualifier, down for a lower bound, otherwise half up; absent or null only when annual_amount is unknown or the record is one_off (a one-off amount is never turned into a yearly figure, dataset.method Budget display); see dataset.method for limitations.",
           "minimum": 0
         },
           "eur_per_person_est": {
