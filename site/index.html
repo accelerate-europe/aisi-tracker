@@ -1289,14 +1289,14 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     <h2 id="developments">Developments</h2><div class="section-body">
     <ol class="development-list" id="development-list"></ol>
     <button type="button" class="list-more" id="developments-more" aria-controls="development-list" aria-expanded="false" hidden></button>
-    <div class="section-foot news-links"><span class="section-foot-actions"><a class="standalone feed-link ico i-feed" id="news-feed" href="feed.xml" data-tip="Atom feed of developments, publications and releases, for a feed reader">Feed</a><a class="standalone section-dl ico i-dl" id="news-download" href="data/news.csv" download="news.csv" data-tip="Developments as CSV. Every event with every field is under Data &gt; All events."><span class="vh">Developments as CSV. Every event with every field is under Data &gt; All events.</span></a></span></div>
+    <div class="section-foot news-links"><span class="section-foot-actions"><a class="standalone feed-link ico i-feed" id="news-feed" href="feed.xml" data-tip="Atom feed of developments, publications and releases, for a feed reader">Feed</a><a class="standalone section-dl ico i-dl" id="news-download" href="data/news.csv" download="news.csv" data-tip="Developments as CSV. Every event with every field is under Data &gt; All events."><span class="vh">Download developments (CSV)</span></a></span></div>
     </div></section>
 
   <section id="publication-section" aria-labelledby="publications">
     <h2 id="publications">Publications</h2><div class="section-body">
     <ol class="development-list" id="publication-list"></ol>
     <button type="button" class="list-more" id="publications-more" aria-controls="publication-list" aria-expanded="false" data-tip="Earlier publications from the 30 days before the newest listed credit date" hidden></button>
-    <div class="section-foot news-links"><span class="section-foot-actions"><a class="standalone feed-link ico i-feed" id="publications-feed" href="feed.xml" data-tip="Atom feed of developments, publications and releases, for a feed reader">Feed</a><a class="standalone section-dl ico i-dl" id="publications-download" href="data/outputs.csv" download="outputs.csv" data-tip="Publications as CSV, the full output catalogue"><span class="vh">Publications as CSV, the full output catalogue</span></a></span></div>
+    <div class="section-foot news-links"><span class="section-foot-actions"><a class="standalone feed-link ico i-feed" id="publications-feed" href="feed.xml" data-tip="Atom feed of developments, publications and releases, for a feed reader">Feed</a><a class="standalone section-dl ico i-dl" id="publications-download" href="data/outputs.csv" download="outputs.csv" data-tip="Publications as CSV, the full output catalogue"><span class="vh">Download publications (CSV)</span></a></span></div>
   </div></section>
 
   </div>
@@ -1758,7 +1758,11 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // Instant tooltips: move every non-empty native title attribute (slow browser delay, and it stacks on the page's own tooltip) to the description, which is also the tip; data-tip only where there is no description (inside an image) or it says something else.
   // Every rendered part gets the same finishing (sweep finding 4): glossary terms, glued citations, instant tips for titles,
   // and new-tab external links, whether drawn at load or later (a record, a Functions panel, a quote fold).
-  function enhance(root) { glossify(root, GLOSSARY); glueCitations(root); instantTips(root); externalLinks(root); }
+  function enhance(root) { glossify(root, GLOSSARY); glueCitations(root); instantTips(root); externalLinks(root); listRoles(root); }
+  // A list drawn without markers keeps its list semantics in Safari and VoiceOver only with an explicit role (sweep finding 26).
+  function listRoles(root) {
+    [].forEach.call(root.querySelectorAll("ul, ol"), function (l) { if (!l.hasAttribute("role") && getComputedStyle(l).listStyleType === "none") l.setAttribute("role", "list"); });
+  }
   function instantTips(root) {
     [].forEach.call(root.querySelectorAll("[title]"), function (x) {
       if (!x.title) return;
@@ -5013,7 +5017,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         });
         $("downloads").appendChild(box);
       });
-      instantTips($("downloads"));
+      instantTips($("downloads")); listRoles($("downloads"));
     }).catch(function () { $("downloads").appendChild(el("p", "small running-text", "File list unavailable; see data/datapackage.json.")); });
     // The citation verbatim; its closing DOI link (dataset.doi) is clickable.
     var doiUrl = m.doi ? "https://doi.org/" + m.doi : "", citeEnd = " " + doiUrl;
@@ -5085,6 +5089,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     m.license_note.split(/(?<=\.) +(?=[A-Z])/).forEach(function (sentence) { $("foot").appendChild(el("p", "running-text", sentence)); });
     glueCitations($("top"));
     glueCitations(document.querySelector("main"));
+    listRoles(document.body);
     arrangeCards();
     new ResizeObserver(scheduleSpy).observe(document.querySelector("main"));
     // A control reached by keyboard under the sticky rows comes out from under them (scroll-margin covers only some elements).

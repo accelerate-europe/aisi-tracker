@@ -968,6 +968,10 @@ def check_static_page(dist: Path, data: dict) -> list[str]:
     errors.extend(check_network_cells(soup, data))
     errors.extend(check_form_basis(soup, data))
     errors.extend(check_form_host(soup, data))
+    # Sweep findings 22, 7 and 26 on the saved page with the real data (check_summary_data runs on the edge fixture).
+    errors.extend(check_absence_uncited(soup))
+    errors.extend(check_status_qualifiers(soup, data))
+    errors.extend(check_foot_downloads(soup))
     rows = soup.select("#world-rows > tr, #world-rest > tr")
     if len(rows) != sum(j["kind"] != "supranational" for j in data["jurisdictions"]):
         errors.append(f"static page: expected a table row for every state and territory, got {len(rows)}")
@@ -3148,6 +3152,17 @@ def check_status_qualifiers(soup, data: dict) -> list[str]:
     return errors
 
 
+def check_foot_downloads(soup) -> list[str]:
+    """Sweep finding 26: every section foot's download is named "Download <what> (...)", whether built by sectionFoot() or
+    written in the page; its tip says more."""
+    errors = []
+    for dl in soup.select(".section-foot .section-dl"):
+        name = (dl.select_one(".vh") or dl).get_text(" ", strip=True)
+        if not name.startswith("Download"):
+            errors.append(f"section foot download {dl.get('id') or dl.get('href')} is named {name!r}, not 'Download ...'")
+    return errors
+
+
 def check_absence_uncited(soup) -> list[str]:
     """Citations: an absence takes none. No citation follows a Not published mark, beside it or glued to it (sweep finding 22:
     a Set-up row with no host put its form's citation after Not published)."""
@@ -4476,6 +4491,7 @@ def check_summary_data(html: str, data: dict) -> list[str]:
     errors.extend(check_absence_wording(soup))
     errors.extend(check_absence_uncited(soup))
     errors.extend(check_status_qualifiers(soup, data))
+    errors.extend(check_foot_downloads(soup))
     errors.extend(check_download_groups(soup, set()))
     updated = soup.select_one("#updated")
     version = soup.select_one('#updated a[href="#changes"]')
@@ -6224,6 +6240,12 @@ def check_panel_tips(browser, base_url: str) -> list[str]:
             errors.append(f"panel tips: a Functions panel marks a glossary term more than once, or in its heading (Tooltip cues: once per panel; a name is never marked): {repeated[:3]}")
         page.locator(".fn-phone-row").first.evaluate("b => { b.scrollIntoView({block: 'center'}); b.click(); }")
         settle(page, "!!document.querySelector('.fn-detail')")
+        # Sweep finding 26: a list drawn without markers carries role="list" (Safari and VoiceOver drop its semantics otherwise),
+        # on the page and in a panel drawn on demand.
+        bare = page.evaluate("""() => [...document.querySelectorAll('ul, ol')].filter(l => !l.hasAttribute('role') && getComputedStyle(l).listStyleType === 'none')
+          .map(l => l.tagName + (l.id ? '#' + l.id : '') + '.' + [...l.classList].join('.')).filter((v, i, a) => a.indexOf(v) === i).slice(0, 5)""")
+        if bare:
+            errors.append(f"panel tips: lists without markers lack role=list: {bare}")
         raw = page.evaluate("() => [...document.querySelectorAll('.fn-detail [title]')].filter(n => n.title && !n.dataset.tip && n.getAttribute('aria-description') !== n.title).map(n => n.tagName + '.' + n.className).slice(0, 3)")
         if raw:
             errors.append(f"panel tips: a Functions panel keeps native title tooltips the page did not take over: {raw}")
