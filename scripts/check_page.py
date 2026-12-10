@@ -6289,7 +6289,8 @@ def check_panel_tips(browser, base_url: str) -> list[str]:
         if heads["minis"]:
             errors.append(f"panel tips: mini card names without their full text as a description: {heads['minis']}")
         # Sweep finding 20: in print, a small mark whose meaning is its background (status swatch, Functions mark) keeps it
-        # when the browser prints without backgrounds (the default).
+        # when the browser prints without backgrounds (the default). Elements only: pseudo-element marks (the grid's
+        # not-coded dash) and the grid view's marks are not reached here.
         page.emulate_media(media="print")
         lost = page.evaluate("""() => [...document.querySelectorAll('body *:not(input, select, textarea)')].filter(e => {
             const s = getComputedStyle(e), r = e.getBoundingClientRect();
@@ -8188,6 +8189,9 @@ def check_first_screen(page, data: dict, theme_invariant: bool = True) -> list[s
     if got != ["TR", nocard["id"], True]:
         errors.append(f"record: the table link does not move focus to {nocard['id']}'s row (focus: {got})")
     page.fill("#world-filter", "")
+    # The tint lasts while the row is the target: a redrawn table (here the cleared filter) leaves no row tinted.
+    if page.evaluate("() => document.querySelectorAll('#world-rows tr.arrived').length"):
+        errors.append("record: the arrived row keeps its tint after the table is drawn again")
     page.select_option("#world-status", "pos")
     page.evaluate("scrollTo(0, 0)")
     page.locator("#record .record-close").click()

@@ -99,7 +99,7 @@
  * Off-screen sections: a switch of theme repaints only what is near the viewport. The sections that hold most of the page (Funding and staff, Europe, The world), and within them each card row, skip style and paint while off-screen, at the size they last rendered, so scrolling, anchors and the restored scroll position land as without it. Funding rows remain in the shared subgrid without layout or paint containment; their section still skips off-screen (check_page check_funding_layout_states).
  * Page shell: the main page, Method, API index, 404 and preview root pages each carry AE's wordmark in the head and footer, linked to https://accelerate-europe.org/ and using the markup in scripts/wordmark.py. Method puts its wordmark row above the section bar. The API index loads Inter from the site's assets; recovery and preview root pages use the system fallback in --head so their wordmarks work without relative font paths. Preview notices keep their own band.
  * Theme parity: control fill, control border, selection and hairlines keep a similar contrast step from the ground in light and dark; floating surfaces (paper) are exempt.
- * Highlight: the current item in a list or menu (the selected or hovered search suggestion, palette option or download menu item; a hovered or keyboard-focused Funding row, grouped Functions row, function button, table row or download) takes the neutral --highlight-fill, as do the theme toggle on hover or focus and an open region panel (owner, 10 Dec 2026, sweep finding 1; a Functions row's list item carries it, as its button lies under its cells; check_page check_highlight_tint) (paper mixed with ink), at least 1.17:1 from the paper in both themes and within 0.1 of the other theme's step, with every text on it at least 4.5:1; boxed buttons (.btn, other than the theme toggle) and pressed states keep --selected-fill (check_page check_highlight_fill).
+ * Highlight: the current item in a list or menu (the selected or hovered search suggestion, palette option or download menu item; a hovered or keyboard-focused Funding row, grouped Functions row, function button, table row or download) takes the neutral --highlight-fill (paper mixed with ink), as do the theme toggle on hover or focus and an open region panel (owner, 10 Dec 2026, sweep finding 1; a Functions row's list item carries it, as its button lies under its cells; check_page check_highlight_tint), at least 1.17:1 from the paper in both themes and within 0.1 of the other theme's step, with every text on it at least 4.5:1; boxed buttons (.btn, other than the theme toggle) and pressed states keep --selected-fill (check_page check_highlight_fill).
  * Controls: boxed only when standalone (toolbar, filters, menus): they share height, radius, border and focus; neutral fill, quiet neutral selection. Controls inside content (table headers, list extensions, disclosures) take the context's type and colour, with hover/focus feedback.
  * Table header: label-role text aligned with the cell padding, one strong rule under the header; every sortable head shows its arrow at all widths (no hover-only cue), smaller than the label and in the quieter --link-line tone, with the active column's ↑ or ↓ in full ink; underline on hover/focus; still buttons.
  * Floating surfaces: tooltips and menus share paper fill and small radius; menus keep the hairline border (--line, #E0D9D0 in light) and pop shadow, while tooltips follow Tooltip cues. Offset from their trigger by the smallest gap; a tooltip stays while the pointer crosses to it or rests on it and scrolls within the window's height (check_page check_access_fixes); a value mark's tooltip opens below the whole value, never over its later lines.
@@ -1624,7 +1624,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var parents = new Set();
     [].forEach.call(root.querySelectorAll("abbr.g[data-gl]"), function (a) { parents.add(a.parentNode); a.replaceWith(document.createTextNode(a.textContent)); });
     parents.forEach(function (p) { p.normalize(); });
-    var walker =document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { return n.parentNode.closest("abbr, a, button, option, select, script, style, .conf, .quotation, .original, .panel-identity") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
+    var walker =document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { return n.parentNode.closest("abbr, a, button, option, select, script, style, .conf, .quotation, .original, .source-title, .panel-identity") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
     var nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
     // Once per card or record panel (principle: Tooltip cues): a term is marked at its first use there, or not at all where that use spells it out. A folded card's summary row is its own view: its copy of the finding is hidden while the card is open.
     // Text nodes come in document order; a mark another function made (term(), no data-gl) counts only where it comes before the text.
@@ -4521,9 +4521,9 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
           var members = x[1].display.rows && x[1].display.rows.members, note = el("span", "group-note running-text");
           note.appendChild(members ? memberLine(members) : x[1].host ? document.createTextNode(x[1].host) : missing());
           // Citations: an absence takes none, so with no host the form's citation follows the state's name, not "Not published".
-          var form = cite(fieldCitations(x[1], members ? ["legal_form"] : ["legal_form", "host"]).concat(members ? members.cited : []));
-          li.appendChild(a);
-          if (members || x[1].host) note.appendChild(form); else li.appendChild(cite(fieldCitations(x[1], ["legal_form"])));
+          li.appendChild(a); // cite only on the branch shown, so no source is numbered without a numeral
+          if (members || x[1].host) note.appendChild(cite(fieldCitations(x[1], members ? ["legal_form"] : ["legal_form", "host"]).concat(members ? members.cited : [])));
+          else li.appendChild(cite(fieldCitations(x[1], ["legal_form"])));
           li.appendChild(note); ul.appendChild(li);
         });
         grp.appendChild(ul); (right.childElementCount ? left : right).appendChild(grp);
@@ -4670,9 +4670,12 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       // state with no institute has none, so focus no longer goes to a link inside it (sweep finding 25).
       [].forEach.call(document.querySelectorAll("#world-rows tr.arrived"), function (r) { r.classList.remove("arrived"); });
       row.classList.add("arrived"); row.tabIndex = -1; row.focus({ preventScroll: true });
+      // The tint lasts while the row is the target (principle: Arrival): until focus leaves it or the table is drawn again.
+      row.addEventListener("focusout", function off(e) { if (row.contains(e.relatedTarget)) return; row.classList.remove("arrived"); row.removeEventListener("focusout", off); });
     }
     function draw() {
       hideTip();
+      [].forEach.call(document.querySelectorAll("#world-rows tr.arrived"), function (r) { r.classList.remove("arrived"); });
       var q = fold($("world-filter").value.trim()), rv = wr.value;
       wr.parentNode.classList.toggle("is-filtered", !!rv);
       wr.setAttribute("aria-label", "Region: " + (rv ? wr.options[wr.selectedIndex].textContent : "All regions"));
