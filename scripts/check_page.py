@@ -4303,7 +4303,7 @@ def expected_publications(data: dict, *, window: bool = True) -> list[dict]:
             by_date[output["credit"]["date"]].append({
                 "institute_id": institute["id"], "lineage": output["lineage"], "name": byline, "order_name": names[institute["id"]],
                 "date": output["credit"]["date"], "title": output["title"], "title_en": english.pop() if len(english) == 1 else None,
-                "url": first["url"], "language": next((sources[sid].get("language") for sid in output["source_ids"]
+                "url": source_href(first), "language": next((sources[sid].get("language") for sid in output["source_ids"]
                                                        if sid in sources and sources[sid].get("title") == output["title"]), None),
             })
     rows = [row for day in sorted(by_date, reverse=True)
@@ -9237,7 +9237,7 @@ def check_archive_links(html, data: dict) -> list[str]:
         href = source_href(src)
         if href == src["url"]:
             continue
-        links = soup.select(f'a.cn[data-source-id="{sid}"]') + [li.select_one("a[href]") for li in soup.select(f'li[data-source-id="{sid}"]')]
+        links = soup.select(f'a.cn[data-source-id="{sid}"], #publication-list a[data-source-id="{sid}"]') + [li.select_one("a[href]") for li in soup.select(f'li[data-source-id="{sid}"]')]
         if any(a is None or a.get("href") != href for a in links):
             errors.append(f"offline source {sid}: a citation mark or source-list link does not go to its archived copy")
     return errors

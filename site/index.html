@@ -1883,7 +1883,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       head.appendChild(el("span", "head-separator vh", ", "));
       var base = baseInstituteName(institute), iname = el("span", "head-institute", linked ? null : base);
       if (linked) { // English only in the card head (Naming: originals by layer)
-        var n = el(institute.website ? "a" : "span", null, base);
+        var n = el(institute.website ? "a" : "span", institute.website ? "standalone" : null, base); // a standalone link: its external arrow, as the card head's (sweep finding 9)
         if (institute.website) { n.href = institute.website; n.rel = "noopener"; }
         iname.appendChild(n);
       }
@@ -2792,10 +2792,13 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     label.appendChild(separated([date, el("span", "development-name", name)]));
     return label;
   }
-  function publicationItem(item) {
+  function publicationItem(item, byUrl) {
     var row = el("li", "publication-row"); row.dataset.institute = item.institute_id; row.dataset.lineage = item.lineage;
     row.appendChild(updateDateline(item.date, item.name));
-    var text = el("p", "development-text"), link = el("a", "standalone source-title", item.title_en || item.title); link.href = item.url;
+    var text = el("p", "development-text"), link = el("a", "standalone source-title", item.title_en || item.title);
+    // Archived copies: an offline source leads to its copy, as everywhere (sweep finding 10). The row's URL is its first
+    // source's, and the build refuses two sources sharing a URL, so the URL names the source.
+    var src = byUrl[item.url]; link.href = src ? sourceHref(src) : item.url; if (src) link.dataset.sourceId = src.id;
     if (!item.title_en && item.language) link.lang = item.language; // summary text: English only, no hover (Naming)
     text.appendChild(link); row.appendChild(text);
     return row;
@@ -2932,7 +2935,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       if (i) span.appendChild(document.createTextNode(", "));
       var dup = pubs.indexOf(s.publisher) !== pubs.lastIndexOf(s.publisher);
       var title = s.title_en || s.title; // the link names the publisher and leads to the source; no tip (Tooltip cues)
-      var shown = shortPublisher(s.publisher) + (dup ? ": " + shortTitle(title) : ""), full = s.publisher + (dup ? ": " + title : "");
+      var shown = (publisherTerm(s.publisher) || shortPublisher(s.publisher)) + (dup ? ": " + shortTitle(title) : ""), full = s.publisher + (dup ? ": " + title : ""); // the glossary short form, as source lists use (sweep finding 24)
       var a = el("a", "source-title", shown); a.href = sourceHref(s); a.rel = "noopener";
       if (shown !== full) a.setAttribute("aria-label", full); // an abbreviated running line keeps its full form as the accessible name
       span.appendChild(a); if (rereadTail(span, s)) archiveCopy(span, s); // Method names a source inline: its archived copy only beside its caveat
@@ -2968,7 +2971,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     syncTheme();
     var m = d.dataset;
     useRates(m.exchange_rates); usePublisherTerms(m.glossary);
-    var S = {}; d.sources.forEach(function (s) { S[s.id] = s; });
+    var S = {}, SOURCE_BY_URL = {}; d.sources.forEach(function (s) { S[s.id] = s; SOURCE_BY_URL[s.url] = s; });
     SOURCE_INDEX = S; CLAIM_INDEX = claimIndex(d);
     var I = {}; d.institutes.forEach(function (i) { I[i.id] = i; });
     var J = {}; d.jurisdictions.forEach(function (j) { J[j.id] = j; });
@@ -4548,7 +4551,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     });
     updateFold("development-list", "developments-more");
     m.display.publications.forEach(function (item, n) {
-      var row = publicationItem(item);
+      var row = publicationItem(item, SOURCE_BY_URL);
       if (n >= 5) { row.classList.add("earlier"); row.hidden = true; }
       $("publication-list").appendChild(row);
     });
