@@ -8421,7 +8421,11 @@ def check_no_rate_amounts(html, data: dict) -> list[str]:
                 if amount.find_parent(class_="budget-sum"):  # One-off only: the sum leads its own qualifier line, the note next
                     qualifiers = amount.find_parent(class_="budget-sum")
                     first = next(iter(m for m in qualifiers.select(":scope > .meta-item") if not m.select_one(".budget-amount")), None)
-                if tip_of(amount) or amount.has_attr("tabindex") or first is None or first.get_text(strip=True) != NO_RATE_NOTE or "small" not in (qualifiers.get("class") or []):
+                if first is not None:  # a citation glued to the note's last word, where the note ends the line, is not part of it
+                    first = copy.deepcopy(first)
+                    for cites in first.select(".cites"):
+                        cites.decompose()
+                if tip_of(amount) or amount.has_attr("tabindex") or first is None or " ".join(first.get_text().split()) != NO_RATE_NOTE or "small" not in (qualifiers.get("class") or []):
                     errors.append(f"{identity}: {currency} amount must say in a muted qualifier beside it, in one element, that there is no ECB euro rate")
     return errors
 

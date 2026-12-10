@@ -2412,6 +2412,9 @@ def test_no_rate_amounts_stay_in_their_currency_and_say_why():
     one_off = (f'<span class="budget-value" data-funding-id="f-ke"><span class="value-line budget-one-off">One-off only</span> <span class="small budget-qualifiers qualifiers budget-sum">'
                f'<span class="meta-item"><span class="budget-amount">KES 2.0bn</span></span><span class="sep-gap"> </span><span class="meta-item">{check_page.NO_RATE_NOTE}</span></span></span>')
     assert check_page.check_no_rate_amounts(one_off, data) == []
+    cited = one_off.replace(f'{check_page.NO_RATE_NOTE}</span>', 'no ECB euro <span class="cite-glue">rate<span class="cites"><a class="cn">1</a></span></span></span>')
+    assert check_page.check_no_rate_amounts(cited, data) == []  # its citation, glued to the note's last word, is not part of the note
+    assert any("muted qualifier" in e for e in check_page.check_no_rate_amounts(cited.replace("no ECB euro", "no euro"), data))
     for bad in (one_off.replace(check_page.NO_RATE_NOTE, "no rate"), one_off.replace("small budget-qualifiers", "budget-qualifiers")):
         assert any("muted qualifier" in e for e in check_page.check_no_rate_amounts(bad, data)), bad
     for bad in (good.replace(note, ""), good.replace("no ECB euro rate", "no rate"), good.replace('class="small budget-qualifiers qualifiers"', 'class="budget-qualifiers qualifiers"'),
