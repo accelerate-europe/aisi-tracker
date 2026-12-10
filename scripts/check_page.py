@@ -3116,6 +3116,38 @@ DASH_COLUMNS = ("inst", "since", "op", "eur", "staff")
 WORLD_LEGEND = 'A dash means no institute yet. Under Known activity, "since" is the date of the earliest published work or joint testing we found.'
 
 
+def check_status_qualifiers(soup, data: dict) -> list[str]:
+    """Sweep finding 7 (principle: Values and qualifiers): a status's qualifiers are one list wherever it shows. From the data,
+    independently of the page's helper: an advisory recommendation and a confidence below high (never on None identified).
+    The World row puts them on one qualifier line, and the state's card status value carries each; a multi-state search
+    note is a term reachable by keyboard."""
+    errors = []
+    for j in data["jurisdictions"]:
+        want = (["advisory recommendation"] if j["display"].get("advisory") else []) + (
+            [f'{j["status_confidence"]} confidence'] if j["status"] != "none_identified" and j.get("status_confidence") not in (None, "high") else [])
+        row = soup.select_one(f'#world-rows tr[data-j="{j["id"]}"]')
+        if row is None:
+            continue
+        cell = row.select("td")[2]
+        lines = [" ".join(q.get_text(" ", strip=True).split()) for q in cell.select(":scope > .qualifiers") if "multi-state" not in q.get_text() and not q.select_one(".label")]
+        if want and lines != [" · ".join(want)] and not (len(lines) == 1 and [m.get_text(" ", strip=True) for m in cell.select(":scope > .qualifiers")[0].select(".meta-item")] == want):
+            errors.append(f'{j["id"]}: World status qualifiers {lines} are not the one line {want}')
+        if not want and lines:
+            errors.append(f'{j["id"]}: World status shows qualifiers {lines} the data does not have')
+        broad = [q for q in cell.select(":scope > .qualifiers") if "multi-state search only" in q.get_text()]
+        if broad and not broad[0].select_one('abbr.g[tabindex="0"][aria-description]'):
+            errors.append(f'{j["id"]}: "multi-state search only" is not a term reachable by keyboard')
+        card = soup.select_one(f'#c-{j["id"].lower()}')
+        if card is None or not want:
+            continue
+        status = next((q for q in card.select(".qualified") if re.match(r"(Established|Planned|Proposed|Exploring)", q.get_text(" ", strip=True))), None)
+        shown = status.get_text(" ", strip=True) if status else ""
+        for word in want:
+            if word not in shown:
+                errors.append(f'{j["id"]}: the card\'s status lacks "{word}", which the World table shows')
+    return errors
+
+
 def check_absence_uncited(soup) -> list[str]:
     """Citations: an absence takes none. No citation follows a Not published mark, beside it or glued to it (sweep finding 22:
     a Set-up row with no host put its form's citation after Not published)."""
@@ -4443,6 +4475,7 @@ def check_summary_data(html: str, data: dict) -> list[str]:
     errors.extend(check_glyphs(soup))
     errors.extend(check_absence_wording(soup))
     errors.extend(check_absence_uncited(soup))
+    errors.extend(check_status_qualifiers(soup, data))
     errors.extend(check_download_groups(soup, set()))
     updated = soup.select_one("#updated")
     version = soup.select_one('#updated a[href="#changes"]')

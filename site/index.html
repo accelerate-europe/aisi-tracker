@@ -2709,11 +2709,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (inst) {
       var nm = qualified(instName(inst), []); // no "supranational" qualifier: the EU level heading and its (i) say it
       row("Institute", nm, inst && !inst.website ? fieldCitations(inst, ["inst"]) : []);
-      if (j.status_since) {
-        var cf = j.status_confidence && j.status_confidence !== "high" ? statusConfidence(j) : null;
-        var gap = inst.display.intervals.status_since; // producer wording, exact intervals only
-        row("Status", qualified(statusSince(j), [cf, gap ? intervalQualifier(gap) : null]), fieldCitations(j, ["since"]).concat(gap ? fieldCitations(inst, [/, /.test(gap) ? "announced_to_established" : "announced"]) : []));
-      } else row("Status", LABEL[j.status]);
+      var gap = j.status_since ? inst.display.intervals.status_since : null; // producer wording, exact intervals only
+      row("Status", qualified(j.status_since ? statusSince(j) : LABEL[j.status], statusQualifiers(j, inst)), j.status_since ? fieldCitations(j, ["since"]).concat(gap ? fieldCitations(inst, [/, /.test(gap) ? "announced_to_established" : "announced"]) : []) : []);
       var fields = instituteFields(j, inst), field = function (label) { var f = fields[label]; return row(label, f.value(cite), f.ids); };
       var formValue = field("Form");
       var rr = inst.display.rows; // absent until the institute has the fields: then no rows show, so the card does not change
@@ -2734,7 +2731,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       if (fields["Known activity"].shown) field("Known activity");
       if (inst.display.related_funding_ids.length) row("Related funding", relatedFunding(inst, cite));
     } else {
-      row("Status", j.status_since ? qualified(statusSince(j), [advisory(j) ? "advisory recommendation" : null]) : LABEL[j.status], fieldCitations(j, ["since"]));
+      row("Status", qualified(j.status_since ? statusSince(j) : LABEL[j.status], statusQualifiers(j)), fieldCitations(j, ["since"]));
       row("Finding", findingText(j), fieldCitations(j, ["finding"]));
     }
     var facts = factClaims(j, inst);
@@ -2847,6 +2844,13 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // A status set by an advisory commission's report is labelled as such wherever its date is shown.
   function statusConfidence(j) { return j.status_confidence && j.status_confidence !== "high" ? confidence(j.status_confidence + " confidence", STATUS_CONF[j.status_confidence]) : null; }
   function advisory(j) { return j.display.advisory; }
+  // A status's qualifiers, one list wherever the status shows (card, map record, World table; sweep finding 7): an advisory
+  // recommendation, a confidence below high (never on None identified, whose finding says how far the search went) and, on an
+  // institute's card, the interval from announcement, which belongs to the dated status.
+  function statusQualifiers(j, inst) {
+    var gap = inst && j.status_since ? inst.display.intervals.status_since : null;
+    return [advisory(j) ? "advisory recommendation" : null, j.status !== "none_identified" ? statusConfidence(j) : null, gap ? intervalQualifier(gap) : null].filter(Boolean);
+  }
   var STAGE = { exists: "exists", planned: "planned", proposed: "proposed", under_study: "under study" };
   function closestShort(b) { var m = /\(([^)]+)\)/.exec(b.name); return m ? m[1] : b.name; }
   function svgEl(tag, attrs, parent) { var n = document.createElementNS("http://www.w3.org/2000/svg", tag); Object.keys(attrs).forEach(function (k) { n.setAttribute(k, attrs[k]); }); if (parent) parent.appendChild(n); return n; }
@@ -3588,12 +3592,12 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       top.appendChild(name); top.appendChild(x); box.appendChild(top);
       box.setAttribute("role", "region"); box.setAttribute("aria-labelledby", name.id);
       var line = el("p", "record-status"); line.appendChild(statusMark(j.status));
-      if (j.status !== "none_identified" && j.status_since) {
-        line.appendChild(document.createTextNode(" ")); line.appendChild(dated(j.status_since));
-        // The card's qualifiers on its date, no more (Values and qualifiers): advisory recommendation, status confidence; the citation ends the line, as on the card.
-        var said = [advisory(j) ? "advisory recommendation" : null, statusConfidence(j)].filter(Boolean), q = null;
-        if (said.length) { line.appendChild(document.createTextNode(" ")); q = el("span", "small qualifiers"); q.appendChild(separated(said)); line.appendChild(q); }
-        (q || line).appendChild(cite(fieldCitations(j, ["since"])));
+      if (j.status !== "none_identified") {
+        if (j.status_since) { line.appendChild(document.createTextNode(" ")); line.appendChild(dated(j.status_since)); }
+        // The card's qualifiers, no more (Values and qualifiers): advisory recommendation, status confidence; the citation ends the line, as on the card.
+        var qualifiers = statusQualifiers(j), q = null;
+        if (qualifiers.length) { line.appendChild(document.createTextNode(" ")); q = el("span", "small qualifiers"); q.appendChild(separated(qualifiers)); line.appendChild(q); }
+        if (j.status_since) (q || line).appendChild(cite(fieldCitations(j, ["since"])));
       }
       box.appendChild(line);
       var rows = el("dl", "record-rows");
@@ -4582,11 +4586,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       tr.appendChild(c0);
       cell(regionOf(j) || missing());
       var statusCell = el("td"); statusCell.appendChild(statusMark(j.status));
-      if (advisory(j)) statusCell.appendChild(el("div", "small qualifiers", "advisory recommendation"));
-      var sc = j.status !== "none_identified" ? statusConfidence(j) : null;
-      if (sc) { var scLine = el("div", "small qualifiers"); scLine.appendChild(sc); statusCell.appendChild(scLine); }
+      var statusQ = statusQualifiers(j); // one line, as on the card and the record
+      if (statusQ.length) { var sq = el("div", "small qualifiers"); sq.appendChild(separated(statusQ)); statusCell.appendChild(sq); }
       if (j.closest_body) { var cbs = el("div", "small qualifiers"); cbs.appendChild(el("span", "label", "Closest")); cbs.appendChild(document.createTextNode(" ")); cbs.appendChild(term(closestShort(j.closest_body), j.closest_body.name + (j.closest_body.stage !== "exists" ? ", " + STAGE[j.closest_body.stage] : ""))); statusCell.appendChild(cbs); }
-      if (j.check.method === "broad_search") { var bs = el("div", "small qualifiers", "multi-state search only"); bs.title = "Covered by a search across many states, not checked state by state"; statusCell.appendChild(bs); }
+      if (j.check.method === "broad_search") { var bs = el("div", "small qualifiers"); bs.appendChild(term("multi-state search only", "Covered by a search across many states, not checked state by state")); statusCell.appendChild(bs); } // a term, so its tip opens on focus and tap too
       tr.appendChild(statusCell);
       var instLabel = inst ? instShort(inst, true) : null;
       var ic = cell(instLabel || missing(true), inst && !inst.website ? fieldCitations(inst, ["inst"]) : []); ic.dataset.col = "inst";

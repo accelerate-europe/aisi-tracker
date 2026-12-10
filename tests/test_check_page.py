@@ -2958,6 +2958,26 @@ def test_funding_focus_rejects_a_record_in_the_wrong_group_and_a_fold_without_a_
     assert any("neither a row nor a names-line entry" in e for e in check_page.check_funding_focus(BeautifulSoup(hostless, "html.parser"), data))
 
 
+def test_status_qualifiers_are_one_list_everywhere():
+    data = {"jurisdictions": [{"id": "SE", "status": "exploring", "status_confidence": "medium", "display": {"advisory": True}}]}
+    mark = '<td>x</td><td>r</td><td><span class="smark">Exploring</span>{}</td>'
+    one = '<div class="small qualifiers"><span class="meta-item">advisory recommendation</span><span class="meta-item">medium confidence</span></div>'
+    stacked = '<div class="small qualifiers">advisory recommendation</div><div class="small qualifiers">medium confidence</div>'
+    card = '<div id="c-se"><span class="qualified"><span class="value-line">Exploring 26 Nov 2024</span> <span class="small qualifiers">advisory recommendation · {}</span></span></div>'
+
+    def page(cell, conf):
+        return BeautifulSoup(f'<table><tbody id="world-rows"><tr data-j="SE">{mark.format(cell)}</tr></tbody></table>' + card.format(conf), "html.parser")
+    assert check_page.check_status_qualifiers(page(one, "medium confidence"), data) == []
+    assert check_page.check_status_qualifiers(page(stacked, "medium confidence"), data)  # stacked lines
+    assert check_page.check_status_qualifiers(page(one, ""), data)  # the card drops its confidence
+    plain = '<div class="small qualifiers" title="Covered by a search">multi-state search only</div>'
+    termed = '<div class="small qualifiers"><abbr class="g" tabindex="0" aria-description="Covered by a search">multi-state search only</abbr></div>'
+    assert check_page.check_status_qualifiers(page(one + plain, "medium confidence"), data)
+    assert check_page.check_status_qualifiers(page(one + termed, "medium confidence"), data) == []
+    none = {"jurisdictions": [{"id": "SE", "status": "none_identified", "status_confidence": "low", "display": {}}]}
+    assert check_page.check_status_qualifiers(page("", ""), none) == []  # None identified shows no confidence
+
+
 def test_an_absence_carries_no_citation():
     cited = '<li data-state="XX"><a>X</a><span class="group-note"><span class="missing">Not published</span><sup class="cites"><a class="cn">1</a></sup></span></li>'
     glued = '<p><span class="cite-glue"><span class="missing">Not published</span><sup class="cites"><a class="cn">1</a></sup></span></p>'
