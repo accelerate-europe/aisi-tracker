@@ -179,6 +179,7 @@ a.ico::before { position: static; transform: none; min-height: 0; }
 .loading { color: var(--muted); }
 .small { font: var(--type-meta); color: var(--muted); }
 .budget-amount, .value-line, .qualifiers, .related-funding-item, .record-notes { display: block; }
+.budget-sum .budget-amount { display: inline; } 
 .funding-record > .source-statement { margin-block: var(--gap-row); }
 .label { font: var(--type-meta); color: var(--muted); } 
 .skip { position: absolute; left: var(--sp-4); top: calc(-1 * var(--sp-11)); z-index: 100; background: var(--paper); padding: var(--sp-3); }
@@ -617,7 +618,6 @@ table { font: var(--type-body); border-collapse: separate; border-spacing: 0; wi
 th, td { text-align: left; vertical-align: baseline; border-bottom: var(--rule) solid var(--line); }
 td { padding: var(--sp-3); }
 th { font: var(--type-label); color: var(--ink); padding: 0; }
-thead th { border-bottom: var(--rule-strong) solid var(--ink); }
 tr:last-child td { border-bottom: 0; }
 td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 th button { font: inherit; color: inherit; background: none; border: 0; border-radius: 0; display: flex; align-items: first baseline; gap: var(--sp-1); width: 100%; padding: var(--sp-3); text-align: inherit; white-space: nowrap; cursor: pointer; }
@@ -895,7 +895,7 @@ html[data-prerendered] :is(.scroll, .fn-scroll).fits thead { position: static; }
 :root[data-js] .fund-detail:not([open]) { display: none; }
 :root:not([data-js]) .fund-row { visibility: hidden; pointer-events: none; }
 #fund-records { grid-column: 1 / -1; min-width: 0; contain: inline-size; display: grid; gap: var(--sp-2); }
-#fund-records > .fund-detail { grid-row: auto; }
+#fund-records > .fund-detail, .fund-list > .fund-detail, .fund-other > .fund-detail { grid-row: auto; } 
 :root[data-js] #fund-records { display: none; }
 
 :is(.card.mini, .fund-detail)[open] > summary { position: sticky; top: var(--reading-top); z-index: 3; min-height: var(--close-size); align-items: center; width: 100%; margin-bottom: 0; padding-block: 0; padding-right: calc(var(--close-size) + var(--sp-3)); background: var(--ground); }

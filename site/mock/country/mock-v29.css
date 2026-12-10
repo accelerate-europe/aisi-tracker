@@ -58,7 +58,7 @@
 .cp-cmp tr.cp-own > th { box-shadow: inset var(--rule-strong) 0 0 var(--focus); font-weight: var(--weight-emphasis); }
 .cp-cmp tr.cp-own > th a, .cp-cmp tr.cp-own > th { color: var(--ink); }
 @media (hover: hover) { .cp-cmp tr.cp-own td:has(> .cp-dt):hover { background: color-mix(in srgb, var(--selected-fill) 88%, var(--ink)); } }
-.cp-table.cp-fn thead th.cp-this { box-shadow: inset 0 var(--rule-strong) 0 var(--focus); color: var(--ink); font-weight: var(--weight-emphasis); }
+.cp-table.cp-fn thead th.cp-this { color: var(--ink); font-weight: var(--weight-emphasis); } 
 .cp-table.cp-fn thead th.cp-this abbr { font-weight: inherit; }
 .cp-me { box-shadow: inset var(--rule-strong) 0 0 var(--focus); padding: 0 var(--sp-1) 0 calc(var(--rule-strong) + var(--sp-1));
   -webkit-box-decoration-break: clone; box-decoration-break: clone; border-radius: 0; }
