@@ -31,7 +31,7 @@ from jsonschema import Draft202012Validator  # noqa: E402
 if __package__:
     from .display import PAGE_DATA_DROPPED as PAGE_DATA_DROPPED, check_news_lines, check_news_required, check_output_titles, news_kind, page_data as page_data
     from . import published as fact_pipeline
-    from .references import authored_schema, excerpt_identity, materialise_references, pointer_ancestors
+    from .references import authored_schema, excerpt_identity, materialise_references, pointer_ancestors, span_language
     from .published import INTERVAL_KEYS, NO_ECB_RATE, budget_ratios, comparable_funding, annual_eur_estimate as annual_eur_estimate, known_activity as known_activity, output_activity_kind as output_activity_kind, publish, prepared_facts, timeline_status as timeline_status, eur_per_unit as eur_per_unit, significant as significant
     from .shared_claims import check_shared_claims, shared_claim_coverage  # type: ignore[import-not-found]
     from .method_copy import METHOD_TITLE, full_method_page
@@ -48,7 +48,7 @@ if __package__:
 else:  # Direct script execution.
     from display import PAGE_DATA_DROPPED as PAGE_DATA_DROPPED, check_news_lines, check_news_required, check_output_titles, news_kind, page_data as page_data
     import published as fact_pipeline
-    from references import authored_schema, excerpt_identity, materialise_references, pointer_ancestors
+    from references import authored_schema, excerpt_identity, materialise_references, pointer_ancestors, span_language
     from published import INTERVAL_KEYS, NO_ECB_RATE, budget_ratios, comparable_funding, annual_eur_estimate as annual_eur_estimate, known_activity as known_activity, output_activity_kind as output_activity_kind, publish, prepared_facts, timeline_status as timeline_status, eur_per_unit as eur_per_unit, significant as significant
     from shared_claims import check_shared_claims, shared_claim_coverage
     from method_copy import METHOD_TITLE, full_method_page
@@ -145,7 +145,7 @@ def check_excerpts(d: dict) -> list[str]:
             where = f"source {source['id']} excerpt {excerpt_identity(excerpt)}"
             if not source.get("language"):
                 errors.append(f"{where}: source language is required for an excerpt")
-            elif source["language"].split("-")[0] != "en" and not excerpt.get("gloss", "").strip():
+            elif span_language(excerpt, source, sources).split("-")[0] != "en" and not excerpt.get("gloss", "").strip():
                 errors.append(f"{where}: non-English excerpt needs an English gloss")
             anchors = excerpt.get("anchors", [])
             groups = ["other" if "source_id" in a else "lead" if a["kind"] in {"heading", "provision"} else "link" for a in anchors]
@@ -165,8 +165,8 @@ def check_excerpts(d: dict) -> list[str]:
                         errors.append(f"{where}: anchor source_id {sid!r} is unknown; cite a source in the dataset")
                     elif not (sources[sid].get("snapshot") or {}).get("sha256"):
                         errors.append(f"{where}: anchor source {sid!r} needs snapshot.sha256; save its cited copy")
-                language = sources.get(sid, {}).get("language")
-                if sid in sources and not language:
+                language = span_language(anchor, source, sources)
+                if sid in sources and not sources[sid].get("language"):
                     errors.append(f"{where}: anchor source {sid!r} needs a language")
                 elif language and language.split("-")[0] != "en" and not anchor.get("gloss", "").strip():
                     errors.append(f"{where}: non-English anchor needs an English gloss (source {sid})")
@@ -867,7 +867,7 @@ def tables(d: dict) -> dict[str, list[dict]]:
         "source_ids": join(m["source_ids"]), "source_urls": links(m["source_ids"]),
     } for m in d["dataset"].get("network_milestones", [])]
     excerpts = [{
-        "id": excerpt_identity(excerpt), "source_id": source["id"], "source_url": source["url"], "text": excerpt["text"], "gloss": excerpt.get("gloss", ""),
+        "id": excerpt_identity(excerpt), "source_id": source["id"], "source_url": source["url"], "text": excerpt["text"], "gloss": excerpt.get("gloss", ""), "language": excerpt.get("language", ""),
         "supports": json.dumps(excerpt["supports"], ensure_ascii=False), "url": excerpt.get("url", ""), "accessed": excerpt.get("accessed", ""),
         "anchors": json.dumps(excerpt["anchors"], ensure_ascii=False) if excerpt.get("anchors") else "",
     } for source in d["sources"] for excerpt in source.get("excerpts", [])]
@@ -949,7 +949,7 @@ FIELD_DOCS = {
     "supports": "JSON-encoded array of RFC 6901 pointers supported by this excerpt in this exact dataset version.",
     "identifier_source_ids": "Citations supporting identifiers, distinct from citations for status; see sources.csv.",
     "source_id": "ID of the source containing the excerpt; see sources.csv.",
-    "anchors": "JSON-encoded array of the excerpt's anchors (sources[].excerpts[].anchors in aisi.json), each {text, kind, gloss?, source_id?}: verbatim spans from the same copy unless source_id names another source (kind definition, heading, provision or membership); empty when the excerpt has none.",
+    "anchors": "JSON-encoded array of the excerpt's anchors (sources[].excerpts[].anchors in aisi.json), each {text, kind, gloss?, language?, source_id?}: verbatim spans from the same copy unless source_id names another source (kind definition, heading, provision or membership); empty when the excerpt has none.",
     "source_url": "Canonical URL of the source containing the excerpt.",
     "source_ids": "Source ids, separated by '; '; see sources.csv.",
     "source_urls": "URLs of the cited sources, same order as source_ids.",
@@ -1067,7 +1067,7 @@ EMPTY_COLUMNS = {
     "outputs": ["id", "institute_id", "date", "credited_from", "credit_institute_id", "credit_date", "type", "title", "lineage", "attribution", "qualifies_as", "qualification_note", "source_ids", "source_urls"],
     "known_activity": ["id", "institute_id", "kind", "date", "lineage", "source_ids", "source_urls"],
     "network_milestones": ["id", "body", "type", "date", "description", "short", "source_ids", "source_urls"],
-    "source_excerpts": ["id", "source_id", "source_url", "text", "gloss", "supports", "url", "accessed", "anchors"],
+    "source_excerpts": ["id", "source_id", "source_url", "text", "gloss", "language", "supports", "url", "accessed", "anchors"],
     "related_bodies": ["id", "jurisdiction_id", "name", "name_en", "kind", "role", "counts_as_aisi", "designation_state", "authority_roles", "designation_step_text", "designation_step_date", "source_ids", "source_urls"],
     "closest_bodies": ["id", "jurisdiction_id", "name", "stage", "gap", "note", "body_id", "active_in", "source_ids", "source_urls"],
 }

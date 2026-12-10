@@ -136,6 +136,11 @@ def test_non_english_anchor_needs_a_gloss(anchored):
     assert any("non-English anchor needs an English gloss" in e for e in build.check_excerpts(d))
     quoted(d)["anchors"][0]["gloss"] = "The institute"
     assert not any("anchor" in e for e in build.check_excerpts(d))
+    # An anchor in English on the German page names its own language and needs no gloss.
+    quoted(d)["anchors"][0] = {"text": "The Institute", "kind": "definition", "language": "en"}
+    assert not any("anchor" in e for e in build.check_excerpts(d))
+    assert errors(d) == []
+    assert quoted(build.export_dataset(d))["anchors"][0]["language"] == "en"  # the download carries the span language
 
 
 def test_lead_quote_must_still_be_in_the_excerpt():

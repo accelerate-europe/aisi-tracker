@@ -2751,6 +2751,11 @@
                   "type": "string",
                   "description": "Short English gloss for a non-English excerpt."
                 },
+                "language": {
+                  "type": "string",
+                  "pattern": "^[a-z]{2}$",
+                  "description": "ISO 639-1 code of the excerpt's own language where it differs from its source's, such as an English passage on a French page; absent means the source's language. The gloss requirement and the page's translated-quote label follow it."
+                },
                 "anchors": {
                   "type": "array",
                   "minItems": 1,
@@ -2782,6 +2787,11 @@
                       "gloss": {
                         "type": "string",
                         "description": "Short English gloss for a non-English anchor."
+                      },
+                      "language": {
+                        "type": "string",
+                        "pattern": "^[a-z]{2}$",
+                        "description": "ISO 639-1 code of the anchor's own language where it differs from that of the source whose copy holds it, such as an English heading on a Korean page; absent means that source's language. The gloss requirement and the page's translated-quote label follow it."
                       },
                       "source_id": {
                         "type": "string",
