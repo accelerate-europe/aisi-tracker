@@ -28,6 +28,17 @@ def test_missing_conversion_rate_names_currency_and_preserves_zero():
     assert build.annual_eur_estimate({"annual_amount": None, "currency": "XTS"}, {}) is None
 
 
+def test_one_off_amount_never_gets_a_yearly_euro_figure():
+    """A one-off amount is never turned into a yearly figure (dataset.method, Budget display): whatever annual_amount the
+    record states, eur_per_year_est is null in every download, while its euro equivalent stays available for the page."""
+    from scripts.published import annual_eur_amount
+    record = {"kind": "one_off", "annual_amount": 8_800_000_000, "currency": "JPY"}
+    assert build.annual_eur_estimate(record, {"JPY": 0.0059156}) is None
+    assert build.annual_eur_estimate({**record, "currency": "EUR"}, {}) is None
+    assert annual_eur_amount(record, {"JPY": 0.0059156}) is not None
+    assert build.annual_eur_estimate({**record, "kind": "annual"}, {"JPY": 0.0059156}) == 52_057_300
+
+
 def test_currency_without_ecb_rate_is_never_converted():
     """The ECB publishes no Kenyan shilling rate: KES amounts stay unconverted, with or without an annual figure (rule currency-rounding)."""
     assert "KES" in build.NO_ECB_RATE

@@ -259,7 +259,11 @@ def annual_eur_amount(funding: dict, rates: dict) -> Decimal | None:
 def annual_eur_estimate(funding: dict, rates: dict) -> int | float | None:
     """Six-significant-figure download precision, never an input to display rounding.
 
-    A stated bound rounds outward so it stays true (bound_rounding), as the budget ratios do."""
+    A stated bound rounds outward so it stays true (bound_rounding), as the budget ratios do. A one-off amount is
+    never turned into a yearly figure (dataset.method, Budget display), so it has none here, whatever annual_amount
+    its record states; the page still shows its euro equivalent from annual_eur_amount."""
+    if funding.get("kind") == "one_off":
+        return None
     amount = annual_eur_amount(funding, rates)
     with localcontext() as context:
         context.prec = 50

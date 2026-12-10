@@ -52,7 +52,7 @@ def funded(dataset):
 
 
 @pytest.mark.parametrize(
-    "kind", ["annual", "multi_year", "one_off", "not_institute_specific"]
+    "kind", ["annual", "multi_year", "not_institute_specific"]
 )
 def test_consistency_checks_all_kinds(dataset, kind):
     funding = funded(dataset)
@@ -62,6 +62,19 @@ def test_consistency_checks_all_kinds(dataset, kind):
     assert any(
         "eur_per_year_est: stored 11 disagrees with derived 10" in e for e in build.check_consistency(dataset)
     )
+
+
+def test_one_off_record_has_no_yearly_euro_figure(dataset):
+    """A one-off amount is never turned into a yearly figure (dataset.method, Budget display): its derived
+    eur_per_year_est is null whatever annual_amount it states, and a stored figure disagrees with that."""
+    funding = funded(dataset)
+    funding["kind"] = "one_off"
+    funding["eur_per_year_est"] = None
+    assert build.check_consistency(dataset) == []
+    funding["eur_per_year_est"] = 10
+    assert any("eur_per_year_est: stored 10 disagrees with derived None" in e for e in build.check_consistency(dataset))
+    funding.pop("eur_per_year_est")
+    assert materialise_facts(dataset)["institutes"][0]["funding"][0]["eur_per_year_est"] is None
 
 
 @pytest.mark.parametrize("stored", [None, 9.99, 10.01, 0])
@@ -128,7 +141,7 @@ def test_real_estimates_against_independent_arithmetic():
     }
     for institute in data["institutes"]:
         for funding in institute.get("funding", []):
-            if funding.get("annual_amount") is None:
+            if funding.get("annual_amount") is None or funding.get("kind") == "one_off":  # never a yearly figure
                 assert funding.get("eur_per_year_est") is None
                 continue
             # These real figures are away from half-way ties, tested separately above.
