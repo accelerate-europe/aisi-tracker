@@ -665,7 +665,7 @@ def card_table_citation_gaps(data):
     fields = source[source.index("  var RECORD_ORDER =") : source.index("  // A status set by an advisory commission's report")]
     card_rows = source[
         source.index("    function bodiesRow(", card_start) : source.index(
-            "    var rest = recordSources(j)", card_start
+            "    appendUncited(order, roles,", card_start
         )
     ]
     table_rows = source[

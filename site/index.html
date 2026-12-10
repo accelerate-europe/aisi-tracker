@@ -2690,6 +2690,11 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   var TRACK = { Institute: 2, Status: 3, Form: 4, Head: 5, "Reports to": 6, Partners: 7, Mandate: 8, Finding: 8, Budget: 9, Staff: 10, "Known activity": 11, "Related funding": 12 };
   TRACK[FACTS_LABEL] = 13;
   // grouped: the card sits under a status group heading (or is the EU entry, whose Status row says it), so the title row keeps the status only in the accessible name.
+  // Card-local Sources order (principle: Citations): the sources in order of first citation, as citations() adds them,
+  // then the record's remaining sources in catalogue order. Full and mini cards alike (sweep finding 3).
+  function appendUncited(order, roles, ids, S) {
+    ids.forEach(function (id) { if (S[id] && order.indexOf(id) < 0) { order.push(id); roles[id] = []; } });
+  }
   function instituteCard(j, inst, S, m, grouped) {
     var card = el("article", "card"); card.id = "c-" + j.id.toLowerCase(); card.dataset.j = j.id;
     var top = el("div", "top"), name = el("h4", "name", j.name); name.id = card.id + "-name"; card.setAttribute("aria-labelledby", name.id); // a focused card announces its state
@@ -2743,8 +2748,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     }
     var facts = factClaims(j, inst);
     if (facts.length) { var list = el("div", "facts"); facts.forEach(function (c) { list.appendChild(claimBlock(c, cite, null, factDate(c, S))); }); row(FACTS_LABEL, list); }
-    var rest = recordSources(j).concat(recordSources(inst)).filter(function (id, i, a) { return S[id] && a.indexOf(id) === i && order.indexOf(id) < 0; });
-    rest.forEach(function (id) { order.push(id); roles[id] = []; });
+    appendUncited(order, roles, recordSources(j).concat(recordSources(inst)), S);
     card.appendChild(sourceFooter(j, m, order, S, roles));
     return card;
   }
@@ -3601,7 +3605,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       if (!j) return;
       box.dataset.j = j.id;
       var inst = j.institute_id ? I[j.institute_id] : null;
-      var order = (SOURCE_ORDERS[j.id] || recordSources(j).concat(recordSources(inst)).filter(function (id, n, ids) { return S[id] && ids.indexOf(id) === n; })).slice(), cite = citations(S, order, {});
+      var order = (SOURCE_ORDERS[j.id] || []).slice(), cite = citations(S, order, {}); // a state with a card numbers as its card does; one without numbers by first use
       var top = el("div", "record-top"), name = panelIdentity("h3", null, j, inst, true); name.id = "record-name"; name.tabIndex = -1;
       var x = closeButton(function () { pick(null); }, name); x.classList.add("record-close"); // named before the citation below, so its name has no marker
       if (inst && !inst.website) citeTarget(name.querySelector(".head-institute")).appendChild(cite(fieldCitations(inst, ["inst"]))); // a name without its own site to link carries its citation (principle: Citations)
@@ -4050,12 +4054,12 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         top.appendChild(el("span", "find running-text", prose(first))); card.appendChild(top);
         var rest = summary; // the open summary keeps only the name; the complete finding appears once beneath it
         foldClose(card);
-        var order = SOURCE_ORDERS[j.id] = recordSources(j).filter(function (id, n, ids) { return S[id] && ids.indexOf(id) === n; }), roles = {}, cite = citations(S, order, roles);
-        order.forEach(function (id) { roles[id] = []; });
+        var order = SOURCE_ORDERS[j.id] = [], roles = {}, cite = citations(S, order, roles);
         if ("claims" in j) migratedFinding(card, j, rest, cite);
         else { card.appendChild(el("p", "running-text", prose(rest))); citeTarget(card.lastElementChild).appendChild(cite(fieldCitations(j, ["finding"]))); }
         nonIdentifiedBodies(j, cite, m).forEach(function (group) { card.appendChild(group); });
         var how = howWeChecked(j, cite); if (how) card.appendChild(how);
+        appendUncited(order, roles, recordSources(j), S);
         var foot = sourceFooter(j, m, order, S, roles, how); foot.appendChild(stateDownload(j, m)); card.appendChild(foot); // a mini card's download sits in its fold, never in the summary row
         cards.appendChild(card);
       });

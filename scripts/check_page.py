@@ -972,6 +972,7 @@ def check_static_page(dist: Path, data: dict) -> list[str]:
     errors.extend(check_absence_uncited(soup))
     errors.extend(check_status_qualifiers(soup, data))
     errors.extend(check_foot_downloads(soup))
+    errors.extend(check_first_use_numbering(soup))
     rows = soup.select("#world-rows > tr, #world-rest > tr")
     if len(rows) != sum(j["kind"] != "supranational" for j in data["jurisdictions"]):
         errors.append(f"static page: expected a table row for every state and territory, got {len(rows)}")
@@ -3149,6 +3150,21 @@ def check_status_qualifiers(soup, data: dict) -> list[str]:
         for word in want:
             if word not in shown:
                 errors.append(f'{j["id"]}: the card\'s status lacks "{word}", which the World table shows')
+    return errors
+
+
+def check_first_use_numbering(soup) -> list[str]:
+    """Principle Citations, card-local Sources order (sweep finding 3): in every card, full or mini, the numerals first
+    appear as 1, 2, 3 and so on, cited sources leading the list and the remaining ones after them."""
+    errors = []
+    for card in soup.select("article.card, details.card"):
+        seen: list[int] = []
+        for a in card.select(".cn"):
+            text = a.get_text(strip=True)
+            if text.isdigit() and int(text) not in seen:
+                seen.append(int(text))
+        if seen != list(range(1, len(seen) + 1)):
+            errors.append(f"card {card.get('id')}: sources first cited in the order {seen[:8]}, not by first use")
     return errors
 
 
