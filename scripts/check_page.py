@@ -5991,6 +5991,31 @@ STICKY_EDGE_JS = r"""async head => {
 }"""
 
 
+# Lines (owner, 9 Dec 2026, heavy rules): no table head draws a heavy rule (--rule-strong or more), so a pinned head never
+# stacks one under the section bar's marker (sweep finding 2). The general list of allowed heavy rules is owed (round 3).
+THEAD_HEAVY_RULE_JS = r"""() => {
+  const strong = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--rule-strong'));
+  const out = [];
+  for (const n of document.querySelectorAll('thead, thead tr, thead th')) {
+    if (!n.getClientRects().length) continue;
+    const name = n.closest('table').className.split(' ')[0] + ' ' + n.tagName.toLowerCase() + (n.dataset.k ? '[' + n.dataset.k + ']' : '');
+    for (const [cs, ps] of [[getComputedStyle(n), ''], [getComputedStyle(n, '::before'), '::before'], [getComputedStyle(n, '::after'), '::after']]) {
+      if (ps && (cs.content === 'none' || cs.display === 'none')) continue;
+      for (const side of ['Top', 'Bottom'])
+        if (cs['border' + side + 'Style'] !== 'none' && parseFloat(cs['border' + side + 'Width']) >= strong) out.push(name + ps + ' border-' + side.toLowerCase());
+      for (const part of (cs.boxShadow === 'none' ? [] : cs.boxShadow.split(/,(?![^(]*\))/))) {
+        const px = part.replace(/rgba?\([^)]+\)/, '').match(/-?[\d.]+px/g) || [];
+        const [y, spread] = [parseFloat(px[1] || 0), parseFloat(px[3] || 0)];  // an inset edge is as thick as its offset plus the spread
+        if (/inset/.test(part) && Math.max(y + spread, spread - y) >= strong) out.push(name + ps + ' inset rule');
+      }
+      const h = parseFloat(cs.height) || 0, w = parseFloat(cs.width) || 0;  // a drawn bar: a pseudo-element's background, if horizontal
+      if (ps && h >= strong && w > 3 * h && (cs.backgroundImage !== 'none' || !/^(transparent|rgba\(0, 0, 0, 0\))$/.test(cs.backgroundColor))) out.push(name + ps + ' bar');
+    }
+  }
+  return [...new Set(out)].map(f => 'table head draws a heavy rule: ' + f);
+}"""
+
+
 def check_sticky_edge_line(browser, base_url: str) -> list[str]:
     """Lines: one line at a stuck group row's edge, whichever reading head is pinned under it, at 1440 and 390."""
     errors = []
@@ -6008,6 +6033,7 @@ def check_sticky_edge_line(browser, base_url: str) -> list[str]:
                 layout_settled(page)
                 found = page.evaluate(STICKY_EDGE_JS, head)
                 errors.extend(f"sticky edge {width}: {e}" for e in found)
+            errors.extend(f"heavy rules {width}: {e}" for e in page.evaluate(THEAD_HEAVY_RULE_JS))  # sweep finding 2
         finally:
             page.close()
     return errors
