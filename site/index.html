@@ -4047,7 +4047,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       items.forEach(function (j) {
         if (!neg) { cards.appendChild(instituteCard(j, j.institute_id ? I[j.institute_id] : null, S, m, true)); return; }
         var card = el("details", "card mini"); card.id = "c-" + j.id.toLowerCase(); card.dataset.j = j.id;
-        var top = el("summary"), name = el("h4", "name", j.name); name.id = card.id + "-name"; card.setAttribute("aria-labelledby", name.id); top.appendChild(name);
+        var top = el("summary"), name = el("h4", "name", j.name); name.id = card.id + "-name"; name.title = j.name; card.setAttribute("aria-labelledby", name.id); top.appendChild(name); // the title: full text where the open card's one-line name is cut (principle: Card heads)
         // The group heading already says "None identified": drop the repeated opening sentence.
         var summary = findingText(j);
         var first = firstSentence(summary);
@@ -4286,7 +4286,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
             }
             if (button === opened) { closeDetail(true); return; }
             closeDetail(false);
-            var i = I[button.parentNode.dataset.institute], detail = el("div", "fn-detail fn-phone-detail"), title = panelIdentity("p", "fn-detail-head", J[i.jurisdiction_id], i);
+            var i = I[button.parentNode.dataset.institute], detail = el("div", "fn-detail fn-phone-detail"), title = panelIdentity("h3", "fn-detail-head", J[i.jurisdiction_id], i); // the panel under the Functions h2, above its group h4s, in both views (sweep finding 15)
             detail.dataset.j = i.jurisdiction_id; detail.dataset.institute = i.id;
             detail.id = button.getAttribute("aria-controls"); title.id = detail.id + "-head"; detail.setAttribute("role", "region"); detail.setAttribute("aria-labelledby", title.id); detailHeading(detail, title);
             // Found functions keep their rows under their group; every function not found, from all groups, closes the panel as one
@@ -4372,7 +4372,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
           if (button === opened) { closeDetail(true); return; }
           closeDetail(false);
           var row = button.closest("tr"), code = button.parentNode.dataset.code, i = I[row.dataset.institute];
-          var detail = el("div", "fn-detail"), title = panelIdentity("h4", "fn-detail-head", J[i.jurisdiction_id], i);
+          var detail = el("div", "fn-detail"), title = panelIdentity("h3", "fn-detail-head", J[i.jurisdiction_id], i);
           detail.dataset.j = i.jurisdiction_id; detail.dataset.institute = i.id;
           detail.style.width = scroll.clientWidth + "px"; // set before insertion: the spanning table cell never sizes the panel
           title.id = "fn-detail-head"; detail.setAttribute("role", "region"); detail.setAttribute("aria-labelledby", title.id);

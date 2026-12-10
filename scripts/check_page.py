@@ -6263,6 +6263,14 @@ def check_panel_tips(browser, base_url: str) -> list[str]:
           .map(l => l.tagName + (l.id ? '#' + l.id : '') + '.' + [...l.classList].join('.')).filter((v, i, a) => a.indexOf(v) === i).slice(0, 5)""")
         if bare:
             errors.append(f"panel tips: lists without markers lack role=list: {bare}")
+        # Sweep finding 15: an opened Functions panel is named by an h3 (under the Functions h2, above its group h4s), and
+        # a mini card's name, cut to one line when open, keeps its full text as a description (principle: Card heads).
+        heads = page.evaluate("""() => ({ panels: [...document.querySelectorAll('.fn-detail-head')].map(h => h.tagName).filter(t => t !== 'H3'),
+          minis: [...document.querySelectorAll('details.card.mini .name')].filter(n => n.getAttribute('aria-description') !== n.textContent).map(n => n.textContent).slice(0, 5) })""")
+        if heads["panels"]:
+            errors.append(f"panel tips: Functions panel identity is not an h3: {heads['panels']}")
+        if heads["minis"]:
+            errors.append(f"panel tips: mini card names without their full text as a description: {heads['minis']}")
         # Sweep finding 20: in print, a small mark whose meaning is its background (status swatch, Functions mark) keeps it
         # when the browser prints without backgrounds (the default).
         page.emulate_media(media="print")
