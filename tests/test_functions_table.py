@@ -417,7 +417,7 @@ function el(tag,cls='',text='') {
 }
 const document={createTextNode:text=>el('#text','',text)}, S={}, SOURCE_ORDERS={};
 const citations=()=>{}, fieldCitations=()=>[], claimBlock=()=>el('div','fn-claim');
-const quoteOnSourceLine=()=>{}, glueCitations=()=>{}, externalLinks=()=>{};
+const quoteOnSourceLine=()=>{}, glueCitations=()=>{}, externalLinks=()=>{}, enhance=()=>{};
 const sepGap=()=>el('span','sep-gap',' '), trailingQualifier=(text,cls)=>el('span',cls,text);
 const coded=value=>['mandate','activity','both'].includes(value);
 const instShort=i=>el('span','',i.short_name), names={mandate:'Assigned',activity:'Active',both:'Active'};
