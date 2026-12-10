@@ -6160,6 +6160,35 @@ def check_arrival_tint_width(browser, base_url: str) -> list[str]:
     return errors
 
 
+def check_panel_tips(browser, base_url: str) -> list[str]:
+    """Sweep findings 4 and 5: a panel drawn on demand gets the same finishing as the page (its titles become the page's own
+    tips), and an open tip in a panel takes the first Escape, the panel the second."""
+    errors = []
+    page = browser.new_page(viewport={"width": 1440, "height": 900})
+    try:
+        hydrated(page, base_url)
+        page.locator('.fund-list[data-kind="budget"] .fund-row').first.evaluate("b => { b.scrollIntoView({block: 'center'}); b.click(); }")
+        trigger = ".fund-detail[open] :is(.cite-group, a.cn, abbr.g, [data-tip]):not([tabindex='-1'])"
+        settle(page, f"!!document.querySelector(\"{trigger}\")")
+        page.locator(trigger).first.focus()
+        settle(page, "(() => { const t = document.getElementById('tip'); return t && !t.hidden; })()")
+        page.keyboard.press("Escape")
+        got = page.evaluate("() => { const t = document.getElementById('tip'); return [!t || t.hidden, !!document.querySelector('.fund-detail[open]')]; }")
+        if got != [True, True]:
+            errors.append(f"panel tips: the first Escape on a Funding record's citation should close only its tip (tip hidden, record open: {got})")
+        page.keyboard.press("Escape")
+        if page.evaluate("() => !!document.querySelector('.fund-detail[open]')"):
+            errors.append("panel tips: the second Escape does not close the Funding record")
+        page.locator(".fn-phone-row").first.evaluate("b => { b.scrollIntoView({block: 'center'}); b.click(); }")
+        settle(page, "!!document.querySelector('.fn-detail')")
+        raw = page.evaluate("() => [...document.querySelectorAll('.fn-detail [title]')].filter(n => n.title && !n.dataset.tip && n.getAttribute('aria-description') !== n.title).map(n => n.tagName + '.' + n.className).slice(0, 3)")
+        if raw:
+            errors.append(f"panel tips: a Functions panel keeps native title tooltips the page did not take over: {raw}")
+    finally:
+        page.close()
+    return errors
+
+
 def check_sticky_edge_line(browser, base_url: str) -> list[str]:
     """Lines: one line at a stuck group row's edge, whichever reading head is pinned under it, at 1440, 1000 and 390 (the
     page's layouts; 1000 is where a card's opening rule showed a pixel row below the edge)."""
@@ -14038,6 +14067,7 @@ def browser_jobs(dist: Path, data: dict, screenshots: Path | None) -> list[tuple
         ("interactions", check_wide_layout, ()),
         ("interactions", check_sticky_stack, ()),
         ("interactions", check_sticky_edge_line, ()),
+        ("interactions", check_panel_tips, ()),
         ("interactions", check_arrival_tint_width, ()),
         ("interactions", check_content_grid, ()),
         ("interactions", check_item_headings, ()),

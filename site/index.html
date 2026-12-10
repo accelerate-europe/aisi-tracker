@@ -1753,6 +1753,9 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     else if (touchInput ? !ab.closest(CONTROL) || ab.matches(".info") : !ab.closest("a")) showTip(ab, !touchInput && e.detail === 0 && ab === document.activeElement); // keyboard activation keeps the focus tip; on touch a tap on an (i) opens its note; other controls keep their own action
   });
   // Instant tooltips: move every non-empty native title attribute (slow browser delay, and it stacks on the page's own tooltip) to the description, which is also the tip; data-tip only where there is no description (inside an image) or it says something else.
+  // Every rendered part gets the same finishing (sweep finding 4): glossary terms, glued citations, instant tips for titles,
+  // and new-tab external links, whether drawn at load or later (a record, a Functions panel, a quote fold).
+  function enhance(root) { glossify(root, GLOSSARY); glueCitations(root); instantTips(root); externalLinks(root); }
   function instantTips(root) {
     [].forEach.call(root.querySelectorAll("[title]"), function (x) {
       if (!x.title) return;
@@ -1774,15 +1777,19 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var index = targets.indexOf(from); return index < 0 ? null : targets[index + direction] || null;
   }
   // The shared floating tip lives at the end of the body: route Tab through its links at the trigger's place in reading order.
-  // Capture Escape before a Funding or Functions panel can close beneath its focused citation.
+  var TIP_HOLDERS = "#record, .fund-detail, .fn-detail, .cols, .download-menu"; // what a second Escape closes
+  // Escape: an open tip the reader is at takes the first Escape, before a record, panel or menu sees it (capture phase, stopped
+  // here), and the second closes what holds it (sweep finding 5); this handler is registered before any of theirs.
   document.addEventListener("keydown", function (e) {
     if (!tipFor || !tip || tip.hidden) return;
     var trigger = tipFor, interactive = linkedTip(trigger), links = [].slice.call(tip.querySelectorAll('a[href]:not([tabindex="-1"])'));
     if (e.key === "Escape") {
-      // Only a source list the reader is in (focus on its group or a link inside) takes Escape here; any other tip is left
-      // to the bubbling handler below, after records and panels have seen it open, as before citation groups.
-      var inside = tip.contains(document.activeElement);
-      if (trigger.matches(".cite-group") && (inside || document.activeElement === trigger)) { e.preventDefault(); e.stopImmediatePropagation(); hideTip(); if (inside) focusTipTrigger(trigger); }
+      // The tip takes this Escape when the reader is at it: focus on its trigger, inside it, or in the same record or panel as
+      // its trigger. Any other open tip (left from a hover elsewhere, or a trigger that has gone) hides and lets Escape through.
+      var inside = tip.contains(document.activeElement), at = document.activeElement, holder = trigger.isConnected && trigger.closest(TIP_HOLDERS);
+      if (!trigger.isConnected || !(inside || at === trigger || (holder && holder.contains(at)))) { hideTip(); return; }
+      e.preventDefault(); e.stopImmediatePropagation(); hideTip();
+      if (inside && interactive) focusTipTrigger(trigger); // focus never stays on a link of a hidden tip
     }
     else if (e.key === "Tab" && interactive && links.length) {
       if (e.target === trigger && !e.shiftKey) { e.preventDefault(); links[0].focus(); }
@@ -1803,11 +1810,6 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     else if (e.target !== document || Math.abs(window.scrollY - tipY) > 8) hideTip();
   }, { passive: true, capture: true });
   window.addEventListener("hashchange", hideTip); window.addEventListener("popstate", hideTip);
-  document.addEventListener("keydown", function (e) {
-    if (e.key !== "Escape" || !tipFor || !tip || tip.hidden) return;
-    var trigger = tipFor, inside = tip.contains(document.activeElement); hideTip();
-    if (inside && linkedTip(trigger)) focusTipTrigger(trigger); // focus never stays on a link of a hidden tip
-  });
   document.addEventListener("pointerdown", function (e) { if (tipFor && !(e.target instanceof Node && (tip.contains(e.target) || tipFor.contains(e.target)))) hideTip(); }, { capture: true });
   // Separator dots are drawn by CSS (principle: Separator dots); a gap before each later item holds the space and its room.
   function sepGap() { return el("span", "sep-gap", " "); }
@@ -2122,7 +2124,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (!fold.open || fold.querySelector(".quote-body") || !CLAIM_INDEX[fold.dataset.quoteClaim]) return;
     var body = claimQuoteBody(fold.dataset.quoteClaim);
     if (fold.dataset.translated) body.appendChild(el("span", "quote-translation running-text", fold.dataset.translated));
-    fold.appendChild(body);
+    fold.appendChild(body); enhance(body);
   }
   document.addEventListener("toggle", function (e) { if (e.target.matches("details.quote")) loadClaimQuote(e.target); }, true);
   // The fold's label names the languages its translated quotes come from (principle: Claims): "Quote, translated from Norwegian".
@@ -3616,7 +3618,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         more.addEventListener("click", function () { showInTable(j); });
       }
       box.appendChild(more);
-      glossify(box, m.glossary); glueCitations(box); instantTips(box); externalLinks(box);
+      enhance(box);
       if (focus) { // the record heading takes focus, brought into view below the section bar when it is out of sight (phones: under the map)
         name.focus({ preventScroll: true });
         hideTip(); // arrival names the record itself; its automatic title tip must not consume the first Escape
@@ -4161,7 +4163,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
           }
           target.appendChild(item);
         });
-        glueCitations(detail); externalLinks(detail);
+        enhance(detail);
       }
       function build() {
         box.replaceChildren(); // build both forms once; CSS chooses the visible form without moving the saved page
@@ -4290,7 +4292,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
               closing.appendChild(run); detail.appendChild(closing);
             }
             button.parentNode.appendChild(detail); detailRow = detail; selected(button);
-            glueCitations(detail); externalLinks(detail);
+            enhance(detail);
           });
           list.addEventListener("keydown", escapeDetail); box.appendChild(list);
         } else {
@@ -4352,7 +4354,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
           detail.querySelector(".fn-detail-top").appendChild(el("h4", "fn-function-head", vocab[code].label));
           appendClaims(detail, i, code);
           detailRow = el("tr", "fn-detail-row"); detailRow.id = button.getAttribute("aria-controls"); detailRow.dataset.owner = row.dataset.institute; var td = el("td"); td.colSpan = columns.length + 2;
-          td.appendChild(detail); detailRow.appendChild(td); row.after(detailRow); selected(button); externalLinks(detail);
+          td.appendChild(detail); detailRow.appendChild(td); row.after(detailRow); selected(button); enhance(detail);
         });
         // Escape closes the detail only while focus is in the table, and only when no nested control has handled it.
         table.addEventListener("keydown", escapeDetail);
