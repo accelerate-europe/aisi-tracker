@@ -532,8 +532,17 @@ def test_budget_oracle_rejects_wrong_id_and_missing_value_structure():
     assert any("must read 'One-off only'" in error for error in check_page.check_budget_output(yearly, data))
     for bad in (html.replace(check_page.page_currency(line), ""), html.replace("FY2025 supplementary", "one-off"),
                 html.replace('<span class="meta-item">FY2025', '<span class="meta-item">a</span><span class="meta-item">b</span><span class="meta-item">FY2025'),
-                html.replace("small budget-qualifiers", "budget-qualifiers")):
+                html.replace("small budget-qualifiers", "budget-qualifiers"), html.replace("FY2025 supplementary", "One-off sum"),
+                html.replace("FY2025 supplementary", "a year")):
         assert any("on the muted line beneath" in error for error in check_page.check_budget_output(bad, data)), bad
+    second = html.replace('One-off only</span>', 'One-off only</span><span class="value-line">~EUR 26m</span>')
+    assert any("must read 'One-off only'" in error for error in check_page.check_budget_output(second, data))
+    # A one-off proposal (Kenya) says so beneath the sum (owner, 10 Dec 2026; a proposal is not a budget).
+    proposed = {**data, "institutes": [{**data["institutes"][0], "funding": [{"id": identity, "commitment": "proposed"}]}]}
+    assert any("on the muted line beneath" in error for error in check_page.check_budget_output(html, proposed))
+    assert check_page.check_budget_output(html.replace("FY2025 supplementary", "proposed"), proposed) == []
+    full = html.replace('<span class="meta-item">FY2025 supplementary</span>', '<span class="meta-item">no ECB euro rate</span><span class="sep-gap"> </span><span class="meta-item">indirect or secondary</span>')
+    assert check_page.check_budget_output(full, proposed) == []  # both places taken by qualifiers that rank above "proposed"
     # An institute with another own figure shows it, its amount and qualifiers apart, and never One-off only.
     gb = check_page.EXPECTED_BUDGET_IDS["gb-aisi"]
     data = {"jurisdictions": [{"id": "GB", "status": "planned"}], "institutes": [{"id": "gb-aisi", "jurisdiction_id": "GB", "funding": []}]}

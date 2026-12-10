@@ -10462,13 +10462,18 @@ def check_budget_output(html, data, expected=None):
                 words = copy.deepcopy(selected) if selected else None
                 for cites in words.select(".cites") if words else []:
                     cites.decompose()
-                lead = words.select_one(":scope > .value-line") if words else None
+                leads = words.select(":scope > .value-line") if words else []
                 line = words.select_one(":scope > .budget-sum.qualifiers.small") if words else None
-                items = [m.get_text(" ", strip=True) for m in line.select(":scope > .meta-item")] if line else []
-                if lead is None or lead.get_text(" ", strip=True) != ONE_OFF_ONLY_LABEL or words.select_one(":scope > .budget-amount"):
+                items = [" ".join(m.get_text(" ").split()) for m in line.select(":scope > .meta-item")] if line else []
+                if [lead.get_text(" ", strip=True) for lead in leads] != [ONE_OFF_ONLY_LABEL] or words.select_one(":scope > .budget-amount"):
                     errors.append(f"{jid}: {view} Budget must read {ONE_OFF_ONLY_LABEL!r}, never as a yearly figure: its only figure is a one-off sum")
-                if line is None or not line.select_one(":scope > .meta-item:first-child > .budget-amount") or len(items) > 3 or "one-off" in items[1:]:
-                    errors.append(f"{jid}: {view} Budget must give the one-off sum, then at most two qualifiers but not \"one-off\", on the muted line beneath {ONE_OFF_ONLY_LABEL!r}")
+                # The sum, then at most two qualifiers: never one-off again, nor a yearly unit; "proposed" for a proposal
+                # wherever a place is free (the no-rate note and a source type may take both: display.py CELL_PRIORITY).
+                record = next((row for row in institute.get("funding", []) if row.get("id") == wanted), {})
+                if (line is None or not line.select_one(":scope > .meta-item:first-child > .budget-amount") or len(items) > 3
+                        or any(re.search(r"one-off|\b(?:a|per) year\b|\byearly\b|\bannual", item, re.I) for item in items[1:])
+                        or (record.get("commitment") == "proposed" and "proposed" not in items[1:] and len(items) < 3)):
+                    errors.append(f"{jid}: {view} Budget must give the one-off sum, then at most two qualifiers (\"proposed\" for a proposal; never \"one-off\" or a yearly unit), on the muted line beneath {ONE_OFF_ONLY_LABEL!r}")
             else:
                 if selected and (not selected.select_one(".budget-amount") or not selected.select_one(".budget-qualifiers")):
                     errors.append(f"{jid}: {view} Budget must separate amount and qualifiers")

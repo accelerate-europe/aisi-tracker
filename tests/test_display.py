@@ -869,10 +869,13 @@ def test_cell_qualifiers_keep_at_most_two_by_priority(extra, shown):
     assert cell_qualifiers(record, False, True) == shown
 
 
-def test_cell_qualifiers_put_the_missing_rate_first_then_one_off_over_proposed():
+def test_cell_qualifiers_put_the_missing_rate_first_and_leave_one_off_to_the_value():
+    """A one-off sum's cell reads One-off only above it (owner, 10 Dec 2026), so "proposed" takes the second place."""
     from scripts.display import cell_qualifiers
     record = {"amount": 2_000_000_000, "currency": "KES", "kind": "one_off", "commitment": "proposed", "period": "2026"}
-    assert cell_qualifiers(record, False, False) == ["no ECB euro rate", "one-off"]
+    assert cell_qualifiers(record, False, False) == ["no ECB euro rate", "proposed"]
+    multi = {**record, "kind": "multi_year", "currency": "EUR"}
+    assert "multi-year" in cell_qualifiers(multi, False, True)  # any other kind still outranks "proposed"
 
 
 def test_cell_qualifiers_never_repeat_the_unit_or_what_the_tilde_says():

@@ -271,7 +271,8 @@ def funding_label(record, annual=None, context=True, *, rates=None):
 # there is no euro rate (owner, 4 Dec 2026) and a non-primary source type (Figure grades), which every cell must show,
 # then what keeps the figure out of the comparison (one-off, multi-year), since a one-off sum must not read as a year's
 # budget (owner, 9 Dec 2026); then "proposed", since a proposal is not a budget; the period, any other commitment. They
-# show in their usual order; the opened record keeps them all.
+# show in their usual order; the opened record keeps them all. A one-off sum's cell reads "One-off only" above it (owner,
+# 10 Dec 2026), so its kind is not a qualifier there and does not take a place from "proposed".
 CELL_QUALIFIERS = 2
 CELL_PRIORITY = ("no_rate", "source", "kind", "proposal", "period", "commitment")
 NO_RATE_NOTE = "no ECB euro rate"
@@ -300,7 +301,8 @@ def cell_qualifiers(record, annual, rated, *, rates=None):
         parts = [("no_rate", NO_RATE_NOTE), *parts]
     marked = value.startswith("~")
     kept = [(role, text) for role, text in parts
-            if role in CELL_PRIORITY and not (role == "source" and record.get("figure_source") == "our_estimate" and marked)]
+            if role in CELL_PRIORITY and not (role == "source" and record.get("figure_source") == "our_estimate" and marked)
+            and not (role == "kind" and record.get("kind") == "one_off")]
     chosen = sorted(kept, key=lambda part: CELL_PRIORITY.index(part[0]))[:CELL_QUALIFIERS]
     return [text for role, text in kept if (role, text) in chosen]
 

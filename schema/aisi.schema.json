@@ -2170,7 +2170,7 @@
                 ]
               },
               "budget_not_compared": {
-                "description": "Why the Budget record is not the compared figure: one_off (a one-off amount, never converted to a yearly figure, so the page shows One-off only with no figure), no_rate (no ECB euro rate), proposal or other (another period); checked in that order. Null when the Budget is compared or there is none. Rule: dataset.method, Budget display.",
+                "description": "Why the Budget record is not the compared figure: one_off (a one-off amount, never converted to a yearly figure, so the page shows One-off only with the sum on the line beneath), no_rate (no ECB euro rate), proposal or other (another period); checked in that order. Null when the Budget is compared or there is none. Rule: dataset.method, Budget display.",
                 "enum": [
                   "one_off",
                   "no_rate",
