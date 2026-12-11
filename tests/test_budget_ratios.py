@@ -70,7 +70,7 @@ def test_page_ratio_uses_resident_and_the_population_year(year):
     data["dataset"]["exchange_rates"] = []
     data["jurisdictions"][0]["population"]["year"] = year
     data["institutes"][0]["display"] = {"comparison_funding": "compared", "funding_records": {"compared": record(eur_per_year_est=10_000_000)}}
-    amount = check_page.page_currency(f"EUR 1.0 per resident ({year})")
+    amount = check_page.page_currency(f"~EUR 1.0 per resident ({year})")
     html = f'<article class="fund-detail" data-j="XX" data-chart="budget"><div class="fund-budget-summary"><div class="fund-value"><span class="qualifiers">a year</span></div><p class="small qualifiers fund-per-resident"><abbr class="g per-person val" tabindex="0" aria-description="{check_page.PER_PERSON_TIP}">{amount}</abbr></p></div></article>'
     def check(text):
         return check_page.check_per_person(BeautifulSoup(text, "html.parser"), data)
@@ -142,7 +142,7 @@ def test_period_mean_is_recomputed_not_read_from_its_float_export():
     ("qualifier", "expected", "label"),
     [
         # EUR 10,000,041 / 10m people = 1.0000041: half up 1, an upper bound rounds up.
-        (None, 1, "EUR 1.0 per person"),  # a euro amount: rounding alone makes no ~
+        (None, 1, "~EUR 1.0 per person"),  # a euro amount: the division is ours (owner, 11 Dec 2026)
         ("at_most", 1.00001, "up to EUR 1.1 per person"),
         ("at_least", 1, "at least EUR 1.0 per person"),
         ("about", 1, "about EUR 1.0 per person"),
@@ -158,11 +158,11 @@ def test_bounds_round_the_way_that_keeps_them_true(qualifier, expected, label):
 @pytest.mark.parametrize(
     ("amount", "export", "label"),
     [
-        (12_345_650, 1.23457, "EUR 1.2 per person"),  # half up at the sixth figure
-        (1_250_000, 0.125, "EUR 0.13 per person"),  # half up at the second figure
-        (10_000_000, 1, "EUR 1.0 per person"),  # two figures kept
-        (0, 0, "EUR 0 per person"),  # a zero budget stays zero
-        (99_600_000, 9.96, "EUR 10 per person"),  # rounds into the next decade, still two figures
+        (12_345_650, 1.23457, "~EUR 1.2 per person"),  # half up at the sixth figure
+        (1_250_000, 0.125, "~EUR 0.13 per person"),  # half up at the second figure
+        (10_000_000, 1, "~EUR 1.0 per person"),  # two figures kept
+        (0, 0, "EUR 0 per person"),  # a zero budget stays zero, exact: no ~
+        (99_600_000, 9.96, "~EUR 10 per person"),  # rounds into the next decade, still two figures
     ],
 )
 def test_rounding_boundaries(amount, export, label):

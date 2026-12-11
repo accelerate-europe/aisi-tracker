@@ -274,7 +274,7 @@ def test_budget_ratios_from_exact_quotients(ecb):
         prefix, shown, token, tail = read_euros(label)
         assert_rounding(shown, exact["eur_per_person"], 2, qualifier, case)
         assert shown_digits(token) <= 2 and tail == " per person", (case, label)
-        mark = "~" if currency != "EUR" or record.get("annual_basis_code") == "period_mean" else ""  # our estimates only
+        mark = "~" if exact["eur_per_person"] else ""  # a division is ours, a euro budget's too; an exact 0 is not
         assert prefix == (PREFIXES[qualifier] or mark), case
 
 

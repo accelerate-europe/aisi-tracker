@@ -80,14 +80,14 @@ def test_gate_oracle_agrees_with_the_producer_on_staff_text(total, qualifier):
 def test_figures_use_one_hedge(qualifier, currency, amount):
     record = {"currency": currency, "amount": amount, "annual_amount": amount, "amount_qualifier": qualifier}
     labels = [
-        funding_label(record, annual=True, rates={"USD": 0.5})[0].split(" (")[0],
-        per_person_label(record, {"population": {"value": 1000}}, {"USD": 0.5}),
+        (funding_label(record, annual=True, rates={"USD": 0.5})[0].split(" (")[0], currency != "EUR"),
+        (per_person_label(record, {"population": {"value": 1000}}, {"USD": 0.5}), True),  # a division is always ours
     ]
-    for label in labels:  # ~ marks only our estimate (here the conversion), and a stated qualifier replaces it
+    for label, ours in labels:  # ~ marks only our figures (a conversion, a division), and a stated qualifier replaces it
         if qualifier in AMOUNT_PREFIX:
             assert label.startswith(AMOUNT_PREFIX[qualifier]) and "~" not in label
         else:
-            assert label.startswith("~") == (currency != "EUR")
+            assert label.startswith("~") == ours
     native = funding_label(record, annual=False)[0]
     staff = staff_figure(amount, qualifier)
     assert "~" not in native and "~" not in staff  # rounding alone never marks a figure

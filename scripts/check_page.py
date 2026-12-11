@@ -14952,7 +14952,7 @@ def expected_budget_ratios(record, jurisdiction, data):
             if per_person and two.adjusted() != per_person.adjusted():
                 two = two.quantize(Decimal(1).scaleb(two.adjusted() - 1))
             prefix = {"about": "about ", "at_most": "up to ", "at_least": "at least ", "nearly": "nearly ", "more_than": "more than ", "less_than": "less than "}.get(record.get("amount_qualifier"), "")
-            mark = "~" if record["currency"] != "EUR" or own_estimate(record) else ""
+            mark = "~" if per_person else ""  # a division is ours, a euro budget's too; an exact 0 is not marked
             label = f"{prefix or mark}EUR {two:,f} per person"
         return six(per_person), six(share), label
 

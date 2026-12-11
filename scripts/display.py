@@ -395,8 +395,9 @@ def ratio_citations(funding, fc, jurisdiction, jn, cited, union, rates, path):
 def per_person_label(record, jurisdiction, rates):
     """The compared figure per person at two significant figures, from unrounded inputs, keeping the amount's qualifier.
 
-    "~EUR 1.0 per person", "up to EUR 0.026 per person"; None without a population. ~ follows the
-    funding label: our estimate (a conversion or a per-year mean), without a qualifier."""
+    "~EUR 1.0 per person", "up to EUR 0.026 per person"; None without a population. A division is always our figure, so
+    it carries ~ unless a stated qualifier hedges it, a euro budget's too (dataset.method currency-rounding; owner,
+    11 Dec 2026); a zero budget's exact 0 carries none."""
     value = budget_ratios(record, jurisdiction, rates)["eur_per_person"]
     if value is None:
         return None
@@ -407,7 +408,7 @@ def per_person_label(record, jurisdiction, rates):
             rounded = rounded.quantize(Decimal(1).scaleb(rounded.adjusted() - 1))
     else:
         rounded = value
-    marker = "~" if our_estimate(record) else ""
+    marker = "~" if value else ""
     prefix = AMOUNT_PREFIX.get(bound, "")
     return f"{hedge(prefix, marker)}EUR {format(rounded, ',f')} per person"
 
