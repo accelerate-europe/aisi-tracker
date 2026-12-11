@@ -3249,8 +3249,8 @@
         }
       ],
       "next_check": {
-        "date": "2026-12-31",
-        "reason": "Advisory report on a Dutch AI safety institute, expected to reach parliament in December 2026; government answers to parliament's questions on the International AI Strategy."
+        "date": "2027-01-15",
+        "reason": "Senate vote on the economy ministry's 2027 budget, to which the House added amendment 37020-XIII no. 82 on 10 December 2026; the cabinet's choice among the amendment's proposals; and its letter on the follow-up exploration of an AI safety institute, expected in spring 2027."
       },
       "check": {
         "last_checked": "2026-10-16",
@@ -3287,6 +3287,10 @@
           {
             "date": "2026-11-19",
             "scope": "Follow-up due on 16 November 2026. Read the cabinet's AI vision of 6 November 2026 (letter to parliament) which says the exploration continues and expects the advisory report in December 2026; the next check waits for that report. The answers to the questions on the 2027 budget (adopted as a report on 28 October 2026) say the same and name the fourth quarter; they were read in the research pass and are not cited. The government's answers on the International AI Strategy were still outstanding on parliament's agenda of 18 November 2026. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-11",
+            "scope": "News re-open after a press report of an AI agreement between the cabinet and the parties Pro and Volt. Read the House's open data for 1 to 11 December 2026 (every government letter of 4 to 11 December), the adopted budget amendment 37020-XIII no. 82, the cabinet's assessment of its earlier version, no. 81, and the cabinet's letter of 11 December sharing the two advisory reports, and the government's news page up to 10 December. The cabinet still describes the institute as possible and runs a follow-up exploration; status unchanged. The Senate's page for the budget bill could not be opened, so its vote date is not known. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -3310,6 +3314,17 @@
             "source_ids": [
               "nl-ah-2093-2026",
               "nl-intl-ai-strategy-2026-en"
+            ]
+          },
+          {
+            "date": "2026-12-11",
+            "language": "nl",
+            "national_or_official": true,
+            "query": "Tweede Kamer open data: documents from 1 December 2026 whose subject or title names AI, Volt or afspraken; all government letters 4 to 11 December 2026",
+            "source_ids": [
+              "nl-kamerbrief-2026-12",
+              "nl-amendment-37020-xiii-82",
+              "nl-amendment-appraisal-2026-12"
             ]
           }
         ],
@@ -3341,7 +3356,13 @@
         "nl-budget-xiii-bill-2027",
         "fr-elysee-paris-call-2026",
         "nl-cabinet-ai-vision-2026",
-        "nl-cabinet-ai-vision-letter-2026"
+        "nl-cabinet-ai-vision-letter-2026",
+        "nl-kamerbrief-2026-12",
+        "nl-doetank-2026",
+        "nl-amendment-37020-xiii-82",
+        "nl-amendment-37020-xiii-82-vote",
+        "nl-amendment-appraisal-2026-12",
+        "nl-bnr-2026-12-10"
       ],
       "region": {
         "id": "150",
@@ -3404,6 +3425,19 @@
           ],
           "short": "Cabinet says AI safety institute exploration under way; report due year end.",
           "news": "The cabinet tells parliament it is exploring whether to set up an AI safety institute, and that an advisory report will follow by the end of 2026."
+        },
+        {
+          "id": "nl-5",
+          "date": "2026-12-11",
+          "event": "exploration_started",
+          "instrument": "publication",
+          "description": "Cabinet letter to parliament shares the TNO and Digitale Doetank advisory reports on a possible Dutch AI safety institute (NL-AISI) and announces a follow-up interdepartmental exploration, whose outcome parliament will receive in spring 2027.",
+          "source_ids": [
+            "nl-kamerbrief-2026-12",
+            "nl-doetank-2026"
+          ],
+          "short": "Cabinet shares two advisory reports and starts a follow-up exploration.",
+          "news": "The cabinet sends parliament two advisory reports on a Dutch AI safety institute and says a follow-up exploration will report in spring 2027; it still describes the institute as a possible one."
         }
       ],
       "iso3": "NLD",
@@ -3453,6 +3487,54 @@
           "text": "The cabinet's AI vision says it is also investigating the possible establishment of a Dutch AI safety institute that could help recognise and address new risks in time.",
           "source_ids": [
             "nl-cabinet-ai-vision-2026"
+          ]
+        },
+        {
+          "id": "claims-696b2a70be8149b5a27889232cfe37c6",
+          "kind": "fact",
+          "text": "Amendment 37020-XIII no. 82 by members Dassen and Klaver, on reallocating AI funds in the economy ministry's 2027 budget, names three initiatives: setting up an independent AI safety institute, an AI adviser to the cabinet and structural funding for AI talent and research.",
+          "source_ids": [
+            "nl-amendment-37020-xiii-82"
+          ]
+        },
+        {
+          "id": "claims-914a487d7042429bab18009287110398",
+          "kind": "fact",
+          "text": "The House of Representatives' vote record marks amendment 37020-XIII no. 82 as adopted at the votes of 10 December 2026.",
+          "source_ids": [
+            "nl-amendment-37020-xiii-82-vote"
+          ]
+        },
+        {
+          "id": "claims-89357a3c884045ce8b6626140f5ecd5e",
+          "kind": "fact",
+          "text": "The cabinet's assessment of the earlier version of the amendment, no. 81, says it will probably have to choose among the amendment's proposals to stay within the funds the amendment names.",
+          "source_ids": [
+            "nl-amendment-appraisal-2026-12"
+          ]
+        },
+        {
+          "id": "claims-5a93f614f17b4af9ab98179414a4b233",
+          "kind": "fact",
+          "text": "BNR reports that the opposition parties Pro and Volt agreed with the cabinet that an AI safety institute will be set up and an AI adviser to the cabinet appointed.",
+          "source_ids": [
+            "nl-bnr-2026-12-10"
+          ]
+        },
+        {
+          "id": "claims-c2c0405b20d64cba902347e9aac9c7f2",
+          "kind": "fact",
+          "text": "The cabinet's assessment says the amendment proposes structural funds for setting up an independent AI safety institute (EUR 8m), an AI adviser to the cabinet (EUR 1m) and AI talent and research (EUR 1m).",
+          "source_ids": [
+            "nl-amendment-appraisal-2026-12"
+          ]
+        },
+        {
+          "id": "claims-18f0e73bdd014672934cd0f9ac84129f",
+          "kind": "fact",
+          "text": "The cabinet's letter of 11 December 2026 says the two reports point in particular to the value of building up capacity, in phases and pooled internationally, to evaluate AI models and frontier models for safety risks.",
+          "source_ids": [
+            "nl-kamerbrief-2026-12"
           ]
         }
       ]
@@ -130091,6 +130173,390 @@
         "retrieved": "2026-11-19T06:41:46Z",
         "sha256": "f046d9afd47574c4682138ef502210069e079bc27529582239a3128c091d2787",
         "text_sha256": "fc675b40fc20cf016be6469c2d7f239e5789e1d8153c3435e8d5a49ff1984838",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "nl-kamerbrief-2026-12",
+      "url": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28316&did=2026D65620",
+      "title": "Moties en toezeggingen digitalisering EZK Q4 2026",
+      "title_en": "Motions and commitments on digitalisation, Ministry of Economic Affairs and Climate, fourth quarter of 2026",
+      "publisher": "Staatssecretaris van Economische Zaken en Klimaat",
+      "type": "primary",
+      "published": "2026-12-11",
+      "accessed": "2026-12-11",
+      "language": "nl",
+      "origin": "NL",
+      "excerpts": [
+        {
+          "text": "Op het gebied van kunstmatige intelligentie (AI) deel ik twee adviesrapporten over een AI-veiligheidsinstituut, samen met de eerste bevindingen en beoogde vervolgstappen.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "timeline",
+              {
+                "id": "nl-5"
+              },
+              "description"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "timeline",
+              {
+                "id": "nl-5"
+              },
+              "event"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "timeline",
+              {
+                "id": "nl-5"
+              },
+              "news"
+            ]
+          ],
+          "gloss": "On artificial intelligence (AI), I share two advisory reports on an AI safety institute, together with the first findings and intended next steps.",
+          "url": "https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Document(b7bb7bbc-eb49-44fd-8177-9e6e5d58ce2e)/resource",
+          "accessed": "2026-12-11"
+        },
+        {
+          "text": "Het uitgangspunt bij de mogelijke oprichting van een Nederlands AI-veiligheidsinstituut (NL-AISI) zou dan ook moeten zijn om het bestaande landschap van AI en veiligheid te versterken,",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "timeline",
+              {
+                "id": "nl-5"
+              },
+              "description"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "timeline",
+              {
+                "id": "nl-5"
+              },
+              "news"
+            ]
+          ],
+          "gloss": "The starting point for the possible establishment of a Dutch AI safety institute (NL-AISI) should therefore be to strengthen the existing landscape of AI and safety.",
+          "url": "https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Document(b7bb7bbc-eb49-44fd-8177-9e6e5d58ce2e)/resource",
+          "accessed": "2026-12-11"
+        },
+        {
+          "text": "In de komende maanden wordt samen met de betrokken ministeries onderzocht welke mogelijke invulling van een AI-veiligheidsinstituut het beste aansluit bij de Nederlandse capaciteiten en behoeften.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "timeline",
+              {
+                "id": "nl-5"
+              },
+              "description"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "timeline",
+              {
+                "id": "nl-5"
+              },
+              "event"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "timeline",
+              {
+                "id": "nl-5"
+              },
+              "news"
+            ]
+          ],
+          "gloss": "In the coming months, together with the ministries involved, we will examine which possible form of an AI safety institute best fits Dutch capacities and needs.",
+          "url": "https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Document(b7bb7bbc-eb49-44fd-8177-9e6e5d58ce2e)/resource",
+          "accessed": "2026-12-11"
+        },
+        {
+          "text": "In het voorjaar van 2027 ontvangt u een brief met de uitkomsten van deze interdepartementale vervolgverkenning.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "timeline",
+              {
+                "id": "nl-5"
+              },
+              "description"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "timeline",
+              {
+                "id": "nl-5"
+              },
+              "news"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "next_check",
+              "reason"
+            ]
+          ],
+          "gloss": "In spring 2027 you will receive a letter with the outcome of this interdepartmental follow-up exploration.",
+          "url": "https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Document(b7bb7bbc-eb49-44fd-8177-9e6e5d58ce2e)/resource",
+          "accessed": "2026-12-11"
+        },
+        {
+          "text": "De rapporten wijzen met name op meerwaarde in het gefaseerd opbouwen en (internationaal) bundelen van capaciteit om AI-modellen en frontier-modellen te evalueren op veiligheidsrisico’s.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "claims",
+              {
+                "id": "claims-18f0e73bdd014672934cd0f9ac84129f"
+              },
+              "text"
+            ]
+          ],
+          "gloss": "The reports point in particular to the added value of building up in phases and pooling (internationally) capacity to evaluate AI models and frontier models for safety risks.",
+          "url": "https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Document(b7bb7bbc-eb49-44fd-8177-9e6e5d58ce2e)/resource",
+          "accessed": "2026-12-11"
+        }
+      ],
+      "access_note": "The quotations are bound to the Tweede Kamer open data copy of the letter, document 2026D65620 (case 2026Z28316). The letter covers several digitalisation topics; the AI safety institute passage is its first section. The two advisory reports are attachments 2026D65621 (Digitale Doetank) and 2026D65622 (TNO).",
+      "snapshot": {
+        "retrieved": "2026-12-11T16:01:05Z",
+        "sha256": "40ed2dc16f2c6db4e543cd9a3eb8b29e3e74b9701c37034be908c5638fe47215",
+        "text_sha256": "7a8f7acad8900438f0b43623db0f474bc168ce6afdcc1e6a9f4a0b6bbc6e38de",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "nl-doetank-2026",
+      "url": "https://www.tweedekamer.nl/downloads/document?id=2026D65621",
+      "title": "Verkenning naar een Nederlands AI-impact- en -veiligheidsinstituut (NL-AISI)",
+      "title_en": "Exploration of a Dutch AI impact and safety institute (NL-AISI)",
+      "publisher": "Digitale Doetank",
+      "type": "primary",
+      "published": "2026-10-29",
+      "accessed": "2026-12-11",
+      "language": "nl",
+      "origin": "NL",
+      "access_note": "Attachment 2026D65621 to the cabinet letter of 11 December 2026 (nl-kamerbrief-2026-12); the open data copy is https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Document(6abcf9d7-e339-4a84-8999-505b2f3f5d6f)/resource. The cover is dated 29 October 2026.",
+      "snapshot": {
+        "retrieved": "2026-12-11T16:00:50Z",
+        "sha256": "df92215ef94662e3042de8353743820eab8aaa26f83741d0c08bf46ea26773ca",
+        "text_sha256": "a746308938f8bae6f228d5b39f5950eeb6fc21fe24fd0bceadfc17834d678ed2",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "nl-amendment-37020-xiii-82",
+      "url": "https://www.tweedekamer.nl/kamerstukken/amendementen/detail?id=2026Z28072&did=2026D65026",
+      "title": "Amendement van de leden Dassen en Klaver ter vervanging van nr. 81 over herverdeling van AI middelen (Kamerstuk 37020-XIII, nr. 82)",
+      "title_en": "Amendment by members Dassen and Klaver replacing No. 81, on reallocating AI funds (Parliamentary Paper 37020-XIII, No. 82)",
+      "publisher": "Tweede Kamer der Staten-Generaal",
+      "type": "primary",
+      "published": "2026-12-09",
+      "accessed": "2026-12-11",
+      "language": "nl",
+      "origin": "NL",
+      "excerpts": [
+        {
+          "text": "Het gaat om de oprichting van een onafhankelijk AI-Veiligheidsinstituut, een AI-adviseur voor het kabinet en structurele financiering voor AI-talent en onderzoek.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "claims",
+              {
+                "id": "claims-696b2a70be8149b5a27889232cfe37c6"
+              },
+              "text"
+            ]
+          ],
+          "gloss": "These are the establishment of an independent AI Safety Institute, an AI adviser to the cabinet and structural funding for AI talent and research.",
+          "url": "https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Document(87f8c112-cf81-402f-abad-8531c5cb4fd0)/resource",
+          "accessed": "2026-12-11"
+        }
+      ],
+      "access_note": "Quotations bound to the Tweede Kamer open data copy, document 2026D65026, which open data numbers 82 in dossier 37020-XIII; the document's own header still prints Nr. 81, the number it replaces. The explanatory note's table (EUR million) gives the AI-Veiligheidsinstituut row as 1.80 (2027), 3.25 (2028), 3.25 (2029), 8 (2030), 8 (2031) and 8 structurally, with the 2026 column empty; the table cells were read from the document XML. The operative part moves EUR 3m within article 1 of the budget.",
+      "snapshot": {
+        "retrieved": "2026-12-11T16:01:07Z",
+        "sha256": "3b5f6fc357aed161fe7f1b88e2eb5afe9dc2ed7e5488fd2634fb0c19a56438ea",
+        "text_sha256": "93e7c63fa0208fd0ea96227b532e02e1bd48ba4a5040d62a2d02fbf6d4569145",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "nl-amendment-37020-xiii-82-vote",
+      "url": "https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Zaak?%24filter=Nummer+eq+%272026Z28072%27&%24expand=Besluit%28%24expand%3DAgendapunt%28%24expand%3DActiviteit%29%29",
+      "title": "Amendement van de leden Dassen en Klaver ter vervanging van nr. 81 over herverdeling van AI middelen",
+      "title_en": "Amendment by members Dassen and Klaver replacing No. 81, on reallocating AI funds",
+      "publisher": "Tweede Kamer der Staten-Generaal",
+      "type": "primary",
+      "published": "2026-12-10",
+      "accessed": "2026-12-11",
+      "language": "nl",
+      "origin": "NL",
+      "excerpts": [
+        {
+          "text": "Aangenomen.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "claims",
+              {
+                "id": "claims-914a487d7042429bab18009287110398"
+              },
+              "text"
+            ]
+          ],
+          "gloss": "Adopted.",
+          "accessed": "2026-12-11"
+        }
+      ],
+      "access_note": "The open data record for case 2026Z28072 links the adopted decision (by show of hands) to the House's budget votes of 10 December 2026.",
+      "snapshot": {
+        "retrieved": "2026-12-11T16:00:49Z",
+        "sha256": "34500ad409cb45060f0fd2e6a57ebf211e82744d4892f10c089e6bdcf1d0f3f6",
+        "text_sha256": "34500ad409cb45060f0fd2e6a57ebf211e82744d4892f10c089e6bdcf1d0f3f6",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "nl-amendment-appraisal-2026-12",
+      "url": "https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Document(2d87004a-61ad-4fc7-ae9e-4a51ce25b46d)/resource",
+      "title": "Appreciatie nader gewijzigd amendement van het lid Kisteman over middelen voor de impulsaanpak winkelgebieden (Kamerstuk 37020-XIII-80) en appreciatie amendement van het lid Dassen over herverdeling van AI middelen",
+      "title_en": "Assessment of amendments on funds for the retail areas programme (37020-XIII-80) and by member Dassen on reallocating AI funds",
+      "publisher": "Minister en Staatssecretaris van Economische Zaken en Klimaat",
+      "type": "primary",
+      "published": "2026-12-09",
+      "accessed": "2026-12-11",
+      "language": "nl",
+      "origin": "NL",
+      "excerpts": [
+        {
+          "text": "Het kabinet zal dus waarschijnlijk een keuze moeten maken binnen de voorstellen om binnen de in het amendement genoemde middelen te blijven.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "claims",
+              {
+                "id": "claims-89357a3c884045ce8b6626140f5ecd5e"
+              },
+              "text"
+            ]
+          ],
+          "gloss": "The cabinet will therefore probably have to choose among the proposals to stay within the funds named in the amendment.",
+          "accessed": "2026-12-11"
+        },
+        {
+          "text": "Het amendement stelt voor om structureel middelen beschikbaar te stellen voor de oprichting van een onafhankelijk AI-Veiligheidsinstituut (€ 8 mln.), een AI-adviseur kabinet (€ 1 mln.) en voor AI-talent en -onderzoek (€ 1 mln.).",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "claims",
+              {
+                "id": "claims-c2c0405b20d64cba902347e9aac9c7f2"
+              },
+              "text"
+            ]
+          ],
+          "gloss": "The amendment proposes to make funds available structurally for setting up an independent AI Safety Institute (EUR 8m), an AI adviser to the cabinet (EUR 1m) and AI talent and research (EUR 1m).",
+          "accessed": "2026-12-11"
+        }
+      ],
+      "access_note": "Tweede Kamer open data copy of document 2026D64941 (case 2026Z28023), dated 9 December 2026; the House's page for it is https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28023&did=2026D64941. It assesses amendment no. 81, which no. 82 replaced the same day. The cabinet left the amendment to the House's judgement (oordeel Kamer) and said the funds are not enough to carry out its explanatory note in full.",
+      "snapshot": {
+        "retrieved": "2026-12-11T16:02:24Z",
+        "sha256": "9f7a2b988099e09adc43b78a5a8dea27309223ef274dc93b46d1b06194fb88e3",
+        "text_sha256": "2f332858751bd2788ceffcefe47955b4755e30b4fa9dfd5068e5653ebadaaf01",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "nl-bnr-2026-12-10",
+      "url": "https://www.bnr.nl/nieuws/nieuws-politiek/10616763/pro-en-volt-trekken-met-ai-deal-van-33-miljoen-euro-begroting-over-de-streep",
+      "title": "Pro en Volt trekken met AI-deal van 33 miljoen euro begroting kabinet-Jetten over de streep",
+      "title_en": "Pro and Volt carry the Jetten cabinet's budget over the line with an EUR 33 million AI deal",
+      "publisher": "BNR Nieuwsradio",
+      "type": "secondary",
+      "published": "2026-12-10",
+      "accessed": "2026-12-11",
+      "language": "nl",
+      "origin": "NL",
+      "excerpts": [
+        {
+          "text": "Daarvan wordt onder meer een AI-veiligheidsinstituut opgericht en zal een AI-adviseur worden aangesteld die het kabinet adviseert. Dat zijn oppositiepartijen Pro en Volt overeengekomen met het kabinet.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "claims",
+              {
+                "id": "claims-5a93f614f17b4af9ab98179414a4b233"
+              },
+              "text"
+            ]
+          ],
+          "gloss": "Among other things, an AI safety institute will be set up with it and an AI adviser appointed to advise the cabinet. Opposition parties Pro and Volt agreed this with the cabinet.",
+          "accessed": "2026-12-11"
+        }
+      ],
+      "access_note": "The site refuses direct automated requests (HTTP 403); the text was read through the r.jina.ai rendering on 11 December 2026. No cabinet text stating the agreement was found among the government's letters to the House of 4 to 11 December 2026 or on the government's news page up to 10 December; the Prime Minister's press conference of 11 December and the parties' own statement were not checked. The EUR 33m matches the cumulative amount for 2027 to 2031 that the cabinet's amending memorandum 37020-XIII no. 35 added to the economy ministry's budget for digitalisation and AI policy, which amendment no. 82 divides.",
+      "snapshot": {
+        "retrieved": "2026-12-11T16:01:01Z",
+        "sha256": "bb68b642252c2a81c2b2e7b9388083bdbca2007dbe51c51eec67362e76f5c5cb",
+        "text_sha256": "b9bb0e14d9d044f7feb6191d7648bc536ce89152cc06110ed412cfd6d73a29d9",
         "text_scheme": 1
       }
     },
