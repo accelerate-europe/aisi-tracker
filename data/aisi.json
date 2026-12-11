@@ -137848,7 +137848,7 @@
         "EU AI Office: the summary names the two tasks its founding Decision gives, developing tools to evaluate general-purpose AI models and conducting evaluations, and drops a count of member states that no cited source gives.",
         "Functions: a function's \"active since\" date now follows the earliest source of the work: Japan's capability and risk monitoring dates from March 2025 (the first edition of its overview of known attacks on AI systems), and the EU AI Office's adoption work from 29 May 2024.",
         "Kuwait: the notes drop a sentence on the national AI strategy that no cited source carries.",
-        "Kazakhstan: the summary no longer quotes the institute's own website, offline since 10 November 2026; the two quotes stay in the downloads.",
+        "Kazakhstan: the summary no longer quotes the institute's own website, whose domain expired on 1 October 2026; the two quotes stay in the downloads.",
         "South Korea, in the downloads and API: the AI safety consortium among the institute's partners carries its full Korean name, 대한민국 AI안전컨소시엄, from the ministry's release, with its English name beside it rather than repeated in brackets; the page shows its acronym, KAISIC, as before.",
         "Quotes: an English passage quoted from a page in another language is no longer labelled as translated. Downloads and API: an excerpt or anchor may carry its own language, which overrides its source's, and source_excerpts.csv gains a language column.",
         "Functions: the Rule enforcement column head and summary sentences now read \"rule enforcement\", as its label does.",
