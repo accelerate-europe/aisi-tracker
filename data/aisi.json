@@ -1456,7 +1456,7 @@
         "subject": "gb-aisi",
         "metric": "annual funding",
         "unit": "GBP",
-        "period": "2025/26",
+        "period": "2025-26",
         "scope": "Historical planned allocation in the published DSIT table; not expenditure",
         "source_ids": [
           "r4-gb-dsit-rd-allocations-2025"
@@ -29548,8 +29548,8 @@
           "amount": 240000000,
           "currency": "GBP",
           "years": 4,
-          "period": "2026/27 to 2029/30",
-          "description": "£240m planned R&D allocation over 2026/27 to 2029/30; £60m in each year.",
+          "period": "2026-27 to 2029-30",
+          "description": "£240m planned R&D allocation over 2026-27 to 2029-30; £60m in each year.",
           "source_ids": [
             "r4-gb-dsit-rd-allocations-2025",
             "gb-pq-33991-2026",
@@ -29558,7 +29558,7 @@
           "confidence": "high",
           "commitment": "announced",
           "funding_source": "national_government",
-          "annual_basis": "Published planned allocation for 2026/27, the fiscal year containing the dataset date. Rounded to the nearest £1m; not expenditure.",
+          "annual_basis": "Published planned allocation for 2026-27, the fiscal year containing the dataset date. Rounded to the nearest £1m; not expenditure.",
           "annual_basis_code": "allocation_current_year",
           "annual_profile": [
             {
@@ -29606,8 +29606,8 @@
           "kind": "annual",
           "amount": 66000000,
           "currency": "GBP",
-          "period": "2025/26",
-          "description": "£66m planned R&D allocation for 2025/26 in the DSIT table published on 30 October 2025.",
+          "period": "2025-26",
+          "description": "£66m planned R&D allocation for 2025-26 in the DSIT table published on 30 October 2025.",
           "source_ids": [
             "gb-about",
             "r4-gb-dsit-rd-allocations-2025",
@@ -29618,8 +29618,8 @@
           "commitment": "announced",
           "funding_source": "national_government",
           "annual_amount": 66000000,
-          "annual_basis": "Historical planned allocation for 2025/26, not the current fiscal year or expenditure. Rounded to the nearest £1m.",
-          "notes": "The institute's undated About page states £66m per financial year. DSIT's dated profile is used for fiscal comparisons; the 2025/26 figure is from that published table, not final outturn. The 2025/26 Supplementary Estimate later gave £69.0m for the same year (a separate record), so the two figures are successive plans for one year, not two budgets. A written answer of 2 November 2026 says the institute spent £3.34m on compute in 2025-26; that is spending on one item, not a budget.",
+          "annual_basis": "Historical planned allocation for 2025-26, not the current fiscal year or expenditure. Rounded to the nearest £1m.",
+          "notes": "The institute's undated About page states £66m per financial year. DSIT's dated profile is used for fiscal comparisons; the 2025-26 figure is from that published table, not final outturn. The 2025-26 Supplementary Estimate later gave £69.0m for the same year (a separate record), so the two figures are successive plans for one year, not two budgets. A written answer of 2 November 2026 says the institute spent £3.34m on compute in 2025-26; that is spending on one item, not a budget.",
           "annual_basis_code": "other",
           "annual_period": {
             "start": "2025-04-01",
@@ -29632,8 +29632,8 @@
           "kind": "annual",
           "amount": 69000000,
           "currency": "GBP",
-          "period": "2025/26 Supplementary Estimate",
-          "description": "£69.0m R&D spending plan for 2025/26 at the Supplementary Estimate.",
+          "period": "2025-26 Supplementary Estimate",
+          "description": "£69.0m R&D spending plan for 2025-26 at the Supplementary Estimate.",
           "source_ids": [
             "gb-dsit-supp-estimate-memo-2025-26",
             "gb-dsit-main-estimate-memo-2026-27"
@@ -29643,13 +29643,13 @@
           "funding_source": "national_government",
           "decision_date": "2026-02-10",
           "annual_amount": 69000000,
-          "annual_basis": "R&D spending plan for 2025/26 in the Supplementary Estimate memorandum; not a firm spending commitment or outturn.",
+          "annual_basis": "R&D spending plan for 2025-26 in the Supplementary Estimate memorandum; not a firm spending commitment or outturn.",
           "annual_basis_code": "other",
           "annual_period": {
             "start": "2025-04-01",
             "end": "2026-03-31"
           },
-          "notes": "The 2026/27 Main Estimate memorandum gives £60m for 2026/27, £9.0m less than the 2025/26 Supplementary Estimate, in line with the Spending Review settlement.",
+          "notes": "The 2026-27 Main Estimate memorandum gives £60m for 2026-27, £9.0m less than the 2025-26 Supplementary Estimate, in line with the Spending Review settlement.",
           "coverage": "whole_institute",
           "id": "funding-5c0e8a9f3d7b4e21a6f19c2d8b7e4a31"
         },
