@@ -2365,7 +2365,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // The producer's labels stay as published; the page converts the stated amount at the rate row's eur_per_unit.
   var RATES = {};
   function useRates(rows) { rows.forEach(function (r) { RATED[r.currency] = true; RATES[r.currency] = r; }); }
-  var UPPER_BOUND = { at_most: true, less_than: true, nearly: true }, LOWER_BOUND = { at_least: true, more_than: true };
+  var UPPER_BOUND = { at_most: true, less_than: true }, LOWER_BOUND = { at_least: true, more_than: true };
   // display.rounded (ours) on the exact product amount x eur_per_unit: two significant figures, up for an upper bound, down for a lower bound, else half up.
   // Decimal arithmetic in BigInt, so a directed rounding never loses a remainder to float noise.
   function decimalParts(n) {

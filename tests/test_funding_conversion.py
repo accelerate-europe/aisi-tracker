@@ -150,7 +150,7 @@ def test_real_estimates_against_independent_arithmetic():
             )
             # Bounded amounts round away from the stated bound's direction (schema eur_per_year_est).
             exponent = math.floor(math.log10(raw)) - 5
-            if funding.get("amount_qualifier") in ("at_most", "less_than", "nearly"):
+            if funding.get("amount_qualifier") in ("at_most", "less_than"):
                 expected = math.ceil(raw / 10**exponent) * 10**exponent
             elif funding.get("amount_qualifier") in ("at_least", "more_than"):
                 expected = math.floor(raw / 10**exponent) * 10**exponent

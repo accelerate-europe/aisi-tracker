@@ -49,7 +49,7 @@ def rounded(value, figures, qualifier=None):
     step = quantum(value, figures)
     scaled = value / step
     whole, remainder = divmod(scaled.numerator, scaled.denominator)
-    if qualifier in ("at_most", "less_than", "nearly"):
+    if qualifier in ("at_most", "less_than"):  # "nearly" and "about" round to nearest
         whole += bool(remainder)
     elif qualifier not in ("at_least", "more_than"):
         whole += 2 * remainder >= scaled.denominator
@@ -71,7 +71,7 @@ def assert_rounding(actual, exact, figures, qualifier, case):
     step = quantum(exact, figures)
     if qualifier in ("at_least", "more_than"):
         assert 0 <= exact - actual < step, case
-    elif qualifier in ("at_most", "less_than", "nearly"):
+    elif qualifier in ("at_most", "less_than"):
         assert 0 <= actual - exact < step, case
     else:
         assert abs(actual - exact) <= step / 2, case

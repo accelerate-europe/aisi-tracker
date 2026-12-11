@@ -276,7 +276,7 @@ def annual_eur_estimate(funding: dict, rates: dict) -> int | float | None:
 
 # Qualifiers that state a bound round the way that keeps the bound true: "125+" shows as "120+", "up to 125" as "130".
 LOWER_BOUND = ("at_least", "more_than")
-UPPER_BOUND = ("at_most", "less_than", "nearly")
+UPPER_BOUND = ("at_most", "less_than")  # "nearly" and "about" round to nearest (hub, 11 Dec 2026)
 
 
 def annual_estimate(funding):

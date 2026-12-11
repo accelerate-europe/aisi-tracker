@@ -216,7 +216,7 @@ def test_only_the_compared_record_of_a_state_gets_ratios():
     [
         (1_234_561, None, 1_234_560),  # half up
         (1_234_561, "at_most", 1_234_570),  # "up to": rounds up
-        (1_234_561, "nearly", 1_234_570),
+        (1_234_561, "nearly", 1_234_560),  # "nearly": to nearest
         (1_234_569, "at_least", 1_234_560),  # "at least": rounds down
         (1_234_569, "more_than", 1_234_560),
         (1_234_569, "about", 1_234_570),  # not a bound: half up

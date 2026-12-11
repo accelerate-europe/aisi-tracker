@@ -2892,7 +2892,7 @@ def within_figures(text: str) -> bool:
 
 def half_up(value, qualifier=None, figures=2) -> Decimal:
     """Independent rounding to significant figures: half up, floor for a lower bound, ceiling for an upper bound."""
-    rounding = ROUND_FLOOR if qualifier in ("at_least", "more_than") else ROUND_CEILING if qualifier in ("at_most", "less_than", "nearly") else ROUND_HALF_UP
+    rounding = ROUND_FLOOR if qualifier in ("at_least", "more_than") else ROUND_CEILING if qualifier in ("at_most", "less_than") else ROUND_HALF_UP  # nearly, about: nearest
     value = Decimal(str(value))
     return value.quantize(Decimal(1).scaleb(value.adjusted() - figures + 1), rounding=rounding) if value else value
 
@@ -3686,7 +3686,7 @@ def expected_not_compared(shown, data):
 
 
 def figure_rounding(qualifier):
-    return ROUND_FLOOR if qualifier in ("at_least", "more_than") else ROUND_CEILING if qualifier in ("at_most", "less_than", "nearly") else ROUND_HALF_UP
+    return ROUND_FLOOR if qualifier in ("at_least", "more_than") else ROUND_CEILING if qualifier in ("at_most", "less_than") else ROUND_HALF_UP
 
 
 def check_figures_row(soup, data: dict) -> list[str]:
@@ -14926,7 +14926,7 @@ def check_merged(dist: Path, data: dict, directory: Path, timings: Path | None =
 def expected_budget_ratios(record, jurisdiction, data):
     """Independent oracle for the generated budget ratios (rule budget-ratios): raw Decimal arithmetic
     from the annual amount, the rates and the recorded denominators, six figures, a bound rounded so it stays true."""
-    rounding = {"at_least": ROUND_FLOOR, "more_than": ROUND_FLOOR, "at_most": ROUND_CEILING, "less_than": ROUND_CEILING, "nearly": ROUND_CEILING}.get(record.get("amount_qualifier"), ROUND_HALF_UP)
+    rounding = {"at_least": ROUND_FLOOR, "more_than": ROUND_FLOOR, "at_most": ROUND_CEILING, "less_than": ROUND_CEILING}.get(record.get("amount_qualifier"), ROUND_HALF_UP)
     rates = {r["currency"]: Decimal(str(r["eur_per_unit"])) for r in data["dataset"]["exchange_rates"]} | {"EUR": Decimal(1)}
 
     def six(value):

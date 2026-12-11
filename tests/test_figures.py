@@ -22,7 +22,7 @@ from scripts.display import AMOUNT_PREFIX, allocation_year, amount_text, funding
         (125, "at_most", 130),  # an upper bound never rounds down
         (121, "more_than", 120),
         (121, "less_than", 130),
-        (124, "nearly", 130),  # "nearly 124" is below 124, so it never rounds down
+        (124, "nearly", 120),  # "nearly" is no bound: to nearest, as "about" (hub, 11 Dec 2026)
         (0, None, 0),
     ],
 )
@@ -40,7 +40,7 @@ def test_our_figures_round_to_two(value, qualifier, expected):
         (243, None, 243, None),  # staff under 1,000 stay exact
         (1_234, "at_least", 1_230, 3),  # a lower bound never rounds up
         (1_235, "at_most", 1_240, 3),  # an upper bound never rounds down
-        (1_241, "nearly", 1_250, 3),
+        (1_241, "nearly", 1_240, 3),  # to nearest
         (0, None, 0, None),
     ],
 )
