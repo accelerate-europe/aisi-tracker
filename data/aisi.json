@@ -33147,7 +33147,7 @@
           "amount": 68473000,
           "currency": "EUR",
           "period": "2027 federal budget",
-          "description": "EUR 68.5m for the BMDS budget title \"Souveräne Dateninfrastruktur, Datenverfügbarkeit und Künstliche Intelligenz\" (2401 686 12) in the 2027 budget passed by the Bundestag on 27 November 2026 and before the Bundesrat on 18 December 2026, down from EUR 81.2m in the government draft; the institute is to be funded from this title in 2027, and the line is broader than the institute.",
+          "description": "EUR 68.5m for the BMDS budget title \"Souveräne Dateninfrastruktur, Datenverfügbarkeit und Künstliche Intelligenz\" (2401 686 12) in the 2027 budget that the Bundestag passed on 27 November 2026 and that goes to the Bundesrat on 18 December 2026, down from EUR 81.2m in the government draft; the institute is to be funded from this title in 2027, and the line is broader than the institute.",
           "source_ids": [
             "de-bt-9061-2026",
             "de-br-687-2026",
@@ -33168,7 +33168,7 @@
             "start": "2027-01-01",
             "end": "2027-12-31"
           },
-          "notes": "The Budget Committee's recommendation (printed paper 21/9061 of 20 November 2026, p. 325) set the title at EUR 68,473 thousand against EUR 81,212 thousand in the draft. The Bundestag passed the 2027 budget law on 27 November 2026 with the budget sections as the committee recommended; the Bundesrat must deal with the law by 18 December 2026 and has it on the agenda of its session that day, and its Finance Committee recommends letting it pass. The law is not adopted until then. The government's written answer of 5 October 2026 names the title as the institute's 2027 funding source and says organisational and budget questions that shape staffing are still being settled within government; its answer of 19 October 2026 leaves budget questions under discussion. The government draft, adopted by the cabinet on 6 July 2026, had EUR 81.2m for the title (2026: EUR 89m), as the Bundestag press service's summary of the draft gives it.",
+          "notes": "The Budget Committee's recommendation (printed paper 21/9061 of 20 November 2026, p. 325) set the title at EUR 68,473 thousand against EUR 81,212 thousand in the draft. The Bundestag passed the 2027 budget law on 27 November 2026 with the budget sections as the committee recommended; the Bundesrat must deal with the law by 18 December 2026 and has it on the agenda of its session that day, and its Finance Committee recommends letting it pass. The law is not adopted until the Bundesrat has dealt with it. The government's written answer of 5 October 2026 names the title as the institute's 2027 funding source and says organisational and budget questions that shape staffing are still being settled within government; its answer of 19 October 2026 leaves budget questions under discussion. The government draft, adopted by the cabinet on 6 July 2026, had EUR 81.2m for the title (2026: EUR 89m), as the Bundestag press service's summary of the draft gives it.",
           "coverage": "not_institute_specific",
           "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
         }
