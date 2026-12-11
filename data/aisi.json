@@ -3290,7 +3290,7 @@
           },
           {
             "date": "2026-12-11",
-            "scope": "News re-open after a press report of an AI agreement between the cabinet and the parties Pro and Volt. Read the House's open data for 1 to 11 December 2026 (every government letter of 4 to 11 December), the adopted budget amendment 37020-XIII no. 82, the cabinet's assessment of its earlier version, no. 81, and the cabinet's letter of 11 December sharing the two advisory reports, and the government's news page up to 10 December. The cabinet still describes the institute as possible and runs a follow-up exploration; status unchanged. The Senate's page for the budget bill could not be opened, so its vote date is not known. Partial check, not a full record re-check."
+            "scope": "News re-open after a press report of an AI agreement between the cabinet and the parties Pro and Volt. Read the House's open data for 1 to 11 December 2026 (every government letter of 4 to 11 December), the adopted budget amendment 37020-XIII no. 82, the cabinet's assessment of its earlier version, no. 81, and the cabinet's letter of 11 December sharing the two advisory reports, the government's news page up to 10 December, and the House's plenary reports of 8 to 10 December, in whose published text the word veiligheidsinstituut does not occur. The cabinet still describes the institute as possible and runs a follow-up exploration; status unchanged. The Senate's page for the budget bill could not be opened, so its vote date is not known. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -3329,7 +3329,25 @@
           }
         ],
         "language_note": "Dutch and English searched; Dutch is the only official language of the European Netherlands (Frisian not searched).",
-        "log": []
+        "log": [],
+        "passes": [
+          {
+            "date": "2026-12-11",
+            "languages": [
+              "nl"
+            ],
+            "places": [
+              "the House's open data",
+              "the House's plenary reports",
+              "the government's news page",
+              "the Senate's site",
+              "BNR"
+            ],
+            "fields": [
+              "status"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "nl-kamerbrief-2026-09",
@@ -3492,7 +3510,7 @@
         {
           "id": "claims-696b2a70be8149b5a27889232cfe37c6",
           "kind": "fact",
-          "text": "Amendment 37020-XIII no. 82 by members Dassen and Klaver, on reallocating AI funds in the economy ministry's 2027 budget, names three initiatives: setting up an independent AI safety institute, an AI adviser to the cabinet and structural funding for AI talent and research.",
+          "text": "Amendment 37020-XIII no. 82 by members Dassen and Klaver concerns setting up an independent AI safety institute, an AI adviser to the cabinet and structural funding for AI talent and research.",
           "source_ids": [
             "nl-amendment-37020-xiii-82"
           ]
@@ -3500,7 +3518,7 @@
         {
           "id": "claims-914a487d7042429bab18009287110398",
           "kind": "fact",
-          "text": "The House of Representatives' vote record marks amendment 37020-XIII no. 82 as adopted at the votes of 10 December 2026.",
+          "text": "The House of Representatives' vote record marks amendment 37020-XIII no. 82 as adopted.",
           "source_ids": [
             "nl-amendment-37020-xiii-82-vote"
           ]
@@ -3532,7 +3550,7 @@
         {
           "id": "claims-18f0e73bdd014672934cd0f9ac84129f",
           "kind": "fact",
-          "text": "The cabinet's letter of 11 December 2026 says the two reports point in particular to the value of building up capacity, in phases and pooled internationally, to evaluate AI models and frontier models for safety risks.",
+          "text": "The cabinet's letter says the reports point in particular to the value of building up capacity, in phases and pooled internationally, to evaluate AI models and frontier models for safety risks.",
           "source_ids": [
             "nl-kamerbrief-2026-12"
           ]
