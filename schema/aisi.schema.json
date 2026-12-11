@@ -3595,7 +3595,7 @@
           "enum": [
             "sum_of_annual_profile"
           ],
-          "description": "How amount was obtained when no source states it: sum_of_annual_profile means amount is our sum of the record's annual_profile rows, each of which a source states. The amount is then our figure, shown at two significant figures with ~ and the qualifier 'our sum of yearly figures'; the yearly figures stay the sources'. Omitted means no such basis is recorded; figure_source and sum_of keep their own meanings. Requires annual_profile, an amount equal to the sum of its rows and no amount_qualifier or sum_of."
+          "description": "How amount was obtained when no source states it for the record's period: sum_of_annual_profile means amount is our sum of the record's annual_profile rows, each of which a source states. The amount is then our figure, shown at two significant figures with ~ and the qualifier 'our sum of yearly figures'; the yearly figures stay the sources'. Omitted means no such basis is recorded; figure_source and sum_of keep their own meanings. Requires annual_profile, an amount equal to the sum of its rows and no amount_qualifier or sum_of."
         }
       },
       "dependentRequired": {
