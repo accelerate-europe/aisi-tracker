@@ -165,13 +165,19 @@ def test_counts_odd_n_names_the_range_the_middle_and_the_highest():
 
 def test_counts_even_n_averages_the_middle_pair():
     result = counts([institute("a", "A", 70_028_600), institute("b", "B", 8_849_690), institute("c", "C", 6_334_220), institute("d", "D", 4_252_700)])
-    # (8,849,690 + 6,334,220) / 2 = 7,591,955
-    assert result["budget"]["median"] == "EUR 7.6m" and result["budget"]["n"] == 4
+    # (8,849,690 + 6,334,220) / 2 = 7,591,955, our mean of two, so ~ (owner, 11 Dec 2026)
+    assert result["budget"]["median"] == "~EUR 7.6m" and result["budget"]["n"] == 4
+
+
+def test_counts_odd_n_median_is_ours_when_its_middle_figure_is_a_conversion():
+    rows = [institute("a", "A", 70_028_600), institute("b", "B", 8_849_690), institute("c", "C", 4_252_700)]
+    rows[1]["display"]["funding_records"]["x"]["currency"] = "USD"  # the middle figure is converted at 1 EUR per USD
+    assert counts(rows)["budget"]["median"] == "~EUR 8.8m"
 
 
 def test_staff_counts_exclude_the_eu_and_state_median_is_rounded():
     rows = [institute("a", "A", staff=200), institute("b", "B", staff=34), institute("c", "C", staff=31), institute("d", "D", staff=38), institute("eu", "EU", staff=125)]
-    assert counts(rows)["headcount"] == {"n": 4, "typical": "31–38", "median": "36", "highest": "200", "highest_jurisdiction_id": "A",
+    assert counts(rows)["headcount"] == {"n": 4, "typical": "31–38", "median": "~36", "highest": "200", "highest_jurisdiction_id": "A",
                                          "published": [{"jurisdiction_id": j, "value": v} for j, v in (("C", "31"), ("B", "34"), ("D", "38"), ("A", "200"))]}
 
 
@@ -492,7 +498,7 @@ def test_summary_median_avoids_export_double_rounding():
     rows = [institute("a", "A", 1_250_000, 31), institute("b", "B", 1_250_000, 31), institute("c", "C", 100_000, 20), institute("d", "D", 90_000_000, 40)]
     for row in rows[:2]:
         row["display"]["funding_records"]["x"]["annual_amount"] = 1_249_999
-    assert counts(rows)["budget"]["median"] == "EUR 1.2m"
+    assert counts(rows)["budget"]["median"] == "~EUR 1.2m"
 
 
 @pytest.mark.parametrize("value", [8_000_000, 8_020_000, 5_990_000, 10_000_000, 95_000, 1_000_000_000, 640_000, 9_950_000, 9.999, 99.96, 999.96, 26.999545, 2.499, 9_996_000, 10**12, 1_234_567_890_123])
@@ -504,11 +510,11 @@ def test_gate_oracle_agrees_with_the_producer_on_amount_text(value):
 def test_budget_median_over_a_bound_keeps_it_and_rounds_towards_it():
     # Hand-worked: 5,993,970 / 8,020,000 / 8,849,690 (up to) / 70,028,600; median of four = (8,020,000 + 8,849,690) / 2 = 8,434,845.
     rows = [institute("au", "A", 5_993_970), institute("kr", "B", 8_020_000), institute("us", "C", 8_849_690), institute("gb", "D", 70_028_600)]
-    assert counts(rows)["budget"]["median"] == "EUR 8.4m"  # no bound: half up
+    assert counts(rows)["budget"]["median"] == "~EUR 8.4m"  # no bound: half up; an even count's median is ours
     rows[2]["display"]["funding_records"]["x"]["amount_qualifier"] = "at_most"
     assert counts(rows)["budget"]["median"] == "up to EUR 8.5m"  # an upper bound rounds up
     rows[2]["display"]["funding_records"]["x"]["amount_qualifier"] = "about"
-    assert counts(rows)["budget"]["median"] == "EUR 8.4m"  # about is not a bound
+    assert counts(rows)["budget"]["median"] == "~EUR 8.4m"  # about is not a bound
     # A lower bound rounds down.
     rows[2]["display"]["funding_records"]["x"].update(amount_qualifier="at_least", annual_amount=8_920_000, eur_per_year_est=8_920_000)
     # (8,020,000 + 8,920,000) / 2 = 8,470,000: half up 8.5m, floor 8.4m.

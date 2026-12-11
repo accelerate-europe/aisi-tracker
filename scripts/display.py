@@ -463,10 +463,15 @@ def summary_figures(data):
         low, high = end(rows[0]), end(rows[-2])
         if low >= high:  # bound rounding can meet or cross the ends
             raise ValueError(f"typical range ends {low} and {high} meet or cross; dataset.method has no rule for it")
+        # The median is ours (~) when the count is even (our mean of two) or its middle figure is ours (a conversion);
+        # an odd count's stated middle figure is the source's. A stated bound replaces ~ (dataset.method currency-rounding).
+        middle = text(median(r[0] for r in rows))
+        ours = len(rows) % 2 == 0 or rows[len(rows) // 2][3].startswith("~")
+        hedged = any(middle.startswith(prefix) for prefix in AMOUNT_PREFIX.values())
         return {
             "n": len(rows),
             "typical": typical.format(low=low, high=high),
-            "median": text(median(r[0] for r in rows)),
+            "median": "~" + middle if ours and not hedged else middle,
             "highest": rows[-1][3],
             "highest_jurisdiction_id": rows[-1][1],
             "published": [{"jurisdiction_id": r[1], "value": r[3]} for r in rows],
