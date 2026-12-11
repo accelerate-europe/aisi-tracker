@@ -205,6 +205,15 @@ def recorded_estimate(record):
     return record.get("figure_source") == "our_estimate"
 
 
+SUMMED_AMOUNT = "our sum of yearly figures"
+
+
+def summed_amount(record):
+    """An amount no source states, recorded as our sum of the record's yearly rows (amount_basis sum_of_annual_profile), is
+    ours: two significant figures with ~ (owner, 8 Dec 2026). Only the amount: each yearly figure stays the source's."""
+    return record.get("amount_basis") == "sum_of_annual_profile"
+
+
 def staff_figure(value, qualifier=None):
     """A staff count the record states, at three significant figures with its stated qualifier: "about 243", "125+", "up to 1,240"."""
     number = format(rounded(value, qualifier, ours=False)[0], ",")
@@ -312,7 +321,8 @@ def funding_parts(record, annual=None, context=True, *, rates=None):
     annual = annual_estimate(record) if annual is None else annual
     amount = display_annual_amount(record, rates or {}) if annual else record.get("amount")
     bound = record.get("amount_qualifier")
-    ours = recorded_estimate(record) or (bool(annual) and our_estimate(record))  # otherwise the figure the record states
+    # Otherwise the figure the record states. A summed amount is ours; a yearly figure from its rows is the source's.
+    ours = recorded_estimate(record) or (our_estimate(record) if annual else summed_amount(record))
     marker = "~" if ours else ""
     prefix = AMOUNT_PREFIX.get(record.get("amount_qualifier"), "")
     value = (
@@ -344,6 +354,8 @@ def funding_parts(record, annual=None, context=True, *, rates=None):
         # A period label that states the proposal ("2027 budget proposal") is the proposal's qualifier in a cell.
         proposal = record.get("commitment") == "proposed" and re.search(COMMITMENT_STATED.get("proposed", r"(?!)"), period, re.I)
         qualifiers.append(("proposal" if proposal else "period", period))
+    if not annual and summed_amount(record):  # the reason for ~, as "average over period" is a yearly average's
+        qualifiers.append(("sum", SUMMED_AMOUNT))
     # The commitment is shown unless the shown period label already states it ("2027 budget proposal", "FY2026 enacted").
     if record.get("commitment") in COMMITMENT_STATED and not re.search(
         COMMITMENT_STATED[record["commitment"]], period, re.I

@@ -2302,9 +2302,10 @@ def own_estimate(record) -> bool:
 
 def expected_native_funding_value(record, *, ours: bool = False):
     """Independent decimal formatting of the primary amount without conversion: three significant figures, as the
-    record states it, or two where it is our yearly average (ours) or recorded as our estimate (then marked ~)."""
+    record states it, or two where it is our yearly average (ours), recorded as our estimate or our sum of the record's
+    yearly rows (amount_basis sum_of_annual_profile; then marked ~)."""
     qualifier = record.get("amount_qualifier")
-    recorded = record.get("figure_source") == "our_estimate"
+    recorded = record.get("figure_source") == "our_estimate" or record.get("amount_basis") == "sum_of_annual_profile"
     number = figure_text(record["amount"], qualifier, ours=ours or recorded)
     prefix = {"about": "about ", "at_most": "up to ", "at_least": "at least ", "nearly": "nearly ", "more_than": "more than ", "less_than": "less than "}.get(qualifier, "")
     return (prefix or ("~" if recorded else "")) + record["currency"] + " " + number  # a stated amount is the source's, rounded: no ~
@@ -8825,7 +8826,8 @@ def check_euro_amounts(html, data: dict) -> list[str]:
                 continue
             if summary and identity == compared:
                 figure = summary.select_one(".fund-value strong")
-                annual = {**record, "amount": expected_annual_native(record)}
+                # The yearly figure is one stated row even where the amount is our sum of them (amount_basis).
+                annual = {**{k: v for k, v in record.items() if k != "amount_basis"}, "amount": expected_annual_native(record)}
                 expected_annual = page_currency(expected_shown_funding_value(annual, data, ours=own_estimate(record)))
                 if figure is None or figure.get_text(strip=True) != expected_annual:
                     errors.append(f"{identity}: annual budget summary must show {expected_annual!r}")

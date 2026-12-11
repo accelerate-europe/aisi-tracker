@@ -252,6 +252,19 @@ def check_figure_sources(d: dict) -> list[str]:
     return errors
 
 
+def check_amount_bases(d: dict) -> list[str]:
+    """A summed amount (amount_basis sum_of_annual_profile) is exactly the sum of its stated yearly rows, unbounded."""
+    errors = []
+    for institute in d["institutes"]:
+        for record in institute.get("funding", []):
+            if record.get("amount_basis") != "sum_of_annual_profile":
+                continue
+            rows = record.get("annual_profile") or []
+            if "sum_of" in record or "amount_qualifier" in record or not rows or Decimal(str(record.get("amount"))) != sum(Decimal(str(r["amount"])) for r in rows):
+                errors.append(f"{institute['id']} funding {record.get('id', '?')}: amount_basis sum_of_annual_profile needs an unqualified amount equal to the sum of its annual_profile rows")
+    return errors
+
+
 def check_exchange_rates(d: dict) -> list[str]:
     """One cited period and basis, covering funding currencies, with positive primary conversion inputs."""
     errors = []
@@ -595,6 +608,7 @@ def check_consistency(d: dict, require_roster: bool = False, complete: bool = Fa
         errors.append(f"latest changelog version {d['changelog'][-1]['version']} differs from dataset.version {d['dataset']['version']}")
     errors.extend(check_funding_totals(d, complete or require_roster))
     errors.extend(check_figure_sources(d))
+    errors.extend(check_amount_bases(d))
     errors.extend(check_excerpts(materialise_references(authored) if legacy else d))
     origins = {"EU"} | {j["id"] for j in d["jurisdictions"]} | set(d["dataset"]["vocabularies"].get("source_origin", {}))
     for source in d["sources"]:
@@ -807,6 +821,7 @@ def tables(d: dict) -> dict[str, list[dict]]:
         **ratio_columns(f, jurisdictions[i["jurisdiction_id"]]),
         "funding_source": f.get("funding_source", ""), "description": f["description"], "confidence": f["confidence"], "figure_source": f.get("figure_source", ""),
         "source_ids": join(f["source_ids"]), "source_urls": links(f["source_ids"]), "notes": f.get("notes", ""),
+        "amount_basis": f.get("amount_basis", ""),  # last: a new column moves no other (tests/fixtures/csv_columns.json)
     } for i in d["institutes"] for f in i.get("funding", [])]
     staff = [{
         "id": s.get("id", ""), "institute_id": i["id"], "as_of": s["as_of"], "total": val(s.get("total")), "total_qualifier": s.get("total_qualifier", ""),
@@ -1053,7 +1068,7 @@ TABLE_NODES = {
 
 # New optional catalogues retain a downloadable header and dictionary before research fills them.
 EMPTY_COLUMNS = {
-    "funding": ["id", "institute_id", "kind", "commitment", "amount", "amount_qualifier", "currency", "years", "period", "coverage", "derived_total", "sum_of", "annual_period_start", "annual_period_end", "decision_date", "annual_amount", "annual_basis", "annual_basis_code", "eur_per_year_est", "units_per_eur", "eur_per_person_est", "population_year", "population_source_ids", "share_of_gdp_est", "gdp_year", "gdp_source_ids", "funding_source", "description", "confidence", "figure_source", "source_ids", "source_urls", "notes"],
+    "funding": ["id", "institute_id", "kind", "commitment", "amount", "amount_qualifier", "currency", "years", "period", "coverage", "derived_total", "sum_of", "annual_period_start", "annual_period_end", "decision_date", "annual_amount", "annual_basis", "annual_basis_code", "eur_per_year_est", "units_per_eur", "eur_per_person_est", "population_year", "population_source_ids", "share_of_gdp_est", "gdp_year", "gdp_source_ids", "funding_source", "description", "confidence", "figure_source", "source_ids", "source_urls", "notes", "amount_basis"],
     "staff": ["id", "institute_id", "as_of", "total", "total_qualifier", "technical", "technical_qualifier", "target", "description", "confidence", "figure_source", "source_ids", "source_urls"],
     "people": ["id", "institute_id", "name", "role", "since", "until", "background", "confidence", "source_ids", "source_urls"],
     "exchange_rates": ["id", "currency", "units_per_eur", "eur_per_unit", "basis", "period_start", "period_end", "source_ids", "source_urls", "source_accessed"],

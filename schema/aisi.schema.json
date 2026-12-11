@@ -3590,9 +3590,19 @@
             "less_than"
           ],
           "description": "Sourced qualifier of the stated amount: about is an approximation; at_most/at_least are inclusive upper/lower bounds; more_than/less_than are strict lower/upper bounds; nearly means an approximate amount below the stated value. Omitted means no bound or approximation is stated, not proof of exactness. Currency conversions remain approximate while retaining the source bound. Not permitted on a calculated sum; component bounds cannot be silently combined."
+        },
+        "amount_basis": {
+          "enum": [
+            "sum_of_annual_profile"
+          ],
+          "description": "How amount was obtained when no source states it: sum_of_annual_profile means amount is our sum of the record's annual_profile rows, each of which a source states. The amount is then our figure, shown at two significant figures with ~ and the qualifier 'our sum of yearly figures'; the yearly figures stay the sources'. Omitted means no such basis is recorded; figure_source and sum_of keep their own meanings. Requires annual_profile, an amount equal to the sum of its rows and no amount_qualifier or sum_of."
         }
       },
       "dependentRequired": {
+        "amount_basis": [
+          "amount",
+          "annual_profile"
+        ],
         "annual_amount": [
           "annual_basis",
           "currency"

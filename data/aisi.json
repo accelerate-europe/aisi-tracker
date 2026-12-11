@@ -37209,6 +37209,7 @@
         {
           "kind": "multi_year",
           "amount": 26999545,
+          "amount_basis": "sum_of_annual_profile",
           "currency": "CAD",
           "years": 5,
           "period": "2024-25 to 2028-29 (2024-25 and 2025-26 actual spending, later years planned spending)",

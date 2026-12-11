@@ -45,3 +45,12 @@ def test_real_low_figures_name_their_source_and_the_check_catches_mutations():
     record = next(r for i in broken["institutes"] for r in i.get("funding", []) if "sum_of" in r and r["confidence"] == "low")
     record["figure_source"] = "press_report"
     assert any("a low-confidence sum of components is our_estimate" in e for e in build.check_figure_sources(broken))
+
+
+def test_a_summed_amount_equals_its_yearly_rows():
+    data = json.loads((ROOT / "data/aisi.json").read_text())
+    assert build.check_amount_bases(data) == []
+    broken = copy.deepcopy(data)
+    record = next(r for i in broken["institutes"] for r in i.get("funding", []) if r.get("amount_basis") == "sum_of_annual_profile")
+    record["amount"] += 1
+    assert any("equal to the sum of its annual_profile rows" in e for e in build.check_amount_bases(broken))

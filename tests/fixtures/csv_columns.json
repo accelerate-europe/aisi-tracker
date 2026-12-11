@@ -136,7 +136,8 @@
   "figure_source",
   "source_ids",
   "source_urls",
-  "notes"
+  "notes",
+  "amount_basis"
  ],
  "exchange_rates": [
   "id",

@@ -262,6 +262,22 @@ def test_a_figure_recorded_as_our_estimate_is_ours_in_its_own_currency():
     assert funding_label(stated, annual=True, context=False, rates={"KRW": 0.000621})[0] == "~EUR 8.0m (KRW 12.9bn)"
 
 
+def test_an_amount_summed_from_yearly_rows_is_ours_and_its_yearly_figure_stays_stated():
+    """Owner, 8 Dec 2026: Canada's CAD 26,999,545, our sum of five stated yearly rows, reads "~CAD 27m" with its reason;
+    the yearly 6m it is compared by is a stated row, "(CAD 6.0m)"."""
+    from scripts.check_page import expected_native_funding_value
+
+    record = {"kind": "multi_year", "currency": "CAD", "amount": 26_999_545, "amount_basis": "sum_of_annual_profile", "years": 5,
+              "period": "2024-25 to 2028-29", "commitment": "announced", "confidence": "high", "annual_amount": 6_000_000,
+              "annual_basis_code": "allocation_current_year"}
+    value, qualifiers = funding_label(record, annual=False, context=False)
+    assert value == "~CAD 27m" == expected_native_funding_value(record)
+    assert "our sum of yearly figures" in qualifiers
+    assert funding_label({**record, "amount_basis": None}, annual=False, context=False)[0] == "CAD 27.0m"  # stated: three figures
+    value, qualifiers = funding_label(record, annual=True, rates={"CAD": 0.63})
+    assert value.endswith(" (CAD 6.0m)") and "our sum of yearly figures" not in qualifiers
+
+
 def test_figures_gate_fails_when_a_selector_matches_nothing():
     errors = check_significant_figures(BeautifulSoup("<p>nothing here</p>", "html.parser"))
     assert errors and all("matches no node" in e for e in errors)
