@@ -3709,16 +3709,16 @@ def check_figures_row(soup, data: dict) -> list[str]:
     jurisdictions = {j["id"]: j for j in data["jurisdictions"]}
     bars, totals, counted = [], [], []
     unestablished, left = [], []
-    outside = {"budget": [], "staff": []}  # an established non-state institute's published figure, named in the (i) as not compared
+    outside = {"budget": [], "staff": []}  # an established non-state institute's published figure, named in the (i) as left out of the range
     for inst in data["institutes"]:
         if jurisdictions[inst["jurisdiction_id"]]["kind"] == "supranational":
             display = inst["display"]
             funding = display["funding_records"].get(display["comparison_funding"]) if display.get("comparison_funding") else None
             staff = display["staff_records"].get(display["total_staff"]) if display.get("total_staff") else None
             if inst.get("status") == "established" and funding and funding.get("eur_per_year_est") is not None:
-                outside["budget"].append(f"{inst['short_name']} {funding['display']['value'].split(' (')[0]}")
+                outside["budget"].append(f"the {inst['short_name']}'s {funding['display']['value'].split(' (')[0]}")
             if inst.get("status") == "established" and staff and staff.get("total") is not None:
-                outside["staff"].append(f"{inst['short_name']} {staff['display']['total']}")
+                outside["staff"].append(f"the {inst['short_name']}'s {staff['display']['total']}")
             continue  # counts count states only
         display = inst["display"]
         funding = display["funding_records"].get(display["comparison_funding"]) if display.get("comparison_funding") else None
@@ -3791,8 +3791,8 @@ def check_figures_row(soup, data: dict) -> list[str]:
             errors.append(f"{label} figure text {text!r}, expected {want!r}")
         values = ", ".join(f"{name(r[2])} {lower(r[3])}" for r in rows)
         named = outside[label]
-        not_state = "" if not named else (" Not compared, as the EU is not a state: " if len(named) == 1
-                                          else " Not compared, as they are not states' institutes: ") + ", ".join(named) + "."
+        not_state = "" if not named else " The range counts states only, so it leaves out " + (
+            " and ".join([", ".join(named[:-1]), named[-1]]) if len(named) > 1 else named[0]) + "."
         want_note = page_currency(FIGURES_PUBLISHED.format(n=len(rows), counted=len(counted), values=values) + (not_compared if label == "budget" else "") + not_state)
         ident = FIGURES_INFO_IDS[label]
         # The (i) ends the caption it explains: after the highest, in one unbreakable box with it (owner, 9 Dec 2026).
