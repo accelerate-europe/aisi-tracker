@@ -15107,7 +15107,7 @@ def check_page_data(dist: Path, data: dict) -> list[str]:
     if len(meta) == 1 and meta[0].get("data-package") != f"data/datapackage.json?v={data['dataset']['version']}-{hashlib.sha256(package.encode('utf-8')).hexdigest()[:10]}":
         errors.append(f"index.html: the data package URL {meta[0].get('data-package')!r} is not versioned by its content")
     script = "\n".join(node.get_text() for node in soup.select("body > script:not([src])"))
-    kept = "|".join((*PAGE_DATA_DROPPED["check"], "functions"))
+    kept = "|".join(PAGE_DATA_DROPPED["check"])
     dropped = [rf"\b{key}\b" for key in (*PAGE_DATA_DROPPED["sources"], *PAGE_DATA_DROPPED["records"])]
     for pattern in (*dropped, rf"\.check\.(?!(?:{kept})\b)\w+", r"\.check\[", r"\bcheck\)"):
         for found in re.finditer(pattern, script):

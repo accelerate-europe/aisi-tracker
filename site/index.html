@@ -1142,7 +1142,7 @@ html[data-prerendered] :is(.scroll, .fn-scroll).fits thead { position: static; }
   .fund-key { gap: var(--sp-1) var(--sp-2); }
   .fund-detail { --panel-pad-block: var(--sp-3); --panel-pad-inline: var(--sp-2); }
   /* Shrink names only when enlarged text leaves too little room; figures stay whole. */
-  #fund-rows { grid-template-columns: minmax(0, max-content) minmax(var(--bar-min), 1fr) max-content; }
+  #fund-rows { grid-template-columns: minmax(0, max-content) minmax(var(--bar-min), 1fr) max-content var(--chev-track); }
   .fund-identity h4 { white-space: normal; }
 }
 @media (width <= 1100px) {
@@ -5094,7 +5094,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var noInst = members.filter(function (j) { return j.status !== "established"; });
     var broadAll = d.jurisdictions.filter(function (j) { return !j.europe_scope && j.check.method === "broad_search"; }).length;
     [(ind === eu.length ? "All " + eu.length + " European states were checked one by one." : ind + " of the " + eu.length + " European states were checked one by one.") + (broadAll ? " Outside these 32, " + broadAll + " states were covered only by searches across many states, so 'None identified' is weaker evidence for them." : ""),
-     d.sources.length + " sources, " + prim + " of them primary (government, institute or official documents).",
+     d.sources.length.toLocaleString("en-GB") + " sources, " + prim.toLocaleString("en-GB") + " of them primary (government, institute or official documents).",
      "International network (International Network for Advanced AI Measurement, Evaluation and Science): " + members.length + " members: " + andJoin(members.map(function (j) { return j.id === "EU" ? "the EU" : displayName(j); })) + "." + (outside.length || noInst.length ? " Membership and having an institute are not the same thing:" + (outside.length ? " " + andJoin(outside.map(displayName)) + " " + (outside.length > 1 ? "have institutes" : "has an institute") + " but " + (outside.length > 1 ? "are not members" : "is not a member") + (noInst.length ? ";" : ".") : "") + (noInst.length ? " " + andJoin(noInst.map(displayName)) + " " + (noInst.length > 1 ? "are members" : "is a member") + " without an established institute." : "") : ""),
     ].forEach(function (t) { $("limits").appendChild(el("li", "running-text", t)); });
     var generic = el("li", "running-text", GENERIC_LEAD); generic.appendChild(sourceLinks(m.display.generic_sources, S)); generic.appendChild(document.createTextNode(GENERIC_TAIL));

@@ -1448,13 +1448,14 @@ def derive_display(published_data):
     return data
 
 
-PAGE_DATA_DROPPED = {"check": ("last_checked", "method"), "sources": ("snapshot", "access_note"), "records": ()}
+# "check" lists what a record's check keeps; functions carries the coding date the Functions note prints.
+PAGE_DATA_DROPPED = {"check": ("last_checked", "method", "functions"), "sources": ("snapshot", "access_note"), "records": ()}
 
 
 def page_data(published: dict, build_mark: str | None = None) -> str:
     """data/page.json, what the page script loads: aisi.json without the fields it never reads (a state's or an
-    institute's research log in check, except last_checked and method; a source's private-copy metadata, snapshot and
-    access_note),
+    institute's research log in check, except last_checked, method and functions; a source's private-copy metadata,
+    snapshot and access_note),
     minified. Functions, closest-body activity, claims and excerpt anchors stay for
     the cards and their quotes on open. The build mark
     (content_mark of the file without it) is its last key. aisi.json stays the public download; the page fetches
