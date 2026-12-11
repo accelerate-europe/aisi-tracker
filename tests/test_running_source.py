@@ -66,6 +66,22 @@ def test_publisher_term_matches_the_check(publisher):
     assert page == check_page.publisher_term(publisher or None, GLOSSARY)
 
 
+PUBLISHERS = ["Bundesamt für Sicherheit in der Informationstechnik (BSI)", "Agency Y (AY)", "Agency Z (Report)"]
+
+
+@pytest.mark.parametrize(("publisher", "short"), [
+    ("Bundesamt für Sicherheit in der Informationstechnik (report of the task force)", "BSI"),
+    ("Bundesamt für Sicherheit in der Informationstechnik", "BSI"),
+    ("Agency Y", None), ("Agency Z", None), ("Bundesamt für Sicherheit", None),
+])
+def test_publisher_term_lent_by_a_bracketed_publisher(publisher, short):
+    """A name written with its glossary key in brackets elsewhere lends the key to the same name without it; a key that is
+    not a dataset-wide glossary term lends nothing."""
+    from scripts import check_page
+    page = call_publisher(f"(usePublisherTerms({json.dumps(GLOSSARY)}, {json.dumps(PUBLISHERS)}), publisherTerm({json.dumps(publisher)}))")
+    assert page == check_page.publisher_term(publisher, GLOSSARY, PUBLISHERS) == short
+
+
 @pytest.mark.parametrize(("title", "named"), [
     ("BSI guidance on AI", True), ("Guidance (BSI)", True), ("Official website", False), ("BSI-Leitfaden", True), ("TheBSI note", False),
 ])

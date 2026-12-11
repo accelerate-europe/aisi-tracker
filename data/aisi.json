@@ -433,7 +433,7 @@
         },
         "regulatory_enforcement": {
           "label": "Rule enforcement",
-          "short": "enforcement",
+          "short": "rule enforcement",
           "definition": "It enforces AI rules itself: investigates, sanctions or holds legal powers over providers.",
           "summary": "Enforces AI rules itself: can investigate providers and impose penalties.",
           "group": "Rules"
@@ -29701,7 +29701,7 @@
           "technical": 90,
           "technical_qualifier": "exact",
           "as_of": "2025-09",
-          "description": "Japan's Cabinet Office reports about 200 or more staff, including 90 specialists.",
+          "description": "A Japanese Cabinet Office comparison of institutes gives the UK institute about 200 or more staff, including 90 specialists.",
           "source_ids": [
             "jp-cao-2604"
           ],
@@ -33147,17 +33147,18 @@
           "amount": 68473000,
           "currency": "EUR",
           "period": "2027 federal budget",
-          "description": "EUR 68.5m for the BMDS budget title \"Souveräne Dateninfrastruktur, Datenverfügbarkeit und Künstliche Intelligenz\" (2401 686 12) in the 2027 budget passed by the Bundestag on 27 November 2026, down from EUR 81.2m in the government draft; the institute is to be funded from this title in 2027, and the line is broader than the institute.",
+          "description": "EUR 68.5m for the BMDS budget title \"Souveräne Dateninfrastruktur, Datenverfügbarkeit und Künstliche Intelligenz\" (2401 686 12) in the 2027 budget that the Bundestag passed on 27 November 2026 and that goes to the Bundesrat on 18 December 2026, down from EUR 81.2m in the government draft; the institute is to be funded from this title in 2027, and the line is broader than the institute.",
           "source_ids": [
             "de-bt-9061-2026",
             "de-br-687-2026",
+            "de-br-kompakt-1071-haushalt-2027",
             "de-bt-wa-153-2026",
             "de-hib-653-2026",
             "de-bt-8727-2026",
             "de-bmf-2027-draft-pr"
           ],
           "confidence": "high",
-          "commitment": "adopted",
+          "commitment": "proposed",
           "funding_source": "national_government",
           "decision_date": "2026-11-27",
           "annual_amount": 68473000,
@@ -33167,7 +33168,7 @@
             "start": "2027-01-01",
             "end": "2027-12-31"
           },
-          "notes": "The Budget Committee's recommendation (printed paper 21/9061 of 20 November 2026, p. 325) set the title at EUR 68,473 thousand against EUR 81,212 thousand in the draft. The Bundestag passed the 2027 budget law on 27 November 2026 with the budget sections as the committee recommended; the Bundesrat's deadline for its second passage is 18 December 2026. The government's written answer of 5 October 2026 names the title as the institute's 2027 funding source and says organisational and budget questions that shape staffing are still being settled within government; its answer of 19 October 2026 leaves budget questions under discussion. The government draft, adopted by the cabinet on 6 July 2026, had EUR 81.2m for the title (2026: EUR 89m), as the Bundestag press service's summary of the draft gives it.",
+          "notes": "The Budget Committee's recommendation (printed paper 21/9061 of 20 November 2026, p. 325) set the title at EUR 68,473 thousand against EUR 81,212 thousand in the draft. The Bundestag passed the 2027 budget law on 27 November 2026 with the budget sections as the committee recommended; the Bundesrat must deal with the law by 18 December 2026 and has it on the agenda of its session that day, and its Finance Committee recommends letting it pass. The law is not adopted until the Bundesrat has dealt with it. The government's written answer of 5 October 2026 names the title as the institute's 2027 funding source and says organisational and budget questions that shape staffing are still being settled within government; its answer of 19 October 2026 leaves budget questions under discussion. The government draft, adopted by the cabinet on 6 July 2026, had EUR 81.2m for the title (2026: EUR 89m), as the Bundestag press service's summary of the draft gives it.",
           "coverage": "not_institute_specific",
           "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
         }
@@ -35638,7 +35639,7 @@
             "start": "2026-10-01",
             "end": "2027-09-30"
           },
-          "notes": "Committee report language accompanying the House bill, not an enacted appropriation. No Senate or enacted FY2027 figure was found on 24 October 2026. The Senate committee's proposal of November 2026 is recorded separately.",
+          "notes": "Committee report language accompanying the House bill, not an enacted appropriation. The Senate committee's proposal of November 2026 is recorded separately.",
           "coverage": "whole_institute",
           "id": "funding-8d2f4b6a1c9e47f3b05a7e3c1d6f2b98"
         },
@@ -35681,7 +35682,7 @@
             "start": "2026-10-01",
             "end": "2027-09-30"
           },
-          "notes": "Committee language accompanying the Senate bill, not an enacted appropriation. The House committee report proposes up to USD 15m and the President's request USD 27m for the same year. The statement gives no date, so no decision date is recorded.",
+          "notes": "Committee language accompanying the Senate bill, not an enacted appropriation. The House committee report proposes up to USD 15m and the President's request USD 27m for the same year. The statement does not say when the committee approved it, so no decision date is recorded.",
           "coverage": "whole_institute",
           "id": "funding-93ffdfa6fc7b429c8f777ff8a00f8d75"
         }
@@ -40037,8 +40038,7 @@
           },
           {
             "id": "np-kr-kaisic",
-            "name": "AI안전컨소시엄 (Korea AI Safety Consortium)",
-            "name_en": "Korea AI Safety Consortium",
+            "name": "Korea AI Safety Consortium",
             "acronym": "KAISIC",
             "what": "industry, academic and research consortium",
             "relation": "works_with",
@@ -106170,7 +106170,7 @@
       "id": "rows-what-ca-nrc",
       "url": "https://www.nrc.canada.ca/en/corporate/values-ethics/statement-research-security",
       "title": "Statement on Research Security - National Research Council Canada",
-      "publisher": "National Research Council of Canada",
+      "publisher": "National Research Council Canada",
       "type": "primary",
       "accessed": "2026-10-20",
       "language": "en",
@@ -136354,17 +136354,6 @@
               {
                 "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
               },
-              "commitment"
-            ],
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
-                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
-              },
               "period"
             ],
             [
@@ -136385,17 +136374,6 @@
           "text": "Den Einzelplänen hat der Deutsche Bundestag in der Fassung der Beschlussempfehlungen des Haushaltsausschusses – Drucksachen 21/9002, 21/9032, 21/9061 und 21/9301 Buchstabe a – zugestimmt.",
           "gloss": "The Bundestag approved the budget sections in the version recommended by the Budget Committee (printed papers 21/9002, 21/9032, 21/9061 and 21/9301 letter a).",
           "supports": [
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
-                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
-              },
-              "commitment"
-            ],
             [
               "institutes",
               {
@@ -136455,6 +136433,113 @@
         "retrieved": "2026-12-05T17:06:29Z",
         "sha256": "0dde1b2806ce0a06a4eccf4dbf489c31c7a92d5a21355ecde2cf848773f0f795",
         "text_sha256": "4bdfe44a7542ad8a6f3d2df22760bd038a744f3fbe10462c43a701aaa8eaaf89",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "de-br-kompakt-1071-haushalt-2027",
+      "url": "https://www.bundesrat.de/DE/plenum/bundesrat-kompakt/26/1071/01a.html",
+      "title": "Haushalt 2027",
+      "title_en": "2027 budget",
+      "publisher": "Bundesrat",
+      "type": "primary",
+      "published": "2026-12-08",
+      "accessed": "2026-12-11",
+      "language": "de",
+      "origin": "DE",
+      "excerpts": [
+        {
+          "text": "Der vom Bundestag beschlossene Bundeshaushalt für das Jahr 2027 beschäftigt am 18. Dezember 2026 auch den Bundesrat.",
+          "gloss": "The 2027 federal budget passed by the Bundestag also comes before the Bundesrat on 18 December 2026.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "commitment"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "notes"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "description"
+            ]
+          ],
+          "accessed": "2026-12-11"
+        },
+        {
+          "text": "Die Länder entscheiden, ob sie das Haushaltsgesetz 2027 billigen.",
+          "gloss": "The Länder decide whether to approve the 2027 budget law.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "commitment"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-11"
+        },
+        {
+          "text": "Der Finanzausschuss empfiehlt dem Bundesrat, nicht den Vermittlungsausschuss anzurufen und das Gesetz damit passieren zu lassen.",
+          "gloss": "The Finance Committee recommends that the Bundesrat not call the mediation committee and so let the law pass.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-11"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-11T05:39:27Z",
+        "sha256": "e4d7a7d0e1589843830e5c32ec09f1224de9cdc37706f99dbc184389d53ae948",
+        "text_sha256": "2618f16df0b88cca9ffc78736ba019f2e2341c520f49516547a659c6907aa994",
         "text_scheme": 1
       }
     },

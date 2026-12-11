@@ -145,16 +145,29 @@ def tip_of(node) -> str:
 PUBLISHER_STRIP = re.compile(r",?\s*\(?\s*(?:(?:copy|file)\s+)?(?:hosted by|published by|reproducing)\b.*$", re.I)
 
 
-def publisher_term(publisher: str | None, glossary: dict) -> str | None:
-    """The glossary term a publisher shows as (site/index.html publisherTerm): its bracketed abbreviation, or the key
-    whose dataset-wide expansion is its name; None when there is none."""
+PUBLISHER_KEY = re.compile(r"\(([A-Z][A-Za-z0-9&.-]{1,12})\)")
+
+
+def publisher_base(publisher: str) -> str:
+    """The publisher without its bracketed parts or a hosting tail (site/index.html shortPublisher)."""
+    return re.sub(r"[\s,;:]+$", "", re.sub(r"\s*\([^()]*\)", "", PUBLISHER_STRIP.sub("", publisher))).strip()
+
+
+def publisher_term(publisher: str | None, glossary: dict, publishers=()) -> str | None:
+    """The glossary term a publisher shows as (site/index.html publisherTerm): its bracketed abbreviation, the key
+    whose dataset-wide expansion is its name, or the key another publisher of the same name carries in brackets
+    (`publishers`: every source's publisher); None when there is none."""
     if not publisher:
         return None
-    match = re.search(r"\(([A-Z][A-Za-z0-9&.-]{1,12})\)", publisher)
+    match = PUBLISHER_KEY.search(publisher)
     if match and isinstance(glossary.get(match.group(1)), str):
         return match.group(1)
-    base = re.sub(r"[\s,;:]+$", "", re.sub(r"\s*\([^()]*\)", "", PUBLISHER_STRIP.sub("", publisher))).strip()
+    base = publisher_base(publisher)
     expansions = {value.lower(): key for key, value in glossary.items() if isinstance(value, str)}  # toLowerCase on the page
+    for other in publishers:
+        key = PUBLISHER_KEY.search(other or "")
+        if key and isinstance(glossary.get(key.group(1)), str) and publisher_base(other) and publisher_base(other).lower() not in expansions:
+            expansions[publisher_base(other).lower()] = key.group(1)
     return expansions.get(base.lower()) or (base if isinstance(glossary.get(base), str) else None)
 
 
@@ -1997,6 +2010,7 @@ def check_source_alignment(html: str, data: dict) -> list[str]:
     """Cross-check rendered references against source records and card numbering."""
     soup = BeautifulSoup(html, "html.parser")
     sources = {source["id"]: source for source in data["sources"]}
+    publishers = [source.get("publisher") for source in data["sources"]]
     errors = []
     if soup.select(".orig, .title-en"):
         errors.append("translations: original names and translated titles must not have a second visible line or bracketed span")
@@ -2084,7 +2098,7 @@ def check_source_alignment(html: str, data: dict) -> list[str]:
         if link.get("lang") != language:
             errors.append(f"source list {sid}: title language {link.get('lang')!r}, expected {language!r}")
         # Publishers as short forms (owner, 4 Dec 2026): a glossary term stands in for the full name, which Terms gives.
-        short = publisher_term(src.get("publisher"), data.get("dataset", {}).get("glossary") or {})
+        short = publisher_term(src.get("publisher"), data.get("dataset", {}).get("glossary") or {}, publishers)
         byline = " ".join("".join(t for t in li.find_all(string=True) if not t.find_parent(class_=("vh", "cites", "original", "source-title"))).split())
         if short and not publisher_in_title(src, short) and (
                 f", {short}" not in byline or (src["publisher"] != short and src["publisher"] in byline)):
@@ -3696,8 +3710,16 @@ def check_figures_row(soup, data: dict) -> list[str]:
     jurisdictions = {j["id"]: j for j in data["jurisdictions"]}
     bars, totals, counted = [], [], []
     unestablished, left = [], []
+    outside = {"budget": [], "staff": []}  # an established non-state institute's published figure, named in the (i) as left out of the range
     for inst in data["institutes"]:
         if jurisdictions[inst["jurisdiction_id"]]["kind"] == "supranational":
+            display = inst["display"]
+            funding = display["funding_records"].get(display["comparison_funding"]) if display.get("comparison_funding") else None
+            staff = display["staff_records"].get(display["total_staff"]) if display.get("total_staff") else None
+            if inst.get("status") == "established" and funding and funding.get("eur_per_year_est") is not None:
+                outside["budget"].append(f"the {inst['short_name']}'s {funding['display']['value'].split(' (')[0]}")
+            if inst.get("status") == "established" and staff and staff.get("total") is not None:
+                outside["staff"].append(f"the {inst['short_name']}'s {staff['display']['total']}")
             continue  # counts count states only
         display = inst["display"]
         funding = display["funding_records"].get(display["comparison_funding"]) if display.get("comparison_funding") else None
@@ -3769,7 +3791,10 @@ def check_figures_row(soup, data: dict) -> list[str]:
         if text != want:
             errors.append(f"{label} figure text {text!r}, expected {want!r}")
         values = ", ".join(f"{name(r[2])} {lower(r[3])}" for r in rows)
-        want_note = page_currency(FIGURES_PUBLISHED.format(n=len(rows), counted=len(counted), values=values) + (not_compared if label == "budget" else ""))
+        named = outside[label]
+        not_state = "" if not named else " The range counts states only, so it leaves out " + (
+            " and ".join([", ".join(named[:-1]), named[-1]]) if len(named) > 1 else named[0]) + "."
+        want_note = page_currency(FIGURES_PUBLISHED.format(n=len(rows), counted=len(counted), values=values) + (not_compared if label == "budget" else "") + not_state)
         ident = FIGURES_INFO_IDS[label]
         # The (i) ends the caption it explains: after the highest, in one unbreakable box with it (owner, 9 Dec 2026).
         note = tile.select(f"span > .info-glue:last-child > button.info#{ident}:last-child")
