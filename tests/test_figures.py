@@ -522,7 +522,7 @@ def test_budget_median_over_a_bound_keeps_it_and_rounds_towards_it():
 
 
 def test_median_bound_needs_one_direction():
-    assert [median_bound(set()), median_bound({None, "about"}), median_bound({None, "at_most"}), median_bound({"nearly"}), median_bound({"at_least"}), median_bound({None, "more_than"})] == [None, None, "at_most", "at_most", "at_least", "at_least"]
+    assert [median_bound(set()), median_bound({None, "about"}), median_bound({None, "at_most"}), median_bound({"nearly"}), median_bound({"at_least"}), median_bound({None, "more_than"})] == [None, None, "at_most", None, "at_least", "at_least"]  # "nearly" is no bound
     with pytest.raises(ValueError, match="mixes upper and lower bounds"):
         median_bound({"at_most", "at_least"})
 

@@ -194,7 +194,7 @@ def hedge(prefix, marker):
 
 
 def our_estimate(record):
-    """~ marks only our own estimates: a currency conversion or a per-year mean of a multi-year amount, never rounding
+    """~ marks only figures we calculated: a currency conversion or a per-year mean of a multi-year amount, never rounding
     (dataset.method currency-rounding)."""
     return record.get("currency") != "EUR" or record.get("annual_basis_code") == "period_mean" or recorded_estimate(record)
 
@@ -426,7 +426,7 @@ def figure_source(record) -> str:
     return ""
 
 
-UPPER_BOUNDS, LOWER_BOUNDS = {"at_most", "less_than", "nearly"}, {"at_least", "more_than"}
+UPPER_BOUNDS, LOWER_BOUNDS = {"at_most", "less_than"}, {"at_least", "more_than"}  # "nearly" rounds to nearest, as "about" (dataset.method currency-rounding)
 
 
 def median_bound(qualifiers):
