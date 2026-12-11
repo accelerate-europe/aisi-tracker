@@ -40038,14 +40038,16 @@
           },
           {
             "id": "np-kr-kaisic",
-            "name": "Korea AI Safety Consortium",
+            "name": "대한민국 AI안전컨소시엄",
+            "name_en": "Korea AI Safety Consortium",
             "acronym": "KAISIC",
             "what": "industry, academic and research consortium",
             "relation": "works_with",
             "how": "Brings together 24 organisations that signed an MOU on AI safety cooperation and will jointly focus on key initiatives with the institute.",
             "source_ids": [
               "kr-nst-launch-2024",
-              "kr-aisi-sub33"
+              "kr-aisi-sub33",
+              "kr-msit-2024-11-pdf"
             ]
           }
         ],
@@ -42174,7 +42176,7 @@
           "id": "funding-c93e1a7d5b2f4e80a6d4b9c1e7f3a512"
         }
       ],
-      "staffing_profile": "A contract director post covering model evaluation and red-teaming was advertised in May 2026 and a general manager post to build out the institute, advertised with applications due by 21 September 2026; no appointment found.",
+      "staffing_profile": "A contract director post covering model evaluation and red-teaming was advertised in May 2026, and a general manager post for the IndiaAI Mission's Safe & Trusted AI pillar, whose duties include supporting the institute's build-out, had applications due by 21 September 2026; no appointment found.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -74227,7 +74229,7 @@
               {
                 "id": "np-kr-kaisic"
               },
-              "name"
+              "name_en"
             ],
             [
               "institutes",
@@ -74268,7 +74270,7 @@
               {
                 "id": "np-kr-kaisic"
               },
-              "name"
+              "name_en"
             ],
             [
               "institutes",
@@ -105691,7 +105693,7 @@
               {
                 "id": "np-kr-kaisic"
               },
-              "name"
+              "name_en"
             ],
             [
               "institutes",
@@ -113391,6 +113393,25 @@
       "language": "ko",
       "origin": "KR",
       "excerpts": [
+        {
+          "text": "‘대한민국 AI안전컨소시엄’ 협약 체결(MOU)",
+          "gloss": "Signing of the Korea AI Safety Consortium agreement (MOU).",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "national_partners",
+              "entries",
+              {
+                "id": "np-kr-kaisic"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-10-21"
+        },
         {
           "text": "연구소 직원 총 12명",
           "gloss": "Institute staff, 12 in total.",
