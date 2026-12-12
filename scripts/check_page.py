@@ -50,7 +50,6 @@ from row_checks import RELATIONS as PARTNER_RELATIONS  # noqa: E402  the order t
 from method_copy import rule_label  # noqa: E402
 from release_checks import today  # noqa: E402
 from versioning import parse_version  # noqa: E402
-from wordmark import WORDMARK_HTML  # noqa: E402
 
 def updated_date(data: dict) -> str:
     """The page's update line: recorded work on development builds, otherwise the last release."""
@@ -751,8 +750,9 @@ USING_THE_DATA = "For programs and agents"
 
 
 PAGE_BYTES_BUDGET = 2_000_000  # search engines read only the first 2 MB of a page, so everything a reader should find must sit within it
-# About a tenth above the largest state page (GB, about 143,000 bytes on 12 Dec 2026), as for non-map budgets below.
-STATE_PAGE_BYTES_BUDGET = 157_000
+# A state page's own document as the host sends it (gzip, like the budgets below): a fixed limit, set once with room to grow
+# (owner, 12 Dec 2026). The largest page, the United Kingdom's, was about 24,000 bytes then.
+STATE_PAGE_GZIP_BUDGET = 60_000
 # What a first visit downloads, in gzip bytes (level 6, as the host compresses text; woff2 counts as stored). Budgets,
 # not timings, so the check is deterministic: a saved map drawing past its budget, or the data the page reads, or the
 # whole first load, fails the gate and asks for a decision instead of slowing the first screen unnoticed. Set about a
@@ -15145,11 +15145,8 @@ def check_page_data(dist: Path, data: dict) -> list[str]:
 def check_state_pages(dist: Path, data: dict) -> list[str]:
     """Every published jurisdiction has a complete, linked static page, within its byte budget."""
     dist = dist.resolve()
-    def wordmark_shape(node):  # parsed, so a pre-rendered page's literal star equals the source's &#9733; (as tests/test_api.py compares)
-        # A saved link that leaves the site also says it opens in a new tab, as on the tracker's own saved page: that description apart.
-        attrs = {k: v for k, v in node.attrs.items() if (k, v) != ("aria-describedby", "opens-new-tab")}
-        return node.name, attrs, node.get_text(), [(c.name, dict(c.attrs), c.get_text()) for c in node.find_all(True)]
-    wordmark = wordmark_shape(BeautifulSoup(WORDMARK_HTML, "html.parser").select_one(".wordmark"))
+    def wordmark_shape(node):
+        return node.name, dict(node.attrs), node.get_text(), [(c.name, dict(c.attrs), c.get_text()) for c in node.find_all(True)]
     expected = {state_page(j["id"]): j for j in data["jurisdictions"]}
     folder = Path(state_page("*")).parent
     found = {p.relative_to(dist).as_posix() for p in (dist / folder).rglob("*.html")}
@@ -15157,6 +15154,9 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
     index = BeautifulSoup((dist / "index.html").read_text(encoding="utf-8"), "html.parser")
     anchors = {node["id"] for node in index.find_all(id=True)}
     ids = {(dist / "index.html").resolve(): anchors}  # element ids per built HTML file, for fragment links
+    # A state page's wordmarks are the built tracker page's own, part for part (tests/test_api.py holds the tracker's to scripts/wordmark.py).
+    wordmarks = {region: [wordmark_shape(link) for link in index.select(f"body > {region} .wordmark")] for region in ("header", "footer")}
+    errors += [f"index.html: expected one AE wordmark in {region}" for region, found_marks in wordmarks.items() if len(found_marks) != 1]
     try:
         sitemap = {node.text for node in ElementTree.parse(dist / "sitemap.xml").iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
     except (OSError, ElementTree.ParseError):
@@ -15221,8 +15221,8 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         if len(soup.select("body > footer")) != 1 or not soup.select_one("body > footer").get_text(strip=True):
             problem("expected one non-empty footer")
         for region in ("header", "footer"):
-            if [wordmark_shape(link) for link in soup.select(f"body > {region} .wordmark")] != [wordmark]:
-                problem(f"expected one AE wordmark in {region}, the same as scripts/wordmark.py's")
+            if [wordmark_shape(link) for link in soup.select(f"body > {region} .wordmark")] != wordmarks[region]:
+                problem(f"expected one AE wordmark in {region}, the same as the tracker page's")
         code = record["id"].lower()
         if len(soup.find_all(id=f"c-{code}")) != 1:
             problem(f"expected one #c-{code} record")
@@ -15257,8 +15257,8 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
             problem(f"relative links without a built file or anchor: {sorted(broken)[:5]}")
         if address not in sitemap:
             problem("missing from sitemap.xml")
-        if path.stat().st_size > STATE_PAGE_BYTES_BUDGET:
-            problem(f"{path.stat().st_size} bytes, over its budget of {STATE_PAGE_BYTES_BUDGET}")
+        if gzip_size(path) > STATE_PAGE_GZIP_BUDGET:
+            problem(f"{gzip_size(path)} bytes gzip, over its budget of {STATE_PAGE_GZIP_BUDGET}")
         errors.extend(page_errors[:5])
     return errors
 

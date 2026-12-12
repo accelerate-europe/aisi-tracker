@@ -2828,6 +2828,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       };
     }
     (STATE_PAGES ? STATE_ROWS : CARD_ROWS).forEach(function (label) { if (steps[label]) steps[label](); });
+    if (STATE_PAGES) { var how = howWeChecked(j, cite); if (how) card.appendChild(how); } // a state page says how every state was checked (statePage)
     appendUncited(order, roles, recordSources(j).concat(recordSources(inst)), S);
     card.appendChild(sourceFooter(j, m, order, S, roles));
     return card;
@@ -2974,17 +2975,31 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // rows, one row for what is not published, the latest development) and the sections below it, in page order. Only places
   // change here; every value is the record's own, so a page and the tracker cannot say different things. state_pages.py
   // puts the frame, the section row and the headings around these parts.
-  var STATE_REST = { Partners: "partners", "Known activity": "known activity", Facts: "other facts", closest: "closest body", authorities: "AI Act authorities", how: "how we checked" };
+  var STATE_SECTIONS = { bodies: "Related bodies", record: "More on record", sources: "Sources" };
   function statePage(j, card, m) {
     function part(cls) { var box = el("div", cls); box.dataset.j = j.id; return box; }
     function rowOf(label) { return card.querySelector(':scope > .row[data-row="' + label + '"]'); }
-    var head = part("state-head"), key = part("card state-key"), rest = part("card state-rest" + (card.matches(".mini") ? " mini" : "")), sections = [], held = [];
+    var head = part("state-head"), key = part("card state-key"), sections = [];
     head.id = card.id; // the record opens here; its other parts follow in the page's sections
     var status = el("p", "state-status"), statusRow = rowOf("Status");
     if (statusRow) { status.append.apply(status, Array.from(statusRow.querySelector(".v").childNodes)); statusRow.remove(); } else status.textContent = LABEL[j.status];
     head.appendChild(status);
+    // How we checked: the record's own note, or the two dates where a record has none. It opens Sources on every page.
+    var how = card.querySelector(":scope > .how");
+    if (!how) {
+      how = el("div", "how"); how.appendChild(el("p", "gl", HOW_WORDS.title));
+      var last = el("p", "running-text", "Last full check by "); last.appendChild(dated(j.check.last_checked)); last.appendChild(document.createTextNode(".")); how.appendChild(last);
+      if (j.next_check && j.next_check.date) { var next = el("p", "running-text", "Next check by "); next.appendChild(dated(j.next_check.date)); next.appendChild(document.createTextNode(".")); how.appendChild(next); }
+    }
+    how.id = "how";
     var answer = card.querySelector(":scope > p.running-text"); // a state without an institute: the finding, once
-    if (answer) { answer.classList.add("state-answer"); head.appendChild(answer); }
+    if (answer) {
+      answer.classList.add("state-answer"); head.appendChild(answer);
+      // One quiet line under a finding of absence says when we last looked, and leads to the note.
+      var line = el("p", "small state-checkline"), down = el("a", null, HOW_WORDS.title + " \u2193"); down.href = "#how";
+      var first = how.querySelector("p.running-text").textContent, checked = "Last full check by " + fmtDate(j.check.last_checked) + ".";
+      line.appendChild(document.createTextNode((/^Last full check/.test(first) ? first : checked + " " + first) + " ")); line.appendChild(down); head.appendChild(line);
+    }
     var absent = [];
     STATE_KEY.forEach(function (label) {
       var r = rowOf(label); if (!r) return;
@@ -2995,37 +3010,32 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     });
     if (absent.length) {
       var gapRow = el("div", "row"), words = absent.join(", "); gapRow.dataset.row = "Not published";
-      gapRow.appendChild(el("div", "k", MISSING)); gapRow.appendChild(el("div", "v", words.charAt(0).toUpperCase() + words.slice(1))); key.insertBefore(gapRow, key.querySelector(':scope > .row[data-row="Latest"]')); // before the latest development, or last
+      gapRow.appendChild(el("div", "k", MISSING)); gapRow.appendChild(el("div", "v", words.charAt(0).toUpperCase() + words.slice(1)));
+      key.insertBefore(gapRow, key.querySelector(':scope > .row[data-row="Latest"]')); // before the latest development, or last
     }
     if (key.children.length) head.appendChild(key);
-    [].forEach.call(card.querySelectorAll(":scope > .row, :scope > .claim, :scope > .body-group, :scope > .how"), function (node) {
-      var name = node.dataset.row || (node.matches(".closest") ? "closest" : node.matches(".body-group") ? "authorities" : node.matches(".how") ? "how" : null);
-      if (name && STATE_REST[name] && held.indexOf(STATE_REST[name]) < 0) held.push(STATE_REST[name]);
-      rest.appendChild(node);
+    // The sections have fixed names (STATE_SECTIONS), and one with nothing in it is not drawn.
+    var bodies = part("card mini state-bodies"), rest = part("card state-rest");
+    [].forEach.call(card.querySelectorAll(":scope > .claim, :scope > .body-group"), function (node) { bodies.appendChild(node); });
+    [].forEach.call(card.querySelectorAll(":scope > .row"), function (node) { rest.appendChild(node); });
+    [["bodies", bodies], ["record", rest]].forEach(function (pair) {
+      if (pair[1].children.length) sections.push({ id: pair[0], nav: STATE_SECTIONS[pair[0]], title: STATE_SECTIONS[pair[0]], html: pair[1].outerHTML });
     });
-    if (rest.children.length) {
-      var title = held.length ? andJoin(held) : "More on record";
-      sections.push({ id: "record", nav: "Record", title: title.charAt(0).toUpperCase() + title.slice(1), html: rest.outerHTML });
-    }
-    // Sources: the numbered ones the page cites, in full; the record's other sources fold below them and keep counting.
-    var list = card.querySelector(":scope > .foot .srcs > ol"), cited = 0;
-    [].forEach.call(head.querySelectorAll("a.cn"), function (a) { cited = Math.max(cited, +a.textContent || 0); });
-    [].forEach.call(rest.querySelectorAll("a.cn"), function (a) { cited = Math.max(cited, +a.textContent || 0); });
+    // Sources: how we checked, then the numbered sources the page cites, in full; the record's other sources fold below them and keep counting.
+    var box = part("srcs state-sources"), list = card.querySelector(":scope > .foot .srcs > ol"), cited = 0;
+    box.appendChild(how);
+    [head, bodies, rest, how].forEach(function (place) { [].forEach.call(place.querySelectorAll("a.cn"), function (a) { cited = Math.max(cited, +a.textContent || 0); }); });
     if (list) {
-      var box = part("srcs state-sources"), more = Array.from(list.children).slice(cited);
+      var more = Array.from(list.children).slice(cited);
       box.appendChild(list);
       if (cited && more.length) {
         var fold = el("details", "srcs"), others = el("ol", list.className); others.start = cited + 1;
         fold.appendChild(el("summary", "source-footer-line", more.length + (more.length === 1 ? " more source" : " more sources") + " on record"));
         others.append.apply(others, more); fold.appendChild(others); box.appendChild(fold);
       }
-      sections.push({ id: "sources", nav: "Sources", title: "Sources", html: box.outerHTML });
     }
-    var check = el("p", "small state-checked");
-    check.appendChild(document.createTextNode("Last full check ")); check.appendChild(dated(j.check.last_checked));
-    if (j.next_check && j.next_check.date) { check.appendChild(document.createTextNode(" \u00b7 next check by ")); check.appendChild(dated(j.next_check.date)); }
-    return { head: head.outerHTML, sections: sections, checked: check.outerHTML,
-      status: LABEL[j.status], stop: statusSwatch(j.status).outerHTML, correctionHref: correctionLink(j, m).href };
+    sections.push({ id: "sources", nav: STATE_SECTIONS.sources, title: STATE_SECTIONS.sources, html: box.outerHTML });
+    return { head: head.outerHTML, sections: sections, status: LABEL[j.status], stop: statusSwatch(j.status).outerHTML, correctionHref: correctionLink(j, m).href };
   }
   function renderStates(d) {
     var R = recordSetup(d), box = el("div", "cards"); $("entries").appendChild(box); // attached, so citation glue measures in the page's own styles

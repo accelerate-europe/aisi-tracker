@@ -47,10 +47,14 @@ STATE_STYLE = """
 .state-page .state-section { display: block; border-top: var(--rule) solid var(--line); padding-top: var(--sp-5); margin: var(--sp-6) 0 0; scroll-margin-top: calc(var(--secnav-height) + var(--hit) + var(--sp-2)); }
 .state-page .state-nav + .state-section { border-top: 0; margin-top: 0; padding-top: var(--sp-2); }
 .state-page .state-section > h2 { font: var(--type-label); font-size: clamp(1.25rem, 1rem + .8vw, 1.5rem); margin: 0 0 var(--sp-4); }
-.state-page .state-rest, .state-page .state-sources, .state-page .cite { max-width: var(--content-width); }
+.state-page :is(.state-rest, .state-bodies, .state-sources, .cite) { max-width: var(--content-width); }
 .state-page .state-sources > ol { margin-top: 0; }
 .state-page .state-sources > details { margin-top: var(--sp-3); }
-.state-page .state-checked { margin: var(--sp-3) 0 0; color: var(--muted); }
+.state-page .state-checkline { color: var(--muted); margin: var(--sp-2) 0 0; }
+.state-page .state-checkline a { color: inherit; white-space: nowrap; }
+.state-page .state-sources > .how { display: flex; flex-direction: column; gap: var(--sp-1); margin: 0 0 var(--sp-5); color: var(--muted); scroll-margin-top: calc(var(--secnav-height) + var(--hit) + var(--sp-2)); }
+.state-page .state-sources > .how > .gl { font: var(--type-label); color: var(--ink); }
+.state-page .state-sources > .how .running-text { font: inherit; }
 .state-page .state-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); font: var(--type-meta); margin: var(--sp-4) 0 var(--sp-5); }
 .state-page .secnav .navtitle { display: inline-flex; border-right: 0; }
 :root[data-js] .state-page .secnav .btn.theme-toggle { display: inline-flex; }
@@ -95,10 +99,10 @@ def state_script(site_source: str) -> str:
     return "(function () {\n" + shared + "  externalLinks(document.body);\n})();\n"
 
 
-def fix_depth(fragment_html: str) -> str:
-    """Keep local anchors local; other root-page links go back to the tracker."""
+def fix_depth(fragment_html: str, page_ids: frozenset[str] = frozenset()) -> str:
+    """Keep local anchors local (the fragment's own ids and the page's other parts' ids); other root-page links go back to the tracker."""
     fragment = BeautifulSoup(fragment_html, "html.parser")
-    ids = {tag["id"] for tag in fragment.find_all(id=True)}
+    ids = {tag["id"] for tag in fragment.find_all(id=True)} | page_ids
     for tag in fragment.find_all(True):
         for attribute in ("href", "src"):
             if attribute not in tag.attrs:
@@ -163,14 +167,16 @@ def render_state_page(published: dict, record_id: str, rendered: dict, site_sour
         f'<p class="cite running-text" id="cite">{html.escape(dataset["publisher"])} ({dataset["as_of"][:4]}). {name}. In: {html.escape(site_name)}, '
         f'version {html.escape(dataset["version"])}, data as of {html.escape(as_of)}. <a href="{html.escape(page_url, quote=True)}">{html.escape(page_url)}</a>'
         + (f'. <a href="{html.escape(doi, quote=True)}">{html.escape(doi)}</a>' if doi else "") + '</p>'
-        + rendered["checked"]
         + '<p class="state-actions">'
         f'<a href="{html.escape(api, quote=True)}" download="{record_id}.json">Download this record (JSON)</a>'
         f'<a href="{html.escape(rendered["correctionHref"], quote=True)}">Suggest a correction</a>'
         f'<a href="{html.escape(back, quote=True)}">See it on the tracker</a>'
         + f'<a href="{DEPTH}method.html">Full method</a></p>'
     )
-    sections = [dict(section, html=fix_depth(section["html"])) for section in rendered["sections"]] + [{"id": "cite-section", "nav": "Cite", "title": "Cite", "html": cite}]
+    # A link from one part of the record to another (the check line to "How we checked") stays on the page.
+    page_ids = frozenset(tag["id"] for part in [rendered["head"], *(section["html"] for section in rendered["sections"])]
+                         for tag in BeautifulSoup(part, "html.parser").find_all(id=True))
+    sections = [dict(section, html=fix_depth(section["html"], page_ids)) for section in rendered["sections"]] + [{"id": "cite-section", "nav": "Cite", "title": "Cite", "html": cite}]
     theme = re.search(r'<script id="theme-boot">.*?</script>', site_source, re.S)
     fonts = re.findall(r'<link rel="preload"[^>]+as="font"[^>]*>', site_source)
     share = share_tags(title, path, image_alt_text(published, page_heading(site_source) or METHOD_TITLE))
@@ -194,7 +200,7 @@ def render_state_page(published: dict, record_id: str, rendered: dict, site_sour
         '<button type="button" class="btn ico i-theme theme-toggle" id="theme-toggle" aria-label="Theme: follows system"></button></div></nav>'
         f'<div class="panel gutter"><div class="measure"><p class="state-crumbs"><a href="{html.escape(states, quote=True)}">States</a> <span aria-hidden="true">/</span> {name}</p>'
         f'<h1 id="{heading_id}" class="state-name" tabindex="-1">{name}<span class="vh">: {html.escape(rendered["status"])}</span>{rendered["stop"]}</h1>'
-        + fix_depth(rendered["head"])
+        + fix_depth(rendered["head"], page_ids)
         + '</div></div></header>'
         '<main class="gutter" id="content"><div class="measure">'
         + section_row(record["name"], sections)

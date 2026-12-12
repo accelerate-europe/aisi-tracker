@@ -90,7 +90,7 @@ const enhance=()=>{}, savedLinks=()=>{};
 // result on every built page (check_state_pages). Here the record passes through whole, so the frame around it is tested.
 const statePage=(j,card,m)=>({head:'<div class="state-head" id="'+card.id+'"><p class="state-status">'+LABEL[j.status]+'</p></div>',
   sections:[{id:'record',nav:'Record',title:'Record & <more>',html:card.outerHTML.replace(' id="'+card.id+'"','')}],
-  checked:'<p class="small state-checked">Last full check</p>', status:LABEL[j.status], stop:statusSwatch(j.status).outerHTML, correctionHref:correctionLink(j,m).href});
+  status:LABEL[j.status], stop:statusSwatch(j.status).outerHTML, correctionHref:correctionLink(j,m).href});
 const findingText=j=>j.summary, firstSentence=s=>s.split('. ')[0]+'.', nonbreakingDates=s=>s;
 const recordSources=r=>r?r.source_ids || []:[], citations=()=>()=>el('span'), fieldCitations=()=>[], citeTarget=n=>n;
 const nonIdentifiedBodies=()=>[], howWeChecked=()=>null, factClaims=()=>[];
@@ -232,7 +232,7 @@ def test_state_page_metadata_and_links(published_state, page_parts, with_institu
     page_url = agent_files.PUBLIC_URL + agent_files.state_page("GB")
     assert soup.select_one("#cite").get_text() == f"Test publisher (2026). Synthetic & <State>. In: AI Security Institutes tracker, version 2.1.0-dev, data as of 25 November 2026. {page_url}. https://doi.org/10.5281/zenodo.123456"
     assert [a["href"] for a in soup.select("#cite a")] == [page_url, "https://doi.org/10.5281/zenodo.123456"]
-    assert soup.select_one("#cite + .state-checked")
+    assert soup.select_one("#cite + .state-actions")
     assert not soup.select('script[type="application/ld+json"]')
     for tag in soup.select('link[rel="canonical"], meta[property="og:url"], meta[property="og:image"], meta[name="twitter:image"], #cite'):
         tag.decompose()

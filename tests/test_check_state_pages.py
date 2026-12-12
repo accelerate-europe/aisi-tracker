@@ -22,7 +22,8 @@ def built_state(tmp_path):
         target = tmp_path / asset
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text("fixture", encoding="utf-8")
-    (tmp_path / "index.html").write_text('<h2 id="world">Worldwide</h2><article id="c-gb"></article>', encoding="utf-8")
+    (tmp_path / "index.html").write_text(
+        f'<body><header>{WORDMARK_HTML}</header><h2 id="world">Worldwide</h2><article id="c-gb"></article><footer>{WORDMARK_HTML}</footer></body>', encoding="utf-8")
     address = agent_files.PUBLIC_URL + name
     (tmp_path / "sitemap.xml").write_text(
         f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{address}</loc></url></urlset>', encoding="utf-8")
@@ -121,7 +122,7 @@ def test_unexpected_state_page(built_state):
     assert check_page.check_state_pages(dist, data) == [f"{extra.relative_to(dist)}: unexpected state page"]
 
 
-def test_state_page_byte_budget(built_state, monkeypatch):
+def test_state_page_gzip_budget(built_state, monkeypatch):
     dist, data, path = built_state
-    monkeypatch.setattr(check_page, "STATE_PAGE_BYTES_BUDGET", path.stat().st_size - 1)
+    monkeypatch.setattr(check_page, "STATE_PAGE_GZIP_BUDGET", check_page.gzip_size(path) - 1)
     assert any("over its budget" in error for error in check_page.check_state_pages(dist, data))
