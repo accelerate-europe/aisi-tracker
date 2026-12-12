@@ -15152,7 +15152,9 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
     """Every published jurisdiction has a complete, linked static page, within its byte budget."""
     dist = dist.resolve()
     def wordmark_shape(node):  # parsed, so a pre-rendered page's literal star equals the source's &#9733; (as tests/test_api.py compares)
-        return node.name, dict(node.attrs), node.get_text(), [(c.name, dict(c.attrs), c.get_text()) for c in node.find_all(True)]
+        # A saved link that leaves the site also says it opens in a new tab, as on the tracker's own saved page: that description apart.
+        attrs = {k: v for k, v in node.attrs.items() if (k, v) != ("aria-describedby", "opens-new-tab")}
+        return node.name, attrs, node.get_text(), [(c.name, dict(c.attrs), c.get_text()) for c in node.find_all(True)]
     wordmark = wordmark_shape(BeautifulSoup(WORDMARK_HTML, "html.parser").select_one(".wordmark"))
     expected = {state_page(j["id"]): j for j in data["jurisdictions"]}
     folder = Path(state_page("*")).parent
@@ -15200,17 +15202,21 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         if len(icons) != 1 or target(icons[0].get("href")) != dist / "favicon.svg" or not (dist / "favicon.svg").is_file():
             problem("expected one favicon link resolving to favicon.svg")
         api = f"{api_root(data)}/jurisdictions/{record['id']}.json"
-        for selector in ('link[rel="alternate"][type="application/json"]', 'main > .measure > p.running-text:not(.cite) > a[download]'):
+        for selector in ('link[rel="alternate"][type="application/json"]', 'main .state-actions > a[download]'):
             nodes = soup.select(selector)
             if len(nodes) != 1 or target(nodes[0].get("href")) != dist / api or not (dist / api).is_file():
                 problem(f"{selector} must appear once and resolve to {api}")
         headings = soup.select("h1")
-        if len(headings) != 1 or headings[0].get_text(strip=True) != record["name"]:
-            problem("expected one h1 with the state's name")
+        if len(headings) != 1 or next(headings[0].stripped_strings, "") != record["name"]:
+            problem("expected one h1 that opens with the state's name")
         else:
-            marks = headings[0].parent.select(":scope > .smark")
-            if len(marks) != 1 or marks[0].get_text(strip=True) != label:
-                problem(f"expected status mark {label!r} beside h1")
+            # The status closes the name: its mark as the full stop, its word for a screen reader.
+            said, marks = headings[0].select(":scope > .vh"), headings[0].select(":scope > .sw")
+            if len(marks) != 1 or [node.get_text(strip=True) for node in said] != [": " + label] or headings[0].get_text(strip=True) != record["name"] + ": " + label:
+                problem(f"expected the h1 to end with the status mark and say {label!r}")
+            lines = soup.select("header .state-head > .state-status")
+            if len(lines) != 1 or not lines[0].get_text(strip=True).startswith(label):
+                problem(f"expected one status line under the h1 that opens with {label!r}")
         # Heading order: the h1 comes first and no level is skipped going down (screen readers navigate by it).
         levels = [int(h.name[1]) for h in soup.find_all(re.compile(r"^h[1-6]$"))]
         if levels[:1] != [1] or any(b - a > 1 for a, b in zip(levels, levels[1:])):
@@ -15226,7 +15232,7 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         code = record["id"].lower()
         if len(soup.find_all(id=f"c-{code}")) != 1:
             problem(f"expected one #c-{code} record")
-        links = soup.select("main > .measure > p.running-text:not(.cite) > a")
+        links = soup.select("main .state-actions > a")
         if [a.get_text(strip=True) for a in links] != ["Download this record (JSON)", "Suggest a correction", "See it on the tracker", "Full method"]:
             problem("link line must contain download, Suggest a correction, See it on the tracker, Full method in order")
         else:

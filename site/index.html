@@ -2738,6 +2738,9 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     return box;
   }
   // Each card field has a fixed track in the shared row grid, so cards with different shapes stay aligned.
+  var CARD_ROWS = ["Institute", "Status", "Form", "Head", "Reports to", "Partners", "Mandate", "Budget", "Staff", "Known activity", "Related funding", "Finding", "Facts"];
+  // A state page's order: the status and the key facts first (its head), then the rest of the record.
+  var STATE_KEY = ["Institute", "Form", "Reports to", "Mandate", "Finding", "Budget", "Related funding", "Staff", "Head", "Latest"], STATE_ROWS = ["Status"].concat(STATE_KEY, ["Partners", "Known activity", "Facts"]);
   var TRACK = { Institute: 2, Status: 3, Form: 4, Head: 5, "Reports to": 6, Partners: 7, Mandate: 8, Finding: 8, Budget: 9, Staff: 10, "Known activity": 11, "Related funding": 12 };
   TRACK[FACTS_LABEL] = 13;
   // grouped: the card sits under a status group heading (or is the EU entry, whose Status row says it), so the title row keeps the status only in the accessible name.
@@ -2759,7 +2762,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var cite = citations(S, order, roles);
     function row(label, value, ids) {
       if (value == null || !(typeof value === "string" ? value : value.textContent).trim()) return null;
-      var r = el("div", "row"), k = el("div", "k"); r.dataset.track = TRACK[label]; r.appendChild(k);
+      var r = el("div", "row"), k = el("div", "k"); if (STATE_PAGES) r.dataset.row = label; else r.dataset.track = TRACK[label]; r.appendChild(k);
       if (label === "Known activity") k.appendChild(term(label, value.matches && (value.matches("[data-interval]") || value.querySelector("[data-interval]")) ? OPHELP_INTERVAL : OPHELP)); else k.textContent = SHOWN_LABEL[label] || label; // the value carries no tip; its label defines it (Tooltip cues)
       var v = el("div", "v"); if (typeof value === "string") v.appendChild(document.createTextNode(prose(value))); else v.appendChild(value);
       if (ids && ids.length) citeTarget(v).appendChild(cite(ids, label));
@@ -2771,36 +2774,60 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var value = row(label, partnersValue(bodies, m.vocabularies.partner_relation.works_with.label), bodies.state === "stated" ? bodies.cited : []), fold = partnersFold(bodies, cite, label);
       if (fold) value.appendChild(fold);
     }
+    // One step per row, run in the order of the place that shows the record: a card's rows keep their tracks, and a state page
+    // opens with the status and the key facts (STATE_ROWS). Source numbers follow that order, so each place counts 1, 2, 3 down the page.
+    var steps = {}, news = j.display.latest_development;
+    steps.Latest = function () {
+      if (!news) return;
+      var item = developmentItem(news, cite), label = item.querySelector(".development-label");
+      label.replaceChildren(label.querySelector(".development-date")); // the page is the state's own: the date alone
+      row("Latest", item);
+    };
+    steps.Facts = function () {
+      var facts = factClaims(j, inst);
+      if (facts.length) { var list = el("div", "facts"); facts.forEach(function (c) { list.appendChild(claimBlock(c, cite, null, factDate(c, S))); }); row(FACTS_LABEL, list); }
+    };
     if (inst) {
-      var nm = qualified(instName(inst), []); // no "supranational" qualifier: the EU level heading and its (i) say it
-      row("Institute", nm, inst && !inst.website ? fieldCitations(inst, ["inst"]) : []);
-      var gap = j.status_since ? inst.display.intervals.status_since : null; // producer wording, exact intervals only
-      row("Status", qualified(j.status_since ? statusSince(j) : LABEL[j.status], statusQualifiers(j, inst)), j.status_since ? fieldCitations(j, ["since"]).concat(gap ? fieldCitations(inst, [/, /.test(gap) ? "announced_to_established" : "announced"]) : []) : []);
       var fields = instituteFields(j, inst), field = function (label) { var f = fields[label]; return row(label, f.value(cite), f.ids); };
-      var formValue = field("Form");
       var rr = inst.display.rows; // absent until the institute has the fields: then no rows show, so the card does not change
-      if (rr) {
-        if (rr.members) formValue.appendChild(membersValue(rr.members, cite, inst));
-        if (rr.head) {
-          var headValue = row("Head", rowValue(rr.head), rr.head.state === "stated" ? rr.head.cited : []), hn = inst.head;
-          // A named head's note (the UK's two directors) is a quiet line under the name, with its own source; a not published head's note is the search log, never shown (owner, 1 Dec 2026).
-          if (headValue && hn && hn.state === "stated" && hn.notes) { var headNote = el("span", "small qualifiers head-note value-aside", hn.notes), noteIds = fieldCitations(hn, ["notes"]); if (noteIds.length) headNote.appendChild(cite(noteIds, "Head")); headValue.appendChild(headNote); }
-        }
-        if (rr.reports_to) row("Reports to", rowValue(rr.reports_to), rr.reports_to.state === "stated" ? rr.reports_to.cited : []);
-        bodiesRow("Partners", rr.partners);
-      }
-      var mandate = inst.mandate_short || inst.mandate;
-      row("Mandate", mandate ? qualified(mandate, [mandateNotEstablished(j, inst) ? MANDATE_MARK : null]) : missing(), fieldCitations(inst, [inst.mandate_short ? "mandate_short" : "mandate"]));
+      steps.Institute = function () {
+        var nm = qualified(instName(inst), []); // no "supranational" qualifier: the EU level heading and its (i) say it
+        row("Institute", nm, inst && !inst.website ? fieldCitations(inst, ["inst"]) : []);
+      };
+      steps.Status = function () {
+        var gap = j.status_since ? inst.display.intervals.status_since : null; // producer wording, exact intervals only
+        row("Status", qualified(j.status_since ? statusSince(j) : LABEL[j.status], statusQualifiers(j, inst)), j.status_since ? fieldCitations(j, ["since"]).concat(gap ? fieldCitations(inst, [/, /.test(gap) ? "announced_to_established" : "announced"]) : []) : []);
+      };
+      steps.Form = function () {
+        var formValue = field("Form");
+        if (rr && rr.members) formValue.appendChild(membersValue(rr.members, cite, inst));
+      };
+      steps.Head = function () {
+        if (!rr || !rr.head) return;
+        var headValue = row("Head", rowValue(rr.head), rr.head.state === "stated" ? rr.head.cited : []), hn = inst.head;
+        // A named head's note (the UK's two directors) is a quiet line under the name, with its own source; a not published head's note is the search log, never shown (owner, 1 Dec 2026).
+        if (headValue && hn && hn.state === "stated" && hn.notes) { var headNote = el("span", "small qualifiers head-note value-aside", hn.notes), noteIds = fieldCitations(hn, ["notes"]); if (noteIds.length) headNote.appendChild(cite(noteIds, "Head")); headValue.appendChild(headNote); }
+      };
+      steps["Reports to"] = function () { if (rr && rr.reports_to) row("Reports to", rowValue(rr.reports_to), rr.reports_to.state === "stated" ? rr.reports_to.cited : []); };
+      steps.Partners = function () { if (rr) bodiesRow("Partners", rr.partners); };
+      steps.Mandate = function () {
+        var mandate = inst.mandate_short || inst.mandate;
+        row("Mandate", mandate ? qualified(mandate, [mandateNotEstablished(j, inst) ? MANDATE_MARK : null]) : missing(), fieldCitations(inst, [inst.mandate_short ? "mandate_short" : "mandate"]));
+      };
       // Cards keep Budget and Staff for every institute (principle: Scope); Known activity is for established institutes only.
-      field("Budget"); field("Staff");
-      if (fields["Known activity"].shown) field("Known activity");
-      if (inst.display.related_funding_ids.length) row("Related funding", relatedFunding(inst, cite));
+      steps.Budget = function () { field("Budget"); };
+      steps.Staff = function () { field("Staff"); };
+      steps["Known activity"] = function () { if (fields["Known activity"].shown) field("Known activity"); };
+      steps["Related funding"] = function () { if (inst.display.related_funding_ids.length) row("Related funding", relatedFunding(inst, cite)); };
     } else {
-      row("Status", qualified(j.status_since ? statusSince(j) : LABEL[j.status], statusQualifiers(j)), fieldCitations(j, ["since"]));
-      row("Finding", findingText(j), fieldCitations(j, ["finding"]));
+      steps.Status = function () {
+        row("Status", qualified(j.status_since ? statusSince(j) : LABEL[j.status], statusQualifiers(j)), fieldCitations(j, ["since"]));
+      };
+      steps.Finding = function () {
+        row("Finding", findingText(j), fieldCitations(j, ["finding"]));
+      };
     }
-    var facts = factClaims(j, inst);
-    if (facts.length) { var list = el("div", "facts"); facts.forEach(function (c) { list.appendChild(claimBlock(c, cite, null, factDate(c, S))); }); row(FACTS_LABEL, list); }
+    (STATE_PAGES ? STATE_ROWS : CARD_ROWS).forEach(function (label) { if (steps[label]) steps[label](); });
     appendUncited(order, roles, recordSources(j).concat(recordSources(inst)), S);
     card.appendChild(sourceFooter(j, m, order, S, roles));
     return card;
@@ -2943,6 +2970,63 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // The build's state-page render (?prerender-states, scripts/prerender.py): each record as the long page saves its card, with the
   // same passes over it, and every quote's body filled so the static page holds it. Links and citations take the saved form (savedLinks); the page's script, the shared part above, shows their tips and opens outside links in a new tab. window.renderState(id) returns its HTML, its
   // status label and mark, correction address and whether it is a mini card (whose page wraps it in "cards minis").
+  // A state's page, from its finished record: the head (status line, the answer for a state without an institute, the key
+  // rows, one row for what is not published, the latest development) and the sections below it, in page order. Only places
+  // change here; every value is the record's own, so a page and the tracker cannot say different things. state_pages.py
+  // puts the frame, the section row and the headings around these parts.
+  var STATE_REST = { Partners: "partners", "Known activity": "known activity", Facts: "other facts", closest: "closest body", authorities: "AI Act authorities", how: "how we checked" };
+  function statePage(j, card, m) {
+    function part(cls) { var box = el("div", cls); box.dataset.j = j.id; return box; }
+    function rowOf(label) { return card.querySelector(':scope > .row[data-row="' + label + '"]'); }
+    var head = part("state-head"), key = part("card state-key"), rest = part("card state-rest" + (card.matches(".mini") ? " mini" : "")), sections = [], held = [];
+    head.id = card.id; // the record opens here; its other parts follow in the page's sections
+    var status = el("p", "state-status"), statusRow = rowOf("Status");
+    if (statusRow) { status.append.apply(status, Array.from(statusRow.querySelector(".v").childNodes)); statusRow.remove(); } else status.textContent = LABEL[j.status];
+    head.appendChild(status);
+    var answer = card.querySelector(":scope > p.running-text"); // a state without an institute: the finding, once
+    if (answer) { answer.classList.add("state-answer"); head.appendChild(answer); }
+    var absent = [];
+    STATE_KEY.forEach(function (label) {
+      var r = rowOf(label); if (!r) return;
+      var v = r.querySelector(".v"), gap = v.firstElementChild;
+      // A key fact we could not find takes no row of its own: the facts not published are named together, once.
+      if (gap && gap.matches(".missing:not(.na)") && v.childNodes.length === 1) { absent.push((SHOWN_LABEL[label] || label).toLowerCase()); r.remove(); return; }
+      key.appendChild(r);
+    });
+    if (absent.length) {
+      var gapRow = el("div", "row"), words = absent.join(", "); gapRow.dataset.row = "Not published";
+      gapRow.appendChild(el("div", "k", MISSING)); gapRow.appendChild(el("div", "v", words.charAt(0).toUpperCase() + words.slice(1))); key.insertBefore(gapRow, key.querySelector(':scope > .row[data-row="Latest"]')); // before the latest development, or last
+    }
+    if (key.children.length) head.appendChild(key);
+    [].forEach.call(card.querySelectorAll(":scope > .row, :scope > .claim, :scope > .body-group, :scope > .how"), function (node) {
+      var name = node.dataset.row || (node.matches(".closest") ? "closest" : node.matches(".body-group") ? "authorities" : node.matches(".how") ? "how" : null);
+      if (name && STATE_REST[name] && held.indexOf(STATE_REST[name]) < 0) held.push(STATE_REST[name]);
+      rest.appendChild(node);
+    });
+    if (rest.children.length) {
+      var title = held.length ? andJoin(held) : "More on record";
+      sections.push({ id: "record", nav: "Record", title: title.charAt(0).toUpperCase() + title.slice(1), html: rest.outerHTML });
+    }
+    // Sources: the numbered ones the page cites, in full; the record's other sources fold below them and keep counting.
+    var list = card.querySelector(":scope > .foot .srcs > ol"), cited = 0;
+    [].forEach.call(head.querySelectorAll("a.cn"), function (a) { cited = Math.max(cited, +a.textContent || 0); });
+    [].forEach.call(rest.querySelectorAll("a.cn"), function (a) { cited = Math.max(cited, +a.textContent || 0); });
+    if (list) {
+      var box = part("srcs state-sources"), more = Array.from(list.children).slice(cited);
+      box.appendChild(list);
+      if (cited && more.length) {
+        var fold = el("details", "srcs"), others = el("ol", list.className); others.start = cited + 1;
+        fold.appendChild(el("summary", "source-footer-line", more.length + (more.length === 1 ? " more source" : " more sources") + " on record"));
+        others.append.apply(others, more); fold.appendChild(others); box.appendChild(fold);
+      }
+      sections.push({ id: "sources", nav: "Sources", title: "Sources", html: box.outerHTML });
+    }
+    var check = el("p", "small state-checked");
+    check.appendChild(document.createTextNode("Last full check ")); check.appendChild(dated(j.check.last_checked));
+    if (j.next_check && j.next_check.date) { check.appendChild(document.createTextNode(" \u00b7 next check by ")); check.appendChild(dated(j.next_check.date)); }
+    return { head: head.outerHTML, sections: sections, checked: check.outerHTML,
+      status: LABEL[j.status], stop: statusSwatch(j.status).outerHTML, correctionHref: correctionLink(j, m).href };
+  }
   function renderStates(d) {
     var R = recordSetup(d), box = el("div", "cards"); $("entries").appendChild(box); // attached, so citation glue measures in the page's own styles
     window.renderState = function (id) {
@@ -2958,9 +3042,9 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         plain.append.apply(plain, Array.from(card.childNodes)); card.replaceWith(plain); card = plain;
       }
       var top = card.querySelector(":scope > .top"); if (top) top.remove();
-      card.removeAttribute("aria-labelledby"); // state_pages.py names the record from the page's h1.
+      card.removeAttribute("aria-labelledby"); // the page's h1 names the record
       savedLinks(card); // the saved form, as on the tracker's own saved page
-      return { html: card.outerHTML, status: LABEL[j.status], statusHtml: statusMark(j.status).outerHTML, correctionHref: correctionLink(j, R.m).href, minis: box.classList.contains("minis") };
+      return statePage(j, card, R.m);
     };
     ROOT.setAttribute("data-states-ready", "");
   }

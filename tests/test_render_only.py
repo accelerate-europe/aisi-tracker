@@ -668,6 +668,9 @@ def card_table_citation_gaps(data):
             "    appendUncited(order, roles,", card_start
         )
     ]
+    # The card's row order, as the page declares it; this harness draws cards, never a state page.
+    row_order = source[source.index("  var CARD_ROWS = ") : source.index("\n", source.index("  var CARD_ROWS = "))]
+    card_rows = "const STATE_PAGES=false;\n" + row_order + "\n" + card_rows
     table_rows = source[
         source.index("      var instLabel =") : source.index(
             "      var net =", source.index("      var instLabel =")

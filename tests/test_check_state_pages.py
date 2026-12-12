@@ -43,18 +43,19 @@ def built_state(tmp_path):
       <link rel="alternate" type="application/json" href="{api}">
       <link rel="stylesheet" href="{relative("assets/style.css")}?v=123#style">
       </head><body><header><div class="topbar">{WORDMARK_HTML}</div><a class="navtitle" href="{back}">Back to the tracker</a>
-      <div class="state-heading"><h1 id="state-name">United Kingdom</h1><span class="smark"><i class="sw st-established" aria-hidden="true"><svg><circle class="status-fill"></circle></svg></i><span>Established</span></span></div></header>
-      <main><div class="measure"><article class="card" id="c-gb" aria-labelledby="state-name"><a href="#c-gb">Record</a></article>
-      <p class="running-text"><a href="{api}" download>Download this record (JSON)</a>
+      <h1 id="state-name">United Kingdom<span class="vh">: Established</span><i class="sw st-established"><svg><circle class="status-fill"></circle></svg></i></h1>
+      <div class="state-head" id="c-gb"><p class="state-status">Established 2 Nov 2023</p></div></header>
+      <main><div class="measure"><section class="state-section" id="record"><h2>Record</h2><article class="card"><a href="#c-gb">Record</a></article></section>
+      <section class="state-section" id="cite-section"><h2>Cite</h2><p class="cite running-text" id="cite">Citation. <a href="https://doi.org/10.5281/zenodo.123456">DOI</a></p>
+      <p class="state-actions"><a href="{api}" download>Download this record (JSON)</a>
       <a href="mailto:editor@example.org">Suggest a correction</a>
-      <a href="{back}">See it on the tracker</a><a href="{relative("method.html")}">Full method</a></p>
-      <p class="cite running-text" id="cite">Citation. <a href="https://doi.org/10.5281/zenodo.123456">DOI</a></p>
+      <a href="{back}">See it on the tracker</a><a href="{relative("method.html")}">Full method</a></p></section>
       </div></main><footer><div class="foot-id">{WORDMARK_HTML}<div id="foot"><p>Code: MIT</p></div></div></footer></body></html>''', encoding="utf-8")
     return tmp_path, data, path
 
 
 @pytest.mark.parametrize("change, problem", [
-    (lambda soup: soup.select_one("article").insert(0, soup.new_tag("h3")), "heading levels out of order"),
+    (lambda soup: soup.select_one("article").insert(0, soup.new_tag("h4")), "heading levels out of order"),
     (lambda soup: soup.select_one("footer").decompose(), "expected one non-empty footer"),
 ])
 def test_state_page_frame_and_headings(built_state, change, problem):

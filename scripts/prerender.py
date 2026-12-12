@@ -129,12 +129,12 @@ def prerender(dist: Path, chrome: str) -> str:
 
 
 def state_page_parts(rendered_html: str) -> dict[str, str]:
-    """Use the rendered frame and citation, excluding the inert hydration copy."""
+    """Use the rendered frame, excluding the inert hydration copy."""
     page = BeautifulSoup(rendered_html, "html.parser")
     for template in page.select("template"):
         template.decompose()
     parts = {}
-    for name, selector in (("topbar", "body > header .topbar"), ("footer", "body > footer"), ("citation", "#cite")):
+    for name, selector in (("topbar", "body > header .topbar"), ("footer", "body > footer")):
         nodes = page.select(selector)
         if len(nodes) != 1:
             raise ValueError(f"expected one rendered {selector}, found {len(nodes)}")

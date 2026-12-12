@@ -49,6 +49,8 @@ def render_record(record, *, state=True, sources=False):
     helpers = "\n".join(function(name) for name in (
         "sourceFooter", "appendUncited", "correctionUrl", "correctionLink", "instituteCard", "negativeCard", "recordCard", "renderStates", "statusMark", "statusSwatch", "statusDrawing", "svgEl",
     ))
+    # The row orders, as the page declares them.
+    helpers = "\n".join(line for line in source.splitlines() if line.startswith(("  var CARD_ROWS = ", "  var STATE_KEY = "))) + "\n" + helpers
     script = r'''
 const payload = JSON.parse(require('fs').readFileSync(0, 'utf8'));
 function esc(s) { return String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;'); }
@@ -78,12 +80,17 @@ function el(tag, cls, text) {
   if(text!=null) n.textContent=text; return n;
 }
 const document={createElementNS:(_,tag)=>el(tag), createTextNode:s=>{const n=el('span');n.textContent=s;return n;}};
-const j={...payload.record, summary:'First sentence. Further detail.', check:{last_checked:'2026-11-25'}, source_ids:payload.sources?['source']:[]};
+const j={display:{}, ...payload.record, summary:'First sentence. Further detail.', check:{last_checked:'2026-11-25'}, source_ids:payload.sources?['source']:[]};
 const STATE_PAGES=payload.state, SOURCE_ORDERS={}, TRACK={}, LABEL={established:'Established',none_identified:'None identified'};
 const m={as_of:'2026-11-25',repository:'https://example.org/repository'}, S={source:{}};
 const window={}, ROOT=el('html'), entries=el('div');
 const $=()=>entries, recordSetup=()=>({J:{[j.id]:j},I:{},S,m});
 const enhance=()=>{}, savedLinks=()=>{};
+// statePage() moves the finished record's parts with real selectors, which this small DOM does not have: the gate reads its
+// result on every built page (check_state_pages). Here the record passes through whole, so the frame around it is tested.
+const statePage=(j,card,m)=>({head:'<div class="state-head" id="'+card.id+'"><p class="state-status">'+LABEL[j.status]+'</p></div>',
+  sections:[{id:'record',nav:'Record',title:'Record & <more>',html:card.outerHTML.replace(' id="'+card.id+'"','')}],
+  checked:'<p class="small state-checked">Last full check</p>', status:LABEL[j.status], stop:statusSwatch(j.status).outerHTML, correctionHref:correctionLink(j,m).href});
 const findingText=j=>j.summary, firstSentence=s=>s.split('. ')[0]+'.', nonbreakingDates=s=>s;
 const recordSources=r=>r?r.source_ids || []:[], citations=()=>()=>el('span'), fieldCitations=()=>[], citeTarget=n=>n;
 const nonIdentifiedBodies=()=>[], howWeChecked=()=>null, factClaims=()=>[];
@@ -194,14 +201,20 @@ def test_state_page_metadata_and_links(published_state, page_parts, with_institu
     assert soup.select_one(".navtitle")["href"] == back
     assert soup.find("a", string="See it on the tracker")["href"] == back
     assert soup.find("a", string="Full method")["href"] == "../method.html"
-    links = soup.select("main .cards + p > a")
+    links = soup.select("main #cite-section > .state-actions > a")
     assert [a.get_text() for a in links] == ["Download this record (JSON)", "Suggest a correction", "See it on the tracker", "Full method"]
     assert links[1]["href"] == rendered["correctionHref"]
-    heading, = soup.select("h1, h2, h3, h4, h5, h6")
-    assert heading.get_text() == record["name"]
-    assert soup.select_one("article.card")["aria-labelledby"] == heading["id"]
-    assert soup.h1.find_next_sibling(class_="smark").get_text() == status
-    assert soup.select_one(f".state-heading .smark .sw.st-{record['status']} svg circle")
+    heading, *sections = soup.select("h1, h2, h3, h4, h5, h6")
+    assert heading.get_text() == f'{record["name"]}: {status}' and next(heading.stripped_strings) == record["name"]
+    assert heading.select_one(f":scope > .sw.st-{record['status']} svg circle")
+    assert [h.name for h in sections] == ["h2", "h2"] and [h.get_text() for h in sections] == ["Record & <more>", "Cite"]
+    assert [(a["href"], a.get_text()) for a in soup.select("nav.state-nav .group-links a")] == [("#record", "Record"), ("#cite-section", "Cite")]
+    assert soup.select_one("nav.state-nav .state-navname").get_text() == record["name"]
+    for section in soup.select("main section.state-section"):
+        assert soup.find(id=section["aria-labelledby"]).name == "h2"
+    crumbs = soup.select_one("header .state-crumbs")
+    assert crumbs.get_text(" ", strip=True) == "States / " + record["name"] and crumbs.a["href"] == ("../index.html#europe" if with_institute else "../index.html#world")
+    assert soup.select_one("header .state-head#c-gb > .state-status").get_text() == status
     wordmark_url = BeautifulSoup(WORDMARK_HTML, "html.parser").a["href"]
     assert [a["href"] for a in soup.select("header .topbar a.wordmark, footer a.wordmark")] == [wordmark_url, wordmark_url]
     assert soup.select_one("header > :first-child").get("class") == ["topbar", "gutter"]
@@ -214,11 +227,12 @@ def test_state_page_metadata_and_links(published_state, page_parts, with_institu
     assert soup.select_one('link[rel="preload"]')["href"] == "../assets/fonts/example.woff2"
     assert soup.select_one('link[rel="icon"]')["href"] == "../favicon.svg"
     assert soup.select_one('link[rel="stylesheet"]')["href"] == "style.css?v=123"
-    assert soup.select_one(".updated").get_text() == "Updated 25 November 2026 · v2.1.0-dev"
     assert soup.select_one("#theme-boot")
-    assert soup.select_one("main.gutter > .measure > .cards > .card")
-    assert bool(soup.select_one(".cards.minis")) == (not with_institute)
-    assert soup.select_one("#cite").string == published_state["dataset"]["citation"]
+    assert soup.select_one("main.gutter > .measure > section#record > .card")
+    page_url = agent_files.PUBLIC_URL + agent_files.state_page("GB")
+    assert soup.select_one("#cite").get_text() == f"Test publisher (2026). Synthetic & <State>. In: AI Security Institutes tracker, version 2.1.0-dev, data as of 25 November 2026. {page_url}. https://doi.org/10.5281/zenodo.123456"
+    assert [a["href"] for a in soup.select("#cite a")] == [page_url, "https://doi.org/10.5281/zenodo.123456"]
+    assert soup.select_one("#cite + .state-checked")
     assert not soup.select('script[type="application/ld+json"]')
     for tag in soup.select('link[rel="canonical"], meta[property="og:url"], meta[property="og:image"], meta[name="twitter:image"], #cite'):
         tag.decompose()
@@ -238,14 +252,14 @@ def test_state_footer_is_rendered_root_footer_at_state_depth(published_state, re
     assert page.footer.find("a", string="Licence note")["href"] == "#licence-note"
     assert page.footer.find("a", string="Data")["href"] == "../index.html#data"
     assert page.footer.find("a", string="Follow updates")["href"] == "../feed.xml"
-    assert page.select_one("main #cite").get_text() == published_state["dataset"]["citation"]
+    assert page.select_one("main #cite").get_text().startswith("Test publisher (2026). ")
     marked = BeautifulSoup(preview.mark_html(
         str(page), agent_files.state_page("GB"),
         {"branch": "test", "commit": "a" * 40, "run_url": "https://example.org/run", "built": "2026-11-25T12:00:00Z", "as_of": "2026-11-25", "version": "2.1.0-dev", "preview_url": preview.PREVIEW_URL},
         "editor@example.org", ("../data/page.json", "../data/datapackage.json", "mark"),
     ), "html.parser")
     assert marked.select_one("#cite").get_text() == preview.NOTICE
-    assert published_state["dataset"]["citation"] not in marked.get_text()
+    assert "Test publisher (2026)" not in marked.get_text()
 
 
 @pytest.mark.parametrize("data_ext", [True, False])
@@ -254,9 +268,6 @@ def test_inherited_fragments_keep_their_saved_new_tab_form(published_state, page
     parts = {}
     for name, fragment in page_parts.items():
         soup = BeautifulSoup(fragment, "html.parser")
-        if name == "citation":
-            link = soup.new_tag("a", href="https://example.org/citation")
-            soup.select_one("#cite").append(link)
         for link in soup.select("a"):
             link["aria-describedby"] = "opens-new-tab"
             link["aria-label"] = "Source, opens in a new tab"
@@ -331,8 +342,9 @@ def test_card_page_links_and_plain_state_record(published_state, status, sources
     record, = published_state["jurisdictions"]
     record["status"] = status
     long = BeautifulSoup(render_record(record, state=False, sources=sources)["html"], "html.parser")
-    own = BeautifulSoup(render_record(record, sources=sources)["html"], "html.parser")
-    assert long.select_one(".card")["id"] == own.select_one(".card")["id"] == "c-gb"
+    rendered = render_record(record, sources=sources)
+    own = BeautifulSoup(rendered["sections"][0]["html"], "html.parser")
+    assert long.select_one(".card")["id"] == "c-gb" and 'id="c-gb"' in rendered["head"]
     assert long.select_one(".card")["aria-labelledby"] == ("c-gb-name" if status == "none_identified" else "c-gb-name c-gb-status")
     assert long.select_one("h4.name").get_text() == record["name"]
     path = agent_files.state_page("GB")

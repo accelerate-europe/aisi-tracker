@@ -32,12 +32,30 @@ STATE_SAMPLE = ("GB", "DE", "PL", "GH")
 
 STATE_STYLE = """
 /* This block is the state pages' only own style. */
-.state-page .cards { display: block; max-width: var(--content-width); }
-.state-page .state-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-2) var(--sp-4); }
+.state-page .state-crumbs { font: var(--type-meta); color: var(--muted); margin: 0 0 var(--sp-3); }
+.state-page .state-crumbs a { color: inherit; }
+.state-page .state-name { margin: 0 0 var(--sp-3); scroll-margin-top: 100vh; } /* "back to top" shows the page from its first line */
+.state-page .state-name > .sw { width: .26em; height: .26em; margin-left: .06em; vertical-align: baseline; } /* the status mark closes the name like a full stop */
+.state-page .state-status { font: var(--type-label); margin: 0; }
+.state-page .state-status .qualifiers { display: block; font: var(--type-meta); font-weight: var(--weight-body, 400); }
+.state-page .state-answer { font: var(--type-body); max-width: var(--content-width); margin: var(--sp-4) 0 0; }
+.state-page .state-key { margin-top: var(--sp-5); max-width: var(--content-width); }
+.state-page .state-key > .row:last-child { margin-bottom: 0; }
+.state-page main > .measure { display: block; } /* the sections set their own distances */
+.state-page .state-nav { flex-wrap: wrap; column-gap: var(--sp-3); margin: 0 0 var(--sp-4); }
+.state-page .state-nav .state-navname { color: var(--ink); font-weight: var(--weight-emphasis); text-decoration-line: none; white-space: nowrap; margin-right: var(--sp-2); }
+.state-page .state-section { display: block; border-top: var(--rule) solid var(--line); padding-top: var(--sp-5); margin: var(--sp-6) 0 0; scroll-margin-top: calc(var(--secnav-height) + var(--hit) + var(--sp-2)); }
+.state-page .state-nav + .state-section { border-top: 0; margin-top: 0; padding-top: var(--sp-2); }
+.state-page .state-section > h2 { font: var(--type-label); font-size: clamp(1.25rem, 1rem + .8vw, 1.5rem); margin: 0 0 var(--sp-4); }
+.state-page .state-rest, .state-page .state-sources, .state-page .cite { max-width: var(--content-width); }
+.state-page .state-sources > ol { margin-top: 0; }
+.state-page .state-sources > details { margin-top: var(--sp-3); }
+.state-page .state-checked { margin: var(--sp-3) 0 0; color: var(--muted); }
+.state-page .state-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); font: var(--type-meta); margin: var(--sp-4) 0 var(--sp-5); }
 .state-page .secnav .navtitle { display: inline-flex; border-right: 0; }
 :root[data-js] .state-page .secnav .btn.theme-toggle { display: inline-flex; }
 @media print {
-  .state-page .secnav, .state-page .theme-toggle { display: none !important; }
+  .state-page .secnav, .state-page .theme-toggle, .state-page .state-nav, .state-page .state-actions { display: none !important; }
   .state-page details::details-content { content-visibility: visible; display: contents; }
   .state-page .card .row { break-inside: avoid; }
 }
@@ -105,16 +123,27 @@ def static_fragment(fragment_html: str, *, drop_id: bool = False) -> str:
     return fix_depth(str(fragment))
 
 
-def render_state_page(published: dict, record_id: str, rendered: dict, site_source: str, style_url: str, *, topbar: str, footer: str, citation: str, script_url: str = "state.js") -> str:
-    """A complete state record with the main page's rendered frame and citation."""
+def section_row(name: str, sections: list[dict]) -> str:
+    """The row that stays under the site bar: the state's name, back to the top, and a link to each section."""
+    links = "".join(f'<a href="#{html.escape(section["id"], quote=True)}">{html.escape(section["nav"])}</a>' for section in sections)
+    return (f'<nav class="group-nav state-nav" aria-label="On this page"><a class="state-navname" href="#state-name" aria-label="{html.escape(name, quote=True)}, back to top">'
+            f'{html.escape(name)}</a><span class="group-links">{links}</span></nav>')
+
+
+def section_html(section: dict) -> str:
+    heading = html.escape(section["id"], quote=True) + "-h"
+    return (f'<section class="state-section" id="{html.escape(section["id"], quote=True)}" aria-labelledby="{heading}">'
+            f'<h2 id="{heading}">{html.escape(section["title"])}</h2>{section["html"]}</section>')
+
+
+def render_state_page(published: dict, record_id: str, rendered: dict, site_source: str, style_url: str, *, topbar: str, footer: str, script_url: str = "state.js") -> str:
+    """A state's page: the main page's rendered frame around the parts the tracker's renderer made (statePage in site/index.html)."""
     dataset = published["dataset"]
     record = next(j for j in published["jurisdictions"] if j["id"] == record_id)
     institutes = {i["id"]: i for i in published["institutes"]}
     institute = institutes[record["institute_id"]] if record.get("institute_id") else None
     code = record_id.lower()
     heading_id = "state-name"
-    card = BeautifulSoup(fix_depth(rendered["html"]), "html.parser")
-    card.find(id=f"c-{code}")["aria-labelledby"] = heading_id
     path = state_page(record_id)
     site_name = METHOD_TITLE.split(" | ", 1)[1]
     title = f"{record['name']} | {site_name}"
@@ -126,6 +155,22 @@ def render_state_page(published: dict, record_id: str, rendered: dict, site_sour
     description = html.escape(description, quote=True)
     back = DEPTH + "index.html#" + (f"c-{code}" if has_card(record) else "world")
     api = DEPTH + f"{api_root(published)}/jurisdictions/{record_id}.json"
+    states = DEPTH + "index.html#" + ("europe" if has_card(record) and record.get("europe_scope") else "world")
+    name = html.escape(record["name"])
+    doi = "https://doi.org/" + dataset["doi"] if dataset.get("doi") else ""
+    page_url = PUBLIC_URL + path
+    cite = (
+        f'<p class="cite running-text" id="cite">{html.escape(dataset["publisher"])} ({dataset["as_of"][:4]}). {name}. In: {html.escape(site_name)}, '
+        f'version {html.escape(dataset["version"])}, data as of {html.escape(as_of)}. <a href="{html.escape(page_url, quote=True)}">{html.escape(page_url)}</a>'
+        + (f'. <a href="{html.escape(doi, quote=True)}">{html.escape(doi)}</a>' if doi else "") + '</p>'
+        + rendered["checked"]
+        + '<p class="state-actions">'
+        f'<a href="{html.escape(api, quote=True)}" download="{record_id}.json">Download this record (JSON)</a>'
+        f'<a href="{html.escape(rendered["correctionHref"], quote=True)}">Suggest a correction</a>'
+        f'<a href="{html.escape(back, quote=True)}">See it on the tracker</a>'
+        + f'<a href="{DEPTH}method.html">Full method</a></p>'
+    )
+    sections = [dict(section, html=fix_depth(section["html"])) for section in rendered["sections"]] + [{"id": "cite-section", "nav": "Cite", "title": "Cite", "html": cite}]
     theme = re.search(r'<script id="theme-boot">.*?</script>', site_source, re.S)
     fonts = re.findall(r'<link rel="preload"[^>]+as="font"[^>]*>', site_source)
     share = share_tags(title, path, image_alt_text(published, page_heading(site_source) or METHOD_TITLE))
@@ -147,18 +192,13 @@ def render_state_page(published: dict, record_id: str, rendered: dict, site_sour
         + '<nav class="secnav gutter" aria-label="Site"><div class="measure">'
         f'<a href="{html.escape(back, quote=True)}" class="navtitle" aria-label="Back to the tracker"><span class="long">AI Security Institutes</span><span class="short">AISIs</span></a>'
         '<button type="button" class="btn ico i-theme theme-toggle" id="theme-toggle" aria-label="Theme: follows system"></button></div></nav>'
-        f'<div class="panel gutter"><div class="measure"><div class="state-heading"><h1 id="{heading_id}">{html.escape(record["name"])}</h1>'
-        + rendered["statusHtml"] + '</div>'
-        f'<p class="updated">Updated {html.escape(as_of)} · v{html.escape(dataset["version"])}</p></div></div></header>'
-        '<main class="gutter"><div class="measure">'
-        f'<div class="cards{" minis" if rendered["minis"] else ""}">'
-        + str(card)
-        + '</div><p class="running-text">'
-        f'<a href="{html.escape(api, quote=True)}" download>Download this record (JSON)</a> · '
-        f'<a href="{html.escape(rendered["correctionHref"], quote=True)}">Suggest a correction</a> · '
-        f'<a href="{html.escape(back, quote=True)}">See it on the tracker</a> · '
-        f'<a href="{DEPTH}method.html">Full method</a></p>'
-        + static_fragment(citation)
+        f'<div class="panel gutter"><div class="measure"><p class="state-crumbs"><a href="{html.escape(states, quote=True)}">States</a> <span aria-hidden="true">/</span> {name}</p>'
+        f'<h1 id="{heading_id}" class="state-name" tabindex="-1">{name}<span class="vh">: {html.escape(rendered["status"])}</span>{rendered["stop"]}</h1>'
+        + fix_depth(rendered["head"])
+        + '</div></div></header>'
+        '<main class="gutter" id="content"><div class="measure">'
+        + section_row(record["name"], sections)
+        + "".join(section_html(section) for section in sections)
         + '</div></main>'
         + static_fragment(footer)
         + '<span id="opens-new-tab" hidden>opens in a new tab</span>'
@@ -168,7 +208,7 @@ def render_state_page(published: dict, record_id: str, rendered: dict, site_sour
     )
 
 
-def write_state_pages(dist: Path, rendered: dict[str, dict], site_source: str, *, topbar: str, footer: str, citation: str) -> dict:
+def write_state_pages(dist: Path, rendered: dict[str, dict], site_source: str, *, topbar: str, footer: str) -> dict:
     """Write selected records beside the tracker and report their UTF-8 sizes."""
     published = json.loads((dist / "data/aisi.json").read_text(encoding="utf-8"))
     style = state_style(site_source).encode("utf-8")
@@ -182,7 +222,7 @@ def write_state_pages(dist: Path, rendered: dict[str, dict], site_source: str, *
     sizes = {}
     for record_id, card in rendered.items():
         path = state_page(record_id)
-        page = render_state_page(published, record_id, card, site_source, style_url, topbar=topbar, footer=footer, citation=citation, script_url=script_url).encode("utf-8")
+        page = render_state_page(published, record_id, card, site_source, style_url, topbar=topbar, footer=footer, script_url=script_url).encode("utf-8")
         (dist / path).parent.mkdir(parents=True, exist_ok=True)
         (dist / path).write_bytes(page)
         sizes[path] = len(page)
