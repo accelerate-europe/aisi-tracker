@@ -29952,7 +29952,7 @@
           },
           {
             "date": "2026-12-12",
-            "scope": "Post-release news re-check from 9 December 2026: the institute's blog (newest 10 December) and research page (newest 2 December), GOV.UK news of the institute (newest 10 December), written question 49925 and the record of the Commons committee's report HC 689. Added one output: the first versions of three voluntary technical best practices for frontier AI developers, on monitoring, transparency on AI research and development automation, and risk documentation, published on 10 December for discussion; the blog post and the three documents were read. A government press release of the same day says they were published ahead of the G20 summit, and a written answer of 9 December says the best practices are voluntary. No government response to HC 689 was found; the committee's record gives 18 January 2027 as its due date. The post of 7 December calls three persuasion studies the institute's; they are papers by named authors, and whether that later statement gives the institute credit for them, and which two the earlier lead meant, is left for review, with a fourth linked paper unread. Written statements from 9 December were read only in part, and DSIT and No. 10 news beyond GOV.UK's listing for the institute were not opened. Partial check, not a full record re-check."
+            "scope": "Post-release news re-check from 9 December 2026: the institute's blog (newest 10 December) and research page (newest 2 December), GOV.UK news of the institute (newest 10 December), written question 49925 and the record of the Commons committee's report HC 689. Added one output: the first versions of three voluntary technical best practices for frontier AI developers, on monitoring, transparency on AI research and development automation, and risk documentation, published on 10 December for discussion; the blog post and the three documents were read. A government press release of the same day says they were published ahead of the G20 summit, and a written answer of 9 December says the best practices are voluntary. No government response to HC 689 was found; the committee's record gives 18 January 2027 as its due date. The post of 7 December calls three studies on how AI influences people the institute's, two on persuasion and one on human-AI relationships; they are papers by named authors, and whether the post gives the institute credit for them is left for review, with a fourth linked paper unread. Written statements from 9 December were read only in part, and DSIT and No. 10 news beyond GOV.UK's listing for the institute were not opened. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -30136,6 +30136,9 @@
         "gb-human-influence-blog-2026",
         "gb-open-weight-cyber-ranges-blog-2026",
         "gb-technical-best-practices-blog-2026",
+        "gb-technical-best-practice-monitoring-2026",
+        "gb-technical-best-practice-transparency-2026",
+        "gb-technical-best-practice-risk-documentation-2026",
         "gb-blog-trends-findings-2025",
         "gb-blog-research-agenda-2025",
         "gb-blog-inspect-2024",
@@ -31774,11 +31777,14 @@
           "type": "guidance",
           "title": "Towards safer frontier AI development: our first technical best practices",
           "source_ids": [
-            "gb-technical-best-practices-blog-2026"
+            "gb-technical-best-practices-blog-2026",
+            "gb-technical-best-practice-monitoring-2026",
+            "gb-technical-best-practice-transparency-2026",
+            "gb-technical-best-practice-risk-documentation-2026"
           ],
           "lineage": "technical-best-practices-2026",
           "attribution": "own_publication",
-          "attribution_note": "The institute's blog post of 10 December 2026 says it is publishing the first versions of three technical best practices for frontier AI development, as documents for discussion.",
+          "attribution_note": "The institute's blog post of 10 December 2026 says it is publishing the first versions of three technical best practices for frontier AI development, as documents for discussion; each of the three documents says it is published by the UK AI Security Institute.",
           "qualifies_as": "none",
           "qualification_note": "Guidance for AI developers, published as documents for discussion.",
           "credit": {
@@ -32788,7 +32794,7 @@
           },
           {
             "date": "2026-12-12",
-            "scope": "Post-release news re-check from 9 December 2026: SGDSN's publications (newest 7 December), its page and press release on INESIA's day on AI evaluation and security of 7 December, the six reports published that day, and the pages of PEReN, ANSSI and CNIL on it. Recorded: the director presented that day, the cooperation with the AI developer Mistral AI that the Secretary-General announced, and one report as an output, on evaluating AI in cybersecurity, which says it describes work conducted within INESIA. Five more documents of that day are not recorded and are left for review: a report by PEReN and ANSSI on the cyber skills of AI agents in Capture The Flag challenges, which says only that it contributes to an ambition France pursues through INESIA, a narrative audit by VIGINUM, which is not one of the institute's member bodies, a work-in-progress report on refusal by one author, and the reports on the PANAME library and the TrackLLM observatory, tools built with or by other bodies. The press release names reports in four domains; none on nuclear, radiological, biological, chemical and explosive risks was found. No appointment act for the director was found. Partial check, not a full record re-check."
+            "scope": "Post-release news re-check from 9 December 2026: SGDSN's publications (newest 7 December), its page and press release on INESIA's day on AI evaluation and security of 7 December, the six reports published that day, and the pages of PEReN, ANSSI and CNIL on it. Recorded: the director presented that day, the cooperation with the AI developer Mistral AI that the Secretary-General announced, and one report as an output, on evaluating AI in cybersecurity, which says it describes work conducted within INESIA. Five more documents of that day are not recorded and are left for review: a report by PEReN and ANSSI on the cyber skills of AI agents in Capture The Flag challenges, which says only that it contributes to an ambition France pursues through INESIA, a narrative audit by VIGINUM, a service of SGDSN that is not one of the recorded member bodies, a work-in-progress report on refusal, headed INESIA, by one author affiliated with INESIA at SGDSN, and the reports on the PANAME library (ANSSI, Inria and PEReN with CNIL) and the TrackLLM observatory (Inria and PEReN). An overview document of that day, read only in part, and the evaluation platform EVA it describes are not recorded either. The press release places the director under the Secretary-General's authority and says the day served to announce the institute's structuring, without saying what that consists of; it does not mention DGE, and the recorded reporting line is unchanged. The press release names reports in four domains; none on nuclear, radiological, biological, chemical and explosive risks was found. No appointment act for the director was found. DGE's press page and a paper on PANAME were not read. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -32855,7 +32861,7 @@
         "fr-commission-ia-report-2026",
         "r3-gb-network-best-practice-release"
       ],
-      "notes": "Adopted a 2026-27 roadmap in Feb 2026. Before December 2026, other French testing work was credited to Inria, LNE and PEReN rather than to INESIA.\n\nOn 10 November 2026 the French presidency announced the handover of the report of the expert commission on generative AI and vulnerabilities; the report recommends strengthening INESIA's mandate and resources, with lasting funding and recruitment of experts. These are recommendations.",
+      "notes": "The 2026-27 roadmap was announced on 12 February 2026; SGDSN's press release of 7 December 2026 says it was adopted in January 2026. The roadmap announcement credits joint testing exercises on advanced AI models, published in July 2025, to Inria, the LNE and PEReN rather than to INESIA. The cybersecurity report of 7 December 2026 describes evaluations by ANSSI, Inria and PEReN as work conducted within INESIA.\n\nOn 10 November 2026 the French presidency announced the handover of the report of the expert commission on generative AI and vulnerabilities; the report recommends strengthening INESIA's mandate and resources, with lasting funding and recruitment of experts. These are recommendations.",
       "mandate_short": "Analysing systemic risks to national security, supporting the implementation of AI regulation and evaluating AI models.",
       "legal_basis": {
         "type": "administrative",
@@ -33005,7 +33011,7 @@
           "counterparty": "Mistral AI",
           "state": "announced",
           "date": "2026-12-07",
-          "scope": "The Secretary-General for Defence and National Security announced a cooperation between INESIA and Mistral AI, to grow in steps: joint work on independent third-party evaluation, earlier access to Mistral AI's models, then evaluation within their development cycle. No signed text was found.",
+          "scope": "The Secretary-General for Defence and National Security announced a cooperation between INESIA and Mistral AI, to grow in steps: joint work on independent third-party evaluation, earlier access to the models, then evaluation within their development cycle. No signed text was found.",
           "source_ids": [
             "fr-sgdsn-inesia-press-release-2026-12",
             "fr-sgdsn-inesia-press-release-en-2026-12"
@@ -33304,7 +33310,7 @@
           "confidence": "high",
           "title_status": "published",
           "id": "people-90acfa8557cd4057be6d430fc974c98b",
-          "notes": "Presented as the institute's new director on 7 December 2026; no appointment act or start date was found."
+          "notes": "Presented as the institute's new director on 7 December 2026, under the authority of the Secretary-General for Defence and National Security; no appointment act or start date was found."
         }
       ]
     },
@@ -37623,7 +37629,7 @@
           },
           {
             "date": "2026-12-12",
-            "scope": "Post-release news re-check from 9 December 2026: the institute page (newest listed item 20 November), the research programme's newsroom (newest 7 December), its call page for Catalyst projects (published 18 November) and a search of ISED's news (newest 11 December). No new output or agreement was recorded. The post on what AI evaluators should share now also cites an archived copy of the institute's page from 24 November 2026, which links it as the institute's first blog post. Two briefs that the National Research Council published on 25 March and 9 July 2026, described as produced for the institute, report tests of AI models on a bilingual benchmark; the Council's publications site was under maintenance on 12 December, so they could not be saved and are not recorded, and whether they count as the institute's outputs is left for review. The network's multilingual testing report was re-read: the sections contributed by the institute say their evaluation involved testing the two models on translated datasets, but the report's summary names the Singapore institute as running the tests for all ten languages, with Australia and Japan running their own, and describes the contributing institutes as responsible for annotation and language-specific analysis. Whether the institute itself ran tests is therefore unclear, and testing in house is still not recorded. The programme's second call, open from 23 November 2026 to 4 January 2027, is not recorded. No government text was found for the CAD 2m reported as announced on 3 December. NRC stories and CIFAR news were not read separately. Partial check, not a full record re-check."
+            "scope": "Post-release news re-check from 9 December 2026: the institute page (newest listed item 20 November), the research programme's newsroom (newest 7 December), its call page for Catalyst projects (published 18 November) and a search of ISED's news (newest 11 December). No new output or agreement was recorded. The post on what AI evaluators should share now also cites an archived copy of the institute's page from 24 November 2026, which links it as the institute's first blog post. Two briefs that the National Research Council published on 25 March and 9 July 2026, described as produced for the institute, report tests of AI models on a bilingual benchmark; the Council's publications site was under maintenance on 12 December, so they could not be saved and are not recorded, and whether they count as the institute's outputs is left for review. The network's multilingual testing report was re-read: the sections contributed by the institute say their evaluation involved testing the two models on translated datasets, but the report names the Singapore institute as running the tests for all ten languages, with Australia and Japan running their own, and describes the contributing institutes as responsible for annotation and language-specific analysis. Whether the institute itself ran tests is therefore unclear, and testing in house is still not recorded. The programme's second call, open from 23 November 2026 to 4 January 2027, is not recorded. No government text was found for the CAD 2m reported as announced on 3 December. NRC stories and CIFAR news were not read separately. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -39915,7 +39921,7 @@
           },
           {
             "date": "2026-12-12",
-            "scope": "Post-release news re-check from 9 December 2026: the institute's Korean news board, of which no current copy could be read (the newest copy ended at 2 December), and searches of MSIT and korea.kr releases for 9 to 12 December. No new output or act could be confirmed. Press and other secondary reports name a sixth AI safety forecast report of 10 December, a report on deepfakes of 11 December and a parliamentary hearing of 8 and 9 December that the institute co-organised; none was read on the institute's own pages, and they are left for the next check, as are a seminar announced for 15 December and a public hearing on the AI Basic Act on 18 December. The AI Safety and Trust Master Plan has not been published, and the seminar collection of 25 November is still unread. The English board was not read. Partial check, not a full record re-check."
+            "scope": "Post-release news re-check from 9 December 2026: the institute's Korean news board, of which no current copy could be read (the newest copy ended at 2 December), and searches of MSIT and korea.kr releases for 9 to 12 December. No new output or act could be confirmed. Press and other secondary reports name a sixth AI safety forecast report of 10 December, a report on deepfakes of 11 December and a parliamentary hearing of 8 and 9 December, said to be co-organised by the institute; none was read on the institute's own pages, and they are left for the next check, as are a seminar announced for 15 December and a public hearing on the AI Basic Act on 18 December. The AI Safety and Trust Master Plan has not been published, and the seminar collection of 25 November is still unread. The English board was not read. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -41356,7 +41362,7 @@
           },
           {
             "date": "2026-12-12",
-            "scope": "Post-release news re-check from 9 December 2026: the institute page (newest items from October), the department's news (newest 11 December), publications (newest 25 November) and disclosure log (newest 11 December), and the ministers' media centre (newest 10 December). No new output, agreement or funding decision was found. The Joint Select Committee on AI's final report of 24 November recommends funding for the institute and model access for it; no government response was found. A ministerial submission of 23 February 2026, published in the department's disclosure log, says the department expected operational capability from April 2026; it is left for a date review, as is whether its description of the institute's functions can back testing and regulator-support tasks. An unofficial transcript of the Senate estimates hearing of 29 October has the institute's head say it tested frontier models with technical partners in June; it is not recorded until matched against the official Hansard. Answers to questions on notice from that hearing are due on 17 December and were not yet published. Partial check, not a full record re-check."
+            "scope": "Post-release news re-check from 9 December 2026: the institute page (newest items from October), the department's news (newest 11 December), publications (newest 25 November) and disclosure log (newest 11 December), and the ministers' media centre (newest 10 December). No new output, agreement or funding decision was found. The Joint Select Committee on AI's final report of 24 November recommends funding for the institute and model access for it; no government response was found. A ministerial submission of February 2026, published in the department's disclosure log, says the department expected operational capability from April 2026; it is left for a date review, as is whether its description of the institute's functions can back testing and regulator-support tasks. An unofficial transcript of the Senate estimates hearing of 29 October has the institute's head say it tested frontier models with technical partners in June; it is not recorded until matched against the official Hansard. Answers to questions on notice from that hearing are due on 17 December and were not yet published. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -59197,6 +59203,38 @@
           ],
           "accessed": "2026-12-12",
           "gloss": "INESIA presents its first reports evaluating the risks of AI for national security"
+        },
+        {
+          "text": "Conduits dans le cadre de la feuille de route 2026-2027 adoptée en janvier 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-12",
+          "gloss": "Carried out under the 2026-2027 roadmap adopted in January 2026"
+        },
+        {
+          "text": "Sous l’autorité du secrétaire général de la défense et de la sécurité nationale, il pilotera la montée en puissance de l’Institut.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "people",
+              {
+                "id": "people-90acfa8557cd4057be6d430fc974c98b"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-12",
+          "gloss": "Under the authority of the Secretary-General for Defence and National Security, he will steer the Institute's growth."
         }
       ],
       "snapshot": {
@@ -59489,6 +59527,13 @@
                 "lineage": "cybersecurity-evaluation-2026"
               },
               "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "notes"
             ]
           ],
           "accessed": "2026-12-12"
@@ -138458,6 +138503,240 @@
         "retrieved": "2026-12-12T13:21:58Z",
         "sha256": "659b5e96ca648c955e7c8d71b983f66033c73cbe434eacc3891a96725fb642ef",
         "text_sha256": "49333e36c97227168fb65f801f10d4efc3f66b64b0ed38601dbf82fb580deeab",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-technical-best-practice-monitoring-2026",
+      "url": "https://cdn.prod.website-files.com/663bd486c5e4c81588db7a1d/6b1a8f3e7d6b797ca98761b3_Technical_Best_Practice_for_Monitoring_of_Frontier_AI_Systems.pdf",
+      "title": "Technical Best Practice for Monitoring of Frontier AI Systems",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2026-12-10",
+      "accessed": "2026-12-12",
+      "language": "en",
+      "origin": "GB",
+      "output_role": "document",
+      "output_lineage": "technical-best-practices-2026",
+      "excerpts": [
+        {
+          "text": "This voluntary technical best practice published by the UK AI Security Institute sets out best practice for monitoring of frontier AI systems.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "Version 1.0 · Published for discussion · 10 December 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-12T13:54:00Z",
+        "sha256": "afec2d236c3f3b290e8962c7676b6ddb6b32ce1e1b3905700ceb9d0cb514ef4b",
+        "text_sha256": "b99d5858c2337a97f037fd087852e26d4a8c2480279f49875df4f05220821232",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-technical-best-practice-transparency-2026",
+      "url": "https://cdn.prod.website-files.com/663bd486c5e4c81588db7a1d/6b1a8f3e77a06ee974ed4f01_Technical_Best_Practice_for_Transparency_into_AI_RD_Automation.pdf",
+      "title": "Technical Best Practice for Transparency into AI R&D Automation",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2026-12-10",
+      "accessed": "2026-12-12",
+      "language": "en",
+      "origin": "GB",
+      "output_role": "document",
+      "output_lineage": "technical-best-practices-2026",
+      "excerpts": [
+        {
+          "text": "This voluntary technical best practice published by the UK AI Security Institute sets out best practice for transparency into AI research and development (AI R&D) automation.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "Version 1.0 · Published for discussion · 10 December 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-12T13:54:01Z",
+        "sha256": "f0824e0ac2f0a03c919dc1fb4aab890e5f87430723b16712a9a7af32e28fff4a",
+        "text_sha256": "77e7fdd90c5b833d202881ca57deeab55871977a8d5cecd45b7cdf542ae712ab",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-technical-best-practice-risk-documentation-2026",
+      "url": "https://cdn.prod.website-files.com/663bd486c5e4c81588db7a1d/6b1a8f3e162c7ab68174a9b1_Technical_Best_Practice_for_Risk_Documentation_of_High_Stakes_Frontier_AI_Activities.pdf",
+      "title": "Technical Best Practice for Risk Documentation of High-Stakes Frontier AI Activities",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2026-12-10",
+      "accessed": "2026-12-12",
+      "language": "en",
+      "origin": "GB",
+      "output_role": "document",
+      "output_lineage": "technical-best-practices-2026",
+      "excerpts": [
+        {
+          "text": "This voluntary technical best practice published by the UK AI Security Institute sets out best practice for risk documentation of high-stakes frontier AI activities.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "Version 1.0 · Published for discussion · 10 December 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-12T13:54:02Z",
+        "sha256": "fe3b837717917a8ca077f5ef554fda81f3d6cdf56261f866ae2b9692f062b42d",
+        "text_sha256": "d29b899066ee8f6d106125bab9ea974b4dd845cd750d2b7d11a7601645368c31",
         "text_scheme": 1
       }
     },

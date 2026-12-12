@@ -81,6 +81,14 @@
       ]
     },
     {
+      "institute_id": "fr-inesia",
+      "lineage": "cybersecurity-evaluation-2026",
+      "source_ids": [
+        "fr-sgdsn-cybersecurity-evaluation-2026",
+        "fr-sgdsn-cybersecurity-evaluation-report-2026"
+      ]
+    },
+    {
       "institute_id": "ca-caisi",
       "lineage": "network-multilingual-2025",
       "source_ids": [
