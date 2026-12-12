@@ -29949,6 +29949,10 @@
           {
             "date": "2026-12-09",
             "scope": "Source re-check after the change monitor's run of 7 December: the blog index lists only its newest 100 posts, so its lines for 21 outputs, mostly their dates, are now quoted from each post's own page, which shows the date the index gave. The About page now gives Nate Burnikell's title as Director of Research, as recorded. Inspect's date is now 21 April 2024, the date its blog post displays; the GOV.UK announcement of 10 May 2024 stays as the date of the institute's credit. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-12",
+            "scope": "Post-release news re-check from 9 December 2026: the institute's blog (newest 10 December) and research page (newest 2 December), GOV.UK news of the institute (newest 10 December), written question 49925 and the record of the Commons committee's report HC 689. Added one output: the first versions of three voluntary technical best practices for frontier AI developers, on monitoring, transparency on AI research and development automation, and risk documentation, published on 10 December for discussion; the blog post and the three documents were read. A government press release of the same day says they were published ahead of the G20 summit, and a written answer of 9 December says the best practices are voluntary. No government response to HC 689 was found; the committee's record gives 18 January 2027 as its due date. The post of 7 December calls three persuasion studies the institute's; they are papers by named authors, and whether that later statement gives the institute credit for them, and which two the earlier lead meant, is left for review, with a fourth linked paper unread. Written statements from 9 December were read only in part, and DSIT and No. 10 news beyond GOV.UK's listing for the institute were not opened. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -30131,6 +30135,7 @@
         "gb-primer-monitorability-2026",
         "gb-human-influence-blog-2026",
         "gb-open-weight-cyber-ranges-blog-2026",
+        "gb-technical-best-practices-blog-2026",
         "gb-blog-trends-findings-2025",
         "gb-blog-research-agenda-2025",
         "gb-blog-inspect-2024",
@@ -31763,6 +31768,26 @@
             "model_testing",
             "evaluation_methods"
           ]
+        },
+        {
+          "date": "2026-12-10",
+          "type": "guidance",
+          "title": "Towards safer frontier AI development: our first technical best practices",
+          "source_ids": [
+            "gb-technical-best-practices-blog-2026"
+          ],
+          "lineage": "technical-best-practices-2026",
+          "attribution": "own_publication",
+          "attribution_note": "The institute's blog post of 10 December 2026 says it is publishing the first versions of three technical best practices for frontier AI development, as documents for discussion.",
+          "qualifies_as": "none",
+          "qualification_note": "Guidance for AI developers, published as documents for discussion.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2026-12-10"
+          },
+          "functions": [
+            "standards_guidance"
+          ]
         }
       ],
       "head": {
@@ -33376,6 +33401,10 @@
           {
             "date": "2026-12-09",
             "scope": "Post-release news re-check from 5 December 2026: BSI's AISI page (newest item 1 November), BSI short news (newest 8 December), BMDS press (newest 3 December) and the federal government's undated questions and answers on AI, read through a text copy, which, as recorded, put the institute's supervision jointly with the interior and digital ministries. BSI's press release list was empty and the interior ministry's press pages could not be read. No new output, agreement or act on the institute was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-12",
+            "scope": "Post-release news re-check from 9 December 2026: BSI's AISI page (publications to 27 November, already recorded), BSI's digest of current AI security topics for November 2026 (undated, newest item 30 November), BMDS press (newest 10 December) and the interior ministry's home page (newest 9 December). The digest names ZITiS, with BSI and the Federal Network Agency, as forming the institute's operational core, while BSI's AISI page names only BSI and the Federal Network Agency; the digest carries a notice that its contents were written with language models, and the point is left for review. The digest also names a BSI project, LLM-CyScore, on AI security benchmarks for public administration, which is not recorded yet, and calls the benchmarking paper of 27 November a position paper of the institute. No newer primary confirmation of membership of the international network was found. BSI's magazine of 10 December and its short news were not read, and the Bundesrat's session of 18 December is outside this check. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -33895,6 +33924,10 @@
           {
             "date": "2026-12-09",
             "scope": "Post-release news re-check from 5 December 2026: AESIA's news (newest 3 December, as on 5 December), sections I and II.A of the BOE summary of 7 December and searches of the BOE for acts on the institute. The digital ministry's press listing on La Moncloa was stale (newest 1 December) and its text copy was refused, and the BOE summaries of 5, 8 and 9 December were not read in full. No constitutive act or appointment for the institute was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-12",
+            "scope": "Post-release news re-check from 9 December 2026: AESIA's news (newest 3 December, as on 9 December) and studies listing (one undated study), the BOE summaries of 5 and 8 to 12 December (sections I, II.A and III; the copy of 11 December broke off within the last entries of section III) and the Council of Ministers' summary of 9 December. The digital ministry's press listing on La Moncloa still showed 1 December as its newest item and could not be read on another route. No constitutive act or appointment for the institute was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -34389,6 +34422,10 @@
           {
             "date": "2026-12-09",
             "scope": "Post-release news re-check from 5 December 2026: KI Norge's home page (nothing dated after September), Digdir news (newest 26 November), government news (newest 9 December) and the Storting's budget pages. On 7 December the Storting adopted only the budget frames; in a provisional committee recommendation, a majority endorses the proposed NOK 45.1m for KI Norge (chapter 1540, post 28), and the plenary vote on it is still to come, so the 2027 funding stays proposed. An action plan for digital skills in the public sector of 7 December, from the digitalisation ministry and KS, gives KI Norge, with Digdir, tasks on compliance guidance, regulatory sandboxes and data guidance; it was read only in search extracts, and the record already holds these functions. Nothing was found after the Prime Minister's meeting with KI Norge on 4 December beyond the calendar entry. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-12",
+            "scope": "Post-release news re-check from 9 December 2026: KI Norge's home page (an undated item, then 17 September), Digdir news (newest 11 December, seen in a search result), the digitalisation ministry's releases (newest 10 December, through search) and the Storting's budget pages. The committee recommendation on the ministry's budget (Innst. 16 S) was submitted on 8 December; its majority supports NOK 45.1m for KI Norge (chapter 1540, post 28). The plenary debate and vote are scheduled for 15 December, so the 2027 funding stays proposed. The action plan for digital skills in the public sector of 7 December, for 2027 to 2029, was read in full: four measures name KI Norge among the bodies responsible, and the plan has no deadline column. They add no function to the record. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -34944,6 +34981,10 @@
           {
             "date": "2026-12-09",
             "scope": "Post-release news re-check from 5 December 2026: the AI Office page (still more than 125 staff), its library (newest 4 November), Commission digital-strategy news (newest readable 2 December, with searches for 5 to 9 December), the Official Journal L series of 7 to 9 December and C series of 8 and 9 December and part of 7 December. No new output or act was found. A press report of 8 December quotes a Commission spokesperson giving 150 staff; it is press only and is not recorded. The press corner showed only an older copy, newest 3 November. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-12",
+            "scope": "Post-release news re-check from 9 December 2026: the AI Office page (still more than 125 staff), Commission digital-strategy news (newest 11 December) and its library (newest highlight 11 December; its page of 9 December on a manipulation report was found by search and read), the Official Journal L and C series of 9 to 11 December, the Commission's daily news of 11 December (through search), the transcript of its midday briefing of that day and the code of practice page (updated 7 December). No AI Act act was found. A Commission library page of 9 December presents a report evaluating AI models for harmful manipulation, procured under a tender for technical assistance on AI safety; the page does not name the Office, its credit rests on the tender and contractor pages, and the report's file could not be opened, so whether it counts as the Office's output is left for review. At the briefing of 11 December a spokesperson said the Office is assessing replies to its requests for information from two AI developers. The code of practice page says the Office chairs the signatories' taskforce. A Commission answer of July 2026 giving 35 staff for one unit was read only on a mirror and is not recorded. No primary text gives the 150 staff quoted in the press; the newest primary figure remains more than 140. A post by the Office's safety unit in the network's blog series was not found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -35936,6 +35977,10 @@
           {
             "date": "2026-12-09",
             "scope": "Post-release news re-check from 5 December 2026: the institute's news (newest 24 November, already recorded), research blog (newest 23 March), guidelines page (updated 30 September), NIST news (newest 8 December) and Commerce press releases (newest 3 December). No new output, agreement or funding decision was found; no enacted full-year 2027 appropriation was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-12",
+            "scope": "Post-release news re-check from 9 December 2026: the institute's news (newest 24 November) and research blog (newest 23 March), NIST news (newest 9 December) and its security resource centre's news (11 December), Congress's pages on H.R. 1520 and the Congressional Research Service's status table of 11 December. H.R. 1520, a further continuing resolution, would extend stopgap funding to 19 March 2027; the House passed it on 9 December and the Senate on 11 December, and it was presented to the President the same day; its signature and public law number were not shown on the pages read on 12 December. Its Division A holds no special provision for NIST, its research account or the institute; Divisions D to I were not read. No enacted full-year 2027 appropriation was found, so the 2027 funding records stay proposed. A senator's bill of 3 December, S. 5856, would give the institute a technical role for a new assurance office; it is not recorded. Commerce press releases were not read. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -38337,6 +38382,10 @@
           {
             "date": "2026-12-09",
             "scope": "Post-release news re-check from 5 December 2026: the institute's activities (the listing copy reached 4 December; a news digest of 8 December was found separately, so the listing could not be confirmed complete for 4 to 8 December, and its category listings show no other item) and outputs (newest 18 November), IPA press (newest 7 December), METI press (newest 9 December) and the Cabinet Office AI pages. The working group's draft report on institutional design, presented to the AI Strategy Expert Panel on 7 December, proposes a statutory role for the institute in technical investigations and more staff and budget; it is a proposal only and is not recorded. No new output was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-12",
+            "scope": "Post-release news re-check from 9 December 2026: the institute's activities listing (newest 11 December; from 4 to 12 December it holds only news digests besides two items of 3 December already considered), the Cabinet Office's AI pages (newest 7 December, with the expert panel's materials of that day read only in extracts) and a search of IPA's press (newest item seen 9 October). No new output was found. The institute's page of 16 October reports a first joint technical workshop with the Korean institute on 8 and 9 October 2026; it is not recorded as an agreement or output. The working group's draft on institutional design remains a proposal. The digest of 11 December and IPA's full press list for December were not read. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -39795,6 +39844,10 @@
           {
             "date": "2026-12-09",
             "scope": "Post-release news re-check from 5 December 2026: the institute's Korean news board (newest 27 November, as on 5 December) and English board, MSIT press (newest 9 December) and korea.kr releases (newest 9 December). No new output or act was found. ROK-FORTRESS is already recorded as an output; its arXiv version of 4 December says the paper was accepted at NeurIPS 2026. Press reports of 7 December say a ministry official expects the forthcoming AI Safety and Trust Master Plan to improve the institute's budget and governance; it is not recorded. The seminar collection of 25 November is still unread. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-12",
+            "scope": "Post-release news re-check from 9 December 2026: the institute's Korean news board, of which no current copy could be read (the newest copy ended at 2 December), and searches of MSIT and korea.kr releases for 9 to 12 December. No new output or act could be confirmed. Press and other secondary reports name a sixth AI safety forecast report of 10 December, a report on deepfakes of 11 December and a parliamentary hearing of 8 and 9 December that the institute co-organised; none was read on the institute's own pages, and they are left for the next check, as are a seminar announced for 15 December and a public hearing on the AI Basic Act on 18 December. The AI Safety and Trust Master Plan has not been published, and the seminar collection of 25 November is still unread. The English board was not read. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -40590,6 +40643,10 @@
           {
             "date": "2026-12-09",
             "scope": "Post-release news re-check from 5 December 2026: the institute's resources page (newest 23 July 2026), MDDI's newsroom and IMDA's press releases (both newest 2 December). Nothing dated 5 to 9 December names the institute. The Australia-Singapore joint statement on AI of 24 November agrees exchanges on AI testing but names neither institute. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-12",
+            "scope": "Post-release news re-check from 9 December 2026: the institute's resources page (newest 23 July 2026), MDDI's newsroom (newest 2 December) and IMDA's press releases (newest 11 December). Nothing dated 9 to 12 December names the institute. The resources page's items from July 2026 were reviewed: besides a post already recorded, they are documents of the network, of IMDA or of other authors, and the parts read do not credit the institute, so none is added; pages 10 to 18 of IMDA's red teaming challenge report were not read. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -41228,6 +41285,10 @@
           {
             "date": "2026-12-09",
             "scope": "Post-release news re-check from 5 December 2026: the institute page, the department's news (newest 9 December), the ministers' media centre (newest 9 December) and the Joint Select Committee on AI's additional documents, whose live page showed one tab and whose readable copy ended at an older entry. The department's publications listing returned no items. No new output, agreement or funding decision was found. The committee's final report of 24 November recommends additional funding for the institute and early model access for it; it is left for review. A committee answer received on 16 November could not be found, and Senate estimates answers were not read. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-12",
+            "scope": "Post-release news re-check from 9 December 2026: the institute page (newest items from October), the department's news (newest 11 December), publications (newest 25 November) and disclosure log (newest 11 December), and the ministers' media centre (newest 10 December). No new output, agreement or funding decision was found. The Joint Select Committee on AI's final report of 24 November recommends funding for the institute and model access for it; no government response was found. A ministerial submission of 23 February 2026, published in the department's disclosure log, says the department expected operational capability from April 2026; it is left for a date review, as is whether its description of the institute's functions can back testing and regulator-support tasks. An unofficial transcript of the Senate estimates hearing of 29 October has the institute's head say it tested frontier models with technical partners in June; it is not recorded until matched against the official Hansard. Answers to questions on notice from that hearing are due on 17 December and were not yet published. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -41978,6 +42039,10 @@
           {
             "date": "2026-12-09",
             "scope": "Post-release news re-check from 5 December 2026: the institute page (unchanged) and the Ministry of Digital's releases (newest 7 December). AI Malaysia's news page could not be read. No new institute fact was found: a press item of 7 December repeats the minister's answer of 24 November, already recorded, or names the parent body. A press report of 8 December on the minister's statement in the Dewan Negara mentions the institute; that Hansard was not read, nor were the Dewan Rakyat Hansards of 1 to 8 December on any route. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-12",
+            "scope": "Post-release news re-check from 9 December 2026: the Ministry of Digital's releases (newest 12 December) and its Strategic Plan 2026-2030, read in full. The plan names the institute under AI Malaysia in its section on implementing agencies, in line with the recorded host; whether to cite it there is left for review. None of the plan's action tables gives the institute or AI Malaysia the coordinating role, and the detailed action plan it refers to is not published. The Dewan Negara Hansard of 8 December could not be read; a broadcaster's report of the minister's statement that day only restates that the institute was set up. No other institute fact was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -42364,6 +42429,10 @@
           {
             "date": "2026-12-09",
             "scope": "Post-release news re-check from 5 December 2026: MeitY's What's New and PIB's MeitY releases (both newest 8 December), and a search for items on the institute from 1 December. IndiaAI's news page returned an empty shell and MeitY's consultations page no content. No official item on the institute was found. A draft consultation paper on AI regulation, which press reports say proposes a technical role for the institute, was not found published by 9 December. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-12",
+            "scope": "Post-release news re-check from 9 December 2026: PIB's releases (newest 11 December; MeitY's newest 8 December) and searches for items on the institute. MeitY's page for the draft AI framework and IndiaAI's site could not be read. The consultation paper on a regulatory framework for AI has not been published officially; a press report of 11 December describes a draft, which is not recorded. No official item on the institute was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -42697,6 +42766,10 @@
           {
             "date": "2026-12-09",
             "scope": "Post-release news re-check from 5 December 2026: the ICT ministry's news (newest 8 December) and the presidency's Cabinet briefs (newest 30 June). The Cabinet Office despatches and the ministry's speeches page could not be read. No adoption of the draft AI policy and no act on the institute was found. Press reports that the ministry told a National Assembly committee on 27 November that the policy goes to Cabinet by December 2026; the committee record was not read. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-12",
+            "scope": "Post-release news re-check from 9 December 2026: the ICT ministry's news (newest 10 December), the Cabinet Office's despatches (newest 9 October, with no AI item), the presidency's Cabinet briefs (newest 30 June) and the National Assembly committee's page, which holds no report of its sitting of 27 November. No Cabinet decision on the national AI policy and no act on the institute was found. The committee's record of 27 November and any despatch after 9 October remain to be read. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -137569,6 +137642,158 @@
         "retrieved": "2026-12-09T09:35:39Z",
         "sha256": "2fcdb39197792f48760f70a818815ee53f2477c8a1b07a51afcc5e299e276a14",
         "text_sha256": "87744dac0c9376333ea99fbf7661b204e926817b77c63e4dd43c97e51e9099f8",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-technical-best-practices-blog-2026",
+      "url": "https://www.aisi.gov.uk/blog/towards-safer-frontier-ai-development-our-first-technical-best-practices",
+      "title": "Towards safer frontier AI development: our first technical best practices",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2026-12-10",
+      "accessed": "2026-12-12",
+      "language": "en",
+      "origin": "GB",
+      "output_role": "document",
+      "output_lineage": "technical-best-practices-2026",
+      "excerpts": [
+        {
+          "text": "Towards safer frontier AI development: our first technical best practices",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "Dec 10, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "Today, the AI Security Institute (AISI) is publishing the first versions of three technical best practices for frontier AI development.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "We are developing them in consultation with frontier AI developers, government partners and independent experts, and are publishing them as documents for discussion, rather than final products.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "To help developers meet this commitment, each technical best practice we are publishing today therefore asks them to:",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-12T13:21:58Z",
+        "sha256": "659b5e96ca648c955e7c8d71b983f66033c73cbe434eacc3891a96725fb642ef",
+        "text_sha256": "49333e36c97227168fb65f801f10d4efc3f66b64b0ed38601dbf82fb580deeab",
         "text_scheme": 1
       }
     },
