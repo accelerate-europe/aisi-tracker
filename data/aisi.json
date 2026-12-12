@@ -8965,7 +8965,6 @@
         "gb-joint-testing",
         "catalogue-agentic-report",
         "fix-output-network-agentic-arxiv",
-        "depth-gb-blog",
         "eu-midday-briefing-2026-09-11",
         "eu-tnw-enisa-mythos-2026",
         "eu-techzine-enisa-mythos-2026"
@@ -17700,7 +17699,7 @@
         "gd-nowgrenada-redhead",
         "gd-gazette-26-2026"
       ],
-      "notes": "The Cabinet Office ICT division page lists 'AI-Powered Government Tools' among its services. The minister for digital transformation appointed in June 2026 has AI policy in his portfolio (Government Gazette No. 26 of 2026; NOW Grenada). The Digital Transformation Agency Act 2026 (Act No. 10 of 2026, assented on 31 August 2026) establishes an agency to lead, coordinate and oversee digital transformation across the public sector, and lets it audit public bodies' operations against the Government's digital transformation initiatives; no provision names artificial intelligence. It comes into operation on a day the minister appoints by notice in the Gazette. The CTU report (July 2026) lists 'None reported' for a national AI strategy. This is an absence of findings.",
+      "notes": "The Cabinet Office ICT division page lists 'AI-Powered Government Tools' among its services. The minister for digital transformation appointed in June 2026 was given AI policy in his portfolio (Government Gazette No. 26 of 2026; NOW Grenada). The Digital Transformation Agency Act 2026 (Act No. 10 of 2026, assented on 31 August 2026) establishes an agency to lead, coordinate and oversee digital transformation across the public sector, and lets it audit public bodies' operations against the Government's digital transformation initiatives; no provision names artificial intelligence. It comes into operation on a day the minister appoints by notice in the Gazette. The CTU report (July 2026) lists 'None reported' for a national AI strategy. This is an absence of findings.",
       "next_check": {
         "date": "2027-01-15",
         "reason": "Gazette Nos. 58 and 60 of November 2026, the rest of Nos. 59 and 61 and S.R.&O. No. 28 of 2026, none read in full on 9 December; any gazetted assignment of AI policy or digital transformation after the 2026 election; and the Gazette basis of the June 2026 AI policy portfolio, not found again."
@@ -29622,7 +29621,7 @@
       "jurisdiction_id": "GB",
       "host": "Cabinet Office",
       "legal_form": "unit_in_existing_body",
-      "mandate": "Evaluates frontier AI models for security risks; research organisation within the Cabinet Office. The UK coordinates the international network.",
+      "mandate": "Evaluates frontier AI models for security risks; part of the Cabinet Office. The UK coordinates the international network.",
       "website": "https://www.aisi.gov.uk",
       "names": [
         {
@@ -30033,6 +30032,7 @@
       "source_ids": [
         "gb-aisi-launch",
         "gb-rename",
+        "gb-cp960-2023",
         "gb-about",
         "gb-jobad",
         "network-2025",
@@ -38057,16 +38057,6 @@
       },
       "claims": [
         {
-          "id": "claims-011aed607ef34dc2a65b68ef6fc62095",
-          "kind": "function",
-          "code": "model_testing",
-          "basis": "mandate",
-          "text": "Canada will invest $50 million to expand the institute's capabilities to conduct transparent evaluations of AI models.",
-          "source_ids": [
-            "r5-ca-ai-for-all"
-          ]
-        },
-        {
           "id": "claims-245b002026c242a8ab07de33f41e19a9",
           "kind": "function",
           "code": "model_testing",
@@ -38074,16 +38064,6 @@
           "text": "Tested two models on a translated subset of the original datasets in the network's joint multilingual testing exercise.",
           "source_ids": [
             "network-multilingual-2025"
-          ]
-        },
-        {
-          "id": "claims-d286d5a1123d4fb4abdc1ed5e1cdf157",
-          "kind": "function",
-          "code": "risk_monitoring",
-          "basis": "mandate",
-          "text": "Canada will invest $50 million to expand the institute's capabilities to track emerging AI risks.",
-          "source_ids": [
-            "r5-ca-ai-for-all"
           ]
         },
         {
@@ -43279,6 +43259,26 @@
             ]
           ],
           "accessed": "2026-11-20"
+        },
+        {
+          "text": "to assess the risks posed by frontier AI",
+          "accessed": "2026-12-12",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "mandate"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "mandate_short"
+            ]
+          ]
         }
       ],
       "origin": "GB",
@@ -43429,42 +43429,8 @@
           "accessed": "2026-10-17"
         },
         {
-          "text": "Testing leading AI systems before they are released publicly and collaborating with top AI companies to improve their safety and security;",
-          "accessed": "2026-10-18",
-          "url": "https://www.aisi.gov.uk/about",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "mandate"
-            ]
-          ]
-        },
-        {
-          "text": "We are a mission-driven research organisation in the heart of the UK government.",
-          "accessed": "2026-10-19",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "mandate"
-            ]
-          ]
-        },
-        {
           "text": "we rigorously test leading AI systems before and after they are launched.",
           "supports": [
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "mandate_short"
-            ],
             [
               "institutes",
               {
@@ -81866,24 +81832,6 @@
       }
     },
     {
-      "id": "depth-gb-blog",
-      "url": "https://www.aisi.gov.uk/blog",
-      "title": "AISI Blog",
-      "publisher": "AI Security Institute",
-      "type": "primary",
-      "accessed": "2026-10-17",
-      "language": "en",
-      "excerpts": [],
-      "origin": "GB",
-      "output_role": "context",
-      "snapshot": {
-        "retrieved": "2026-10-17T14:09:20Z",
-        "sha256": "5ac74a6e0ed943376fcc77760de654e0939ab557af213d79cebd9ad9a36f1c86",
-        "text_sha256": "f6b692418336f1122b3f773f00bbb62a99f6206853a2ba54d1b51171ce3162df",
-        "text_scheme": 1
-      }
-    },
-    {
       "id": "depth-uk-extra-22",
       "url": "https://www.aisi.gov.uk/blog/partnering-with-microsoft-to-strengthen-frontier-ai-safety",
       "title": "Partnering with Microsoft to strengthen frontier AI safety | AISI Work",
@@ -98125,28 +98073,6 @@
               },
               "testing_capacity",
               "notes"
-            ],
-            [
-              "institutes",
-              {
-                "id": "ca-caisi"
-              },
-              "claims",
-              {
-                "id": "claims-011aed607ef34dc2a65b68ef6fc62095"
-              },
-              "text"
-            ],
-            [
-              "institutes",
-              {
-                "id": "ca-caisi"
-              },
-              "claims",
-              {
-                "id": "claims-d286d5a1123d4fb4abdc1ed5e1cdf157"
-              },
-              "text"
             ]
           ],
           "accessed": "2026-10-21"
@@ -129414,6 +129340,26 @@
             }
           ],
           "accessed": "2026-11-14"
+        },
+        {
+          "text": "Develop and conduct evaluations on advanced AI systems",
+          "accessed": "2026-12-12",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "mandate"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "mandate_short"
+            ]
+          ]
         }
       ],
       "snapshot": {
