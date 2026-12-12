@@ -496,7 +496,7 @@
         },
         "talent": {
           "label": "Talent",
-          "short": "training",
+          "short": "talent",
           "definition": "It trains, educates or funds people outside its own staff, or a text tasks it with nurturing talent; education or training confined to its own staff does not count.",
           "summary": "Trains, educates or funds people outside its own staff to build AI expertise.",
           "group": "Ecosystem"

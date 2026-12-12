@@ -19,7 +19,7 @@ SHORTS = dict(zip(
      "public_access_continuity", "certification", "sandbox"),
     ("model testing", "evaluation methods", "research", "standards", "enforcement", "regulator support",
      "risk monitoring", "foresight", "policy advice", "incident response", "international cooperation",
-     "convening", "capacity building", "training", "adoption", "public-sector access", "certification", "sandboxes"),
+     "convening", "capacity building", "talent", "adoption", "public-sector access", "certification", "sandboxes"),
     strict=True,
 ))
 
