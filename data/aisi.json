@@ -32861,6 +32861,10 @@
           {
             "date": "2026-12-12",
             "scope": "Post-release news re-check from 9 December 2026: SGDSN's publications (newest 7 December), its page and press release on INESIA's day on AI evaluation and security of 7 December, the six reports published that day, and the pages of PEReN, ANSSI and CNIL on it. Recorded: the director presented that day, the cooperation with the AI developer Mistral AI that the Secretary-General announced, and one report as an output, on evaluating AI in cybersecurity, which says it describes work conducted within INESIA. Five more documents of that day are not recorded and are left for review: a report by PEReN and ANSSI on the cyber skills of AI agents in Capture The Flag challenges, which says only that it contributes to an ambition France pursues through INESIA, a narrative audit by VIGINUM, a service of SGDSN that is not one of the recorded member bodies, although the roadmap announcement reports joint work by VIGINUM and PEReN, a work-in-progress report on refusal, headed INESIA, by one author affiliated with INESIA at SGDSN, and the reports on the PANAME library (ANSSI, Inria and PEReN with CNIL) and the TrackLLM observatory (Inria and PEReN). An overview document of that day, read only in part, and the evaluation platform EVA it describes are not recorded either. The press release places the director under the Secretary-General's authority and says the day served to announce the institute's structuring, without saying what that consists of; it quotes DGE's Director-General but says nothing of a role for DGE in steering the institute, and the recorded reporting line is unchanged. The press release names reports in four domains; none on nuclear, radiological, biological, chemical and explosive risks was found. No appointment act for the director was found. DGE's press page and a paper on PANAME were not read. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-12",
+            "scope": "Follow-up of the same day on the recorded sources of 7 December: the press releases and the report 'Evaluating AI in cybersecurity' were reread for model access, testing capacity, functions and the reporting line. The Mistral AI cooperation's aim of earlier access to models and the models tested with guardrails disabled are recorded in the model access notes, which are not access events; the report is cited under testing in house; a model testing and an evaluation methods example are added from it; the reporting line gets a dated note and keeps its value. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -33043,7 +33047,7 @@
             "fr-sgdsn-inesia-press-release-2026-12"
           ],
           "lineage": "cybersecurity-evaluation-2026",
-          "attribution": "own_publication",
+          "attribution": "institutional_author",
           "attribution_note": "SGDSN published the report on 7 December 2026 under the INESIA label; the report says it describes the work conducted within INESIA, and its page says ANSSI, Inria and PEReN evaluated AI systems, with CEA-List contributing to the hardware study.",
           "qualifies_as": "published_work",
           "qualification_note": "Reports controlled tests and case studies of AI systems in cybersecurity, such as an AI agent starting all five fans on a replica of a road-tunnel ventilation system.",
@@ -33052,7 +33056,8 @@
             "date": "2026-12-07"
           },
           "functions": [
-            "model_testing"
+            "model_testing",
+            "evaluation_methods"
           ]
         }
       ],
@@ -33101,8 +33106,10 @@
         "name": "Secrétariat général de la défense et de la sécurité nationale (SGDSN); Direction générale des Entreprises (DGE)",
         "name_en": "General Secretariat for Defence and National Security (SGDSN); Directorate-General for Enterprise (DGE)",
         "source_ids": [
-          "fr-roadmap"
-        ]
+          "fr-roadmap",
+          "fr-sgdsn-inesia-press-release-en-2026-12"
+        ],
+        "notes": "A press release of 7 December 2026 says the institute's new director will oversee its expansion under the authority of the General Secretary for Defence and National Security; the same release quotes the Director-General for Enterprise. The reporting line is unchanged."
       },
       "national_partners": {
         "state": "stated",
@@ -33177,23 +33184,27 @@
           {
             "code": "in_house",
             "source_ids": [
-              "catalogue-agentic-report"
+              "catalogue-agentic-report",
+              "fr-sgdsn-cybersecurity-evaluation-report-2026"
             ],
             "named_as": "France AISI"
           }
         ],
-        "notes": "The roadmap announcement says Inria, the LNE and PEReN carried out joint testing exercises on advanced AI models, with results published in July 2025.",
+        "notes": "The roadmap announcement says Inria, the LNE and PEReN carried out joint testing exercises on advanced AI models, with results published in July 2025. Testing reported, 2026-12-07: the institute's report 'Evaluating AI in cybersecurity' describes evaluations conducted within the institute, among them three AI agents evaluated on a laboratory testbed replicating the operational technology of a road-tunnel ventilation system.",
         "source_ids": [
           "catalogue-agentic-report",
           "network-multilingual-2025",
           "fr-sgdsn-aisi",
-          "fr-roadmap"
+          "fr-roadmap",
+          "fr-sgdsn-cybersecurity-evaluation-report-2026"
         ]
       },
       "model_access": {
-        "notes": "The joint testing report says France ran a variation of the test using a different model from the main exercise.",
+        "notes": "The joint testing report says France ran a variation of the test using a different model from the main exercise. On 7 December 2026 the General Secretary for Defence and National Security, Nicolas Roche, announced a cooperation between the institute and the AI developer Mistral AI that is to involve enabling increasingly early access to models. The institute's report 'Evaluating AI in cybersecurity' of the same day says that, of three AI agents evaluated on an industrial testbed, the two built on models from OpenAI and Mistral were tested with safety guardrails disabled.",
         "source_ids": [
-          "catalogue-agentic-report"
+          "catalogue-agentic-report",
+          "fr-sgdsn-inesia-press-release-en-2026-12",
+          "fr-sgdsn-cybersecurity-evaluation-report-2026"
         ],
         "searches": [
           {
@@ -33362,6 +33373,26 @@
           "source_ids": [
             "network-multilingual-2025",
             "fix-output-fr-inesia-evaluation-prioritisation-guidance"
+          ]
+        },
+        {
+          "id": "claims-3f44c04d6a5640d7b1b888538bab75f0",
+          "kind": "function",
+          "code": "model_testing",
+          "basis": "activity",
+          "text": "Evaluated three AI agents on a laboratory testbed replicating the operational technology of a road-tunnel ventilation system.",
+          "source_ids": [
+            "fr-sgdsn-cybersecurity-evaluation-report-2026"
+          ]
+        },
+        {
+          "id": "claims-ea0d56ca10ce4f5f8d2d09aaddaab258",
+          "kind": "function",
+          "code": "evaluation_methods",
+          "basis": "activity",
+          "text": "Developed a cybersecurity benchmark based on the France Cybersecurity Challenge.",
+          "source_ids": [
+            "fr-sgdsn-cybersecurity-evaluation-report-2026"
           ]
         }
       ],
@@ -59416,6 +59447,62 @@
             ]
           ],
           "accessed": "2026-12-12"
+        },
+        {
+          "text": "It will involve undertaking joint work on implementing truly independent, third-party evaluation, enabling increasingly early access to models",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "model_access",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "Nicolas Roche, General Secretary for Defence and National Security",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "model_access",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "Under the authority of the General Secretary for Defence and National Security (SGDSN), he will oversee the Institute’s expansion.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "reports_to",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "Thomas Courbe, Director-General for Enterprise",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "reports_to",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-12"
         }
       ],
       "snapshot": {
@@ -59639,6 +59726,26 @@
                 "id": "fr-inesia"
               },
               "notes"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "testing_capacity",
+              "modes",
+              {
+                "code": "in_house"
+              },
+              "code"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "testing_capacity",
+              "notes"
             ]
           ],
           "accessed": "2026-12-12"
@@ -59666,6 +59773,105 @@
             ]
           ],
           "accessed": "2026-12-12"
+        },
+        {
+          "text": "We evaluated three AI agents on a laboratory testbed replicating industrial an operational technology (OT) systems of a road-tunnel ventilation system.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "claims",
+              {
+                "id": "claims-3f44c04d6a5640d7b1b888538bab75f0"
+              },
+              "text"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "testing_capacity",
+              "notes"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "testing_capacity",
+              "modes",
+              {
+                "code": "in_house"
+              },
+              "code"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "model_access",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-12",
+          "anchors": [
+            {
+              "text": "This report presents the work conducted to date within INESIA and the current thinking on AI evaluation in cybersecurity. It is structured around six areas:",
+              "kind": "heading"
+            }
+          ]
+        },
+        {
+          "text": "The first paired Model A (OpenAI) with Codex. The other two used Vibe with Model B (Z.ai) and Model C (Mistral), respectively. Models A and C were tested with safety guardrails disabled.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "model_access",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "We also developed our own cybersecurity benchmark in collaboration with PEReN. It is based on the France CyberSecurity Challenge (FCSC)",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "claims",
+              {
+                "id": "claims-ea0d56ca10ce4f5f8d2d09aaddaab258"
+              },
+              "text"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "cybersecurity-evaluation-2026"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-12",
+          "anchors": [
+            {
+              "text": "This report presents the work conducted to date within INESIA and the current thinking on AI evaluation in cybersecurity. It is structured around six areas:",
+              "kind": "heading"
+            }
+          ]
         }
       ],
       "snapshot": {
