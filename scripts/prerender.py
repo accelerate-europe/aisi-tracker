@@ -194,12 +194,12 @@ def main() -> int:
     temporary.replace(page)
     print(f"root render: {rendered.root_seconds:.2f} s")
     started = time.perf_counter()
-    report = write_state_pages(args.dist, rendered.states, site_source, **state_page_parts(rendered.html)) if record_ids else {"pages": 0, "bytes": {}, "style_bytes": 0}
+    report = write_state_pages(args.dist, rendered.states, site_source, **state_page_parts(rendered.html)) if record_ids else {"pages": 0, "bytes": {}, "style_bytes": 0, "script_bytes": 0}
     write_seconds = time.perf_counter() - started
     milliseconds = [seconds * 1000 for seconds in rendered.per_page_seconds] or [0.0]
     print(f"state pages: {report['pages']} pages, render {rendered.state_seconds:.2f} s "
           f"(per page {min(milliseconds):.2f}/{statistics.median(milliseconds):.2f}/{max(milliseconds):.2f} ms), "
-          f"write {write_seconds:.2f} s, {sum(report['bytes'].values())} bytes (+ style {report['style_bytes']} bytes)")
+          f"write {write_seconds:.2f} s, {sum(report['bytes'].values())} bytes (+ style {report['style_bytes']} and script {report['script_bytes']} bytes)")
     return 0
 
 

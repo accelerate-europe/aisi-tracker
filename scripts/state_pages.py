@@ -14,15 +14,17 @@ from bs4 import BeautifulSoup
 if __package__:
     from .agent_files import PUBLIC_URL, STATE_PAGE, api_root, image_alt_text, share_tags, state_page
     from .display import has_card
-    from .method_copy import METHOD_TITLE, THEME_SCRIPT, page_heading
+    from .method_copy import METHOD_TITLE, page_heading
     from .summaries import long_date
 else:
     from agent_files import PUBLIC_URL, STATE_PAGE, api_root, image_alt_text, share_tags, state_page
     from display import has_card
-    from method_copy import METHOD_TITLE, THEME_SCRIPT, page_heading
+    from method_copy import METHOD_TITLE, page_heading
     from summaries import long_date
 
 STYLE = posixpath.join(posixpath.dirname(STATE_PAGE), "style.css")
+SCRIPT = posixpath.join(posixpath.dirname(STATE_PAGE), "state.js")
+SHARED_SCRIPT = ("  // shared-script:start\n", "  // shared-script:end\n")  # the marks in site/index.html's script
 DEPTH = "../" * STATE_PAGE.count("/")
 # GB and DE have an institute card (established, and below it), PL is European with None identified and a closest body,
 # GH is outside Europe with no tracker card.
@@ -63,6 +65,17 @@ def state_style(site_source: str) -> str:
     return css + STATE_STYLE
 
 
+def state_script(site_source: str) -> str:
+    """The state pages' script: the part of the tracker's own script that needs only a page's markup (theme toggle,
+    tips, citation lists), copied whole between its two marks, so the behaviour has one home."""
+    start, end = SHARED_SCRIPT
+    if site_source.count(start) != 1 or site_source.count(end) != 1:
+        raise ValueError("the site script must mark its shared part once (shared-script:start, shared-script:end)")
+    shared = site_source[site_source.index(start) + len(start):site_source.index(end)]
+    shared = re.sub(r"^[ \t]*//.*\n", "", shared, flags=re.M)  # whole-line comments only
+    return "(function () {\n" + shared + "})();\n"
+
+
 def fix_depth(fragment_html: str) -> str:
     """Keep local anchors local; other root-page links go back to the tracker."""
     fragment = BeautifulSoup(fragment_html, "html.parser")
@@ -83,26 +96,15 @@ def fix_depth(fragment_html: str) -> str:
 
 
 def static_fragment(fragment_html: str, *, drop_id: bool = False) -> str:
-    """Inherited links open in place without the main page's new-tab script or description."""
+    """A fragment of the rendered tracker page, with its links made relative to a state page. Links keep their saved
+    form (a link that leaves the site opens in a new tab and says so), as on the tracker's own saved page."""
     fragment = BeautifulSoup(fragment_html, "html.parser")
     if drop_id:
         fragment.find(True).attrs.pop("id", None)
-    for link in fragment.select("a"):
-        described = link.get("aria-describedby", "").split()
-        if link.has_attr("data-ext") or "opens-new-tab" in described:
-            for attribute in ("data-ext", "target", "rel"):
-                link.attrs.pop(attribute, None)
-            described = [target for target in described if target != "opens-new-tab"]
-            if described:
-                link["aria-describedby"] = " ".join(described)
-            else:
-                link.attrs.pop("aria-describedby", None)
-            if link.has_attr("aria-label"):
-                link["aria-label"] = link["aria-label"].removesuffix(", opens in a new tab")
     return fix_depth(str(fragment))
 
 
-def render_state_page(published: dict, record_id: str, rendered: dict, site_source: str, style_url: str, *, topbar: str, footer: str, citation: str) -> str:
+def render_state_page(published: dict, record_id: str, rendered: dict, site_source: str, style_url: str, *, topbar: str, footer: str, citation: str, script_url: str = "state.js") -> str:
     """A complete state record with the main page's rendered frame and citation."""
     dataset = published["dataset"]
     record = next(j for j in published["jurisdictions"] if j["id"] == record_id)
@@ -158,7 +160,8 @@ def render_state_page(published: dict, record_id: str, rendered: dict, site_sour
         + static_fragment(citation)
         + '</div></main>'
         + static_fragment(footer)
-        + THEME_SCRIPT
+        + '<span id="opens-new-tab" hidden>opens in a new tab</span>'
+        f'<script src="{html.escape(script_url, quote=True)}" defer></script>'
         + PRINT_SCRIPT
         + '</body></html>\n'
     )
@@ -172,14 +175,17 @@ def write_state_pages(dist: Path, rendered: dict[str, dict], site_source: str, *
     style_path.parent.mkdir(parents=True, exist_ok=True)
     style_path.write_bytes(style)
     style_url = posixpath.relpath(STYLE, posixpath.dirname(STATE_PAGE)) + f"?v={hashlib.sha256(style).hexdigest()[:10]}"
+    script = state_script(site_source).encode("utf-8")
+    (dist / SCRIPT).write_bytes(script)
+    script_url = posixpath.relpath(SCRIPT, posixpath.dirname(STATE_PAGE)) + f"?v={hashlib.sha256(script).hexdigest()[:10]}"
     sizes = {}
     for record_id, card in rendered.items():
         path = state_page(record_id)
-        page = render_state_page(published, record_id, card, site_source, style_url, topbar=topbar, footer=footer, citation=citation).encode("utf-8")
+        page = render_state_page(published, record_id, card, site_source, style_url, topbar=topbar, footer=footer, citation=citation, script_url=script_url).encode("utf-8")
         (dist / path).parent.mkdir(parents=True, exist_ok=True)
         (dist / path).write_bytes(page)
         sizes[path] = len(page)
-    return {"pages": len(sizes), "bytes": sizes, "style_bytes": len(style)}
+    return {"pages": len(sizes), "bytes": sizes, "style_bytes": len(style), "script_bytes": len(script)}
 
 
 if __name__ == "__main__":

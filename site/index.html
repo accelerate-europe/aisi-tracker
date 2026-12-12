@@ -1435,6 +1435,9 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     scrollTarget(anchorTarget(t));
   })();
 
+  // Shared part, to the closing mark below: the theme toggle, tips, citation lists and the helpers they need. It reads only the
+  // page's own markup, never the data, so scripts/state_pages.py copies it whole into the state pages' script (state_script).
+  // shared-script:start
   function $(id) { return document.getElementById(id); }
   function barsBottom() {
     var b = document.querySelector(".secnav").getBoundingClientRect().bottom;
@@ -1901,6 +1904,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     });
   }
   // Display names omit status suffixes and disambiguate shared names with the country. State-first identities use the base name. Tight places use the recorded short form, with the full name on hover.
+  // shared-script:end
   var DISPLAY_NAME = {}, INSTITUTE_NAMES = {};
   function baseInstituteName(i) { return INSTITUTE_NAMES[i.id].base; }
   function nameInstitutes(names) {
@@ -2930,7 +2934,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     return { m: m, S: S, I: I, J: J, SOURCE_BY_URL: SOURCE_BY_URL };
   }
   // The build's state-page render (?prerender-states, scripts/prerender.py): each record as the long page saves its card, with the
-  // same passes over it, and every quote's body filled so the static page holds it. window.renderState(id) returns its HTML, its
+  // same passes over it, and every quote's body filled so the static page holds it. Links and citations keep their saved form: the page's script (the shared part above) shows their tips. window.renderState(id) returns its HTML, its
   // status label and mark, correction address and whether it is a mini card (whose page wraps it in "cards minis").
   function renderStates(d) {
     var R = recordSetup(d), box = el("div", "cards"); $("entries").appendChild(box); // attached, so citation glue measures in the page's own styles
@@ -2948,14 +2952,6 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       }
       var top = card.querySelector(":scope > .top"); if (top) top.remove();
       card.removeAttribute("aria-labelledby"); // state_pages.py names the record from the page's h1.
-      [].forEach.call(card.querySelectorAll("a.cn"), function (a) { ["data-tip", "data-tip-sub", "data-tip-ext"].forEach(function (n) { a.removeAttribute(n); }); });
-      // The static page has no script to open new tabs: its links open in place and say nothing else.
-      [].forEach.call(card.querySelectorAll("a[data-ext]"), function (a) {
-        ["data-ext", "target", "rel"].forEach(function (n) { a.removeAttribute(n); });
-        var label = a.getAttribute("aria-label"), described = (a.getAttribute("aria-describedby") || "").replace(/\s*\bopens-new-tab\b/, "").trim();
-        if (label) a.setAttribute("aria-label", label.replace(/, opens in a new tab$/, ""));
-        if (described) a.setAttribute("aria-describedby", described); else a.removeAttribute("aria-describedby");
-      });
       return { html: card.outerHTML, status: LABEL[j.status], statusHtml: statusMark(j.status).outerHTML, correctionHref: correctionLink(j, R.m).href, minis: box.classList.contains("minis") };
     };
     ROOT.setAttribute("data-states-ready", "");

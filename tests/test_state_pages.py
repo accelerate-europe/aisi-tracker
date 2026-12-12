@@ -25,7 +25,16 @@ SITE_SOURCE = '''<!doctype html><html><head><title>Tracker</title>
 .quoted { src: url("assets/fonts/quoted.woff2"); }
 .single { src: url('assets/fonts/single.woff2'); }
 .remote { background: url(https://example.org/image.svg); }
-</style></head><body><h1>Tracker heading</h1></body></html>'''
+</style></head><body><h1>Tracker heading</h1><script>
+(function () {
+  var before = 1;
+  // shared-script:start
+  // A whole-line comment is dropped.
+  function $(id) { return document.getElementById(id); } // kept
+  // shared-script:end
+  var after = 2;
+})();
+</script></body></html>'''
 
 
 def render_record(record, *, state=True, sources=False):
@@ -240,7 +249,7 @@ def test_state_footer_is_rendered_root_footer_at_state_depth(published_state, re
 
 
 @pytest.mark.parametrize("data_ext", [True, False])
-def test_inherited_fragments_remove_script_only_new_tab_attributes(published_state, page_parts, data_ext):
+def test_inherited_fragments_keep_their_saved_new_tab_form(published_state, page_parts, data_ext):
     record, = published_state["jurisdictions"]
     parts = {}
     for name, fragment in page_parts.items():
@@ -259,9 +268,11 @@ def test_inherited_fragments_remove_script_only_new_tab_attributes(published_sta
     page = BeautifulSoup(state_pages.render_state_page(
         published_state, "GB", render_record(record), SITE_SOURCE, "style.css", **parts,
     ), "html.parser")
-    assert not page.select('[data-ext], [target], [rel="noopener"], [aria-describedby~="opens-new-tab"]')
-    assert not page.select('[aria-label$="opens in a new tab"]')
-    assert page.select_one("footer a.wordmark")["aria-describedby"] == "licence-note"
+    # A link that leaves the site keeps the tracker's saved form, and the description it points to is on the page.
+    described = page.select('[aria-describedby~="opens-new-tab"]')
+    assert described and len(page.select("#opens-new-tab")) == 1
+    assert len(page.select('[data-ext][target="_blank"][rel="noopener"]')) == (len(described) if data_ext else 0)
+    assert page.select_one("footer a.wordmark")["aria-describedby"] == "licence-note opens-new-tab"
 
 
 @pytest.mark.parametrize(("kind", "europe", "status", "anchor"), [
@@ -305,9 +316,13 @@ def test_write_state_pages_sizes_and_shared_style(tmp_path, published_state, pag
     style = (tmp_path / state_pages.STYLE).read_bytes()
     path = agent_files.state_page("GB")
     page = (tmp_path / path).read_bytes()
-    assert report == {"pages": 1, "bytes": {path: len(page)}, "style_bytes": len(style)}
+    script = (tmp_path / state_pages.SCRIPT).read_bytes()
+    assert report == {"pages": 1, "bytes": {path: len(page)}, "style_bytes": len(style), "script_bytes": len(script)}
+    # The script is the tracker script's shared part alone, between its marks.
+    assert script.decode() == "(function () {\n  function $(id) { return document.getElementById(id); } // kept\n})();\n"
     soup = BeautifulSoup(page, "html.parser")
     assert soup.select_one('link[rel="stylesheet"]')["href"] == "style.css?v=" + hashlib.sha256(style).hexdigest()[:10]
+    assert soup.select_one("body > script[src]")["src"] == "state.js?v=" + hashlib.sha256(script).hexdigest()[:10]
 
 
 @pytest.mark.parametrize("status", ["none_identified", "established"])
@@ -390,7 +405,7 @@ def test_prerender_defaults_to_every_record(monkeypatch, tmp_path, published_sta
 
     def write(*args, **kwargs):
         inherited.append(kwargs)
-        return {"pages": 0, "bytes": {}, "style_bytes": 0}
+        return {"pages": 0, "bytes": {}, "style_bytes": 0, "script_bytes": 0}
 
     monkeypatch.setattr(sys, "argv", ["prerender.py", "--dist", str(tmp_path)] + (["--state-pages", mode] if mode else []))
     monkeypatch.setattr(prerender, "find_chrome", lambda: "fixture-chrome")
