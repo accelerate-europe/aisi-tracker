@@ -2034,7 +2034,7 @@ def check_source_alignment(html: str, data: dict) -> list[str]:
     soup = BeautifulSoup(html, "html.parser")
     sources = {source["id"]: source for source in data["sources"]}
     publishers = [source.get("publisher") for source in data["sources"]]
-    states = {j["id"]: j["name"] for j in data.get("jurisdictions", [])}
+    states = {j["id"]: j["name"] for j in data.get("jurisdictions", []) if j.get("name")}
     errors = []
     if soup.select(".orig, .title-en"):
         errors.append("translations: original names and translated titles must not have a second visible line or bracketed span")
@@ -3811,7 +3811,7 @@ def check_figures_row(soup, data: dict) -> list[str]:
             errors.append(f"{label} figure {figure!r} differs from the data's typical range {expected!r}")
         top = rows[-1]
         want = page_currency(f"{FIGURES_TEXT[label]} {name(top[2])} {lower(top[3])}.")
-        text = words(tile.select_one("span"))
+        text = words(tile.select_one(":scope > span"))  # the caption, not a span inside the figure
         if text != want:
             errors.append(f"{label} figure text {text!r}, expected {want!r}")
         values = ", ".join(f"{name(r[2])} {lower(r[3])}" for r in rows)

@@ -341,7 +341,7 @@ a.ico::before { position: static; transform: none; min-height: 0; }
 .secnav a { font: var(--type-label); display: inline-flex; align-items: first baseline; min-height: var(--hit); flex: none; color: var(--muted); text-decoration-line: none; padding-block: var(--sp-1); }
 .secnav a:focus-visible, .secnav a.active { color: var(--ink); text-decoration-line: none; }
 @media (hover: hover) { .secnav a:hover { color: var(--ink); text-decoration-line: none; } }
-.ext-tail, .date-text { white-space: nowrap; }
+.ext-tail, .date-text, .digit-run { white-space: nowrap; }
 .ext-tail::after { --external-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 8 8 2M2 2h6v6' fill='none' stroke='black' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); content: ""; display: inline-block; width: .65em; height: .65em; margin-inline-start: .2em; color: var(--muted); background-color: currentColor; -webkit-mask: var(--external-arrow) center/contain no-repeat; mask: var(--external-arrow) center/contain no-repeat; }
 @media (forced-colors: active) { .ext-tail::after { forced-color-adjust: none; background-color: LinkText; } #tip .ext-tail::after { background-color: CanvasText; } }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -1761,15 +1761,16 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // and new-tab external links, whether drawn at load or later (a record, a Functions panel, a quote fold).
   function enhance(root) { glossify(root, GLOSSARY); glueYears(root); glueCitations(root); instantTips(root); externalLinks(root); listRoles(root); }
   // A span of years or other hyphenated digits ("2025-26", "2024–2028") never breaks at its hyphen: browsers break after one even
-  // between digits, and a non-breaking hyphen would change the text a reader copies or searches. The text stays; a no-wrap span holds it.
+  // between digits, and a non-breaking hyphen would change the text a reader copies or searches. The text stays; a no-wrap span holds it
+  // (.digit-run, its own class: .date-text marks a date the page wrote). Citation numbers and drawings are left alone.
   function glueYears(root) {
-    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { return /\d[-\u2013]\d/.test(n.nodeValue) && !n.parentNode.closest("script, style, option, textarea, .date-text") ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; } });
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { return /\d[-\u2013]\d/.test(n.nodeValue) && !n.parentNode.closest("script, style, option, textarea, svg, .cites, .date-text, .digit-run") ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; } });
     var nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
     nodes.forEach(function (n) {
       var t = n.nodeValue, re = /\b\d+(?:[-\u2013]\d+)+\b/g, last = 0, m, frag = null;
       while ((m = re.exec(t))) {
         frag = frag || document.createDocumentFragment();
-        frag.appendChild(document.createTextNode(t.slice(last, m.index))); frag.appendChild(el("span", "date-text", m[0])); last = m.index + m[0].length;
+        frag.appendChild(document.createTextNode(t.slice(last, m.index))); frag.appendChild(el("span", "digit-run", m[0])); last = m.index + m[0].length;
       }
       if (frag) { frag.appendChild(document.createTextNode(t.slice(last))); n.parentNode.replaceChild(frag, n); }
     });
@@ -2492,7 +2493,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       if (item && item !== parent && parent.contains(item)) { item.appendChild(cites); parent = item; }
       var host = text.parentElement;
       if (host !== parent && parent.contains(host) && !host.closest("a, abbr") && getComputedStyle(host).fontSize !== getComputedStyle(parent).fontSize) { host.appendChild(cites); parent = host; }
-      var range = document.createRange(), atomic = text.parentElement.closest("abbr, a, strong, .missing, .smark, .date-text, .per-person");
+      var range = document.createRange(), atomic = text.parentElement.closest("abbr, a, strong, .missing, .smark, .date-text, .digit-run, .per-person");
       if (atomic && atomic !== parent && parent.contains(atomic)) range.setStartBefore(atomic); else range.setStart(text, match.index);
       range.setEndBefore(cites);
       var glue = el("span", "cite-glue"); glue.appendChild(range.extractContents());

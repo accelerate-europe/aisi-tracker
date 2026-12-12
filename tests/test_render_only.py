@@ -891,7 +891,8 @@ def test_all_real_funding_disclosures_separate_native_figures_from_source_statem
         line = [page_currency(q) for q in no_rate + record["display"]["native_qualifiers"]] + ([record["as_of"]] if record.get("as_of") else []) + [record.get("confidence") or ""]
         assert tree_text(native) == shown + " " + " · ".join(line)
         metadata = [child for child in tree["children"] if "funding-metadata" in child["className"].split()]
-        assert len(metadata) == bool(record.get("notes")) and all(page_currency(record["notes"]) in tree_text(m) for m in metadata)
+        # Notes are prose(): currency symbols, and a date keeps to one line.
+        assert len(metadata) == bool(record.get("notes")) and all(page_currency(record["notes"]) in tree_text(m).replace("\u00a0", " ") for m in metadata)
         statements = [child for child in tree["children"] if child["className"] == "more quiet source-statement"]
         normalised = record.get("description", "")
         for symbol, currency in (("£", "GBP"), ("¥", "JPY"), ("S$", "SGD"), ("€", "EUR"), ("₩", "KRW")):
@@ -1003,6 +1004,7 @@ function info(text,id){notes[id]=text;return el('button');}
         + "const d={institutes:" + json.dumps(institutes) + "};\n"
         + "const m={display:{counts:{budget:" + json.dumps(budget) + "}}};\n"
         + next(line for line in source.splitlines() if line.startswith("  var NOT_COMPARED_WORDS = ")) + "\n"
+        + next(line for line in source.splitlines() if line.startswith("  var STATE_SHORT = ")) + "\n"
         + block
         + "\nconsole.log(JSON.stringify(notes['figures-scope']));"
     )
