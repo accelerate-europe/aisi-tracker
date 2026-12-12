@@ -138,9 +138,9 @@ def live_data(rows=None):
 
 
 # Hand-worked from live_rows (euro amounts the records state, so three figures and no ~): budgets but the highest run 5,993,971 to 8,849,690 (a ceiling, so up): EUR 6-9m; staff 29 to 38.
-BUDGET_NOTE = ("Published by 5 of the 7 established institutes: Australia EUR 5.99m, Canada EUR 6.33m, Korea EUR 8.02m, US up to EUR 8.85m, UK EUR 105m."
+BUDGET_NOTE = ("Published by 5 of the 7 established state institutes: Australia EUR 5.99m, Canada EUR 6.33m, Korea EUR 8.02m, US up to EUR 8.85m, UK EUR 105m."
                " Japan's budget is an amount for another period, so it is not compared.")
-STAFF_NOTE = "Published by 5 of the 7 established institutes: Australia 29, Japan 31, US 34, Korea 38, UK 243."
+STAFF_NOTE = "Published by 5 of the 7 established state institutes: Australia 29, Japan 31, US 34, Korea 38, UK 243."
 
 
 def figures_row(budget="EUR 6–9m", staff="29–38", budget_note=BUDGET_NOTE, staff_note=STAFF_NOTE, budget_top="UK EUR 105m.", staff_top="UK 243."):
