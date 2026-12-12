@@ -29952,7 +29952,7 @@
           },
           {
             "date": "2026-12-12",
-            "scope": "Post-release news re-check from 9 December 2026: the institute's blog (newest 10 December) and research page (newest 2 December), GOV.UK news of the institute (newest 10 December), written question 49925 and the record of the Commons committee's report HC 689. Added one output: the first versions of three voluntary technical best practices for frontier AI developers, on monitoring, transparency on AI research and development automation, and risk documentation, published on 10 December for discussion; the blog post and the three documents were read. A government press release of the same day says they were published ahead of the G20 summit, and a written answer of 9 December says the best practices are voluntary. No government response to HC 689 was found; the committee's record gives 18 January 2027 as its due date. The post of 7 December calls three studies on how AI influences people the institute's, two on persuasion and one on human-AI relationships; they are papers by named authors, and whether the post gives the institute credit for them is left for review, with a fourth linked paper unread. Written statements from 9 December were read only in part, and DSIT and No. 10 news beyond GOV.UK's listing for the institute were not opened. Partial check, not a full record re-check."
+            "scope": "Post-release news re-check from 9 December 2026: the institute's blog (newest 10 December) and research page (newest 2 December), GOV.UK news of the institute (newest 10 December), written question 49925 and the record of the Commons committee's report HC 689. Added one output: the first versions of three voluntary technical best practices for frontier AI developers, on monitoring, transparency on AI research and development automation, and risk documentation, published on 10 December for discussion; the blog post and the three documents were read. A government press release of the same day says they were published ahead of the G20 summit, and a written answer of 9 December says the best practices are voluntary. No government response to HC 689 was found; the committee's record gives 18 January 2027 as its due date. The post of 7 December calls three studies on how AI influences people the institute's, two on persuasion and one on human-AI relationships; they are papers by named authors, and whether the post gives the institute credit for them is left for review, with a fourth linked paper, a 2025 study already in the record, not reopened. Written statements from 9 December were read only in part, and DSIT and No. 10 news beyond GOV.UK's listing for the institute were not opened. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -32794,7 +32794,7 @@
           },
           {
             "date": "2026-12-12",
-            "scope": "Post-release news re-check from 9 December 2026: SGDSN's publications (newest 7 December), its page and press release on INESIA's day on AI evaluation and security of 7 December, the six reports published that day, and the pages of PEReN, ANSSI and CNIL on it. Recorded: the director presented that day, the cooperation with the AI developer Mistral AI that the Secretary-General announced, and one report as an output, on evaluating AI in cybersecurity, which says it describes work conducted within INESIA. Five more documents of that day are not recorded and are left for review: a report by PEReN and ANSSI on the cyber skills of AI agents in Capture The Flag challenges, which says only that it contributes to an ambition France pursues through INESIA, a narrative audit by VIGINUM, a service of SGDSN that is not one of the recorded member bodies, a work-in-progress report on refusal, headed INESIA, by one author affiliated with INESIA at SGDSN, and the reports on the PANAME library (ANSSI, Inria and PEReN with CNIL) and the TrackLLM observatory (Inria and PEReN). An overview document of that day, read only in part, and the evaluation platform EVA it describes are not recorded either. The press release places the director under the Secretary-General's authority and says the day served to announce the institute's structuring, without saying what that consists of; it does not mention DGE, and the recorded reporting line is unchanged. The press release names reports in four domains; none on nuclear, radiological, biological, chemical and explosive risks was found. No appointment act for the director was found. DGE's press page and a paper on PANAME were not read. Partial check, not a full record re-check."
+            "scope": "Post-release news re-check from 9 December 2026: SGDSN's publications (newest 7 December), its page and press release on INESIA's day on AI evaluation and security of 7 December, the six reports published that day, and the pages of PEReN, ANSSI and CNIL on it. Recorded: the director presented that day, the cooperation with the AI developer Mistral AI that the Secretary-General announced, and one report as an output, on evaluating AI in cybersecurity, which says it describes work conducted within INESIA. Five more documents of that day are not recorded and are left for review: a report by PEReN and ANSSI on the cyber skills of AI agents in Capture The Flag challenges, which says only that it contributes to an ambition France pursues through INESIA, a narrative audit by VIGINUM, a service of SGDSN that is not one of the recorded member bodies, although the roadmap announcement reports joint work by VIGINUM and PEReN, a work-in-progress report on refusal, headed INESIA, by one author affiliated with INESIA at SGDSN, and the reports on the PANAME library (ANSSI, Inria and PEReN with CNIL) and the TrackLLM observatory (Inria and PEReN). An overview document of that day, read only in part, and the evaluation platform EVA it describes are not recorded either. The press release places the director under the Secretary-General's authority and says the day served to announce the institute's structuring, without saying what that consists of; it quotes DGE's Director-General but says nothing of a role for DGE in steering the institute, and the recorded reporting line is unchanged. The press release names reports in four domains; none on nuclear, radiological, biological, chemical and explosive risks was found. No appointment act for the director was found. DGE's press page and a paper on PANAME were not read. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -32861,7 +32861,7 @@
         "fr-commission-ia-report-2026",
         "r3-gb-network-best-practice-release"
       ],
-      "notes": "The 2026-27 roadmap was announced on 12 February 2026; SGDSN's press release of 7 December 2026 says it was adopted in January 2026. The roadmap announcement credits joint testing exercises on advanced AI models, published in July 2025, to Inria, the LNE and PEReN rather than to INESIA. The cybersecurity report of 7 December 2026 describes evaluations by ANSSI, Inria and PEReN as work conducted within INESIA.\n\nOn 10 November 2026 the French presidency announced the handover of the report of the expert commission on generative AI and vulnerabilities; the report recommends strengthening INESIA's mandate and resources, with lasting funding and recruitment of experts. These are recommendations.",
+      "notes": "The 2026-27 roadmap was announced on 12 February 2026; SGDSN's press release of 7 December 2026 says it was adopted in January 2026. The roadmap announcement says Inria, the LNE and PEReN carried out joint testing exercises on advanced AI models, with results published in July 2025. The cybersecurity report of 7 December 2026 describes evaluations by ANSSI, Inria and PEReN as work conducted within INESIA.\n\nOn 10 November 2026 the French presidency announced the handover of the report of the expert commission on generative AI and vulnerabilities; the report recommends strengthening INESIA's mandate and resources, with lasting funding and recruitment of experts. These are recommendations.",
       "mandate_short": "Analysing systemic risks to national security, supporting the implementation of AI regulation and evaluating AI models.",
       "legal_basis": {
         "type": "administrative",
@@ -52071,6 +52071,13 @@
               },
               "credit",
               "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "notes"
             ]
           ],
           "accessed": "2026-10-17",
@@ -59551,6 +59558,13 @@
                 "lineage": "cybersecurity-evaluation-2026"
               },
               "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "notes"
             ]
           ],
           "accessed": "2026-12-12"
@@ -138544,6 +138558,17 @@
                 "lineage": "technical-best-practices-2026"
               },
               "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "attribution_note"
             ]
           ],
           "accessed": "2026-12-12"
@@ -138622,6 +138647,17 @@
                 "lineage": "technical-best-practices-2026"
               },
               "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "attribution_note"
             ]
           ],
           "accessed": "2026-12-12"
@@ -138700,6 +138736,17 @@
                 "lineage": "technical-best-practices-2026"
               },
               "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "attribution_note"
             ]
           ],
           "accessed": "2026-12-12"
