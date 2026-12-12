@@ -30010,6 +30010,10 @@
           },
           {
             "date": "2026-12-12",
+            "scope": "Post-release news re-check from 9 December 2026: the institute's blog (newest 10 December) and research page (newest 2 December), GOV.UK news of the institute (newest 10 December), written question 49925 and the record of the Commons committee's report HC 689. Added one output: the first versions of three voluntary technical best practices for frontier AI developers, on monitoring, transparency on AI research and development automation, and risk documentation, published on 10 December for discussion; the blog post and the three documents were read. A government press release of the same day says they were published ahead of the G20 summit, and a written answer of 9 December says the best practices are voluntary. No government response to HC 689 was found; the committee's record gives 18 January 2027 as its due date. The post of 7 December calls three studies on how AI influences people the institute's, two on persuasion and one on human-AI relationships; they are papers by named authors, and whether the post gives the institute credit for them is left for review, with a fourth linked paper, a 2025 study already in the record, not reopened. Written statements from 9 December were read only in part, and DSIT and No. 10 news beyond GOV.UK's listing for the institute were not opened. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-12",
             "scope": "Mandate line re-bound to government texts: the policy paper Introducing the AI Safety Institute (its first core function, developing and conducting evaluations on advanced AI systems) and the February 2025 renaming release (the focus on serious AI risks with security implications, and assessing the risks posed by frontier AI); the institute's About page no longer supports it. Partial check, not a full record re-check."
           }
         ],
@@ -30194,6 +30198,10 @@
         "gb-primer-monitorability-2026",
         "gb-human-influence-blog-2026",
         "gb-open-weight-cyber-ranges-blog-2026",
+        "gb-technical-best-practices-blog-2026",
+        "gb-technical-best-practice-monitoring-2026",
+        "gb-technical-best-practice-transparency-2026",
+        "gb-technical-best-practice-risk-documentation-2026",
         "gb-blog-trends-findings-2025",
         "gb-blog-research-agenda-2025",
         "gb-blog-inspect-2024",
@@ -31826,6 +31834,29 @@
             "model_testing",
             "evaluation_methods"
           ]
+        },
+        {
+          "date": "2026-12-10",
+          "type": "guidance",
+          "title": "Towards safer frontier AI development: our first technical best practices",
+          "source_ids": [
+            "gb-technical-best-practices-blog-2026",
+            "gb-technical-best-practice-monitoring-2026",
+            "gb-technical-best-practice-transparency-2026",
+            "gb-technical-best-practice-risk-documentation-2026"
+          ],
+          "lineage": "technical-best-practices-2026",
+          "attribution": "own_publication",
+          "attribution_note": "The institute's blog post of 10 December 2026 says it is publishing the first versions of three technical best practices for frontier AI development, as documents for discussion; each of the three documents says it is published by the UK AI Security Institute.",
+          "qualifies_as": "none",
+          "qualification_note": "Guidance for AI developers, published as documents for discussion.",
+          "credit": {
+            "institute_id": "gb-aisi",
+            "date": "2026-12-10"
+          },
+          "functions": [
+            "standards_guidance"
+          ]
         }
       ],
       "head": {
@@ -32823,6 +32854,10 @@
           {
             "date": "2026-12-09",
             "scope": "Post-release news re-check from 5 December 2026: SGDSN's publications (newest 27 October) and INESIA page, DGE press (newest 7 December), DINUM news and press (newest 8 December) and the news of the member bodies PEReN and ANSSI. Their pages of 7 December report that, at INESIA's day on AI evaluation and security, the institute presented its first technical reports in four domains and evaluation tools, introduced a new director and announced cooperation with the AI developer Mistral AI. The reports themselves were not found, and no SGDSN listing showed anything newer than 27 October. None of this is recorded yet; it is left for a follow-up check. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-12",
+            "scope": "Post-release news re-check from 9 December 2026: SGDSN's publications (newest 7 December), its page and press release on INESIA's day on AI evaluation and security of 7 December, the six reports published that day, and the pages of PEReN, ANSSI and CNIL on it. Recorded: the director presented that day, the cooperation with the AI developer Mistral AI that the Secretary-General announced, and one report as an output, on evaluating AI in cybersecurity, which says it describes work conducted within INESIA. Five more documents of that day are not recorded and are left for review: a report by PEReN and ANSSI on the cyber skills of AI agents in Capture The Flag challenges, which says only that it contributes to an ambition France pursues through INESIA, a narrative audit by VIGINUM, a service of SGDSN that is not one of the recorded member bodies, although the roadmap announcement reports joint work by VIGINUM and PEReN, a work-in-progress report on refusal, headed INESIA, by one author affiliated with INESIA at SGDSN, and the reports on the PANAME library (ANSSI, Inria and PEReN with CNIL) and the TrackLLM observatory (Inria and PEReN). An overview document of that day, read only in part, and the evaluation platform EVA it describes are not recorded either. The press release places the director under the Secretary-General's authority and says the day served to announce the institute's structuring, without saying what that consists of; it quotes DGE's Director-General but says nothing of a role for DGE in steering the institute, and the recorded reporting line is unchanged. The press release names reports in four domains; none on nuclear, radiological, biological, chemical and explosive risks was found. No appointment act for the director was found. DGE's press page and a paper on PANAME were not read. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -32879,13 +32914,17 @@
         "gb-joint-testing",
         "r4-fr-inria-evaluation-funding",
         "fr-sgdsn-aisi",
+        "fr-sgdsn-inesia-press-release-2026-12",
+        "fr-sgdsn-inesia-press-release-en-2026-12",
+        "fr-sgdsn-cybersecurity-evaluation-2026",
+        "fr-sgdsn-cybersecurity-evaluation-report-2026",
         "j7-fr-inria-about",
         "fr-anssi-agence",
         "fr-elysee-commission-ia-2026",
         "fr-commission-ia-report-2026",
         "r3-gb-network-best-practice-release"
       ],
-      "notes": "Adopted a 2026-27 roadmap in Feb 2026. Other French testing work is credited to Inria, LNE and PEReN rather than to INESIA.\n\nOn 10 November 2026 the French presidency announced the handover of the report of the expert commission on generative AI and vulnerabilities; the report recommends strengthening INESIA's mandate and resources, with lasting funding and recruitment of experts. These are recommendations.",
+      "notes": "The 2026-27 roadmap was announced on 12 February 2026; SGDSN's press release of 7 December 2026 says it was adopted in January 2026. The roadmap announcement says Inria, the LNE and PEReN carried out joint testing exercises on advanced AI models, with results published in July 2025. The cybersecurity report of 7 December 2026 describes evaluations by ANSSI, Inria and PEReN as work conducted within INESIA.\n\nOn 10 November 2026 the French presidency announced the handover of the report of the expert commission on generative AI and vulnerabilities; the report recommends strengthening INESIA's mandate and resources, with lasting funding and recruitment of experts. These are recommendations.",
       "mandate_short": "Analysing systemic risks to national security, supporting the implementation of AI regulation and evaluating AI models.",
       "legal_basis": {
         "type": "administrative",
@@ -32990,6 +33029,28 @@
             "evaluation_methods",
             "international_cooperation"
           ]
+        },
+        {
+          "title": "Evaluating AI in cybersecurity",
+          "date": "2026-12-07",
+          "type": "evaluation",
+          "source_ids": [
+            "fr-sgdsn-cybersecurity-evaluation-2026",
+            "fr-sgdsn-cybersecurity-evaluation-report-2026",
+            "fr-sgdsn-inesia-press-release-2026-12"
+          ],
+          "lineage": "cybersecurity-evaluation-2026",
+          "attribution": "own_publication",
+          "attribution_note": "SGDSN published the report on 7 December 2026 under the INESIA label; the report says it describes the work conducted within INESIA, and its page says ANSSI, Inria and PEReN evaluated AI systems, with CEA-List contributing to the hardware study.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Reports controlled tests and case studies of AI systems in cybersecurity, such as an AI agent starting all five fans on a replica of a road-tunnel ventilation system.",
+          "credit": {
+            "institute_id": "fr-inesia",
+            "date": "2026-12-07"
+          },
+          "functions": [
+            "model_testing"
+          ]
         }
       ],
       "agreements": [
@@ -33007,11 +33068,30 @@
           "domestic_interagency": false,
           "id": "agreements-bfab34c6f4f75378ac068793ab21054a",
           "news": "The French and German governments agree to deepen their cooperation on AI safety and security through future work between their two institutes."
+        },
+        {
+          "counterparty_type": "developer",
+          "counterparty": "Mistral AI",
+          "state": "announced",
+          "date": "2026-12-07",
+          "scope": "The Secretary-General for Defence and National Security announced a cooperation between INESIA and Mistral AI, to grow in steps: joint work on independent third-party evaluation, earlier access to the models, then evaluation within their development cycle. No signed text was found.",
+          "source_ids": [
+            "fr-sgdsn-inesia-press-release-2026-12",
+            "fr-sgdsn-inesia-press-release-en-2026-12"
+          ],
+          "participation": "institute_party",
+          "domestic_interagency": false,
+          "id": "agreements-9a5b2d923ae94d0183ade73993003792",
+          "news": "The head of the government's defence and national security secretariat says the institute and the AI developer Mistral AI will cooperate, starting with joint work on independent evaluation."
         }
       ],
       "head": {
-        "state": "not_published",
-        "notes": "Searched the DGE founding announcement, the current roadmap announcement and French and English leadership queries on 19 October 2026 for a named top executive. The SGDSN roadmap PDF and its one alternative copy were blocked."
+        "state": "stated",
+        "person_id": "people-90acfa8557cd4057be6d430fc974c98b",
+        "source_ids": [
+          "fr-sgdsn-inesia-press-release-2026-12",
+          "fr-sgdsn-inesia-press-release-en-2026-12"
+        ]
       },
       "reports_to": {
         "state": "stated",
@@ -33281,6 +33361,20 @@
             "fix-output-fr-inesia-evaluation-prioritisation-guidance"
           ]
         }
+      ],
+      "people": [
+        {
+          "name": "Guillaume Chelius",
+          "role": "Director",
+          "source_ids": [
+            "fr-sgdsn-inesia-press-release-2026-12",
+            "fr-sgdsn-inesia-press-release-en-2026-12"
+          ],
+          "confidence": "high",
+          "title_status": "published",
+          "id": "people-90acfa8557cd4057be6d430fc974c98b",
+          "notes": "Presented as the institute's new director on 7 December 2026, under the authority of the Secretary-General for Defence and National Security; no appointment act or start date was found."
+        }
       ]
     },
     {
@@ -33439,6 +33533,10 @@
           {
             "date": "2026-12-09",
             "scope": "Post-release news re-check from 5 December 2026: BSI's AISI page (newest item 1 November), BSI short news (newest 8 December), BMDS press (newest 3 December) and the federal government's undated questions and answers on AI, read through a text copy, which, as recorded, put the institute's supervision jointly with the interior and digital ministries. BSI's press release list was empty and the interior ministry's press pages could not be read. No new output, agreement or act on the institute was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-12",
+            "scope": "Post-release news re-check from 9 December 2026: BSI's AISI page (publications to 27 November, already recorded), BSI's digest of current AI security topics for November 2026 (undated, newest item 30 November), BMDS press (newest 10 December) and the interior ministry's home page (newest 9 December). The digest names ZITiS, with BSI and the Federal Network Agency, as forming the institute's operational core, while BSI's AISI page names only BSI and the Federal Network Agency; the digest carries a notice that its contents were written with language models, and the point is left for review. The digest also names a BSI project, LLM-CyScore, on AI security benchmarks for public administration, which is not recorded yet, and calls the benchmarking paper of 27 November a position paper of the institute. No newer primary confirmation of membership of the international network was found. BSI's magazine of 10 December and its short news were not read, and the Bundesrat's session of 18 December is outside this check. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -33958,6 +34056,10 @@
           {
             "date": "2026-12-09",
             "scope": "Post-release news re-check from 5 December 2026: AESIA's news (newest 3 December, as on 5 December), sections I and II.A of the BOE summary of 7 December and searches of the BOE for acts on the institute. The digital ministry's press listing on La Moncloa was stale (newest 1 December) and its text copy was refused, and the BOE summaries of 5, 8 and 9 December were not read in full. No constitutive act or appointment for the institute was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-12",
+            "scope": "Post-release news re-check from 9 December 2026: AESIA's news (newest 3 December, as on 9 December) and studies listing (one undated study), the BOE summaries of 5 and 8 to 12 December (sections I, II.A and III; the copy of 11 December broke off within the last entries of section III) and the Council of Ministers' summary of 9 December. The digital ministry's press listing on La Moncloa still showed 1 December as its newest item and could not be read on another route. No constitutive act or appointment for the institute was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -34452,6 +34554,10 @@
           {
             "date": "2026-12-09",
             "scope": "Post-release news re-check from 5 December 2026: KI Norge's home page (nothing dated after September), Digdir news (newest 26 November), government news (newest 9 December) and the Storting's budget pages. On 7 December the Storting adopted only the budget frames; in a provisional committee recommendation, a majority endorses the proposed NOK 45.1m for KI Norge (chapter 1540, post 28), and the plenary vote on it is still to come, so the 2027 funding stays proposed. An action plan for digital skills in the public sector of 7 December, from the digitalisation ministry and KS, gives KI Norge, with Digdir, tasks on compliance guidance, regulatory sandboxes and data guidance; it was read only in search extracts, and the record already holds these functions. Nothing was found after the Prime Minister's meeting with KI Norge on 4 December beyond the calendar entry. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-12",
+            "scope": "Post-release news re-check from 9 December 2026: KI Norge's home page (an undated item, then 17 September), Digdir news (newest 11 December, seen in a search result), the digitalisation ministry's releases (newest 10 December, through search) and the Storting's budget pages. The committee recommendation on the ministry's budget (Innst. 16 S) was submitted on 8 December; its majority supports NOK 45.1m for KI Norge (chapter 1540, post 28). The plenary debate and vote are scheduled for 15 December, so the 2027 funding stays proposed. The action plan for digital skills in the public sector of 7 December, for 2027 to 2029, was read in full: four measures name KI Norge among the bodies responsible, and the plan has no deadline column. They add no function to the record. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -35007,6 +35113,10 @@
           {
             "date": "2026-12-09",
             "scope": "Post-release news re-check from 5 December 2026: the AI Office page (still more than 125 staff), its library (newest 4 November), Commission digital-strategy news (newest readable 2 December, with searches for 5 to 9 December), the Official Journal L series of 7 to 9 December and C series of 8 and 9 December and part of 7 December. No new output or act was found. A press report of 8 December quotes a Commission spokesperson giving 150 staff; it is press only and is not recorded. The press corner showed only an older copy, newest 3 November. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-12",
+            "scope": "Post-release news re-check from 9 December 2026: the AI Office page (still more than 125 staff), Commission digital-strategy news (newest 11 December) and its library (newest highlight 11 December; its page of 9 December on a manipulation report was found by search and read), the Official Journal L and C series of 9 to 11 December, the Commission's daily news of 11 December (through search), the transcript of its midday briefing of that day and the code of practice page (updated 7 December). No AI Act act was found. A Commission library page of 9 December presents a report evaluating AI models for harmful manipulation, procured under a tender for technical assistance on AI safety; the page does not name the Office, its credit rests on the tender and contractor pages, and the report's file could not be opened, so whether it counts as the Office's output is left for review. At the briefing of 11 December a spokesperson said the Office is assessing replies to its requests for information from two AI developers. The code of practice page says the Office chairs the signatories' taskforce. A Commission answer of July 2026 giving 35 staff for one unit was read only on a mirror and is not recorded. No primary text gives the 150 staff quoted in the press; the newest primary figure remains more than 140. A post by the Office's safety unit in the network's blog series was not found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -35999,6 +36109,10 @@
           {
             "date": "2026-12-09",
             "scope": "Post-release news re-check from 5 December 2026: the institute's news (newest 24 November, already recorded), research blog (newest 23 March), guidelines page (updated 30 September), NIST news (newest 8 December) and Commerce press releases (newest 3 December). No new output, agreement or funding decision was found; no enacted full-year 2027 appropriation was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-12",
+            "scope": "Post-release news re-check from 9 December 2026: the institute's news (newest 24 November) and research blog (newest 23 March), NIST news (newest 9 December) and its security resource centre's news (11 December), Congress's pages on H.R. 1520 and the Congressional Research Service's status table of 11 December. H.R. 1520, a further continuing resolution, would extend stopgap funding to 19 March 2027; the House passed it on 9 December and the Senate on 11 December, and it was presented to the President the same day; its signature and public law number were not shown on the pages read on 12 December. Its Division A holds no special provision for NIST, its research account or the institute; Divisions D to I were not read. No enacted full-year 2027 appropriation was found, so the 2027 funding records stay proposed. A senator's bill of 3 December, S. 5856, would give the institute a technical role for a new assurance office; it is not recorded. Commerce press releases were not read. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -37578,6 +37692,10 @@
           },
           {
             "date": "2026-12-12",
+            "scope": "Post-release news re-check from 9 December 2026: the institute page (newest listed item 20 November), the research programme's newsroom (newest 7 December), its call page for Catalyst projects (published 18 November) and a search of ISED's news (newest 11 December). No new output or agreement was recorded. The post on what AI evaluators should share now also cites an archived copy of the institute's page from 24 November 2026, which links it as the institute's first blog post. Two briefs that the National Research Council published on 25 March and 9 July 2026, described as produced for the institute, report tests of AI models on a bilingual benchmark; the Council's publications site was under maintenance on 12 December, so they could not be saved and are not recorded, and whether they count as the institute's outputs is left for review. The network's multilingual testing report was re-read: the sections contributed by the institute say their evaluation involved testing the two models on translated datasets, but the report names the Singapore institute as running the tests for all ten languages, with Australia and Japan running their own, and describes the contributing institutes as responsible for annotation and language-specific analysis. Whether the institute itself ran tests is therefore unclear, and testing in house is still not recorded. The programme's second call, open from 23 November 2026 to 4 January 2027, is not recorded. No government text was found for the CAD 2m reported as announced on 3 December. NRC stories and CIFAR news were not read separately. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-12",
             "scope": "Function entries with a mandate basis re-read: model testing and risk monitoring rested only on the AI for All strategy's sentence on investing CAD 50m to expand the institute's capabilities, a funding line that does not assign a task, and were removed; the launch release, the question period note, the minister's committee briefing and Budget 2024, read for this, assign neither task. The CIFAR research stream's commitment is recorded as adopted. Partial check, not a full record re-check."
           }
         ],
@@ -37860,12 +37978,13 @@
           "type": "guidance",
           "source_ids": [
             "fix-output-ca-caisi-evaluation-reporting-guidance",
+            "ca-ised-archive-2026-11-24",
             "ca-ised",
             "r3-gb-network-best-practice-release"
           ],
           "lineage": "evaluation-reporting-guidance",
           "attribution": "institutional_author",
-          "attribution_note": "The UK AI Security Institute's blog of 23 July 2026 says the institute authored this post, which is part of a series of posts by members of the Network for Advanced AI Measurement, Evaluation, and Science.",
+          "attribution_note": "An archived copy of the institute's own page from 24 November 2026 links the post as its first blog post. The UK AI Security Institute's blog of 23 July 2026 says the institute authored this post, which is part of a series of posts by members of the Network for Advanced AI Measurement, Evaluation, and Science.",
           "qualifies_as": "none",
           "qualification_note": "Substantive guidance remains in the publication catalogue but does not itself report a qualifying evaluation, test result, benchmark or technical research result.",
           "credit": {
@@ -38384,6 +38503,10 @@
           {
             "date": "2026-12-09",
             "scope": "Post-release news re-check from 5 December 2026: the institute's activities (the listing copy reached 4 December; a news digest of 8 December was found separately, so the listing could not be confirmed complete for 4 to 8 December, and its category listings show no other item) and outputs (newest 18 November), IPA press (newest 7 December), METI press (newest 9 December) and the Cabinet Office AI pages. The working group's draft report on institutional design, presented to the AI Strategy Expert Panel on 7 December, proposes a statutory role for the institute in technical investigations and more staff and budget; it is a proposal only and is not recorded. No new output was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-12",
+            "scope": "Post-release news re-check from 9 December 2026: the institute's activities listing (newest 11 December; from 4 to 12 December it holds only news digests besides two items of 3 December already considered), the Cabinet Office's AI pages (newest 7 December, with the expert panel's materials of that day read only in extracts) and a search of IPA's press (newest item seen 9 October). No new output was found. The institute's page of 16 October reports a first joint technical workshop with the Korean institute on 8 and 9 October 2026; it is not recorded as an agreement or output. The working group's draft on institutional design remains a proposal. The digest of 11 December and IPA's full press list for December were not read. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -39842,6 +39965,10 @@
           {
             "date": "2026-12-09",
             "scope": "Post-release news re-check from 5 December 2026: the institute's Korean news board (newest 27 November, as on 5 December) and English board, MSIT press (newest 9 December) and korea.kr releases (newest 9 December). No new output or act was found. ROK-FORTRESS is already recorded as an output; its arXiv version of 4 December says the paper was accepted at NeurIPS 2026. Press reports of 7 December say a ministry official expects the forthcoming AI Safety and Trust Master Plan to improve the institute's budget and governance; it is not recorded. The seminar collection of 25 November is still unread. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-12",
+            "scope": "Post-release news re-check from 9 December 2026: the institute's Korean news board, of which no current copy could be read (the newest copy ended at 2 December), and searches of MSIT and korea.kr releases for 9 to 12 December. No new output or act could be confirmed. Press and other secondary reports name a sixth AI safety forecast report of 10 December, a report on deepfakes of 11 December and a parliamentary hearing of 8 and 9 December, said to be co-organised by the institute; none was read on the institute's own pages, and they are left for the next check, as are a seminar announced for 15 December and a public hearing on the AI Basic Act on 18 December. The AI Safety and Trust Master Plan has not been published, and the seminar collection of 25 November is still unread. The English board was not read. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -40637,6 +40764,10 @@
           {
             "date": "2026-12-09",
             "scope": "Post-release news re-check from 5 December 2026: the institute's resources page (newest 23 July 2026), MDDI's newsroom and IMDA's press releases (both newest 2 December). Nothing dated 5 to 9 December names the institute. The Australia-Singapore joint statement on AI of 24 November agrees exchanges on AI testing but names neither institute. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-12",
+            "scope": "Post-release news re-check from 9 December 2026: the institute's resources page (newest 23 July 2026), MDDI's newsroom (newest 2 December) and IMDA's press releases (newest 11 December). Nothing dated 9 to 12 December names the institute. The resources page's items from July 2026 were reviewed: besides a post already recorded, they are documents of the network, of IMDA or of other authors, and the parts read do not credit the institute, so none is added; pages 10 to 18 of IMDA's red teaming challenge report were not read. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -41275,6 +41406,10 @@
           {
             "date": "2026-12-09",
             "scope": "Post-release news re-check from 5 December 2026: the institute page, the department's news (newest 9 December), the ministers' media centre (newest 9 December) and the Joint Select Committee on AI's additional documents, whose live page showed one tab and whose readable copy ended at an older entry. The department's publications listing returned no items. No new output, agreement or funding decision was found. The committee's final report of 24 November recommends additional funding for the institute and early model access for it; it is left for review. A committee answer received on 16 November could not be found, and Senate estimates answers were not read. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-12",
+            "scope": "Post-release news re-check from 9 December 2026: the institute page (newest items from October), the department's news (newest 11 December), publications (newest 25 November) and disclosure log (newest 11 December), and the ministers' media centre (newest 10 December). No new output, agreement or funding decision was found. The Joint Select Committee on AI's final report of 24 November recommends funding for the institute and model access for it; no government response was found. A ministerial submission of February 2026, published in the department's disclosure log, says the department expected operational capability from April 2026; it is left for a date review, as is whether its description of the institute's functions can back testing and regulator-support tasks. An unofficial transcript of the Senate estimates hearing of 29 October has the institute's head say it tested frontier models with technical partners in June; it is not recorded until matched against the official Hansard. Answers to questions on notice from that hearing are due on 17 December and were not yet published. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -42025,6 +42160,10 @@
           {
             "date": "2026-12-09",
             "scope": "Post-release news re-check from 5 December 2026: the institute page (unchanged) and the Ministry of Digital's releases (newest 7 December). AI Malaysia's news page could not be read. No new institute fact was found: a press item of 7 December repeats the minister's answer of 24 November, already recorded, or names the parent body. A press report of 8 December on the minister's statement in the Dewan Negara mentions the institute; that Hansard was not read, nor were the Dewan Rakyat Hansards of 1 to 8 December on any route. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-12",
+            "scope": "Post-release news re-check from 9 December 2026: the Ministry of Digital's releases (newest 12 December) and its Strategic Plan 2026-2030, read in full. The plan names the institute under AI Malaysia in its section on implementing agencies, in line with the recorded host; whether to cite it there is left for review. None of the plan's action tables gives the institute or AI Malaysia the coordinating role, and the detailed action plan it refers to is not published. The Dewan Negara Hansard of 8 December could not be read; a broadcaster's report of the minister's statement that day only restates that the institute was set up. No other institute fact was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -42411,6 +42550,10 @@
           {
             "date": "2026-12-09",
             "scope": "Post-release news re-check from 5 December 2026: MeitY's What's New and PIB's MeitY releases (both newest 8 December), and a search for items on the institute from 1 December. IndiaAI's news page returned an empty shell and MeitY's consultations page no content. No official item on the institute was found. A draft consultation paper on AI regulation, which press reports say proposes a technical role for the institute, was not found published by 9 December. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-12",
+            "scope": "Post-release news re-check from 9 December 2026: PIB's releases (newest 11 December; MeitY's newest 8 December) and searches for items on the institute. MeitY's page for the draft AI framework and IndiaAI's site could not be read. The consultation paper on a regulatory framework for AI has not been published officially; a press report of 11 December describes a draft, which is not recorded. No official item on the institute was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -42744,6 +42887,10 @@
           {
             "date": "2026-12-09",
             "scope": "Post-release news re-check from 5 December 2026: the ICT ministry's news (newest 8 December) and the presidency's Cabinet briefs (newest 30 June). The Cabinet Office despatches and the ministry's speeches page could not be read. No adoption of the draft AI policy and no act on the institute was found. Press reports that the ministry told a National Assembly committee on 27 November that the policy goes to Cabinet by December 2026; the committee record was not read. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-12",
+            "scope": "Post-release news re-check from 9 December 2026: the ICT ministry's news (newest 10 December), the Cabinet Office's despatches (newest 9 October, with no AI item), the presidency's Cabinet briefs (newest 30 June) and the National Assembly committee's page, which holds no report of its sitting of 27 November. No Cabinet decision on the national AI policy and no act on the institute was found. The committee's record of 27 November and any despatch after 9 October remain to be read. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -51340,6 +51487,55 @@
       }
     },
     {
+      "id": "ca-ised-archive-2026-11-24",
+      "url": "https://web.archive.org/web/20261124141656/https://ised-isde.canada.ca/site/ised/en/canadian-artificial-intelligence-safety-institute",
+      "title": "Canadian Artificial Intelligence Safety Institute",
+      "publisher": "ISED Canada",
+      "type": "primary",
+      "accessed": "2026-12-12",
+      "language": "en",
+      "origin": "CA",
+      "output_role": "context",
+      "access_note": "Internet Archive capture of the ISED page https://ised-isde.canada.ca/site/ised/en/canadian-artificial-intelligence-safety-institute made on 24 November 2026. The live page no longer carries the quoted sentence, which was removed between 24 November and 4 December 2026.",
+      "excerpts": [
+        {
+          "text": "Read our first blog post for information and best practices on AI safety and model evaluation.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "evaluation-reporting-guidance"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "evaluation-reporting-guidance"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-12T13:33:37Z",
+        "sha256": "611c4c2bacdc6bae082ea6f84bbd3159f745c67992b896857cd5faba9c68c045",
+        "text_sha256": "122dc7a523b05c452abb5a088fb7e554ffde9e0bcdfe1b5d31f74e2e3b78fd73",
+        "text_scheme": 1
+      }
+    },
+    {
       "id": "us-si-page",
       "url": "https://www.nist.gov/super-intelligence",
       "title": "Super Intelligence",
@@ -51929,6 +52125,13 @@
               },
               "credit",
               "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "notes"
             ]
           ],
           "accessed": "2026-10-17",
@@ -58832,6 +59035,599 @@
         "retrieved": "2026-10-18T21:31:10Z",
         "sha256": "881e434b1b3e012d8a323c6f22ff5ac98e5e599661555f900d43a65f5cc2e498",
         "text_sha256": "d17f38b0da57ed8f6397846627e8d4acfcb0d3dffe64d884988acc34841f0e5b",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "fr-sgdsn-inesia-press-release-2026-12",
+      "url": "https://www.sgdsn.gouv.fr/files/files/Publications/20261204_CP%20INESIA_FR.pdf",
+      "title": "L’INESIA présente ses premiers rapports d’évaluation des risques de l’IA pour la sécurité nationale",
+      "title_en": "INESIA presents its first reports evaluating the risks of AI for national security",
+      "publisher": "Secrétariat général de la défense et de la sécurité nationale (SGDSN)",
+      "type": "primary",
+      "published": "2026-12-07",
+      "accessed": "2026-12-12",
+      "language": "fr",
+      "origin": "FR",
+      "excerpts": [
+        {
+          "text": "présenter son nouveau directeur, Guillaume Chelius",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "head",
+              "person_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "people",
+              {
+                "id": "people-90acfa8557cd4057be6d430fc974c98b"
+              },
+              "name"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "people",
+              {
+                "id": "people-90acfa8557cd4057be6d430fc974c98b"
+              },
+              "role"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "people",
+              {
+                "id": "people-90acfa8557cd4057be6d430fc974c98b"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-12",
+          "gloss": "to present its new director, Guillaume Chelius"
+        },
+        {
+          "text": "C’est pourquoi nous nous engageons dans une coopération entre l’INESIA et Mistral AI, qui montera progressivement en puissance.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "agreements",
+              {
+                "id": "agreements-9a5b2d923ae94d0183ade73993003792"
+              },
+              "state"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "agreements",
+              {
+                "id": "agreements-9a5b2d923ae94d0183ade73993003792"
+              },
+              "counterparty"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "agreements",
+              {
+                "id": "agreements-9a5b2d923ae94d0183ade73993003792"
+              },
+              "participation"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "agreements",
+              {
+                "id": "agreements-9a5b2d923ae94d0183ade73993003792"
+              },
+              "scope"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "agreements",
+              {
+                "id": "agreements-9a5b2d923ae94d0183ade73993003792"
+              },
+              "news"
+            ]
+          ],
+          "accessed": "2026-12-12",
+          "gloss": "That is why we are entering into a cooperation between INESIA and Mistral AI, which will gradually grow."
+        },
+        {
+          "text": "Il s’agira d’engager des travaux communs sur la mise en œuvre d’une évaluation véritablement indépendante et tierce, de permettre un accès de plus en plus en amont aux modèles, puis d’inscrire l’évaluation dans leur cycle même de développement.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "agreements",
+              {
+                "id": "agreements-9a5b2d923ae94d0183ade73993003792"
+              },
+              "scope"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "agreements",
+              {
+                "id": "agreements-9a5b2d923ae94d0183ade73993003792"
+              },
+              "news"
+            ]
+          ],
+          "accessed": "2026-12-12",
+          "gloss": "It will involve starting joint work on putting in place truly independent, third-party evaluation, allowing ever earlier access to the models, then building evaluation into their development cycle itself."
+        },
+        {
+          "text": "Nicolas Roche, Secrétaire général de la défense et de la sécurité nationale",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "agreements",
+              {
+                "id": "agreements-9a5b2d923ae94d0183ade73993003792"
+              },
+              "scope"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "agreements",
+              {
+                "id": "agreements-9a5b2d923ae94d0183ade73993003792"
+              },
+              "news"
+            ]
+          ],
+          "accessed": "2026-12-12",
+          "gloss": "Nicolas Roche, Secretary-General for Defence and National Security"
+        },
+        {
+          "text": "Paris, le 07/12/2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "agreements",
+              {
+                "id": "agreements-9a5b2d923ae94d0183ade73993003792"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "people",
+              {
+                "id": "people-90acfa8557cd4057be6d430fc974c98b"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-12",
+          "gloss": "Paris, 7 December 2026"
+        },
+        {
+          "text": "L’INESIA présente ses premiers rapports d’évaluation des risques de l’IA pour la sécurité nationale",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "cybersecurity-evaluation-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-12",
+          "gloss": "INESIA presents its first reports evaluating the risks of AI for national security"
+        },
+        {
+          "text": "Conduits dans le cadre de la feuille de route 2026-2027 adoptée en janvier 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-12",
+          "gloss": "Carried out under the 2026-2027 roadmap adopted in January 2026"
+        },
+        {
+          "text": "Sous l’autorité du secrétaire général de la défense et de la sécurité nationale, il pilotera la montée en puissance de l’Institut.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "people",
+              {
+                "id": "people-90acfa8557cd4057be6d430fc974c98b"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-12",
+          "gloss": "Under the authority of the Secretary-General for Defence and National Security, he will steer the Institute's growth."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-12T13:33:38Z",
+        "sha256": "599a72df915747099e2545bc2366ae260bfb419b862b329d97e74145302adc8a",
+        "text_sha256": "e7816f02bff0a9c33ba00c032c39a58e80bedc8defd1bd82d3ef4aa8500c4471",
+        "text_scheme": 1
+      },
+      "output_role": "context"
+    },
+    {
+      "id": "fr-sgdsn-inesia-press-release-en-2026-12",
+      "url": "https://www.sgdsn.gouv.fr/files/files/Publications/20261204_CP%20INESIA_ENG.pdf",
+      "title": "INESIA – France’s AI Security Institute – publishes its first reports on the national security risks posed by AI",
+      "publisher": "Secrétariat général de la défense et de la sécurité nationale (SGDSN)",
+      "type": "primary",
+      "published": "2026-12-07",
+      "accessed": "2026-12-12",
+      "language": "en",
+      "origin": "FR",
+      "excerpts": [
+        {
+          "text": "the introduction of its new director, Guillaume Chelius",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "people",
+              {
+                "id": "people-90acfa8557cd4057be6d430fc974c98b"
+              },
+              "role"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "people",
+              {
+                "id": "people-90acfa8557cd4057be6d430fc974c98b"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "That is why we are entering into a cooperation between INESIA and Mistral AI, which will gradually scale up.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "agreements",
+              {
+                "id": "agreements-9a5b2d923ae94d0183ade73993003792"
+              },
+              "state"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "agreements",
+              {
+                "id": "agreements-9a5b2d923ae94d0183ade73993003792"
+              },
+              "scope"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-12T13:33:37Z",
+        "sha256": "1849a2efb89e6bef92d58155eb49d7a73f825a503d861455157402517e5ab6e9",
+        "text_sha256": "6f4799425424c546bbe43003d7490a48d3c120c315eec3e0dcc71d6795cf48b1",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "fr-sgdsn-cybersecurity-evaluation-2026",
+      "url": "https://www.sgdsn.gouv.fr/publications/evaluer-lia-dans-le-domaine-de-la-cybersecurite",
+      "title": "Évaluer l'IA dans le domaine de la cybersécurité",
+      "title_en": "Evaluating AI in cybersecurity",
+      "publisher": "Secrétariat général de la défense et de la sécurité nationale (SGDSN)",
+      "type": "primary",
+      "published": "2026-12-07",
+      "accessed": "2026-12-12",
+      "language": "fr",
+      "origin": "FR",
+      "output_role": "document",
+      "output_lineage": "cybersecurity-evaluation-2026",
+      "excerpts": [
+        {
+          "text": "Evaluating AI in cybersecurity",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "cybersecurity-evaluation-2026"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-12",
+          "language": "en"
+        },
+        {
+          "text": "07 décembre 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "cybersecurity-evaluation-2026"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "cybersecurity-evaluation-2026"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-12",
+          "gloss": "7 December 2026"
+        },
+        {
+          "text": "Ce rapport présente les travaux menés à ce jour au sein de l'INESIA ainsi que les réflexions actuelles sur l'évaluation de l'IA en cybersécurité.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "cybersecurity-evaluation-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "cybersecurity-evaluation-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-12",
+          "gloss": "This report presents the work done so far within INESIA and current thinking on evaluating AI in cybersecurity."
+        },
+        {
+          "text": "l'ANSSI, l'Inria et le PEReN ont évalué les systèmes d'IA à travers des tests contrôlés et des études de cas inspirés de l'expérience opérationnelle. Le CEA-List a contribué à l'étude matérielle.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "cybersecurity-evaluation-2026"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "cybersecurity-evaluation-2026"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "cybersecurity-evaluation-2026"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-12",
+          "gloss": "ANSSI, Inria and PEReN evaluated AI systems through controlled tests and case studies drawn from operational experience. CEA-List contributed to the hardware study."
+        },
+        {
+          "text": "un agent d'IA ayant accès au réseau industriel a démarré seul les cinq ventilateurs",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "cybersecurity-evaluation-2026"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "cybersecurity-evaluation-2026"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-12",
+          "gloss": "an AI agent with access to the industrial network started the five fans on its own"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-12T13:33:39Z",
+        "sha256": "1b68f6068d50eaaa4317b827e5dfe1753acf1be2dc438eb2b985c0096036a2e0",
+        "text_sha256": "f83dbc0dc0c203fe1020e62f34af64202b17ee8e7c9a0af70030c5be1ee99aba",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "fr-sgdsn-cybersecurity-evaluation-report-2026",
+      "url": "https://www.sgdsn.gouv.fr/files/files/Publications/Evaluating%20AI%20in%20cybersecurity.pdf",
+      "title": "Evaluating AI in cybersecurity",
+      "publisher": "Secrétariat général de la défense et de la sécurité nationale (SGDSN)",
+      "type": "primary",
+      "published": "2026-12-07",
+      "accessed": "2026-12-12",
+      "language": "en",
+      "origin": "FR",
+      "output_role": "document",
+      "output_lineage": "cybersecurity-evaluation-2026",
+      "excerpts": [
+        {
+          "text": "This report describes the work conducted within INESIA to evaluate AI capabilities in",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "cybersecurity-evaluation-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "cybersecurity-evaluation-2026"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "Contributors: ANSSI, Inria and PEReN",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "cybersecurity-evaluation-2026"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-12T13:40:18Z",
+        "sha256": "0d067046800bbc31ff513fb4b1616fe132a2014633b2251555a437579ec357d4",
+        "text_sha256": "2ae37b0b3786575e5bbdf2b15f22cf0d6447d08616c5910690fc5e12b0aa082a",
         "text_scheme": 1
       }
     },
@@ -137609,6 +138405,425 @@
         "retrieved": "2026-12-09T09:35:39Z",
         "sha256": "2fcdb39197792f48760f70a818815ee53f2477c8a1b07a51afcc5e299e276a14",
         "text_sha256": "87744dac0c9376333ea99fbf7661b204e926817b77c63e4dd43c97e51e9099f8",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-technical-best-practices-blog-2026",
+      "url": "https://www.aisi.gov.uk/blog/towards-safer-frontier-ai-development-our-first-technical-best-practices",
+      "title": "Towards safer frontier AI development: our first technical best practices",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2026-12-10",
+      "accessed": "2026-12-12",
+      "language": "en",
+      "origin": "GB",
+      "output_role": "document",
+      "output_lineage": "technical-best-practices-2026",
+      "excerpts": [
+        {
+          "text": "Towards safer frontier AI development: our first technical best practices",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "Dec 10, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "Today, the AI Security Institute (AISI) is publishing the first versions of three technical best practices for frontier AI development.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "We are developing them in consultation with frontier AI developers, government partners and independent experts, and are publishing them as documents for discussion, rather than final products.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "To help developers meet this commitment, each technical best practice we are publishing today therefore asks them to:",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-12T13:21:58Z",
+        "sha256": "659b5e96ca648c955e7c8d71b983f66033c73cbe434eacc3891a96725fb642ef",
+        "text_sha256": "49333e36c97227168fb65f801f10d4efc3f66b64b0ed38601dbf82fb580deeab",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-technical-best-practice-monitoring-2026",
+      "url": "https://cdn.prod.website-files.com/663bd486c5e4c81588db7a1d/6b1a8f3e7d6b797ca98761b3_Technical_Best_Practice_for_Monitoring_of_Frontier_AI_Systems.pdf",
+      "title": "Technical Best Practice for Monitoring of Frontier AI Systems",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2026-12-10",
+      "accessed": "2026-12-12",
+      "language": "en",
+      "origin": "GB",
+      "output_role": "document",
+      "output_lineage": "technical-best-practices-2026",
+      "excerpts": [
+        {
+          "text": "This voluntary technical best practice published by the UK AI Security Institute sets out best practice for monitoring of frontier AI systems.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "Version 1.0 · Published for discussion · 10 December 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-12T13:54:00Z",
+        "sha256": "afec2d236c3f3b290e8962c7676b6ddb6b32ce1e1b3905700ceb9d0cb514ef4b",
+        "text_sha256": "b99d5858c2337a97f037fd087852e26d4a8c2480279f49875df4f05220821232",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-technical-best-practice-transparency-2026",
+      "url": "https://cdn.prod.website-files.com/663bd486c5e4c81588db7a1d/6b1a8f3e77a06ee974ed4f01_Technical_Best_Practice_for_Transparency_into_AI_RD_Automation.pdf",
+      "title": "Technical Best Practice for Transparency into AI R&D Automation",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2026-12-10",
+      "accessed": "2026-12-12",
+      "language": "en",
+      "origin": "GB",
+      "output_role": "document",
+      "output_lineage": "technical-best-practices-2026",
+      "excerpts": [
+        {
+          "text": "This voluntary technical best practice published by the UK AI Security Institute sets out best practice for transparency into AI research and development (AI R&D) automation.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "Version 1.0 · Published for discussion · 10 December 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-12T13:54:01Z",
+        "sha256": "f0824e0ac2f0a03c919dc1fb4aab890e5f87430723b16712a9a7af32e28fff4a",
+        "text_sha256": "77e7fdd90c5b833d202881ca57deeab55871977a8d5cecd45b7cdf542ae712ab",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-technical-best-practice-risk-documentation-2026",
+      "url": "https://cdn.prod.website-files.com/663bd486c5e4c81588db7a1d/6b1a8f3e162c7ab68174a9b1_Technical_Best_Practice_for_Risk_Documentation_of_High_Stakes_Frontier_AI_Activities.pdf",
+      "title": "Technical Best Practice for Risk Documentation of High-Stakes Frontier AI Activities",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "published": "2026-12-10",
+      "accessed": "2026-12-12",
+      "language": "en",
+      "origin": "GB",
+      "output_role": "document",
+      "output_lineage": "technical-best-practices-2026",
+      "excerpts": [
+        {
+          "text": "This voluntary technical best practice published by the UK AI Security Institute sets out best practice for risk documentation of high-stakes frontier AI activities.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "Version 1.0 · Published for discussion · 10 December 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "technical-best-practices-2026"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-12T13:54:02Z",
+        "sha256": "fe3b837717917a8ca077f5ef554fda81f3d6cdf56261f866ae2b9692f062b42d",
+        "text_sha256": "d29b899066ee8f6d106125bab9ea974b4dd845cd750d2b7d11a7601645368c31",
         "text_scheme": 1
       }
     },
