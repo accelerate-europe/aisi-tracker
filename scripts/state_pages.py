@@ -38,7 +38,7 @@ STATE_STYLE = """
 .state-page .state-name > .sw { width: .26em; height: .26em; margin-left: .06em; vertical-align: baseline; } /* the status mark closes the name like a full stop */
 .state-page .state-status { font: var(--type-label); margin: 0; }
 .state-page .state-status .qualifiers { display: block; font: var(--type-meta); font-weight: var(--weight-body, 400); }
-.state-page .state-answer { font: var(--type-body); max-width: var(--content-width); margin: var(--sp-4) 0 0; }
+.state-page .state-answer { max-width: var(--content-width); margin: var(--sp-4) 0 0; border-bottom: 0; }
 .state-page .state-key { margin-top: var(--sp-5); max-width: var(--content-width); }
 .state-page .state-key > .row:last-child { margin-bottom: 0; }
 .state-page main > .measure { display: block; } /* the sections set their own distances */

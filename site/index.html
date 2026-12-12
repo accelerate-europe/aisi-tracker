@@ -2984,21 +2984,26 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var status = el("p", "state-status"), statusRow = rowOf("Status");
     if (statusRow) { status.append.apply(status, Array.from(statusRow.querySelector(".v").childNodes)); statusRow.remove(); } else status.textContent = LABEL[j.status];
     head.appendChild(status);
-    // How we checked: the record's own note, or the two dates where a record has none. It opens Sources on every page.
-    var how = card.querySelector(":scope > .how");
-    if (!how) {
-      how = el("div", "how"); how.appendChild(el("p", "gl", HOW_WORDS.title));
-      var last = el("p", "running-text", "Last full check by "); last.appendChild(dated(j.check.last_checked)); last.appendChild(document.createTextNode(".")); how.appendChild(last);
-      if (j.next_check && j.next_check.date) { var next = el("p", "running-text", "Next check by "); next.appendChild(dated(j.next_check.date)); next.appendChild(document.createTextNode(".")); how.appendChild(next); }
+    // How we checked opens Sources on every page: the two check dates, then the record's own note where it has one. A
+    // generated note opens with the dates itself; any other gets them put first, so no page is without them.
+    var how = card.querySelector(":scope > .how"), langs = null;
+    if (!how) { how = el("div", "how"); how.appendChild(el("p", "gl", HOW_WORDS.title)); }
+    var opening = how.querySelector("p.running-text"), said = opening ? opening.textContent : "";
+    if (!/^Last full check by /.test(said)) {
+      var last = el("p", "running-text", "Last full check by "); last.appendChild(dated(j.check.last_checked)); last.appendChild(document.createTextNode("."));
+      how.insertBefore(last, opening);
+      if (j.next_check && j.next_check.date) { var next = el("p", "running-text", "Next check by "); next.appendChild(dated(j.next_check.date)); next.appendChild(document.createTextNode(".")); how.insertBefore(next, opening); }
     }
+    // The languages searched, where the note's opening names them in one of its two set forms.
+    var named = /^Last full check by [^,.]+, searching in ([^.]+)\.$/.exec(said) || /^Searched in ([^.]+)\.$/.exec(said); if (named) langs = named[1];
     how.id = "how";
-    var answer = card.querySelector(":scope > p.running-text"); // a state without an institute: the finding, once
-    if (answer) {
-      answer.classList.add("state-answer"); head.appendChild(answer);
+    // A state without an institute: the finding, once, in whichever form the record gives it (a sentence, or a statement with its quotation).
+    var finding = card.querySelectorAll(":scope > p.running-text, :scope > .claim");
+    if (finding.length) {
+      var answer = part("card mini state-answer"); answer.append.apply(answer, Array.from(finding)); head.appendChild(answer);
       // One quiet line under a finding of absence says when we last looked, and leads to the note.
-      var line = el("p", "small state-checkline"), down = el("a", null, HOW_WORDS.title + " \u2193"); down.href = "#how";
-      var first = how.querySelector("p.running-text").textContent, checked = "Last full check by " + fmtDate(j.check.last_checked) + ".";
-      line.appendChild(document.createTextNode((/^Last full check/.test(first) ? first : checked + " " + first) + " ")); line.appendChild(down); head.appendChild(line);
+      var line = el("p", "small state-checkline", "Last full check by "), down = el("a", null, HOW_WORDS.title + " \u2193"); down.href = "#how";
+      line.appendChild(dated(j.check.last_checked)); line.appendChild(document.createTextNode((langs ? ", searching in " + langs : "") + ". ")); line.appendChild(down); head.appendChild(line);
     }
     var absent = [];
     STATE_KEY.forEach(function (label) {
@@ -3016,7 +3021,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (key.children.length) head.appendChild(key);
     // The sections have fixed names (STATE_SECTIONS), and one with nothing in it is not drawn.
     var bodies = part("card mini state-bodies"), rest = part("card state-rest");
-    [].forEach.call(card.querySelectorAll(":scope > .claim, :scope > .body-group"), function (node) { bodies.appendChild(node); });
+    [].forEach.call(card.querySelectorAll(":scope > .body-group"), function (node) { bodies.appendChild(node); });
     [].forEach.call(card.querySelectorAll(":scope > .row"), function (node) { rest.appendChild(node); });
     [["bodies", bodies], ["record", rest]].forEach(function (pair) {
       if (pair[1].children.length) sections.push({ id: pair[0], nav: STATE_SECTIONS[pair[0]], title: STATE_SECTIONS[pair[0]], html: pair[1].outerHTML });
