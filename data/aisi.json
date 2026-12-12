@@ -35120,6 +35120,10 @@
           {
             "date": "2026-12-12",
             "scope": "Post-release news re-check from 9 December 2026: the AI Office page (still more than 125 staff), Commission digital-strategy news (newest 11 December) and its library (newest highlight 11 December; its page of 9 December on a manipulation report was found by search and read), the Official Journal L and C series of 9 to 11 December, the Commission's daily news of 11 December (through search), the transcript of its midday briefing of that day and the code of practice page (updated 7 December). No AI Act act was found. A Commission library page of 9 December presents a report evaluating AI models for harmful manipulation, procured under a tender for technical assistance on AI safety; the page does not name the Office, its credit rests on the tender and contractor pages, and the report's file could not be opened, so whether it counts as the Office's output is left for review. At the briefing of 11 December a spokesperson said the Office is assessing replies to its requests for information from two AI developers. The code of practice page says the Office chairs the signatories' taskforce. A Commission answer of July 2026 giving 35 staff for one unit was read only on a mirror and is not recorded. No primary text gives the 150 staff quoted in the press; the newest primary figure remains more than 140. A post by the Office's safety unit in the network's blog series was not found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-12",
+            "scope": "Follow-up of the same day: the report 'Evaluating AI Models for Harmful Manipulation' was opened through the download link on the Commission's library page of 9 December and read. Its cover names the AI Office as commissioner, and its inside cover names the Office's Unit A3, AI Safety, and the tender for technical assistance for AI safety. It is recorded as the Office's output and as model-testing evidence, with the testing done by the contractors. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -35181,7 +35185,9 @@
         "eu-sci-panel-second-2026",
         "eu-draft-addendum-prohibited-ncii-2026",
         "eu-nudification-ban-2026",
-        "eu-office-structure-2024"
+        "eu-office-structure-2024",
+        "eu-manipulation-report-2026",
+        "eu-manipulation-report-page-2026"
       ],
       "staff": [
         {
@@ -35316,6 +35322,27 @@
           "functions": [
             "standards_guidance"
           ]
+        },
+        {
+          "date": "2026-12-09",
+          "type": "evaluation",
+          "title": "Evaluating AI Models for Harmful Manipulation",
+          "source_ids": [
+            "eu-manipulation-report-2026",
+            "eu-manipulation-report-page-2026"
+          ],
+          "lineage": "harmful-manipulation-evaluation-2026",
+          "attribution": "own_publication",
+          "attribution_note": "The European Commission published the report, whose cover says it was commissioned by the AI Office and whose inside cover names the Office's Unit A3, AI Safety, and the tender for technical assistance for AI safety under which it was procured; CeSIA, Transluce, FAR.AI, Prolific, EquiStamp and Apart Research, the organisations the tender was awarded to, did the research and evaluations.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Reports the results of 19 evaluations of three AI models for behaviours relevant to harmful manipulation, carried out between 3 October and 5 November 2026.",
+          "credit": {
+            "institute_id": "eu-ai-office",
+            "date": "2026-12-09"
+          },
+          "functions": [
+            "model_testing"
+          ]
         }
       ],
       "agreements": [
@@ -35418,16 +35445,20 @@
             "code": "via_other_bodies",
             "source_ids": [
               "eu-ted-864574-2025",
-              "eu-tender-op-0032-specifications"
+              "eu-tender-op-0032-specifications",
+              "eu-manipulation-report-2026",
+              "eu-manipulation-report-page-2026"
             ],
             "named_as": "AI Office"
           }
         ],
-        "notes": "Testing reported, 2025-07-17: the AI Office ran the agentic evaluations for the cybersecurity strand of the network's joint testing. External evaluation support was procured under EC-CNECT/2025/OP/0032: lots 1 to 5 (CBRN, cyber offence, loss of control, harmful manipulation and sociotechnical risks) include ad hoc evaluations of general-purpose AI models chosen by the AI Office, and lot 6 builds an agentic evaluation interface for it. The award notice (OJ S 249/2025, 26 December 2025) lists the contractors by lot: lot 1 FAR AI, SecureBio and SaferAI; lot 2 Capgemini Consulting, Wavestone and the Laboratoire national de métrologie et d'essais; lot 3 EquiStamp, Model Evaluation and Threat Research and Epoch Artificial Intelligence; lot 4 EquiStamp, Clarity AI Research and the Centre pour la Sécurité de l'IA; lot 5 Technopolis Consulting Group Belgium, WIK-Consult and TNO; lot 6 the French ministry responsible for the budget and the Laboratoire national de métrologie et d'essais.",
+        "notes": "Testing reported, 2025-07-17: the AI Office ran the agentic evaluations for the cybersecurity strand of the network's joint testing. External evaluation support was procured under EC-CNECT/2025/OP/0032: lots 1 to 5 (CBRN, cyber offence, loss of control, harmful manipulation and sociotechnical risks) include ad hoc evaluations of general-purpose AI models chosen by the AI Office, and lot 6 builds an agentic evaluation interface for it. The award notice (OJ S 249/2025, 26 December 2025) lists the contractors by lot: lot 1 FAR AI, SecureBio and SaferAI; lot 2 Capgemini Consulting, Wavestone and the Laboratoire national de métrologie et d'essais; lot 3 EquiStamp, Model Evaluation and Threat Research and Epoch Artificial Intelligence; lot 4 EquiStamp, Clarity AI Research and the Centre pour la Sécurité de l'IA; lot 5 Technopolis Consulting Group Belgium, WIK-Consult and TNO; lot 6 the French ministry responsible for the budget and the Laboratoire national de métrologie et d'essais. Testing reported, 2026-12-09: a report procured under lot 4 of that tender (harmful manipulation) and published by the Commission gives the results of 19 evaluations of three AI models, carried out between 3 October and 5 November 2026; the Commission's page on it says the tender was awarded to CeSIA, Transluce, FAR.AI, Prolific, EquiStamp and Apart Research.",
         "source_ids": [
           "eu-joint-testing-2025",
           "eu-ted-864574-2025",
-          "eu-tender-op-0032-specifications"
+          "eu-tender-op-0032-specifications",
+          "eu-manipulation-report-2026",
+          "eu-manipulation-report-page-2026"
         ]
       },
       "model_access": {
@@ -35755,6 +35786,16 @@
           "text": "Its Excellence in AI and Robotics Unit coordinates the GenAI4EU initiative, stimulating the development of models and their integration into innovative applications.",
           "source_ids": [
             "eu-office-structure-2024"
+          ]
+        },
+        {
+          "id": "claims-5dd82434fa6b4654bf7d187e34768c95",
+          "kind": "function",
+          "code": "model_testing",
+          "basis": "activity",
+          "text": "Commissioned a report that tests three AI models for behaviours relevant to harmful manipulation.",
+          "source_ids": [
+            "eu-manipulation-report-2026"
           ]
         }
       ],
@@ -139008,6 +139049,304 @@
         "retrieved": "2026-12-09T10:03:07Z",
         "sha256": "1afb3b3cf27748fa7764810ebbf61fcc1ee298dd89ebbb17adf10038b57f8518",
         "text_sha256": "de53a3fc0fcbaddc80ccb4117896cec3c0bed1ae33bf4ceff3de6242f5eeb286",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-manipulation-report-2026",
+      "url": "https://ec.europa.eu/newsroom/dae/redirection/document/136271",
+      "title": "Evaluating AI Models for Harmful Manipulation",
+      "publisher": "European Commission",
+      "type": "primary",
+      "published": "2026-12-09",
+      "accessed": "2026-12-12",
+      "language": "en",
+      "origin": "EU",
+      "output_role": "document",
+      "output_lineage": "harmful-manipulation-evaluation-2026",
+      "access_note": "PDF, the download link of the Commission's library page of 9 December 2026. Page 1, the cover, shows the contributing organisations and, after 'Commissioned by', the European Artificial Intelligence Office as logo images, not as text, and is dated December 2026. Page 2 names the Directorate-General for Communications Networks, Content and Technology, Directorate A, AI Office, Unit A3, AI Safety, and the tender EC-CNECT/2025/OP/0032.",
+      "excerpts": [
+        {
+          "text": "Evaluating AI Models for Harmful Manipulation",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "harmful-manipulation-evaluation-2026"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "Directorate A – AI Office Unit A3 – AI Safety",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "harmful-manipulation-evaluation-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "harmful-manipulation-evaluation-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "EC-CNECT/2025/OP/0032 – Artificial Intelligence Act: Technical Assistance for AI Safety",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "harmful-manipulation-evaluation-2026"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "testing_capacity",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "This report tests three AI models for behaviors relevant to harmful manipulation.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "claims",
+              {
+                "id": "claims-5dd82434fa6b4654bf7d187e34768c95"
+              },
+              "text"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "harmful-manipulation-evaluation-2026"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "harmful-manipulation-evaluation-2026"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "The 19 evaluations were carried out between 3 October and 5 November 2026 for three AI models",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "harmful-manipulation-evaluation-2026"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "testing_capacity",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-12T17:45:10Z",
+        "sha256": "aec1ddadd98751da9ac61b49a3e2d348e94ec8983a77d1195f62cbf3723d4e43",
+        "text_sha256": "c6bec2ae61b50ec032753e881107b70e04d56ad5934c39555dd4f595700e425f",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-manipulation-report-page-2026",
+      "url": "https://digital-strategy.ec.europa.eu/en/library/report-evaluates-manipulation-risks-ai-models",
+      "title": "A report evaluates manipulation risks by AI models",
+      "publisher": "European Commission",
+      "type": "primary",
+      "published": "2026-12-09",
+      "accessed": "2026-12-12",
+      "language": "en",
+      "origin": "EU",
+      "output_role": "document",
+      "output_lineage": "harmful-manipulation-evaluation-2026",
+      "excerpts": [
+        {
+          "text": "09 December 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "harmful-manipulation-evaluation-2026"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "harmful-manipulation-evaluation-2026"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "was procured under the tender “Technical assistance for AI safety” – lot 4 “Harmful manipulation”",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "harmful-manipulation-evaluation-2026"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "testing_capacity",
+              "notes"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "testing_capacity",
+              "modes",
+              {
+                "code": "via_other_bodies"
+              },
+              "code"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "The tender was awarded to CeSIA, Transluce, FAR.AI, Prolific, Equistamp and Apart Research.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "harmful-manipulation-evaluation-2026"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "testing_capacity",
+              "notes"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "testing_capacity",
+              "modes",
+              {
+                "code": "via_other_bodies"
+              },
+              "code"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "The report concludes with the results of these evaluations for three widely used AI models: GPT-6 Luna, Claude Sonnet 5.5 and Gemini 3.8 Flash.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "harmful-manipulation-evaluation-2026"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-12T17:45:10Z",
+        "sha256": "d9af195176ea45396c92bdffc3c6b276dfbbd86db3dac7a32c50a46cc38d7ca0",
+        "text_sha256": "b68ae3601cc0f54fb6d5f012f6304c1465d20fb325af0c9ad151901e6286b7ee",
         "text_scheme": 1
       }
     }
