@@ -29701,7 +29701,7 @@
             "start": "2026-04-01",
             "end": "2030-03-31"
           },
-          "notes": "The £240m Spending Review allocation and the additional £120m are kept as separate component records so that neither is compared alone or counted twice. In a speech of 5 December 2026 the Chief of the Secret Intelligence Service, Blaise Metreweli, said the institute's funding sits at £80 million a year; the speech gives no period or basis, so the figure is not recorded as a budget.",
+          "notes": "The £240m Spending Review allocation and the additional £120m are kept as separate component records so that neither is compared alone or counted twice. In a speech of 5 December 2026 the Chief of the Secret Intelligence Service, Blaise Metreweli, said the institute's funding sits at £80 million a year; the speech does not say which year the figure is for or what it covers, so it is not recorded as a budget.",
           "coverage": "whole_institute",
           "id": "funding-ddcdd902bdc5873816ddd014c1742ad6"
         },
@@ -33115,7 +33115,7 @@
           "fr-roadmap",
           "fr-sgdsn-inesia-press-release-en-2026-12"
         ],
-        "notes": "A press release of 7 December 2026 says the institute's new director will oversee its expansion under the authority of the General Secretary for Defence and National Security; the same release quotes the Director-General for Enterprise. The reporting line is unchanged."
+        "notes": "A press release of 7 December 2026 introduces the institute's new director, who will oversee its expansion under the authority of the General Secretary for Defence and National Security. The same release quotes the Director-General for Enterprise and does not say whether the Directorate-General for Enterprise still steers the institute, so the recorded reporting line is kept."
       },
       "national_partners": {
         "state": "stated",
@@ -33206,7 +33206,7 @@
         ]
       },
       "model_access": {
-        "notes": "The joint testing report says France ran a variation of the test using a different model from the main exercise. On 7 December 2026 the General Secretary for Defence and National Security, Nicolas Roche, announced a cooperation between the institute and the AI developer Mistral AI that is to involve enabling increasingly early access to models. The institute's report 'Evaluating AI in cybersecurity' of the same day says that, of three AI agents evaluated on an industrial testbed, the two built on models from OpenAI and Mistral were tested with safety guardrails disabled.",
+        "notes": "The joint testing report says France ran a variation of the test using a different model from the main exercise. On 7 December 2026 the General Secretary for Defence and National Security, Nicolas Roche, announced a cooperation between the institute and the AI developer Mistral AI, to scale up gradually, that is to involve enabling increasingly early access to models. The institute's report 'Evaluating AI in cybersecurity' of the same day says that, of three AI agents evaluated on an industrial testbed, the two built on models from OpenAI and Mistral were tested with safety guardrails disabled; the report does not say who disabled them.",
         "source_ids": [
           "catalogue-agentic-report",
           "fr-sgdsn-inesia-press-release-en-2026-12",
@@ -35370,7 +35370,7 @@
           ],
           "lineage": "harmful-manipulation-evaluation-2026",
           "attribution": "own_publication",
-          "attribution_note": "The European Commission published the report, whose cover says it was commissioned by the AI Office and whose inside cover names the Office's Unit A3, AI Safety, and the tender for technical assistance for AI safety under which it was procured; CeSIA, Transluce, FAR.AI, Prolific, EquiStamp and Apart Research, the organisations the tender was awarded to, did the research and evaluations.",
+          "attribution_note": "The European Commission published the report, whose cover says it was commissioned by the AI Office and whose inside cover names the Office's Unit A3, AI Safety, and the tender for technical assistance for AI safety under which it was procured. The Commission's page says the tender was awarded to CeSIA, Transluce, FAR.AI, Prolific, EquiStamp and Apart Research, and the report's sections name these organisations as conducting its evaluations. The report says its views do not necessarily reflect those of the Commission.",
           "qualifies_as": "published_work",
           "qualification_note": "Reports the results of 19 evaluations of three AI models for behaviours relevant to harmful manipulation, carried out between 3 October and 5 November 2026.",
           "credit": {
@@ -35489,7 +35489,7 @@
             "named_as": "AI Office"
           }
         ],
-        "notes": "Testing reported, 2025-07-17: the AI Office ran the agentic evaluations for the cybersecurity strand of the network's joint testing. External evaluation support was procured under EC-CNECT/2025/OP/0032: lots 1 to 5 (CBRN, cyber offence, loss of control, harmful manipulation and sociotechnical risks) include ad hoc evaluations of general-purpose AI models chosen by the AI Office, and lot 6 builds an agentic evaluation interface for it. The award notice (OJ S 249/2025, 26 December 2025) lists the contractors by lot: lot 1 FAR AI, SecureBio and SaferAI; lot 2 Capgemini Consulting, Wavestone and the Laboratoire national de métrologie et d'essais; lot 3 EquiStamp, Model Evaluation and Threat Research and Epoch Artificial Intelligence; lot 4 EquiStamp, Clarity AI Research and the Centre pour la Sécurité de l'IA; lot 5 Technopolis Consulting Group Belgium, WIK-Consult and TNO; lot 6 the French ministry responsible for the budget and the Laboratoire national de métrologie et d'essais. Testing reported, 2026-12-09: a report procured under lot 4 of that tender (harmful manipulation) and published by the Commission gives the results of 19 evaluations of three AI models, carried out between 3 October and 5 November 2026; the Commission's page on it says the tender was awarded to CeSIA, Transluce, FAR.AI, Prolific, EquiStamp and Apart Research.",
+        "notes": "Testing reported, 2025-07-17: the AI Office ran the agentic evaluations for the cybersecurity strand of the network's joint testing. External evaluation support was procured under EC-CNECT/2025/OP/0032: lots 1 to 5 (CBRN, cyber offence, loss of control, harmful manipulation and sociotechnical risks) include ad hoc evaluations of general-purpose AI models chosen by the AI Office, and lot 6 builds an agentic evaluation interface for it. The award notice (OJ S 249/2025, 26 December 2025) lists the contractors by lot: lot 1 FAR AI, SecureBio and SaferAI; lot 2 Capgemini Consulting, Wavestone and the Laboratoire national de métrologie et d'essais; lot 3 EquiStamp, Model Evaluation and Threat Research and Epoch Artificial Intelligence; lot 4 EquiStamp, Clarity AI Research and the Centre pour la Sécurité de l'IA; lot 5 Technopolis Consulting Group Belgium, WIK-Consult and TNO; lot 6 the French ministry responsible for the budget and the Laboratoire national de métrologie et d'essais. Testing reported, 2026-12-09: a report procured under lot 4 of that tender (harmful manipulation) and published by the Commission gives the results of 19 evaluations of three AI models, carried out between 3 October and 5 November 2026; the Commission's page on it says the tender was awarded to CeSIA, Transluce, FAR.AI, Prolific, EquiStamp and Apart Research, more organisations than the award notice lists for lot 4. The report says the models were tested via their public first-party API endpoints.",
         "source_ids": [
           "eu-joint-testing-2025",
           "eu-ted-864574-2025",
@@ -59422,6 +59422,14 @@
                 "id": "people-90acfa8557cd4057be6d430fc974c98b"
               },
               "name"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "reports_to",
+              "notes"
             ]
           ],
           "accessed": "2026-12-12"
@@ -59450,6 +59458,14 @@
                 "id": "agreements-9a5b2d923ae94d0183ade73993003792"
               },
               "scope"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "model_access",
+              "notes"
             ]
           ],
           "accessed": "2026-12-12"
@@ -139418,6 +139434,122 @@
               "kind": "heading"
             }
           ]
+        },
+        {
+          "text": "Evaluation conducted by FAR.AI",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "harmful-manipulation-evaluation-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "Evaluation conducted by Apart Research",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "harmful-manipulation-evaluation-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "Evaluation conducted by Transluce",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "harmful-manipulation-evaluation-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "Evaluation conducted by Equistamp and CeSIA",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "harmful-manipulation-evaluation-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "Evaluation conducted by Prolific",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "harmful-manipulation-evaluation-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "The views expressed in this publication do not necessarily reflect those of the European Commission.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "harmful-manipulation-evaluation-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "were tested via their public first-party API endpoints",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "testing_capacity",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-12"
         }
       ],
       "snapshot": {
