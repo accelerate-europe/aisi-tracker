@@ -1,0 +1,10 @@
+
+
+
+.cp-view-switch { display: flex; justify-content: flex-end; margin: 0 0 var(--sp-2); }
+.cp-view[hidden] { display: none; }
+
+
+.cp-agg .v .cp-dt { display: inline; position: relative; }
+.cp-agg .cp-aggnum { font-weight: var(--weight-emphasis); white-space: nowrap; }
+.cp-pop .cp-calc { margin: var(--sp-2) 0 0; font: var(--type-meta); color: var(--muted); }
