@@ -3294,7 +3294,7 @@
           },
           {
             "date": "2026-12-12",
-            "scope": "Read the Senate's page for the economy ministry's 2027 budget bill (37.020 XIII): the House adopted the bill on 10 December 2026 and the Senate's committee for economic affairs discusses its procedure on 15 December 2026; the Senate's plenary agendas published for 14 and 15 December do not list it, so the vote date is not yet known. Read the transcript of the Prime Minister's press conference of 11 December 2026: it discusses AI computing capacity, and the word veiligheidsinstituut does not occur in it. Searched Volt's site for a statement on the amendment and found none; Pro's site was not searched separately. Status unchanged. Partial check, not a full record re-check."
+            "scope": "Read the Senate's page for the economy ministry's 2027 budget bill (37.020 XIII): the House adopted the bill on 10 December 2026 and the Senate's committee for economic affairs discusses its procedure on 15 December 2026; the Senate's plenary agendas published for 14 and 15 December do not list it, so the vote date is not yet known. Read the transcript of the Prime Minister's press conference of 11 December 2026: it discusses AI computing capacity, and the word veiligheidsinstituut does not occur in it. Read the news pages of Volt and Pro: neither lists a statement on the amendment or on an AI safety institute up to 11 December 2026; Pro's item of 8 December reports an agreement with the cabinet on making homes more energy efficient. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -3351,6 +3351,13 @@
             "national_or_official": true,
             "query": "Volt Nederland nieuws december 2026 AI-veiligheidsinstituut Dassen amendement 8 miljoen",
             "source_ids": []
+          },
+          {
+            "date": "2026-12-12",
+            "language": "nl",
+            "national_or_official": true,
+            "query": "News pages of Volt (voltnederland.org/nieuws) and Pro (progressiefnederland.nl/nieuws, through a text-only copy)",
+            "source_ids": []
           }
         ],
         "language_note": "Dutch and English searched; Dutch is the only official language of the European Netherlands (Frisian not searched).",
@@ -3380,7 +3387,7 @@
             "places": [
               "the Senate's site",
               "the government's press conference transcripts",
-              "Volt's site",
+              "the news pages of Volt and Pro",
               "web search"
             ],
             "fields": [
@@ -37571,7 +37578,7 @@
           },
           {
             "date": "2026-12-12",
-            "scope": "Function entries with a mandate basis re-read: model testing and risk monitoring rested only on the AI for All strategy's sentence on investing CAD 50m to expand the institute's capabilities, a funding line that does not assign a task, and were removed; the launch release and the other cited government texts assign neither task. The CIFAR research stream's commitment is recorded as adopted. Partial check, not a full record re-check."
+            "scope": "Function entries with a mandate basis re-read: model testing and risk monitoring rested only on the AI for All strategy's sentence on investing CAD 50m to expand the institute's capabilities, a funding line that does not assign a task, and were removed; the launch release, the question period note, the minister's committee briefing and Budget 2024, read for this, assign neither task. The CIFAR research stream's commitment is recorded as adopted. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
