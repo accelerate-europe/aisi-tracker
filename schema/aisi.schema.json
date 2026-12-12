@@ -778,7 +778,7 @@
                 "headcount"
               ],
               "additionalProperties": false,
-              "description": "The page's counts row: the typical range over every published figure but the highest, the highest, every published figure in ascending order, and the median (downloads only); null when fewer than three institutes qualify (dataset.method budget-ratios). Budget uses the institutes with a comparable annual figure for the reference year; headcount uses state institutes with a published staff total.",
+              "description": "The page's counts row: the typical range over every published figure the outlier rule keeps, the figures it leaves out, the highest, every published figure in ascending order, and the median (downloads only); null when fewer than three institutes qualify (dataset.method budget-ratios). Budget uses the institutes with a comparable annual figure for the reference year; headcount uses state institutes with a published staff total.",
               "properties": {
                 "budget": {
                   "$ref": "#/$defs/count_summary"
@@ -2952,7 +2952,8 @@
             "median",
             "highest",
             "highest_jurisdiction_id",
-            "published"
+            "published",
+            "outliers"
           ],
           "additionalProperties": false,
           "properties": {
@@ -2962,7 +2963,7 @@
             },
             "typical": {
               "type": "string",
-              "description": "Lowest to highest of the published figures but the highest, without a bound word: budgets in whole millions of euros, staff at two significant figures."
+              "description": "Lowest to highest of the published figures that are neither more than three times their median nor below a third of it, without a bound word: budgets in whole millions of euros, staff at two significant figures."
             },
             "median": {
               "type": "string"
@@ -2976,6 +2977,26 @@
             "published": {
               "type": "array",
               "description": "Every published figure as shown on its card, in ascending order, then by institute ID.",
+              "items": {
+                "type": "object",
+                "required": [
+                  "jurisdiction_id",
+                  "value"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "jurisdiction_id": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "outliers": {
+              "type": "array",
+              "description": "The published figures the typical range leaves out, more than three times the median of every published figure or below a third of it, as shown on their cards, in ascending order, then by institute ID; empty when none is (dataset.method budget-ratios).",
               "items": {
                 "type": "object",
                 "required": [

@@ -449,18 +449,33 @@ def staff_end(row):
     return rounded(row[0], row[4], ours=True)[0]
 
 
+OUTLIER_FACTOR = 3  # dataset.method budget-ratios: a figure more than three times the median, or below a third of it, is left out of the range
+
+
+def typical_and_outliers(rows):
+    """Split figures, ascending, by the outlier rule (dataset.method budget-ratios): a figure more than OUTLIER_FACTOR times the
+    median of every figure, or below that median divided by it, is an outlier; a figure exactly at either bound stays in."""
+    middle = median(Decimal(str(r[0])) for r in rows)
+    out = [r for r in rows if Decimal(str(r[0])) > OUTLIER_FACTOR * middle or Decimal(str(r[0])) * OUTLIER_FACTOR < middle]
+    return [r for r in rows if r not in out], out
+
+
 def summary_figures(data):
     """The counts row's budget and staff figures, from the sets the page already charts: the typical range over every
-    published value but the highest (no bound word), the highest, every published value in ascending order, and the median (downloads only)."""
+    published value the outlier rule keeps (no bound word), the outliers it leaves out, the highest, every published value
+    in ascending order, and the median (downloads only)."""
     jurisdictions = {j["id"]: j for j in data.get("jurisdictions", [])}
     rates = {r["currency"]: r["eur_per_unit"] for r in data.get("dataset", {}).get("exchange_rates", [])}
 
     def summary(rows, text, end, typical):
         # rows: (value, jurisdiction id, institute id, shown text of that value, qualifier)
-        if len(rows) < 3:  # a range needs two values besides the highest
+        if len(rows) < 3:  # no typical range from fewer than three figures
             return None
         rows = sorted(rows, key=lambda r: (r[0], r[2]))
-        low, high = end(rows[0]), end(rows[-2])
+        kept, outliers = typical_and_outliers(rows)
+        if len(kept) < 2:  # nor when the outlier rule leaves fewer than two; the gate reports it on the live page (check_figures_row)
+            return None
+        low, high = end(kept[0]), end(kept[-1])
         if low >= high:  # bound rounding can meet or cross the ends
             raise ValueError(f"typical range ends {low} and {high} meet or cross; dataset.method has no rule for it")
         # The median is ours (~) when the count is even (our mean of two) or its middle figure is ours (a conversion);
@@ -475,6 +490,7 @@ def summary_figures(data):
             "highest": rows[-1][3],
             "highest_jurisdiction_id": rows[-1][1],
             "published": [{"jurisdiction_id": r[1], "value": r[3]} for r in rows],
+            "outliers": [{"jurisdiction_id": r[1], "value": r[3]} for r in outliers],
         }
 
     budgets, staff, bounds = [], [], set()
