@@ -3701,7 +3701,7 @@ FIGURE_NAMES = {"GB": "UK", "US": "US", "KR": "Korea"}  # short state names in t
 # The figures row's owner copy (4 Dec 2026, "Typical range"): the range, "where published", the outliers listed after it
 # (owner, 12 Dec 2026: figures more than three times the median or below a third of it, held here independently of display.py).
 FIGURES_TEXT = {"budget": "typical annual budget, where published.", "staff": "typical staff, where published."}
-FIGURES_RULE = {
+FIGURES_RULE = {  # with no outlier the clause after the semicolon is left out
     "budget": " The typical range leaves out budgets more than three times the median or below a third of it; those are listed separately.",
     "staff": " The typical range leaves out staff figures more than three times the median or below a third of it; those are listed separately.",
 }
@@ -3826,7 +3826,7 @@ def check_figures_row(soup, data: dict) -> list[str]:
         named = outside[label]
         not_state = "" if not named else " The range counts states only, so it leaves out " + (
             " and ".join([", ".join(named[:-1]), named[-1]]) if len(named) > 1 else named[0]) + "."
-        want_note = page_currency(FIGURES_PUBLISHED.format(n=len(rows), counted=len(counted), values=values) + FIGURES_RULE[label] + (not_compared if label == "budget" else "") + not_state)
+        want_note = page_currency(FIGURES_PUBLISHED.format(n=len(rows), counted=len(counted), values=values) + (FIGURES_RULE[label] if outliers else FIGURES_RULE[label].split(";")[0] + ".") + (not_compared if label == "budget" else "") + not_state)
         ident = FIGURES_INFO_IDS[label]
         # The (i) ends the caption it explains, in one unbreakable box with the last outlier (owner, 9 Dec 2026), or with the
         # caption's last word when there is none; each outlier is an <em>.

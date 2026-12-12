@@ -635,8 +635,9 @@ def outlier_rows(gb_eur, gb_staff, au_eur=5_993_971, au_staff=29):
 def test_figures_row_gate_with_no_outlier():
     # The UK at 12,000,000 and 40 staff: budget median 8,019,547 and staff median 34, nothing more than three times either.
     data = outlier_rows(12_000_000, 40)
-    budget_note = BUDGET_NOTE.replace("US up to EUR 8.85m, UK EUR 105m.", "US up to EUR 8.85m, UK EUR 12m.")
-    staff_note = STAFF_NOTE.replace("Korea 38, UK 243.", "Korea 38, UK 40.")
+    listed = "; those are listed separately."  # nothing is listed, so the note gives the rule alone
+    budget_note = BUDGET_NOTE.replace("US up to EUR 8.85m, UK EUR 105m.", "US up to EUR 8.85m, UK EUR 12m.").replace(listed, ".")
+    staff_note = STAFF_NOTE.replace("Korea 38, UK 243.", "Korea 38, UK 40.").replace(listed, ".")
     row = dict(budget="EUR 6–12m", staff="29–40", budget_note=budget_note, staff_note=staff_note, budget_top=[], staff_top=[])
     assert gate_errors(figures_row(**row), data) == []
     errors = gate_errors(figures_row(**{**row, "budget_top": "UK EUR 12m."}), data)  # a figure inside the range named as left out

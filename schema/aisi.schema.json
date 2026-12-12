@@ -778,7 +778,7 @@
                 "headcount"
               ],
               "additionalProperties": false,
-              "description": "The page's counts row: the typical range over every published figure the outlier rule keeps, the figures it leaves out, the highest, every published figure in ascending order, and the median (downloads only); null when fewer than three institutes qualify (dataset.method budget-ratios). Budget uses the institutes with a comparable annual figure for the reference year; headcount uses state institutes with a published staff total.",
+              "description": "The page's counts row: the typical range over every published figure the outlier rule keeps, the figures it leaves out, the highest, every published figure in ascending order, and the median (downloads only); null when fewer than three institutes qualify, or when fewer than two figures remain after leaving out outliers (dataset.method budget-ratios). Budget uses the institutes with a comparable annual figure for the reference year; headcount uses state institutes with a published staff total.",
               "properties": {
                 "budget": {
                   "$ref": "#/$defs/count_summary"

@@ -1067,7 +1067,9 @@ def test_figures_note_lists_published_values_and_budgets_not_compared(institutes
                                                ["glue", ""], ["em", "Alpha €90m."], ["button", ""]]),
 ])
 def test_figures_caption_lists_each_outlier(outliers, caption):
-    assert figures_block([compared("AA", "Alpha"), compared("BB", "Beta")], outliers)[1] == caption
+    note, shown = figures_block([compared("AA", "Alpha"), compared("BB", "Beta")], outliers)
+    assert shown == caption
+    assert note.endswith("; those are listed separately.") == bool(outliers)  # with none listed, the note gives the rule alone
 
 
 def page_eur_rounded(triples):

@@ -4580,7 +4580,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
           if (k < n - 1) { span.appendChild(em); span.appendChild(document.createTextNode(" ")); } else glue.appendChild(em);
         });
         if (!n) glue.appendChild(document.createTextNode(text.match(/\S+$/)[0]));
-        glue.appendChild(info(pageCurrency(published(s) + " The typical range leaves out " + rule + " more than three times the median or below a third of it; those are listed separately." + (more || "")), id));
+        glue.appendChild(info(pageCurrency(published(s) + " The typical range leaves out " + rule + " more than three times the median or below a third of it" + (n ? "; those are listed separately." : ".") + (more || "")), id));
         span.appendChild(glue);
         t.appendChild(b); t.appendChild(span); box.appendChild(t);
       }
