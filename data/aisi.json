@@ -3249,8 +3249,8 @@
         }
       ],
       "next_check": {
-        "date": "2027-01-15",
-        "reason": "Senate vote on the economy ministry's 2027 budget, to which the House added amendment 37020-XIII no. 82 on 10 December 2026; the cabinet's choice among the amendment's proposals; and its letter on the follow-up exploration of an AI safety institute, expected in spring 2027."
+        "date": "2026-12-16",
+        "reason": "The Senate's committee for economic affairs discusses the procedure for the economy ministry's 2027 budget, to which the House added amendment 37020-XIII no. 82, on 15 December 2026; check the outcome and record any Senate vote date. Also the cabinet's choice among the amendment's proposals and its letter on the follow-up exploration of an AI safety institute, expected in spring 2027."
       },
       "check": {
         "last_checked": "2026-10-16",
@@ -3291,6 +3291,10 @@
           {
             "date": "2026-12-11",
             "scope": "News re-open after a press report of an AI agreement between the cabinet and the parties Pro and Volt. Read the House's open data for 1 to 11 December 2026 (every government letter of 4 to 11 December), the adopted budget amendment 37020-XIII no. 82, the cabinet's assessment of its earlier version, no. 81, and the cabinet's letter of 11 December sharing the two advisory reports, the government's news page up to 10 December, and the House's plenary reports of 8 to 10 December, in whose published text the word veiligheidsinstituut does not occur. The cabinet still describes the institute as possible and runs a follow-up exploration; status unchanged. The Senate's page for the budget bill could not be opened, so its vote date is not known. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-12",
+            "scope": "Read the Senate's page for the economy ministry's 2027 budget bill (37.020 XIII): the House adopted the bill on 10 December 2026 and the Senate's committee for economic affairs discusses its procedure on 15 December 2026; the Senate's plenary agendas published for 14 and 15 December do not list it, so the vote date is not yet known. Read the transcript of the Prime Minister's press conference of 11 December 2026: it discusses AI computing capacity, and the word veiligheidsinstituut does not occur in it. Searched Volt's site for a statement on the amendment and found none; Pro's statement was not found. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -3326,6 +3330,27 @@
               "nl-amendment-37020-xiii-82",
               "nl-amendment-appraisal-2026-12"
             ]
+          },
+          {
+            "date": "2026-12-12",
+            "language": "nl",
+            "national_or_official": true,
+            "query": "Eerste Kamer: wetsvoorstel 37.020 XIII and the plenary agendas of 14 and 15 December 2026",
+            "source_ids": []
+          },
+          {
+            "date": "2026-12-12",
+            "language": "nl",
+            "national_or_official": true,
+            "query": "letterlijke tekst persconferentie minister-president 11 december 2026 AI veiligheidsinstituut",
+            "source_ids": []
+          },
+          {
+            "date": "2026-12-12",
+            "language": "nl",
+            "national_or_official": true,
+            "query": "Volt Nederland nieuws december 2026 AI-veiligheidsinstituut Dassen amendement 8 miljoen",
+            "source_ids": []
           }
         ],
         "language_note": "Dutch and English searched; Dutch is the only official language of the European Netherlands (Frisian not searched).",
@@ -3342,6 +3367,21 @@
               "the government's news page",
               "the Senate's site",
               "BNR"
+            ],
+            "fields": [
+              "status"
+            ]
+          },
+          {
+            "date": "2026-12-12",
+            "languages": [
+              "nl"
+            ],
+            "places": [
+              "the Senate's site",
+              "the government's press conference transcripts",
+              "Volt's site",
+              "web search"
             ],
             "fields": [
               "status"
