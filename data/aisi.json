@@ -9699,7 +9699,7 @@
           ]
         }
       ],
-      "status_confidence": "medium",
+      "status_confidence": "high",
       "timeline": [
         {
           "id": "au-2025-11-25-commitment",
@@ -20204,7 +20204,7 @@
           "wb-pop"
         ]
       },
-      "status_confidence": "medium",
+      "status_confidence": "high",
       "timeline": [
         {
           "id": "in-2025-designated",
@@ -26241,7 +26241,7 @@
         "fix-output-network-multilingual-arxiv",
         "r5-sg-multilingual-full-report-page"
       ],
-      "notes": "Kenya is a member of the International Network for Advanced AI Measurement, Evaluation and Science. Kenya News Agency reports that Special Envoy for Technology Philip Thigo represented Kenya at the November 2024 network launch. The draft policy, including sections 3.7.5 and 4.5, would establish the institute; the document reviewed was issued for consultation. Neither the representation report nor the 'Kenya AISI' testing-report credit establishes the institute's formal institutional status.\n\nStatus confidence is medium because the strategy's flagship project 5.2.3, 'Develop a national AI risk and safety institute', names no model evaluation; the evaluation remit appears only in the July 2026 draft policy, which is not adopted.",
+      "notes": "Kenya is a member of the International Network for Advanced AI Measurement, Evaluation and Science. Kenya News Agency reports that Special Envoy for Technology Philip Thigo represented Kenya at the November 2024 network launch. The draft policy, including sections 3.7.5 and 4.5, would establish the institute; the document reviewed was issued for consultation. Neither the representation report nor the 'Kenya AISI' testing-report credit establishes the institute's formal institutional status.\n\nPlanned rests on the strategy's flagship project 5.2.3, 'Develop a national AI risk and safety institute', which names no model evaluation; the evaluation remit appears only in the July 2026 draft policy, which is not adopted.",
       "region": {
         "id": "002",
         "name": "Africa",
@@ -26270,7 +26270,7 @@
           ]
         }
       ],
-      "status_confidence": "medium",
+      "status_confidence": "high",
       "timeline": [
         {
           "id": "ke-2025-strategy",
@@ -27160,7 +27160,7 @@
           ]
         }
       ],
-      "notes": "The earlier government project page reports a Principal Secretary's remarks. A possible public-sector AI bill appeared in search results but was not read.\n\nThe ministry reports validation of an AI readiness assessment with UNESCO, covering policy, infrastructure and institutional capacity. English-language searches for a government-designated AI safety institute with a remit to evaluate advanced models included a separate search of gov.mw.",
+      "notes": "The earlier government project page reports a Principal Secretary's remarks. A possible public-sector AI bill appeared in search results but was not read.\n\nThe ministry reports validation of an AI readiness assessment with UNESCO, covering policy, infrastructure and institutional capacity. English-language searches for a government-designated AI safety institute with a remit to evaluate advanced models included a query containing gov.mw, not a site-restricted search.",
       "next_check": {
         "date": "2027-01-31",
         "reason": "Check whether the strategy is adopted and whether it proposes an evaluation or oversight body."
@@ -27807,7 +27807,7 @@
         "un-m49",
         "wikidata-jurisdiction-identifiers"
       ],
-      "notes": "NITDA describes responsible AI adoption, sovereignty and innovation. Government designation of the private Responsible AI Governance Institute was not verified in the retrieved sources. English-language searches for a government-designated AI safety institute with a remit to evaluate advanced models included a separate search of gov.ng."
+      "notes": "NITDA describes responsible AI adoption, sovereignty and innovation. Government designation of the private Responsible AI Governance Institute was not verified in the retrieved sources. English-language searches for a government-designated AI safety institute with a remit to evaluate advanced models included queries containing gov.ng, nitda.gov.ng and ncair.nitda.gov.ng, not site-restricted searches."
     },
     {
       "id": "RW",
@@ -28307,7 +28307,7 @@
           "id": "related_bodies-a054d63fe45b5c6ea34130a1e0822ca8"
         }
       ],
-      "notes": "MoCTI's May 2026 article was freshly retrieved with substantive ministry text confirming strategy development with the World Bank and a readiness diagnostic. An earlier retrieval returned gambling/spam content, so the dated snapshot matters. No qualifying body to evaluate advanced models was identified in this bounded review. English-language searches for a government-designated AI safety institute with a remit to evaluate advanced models included a separate search of gov.sl.",
+      "notes": "MoCTI's May 2026 article was freshly retrieved with substantive ministry text confirming strategy development with the World Bank and a readiness diagnostic. An earlier retrieval returned gambling/spam content, so the dated snapshot matters. No qualifying body to evaluate advanced models was identified in this bounded review. English-language searches for a government-designated AI safety institute with a remit to evaluate advanced models included a query containing gov.sl, not a site-restricted search.",
       "next_check": {
         "date": "2027-03-31",
         "reason": "Check whether the strategy is drafted and proposes an evaluation body."
@@ -28604,7 +28604,7 @@
           "id": "related_bodies-a9b25ca8aef55e14a8ee914a04304767"
         }
       ],
-      "notes": "A UNESCO project page on an AI roadmap for ICT policy returned an access error and was not read.\n\nThe June 2025 Eye Radio account reports officials' calls for an AI legislative framework. A separate official-domain search returned unrelated institutes and an external governance index; no second substantive official national AI-governance source was retrieved. English-language searches for a government-designated AI safety institute with a remit to evaluate advanced models included a separate search of gov.ss.",
+      "notes": "A UNESCO project page on an AI roadmap for ICT policy returned an access error and was not read.\n\nThe June 2025 Eye Radio account reports officials' calls for an AI legislative framework. A query containing gov.ss returned unrelated institutes and an external governance index; no second substantive official national AI-governance source was retrieved. English-language searches for a government-designated AI safety institute with a remit to evaluate advanced models included a query containing gov.ss, not a site-restricted search.",
       "region": {
         "id": "002",
         "name": "Africa",
@@ -29284,7 +29284,7 @@
         "un-m49",
         "wikidata-jurisdiction-identifiers"
       ],
-      "notes": "The ministry's 4 June 2026 account of the readiness-validation workshop held on 26 May describes the national AI strategy as still in development. English-language searches for a government-designated AI safety institute with a remit to evaluate advanced models included a separate search of go.ug."
+      "notes": "The ministry's 4 June 2026 account of the readiness-validation workshop held on 26 May describes the national AI strategy as still in development. English-language searches for a government-designated AI safety institute with a remit to evaluate advanced models included a query containing go.ug, not a site-restricted search."
     },
     {
       "id": "ZA",
@@ -29459,7 +29459,7 @@
           "id": "related_bodies-d1de6c30d22159bab717fdf181ab104f"
         }
       ],
-      "notes": "The strategy text was read directly. It describes an advisory council giving high-level implementation advice, and national standards and certification processes. Establishment of the council was not verified.\n\nThe ministry records a UNESCO AI readiness workshop on 22–23 June 2026. The ministry also describes a review of progress under the National AI Strategy. English-language searches for a government-designated AI safety institute with a remit to evaluate advanced models included a separate search of gov.zm.",
+      "notes": "The strategy text was read directly. It describes an advisory council giving high-level implementation advice, and national standards and certification processes. Establishment of the council was not verified.\n\nThe ministry records a UNESCO AI readiness workshop on 22–23 June 2026. The ministry also describes a review of progress under the National AI Strategy. English-language searches for a government-designated AI safety institute with a remit to evaluate advanced models included a query containing gov.zm, not a site-restricted search.",
       "next_check": {
         "date": "2027-03-31",
         "reason": "Check whether the National AI Council or sandboxes are established."
@@ -37364,7 +37364,7 @@
             "ca-cifar-year-of-impact-2026"
           ],
           "confidence": "high",
-          "commitment": "announced",
+          "commitment": "adopted",
           "funding_source": "national_government",
           "annual_basis": "Planned contribution for 2026-27, the fiscal year containing the dataset date, in ISED's 2026-27 Departmental Plan; planned spending, not expenditure. One research stream only.",
           "annual_basis_code": "allocation_current_year",
