@@ -83,7 +83,7 @@ const STATE_PAGES=payload.state, SOURCE_ORDERS={}, TRACK={}, LABEL={established:
 const m={as_of:'2026-11-25',repository:'https://example.org/repository'}, S={source:{}};
 const window={}, ROOT=el('html'), entries=el('div');
 const $=()=>entries, recordSetup=()=>({J:{[j.id]:j},I:{},S,m});
-const enhance=()=>{};
+const enhance=()=>{}, savedLinks=()=>{};
 const findingText=j=>j.summary, firstSentence=s=>s.split('. ')[0]+'.', nonbreakingDates=s=>s;
 const recordSources=r=>r?r.source_ids || []:[], citations=()=>()=>el('span'), fieldCitations=()=>[], citeTarget=n=>n;
 const nonIdentifiedBodies=()=>[], howWeChecked=()=>null, factClaims=()=>[];
@@ -319,7 +319,7 @@ def test_write_state_pages_sizes_and_shared_style(tmp_path, published_state, pag
     script = (tmp_path / state_pages.SCRIPT).read_bytes()
     assert report == {"pages": 1, "bytes": {path: len(page)}, "style_bytes": len(style), "script_bytes": len(script)}
     # The script is the tracker script's shared part alone, between its marks.
-    assert script.decode() == "(function () {\n  function $(id) { return document.getElementById(id); } // kept\n})();\n"
+    assert script.decode() == "(function () {\n  function $(id) { return document.getElementById(id); } // kept\n  externalLinks(document.body);\n})();\n"
     soup = BeautifulSoup(page, "html.parser")
     assert soup.select_one('link[rel="stylesheet"]')["href"] == "style.css?v=" + hashlib.sha256(style).hexdigest()[:10]
     assert soup.select_one("body > script[src]")["src"] == "state.js?v=" + hashlib.sha256(script).hexdigest()[:10]

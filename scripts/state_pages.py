@@ -67,13 +67,14 @@ def state_style(site_source: str) -> str:
 
 def state_script(site_source: str) -> str:
     """The state pages' script: the part of the tracker's own script that needs only a page's markup (theme toggle,
-    tips, citation lists), copied whole between its two marks, so the behaviour has one home."""
+    tips, citation lists, links that leave the site), copied whole between its two marks, so the behaviour has one home.
+    Its last line gives the page's saved links their new tab back, as the tracker's script does when it takes over."""
     start, end = SHARED_SCRIPT
     if site_source.count(start) != 1 or site_source.count(end) != 1:
         raise ValueError("the site script must mark its shared part once (shared-script:start, shared-script:end)")
     shared = site_source[site_source.index(start) + len(start):site_source.index(end)]
     shared = re.sub(r"^[ \t]*//.*\n", "", shared, flags=re.M)  # whole-line comments only
-    return "(function () {\n" + shared + "})();\n"
+    return "(function () {\n" + shared + "  externalLinks(document.body);\n})();\n"
 
 
 def fix_depth(fragment_html: str) -> str:
@@ -96,8 +97,8 @@ def fix_depth(fragment_html: str) -> str:
 
 
 def static_fragment(fragment_html: str, *, drop_id: bool = False) -> str:
-    """A fragment of the rendered tracker page, with its links made relative to a state page. Links keep their saved
-    form (a link that leaves the site opens in a new tab and says so), as on the tracker's own saved page."""
+    """A fragment of the rendered tracker page, with its links made relative to a state page. Links keep the saved
+    form of the tracker's own page: a link that leaves the site says it opens in a new tab, and the script opens it so."""
     fragment = BeautifulSoup(fragment_html, "html.parser")
     if drop_id:
         fragment.find(True).attrs.pop("id", None)

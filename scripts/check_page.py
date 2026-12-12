@@ -757,8 +757,8 @@ USING_THE_DATA = "For programs and agents"
 
 
 PAGE_BYTES_BUDGET = 2_000_000  # search engines read only the first 2 MB of a page, so everything a reader should find must sit within it
-# About a tenth above the largest state page (GB, 119,289 bytes on 30 Nov 2026), as for non-map budgets below.
-STATE_PAGE_BYTES_BUDGET = 132_000
+# About a tenth above the largest state page (GB, about 143,000 bytes on 12 Dec 2026), as for non-map budgets below.
+STATE_PAGE_BYTES_BUDGET = 157_000
 # What a first visit downloads, in gzip bytes (level 6, as the host compresses text; woff2 counts as stored). Budgets,
 # not timings, so the check is deterministic: a saved map drawing past its budget, or the data the page reads, or the
 # whole first load, fails the gate and asks for a decision instead of slowing the first screen unnoticed. Set about a
