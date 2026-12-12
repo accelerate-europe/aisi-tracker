@@ -24,8 +24,9 @@ else:
 
 STYLE = posixpath.join(posixpath.dirname(STATE_PAGE), "style.css")
 DEPTH = "../" * STATE_PAGE.count("/")
-# GB has an institute card, AT is European with None identified, GH is outside Europe with no tracker card.
-STATE_SAMPLE = ("GB", "AT", "GH")
+# GB and DE have an institute card (established, and below it), PL is European with None identified and a closest body,
+# GH is outside Europe with no tracker card.
+STATE_SAMPLE = ("GB", "DE", "PL", "GH")
 
 STATE_STYLE = """
 /* This block is the state pages' only own style. */

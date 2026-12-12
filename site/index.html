@@ -2938,7 +2938,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var j = R.J[id]; if (!j) throw new Error("no record " + id);
       box.className = j.status === "none_identified" ? "cards minis" : "cards";
       var card = recordCard(j, R.I, R.S, R.m, true); box.replaceChildren(card); // grouped, as on the long page: the page heading shows the status mark, so the card does not repeat it
-      glossify(box, R.m.glossary); glueCitations(box); instantTips(box); externalLinks(box);
+      enhance(box); // the long page's own finishing pass
       [].forEach.call(card.querySelectorAll("details.quote"), function (fold) { fold.open = true; loadClaimQuote(fold); fold.open = false; });
       if (card.matches("details")) { // A state page's sole record is always visible; its page heading supplies the name.
         var close = card.querySelector(":scope > .fold-close"); if (close) close.remove();

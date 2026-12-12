@@ -50,7 +50,7 @@ def test_source_titles_survive_json_and_csv_export(dataset, monkeypatch):
 @pytest.mark.parametrize("value", ["", "   ", "\t\n", None, 7])
 def test_source_title_translation_rejects_blank_or_nontext(dataset, value):
     dataset["sources"][0]["title_en"] = value
-    validator = Draft202012Validator(json.loads(build.SCHEMA.read_text()))
+    validator = Draft202012Validator(build.authored_schema(json.loads(build.SCHEMA.read_text()), strict=False))
     assert any(
         list(e.path) == ["sources", 0, "title_en"]
         for e in validator.iter_errors(dataset)
@@ -58,7 +58,7 @@ def test_source_title_translation_rejects_blank_or_nontext(dataset, value):
 
 
 def test_source_title_translation_is_optional(dataset):
-    validator = Draft202012Validator(json.loads(build.SCHEMA.read_text()))
+    validator = Draft202012Validator(build.authored_schema(json.loads(build.SCHEMA.read_text()), strict=False))
     assert not list(validator.iter_errors(dataset))
     dataset["sources"][0]["title_en"] = "Translated title"
     assert not list(validator.iter_errors(dataset))
