@@ -131,7 +131,8 @@
       "institute_id": "eu-ai-office",
       "lineage": "harmful-manipulation-evaluation-2026",
       "source_ids": [
-        "eu-manipulation-report-2026"
+        "eu-manipulation-report-2026",
+        "eu-manipulation-report-page-2026"
       ]
     }
   ],

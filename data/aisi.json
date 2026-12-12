@@ -29689,7 +29689,8 @@
           "description": "£360m allocated over 2026-27 to 2029-30, including the additional £120m announced at Budget 2026 on top of the £240m set out earlier.",
           "source_ids": [
             "gb-pq-39199-2026",
-            "gb-pq-33991-2026"
+            "gb-pq-33991-2026",
+            "gb-sis-chief-speech-2026"
           ],
           "confidence": "high",
           "commitment": "announced",
@@ -29700,7 +29701,7 @@
             "start": "2026-04-01",
             "end": "2030-03-31"
           },
-          "notes": "The £240m Spending Review allocation and the additional £120m are kept as separate component records so that neither is compared alone or counted twice.",
+          "notes": "The £240m Spending Review allocation and the additional £120m are kept as separate component records so that neither is compared alone or counted twice. In a speech of 5 December 2026 the Chief of the Secret Intelligence Service, Blaise Metreweli, said the institute's funding sits at £80 million a year; the speech gives no period or basis, so the figure is not recorded as a budget.",
           "coverage": "whole_institute",
           "id": "funding-ddcdd902bdc5873816ddd014c1742ad6"
         },
@@ -30018,6 +30019,10 @@
           {
             "date": "2026-12-12",
             "scope": "Mandate line re-bound to government texts: the policy paper Introducing the AI Safety Institute (its first core function, developing and conducting evaluations on advanced AI systems) and the February 2025 renaming release (the focus on serious AI risks with security implications, and assessing the risks posed by frontier AI); the institute's About page no longer supports it. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-12",
+            "scope": "Follow-up of the same day: the speech of the Chief of the Secret Intelligence Service of 5 December 2026 was read; its figure of £80 million a year for the institute's funding is recorded in the notes of the £360m allocation, not as a budget. The three studies the post of 7 December calls the institute's were read; their credit is left for a later round. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -30208,7 +30213,8 @@
         "gb-blog-trends-findings-2025",
         "gb-blog-research-agenda-2025",
         "gb-blog-inspect-2024",
-        "gb-blog-epoch-automation-2024"
+        "gb-blog-epoch-automation-2024",
+        "gb-sis-chief-speech-2026"
       ],
       "people": [
         {
@@ -35824,7 +35830,7 @@
           "kind": "function",
           "code": "model_testing",
           "basis": "activity",
-          "text": "Commissioned a report that tests three AI models for behaviours relevant to harmful manipulation.",
+          "text": "Commissioned 19 evaluations of three AI models, carried out between 3 October and 5 November 2026.",
           "source_ids": [
             "eu-manipulation-report-2026"
           ]
@@ -139351,17 +139357,6 @@
               {
                 "id": "eu-ai-office"
               },
-              "claims",
-              {
-                "id": "claims-5dd82434fa6b4654bf7d187e34768c95"
-              },
-              "text"
-            ],
-            [
-              "institutes",
-              {
-                "id": "eu-ai-office"
-              },
               "outputs",
               {
                 "lineage": "harmful-manipulation-evaluation-2026"
@@ -139390,6 +139385,17 @@
               {
                 "id": "eu-ai-office"
               },
+              "claims",
+              {
+                "id": "claims-5dd82434fa6b4654bf7d187e34768c95"
+              },
+              "text"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
               "outputs",
               {
                 "lineage": "harmful-manipulation-evaluation-2026"
@@ -139405,7 +139411,13 @@
               "notes"
             ]
           ],
-          "accessed": "2026-12-12"
+          "accessed": "2026-12-12",
+          "anchors": [
+            {
+              "text": "EUROPEAN COMMISSION, AI OFFICE",
+              "kind": "heading"
+            }
+          ]
         }
       ],
       "snapshot": {
@@ -139553,6 +139565,59 @@
         "retrieved": "2026-12-12T17:45:10Z",
         "sha256": "d9af195176ea45396c92bdffc3c6b276dfbbd86db3dac7a32c50a46cc38d7ca0",
         "text_sha256": "b68ae3601cc0f54fb6d5f012f6304c1465d20fb325af0c9ad151901e6286b7ee",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-sis-chief-speech-2026",
+      "url": "https://www.gov.uk/government/speeches/speech-by-blaise-metreweli-chief-of-sis-5-december-2026",
+      "title": "Speech by Blaise Metreweli, Chief of SIS: 5 December 2026",
+      "publisher": "Secret Intelligence Service",
+      "type": "primary",
+      "published": "2026-12-05",
+      "accessed": "2026-12-12",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "AISI funding sits at £80 million a year: that’s 0.004% of global annual AI investment.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-ddcdd902bdc5873816ddd014c1742ad6"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "We built the world’s first state-backed AI Security Institute (AISI).",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-ddcdd902bdc5873816ddd014c1742ad6"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-12T18:05:50Z",
+        "sha256": "381bb8cc74955f522a0c6b29dbb6a5554bbc06d6bd7cf49283afb9b76580f22d",
+        "text_sha256": "1fd8908e9bb9ec8fb94a916e844360174f27b80810a414513eeef4146a46ffbc",
         "text_scheme": 1
       }
     }
