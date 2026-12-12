@@ -89,3 +89,27 @@ def test_publisher_in_title_needs_a_whole_word(title, named):
     from scripts import check_page
     src = {"title": title, "publisher": "BSI"}
     assert call_publisher(f"publisherInTitle({json.dumps(src)}, 'BSI')") == named == check_page.publisher_in_title(src, "BSI")
+
+
+STATE_GLOSSARY = {"DS": "Department for Science (UK)", "ET": "Research Institute (Korea)", "NCA": "National Cybersecurity Agency (Italy)",
+                  "AX": {"FR": "Agency X of France", "GA": "Agency X (Gabon)"}, "EY": "Ernst & Young (consultancy)"}
+STATES = {"GB": "United Kingdom", "KR": "South Korea", "IT": "Italy", "FR": "France", "GA": "Gabon", "TH": "Thailand"}
+STATE_PUBLISHERS = ["National Cybersecurity Agency (NCA)", "Agenzia per la cybersicurezza nazionale (NCA)", "Agence X (AX)"]
+
+
+@pytest.mark.parametrize(("publisher", "origin", "short"), [
+    ("Department for Science", "GB", "DS"), ("department for science (press office)", "GB", "DS"),  # the state's short name, as the value writes it
+    ("Research Institute", "KR", "ET"),
+    ("National Cybersecurity Agency", "IT", "NCA"), ("National Cybersecurity Agency", "TH", None),  # a same-named body elsewhere
+    ("National Cybersecurity Agency", None, None), ("Department for Science (UK)", "GB", "DS"),
+    ("Agence X (AX)", "FR", None), ("Agency X of France", "FR", None), ("Agency X", "GA", None),  # a per-state term is never a short form
+    ("Ernst & Young", "GB", None),  # a bracket that names no state
+    ("Agenzia per la cybersicurezza nazionale", "IT", "NCA"), ("Agenzia per la cybersicurezza nazionale", "TH", None),  # a state's key is lent within that state only
+    ("Agenzia per la cybersicurezza nazionale", None, None), ("National Cybersecurity Agency (NCA)", "TH", "NCA"),  # the publisher's own bracket says which body it is
+])
+def test_publisher_term_of_a_state_needs_the_source_origin(publisher, origin, short):
+    """A glossary value that names its state in brackets is that state's body only: the key shows for a source whose
+    origin is that state; the page and the check agree."""
+    from scripts import check_page
+    page = call_publisher(f"(usePublisherTerms({json.dumps(STATE_GLOSSARY)}, {json.dumps(STATE_PUBLISHERS)}, {json.dumps(STATES)}), publisherTerm({json.dumps(publisher)}, {json.dumps(origin)}))")
+    assert page == check_page.publisher_term(publisher, STATE_GLOSSARY, STATE_PUBLISHERS, origin, STATES) == short

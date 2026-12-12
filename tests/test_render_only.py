@@ -1024,7 +1024,7 @@ def compared(jid, name):
         "budget": "g", "comparison_funding": "g", "funding_records": {"g": {"kind": "annual", "commitment": "adopted"}}, "budget_not_compared": None}}
 
 
-PUBLISHED = "Published by 2 of the {n} established institutes: Alpha €9.0m, Beta up to €6.0m."
+PUBLISHED = "Published by 2 of the {n} established state institutes: Alpha €9.0m, Beta up to €6.0m."
 
 
 @pytest.mark.parametrize(

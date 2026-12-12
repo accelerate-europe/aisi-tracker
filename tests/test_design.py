@@ -38,6 +38,7 @@ def test_method_dates_preserve_day_and_month_precision_without_breaking():
             "Checked 19\u00a0October\u00a02026 and Oct\u00a02026.",
         ),
         ("September 2026; 2 Sept 2026", "September\u00a02026; 2\u00a0Sept\u00a02026"),
+        ("session on 18 December, and 5 May.", "session on 18\u00a0December, and 5\u00a0May."),
         (
             "May improve; 2026; October policy; Januaryish 2026",
             "May improve; 2026; October policy; Januaryish 2026",

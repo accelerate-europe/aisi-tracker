@@ -68,7 +68,7 @@
  * None-identified entries: three groups, Closest body, AI Act authorities and Other bodies; the closest body's text in body type, its stage only where it does not exist yet and never a reason it is not counted (Method says what qualifies); the AI Act authorities one line per body (name, roles in the summary's words from dataset.display.authority_roles, basis), single point of contact first, folded after three when two or more would be hidden; other bodies' roles in ink, citations inline (owner, 15 Nov 2026); migrated bodies' role claims are separate cited sentences, starting --sp-2 below the name; the closest body's lead stays in the finding, and its group omits the name and stage when a migrated summary already gives them, keeping activity and other role claims (expired ones marked) and disappearing only when nothing remains; the name's citations follow it in the finding; a migrated record's muted How we checked block is generated from its full-check date, search languages, later search passes and next-check date, and names no document read; on phones the name sits above a full-width summary; wording every entry shares lives in Method (check_page check_nonidentified_folds).
  * Claims: current facts, body-role sentences and developments, their citations and closed Quote disclosures are in the saved page; bound excerpts, anchors and source re-read lines are built from page.json only on open. In cards and full records the sentence, Quote label and opened evidence, and in a function's panel the sentence, its source line (ending with the quote control) and the opened evidence (owner, 18 Nov 2026), have one --sp-2 gap between text lines; the label keeps its hit height without adding that height to the visible gap. A fact's sentence ends with " · " and the publication date of its earliest cited source, in muted ink before its citation, unless the sentence already names that year; with no published source date it shows none, never an access date (owner, 23 Nov 2026). Every quote fold shows "Quote" and the chevron. Its accessible name includes every translated quote and anchor language once, "Quote, translated from Norwegian", while the opened body ends with one small "Translated from Norwegian" line; no marker follows an individual quote. Translated quotes follow Naming, including the saved closest-body lead. Languages print by their plain name, never a variant or script (Bokmål and Nynorsk read Norwegian); exact codes stay in the data and downloads (tests/test_language_names.py).
  * Activity line: an ink qualifier after the closest body's name and stage where they are shown, only for live activity claims for that body; institute cards and legacy records show none; words come from ACTIVITY_WORDS and the vocabulary's short.
- * Sources: entry source lists hold sources that support the entry; population and region sources (display.generic_sources) are named once in Method and stay in the downloads; check_page check_generic_sources. A source line reads title, publisher, date. Running lines (a function panel's source line, a citation's hover, Method's inline links) abbreviate with one rule: the publisher without its bracketed parts or a "hosted by", "published by" or "reproducing" tail, a title over 80 characters cut at a word boundary with "…"; a record's source list and the hover (and the link's accessible name) keep the full form (owner, 18 Nov 2026; tests/test_running_source.py). Publisher short forms (owner, 4 Dec 2026, "short forms (BMDS) with the full name as a defined term"; check_page check_source_alignment): where a publisher's bracketed abbreviation is a glossary key with one meaning for the whole dataset, or its name is such a key or that key's full form, source lists and citation tips show the key instead of the full name; in a source list Terms marks its first use as a dotted term with the full name, and a citation tip, being plain text, gives the key alone. The publisher is not printed again where the source's own title (original or English) already contains it, and a citation's tip drops it the same way (owner, 18 Nov 2026).
+ * Sources: entry source lists hold sources that support the entry; population and region sources (display.generic_sources) are named once in Method and stay in the downloads; check_page check_generic_sources. A source line reads title, publisher, date. Running lines (a function panel's source line, a citation's hover, Method's inline links) abbreviate with one rule: the publisher without its bracketed parts or a "hosted by", "published by" or "reproducing" tail, a title over 80 characters cut at a word boundary with "…"; a record's source list and the hover (and the link's accessible name) keep the full form (owner, 18 Nov 2026; tests/test_running_source.py). Publisher short forms (owner, 4 Dec 2026, "short forms (BMDS) with the full name as a defined term"; check_page check_source_alignment): where a publisher's bracketed abbreviation is a glossary key with one meaning for the whole dataset, or its name is such a key or that key's full form, source lists and citation tips show the key instead of the full name; a glossary value that names its state in brackets ("... (UK)") stands for that state's body only, so the key shows where the source's origin is that state; in a source list Terms marks its first use as a dotted term with the full name, and a citation tip, being plain text, gives the key alone. The publisher is not printed again where the source's own title (original or English) already contains it, and a citation's tip drops it the same way (owner, 18 Nov 2026).
  * Archived copies (owner, 18 Nov 2026, "only when needed"): a source that could not be re-read ends its source line with " · archived copy" after its caveat, wherever it is named; a record's source list (the counted sources, a full record's Sources, a group's sources) also ends every other source that has an archive URL with it; a claim's own source line and Method's inline links give no other archived copy. Quiet link in muted ink with a muted underline, no arrow, never broken across lines; superscript citations never carry one (check_page check_archive_links). A source that is offline links to its archived copy wherever it is linked (hub, 24 Nov 2026); downloads keep its address.
  * Re-read line: a source list item whose source has a quotation with a re-read state shows that state once, from its quotations' states (docs/design/claims-1.1.md section 4). A source that could not be re-read (worst state offline, unreadable or quote not found; the earliest start, then offline before not found, then the earliest last found) ends its source line with " · last read {date}" (" · quote last found {date}" for a quote not found, as the source was read), then " · archived copy" where a copy exists; the full sentence is what a screen reader reads; no tip, as the line says it (Tooltip cues): "Source offline since {date}; last read {date}.", "Source could not be re-read since {date}; last read {date}.", "Not found in the source on {date}; last found {date}; under review." (with ": N of M quotes" after the first date when some quotations are still found) (owner, 18 Nov 2026). In a record's source list (the counted sources, a full record, a group's or a funding row's sources) any other source ends with one line of its own in the list's muted ink: "Last re-read {date}." (owner, 1 Dec 2026); nowhere else (owner, 18 Nov 2026, "source lists only"). A quotation or claim shown on its own shows only a failed state, its own, never its source's, as the full sentence with its archived copy; in a function's panel the claim's source line carries it instead; the page never says "verified" (check_page check_reread_lines).
  * Sorting: every table column sorts values by meaning, then values without a comparable figure (a Budget the Funding chart does not compare, such as a proposal: shown, not ranked; owner, 6 Dec 2026), research gaps (Not published, and One-off only, whose sum is not a yearly figure; owner, 9 Dec 2026), structural absence; gaps stay last in both directions; ties by state name. The arrow describes the values as shown: ↑ when they grow down the column (A to Z, earliest first, smallest first), ↓ for the reverse; status counts by its level on the ladder, established highest. A column's first click gives what a reader wants first: State, Region and Institute A to Z, Status established first (↓), Status since and Known activity earliest first, Budget and Staff largest first (↓), Network members first (owner, 4 Dec 2026, "why is that an "arrow up" sort? (rethink other sort as well to be sure)"; check_page check_world_sort).
@@ -1135,7 +1135,7 @@ html[data-prerendered] :is(.scroll, .fn-scroll).fits thead { position: static; }
 }
 .more.quiet > summary { min-height: var(--control); }
 
-/* The same three tracks at every width; only the head's key moves below on phones. */
+/* The same tracks at every width; only the head's key moves below on phones. */
 .section-body:has(> #fund-rows) { container: funding / inline-size; }
 @container funding (width < 40rem) {
   .fund-scale, .fund-axis .fund-key { grid-column: 1 / -1; grid-row: auto; }
@@ -1599,7 +1599,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   }
   // A date inside running text, kept on one line.
   function dated(s) { return el("span", "date-text", fmtDate(s)); }
-  function nonbreakingDates(s) { return s.replace(/\b(?:\d{1,2} )?(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?) \d{4}\b/g, function (date) { return date.replace(/ /g, "\u00a0"); }); }
+  function nonbreakingDates(s) { return s.replace(/\b(?:\d{1,2} (?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)(?: \d{4})?|(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?) \d{4})\b/g, function (date) { return date.replace(/ /g, "\u00a0"); }); }
   function saveText(name, text, type) {
     var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: type + ";charset=utf-8" })); a.download = name;
     document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
@@ -1759,7 +1759,21 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // Instant tooltips: move every non-empty native title attribute (slow browser delay, and it stacks on the page's own tooltip) to the description, which is also the tip; data-tip only where there is no description (inside an image) or it says something else.
   // Every rendered part gets the same finishing (sweep finding 4): glossary terms, glued citations, instant tips for titles,
   // and new-tab external links, whether drawn at load or later (a record, a Functions panel, a quote fold).
-  function enhance(root) { glossify(root, GLOSSARY); glueCitations(root); instantTips(root); externalLinks(root); listRoles(root); }
+  function enhance(root) { glossify(root, GLOSSARY); glueYears(root); glueCitations(root); instantTips(root); externalLinks(root); listRoles(root); }
+  // A span of years or other hyphenated digits ("2025-26", "2024–2028") never breaks at its hyphen: browsers break after one even
+  // between digits, and a non-breaking hyphen would change the text a reader copies or searches. The text stays; a no-wrap span holds it.
+  function glueYears(root) {
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { return /\d[-\u2013]\d/.test(n.nodeValue) && !n.parentNode.closest("script, style, option, textarea, .date-text") ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; } });
+    var nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (n) {
+      var t = n.nodeValue, re = /\b\d+(?:[-\u2013]\d+)+\b/g, last = 0, m, frag = null;
+      while ((m = re.exec(t))) {
+        frag = frag || document.createDocumentFragment();
+        frag.appendChild(document.createTextNode(t.slice(last, m.index))); frag.appendChild(el("span", "date-text", m[0])); last = m.index + m[0].length;
+      }
+      if (frag) { frag.appendChild(document.createTextNode(t.slice(last))); n.parentNode.replaceChild(frag, n); }
+    });
+  }
   // A list drawn without markers keeps its list semantics in Safari and VoiceOver only with an explicit role (sweep finding 26).
   function listRoles(root) {
     [].forEach.call(root.querySelectorAll("ul, ol"), function (l) { if (!l.hasAttribute("role") && getComputedStyle(l).listStyleType === "none") l.setAttribute("role", "list"); });
@@ -2232,7 +2246,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var ol = el("ol", "prose-panel quiet-links"), groups = {};
     var lines = order.map(function (id) {
       var src = S[id];
-      var full = src.title_en || src.title, shown = record ? full : shortTitle(full), publisher = publisherTerm(src.publisher) || (record ? src.publisher : shortPublisher(src.publisher));
+      var full = src.title_en || src.title, shown = record ? full : shortTitle(full), publisher = publisherTerm(src.publisher, src.origin) || (record ? src.publisher : shortPublisher(src.publisher));
       publisher = publisher && !publisherInTitle(src, publisher) ? publisher : "";
       var line = { id: id, src: src, full: full, shown: shown, publisher: publisher };
       var key = JSON.stringify([shown.toLowerCase().replace(/[^\p{L}\p{N}]/gu, ""), publisher]); // no date: a dated live page and its undated capture read alike
@@ -2407,7 +2421,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     return text;
   }
   function nativeFundingCitations(fu) { return fieldCitations(fu, ["amount", "currency", "amount_qualifier", "period", "commitment", "kind", "coverage"].concat(fu.display.generated_description ? ["description"] : [])); }
-  function recordMetadata(item) { return { qualifiers: [item.as_of ? dated(item.as_of) : null, confTag(item)].filter(Boolean), notes: item.notes ? el("span", "small record-notes", " " + pageCurrency(item.notes)) : null }; } // the leading space collapses at the block's start, and keeps the text a page reader or copy gets from running into the qualifier before it
+  function recordMetadata(item) { return { qualifiers: [item.as_of ? dated(item.as_of) : null, confTag(item)].filter(Boolean), notes: item.notes ? el("span", "small record-notes", " " + prose(item.notes)) : null }; } // the leading space collapses at the block's start, and keeps the text a page reader or copy gets from running into the qualifier before it
   function fundingRecord(item, cite) {
     var record = el("div", "funding-record"); record.dataset.record = "funding"; record.dataset.recordId = item.id;
     var native = el("p", "funding-native running-text"); native.appendChild(el("span", "budget-amount", pageCurrency(shownAmount(item, item.display.native_value)))); native.appendChild(document.createTextNode(" "));
@@ -2520,7 +2534,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         var id = pair[0], n = pair[1];
         var a = el("a", "cn", String(n + 1)); a.href = sourceHref(S[id]); a.dataset.sourceId = id;
         var src = S[id], shown = src.title_en || src.title;
-        var runningPublisher = publisherTerm(src.publisher) || shortPublisher(src.publisher); // a citation's hover is a running line
+        var runningPublisher = publisherTerm(src.publisher, src.origin) || shortPublisher(src.publisher); // a citation's hover is a running line
         a.dataset.tip = shortTitle(shown) + (!runningPublisher || publisherInTitle(src, runningPublisher) ? "" : " (" + runningPublisher + ")");
         a.dataset.tipSub = (src.title_en ? src.title + " \u00b7 " : "") + hostOf(src.url); a.dataset.tipExt = "";
         a.setAttribute("aria-label", "Source " + (n + 1) + ": " + shown);
@@ -2563,21 +2577,32 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   function shortPublisher(p) { return String(p || "").replace(/,?\s*\(?\s*(?:(?:copy|file)\s+)?(?:hosted by|published by|reproducing)\b.*$/i, "").replace(/\s*\([^()]*\)/g, "").replace(/[\s,;:]+$/, "").trim(); }
   // Publishers as short forms (owner, 4 Dec 2026, note 6): a publisher whose name, or its bracketed abbreviation, is a
   // dataset-wide glossary term shows that term, which the glossary marks with the full name at its first use (Terms).
-  var GLOSSARY = Object.create(null), PUBLISHER_TERMS = Object.create(null);
+  var GLOSSARY = Object.create(null), PUBLISHER_TERMS = Object.create(null), STATE_TERMS = Object.create(null);
+  var STATE_SHORT = { GB: "UK", US: "US", KR: "Korea" }; // short state names: the figures row, and the state a glossary value names in brackets (presentation only)
   // A publisher written with the key in brackets anywhere in the sources lends it to the same name written without it or
   // with another bracketed note ("BMDS" for the ministry's report), so one body shows one short form throughout.
-  function usePublisherTerms(G, publishers) {
-    GLOSSARY = Object.assign(Object.create(null), G); PUBLISHER_TERMS = Object.create(null); // no inherited keys; plain lower case on both sides, as check_page publisher_term
-    Object.keys(GLOSSARY).forEach(function (k) { if (typeof GLOSSARY[k] === "string") PUBLISHER_TERMS[GLOSSARY[k].toLowerCase()] = k; });
-    (publishers || []).forEach(function (p) {
-      var m = /\(([A-Z][A-Za-z0-9&.-]{1,12})\)/.exec(p || ""), base = shortPublisher(p).toLowerCase();
-      if (m && typeof GLOSSARY[m[1]] === "string" && base && !(base in PUBLISHER_TERMS)) PUBLISHER_TERMS[base] = m[1];
+  // A glossary value that ends with its state in brackets ("... (UK)") names the body of that state only: a source from that
+  // state (its origin) whose publisher is that name shows the key, a same-named body elsewhere does not. A key with per-state
+  // meanings (ANSSI, CAISI) is never a short form: its tip would follow the card it sits in, not the source's state.
+  function usePublisherTerms(G, publishers, states) {
+    GLOSSARY = Object.assign(Object.create(null), G); PUBLISHER_TERMS = Object.create(null); STATE_TERMS = Object.create(null); // no inherited keys; plain lower case on both sides, as check_page publisher_term
+    var stateIds = Object.create(null), keyState = Object.create(null); Object.keys(states || {}).forEach(function (id) { stateIds[STATE_SHORT[id] || states[id]] = id; });
+    Object.keys(GLOSSARY).forEach(function (k) {
+      var v = GLOSSARY[k], tagged = typeof v === "string" && /^(.*\S)\s*\(([^()]+)\)$/.exec(v);
+      if (tagged && stateIds[tagged[2]]) { keyState[k] = stateIds[tagged[2]]; STATE_TERMS[keyState[k] + "\n" + tagged[1].toLowerCase()] = k; }
     });
+    (publishers || []).forEach(function (p) { // a state's key is lent within that state only
+      var m = /\(([A-Z][A-Za-z0-9&.-]{1,12})\)/.exec(p || ""), base = shortPublisher(p).toLowerCase(), key = m && typeof GLOSSARY[m[1]] === "string" ? m[1] : null;
+      if (!key || !base) return;
+      var terms = keyState[key] ? STATE_TERMS : PUBLISHER_TERMS, name = keyState[key] ? keyState[key] + "\n" + base : base;
+      if (!(name in terms)) terms[name] = key;
+    });
+    Object.keys(GLOSSARY).forEach(function (k) { if (typeof GLOSSARY[k] === "string") PUBLISHER_TERMS[GLOSSARY[k].toLowerCase()] = k; });
   }
-  function publisherTerm(p) {
+  function publisherTerm(p, origin) {
     var m = /\(([A-Z][A-Za-z0-9&.-]{1,12})\)/.exec(p || ""), base = shortPublisher(p);
     if (m && typeof GLOSSARY[m[1]] === "string") return m[1];
-    return PUBLISHER_TERMS[base.toLowerCase()] || (typeof GLOSSARY[base] === "string" ? base : null);
+    return PUBLISHER_TERMS[base.toLowerCase()] || (typeof GLOSSARY[base] === "string" ? base : null) || (origin && STATE_TERMS[origin + "\n" + base.toLowerCase()]) || null;
   }
   function shortTitle(t) { t = String(t || ""); return t.length <= 80 ? t : t.slice(0, 81).replace(/\s+\S*$/, "").replace(/[\s,;:\u2013-]+$/, "") + "\u2026"; }
   // None-identified entries (principle: None-identified entries): the closest body; the AI Act authorities in one group, one line per body with its roles and basis; other bodies.
@@ -2593,7 +2618,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var li = el("li"), line = el("span", "body-name running-text"), text = el("span", null, name); line.appendChild(text); li.appendChild(line);
     var roles = after ? el("span", "body-roles", ": " + prose(after)) : null;
     if (roles) line.appendChild(roles);
-    details.filter(Boolean).forEach(function (text, n, all) { var d = el("span", "det running-text", pageCurrency(text)); li.appendChild(d); if (n === all.length - 1) d.appendChild(cite(ids)); });
+    details.filter(Boolean).forEach(function (text, n, all) { var d = el("span", "det running-text", prose(text)); li.appendChild(d); if (n === all.length - 1) d.appendChild(cite(ids)); });
     if (!details.filter(Boolean).length) (roles || line).appendChild(cite(ids));
     return li;
   }
@@ -2961,7 +2986,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       if (i) span.appendChild(document.createTextNode(", "));
       var dup = pubs.indexOf(s.publisher) !== pubs.lastIndexOf(s.publisher);
       var title = s.title_en || s.title; // the link names the publisher and leads to the source; no tip (Tooltip cues)
-      var shown = (publisherTerm(s.publisher) || shortPublisher(s.publisher)) + (dup ? ": " + shortTitle(title) : ""), full = s.publisher + (dup ? ": " + title : ""); // the glossary short form, as source lists use (sweep finding 24)
+      var shown = (publisherTerm(s.publisher, s.origin) || shortPublisher(s.publisher)) + (dup ? ": " + shortTitle(title) : ""), full = s.publisher + (dup ? ": " + title : ""); // the glossary short form, as source lists use (sweep finding 24)
       var a = el("a", "source-title", shown); a.href = sourceHref(s); a.rel = "noopener";
       if (shown !== full) a.setAttribute("aria-label", full); // an abbreviated running line keeps its full form as the accessible name
       span.appendChild(a); if (rereadTail(span, s)) archiveCopy(span, s); // Method names a source inline: its archived copy only beside its caveat
@@ -2996,7 +3021,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   function render(d, world) {
     syncTheme();
     var m = d.dataset;
-    useRates(m.exchange_rates); usePublisherTerms(m.glossary, d.sources.map(function (s) { return s.publisher; }));
+    useRates(m.exchange_rates); usePublisherTerms(m.glossary, d.sources.map(function (s) { return s.publisher; }), d.jurisdictions.reduce(function (names, j) { names[j.id] = j.name; return names; }, {}));
     var S = {}, SOURCE_BY_URL = {}; d.sources.forEach(function (s) { S[s.id] = s; SOURCE_BY_URL[s.url] = s; });
     SOURCE_INDEX = S; CLAIM_INDEX = claimIndex(d);
     var I = {}; d.institutes.forEach(function (i) { I[i.id] = i; });
@@ -4541,11 +4566,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     // Figures below the map: the producer's typical ranges (dataset.display.counts; dataset.method budget-ratios), each with the highest named after it and an (i) listing every published value. Counts count established state institutes only.
     (function () {
       var c = m.display.counts, box = $("figures");
-      var FIGURE_SHORT = { GB: "UK", US: "US", KR: "Korea" }; // short state names in the figures row (presentation only)
-      function short(id) { return FIGURE_SHORT[id] || J[id].name; }
+      function short(id) { return STATE_SHORT[id] || J[id].name; } // short state names in the figures row
       var counted = d.institutes.filter(function (i) { return i.status === "established" && J[i.jurisdiction_id].kind !== "supranational"; });
       // The (i): who publishes, with every value as its card shows it; a ceiling keeps its "up to" here and never in the figure.
-      function published(s) { return "Published by " + s.n + " of the " + counted.length + " established institutes: " + s.published.map(function (p) { return short(p.jurisdiction_id) + " " + p.value; }).join(", ") + "."; }
+      function published(s) { return "Published by " + s.n + " of the " + counted.length + " established state institutes: " + s.published.map(function (p) { return short(p.jurisdiction_id) + " " + p.value; }).join(", ") + "."; }
       function fig(s, text, id, more) {
         var t = el("div", "figure"), span = el("span", null, text), b = el("b", null, pageCurrency(s.typical));
         // The (i) ends the caption it explains, after the highest (owner, 9 Dec 2026); the highest and the (i) never part.
@@ -5060,7 +5084,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     } else $("cite").textContent = m.citation;
     glossify($("top"), m.glossary);
     glossify(document.querySelector("main"), m.glossary);
-    W.forEach(function (r) { glossify(r.tr, m.glossary); glueCitations(r.tr); });
+    glueYears($("top")); glueYears(document.querySelector("main"));
+    W.forEach(function (r) { glossify(r.tr, m.glossary); glueYears(r.tr); glueCitations(r.tr); });
     var corr = $("corr");
     infoAfterHeading($("corrections"), info(RECHECK_NOTE, "recheck-line"));
     if (m.repository) {

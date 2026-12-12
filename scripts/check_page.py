@@ -153,10 +153,14 @@ def publisher_base(publisher: str) -> str:
     return re.sub(r"[\s,;:]+$", "", re.sub(r"\s*\([^()]*\)", "", PUBLISHER_STRIP.sub("", publisher))).strip()
 
 
-def publisher_term(publisher: str | None, glossary: dict, publishers=()) -> str | None:
+STATE_TAGGED = re.compile(r"^(.*\S)\s*\(([^()]+)\)$")
+
+
+def publisher_term(publisher: str | None, glossary: dict, publishers=(), origin: str | None = None, states: dict | None = None) -> str | None:
     """The glossary term a publisher shows as (site/index.html publisherTerm): its bracketed abbreviation, the key
     whose dataset-wide expansion is its name, or the key another publisher of the same name carries in brackets
-    (`publishers`: every source's publisher); None when there is none."""
+    (`publishers`: every source's publisher); None when there is none. A glossary value that names its state in
+    brackets counts only for a source of that state (`origin`; `states`: id to name)."""
     if not publisher:
         return None
     match = PUBLISHER_KEY.search(publisher)
@@ -164,11 +168,30 @@ def publisher_term(publisher: str | None, glossary: dict, publishers=()) -> str 
         return match.group(1)
     base = publisher_base(publisher)
     expansions = {value.lower(): key for key, value in glossary.items() if isinstance(value, str)}  # toLowerCase on the page
-    for other in publishers:
-        key = PUBLISHER_KEY.search(other or "")
-        if key and isinstance(glossary.get(key.group(1)), str) and publisher_base(other) and publisher_base(other).lower() not in expansions:
-            expansions[publisher_base(other).lower()] = key.group(1)
-    return expansions.get(base.lower()) or (base if isinstance(glossary.get(base), str) else None)
+    state_ids = {FIGURE_NAMES.get(ident, name): ident for ident, name in (states or {}).items()}
+    key_state, state_terms = {}, {}
+    for key, value in glossary.items():
+        tagged = STATE_TAGGED.match(value) if isinstance(value, str) else None
+        if tagged and tagged.group(2) in state_ids:
+            key_state[key] = state_ids[tagged.group(2)]
+            state_terms[(key_state[key], tagged.group(1).lower())] = key
+    for other in publishers:  # a state's key is lent within that state only
+        found = PUBLISHER_KEY.search(other or "")
+        key = found.group(1) if found and isinstance(glossary.get(found.group(1)), str) else None
+        lent = publisher_base(other).lower() if key else ""
+        if not lent:
+            continue
+        if key in key_state:
+            state_terms.setdefault((key_state[key], lent), key)
+        elif lent not in expansions:
+            expansions[lent] = key
+    return expansions.get(base.lower()) or (base if isinstance(glossary.get(base), str) else None) or state_terms.get((origin, base.lower()))
+    state_ids = {FIGURE_NAMES.get(ident, name): ident for ident, name in (states or {}).items()}
+    for key, value in glossary.items():
+        tagged = STATE_TAGGED.match(value) if isinstance(value, str) else None
+        if tagged and state_ids.get(tagged.group(2)) == origin and tagged.group(1).lower() == base.lower():
+            return key
+    return None
 
 
 def publisher_in_title(src: dict, publisher: str) -> bool:
@@ -2011,6 +2034,7 @@ def check_source_alignment(html: str, data: dict) -> list[str]:
     soup = BeautifulSoup(html, "html.parser")
     sources = {source["id"]: source for source in data["sources"]}
     publishers = [source.get("publisher") for source in data["sources"]]
+    states = {j["id"]: j["name"] for j in data.get("jurisdictions", [])}
     errors = []
     if soup.select(".orig, .title-en"):
         errors.append("translations: original names and translated titles must not have a second visible line or bracketed span")
@@ -2098,7 +2122,7 @@ def check_source_alignment(html: str, data: dict) -> list[str]:
         if link.get("lang") != language:
             errors.append(f"source list {sid}: title language {link.get('lang')!r}, expected {language!r}")
         # Publishers as short forms (owner, 4 Dec 2026): a glossary term stands in for the full name, which Terms gives.
-        short = publisher_term(src.get("publisher"), data.get("dataset", {}).get("glossary") or {}, publishers)
+        short = publisher_term(src.get("publisher"), data.get("dataset", {}).get("glossary") or {}, publishers, src.get("origin"), states)
         byline = " ".join("".join(t for t in li.find_all(string=True) if not t.find_parent(class_=("vh", "cites", "original", "source-title"))).split())
         if short and not publisher_in_title(src, short) and (
                 f", {short}" not in byline or (src["publisher"] != short and src["publisher"] in byline)):
@@ -3677,13 +3701,13 @@ def check_access_groups(soup, data: dict) -> list[str]:
     return errors
 
 
-FIGURE_NAMES = {"GB": "UK", "US": "US", "KR": "Korea"}  # short state names in the figures row, held here independently of the page
+FIGURE_NAMES = {"GB": "UK", "US": "US", "KR": "Korea"}  # short state names in the figures row and in a glossary value's state bracket, held here independently of the page
 
 
 # The figures row's owner copy (4 Dec 2026, "Typical range"): the range, "where published", the highest named after it.
 FIGURES_TEXT = {"budget": "typical annual budget, where published.", "staff": "typical staff, where published."}
 FIGURES_INFO_IDS = {"budget": "figures-scope", "staff": "staff-scope"}
-FIGURES_PUBLISHED = "Published by {n} of the {counted} established institutes: {values}."
+FIGURES_PUBLISHED = "Published by {n} of the {counted} established state institutes: {values}."
 # The budget (i) names established institutes whose card shows a budget that is not compared; reasons as the funding section's.
 FIGURES_LEFT_ONE = " {names}'s budget is {reason}, so it is not compared."
 FIGURES_LEFT_MANY = " The budgets of {names} are {reasons}, so they are not compared."
