@@ -24,10 +24,12 @@ else:
     from summaries import ROLE_WORDS, card_date
 
 if __package__:
+    from .agent_files import state_page
     from .published import INTERVAL_KEYS, RATIO_FIELDS, announcement, annual_eur_amount, annual_estimate, bound_rounding, budget_ratios, comparable_funding, component_indices, date_bounds, first_designation, milestones, naming_act, significant, status_basis
     from .row_checks import row_display
     from . import summaries
 else:
+    from agent_files import state_page
     from published import INTERVAL_KEYS, RATIO_FIELDS, announcement, annual_eur_amount, annual_estimate, bound_rounding, budget_ratios, comparable_funding, component_indices, date_bounds, first_designation, milestones, naming_act, significant, status_basis
     from row_checks import row_display
     import summaries  # type: ignore[no-redef]
@@ -64,6 +66,7 @@ NON_DISPLAY_FIELDS = {
     "citations": "Generated evidence bindings; the page draws citation markers.",
     "display": "Generated for the page from the fields above; its own fields are not checked one by one.",
     "check": "Review bookkeeping; the page draws only its last_checked date and method.",
+    "page": "The state page's own address, for links from other sites and agents; the page links to it by its path.",
     **DOWNLOAD_ONLY_FIELDS,
     "dataset.method_summary_status": "Release bookkeeping: pending reader copy, read by the release checks.",
     "dataset.shared_claims[].metric": "Binding metadata for the shared-claims checks; the page draws the bound values.",
@@ -1452,12 +1455,18 @@ def derive_display(published_data):
 PAGE_DATA_DROPPED = {"check": ("last_checked", "method", "functions"), "sources": ("snapshot", "access_note"), "records": ()}
 
 
+def has_card(j: dict) -> bool:
+    """Whether the long page has a card for this jurisdiction."""
+    return j["kind"] == "supranational" or j["europe_scope"] or j["status"] != "none_identified"
+
+
 def page_data(published: dict, build_mark: str | None = None) -> str:
     """data/page.json, what the page script loads: aisi.json without the fields it never reads (a state's or an
     institute's research log in check, except last_checked, method and functions; a source's private-copy metadata,
     snapshot and access_note),
     minified. Functions, closest-body activity, claims and excerpt anchors stay for
-    the cards and their quotes on open. The build mark
+    the cards and their quotes on open. Each jurisdiction gains two page-only keys: card (whether the long page
+    has its card) and page_path (its relative page address). The build mark
     (content_mark of the file without it) is its last key. aisi.json stays the public download; the page fetches
     this file by a URL carrying the same mark."""
     page = dict(published)
@@ -1471,7 +1480,7 @@ def page_data(published: dict, build_mark: str | None = None) -> str:
 
     if "institutes" in published:
         page["institutes"] = [shown(i) for i in published["institutes"]]
-    page["jurisdictions"] = [shown(j) for j in published["jurisdictions"]]
+    page["jurisdictions"] = [shown(j) | {"card": has_card(j), "page_path": state_page(j["id"])} for j in published["jurisdictions"]]
     def source(s: dict) -> dict:
         kept = {k: v for k, v in s.items() if k not in PAGE_DATA_DROPPED["sources"]}
         return kept

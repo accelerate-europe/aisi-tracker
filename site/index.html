@@ -52,7 +52,7 @@
  * Citations: every displayed value a quotation can support carries one (absence and an institute name linking to its own site need none); superscript at value end, three quarters of the text it annotates and never larger than meta (so a big figure keeps small numerals). A single citation links directly, and its tooltip is the same numbered source list as a group's, with one item (owner, 9 Dec 2026); any group of two or more numerals is one control, with only consecutive runs of three or more numerals compressed by an en dash and comma-tight gaps (2–4,7,8). Its spoken name uses "to" only when the whole group is one run of three or more; a pair reads "1 and 2". Its shared tooltip lists each numeral and source's running line in ascending order, each linking to that source (Tooltip cues). Card-local Sources order, first cited then remaining jurisdiction and institute sources in each record's catalogue order; every numeral, including claims and functions in closed folds, names an existing entry at that number in its own card's list and links to the same source. Saved pages without scripting and print keep every numeral as a direct link. Hit area one text line high, never covering adjacent lines or preceding text (check_page check_citation_groups).
  * Members and Partners: a network of existing bodies names its members in Form on a dot-separated short-name line, with the itemised glosses and How they work together behind one quiet fold. Arrival at the card leaves that fold as the reader left it (Folds, part 4); Partners holds the other bodies and disappears when none are left unless the cyber search tail remains. The Members and Partners lines show three names, then "and N more" when two or more would be hidden, and the fold lists every body under a counted label (Folds, part 3). Each closed fold-out groups bodies sharing an explanation, with explicit plural wording and a citation on every name. Groups follow the first body's priority order; names within a group keep that order. Generic explanations that only repeat the partner relation are omitted. Partner glosses omit the generic works-with relation; planned relations stay explicit. Downloads keep every relation.
  * Card grids: alphabetical rows share field tracks through subgrid; every field keeps a fixed shared track (Mandate and Finding share the descriptive-text track); a structurally absent field leaves its track empty, without a label; where a row has three tracks, a group's only card spans two (check_page check_card_grid), while a single trailing card in a fuller group's last row keeps the usual card width; phones keep one column.
- * Card heads: country, status and download follow Sticky reading heads within their own card in Compare and States, including phones; the one-line name keeps its full accessible text and tooltip, with ellipsis when needed. CSS sizes the shared title track and focus clearance from the label line, hit height, rules and padding, without copies or measurement; the institute stays in its field (check_page check_saved_card_heads, hydration_paint).
+ * Card heads: country, status and download follow Sticky reading heads within their own card in Compare and States, including phones; the one-line name keeps its full accessible text and tooltip, with ellipsis when needed; on the long page, a quiet Open page link sits before the download. CSS sizes the shared title track and focus clearance from the label line, hit height, rules and padding, without copies or measurement; the institute stays in its field (check_page check_saved_card_heads, hydration_paint).
  * Alignment: every text row shares its first baseline, including wrapped text, smaller labels, icons and format tags; within a card every field's value starts at one x.
  * Funding charts (owner, 19 Nov 2026, tighter variant B): Budget then Staff, stacked within the pair width (Width system) up to 1100px and side by side above it, Budget on the left, each in its own column (owner, 9 Dec 2026), each ranked by its own comparable figure descending, with ties by state name then institute ID. Each has its own sticky head and zero-based scale, written as "€0–110m a year" or "0–250 people", with one symbol at the start and the unit suffix on the upper value only; only Budget has the adopted/announced key (check_page check_funding_bars). Established institutes only, with no status marks. Every bar occupies one line: state name, bar, figure. Both charts share content-sized name and figure columns, giving the remaining width to equal bar tracks; rows keep a 44px target. Only enlarged text on the narrowest phones may wrap a name. Figures have one sentence as their tooltip and accessible description, retaining the full period or date, annual basis, bound and commitment; up to, about, ~ and + stay on the figure (~ only for figures we calculated). The institute name remains in the opener's accessible name; the opener has no tooltip (Tooltip cues). Native currency, confidence and per-resident figures remain in the opened records. Beneath each chart one flowing Not published line lists the missing figures; a separate Not compared line names other published amounts and why they have no bar. No unbarred figures or status markers appear in these lines. Each line links every state name to its card, followed by its reason in brackets where present, comma-separated and wrapping naturally (Secondary tone). Every established institute is reachable once per chart, either as a bar row or a state link. Bar buttons open records spanning their own chart beneath their row, one open across both charts, and close returns focus to the exact opener. Figure tooltips act independently. Opened prose cannot size chart columns. Without scripting, the names lines keep their card links and two native folds per established institute, its Budget records and its Staff records, remain beneath Staff (check_page check_funding_outside, check_funding_weights, check_funding_layout_states, check_funding_large_text).
  * Status: orange is reserved for status marks, function marks, the wordmark and favicon; interaction uses ink and neutral fills. Circle plus name, never black and never colour alone: a rising level, with exploring an empty ring, proposed filled from the bottom to one third of the circle's height, planned to two thirds, established a full disc; none identified is an empty grey ring at 0.6 of the other marks' radius, with no bar, distinct from exploring by size and colour (owner, 1 Dec 2026, replacing the bar of the same day). Its ground follows the smaller ring with a 1.5 CSS px halo beyond the ring's outer edge, on land and at sea, in swatches and in enlarged highlights; the halo and ring strokes do not scale (owner, 2 Dec 2026). Marks are hollow: a mark's empty part shows what lies behind it, on the map the country (owner, 4 Dec 2026, "hollow empty marks"). Only the drawing shrinks: map layout radii and hit targets stay unchanged. The level parts have no stroke and sit beneath the continuous orange ring; swatches use a 13px box, one pixel larger for legibility, with radius 46 in a 100-unit box (27.6 for none identified, about 7.2px across); established discs have a 1px edge, orange rings a 1.5px stroke, grey rings a 1px stroke, all non-scaling; every mark's edge is at least 3:1 on the ground and its text at least 4.5:1 on what is behind it, in both themes (check_page check_status_contrast); each map legend name carries its short definition as a tooltip (hover, focus or tap); a group's status circles carry no tooltip: the list below names each member, and the row's accessible name gives every status (Tooltip cues); a card under a status group heading shows no status in its title row, which keeps it in the accessible description; the EU entry shows none either: its dated Status row says it, as on every other card (owner, 5 Nov 2026; check_page check_label_ladder); Known activity shows no status mark, only each kind found on its own line in date order ("Joint testing", with its own citations) and its muted "since <earliest date of that kind>" beneath; the value has no tooltip: on cards the dotted field label Known activity defines "since" and keeps the caveat, and the world table's legend line defines it (Tooltip cues; check_page check_activity_tooltip); with nothing found it says "None found yet" on one line; no line breaks mid-phrase.
@@ -649,6 +649,7 @@ main section.first { display: flex; flex-direction: column; gap: var(--sp-5); bo
 }
 @media print { .cards .card > .top { position: relative; top: auto; grid-row: 1; } } /* not sticky, but still the box its opening rule sits on */
 .card .name { font: var(--type-label); margin: 0; } /* h4 below the status group h3 */
+.card .name a { color: inherit; }
 .card .row { font: var(--type-body); display: grid; align-items: first baseline; grid-template-columns: var(--card-key) minmax(0, 1fr); gap: var(--sp-3); margin-bottom: var(--gap-row); }
 .card .k { font: var(--type-meta); color: var(--muted); }
 .card .v { font-variant-numeric: tabular-nums; min-width: 0; overflow-wrap: break-word; }
@@ -1092,7 +1093,11 @@ html[data-prerendered] :is(.scroll, .fn-scroll).fits thead { position: static; }
 :is(.access, .setup) > .section-foot > .foot { font: var(--type-meta); color: var(--muted); }
 .per-person { white-space: nowrap; }
 .group-list.stacked > li { flex-direction: column; align-items: flex-start; justify-content: flex-start; }
-.card .top > .state-dl { margin-left: auto; }
+.card .top:has(> .state-open) { column-gap: var(--sp-2); }
+.card .top > :is(.state-open, .state-dl) { margin-left: auto; }
+.card .top > .state-open + .state-dl { margin-left: 0; }
+.card .top > .state-open { display: inline-flex; align-items: center; min-height: var(--hit); margin-block: calc((var(--size-label) * var(--leading-label) - var(--hit)) / 2); flex-shrink: 0; white-space: nowrap; font: var(--type-meta); color: var(--muted); }
+.card .top > .state-open:is(:hover, :focus-visible) { color: var(--ink); }
 .section-foot, .card.mini > .foot { position: relative; display: block; min-height: var(--hit); } /* the action reserves only the summary line; opened bodies span the shell */
 .card.mini > .foot > .state-dl { position: absolute; top: 0; right: 0; }
 .card.mini > .foot > :not(.state-dl) { min-width: 0; }
@@ -1460,6 +1465,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // has loaded, hydrate() swaps in a fresh copy of the template and renders it in the same task, so nothing flashes.
   var ROOT = document.documentElement, SCRIPT = document.currentScript;
   var PRERENDERED = ROOT.hasAttribute("data-prerendered"), PRERENDERING = !PRERENDERED && navigator.webdriver && /^\?prerender$/.test(location.search);
+  var STATE_PAGES = !PRERENDERED && navigator.webdriver && /^\?prerender-states$/.test(location.search); // the build's state-page render: records only (renderStates)
   var PRISTINE = PRERENDERING ? pristineBody() : null;
   var SAVED_MAP = null, mapFailed = false, mapArrived = null; // the saved map drawing kept while the map loads (hydrate, drawMap)
   function pristineBody() { var b = document.body.cloneNode(true); [].forEach.call(b.querySelectorAll("script"), function (s) { s.remove(); }); return b.innerHTML; }
@@ -1856,10 +1862,11 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     return fragment;
   }
   // One footer for full records and mini cards: the collapsed card shows only the source control; the record's check date and the correction link follow the list, where readers scrutinise evidence.
-  function sourceFooter(j, m, order, S, roles, how) {
+  function sourceFooter(j, m, order, S, roles, how, pageLink) {
     var foot = el("div", "foot"), count = el("span", "source-count", order.length + (order.length === 1 ? " source" : " sources")), after = [];
     if (!("claims" in j && how) && j.check.last_checked !== m.as_of) { var checked = el("span", null, "Checked "); checked.appendChild(dated(j.check.last_checked)); after.push(checked); }
-    if (m.repository) after.push(correctionLink(j, m));
+    if (pageLink) { var page = el("a", "standalone", "Page for " + j.name); page.href = j.page_path; after.push(page); }
+    if (m.repository) after.push(correctionLink(j, m)); // last: its hit area (.correction) would stretch the pitch of a line wrapped after it
     var tail = after.length ? el("p", "source-after running-text") : null;
     if (tail) tail.appendChild(separated(after));
     if (order.length) {
@@ -2732,8 +2739,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var card = el("article", "card"); card.id = "c-" + j.id.toLowerCase(); card.dataset.j = j.id;
     var top = el("div", "top"), name = el("h4", "name", j.name); name.id = card.id + "-name"; card.setAttribute("aria-labelledby", name.id); // a focused card announces its state
     name.title = j.name; top.appendChild(name); // full text remains accessible when the one-line name is cut
+    if (!STATE_PAGES) { var page = el("a", "standalone", j.name); page.href = j.page_path; name.replaceChildren(page); }
     if (grouped) { var said = el("span", "vh", ", " + LABEL[j.status]); said.id = card.id + "-status"; top.appendChild(said); card.setAttribute("aria-labelledby", name.id + " " + said.id); }
     else top.appendChild(statusMark(j.status));
+    if (!STATE_PAGES) { var open = el("a", "standalone state-open", "Open page"); open.href = j.page_path; open.setAttribute("aria-label", "Open page for " + j.name); top.appendChild(open); }
     top.appendChild(stateDownload(j, m)); card.appendChild(top);
     var order = SOURCE_ORDERS[j.id] = [], roles = {};
     var cite = citations(S, order, roles);
@@ -2885,6 +2894,72 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       Staff: { shown: true, known: !!staffValue(st), ids: st ? staffCitations(st) : [], value: function () { return staffValue(st) || missing(); } }
     };
   }
+  // A None identified state's record without an institute: its finding, the bodies we found, how we checked and its
+  // sources, in a fold whose summary row gives the name and the finding's first sentence (a mini card).
+  function negativeCard(j, S, m) {
+    var card = el("details", "card mini"); card.id = "c-" + j.id.toLowerCase(); card.dataset.j = j.id;
+    var top = el("summary"), name = el("h4", "name", j.name); name.id = card.id + "-name"; name.title = j.name; card.setAttribute("aria-labelledby", name.id); top.appendChild(name); // the title: full text where the open card's one-line name is cut (principle: Card heads)
+    // The group heading already says "None identified": drop the repeated opening sentence.
+    var summary = findingText(j);
+    var first = firstSentence(summary);
+    top.appendChild(el("span", "find running-text", prose(first))); card.appendChild(top);
+    var rest = summary; // the open summary keeps only the name; the complete finding appears once beneath it
+    foldClose(card);
+    var order = SOURCE_ORDERS[j.id] = [], roles = {}, cite = citations(S, order, roles);
+    if ("claims" in j) migratedFinding(card, j, rest, cite);
+    else { card.appendChild(el("p", "running-text", prose(rest))); citeTarget(card.lastElementChild).appendChild(cite(fieldCitations(j, ["finding"]))); }
+    nonIdentifiedBodies(j, cite, m).forEach(function (group) { card.appendChild(group); });
+    var how = howWeChecked(j, cite); if (how) card.appendChild(how);
+    appendUncited(order, roles, recordSources(j), S);
+    var foot = sourceFooter(j, m, order, S, roles, how, !STATE_PAGES); foot.appendChild(stateDownload(j, m)); card.appendChild(foot); // a mini card's download sits in its fold, never in the summary row
+    return card;
+  }
+  // One home for a state's record: the long page's cards and the state pages (scripts/state_pages.py) both draw it here.
+  function recordCard(j, I, S, m, grouped) {
+    return j.status === "none_identified" ? negativeCard(j, S, m) : instituteCard(j, j.institute_id ? I[j.institute_id] : null, S, m, grouped); // the long page's rule: None identified is a mini card
+  }
+  // The lookups every record needs, from the page data: render() and renderStates() share them.
+  function recordSetup(d) {
+    var m = d.dataset;
+    useRates(m.exchange_rates); usePublisherTerms(m.glossary, d.sources.map(function (s) { return s.publisher; }), d.jurisdictions.reduce(function (names, j) { names[j.id] = j.name; return names; }, {}));
+    var S = {}, SOURCE_BY_URL = {}; d.sources.forEach(function (s) { S[s.id] = s; SOURCE_BY_URL[s.url] = s; });
+    SOURCE_INDEX = S; CLAIM_INDEX = claimIndex(d);
+    var I = {}; d.institutes.forEach(function (i) { I[i.id] = i; });
+    var J = {}; d.jurisdictions.forEach(function (j) { J[j.id] = j; });
+    nameInstitutes(d.dataset.display.institute_names);
+    return { m: m, S: S, I: I, J: J, SOURCE_BY_URL: SOURCE_BY_URL };
+  }
+  // The build's state-page render (?prerender-states, scripts/prerender.py): each record as the long page saves its card, with the
+  // same passes over it, and every quote's body filled so the static page holds it. window.renderState(id) returns its HTML, its
+  // status label and mark, correction address and whether it is a mini card (whose page wraps it in "cards minis").
+  function renderStates(d) {
+    var R = recordSetup(d), box = el("div", "cards"); $("entries").appendChild(box); // attached, so citation glue measures in the page's own styles
+    window.renderState = function (id) {
+      var j = R.J[id]; if (!j) throw new Error("no record " + id);
+      box.className = j.status === "none_identified" ? "cards minis" : "cards";
+      var card = recordCard(j, R.I, R.S, R.m, true); box.replaceChildren(card); // grouped, as on the long page: the page heading shows the status mark, so the card does not repeat it
+      glossify(box, R.m.glossary); glueCitations(box); instantTips(box); externalLinks(box);
+      [].forEach.call(card.querySelectorAll("details.quote"), function (fold) { fold.open = true; loadClaimQuote(fold); fold.open = false; });
+      if (card.matches("details")) { // A state page's sole record is always visible; its page heading supplies the name.
+        var close = card.querySelector(":scope > .fold-close"); if (close) close.remove();
+        card.querySelector(":scope > summary").remove();
+        var plain = el("article", card.className); plain.id = card.id; plain.dataset.j = card.dataset.j;
+        plain.append.apply(plain, Array.from(card.childNodes)); card.replaceWith(plain); card = plain;
+      }
+      var top = card.querySelector(":scope > .top"); if (top) top.remove();
+      card.removeAttribute("aria-labelledby"); // state_pages.py names the record from the page's h1.
+      [].forEach.call(card.querySelectorAll("a.cn"), function (a) { ["data-tip", "data-tip-sub", "data-tip-ext"].forEach(function (n) { a.removeAttribute(n); }); });
+      // The static page has no script to open new tabs: its links open in place and say nothing else.
+      [].forEach.call(card.querySelectorAll("a[data-ext]"), function (a) {
+        ["data-ext", "target", "rel"].forEach(function (n) { a.removeAttribute(n); });
+        var label = a.getAttribute("aria-label"), described = (a.getAttribute("aria-describedby") || "").replace(/\s*\bopens-new-tab\b/, "").trim();
+        if (label) a.setAttribute("aria-label", label.replace(/, opens in a new tab$/, ""));
+        if (described) a.setAttribute("aria-describedby", described); else a.removeAttribute("aria-describedby");
+      });
+      return { html: card.outerHTML, status: LABEL[j.status], statusHtml: statusMark(j.status).outerHTML, correctionHref: correctionLink(j, R.m).href, minis: box.classList.contains("minis") };
+    };
+    ROOT.setAttribute("data-states-ready", "");
+  }
   // A status set by an advisory commission's report is labelled as such wherever its date is shown.
   function statusConfidence(j) { return j.status_confidence && j.status_confidence !== "high" ? confidence(j.status_confidence + " confidence", STATUS_CONF[j.status_confidence]) : null; }
   function advisory(j) { return j.display.advisory; }
@@ -3021,13 +3096,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   var INTERVAL_HELP = "Counted from the government's first recorded announcement or proposal to the designation that established the institute. It does not measure speed or quality, because the announcing act and the kind of body differ between states.";
   function render(d, world) {
     syncTheme();
-    var m = d.dataset;
-    useRates(m.exchange_rates); usePublisherTerms(m.glossary, d.sources.map(function (s) { return s.publisher; }), d.jurisdictions.reduce(function (names, j) { names[j.id] = j.name; return names; }, {}));
-    var S = {}, SOURCE_BY_URL = {}; d.sources.forEach(function (s) { S[s.id] = s; SOURCE_BY_URL[s.url] = s; });
-    SOURCE_INDEX = S; CLAIM_INDEX = claimIndex(d);
-    var I = {}; d.institutes.forEach(function (i) { I[i.id] = i; });
-    var J = {}; d.jurisdictions.forEach(function (j) { J[j.id] = j; });
-    nameInstitutes(d.dataset.display.institute_names);
+    var R = recordSetup(d), m = R.m, S = R.S, I = R.I, J = R.J, SOURCE_BY_URL = R.SOURCE_BY_URL;
     var eu = d.jurisdictions.filter(function (j) { return j.europe_scope && j.kind !== "supranational"; });
     var has = function (s) { return function (j) { return j.status === s; }; };
     var displayName = function (j) { return j.id === "GB" ? "the UK" : j.id === "NL" ? "the Netherlands" : j.name; };
@@ -4068,7 +4137,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     d.jurisdictions.filter(function (j) { return j.kind === "supranational"; }).forEach(function (j) {
       var group = el("div", "eu-level"), head = el("div", "eu-head"), heading = el("h3", null, "EU level"); head.appendChild(heading); group.appendChild(head);
       head.appendChild(info("The EU AI Office tests the most capable general-purpose models for all EU members, alongside the national institutes. State counts do not include the EU.", "eu-scope"));
-      var cards = el("div", "cards"); cards.appendChild(instituteCard(j, j.institute_id ? I[j.institute_id] : null, S, m, true));
+      var cards = el("div", "cards"); cards.appendChild(recordCard(j, I, S, m, true));
       group.appendChild(cards); $("entries").appendChild(group);
     });
     ORDER.forEach(function (s) {
@@ -4078,23 +4147,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var neg = s === "none_identified";
       var cards = el("div", neg ? "cards minis" : "cards");
       items.forEach(function (j) {
-        if (!neg) { cards.appendChild(instituteCard(j, j.institute_id ? I[j.institute_id] : null, S, m, true)); return; }
-        var card = el("details", "card mini"); card.id = "c-" + j.id.toLowerCase(); card.dataset.j = j.id;
-        var top = el("summary"), name = el("h4", "name", j.name); name.id = card.id + "-name"; name.title = j.name; card.setAttribute("aria-labelledby", name.id); top.appendChild(name); // the title: full text where the open card's one-line name is cut (principle: Card heads)
-        // The group heading already says "None identified": drop the repeated opening sentence.
-        var summary = findingText(j);
-        var first = firstSentence(summary);
-        top.appendChild(el("span", "find running-text", prose(first))); card.appendChild(top);
-        var rest = summary; // the open summary keeps only the name; the complete finding appears once beneath it
-        foldClose(card);
-        var order = SOURCE_ORDERS[j.id] = [], roles = {}, cite = citations(S, order, roles);
-        if ("claims" in j) migratedFinding(card, j, rest, cite);
-        else { card.appendChild(el("p", "running-text", prose(rest))); citeTarget(card.lastElementChild).appendChild(cite(fieldCitations(j, ["finding"]))); }
-        nonIdentifiedBodies(j, cite, m).forEach(function (group) { card.appendChild(group); });
-        var how = howWeChecked(j, cite); if (how) card.appendChild(how);
-        appendUncited(order, roles, recordSources(j), S);
-        var foot = sourceFooter(j, m, order, S, roles, how); foot.appendChild(stateDownload(j, m)); card.appendChild(foot); // a mini card's download sits in its fold, never in the summary row
-        cards.appendChild(card);
+        cards.appendChild(recordCard(j, I, S, m, true));
       });
       sec.appendChild(cards); $("entries").appendChild(sec);
     });
@@ -4105,7 +4158,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     ORDER.forEach(function (s) {
       var items = others.filter(has(s)); if (!items.length) return;
       var group = statusGroup(s, items.length), cards = el("div", "cards");
-      items.forEach(function (j) { cards.appendChild(instituteCard(j, j.institute_id ? I[j.institute_id] : null, S, m, true)); });
+      items.forEach(function (j) { cards.appendChild(recordCard(j, I, S, m, true)); });
       group.appendChild(cards); $("world-cards").appendChild(group);
     });
     (function () {
@@ -4633,7 +4686,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     function sortKey(value, shownWithoutValue, structural) { return { v: value, tier: value != null ? 0 : shownWithoutValue ? 1 : structural ? 3 : 2 }; }
     function sorted(x, y, dir) { return x.tier - y.tier || (x.tier ? 0 : (typeof x.v === "number" ? x.v - y.v : String(x.v).localeCompare(String(y.v))) * dir); }
     var regionOf = function (j) { return j.region ? j.region.subregion : ""; };
-    var linked = function (j) { return j.europe_scope || j.status !== "none_identified"; };
+    var linked = function (j) { return j.card; };
     var W = all.map(function (j) {
       var inst = j.institute_id ? I[j.institute_id] : null;
       var tr = el("tr"); tr.dataset.j = j.id;
@@ -5319,6 +5372,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   }
   Promise.all([fetch(dataMeta ? dataMeta.content : "data/page.json").then(json), PKG.catch(function () {}), PRERENDERING ? MAP : null])
     .then(function (loaded) {
+      if (STATE_PAGES) { renderStates(loaded[0]); return; }
       if (reloadForMixedRelease(loaded[0])) return; // the saved page stays as it is until the new one arrives
       (PRERENDERED ? hydrate : render)(loaded[0], PRERENDERED ? null : world); // the saved drawing stands in while the map is drawn after the take-over
       var late = function () { if (mapArrived) mapArrived(world); };

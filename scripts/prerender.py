@@ -12,23 +12,82 @@ Chrome is a build requirement: without it this exits with NOT_RUN (3) and the bu
 
 import argparse
 import hashlib
+import json
 import re
+import statistics
 import sys
 import tempfile
 import threading
 import time
+from dataclasses import dataclass
 from functools import partial
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 
+from bs4 import BeautifulSoup
+
 from browser_lock import browser_slot
 from check_page import LOCALE, NOT_RUN, QuietHandler, browser_env, chrome_problem, find_chrome
+from state_pages import write_state_pages
 
 WIDTH, HEIGHT = 1440, 900  # desktop; at other widths the page regroups its card rows before the data arrives
 TIMEOUT_MS = 60_000
 
 
-def prerender(dist: Path, chrome: str) -> str:
+@dataclass
+class RenderedPages:
+    html: str
+    root_seconds: float
+    states: dict[str, dict]
+    state_seconds: float
+    per_page_seconds: list[float]
+
+
+def load_page(browser, url: str, selector: str):
+    """Both render modes report caught render failures before waiting for readiness."""
+    page = browser.new_page()
+    errors = []
+    fatal_errors = []
+    render_errors = []
+
+    def page_error(error):
+        errors.append(str(error))
+        fatal_errors.append(str(error))
+
+    def console_message(message):
+        if message.type == "error":
+            errors.append(message.text)
+            # The page catches render exceptions and reports them here.
+            # Resource errors (for example a favicon 404) are diagnostic only.
+            if message.text.startswith("Could not render institute tracker"):
+                render_errors.append(message.text)
+
+    page.on("pageerror", page_error)
+    page.on("console", console_message)
+    page.goto(url, wait_until="load")
+    try:
+        deadline = time.monotonic() + TIMEOUT_MS / 1000
+        while True:
+            rendered = page.locator(selector).count()
+            if render_errors:
+                raise RuntimeError("rendering failed")
+            # Uncaught page errors are fatal only before completion;
+            # the page's own caught-render failure is always fatal.
+            if rendered:
+                break
+            if fatal_errors:
+                raise RuntimeError("rendering failed")
+            if time.monotonic() >= deadline:
+                raise TimeoutError(f"render timed out after {TIMEOUT_MS} ms")
+            # Playwright dispatches page events during this short wait.
+            page.wait_for_timeout(50)
+    except Exception as exc:  # noqa: BLE001 - report the page's own errors with the timeout
+        raise RuntimeError(f"the page did not finish rendering: {exc}; page errors: {errors}") from exc
+    return page
+
+
+def render_pages(dist: Path, chrome: str, record_ids: tuple[str, ...] = ()) -> RenderedPages:
+    """Capture the root before rendering states, using the same unmodified served file."""
     from playwright.sync_api import sync_playwright
 
     handler = partial(QuietHandler, directory=str(dist))
@@ -41,50 +100,46 @@ def prerender(dist: Path, chrome: str) -> str:
                     profile, executable_path=chrome, headless=True, env=browser_env(),
                     viewport={"width": WIDTH, "height": HEIGHT}, color_scheme="light", locale=LOCALE)
                 try:
-                    page = browser.new_page()
-                    errors = []
-                    fatal_errors = []
-                    render_errors = []
-
-                    def page_error(error):
-                        errors.append(str(error))
-                        fatal_errors.append(str(error))
-
-                    def console_message(message):
-                        if message.type == "error":
-                            errors.append(message.text)
-                            # The page catches render exceptions and reports them here.
-                            # Resource errors (for example a favicon 404) are diagnostic only.
-                            if message.text.startswith("Could not render institute tracker"):
-                                render_errors.append(message.text)
-
-                    page.on("pageerror", page_error)
-                    page.on("console", console_message)
-                    page.goto(f"http://127.0.0.1:{server.server_port}/?prerender", wait_until="load")
-                    try:
-                        deadline = time.monotonic() + TIMEOUT_MS / 1000
-                        while True:
-                            rendered = page.locator("html[data-prerendered]").count()
-                            if render_errors:
-                                raise RuntimeError("rendering failed")
-                            # Uncaught page errors are fatal only before completion;
-                            # the page's own caught-render failure is always fatal.
-                            if rendered:
-                                break
-                            if fatal_errors:
-                                raise RuntimeError("rendering failed")
-                            if time.monotonic() >= deadline:
-                                raise TimeoutError(f"render timed out after {TIMEOUT_MS} ms")
-                            # Playwright dispatches page events during this short wait.
-                            page.wait_for_timeout(50)
-                    except Exception as exc:  # noqa: BLE001 - report the page's own errors with the timeout
-                        raise RuntimeError(f"the page did not finish rendering: {exc}; page errors: {errors}") from exc
-                    return page.content()
+                    base = f"http://127.0.0.1:{server.server_port}/"
+                    started = time.perf_counter()
+                    page = load_page(browser, base + "?prerender", "html[data-prerendered]")
+                    html = page.content()
+                    root_seconds = time.perf_counter() - started
+                    states, per_page = {}, []
+                    state_seconds = 0.0
+                    if record_ids:
+                        started = time.perf_counter()
+                        page = load_page(browser, base + "?prerender-states", "html[data-states-ready]")
+                        for record_id in record_ids:
+                            before = time.perf_counter()
+                            states[record_id] = page.evaluate("id => window.renderState(id)", record_id)
+                            per_page.append(time.perf_counter() - before)
+                        state_seconds = time.perf_counter() - started
+                    return RenderedPages(html, root_seconds, states, state_seconds, per_page)
                 finally:
                     browser.close()
         finally:
             server.shutdown()
             thread.join(timeout=5)
+
+
+def prerender(dist: Path, chrome: str) -> str:
+    """The original root-only render interface, also used by the browser fixtures."""
+    return render_pages(dist, chrome).html
+
+
+def state_page_parts(rendered_html: str) -> dict[str, str]:
+    """Use the rendered frame and citation, excluding the inert hydration copy."""
+    page = BeautifulSoup(rendered_html, "html.parser")
+    for template in page.select("template"):
+        template.decompose()
+    parts = {}
+    for name, selector in (("topbar", "body > header .topbar"), ("footer", "body > footer"), ("citation", "#cite")):
+        nodes = page.select(selector)
+        if len(nodes) != 1:
+            raise ValueError(f"expected one rendered {selector}, found {len(nodes)}")
+        parts[name] = str(nodes[0])
+    return parts
 
 
 def split_map(html: str, dist: Path) -> str:
@@ -116,20 +171,35 @@ def split_map(html: str, dist: Path) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--dist", type=Path, required=True, help="built site whose index.html is replaced")
+    parser.add_argument("--state-pages", choices=("all", "none"), default="all", help="static state pages to build (default: all)")
     args = parser.parse_args()
     chrome = find_chrome()
     if chrome is None:
         print(f"NOT RUN: pre-rendering the page needs Playwright's Chromium: {chrome_problem()}.", file=sys.stderr)
         return NOT_RUN
     page = args.dist / "index.html"
+    site_source = page.read_text(encoding="utf-8")
+    record_ids = ()
+    if args.state_pages == "all":
+        published = json.loads((args.dist / "data/aisi.json").read_text(encoding="utf-8"))
+        record_ids = tuple(j["id"] for j in published["jurisdictions"])
     with browser_slot("prerender", wait=None):
-        html = split_map(prerender(args.dist, chrome), args.dist)
+        rendered = render_pages(args.dist, chrome, record_ids)
+        html = split_map(rendered.html, args.dist)
     if "data-prerendered" not in html or '<template id="page-template">' not in html:
         print("error: the rendered page lacks its pre-rendering markers", file=sys.stderr)
         return 1
     temporary = page.with_name(page.name + ".tmp")
     temporary.write_text(html, encoding="utf-8")
     temporary.replace(page)
+    print(f"root render: {rendered.root_seconds:.2f} s")
+    started = time.perf_counter()
+    report = write_state_pages(args.dist, rendered.states, site_source, **state_page_parts(rendered.html)) if record_ids else {"pages": 0, "bytes": {}, "style_bytes": 0}
+    write_seconds = time.perf_counter() - started
+    milliseconds = [seconds * 1000 for seconds in rendered.per_page_seconds] or [0.0]
+    print(f"state pages: {report['pages']} pages, render {rendered.state_seconds:.2f} s "
+          f"(per page {min(milliseconds):.2f}/{statistics.median(milliseconds):.2f}/{max(milliseconds):.2f} ms), "
+          f"write {write_seconds:.2f} s, {sum(report['bytes'].values())} bytes (+ style {report['style_bytes']} bytes)")
     return 0
 
 
