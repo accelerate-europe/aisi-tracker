@@ -2986,7 +2986,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     head.appendChild(status);
     // How we checked opens Sources on every page: the two check dates, then the record's own note where it has one. A
     // generated note opens with the dates itself; any other gets them put first, so no page is without them.
-    var how = card.querySelector(":scope > .how"), langs = null;
+    var how = card.querySelector(":scope > .how");
     if (!how) { how = el("div", "how"); how.appendChild(el("p", "gl", HOW_WORDS.title)); }
     var opening = how.querySelector("p.running-text"), said = opening ? opening.textContent : "";
     if (!/^Last full check by /.test(said)) {
@@ -2994,16 +2994,11 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       how.insertBefore(last, opening);
       if (j.next_check && j.next_check.date) { var next = el("p", "running-text", "Next check by "); next.appendChild(dated(j.next_check.date)); next.appendChild(document.createTextNode(".")); how.insertBefore(next, opening); }
     }
-    // The languages searched, where the note's opening names them in one of its two set forms.
-    var named = /^Last full check by [^,.]+, searching in ([^.]+)\.$/.exec(said) || /^Searched in ([^.]+)\.$/.exec(said); if (named) langs = named[1];
     how.id = "how";
     // A state without an institute: the finding, once, in whichever form the record gives it (a sentence, or a statement with its quotation).
     var finding = card.querySelectorAll(":scope > p.running-text, :scope > .claim");
     if (finding.length) {
       var answer = part("card mini state-answer"); answer.append.apply(answer, Array.from(finding)); head.appendChild(answer);
-      // One quiet line under a finding of absence says when we last looked, and leads to the note.
-      var line = el("p", "small state-checkline", "Last full check by "), down = el("a", null, HOW_WORDS.title + " \u2193"); down.href = "#how";
-      line.appendChild(dated(j.check.last_checked)); line.appendChild(document.createTextNode((langs ? ", searching in " + langs : "") + ". ")); line.appendChild(down); head.appendChild(line);
     }
     var absent = [];
     STATE_KEY.forEach(function (label) {
@@ -3019,6 +3014,11 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       key.insertBefore(gapRow, key.querySelector(':scope > .row[data-row="Latest"]')); // before the latest development, or last
     }
     if (key.children.length) head.appendChild(key);
+    // A state without an institute record says in one quiet line when we last looked, and leads to the note below.
+    if (!j.institute_id) {
+      var line = el("p", "small state-checkline", "Last full check by "), down = el("a", null, HOW_WORDS.title + " \u2193"); down.href = "#how";
+      line.appendChild(dated(j.check.last_checked)); line.appendChild(document.createTextNode(" \u00b7 ")); line.appendChild(down); head.appendChild(line);
+    }
     // The sections have fixed names (STATE_SECTIONS), and one with nothing in it is not drawn.
     var bodies = part("card mini state-bodies"), rest = part("card state-rest");
     [].forEach.call(card.querySelectorAll(":scope > .body-group"), function (node) { bodies.appendChild(node); });

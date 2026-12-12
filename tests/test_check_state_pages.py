@@ -13,7 +13,7 @@ from scripts.wordmark import WORDMARK_HTML
 @pytest.fixture
 def built_state(tmp_path):
     data = {"dataset": {"version": "2.0.0"}, "jurisdictions": [
-        {"id": "GB", "name": "United Kingdom", "status": "established"},
+        {"id": "GB", "name": "United Kingdom", "status": "established", "institute_id": "gb-aisi"},
     ]}
     name = agent_files.state_page("GB")
     path = tmp_path / name

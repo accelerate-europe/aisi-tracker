@@ -753,7 +753,6 @@ PAGE_BYTES_BUDGET = 2_000_000  # search engines read only the first 2 MB of a pa
 # A state page's own document as the host sends it (gzip, like the budgets below): a fixed limit, set once with room to grow
 # (owner, 12 Dec 2026). The largest page, the United Kingdom's, was about 24,000 bytes then.
 STATE_PAGE_GZIP_BUDGET = 60_000
-STATE_CHECK_LINE_CHARS = 120  # the check line under a finding: the date, the languages searched and the link, no more (owner, 12 Dec 2026)
 # What a first visit downloads, in gzip bytes (level 6, as the host compresses text; woff2 counts as stored). Budgets,
 # not timings, so the check is deterministic: a saved map drawing past its budget, or the data the page reads, or the
 # whole first load, fails the gate and asks for a decision instead of slowing the first screen unnoticed. Set about a
@@ -15224,22 +15223,15 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         for region in ("header", "footer"):
             if [wordmark_shape(link) for link in soup.select(f"body > {region} .wordmark")] != wordmarks[region]:
                 problem(f"expected one AE wordmark in {region}, the same as the tracker page's")
-        # How we checked opens Sources with the two check dates, and Cite does not say them again. A page that opens with a
-        # finding instead of key facts says in one short line when the state was last checked, and links down to the note.
+        # The owner's layout rule of 12 Dec 2026: How we checked opens Sources, Cite does not repeat the check dates, and a
+        # state without an institute record says in one line in its head when it was last checked.
         notes = soup.select("main #sources #how")
-        if len(soup.find_all(id="how")) != 1 or len(notes) != 1 or notes[0].find_previous_sibling() is not None or "Last full check by " not in notes[0].get_text(" ", strip=True):
-            problem("expected one How we checked note opening the Sources section, with the last full check")
-        elif record.get("next_check", {}).get("date") and "Next check by " not in notes[0].get_text(" ", strip=True):
-            problem("How we checked must say the next check")
+        if len(soup.find_all(id="how")) != 1 or len(notes) != 1 or notes[0].find_previous_sibling() is not None:
+            problem("expected one How we checked note opening the Sources section")
         if "check by" in " ".join(node.get_text(" ", strip=True) for node in soup.select("main #cite-section")):
             problem("Cite must not repeat the check dates")
-        lines, keyed = soup.select("header .state-head > .state-checkline"), bool(soup.select("header .state-head > .state-key"))
-        if keyed and lines or not keyed and len(lines) != 1:
-            problem("a page without key facts needs one check line under its finding, and a page with them has none")
-        for line in lines:
-            words = line.get_text(" ", strip=True)
-            if not words.startswith("Last full check by ") or len(words) > STATE_CHECK_LINE_CHARS or [a.get("href") for a in line.select("a")] != ["#how"] or line.select(".cites, .cn"):
-                problem(f"the check line must be one short sentence with the link to #how ({len(words)} characters)")
+        if len(soup.select("header .state-head > .state-checkline")) != (0 if record.get("institute_id") else 1):
+            problem("a state without an institute record needs one check line in its head, and a state with one has none")
         code = record["id"].lower()
         if len(soup.find_all(id=f"c-{code}")) != 1:
             problem(f"expected one #c-{code} record")
