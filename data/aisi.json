@@ -3294,7 +3294,7 @@
           },
           {
             "date": "2026-12-12",
-            "scope": "Read the Senate's page for the economy ministry's 2027 budget bill (37.020 XIII): the House adopted the bill on 10 December 2026 and the Senate's committee for economic affairs discusses its procedure on 15 December 2026; the Senate's plenary agendas published for 14 and 15 December do not list it, so the vote date is not yet known. Read the transcript of the Prime Minister's press conference of 11 December 2026: it discusses AI computing capacity, and the word veiligheidsinstituut does not occur in it. Searched Volt's site for a statement on the amendment and found none; Pro's statement was not found. Status unchanged. Partial check, not a full record re-check."
+            "scope": "Read the Senate's page for the economy ministry's 2027 budget bill (37.020 XIII): the House adopted the bill on 10 December 2026 and the Senate's committee for economic affairs discusses its procedure on 15 December 2026; the Senate's plenary agendas published for 14 and 15 December do not list it, so the vote date is not yet known. Read the transcript of the Prime Minister's press conference of 11 December 2026: it discusses AI computing capacity, and the word veiligheidsinstituut does not occur in it. Searched Volt's site for a statement on the amendment and found none; Pro's site was not searched separately. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -9650,6 +9650,10 @@
           {
             "date": "2026-10-17",
             "scope": "Attempted preservation of cited source copies and checked saved-copy hashes; failures remain in source access notes. This source-evidence work is not a full factual recheck of the record."
+          },
+          {
+            "date": "2026-12-12",
+            "scope": "Status confidence raised to high: primary texts state the establishment (the assistant minister's statement that Australia has established the AI Safety Institute, and the department's annual report on its formal launch on 1 June 2026). Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound"
@@ -17699,7 +17703,7 @@
         "gd-nowgrenada-redhead",
         "gd-gazette-26-2026"
       ],
-      "notes": "The Cabinet Office ICT division page lists 'AI-Powered Government Tools' among its services. The minister for digital transformation appointed in June 2026 was given AI policy in his portfolio (Government Gazette No. 26 of 2026; NOW Grenada). The Digital Transformation Agency Act 2026 (Act No. 10 of 2026, assented on 31 August 2026) establishes an agency to lead, coordinate and oversee digital transformation across the public sector, and lets it audit public bodies' operations against the Government's digital transformation initiatives; no provision names artificial intelligence. It comes into operation on a day the minister appoints by notice in the Gazette. The CTU report (July 2026) lists 'None reported' for a national AI strategy. This is an absence of findings.",
+      "notes": "The Cabinet Office ICT division page lists 'AI-Powered Government Tools' among its services. The minister for digital transformation appointed in June 2026, before the November 2026 election, was given AI policy in his portfolio (Government Gazette No. 26 of 2026; NOW Grenada). The Digital Transformation Agency Act 2026 (Act No. 10 of 2026, assented on 31 August 2026) establishes an agency to lead, coordinate and oversee digital transformation across the public sector, and lets it audit public bodies' operations against the Government's digital transformation initiatives; no provision names artificial intelligence. It comes into operation on a day the minister appoints by notice in the Gazette. The CTU report (July 2026) lists 'None reported' for a national AI strategy. This is an absence of findings.",
       "next_check": {
         "date": "2027-01-15",
         "reason": "Gazette Nos. 58 and 60 of November 2026, the rest of Nos. 59 and 61 and S.R.&O. No. 28 of 2026, none read in full on 9 December; any gazetted assignment of AI policy or digital transformation after the 2026 election; and the Gazette basis of the June 2026 AI policy portfolio, not found again."
@@ -20174,6 +20178,10 @@
           {
             "date": "2026-10-24",
             "scope": "Date note: bound the guidelines' 'recently established' phrase to the record notes; no other field re-checked."
+          },
+          {
+            "date": "2026-12-12",
+            "scope": "Status confidence raised to high: primary texts state the establishment (IndiaAI's call for partners and the India AI Governance Guidelines). Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound"
@@ -26225,6 +26233,10 @@
           {
             "date": "2026-10-17",
             "scope": "Aligned the network-report credit date in the summary with the output credited_from date and the Singapore AISI publication page; no full record recheck."
+          },
+          {
+            "date": "2026-12-12",
+            "scope": "Status confidence raised to high: the adopted National AI Strategy 2025-2030, a primary text, names the institute in flagship project 5.2.3. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound"
@@ -26241,7 +26253,7 @@
         "fix-output-network-multilingual-arxiv",
         "r5-sg-multilingual-full-report-page"
       ],
-      "notes": "Kenya is a member of the International Network for Advanced AI Measurement, Evaluation and Science. Kenya News Agency reports that Special Envoy for Technology Philip Thigo represented Kenya at the November 2024 network launch. The draft policy, including sections 3.7.5 and 4.5, would establish the institute; the document reviewed was issued for consultation. Neither the representation report nor the 'Kenya AISI' testing-report credit establishes the institute's formal institutional status.\n\nPlanned rests on the strategy's flagship project 5.2.3, 'Develop a national AI risk and safety institute', which names no model evaluation; the evaluation remit appears only in the July 2026 draft policy, which is not adopted.",
+      "notes": "Kenya is a member of the International Network for Advanced AI Measurement, Evaluation and Science. Kenya News Agency reports that Special Envoy for Technology Philip Thigo represented Kenya at the November 2024 network launch. The draft policy, including sections 3.7.5 and 4.5, would establish the institute; the document reviewed was issued for consultation. Neither the representation report nor the 'Kenya AISI' testing-report credit establishes the institute's formal institutional status.\n\nOn classification, Planned rests on the strategy's flagship project 5.2.3, 'Develop a national AI risk and safety institute', which names no model evaluation; the evaluation remit appears only in the July 2026 draft policy, which is not adopted.",
       "region": {
         "id": "002",
         "name": "Africa",
@@ -28604,7 +28616,7 @@
           "id": "related_bodies-a9b25ca8aef55e14a8ee914a04304767"
         }
       ],
-      "notes": "A UNESCO project page on an AI roadmap for ICT policy returned an access error and was not read.\n\nThe June 2025 Eye Radio account reports officials' calls for an AI legislative framework. A query containing gov.ss returned unrelated institutes and an external governance index; no second substantive official national AI-governance source was retrieved. English-language searches for a government-designated AI safety institute with a remit to evaluate advanced models included a query containing gov.ss, not a site-restricted search.",
+      "notes": "A UNESCO project page on an AI roadmap for ICT policy returned an access error and was not read.\n\nThe June 2025 Eye Radio account reports officials' calls for an AI legislative framework. A query containing gov.ss returned unrelated institutes and an external governance index; no second substantive official national AI-governance source was retrieved. English-language searches for a government-designated AI safety institute with a remit to evaluate advanced models included that query, which was not site-restricted.",
       "region": {
         "id": "002",
         "name": "Africa",
@@ -29988,6 +30000,10 @@
           {
             "date": "2026-12-09",
             "scope": "Source re-check after the change monitor's run of 7 December: the blog index lists only its newest 100 posts, so its lines for 21 outputs, mostly their dates, are now quoted from each post's own page, which shows the date the index gave. The About page now gives Nate Burnikell's title as Director of Research, as recorded. Inspect's date is now 21 April 2024, the date its blog post displays; the GOV.UK announcement of 10 May 2024 stays as the date of the institute's credit. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-12",
+            "scope": "Mandate line re-bound to government texts: the policy paper Introducing the AI Safety Institute (its first core function, developing and conducting evaluations on advanced AI systems) and the February 2025 renaming release (the focus on serious AI risks with security implications, and assessing the risks posed by frontier AI); the institute's About page no longer supports it. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -37552,6 +37568,10 @@
           {
             "date": "2026-12-09",
             "scope": "Source re-check after the change monitor's run of 7 December: the sentence on the institute page linking the post on what AI evaluators should share as its first blog post was removed between 24 November and 4 December; the UK institute's blog of 23 July 2026 says the institute authored it, and it now supports the credit. The institute page lists the AI agent containment guidelines under 20 November 2026, but an archived copy of that page from 24 November does not list them, and the University of Toronto's announcement of 30 November says they were released that Monday, so the date stays 30 November. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-12",
+            "scope": "Function entries with a mandate basis re-read: model testing and risk monitoring rested only on the AI for All strategy's sentence on investing CAD 50m to expand the institute's capabilities, a funding line that does not assign a task, and were removed; the launch release and the other cited government texts assign neither task. The CIFAR research stream's commitment is recorded as adopted. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -43098,6 +43118,13 @@
                 "id": "gb-aisi"
               },
               "mandate_short"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "mandate"
             ]
           ],
           "accessed": "2026-10-19"
@@ -43166,6 +43193,20 @@
                 "id": "gb-2025-mandate-changed"
               },
               "description"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "mandate"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "mandate_short"
             ]
           ],
           "accessed": "2026-10-17"
@@ -43261,7 +43302,7 @@
           "accessed": "2026-11-20"
         },
         {
-          "text": "to assess the risks posed by frontier AI",
+          "text": "The Institute will also partner across government, including with the Defence Science and Technology Laboratory, the Ministry of Defence’s science and technology organisation, to assess the risks posed by frontier AI",
           "accessed": "2026-12-12",
           "supports": [
             [
@@ -129342,7 +129383,7 @@
           "accessed": "2026-11-14"
         },
         {
-          "text": "Develop and conduct evaluations on advanced AI systems",
+          "text": "It will initially perform 3 core functions: Develop and conduct evaluations on advanced AI systems",
           "accessed": "2026-12-12",
           "supports": [
             [
@@ -129359,6 +129400,12 @@
               },
               "mandate_short"
             ]
+          ],
+          "anchors": [
+            {
+              "text": "Introducing the AI Safety Institute",
+              "kind": "definition"
+            }
           ]
         }
       ],
