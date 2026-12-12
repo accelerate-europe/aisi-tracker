@@ -3249,8 +3249,8 @@
         }
       ],
       "next_check": {
-        "date": "2027-01-15",
-        "reason": "Senate vote on the economy ministry's 2027 budget, to which the House added amendment 37020-XIII no. 82 on 10 December 2026; the cabinet's choice among the amendment's proposals; and its letter on the follow-up exploration of an AI safety institute, expected in spring 2027."
+        "date": "2026-12-16",
+        "reason": "The Senate's committee for economic affairs discusses the procedure for the economy ministry's 2027 budget, to which the House added amendment 37020-XIII no. 82, on 15 December 2026; check the outcome and record any Senate vote date. Also the cabinet's choice among the amendment's proposals and its letter on the follow-up exploration of an AI safety institute, expected in spring 2027."
       },
       "check": {
         "last_checked": "2026-10-16",
@@ -3291,6 +3291,10 @@
           {
             "date": "2026-12-11",
             "scope": "News re-open after a press report of an AI agreement between the cabinet and the parties Pro and Volt. Read the House's open data for 1 to 11 December 2026 (every government letter of 4 to 11 December), the adopted budget amendment 37020-XIII no. 82, the cabinet's assessment of its earlier version, no. 81, and the cabinet's letter of 11 December sharing the two advisory reports, the government's news page up to 10 December, and the House's plenary reports of 8 to 10 December, in whose published text the word veiligheidsinstituut does not occur. The cabinet still describes the institute as possible and runs a follow-up exploration; status unchanged. The Senate's page for the budget bill could not be opened, so its vote date is not known. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-12",
+            "scope": "Read the Senate's page for the economy ministry's 2027 budget bill (37.020 XIII): the House adopted the bill on 10 December 2026 and the Senate's committee for economic affairs discusses its procedure on 15 December 2026; the Senate's plenary agendas published for 14 and 15 December do not list it, so the vote date is not yet known. Read the transcript of the Prime Minister's press conference of 11 December 2026: it discusses AI computing capacity, and the word veiligheidsinstituut does not occur in it. Read the news pages of Volt and Pro: neither lists a statement on the amendment or on an AI safety institute up to 11 December 2026; Pro's item of 8 December reports an agreement with the cabinet on making homes more energy efficient. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -3326,6 +3330,34 @@
               "nl-amendment-37020-xiii-82",
               "nl-amendment-appraisal-2026-12"
             ]
+          },
+          {
+            "date": "2026-12-12",
+            "language": "nl",
+            "national_or_official": true,
+            "query": "Eerste Kamer: wetsvoorstel 37.020 XIII and the plenary agendas of 14 and 15 December 2026",
+            "source_ids": []
+          },
+          {
+            "date": "2026-12-12",
+            "language": "nl",
+            "national_or_official": true,
+            "query": "letterlijke tekst persconferentie minister-president 11 december 2026 AI veiligheidsinstituut",
+            "source_ids": []
+          },
+          {
+            "date": "2026-12-12",
+            "language": "nl",
+            "national_or_official": true,
+            "query": "Volt Nederland nieuws december 2026 AI-veiligheidsinstituut Dassen amendement 8 miljoen",
+            "source_ids": []
+          },
+          {
+            "date": "2026-12-12",
+            "language": "nl",
+            "national_or_official": true,
+            "query": "News pages of Volt (voltnederland.org/nieuws) and Pro (progressiefnederland.nl/nieuws, through a text-only copy)",
+            "source_ids": []
           }
         ],
         "language_note": "Dutch and English searched; Dutch is the only official language of the European Netherlands (Frisian not searched).",
@@ -3342,6 +3374,21 @@
               "the government's news page",
               "the Senate's site",
               "BNR"
+            ],
+            "fields": [
+              "status"
+            ]
+          },
+          {
+            "date": "2026-12-12",
+            "languages": [
+              "nl"
+            ],
+            "places": [
+              "the Senate's site",
+              "the government's press conference transcripts",
+              "the news pages of Volt and Pro",
+              "web search"
             ],
             "fields": [
               "status"
@@ -8925,7 +8972,6 @@
         "gb-joint-testing",
         "catalogue-agentic-report",
         "fix-output-network-agentic-arxiv",
-        "depth-gb-blog",
         "eu-midday-briefing-2026-09-11",
         "eu-tnw-enisa-mythos-2026",
         "eu-techzine-enisa-mythos-2026"
@@ -9611,6 +9657,10 @@
           {
             "date": "2026-10-17",
             "scope": "Attempted preservation of cited source copies and checked saved-copy hashes; failures remain in source access notes. This source-evidence work is not a full factual recheck of the record."
+          },
+          {
+            "date": "2026-12-12",
+            "scope": "Status confidence raised to high: primary texts state the establishment (the assistant minister's statement that Australia has established the AI Safety Institute, and the department's annual report on its formal launch on 1 June 2026). Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound"
@@ -9660,7 +9710,7 @@
           ]
         }
       ],
-      "status_confidence": "medium",
+      "status_confidence": "high",
       "timeline": [
         {
           "id": "au-2025-11-25-commitment",
@@ -17660,7 +17710,7 @@
         "gd-nowgrenada-redhead",
         "gd-gazette-26-2026"
       ],
-      "notes": "The Cabinet Office ICT division page lists 'AI-Powered Government Tools' among its services. The minister for digital transformation appointed in June 2026 has AI policy in his portfolio (Government Gazette No. 26 of 2026; NOW Grenada). The Digital Transformation Agency Act 2026 (Act No. 10 of 2026, assented on 31 August 2026) establishes an agency to lead, coordinate and oversee digital transformation across the public sector, and lets it audit public bodies' operations against the Government's digital transformation initiatives; no provision names artificial intelligence. It comes into operation on a day the minister appoints by notice in the Gazette. The CTU report (July 2026) lists 'None reported' for a national AI strategy. This is an absence of findings.",
+      "notes": "The Cabinet Office ICT division page lists 'AI-Powered Government Tools' among its services. The minister for digital transformation appointed in June 2026, before the November 2026 election, was given AI policy in his portfolio (Government Gazette No. 26 of 2026; NOW Grenada). The Digital Transformation Agency Act 2026 (Act No. 10 of 2026, assented on 31 August 2026) establishes an agency to lead, coordinate and oversee digital transformation across the public sector, and lets it audit public bodies' operations against the Government's digital transformation initiatives; no provision names artificial intelligence. It comes into operation on a day the minister appoints by notice in the Gazette. The CTU report (July 2026) lists 'None reported' for a national AI strategy. This is an absence of findings.",
       "next_check": {
         "date": "2027-01-15",
         "reason": "Gazette Nos. 58 and 60 of November 2026, the rest of Nos. 59 and 61 and S.R.&O. No. 28 of 2026, none read in full on 9 December; any gazetted assignment of AI policy or digital transformation after the 2026 election; and the Gazette basis of the June 2026 AI policy portfolio, not found again."
@@ -20135,6 +20185,10 @@
           {
             "date": "2026-10-24",
             "scope": "Date note: bound the guidelines' 'recently established' phrase to the record notes; no other field re-checked."
+          },
+          {
+            "date": "2026-12-12",
+            "scope": "Status confidence raised to high: primary texts state the establishment (IndiaAI's call for partners and the India AI Governance Guidelines). Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound"
@@ -20165,7 +20219,7 @@
           "wb-pop"
         ]
       },
-      "status_confidence": "medium",
+      "status_confidence": "high",
       "timeline": [
         {
           "id": "in-2025-designated",
@@ -26186,6 +26240,10 @@
           {
             "date": "2026-10-17",
             "scope": "Aligned the network-report credit date in the summary with the output credited_from date and the Singapore AISI publication page; no full record recheck."
+          },
+          {
+            "date": "2026-12-12",
+            "scope": "Status confidence raised to high: the adopted National AI Strategy 2025-2030, a primary text, names the institute in flagship project 5.2.3. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound"
@@ -26202,7 +26260,7 @@
         "fix-output-network-multilingual-arxiv",
         "r5-sg-multilingual-full-report-page"
       ],
-      "notes": "Kenya is a member of the International Network for Advanced AI Measurement, Evaluation and Science. Kenya News Agency reports that Special Envoy for Technology Philip Thigo represented Kenya at the November 2024 network launch. The draft policy, including sections 3.7.5 and 4.5, would establish the institute; the document reviewed was issued for consultation. Neither the representation report nor the 'Kenya AISI' testing-report credit establishes the institute's formal institutional status.\n\nStatus confidence is medium because the strategy's flagship project 5.2.3, 'Develop a national AI risk and safety institute', names no model evaluation; the evaluation remit appears only in the July 2026 draft policy, which is not adopted.",
+      "notes": "Kenya is a member of the International Network for Advanced AI Measurement, Evaluation and Science. Kenya News Agency reports that Special Envoy for Technology Philip Thigo represented Kenya at the November 2024 network launch. The draft policy, including sections 3.7.5 and 4.5, would establish the institute; the document reviewed was issued for consultation. Neither the representation report nor the 'Kenya AISI' testing-report credit establishes the institute's formal institutional status.\n\nOn classification, Planned rests on the strategy's flagship project 5.2.3, 'Develop a national AI risk and safety institute', which names no model evaluation; the evaluation remit appears only in the July 2026 draft policy, which is not adopted.",
       "region": {
         "id": "002",
         "name": "Africa",
@@ -26231,7 +26289,7 @@
           ]
         }
       ],
-      "status_confidence": "medium",
+      "status_confidence": "high",
       "timeline": [
         {
           "id": "ke-2025-strategy",
@@ -27121,7 +27179,7 @@
           ]
         }
       ],
-      "notes": "The earlier government project page reports a Principal Secretary's remarks. A possible public-sector AI bill appeared in search results but was not read.\n\nThe ministry reports validation of an AI readiness assessment with UNESCO, covering policy, infrastructure and institutional capacity. English-language searches for a government-designated AI safety institute with a remit to evaluate advanced models included a separate search of gov.mw.",
+      "notes": "The earlier government project page reports a Principal Secretary's remarks. A possible public-sector AI bill appeared in search results but was not read.\n\nThe ministry reports validation of an AI readiness assessment with UNESCO, covering policy, infrastructure and institutional capacity. English-language searches for a government-designated AI safety institute with a remit to evaluate advanced models included a query containing gov.mw, not a site-restricted search.",
       "next_check": {
         "date": "2027-01-31",
         "reason": "Check whether the strategy is adopted and whether it proposes an evaluation or oversight body."
@@ -27768,7 +27826,7 @@
         "un-m49",
         "wikidata-jurisdiction-identifiers"
       ],
-      "notes": "NITDA describes responsible AI adoption, sovereignty and innovation. Government designation of the private Responsible AI Governance Institute was not verified in the retrieved sources. English-language searches for a government-designated AI safety institute with a remit to evaluate advanced models included a separate search of gov.ng."
+      "notes": "NITDA describes responsible AI adoption, sovereignty and innovation. Government designation of the private Responsible AI Governance Institute was not verified in the retrieved sources. English-language searches for a government-designated AI safety institute with a remit to evaluate advanced models included queries containing gov.ng, nitda.gov.ng and ncair.nitda.gov.ng, not site-restricted searches."
     },
     {
       "id": "RW",
@@ -28268,7 +28326,7 @@
           "id": "related_bodies-a054d63fe45b5c6ea34130a1e0822ca8"
         }
       ],
-      "notes": "MoCTI's May 2026 article was freshly retrieved with substantive ministry text confirming strategy development with the World Bank and a readiness diagnostic. An earlier retrieval returned gambling/spam content, so the dated snapshot matters. No qualifying body to evaluate advanced models was identified in this bounded review. English-language searches for a government-designated AI safety institute with a remit to evaluate advanced models included a separate search of gov.sl.",
+      "notes": "MoCTI's May 2026 article was freshly retrieved with substantive ministry text confirming strategy development with the World Bank and a readiness diagnostic. An earlier retrieval returned gambling/spam content, so the dated snapshot matters. No qualifying body to evaluate advanced models was identified in this bounded review. English-language searches for a government-designated AI safety institute with a remit to evaluate advanced models included a query containing gov.sl, not a site-restricted search.",
       "next_check": {
         "date": "2027-03-31",
         "reason": "Check whether the strategy is drafted and proposes an evaluation body."
@@ -28565,7 +28623,7 @@
           "id": "related_bodies-a9b25ca8aef55e14a8ee914a04304767"
         }
       ],
-      "notes": "A UNESCO project page on an AI roadmap for ICT policy returned an access error and was not read.\n\nThe June 2025 Eye Radio account reports officials' calls for an AI legislative framework. A separate official-domain search returned unrelated institutes and an external governance index; no second substantive official national AI-governance source was retrieved. English-language searches for a government-designated AI safety institute with a remit to evaluate advanced models included a separate search of gov.ss.",
+      "notes": "A UNESCO project page on an AI roadmap for ICT policy returned an access error and was not read.\n\nThe June 2025 Eye Radio account reports officials' calls for an AI legislative framework. A query containing gov.ss returned unrelated institutes and an external governance index; no second substantive official national AI-governance source was retrieved. English-language searches for a government-designated AI safety institute with a remit to evaluate advanced models included that query, which was not site-restricted.",
       "region": {
         "id": "002",
         "name": "Africa",
@@ -29245,7 +29303,7 @@
         "un-m49",
         "wikidata-jurisdiction-identifiers"
       ],
-      "notes": "The ministry's 4 June 2026 account of the readiness-validation workshop held on 26 May describes the national AI strategy as still in development. English-language searches for a government-designated AI safety institute with a remit to evaluate advanced models included a separate search of go.ug."
+      "notes": "The ministry's 4 June 2026 account of the readiness-validation workshop held on 26 May describes the national AI strategy as still in development. English-language searches for a government-designated AI safety institute with a remit to evaluate advanced models included a query containing go.ug, not a site-restricted search."
     },
     {
       "id": "ZA",
@@ -29420,7 +29478,7 @@
           "id": "related_bodies-d1de6c30d22159bab717fdf181ab104f"
         }
       ],
-      "notes": "The strategy text was read directly. It describes an advisory council giving high-level implementation advice, and national standards and certification processes. Establishment of the council was not verified.\n\nThe ministry records a UNESCO AI readiness workshop on 22–23 June 2026. The ministry also describes a review of progress under the National AI Strategy. English-language searches for a government-designated AI safety institute with a remit to evaluate advanced models included a separate search of gov.zm.",
+      "notes": "The strategy text was read directly. It describes an advisory council giving high-level implementation advice, and national standards and certification processes. Establishment of the council was not verified.\n\nThe ministry records a UNESCO AI readiness workshop on 22–23 June 2026. The ministry also describes a review of progress under the National AI Strategy. English-language searches for a government-designated AI safety institute with a remit to evaluate advanced models included a query containing gov.zm, not a site-restricted search.",
       "next_check": {
         "date": "2027-03-31",
         "reason": "Check whether the National AI Council or sandboxes are established."
@@ -29582,7 +29640,7 @@
       "jurisdiction_id": "GB",
       "host": "Cabinet Office",
       "legal_form": "unit_in_existing_body",
-      "mandate": "Evaluates frontier AI models for security risks; research organisation within the Cabinet Office. The UK coordinates the international network.",
+      "mandate": "Evaluates frontier AI models for security risks; part of the Cabinet Office. The UK coordinates the international network.",
       "website": "https://www.aisi.gov.uk",
       "names": [
         {
@@ -29949,6 +30007,10 @@
           {
             "date": "2026-12-09",
             "scope": "Source re-check after the change monitor's run of 7 December: the blog index lists only its newest 100 posts, so its lines for 21 outputs, mostly their dates, are now quoted from each post's own page, which shows the date the index gave. The About page now gives Nate Burnikell's title as Director of Research, as recorded. Inspect's date is now 21 April 2024, the date its blog post displays; the GOV.UK announcement of 10 May 2024 stays as the date of the institute's credit. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-12",
+            "scope": "Mandate line re-bound to government texts: the policy paper Introducing the AI Safety Institute (its first core function, developing and conducting evaluations on advanced AI systems) and the February 2025 renaming release (the focus on serious AI risks with security implications, and assessing the risks posed by frontier AI); the institute's About page no longer supports it. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -29993,6 +30055,7 @@
       "source_ids": [
         "gb-aisi-launch",
         "gb-rename",
+        "gb-cp960-2023",
         "gb-about",
         "gb-jobad",
         "network-2025",
@@ -37324,7 +37387,7 @@
             "ca-cifar-year-of-impact-2026"
           ],
           "confidence": "high",
-          "commitment": "announced",
+          "commitment": "adopted",
           "funding_source": "national_government",
           "annual_basis": "Planned contribution for 2026-27, the fiscal year containing the dataset date, in ISED's 2026-27 Departmental Plan; planned spending, not expenditure. One research stream only.",
           "annual_basis_code": "allocation_current_year",
@@ -37512,6 +37575,10 @@
           {
             "date": "2026-12-09",
             "scope": "Source re-check after the change monitor's run of 7 December: the sentence on the institute page linking the post on what AI evaluators should share as its first blog post was removed between 24 November and 4 December; the UK institute's blog of 23 July 2026 says the institute authored it, and it now supports the credit. The institute page lists the AI agent containment guidelines under 20 November 2026, but an archived copy of that page from 24 November does not list them, and the University of Toronto's announcement of 30 November says they were released that Monday, so the date stays 30 November. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-12",
+            "scope": "Function entries with a mandate basis re-read: model testing and risk monitoring rested only on the AI for All strategy's sentence on investing CAD 50m to expand the institute's capabilities, a funding line that does not assign a task, and were removed; the launch release, the question period note, the minister's committee briefing and Budget 2024, read for this, assign neither task. The CIFAR research stream's commitment is recorded as adopted. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -38017,16 +38084,6 @@
       },
       "claims": [
         {
-          "id": "claims-011aed607ef34dc2a65b68ef6fc62095",
-          "kind": "function",
-          "code": "model_testing",
-          "basis": "mandate",
-          "text": "Canada will invest $50 million to expand the institute's capabilities to conduct transparent evaluations of AI models.",
-          "source_ids": [
-            "r5-ca-ai-for-all"
-          ]
-        },
-        {
           "id": "claims-245b002026c242a8ab07de33f41e19a9",
           "kind": "function",
           "code": "model_testing",
@@ -38034,16 +38091,6 @@
           "text": "Tested two models on a translated subset of the original datasets in the network's joint multilingual testing exercise.",
           "source_ids": [
             "network-multilingual-2025"
-          ]
-        },
-        {
-          "id": "claims-d286d5a1123d4fb4abdc1ed5e1cdf157",
-          "kind": "function",
-          "code": "risk_monitoring",
-          "basis": "mandate",
-          "text": "Canada will invest $50 million to expand the institute's capabilities to track emerging AI risks.",
-          "source_ids": [
-            "r5-ca-ai-for-all"
           ]
         },
         {
@@ -43078,6 +43125,13 @@
                 "id": "gb-aisi"
               },
               "mandate_short"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "mandate"
             ]
           ],
           "accessed": "2026-10-19"
@@ -43146,6 +43200,20 @@
                 "id": "gb-2025-mandate-changed"
               },
               "description"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "mandate"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "mandate_short"
             ]
           ],
           "accessed": "2026-10-17"
@@ -43239,6 +43307,26 @@
             ]
           ],
           "accessed": "2026-11-20"
+        },
+        {
+          "text": "The Institute will also partner across government, including with the Defence Science and Technology Laboratory, the Ministry of Defence’s science and technology organisation, to assess the risks posed by frontier AI",
+          "accessed": "2026-12-12",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "mandate"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "mandate_short"
+            ]
+          ]
         }
       ],
       "origin": "GB",
@@ -43389,42 +43477,8 @@
           "accessed": "2026-10-17"
         },
         {
-          "text": "Testing leading AI systems before they are released publicly and collaborating with top AI companies to improve their safety and security;",
-          "accessed": "2026-10-18",
-          "url": "https://www.aisi.gov.uk/about",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "mandate"
-            ]
-          ]
-        },
-        {
-          "text": "We are a mission-driven research organisation in the heart of the UK government.",
-          "accessed": "2026-10-19",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "mandate"
-            ]
-          ]
-        },
-        {
           "text": "we rigorously test leading AI systems before and after they are launched.",
           "supports": [
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "mandate_short"
-            ],
             [
               "institutes",
               {
@@ -54469,7 +54523,7 @@
       "type": "secondary",
       "accessed": "2026-10-17",
       "language": "en",
-      "access_note": "The live site failed during the earlier review. On 2026-10-17 the declared Wayback capture was retrieved in full and read, including its mission, research and contact text. The private copy and published checksum refer to that capture. The earlier private non-profit characterisation was not substantiated by the retained capture. The published snapshot hash identifies the retained archive capture at https://web.archive.org/web/20260608151050/https://www.kaisi.kz/. In a separate status review, live home and about pages failed direct retrieval and their single fallback requests for text copies. The archived page also failed a fresh web request and one text-only fallback. The previously retained 8 June 2026 capture was read locally; it describes research on the safety of advanced models, but does not itself substantiate the private non-profit label or staff count. The original saved capture and checksum remain unchanged. On 21 October 2026 kaisi.kz did not resolve, directly or through one text-copy attempt; the KazNIC registry record shows the domain expired on 1 October 2026 and is on server hold. The 8 June 2026 capture remains the latest copy of the site read. The domain still does not resolve as of 23 October 2026. On 16 November 2026 the host no longer resolved; the archived copy is cited. On 30 November 2026 the host still did not resolve and no new address for the institute was found; the archived copy is cited.",
+      "access_note": "The live site failed during the earlier review. On 2026-10-17 the declared Wayback capture was retrieved in full and read, including its mission, research and contact text. The private copy and published checksum refer to that capture. The earlier private non-profit characterisation was not substantiated by the retained capture. The published snapshot hash identifies the retained archive capture at https://web.archive.org/web/20260608151050/https://www.kaisi.kz/. In a separate status review, live home and about pages failed direct retrieval and their single fallback requests for text copies. The archived page also failed a fresh web request and one text-only fallback. The previously retained 8 June 2026 capture was read locally; it describes research on the safety of advanced models, but does not itself substantiate the private non-profit label or staff count. The original saved capture and checksum remain unchanged. On 21 October 2026 kaisi.kz did not resolve, directly or through one text-copy attempt; the KazNIC registry record shows the domain expired on 1 October 2026 and is on server hold. The 8 June 2026 capture remains the latest copy of the site read. The domain still does not resolve as of 23 October 2026. On 16 November 2026 the host no longer resolved; the archived copy is cited. On 30 November 2026 the host still did not resolve and no new address for the institute was found; the archived copy is cited. On 12 December 2026 the host still did not resolve and a web search found no new address for the institute; the archived copy is cited.",
       "archive_url": "https://web.archive.org/web/20260608151050/https://www.kaisi.kz/",
       "origin": "KZ",
       "snapshot": {
@@ -66049,7 +66103,7 @@
       "accessed": "2026-10-17",
       "language": "en",
       "archive_url": "https://web.archive.org/web/20260508044139/https://www.nist.gov/news-events/news/2026/05/caisi-signs-agreements-regarding-frontier-ai-national-security-testing",
-      "access_note": "A substantive archived source copy was retrieved and retained on 17 October 2026 and read for the attached excerpts. Direct inspection of the saved HTML confirms the article body. This supersedes the earlier note that the archive contents could not be retrieved; the private copy preserves the archived HTML, not a claim of current live availability. The published snapshot hash identifies the retained archive capture at https://web.archive.org/web/20260508044139/https://www.nist.gov/news-events/news/2026/05/caisi-signs-agreements-regarding-frontier-ai-national-security-testing. The original NIST page returns HTTP 404 as of 21 October 2026 and no relocated NIST page was found, so the archived copy is retained. The live NIST page returned HTTP 404 on 24 October 2026 and no moved copy was found on nist.gov; the archived copy of 8 May 2026 and the retained private copy remain the evidence. On 16 November 2026 the live page returned HTTP 404; the archived copy is cited. On 30 November 2026 the live page still returned HTTP 404. NIST's email bulletin of 5 May 2026 reproduces only the title and opening paragraphs, so the archived copy is cited.",
+      "access_note": "A substantive archived source copy was retrieved and retained on 17 October 2026 and read for the attached excerpts. Direct inspection of the saved HTML confirms the article body. This supersedes the earlier note that the archive contents could not be retrieved; the private copy preserves the archived HTML, not a claim of current live availability. The published snapshot hash identifies the retained archive capture at https://web.archive.org/web/20260508044139/https://www.nist.gov/news-events/news/2026/05/caisi-signs-agreements-regarding-frontier-ai-national-security-testing. The original NIST page returns HTTP 404 as of 21 October 2026 and no relocated NIST page was found, so the archived copy is retained. The live NIST page returned HTTP 404 on 24 October 2026 and no moved copy was found on nist.gov; the archived copy of 8 May 2026 and the retained private copy remain the evidence. On 16 November 2026 the live page returned HTTP 404; the archived copy is cited. On 30 November 2026 the live page still returned HTTP 404. NIST's email bulletin of 5 May 2026 reproduces only the title and opening paragraphs, so the archived copy is cited. On 12 December 2026 the live page still returned HTTP 404, and NIST's CAISI page and news search listed no moved copy; the archived copy is cited.",
       "excerpts": [
         {
           "text": "CAISI Signs Agreements Regarding Frontier AI National Security Testing With Google DeepMind, Microsoft and xAI",
@@ -66648,7 +66702,7 @@
       "accessed": "2026-10-17",
       "language": "ja",
       "archive_url": "https://web.archive.org/web/20260125033104/https://www.kantei.go.jp/jp/101_kishida/actions/202312/21ai.html",
-      "access_note": "A substantive archived source copy was retrieved and retained on 17 October 2026 and read for the attached excerpts. Direct inspection of the saved HTML confirms the article body. This supersedes the earlier note that the archive contents could not be retrieved; the private copy preserves the archived HTML, not a claim of current live availability. The published snapshot hash identifies the retained archive capture at https://web.archive.org/web/20260125033104/https://www.kantei.go.jp/jp/101_kishida/actions/202312/21ai.html. The original Prime Minister's Office page returns HTTP 404 as of 21 October 2026; the office no longer publishes this cabinet's activity pages and no relocated official copy was found, so the archived copy is retained. The live URL returned HTTP 404 on 24 October 2026; the archived copy and the retained private copy remain the evidence. On 16 November 2026 the live page returned HTTP 404; the archived copy is cited. On 30 November 2026 the live page still returned HTTP 404 and no relocated copy from the Prime Minister's Office was found; the archived copy is cited.",
+      "access_note": "A substantive archived source copy was retrieved and retained on 17 October 2026 and read for the attached excerpts. Direct inspection of the saved HTML confirms the article body. This supersedes the earlier note that the archive contents could not be retrieved; the private copy preserves the archived HTML, not a claim of current live availability. The published snapshot hash identifies the retained archive capture at https://web.archive.org/web/20260125033104/https://www.kantei.go.jp/jp/101_kishida/actions/202312/21ai.html. The original Prime Minister's Office page returns HTTP 404 as of 21 October 2026; the office no longer publishes this cabinet's activity pages and no relocated official copy was found, so the archived copy is retained. The live URL returned HTTP 404 on 24 October 2026; the archived copy and the retained private copy remain the evidence. On 16 November 2026 the live page returned HTTP 404; the archived copy is cited. On 30 November 2026 the live page still returned HTTP 404 and no relocated copy from the Prime Minister's Office was found; the archived copy is cited. On 12 December 2026 the live page still returned HTTP 404; the Cabinet Office's summary minutes of the same meeting, cited for the same event, carry the Prime Minister's statement, and the archived copy of this page is cited beside them.",
       "excerpts": [
         {
           "text": "ＡＩセーフティ・インスティテュートを来年１月めどで設立することとします。",
@@ -69815,7 +69869,7 @@
         "text_sha256": "4fde16f0e29ae6adf1fc525490f513e8b1dec4db23eabdafb5c87112aed121c3",
         "text_scheme": 1
       },
-      "access_note": "On 16 November 2026 the live page returned HTTP 404; the archived copy is cited. On 30 November 2026 the live page still returned HTTP 404. The state daily Le Sahel republishes the same communiqué, with the quoted passage, at https://www.lesahel.org/communique-du-conseil-des-ministres/; the archived copy of the government's page is cited."
+      "access_note": "On 16 November 2026 the live page returned HTTP 404; the archived copy is cited. On 30 November 2026 the live page still returned HTTP 404. The state daily Le Sahel republishes the same communiqué, with the quoted passage, at https://www.lesahel.org/communique-du-conseil-des-ministres/; the archived copy of the government's page is cited. On 12 December 2026 the live page and the government's communiqués index both returned HTTP 404; the archived copy is cited, with Le Sahel's reproduction beside it."
     },
     {
       "id": "tg-government-ai-strategy-2024",
@@ -81822,24 +81876,6 @@
         "retrieved": "2026-10-17T14:09:20Z",
         "sha256": "12ea835a51b9c4e6ee8604a0bae40e40b86d1360b8395b9314b7b457ad1e93f1",
         "text_sha256": "0e1da89dbcdc71be0927cdbdf2af092176e01161283d72a8657e7a828acd002a",
-        "text_scheme": 1
-      }
-    },
-    {
-      "id": "depth-gb-blog",
-      "url": "https://www.aisi.gov.uk/blog",
-      "title": "AISI Blog",
-      "publisher": "AI Security Institute",
-      "type": "primary",
-      "accessed": "2026-10-17",
-      "language": "en",
-      "excerpts": [],
-      "origin": "GB",
-      "output_role": "context",
-      "snapshot": {
-        "retrieved": "2026-10-17T14:09:20Z",
-        "sha256": "5ac74a6e0ed943376fcc77760de654e0939ab557af213d79cebd9ad9a36f1c86",
-        "text_sha256": "f6b692418336f1122b3f773f00bbb62a99f6206853a2ba54d1b51171ce3162df",
         "text_scheme": 1
       }
     },
@@ -98085,28 +98121,6 @@
               },
               "testing_capacity",
               "notes"
-            ],
-            [
-              "institutes",
-              {
-                "id": "ca-caisi"
-              },
-              "claims",
-              {
-                "id": "claims-011aed607ef34dc2a65b68ef6fc62095"
-              },
-              "text"
-            ],
-            [
-              "institutes",
-              {
-                "id": "ca-caisi"
-              },
-              "claims",
-              {
-                "id": "claims-d286d5a1123d4fb4abdc1ed5e1cdf157"
-              },
-              "text"
             ]
           ],
           "accessed": "2026-10-21"
@@ -99603,7 +99617,7 @@
         "text_scheme": 1
       },
       "published": "2026-02-27",
-      "access_note": "The displayed page date is 2026-02-27, despite 20260225 in the URL. Original speech date and speaker are not identified on the retrieved page; its reference to a March earthquake also makes the chronology unclear. Used only for the explicitly attributed government-support claim, not as a designation act or a foundation date. On 30 November 2026 the page returned HTTP 404; no archived capture or relocated copy was found, and the copy read on 17 October 2026 remains the evidence. A search on 9 December 2026 found no relocated copy or original WeChat article, and the web archive could not be queried; the same title and a matching opening sentence appear in the table of contents of the journal 中国经贸导刊 (2025, No. 23); the full article could not be read.",
+      "access_note": "The displayed page date is 2026-02-27, despite 20260225 in the URL. Original speech date and speaker are not identified on the retrieved page; its reference to a March earthquake also makes the chronology unclear. Used only for the explicitly attributed government-support claim, not as a designation act or a foundation date. On 30 November 2026 the page returned HTTP 404; no archived capture or relocated copy was found, and the copy read on 17 October 2026 remains the evidence. A search on 9 December 2026 found no relocated copy or original WeChat article, and the web archive could not be queried; the same title and a matching opening sentence appear in the table of contents of the journal 中国经贸导刊 (2025, No. 23); the full article could not be read. On 12 December 2026 the page still returned HTTP 404, the Wayback Machine's availability lookup returned no capture, and a search for the quoted sentence found no other copy; the copy read on 17 October 2026 remains the evidence.",
       "title_en": "Coordinating development and safety to create a new future for artificial intelligence",
       "excerpts": [
         {
@@ -100352,7 +100366,7 @@
       "accessed": "2026-10-21",
       "language": "en",
       "origin": "KZ",
-      "access_note": "Registry data retrieved on 21 October 2026. It records registration on 1 October 2025, expiration on 1 October 2026 and the status server hold; on the same day kaisi.kz did not resolve. A fresh lookup on 2 November 2026 returned HTTP 404 with the registry message \"The domain kaisi.kz does not exist in the registry.\" The snapshot tool does not preserve HTTP error bodies; the cited snapshot remains the valid 21 October registration record, not a copy of the later response. On 2 November www.kaisi.kz also returned DNS NXDOMAIN. Domain removal does not establish that the organisation has closed. A further lookup on 10 November 2026 returned the same HTTP 404 registry message. On 16 November 2026 the registry returned HTTP 404 for this record. On 30 November 2026 the registry again returned HTTP 404 with the same message.",
+      "access_note": "Registry data retrieved on 21 October 2026. It records registration on 1 October 2025, expiration on 1 October 2026 and the status server hold; on the same day kaisi.kz did not resolve. A fresh lookup on 2 November 2026 returned HTTP 404 with the registry message \"The domain kaisi.kz does not exist in the registry.\" The snapshot tool does not preserve HTTP error bodies; the cited snapshot remains the valid 21 October registration record, not a copy of the later response. On 2 November www.kaisi.kz also returned DNS NXDOMAIN. Domain removal does not establish that the organisation has closed. A further lookup on 10 November 2026 returned the same HTTP 404 registry message. On 16 November 2026 the registry returned HTTP 404 for this record. On 30 November 2026 the registry again returned HTTP 404 with the same message. On 12 December 2026 the registry again returned HTTP 404 for this record.",
       "excerpts": [
         {
           "text": "server hold",
@@ -129374,6 +129388,32 @@
             }
           ],
           "accessed": "2026-11-14"
+        },
+        {
+          "text": "It will initially perform 3 core functions: Develop and conduct evaluations on advanced AI systems",
+          "accessed": "2026-12-12",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "mandate"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "mandate_short"
+            ]
+          ],
+          "anchors": [
+            {
+              "text": "Introducing the AI Safety Institute",
+              "kind": "definition"
+            }
+          ]
         }
       ],
       "snapshot": {

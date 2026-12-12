@@ -187,12 +187,6 @@ def publisher_term(publisher: str | None, glossary: dict, publishers=(), origin:
         elif lent not in expansions:
             expansions[lent] = key
     return expansions.get(base.lower()) or (base if isinstance(glossary.get(base), str) else None) or state_terms.get((origin, base.lower()))
-    state_ids = {FIGURE_NAMES.get(ident, name): ident for ident, name in (states or {}).items()}
-    for key, value in glossary.items():
-        tagged = STATE_TAGGED.match(value) if isinstance(value, str) else None
-        if tagged and state_ids.get(tagged.group(2)) == origin and tagged.group(1).lower() == base.lower():
-            return key
-    return None
 
 
 def publisher_in_title(src: dict, publisher: str) -> bool:
