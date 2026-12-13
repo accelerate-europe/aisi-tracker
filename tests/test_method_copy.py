@@ -230,6 +230,7 @@ def test_pending_summaries_block_release_even_without_pending_rules(dataset, bui
 def test_rule_heading_uses_short_lead_in_or_falls_back_to_id():
     assert rule_label({"id": "freshness", "text": "Freshness: the check date."}) == "Freshness"
     assert rule_label({"id": "qualifying-body", "text": "Qualifying body. A government act."}) == "Qualifying body"
+    assert rule_label({"id": "one-off-amounts", "text": "One-off amounts: a sum is one-off."}) == "One-off amounts"
     assert rule_label({"id": "status-confidence", "text": "Status confidence measures evidence, not disagreement: high."}) == "Status confidence"
 
 

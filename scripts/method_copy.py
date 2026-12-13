@@ -73,7 +73,7 @@ def rule_label(rule: dict) -> str:
     when it has one of at most six words, otherwise the id in words."""
     if rule["id"] == "news":  # the section was renamed; existing method links retain their rule id
         return "Developments"
-    match = re.match(r"([A-Z][A-Za-z0-9 ]{0,60}?)[.:] ", rule["text"])
+    match = re.match(r"([A-Z][A-Za-z0-9 -]{0,60}?)[.:] ", rule["text"])  # a hyphen belongs to a name ("One-off amounts")
     if match and len(match.group(1).split()) <= 6:
         return match.group(1)
     return rule["id"].replace("-", " ").capitalize()
