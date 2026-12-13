@@ -10,6 +10,7 @@ from jsonschema import Draft202012Validator
 
 from conftest import write_json
 from scripts import build
+from scripts.published import materialise_facts
 
 
 @pytest.fixture
@@ -40,7 +41,7 @@ def closest(dataset):
             ],
         }
     ]
-    return dataset
+    return materialise_facts(dataset)
 
 
 def schema_errors(data):

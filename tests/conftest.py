@@ -74,7 +74,7 @@ def no_prerender():
     Session scope, so the stub is in place before any module- or session-scoped fixture builds
     (a function-scoped stub is not yet applied there, and each xdist worker then starts Chrome)."""
     with pytest.MonkeyPatch.context() as patch:
-        patch.setattr(build, "prerender", lambda site: None)
+        patch.setattr(build, "prerender", lambda site, state_pages="all": None)
         yield
 
 
@@ -231,6 +231,6 @@ def dataset(build_env):
         for n in range(2)
         for field in ("units_per_eur", "period/start", "period/end")
     )
-    Draft202012Validator(schema, format_checker=Draft202012Validator.FORMAT_CHECKER).validate(d)
+    Draft202012Validator(build.authored_schema(schema, strict=False), format_checker=Draft202012Validator.FORMAT_CHECKER).validate(d)
     assert build.check_consistency(d, require_roster=True, complete=True) == []
     return d

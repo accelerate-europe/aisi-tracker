@@ -69,7 +69,7 @@ def render_cards(data):
     qualifiers = source.index("  function statusQualifiers(")
     helpers += source[qualifiers:source.index("\n  }\n", qualifiers) + 5]
     start = source.index("      var gap = j.status_since ? inst.display.intervals.status_since", source.index("  function instituteCard("))
-    status = source[start:source.index("      var fields = instituteFields(", start)]
+    status = source[start:source.index("\n      };", start)]  # the Status step's two statements
     script = DOM + words + helpers + join + bodies + "\nconst data=" + json.dumps(data) + ";\n" + """
 const m=data.dataset,I=Object.fromEntries(data.institutes.map(i=>[i.id,i]));
 const cards=data.jurisdictions.filter(j=>j.europe_scope||j.kind==='supranational'||j.status!=='none_identified').map(j=>{

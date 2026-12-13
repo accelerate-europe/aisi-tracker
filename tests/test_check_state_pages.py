@@ -1,0 +1,161 @@
+"""State-page gate checks against a small built site, without a browser."""
+
+import posixpath
+from pathlib import Path
+
+import pytest
+from bs4 import BeautifulSoup
+
+from scripts import agent_files, check_page
+from scripts.wordmark import WORDMARK_HTML
+
+SAVED_WORDMARK = WORDMARK_HTML.replace("<a ", '<a aria-describedby="opens-new-tab" ')  # as the saved pages carry it
+
+
+@pytest.fixture
+def built_state(tmp_path):
+    data = {"dataset": {"version": "2.0.0"}, "jurisdictions": [
+        {"id": "GB", "name": "United Kingdom", "status": "established", "institute_id": "gb-aisi",
+         "check": {"last_checked": "2026-10-16", "last_checked_basis": "historical_upper_bound", "method": "individual"}},
+    ]}
+    name = agent_files.state_page("GB")
+    path = tmp_path / name
+    path.parent.mkdir(parents=True)
+    for asset in ("favicon.svg", "method.html", "api/v2/jurisdictions/GB.json", "assets/style.css"):
+        target = tmp_path / asset
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text("fixture", encoding="utf-8")
+    (tmp_path / "index.html").write_text(
+        f'<body><header>{SAVED_WORDMARK}</header><h2 id="world">Worldwide</h2><article id="c-gb"></article><footer>{SAVED_WORDMARK}</footer></body>', encoding="utf-8")
+    address = agent_files.PUBLIC_URL + name
+    (tmp_path / "sitemap.xml").write_text(
+        f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{address}</loc></url></urlset>', encoding="utf-8")
+
+    def relative(asset):
+        return posixpath.relpath(asset, Path(name).parent.as_posix())
+
+    api = relative("api/v2/jurisdictions/GB.json")
+    back = relative("index.html") + "#c-gb"
+    title, description = "United Kingdom | Tracker", "United Kingdom: Established."
+    path.write_text(f'''<!doctype html><html><head><title>{title}</title>
+      <meta name="description" content="{description}">
+      <meta property="og:description" content="{description}">
+      <meta name="twitter:description" content="{description}">
+      {agent_files.share_tags(title, name, "Tracker map")}
+      <link rel="canonical" href="{address}">
+      <link rel="icon" href="{relative("favicon.svg")}">
+      <link rel="alternate" type="application/json" href="{api}">
+      <link rel="stylesheet" href="{relative("assets/style.css")}?v=123#style">
+      </head><body><header><div class="topbar">{SAVED_WORDMARK}</div><a class="navtitle" href="{back}">Back to the tracker</a>
+      <h1 id="state-name">United Kingdom<span class="vh">: Established</span><i class="sw st-established"><svg><circle class="status-fill"></circle></svg></i></h1>
+      <div class="state-head" id="c-gb"><p class="state-status">Established 2 Nov 2023</p><div class="state-key"><div class="row">Institute</div></div></div></header>
+      <main><div class="measure"><section class="state-section" id="record"><h2>Record</h2><article class="card"><a href="#c-gb">Record</a></article></section>
+      <section class="state-section" id="sources"><h2>Sources</h2><div class="state-sources"><div class="how" id="how"><p>How we checked</p><p class="running-text">Last full check on or before 16 Oct 2026.</p></div></div></section>
+      <section class="state-section" id="cite-section"><h2>Cite</h2><p class="cite running-text" id="cite">Citation. <a href="https://doi.org/10.5281/zenodo.123456">DOI</a></p>
+      <p class="state-actions"><a href="{api}" download>Download this record (JSON)</a>
+      <a href="mailto:editor@example.org">Suggest a correction</a>
+      <a href="{back}">See it on the tracker</a><a href="{relative("method.html")}">Full method</a></p></section>
+      </div></main><footer><div class="foot-id">{SAVED_WORDMARK}<div id="foot"><p>Code: MIT</p></div></div></footer></body></html>''', encoding="utf-8")
+    return tmp_path, data, path
+
+
+def test_tracker_wordmark_is_the_template_as_saved(built_state):
+    dist, data, _ = built_state
+    index = dist / "index.html"
+    index.write_text(index.read_text(encoding="utf-8").replace("Accelerate Europe</span>", "Accelerate</span>", 1), encoding="utf-8")
+    assert any("header wordmark is not the template's" in error for error in check_page.check_state_pages(dist, data))
+
+
+@pytest.mark.parametrize("change, problem", [
+    (lambda soup: soup.select_one("article").insert(0, soup.new_tag("h4")), "heading levels out of order"),
+    (lambda soup: soup.select_one("footer").decompose(), "expected one non-empty footer"),
+])
+def test_state_page_frame_and_headings(built_state, change, problem):
+    dist, data, path = built_state
+    soup = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
+    change(soup)
+    path.write_text(str(soup), encoding="utf-8")
+    errors = check_page.check_state_pages(dist, data)
+    assert any(problem in error for error in errors), errors
+
+
+@pytest.mark.parametrize("region", ["header", "footer"])
+@pytest.mark.parametrize("change", ["missing", "wrong-url", "duplicate"])
+def test_state_page_requires_ae_wordmark_links(built_state, region, change):
+    dist, data, path = built_state
+    soup = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
+    link = soup.select_one(f"{region} a.wordmark")
+    if change == "missing":
+        link.decompose()
+    elif change == "wrong-url":
+        link["href"] = "https://example.org/"
+    else:
+        link.insert_after(BeautifulSoup(WORDMARK_HTML, "html.parser").a)
+    path.write_text(str(soup), encoding="utf-8")
+    errors = check_page.check_state_pages(dist, data)
+    assert any(f"expected one AE wordmark in {region}" in error for error in errors), errors
+
+
+def test_state_pages_pass(built_state):
+    dist, data, _ = built_state
+    assert check_page.check_state_pages(dist, data) == []
+
+
+@pytest.mark.parametrize("before, after", [
+    ("on or before 16 Oct 2026.", "on 16 Oct 2026."),  # an upper bound said as the day of a check
+    ("on or before 16 Oct 2026.", "on or before 1 Oct 2026."),  # not the record's date
+    ("on or before 16 Oct 2026.", "on or before 16 Oct 2026.</p><p>Next\u00a0check by 16 Jan 2027."),
+])
+def test_state_page_check_date_wording(built_state, before, after):
+    dist, data, path = built_state
+    path.write_text(path.read_text(encoding="utf-8").replace(before, after), encoding="utf-8")
+    assert check_page.check_state_pages(dist, data)
+    # A recorded full check is said "on" its day.
+    data["jurisdictions"][0]["check"]["last_checked_basis"] = "recorded_full_check"
+    assert bool(check_page.check_state_pages(dist, data)) == ("on 16 Oct 2026." != after)
+
+
+def test_state_page_broad_search_is_always_an_upper_bound(built_state):
+    dist, data, path = built_state
+    data["jurisdictions"][0]["check"].update(method="broad_search", last_checked_basis="recorded_full_check")
+    assert check_page.check_state_pages(dist, data)
+    path.write_text(path.read_text(encoding="utf-8").replace("Last full check on or before", "Covered by a search across many states on or before"), encoding="utf-8")
+    assert check_page.check_state_pages(dist, data) == []
+
+
+def test_missing_state_page(built_state):
+    dist, data, path = built_state
+    path.rename(path.with_suffix(".absent"))
+    assert check_page.check_state_pages(dist, data) == [f"{agent_files.state_page('GB')}: missing state page"]
+
+
+@pytest.mark.parametrize("selector, attribute, value, problem", [
+    ('link[rel="canonical"]', "href", agent_files.PUBLIC_URL, "canonical link"),
+    ('link[rel="stylesheet"]', "href", "missing.css?v=123#style", "relative links without a built file or anchor"),
+    ('link[rel="stylesheet"]', "href", "/assets/style.css", "relative links without a built file or anchor"),
+    ('article a[href^="#"]', "href", "#missing", "relative links without a built file or anchor"),
+    ('article a[href^="#"]', "href", "../method.html#missing", "relative links without a built file or anchor"),
+    ('link[rel="alternate"]', "href", "../api/v1/jurisdictions/GB.json", "resolve to api/v2/jurisdictions/GB.json"),
+    ('a.navtitle', "href", "../index.html#c-fr", "back links"),
+])
+def test_state_page_bad_links(built_state, selector, attribute, value, problem):
+    dist, data, path = built_state
+    soup = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
+    soup.select_one(selector)[attribute] = value
+    path.write_text(str(soup), encoding="utf-8")
+    errors = check_page.check_state_pages(dist, data)
+    assert any(problem in error for error in errors), errors
+    assert all(error.startswith(agent_files.state_page("GB") + ": ") for error in errors)
+
+
+def test_unexpected_state_page(built_state):
+    dist, data, path = built_state
+    extra = path.with_name("extra.html")
+    extra.write_text(path.read_text(encoding="utf-8"), encoding="utf-8")
+    assert check_page.check_state_pages(dist, data) == [f"{extra.relative_to(dist)}: unexpected state page"]
+
+
+def test_state_page_gzip_budget(built_state, monkeypatch):
+    dist, data, path = built_state
+    monkeypatch.setattr(check_page, "STATE_PAGE_GZIP_BUDGET", check_page.gzip_size(path) - 1)
+    assert any("over its budget" in error for error in check_page.check_state_pages(dist, data))
