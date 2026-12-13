@@ -5294,11 +5294,11 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var ovul = el("ul");
     (m.other_overviews || []).forEach(function (o) { var li = el("li", "running-text"); li.appendChild(sourceLinks(o.display.source_links, S)); li.appendChild(document.createTextNode(": " + nonbreakingDates(o.note))); ovul.appendChild(li); });
     ovli.appendChild(ovul); $("limits").appendChild(ovli);
-    // Readers get the plain summary where a version has one; the technical change list stays in the data.
-    function changeText(c) { return c.summary || c.changes.join(" "); }
+    // Readers get each version's plain summary, which the schema requires; the list of changes stays in the downloads
+    // and is not in the page data (display.page_data).
     m.display.changelog.forEach(function (c) {
       var li = el("li"), head = el("div", "change-head"); head.appendChild(separated([el("span", null, c.version), dated(c.date)])); li.appendChild(head);
-      li.appendChild(el("p", "running-text", prose(changeText(c)))); $("changelog").appendChild(li);
+      li.appendChild(el("p", "running-text", prose(c.summary))); $("changelog").appendChild(li);
     });
     var latest = m.display.latest_change;
     // The collapsed row: version and date only; the notes are in the open list.

@@ -15168,6 +15168,10 @@ def check_page_data(dist: Path, data: dict) -> list[str]:
     script = "\n".join(node.get_text() for node in soup.select("body > script:not([src])"))
     kept = "|".join(PAGE_DATA_DROPPED["check"])
     dropped = [rf"\b{key}\b" for key in (*PAGE_DATA_DROPPED["sources"], *PAGE_DATA_DROPPED["records"])]
+    # The changelog: only dataset.display.changelog is kept, and its entries without their lists of changes.
+    # Dot or bracket access; any other spelling of display.changelog (a space, a bracket) is refused too, which errs on the safe side.
+    dropped += [rf"""(?<!\bdisplay)\.{key}\b|\[\s*["']{key}["']\s*\]""" for key in PAGE_DATA_DROPPED["top"]]
+    dropped += [rf"""\.{key}\b|\[\s*["']{key}["']\s*\]""" for key in PAGE_DATA_DROPPED["changelog"]]
     for pattern in (*dropped, rf"\.check\.(?!(?:{kept})\b)\w+", r"\.check\[", r"\bcheck\)"):
         for found in re.finditer(pattern, script):
             errors.append(f"page script reads a field data/page.json leaves out: {script[max(0, found.start() - 40):found.end() + 20]!r}")

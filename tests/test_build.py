@@ -857,6 +857,19 @@ def test_dataset_doi_schema(dataset, doi, valid):
     assert (not any(list(e.path) == ["dataset", "doi"] for e in errors)) == valid
 
 
+def test_the_page_data_leaves_out_the_changelog_text_the_page_never_reads():
+    """Version history shows version, date and summary; the lists of changes stay in the download, which is not touched."""
+    change = {"version": "1.2.3", "date": "2026-01-02", "summary": "A summary.", "changes": ["A change."]}
+    published = {"dataset": {"version": "1.2.3", "display": {"changelog": [change], "latest_change": change, "counts": {}}},
+                 "jurisdictions": [], "sources": [], "changelog": [change]}
+    before = copy.deepcopy(published)
+    page = json.loads(build.page_data(published))
+    short = {"version": "1.2.3", "date": "2026-01-02", "summary": "A summary."}
+    assert "changelog" not in page
+    assert page["dataset"]["display"] == {"changelog": [short], "latest_change": short, "counts": {}}
+    assert published == before
+
+
 def test_the_page_data_carries_its_build_mark_last():
     """A mixed release: the page compares its data-build with the build_mark in the data it loads."""
     published = {"dataset": {"version": "1.2.3"}, "jurisdictions": [], "sources": []}

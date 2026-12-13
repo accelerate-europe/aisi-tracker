@@ -1496,8 +1496,10 @@ def derive_display(published_data):
     return data
 
 
-# "check" lists what a record's check keeps; functions carries the coding date the Functions note prints.
-PAGE_DATA_DROPPED = {"check": ("last_checked", "last_checked_basis", "method", "functions"), "sources": ("snapshot", "access_note"), "records": ()}
+# "check" lists what a record's check keeps; functions carries the coding date the Functions note prints. "top" lists
+# the top-level keys left out, and "changelog" what each entry of dataset.display.changelog and latest_change loses.
+PAGE_DATA_DROPPED = {"check": ("last_checked", "last_checked_basis", "method", "functions"), "sources": ("snapshot", "access_note"), "records": (),
+                     "top": ("changelog",), "changelog": ("changes",)}
 
 
 def has_card(j: dict) -> bool:
@@ -1508,14 +1510,23 @@ def has_card(j: dict) -> bool:
 def page_data(published: dict, build_mark: str | None = None) -> str:
     """data/page.json, what the page script loads: aisi.json without the fields it never reads (a state's or an
     institute's research log in check, except last_checked, last_checked_basis, method and functions; a source's private-copy metadata,
-    snapshot and access_note),
+    snapshot and access_note; the top-level changelog, which dataset.display.changelog repeats newest first, and each
+    entry's changes there and in latest_change, as Version history shows the version, date and summary only),
     minified. Functions, closest-body activity, claims and excerpt anchors stay for
     the cards and their quotes on open. Each jurisdiction gains two page-only keys: card (whether the long page
     has its card) and page_path (its relative page address). The build mark
     (content_mark of the file without it) is its last key. aisi.json stays the public download; the page fetches
     this file by a URL carrying the same mark."""
-    page = dict(published)
+    page = {k: v for k, v in published.items() if k not in PAGE_DATA_DROPPED["top"]}
     keep = PAGE_DATA_DROPPED["check"]
+
+    def entry(change: dict | None) -> dict | None:
+        return change and {k: v for k, v in change.items() if k not in PAGE_DATA_DROPPED["changelog"]}
+
+    shown_changes = published.get("dataset", {}).get("display")
+    if shown_changes and "changelog" in shown_changes:
+        display = shown_changes | {"changelog": [entry(c) for c in shown_changes["changelog"]], "latest_change": entry(shown_changes.get("latest_change"))}
+        page["dataset"] = published["dataset"] | {"display": display}
 
     def shown(record: dict) -> dict:
         kept = {k: v for k, v in record.items() if k not in PAGE_DATA_DROPPED["records"]}
