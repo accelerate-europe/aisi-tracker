@@ -159,8 +159,10 @@ READ = """async records => {
       const label = item.querySelector('.development-name')?.innerText || '';
       const named = record.names.some(name => new RegExp('(^|, | and )' +
         name.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&') + '(?=, | and |$)').test(label));
+      // An entry that names this state but belongs to another numbers its sources as that state's card does.
       if (visible(item) && (item.dataset.j === id || named))
-        add(document.querySelector('#developments').innerText, id, item.innerText);
+        add(document.querySelector('#developments').innerText, id, item.innerText + (item.dataset.j === id ? '' :
+          '\\n(Numbers refer to the ' + item.dataset.j + " card's sources.)"));
     }
   }
   return {text: blocks.join('\\n\\n') + (blocks.length ? '\\n' : ''),

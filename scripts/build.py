@@ -83,7 +83,7 @@ FILES = {
     "claims": ("Claims", "quoted claims on states and institutes: one sentence, its code and its sources"),
     "outputs": ("Publications", "publications, tools and datasets credited to each institute"),
     "agreements": ("Agreements", "commitments made with AI developers, governments and other institutes"),
-    "known_activity": ("Known activity", "the earliest published work and joint testing of each institute"),
+    "known_activity": ("Known activity", "the earliest technical work and joint testing of each institute"),
     "network_milestones": ("Network milestones", "founding, meetings and renaming of the international network"),
     "related_bodies": ("Related bodies", "AI Act authorities and other bodies not counted as institutes"),
     "closest_bodies": ("Closest candidates", "for states with none identified, the nearest body and what it lacks"),

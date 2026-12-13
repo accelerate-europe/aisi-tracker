@@ -551,6 +551,26 @@ def test_one_off_supplies_budget_only_when_nothing_else_qualifies():
     assert budget_not_compared(None, False, True) is None
 
 
+def test_a_one_off_budget_reads_no_yearly_figure_with_the_sources_term_beneath():
+    """dataset.method one-off-amounts (owner, 13 Dec 2026): the Annual budget field reads "No yearly figure"; where the
+    source names the fiscal year the money comes from (funding.appropriation), its own term and that year go beneath."""
+    from scripts.display import budget_lead, cell_qualifiers, funding_label
+    plain = funding("plain", kind="one_off", amount=2_000, currency="KES", commitment="proposed")
+    marked = funding("marked", kind="one_off", amount=8_800_000_000, currency="JPY", period="FY2025 supplementary",
+                     appropriation={"term": "supplementary_budget", "fiscal_year": "FY2025"})
+    assert budget_lead(plain, "one_off") == "No yearly figure"
+    assert budget_lead(marked, "one_off") == "No yearly figure"
+    assert budget_lead(marked, "proposal") is None and budget_lead(None, None) is None
+    assert funding_label(plain, annual=False, context=False)[1] == ["no yearly figure", "proposed"]
+    assert funding_label(marked, annual=False, context=False)[1] == ["supplementary budget", "FY2025", "adopted"]
+    # Two places: the term and the year; "adopted" stays in the opened record.
+    assert cell_qualifiers(marked, False, True) == ["supplementary budget", "FY2025"]
+    # The fiscal year stays even where the no-rate note and "proposed" would take both places.
+    assert cell_qualifiers({**marked, "commitment": "proposed"}, False, False) == ["no ECB euro rate", "FY2025"]
+    # The notes every cell must show come first: a non-primary source keeps its place before the year.
+    assert cell_qualifiers({**marked, "confidence": "low", "figure_source": "press_report", "commitment": "proposed"}, False, True) == ["FY2025", "press report"]
+
+
 def test_fallback_keeps_announced_future_period_and_excludes_future_decision():
     """Owner rule: only a decision date wholly after the dataset date excludes a record."""
     current = funding("current", kind="one_off", amount=10, currency="AUD", annual_period={"start": "2025-07-01", "end": "2026-06-30"})
@@ -670,7 +690,7 @@ def test_compact_budget_keeps_notes_for_the_disclosure():
     record = funding("own", kind="one_off", amount=8_800_000_000, currency="JPY", period="FY2025 supplementary", notes="Long scope reasoning.")
     value, qualifiers = funding_label(record, annual=False)
     assert value == "JPY 8.8bn"
-    assert qualifiers == ["one-off", "FY2025 supplementary", "adopted"]
+    assert qualifiers == ["no yearly figure", "FY2025 supplementary", "adopted"]
 
 
 def test_compact_confidence_qualifier_carries_its_citation():
@@ -870,7 +890,7 @@ def test_cell_qualifiers_keep_at_most_two_by_priority(extra, shown):
 
 
 def test_cell_qualifiers_put_the_missing_rate_first_and_leave_one_off_to_the_value():
-    """A one-off sum's cell reads One-off only above it (owner, 10 Dec 2026), so "proposed" takes the second place."""
+    """A one-off sum's cell reads its budget_lead above it (dataset.method one-off-amounts), so "proposed" takes the second place."""
     from scripts.display import cell_qualifiers
     record = {"amount": 2_000_000_000, "currency": "KES", "kind": "one_off", "commitment": "proposed", "period": "2026"}
     assert cell_qualifiers(record, False, False) == ["no ECB euro rate", "proposed"]

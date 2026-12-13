@@ -704,7 +704,7 @@ def test_figures_row_gate_counts_tiles_and_established_inputs():
     ([("JP", "annual", "adopted")], " Japan's budget is an amount for another period, so it is not compared."),
     ([("JP", "one_off", "adopted"), ("FR", "one_off", "adopted")], " The budgets of France and Japan are one-off amounts, so they are not compared."),
     ([("JP", "annual", "proposed"), ("FR", "one_off", "adopted")], " The budgets of France and Japan are not compared."),
-    # A one-off sum comes first, even as a proposal without a euro rate: its cell reads One-off only.
+    # A one-off sum comes first, even as a proposal without a euro rate: its cell reads No yearly figure.
     ([("JP", "one_off", "proposed", "KES")], " Japan's budget is a one-off amount, so it is not compared."),
     ([("JP", "annual", "proposed", "KES")], " Japan's budget is an amount without a euro rate, so it is not compared."),
 ])

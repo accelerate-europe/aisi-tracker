@@ -2109,7 +2109,7 @@
                     "joint_testing",
                     "none"
                   ],
-                  "description": "Known activity decision: published_work for a published evaluation, test result, benchmark or technical report credited to the institute by name; joint_testing for named participation in a testing exercise, including authored joint reports; none for guidance alone, policy or programme reports, or work without institute credit. Tools and datasets qualify only as evaluation artefacts. See dataset.method; the decision is editorial, never inferred from a title."
+                  "description": "Known activity decision: published_work (shown on the page as Technical work) for a published evaluation, test result, benchmark or technical report credited to the institute by name; joint_testing for named participation in a testing exercise, including authored joint reports; none for guidance alone, policy or programme reports, or work without institute credit. Tools and datasets qualify only as evaluation artefacts. See dataset.method; the decision is editorial, never inferred from a title."
                 },
                 "qualification_note": {
                   "type": "string",
@@ -2149,6 +2149,7 @@
               "comparison_funding",
               "budget",
               "budget_not_compared",
+              "budget_lead",
               "staff",
               "total_staff",
               "technical_staff",
@@ -2178,13 +2179,20 @@
                 ]
               },
               "budget_not_compared": {
-                "description": "Why the Budget record is not the compared figure: one_off (a one-off amount, never converted to a yearly figure, so the page shows One-off only with the sum on the line beneath), no_rate (no ECB euro rate), proposal or other (another period); checked in that order. Null when the Budget is compared or there is none. Rule: dataset.method, Budget display.",
+                "description": "Why the Budget record is not the compared figure: one_off (a one-off amount, never converted to a yearly figure, so the page shows budget_lead with the sum on the line beneath), no_rate (no ECB euro rate), proposal or other (another period); checked in that order. Null when the Budget is compared or there is none. Rule: dataset.method, Budget display.",
                 "enum": [
                   "one_off",
                   "no_rate",
                   "proposal",
                   "other",
                   null
+                ]
+              },
+              "budget_lead": {
+                "description": "The words shown in place of a yearly figure when the Budget is a one-off amount (budget_not_compared one_off): No yearly figure. The sum follows beneath, with the source's own term and fiscal year when the record's appropriation names them. Null otherwise. Rule: dataset.method, One-off amounts.",
+                "type": [
+                  "string",
+                  "null"
                 ]
               },
               "staff": {
@@ -3843,7 +3851,7 @@
               "published_work",
               "joint_testing"
             ],
-            "description": "Known activity kind from the selected output decision."
+            "description": "Known activity kind from the selected output decision; the page shows published_work as Technical work."
           },
           "date": {
             "$ref": "#/$defs/date_or_partial",

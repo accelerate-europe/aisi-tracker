@@ -518,40 +518,55 @@ def test_every_browser_starts_without_a_session_bus(monkeypatch, tmp_path):
 
 
 def test_budget_oracle_rejects_wrong_id_and_missing_value_structure():
-    """Japan's only own figures are one-off sums, so its Budget reads One-off only, the sum on the line beneath (owner, 10 Dec 2026)."""
+    """Japan's only own figures are one-off allocations whose source names the fiscal year, so its Budget reads No yearly
+    figure, with the sum, the source's term and FY2025 on the line beneath; Kenya's reads No yearly figure too
+    (dataset.method one-off-amounts; owner, 13 Dec 2026)."""
     data = {"jurisdictions": [{"id": "JP", "status": "established"}], "institutes": [{"id": "jp-aisi", "jurisdiction_id": "JP", "funding": []}]}
     identity = "funding-7d0b36a48cc65315865a6d6ec83ddeb6"
-    line = '<span class="small budget-qualifiers qualifiers budget-sum"><span class="meta-item"><span class="budget-amount">~EUR 52m (JPY 8.8bn)</span></span><span class="sep-gap"> </span><span class="meta-item">FY2025 supplementary</span></span>'
-    value = f'<span class="budget-value" data-funding-id="{identity}"><span class="value-line budget-one-off">One-off only</span> {line}</span>'
+    gap = '<span class="sep-gap"> </span>'
+    line = ('<span class="small budget-qualifiers qualifiers budget-sum"><span class="meta-item"><span class="budget-amount">~EUR 52m (JPY 8.8bn)</span></span>'
+            f'{gap}<span class="meta-item">supplementary budget</span>{gap}<span class="meta-item">FY2025</span></span>')
+    value = f'<span class="budget-value" data-funding-id="{identity}"><span class="value-line budget-one-off">No yearly figure</span> {line}</span>'
     html = f'<article class="card" data-j="JP"><div class="row" data-track="9"><div class="k">Budget</div><div class="v">{value}</div></div></article><table><tbody id="world-rows"><tr data-j="JP"><td data-col="budget">{value}</td></tr></tbody></table><div id="fund-rows"><div class="fund-list" data-kind="budget"><div class="fund-other-line">Not compared: <span class="fund-name" data-institute="jp-aisi" data-j="JP"><a href="#c-jp">Japan</a> (one-off amount)</span></div></div></div>'
     html = check_page.page_currency(html)
     assert check_page.check_budget_output(html, data) == []
     assert any("wrong funding ID" in error for error in check_page.check_budget_output(html.replace(identity, "older-record"), data))
     figure = check_page.page_currency('<span class="budget-amount">~EUR 52m (JPY 8.8bn)</span><span class="budget-qualifiers"><span class="meta-item">one-off</span></span>')
-    yearly = html.replace('<span class="value-line budget-one-off">One-off only</span> ' + check_page.page_currency(line), figure)
-    assert any("must read 'One-off only'" in error for error in check_page.check_budget_output(yearly, data))
-    for bad in (html.replace(check_page.page_currency(line), ""), html.replace("FY2025 supplementary", "one-off"),
-                html.replace('<span class="meta-item">FY2025', '<span class="meta-item">a</span><span class="meta-item">b</span><span class="meta-item">FY2025'),
-                html.replace("small budget-qualifiers", "budget-qualifiers"), html.replace("FY2025 supplementary", "One-off sum"),
-                html.replace("FY2025 supplementary", "a year")):
+    yearly = html.replace('<span class="value-line budget-one-off">No yearly figure</span> ' + check_page.page_currency(line), figure)
+    assert any("must read 'No yearly figure'" in error for error in check_page.check_budget_output(yearly, data))
+    # The source's term leads no longer: it is a qualifier beneath (owner, 13 Dec 2026).
+    assert any("must read 'No yearly figure'" in error for error in check_page.check_budget_output(html.replace(">No yearly figure<", ">Supplementary budget<"), data))
+    assert any("'FY2025'" in error for error in check_page.check_budget_output(html.replace(">FY2025<", ">adopted<"), data))
+    assert any("'supplementary budget'" in error for error in check_page.check_budget_output(html.replace(">supplementary budget<", ">adopted<"), data))
+    for bad in (html.replace(check_page.page_currency(line), ""), html.replace(">FY2025<", ">one-off<"),
+                html.replace('<span class="meta-item">FY2025', '<span class="meta-item">a</span><span class="meta-item">FY2025'),
+                html.replace("small budget-qualifiers", "budget-qualifiers"), html.replace(">FY2025<", ">One-off sum<"),
+                html.replace(">FY2025<", ">a year<")):
         assert any("on the muted line beneath" in error for error in check_page.check_budget_output(bad, data)), bad
-    second = html.replace('One-off only</span>', 'One-off only</span><span class="value-line">~EUR 26m</span>')
-    assert any("must read 'One-off only'" in error for error in check_page.check_budget_output(second, data))
-    # A one-off proposal (Kenya) says so beneath the sum (owner, 10 Dec 2026; a proposal is not a budget).
-    proposed = {**data, "institutes": [{**data["institutes"][0], "funding": [{"id": identity, "commitment": "proposed"}]}]}
-    assert any("on the muted line beneath" in error for error in check_page.check_budget_output(html, proposed))
-    assert check_page.check_budget_output(html.replace("FY2025 supplementary", "proposed"), proposed) == []
-    full = html.replace('<span class="meta-item">FY2025 supplementary</span>', '<span class="meta-item">no ECB euro rate</span><span class="sep-gap"> </span><span class="meta-item">indirect or secondary</span>')
+    second = html.replace('No yearly figure</span>', 'No yearly figure</span><span class="value-line">~EUR 26m</span>')
+    assert any("must read 'No yearly figure'" in error for error in check_page.check_budget_output(second, data))
+    # A one-off proposal without a period (Kenya) reads No yearly figure and says "proposed" beneath the sum (owner, 10 Dec 2026; a proposal is not a budget).
+    ke = "funding-b60809279d92488ebf5dcea4813d9da9"
+    kenya = (html.replace(identity, ke).replace(f'{gap}<span class="meta-item">supplementary budget</span>', "")
+             .replace('data-j="JP"', 'data-j="KE"').replace('data-institute="jp-aisi"', 'data-institute="ke-ai-safety-institute"'))
+    proposed = {"jurisdictions": [{"id": "KE", "status": "planned"}], "institutes": [{"id": "ke-ai-safety-institute", "jurisdiction_id": "KE", "funding": [{"id": ke, "commitment": "proposed"}]}]}
+    assert any("on the muted line beneath" in error for error in check_page.check_budget_output(kenya, proposed))
+    assert check_page.check_budget_output(kenya.replace(">FY2025<", ">proposed<"), proposed) == []
+    full = kenya.replace('<span class="meta-item">FY2025</span>', f'<span class="meta-item">no ECB euro rate</span>{gap}<span class="meta-item">indirect or secondary</span>')
     assert check_page.check_budget_output(full, proposed) == []  # both places taken by qualifiers that rank above "proposed"
-    # An institute with another own figure shows it, its amount and qualifiers apart, and never One-off only.
+    # An institute with another own figure shows it, its amount and qualifiers apart, and never a one-off reading.
     gb = check_page.EXPECTED_BUDGET_IDS["gb-aisi"]
     data = {"jurisdictions": [{"id": "GB", "status": "planned"}], "institutes": [{"id": "gb-aisi", "jurisdiction_id": "GB", "funding": []}]}
     value = f'<span class="budget-value" data-funding-id="{gb}"><span class="budget-amount">~EUR 110m</span><span class="budget-qualifiers"><span class="meta-item">announced</span></span></span>'
     html = f'<article class="card" data-j="GB"><div class="row" data-track="9"><div class="k">Budget</div><div class="v">{value}</div></div></article><table><tbody id="world-rows"><tr data-j="GB"><td data-col="budget">{value}</td></tr></tbody></table>'
     assert check_page.check_budget_output(html, data) == []
     assert any("separate amount and qualifiers" in error for error in check_page.check_budget_output(html.replace("budget-qualifiers", "removed"), data))
-    one_off = f'<span class="budget-value" data-funding-id="{gb}"><span class="value-line budget-one-off">One-off only</span> <span class="small budget-qualifiers qualifiers budget-sum"><span class="meta-item"><span class="budget-amount">~EUR 110m</span></span></span></span>'
+    one_off = f'<span class="budget-value" data-funding-id="{gb}"><span class="value-line budget-one-off">No yearly figure</span> <span class="small budget-qualifiers qualifiers budget-sum"><span class="meta-item"><span class="budget-amount">~EUR 110m</span></span></span></span>'
     assert any("another own figure" in error for error in check_page.check_budget_output(html.replace(value, one_off), data))
+    # A regular figure whose period names a supplementary budget is no one-off reading.
+    assert check_page.check_budget_output(html.replace(">announced<", ">Supplementary budget 2026<"), data) == []
+    lead = value.replace('<span class="budget-amount">', '<span class="value-line">No yearly figure</span><span class="budget-amount">')
+    assert any("another own figure" in error for error in check_page.check_budget_output(html.replace(value, lead), data))
 
 
 def test_budget_oracle_covers_institutes_before_establishment():
@@ -811,7 +826,7 @@ def test_uncited_values_need_a_citation_link_except_absence():
     html = """<table><tbody id="world-rows">
       <tr data-j="GB"><td data-col="net">Member<span class="cites"><a class="cn" href="#">1</a></span></td><td data-col="budget"><span class="missing">Not published</span></td></tr>
       <tr data-j="US"><td data-col="net">Member</td><td data-col="op">None found yet</td></tr>
-      <tr data-j="FR"><td data-col="op"><span class="activity-kind">Joint testing<span class="cites"><a class="cn" href="#">1</a></span></span><span class="activity-kind">Published work</span></td></tr>
+      <tr data-j="FR"><td data-col="op"><span class="activity-kind">Joint testing<span class="cites"><a class="cn" href="#">1</a></span></span><span class="activity-kind">Technical work</span></td></tr>
     </tbody></table>
     <article class="card" data-j="KR"><div class="row" data-track="12"><div class="k">Related funding</div><div class="v"><span class="related-funding-item" data-funding-id="f1">KRW 20.1bn<span class="cites"></span></span></div></div></article>"""
     found = check_page.uncited_values(BeautifulSoup(html, "html.parser"))
@@ -1418,7 +1433,7 @@ def interval_case(credit="2024-02-09", lineage_date=None, kind="published_work")
     return {"dataset": {"as_of": "2026-10-20"}, "jurisdictions": [jurisdiction], "institutes": [institute], "sources": []}
 
 
-def interval_html(status="Announced 26 Oct 2023, 7 days earlier", activity="Published work began about 3 months after it was established", cites=("designation", "speech"),
+def interval_html(status="Announced 26 Oct 2023, 7 days earlier", activity="Technical work began about 3 months after it was established", cites=("designation", "speech"),
                   caveat="It does not measure speed or quality.", table="",
                   activity_caveat="It is not a measure of speed or quality."):
     links = "".join(f'<a class="cn" data-source-id="{sid}">{n}</a>' for n, sid in enumerate(cites, 1))
@@ -1431,7 +1446,7 @@ def interval_html(status="Announced 26 Oct 2023, 7 days earlier", activity="Publ
         f'<div class="row" data-track="3"><div class="k">Status</div><div class="v"><span class="qualified"><span class="value-line">Established 2 Nov 2023</span>'
         f'<span class="small qualifiers">{gap}<span class="cites">{links}</span>{"</span>" if status else ""}</span></span></div></div>'
         f'<div class="row" data-track="11"><div class="k"><abbr class="g" tabindex="0" data-tip="{activity_caveat}">Known activity</abbr></div><div class="v"><span class="smark value activity"><span class="activity-kinds">'
-        '<span class="qualified activity-kind"><span class="value-line activity-clause" data-kind="published_work">Published work</span>'
+        '<span class="qualified activity-kind"><span class="value-line activity-clause" data-kind="published_work">Technical work</span>'
         f'<span class="small qualifiers activity-since">since 9 Feb 2024</span>{line}</span></span></span></div></div></article>'
         f'<table><tbody id="world-rows"><tr data-j="GB"><td>{table}</td></tr></tbody></table>'
     )
@@ -1447,7 +1462,7 @@ def test_interval_oracle_accepts_exact_intervals_with_caveat_and_citations():
     [
         (interval_html(status="Proposed 26 Oct 2023, 7 days earlier"), interval_case(), "Status interval"),
         (interval_html(status="Announced 26 Oct 2023, 8 days earlier"), interval_case(), "Status interval"),
-        (interval_html(activity="Published work began about 4 months after it was established"), interval_case(), "Known activity interval"),
+        (interval_html(activity="Technical work began about 4 months after it was established"), interval_case(), "Known activity interval"),
         (interval_html(activity=None), interval_case(), "Known activity interval"),
         (interval_html(cites=("designation",)), interval_case(), "citations do not cover the announcement"),
         (interval_html(caveat="Counted from the dates."), interval_case(), "caveat"),
@@ -1466,7 +1481,7 @@ def test_interval_oracle_rejects_mutations(html, data, message):
 
 def test_interval_oracle_counts_to_the_institute_credit_date_not_the_lineage_date():
     data = interval_case(credit="2024-05-01", lineage_date="2024-02-09")
-    html = interval_html(activity="Published work began about 6 months after it was established").replace("since 9 Feb 2024", "since 1 May 2024")
+    html = interval_html(activity="Technical work began about 6 months after it was established").replace("since 9 Feb 2024", "since 1 May 2024")
     assert check_page.check_interval_output(html, data) == []
 
 
@@ -2417,8 +2432,8 @@ def test_no_rate_amounts_stay_in_their_currency_and_say_why():
     note = f'<span class="small budget-qualifiers qualifiers"><span class="meta-item">{check_page.NO_RATE_NOTE}</span></span>'
     good = f'<span class="budget-value" data-funding-id="f-ke"><span class="budget-amount">KES 2.0bn</span> {note}</span>'
     assert check_page.check_no_rate_amounts(good, data) == []
-    # One-off only (owner, 10 Dec 2026): the sum leads the muted line beneath, and the note follows it there.
-    one_off = (f'<span class="budget-value" data-funding-id="f-ke"><span class="value-line budget-one-off">One-off only</span> <span class="small budget-qualifiers qualifiers budget-sum">'
+    # A one-off Budget (owner, 10 Dec 2026): the sum leads the muted line beneath, and the note follows it there.
+    one_off = (f'<span class="budget-value" data-funding-id="f-ke"><span class="value-line budget-one-off">No yearly figure</span> <span class="small budget-qualifiers qualifiers budget-sum">'
                f'<span class="meta-item"><span class="budget-amount">KES 2.0bn</span></span><span class="sep-gap"> </span><span class="meta-item">{check_page.NO_RATE_NOTE}</span></span></span>')
     assert check_page.check_no_rate_amounts(one_off, data) == []
     cited = one_off.replace(f'{check_page.NO_RATE_NOTE}</span>', 'no ECB euro <span class="cite-glue">rate<span class="cites"><a class="cn">1</a></span></span></span>')
