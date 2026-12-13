@@ -4796,8 +4796,9 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var cite = citations(S, SOURCE_ORDERS[j.id] || []);
       function cell(value, ids, cls) { var td = el("td", cls); td.appendChild(typeof value === "string" ? document.createTextNode(value) : value); if (ids && ids.length) citeTarget(td).appendChild(cite(ids)); tr.appendChild(td); return td; }
       var c0 = el("td");
-      if (linked(j)) { var a = el("a", "standalone", j.name); a.href = anchor(j.id); var b = el("strong"); b.appendChild(a); c0.appendChild(b); } else c0.appendChild(el("strong", null, j.name));
-      // No tip on the name: the link leads to the card, which shows the finding (Tooltip cues, owner, 4 Dec 2026).
+      // The name leads to the state's card on this page, or, for a state without one, to its own page, so every state's page is one step from here.
+      var a = el("a", "standalone", j.name), b = el("strong"); a.href = linked(j) ? anchor(j.id) : j.page_path; b.appendChild(a); c0.appendChild(b);
+      // No tip on the name: the link leads to the card or the page, which shows the finding (Tooltip cues, owner, 4 Dec 2026).
       if (j.kind === "territory") c0.appendChild(el("div", "small qualifiers", "territory"));
       tr.appendChild(c0);
       cell(regionOf(j) || missing());
