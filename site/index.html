@@ -93,6 +93,8 @@
  * Funding names lines: start at the inset of the row names and keep a gap under the last row (owner, 9 Dec 2026); use the shared inline-links style so links keep their text hit boxes; wrapped and consecutive names lines keep the same normal meta leading (Rhythm; Funding charts; check_page check_funding_large_text).
  * Periods: annual units appear once; retain fiscal/date context without repeating the unit.
  * Check lines (owner, 13 Dec 2026, replacing the ruling of 1 Dec): How we checked says "Last full check on or before {date}" for a historical upper bound and "Last full check on {date}" for a recorded full check; a search across many states reads "on or before {date}" too. The next check is never said to the reader. A card footer's date follows the same rule: "Checked on or before {date}", and "Checked {date}" only for a recorded full check. Every date in the block follows Dates below, with the search languages and full stops retained (check_page check_how_we_checked).
+ * State pages (owner, 13 Dec 2026): one column and one order at every width. The head holds the status, whose word links to the status definitions, and the key facts; facts not published are named together in one row. A row that does not apply and a section with nothing in it are not drawn (cards keep theirs). Sections give every function, funding record, development and publication in full, without a "more" fold, and the key facts repeat no entry a section gives. A record's note on how its source was read opens on request. A state without an institute says why none is recorded: the finding once, the closest body with why it is not counted, and what the tracker counts. Sources opens with the check line, without a heading. A state without a card leads back to its row in the table of all states.
+ * One-off Budget cells: the sum, its term and its year each take a line of their own under "No yearly figure", so no line ends in a separator.
  * Dates: day Mon year, Mon year or year, preserving source precision; tabular numerals for dates and figures; a date never breaks across lines.
  * Rhythm: tighter meta leading; line gap < row gap < header gap < card gap < section gap; folds follow content at the row gap; a repeated component keeps the same spacing in every section (an inline mark's or chip strip's outer margin belongs to the context that places it). Text that may wrap never sets its own height: an inline control or link in a line takes its hit area from the absolute ::before layer, never from min-height, padding or a flex gap on itself, so a wrapped line keeps the block's line spacing.
  * Theme: follows the system setting by default; one icon-only toggle, at the right end of the sticky section bar (in the header on phones, up to 430px, where the bar holds only the five tabs), moves through follows system, light and dark (drawn as on AE's website: a .875rem disc, its left half filled for follows system, empty for light, solid for dark), and a light or dark choice is remembered (localStorage aisi-theme; back to follows system clears it), set before first paint, also on Method, the API index and the 404 page; Method has the section bar's look, its title linking back to the tracker and the toggle at its end at every width (check_page check_method_pages); without light-dark() support the page stays light and the toggle is hidden; without scripting the page follows the system and the toggle is hidden (check_page check_theme_default, check_light_fallback). The dark theme uses AE's darker ground, text and line values.
@@ -3168,7 +3170,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   var STATE_SECTIONS = { why: ["Why none is recorded", "Why none"], does: ["What it does", "What it does"], funding: ["Funding and staff", "Funding"], developments: ["Developments and agreements", "Developments"],
     publications: ["Publications", "Publications"], bodies: ["Related bodies", "Related bodies"], background: ["Partners and background", "Partners"], sources: ["Sources", "Sources"] };
   // Owner copy (13 Dec 2026): what the tracker counts, the line under AI Act authorities, and why a closest body is not an institute, by its recorded gap.
-  var STATE_WORDS = { counts: "What the tracker counts", decide: "How we decide", authorities: "Named to enforce the EU AI Act; that role alone does not count as an AI security institute.", testing: "Testing", access: "Model access" };
+  var STATE_WORDS = { counts: "What the tracker counts", decide: "How we decide", authorities: "Named to enforce the EU AI Act; that role alone does not count as an AI security institute.", testing: "Testing", access: "Model access", note: "Note on this record", background: "Background" };
   var CLOSEST_REASON = { designation: "Published sources describe qualifying work, but no government text about it is on record, so it is not counted as an institute.",
     remit: "A government text names it but gives it no qualifying role, so it is not counted as an institute." };
   // One institute's functions as a list by group: each function found with its status and its entries, then the ones not found in one muted run.
@@ -3223,7 +3225,20 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       "@funding": function (cite) {
         if (!inst.display.funding_ids.length && !inst.display.staff_ids.length && !inst.staffing_profile) return null; // nothing on record: the key facts already say Not published
         var compared = j.status === "established"; // the Funding chart compares established institutes only
-        return part("funding", [fundRecordGroups(inst, "budget", cite, compared), fundRecordGroups(inst, "staff", cite, compared)]);
+        var funding = part("funding", [fundRecordGroups(inst, "budget", cite, compared), fundRecordGroups(inst, "staff", cite, compared)]);
+        // A record's note on how its source was read opens on request (owner, 13 Dec 2026); the record's own citations stay on its line.
+        [].forEach.call(funding.querySelectorAll(".record-notes"), function (note) {
+          var line = note.parentNode, own = line.matches(".funding-metadata"), fold = el("details", "more quiet record-note"), text = own ? line : el("p", "running-text");
+          fold.appendChild(el("summary", null, STATE_WORDS.note));
+          if (own) line.replaceWith(fold); else { var marks = note.querySelector(":scope > .cites"); line.after(fold); text.appendChild(note); if (marks) line.appendChild(marks); }
+          fold.appendChild(text);
+        });
+        // A statement that no figure is published is no figure, so it carries no figure's grade here.
+        inst.funding.forEach(function (item) {
+          if (item.kind !== "none_disclosed") return;
+          var grade = funding.querySelector('[data-record-id="' + item.id + '"] .qualifiers .conf'); if (grade) (grade.closest(".meta-item") || grade).remove();
+        });
+        return funding;
       },
       "@developments": function (cite) { return part("developments", [list(lists.developments.map(function (group) { return dateOnly(developmentItem(group, cite, null, "li")); }))]); },
       "@publications": function () {
@@ -3311,7 +3326,9 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     [].forEach.call(card.querySelectorAll(":scope > .body-group"), function (node) { bodies.appendChild(node); });
     [].forEach.call(bodies.querySelectorAll(":scope > .body-group > p.gl"), function (label) { if (label.textContent === AI_ACT_GROUP) label.after(el("p", "small running-text authority-note", STATE_WORDS.authorities)); });
     [].forEach.call(card.querySelectorAll(":scope > .row"), function (node) { rest.appendChild(node); });
-    section("bodies", bodies); section("background", rest);
+    // Without a Partners row the section is background only, and is named so.
+    section("bodies", bodies);
+    if (rest.children.length) sections.push({ id: "background", nav: rest.querySelector(':scope > .row[data-row="Partners"]') ? STATE_SECTIONS.background[1] : STATE_WORDS.background, title: rest.querySelector(':scope > .row[data-row="Partners"]') ? STATE_SECTIONS.background[0] : STATE_WORDS.background, html: rest.outerHTML });
     // Sources: the check line and the record's note, then the numbered sources the page cites, in full; the record's other sources fold below them and keep counting.
     var srcs = box("srcs state-sources"), list = card.querySelector(":scope > .foot .srcs > ol"), cited = 0, parts = el("div");
     sections.forEach(function (s) { parts.insertAdjacentHTML("beforeend", s.html); });
