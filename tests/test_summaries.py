@@ -171,23 +171,23 @@ def search_pass(day="2026-11-02", **fields):
             "fields": ["head", "funding"], **fields}
 
 
-@pytest.mark.parametrize("basis, when", [("historical_upper_bound", "by"), ("recorded_full_check", "on")])
+@pytest.mark.parametrize("basis, when", [("historical_upper_bound", "on or before"), ("recorded_full_check", "on")])
 def test_notes_full_check_date_and_distinct_languages(basis, when):
     record = checked_record(last_checked_basis=basis, searches=[{"language": code} for code in ["en", "pl", "pl", "en"]],
                             log=[{"date": "2026-11-02", "text": "A document was read in 2026-11-02-pass."}])
-    assert summaries.notes_text(record, AS_OF) == f"Last full check {when} 16 Oct 2026, searching in Polish and English."
+    assert summaries.notes_text(record) == f"Last full check {when} 16 Oct 2026, searching in Polish and English."
 
 
 def test_notes_full_check_without_searches():
-    assert summaries.notes_text(checked_record(), AS_OF) == "Last full check by 16 Oct 2026."
+    assert summaries.notes_text(checked_record()) == "Last full check on or before 16 Oct 2026."
     record = checked_record(searches=[])
     del record["check"]["last_checked_basis"]
-    assert summaries.notes_text(record, AS_OF) == "Last full check by 16 Oct 2026."
+    assert summaries.notes_text(record) == "Last full check on or before 16 Oct 2026."
 
 
 def test_notes_broad_search_is_an_upper_bound():
     record = checked_record(method="broad_search", searches=[{"language": "en"}])
-    assert summaries.notes_text(record, AS_OF) == "Covered by a search across many states by 16 October 2026."
+    assert summaries.notes_text(record) == "Covered by a search across many states on or before 16 Oct 2026."
 
 
 def test_notes_passes_newest_first_with_authored_ties_places_and_topics():
@@ -195,18 +195,18 @@ def test_notes_passes_newest_first_with_authored_ties_places_and_topics():
                                                              fields=["status", "staff", "outputs"]),
                                    search_pass("2026-11-04", places=["the register"], languages=["fr", "de", "en", "fr"],
                                                fields=["related_bodies"])])
-    assert summaries.notes_text(record, AS_OF).split("\n\n") == [
-        "Last full check by 16 Oct 2026.",
-        "On 4 November 2026 we searched gov.ie in English, for information on status, staff and published work.",
-        "On 4 November 2026 we searched the register in French, German and English, for information on AI Act authorities and related bodies.",
-        "On 2 November 2026 we searched NASK's site and the official journals in Polish and English, for information on head and budget.",
+    assert summaries.notes_text(record).split("\n\n") == [
+        "Last full check on or before 16 Oct 2026.",
+        "On 4 Nov 2026 we searched gov.ie in English, for information on status, staff and published work.",
+        "On 4 Nov 2026 we searched the register in French, German and English, for information on AI Act authorities and related bodies.",
+        "On 2 Nov 2026 we searched NASK's site and the official journals in Polish and English, for information on head and budget.",
     ]
     assert record["check"]["passes"][0]["date"] == "2026-11-02"  # no mutation of authored order
 
 
 @pytest.mark.parametrize("day", ["2026-10-15", "2026-10-16"])
 def test_notes_pass_on_or_before_full_check_is_omitted(day):
-    assert summaries.notes_text(checked_record(passes=[search_pass(day)]), AS_OF) == summaries.notes_text(checked_record(), AS_OF)
+    assert summaries.notes_text(checked_record(passes=[search_pass(day)])) == summaries.notes_text(checked_record())
 
 
 @pytest.mark.parametrize("day, shown, warned", [("2026-11-16", True, False), (AS_OF, False, False), ("2026-11-14", False, True)])
@@ -224,7 +224,7 @@ def test_notes_next_check_and_release_warning(day, shown, warned, migrated):
     assert generate_texts(generated) == []
     if migrated:
         assert generated["jurisdictions"][0]["notes"] == (
-            "Last full check by 16 Oct 2026." + ("\n\nNext check by 16 Nov 2026." if shown else ""))
+            "Last full check on or before 16 Oct 2026.")  # the next check is never said to the reader
     else:
         assert generated["jurisdictions"][0]["notes"] == "Authored research notes."
     assert next_check_warnings(authored, generated) == ([f"XX: next_check {day} is before as_of"] if warned else [])
@@ -237,7 +237,7 @@ def test_unknown_language_names_the_record_even_when_search_is_not_shown(check_f
 
     record = checked_record(method="broad_search", **check_fields)
     with pytest.raises(summaries.GeneratorError, match="XX: unknown check language code: zz"):
-        summaries.notes_text(record, AS_OF)
+        summaries.notes_text(record)
     # Legacy jurisdictions and institutes also fail the publishing/build boundary.
     record["summary"] = "Legacy summary."
     for collection in ("jurisdictions", "institutes"):
@@ -297,7 +297,7 @@ def node_text(node):
 def test_generated_notes_render_three_paragraphs_and_a_closed_fold_without_citations():
     record = checked_record(passes=[search_pass(f"2026-11-0{n}") for n in (1, 2, 3)])
     record["next_check"] = {"date": "2026-11-16"}
-    record["notes"] = summaries.notes_text(record, AS_OF)
+    record["notes"] = summaries.notes_text(record)
     record["citations"] = {"notes": ["must-not-be-cited"]}
     tree = how_checked_tree(record)
     heading, *children = tree["how"]["children"]
@@ -305,16 +305,15 @@ def test_generated_notes_render_three_paragraphs_and_a_closed_fold_without_citat
     # Our own prose keeps a date on one line (prose(), sweep finding 13); the words are the generated note's.
     assert "16\u00a0Oct\u00a02026" in children[0]["text"]
     assert [p["text"].replace("\u00a0", " ") for p in children[:3]] == [
-        "Last full check by 16 Oct 2026.",
-        "Next check by 16 Nov 2026.",
-        "On 3 November 2026 we searched NASK's site and the official journals in Polish and English, for information on head and budget.",
+        "Last full check on or before 16 Oct 2026.",
+        "On 3 Nov 2026 we searched NASK's site and the official journals in Polish and English, for information on head and budget.",
+        "On 2 Nov 2026 we searched NASK's site and the official journals in Polish and English, for information on head and budget.",
     ]
     fold = children[3]
     assert fold["tag"] == "details" and not fold.get("open")
     assert [node_text(c).replace("\u00a0", " ") for c in fold["children"]] == [
-        "2 earlier searches",
-        "On 2 November 2026 we searched NASK's site and the official journals in Polish and English, for information on head and budget.",
-        "On 1 November 2026 we searched NASK's site and the official journals in Polish and English, for information on head and budget.",
+        "1 earlier search",
+        "On 1 Nov 2026 we searched NASK's site and the official journals in Polish and English, for information on head and budget.",
     ]
     assert "cites" not in json.dumps(tree["how"])
     assert "Checked" not in node_text(tree["foot"])
@@ -350,23 +349,23 @@ def test_how_checked_gate_rejects_lost_paragraphs_open_folds_citations_and_dupli
     from scripts.check_page import check_how_we_checked
 
     record = checked_record()
-    record["notes"] = "Last full check by 16 Oct 2026.\n\nSecond.\n\nThird.\n\nFourth."
+    record["notes"] = "Last full check on or before 16 Oct 2026.\n\nSecond.\n\nThird.\n\nFourth."
     data = {"jurisdictions": [record]}
-    html = '<details class="card mini" id="c-xx"><div class="how"><p class="gl">How we checked</p><p>Last full check by 16 Oct 2026.</p><p>Second.</p><p>Third.</p><details><summary>1 earlier searches</summary><p>Fourth.</p></details></div><div class="foot"></div></details>'
+    html = '<details class="card mini" id="c-xx"><div class="how"><p class="gl">How we checked</p><p>Last full check on or before 16 Oct 2026.</p><p>Second.</p><p>Third.</p><details><summary>1 earlier searches</summary><p>Fourth.</p></details></div><div class="foot"></div></details>'
     assert check_how_we_checked(html, data) == []
     for before, after in [("<p>Third.</p>", ""), ("<details>", "<details open>"), ("1 earlier", "2 earlier"),
                           ("Fourth.", 'Fourth.<sup class="cites">1</sup>'), ('class="foot">', 'class="foot"><p class="source-after">Checked 16 October 2026</p>')]:
         assert check_how_we_checked(html.replace(before, after), data)
 
 
-@pytest.mark.parametrize("basis, when", [("historical_upper_bound", "by"), ("recorded_full_check", "on")])
+@pytest.mark.parametrize("basis, when", [("historical_upper_bound", "on or before"), ("recorded_full_check", "on")])
 @pytest.mark.parametrize("searches", [[], [{"language": "en"}]])
 def test_how_checked_gate_checks_wording_dates_and_basis_independently_of_notes(basis, when, searches):
     from scripts.check_page import check_how_we_checked
 
     record = checked_record(last_checked_basis=basis, searches=searches)
     record["next_check"] = {"date": "2026-11-16"}
-    good = summaries.notes_text(record, AS_OF)
+    good = summaries.notes_text(record)
     data = {"dataset": {"as_of": AS_OF}, "jurisdictions": [record]}
 
     def errors(notes):
@@ -377,18 +376,11 @@ def test_how_checked_gate_checks_wording_dates_and_basis_independently_of_notes(
 
     assert errors(good) == []
     for before, after in [("Last full check", "Last checked in full"), ("16 Oct 2026", "16 October 2026"),
-                          (f"check {when}", "check on" if when == "by" else "check by"),
-                          ("Last full check", "Full check"), (".\n\n", "\n\n")]:
+                          (f"check {when}", "check on" if when == "on or before" else "check on or before"),
+                          ("Last full check", "Full check"), (good, good.rstrip("."))]:
         assert any("full-check line" in e for e in errors(good.replace(before, after)))
-    for before, after in [("Next check by", "Next check due by"), ("16 Nov 2026", "16 November 2026"),
-                          ("Next check by", "Next check on"), ("Next check by 16 Nov 2026.", ""),
-                          ("16 Nov 2026.", "16 Nov 2026")]:
-        assert any("next-check line" in e for e in errors(good.replace(before, after)))
-    # A recorded due date is only shown while it is in the future.
-    for as_of in ("2026-11-16", "2026-11-17"):
-        data["dataset"]["as_of"] = as_of
-        assert errors(summaries.notes_text(record, as_of)) == []
-        assert any("next-check line" in e for e in errors(good))
+    # The next check is never said to the reader, whatever the record's due date.
+    assert any("next check is never said" in e for e in errors(good + "\n\nNext check by 16 Nov 2026."))
 
 
 def test_generate_roles_and_closest_note():

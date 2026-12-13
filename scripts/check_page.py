@@ -9119,15 +9119,12 @@ def check_how_we_checked(html: str, data: dict) -> list[str]:
         expected = [" ".join(page_currency(p).split()) for p in re.split(r"\n\s*\n", j.get("notes", "")) if p.strip()]
         check = j.get("check", {})
         if check.get("method") == "individual":
-            when = "on" if check.get("last_checked_basis") == "recorded_full_check" else "by"
+            when = "on" if check.get("last_checked_basis") == "recorded_full_check" else "on or before"
             prefix = f"Last full check {when} {expected_date(check['last_checked'])}"
             if not expected or not re.fullmatch(re.escape(prefix) + r"(?:, searching in .+)?\.", expected[0]):
                 errors.append(f"{j['id']}: full-check line must start with {prefix!r} and end with a full stop")
-        due = j.get("next_check", {}).get("date")
-        due_lines = [p for p in expected if p.startswith("Next check")]
-        expected_due = [f"Next check by {expected_date(due)}."] if due and due > data["dataset"]["as_of"] else []
-        if due_lines != expected_due:
-            errors.append(f"{j['id']}: next-check line {due_lines!r}, expected {expected_due!r}")
+        if due_lines := [p for p in expected if p.startswith("Next check")]:
+            errors.append(f"{j['id']}: the next check is never said to the reader, found {due_lines!r}")
         if "mini" in card.get("class", []) and len(blocks) != bool(expected):
             errors.append(f"{j['id']}: How we checked block missing or duplicated")
         for block in blocks:
@@ -15228,7 +15225,7 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         notes = soup.select("main #sources #how")
         if len(soup.find_all(id="how")) != 1 or len(notes) != 1 or notes[0].find_previous_sibling() is not None:
             problem("expected one How we checked note opening the Sources section")
-        if "check by" in " ".join(node.get_text(" ", strip=True) for node in soup.select("main #cite-section")):
+        if "Last full check" in " ".join(node.get_text(" ", strip=True) for node in soup.select("main #cite-section")):
             problem("Cite must not repeat the check dates")
         if len(soup.select("header .state-head > .state-checkline")) != (0 if record.get("institute_id") else 1):
             problem("a state without an institute record needs one check line in its head, and a state with one has none")
