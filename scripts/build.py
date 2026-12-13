@@ -822,7 +822,8 @@ def tables(d: dict) -> dict[str, list[dict]]:
         **ratio_columns(f, jurisdictions[i["jurisdiction_id"]]),
         "funding_source": f.get("funding_source", ""), "description": f["description"], "confidence": f["confidence"], "figure_source": f.get("figure_source", ""),
         "source_ids": join(f["source_ids"]), "source_urls": links(f["source_ids"]), "notes": f.get("notes", ""),
-        "amount_basis": f.get("amount_basis", ""),  # last: a new column moves no other (tests/fixtures/csv_columns.json)
+        "amount_basis": f.get("amount_basis", ""),  # new columns go last: they move no other (tests/fixtures/csv_columns.json)
+        "appropriation_term": f.get("appropriation", {}).get("term", ""), "appropriation_fiscal_year": f.get("appropriation", {}).get("fiscal_year", ""),
     } for i in d["institutes"] for f in i.get("funding", [])]
     staff = [{
         "id": s.get("id", ""), "institute_id": i["id"], "as_of": s["as_of"], "total": val(s.get("total")), "total_qualifier": s.get("total_qualifier", ""),
@@ -933,6 +934,8 @@ FIELD_DOCS = {
     "sum_of": "Permanent funding component IDs within this institute, separated by '; '.",
     "id": "Stable row identity, scoped by institute_id, jurisdiction_id or source_id where present. Natural-key aliases: outputs use lineage; known activity uses kind; functions use code; exchange rates use currency; closest candidates use jurisdiction_id. Source excerpts use SHA-256 of exact quotation text; duplicate quotations share this quote identity and binding or URL edits retain it. Quotation edits change its content identity. Event IDs combine origin_kind and origin_id.",
     "annual_period_start": "Inclusive start of the annual comparison period; full span for a period mean or repeated identical annual allocations.",
+    "appropriation_term": "On a one_off record whose source names the fiscal year of its appropriation: the kind of allocation as the source names it (supplementary_budget); empty otherwise.",
+    "appropriation_fiscal_year": "On a one_off record whose source names the fiscal year of its appropriation: that year as the source writes it, such as FY2025; empty otherwise.",
     "annual_period_end": "Inclusive end of the annual comparison period; full span for a period mean or repeated identical annual allocations.",
     "period_start": "Inclusive start date of the cited exchange-rate table.",
     "period_end": "Inclusive end date of the cited exchange-rate table.",
@@ -1069,7 +1072,7 @@ TABLE_NODES = {
 
 # New optional catalogues retain a downloadable header and dictionary before research fills them.
 EMPTY_COLUMNS = {
-    "funding": ["id", "institute_id", "kind", "commitment", "amount", "amount_qualifier", "currency", "years", "period", "coverage", "derived_total", "sum_of", "annual_period_start", "annual_period_end", "decision_date", "annual_amount", "annual_basis", "annual_basis_code", "eur_per_year_est", "units_per_eur", "eur_per_person_est", "population_year", "population_source_ids", "share_of_gdp_est", "gdp_year", "gdp_source_ids", "funding_source", "description", "confidence", "figure_source", "source_ids", "source_urls", "notes", "amount_basis"],
+    "funding": ["id", "institute_id", "kind", "commitment", "amount", "amount_qualifier", "currency", "years", "period", "coverage", "derived_total", "sum_of", "annual_period_start", "annual_period_end", "decision_date", "annual_amount", "annual_basis", "annual_basis_code", "eur_per_year_est", "units_per_eur", "eur_per_person_est", "population_year", "population_source_ids", "share_of_gdp_est", "gdp_year", "gdp_source_ids", "funding_source", "description", "confidence", "figure_source", "source_ids", "source_urls", "notes", "amount_basis", "appropriation_term", "appropriation_fiscal_year"],
     "staff": ["id", "institute_id", "as_of", "total", "total_qualifier", "technical", "technical_qualifier", "target", "description", "confidence", "figure_source", "source_ids", "source_urls"],
     "people": ["id", "institute_id", "name", "role", "since", "until", "background", "confidence", "source_ids", "source_urls"],
     "exchange_rates": ["id", "currency", "units_per_eur", "eur_per_unit", "basis", "period_start", "period_end", "source_ids", "source_urls", "source_accessed"],

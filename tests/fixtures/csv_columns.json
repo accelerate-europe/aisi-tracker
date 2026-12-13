@@ -137,7 +137,9 @@
   "source_ids",
   "source_urls",
   "notes",
-  "amount_basis"
+  "amount_basis",
+  "appropriation_term",
+  "appropriation_fiscal_year"
  ],
  "exchange_rates": [
   "id",

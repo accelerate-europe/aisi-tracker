@@ -272,6 +272,17 @@ def allocation_year(annual_period, period=""):
     return f"{start}{separator}{end[2:]}"
 
 
+# The source's own term for a one-off allocation whose source names the fiscal year of its appropriation (schema
+# funding.appropriation): a reader word, as "one-off" and "multi-year" are.
+APPROPRIATION_TERMS = {"supplementary_budget": "Supplementary budget"}
+
+
+def appropriation_term(record):
+    """"Supplementary budget" for a marked one-off allocation, "" otherwise."""
+    marker = record.get("appropriation")
+    return APPROPRIATION_TERMS[marker["term"]] if marker else ""
+
+
 def funding_label(record, annual=None, context=True, *, rates=None):
     """Structured amount and caveats; never extract facts from description prose."""
     value, parts = funding_parts(record, annual, context, rates=rates)
@@ -345,8 +356,9 @@ def funding_parts(record, annual=None, context=True, *, rates=None):
     elif record.get("kind") == "annual":
         qualifiers.append(("unit", per_year))
     else:
-        qualifiers.append(("kind", {"one_off": "one-off", "multi_year": "multi-year"}.get(record.get("kind"), "")))
-    period = record.get("period") or ""
+        qualifiers.append(("kind", appropriation_term(record).lower() or {"one_off": "one-off", "multi_year": "multi-year"}.get(record.get("kind"), "")))
+    # A marked one-off allocation names its kind above, so its period reads as the fiscal year alone ("FY2025").
+    period = record["appropriation"]["fiscal_year"] if record.get("appropriation") else record.get("period") or ""
     if annual and record.get("annual_basis_code") == "allocation_current_year" and record.get("annual_period"):
         # The figure is one year's allocation, not the whole profile's period, whose label is then not shown.
         qualifiers.append(("period", allocation_year(record["annual_period"], period) + " allocation"))
