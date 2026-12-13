@@ -3708,8 +3708,13 @@ def check_access_groups(soup, data: dict) -> list[str]:
 FIGURE_NAMES = {"GB": "UK", "US": "US", "KR": "Korea"}  # short state names in the figures row and in a glossary value's state bracket, held here independently of the page
 
 
-# The figures row's owner copy (4 Dec 2026, "Typical range"): the range, "where published", the highest named after it.
+# The figures row's owner copy (4 Dec 2026, "Typical range"): the range, "where published", the outliers listed after it
+# (owner, 12 Dec 2026: figures more than three times the median or below a third of it, held here independently of display.py).
 FIGURES_TEXT = {"budget": "typical annual budget, where published.", "staff": "typical staff, where published."}
+FIGURES_RULE = {  # with no outlier the clause after the semicolon is left out
+    "budget": " The typical range leaves out budgets more than three times the median or below a third of it; those are listed separately.",
+    "staff": " The typical range leaves out staff figures more than three times the median or below a third of it; those are listed separately.",
+}
 FIGURES_INFO_IDS = {"budget": "figures-scope", "staff": "staff-scope"}
 FIGURES_PUBLISHED = "Published by {n} of the {counted} established state institutes: {values}."
 # The budget (i) names established institutes whose card shows a budget that is not compared; reasons as the funding section's.
@@ -3733,7 +3738,8 @@ def figure_rounding(qualifier):
 
 def check_figures_row(soup, data: dict) -> list[str]:
     """The figures below the map, from aisi.json and held independently of the producer: the typical budget and staff range over
-    every published value but the highest (dataset.method budget-ratios), the highest after it, and an (i) listing every value.
+    every published value within three times the median and a third of it (dataset.method budget-ratios), the others after it in
+    ascending order, and an (i) listing every value and stating the rule.
     The (i) says the values are of established institutes, so every input must be one."""
     jurisdictions = {j["id"]: j for j in data["jurisdictions"]}
     bars, totals, counted = [], [], []
@@ -3797,10 +3803,18 @@ def check_figures_row(soup, data: dict) -> list[str]:
     for tile, rows, label in zip(figures, (bars, totals), ("budget", "staff")):
         figure = tile.select_one("b").get_text(strip=True)
         if len(rows) < 3:
-            errors.append(f"{label} figure shown with fewer than three institutes; a range needs two besides the highest")
+            errors.append(f"{label} figure shown with fewer than three institutes")
             continue
         rows = sorted(rows, key=lambda r: (r[0], r[1]))
-        ends = [rows[0], rows[-2]]  # all published values but the highest
+        values = sorted(r[0] for r in rows)
+        half = len(values) // 2
+        middle = values[half] if len(values) % 2 else (values[half - 1] + values[half]) / 2
+        outliers = [r for r in rows if r[0] > 3 * middle or 3 * r[0] < middle]
+        kept = [r for r in rows if r not in outliers]
+        if len(kept) < 2:
+            errors.append(f"{label} typical range keeps fewer than two figures after leaving out outliers; dataset.method has no rule for it")
+            continue
+        ends = [kept[0], kept[-1]]
         if label == "budget":  # whole millions of euros, a bound rounding the way that keeps it true
             low, high = ((r[0] / 10**6).quantize(Decimal(1), rounding=figure_rounding(r[4])) for r in ends)
             expected = page_amount("EUR", f"{low}–{high}m")
@@ -3813,8 +3827,8 @@ def check_figures_row(soup, data: dict) -> list[str]:
             errors.append(f"{label} figure {figure!r} carries a bound word or ~; a ceiling appears only in the (i) list (dataset.method budget-ratios)")
         if figure != expected:
             errors.append(f"{label} figure {figure!r} differs from the data's typical range {expected!r}")
-        top = rows[-1]
-        want = page_currency(f"{FIGURES_TEXT[label]} {name(top[2])} {lower(top[3])}.")
+        listed = [f"{name(r[2])} {lower(r[3])}" for r in outliers]
+        want = page_currency(" ".join([FIGURES_TEXT[label], ", ".join(listed) + "."]) if listed else FIGURES_TEXT[label])
         text = words(tile.select_one(":scope > span"))  # the caption, not a span inside the figure
         if text != want:
             errors.append(f"{label} figure text {text!r}, expected {want!r}")
@@ -3822,15 +3836,19 @@ def check_figures_row(soup, data: dict) -> list[str]:
         named = outside[label]
         not_state = "" if not named else " The range counts states only, so it leaves out " + (
             " and ".join([", ".join(named[:-1]), named[-1]]) if len(named) > 1 else named[0]) + "."
-        want_note = page_currency(FIGURES_PUBLISHED.format(n=len(rows), counted=len(counted), values=values) + (not_compared if label == "budget" else "") + not_state)
+        want_note = page_currency(FIGURES_PUBLISHED.format(n=len(rows), counted=len(counted), values=values) + (FIGURES_RULE[label] if outliers else FIGURES_RULE[label].split(";")[0] + ".") + (not_compared if label == "budget" else "") + not_state)
         ident = FIGURES_INFO_IDS[label]
-        # The (i) ends the caption it explains: after the highest, in one unbreakable box with it (owner, 9 Dec 2026).
+        # The (i) ends the caption it explains, in one unbreakable box with the last outlier (owner, 9 Dec 2026), or with the
+        # caption's last word when there is none; each outlier is an <em>.
         note = tile.select(f"span > .info-glue:last-child > button.info#{ident}:last-child")
         glue = note[0].parent if note else None
+        last = page_currency(listed[-1] + ".") if listed else FIGURES_TEXT[label].split()[-1]
         if len(note) != 1 or tip_of(note[0]) != want_note or len(soup.select(f"#{ident}")) != 1:
             errors.append(f"figures row: the {label} figure does not carry one (i) reading {want_note!r}")
-        elif words(glue) != page_currency(f"{name(top[2])} {lower(top[3])}.") or not glue.select_one(":scope > em"):
-            errors.append(f"figures row: the {label} (i) does not end the caption, after the highest")
+        elif words(glue) != last or bool(glue.select_one(":scope > em")) != bool(listed):
+            errors.append(f"figures row: the {label} (i) does not end the caption, after {'the last outlier' if listed else 'its last word'}")
+        elif [words(e) for e in tile.select(":scope > span em")] != [page_currency(t + ("," if n < len(listed) - 1 else ".")) for n, t in enumerate(listed)]:
+            errors.append(f"figures row: the {label} outliers are not one <em> each")
     if unestablished:
         errors.append(f"figures row includes institutes that are not established ({', '.join(unestablished)}); the (i) says the values are of established institutes")
     return errors

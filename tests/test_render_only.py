@@ -986,19 +986,21 @@ def test_format_fixture_is_independent_of_input_exchange_rates(dataset):
     assert record["display"]["value"] == case["figure"] == "up to EUR 11m (GBP 9.0m)"
 
 
-def figures_note(institutes):
-    """Run the page's figures-row block in Node on a synthetic dataset; return the budget (i) text it builds."""
+def figures_block(institutes, outliers=(("AA", "EUR 9.0m"),)):
+    """Run the page's figures-row block in Node on a synthetic dataset; return the budget (i) text it builds and the budget
+    caption as [tag, text] parts in order (the glue's parts after "glue")."""
     source = PAGE.read_text()
     start = source.index("    // Figures below the map:")
     block = source[start : source.index("    m.display.developments.forEach", start)]
     stub = r"""
-function el(tag,cls,text){return {children:[],textContent:text||'',appendChild(c){this.children.push(c);return c;},querySelector(){return this;},get lastChild(){return this.children[this.children.length-1];}};}
+function el(tag,cls,text){return {tag,cls,children:[],textContent:text||'',appendChild(c){this.children.push(c);return c;},querySelector(){return this;},get lastChild(){return this.children[this.children.length-1];}};}
 const document={createTextNode:t=>el('text','',t)};
 const box=el('div'); const $=()=>box; const notes={};
 function info(text,id){notes[id]=text;return el('button');}
 """
     jurisdictions = {i["jurisdiction_id"]: {"id": i["jurisdiction_id"], "name": i.pop("name"), "kind": "state"} for i in institutes}
-    budget = {"n": 2, "typical": "EUR 6–9m", "highest": "EUR 9.0m", "highest_jurisdiction_id": "AA", "published": [{"jurisdiction_id": "AA", "value": "EUR 9.0m"}, {"jurisdiction_id": "BB", "value": "up to EUR 6.0m"}]}
+    budget = {"n": 2, "typical": "EUR 6–9m", "highest": "EUR 9.0m", "highest_jurisdiction_id": "AA", "published": [{"jurisdiction_id": "AA", "value": "EUR 9.0m"}, {"jurisdiction_id": "BB", "value": "up to EUR 6.0m"}],
+              "outliers": [{"jurisdiction_id": j, "value": v} for j, v in outliers]}
     script = (
         stub
         + and_join(source)
@@ -1009,11 +1011,16 @@ function info(text,id){notes[id]=text;return el('button');}
         + next(line for line in source.splitlines() if line.startswith("  var NOT_COMPARED_WORDS = ")) + "\n"
         + next(line for line in source.splitlines() if line.startswith("  var STATE_SHORT = ")) + "\n"
         + block
-        + "\nconsole.log(JSON.stringify(notes['figures-scope']));"
+        + "\nfunction parts(n){return [[n.tag||'', n.textContent]].concat(...n.children.map(function(c){return c.cls==='info-glue'?[['glue','']].concat(...c.children.map(parts)):parts(c);}));}"
+        + "\nconsole.log(JSON.stringify([notes['figures-scope'], parts(box.children[0].children[1])]));"
     )
     result = subprocess.run(["node"], input=script, text=True, capture_output=True)
     assert result.returncode == 0, result.stderr
     return json.loads(result.stdout)
+
+
+def figures_note(institutes):
+    return figures_block(institutes)[0]
 
 
 def leftover(jid, name, kind="one_off", commitment="adopted"):
@@ -1029,7 +1036,8 @@ def compared(jid, name):
         "budget": "g", "comparison_funding": "g", "funding_records": {"g": {"kind": "annual", "commitment": "adopted"}}, "budget_not_compared": None}}
 
 
-PUBLISHED = "Published by 2 of the {n} established state institutes: Alpha €9.0m, Beta up to €6.0m."
+PUBLISHED = ("Published by 2 of the {n} established state institutes: Alpha €9.0m, Beta up to €6.0m."
+             " The typical range leaves out budgets more than three times the median or below a third of it; those are listed separately.")
 
 
 @pytest.mark.parametrize(
@@ -1050,6 +1058,21 @@ PUBLISHED = "Published by 2 of the {n} established state institutes: Alpha €9.
 )
 def test_figures_note_lists_published_values_and_budgets_not_compared(institutes, note):
     assert figures_note(institutes) == note
+
+
+@pytest.mark.parametrize(("outliers", "caption"), [
+    # No outlier: the (i) joins the caption's last word.
+    ((), [["span", "typical annual budget, where "], ["glue", ""], ["text", "published."], ["button", ""]]),
+    # One: it joins the outlier, as on 12 Dec 2026 (the UK).
+    ((("AA", "EUR 9.0m"),), [["span", "typical annual budget, where published. "], ["glue", ""], ["em", "Alpha €9.0m."], ["button", ""]]),
+    # A low and a high outlier, ascending: only the last stays with the (i), so the caption can wrap between them.
+    ((("BB", "EUR 1.0m"), ("AA", "EUR 90m")), [["span", "typical annual budget, where published. "], ["em", "Beta €1.0m,"], ["text", " "],
+                                               ["glue", ""], ["em", "Alpha €90m."], ["button", ""]]),
+])
+def test_figures_caption_lists_each_outlier(outliers, caption):
+    note, shown = figures_block([compared("AA", "Alpha"), compared("BB", "Beta")], outliers)
+    assert shown == caption
+    assert note.endswith("; those are listed separately.") == bool(outliers)  # with none listed, the note gives the rule alone
 
 
 def page_eur_rounded(triples):

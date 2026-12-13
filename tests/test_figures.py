@@ -137,30 +137,42 @@ def live_data(rows=None):
     return {"dataset": {"exchange_rates": []}, "institutes": rows, "jurisdictions": [{"id": key, "name": name, "kind": "supranational" if key == "EU" else "state"} for key, name in NAMES.items()]}
 
 
-# Hand-worked from live_rows (euro amounts the records state, so three figures and no ~): budgets but the highest run 5,993,971 to 8,849,690 (a ceiling, so up): EUR 6-9m; staff 29 to 38.
+# Hand-worked from live_rows (euro amounts the records state, so three figures and no ~): the UK is the one figure more than three
+# times the median (budget median 8,019,547, staff 34), so budgets run 5,993,971 to 8,849,690 (a ceiling, so up): EUR 6-9m; staff 29 to 38.
+BUDGET_RULE = " The typical range leaves out budgets more than three times the median or below a third of it; those are listed separately."
+STAFF_RULE = " The typical range leaves out staff figures more than three times the median or below a third of it; those are listed separately."
 BUDGET_NOTE = ("Published by 5 of the 7 established state institutes: Australia EUR 5.99m, Canada EUR 6.33m, Korea EUR 8.02m, US up to EUR 8.85m, UK EUR 105m."
-               " Japan's budget is an amount for another period, so it is not compared.")
-STAFF_NOTE = "Published by 5 of the 7 established state institutes: Australia 29, Japan 31, US 34, Korea 38, UK 243."
+               + BUDGET_RULE + " Japan's budget is an amount for another period, so it is not compared.")
+STAFF_NOTE = "Published by 5 of the 7 established state institutes: Australia 29, Japan 31, US 34, Korea 38, UK 243." + STAFF_RULE
 
 
 def figures_row(budget="EUR 6–9m", staff="29–38", budget_note=BUDGET_NOTE, staff_note=STAFF_NOTE, budget_top="UK EUR 105m.", staff_top="UK 243."):
+    """The row as the page builds it: the outliers after the caption, each in its own <em>, the last one and the (i) in one
+    unbreakable box; with no outlier (an empty list) the (i) joins the caption's last word."""
     def tile(figure, noun, ident, note, top):
-        return (f'<div class="figure"><b>{page_currency(figure)}</b><span>typical {noun}, where published. <span class="info-glue"><em>{page_currency(top)}</em>'
-                f'<button type="button" class="info" id="{ident}" data-tip="{page_currency(note)}">i</button></span></span></div>')
+        tops = [top] if isinstance(top, str) else top
+        button = f'<button type="button" class="info" id="{ident}" data-tip="{page_currency(note)}">i</button>'
+        if not tops:
+            caption = f'typical {noun}, where <span class="info-glue">published.{button}</span>'
+        else:
+            caption = (f"typical {noun}, where published. " + "".join(f"<em>{page_currency(t)}</em> " for t in tops[:-1])
+                       + f'<span class="info-glue"><em>{page_currency(tops[-1])}</em>{button}</span>')
+        return f'<div class="figure"><b>{page_currency(figure)}</b><span>{caption}</span></div>'
     return BeautifulSoup('<div id="figures">' + tile(budget, "annual budget", "figures-scope", budget_note, budget_top) + tile(staff, "staff", "staff-scope", staff_note, staff_top) + "</div>", "html.parser")
 
 
 def counts(rows):
-    data = {"dataset": {"exchange_rates": [{"currency": "USD", "eur_per_unit": 1}]}, "jurisdictions": [{"id": j, "kind": "state"} for j in "ABCDE"] + [{"id": "EU", "kind": "supranational"}], "institutes": rows}
+    data = {"dataset": {"exchange_rates": [{"currency": "USD", "eur_per_unit": 1}]}, "jurisdictions": [{"id": j, "kind": "state"} for j in "ABCDEF"] + [{"id": "EU", "kind": "supranational"}], "institutes": rows}
     return summary_figures(data)
 
 
-def test_counts_odd_n_names_the_range_the_middle_and_the_highest():
+def test_counts_odd_n_names_the_range_the_middle_and_the_outlier():
     result = counts([institute("a", "A", 70_028_600), institute("b", "B", 8_849_690), institute("c", "C", 4_252_700)])
-    # Range over all but the highest: 4,252,700 and 8,849,690 round half up to 4 and 9 million.
+    # Median 8,849,690: 70,028,600 is more than three times it, so the range is 4,252,700 to 8,849,690, half up 4 and 9 million.
     # Each value is the record's own (three figures; 70,028,600 rounds to 70.0m); the median is ours (two figures).
     assert result["budget"] == {"n": 3, "typical": "EUR 4–9m", "median": "EUR 8.8m", "highest": "EUR 70.0m", "highest_jurisdiction_id": "A",
-                                "published": [{"jurisdiction_id": "C", "value": "EUR 4.25m"}, {"jurisdiction_id": "B", "value": "EUR 8.85m"}, {"jurisdiction_id": "A", "value": "EUR 70.0m"}]}
+                                "published": [{"jurisdiction_id": "C", "value": "EUR 4.25m"}, {"jurisdiction_id": "B", "value": "EUR 8.85m"}, {"jurisdiction_id": "A", "value": "EUR 70.0m"}],
+                                "outliers": [{"jurisdiction_id": "A", "value": "EUR 70.0m"}]}
 
 
 def test_counts_even_n_averages_the_middle_pair():
@@ -178,7 +190,8 @@ def test_counts_odd_n_median_is_ours_when_its_middle_figure_is_a_conversion():
 def test_staff_counts_exclude_the_eu_and_state_median_is_rounded():
     rows = [institute("a", "A", staff=200), institute("b", "B", staff=34), institute("c", "C", staff=31), institute("d", "D", staff=38), institute("eu", "EU", staff=125)]
     assert counts(rows)["headcount"] == {"n": 4, "typical": "31–38", "median": "~36", "highest": "200", "highest_jurisdiction_id": "A",
-                                         "published": [{"jurisdiction_id": j, "value": v} for j, v in (("C", "31"), ("B", "34"), ("D", "38"), ("A", "200"))]}
+                                         "published": [{"jurisdiction_id": j, "value": v} for j, v in (("C", "31"), ("B", "34"), ("D", "38"), ("A", "200"))],
+                                         "outliers": [{"jurisdiction_id": "A", "value": "200"}]}
 
 
 def test_budget_counts_exclude_the_eu():
@@ -217,6 +230,61 @@ def test_highest_budget_keeps_its_bound_and_large_staff_median_has_no_exponent()
     result = counts([top, institute("b", "B", 4_000_000), institute("c", "C", 2_000_000)])
     assert result["budget"]["highest"] == "up to EUR 8.85m"
     assert format(int(half_up(150)), ",") == "150"
+
+
+def test_live_shaped_counts_leave_out_the_uk_only():
+    # Budgets: median 8,019,547 (Korea), so the band is 2,673,182 to 24,058,641; only the UK's 105,042,959 is outside.
+    # Staff: median 34, band 11.33 to 102; only the UK's 243 is outside (owner, 12 Dec 2026).
+    result = summary_figures(live_data())
+    assert result["budget"]["outliers"] == [{"jurisdiction_id": "GB", "value": "EUR 105m"}]
+    assert result["headcount"]["outliers"] == [{"jurisdiction_id": "GB", "value": "243"}]
+
+
+def test_no_outlier_gives_the_full_range():
+    # Median 8,000,000; 12,000,000 is 1.5 times it and 5,993,971 above a third of it, so nothing is left out.
+    result = counts([institute("a", "A", 12_000_000, 40), institute("b", "B", 8_000_000, 34), institute("c", "C", 5_993_971, 29)])
+    assert (result["budget"]["typical"], result["budget"]["outliers"]) == ("EUR 6–12m", [])
+    assert (result["headcount"]["typical"], result["headcount"]["outliers"]) == ("29–40", [])
+
+
+def test_a_figure_exactly_three_times_the_median_or_a_third_of_it_stays_in():
+    # Median 5,000,000: 15,000,000 is exactly three times it; staff median 30: 10 is exactly a third of it.
+    result = counts([institute("a", "A", 15_000_000, 10), institute("b", "B", 5_000_000, 30), institute("c", "C", 4_252_700, 31)])
+    assert (result["budget"]["typical"], result["budget"]["outliers"]) == ("EUR 4–15m", [])
+    assert (result["headcount"]["typical"], result["headcount"]["outliers"]) == ("10–31", [])
+
+
+def test_a_low_outlier_is_left_out_and_listed():
+    # Median (5,993,971 + 8,000,000) / 2 = 6,996,985.5; a third of it is 2,332,328.5, so 1,000,000 is left out.
+    # Staff median (29 + 34) / 2 = 31.5; a third is 10.5, so 4 is left out.
+    rows = [institute("a", "A", 1_000_000, 4), institute("b", "B", 5_993_971, 29), institute("c", "C", 8_000_000, 34), institute("d", "D", 8_849_690, 38)]
+    result = counts(rows)
+    assert (result["budget"]["typical"], result["budget"]["outliers"]) == ("EUR 6–9m", [{"jurisdiction_id": "A", "value": "EUR 1.0m"}])
+    assert (result["headcount"]["typical"], result["headcount"]["outliers"]) == ("29–38", [{"jurisdiction_id": "A", "value": "4"}])
+    assert result["budget"]["median"] == "~EUR 7.0m" and result["budget"]["n"] == 4  # the median is over every figure, as before
+
+
+@pytest.mark.parametrize(("values", "typical", "outliers"), [
+    # Median 7,000,000 (band 2,333,333 to 21,000,000): one low and one high figure out.
+    ((1_000_000, 5_993_971, 7_000_000, 8_000_000, 90_000_000), "EUR 6–8m", [("A", "EUR 1.0m"), ("E", "EUR 90m")]),
+    # Median (8,000,000 + 12,000,000) / 2 = 10,000,000 (band to 30,000,000): 40m and 90m out, in ascending order.
+    ((5_993_971, 8_000_000, 12_000_000, 40_000_000, 90_000_000, 7_000_000), "EUR 6–12m", [("D", "EUR 40m"), ("E", "EUR 90m")]),
+])
+def test_two_outliers_are_left_out_and_listed_in_ascending_order(values, typical, outliers):
+    rows = [institute(f"i{n}", jid, eur) for n, (jid, eur) in enumerate(zip("ABCDEF", values))]
+    result = counts(rows)["budget"]
+    assert (result["typical"], [(o["jurisdiction_id"], o["value"]) for o in result["outliers"]]) == (typical, outliers)
+    assert result["n"] == len(values)
+
+
+def test_a_range_with_fewer_than_two_figures_left_gives_no_tile():
+    # Median 10,000,000: 1,000,000 and 90,000,000 are both out, leaving one figure, so no range; the gate reports it.
+    rows = [institute("a", "A", 1_000_000), institute("b", "B", 10_000_000), institute("c", "C", 90_000_000)]
+    assert counts(rows)["budget"] is None
+    data = live_data(rows)
+    for row in rows:
+        row["jurisdiction_id"] = {"A": "AU", "B": "CA", "C": "GB"}[row["jurisdiction_id"]]
+    assert any("keeps fewer than two figures" in e for e in check_figures_row(figures_row(), data))
 
 
 def test_fewer_than_three_gives_no_tile():
@@ -495,7 +563,7 @@ def test_annual_display_requires_primary_inputs():
 
 
 def test_summary_median_avoids_export_double_rounding():
-    rows = [institute("a", "A", 1_250_000, 31), institute("b", "B", 1_250_000, 31), institute("c", "C", 100_000, 20), institute("d", "D", 90_000_000, 40)]
+    rows = [institute("a", "A", 1_250_000, 31), institute("b", "B", 1_250_000, 31), institute("c", "C", 450_000, 20), institute("d", "D", 3_000_000, 40)]  # all within the outlier bounds
     for row in rows[:2]:
         row["display"]["funding_records"]["x"]["annual_amount"] = 1_249_999
     assert counts(rows)["budget"]["median"] == "~EUR 1.2m"
@@ -554,6 +622,40 @@ def gate_errors(soup, data=None):
 
 def test_figures_row_gate_accepts_the_hand_worked_row():
     assert gate_errors(figures_row()) == []
+
+
+def outlier_rows(gb_eur, gb_staff, au_eur=5_993_971, au_staff=29):
+    rows = live_rows()
+    for row, eur, staff in ((next(r for r in rows if r["id"] == "gb"), gb_eur, gb_staff), (next(r for r in rows if r["id"] == "au"), au_eur, au_staff)):
+        new = institute(row["id"], row["jurisdiction_id"], eur, staff, staff_qualifier="exact")
+        row["display"] = new["display"]
+    return live_data(rows)
+
+
+def test_figures_row_gate_with_no_outlier():
+    # The UK at 12,000,000 and 40 staff: budget median 8,019,547 and staff median 34, nothing more than three times either.
+    data = outlier_rows(12_000_000, 40)
+    listed = "; those are listed separately."  # nothing is listed, so the note gives the rule alone
+    budget_note = BUDGET_NOTE.replace("US up to EUR 8.85m, UK EUR 105m.", "US up to EUR 8.85m, UK EUR 12m.").replace(listed, ".")
+    staff_note = STAFF_NOTE.replace("Korea 38, UK 243.", "Korea 38, UK 40.").replace(listed, ".")
+    row = dict(budget="EUR 6–12m", staff="29–40", budget_note=budget_note, staff_note=staff_note, budget_top=[], staff_top=[])
+    assert gate_errors(figures_row(**row), data) == []
+    errors = gate_errors(figures_row(**{**row, "budget_top": "UK EUR 12m."}), data)  # a figure inside the range named as left out
+    assert any("budget figure text" in e for e in errors), errors
+
+
+def test_figures_row_gate_with_a_low_and_a_high_outlier():
+    # Australia at 1,000,000 and 4 staff, below a third of the medians (8,019,547 / 3 = 2,673,182; 34 / 3 = 11.3); the UK above three times them.
+    data = outlier_rows(105_042_959, 243, 1_000_000, 4)
+    budget_note = BUDGET_NOTE.replace("Australia EUR 5.99m, Canada EUR 6.33m", "Australia EUR 1.0m, Canada EUR 6.33m")
+    staff_note = STAFF_NOTE.replace("Australia 29, Japan 31", "Australia 4, Japan 31")
+    row = dict(budget="EUR 6–9m", staff="31–38", budget_note=budget_note, staff_note=staff_note,
+               budget_top=["Australia EUR 1.0m,", "UK EUR 105m."], staff_top=["Australia 4,", "UK 243."])
+    assert gate_errors(figures_row(**row), data) == []
+    errors = gate_errors(figures_row(**{**row, "budget_top": "UK EUR 105m."}), data)  # the low outlier not listed
+    assert any("budget figure text" in e for e in errors), errors
+    errors = gate_errors(figures_row(**{**row, "budget": "EUR 1–9m"}), data)  # the low outlier kept in the range
+    assert any("differs from the data's typical range" in e for e in errors), errors
 
 
 @pytest.mark.parametrize(("change", "message"), [
