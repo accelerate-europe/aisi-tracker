@@ -356,10 +356,9 @@ def test_card_page_links_and_plain_state_record(published_state, status, sources
     open_links = long.find_all("a", string="Open page")
     assert not own.find_all("a", string="Open page")
     if status == "none_identified":
-        assert not open_links
-        assert not long.select("summary a")
+        assert not long.select("summary a")  # a folded card's head is its fold control: its one page link sits in the fold
         after = [a.get_text() for a in long.select(".source-after a")]
-        assert "Page for " + record["name"] in after
+        assert open_links == long.select('.source-after a[aria-label="Open page for ' + record["name"] + '"]') and len(open_links) == 1
         assert after[-1] == "Suggest a correction" or "Suggest a correction" not in after  # the correction link stays last (its hit area)
         assert bool(long.select_one("details.srcs .source-after")) == sources
         assert not own.select(".find")  # the open card shows the whole finding once, not its preview

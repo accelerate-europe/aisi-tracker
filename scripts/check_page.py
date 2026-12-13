@@ -8223,6 +8223,9 @@ def check_first_screen(page, data: dict, theme_invariant: bool = True) -> list[s
     link = page.locator("#record .record-more")
     if not (link.text_content() or "").strip() or link.get_attribute("href") != f"#c-{de['id'].lower()}":
         errors.append(f"record: Germany's link down reads {link.text_content()!r} to {link.get_attribute('href')!r}")
+    own = page.locator("#record .record-links > a.record-page")
+    if own.count() != 1 or own.get_attribute("href") != state_page(de["id"]):
+        errors.append(f"record: Germany's record needs one link to its own page, {state_page(de['id'])}")
     # Principle Record: one to three rows of known values in priority order, Form first, no Institute row (the heading names it);
     # Germany has unknowns to leave out.
     shown = page.evaluate("""() => { const r = document.getElementById('record');
