@@ -2103,7 +2103,7 @@
                     "joint_testing",
                     "none"
                   ],
-                  "description": "Known activity decision: published_work for a published evaluation, test result, benchmark or technical report credited to the institute by name; joint_testing for named participation in a testing exercise, including authored joint reports; none for guidance alone, policy or programme reports, or work without institute credit. Tools and datasets qualify only as evaluation artefacts. See dataset.method; the decision is editorial, never inferred from a title."
+                  "description": "Known activity decision: published_work (shown on the page as Technical work) for a published evaluation, test result, benchmark or technical report credited to the institute by name; joint_testing for named participation in a testing exercise, including authored joint reports; none for guidance alone, policy or programme reports, or work without institute credit. Tools and datasets qualify only as evaluation artefacts. See dataset.method; the decision is editorial, never inferred from a title."
                 },
                 "qualification_note": {
                   "type": "string",
@@ -3845,7 +3845,7 @@
               "published_work",
               "joint_testing"
             ],
-            "description": "Known activity kind from the selected output decision."
+            "description": "Known activity kind from the selected output decision; the page shows published_work as Technical work."
           },
           "date": {
             "$ref": "#/$defs/date_or_partial",

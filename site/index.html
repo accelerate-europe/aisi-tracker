@@ -481,7 +481,7 @@ abbr.g.val { text-decoration: none; }
 .smark.value { display: inline; } /* a mark carrying a value (Known activity) is inline text, so its citation follows the last word; like a status name it never breaks */
 .smark.activity { display: inline-block; white-space: normal; }
 .activity-kinds { display: flex; flex-direction: column; gap: var(--sp-1); min-width: 0; }
-.activity-clause, .activity-since { white-space: nowrap; } /* a kind ("Published work") and its first date never break mid-phrase; an interval line may wrap in narrow cards */
+.activity-clause, .activity-since { white-space: nowrap; } /* a kind ("Technical work") and its first date never break mid-phrase; an interval line may wrap in narrow cards */
 .top > .smark, .fund-identity > .smark { font: var(--type-label); }
 input[type="checkbox"] { appearance: none; position: relative; width: var(--sp-5); height: var(--sp-5); margin: 0; flex: none; border: var(--rule) solid var(--check-edge); border-radius: var(--r-sm); background: var(--field-fill); cursor: pointer; }
 input[type="checkbox"]::before { content: ""; position: absolute; left: 50%; top: 50%; width: var(--control); height: var(--control); transform: translate(-50%, -50%); }
@@ -1326,7 +1326,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       <thead><tr><th data-k="name" aria-sort="ascending"><button type="button"><span class="sort-label">State</span></button></th><th data-k="region" data-col="region"><button type="button"><span class="sort-label">Region (UN)</span></button></th><th data-k="status"><button type="button"><span class="sort-label">Status</span></button></th><th data-k="inst" data-col="inst"><button type="button"><span class="sort-label">Institute</span></button></th><th data-k="since" data-col="since"><button type="button"><span class="sort-label">Status since</span></button></th><th data-k="op" data-col="op"><button type="button"><span class="sort-label">Known activity</span></button></th><th data-k="eur" data-col="budget"><button type="button"><span class="sort-label">Annual budget</span></button></th><th data-k="staff" data-col="staff"><button type="button"><span class="sort-label">Staff</span></button></th><th data-k="net" data-col="net"><button type="button"><span class="sort-label">Network</span></button></th></tr></thead>
       <tbody id="world-rows" class="quiet-links"></tbody>
     </table></div></div>
-    <p class="small running-text table-legend" id="world-legend">A dash means no institute yet. Under Known activity, "since" is the date of the earliest published work or joint testing we found.</p>
+    <p class="small running-text table-legend" id="world-legend">A dash means no institute yet. Under Known activity, "since" is the date of the earliest technical work or joint testing we found.</p>
     <div class="section-foot"><div class="section-foot-actions"><details class="download-menu" id="world-download"><summary class="section-dl ico i-dl" aria-label="Download" data-tip="Download: this view as CSV, or the full dataset"><span class="control-label vh">Download</span></summary><div class="popover"><button type="button" id="world-csv">This view (CSV)</button><a href="#data">Full dataset…</a></div></details></div></div>
   </div></section>
   </div>
@@ -2917,7 +2917,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     return kindLabel(evidence, index) + " since " + fmtDate(evidence.date);
   }
   function kindLabel(evidence, index) {
-    var label = evidence.kind === "published_work" ? "published work" : "joint testing";
+    var label = evidence.kind === "published_work" ? "technical work" : "joint testing"; // the download kind published_work reads "Technical work" (owner, 13 Dec 2026)
     return index ? label : label.charAt(0).toUpperCase() + label.slice(1);
   }
   // Per-kind clauses: the view CSV and the mark's tooltip.

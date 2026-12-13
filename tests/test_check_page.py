@@ -821,7 +821,7 @@ def test_uncited_values_need_a_citation_link_except_absence():
     html = """<table><tbody id="world-rows">
       <tr data-j="GB"><td data-col="net">Member<span class="cites"><a class="cn" href="#">1</a></span></td><td data-col="budget"><span class="missing">Not published</span></td></tr>
       <tr data-j="US"><td data-col="net">Member</td><td data-col="op">None found yet</td></tr>
-      <tr data-j="FR"><td data-col="op"><span class="activity-kind">Joint testing<span class="cites"><a class="cn" href="#">1</a></span></span><span class="activity-kind">Published work</span></td></tr>
+      <tr data-j="FR"><td data-col="op"><span class="activity-kind">Joint testing<span class="cites"><a class="cn" href="#">1</a></span></span><span class="activity-kind">Technical work</span></td></tr>
     </tbody></table>
     <article class="card" data-j="KR"><div class="row" data-track="12"><div class="k">Related funding</div><div class="v"><span class="related-funding-item" data-funding-id="f1">KRW 20.1bn<span class="cites"></span></span></div></div></article>"""
     found = check_page.uncited_values(BeautifulSoup(html, "html.parser"))
@@ -1428,7 +1428,7 @@ def interval_case(credit="2024-02-09", lineage_date=None, kind="published_work")
     return {"dataset": {"as_of": "2026-10-20"}, "jurisdictions": [jurisdiction], "institutes": [institute], "sources": []}
 
 
-def interval_html(status="Announced 26 Oct 2023, 7 days earlier", activity="Published work began about 3 months after it was established", cites=("designation", "speech"),
+def interval_html(status="Announced 26 Oct 2023, 7 days earlier", activity="Technical work began about 3 months after it was established", cites=("designation", "speech"),
                   caveat="It does not measure speed or quality.", table="",
                   activity_caveat="It is not a measure of speed or quality."):
     links = "".join(f'<a class="cn" data-source-id="{sid}">{n}</a>' for n, sid in enumerate(cites, 1))
@@ -1441,7 +1441,7 @@ def interval_html(status="Announced 26 Oct 2023, 7 days earlier", activity="Publ
         f'<div class="row" data-track="3"><div class="k">Status</div><div class="v"><span class="qualified"><span class="value-line">Established 2 Nov 2023</span>'
         f'<span class="small qualifiers">{gap}<span class="cites">{links}</span>{"</span>" if status else ""}</span></span></div></div>'
         f'<div class="row" data-track="11"><div class="k"><abbr class="g" tabindex="0" data-tip="{activity_caveat}">Known activity</abbr></div><div class="v"><span class="smark value activity"><span class="activity-kinds">'
-        '<span class="qualified activity-kind"><span class="value-line activity-clause" data-kind="published_work">Published work</span>'
+        '<span class="qualified activity-kind"><span class="value-line activity-clause" data-kind="published_work">Technical work</span>'
         f'<span class="small qualifiers activity-since">since 9 Feb 2024</span>{line}</span></span></span></div></div></article>'
         f'<table><tbody id="world-rows"><tr data-j="GB"><td>{table}</td></tr></tbody></table>'
     )
@@ -1457,7 +1457,7 @@ def test_interval_oracle_accepts_exact_intervals_with_caveat_and_citations():
     [
         (interval_html(status="Proposed 26 Oct 2023, 7 days earlier"), interval_case(), "Status interval"),
         (interval_html(status="Announced 26 Oct 2023, 8 days earlier"), interval_case(), "Status interval"),
-        (interval_html(activity="Published work began about 4 months after it was established"), interval_case(), "Known activity interval"),
+        (interval_html(activity="Technical work began about 4 months after it was established"), interval_case(), "Known activity interval"),
         (interval_html(activity=None), interval_case(), "Known activity interval"),
         (interval_html(cites=("designation",)), interval_case(), "citations do not cover the announcement"),
         (interval_html(caveat="Counted from the dates."), interval_case(), "caveat"),
@@ -1476,7 +1476,7 @@ def test_interval_oracle_rejects_mutations(html, data, message):
 
 def test_interval_oracle_counts_to_the_institute_credit_date_not_the_lineage_date():
     data = interval_case(credit="2024-05-01", lineage_date="2024-02-09")
-    html = interval_html(activity="Published work began about 6 months after it was established").replace("since 9 Feb 2024", "since 1 May 2024")
+    html = interval_html(activity="Technical work began about 6 months after it was established").replace("since 9 Feb 2024", "since 1 May 2024")
     assert check_page.check_interval_output(html, data) == []
 
 

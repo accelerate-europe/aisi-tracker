@@ -2425,7 +2425,7 @@ def expected_date(day: str) -> str:
 
 
 def kind_label(kind: str, first: bool) -> str:
-    label = "published work" if kind == "published_work" else "joint testing"
+    label = "technical work" if kind == "published_work" else "joint testing"  # the reader's name for the published_work kind (owner, 13 Dec 2026)
     return label[0].upper() + label[1:] if first else label
 
 
@@ -3168,7 +3168,7 @@ def check_glyphs(soup) -> list[str]:
 DASH_COLUMNS = ("inst", "since", "op", "eur", "staff")
 
 
-WORLD_LEGEND = 'A dash means no institute yet. Under Known activity, "since" is the date of the earliest published work or joint testing we found.'
+WORLD_LEGEND = 'A dash means no institute yet. Under Known activity, "since" is the date of the earliest technical work or joint testing we found.'
 
 
 def check_status_qualifiers(soup, data: dict) -> list[str]:

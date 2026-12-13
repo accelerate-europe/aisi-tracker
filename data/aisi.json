@@ -41,7 +41,7 @@
       },
       {
         "id": "missing-values",
-        "text": "Missing values: an omitted field or null means not known or not published, never zero or false. For budget and staff, Not published means that no figure was found in the sources checked; these searches are not yet logged with dates, unlike those for testing and access. None found yet: we found no published work or joint testing credited to the institute in the sources we searched; it may still do such work. Not a member: the institute is not on the published member list of the International Network for Advanced AI Measurement, Evaluation and Science. A dash: the state has no institute yet, so the field does not apply."
+        "text": "Missing values: an omitted field or null means not known or not published, never zero or false. For budget and staff, Not published means that no figure was found in the sources checked; these searches are not yet logged with dates, unlike those for testing and access. None found yet: we found no technical work or joint testing credited to the institute in the sources we searched; it may still do such work. Not a member: the institute is not on the published member list of the International Network for Advanced AI Measurement, Evaluation and Science. A dash: the state has no institute yet, so the field does not apply."
       },
       {
         "id": "world-population-regions",
@@ -49,7 +49,7 @@
       },
       {
         "id": "known-activity",
-        "text": "Known activity: assessed separately from government status and shown only for established institutes. Published work is a published evaluation, test result, benchmark or technical report credited to the institute by name, including named organisational contributions and documented predecessors. Joint testing is named participation in a testing exercise; an exercise counts as joint testing even when the institute also authors its report. Guidance alone, policy or programme reports, country-only or host-agency credit, and staff affiliations alone do not qualify. Tools, datasets and benchmarks qualify only as evaluation artefacts. Every output records its qualification and reason. Each kind uses its earliest qualifying institute-credit date, keeping the recorded precision and citing that item. No qualifying work means none was found. Absence is not evidence of inactivity."
+        "text": "Known activity: assessed separately from government status and shown only for established institutes. Technical work is a published evaluation, test result, benchmark or technical report credited to the institute by name, including named organisational contributions and documented predecessors. Joint testing is named participation in a testing exercise; an exercise counts as joint testing even when the institute also authors its report. Guidance alone, policy or programme reports, country-only or host-agency credit, and staff affiliations alone do not qualify. Tools, datasets and benchmarks qualify only as evaluation artefacts. Every output records its qualification and reason. Each kind uses its earliest qualifying institute-credit date, keeping the recorded precision and citing that item. No qualifying work means none was found. Absence is not evidence of inactivity."
       },
       {
         "id": "freshness",
@@ -2046,7 +2046,7 @@
         "title": "Missing values",
         "summary": "An empty value means not known or not published. It never means zero or no.",
         "rules": {
-          "missing-values": "5088a0b95613569e947ca390c9f97a61ac676ae4fe8ab1527eb7fb63c9f2d407"
+          "missing-values": "87bfd5149eddc93a031138c6b569ea044fc18820ffb4c8a755126bb5d2b7876b"
         }
       },
       {
@@ -2054,7 +2054,7 @@
         "title": "Known activity",
         "summary": "Known activity, shown only for established institutes and separately from status, gives the earliest published evaluation or other technical work credited to the institute by name and the earliest joint testing it took part in. Finding none is not evidence of inactivity.",
         "rules": {
-          "known-activity": "982025b353ed9dfb21026bc23da366fa177618eb92bf588af00745ab97cf0ac5"
+          "known-activity": "41bb7c9abd484221b4ba5f984e7b76e1834250c8622dcb196b1aed8ad2cc6070"
         }
       },
       {
