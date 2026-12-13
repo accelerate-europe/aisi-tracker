@@ -319,6 +319,8 @@ def test_generated_notes_render_three_paragraphs_and_a_closed_fold_without_citat
     assert "Checked" not in node_text(tree["foot"])
     assert "Suggest a correction" in node_text(tree["foot"])
     # Institute cards have no How block and must retain their date.
+    assert "Checked on or before 2026-10-16" in node_text(how_checked_tree(record, show_how=False)["foot"])
+    record["check"]["last_checked_basis"] = "recorded_full_check"
     assert "Checked 2026-10-16" in node_text(how_checked_tree(record, show_how=False)["foot"])
 
 
@@ -342,7 +344,7 @@ def test_legacy_notes_keep_their_search_rewrite_citations_and_footer_date():
     tree = how_checked_tree(record)
     assert [n["text"] for n in tree["how"]["children"]] == ["How we checked", "Searched in Polish and English.", "A document was read."]
     assert tree["how"]["children"][-1]["children"] == [{"tag": "sup", "className": "cites", "ids": ["source"]}]
-    assert "Checked 2026-10-16" in node_text(tree["foot"])
+    assert "Checked on or before 2026-10-16" in node_text(tree["foot"])
 
 
 def test_how_checked_gate_rejects_lost_paragraphs_open_folds_citations_and_duplicate_dates():
