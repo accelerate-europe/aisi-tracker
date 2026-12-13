@@ -65,7 +65,7 @@ NON_DISPLAY_FIELDS = {
     "m49": "Statistical code for downloads and the API.",
     "citations": "Generated evidence bindings; the page draws citation markers.",
     "display": "Generated for the page from the fields above; its own fields are not checked one by one.",
-    "check": "Review bookkeeping; the page draws only its last_checked date and method.",
+    "check": "Review bookkeeping; the page draws only its last_checked date, that date's basis and the method.",
     "page": "The state page's own address, for links from other sites and agents; the page links to it by its path.",
     **DOWNLOAD_ONLY_FIELDS,
     "dataset.method_summary_status": "Release bookkeeping: pending reader copy, read by the release checks.",
@@ -1452,7 +1452,7 @@ def derive_display(published_data):
 
 
 # "check" lists what a record's check keeps; functions carries the coding date the Functions note prints.
-PAGE_DATA_DROPPED = {"check": ("last_checked", "method", "functions"), "sources": ("snapshot", "access_note"), "records": ()}
+PAGE_DATA_DROPPED = {"check": ("last_checked", "last_checked_basis", "method", "functions"), "sources": ("snapshot", "access_note"), "records": ()}
 
 
 def has_card(j: dict) -> bool:
@@ -1462,7 +1462,7 @@ def has_card(j: dict) -> bool:
 
 def page_data(published: dict, build_mark: str | None = None) -> str:
     """data/page.json, what the page script loads: aisi.json without the fields it never reads (a state's or an
-    institute's research log in check, except last_checked, method and functions; a source's private-copy metadata,
+    institute's research log in check, except last_checked, last_checked_basis, method and functions; a source's private-copy metadata,
     snapshot and access_note),
     minified. Functions, closest-body activity, claims and excerpt anchors stay for
     the cards and their quotes on open. Each jurisdiction gains two page-only keys: card (whether the long page
