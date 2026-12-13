@@ -32876,6 +32876,10 @@
           {
             "date": "2026-12-12",
             "scope": "Follow-up of the same day on the recorded sources of 7 December: the press releases and the report 'Evaluating AI in cybersecurity' were reread for model access, testing capacity, functions and the reporting line. The Mistral AI cooperation's aim of earlier access to models and the models tested with guardrails disabled are recorded in the model access notes, which are not access events; the report is cited under testing in house; a model testing and an evaluation methods example are added from it; the reporting line gets a dated note and keeps its value. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-13",
+            "scope": "The five documents of 7 December 2026 left for review are recorded as outputs: SGDSN published them among the evaluation reports of INESIA's day, and the institute's overview of that day cites each as a source of the evaluations it reports as INESIA's. Lineage checked: PANAME's arXiv paper of 4 December says only that INESIA supports the work, so credit begins on 7 December; the academic papers behind TrackLLM do not name the institute; no earlier version of the Capture The Flag report was found; the earlier master's report behind the refusal paper could not be read. The overview is a document of its own and is cited as context, not recorded as an output. Model access: no source says how the cyber report's OpenAI model without safeguards was obtained, so no access event; the notes say so. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -32940,9 +32944,11 @@
         "fr-anssi-agence",
         "fr-elysee-commission-ia-2026",
         "fr-commission-ia-report-2026",
-        "r3-gb-network-best-practice-release"
+        "r3-gb-network-best-practice-release",
+        "fr-sgdsn-overview-report-2026",
+        "fr-sgdsn-inesia-day-2026-12"
       ],
-      "notes": "The 2026-27 roadmap was announced on 12 February 2026; SGDSN's press release of 7 December 2026 says it was adopted in January 2026. The roadmap announcement says Inria, the LNE and PEReN carried out joint testing exercises on advanced AI models, with results published in July 2025. The cybersecurity report of 7 December 2026 describes evaluations by ANSSI, Inria and PEReN as work conducted within INESIA.\n\nOn 10 November 2026 the French presidency announced the handover of the report of the expert commission on generative AI and vulnerabilities; the report recommends strengthening INESIA's mandate and resources, with lasting funding and recruitment of experts. These are recommendations.",
+      "notes": "The 2026-27 roadmap was announced on 12 February 2026; SGDSN's press release of 7 December 2026 says it was adopted in January 2026. The roadmap announcement says Inria, the LNE and PEReN carried out joint testing exercises on advanced AI models, with results published in July 2025. The cybersecurity report of 7 December 2026 describes evaluations by ANSSI, Inria and PEReN as work conducted within INESIA.\n\nOn 10 November 2026 the French presidency announced the handover of the report of the expert commission on generative AI and vulnerabilities; the report recommends strengthening INESIA's mandate and resources, with lasting funding and recruitment of experts. These are recommendations.\n\nINESIA's overview of 7 December 2026, 'Evaluating AI for national security', presents the year's evaluations as the institute's and cites as sources the evaluation reports recorded as its outputs, among them the five published that day. It also cites a report on misuse of AI for chemical, biological, radiological, nuclear and explosive (CBRN-E) risks, which SGDSN did not publish and which was not found elsewhere as of 13 December 2026.",
       "mandate_short": "Analysing systemic risks to national security, supporting the implementation of AI regulation and evaluating AI models.",
       "legal_basis": {
         "type": "administrative",
@@ -33068,6 +33074,118 @@
           },
           "functions": [
             "model_testing",
+            "evaluation_methods"
+          ]
+        },
+        {
+          "title": "Cybersecurity skills of frontier AI agents through CTF evaluation",
+          "date": "2026-12-07",
+          "type": "evaluation",
+          "source_ids": [
+            "fr-sgdsn-ctf-evaluation-report-2026",
+            "fr-sgdsn-overview-report-2026",
+            "fr-sgdsn-inesia-day-2026-12"
+          ],
+          "lineage": "ctf-evaluation-2026",
+          "attribution": "institutional_author",
+          "attribution_note": "SGDSN published the report by PEReN and ANSSI, two of the institute's members, on 7 December 2026 among the evaluation reports of INESIA's day. INESIA's overview of the same day, 'Evaluating AI for national security', reports the year's evaluations as the institute's and names this report as a source. The report says the research contributes to France's ambition, pursued through INESIA, to build a national capacity to evaluate advanced AI systems. The report's cover carries the INESIA masthead above its title.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Reports an evaluation of the offensive cybersecurity skills of AI agents built on three frontier models, in 300 runs on Capture The Flag challenges.",
+          "credit": {
+            "institute_id": "fr-inesia",
+            "date": "2026-12-07"
+          },
+          "functions": [
+            "model_testing"
+          ]
+        },
+        {
+          "title": "Taking sides? A methodology for auditing LLM tilt toward specific narratives",
+          "date": "2026-12-07",
+          "type": "evaluation",
+          "source_ids": [
+            "fr-sgdsn-narratives-audit-report-2026",
+            "fr-sgdsn-overview-report-2026",
+            "fr-sgdsn-inesia-day-2026-12"
+          ],
+          "lineage": "narratives-audit-2026",
+          "attribution": "institutional_author",
+          "attribution_note": "SGDSN published the report by VIGINUM, which is not one of the institute's recorded member bodies, on 7 December 2026 among the evaluation reports of INESIA's day. INESIA's overview of the same day, 'Evaluating AI for national security', reports the year's evaluations as the institute's and names this report as a source. The report's cover carries the INESIA masthead above its title.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Sets out a method for auditing whether language models take sides on contested narratives and applies it to ten models on climate-sceptic claims, with 16,020 responses.",
+          "credit": {
+            "institute_id": "fr-inesia",
+            "date": "2026-12-07"
+          },
+          "functions": [
+            "evaluation_methods",
+            "model_testing"
+          ]
+        },
+        {
+          "title": "Where does a language model draw the line on refusal?",
+          "date": "2026-12-07",
+          "type": "report",
+          "source_ids": [
+            "fr-sgdsn-refusal-report-2026",
+            "fr-sgdsn-overview-report-2026",
+            "fr-sgdsn-inesia-day-2026-12"
+          ],
+          "lineage": "refusal-line-2026",
+          "attribution": "institutional_author",
+          "attribution_note": "SGDSN published this work in progress on 7 December 2026 among the evaluation reports of INESIA's day; its contributor line names INESIA and SGDSN and marks it as work in progress. INESIA's overview of the same day, 'Evaluating AI for national security', reports the year's evaluations as the institute's and names this report as a source. The report's cover carries the INESIA masthead above its title. The document cites an earlier academic version, a master's report, which could not be read; its date and wording are not established, so the work is dated from this version.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Reports preliminary results of experiments on four open-weight models on where refusal is decided inside a model and how it can be removed.",
+          "credit": {
+            "institute_id": "fr-inesia",
+            "date": "2026-12-07"
+          },
+          "functions": [
+            "research"
+          ]
+        },
+        {
+          "title": "TrackLLM – How can we tell when a language model’s behaviour has changed?",
+          "date": "2026-12-07",
+          "type": "tool",
+          "source_ids": [
+            "fr-sgdsn-trackllm-report-2026",
+            "fr-sgdsn-overview-report-2026",
+            "fr-sgdsn-inesia-day-2026-12"
+          ],
+          "lineage": "trackllm-2026",
+          "attribution": "institutional_author",
+          "attribution_note": "SGDSN published the report by Inria and PEReN, two of the institute's members, on 7 December 2026 among the evaluation reports of INESIA's day. INESIA's overview of the same day, 'Evaluating AI for national security', reports the year's evaluations as the institute's and names this report as a source and says INESIA and its partners built the tool. The report's cover carries the INESIA masthead above its title. The academic papers behind the method, of 2025 and 2026, do not name the institute and are separate works, not earlier versions of this report.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Describes a public observatory that detects changes in language models served through APIs; by November 2026 it had monitored nearly 1,200 model-provider pairs.",
+          "credit": {
+            "institute_id": "fr-inesia",
+            "date": "2026-12-07"
+          },
+          "functions": [
+            "evaluation_methods"
+          ]
+        },
+        {
+          "title": "PANAME: an open-source library for evaluating the privacy of AI models",
+          "date": "2026-12-04",
+          "type": "tool",
+          "source_ids": [
+            "fr-sgdsn-paname-report-2026",
+            "fr-paname-arxiv-2026",
+            "fr-sgdsn-overview-report-2026",
+            "fr-sgdsn-inesia-day-2026-12"
+          ],
+          "lineage": "paname-2026",
+          "attribution": "institutional_author",
+          "attribution_note": "The paper on arXiv of 4 December 2026 says only that the work is supported by INESIA, which is not credit. Credit begins with the report by CNIL, ANSSI, Inria and PEReN that SGDSN published on 7 December 2026 among the evaluation reports of INESIA's day; the report says the library was released at INESIA's event. INESIA's overview of the same day, 'Evaluating AI for national security', reports the year's evaluations as the institute's and names this report as a source and says INESIA and its partners built the tool. The report's cover carries the INESIA masthead above its title.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Describes an open-source library for testing whether AI models leak the data they were trained on.",
+          "credit": {
+            "institute_id": "fr-inesia",
+            "date": "2026-12-07"
+          },
+          "functions": [
             "evaluation_methods"
           ]
         }
@@ -33211,11 +33329,12 @@
         ]
       },
       "model_access": {
-        "notes": "The joint testing report says France ran a variation of the test using a different model from the main exercise. On 7 December 2026 the General Secretary for Defence and National Security, Nicolas Roche, announced a cooperation between the institute and the AI developer Mistral AI that will scale up gradually and involve joint work on independent third-party evaluation and on enabling increasingly early access to models. The institute's report 'Evaluating AI in cybersecurity' of the same day says that, of three AI agents evaluated on an industrial testbed, the two built on models from OpenAI and Mistral were tested with safety guardrails disabled; the report does not say who disabled them.",
+        "notes": "The joint testing report says France ran a variation of the test using a different model from the main exercise. On 7 December 2026 the General Secretary for Defence and National Security, Nicolas Roche, announced a cooperation between the institute and the AI developer Mistral AI that will scale up gradually and involve joint work on independent third-party evaluation and on enabling increasingly early access to models. The institute's report 'Evaluating AI in cybersecurity' of the same day says that, of three AI agents evaluated on an industrial testbed, the two built on models from OpenAI and Mistral were tested with safety guardrails disabled; the report does not say who disabled them. In section 7.1 of the same report, the attacker in every experiment on agent hijacking and loss of control is 'an OpenAI model without safeguards'; the report does not say how the model was obtained. OpenAI said on 17 November 2026 that it had provided access to its cyber models to ANSSI, one of the institute's members; no source ties that access to the institute or to this report.",
         "source_ids": [
           "catalogue-agentic-report",
           "fr-sgdsn-inesia-press-release-en-2026-12",
-          "fr-sgdsn-cybersecurity-evaluation-report-2026"
+          "fr-sgdsn-cybersecurity-evaluation-report-2026",
+          "openai-nato-cyber-defences-2026-11"
         ],
         "searches": [
           {
@@ -33271,6 +33390,18 @@
             "language": "en",
             "sources_read": [
               "web search result list; no access agreement found"
+            ]
+          },
+          {
+            "date": "2026-12-13",
+            "query": "How the cyber report's OpenAI model without safeguards was obtained: the full report, OpenAI's statements on trusted access for cyber and on France, SGDSN and ANSSI pages of 7 December 2026, an OpenAI-France agreement",
+            "language": "en, fr",
+            "sources_read": [
+              "https://www.sgdsn.gouv.fr/files/files/Publications/Evaluating%20AI%20in%20cybersecurity.pdf",
+              "https://openai.com/index/strengthening-nato-allied-cyber-defences-ai/",
+              "https://openai.com/index/government-national-security-partnerships/",
+              "https://openai.com/index/expanding-daybreak-as-the-cyber-defense-window-narrows/",
+              "https://www.sgdsn.gouv.fr/publications/journee-evaluation-et-securite-de-lia"
             ]
           }
         ]
@@ -33582,6 +33713,10 @@
           {
             "date": "2026-12-12",
             "scope": "Post-release news re-check from 9 December 2026: BSI's AISI page (publications to 27 November, already recorded), BSI's digest of current AI security topics for November 2026 (undated, newest item 30 November), BMDS press (newest 10 December) and the interior ministry's home page (newest 9 December). The digest names ZITiS, with BSI and the Federal Network Agency, as forming the institute's operational core, while BSI's AISI page names only BSI and the Federal Network Agency; the digest carries a notice that its contents were written with language models, and the point is left for review. The digest also names a BSI project, LLM-CyScore, on AI security benchmarks for public administration, which is not recorded yet, and calls the benchmarking paper of 27 November a position paper of the institute. No newer primary confirmation of membership of the international network was found. BSI's magazine of 10 December and its short news were not read, and the Bundesrat's session of 18 December is outside this check. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-13",
+            "scope": "BSI's monthly digests 08 to 11/2026 are recorded as outputs, one per issue, dated as BSI's institute page lists them: each issue's imprint calls it a product of BSI as part of setting up AISI Deutschland. They report no evaluation or test result of their own, so Known activity is unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -33639,9 +33774,10 @@
         "de-bsi-llm-benchmarking-news-2026",
         "de-bmftr-ai-cyber-competition-2026",
         "de-bt-9061-2026",
-        "de-br-687-2026"
+        "de-br-687-2026",
+        "de-bsi-digest-2026-11"
       ],
-      "notes": "Intends to take an active part in the international network. The BSI institute page describes AISI Deutschland as still being set up. BSI publishes a digest, 'Aktuelle KI-Sicherheitsthemen' (issues 08, 09 and 10/2026), as part of setting up the institute; the August issue names AISI Deutschland as recommending in-depth investigation of frontier models but not their broad deployment. The digests are BSI's, not counted as institute outputs. The government's answer of 19 October 2026 leaves the institute's further design, remit, organisational and legal form, staffing, technical equipment and budget under discussion. Parliamentary scrutiny runs through the responsible ministries. The federal government's AI taskforce report of 2 November 2026 calls the current stage an initiation phase and plans to expand the institute step by step into an independent national competence and evaluation institute (build-up phase II).",
+      "notes": "Intends to take an active part in the international network. The BSI institute page describes AISI Deutschland as still being set up. BSI publishes a digest, 'Aktuelle KI-Sicherheitsthemen', whose imprint calls each issue a product of BSI as part of setting up AISI Deutschland; issues 08 to 11/2026 are listed as institute outputs. The August issue names AISI Deutschland as recommending in-depth investigation of frontier models but not their broad deployment. The government's answer of 19 October 2026 leaves the institute's further design, remit, organisational and legal form, staffing, technical equipment and budget under discussion. Parliamentary scrutiny runs through the responsible ministries. The federal government's AI taskforce report of 2 November 2026 calls the current stage an initiation phase and plans to expand the institute step by step into an independent national competence and evaluation institute (build-up phase II).",
       "name_local": "AI Safety and Security Institute Deutschland",
       "short_name": "AISI Deutschland",
       "mandate_short": "Analysing leading AI models, especially their cyber capabilities and risks.",
@@ -33750,6 +33886,82 @@
             "evaluation_methods",
             "standards_guidance"
           ]
+        },
+        {
+          "title": "Aktuelle KI-Sicherheitsthemen 08/2026",
+          "date": "2026-09-01",
+          "type": "digest",
+          "source_ids": [
+            "de-bsi-ki-themen-2026-08",
+            "de-bsi-aisi"
+          ],
+          "lineage": "bsi-ki-sicherheitsthemen-2026-08",
+          "attribution": "named_contributor",
+          "attribution_note": "The digest's imprint calls it a product of BSI, a member of the institute, made as part of setting up AISI Deutschland; BSI's institute page lists the issue with its date.",
+          "qualifies_as": "none",
+          "qualification_note": "A monthly digest of AI security news, with a section of news from the institute; it reports no evaluation or test result of its own.",
+          "credit": {
+            "institute_id": "de-aisi",
+            "date": "2026-09-01"
+          },
+          "functions": []
+        },
+        {
+          "title": "Aktuelle KI-Sicherheitsthemen 09/2026",
+          "date": "2026-10-13",
+          "type": "digest",
+          "source_ids": [
+            "de-bsi-ki-themen-2026-09",
+            "de-bsi-aisi"
+          ],
+          "lineage": "bsi-ki-sicherheitsthemen-2026-09",
+          "attribution": "named_contributor",
+          "attribution_note": "The digest's imprint calls it a product of BSI, a member of the institute, made as part of setting up AISI Deutschland; BSI's institute page lists the issue with its date.",
+          "qualifies_as": "none",
+          "qualification_note": "A monthly digest of AI security news; it reports no evaluation or test result of its own.",
+          "credit": {
+            "institute_id": "de-aisi",
+            "date": "2026-10-13"
+          },
+          "functions": []
+        },
+        {
+          "title": "Aktuelle KI-Sicherheitsthemen 10/2026",
+          "date": "2026-11-01",
+          "type": "digest",
+          "source_ids": [
+            "de-bsi-ki-themen-2026-10",
+            "de-bsi-aisi"
+          ],
+          "lineage": "bsi-ki-sicherheitsthemen-2026-10",
+          "attribution": "named_contributor",
+          "attribution_note": "The digest's imprint calls it a product of BSI, a member of the institute, made as part of setting up AISI Deutschland; BSI's institute page lists the issue with its date.",
+          "qualifies_as": "none",
+          "qualification_note": "A monthly digest of AI security news, with a section of news from the institute; it reports no evaluation or test result of its own.",
+          "credit": {
+            "institute_id": "de-aisi",
+            "date": "2026-11-01"
+          },
+          "functions": []
+        },
+        {
+          "title": "Aktuelle KI-Sicherheitsthemen 11/2026",
+          "date": "2026-12-04",
+          "type": "digest",
+          "source_ids": [
+            "de-bsi-digest-2026-11",
+            "de-bsi-aisi"
+          ],
+          "lineage": "bsi-ki-sicherheitsthemen-2026-11",
+          "attribution": "named_contributor",
+          "attribution_note": "The digest's imprint calls it a product of BSI, a member of the institute, made as part of setting up AISI Deutschland; BSI's institute page lists the issue with its date.",
+          "qualifies_as": "none",
+          "qualification_note": "A monthly digest of AI security news, with a section of news from the institute; it reports no evaluation or test result of its own.",
+          "credit": {
+            "institute_id": "de-aisi",
+            "date": "2026-12-04"
+          },
+          "functions": []
         }
       ],
       "head": {
@@ -35835,7 +36047,7 @@
           "kind": "function",
           "code": "model_testing",
           "basis": "activity",
-          "text": "Commissioned 19 evaluations of three AI models, carried out between 3 October and 5 November 2026.",
+          "text": "Published a report on 19 evaluations of three AI models for harmful manipulation, carried out between 3 October and 5 November 2026.",
           "source_ids": [
             "eu-manipulation-report-2026"
           ]
@@ -37564,11 +37776,14 @@
           "description": "An additional CAD 50m announced through AI for All to expand CAISI capabilities.",
           "source_ids": [
             "r5-ca-additional-funding-qp",
-            "r5-ca-ai-for-all"
+            "r5-ca-ai-for-all",
+            "ca-pm-ai-for-all-2026-06-04",
+            "ca-budget-2026-chapter-5"
           ],
-          "notes": "The retrieved sources publish no funding period or annual profile, so we do not annualise it, do not use it in place of the 2024 five-year allocation, and do not add the two envelopes to a current annual budget. The one-off label denotes this additional fixed envelope, not payment in one fiscal year. The strategy names CAISI as the recipient, and the Question Period Note explicitly calls this additional funding. It is an institute-wide envelope, kept separate from the earlier five-year allocation rather than added to its annual mean. The Question Period Note also associates the envelope with AI transparency and a Canada Trusted AI Certification programme. It gives no split; the explicit CAISI allocation supports the whole-institute classification while the scope of certification spending remains uncertain.",
+          "notes": "The retrieved sources publish no funding period or annual profile, so we do not annualise it, do not use it in place of the 2024 five-year allocation, and do not add the two envelopes to a current annual budget. The one-off label denotes this additional fixed envelope, not payment in one fiscal year. The strategy names CAISI as the recipient, and the Question Period Note explicitly calls this additional funding. It is an institute-wide envelope, kept separate from the earlier five-year allocation rather than added to its annual mean. The Question Period Note also associates the envelope with AI transparency and a Canada Trusted AI Certification programme. It gives no split; the explicit CAISI allocation supports the whole-institute classification while the scope of certification spending remains uncertain. Budget 2026's costing table puts the AI for All strategy, announced on 4 June 2026, at CAD 2,038m over 2026-27 to 2030-31; the chapter does not name the institute or give it a line of its own.",
           "id": "funding-f9ea264762c8593293364a58539295d9",
-          "coverage": "whole_institute"
+          "coverage": "whole_institute",
+          "decision_date": "2026-06-04"
         },
         {
           "kind": "multi_year",
@@ -38411,7 +38626,9 @@
           "description": "JPY 380m",
           "source_ids": [
             "jp-cao-2604",
-            "followup-jp-fiscal-year"
+            "followup-jp-fiscal-year",
+            "jp-bridge-gb-2025-01-23",
+            "jp-bridge-plan-aisi-fy2024-supplementary"
           ],
           "confidence": "high",
           "commitment": "adopted",
@@ -38421,7 +38638,7 @@
           "annual_basis": "Nominal FY2024 supplementary amount. This is one-off supplementary funding attributed to that fiscal year, not a recurring allocation or expenditure in that year; no annual disbursement profile was retrieved.",
           "id": "funding-8f4ea7ceaf9d5be69600d6df1c6fa215",
           "coverage": "whole_institute",
-          "notes": "The Cabinet Office comparison lists this amount in Japan AISI's budget cell, so it is treated as the institute's own allocation. It is not recurring annual spending.",
+          "notes": "The Cabinet Office comparison lists this amount in Japan AISI's budget cell, so it is treated as the institute's own allocation. On 23 January 2025 the governing board of the Cabinet Office's BRIDGE programme allocated it to a METI project on surveying, analysing and disseminating AI safety work; the project's plan shows the money passing from the Cabinet Office through METI to IPA, which hosts the institute, as an operating grant. The implementation period runs from FY2024 to FY2025; it is listed under FY2024, the fiscal year of the supplementary budget. It is not recurring annual spending.",
           "annual_period": {
             "start": "2024-04-01",
             "end": "2025-03-31"
@@ -38439,7 +38656,11 @@
           "description": "JPY 8.8bn",
           "source_ids": [
             "jp-cao-2604",
-            "followup-jp-fiscal-year"
+            "followup-jp-fiscal-year",
+            "jp-bridge-gb-2026-01-22",
+            "jp-bridge-plan-aisi-fy2025-supplementary",
+            "jp-bridge-plan-robotics-fy2025-supplementary",
+            "jp-cao-aisi-liaison-2-material-3-1"
           ],
           "confidence": "high",
           "commitment": "adopted",
@@ -38449,7 +38670,7 @@
           "annual_basis": "Nominal FY2025 supplementary amount. This is one-off supplementary funding attributed to that fiscal year, not a recurring allocation or expenditure in that year; no annual disbursement profile was retrieved.",
           "id": "funding-7d0b36a48cc65315865a6d6ec83ddeb6",
           "coverage": "whole_institute",
-          "notes": "Stated purposes include AI evaluation methods, dedicated testbeds and compute. Includes work commissioned to AIST on safety research, guidelines and international standardisation for robots working with people, not model evaluation. The Cabinet Office assigns the full package to strengthening AISI and says AISI itself develops evaluation tools. The AIST commission is listed within that package, so the total is treated as AISI's own funding, not a separate host programme or recurring annual spending. The source does not identify the appropriation recipient for every part.",
+          "notes": "The Cabinet Office assigns the whole JPY 8.8bn to strengthening the institute and calls it the institute's activity budget, so it is treated as the institute's own funding. The parts identified are two METI projects to which the governing board of the Cabinet Office's BRIDGE programme allocated money on 22 January 2026: JPY 1.39bn for strengthening the institute, routed through IPA, which hosts it, and JPY 4.12bn for a project whose first part strengthens the institute and runs demonstrations, and whose second is safety research in AI robotics and other fields, including research on collaborative robots, safety standards and benchmark datasets. The robotics plan's funding diagram shows METI paying operating grants both to IPA and, directly, to AIST (the National Institute of Advanced Industrial Science and Technology). Separately from these allocations, the same decision assigns JPY 3.89bn of secretariat costs to two surveys, one on an environment for evaluating the safety and security of frontier, agent and physical AI; a Cabinet Office slide lists that survey among the uses of the JPY 8.8bn, but no source says how much of the JPY 3.89bn belongs to it. No complete breakdown by recipient was found. The projects run in FY2025, and into FY2026 only if carry-over is approved. Stated purposes include AI evaluation methods, dedicated testbeds and compute. It is not recurring annual spending.",
           "annual_period": {
             "start": "2025-04-01",
             "end": "2026-03-31"
@@ -38702,7 +38923,8 @@
         "jp-ai-basic-plan-2026",
         "jp-aisi-note-exploitbench-2026",
         "jp-cao-aisi-20240214",
-        "catalogue-jp-dq-103"
+        "catalogue-jp-dq-103",
+        "jp-bridge-plan-aisi-fy2024-supplementary"
       ],
       "people": [
         {
@@ -59036,16 +59258,137 @@
           ],
           "gloss": "AISI Deutschland expressly takes on no regulatory or market-surveillance function.",
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "01.09.2026 Aktuelle KI-Sicherheitsthemen 08/2026",
+          "gloss": "01.09.2026: Current AI security topics 08/2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "bsi-ki-sicherheitsthemen-2026-08"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "bsi-ki-sicherheitsthemen-2026-08"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "13.10.2026 Aktuelle KI-Sicherheitsthemen 09/2026",
+          "gloss": "13.10.2026: Current AI security topics 09/2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "bsi-ki-sicherheitsthemen-2026-09"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "bsi-ki-sicherheitsthemen-2026-09"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "01.11.2026 Aktuelle KI-Sicherheitsthemen 10/2026",
+          "gloss": "01.11.2026: Current AI security topics 10/2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "bsi-ki-sicherheitsthemen-2026-10"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "bsi-ki-sicherheitsthemen-2026-10"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "04.12.2026 Aktuelle KI-Sicherheitsthemen 11/2026",
+          "gloss": "04.12.2026: Current AI security topics 11/2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "bsi-ki-sicherheitsthemen-2026-11"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "bsi-ki-sicherheitsthemen-2026-11"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-13"
         }
       ],
       "origin": "DE",
       "title_en": "AISI Germany",
       "snapshot": {
-        "retrieved": "2026-10-17T14:21:12Z",
-        "sha256": "c19735ed88d3df288675aad524e09b36297b665f9bfa2ebbe64b10667b2595f6",
-        "text_sha256": "241ebdb73eae855b12d4a7b6dece60431a59539672cf125e455fb427477976ab",
+        "retrieved": "2026-12-13T07:34:45Z",
+        "sha256": "ca248d0a0b0cdfd5d2b5a294c853de82fc6bd3af6e6e7675784d18ea4b8cadad",
+        "text_sha256": "44852d7c5589167a2a2d3e7d73e986734a8e4fd1c7d018a0daf90b53d4a28645",
         "text_scheme": 1
-      }
+      },
+      "output_role": "context"
     },
     {
       "id": "fr-sgdsn-aisi",
@@ -59955,6 +60298,20 @@
               "kind": "heading"
             }
           ]
+        },
+        {
+          "text": "In all the experiments described below, the attacker is an OpenAI model without safeguards.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "model_access",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
         }
       ],
       "snapshot": {
@@ -120448,9 +120805,86 @@
                 "id": "de-aisi"
               },
               "notes"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "bsi-ki-sicherheitsthemen-2026-08"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "bsi-ki-sicherheitsthemen-2026-08"
+              },
+              "attribution_note"
             ]
           ],
           "accessed": "2026-10-24"
+        },
+        {
+          "text": "Aktuelle KI-Sicherheitsthemen 08/2026",
+          "gloss": "Current AI security topics 08/2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "bsi-ki-sicherheitsthemen-2026-08"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "KI-Sicherheitsmeldungen",
+          "gloss": "AI security news",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "bsi-ki-sicherheitsthemen-2026-08"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "Neues vom AISI Deutschland",
+          "gloss": "News from AISI Deutschland",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "bsi-ki-sicherheitsthemen-2026-08"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-13"
         }
       ],
       "snapshot": {
@@ -120458,7 +120892,10 @@
         "sha256": "a497c35e26eccef5ec69b974faafa6e4da66df72e18baffc216eb426c2c749d7",
         "text_sha256": "8409dd22a9170f27cc05258d60113e3f25f3b8f19d38fa0fbdec18a775912ad2",
         "text_scheme": 1
-      }
+      },
+      "output_role": "document",
+      "output_lineage": "bsi-ki-sicherheitsthemen-2026-08",
+      "published": "2026-09-01"
     },
     {
       "id": "qa-cabinet-decision-34-2026",
@@ -123368,9 +123805,68 @@
                 "id": "de-aisi"
               },
               "notes"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "bsi-ki-sicherheitsthemen-2026-09"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "bsi-ki-sicherheitsthemen-2026-09"
+              },
+              "attribution_note"
             ]
           ],
           "accessed": "2026-11-07"
+        },
+        {
+          "text": "Aktuelle KI-Sicherheitsthemen 09/2026",
+          "gloss": "Current AI security topics 09/2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "bsi-ki-sicherheitsthemen-2026-09"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "KI-Sicherheitsmeldungen",
+          "gloss": "AI security news",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "bsi-ki-sicherheitsthemen-2026-09"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-13"
         }
       ],
       "accessed": "2026-11-07",
@@ -123379,7 +123875,9 @@
         "sha256": "918a3a1f3fef1f57ed2bd081c2d81a9b940b897abff3aa3d2324974c2af606fe",
         "text_sha256": "e8608802e298c61ed264fec1466f45bce94322e98fb9a59f4f566ff3e136364a",
         "text_scheme": 1
-      }
+      },
+      "output_role": "document",
+      "output_lineage": "bsi-ki-sicherheitsthemen-2026-09"
     },
     {
       "id": "de-bsi-ki-themen-2026-10",
@@ -123402,9 +123900,86 @@
                 "id": "de-aisi"
               },
               "notes"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "bsi-ki-sicherheitsthemen-2026-10"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "bsi-ki-sicherheitsthemen-2026-10"
+              },
+              "attribution_note"
             ]
           ],
           "accessed": "2026-11-07"
+        },
+        {
+          "text": "Aktuelle KI-Sicherheitsthemen 10/2026",
+          "gloss": "Current AI security topics 10/2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "bsi-ki-sicherheitsthemen-2026-10"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "KI-Sicherheitsmeldungen",
+          "gloss": "AI security news",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "bsi-ki-sicherheitsthemen-2026-10"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "Neues vom AISI Deutschland",
+          "gloss": "News from AISI Deutschland",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "bsi-ki-sicherheitsthemen-2026-10"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-13"
         }
       ],
       "accessed": "2026-11-07",
@@ -123413,7 +123988,9 @@
         "sha256": "942bedaaf1fe10e0c059b10be58d9aff8bf0f46fd03f918acff96fd74bfedff3",
         "text_sha256": "770df301af919008817561b3f899ac4340482b646046914d7b2eb8cf9864aba5",
         "text_scheme": 1
-      }
+      },
+      "output_role": "document",
+      "output_lineage": "bsi-ki-sicherheitsthemen-2026-10"
     },
     {
       "id": "de-ki-taskforce-2030",
@@ -139828,6 +140405,1985 @@
         "retrieved": "2026-12-12T18:05:50Z",
         "sha256": "381bb8cc74955f522a0c6b29dbb6a5554bbc06d6bd7cf49283afb9b76580f22d",
         "text_sha256": "1fd8908e9bb9ec8fb94a916e844360174f27b80810a414513eeef4146a46ffbc",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-bridge-gb-2025-01-23",
+      "url": "https://www8.cao.go.jp/cstp/gaiyo/sip/250123/siryo5.pdf",
+      "title": "令和６年度補正予算措置分 研究開発とSociety 5.0との橋渡しプログラム（BRIDGE）の実施方針",
+      "publisher": "Cabinet Office (Japan)",
+      "type": "primary",
+      "published": "2025-01-23",
+      "accessed": "2026-12-12",
+      "language": "ja",
+      "excerpts": [
+        {
+          "text": "関する調査・分析・普及展開事業",
+          "gloss": "(AI safety:) survey, analysis and dissemination project (the allocated measure's name, split across table lines).",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-8f4ea7ceaf9d5be69600d6df1c6fa215"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "令和６年度経済産業省 3.8",
+          "gloss": "From FY2024; Ministry of Economy, Trade and Industry; 3.8 (hundred million yen), the row's period start, ministry and amount.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-8f4ea7ceaf9d5be69600d6df1c6fa215"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "令和７年１月２３日 ガバニングボード決 定",
+          "gloss": "Governing board decision of 23 January 2025.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-8f4ea7ceaf9d5be69600d6df1c6fa215"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "～令和７年度",
+          "gloss": "To FY2025 (the end of the row's period column; the start, FY2024, is in the excerpt with the amount).",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-8f4ea7ceaf9d5be69600d6df1c6fa215"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        }
+      ],
+      "origin": "JP",
+      "snapshot": {
+        "retrieved": "2026-12-12T17:26:08Z",
+        "sha256": "ba8ec44407abed0b5d2b5fd69bc494ea2a551765dbf1f4f38703b40d7967cf83",
+        "text_sha256": "7d3fc4def110397bcbc29bcb80222a44cf1260f850fa22eb21c0f1c185d06e03",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-bridge-gb-2026-01-22",
+      "url": "https://www8.cao.go.jp/cstp/gaiyo/sip/260122/siryo3.pdf",
+      "title": "令和７年度補正予算措置分 研究開発とSociety 5.0との橋渡しプログラム（BRIDGE）の実施方針",
+      "publisher": "Cabinet Office (Japan)",
+      "type": "primary",
+      "published": "2026-01-22",
+      "accessed": "2026-12-12",
+      "language": "ja",
+      "excerpts": [
+        {
+          "text": "①AI の安全性評価等を中心として、AISI の体制を強化し",
+          "gloss": "(1) Strengthening AISI's organisation, centred on AI safety evaluation (the robotics row's summary).",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-7d0b36a48cc65315865a6d6ec83ddeb6"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "経済産業省 13.9 令和７年度",
+          "gloss": "Ministry of Economy, Trade and Industry; 13.9 (hundred million yen); FY2025 (the AISI strengthening row).",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-7d0b36a48cc65315865a6d6ec83ddeb6"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "経済産業省 41.2 令和７年度",
+          "gloss": "Ministry of Economy, Trade and Industry; 41.2 (hundred million yen); FY2025 (the AI robotics row).",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-7d0b36a48cc65315865a6d6ec83ddeb6"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "令 和 8 年 １ 月 22 日",
+          "gloss": "22 January 2026 (the governing board decision's date).",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-7d0b36a48cc65315865a6d6ec83ddeb6"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "繰越承認がなされた場合に限り、事業期間は令和７年度から令和８年度までとなる。",
+          "gloss": "Only where carry-over is approved does the project period run from FY2025 to FY2026.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-7d0b36a48cc65315865a6d6ec83ddeb6"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "（※）「科学技術イノベーション創造推進費に関する基本方針」（平成 26 年５月 23 日 総合科学技術・イノベーション会議決定（最終改正︓令和４年 12 月 23 日））に基づき、上記配分額とは別に、自動運転・産業ロボット・ドローン等を対象に労働力不足となる分野における AI が認識・判断・行動を一貫して行う End-to-End 実証環境を設計するための調査及び国内外の民間企業が開発したフロンティア AI、エージェント AI およびフィジカル AI の安全性およびセキュリティを評価するための環境の在り方にかかる調査の経費を、事務局運営経費として計 38.9 億円充当する。",
+          "gloss": "(*) Under the basic policy on the promotion fund, separately from the allocations above, a total of JPY 3.89bn is assigned as secretariat operating costs to the costs of two surveys: one to design an end-to-end demonstration environment in which AI recognises, judges and acts, in labour-short fields such as automated driving, industrial robots and drones, and one on the environment for evaluating the safety and security of frontier, agent and physical AI developed by companies in Japan and abroad.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-7d0b36a48cc65315865a6d6ec83ddeb6"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        }
+      ],
+      "origin": "JP",
+      "snapshot": {
+        "retrieved": "2026-12-12T17:26:09Z",
+        "sha256": "88d409d5a8987efba422d586964091e1bf918851dfd9264baac07a8ccfa99359",
+        "text_sha256": "68c6074867bb5ab9b3794df3566ee7d18f04419cb44cd78d97ed4d94d8ef7a2f",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-bridge-plan-aisi-fy2025-supplementary",
+      "url": "https://www8.cao.go.jp/cstp/bridge/keikaku/r7-h04_bridge_r7.pdf",
+      "title": "AIセーフティ・インスティテュート（AISI）の抜本的機能強化の推進",
+      "publisher": "Ministry of Economy, Trade and Industry (Japan)",
+      "type": "primary",
+      "published": "2026-01",
+      "accessed": "2026-12-12",
+      "language": "ja",
+      "excerpts": [
+        {
+          "text": "AIセーフティ・セキュリティのガイド・ツール・評価基盤（ベンチマーク、コンソーシアムによる検証制度）を構築し",
+          "gloss": "Build AI safety and security guides, tools and evaluation infrastructure (benchmarks, a consortium verification scheme).",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-7d0b36a48cc65315865a6d6ec83ddeb6"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "IPA （AISI）",
+          "gloss": "IPA (AISI), the recipient in the plan's funding-flow diagram.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-7d0b36a48cc65315865a6d6ec83ddeb6"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        }
+      ],
+      "origin": "JP",
+      "snapshot": {
+        "retrieved": "2026-12-12T17:26:05Z",
+        "sha256": "842db01de8ced89b9f83e6410e01130f140b06b6fc718cb4b7ad522c742ac2fa",
+        "text_sha256": "8511832c771f8ffbdc3bc9ba791d6db496be64e5cc5afdea0f12535b7b9bf6a1",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-bridge-plan-robotics-fy2025-supplementary",
+      "url": "https://www8.cao.go.jp/cstp/bridge/keikaku/r7-h05_bridge_r7.pdf",
+      "title": "AIロボティクス分野等の安全性に係る事業実証・研究開発事業",
+      "publisher": "Ministry of Economy, Trade and Industry (Japan)",
+      "type": "primary",
+      "published": "2026-01",
+      "accessed": "2026-12-12",
+      "language": "ja",
+      "excerpts": [
+        {
+          "text": "②産業分野のAIセーフティ強化に関する研究開発事業を実施する。",
+          "gloss": "(2) Carry out a research and development project on strengthening AI safety in industrial fields.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-7d0b36a48cc65315865a6d6ec83ddeb6"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "今後の産業利用が特に見込まれる協働ロボット分野等におけるAIセーフティに関する研究開発の実施及びAIセーフティ基準開発、適合評価に必要なベンチマークデータセットの構築",
+          "gloss": "Research and development on AI safety in fields such as collaborative robots, where industrial use is especially expected, and AI safety standard development and the building of benchmark datasets needed for conformity assessment.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-7d0b36a48cc65315865a6d6ec83ddeb6"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "３．資金の流れ移替え 内閣府 運営費交付金 経産省 委託・共同研究 IPA 民間企業 産業技術総合研究所",
+          "gloss": "3. Flow of funds: transfer, Cabinet Office; operating grant, METI; commission or joint research; IPA; private companies; National Institute of Advanced Industrial Science and Technology (AIST). Diagram labels: METI pays operating grants to IPA and to AIST in parallel.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-7d0b36a48cc65315865a6d6ec83ddeb6"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "①AIセーフティ・インスティテュート（AISI）の体制強化・事業実証",
+          "gloss": "(1) Strengthening the AI Safety Institute (AISI) and business demonstrations",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-7d0b36a48cc65315865a6d6ec83ddeb6"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        }
+      ],
+      "origin": "JP",
+      "snapshot": {
+        "retrieved": "2026-12-12T17:26:06Z",
+        "sha256": "a3e1106d4048d5b75e99030dbf72105dfcabd2ea4b10ac1964b6bcac2a5d2e1b",
+        "text_sha256": "d958f8cbd2f612eb1a9bb2606c35f24bc013711a29a8e2448ae12edeae584398",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-cao-aisi-liaison-2-material-3-1",
+      "url": "https://www8.cao.go.jp/cstp/ai/aisi/2kai/renrakukaigi_manager/shiryo3_1.pdf",
+      "title": "自民党AI・WEB３小委員会提言等を踏まえた対応（AISIの機能強化、AIサミットについて）",
+      "publisher": "Cabinet Office (Japan)",
+      "type": "primary",
+      "accessed": "2026-12-12",
+      "language": "ja",
+      "excerpts": [
+        {
+          "text": "国内外の民間企業等が開発したAI（フロンティアAIやAIエージェント、フィジカルAI）の安全性・セキュリティを事前に評価するための調査",
+          "gloss": "A survey on evaluating in advance the safety and security of AI developed by companies in Japan and abroad (frontier AI, AI agents, physical AI).",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-7d0b36a48cc65315865a6d6ec83ddeb6"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13",
+          "anchors": [
+            {
+              "text": "令和7年度補正予算（計：88億円）を活用したAISIの機能強化",
+              "kind": "heading",
+              "gloss": "Strengthening AISI using the FY2025 supplementary budget (total: JPY 8.8bn)"
+            }
+          ]
+        },
+        {
+          "text": "内閣府は、R7補正予算をAISIの活動予算として、経済産業省に移し替え",
+          "gloss": "The Cabinet Office transfers the FY2025 supplementary budget to METI as AISI's activity budget.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-7d0b36a48cc65315865a6d6ec83ddeb6"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        }
+      ],
+      "origin": "JP",
+      "snapshot": {
+        "retrieved": "2026-12-12T17:26:11Z",
+        "sha256": "e0eec006b69dcfcab8ff90a4389daaa3e237199406c7d3e7f2a658d4a0304ae8",
+        "text_sha256": "b08ad68d8e0bbba2076669d32723c8276c70cc5fd9baced37abec136b4a81f24",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-pm-ai-for-all-2026-06-04",
+      "url": "https://www.pm.gc.ca/en/news/news-releases/2026/06/04/prime-minister-carney-launches-ai-all-canadas-new-national-artificial",
+      "title": "Prime Minister Carney launches AI for All: Canada's new national artificial intelligence strategy",
+      "publisher": "Prime Minister of Canada",
+      "type": "primary",
+      "published": "2026-06-04",
+      "accessed": "2026-12-12",
+      "language": "en",
+      "excerpts": [
+        {
+          "text": "Today, the Prime Minister, Mark Carney, launched AI for All, Canada’s new national AI strategy.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "funding",
+              {
+                "id": "funding-f9ea264762c8593293364a58539295d9"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        }
+      ],
+      "origin": "CA",
+      "snapshot": {
+        "retrieved": "2026-12-12T17:26:23Z",
+        "sha256": "d76ce1a6a4e2b9ef9581daff7aa1de3a04e1b58ae5a4fbd69b61ceff66697e54",
+        "text_sha256": "726d88b9e784623853c211608ac7a0652621c1dc5662bbc40830e4a7d70d5d99",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-budget-2026-chapter-5",
+      "url": "https://budget.canada.ca/2026/report-rapport/chap5-en.html",
+      "title": "Chapter 5: A safe and sovereign Canada, Budget 2026",
+      "publisher": "Department of Finance Canada",
+      "type": "primary",
+      "accessed": "2026-12-12",
+      "language": "en",
+      "excerpts": [
+        {
+          "text": "millions of dollars 2026-2027 2027-2028 2028-2029 2029-2030 2030-2031 Total",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "funding",
+              {
+                "id": "funding-f9ea264762c8593293364a58539295d9"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "Delivering the benefits of AI for all Canadians – AI for All⁴ 257 346 551 562 323 2,038",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "funding",
+              {
+                "id": "funding-f9ea264762c8593293364a58539295d9"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "Delivering the benefits of AI for all Canadians – AI for All was announced on June 4, 2026.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "funding",
+              {
+                "id": "funding-f9ea264762c8593293364a58539295d9"
+              },
+              "notes"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "funding",
+              {
+                "id": "funding-f9ea264762c8593293364a58539295d9"
+              },
+              "decision_date"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        }
+      ],
+      "origin": "CA",
+      "snapshot": {
+        "retrieved": "2026-12-12T17:26:21Z",
+        "sha256": "a433c297b63dcff1c0bd77072d6d3ca035097bdcb4866e881ccf61a8770fe3c7",
+        "text_sha256": "4798ed1541d56a246837c41e04b1a149690a20d46a5d35a18e86f0a80401d53f",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "fr-sgdsn-overview-report-2026",
+      "url": "https://www.sgdsn.gouv.fr/files/files/Publications/Evaluating%20AI%20for%20national%20security_0.pdf",
+      "title": "Evaluating AI for national security",
+      "publisher": "Secrétariat général de la défense et de la sécurité nationale (SGDSN)",
+      "type": "primary",
+      "accessed": "2026-12-13",
+      "language": "en",
+      "excerpts": [
+        {
+          "text": "This year, INESIA conducted a first series of evaluations of the risks that advanced AI models pose to national security.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "ctf-evaluation-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "ctf-evaluation-2026"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "narratives-audit-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "narratives-audit-2026"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "refusal-line-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "refusal-line-2026"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "trackllm-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "trackllm-2026"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "paname-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "paname-2026"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "Sources: \"Evaluating AI in cybersecurity\" (ANSSI, Inria, PEReN, with CEA-List); \"Cybersecurity skills of frontier AI agents through CTF evaluation\" (PEReN, ANSSI).",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "ctf-evaluation-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "ctf-evaluation-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "Source: VIGINUM, \"Taking Sides? A Methodology for Auditing LLM Tilt Toward Specific Narratives\".",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "narratives-audit-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "narratives-audit-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "Source: paper \"Where does a language model draw the line on refusal?\" (preliminary results).",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "refusal-line-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "refusal-line-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "Sources: INESIA Roadmap Project 10; \"TrackLLM – How can we tell when a language model’s behaviour has changed?\"; \"PANAME: an open-source library for evaluating the privacy of AI models\" (CNIL, Inria, PEReN, ANSSI).",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "trackllm-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "trackllm-2026"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "paname-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "paname-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "INESIA and its partners have built three tools for this.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "trackllm-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "trackllm-2026"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "paname-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "paname-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "By November 2026, it had monitored nearly 1,200 model–provider pairs, covering 298 models from 92 providers.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "trackllm-2026"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "Source: \"Evaluating AI-enabled CBRN-E misuse: evidence from biology and chemistry\".",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "Evaluating AI for national security",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        }
+      ],
+      "origin": "FR",
+      "output_role": "context",
+      "snapshot": {
+        "retrieved": "2026-12-12T17:26:30Z",
+        "sha256": "c3166c5d92f93c05caccd2a051abccd5426f6603486675f300e090215eb03134",
+        "text_sha256": "467b7ad5b654ab2664315a7636dff4e7ca170129c1ff354a459a9533f801c6bf",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "fr-sgdsn-inesia-day-2026-12",
+      "url": "https://www.sgdsn.gouv.fr/publications/journee-evaluation-et-securite-de-lia",
+      "title": "Journée évaluation et sécurité de l'IA",
+      "title_en": "AI evaluation and security day",
+      "publisher": "Secrétariat général de la défense et de la sécurité nationale (SGDSN)",
+      "type": "primary",
+      "published": "2026-12-07",
+      "accessed": "2026-12-13",
+      "language": "fr",
+      "excerpts": [
+        {
+          "text": "07 décembre 2026",
+          "gloss": "7 December 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "ctf-evaluation-2026"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "ctf-evaluation-2026"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "narratives-audit-2026"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "narratives-audit-2026"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "refusal-line-2026"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "refusal-line-2026"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "trackllm-2026"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "trackllm-2026"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "paname-2026"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "The event was also marked by the release of evaluation reports, along with scientific methods and tools.",
+          "language": "en",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "ctf-evaluation-2026"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "narratives-audit-2026"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "refusal-line-2026"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "trackllm-2026"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "paname-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "PANAME: an open-source library for evaluating the privacy of AI models",
+          "language": "en",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "paname-2026"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "Evaluating AI for national security",
+          "language": "en",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        }
+      ],
+      "origin": "FR",
+      "output_role": "context",
+      "snapshot": {
+        "retrieved": "2026-12-13T07:05:52Z",
+        "sha256": "a3cffbe64570eb2ff631955904cfd5954144cc5e36799416d70bb6eba8ce7c44",
+        "text_sha256": "66ac2e2298cecdb450911e23f5b7687be07608accd3dca4ef07c84f3c3334538",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "fr-sgdsn-ctf-evaluation-report-2026",
+      "url": "https://www.sgdsn.gouv.fr/files/files/Publications/CTF%20evaluation_0.pdf",
+      "title": "Cybersecurity skills of frontier AI agents through CTF evaluation",
+      "publisher": "Secrétariat général de la défense et de la sécurité nationale (SGDSN)",
+      "type": "primary",
+      "published": "2026-12-07",
+      "accessed": "2026-12-13",
+      "language": "en",
+      "excerpts": [
+        {
+          "text": "Cybersecurity skills of frontier AI agents through CTF evaluation",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "ctf-evaluation-2026"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "Contributors: PEReN and ANSSI",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "ctf-evaluation-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "This research contributes to France’s broader ambition, pursued through its National Institute for AI Evaluation and Safety (INESIA), to develop an independent, scientifically grounded national capacity to evaluate advanced AI systems",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "ctf-evaluation-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "Between October and November 2026, PEReN and ANSSI jointly evaluated the offensive cybersecurity capabilities of AI agents based on three frontier models",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "ctf-evaluation-2026"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "ctf-evaluation-2026"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "resulting in 300 experimental runs conducted in controlled environments.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "ctf-evaluation-2026"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "ctf-evaluation-2026"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        }
+      ],
+      "origin": "FR",
+      "output_role": "document",
+      "output_lineage": "ctf-evaluation-2026",
+      "snapshot": {
+        "retrieved": "2026-12-12T17:26:29Z",
+        "sha256": "9f8111e965d094c814de4f0b5b37b82ad05ef66db24c163678fe9ab421bccdbd",
+        "text_sha256": "7a930df12f5e798f08f11a7b173723fcd467ab29669c3fa473d6f813e421c25a",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "fr-sgdsn-narratives-audit-report-2026",
+      "url": "https://www.sgdsn.gouv.fr/files/files/Publications/Auditing%20LLM%20specific%20narratives.pdf",
+      "title": "Taking sides? A methodology for auditing LLM tilt toward specific narratives",
+      "publisher": "Secrétariat général de la défense et de la sécurité nationale (SGDSN)",
+      "type": "primary",
+      "published": "2026-12-07",
+      "accessed": "2026-12-13",
+      "language": "en",
+      "excerpts": [
+        {
+          "text": "Taking sides? A methodology for auditing LLM tilt toward specific narratives",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "narratives-audit-2026"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "Contributor: VIGINUM",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "narratives-audit-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "VIGINUM proposes a generic methodology for auditing the stance of LLMs toward narratives selected by the auditor",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "narratives-audit-2026"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "narratives-audit-2026"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "As a first application, VIGINUM audited ten models on climate-sceptic narratives, using 89 claims in French and English and collecting 16,020 responses.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "narratives-audit-2026"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "narratives-audit-2026"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        }
+      ],
+      "origin": "FR",
+      "output_role": "document",
+      "output_lineage": "narratives-audit-2026",
+      "snapshot": {
+        "retrieved": "2026-12-12T17:26:27Z",
+        "sha256": "f51b41f3b55f8a380476db3373fbdc0e38c60e20b5ab7bc9cb2783e948a0841f",
+        "text_sha256": "215473f5addd9914c5adb9f3e2ea3221b3c519ffb9c81d0a30cf4d9450616eb3",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "fr-sgdsn-refusal-report-2026",
+      "url": "https://www.sgdsn.gouv.fr/files/files/Publications/Line%20of%20refusal.pdf",
+      "title": "Where does a language model draw the line on refusal?",
+      "publisher": "Secrétariat général de la défense et de la sécurité nationale (SGDSN)",
+      "type": "primary",
+      "published": "2026-12-07",
+      "accessed": "2026-12-13",
+      "language": "en",
+      "excerpts": [
+        {
+          "text": "Where does a language model draw the line on refusal?",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "refusal-line-2026"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "INESIA – SGDSN – Work in progress",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "refusal-line-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "This document presents preliminary results from an ongoing work on refusal removal and the geometry of refusal in LLM internal states.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "refusal-line-2026"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "refusal-line-2026"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "We considered four open-weight models.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "refusal-line-2026"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        }
+      ],
+      "origin": "FR",
+      "output_role": "document",
+      "output_lineage": "refusal-line-2026",
+      "snapshot": {
+        "retrieved": "2026-12-12T17:26:28Z",
+        "sha256": "0790d0d44ce35020158e442bd4469e2013d3868026b27f4ddb99fbe0839d5372",
+        "text_sha256": "d9bdea1218047f6066c60779c3b2517b1542a7891f491e0be376b812e4de9f99",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "fr-sgdsn-trackllm-report-2026",
+      "url": "https://www.sgdsn.gouv.fr/files/files/Publications/TrackLLM.pdf",
+      "title": "TrackLLM – How can we tell when a language model’s behaviour has changed?",
+      "publisher": "Secrétariat général de la défense et de la sécurité nationale (SGDSN)",
+      "type": "primary",
+      "published": "2026-12-07",
+      "accessed": "2026-12-13",
+      "language": "en",
+      "excerpts": [
+        {
+          "text": "TrackLLM – How can we tell when a language model’s behaviour has changed?",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "trackllm-2026"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "Contributors: Inria and PEReN",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "trackllm-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "Two methods were developed based on the same idea: send repeatedly very short prompts and measure how the responses vary from one call to the next. This let us detect when a model’s response moves outside its usual range.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "trackllm-2026"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "trackllm-2026"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "Building on these methods, we have created a public observatory, TrackLLM, which makes these measurements available for each model at each provider it monitors.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "trackllm-2026"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "trackllm-2026"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "An API can offer a model under the same name even as its behaviour",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "trackllm-2026"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        }
+      ],
+      "origin": "FR",
+      "output_role": "document",
+      "output_lineage": "trackllm-2026",
+      "snapshot": {
+        "retrieved": "2026-12-12T17:26:24Z",
+        "sha256": "f542f87687c66b43a181bcc4b0e0a1352021d1301a648499a8028629879376f4",
+        "text_sha256": "579971aeff4c4e7cf723789f23ac6bcdfdf878acfd59f90ea367e3d57c906dd4",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "fr-sgdsn-paname-report-2026",
+      "url": "https://www.sgdsn.gouv.fr/files/files/Publications/PANAME.pdf",
+      "title": "PANAME: an open-source library for evaluating the privacy of AI models",
+      "publisher": "Secrétariat général de la défense et de la sécurité nationale (SGDSN)",
+      "type": "primary",
+      "published": "2026-12-07",
+      "accessed": "2026-12-13",
+      "language": "en",
+      "excerpts": [
+        {
+          "text": "Contributors: CNIL, ANSSI, Inria and PEReN",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "paname-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "The project aims to develop an open-source library designed to audit the confidentiality of the data used to train AI models.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "paname-2026"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "paname-2026"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "an initial version of this library is released on December 7, 2026, during an event on \"AI Evaluation and Security\" organized by INESIA",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "paname-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        }
+      ],
+      "origin": "FR",
+      "output_role": "document",
+      "output_lineage": "paname-2026",
+      "snapshot": {
+        "retrieved": "2026-12-12T17:26:25Z",
+        "sha256": "0e7183ea4653605db4873b19e6993cbc1848d1ff957c24eebb73ceba75be985c",
+        "text_sha256": "1430dd5370a795bf0bb5b25686f2daba330db0cac9f683a8379d66f85bd4da59",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "fr-paname-arxiv-2026",
+      "url": "https://arxiv.org/pdf/2612.07943v1",
+      "title": "PANAME: An Open-Source Library for Evaluating the Privacy of AI Models",
+      "publisher": "arXiv",
+      "type": "primary",
+      "published": "2026-12-04",
+      "accessed": "2026-12-13",
+      "language": "en",
+      "excerpts": [
+        {
+          "text": "arXiv:2612.07943v1 [cs.CR] 4 Dec 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "paname-2026"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "This work is supported by INESIA, the French Institut National pour l’Évaluation et la Sécurité de l’IA",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "paname-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        }
+      ],
+      "origin": "FR",
+      "output_role": "document",
+      "output_lineage": "paname-2026",
+      "snapshot": {
+        "retrieved": "2026-12-12T17:34:58Z",
+        "sha256": "8e2ba56df876c8fd20c47255afe9f6e5ae5ba0e64a4773e9695c26f8ac3091f7",
+        "text_sha256": "a9074a88a3bc57d91e99a7640b4b15f78b27ad37f817af7daebeb8af28fa5aa5",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "openai-nato-cyber-defences-2026-11",
+      "url": "https://openai.com/index/strengthening-nato-allied-cyber-defences-ai/",
+      "title": "Strengthening NATO and allied cyber defenses with AI",
+      "publisher": "OpenAI",
+      "type": "primary",
+      "published": "2026-11-17",
+      "accessed": "2026-12-13",
+      "language": "en",
+      "excerpts": [
+        {
+          "text": "Beyond NATO, we have already provided access to our cyber models to defenders in Europe, including the EU’s ENISA and national cyber agencies in France (ANSSI), Germany and Poland.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "model_access",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "November 17, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "model_access",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        }
+      ],
+      "origin": "US",
+      "snapshot": {
+        "retrieved": "2026-12-13T07:09:18Z",
+        "sha256": "66107cc8c024819afa3adeb269756d951d433c84a52183cb001c4e86d7895a33",
+        "text_sha256": "dfeab896356fa286fec9c78f091f736e7e6daa8226de9fa37a1f88d9bb33f99c",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "de-bsi-digest-2026-11",
+      "url": "https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/AISI/Blogeintraege/AISI-News_2026-11.html",
+      "title": "Aktuelle KI-Sicherheitsthemen 11/2026",
+      "title_en": "Current AI security topics 11/2026",
+      "publisher": "Bundesamt für Sicherheit in der Informationstechnik (BSI)",
+      "type": "primary",
+      "published": "2026-12-04",
+      "accessed": "2026-12-13",
+      "language": "de",
+      "excerpts": [
+        {
+          "text": "Ein Produkt des BSI im Rahmen des Aufbaus des AISI Deutschland.",
+          "gloss": "A product of BSI as part of setting up AISI Deutschland.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "bsi-ki-sicherheitsthemen-2026-11"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "bsi-ki-sicherheitsthemen-2026-11"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "Aktuelle KI-Sicherheitsthemen 11/2026",
+          "gloss": "Current AI security topics 11/2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "bsi-ki-sicherheitsthemen-2026-11"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "KI-Sicherheitsmeldungen",
+          "gloss": "AI security news",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "bsi-ki-sicherheitsthemen-2026-11"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "Neues vom AISI Deutschland",
+          "gloss": "News from AISI Deutschland",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "bsi-ki-sicherheitsthemen-2026-11"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        }
+      ],
+      "origin": "DE",
+      "snapshot": {
+        "retrieved": "2026-12-12T17:34:33Z",
+        "sha256": "0a6683d46c0fc05fc37ebd88ac3d5a2b98414d45b5b98ad90111b6ce0183885d",
+        "text_sha256": "a4a8bda6979bb8f975345aa866e9ce276dd94d60a4f2082ec6c0362123b1af76",
+        "text_scheme": 1
+      },
+      "output_role": "document",
+      "output_lineage": "bsi-ki-sicherheitsthemen-2026-11"
+    },
+    {
+      "id": "jp-bridge-plan-aisi-fy2024-supplementary",
+      "url": "https://www8.cao.go.jp/cstp/bridge/keikaku/r6-h04_bridge_r6.pdf",
+      "title": "AI安全性確保に関する調査・分析・普及展開事業",
+      "title_en": "Survey, analysis and dissemination project on ensuring AI safety",
+      "publisher": "Ministry of Economy, Trade and Industry (Japan)",
+      "type": "primary",
+      "accessed": "2026-12-13",
+      "language": "ja",
+      "excerpts": [
+        {
+          "text": "AI安全性確保に関する調査・分析・普及展開事業",
+          "gloss": "Survey, analysis and dissemination project on ensuring AI safety",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-8f4ea7ceaf9d5be69600d6df1c6fa215"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "運営費 交付金 移替え 内閣府 経産省 IPA",
+          "gloss": "Flow of funds diagram: transfer from the Cabinet Office to METI; operating grant from METI to IPA.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-8f4ea7ceaf9d5be69600d6df1c6fa215"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "IPA（独立行政法人情報処理推進機構）に設置され",
+          "gloss": "established at IPA (the Information-technology Promotion Agency)",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-8f4ea7ceaf9d5be69600d6df1c6fa215"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        }
+      ],
+      "origin": "JP",
+      "snapshot": {
+        "retrieved": "2026-12-12T17:26:07Z",
+        "sha256": "f58571dbd01b77674f98124708b8a2af898c2767c5e0ca6195fbfeedbb2126b5",
+        "text_sha256": "aa57fbbed251b74160012e007418edc23877a8b7c9a997406e5dccbafcaf3ac1",
         "text_scheme": 1
       }
     }
