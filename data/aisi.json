@@ -4552,17 +4552,6 @@
           "source_ids": [
             "pl-nask-openai-2026"
           ]
-        },
-        {
-          "id": "claims-08ccc4a1892a4e9983acae3e461d8806",
-          "kind": "function",
-          "code": "research",
-          "basis": "mandate",
-          "body_id": "related_bodies-8e2bf69316145732aea04a2f9bbd82eb",
-          "text": "OpenAI says the centre and OpenAI \"will collaborate on AI safety research, exploring ways to evaluate increasingly capable AI systems\".",
-          "source_ids": [
-            "pl-openai-nask-2026"
-          ]
         }
       ]
     },
@@ -14524,13 +14513,13 @@
         "governance_source_ids": [
           "mc-recheck2-data-programme"
         ],
-        "governance_note": "The government's data programme assigns coordination and supervision of government data and AI projects; this is deployment governance rather than evaluation of the safety of advanced models."
+        "governance_note": "A recruitment notice for the head of the Data Programme in the government's Digital Platforms and Resources Department gives the post the supervision of all data and AI projects, from defining needs to deployment; this is deployment governance, not safety evaluation of advanced models."
       },
       "source_ids": [
         "mc-gouv-numerique",
         "mc-recheck2-data-programme"
       ],
-      "notes": "Read the official January 2025 recruitment notice setting out the Data Programme responsibilities. The official October 2024 Wealth-Tech Summit page was returned as a search extract but timed out on opening, so it is not relied upon as a read source. Search hits concerning EuropIA were not evidence of national government designation. No qualifying institute, commitment or institute-specific study found; a deployment job specification cannot prove absence. Previous broad-search source retained.",
+      "notes": "The official text read is the January 2025 recruitment notice for the head of the government's Data Programme. Searches in French and English found no institute, and no commitment, proposal or study for one.",
       "kind": "state",
       "status_confidence": "medium",
       "related_bodies": [
@@ -25617,7 +25606,7 @@
           "gh-cabinet-ai-2026",
           "gh-emerging-tech-bill-2026"
         ],
-        "governance_note": "Government accounts describe the national strategy, a computing centre, a planned Responsible AI Office and an Emerging Technologies Bill; these are governance and development roles."
+        "governance_note": "The $250 million AI centre is a computing centre. Government accounts also describe the national AI strategy, a planned Responsible AI Office to oversee the strategy's implementation and an Emerging Technologies Bill being drafted; these are governance and development roles, and none of them is described as testing or evaluating AI models."
       },
       "source_ids": [
         "gh-cabinet-ai-2026",
@@ -26268,7 +26257,7 @@
         "fix-output-network-multilingual-arxiv",
         "r5-sg-multilingual-full-report-page"
       ],
-      "notes": "Kenya is a member of the International Network for Advanced AI Measurement, Evaluation and Science. Kenya News Agency reports that Special Envoy for Technology Philip Thigo represented Kenya at the November 2024 network launch. The draft policy, including sections 3.7.5 and 4.5, would establish the institute; the document reviewed was issued for consultation. Neither the representation report nor the 'Kenya AISI' testing-report credit establishes the institute's formal institutional status.\n\nOn classification, Planned rests on the strategy's flagship project 5.2.3, 'Develop a national AI risk and safety institute', which names no model evaluation; the evaluation remit appears only in the July 2026 draft policy, which is not adopted.",
+      "notes": "Kenya is a member of the International Network for Advanced AI Measurement, Evaluation and Science. Kenya News Agency reports that Special Envoy for Technology Philip Thigo represented Kenya at the November 2024 network launch. The draft policy, including sections 3.7.5 and 4.5, would establish the institute; the document reviewed was issued for consultation. Neither the representation report nor the 'Kenya AISI' testing-report credit establishes the institute's formal institutional status.\n\nKenya's status is Planned because its adopted AI strategy lists the institute as flagship project 5.2.3, 'Develop a national AI risk and safety institute'. The project's wording names no model testing; the testing and evaluation remit appears only in the July 2026 draft policy, which has not been adopted.",
       "region": {
         "id": "002",
         "name": "Africa",
@@ -33110,7 +33099,7 @@
           ],
           "lineage": "narratives-audit-2026",
           "attribution": "institutional_author",
-          "attribution_note": "SGDSN published the report by VIGINUM, which is not one of the institute's recorded member bodies, on 7 December 2026 among the evaluation reports of INESIA's day. INESIA's overview of the same day, 'Evaluating AI for national security', reports the year's evaluations as the institute's and names this report as a source. The report's cover carries the INESIA masthead above its title.",
+          "attribution_note": "SGDSN published the report by VIGINUM, which is not one of the institute's recorded member bodies, on 7 December 2026 among the evaluation reports of INESIA's day. The report says the research contributes to France's ambition, pursued through INESIA, to build a national capacity to evaluate advanced AI systems. INESIA's overview of the same day, 'Evaluating AI for national security', reports the year's evaluations as the institute's and names this report as a source. The report's cover carries the INESIA masthead above its title.",
           "qualifies_as": "published_work",
           "qualification_note": "Sets out a method for auditing whether language models take sides on contested narratives and applies it to ten models on climate-sceptic claims, with 16,020 responses.",
           "credit": {
@@ -33155,7 +33144,7 @@
           ],
           "lineage": "trackllm-2026",
           "attribution": "institutional_author",
-          "attribution_note": "SGDSN published the report by Inria and PEReN, two of the institute's members, on 7 December 2026 among the evaluation reports of INESIA's day. INESIA's overview of the same day, 'Evaluating AI for national security', reports the year's evaluations as the institute's and names this report as a source and says INESIA and its partners built the tool. The report's cover carries the INESIA masthead above its title. The academic papers behind the method, of 2025 and 2026, do not name the institute and are separate works, not earlier versions of this report.",
+          "attribution_note": "SGDSN published the report by Inria and PEReN, two of the institute's members, on 7 December 2026 among the evaluation reports of INESIA's day. INESIA's overview of the same day, 'Evaluating AI for national security', reports the year's evaluations as the institute's, names this report as a source and lists TrackLLM among three tools that INESIA and its partners built. The report's own text does not name the institute; only its cover carries the INESIA masthead, above its title. The academic papers behind the method, of 2025 and 2026, do not name the institute and are separate works, not earlier versions of this report.",
           "qualifies_as": "published_work",
           "qualification_note": "Describes a public observatory that detects changes in language models served through APIs; by November 2026 it had monitored nearly 1,200 model-provider pairs.",
           "credit": {
@@ -33178,7 +33167,7 @@
           ],
           "lineage": "paname-2026",
           "attribution": "institutional_author",
-          "attribution_note": "The paper on arXiv of 4 December 2026 says only that the work is supported by INESIA, which is not credit. Credit begins with the report by CNIL, ANSSI, Inria and PEReN that SGDSN published on 7 December 2026 among the evaluation reports of INESIA's day; the report says the library was released at INESIA's event. INESIA's overview of the same day, 'Evaluating AI for national security', reports the year's evaluations as the institute's and names this report as a source and says INESIA and its partners built the tool. The report's cover carries the INESIA masthead above its title.",
+          "attribution_note": "The paper on arXiv of 4 December 2026 says only that the work is supported by INESIA, which is not credit. Credit begins with the report by CNIL, ANSSI, Inria and PEReN that SGDSN published on 7 December 2026 among the evaluation reports of INESIA's day. INESIA's overview of the same day, 'Evaluating AI for national security', reports the year's evaluations as the institute's, names this report as a source and lists PANAME among three tools that INESIA and its partners built. The report's own text names the institute only as the organiser of the event at which the library was released; its cover carries the INESIA masthead above its title.",
           "qualifies_as": "published_work",
           "qualification_note": "Describes an open-source library for testing whether AI models leak the data they were trained on.",
           "credit": {
@@ -39118,7 +39107,7 @@
         {
           "date": "2024-09-18",
           "type": "guidance",
-          "title": "Guide to Evaluation Perspectives on AI Safety, version 1.20",
+          "title": "AIセーフティに関する評価観点ガイド（第1.20版）",
           "source_ids": [
             "depth-jp-evaluation-guide",
             "catalogue-jp-2-1",
@@ -39178,14 +39167,14 @@
         {
           "date": "2025-02-07",
           "type": "guidance",
-          "title": "Data Quality Management Guidebook, version 1.03",
+          "title": "Data Quality Management Guidebook (Version 1.03)",
           "source_ids": [
+            "catalogue-jp-dq-103",
             "catalogue-jp-index",
             "catalogue-jp-3-0",
             "catalogue-jp-3-7",
             "catalogue-jp-3-9",
-            "catalogue-jp-21-0",
-            "catalogue-jp-dq-103"
+            "catalogue-jp-21-0"
           ],
           "lineage": "data-quality-guide",
           "attribution": "own_publication",
@@ -39267,7 +39256,7 @@
         {
           "date": "2025-03-26",
           "type": "guidance",
-          "title": "Towards Realising AI Safety",
+          "title": "AI利活用のためのAIセーフティ実現に向けて",
           "source_ids": [
             "catalogue-jp-index",
             "catalogue-jp-19-0",
@@ -39286,7 +39275,7 @@
         {
           "date": "2025-03-31",
           "type": "evaluation",
-          "title": "Report of Red Teaming Results",
+          "title": "AIセーフティに関するレッドチーミング手法ガイド 別添：レッドチーミング実施結果報告書",
           "source_ids": [
             "depth-jp-redteam-guide",
             "depth-jp-redteam-results",
@@ -39308,7 +39297,7 @@
         {
           "date": "2025-06-30",
           "type": "guidance",
-          "title": "Business Demonstration Working Group Vision Paper, version 2.0",
+          "title": "ビジョンペーパー AI利活用促進に向けたAIセーフティ評価に関する事業実証 ～信頼とイノベーションが両立するAI社会の実現に向けて～",
           "source_ids": [
             "catalogue-jp-index",
             "catalogue-jp-0-1",
@@ -39441,7 +39430,7 @@
         {
           "date": "2026-04-15",
           "type": "report",
-          "title": "FY 2025 Data Quality Sub-Working Group Activity Report",
+          "title": "データ品質サブワーキンググループ（データ品質SWG）2025年度活動報告書",
           "source_ids": [
             "catalogue-jp-index",
             "catalogue-jp-8-1"
@@ -39459,7 +39448,7 @@
         {
           "date": "2026-04-15",
           "type": "report",
-          "title": "AI Safety Evaluation Environment Task Force Study Report, FY 2025",
+          "title": "AIセーフティ評価環境 検討タスクフォース 検討報告書 (2025年度版)",
           "source_ids": [
             "catalogue-jp-index",
             "catalogue-jp-7-0"
@@ -39477,7 +39466,7 @@
         {
           "date": "2026-04-15",
           "type": "dataset",
-          "title": "Dataset of Legal Amendment Provisions from the Official Gazette",
+          "title": "官報法令改正条文データセット",
           "source_ids": [
             "catalogue-jp-index",
             "catalogue-jp-8-3"
@@ -39495,7 +39484,7 @@
         {
           "date": "2026-04-23",
           "type": "report",
-          "title": "FY 2025 Conformity Assessment Sub-Working Group Activity Report",
+          "title": "適合性評価サブワーキンググループ（適合性評価SWG）2025年度活動報告書",
           "source_ids": [
             "catalogue-jp-index",
             "catalogue-jp-6-0"
@@ -39532,7 +39521,7 @@
         {
           "date": "2026-05-14",
           "type": "tool",
-          "title": "Data Quality Management Checklist, version 1.00",
+          "title": "データ品質マネジメントチェックリスト (Version 1.00)",
           "source_ids": [
             "catalogue-jp-index",
             "catalogue-jp-3-6",
@@ -39570,7 +39559,7 @@
         {
           "date": "2026-07-23",
           "type": "guidance",
-          "title": "Guide to Safety Evaluation Perspectives for AI Robotics",
+          "title": "AIロボティクスに関するセーフティ評価観点ガイド",
           "source_ids": [
             "catalogue-jp-index",
             "catalogue-jp-1-0"
@@ -39588,7 +39577,7 @@
         {
           "date": "2026-10-02",
           "type": "evaluation",
-          "title": "AI Experiment Notes: Cyber Capability Evaluation of Claude Opus 4.8 Using ExploitBench",
+          "title": "AI検証ノート：ExploitBenchによるClaude Opus 4.8のサイバー能力評価 ～事例分析の重要性について～",
           "source_ids": [
             "jp-aisi-note-exploitbench-2026",
             "r3-jp-activity-index"
@@ -39606,7 +39595,7 @@
         {
           "date": "2026-10-02",
           "type": "evaluation",
-          "title": "AI Experiment Notes: The Proliferation of Advanced AI Cyber Capabilities to Open Models",
+          "title": "AI検証ノート：高度なAIサイバー能力のオープンモデルへの拡がり",
           "source_ids": [
             "jp-aisi-note-open-models-2026",
             "r3-jp-activity-index"
@@ -39624,7 +39613,7 @@
         {
           "date": "2026-07-08",
           "type": "evaluation",
-          "title": "AI Experiment Notes: AI Models Differ in the Vulnerabilities They Find!",
+          "title": "AI検証ノート：AIが見つける脆弱性に違い！",
           "source_ids": [
             "jp-aisi-note-vulnerabilities-2026",
             "r3-jp-activity-index"
@@ -39642,7 +39631,7 @@
         {
           "date": "2026-01-09",
           "type": "guidance",
-          "title": "AI Incident Response Approach Book (AI-IRS)",
+          "title": "AIインシデントレスポンス・アプローチブック",
           "source_ids": [
             "jp-aisi-ai-irs-book-2026",
             "jp-aisi-ai-irs-2026",
@@ -39661,8 +39650,9 @@
         {
           "date": "2026-10-30",
           "type": "evaluation",
-          "title": "AI Experiment Notes: How the Cyber Capabilities of Open-Weight AI Models Are Changing (What the GLM-5.3 Evaluation Means for Vulnerability Management)",
+          "title": "AI Evaluation Note: Advances in the Cyber Capabilities of Open-Weight AI Models and Implications for Vulnerability Management",
           "source_ids": [
+            "jp-aisi-note-glm-en-pdf-2026",
             "jp-aisi-note-glm-2026",
             "jp-aisi-note-glm-pdf-2026"
           ],
@@ -78986,7 +78976,7 @@
       "id": "catalogue-jp-6-0",
       "url": "https://aisi.go.jp/assets/pdf/conformity_assessment_swg_report_ja.pdf",
       "title": "適合性評価サブワーキンググループ（適合性評価SWG）2025年度活動報告書",
-      "title_en": "Conformity Assessment Sub-Working Group (Conformity Assessment SWG) FY 2025 activity report",
+      "title_en": "FY 2025 Conformity Assessment Sub-Working Group Activity Report",
       "publisher": "Japan AI Safety Institute",
       "type": "primary",
       "accessed": "2026-10-17",
@@ -79150,7 +79140,7 @@
       "id": "catalogue-jp-8-1",
       "url": "https://aisi.go.jp/assets/pdf/20260415_data_quality_swg_report_ja.pdf",
       "title": "データ品質サブワーキンググループ（データ品質SWG）2025年度活動報告書",
-      "title_en": "Data Quality Sub-Working Group (Data Quality SWG) FY 2025 activity report",
+      "title_en": "FY 2025 Data Quality Sub-Working Group Activity Report",
       "publisher": "Japan AI Safety Institute",
       "type": "primary",
       "accessed": "2026-10-17",
@@ -79231,8 +79221,8 @@
     {
       "id": "catalogue-jp-8-3",
       "url": "https://aisi.go.jp/assets/file/20260415_data_quality_swg_report_gazette_data.zip",
-      "title": "検証で利用した官報データ",
-      "title_en": "Official Gazette data used in the verification",
+      "title": "官報法令改正条文データセット",
+      "title_en": "Dataset of legal amendment provisions from the Official Gazette",
       "publisher": "Japan AI Safety Institute",
       "type": "primary",
       "accessed": "2026-10-17",
@@ -96703,7 +96693,7 @@
     {
       "id": "r3-jp-multilingual-full-report-notice",
       "url": "https://aisi.go.jp/activity/activity_international/250718/",
-      "title": "共同テスト演習の評価レポートが公表されました。 Evaluation reports for the 2nd and 3rd joint testing exercise has been published.",
+      "title": "共同テスト演習の評価レポートが公表されました。",
       "publisher": "Japan AI Safety Institute",
       "type": "primary",
       "language": "ja",
@@ -96730,7 +96720,7 @@
       ],
       "origin": "JP",
       "published": "2025-07-18",
-      "title_en": "Evaluation reports for the second and third joint testing exercises have been published.",
+      "title_en": "Evaluation reports for the 2nd and 3rd joint testing exercise has been published.",
       "output_role": "context",
       "snapshot": {
         "retrieved": "2026-10-17T14:04:19.677261+00:00",
@@ -119389,7 +119379,7 @@
     {
       "id": "jp-aisi-ai-irs-book-2026",
       "url": "https://aisi.go.jp/assets/pdf/ai-irs_v1.0_ja.pdf",
-      "title": "AI インシデントレスポンス・アプローチブック",
+      "title": "AIインシデントレスポンス・アプローチブック",
       "title_en": "AI Incident Response Approach Book",
       "publisher": "Japan AI Safety Institute",
       "type": "primary",
@@ -123325,8 +123315,8 @@
     {
       "id": "jp-aisi-note-glm-pdf-2026",
       "url": "https://aisi.go.jp/assets/pdf/AIEvalNotes_20261030.ja.pdf",
-      "title": "AI検証ノート：オープンウェイトモデルの AI サイバー能力の高度化と脆弱性対策への示唆",
-      "title_en": "AI Experiment Notes: Advancing AI Cyber Capabilities of Open-Weight Models and Implications for Vulnerability Countermeasures",
+      "title": "AI検証ノート：オープンウェイトモデルのAIサイバー能力の高度化と脆弱性対策への示唆",
+      "title_en": "AI Evaluation Note: Advances in the Cyber Capabilities of Open-Weight AI Models and Implications for Vulnerability Management",
       "publisher": "Japan AI Safety Institute",
       "type": "primary",
       "published": "2026-10-30",
@@ -123391,6 +123381,24 @@
             ]
           ],
           "accessed": "2026-11-07"
+        },
+        {
+          "text": "オープンウェイトモデルの AI サイバー能力の 高度化と脆弱性対策への示唆",
+          "gloss": "Advances in the cyber capabilities of open-weight AI models and implications for vulnerability management",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "glm-5-3-cyber-capabilities"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-13"
         }
       ],
       "accessed": "2026-11-07",
@@ -123398,6 +123406,85 @@
         "retrieved": "2026-11-07T23:46:22Z",
         "sha256": "81f1b0b101adab932f7bf3368680ea7d44a1895b937a86179fc12c5c1999c79f",
         "text_sha256": "8ec51a9aa1b3dd59d1b92bc877399f22e0962bd55664892df2438199619b6830",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-aisi-note-glm-en-pdf-2026",
+      "url": "https://aisi.go.jp/assets/pdf/AIEvalNotes_20261030.en.pdf",
+      "title": "AI Evaluation Note: Advances in the Cyber Capabilities of Open-Weight AI Models and Implications for Vulnerability Management",
+      "publisher": "Japan AI Safety Institute",
+      "type": "primary",
+      "published": "2026-10-30",
+      "language": "en",
+      "origin": "JP",
+      "output_role": "document",
+      "output_lineage": "glm-5-3-cyber-capabilities",
+      "accessed": "2026-12-13",
+      "excerpts": [
+        {
+          "text": "AI Evaluation Note Advances in the Cyber Capabilities of Open-Weight AI Models and Implications for Vulnerability Management",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "glm-5-3-cyber-capabilities"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "October 30, 2026 AI Safety Institute",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "glm-5-3-cyber-capabilities"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "glm-5-3-cyber-capabilities"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "glm-5-3-cyber-capabilities"
+              },
+              "credit",
+              "institute_id"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-13T22:22:51Z",
+        "sha256": "7dd5468b2b6faafed96cb450c17ca199c6fc1ec15907baa6d91143880458590f",
+        "text_sha256": "b2dc6c15b61cf88d3813b1a5a1ed7b5fdd77f6c70fa21f2045a9f2972dedecd3",
         "text_scheme": 1
       }
     },
@@ -128104,31 +128191,6 @@
       "origin": "US",
       "archive_url": "http://web.archive.org/web/20261029085646/https://openai.com/index/openai-nask-ai-safety-security-partnership/",
       "access_note": "The live page answered automated requests with a challenge page; the quotation is from the archived copy of 29 October 2026.",
-      "excerpts": [
-        {
-          "text": "Through the agreement, NASK’s AI Safety Research Center – serving as the Polish Artificial Intelligence Safety Institute (AISI) – and OpenAI will collaborate on AI safety research, exploring ways to evaluate increasingly capable AI systems",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "PL"
-              },
-              "claims",
-              {
-                "id": "claims-08ccc4a1892a4e9983acae3e461d8806"
-              },
-              "text"
-            ]
-          ],
-          "anchors": [
-            {
-              "text": "OpenAI and Poland’s NASK National Research Institute have signed an agreement to explore collaboration on AI safety, security and technical research.",
-              "kind": "definition"
-            }
-          ],
-          "accessed": "2026-11-10"
-        }
-      ],
       "snapshot": {
         "retrieved": "2026-11-10T19:46:15Z",
         "sha256": "e5c6390fb9a65e2fd8b4d7e77dfaa0f2de1ca04041a326e51d461939b357b316",
@@ -141425,6 +141487,64 @@
             ]
           ],
           "accessed": "2026-12-13"
+        },
+        {
+          "text": "TrackLLM, a public observatory of model changes.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "trackllm-2026"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "trackllm-2026"
+              },
+              "credit",
+              "institute_id"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "PANAME, an open-source library developed with CNIL to check whether models leak personal data.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "paname-2026"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "paname-2026"
+              },
+              "credit",
+              "institute_id"
+            ]
+          ],
+          "accessed": "2026-12-13"
         }
       ],
       "origin": "FR",
@@ -141719,6 +141839,18 @@
                 "lineage": "ctf-evaluation-2026"
               },
               "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "ctf-evaluation-2026"
+              },
+              "credit",
+              "institute_id"
             ]
           ],
           "accessed": "2026-12-13"
@@ -141889,6 +142021,35 @@
             ]
           ],
           "accessed": "2026-12-13"
+        },
+        {
+          "text": "This research contributes to France’s broader ambition, pursued through its National Institute for AI Evaluation and Safety (INESIA), to develop an independent, scientifically grounded national capacity to evaluate advanced AI systems",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "narratives-audit-2026"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "narratives-audit-2026"
+              },
+              "credit",
+              "institute_id"
+            ]
+          ],
+          "accessed": "2026-12-13"
         }
       ],
       "origin": "FR",
@@ -141941,6 +142102,18 @@
                 "lineage": "refusal-line-2026"
               },
               "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "refusal-line-2026"
+              },
+              "credit",
+              "institute_id"
             ]
           ],
           "accessed": "2026-12-13"
