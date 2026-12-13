@@ -296,7 +296,9 @@ a.ico::before { position: static; transform: none; min-height: 0; }
 .loading { color: var(--muted); }
 .small { font: var(--type-meta); color: var(--muted); }
 .budget-amount, .value-line, .qualifiers, .related-funding-item, .record-notes { display: block; }
-.budget-sum .budget-amount { display: inline; } /* a one-off Budget (display.budget_lead): the sum leads the muted line beneath (owner, 10 Dec 2026) */
+.budget-sum .budget-amount { display: inline; } /* a one-off Budget (display.budget_lead): the sum leads the muted lines beneath (owner, 10 Dec 2026) */
+.budget-sum > .meta-item:has(+ .sep-gap) { display: block; } /* the sum and each qualifier take their own line, so no line of this narrow cell ends with a dot; the last keeps its citation beside it */
+.budget-sum > .sep-gap, .budget-sum > .meta-item:has(+ .sep-gap)::after { display: none; }
 .funding-record > .source-statement { margin-block: var(--gap-row); }
 .label { font: var(--type-meta); color: var(--muted); } /* one label style: muted meta, no colon */
 .skip { position: absolute; left: var(--sp-4); top: calc(-1 * var(--sp-11)); z-index: 100; background: var(--paper); padding: var(--sp-3); }
@@ -1099,6 +1101,9 @@ html[data-prerendered] :is(.scroll, .fn-scroll).fits thead { position: static; }
 .card .top > .state-open + .state-dl { margin-left: 0; }
 .card .top > .state-open { display: inline-flex; align-items: center; min-height: var(--hit); margin-block: calc((var(--size-label) * var(--leading-label) - var(--hit)) / 2); flex-shrink: 0; white-space: nowrap; font: var(--type-meta); color: var(--muted); }
 .card .top > .state-open:is(:hover, :focus-visible) { color: var(--ink); }
+.card-page { margin: var(--sp-3) 0 0; font: var(--type-meta); } /* a folded card's page link: the full card head's quiet "Open page", a row's distance under the finding */
+.card-page > a { display: inline-flex; align-items: center; min-height: var(--hit); color: var(--muted); }
+.card-page > a:is(:hover, :focus-visible) { color: var(--ink); }
 .section-foot, .card.mini > .foot { position: relative; display: block; min-height: var(--hit); } /* the action reserves only the summary line; opened bodies span the shell */
 .card.mini > .foot > .state-dl { position: absolute; top: 0; right: 0; }
 .card.mini > .foot > :not(.state-dl) { min-width: 0; }
@@ -2459,7 +2464,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // year, never as a yearly figure (display.py budget_lead; dataset.method one-off-amounts).
   // Why a shown Budget has no bar, one set of words for the figures note and the Funding chart's Not compared line, keyed
   // by display.budget_not_compared: [singular with its article, plural] (sweep finding 8).
-  var NOT_COMPARED_WORDS = { one_off: ["a one-off amount", "one-off amounts"], no_rate: ["an amount without a euro rate", "amounts without a euro rate"], proposal: ["a proposal", "proposals"], other: ["an amount for another period", "amounts for other periods"] };
+  var NOT_COMPARED_WORDS = { one_off: ["an amount with no yearly figure", "amounts with no yearly figure", "no yearly figure"], no_rate: ["an amount without a euro rate", "amounts without a euro rate"], proposal: ["a proposal", "proposals"], other: ["an amount for another period", "amounts for other periods"] };
   function budgetText(fu, inst) { return (inst.display.budget_lead ? inst.display.budget_lead + ": " : "") + [shownAmount(fu, fu.display.value)].concat(fu.display.qualifiers).join("; "); } // the table's text copy keeps the sum and all its qualifiers
   function budgetValue(fu, inst) {
     var box = el("span", "budget-value"), qualifiers = confTerms(fu.display.cell_qualifiers); box.dataset.fundingId = fu.id; // at most two (display.py cell_qualifiers); the opened record has them all
@@ -5168,7 +5173,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       if (kind === "budget") {
         // The cell's rule (display.py budget_not_compared); a compared record without a scaled amount has no reason there.
         var reason = i.display.budget_not_compared || (record.currency !== "EUR" && !RATES[record.currency] ? "no_rate" : "other");
-        return NOT_COMPARED_WORDS[reason][0].replace(/^an? /, ""); // the figures note's words, without the article
+        return NOT_COMPARED_WORDS[reason][2] || NOT_COMPARED_WORDS[reason][0].replace(/^an? /, ""); // the figures note's words, without the article; a one-off amount reads as its cell does (owner, 13 Dec 2026)
       }
       if (record.total != null) return "undated total";
       if (record.technical != null) return "technical staff";

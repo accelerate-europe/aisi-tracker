@@ -34,9 +34,9 @@ const J={CA:{id:'CA',name:'Canada'},FR:{id:'FR',name:'France'},JP:{id:'JP',name:
 const entries=Object.keys(J).map(id=>({institute:{id:id.toLowerCase(),jurisdiction_id:id}}));
 """ + helper + """
 const missing=fundNamesLine('missing',entries.slice(0,2));
-const other=fundNamesLine('other',[{...entries[2],words:'one-off amount'}]);
+const other=fundNamesLine('other',[{...entries[2],words:'no yearly figure'}]);
 assert.equal(missing.textContent,'Not published: Canada, France');
-assert.equal(other.textContent,'Not compared: Japan (one-off amount)');
+assert.equal(other.textContent,'Not compared: Japan (no yearly figure)');
 for(const line of [missing,other]) {
   assert.equal(line.tag,'div'); assert(line.className.includes('inline-links'));
   const names=line.children.filter(n=>n.tag!=='#text');
@@ -49,7 +49,7 @@ for(const line of [missing,other]) {
     assert(reason.every(n=>n.tag==='#text'));
   }
 }
-assert.equal(other.children[0].children[1].textContent,' (one-off amount)');
+assert.equal(other.children[0].children[1].textContent,' (no yearly figure)');
 """)
 
 
@@ -97,7 +97,7 @@ def test_funding_coverage_reads_bars_and_plain_names_but_rejects_lost_or_repeate
     html = '<div id="fund-rows">' + ''.join(
         f'<div class="fund-list" data-kind="{kind}"><button class="fund-row" data-institute="gb"></button>'
         '<div class="fund-missing-line inline-links">Not published: <span class="fund-name" data-institute="ca"><a href="#c-ca">Canada</a></span></div>'
-        '<div class="fund-other"><div class="fund-other-line inline-links">Not compared: <span class="fund-name" data-institute="jp"><a href="#c-jp">Japan</a> (one-off amount)</span></div></div>'
+        '<div class="fund-other"><div class="fund-other-line inline-links">Not compared: <span class="fund-name" data-institute="jp"><a href="#c-jp">Japan</a> (no yearly figure)</span></div></div>'
         '<details class="fund-detail" data-institute="gb"><summary>Records</summary></details>'
         '<span class="fund-name" data-institute="hidden" hidden></span></div>'
         for kind in ("budget", "staff")) + '</div>'

@@ -3721,7 +3721,7 @@ FIGURES_PUBLISHED = "Published by {n} of the {counted} established state institu
 FIGURES_LEFT_ONE = " {names}'s budget is {reason}, so it is not compared."
 FIGURES_LEFT_MANY = " The budgets of {names} are {reasons}, so they are not compared."
 FIGURES_LEFT_MIXED = " The budgets of {names} are not compared."
-FIGURES_REASONS = {"proposal": ("a proposal", "proposals"), "one_off": ("a one-off amount", "one-off amounts"), "no_rate": ("an amount without a euro rate", "amounts without a euro rate"), "other": ("an amount for another period", "amounts for other periods")}
+FIGURES_REASONS = {"proposal": ("a proposal", "proposals"), "one_off": ("an amount with no yearly figure", "amounts with no yearly figure", "no yearly figure"), "no_rate": ("an amount without a euro rate", "amounts without a euro rate"), "other": ("an amount for another period", "amounts for other periods")}
 FIGURE_BOUND_WORDS = re.compile(r"~|\b(up to|at least|about|nearly|more than|less than)\b", re.I)
 
 
@@ -11179,7 +11179,8 @@ def check_funding_outside(html, data: dict, *, saved: bool = False) -> list[str]
                 iid = str(name.get("data-institute"))
                 record = next((r for r in by_id.get(iid, {}).get("funding", []) if r["id"] == EXPECTED_BUDGET_IDS.get(iid)), {})
                 # The figures note's words, without the article: one wording for both (sweep finding 8).
-                words = re.sub(r"^an? ", "", FIGURES_REASONS[expected_not_compared(record, data)][0]) if kind == "budget" and record else None
+                reason = FIGURES_REASONS[expected_not_compared(record, data)] if kind == "budget" and record else None
+                words = (reason[2] if len(reason) > 2 else re.sub(r"^an? ", "", reason[0])) if reason else None
                 if words and f"({words})" not in name.get_text():
                     errors.append(f"{iid}: Not compared must give the reason {words!r}, as the figures note does")
     errors += funding_coverage_errors(coverage, data)

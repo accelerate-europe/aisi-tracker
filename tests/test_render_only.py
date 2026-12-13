@@ -1044,12 +1044,12 @@ PUBLISHED = ("Published by 2 of the {n} established state institutes: Alpha €9
     "institutes,note",
     [
         ([compared("AA", "Alpha"), compared("BB", "Beta")], PUBLISHED.format(n=2)),
-        ([compared("AA", "Alpha"), compared("BB", "Beta"), leftover("JP", "Japan")], PUBLISHED.format(n=3) + " Japan's budget is a one-off amount, so it is not compared."),
+        ([compared("AA", "Alpha"), compared("BB", "Beta"), leftover("JP", "Japan")], PUBLISHED.format(n=3) + " Japan's budget is an amount with no yearly figure, so it is not compared."),
         ([compared("AA", "Alpha"), compared("BB", "Beta"), leftover("GB", "United Kingdom", kind="annual", commitment="proposed")], PUBLISHED.format(n=3) + " UK's budget is a proposal, so it is not compared."),
         # A one-off proposal is a one-off amount first, as its cell reads No yearly figure.
-        ([compared("AA", "Alpha"), compared("BB", "Beta"), leftover("KE", "Kenya", commitment="proposed")], PUBLISHED.format(n=3) + " Kenya's budget is a one-off amount, so it is not compared."),
+        ([compared("AA", "Alpha"), compared("BB", "Beta"), leftover("KE", "Kenya", commitment="proposed")], PUBLISHED.format(n=3) + " Kenya's budget is an amount with no yearly figure, so it is not compared."),
         ([compared("AA", "Alpha"), compared("BB", "Beta"), leftover("JP", "Japan"), leftover("KR", "South Korea"), leftover("NO", "Norway")],
-         PUBLISHED.format(n=5) + " The budgets of Japan, Korea and Norway are one-off amounts, so they are not compared."),
+         PUBLISHED.format(n=5) + " The budgets of Japan, Korea and Norway are amounts with no yearly figure, so they are not compared."),
         ([compared("AA", "Alpha"), compared("BB", "Beta"), leftover("JP", "Japan"), leftover("SE", "Sweden", kind="annual", commitment="proposed")],
          PUBLISHED.format(n=4) + " The budgets of Japan and Sweden are not compared."),
         ([compared("AA", "Alpha"), compared("BB", "Beta"), leftover("JP", "Japan"), leftover("FI", "Finland", kind="annual")],
