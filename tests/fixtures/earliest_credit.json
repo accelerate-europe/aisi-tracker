@@ -208,10 +208,10 @@
     },
     {
       "institute_id": "de-aisi",
-      "lineage": "hoher-reifegrad-von-agentic-offensive-frameworks",
+      "lineage": "bsi-ki-sicherheitsthemen-2026-08",
       "source_ids": [
-        "de-bsi-agentic-offensive-2026",
-        "de-bsi-agentic-release-2026"
+        "de-bsi-aisi",
+        "de-bsi-ki-themen-2026-08"
       ]
     },
     {
