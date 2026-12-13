@@ -15,7 +15,8 @@ SAVED_WORDMARK = WORDMARK_HTML.replace("<a ", '<a aria-describedby="opens-new-ta
 @pytest.fixture
 def built_state(tmp_path):
     data = {"dataset": {"version": "2.0.0"}, "jurisdictions": [
-        {"id": "GB", "name": "United Kingdom", "status": "established", "institute_id": "gb-aisi"},
+        {"id": "GB", "name": "United Kingdom", "status": "established", "institute_id": "gb-aisi",
+         "check": {"last_checked": "2026-10-16", "last_checked_basis": "historical_upper_bound", "method": "individual"}},
     ]}
     name = agent_files.state_page("GB")
     path = tmp_path / name
@@ -49,7 +50,7 @@ def built_state(tmp_path):
       <h1 id="state-name">United Kingdom<span class="vh">: Established</span><i class="sw st-established"><svg><circle class="status-fill"></circle></svg></i></h1>
       <div class="state-head" id="c-gb"><p class="state-status">Established 2 Nov 2023</p><div class="state-key"><div class="row">Institute</div></div></div></header>
       <main><div class="measure"><section class="state-section" id="record"><h2>Record</h2><article class="card"><a href="#c-gb">Record</a></article></section>
-      <section class="state-section" id="sources"><h2>Sources</h2><div class="state-sources"><div class="how" id="how"><p>How we checked</p><p>Last full check on or before 16 Oct 2026.</p></div></div></section>
+      <section class="state-section" id="sources"><h2>Sources</h2><div class="state-sources"><div class="how" id="how"><p>How we checked</p><p class="running-text">Last full check on or before 16 Oct 2026.</p></div></div></section>
       <section class="state-section" id="cite-section"><h2>Cite</h2><p class="cite running-text" id="cite">Citation. <a href="https://doi.org/10.5281/zenodo.123456">DOI</a></p>
       <p class="state-actions"><a href="{api}" download>Download this record (JSON)</a>
       <a href="mailto:editor@example.org">Suggest a correction</a>
@@ -97,6 +98,28 @@ def test_state_page_requires_ae_wordmark_links(built_state, region, change):
 
 def test_state_pages_pass(built_state):
     dist, data, _ = built_state
+    assert check_page.check_state_pages(dist, data) == []
+
+
+@pytest.mark.parametrize("before, after", [
+    ("on or before 16 Oct 2026.", "on 16 Oct 2026."),  # an upper bound said as the day of a check
+    ("on or before 16 Oct 2026.", "on or before 1 Oct 2026."),  # not the record's date
+    ("on or before 16 Oct 2026.", "on or before 16 Oct 2026.</p><p>Next\u00a0check by 16 Jan 2027."),
+])
+def test_state_page_check_date_wording(built_state, before, after):
+    dist, data, path = built_state
+    path.write_text(path.read_text(encoding="utf-8").replace(before, after), encoding="utf-8")
+    assert check_page.check_state_pages(dist, data)
+    # A recorded full check is said "on" its day.
+    data["jurisdictions"][0]["check"]["last_checked_basis"] = "recorded_full_check"
+    assert bool(check_page.check_state_pages(dist, data)) == ("on 16 Oct 2026." != after)
+
+
+def test_state_page_broad_search_is_always_an_upper_bound(built_state):
+    dist, data, path = built_state
+    data["jurisdictions"][0]["check"].update(method="broad_search", last_checked_basis="recorded_full_check")
+    assert check_page.check_state_pages(dist, data)
+    path.write_text(path.read_text(encoding="utf-8").replace("Last full check on or before", "Covered by a search across many states on or before"), encoding="utf-8")
     assert check_page.check_state_pages(dist, data) == []
 
 

@@ -15252,6 +15252,19 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
             problem("Cite must not repeat the check dates")
         if len(soup.select("header .state-head > .state-checkline")) != (0 if record.get("institute_id") else 1):
             problem("a state without an institute record needs one check line in its head, and a state with one has none")
+        # The owner's wording rule of 13 Dec 2026: the head line and the note's first line give the record's check date,
+        # "on or before" it unless a full check is recorded on it, and no drawn page says when the next check is.
+        check = record["check"]
+        broad = check.get("method") == "broad_search"  # a search across many states is always an upper bound
+        day = ("on " if check.get("last_checked_basis") == "recorded_full_check" and not broad else "on or before ") + expected_date(check["last_checked"])
+        said = [(" ".join(node.get_text(" ").split()), opening) for selector, opening in (
+            ("header .state-head > .state-checkline", "Multi-state search " if broad else "Last full check "),
+            ("main #how > p.running-text", "Covered by a search across many states " if broad else "Last full check "),
+        ) for node in soup.select(selector)[:1]]
+        if any(re.match(re.escape(opening + day) + r"(?!\d)", text) is None for text, opening in said) or len(said) < (1 if record.get("institute_id") else 2):
+            problem(f"the head's check line and the first line of How we checked must each open with the check date, {day!r}")
+        if "Next check" in " ".join(soup.get_text(" ").split()):
+            problem("a state page never says when the next check is")
         code = record["id"].lower()
         if len(soup.find_all(id=f"c-{code}")) != 1:
             problem(f"expected one #c-{code} record")
