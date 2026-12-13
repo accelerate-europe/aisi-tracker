@@ -89,6 +89,46 @@
       ]
     },
     {
+      "institute_id": "fr-inesia",
+      "lineage": "ctf-evaluation-2026",
+      "source_ids": [
+        "fr-sgdsn-overview-report-2026",
+        "fr-sgdsn-inesia-day-2026-12"
+      ]
+    },
+    {
+      "institute_id": "fr-inesia",
+      "lineage": "narratives-audit-2026",
+      "source_ids": [
+        "fr-sgdsn-overview-report-2026",
+        "fr-sgdsn-inesia-day-2026-12"
+      ]
+    },
+    {
+      "institute_id": "fr-inesia",
+      "lineage": "refusal-line-2026",
+      "source_ids": [
+        "fr-sgdsn-overview-report-2026",
+        "fr-sgdsn-inesia-day-2026-12"
+      ]
+    },
+    {
+      "institute_id": "fr-inesia",
+      "lineage": "trackllm-2026",
+      "source_ids": [
+        "fr-sgdsn-overview-report-2026",
+        "fr-sgdsn-inesia-day-2026-12"
+      ]
+    },
+    {
+      "institute_id": "fr-inesia",
+      "lineage": "paname-2026",
+      "source_ids": [
+        "fr-sgdsn-overview-report-2026",
+        "fr-sgdsn-inesia-day-2026-12"
+      ]
+    },
+    {
       "institute_id": "ca-caisi",
       "lineage": "network-multilingual-2025",
       "source_ids": [

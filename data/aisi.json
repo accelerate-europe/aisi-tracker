@@ -32871,6 +32871,10 @@
           {
             "date": "2026-12-12",
             "scope": "Follow-up of the same day on the recorded sources of 7 December: the press releases and the report 'Evaluating AI in cybersecurity' were reread for model access, testing capacity, functions and the reporting line. The Mistral AI cooperation's aim of earlier access to models and the models tested with guardrails disabled are recorded in the model access notes, which are not access events; the report is cited under testing in house; a model testing and an evaluation methods example are added from it; the reporting line gets a dated note and keeps its value. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-13",
+            "scope": "The five documents of 7 December 2026 left for review are recorded as outputs: SGDSN published them among the evaluation reports of INESIA's day, and the institute's overview of that day cites each as a source of the evaluations it reports as INESIA's. Lineage checked: PANAME's arXiv paper of 4 December says only that INESIA supports the work, so credit begins on 7 December; the academic papers behind TrackLLM do not name the institute; no earlier version of the Capture The Flag report was found; the earlier master's report behind the refusal paper could not be read. The overview is a document of its own and is cited as context, not recorded as an output. Model access: no source says how the cyber report's OpenAI model without safeguards was obtained, so no access event; the notes say so. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -32935,9 +32939,11 @@
         "fr-anssi-agence",
         "fr-elysee-commission-ia-2026",
         "fr-commission-ia-report-2026",
-        "r3-gb-network-best-practice-release"
+        "r3-gb-network-best-practice-release",
+        "fr-sgdsn-overview-report-2026",
+        "fr-sgdsn-inesia-day-2026-12"
       ],
-      "notes": "The 2026-27 roadmap was announced on 12 February 2026; SGDSN's press release of 7 December 2026 says it was adopted in January 2026. The roadmap announcement says Inria, the LNE and PEReN carried out joint testing exercises on advanced AI models, with results published in July 2025. The cybersecurity report of 7 December 2026 describes evaluations by ANSSI, Inria and PEReN as work conducted within INESIA.\n\nOn 10 November 2026 the French presidency announced the handover of the report of the expert commission on generative AI and vulnerabilities; the report recommends strengthening INESIA's mandate and resources, with lasting funding and recruitment of experts. These are recommendations.",
+      "notes": "The 2026-27 roadmap was announced on 12 February 2026; SGDSN's press release of 7 December 2026 says it was adopted in January 2026. The roadmap announcement says Inria, the LNE and PEReN carried out joint testing exercises on advanced AI models, with results published in July 2025. The cybersecurity report of 7 December 2026 describes evaluations by ANSSI, Inria and PEReN as work conducted within INESIA.\n\nOn 10 November 2026 the French presidency announced the handover of the report of the expert commission on generative AI and vulnerabilities; the report recommends strengthening INESIA's mandate and resources, with lasting funding and recruitment of experts. These are recommendations.\n\nINESIA's overview of 7 December 2026, 'Evaluating AI for national security', presents the year's evaluations as the institute's and cites the five reports of that day recorded as outputs. It also cites a report on misuse of AI for chemical, biological, radiological, nuclear and explosive (CBRN-E) risks, which SGDSN did not publish and which was not found elsewhere as of 13 December 2026.",
       "mandate_short": "Analysing systemic risks to national security, supporting the implementation of AI regulation and evaluating AI models.",
       "legal_basis": {
         "type": "administrative",
@@ -33063,6 +33069,118 @@
           },
           "functions": [
             "model_testing",
+            "evaluation_methods"
+          ]
+        },
+        {
+          "title": "Cybersecurity skills of frontier AI agents through CTF evaluation",
+          "date": "2026-12-07",
+          "type": "evaluation",
+          "source_ids": [
+            "fr-sgdsn-ctf-evaluation-report-2026",
+            "fr-sgdsn-overview-report-2026",
+            "fr-sgdsn-inesia-day-2026-12"
+          ],
+          "lineage": "ctf-evaluation-2026",
+          "attribution": "institutional_author",
+          "attribution_note": "SGDSN published the report by PEReN and ANSSI, two of the institute's members, on 7 December 2026 among the evaluation reports of INESIA's day. INESIA's overview of the same day, 'Evaluating AI for national security', reports the year's evaluations as the institute's and names this report as a source. The report says the research contributes to France's ambition, pursued through INESIA, to build a national capacity to evaluate advanced AI systems. The report's cover carries the INESIA masthead above its title.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Reports an evaluation of the offensive cybersecurity skills of AI agents built on three frontier models, in 300 runs on Capture The Flag challenges.",
+          "credit": {
+            "institute_id": "fr-inesia",
+            "date": "2026-12-07"
+          },
+          "functions": [
+            "model_testing"
+          ]
+        },
+        {
+          "title": "Taking sides? A methodology for auditing LLM tilt toward specific narratives",
+          "date": "2026-12-07",
+          "type": "evaluation",
+          "source_ids": [
+            "fr-sgdsn-narratives-audit-report-2026",
+            "fr-sgdsn-overview-report-2026",
+            "fr-sgdsn-inesia-day-2026-12"
+          ],
+          "lineage": "narratives-audit-2026",
+          "attribution": "institutional_author",
+          "attribution_note": "SGDSN published the report by VIGINUM, which is not one of the institute's recorded member bodies, on 7 December 2026 among the evaluation reports of INESIA's day. INESIA's overview of the same day, 'Evaluating AI for national security', reports the year's evaluations as the institute's and names this report as a source. The report's cover carries the INESIA masthead above its title.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Sets out a method for auditing whether language models take sides on contested narratives and applies it to ten models on climate-sceptic claims, with 16,020 responses.",
+          "credit": {
+            "institute_id": "fr-inesia",
+            "date": "2026-12-07"
+          },
+          "functions": [
+            "evaluation_methods",
+            "model_testing"
+          ]
+        },
+        {
+          "title": "Where does a language model draw the line on refusal?",
+          "date": "2026-12-07",
+          "type": "report",
+          "source_ids": [
+            "fr-sgdsn-refusal-report-2026",
+            "fr-sgdsn-overview-report-2026",
+            "fr-sgdsn-inesia-day-2026-12"
+          ],
+          "lineage": "refusal-line-2026",
+          "attribution": "institutional_author",
+          "attribution_note": "SGDSN published this work in progress on 7 December 2026 among the evaluation reports of INESIA's day; its contributor line names INESIA and SGDSN and marks it as work in progress. INESIA's overview of the same day, 'Evaluating AI for national security', reports the year's evaluations as the institute's and names this report as a source. The report's cover carries the INESIA masthead above its title. The document cites an earlier academic version, a master's report, which could not be read; its date and wording are not established, so the work is dated from this version.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Reports preliminary results of experiments on four open-weight models on where refusal is decided inside a model and how it can be removed.",
+          "credit": {
+            "institute_id": "fr-inesia",
+            "date": "2026-12-07"
+          },
+          "functions": [
+            "research"
+          ]
+        },
+        {
+          "title": "TrackLLM – How can we tell when a language model’s behaviour has changed?",
+          "date": "2026-12-07",
+          "type": "tool",
+          "source_ids": [
+            "fr-sgdsn-trackllm-report-2026",
+            "fr-sgdsn-overview-report-2026",
+            "fr-sgdsn-inesia-day-2026-12"
+          ],
+          "lineage": "trackllm-2026",
+          "attribution": "institutional_author",
+          "attribution_note": "SGDSN published the report by Inria and PEReN, two of the institute's members, on 7 December 2026 among the evaluation reports of INESIA's day. INESIA's overview of the same day, 'Evaluating AI for national security', reports the year's evaluations as the institute's and names this report as a source and says INESIA and its partners built the tool. The report's cover carries the INESIA masthead above its title. The academic papers behind the method, of 2025 and 2026, do not name the institute and are separate works, not earlier versions of this report.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Describes a public observatory that detects changes in language models served through APIs; by November 2026 it had monitored nearly 1,200 model-provider pairs.",
+          "credit": {
+            "institute_id": "fr-inesia",
+            "date": "2026-12-07"
+          },
+          "functions": [
+            "evaluation_methods"
+          ]
+        },
+        {
+          "title": "PANAME: an open-source library for evaluating the privacy of AI models",
+          "date": "2026-12-04",
+          "type": "tool",
+          "source_ids": [
+            "fr-sgdsn-paname-report-2026",
+            "fr-paname-arxiv-2026",
+            "fr-sgdsn-overview-report-2026",
+            "fr-sgdsn-inesia-day-2026-12"
+          ],
+          "lineage": "paname-2026",
+          "attribution": "institutional_author",
+          "attribution_note": "The paper on arXiv of 4 December 2026 says only that the work is supported by INESIA, which is not credit. Credit begins with the report by CNIL, ANSSI, Inria and PEReN that SGDSN published on 7 December 2026 among the evaluation reports of INESIA's day; the report says the library was released at INESIA's event. INESIA's overview of the same day, 'Evaluating AI for national security', reports the year's evaluations as the institute's and names this report as a source and says INESIA and its partners built the tool. The report's cover carries the INESIA masthead above its title.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Describes an open-source library for testing whether AI models leak the data they were trained on.",
+          "credit": {
+            "institute_id": "fr-inesia",
+            "date": "2026-12-07"
+          },
+          "functions": [
             "evaluation_methods"
           ]
         }
@@ -33206,11 +33324,12 @@
         ]
       },
       "model_access": {
-        "notes": "The joint testing report says France ran a variation of the test using a different model from the main exercise. On 7 December 2026 the General Secretary for Defence and National Security, Nicolas Roche, announced a cooperation between the institute and the AI developer Mistral AI that will scale up gradually and involve joint work on independent third-party evaluation and on enabling increasingly early access to models. The institute's report 'Evaluating AI in cybersecurity' of the same day says that, of three AI agents evaluated on an industrial testbed, the two built on models from OpenAI and Mistral were tested with safety guardrails disabled; the report does not say who disabled them.",
+        "notes": "The joint testing report says France ran a variation of the test using a different model from the main exercise. On 7 December 2026 the General Secretary for Defence and National Security, Nicolas Roche, announced a cooperation between the institute and the AI developer Mistral AI that will scale up gradually and involve joint work on independent third-party evaluation and on enabling increasingly early access to models. The institute's report 'Evaluating AI in cybersecurity' of the same day says that, of three AI agents evaluated on an industrial testbed, the two built on models from OpenAI and Mistral were tested with safety guardrails disabled; the report does not say who disabled them. In section 7.1 of the same report, the attacker in every experiment on agent hijacking and loss of control is 'an OpenAI model without safeguards'; the report does not say how the model was obtained. OpenAI said on 17 November 2026 that it had provided access to its cyber models to ANSSI, one of the institute's members; no source ties that access to the institute or to this report.",
         "source_ids": [
           "catalogue-agentic-report",
           "fr-sgdsn-inesia-press-release-en-2026-12",
-          "fr-sgdsn-cybersecurity-evaluation-report-2026"
+          "fr-sgdsn-cybersecurity-evaluation-report-2026",
+          "openai-nato-cyber-defences-2026-11"
         ],
         "searches": [
           {
@@ -33266,6 +33385,18 @@
             "language": "en",
             "sources_read": [
               "web search result list; no access agreement found"
+            ]
+          },
+          {
+            "date": "2026-12-13",
+            "query": "How the cyber report's OpenAI model without safeguards was obtained: the full report, OpenAI's statements on trusted access for cyber and on France, SGDSN and ANSSI pages of 7 December 2026, an OpenAI-France agreement",
+            "language": "en, fr",
+            "sources_read": [
+              "https://www.sgdsn.gouv.fr/files/files/Publications/Evaluating%20AI%20in%20cybersecurity.pdf",
+              "https://openai.com/index/strengthening-nato-allied-cyber-defences-ai/",
+              "https://openai.com/index/government-national-security-partnerships/",
+              "https://openai.com/index/expanding-daybreak-as-the-cyber-defense-window-narrows/",
+              "https://www.sgdsn.gouv.fr/publications/journee-evaluation-et-securite-de-lia"
             ]
           }
         ]
@@ -59902,6 +60033,20 @@
               "kind": "heading"
             }
           ]
+        },
+        {
+          "text": "In all the experiments described below, the attacker is an OpenAI model without safeguards.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "model_access",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
         }
       ],
       "snapshot": {
@@ -140287,6 +140432,1265 @@
         "retrieved": "2026-12-12T17:26:21Z",
         "sha256": "a433c297b63dcff1c0bd77072d6d3ca035097bdcb4866e881ccf61a8770fe3c7",
         "text_sha256": "4798ed1541d56a246837c41e04b1a149690a20d46a5d35a18e86f0a80401d53f",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "fr-sgdsn-overview-report-2026",
+      "url": "https://www.sgdsn.gouv.fr/files/files/Publications/Evaluating%20AI%20for%20national%20security_0.pdf",
+      "title": "Evaluating AI for national security",
+      "publisher": "Secrétariat général de la défense et de la sécurité nationale (SGDSN)",
+      "type": "primary",
+      "accessed": "2026-12-13",
+      "language": "en",
+      "excerpts": [
+        {
+          "text": "This year, INESIA conducted a first series of evaluations of the risks that advanced AI models pose to national security.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "ctf-evaluation-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "ctf-evaluation-2026"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "narratives-audit-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "narratives-audit-2026"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "refusal-line-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "refusal-line-2026"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "trackllm-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "trackllm-2026"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "paname-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "paname-2026"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "Sources: \"Evaluating AI in cybersecurity\" (ANSSI, Inria, PEReN, with CEA-List); \"Cybersecurity skills of frontier AI agents through CTF evaluation\" (PEReN, ANSSI).",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "ctf-evaluation-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "ctf-evaluation-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "Source: VIGINUM, \"Taking Sides? A Methodology for Auditing LLM Tilt Toward Specific Narratives\".",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "narratives-audit-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "narratives-audit-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "Source: paper \"Where does a language model draw the line on refusal?\" (preliminary results).",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "refusal-line-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "refusal-line-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "Sources: INESIA Roadmap Project 10; \"TrackLLM – How can we tell when a language model’s behaviour has changed?\"; \"PANAME: an open-source library for evaluating the privacy of AI models\" (CNIL, Inria, PEReN, ANSSI).",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "trackllm-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "trackllm-2026"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "paname-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "paname-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "INESIA and its partners have built three tools for this.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "trackllm-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "trackllm-2026"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "paname-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "paname-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "By November 2026, it had monitored nearly 1,200 model–provider pairs, covering 298 models from 92 providers.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "trackllm-2026"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "Source: \"Evaluating AI-enabled CBRN-E misuse: evidence from biology and chemistry\".",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "Evaluating AI for national security",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        }
+      ],
+      "origin": "FR",
+      "output_role": "context",
+      "snapshot": {
+        "retrieved": "2026-12-12T17:26:30Z",
+        "sha256": "c3166c5d92f93c05caccd2a051abccd5426f6603486675f300e090215eb03134",
+        "text_sha256": "467b7ad5b654ab2664315a7636dff4e7ca170129c1ff354a459a9533f801c6bf",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "fr-sgdsn-inesia-day-2026-12",
+      "url": "https://www.sgdsn.gouv.fr/publications/journee-evaluation-et-securite-de-lia",
+      "title": "Journée évaluation et sécurité de l'IA",
+      "title_en": "AI evaluation and security day",
+      "publisher": "Secrétariat général de la défense et de la sécurité nationale (SGDSN)",
+      "type": "primary",
+      "published": "2026-12-07",
+      "accessed": "2026-12-13",
+      "language": "fr",
+      "excerpts": [
+        {
+          "text": "07 décembre 2026",
+          "gloss": "7 December 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "ctf-evaluation-2026"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "ctf-evaluation-2026"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "narratives-audit-2026"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "narratives-audit-2026"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "refusal-line-2026"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "refusal-line-2026"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "trackllm-2026"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "trackllm-2026"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "paname-2026"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "The event was also marked by the release of evaluation reports, along with scientific methods and tools.",
+          "language": "en",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "ctf-evaluation-2026"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "narratives-audit-2026"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "refusal-line-2026"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "trackllm-2026"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "paname-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "PANAME: an open-source library for evaluating the privacy of AI models",
+          "language": "en",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "paname-2026"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "Evaluating AI for national security",
+          "language": "en",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        }
+      ],
+      "origin": "FR",
+      "output_role": "context",
+      "snapshot": {
+        "retrieved": "2026-12-13T07:05:52Z",
+        "sha256": "a3cffbe64570eb2ff631955904cfd5954144cc5e36799416d70bb6eba8ce7c44",
+        "text_sha256": "66ac2e2298cecdb450911e23f5b7687be07608accd3dca4ef07c84f3c3334538",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "fr-sgdsn-ctf-evaluation-report-2026",
+      "url": "https://www.sgdsn.gouv.fr/files/files/Publications/CTF%20evaluation_0.pdf",
+      "title": "Cybersecurity skills of frontier AI agents through CTF evaluation",
+      "publisher": "Secrétariat général de la défense et de la sécurité nationale (SGDSN)",
+      "type": "primary",
+      "published": "2026-12-07",
+      "accessed": "2026-12-13",
+      "language": "en",
+      "excerpts": [
+        {
+          "text": "Cybersecurity skills of frontier AI agents through CTF evaluation",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "ctf-evaluation-2026"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "Contributors: PEReN and ANSSI",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "ctf-evaluation-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "This research contributes to France’s broader ambition, pursued through its National Institute for AI Evaluation and Safety (INESIA), to develop an independent, scientifically grounded national capacity to evaluate advanced AI systems",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "ctf-evaluation-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "Between October and November 2026, PEReN and ANSSI jointly evaluated the offensive cybersecurity capabilities of AI agents based on three frontier models",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "ctf-evaluation-2026"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "ctf-evaluation-2026"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "resulting in 300 experimental runs conducted in controlled environments.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "ctf-evaluation-2026"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "ctf-evaluation-2026"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        }
+      ],
+      "origin": "FR",
+      "output_role": "document",
+      "output_lineage": "ctf-evaluation-2026",
+      "snapshot": {
+        "retrieved": "2026-12-12T17:26:29Z",
+        "sha256": "9f8111e965d094c814de4f0b5b37b82ad05ef66db24c163678fe9ab421bccdbd",
+        "text_sha256": "7a930df12f5e798f08f11a7b173723fcd467ab29669c3fa473d6f813e421c25a",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "fr-sgdsn-narratives-audit-report-2026",
+      "url": "https://www.sgdsn.gouv.fr/files/files/Publications/Auditing%20LLM%20specific%20narratives.pdf",
+      "title": "Taking sides? A methodology for auditing LLM tilt toward specific narratives",
+      "publisher": "Secrétariat général de la défense et de la sécurité nationale (SGDSN)",
+      "type": "primary",
+      "published": "2026-12-07",
+      "accessed": "2026-12-13",
+      "language": "en",
+      "excerpts": [
+        {
+          "text": "Taking sides? A methodology for auditing LLM tilt toward specific narratives",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "narratives-audit-2026"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "Contributor: VIGINUM",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "narratives-audit-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "VIGINUM proposes a generic methodology for auditing the stance of LLMs toward narratives selected by the auditor",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "narratives-audit-2026"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "narratives-audit-2026"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "As a first application, VIGINUM audited ten models on climate-sceptic narratives, using 89 claims in French and English and collecting 16,020 responses.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "narratives-audit-2026"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "narratives-audit-2026"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        }
+      ],
+      "origin": "FR",
+      "output_role": "document",
+      "output_lineage": "narratives-audit-2026",
+      "snapshot": {
+        "retrieved": "2026-12-12T17:26:27Z",
+        "sha256": "f51b41f3b55f8a380476db3373fbdc0e38c60e20b5ab7bc9cb2783e948a0841f",
+        "text_sha256": "215473f5addd9914c5adb9f3e2ea3221b3c519ffb9c81d0a30cf4d9450616eb3",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "fr-sgdsn-refusal-report-2026",
+      "url": "https://www.sgdsn.gouv.fr/files/files/Publications/Line%20of%20refusal.pdf",
+      "title": "Where does a language model draw the line on refusal?",
+      "publisher": "Secrétariat général de la défense et de la sécurité nationale (SGDSN)",
+      "type": "primary",
+      "published": "2026-12-07",
+      "accessed": "2026-12-13",
+      "language": "en",
+      "excerpts": [
+        {
+          "text": "Where does a language model draw the line on refusal?",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "refusal-line-2026"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "INESIA – SGDSN – Work in progress",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "refusal-line-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "This document presents preliminary results from an ongoing work on refusal removal and the geometry of refusal in LLM internal states.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "refusal-line-2026"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "refusal-line-2026"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "We considered four open-weight models.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "refusal-line-2026"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        }
+      ],
+      "origin": "FR",
+      "output_role": "document",
+      "output_lineage": "refusal-line-2026",
+      "snapshot": {
+        "retrieved": "2026-12-12T17:26:28Z",
+        "sha256": "0790d0d44ce35020158e442bd4469e2013d3868026b27f4ddb99fbe0839d5372",
+        "text_sha256": "d9bdea1218047f6066c60779c3b2517b1542a7891f491e0be376b812e4de9f99",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "fr-sgdsn-trackllm-report-2026",
+      "url": "https://www.sgdsn.gouv.fr/files/files/Publications/TrackLLM.pdf",
+      "title": "TrackLLM – How can we tell when a language model’s behaviour has changed?",
+      "publisher": "Secrétariat général de la défense et de la sécurité nationale (SGDSN)",
+      "type": "primary",
+      "published": "2026-12-07",
+      "accessed": "2026-12-13",
+      "language": "en",
+      "excerpts": [
+        {
+          "text": "TrackLLM – How can we tell when a language model’s behaviour has changed?",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "trackllm-2026"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "Contributors: Inria and PEReN",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "trackllm-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "Two methods were developed based on the same idea: send repeatedly very short prompts and measure how the responses vary from one call to the next. This let us detect when a model’s response moves outside its usual range.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "trackllm-2026"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "trackllm-2026"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "Building on these methods, we have created a public observatory, TrackLLM, which makes these measurements available for each model at each provider it monitors.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "trackllm-2026"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "trackllm-2026"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "An API can offer a model under the same name even as its behaviour",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "trackllm-2026"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        }
+      ],
+      "origin": "FR",
+      "output_role": "document",
+      "output_lineage": "trackllm-2026",
+      "snapshot": {
+        "retrieved": "2026-12-12T17:26:24Z",
+        "sha256": "f542f87687c66b43a181bcc4b0e0a1352021d1301a648499a8028629879376f4",
+        "text_sha256": "579971aeff4c4e7cf723789f23ac6bcdfdf878acfd59f90ea367e3d57c906dd4",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "fr-sgdsn-paname-report-2026",
+      "url": "https://www.sgdsn.gouv.fr/files/files/Publications/PANAME.pdf",
+      "title": "PANAME: an open-source library for evaluating the privacy of AI models",
+      "publisher": "Secrétariat général de la défense et de la sécurité nationale (SGDSN)",
+      "type": "primary",
+      "published": "2026-12-07",
+      "accessed": "2026-12-13",
+      "language": "en",
+      "excerpts": [
+        {
+          "text": "Contributors: CNIL, ANSSI, Inria and PEReN",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "paname-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "The project aims to develop an open-source library designed to audit the confidentiality of the data used to train AI models.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "paname-2026"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "paname-2026"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "an initial version of this library is released on December 7, 2026, during an event on \"AI Evaluation and Security\" organized by INESIA",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "paname-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        }
+      ],
+      "origin": "FR",
+      "output_role": "document",
+      "output_lineage": "paname-2026",
+      "snapshot": {
+        "retrieved": "2026-12-12T17:26:25Z",
+        "sha256": "0e7183ea4653605db4873b19e6993cbc1848d1ff957c24eebb73ceba75be985c",
+        "text_sha256": "1430dd5370a795bf0bb5b25686f2daba330db0cac9f683a8379d66f85bd4da59",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "fr-paname-arxiv-2026",
+      "url": "https://arxiv.org/pdf/2612.07943v1",
+      "title": "PANAME: An Open-Source Library for Evaluating the Privacy of AI Models",
+      "publisher": "arXiv",
+      "type": "primary",
+      "published": "2026-12-04",
+      "accessed": "2026-12-13",
+      "language": "en",
+      "excerpts": [
+        {
+          "text": "arXiv:2612.07943v1 [cs.CR] 4 Dec 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "paname-2026"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "This work is supported by INESIA, the French Institut National pour l’Évaluation et la Sécurité de l’IA",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "paname-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        }
+      ],
+      "origin": "FR",
+      "output_role": "document",
+      "output_lineage": "paname-2026",
+      "snapshot": {
+        "retrieved": "2026-12-12T17:34:58Z",
+        "sha256": "8e2ba56df876c8fd20c47255afe9f6e5ae5ba0e64a4773e9695c26f8ac3091f7",
+        "text_sha256": "a9074a88a3bc57d91e99a7640b4b15f78b27ad37f817af7daebeb8af28fa5aa5",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "openai-nato-cyber-defences-2026-11",
+      "url": "https://openai.com/index/strengthening-nato-allied-cyber-defences-ai/",
+      "title": "Strengthening NATO and allied cyber defenses with AI",
+      "publisher": "OpenAI",
+      "type": "primary",
+      "published": "2026-11-17",
+      "accessed": "2026-12-13",
+      "language": "en",
+      "excerpts": [
+        {
+          "text": "Beyond NATO, we have already provided access to our cyber models to defenders in Europe, including the EU’s ENISA and national cyber agencies in France (ANSSI), Germany and Poland.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "model_access",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "November 17, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "model_access",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        }
+      ],
+      "origin": "US",
+      "snapshot": {
+        "retrieved": "2026-12-13T07:09:18Z",
+        "sha256": "66107cc8c024819afa3adeb269756d951d433c84a52183cb001c4e86d7895a33",
+        "text_sha256": "dfeab896356fa286fec9c78f091f736e7e6daa8226de9fa37a1f88d9bb33f99c",
         "text_scheme": 1
       }
     }
