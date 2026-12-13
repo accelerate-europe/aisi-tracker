@@ -3227,10 +3227,12 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         var compared = j.status === "established"; // the Funding chart compares established institutes only
         var funding = part("funding", [fundRecordGroups(inst, "budget", cite, compared), fundRecordGroups(inst, "staff", cite, compared)]);
         // A record's note on how its source was read opens on request (owner, 13 Dec 2026); the record's own citations stay on its line.
+        // The marks close the record's last line of text, inside it, as on a record without a note (a mark put after a block line would drop to a line of its own).
+        function citeHome(line) { var lines = [].filter.call(line.querySelectorAll(":scope > .qualified > *"), function (n) { return n.textContent.trim(); }); return lines.length ? lines[lines.length - 1] : line; }
         [].forEach.call(funding.querySelectorAll(".record-notes"), function (note) {
           var line = note.parentNode, own = line.matches(".funding-metadata"), fold = el("details", "more quiet record-note"), text = own ? line : el("p", "running-text");
           fold.appendChild(el("summary", null, STATE_WORDS.note));
-          if (own) line.replaceWith(fold); else { var marks = note.querySelector(":scope > .cites"); line.after(fold); text.appendChild(note); if (marks) line.appendChild(marks); }
+          if (own) line.replaceWith(fold); else { var marks = note.querySelector(":scope > .cites"); line.after(fold); text.appendChild(note); if (marks) citeHome(line).appendChild(marks); }
           fold.appendChild(text);
         });
         // A statement that no figure is published is no figure, so it carries no figure's grade here.
