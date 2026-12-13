@@ -32943,7 +32943,7 @@
         "fr-sgdsn-overview-report-2026",
         "fr-sgdsn-inesia-day-2026-12"
       ],
-      "notes": "The 2026-27 roadmap was announced on 12 February 2026; SGDSN's press release of 7 December 2026 says it was adopted in January 2026. The roadmap announcement says Inria, the LNE and PEReN carried out joint testing exercises on advanced AI models, with results published in July 2025. The cybersecurity report of 7 December 2026 describes evaluations by ANSSI, Inria and PEReN as work conducted within INESIA.\n\nOn 10 November 2026 the French presidency announced the handover of the report of the expert commission on generative AI and vulnerabilities; the report recommends strengthening INESIA's mandate and resources, with lasting funding and recruitment of experts. These are recommendations.\n\nINESIA's overview of 7 December 2026, 'Evaluating AI for national security', presents the year's evaluations as the institute's and cites the five reports of that day recorded as outputs. It also cites a report on misuse of AI for chemical, biological, radiological, nuclear and explosive (CBRN-E) risks, which SGDSN did not publish and which was not found elsewhere as of 13 December 2026.",
+      "notes": "The 2026-27 roadmap was announced on 12 February 2026; SGDSN's press release of 7 December 2026 says it was adopted in January 2026. The roadmap announcement says Inria, the LNE and PEReN carried out joint testing exercises on advanced AI models, with results published in July 2025. The cybersecurity report of 7 December 2026 describes evaluations by ANSSI, Inria and PEReN as work conducted within INESIA.\n\nOn 10 November 2026 the French presidency announced the handover of the report of the expert commission on generative AI and vulnerabilities; the report recommends strengthening INESIA's mandate and resources, with lasting funding and recruitment of experts. These are recommendations.\n\nINESIA's overview of 7 December 2026, 'Evaluating AI for national security', presents the year's evaluations as the institute's and cites as sources the evaluation reports recorded as its outputs, among them the five published that day. It also cites a report on misuse of AI for chemical, biological, radiological, nuclear and explosive (CBRN-E) risks, which SGDSN did not publish and which was not found elsewhere as of 13 December 2026.",
       "mandate_short": "Analysing systemic risks to national security, supporting the implementation of AI regulation and evaluating AI models.",
       "legal_basis": {
         "type": "administrative",
@@ -33772,7 +33772,7 @@
         "de-br-687-2026",
         "de-bsi-digest-2026-11"
       ],
-      "notes": "Intends to take an active part in the international network. The BSI institute page describes AISI Deutschland as still being set up. BSI publishes a digest, 'Aktuelle KI-Sicherheitsthemen' (issues 08 to 11/2026), as part of setting up the institute; the August issue names AISI Deutschland as recommending in-depth investigation of frontier models but not their broad deployment. Each issue's imprint calls it a product of BSI as part of setting up AISI Deutschland, so issues 08 to 11/2026 are recorded as institute outputs. The government's answer of 19 October 2026 leaves the institute's further design, remit, organisational and legal form, staffing, technical equipment and budget under discussion. Parliamentary scrutiny runs through the responsible ministries. The federal government's AI taskforce report of 2 November 2026 calls the current stage an initiation phase and plans to expand the institute step by step into an independent national competence and evaluation institute (build-up phase II).",
+      "notes": "Intends to take an active part in the international network. The BSI institute page describes AISI Deutschland as still being set up. BSI publishes a digest, 'Aktuelle KI-Sicherheitsthemen', whose imprint calls each issue a product of BSI as part of setting up AISI Deutschland; issues 08 to 11/2026 are listed as institute outputs. The August issue names AISI Deutschland as recommending in-depth investigation of frontier models but not their broad deployment. The government's answer of 19 October 2026 leaves the institute's further design, remit, organisational and legal form, staffing, technical equipment and budget under discussion. Parliamentary scrutiny runs through the responsible ministries. The federal government's AI taskforce report of 2 November 2026 calls the current stage an initiation phase and plans to expand the institute step by step into an independent national competence and evaluation institute (build-up phase II).",
       "name_local": "AI Safety and Security Institute Deutschland",
       "short_name": "AISI Deutschland",
       "mandate_short": "Analysing leading AI models, especially their cyber capabilities and risks.",
@@ -37775,7 +37775,7 @@
             "ca-pm-ai-for-all-2026-06-04",
             "ca-budget-2026-chapter-5"
           ],
-          "notes": "The retrieved sources publish no funding period or annual profile, so we do not annualise it, do not use it in place of the 2024 five-year allocation, and do not add the two envelopes to a current annual budget. The one-off label denotes this additional fixed envelope, not payment in one fiscal year. The strategy names CAISI as the recipient, and the Question Period Note explicitly calls this additional funding. It is an institute-wide envelope, kept separate from the earlier five-year allocation rather than added to its annual mean. The Question Period Note also associates the envelope with AI transparency and a Canada Trusted AI Certification programme. It gives no split; the explicit CAISI allocation supports the whole-institute classification while the scope of certification spending remains uncertain. Budget 2026 costs the AI for All strategy, announced on 4 June 2026, at CAD 2,038m over 2026-27 to 2030-31; the chapter does not name the institute or give it a line of its own.",
+          "notes": "The retrieved sources publish no funding period or annual profile, so we do not annualise it, do not use it in place of the 2024 five-year allocation, and do not add the two envelopes to a current annual budget. The one-off label denotes this additional fixed envelope, not payment in one fiscal year. The strategy names CAISI as the recipient, and the Question Period Note explicitly calls this additional funding. It is an institute-wide envelope, kept separate from the earlier five-year allocation rather than added to its annual mean. The Question Period Note also associates the envelope with AI transparency and a Canada Trusted AI Certification programme. It gives no split; the explicit CAISI allocation supports the whole-institute classification while the scope of certification spending remains uncertain. Budget 2026's costing table puts the AI for All strategy, announced on 4 June 2026, at CAD 2,038m over 2026-27 to 2030-31; the chapter does not name the institute or give it a line of its own.",
           "id": "funding-f9ea264762c8593293364a58539295d9",
           "coverage": "whole_institute",
           "decision_date": "2026-06-04"
@@ -38622,7 +38622,8 @@
           "source_ids": [
             "jp-cao-2604",
             "followup-jp-fiscal-year",
-            "jp-bridge-gb-2025-01-23"
+            "jp-bridge-gb-2025-01-23",
+            "jp-bridge-plan-aisi-fy2024-supplementary"
           ],
           "confidence": "high",
           "commitment": "adopted",
@@ -38632,7 +38633,7 @@
           "annual_basis": "Nominal FY2024 supplementary amount. This is one-off supplementary funding attributed to that fiscal year, not a recurring allocation or expenditure in that year; no annual disbursement profile was retrieved.",
           "id": "funding-8f4ea7ceaf9d5be69600d6df1c6fa215",
           "coverage": "whole_institute",
-          "notes": "The Cabinet Office comparison lists this amount in Japan AISI's budget cell, so it is treated as the institute's own allocation. On 23 January 2025 the governing board of the Cabinet Office's BRIDGE programme allocated it to a METI project on surveying, analysing and spreading AI safety work, with an implementation period of FY2024 to FY2025; the record keeps FY2024, the fiscal year of the supplementary budget. It is not recurring annual spending.",
+          "notes": "The Cabinet Office comparison lists this amount in Japan AISI's budget cell, so it is treated as the institute's own allocation. On 23 January 2025 the governing board of the Cabinet Office's BRIDGE programme allocated it to a METI project on surveying, analysing and disseminating AI safety work; the project's plan shows the money passing from the Cabinet Office through METI to IPA, which hosts the institute, as an operating grant. The implementation period runs from FY2024 to FY2025; it is listed under FY2024, the fiscal year of the supplementary budget. It is not recurring annual spending.",
           "annual_period": {
             "start": "2024-04-01",
             "end": "2025-03-31"
@@ -38664,7 +38665,7 @@
           "annual_basis": "Nominal FY2025 supplementary amount. This is one-off supplementary funding attributed to that fiscal year, not a recurring allocation or expenditure in that year; no annual disbursement profile was retrieved.",
           "id": "funding-7d0b36a48cc65315865a6d6ec83ddeb6",
           "coverage": "whole_institute",
-          "notes": "The Cabinet Office assigns the whole JPY 8.8bn to strengthening the institute and calls it the institute's activity budget, so it is treated as the institute's own funding. The parts identified are two METI projects to which the governing board of the Cabinet Office's BRIDGE programme allocated money on 22 January 2026: JPY 1.39bn for strengthening the institute, routed through IPA, which hosts it, and JPY 4.12bn for safety demonstration and research in AI robotics and other fields, including research on collaborative robots, safety standards and benchmark datasets. The robotics plan's funding diagram shows METI paying operating grants both to IPA and, directly, to AIST (the National Institute of Advanced Industrial Science and Technology). Separately from these allocations, the same decision assigns JPY 3.89bn of secretariat costs to two Cabinet Office surveys, one on an environment for evaluating the safety and security of frontier, agent and physical AI; a Cabinet Office slide lists that survey among the uses of the JPY 8.8bn, but no source says how much of the JPY 3.89bn belongs to it. No complete breakdown by recipient was found. The projects run in FY2025, and into FY2026 only if carry-over is approved. Stated purposes include AI evaluation methods, dedicated testbeds and compute. It is not recurring annual spending.",
+          "notes": "The Cabinet Office assigns the whole JPY 8.8bn to strengthening the institute and calls it the institute's activity budget, so it is treated as the institute's own funding. The parts identified are two METI projects to which the governing board of the Cabinet Office's BRIDGE programme allocated money on 22 January 2026: JPY 1.39bn for strengthening the institute, routed through IPA, which hosts it, and JPY 4.12bn for a project whose first part strengthens the institute and runs demonstrations, and whose second is safety research in AI robotics and other fields, including research on collaborative robots, safety standards and benchmark datasets. The robotics plan's funding diagram shows METI paying operating grants both to IPA and, directly, to AIST (the National Institute of Advanced Industrial Science and Technology). Separately from these allocations, the same decision assigns JPY 3.89bn of secretariat costs to two surveys, one on an environment for evaluating the safety and security of frontier, agent and physical AI; a Cabinet Office slide lists that survey among the uses of the JPY 8.8bn, but no source says how much of the JPY 3.89bn belongs to it. No complete breakdown by recipient was found. The projects run in FY2025, and into FY2026 only if carry-over is approved. Stated purposes include AI evaluation methods, dedicated testbeds and compute. It is not recurring annual spending.",
           "annual_period": {
             "start": "2025-04-01",
             "end": "2026-03-31"
@@ -38917,7 +38918,8 @@
         "jp-ai-basic-plan-2026",
         "jp-aisi-note-exploitbench-2026",
         "jp-cao-aisi-20240214",
-        "catalogue-jp-dq-103"
+        "catalogue-jp-dq-103",
+        "jp-bridge-plan-aisi-fy2024-supplementary"
       ],
       "people": [
         {
@@ -140737,6 +140739,24 @@
             ]
           ],
           "accessed": "2026-12-13"
+        },
+        {
+          "text": "①AIセーフティ・インスティテュート（AISI）の体制強化・事業実証",
+          "gloss": "(1) Strengthening the AI Safety Institute (AISI) and business demonstrations",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-7d0b36a48cc65315865a6d6ec83ddeb6"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
         }
       ],
       "origin": "JP",
@@ -140819,7 +140839,7 @@
       "language": "en",
       "excerpts": [
         {
-          "text": "June 4, 2026",
+          "text": "Today, the Prime Minister, Mark Carney, launched AI for All, Canada’s new national AI strategy.",
           "supports": [
             [
               "institutes",
@@ -140830,7 +140850,7 @@
               {
                 "id": "funding-f9ea264762c8593293364a58539295d9"
               },
-              "decision_date"
+              "notes"
             ]
           ],
           "accessed": "2026-12-13"
@@ -140900,6 +140920,17 @@
                 "id": "funding-f9ea264762c8593293364a58539295d9"
               },
               "notes"
+            ],
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "funding",
+              {
+                "id": "funding-f9ea264762c8593293364a58539295d9"
+              },
+              "decision_date"
             ]
           ],
           "accessed": "2026-12-13"
@@ -142277,6 +142308,79 @@
       },
       "output_role": "document",
       "output_lineage": "bsi-ki-sicherheitsthemen-2026-11"
+    },
+    {
+      "id": "jp-bridge-plan-aisi-fy2024-supplementary",
+      "url": "https://www8.cao.go.jp/cstp/bridge/keikaku/r6-h04_bridge_r6.pdf",
+      "title": "AI安全性確保に関する調査・分析・普及展開事業",
+      "title_en": "Survey, analysis and dissemination project on ensuring AI safety",
+      "publisher": "Ministry of Economy, Trade and Industry (Japan)",
+      "type": "primary",
+      "accessed": "2026-12-13",
+      "language": "ja",
+      "excerpts": [
+        {
+          "text": "AI安全性確保に関する調査・分析・普及展開事業",
+          "gloss": "Survey, analysis and dissemination project on ensuring AI safety",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-8f4ea7ceaf9d5be69600d6df1c6fa215"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "運営費 交付金 移替え 内閣府 経産省 IPA",
+          "gloss": "Flow of funds diagram: transfer from the Cabinet Office to METI; operating grant from METI to IPA.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-8f4ea7ceaf9d5be69600d6df1c6fa215"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "IPA（独立行政法人情報処理推進機構）に設置され",
+          "gloss": "established at IPA (the Information-technology Promotion Agency)",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-8f4ea7ceaf9d5be69600d6df1c6fa215"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        }
+      ],
+      "origin": "JP",
+      "snapshot": {
+        "retrieved": "2026-12-12T17:26:07Z",
+        "sha256": "f58571dbd01b77674f98124708b8a2af898c2767c5e0ca6195fbfeedbb2126b5",
+        "text_sha256": "aa57fbbed251b74160012e007418edc23877a8b7c9a997406e5dccbafcaf3ac1",
+        "text_scheme": 1
+      }
     }
   ],
   "changelog": [
