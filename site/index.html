@@ -2051,7 +2051,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     parent.appendChild(sepGap()); parent.appendChild(trailingQualifier(a, "archive-copy"));
   }
   // Folds, part 1: a source list of more than three sits behind a counted fold, "N sources"; three or fewer stay open under "Sources".
-  var SOURCES_OPEN = 3, FUND_DETAIL = { budget: "Budget records", staff: "Staff records" }, COMPARED_LABEL = "In the chart:";
+  var SOURCES_OPEN = 3, FUND_DETAIL = { budget: "Budget records", staff: "Staff records" }, COMPARED_LABEL = STATE_PAGES ? "In the tracker's Funding chart:" : "In the chart:"; // a state's page has no chart of its own
   function sourcesBlock(order, S) {
     if (order.length > SOURCES_OPEN) { var det = el("details", "srcs"), sum = el("summary", "source-footer-line"); sum.appendChild(el("span", "source-count", order.length + " sources")); det.appendChild(sum); det.appendChild(sourceList(order, S, null, true)); return det; }
     var box = el("div", "srcs"); box.appendChild(el("h4", null, order.length === 1 ? "Source" : "Sources")); box.appendChild(sourceList(order, S, null, true)); return box;
@@ -2631,6 +2631,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // None-identified entries (principle: None-identified entries): the closest body; the AI Act authorities in one group, one line per body with its roles and basis; other bodies.
   var ROLE_ORDER = ["single_point_of_contact", "market_surveillance", "notifying"];
   var BASIS_NAME = { law: "law", decree: "decree", government_decision: "government decision", cabinet_decision: "cabinet decision", ministerial_act: "ministerial act", administrative: "administrative act" };
+  var AI_ACT_GROUP = "AI Act authorities";
   var STAGE_LINE = { planned: "Planned.", proposed: "Proposed.", under_study: "Under study." }; // an existing body has no stage line, and no body a reason (owner, 15 Nov 2026)
   // Folds, part 3 (owner, 18 Nov 2026): a list of like items shows three, then folds the rest behind a counted control when two or more
   // would be hidden; a fold for one item would hide no more than its own line. Nothing is cut without a count.
@@ -2692,8 +2693,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (closest) {
       var noteShown = closest.note && closest.note !== closest.name + "." ? closest.note : ""; // a note that is only the name, the generator's fallback, is not said twice
       var closestItem = item(closest.name, "", [noteShown, STAGE_LINE[closest.stage]], closest.display.source_links, closest.body_id);
-      if (closestItem.childNodes.length) {
+      if (closestItem.childNodes.length || (STATE_PAGES && CLOSEST_REASON[closest.gap])) { // a state's page always says why (statePage drops an empty item)
         var group = bodyGroup("Closest body", [closestItem]); group.classList.add("closest"); // its text in body type: the body nearest to an institute is read, not skimmed
+        // A state's page says in one sentence why this body is not an institute, from the recorded gap (CLOSEST_REASON; owner, 13 Dec 2026).
+        if (STATE_PAGES && CLOSEST_REASON[closest.gap]) { var because = el("p", "running-text closest-reason", CLOSEST_REASON[closest.gap]); because.appendChild(cite(fieldCitations(closest, ["gap"]))); group.appendChild(because); }
         groups.push(group);
       }
     }
@@ -2704,7 +2707,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     });
     if (acts.length) {
       var actParts = shownAndHidden(acts);
-      groups.push(bodyGroup("AI Act authorities", actParts[0], actParts[1], actParts[1].length + " more AI Act bodies"));
+      groups.push(bodyGroup(AI_ACT_GROUP, actParts[0], actParts[1], actParts[1].length + " more AI Act bodies"));
     }
     var rest = others.filter(function (b) { return b.kind !== "ai_act_authority"; });
     if (rest.length) {
@@ -2743,8 +2746,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   }
   // Each card field has a fixed track in the shared row grid, so cards with different shapes stay aligned.
   var CARD_ROWS = ["Institute", "Status", "Form", "Head", "Reports to", "Partners", "Mandate", "Budget", "Staff", "Known activity", "Related funding", "Finding", "Facts"];
-  // A state page's order: the status and the key facts first (its head), then the rest of the record.
-  var STATE_KEY = ["Institute", "Form", "Reports to", "Mandate", "Finding", "Budget", "Related funding", "Staff", "Head", "Latest"], STATE_ROWS = ["Status"].concat(STATE_KEY, ["Partners", "Known activity", "Facts"]);
+  // A state page's order: the status and the key facts first (its head), then its sections. A name that opens with "@" is one of
+  // the page's own parts (stateParts), drawn in its place, so source numbers count 1, 2, 3 down the page. Related funding and the
+  // latest development are not key facts there: Funding and staff and Developments give them in full, once (owner, 13 Dec 2026).
+  var STATE_KEY = ["Institute", "Form", "Reports to", "Mandate", "Finding", "Budget", "Staff", "Head"], STATE_ROWS = ["Status"].concat(STATE_KEY, ["Known activity", "@does", "@funding", "@developments", "@publications", "Partners", "Facts"]);
   var TRACK = { Institute: 2, Status: 3, Form: 4, Head: 5, "Reports to": 6, Partners: 7, Mandate: 8, Finding: 8, Budget: 9, Staff: 10, "Known activity": 11, "Related funding": 12 };
   TRACK[FACTS_LABEL] = 13;
   // grouped: the card sits under a status group heading (or is the EU entry, whose Status row says it), so the title row keeps the status only in the accessible name.
@@ -2753,7 +2758,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   function appendUncited(order, roles, ids, S) {
     ids.forEach(function (id) { if (S[id] && order.indexOf(id) < 0) { order.push(id); roles[id] = []; } });
   }
-  function instituteCard(j, inst, S, m, grouped) {
+  function instituteCard(j, inst, S, m, grouped, parts) {
     var card = el("article", "card"); card.id = "c-" + j.id.toLowerCase(); card.dataset.j = j.id;
     var top = el("div", "top"), name = el("h4", "name", j.name); name.id = card.id + "-name"; card.setAttribute("aria-labelledby", name.id); // a focused card announces its state
     name.title = j.name; top.appendChild(name); // full text remains accessible when the one-line name is cut
@@ -2780,13 +2785,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     }
     // One step per row, run in the order of the place that shows the record: a card's rows keep their tracks, and a state page
     // opens with the status and the key facts (STATE_ROWS). Source numbers follow that order, so each place counts 1, 2, 3 down the page.
-    var steps = {}, news = j.display.latest_development;
-    steps.Latest = function () {
-      if (!news) return;
-      var item = developmentItem(news, cite), label = item.querySelector(".development-label");
-      label.replaceChildren(label.querySelector(".development-date")); // the page is the state's own: the date alone
-      row("Latest", item);
-    };
+    var steps = {};
     steps.Facts = function () {
       var facts = factClaims(j, inst);
       if (facts.length) { var list = el("div", "facts"); facts.forEach(function (c) { list.appendChild(claimBlock(c, cite, null, factDate(c, S))); }); row(FACTS_LABEL, list); }
@@ -2831,7 +2830,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         row("Finding", findingText(j), fieldCitations(j, ["finding"]));
       };
     }
-    (STATE_PAGES ? STATE_ROWS : CARD_ROWS).forEach(function (label) { if (steps[label]) steps[label](); });
+    (STATE_PAGES ? STATE_ROWS : CARD_ROWS).forEach(function (label) {
+      if (steps[label]) steps[label]();
+      else if (parts && parts[label]) { var part = parts[label](cite); if (part) card.appendChild(part); }
+    });
     if (STATE_PAGES) { var how = howWeChecked(j, cite); if (how) card.appendChild(how); } // a state page says how every state was checked (statePage)
     appendUncited(order, roles, recordSources(j).concat(recordSources(inst)), S);
     card.appendChild(sourceFooter(j, m, order, S, roles));
@@ -3140,8 +3142,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     return card;
   }
   // One home for a state's record: the long page's cards and the state pages (scripts/state_pages.py) both draw it here.
-  function recordCard(j, I, S, m, grouped) {
-    return j.status === "none_identified" ? negativeCard(j, S, m) : instituteCard(j, j.institute_id ? I[j.institute_id] : null, S, m, grouped); // the long page's rule: None identified is a mini card
+  function recordCard(j, I, S, m, grouped, parts) {
+    return j.status === "none_identified" ? negativeCard(j, S, m) : instituteCard(j, j.institute_id ? I[j.institute_id] : null, S, m, grouped, parts); // the long page's rule: None identified is a mini card
   }
   // The lookups every record needs, from the page data: render() and renderStates() share them.
   function recordSetup(d) {
@@ -3157,35 +3159,110 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // The build's state-page render (?prerender-states, scripts/prerender.py): each record as the long page saves its card, with the
   // same passes over it, and every quote's body filled so the static page holds it. Links and citations take the saved form (savedLinks); the page's script, the shared part above, shows their tips and opens outside links in a new tab. window.renderState(id) returns its HTML, its
   // status label and mark, correction address and whether it is a mini card (whose page wraps it in "cards minis").
-  // A state's page, from its finished record: the head (status line, the answer for a state without an institute, the key
-  // rows, one row for what is not published, the latest development) and the sections below it, in page order. Only places
-  // change here; every value is the record's own, so a page and the tracker cannot say different things. state_pages.py
-  // puts the frame, the section row and the headings around these parts.
-  var STATE_SECTIONS = { bodies: "Related bodies", record: "More on record", sources: "Sources" };
+  // A state's page, from its finished record: the head (the status line, whose status word leads to the status definitions, and
+  // the key facts, with one row for what is not published) and the sections below it, in page order. Only places change here;
+  // every value is the record's own or comes from the builder the long page uses for it, so a page and the tracker cannot say
+  // different things. state_pages.py puts the frame, the section row and the headings around these parts.
+  // Layout (owner, 13 Dec 2026): one column and one order at every width; a row that does not apply and a section with nothing
+  // in it are not drawn (cards keep theirs); a page lists every development and publication, with no fold.
+  var STATE_SECTIONS = { why: ["Why none is recorded", "Why none"], does: ["What it does", "What it does"], funding: ["Funding and staff", "Funding"], developments: ["Developments and agreements", "Developments"],
+    publications: ["Publications", "Publications"], bodies: ["Related bodies", "Related bodies"], background: ["Partners and background", "Partners"], sources: ["Sources", "Sources"] };
+  // Owner copy (13 Dec 2026): what the tracker counts, the line under AI Act authorities, and why a closest body is not an institute, by its recorded gap.
+  var STATE_WORDS = { counts: "What the tracker counts", decide: "How we decide", authorities: "Named to enforce the EU AI Act; that role alone does not count as an AI security institute.", testing: "Testing", access: "Model access" };
+  var CLOSEST_REASON = { designation: "Published sources describe qualifying work, but no government text about it is on record, so it is not counted as an institute.",
+    remit: "A government text names it but gives it no qualifying role, so it is not counted as an institute." };
+  // One institute's functions as a list by group: each function found with its status and its entries, then the ones not found in one muted run.
+  function stateFunctions(i, m, cite) {
+    var vocab = m.vocabularies.function || {}, cols = fnColumns(vocab), rows = fnRows(i, cols.codes), box = el("div", "state-functions");
+    if (cols.columns.every(function (code) { return rows[code].value === "not_coded"; })) return null;
+    cols.groups.forEach(function (group) {
+      var shown = cols.columns.filter(function (code) { return vocab[code].group === group && rows[code].value !== "not_found"; });
+      if (!shown.length) return;
+      var list = el("ul", "fn-phone-functions"); list.setAttribute("role", "list");
+      shown.forEach(function (code) {
+        var row = rows[code], li = el("li"), label = el("p", "fn-function-label"), name = el("span", "fn-name", vocab[code].label);
+        li.dataset.code = code; label.appendChild(fnMark(row.value, true)); label.appendChild(name);
+        fnStatus(row).forEach(function (part) { name.appendChild(sepGap()); name.appendChild(trailingQualifier(part, "fn-function-status")); });
+        li.appendChild(label);
+        if (row.claim_ids.length) { var claims = el("div", "fn-phone-claims"); fnClaims(claims, row, cite); li.appendChild(claims); }
+        list.appendChild(li);
+      });
+      box.appendChild(el("h3", null, fnGroupName(group))); box.appendChild(list);
+    });
+    var notFound = cols.columns.filter(function (code) { return rows[code].value === "not_found"; });
+    if (notFound.length) {
+      var closing = el("div", "fn-not-found"), head = el("h3"), run = el("p", "fn-not-found-names running-text");
+      head.appendChild(fnMark("not_found", true)); head.appendChild(document.createTextNode(FN_WORDS.not_found_group));
+      closing.appendChild(head); infoAfterHeading(head, info(FN_WORDS.not_found_help));
+      run.appendChild(separated(notFound.map(function (code) { return vocab[code].label; }))); closing.appendChild(run); box.appendChild(closing);
+    }
+    return box;
+  }
+  // One institute's testing and model access, in the words of the Testing and access section: its group's heading, then its counterpart.
+  function stateAccess(i, m, cite) {
+    var words = accessWords(m, cite), group = ACCESS_GROUPS.filter(function (g) { return g[1].indexOf(i.model_access.value) >= 0; })[0], box = el("div", "card state-rows");
+    function line(label, value) { var r = el("div", "row"), v = el("div", "v"); r.dataset.row = label; r.appendChild(el("div", "k", label)); v.appendChild(value); r.appendChild(v); box.appendChild(r); }
+    line(STATE_WORDS.testing, words.testing(i));
+    var access = el("span", null, ACCESS_TITLE[group[0]]);
+    if (group[0] !== "none") { access.appendChild(document.createTextNode(": ")); access.appendChild(words.counterpart(i)); }
+    line(STATE_WORDS.access, access);
+    return box;
+  }
+  // The page's own parts of an institute's record, each drawn at its turn in STATE_ROWS with the record's one citation numbering.
+  // lists: every development and publication of the state (display.state_page_lists, handed over by scripts/prerender.py).
+  function stateParts(j, inst, R, lists) {
+    var m = R.m;
+    function part(name, nodes) {
+      nodes = nodes.filter(Boolean); if (!nodes.length) return null;
+      var box = el("div", "state-part"); box.dataset.part = name; nodes.forEach(function (node) { box.appendChild(node); }); return box;
+    }
+    function dateOnly(row) { var label = row.querySelector(".development-label"); label.replaceChildren(label.querySelector(".development-date")); return row; } // the page is the state's own: the date alone
+    function list(rows) { if (!rows.length) return null; var ol = el("ol", "development-list"); rows.forEach(function (row) { ol.appendChild(row); }); return ol; }
+    return {
+      "@does": function (cite) { return part("does", [stateAccess(inst, m, cite), stateFunctions(inst, m, cite)]); },
+      "@funding": function (cite) {
+        if (!inst.display.funding_ids.length && !inst.display.staff_ids.length && !inst.staffing_profile) return null; // nothing on record: the key facts already say Not published
+        var compared = j.status === "established"; // the Funding chart compares established institutes only
+        return part("funding", [fundRecordGroups(inst, "budget", cite, compared), fundRecordGroups(inst, "staff", cite, compared)]);
+      },
+      "@developments": function (cite) { return part("developments", [list(lists.developments.map(function (group) { return dateOnly(developmentItem(group, cite, null, "li")); }))]); },
+      "@publications": function () {
+        var own = m.display.institute_names[inst.id].display; // a contribution keeps its publisher's name beside the date
+        return part("publications", [list(lists.publications.map(function (item) { var row = publicationItem(item, R.SOURCE_BY_URL); return item.name === own ? dateOnly(row) : row; }))]);
+      }
+    };
+  }
   function statePage(j, card, m) {
-    function part(cls) { var box = el("div", cls); box.dataset.j = j.id; return box; }
+    function box(cls) { var node = el("div", cls); node.dataset.j = j.id; return node; }
     function rowOf(label) { return card.querySelector(':scope > .row[data-row="' + label + '"]'); }
-    var head = part("state-head"), key = part("card state-key"), sections = [];
+    function partOf(name) { return card.querySelector(':scope > .state-part[data-part="' + name + '"]'); }
+    function section(id, node) { if (node && node.children.length) sections.push({ id: id, nav: STATE_SECTIONS[id][1], title: STATE_SECTIONS[id][0], html: node.outerHTML }); }
+    var head = box("state-head"), key = box("card state-key"), sections = [];
     head.id = card.id; // the record opens here; its other parts follow in the page's sections
+    // A row that does not apply to this state is not drawn on its page (owner, 13 Dec 2026).
+    [].forEach.call(card.querySelectorAll(":scope > .row"), function (r) { var v = r.querySelector(".v"); if (v.childNodes.length === 1 && v.firstElementChild && v.firstElementChild.matches(".missing.na")) r.remove(); });
+    // A section's own headings sit one level under its h2.
+    [].forEach.call(card.querySelectorAll(":scope > .state-part h4"), function (h) { var h3 = el("h3"); h3.append.apply(h3, Array.from(h.childNodes)); h.replaceWith(h3); });
     var status = el("p", "state-status"), statusRow = rowOf("Status");
     if (statusRow) { status.append.apply(status, Array.from(statusRow.querySelector(".v").childNodes)); statusRow.remove(); } else status.textContent = LABEL[j.status];
+    // The status word leads to what the status means (owner, 13 Dec 2026): the first text that opens with it becomes the link.
+    var walker = document.createTreeWalker(status, NodeFilter.SHOW_TEXT), word = LABEL[j.status], text;
+    while ((text = walker.nextNode())) if (text.nodeValue.indexOf(word) === 0) {
+      var defs = el("a", null, word); defs.href = "#status-defs"; text.nodeValue = text.nodeValue.slice(word.length); text.parentNode.insertBefore(defs, text); break;
+    }
     head.appendChild(status);
-    // How we checked opens Sources on every page: the last full check, then the record's own note where it has one. A
-    // generated note opens with that line itself; any other gets it put first, so no page is without the date.
+    // The check line opens Sources on every page, without a heading (owner, 13 Dec 2026): the last full check, then the record's
+    // own note where it has one. A generated note opens with that line itself; any other gets it put first, so no page is without the date.
     var how = card.querySelector(":scope > .how"), broad = j.check.method === "broad_search";
     var checked = broad ? "Covered by a search across many states on or before " : "Last full check " + (j.check.last_checked_basis === "recorded_full_check" ? "on " : "on or before ");
-    if (!how) { how = el("div", "how"); how.appendChild(el("p", "gl", HOW_WORDS.title)); }
+    if (!how) how = el("div", "how");
+    var title = how.querySelector(":scope > p.gl"); if (title) title.remove();
     var opening = how.querySelector("p.running-text");
-    if (!opening || opening.textContent.indexOf(checked) !== 0) {
-      var last = el("p", "running-text", checked); last.appendChild(dated(j.check.last_checked)); last.appendChild(document.createTextNode("."));
-      how.insertBefore(last, opening);
-    }
+    var last = el("p", "running-text", checked); last.appendChild(dated(j.check.last_checked)); last.appendChild(document.createTextNode("."));
+    if (!opening || opening.textContent.indexOf(checked) !== 0) how.insertBefore(last, opening);
+    // Whether the block says more than the bare check line, in further paragraphs or in the same one.
+    var noted = how.textContent.replace(/\s+/g, " ").trim() !== last.textContent.replace(/\s+/g, " ").trim();
     how.id = "how";
-    // A state without an institute: the finding, once, in whichever form the record gives it (a sentence, or a statement with its quotation).
-    var finding = card.querySelectorAll(":scope > p.running-text, :scope > .claim");
-    if (finding.length) {
-      var answer = part("card mini state-answer"); answer.append.apply(answer, Array.from(finding)); head.appendChild(answer);
-    }
     var absent = [];
     STATE_KEY.forEach(function (label) {
       var r = rowOf(label); if (!r) return;
@@ -3197,43 +3274,68 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (absent.length) {
       var gapRow = el("div", "row"), words = absent.join(", "); gapRow.dataset.row = "Not published";
       gapRow.appendChild(el("div", "k", MISSING)); gapRow.appendChild(el("div", "v", words.charAt(0).toUpperCase() + words.slice(1)));
-      key.insertBefore(gapRow, key.querySelector(':scope > .row[data-row="Latest"]')); // before the latest development, or last
+      key.appendChild(gapRow);
     }
     if (key.children.length) head.appendChild(key);
-    // A state without an institute record says in one quiet line when we last looked, and leads to the note below.
+    // A state without an institute record says in one quiet line when we last looked, and leads to the check line and what follows it.
     if (!j.institute_id) {
-      var line = el("p", "small state-checkline", broad ? "Multi-state search on or before " : checked), down = el("a", null, HOW_WORDS.title + " \u2193"); down.href = "#how";
-      line.appendChild(dated(j.check.last_checked)); line.appendChild(document.createTextNode(" \u00b7 ")); line.appendChild(down); head.appendChild(line);
+      var line = el("p", "small state-checkline", broad ? "Multi-state search on or before " : checked); line.appendChild(dated(j.check.last_checked));
+      // The link is there only where a note follows the check line; the date alone is already said here.
+      if (noted) { var down = el("a", null, "How we searched \u2193"); down.href = "#how"; line.appendChild(document.createTextNode(" \u00b7 ")); line.appendChild(down); }
+      head.appendChild(line);
     }
-    // The sections have fixed names (STATE_SECTIONS), and one with nothing in it is not drawn.
-    var bodies = part("card mini state-bodies"), rest = part("card state-rest");
+    // Why none is recorded: the finding, once, in whichever form the record gives it (a sentence, or a statement with its quotation);
+    // the closest body with why it is not an institute; and what the tracker counts, in the definition's own words.
+    var finding = card.querySelectorAll(":scope > p.running-text, :scope > .claim");
+    // A state with a status of its own and no institute record yet (Exploring, say) has a finding that is not a "why none": it answers under the status.
+    if (finding.length && j.status === "none_identified") {
+      var why = box("card mini state-why"), closest = card.querySelector(":scope > .body-group.closest");
+      why.append.apply(why, Array.from(finding));
+      if (closest) {
+        // The finding may already name the body ("Closest body: ..."): then its label is not said twice, and an item with nothing but the name is gone.
+        [].forEach.call(closest.querySelectorAll(":scope > ul > li"), function (li) { if (!li.childNodes.length) li.remove(); });
+        var names = closest.querySelector(":scope > ul"); if (names && !names.children.length) names.remove();
+        if (/^Closest body:/.test(finding[0].textContent)) closest.querySelector(":scope > p.gl").remove();
+        why.appendChild(closest);
+      }
+      var counts = el("div", "body-group state-counts"), definition = el("p", "running-text", m.definition_short + " "), decide = el("a", null, STATE_WORDS.decide);
+      decide.href = "#definition"; definition.appendChild(decide); counts.appendChild(el("p", "gl", STATE_WORDS.counts)); counts.appendChild(definition); why.appendChild(counts);
+      section("why", why);
+    } else if (finding.length) { var answer = box("card mini state-answer"); answer.append.apply(answer, Array.from(finding)); head.appendChild(answer); }
+    // What it does: known activity, testing and model access as rows, then the functions.
+    var does = partOf("does"), activity = rowOf("Known activity");
+    if (does && activity) does.querySelector(":scope > .state-rows").insertBefore(activity, does.querySelector(":scope > .state-rows").firstChild);
+    ["does", "funding", "developments", "publications"].forEach(function (name) { var node = partOf(name); if (node) { node.dataset.j = j.id; section(name, node); } });
+    // Related bodies: the AI Act authorities say in one line why that role is not an institute's (owner, 13 Dec 2026).
+    var bodies = box("card mini state-bodies"), rest = box("card state-rest");
     [].forEach.call(card.querySelectorAll(":scope > .body-group"), function (node) { bodies.appendChild(node); });
+    [].forEach.call(bodies.querySelectorAll(":scope > .body-group > p.gl"), function (label) { if (label.textContent === AI_ACT_GROUP) label.after(el("p", "small running-text authority-note", STATE_WORDS.authorities)); });
     [].forEach.call(card.querySelectorAll(":scope > .row"), function (node) { rest.appendChild(node); });
-    [["bodies", bodies], ["record", rest]].forEach(function (pair) {
-      if (pair[1].children.length) sections.push({ id: pair[0], nav: STATE_SECTIONS[pair[0]], title: STATE_SECTIONS[pair[0]], html: pair[1].outerHTML });
-    });
-    // Sources: how we checked, then the numbered sources the page cites, in full; the record's other sources fold below them and keep counting.
-    var box = part("srcs state-sources"), list = card.querySelector(":scope > .foot .srcs > ol"), cited = 0;
-    box.appendChild(how);
-    [head, bodies, rest, how].forEach(function (place) { [].forEach.call(place.querySelectorAll("a.cn"), function (a) { cited = Math.max(cited, +a.textContent || 0); }); });
+    section("bodies", bodies); section("background", rest);
+    // Sources: the check line and the record's note, then the numbered sources the page cites, in full; the record's other sources fold below them and keep counting.
+    var srcs = box("srcs state-sources"), list = card.querySelector(":scope > .foot .srcs > ol"), cited = 0, parts = el("div");
+    sections.forEach(function (s) { parts.insertAdjacentHTML("beforeend", s.html); });
+    srcs.appendChild(how);
+    [head, parts, how].forEach(function (place) { [].forEach.call(place.querySelectorAll("a.cn"), function (a) { cited = Math.max(cited, +a.textContent || 0); }); });
     if (list) {
       var more = Array.from(list.children).slice(cited);
-      box.appendChild(list);
+      srcs.appendChild(list);
       if (cited && more.length) {
         var fold = el("details", "srcs"), others = el("ol", list.className); others.start = cited + 1;
         fold.appendChild(el("summary", "source-footer-line", more.length + (more.length === 1 ? " more source" : " more sources") + " on record"));
-        others.append.apply(others, more); fold.appendChild(others); box.appendChild(fold);
+        others.append.apply(others, more); fold.appendChild(others); srcs.appendChild(fold);
       }
     }
-    sections.push({ id: "sources", nav: STATE_SECTIONS.sources, title: STATE_SECTIONS.sources, html: box.outerHTML });
+    sections.push({ id: "sources", nav: STATE_SECTIONS.sources[1], title: STATE_SECTIONS.sources[0], html: srcs.outerHTML });
     return { head: head.outerHTML, sections: sections, status: LABEL[j.status], stop: statusSwatch(j.status).outerHTML, correctionHref: correctionLink(j, m).href };
   }
   function renderStates(d) {
     var R = recordSetup(d), box = el("div", "cards"); $("entries").appendChild(box); // attached, so citation glue measures in the page's own styles
-    window.renderState = function (id) {
+    window.renderState = function (id, lists) {
       var j = R.J[id]; if (!j) throw new Error("no record " + id);
+      var inst = j.institute_id ? R.I[j.institute_id] : null;
       box.className = j.status === "none_identified" ? "cards minis" : "cards";
-      var card = recordCard(j, R.I, R.S, R.m, true); box.replaceChildren(card); // grouped, as on the long page: the page heading shows the status mark, so the card does not repeat it
+      var card = recordCard(j, R.I, R.S, R.m, true, inst ? stateParts(j, inst, R, lists || { developments: [], publications: [] }) : null); box.replaceChildren(card); // grouped, as on the long page: the page heading shows the status mark, so the card does not repeat it
       enhance(box); // the long page's own finishing pass
       [].forEach.call(card.querySelectorAll("details.quote"), function (fold) { fold.open = true; loadClaimQuote(fold); fold.open = false; });
       if (card.matches("details")) { // A state page's sole record is always visible; its page heading supplies the name.
@@ -4298,6 +4400,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       for (var n = t; n; n = n.parentElement) if (n.tagName === "DETAILS") n.open = true;
     }
     function openTarget(keepScroll) {
+      // A state's row in the table of all states (#w-<code>, the back link of a state page without a card): shown as a map
+      // record's "show in table" shows it, whatever the table's filter was.
+      var rowHash = /^w-([a-z]{2})$/.exec(location.hash.slice(1)), rowState = rowHash && J[rowHash[1].toUpperCase()];
+      if (rowState && rowState.kind !== "supranational") { markArrival(null); showInTable(rowState); return; }
       var t = hashTarget();
       if (aliasedHash) { keepScroll = false; aliasedHash = false; } // an old anchor: the browser found nothing to scroll to, so scroll here
       var card = t && t.classList.contains("card") ? t : null;
@@ -4898,7 +5004,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var linked = function (j) { return j.card; };
     var W = all.map(function (j) {
       var inst = j.institute_id ? I[j.institute_id] : null;
-      var tr = el("tr"); tr.dataset.j = j.id;
+      var tr = el("tr"); tr.dataset.j = j.id; tr.id = "w-" + j.id.toLowerCase(); // a state page's back link for a state without a card lands on its row
       var cite = citations(S, SOURCE_ORDERS[j.id] || []);
       function cell(value, ids, cls) { var td = el("td", cls); td.appendChild(typeof value === "string" ? document.createTextNode(value) : value); if (ids && ids.length) citeTarget(td).appendChild(cite(ids)); tr.appendChild(td); return td; }
       var c0 = el("td");

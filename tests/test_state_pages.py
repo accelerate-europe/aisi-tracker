@@ -122,7 +122,7 @@ def published_state():
             "id": "GB", "name": 'Synthetic & <State>', "kind": "state",
             "europe_scope": True, "status": "established", "institute_id": "test-institute",
         }],
-        "institutes": [{"id": "test-institute", "name": 'Synthetic & <Institute>'}],
+        "institutes": [{"id": "test-institute", "jurisdiction_id": "GB", "name": 'Synthetic & <Institute>'}],
     }
 
 
@@ -197,12 +197,14 @@ def test_state_page_metadata_and_links(published_state, page_parts, with_institu
     api = "../api/v2/jurisdictions/GB.json"
     assert soup.select_one('link[rel="alternate"][type="application/json"]')["href"] == api
     assert soup.select_one('a[download]')["href"] == api
-    back = "../index.html#c-gb" if with_institute else "../index.html#world"
+    # A state without a card goes back to its row in the table of all states, and the link says so.
+    back = "../index.html#c-gb" if with_institute else "../index.html#w-gb"
+    back_text = "See it on the tracker" if with_institute else "See it in the table of all states"
     assert soup.select_one(".navtitle")["href"] == back
-    assert soup.find("a", string="See it on the tracker")["href"] == back
+    assert soup.find("a", string=back_text)["href"] == back
     assert soup.find("a", string="Full method")["href"] == "../method.html"
     links = soup.select("main #cite-section > .state-actions > a")
-    assert [a.get_text() for a in links] == ["Download this record (JSON)", "Suggest a correction", "See it on the tracker", "Full method"]
+    assert [a.get_text() for a in links] == ["Download this record (JSON)", "Suggest a correction", back_text, "Full method"]
     assert links[1]["href"] == rendered["correctionHref"]
     heading, *sections = soup.select("h1, h2, h3, h4, h5, h6")
     assert heading.get_text() == f'{record["name"]}: {status}' and next(heading.stripped_strings) == record["name"]
@@ -213,7 +215,7 @@ def test_state_page_metadata_and_links(published_state, page_parts, with_institu
     for section in soup.select("main section.state-section"):
         assert soup.find(id=section["aria-labelledby"]).name == "h2"
     crumbs = soup.select_one("header .state-crumbs")
-    assert crumbs.get_text(" ", strip=True) == "States / " + record["name"] and crumbs.a["href"] == ("../index.html#europe" if with_institute else "../index.html#world")
+    assert crumbs.get_text(" ", strip=True) == "States / " + record["name"] and crumbs.a["href"] == ("../index.html#europe" if with_institute else back)
     assert soup.select_one("header .state-head#c-gb > .state-status").get_text() == status
     wordmark_url = BeautifulSoup(WORDMARK_HTML, "html.parser").a["href"]
     assert [a["href"] for a in soup.select("header .topbar a.wordmark, footer a.wordmark")] == [wordmark_url, wordmark_url]
@@ -289,7 +291,7 @@ def test_inherited_fragments_keep_their_saved_new_tab_form(published_state, page
 @pytest.mark.parametrize(("kind", "europe", "status", "anchor"), [
     ("supranational", False, "none_identified", "c-gb"),
     ("state", True, "none_identified", "c-gb"),
-    ("state", False, "none_identified", "world"),
+    ("state", False, "none_identified", "w-gb"),
     ("state", False, "established", "c-gb"),
 ])
 def test_back_link_and_page_data_share_card_rule(published_state, page_parts, kind, europe, status, anchor):
@@ -298,12 +300,12 @@ def test_back_link_and_page_data_share_card_rule(published_state, page_parts, ki
     published_state["sources"] = []
     page = json.loads(display.page_data(published_state))["jurisdictions"]
     shown, = page
-    assert shown["card"] is (anchor != "world")
+    assert shown["card"] is (anchor != "w-gb")
     assert shown["page_path"] == agent_files.state_page("GB")
     assert "card" not in record and "page_path" not in record
     soup = BeautifulSoup(state_pages.render_state_page(published_state, "GB", render_record(record), SITE_SOURCE, "style.css", **page_parts), "html.parser")
     assert soup.select_one(".navtitle")["href"] == "../index.html#" + anchor
-    assert soup.find("a", string="See it on the tracker")["href"] == "../index.html#" + anchor
+    assert soup.find("a", string="See it on the tracker" if shown["card"] else "See it in the table of all states")["href"] == "../index.html#" + anchor
 
 
 def test_state_style_fonts_and_print():
@@ -411,7 +413,9 @@ def test_prerender_defaults_to_every_record(monkeypatch, tmp_path, published_sta
     captured = []
     inherited = []
 
-    def render(dist, chrome, record_ids):
+    def render(dist, chrome, record_ids, lists):
+        # Each state's full lists travel with the record ids (display.state_page_lists); none when no page is built.
+        assert lists == (None if mode == "none" else {})
         captured.append(record_ids)
         return prerender.RenderedPages(rendered_root, 0, {}, 0, [])
 

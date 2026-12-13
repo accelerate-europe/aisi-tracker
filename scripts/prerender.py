@@ -28,6 +28,7 @@ from bs4 import BeautifulSoup
 
 from browser_lock import browser_slot
 from check_page import LOCALE, NOT_RUN, QuietHandler, browser_env, chrome_problem, find_chrome
+from display import state_page_lists
 from state_pages import write_state_pages
 
 WIDTH, HEIGHT = 1440, 900  # desktop; at other widths the page regroups its card rows before the data arrives
@@ -86,8 +87,9 @@ def load_page(browser, url: str, selector: str):
     return page
 
 
-def render_pages(dist: Path, chrome: str, record_ids: tuple[str, ...] = ()) -> RenderedPages:
-    """Capture the root before rendering states, using the same unmodified served file."""
+def render_pages(dist: Path, chrome: str, record_ids: tuple[str, ...] = (), lists: dict | None = None) -> RenderedPages:
+    """Capture the root before rendering states, using the same unmodified served file. lists: what each state's page
+    lists in full (display.state_page_lists), handed to the page's renderer with the record's id."""
     from playwright.sync_api import sync_playwright
 
     handler = partial(QuietHandler, directory=str(dist))
@@ -112,7 +114,7 @@ def render_pages(dist: Path, chrome: str, record_ids: tuple[str, ...] = ()) -> R
                         page = load_page(browser, base + "?prerender-states", "html[data-states-ready]")
                         for record_id in record_ids:
                             before = time.perf_counter()
-                            states[record_id] = page.evaluate("id => window.renderState(id)", record_id)
+                            states[record_id] = page.evaluate("([id, lists]) => window.renderState(id, lists)", [record_id, (lists or {}).get(record_id)])
                             per_page.append(time.perf_counter() - before)
                         state_seconds = time.perf_counter() - started
                     return RenderedPages(html, root_seconds, states, state_seconds, per_page)
@@ -179,12 +181,13 @@ def main() -> int:
         return NOT_RUN
     page = args.dist / "index.html"
     site_source = page.read_text(encoding="utf-8")
-    record_ids = ()
+    record_ids, lists = (), None
     if args.state_pages == "all":
         published = json.loads((args.dist / "data/aisi.json").read_text(encoding="utf-8"))
         record_ids = tuple(j["id"] for j in published["jurisdictions"])
+        lists = state_page_lists(published)
     with browser_slot("prerender", wait=None):
-        rendered = render_pages(args.dist, chrome, record_ids)
+        rendered = render_pages(args.dist, chrome, record_ids, lists)
         html = split_map(rendered.html, args.dist)
     if "data-prerendered" not in html or '<template id="page-template">' not in html:
         print("error: the rendered page lacks its pre-rendering markers", file=sys.stderr)

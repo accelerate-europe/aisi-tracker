@@ -52,6 +52,7 @@ function statusConfidence(){return 'Medium confidence';}
 function intervalQualifier(t){return {text:t};}
 function advisory(j){return (j.display||{}).advisory;}
 function fieldCitations(j, fields){return fields[0]==='text'?(j.citations||{}).text||[]:j.status_sources||[];}
+const STATE_PAGES=false; // the cards as the main page draws them
 const LABEL={established:'Established',planned:'Planned',proposed:'Proposed',exploring:'Exploring',none_identified:'None identified'};
 """
 

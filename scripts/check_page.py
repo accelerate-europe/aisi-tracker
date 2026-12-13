@@ -45,7 +45,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from agent_files import AI_CRAWLERS, PUBLIC_URL, SOCIAL_IMAGE, api_root, state_page  # noqa: E402
 from browser_lock import browser_slot, lock_path  # noqa: E402
 from host_checks import INSTALL_CHROME, chrome_problem as missing_chrome, default_jobs as host_default_jobs, jobs_problem, memory_gib, playwright_version  # noqa: E402
-from display import GENERIC_FIELDS, money, page_data, record_sources as entry_sources  # noqa: E402
+from display import GENERIC_FIELDS, has_card, money, page_data, record_sources as entry_sources  # noqa: E402
 from row_checks import RELATIONS as PARTNER_RELATIONS  # noqa: E402  the order the card sorts by
 from method_copy import rule_label  # noqa: E402
 from release_checks import today  # noqa: E402
@@ -15264,7 +15264,7 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         for region in ("header", "footer"):
             if [wordmark_shape(link) for link in soup.select(f"body > {region} .wordmark")] != wordmarks[region]:
                 problem(f"expected one AE wordmark in {region}, the same as the tracker page's")
-        # The owner's layout rule of 12 Dec 2026: How we checked opens Sources, Cite does not repeat the check dates, and a
+        # The owner's layout rule of 12 Dec 2026: the check line and its note open Sources (without a heading since 13 Dec 2026), Cite does not repeat the check dates, and a
         # state without an institute record says in one line in its head when it was last checked.
         notes = soup.select("main #sources #how")
         if len(soup.find_all(id="how")) != 1 or len(notes) != 1 or notes[0].find_previous_sibling() is not None:
@@ -15290,14 +15290,17 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         if len(soup.find_all(id=f"c-{code}")) != 1:
             problem(f"expected one #c-{code} record")
         links = soup.select("main .state-actions > a")
-        if [a.get_text(strip=True) for a in links] != ["Download this record (JSON)", "Suggest a correction", "See it on the tracker", "Full method"]:
-            problem("link line must contain download, Suggest a correction, See it on the tracker, Full method in order")
+        # A state with a card goes back to it; any other to its row in the table of all states, and the link says which.
+        carded = has_card(record)
+        back_text, back_anchor = ("See it on the tracker", f"c-{code}") if carded else ("See it in the table of all states", f"w-{code}")
+        if [a.get_text(strip=True) for a in links] != ["Download this record (JSON)", "Suggest a correction", back_text, "Full method"]:
+            problem(f"link line must contain download, Suggest a correction, {back_text}, Full method in order")
         else:
             if not links[0].has_attr("download") or target(links[3].get("href")) != dist / "method.html":
                 problem("link line must download the record and link to the full method")
-        back_links = soup.select("a.navtitle") + [a for a in links if a.get_text(strip=True) == "See it on the tracker"]
-        if len(back_links) != 2 or any(target(a.get("href")) != dist / "index.html" or urlsplit(a.get("href", "")).fragment not in anchors & {f"c-{code}", "world"} for a in back_links):
-            problem(f"back links must resolve to index.html with an existing #c-{code} or #world")
+        back_links = soup.select("a.navtitle") + [a for a in links if a.get_text(strip=True) == back_text]
+        if len(back_links) != 2 or any(target(a.get("href")) != dist / "index.html" or urlsplit(a.get("href", "")).fragment not in anchors & {back_anchor} for a in back_links):
+            problem(f"back links must resolve to index.html with an existing #{back_anchor}")
         broken = set()
         ids[path.resolve()] = {node["id"] for node in soup.find_all(id=True)}
         for node in soup.select("[href], [src]"):

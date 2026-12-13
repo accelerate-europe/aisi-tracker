@@ -39,6 +39,17 @@ STATE_STYLE = """
 .state-page .state-status { font: var(--type-label); margin: 0; }
 .state-page .state-status .qualifiers { display: block; font: var(--type-meta); font-weight: var(--weight-body, 400); }
 .state-page .state-answer { max-width: var(--content-width); margin: var(--sp-4) 0 0; border-bottom: 0; }
+.state-page :is(.state-why, .state-bodies) { border-bottom: 0; } /* the next section's rule closes it */
+.state-page .state-why > .body-group { margin-top: var(--sp-5); }
+.state-page .closest-reason, .state-page .authority-note { margin: var(--sp-2) 0 0; }
+.state-page .state-part { max-width: var(--content-width); }
+.state-page .state-part > * + * { margin-top: var(--sp-5); }
+.state-page .state-functions > h3, .state-page .fn-not-found > h3 { font: var(--type-label); margin: var(--sp-5) 0 var(--sp-2); }
+.state-page .state-functions > h3:first-child { margin-top: 0; }
+.state-page .fn-not-found h3 .fn-pip { margin-inline-end: var(--sp-2); }
+.state-page .fund-detail-body { padding-top: 0; }
+.state-page .fund-detail-body h3 { font: var(--type-label); margin: 0 0 var(--sp-3); }
+.state-page .fund-detail-body > div > :not(h3) + * { margin-top: var(--sp-3); }
 .state-page .state-key { margin-top: var(--sp-5); max-width: var(--content-width); }
 .state-page .state-key > .row:last-child { margin-bottom: 0; }
 .state-page main > .measure { display: block; } /* the sections set their own distances */
@@ -47,13 +58,12 @@ STATE_STYLE = """
 .state-page .state-section { display: block; border-top: var(--rule) solid var(--line); padding-top: var(--sp-5); margin: var(--sp-6) 0 0; scroll-margin-top: calc(var(--secnav-height) + var(--hit) + var(--sp-2)); }
 .state-page .state-nav + .state-section { border-top: 0; margin-top: 0; padding-top: var(--sp-2); }
 .state-page .state-section > h2 { font: var(--type-label); font-size: clamp(1.25rem, 1rem + .8vw, 1.5rem); margin: 0 0 var(--sp-4); }
-.state-page :is(.state-rest, .state-bodies, .state-sources, .cite) { max-width: var(--content-width); }
+.state-page :is(.state-rest, .state-bodies, .state-why, .state-sources, .cite) { max-width: var(--content-width); }
 .state-page .state-sources > ol { margin-top: 0; }
 .state-page .state-sources > details { margin-top: var(--sp-3); }
 .state-page .state-checkline { color: var(--muted); margin: var(--sp-2) 0 0; }
 .state-page .state-checkline a { color: inherit; white-space: nowrap; }
 .state-page .state-sources > .how { display: flex; flex-direction: column; gap: var(--sp-1); margin: 0 0 var(--sp-5); color: var(--muted); scroll-margin-top: calc(var(--secnav-height) + var(--hit) + var(--sp-2)); }
-.state-page .state-sources > .how > .gl { font: var(--type-label); color: var(--ink); }
 .state-page .state-sources > .how .running-text { font: inherit; }
 .state-page .state-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); font: var(--type-meta); margin: var(--sp-4) 0 var(--sp-5); }
 .state-page .secnav .navtitle { display: inline-flex; border-right: 0; }
@@ -157,9 +167,11 @@ def render_state_page(published: dict, record_id: str, rendered: dict, site_sour
         description += f", {institute['name']}"
     description += f". Record from the {site_name}, version {dataset['version']}, data as of {as_of}."
     description = html.escape(description, quote=True)
-    back = DEPTH + "index.html#" + (f"c-{code}" if has_card(record) else "world")
+    # A state with a card goes back to it; any other to its row in the table of all states (the page shows it there).
+    back = DEPTH + "index.html#" + (f"c-{code}" if has_card(record) else f"w-{code}")
+    back_text = "See it on the tracker" if has_card(record) else "See it in the table of all states"
     api = DEPTH + f"{api_root(published)}/jurisdictions/{record_id}.json"
-    states = DEPTH + "index.html#" + ("europe" if has_card(record) and record.get("europe_scope") else "world")
+    states = DEPTH + "index.html#" + ("europe" if has_card(record) and record.get("europe_scope") else "world" if has_card(record) else f"w-{code}")
     name = html.escape(record["name"])
     doi = "https://doi.org/" + dataset["doi"] if dataset.get("doi") else ""
     page_url = PUBLIC_URL + path
@@ -170,7 +182,7 @@ def render_state_page(published: dict, record_id: str, rendered: dict, site_sour
         + '<p class="state-actions">'
         f'<a href="{html.escape(api, quote=True)}" download="{record_id}.json">Download this record (JSON)</a>'
         f'<a href="{html.escape(rendered["correctionHref"], quote=True)}">Suggest a correction</a>'
-        f'<a href="{html.escape(back, quote=True)}">See it on the tracker</a>'
+        f'<a href="{html.escape(back, quote=True)}">{back_text}</a>'
         + f'<a href="{DEPTH}method.html">Full method</a></p>'
     )
     # A link from one part of the record to another (the check line to "How we checked") stays on the page.

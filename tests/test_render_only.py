@@ -706,6 +706,7 @@ function relatedFunding(){return el('span','','Related');}
 function factClaims(){return [];} // the Facts row has its own content check (tests/content/test_claims.py)
 function citeTarget(box){return box;} // citation placement has its own checks; this stub captures the IDs.
 const cite=()=>el("span");
+const parts=null; // a state page's own parts are drawn only in its render (renderStates)
 const rows=[];
 function capture(j,inst,view,label,value,ids){
  if(label==='Known activity'||label==='Related funding')return;

@@ -1052,10 +1052,38 @@ def recent_publications(data):
                       and date_bounds(row["date"], None)[1] <= newest]
 
 
+def catalogue_union(sources):
+    """A union of source ids in the catalogue's order, the order every renderer cites in."""
+    source_order = {s["id"]: n for n, s in enumerate(sources)}
+
+    def union(*groups):
+        return sorted(
+            {sid for group in groups for sid in group},
+            key=lambda sid: (source_order.get(sid, len(source_order)), sid),
+        )
+
+    return union
+
+
+def state_page_lists(published):
+    """What a state's page lists in full and the long page only in part, by jurisdiction id: every Developments group
+    (recent_developments without its row limit; a line shared by two states is a group under each) and every credited
+    output (publication_rows without the Publications fold), each newest first, in the shapes the page's own lists use.
+    The build hands them to the state-page render (scripts/prerender.py); they are no part of the downloads."""
+    dataset = published.get("dataset", {})
+    institutes = {i["id"]: i["jurisdiction_id"] for i in published.get("institutes", [])}
+    lists = {}
+    for group in recent_developments(published.get("jurisdictions", []), catalogue_union(published.get("sources", [])), published.get("institutes", []),
+                                     dataset.get("shared_claims", []), limit=None, sources=published.get("sources", [])):
+        lists.setdefault(group["jurisdiction"], {"developments": [], "publications": []})["developments"].append(group)
+    for row in publication_rows(published):
+        lists.setdefault(institutes[row["institute_id"]], {"developments": [], "publications": []})["publications"].append(row)
+    return lists
+
+
 def derive_display(published_data):
     """Return citations and selections for every renderer from one evidence map."""
     data = copy.deepcopy(published_data)
-    source_order = {s["id"]: n for n, s in enumerate(data.get("sources", []))}
     evidence = {}
     for source in data.get("sources", []):
         for excerpt in source.get("excerpts", []):
@@ -1070,11 +1098,7 @@ def derive_display(published_data):
                 for end in range(2, len(parts) + 1):
                     evidence.setdefault("/".join(parts[:end]), set()).add(source["id"])
 
-    def union(*groups):
-        return sorted(
-            {sid for group in groups for sid in group},
-            key=lambda sid: (source_order.get(sid, len(source_order)), sid),
-        )
+    union = catalogue_union(data.get("sources", []))
 
     def cited(path):
         return union(evidence.get(path, ()))

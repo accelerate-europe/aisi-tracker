@@ -15,7 +15,7 @@ SAVED_WORDMARK = WORDMARK_HTML.replace("<a ", '<a aria-describedby="opens-new-ta
 @pytest.fixture
 def built_state(tmp_path):
     data = {"dataset": {"version": "2.0.0"}, "jurisdictions": [
-        {"id": "GB", "name": "United Kingdom", "status": "established", "institute_id": "gb-aisi",
+        {"id": "GB", "name": "United Kingdom", "kind": "state", "europe_scope": True, "status": "established", "institute_id": "gb-aisi",
          "check": {"last_checked": "2026-10-16", "last_checked_basis": "historical_upper_bound", "method": "individual"}},
     ]}
     name = agent_files.state_page("GB")
