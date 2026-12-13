@@ -1107,3 +1107,32 @@ def test_strings_in_a_list_under_a_free_text_key_are_checked(dataset):
     d = strict_dataset(dataset)
     d["institutes"][0]["staffing_model"]["notes"] = ["The Ministry funds it from 2026."]
     assert unquoted_claims(d)["free text with no excerpt"] == ["institutes[].staffing_model.notes[]: gb-test (1 checkable sentences)"]
+
+
+def test_appropriation_marker_needs_a_one_off_with_its_fiscal_year_and_a_quotation(dataset):
+    """A one-off allocation whose source names its appropriation's fiscal year (schema funding.appropriation): a
+    period alone is not the marker, so the marker needs the year in period, the year's dates and a bound quotation."""
+    marked = {"id": "f-jp", "kind": "one_off", "period": "FY2025 supplementary",
+              "appropriation": {"term": "supplementary_budget", "fiscal_year": "FY2025"},
+              "annual_period": {"start": "2025-04-01", "end": "2026-03-31"}}
+    assert method_checks.appropriation_errors("jp", marked) == []
+    assert method_checks.appropriation_errors("jp", {k: v for k, v in marked.items() if k != "appropriation"}) == []
+    assert any("only a one_off" in e for e in method_checks.appropriation_errors("jp", {**marked, "kind": "annual"}))
+    assert any("must appear in period" in e for e in method_checks.appropriation_errors("jp", {**marked, "period": "FY2025-26 supplementary"}))
+    assert any("annual_period" in e for e in method_checks.appropriation_errors("jp", {k: v for k, v in marked.items() if k != "annual_period"}))
+    for period in ("FY2025/26 supplementary", "FY2025–26 supplementary"):
+        assert any("must appear in period" in e for e in method_checks.appropriation_errors("jp", {**marked, "period": period}))
+    for start, end in (("2025-04-01", "2027-03-31"), ("2025-04-01", "2025-04-02"), ("2025-04-01", "2026-04-01")):
+        assert any("one whole fiscal year" in e for e in method_checks.appropriation_errors("jp", {**marked, "annual_period": {"start": start, "end": end}}))
+    assert any("does not name" in e for e in method_checks.appropriation_errors("jp", {**marked, "annual_period": {"start": "2030-04-01", "end": "2031-03-31"}}))
+    us = {**marked, "period": "FY2025 enacted", "annual_period": {"start": "2024-10-01", "end": "2025-09-30"}}
+    assert method_checks.appropriation_errors("us", us) == []  # a fiscal year named by the year it ends in
+    split = {**marked, "period": "FY2025-26 supplementary", "appropriation": {"term": "supplementary_budget", "fiscal_year": "FY2025-26"}}
+    assert method_checks.appropriation_errors("gb", split) == []
+    assert any("does not name" in e for e in method_checks.appropriation_errors("gb", {**split, "period": "FY2025-27", "appropriation": {"term": "supplementary_budget", "fiscal_year": "FY2025-27"}}))
+    d = copy.deepcopy(dataset)
+    institute = d["institutes"][0]
+    institute.setdefault("funding", []).append({**marked, "description": "JPY 8.8bn", "source_ids": [institute["source_ids"][0]],
+                                                 "confidence": "high", "commitment": "adopted", "coverage": "whole_institute"})
+    k = len(institute["funding"]) - 1
+    assert {f"/institutes/0/funding/{k}/appropriation/term", f"/institutes/0/funding/{k}/appropriation/fiscal_year"} <= required_excerpt_pointers(d)

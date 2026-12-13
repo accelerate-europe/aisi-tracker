@@ -38533,6 +38533,10 @@
           "amount": 380000000,
           "currency": "JPY",
           "period": "FY2024 supplementary",
+          "appropriation": {
+            "term": "supplementary_budget",
+            "fiscal_year": "FY2024"
+          },
           "description": "JPY 380m",
           "source_ids": [
             "jp-cao-2604",
@@ -38558,6 +38562,10 @@
           "amount": 8800000000,
           "currency": "JPY",
           "period": "FY2025 supplementary",
+          "appropriation": {
+            "term": "supplementary_budget",
+            "fiscal_year": "FY2025"
+          },
           "description": "JPY 8.8bn",
           "source_ids": [
             "jp-cao-2604",
@@ -48439,6 +48447,30 @@
                 "id": "funding-8f4ea7ceaf9d5be69600d6df1c6fa215"
               },
               "notes"
+            ],
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-8f4ea7ceaf9d5be69600d6df1c6fa215"
+              },
+              "appropriation",
+              "term"
+            ],
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-8f4ea7ceaf9d5be69600d6df1c6fa215"
+              },
+              "appropriation",
+              "fiscal_year"
             ]
           ],
           "accessed": "2026-10-17"
@@ -48512,6 +48544,30 @@
                 "id": "funding-7d0b36a48cc65315865a6d6ec83ddeb6"
               },
               "notes"
+            ],
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-7d0b36a48cc65315865a6d6ec83ddeb6"
+              },
+              "appropriation",
+              "term"
+            ],
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-7d0b36a48cc65315865a6d6ec83ddeb6"
+              },
+              "appropriation",
+              "fiscal_year"
             ]
           ],
           "accessed": "2026-10-17"

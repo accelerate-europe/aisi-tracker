@@ -102,6 +102,9 @@ def required_excerpt_pointers(d: dict, *, authored: dict | None = None) -> set[s
                     for key in item_keys
                     if item.get(key) is not None
                 )
+                if collection == "funding" and "appropriation" in item:
+                    # The marker that the source names the appropriation's fiscal year needs the quotation naming it.
+                    required.update(f"{prefix}/funding/{k}/appropriation/{key}" for key in ("term", "fiscal_year"))
                 if collection == "funding":
                     required.update(
                         f"{prefix}/funding/{k}/annual_profile/{pn}/amount"
@@ -482,6 +485,38 @@ def unquoted_report(found: dict[str, list[str]]) -> str:
     return "\n".join(lines)
 
 
+def appropriation_errors(institute_id: str, funding: dict) -> list[str]:
+    """The marker that a one-off allocation's source names the fiscal year of its appropriation (schema
+    funding.appropriation): only on a one_off record, with that year in the recorded period and the year's dates in
+    annual_period. A period alone is not the marker; its quotation is required with the other evidence pointers."""
+    marker = funding.get("appropriation")
+    if marker is None:
+        return []
+    where = f"{institute_id} {funding.get('id', '')}"
+    errors = []
+    if funding.get("kind") != "one_off":
+        errors.append(f"{where}: appropriation marks only a one_off record")
+    # The whole token: FY2025 does not stand inside FY2025-26, FY2025/26 or FY2025–26.
+    if not re.search(rf"(?<![\w\-/–]){re.escape(marker['fiscal_year'])}(?![\w\-/–])", funding.get("period", "")):
+        errors.append(f"{where}: appropriation fiscal_year {marker['fiscal_year']} must appear in period")
+    span = funding.get("annual_period")
+    if not span:
+        errors.append(f"{where}: appropriation needs annual_period with the fiscal year's dates")
+        return errors
+    start, end = dt.date.fromisoformat(span["start"]), dt.date.fromisoformat(span["end"])
+    # One whole year, inclusive: from a day to the day before its date a year later.
+    following = start.replace(year=start.year + 1) if (start.month, start.day) != (2, 29) else dt.date(start.year + 1, 3, 1)
+    if end != following - dt.timedelta(days=1):
+        errors.append(f"{where}: appropriation annual_period must span one whole fiscal year")
+    # A fiscal year is named by the calendar year it starts or ends in (FY2025 from April 2025 in Japan, to September
+    # 2025 in the United States); FY2025-26 names both.
+    named = re.fullmatch(r"FY(\d{4})(?:-(\d{2}))?", marker["fiscal_year"])
+    years = {int(named[1])} | ({int(named[1]) + 1} if named[2] else set())
+    if named[2] and int(named[2]) != (int(named[1]) + 1) % 100 or not years <= {start.year, end.year}:
+        errors.append(f"{where}: appropriation fiscal_year {marker['fiscal_year']} does not name the annual_period's dates")
+    return errors
+
+
 def check_method_rules(d: dict, *, authored: dict | None = None) -> list[str]:
     """Validate declared evidence metadata, reporting unavailable facts or primary-source flags as errors."""
     authored = d if authored is None else authored
@@ -643,6 +678,7 @@ def check_method_rules(d: dict, *, authored: dict | None = None) -> list[str]:
                     f"{i['id']}: non-institute counterparty cannot have peer_institute_id"
                 )
         for funding in i.get("funding", []):
+            errors += appropriation_errors(i["id"], funding)
             code = funding.get("annual_basis_code")
             profile = funding.get("annual_profile", [])
             if profile:
