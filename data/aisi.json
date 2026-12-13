@@ -39107,7 +39107,7 @@
         {
           "date": "2024-09-18",
           "type": "guidance",
-          "title": "Guide to Evaluation Perspectives on AI Safety, version 1.20",
+          "title": "AIセーフティに関する評価観点ガイド（第1.20版）",
           "source_ids": [
             "depth-jp-evaluation-guide",
             "catalogue-jp-2-1",
@@ -39167,14 +39167,14 @@
         {
           "date": "2025-02-07",
           "type": "guidance",
-          "title": "Data Quality Management Guidebook, version 1.03",
+          "title": "Data Quality Management Guidebook (Version 1.03)",
           "source_ids": [
+            "catalogue-jp-dq-103",
             "catalogue-jp-index",
             "catalogue-jp-3-0",
             "catalogue-jp-3-7",
             "catalogue-jp-3-9",
-            "catalogue-jp-21-0",
-            "catalogue-jp-dq-103"
+            "catalogue-jp-21-0"
           ],
           "lineage": "data-quality-guide",
           "attribution": "own_publication",
@@ -39256,7 +39256,7 @@
         {
           "date": "2025-03-26",
           "type": "guidance",
-          "title": "Towards Realising AI Safety",
+          "title": "AI利活用のためのAIセーフティ実現に向けて",
           "source_ids": [
             "catalogue-jp-index",
             "catalogue-jp-19-0",
@@ -39275,7 +39275,7 @@
         {
           "date": "2025-03-31",
           "type": "evaluation",
-          "title": "Report of Red Teaming Results",
+          "title": "AIセーフティに関するレッドチーミング手法ガイド 別添：レッドチーミング実施結果報告書",
           "source_ids": [
             "depth-jp-redteam-guide",
             "depth-jp-redteam-results",
@@ -39297,7 +39297,7 @@
         {
           "date": "2025-06-30",
           "type": "guidance",
-          "title": "Business Demonstration Working Group Vision Paper, version 2.0",
+          "title": "ビジョンペーパー AI利活用促進に向けたAIセーフティ評価に関する事業実証 ～信頼とイノベーションが両立するAI社会の実現に向けて～",
           "source_ids": [
             "catalogue-jp-index",
             "catalogue-jp-0-1",
@@ -39430,7 +39430,7 @@
         {
           "date": "2026-04-15",
           "type": "report",
-          "title": "FY 2025 Data Quality Sub-Working Group Activity Report",
+          "title": "データ品質サブワーキンググループ（データ品質SWG）2025年度活動報告書",
           "source_ids": [
             "catalogue-jp-index",
             "catalogue-jp-8-1"
@@ -39448,7 +39448,7 @@
         {
           "date": "2026-04-15",
           "type": "report",
-          "title": "AI Safety Evaluation Environment Task Force Study Report, FY 2025",
+          "title": "AIセーフティ評価環境 検討タスクフォース 検討報告書 (2025年度版)",
           "source_ids": [
             "catalogue-jp-index",
             "catalogue-jp-7-0"
@@ -39466,7 +39466,7 @@
         {
           "date": "2026-04-15",
           "type": "dataset",
-          "title": "Dataset of Legal Amendment Provisions from the Official Gazette",
+          "title": "官報法令改正条文データセット",
           "source_ids": [
             "catalogue-jp-index",
             "catalogue-jp-8-3"
@@ -39484,7 +39484,7 @@
         {
           "date": "2026-04-23",
           "type": "report",
-          "title": "FY 2025 Conformity Assessment Sub-Working Group Activity Report",
+          "title": "適合性評価サブワーキンググループ（適合性評価SWG）2025年度活動報告書",
           "source_ids": [
             "catalogue-jp-index",
             "catalogue-jp-6-0"
@@ -39521,7 +39521,7 @@
         {
           "date": "2026-05-14",
           "type": "tool",
-          "title": "Data Quality Management Checklist, version 1.00",
+          "title": "データ品質マネジメントチェックリスト (Version 1.00)",
           "source_ids": [
             "catalogue-jp-index",
             "catalogue-jp-3-6",
@@ -39559,7 +39559,7 @@
         {
           "date": "2026-07-23",
           "type": "guidance",
-          "title": "Guide to Safety Evaluation Perspectives for AI Robotics",
+          "title": "AIロボティクスに関するセーフティ評価観点ガイド",
           "source_ids": [
             "catalogue-jp-index",
             "catalogue-jp-1-0"
@@ -39577,7 +39577,7 @@
         {
           "date": "2026-10-02",
           "type": "evaluation",
-          "title": "AI Experiment Notes: Cyber Capability Evaluation of Claude Opus 4.8 Using ExploitBench",
+          "title": "AI検証ノート：ExploitBenchによるClaude Opus 4.8のサイバー能力評価 ～事例分析の重要性について～",
           "source_ids": [
             "jp-aisi-note-exploitbench-2026",
             "r3-jp-activity-index"
@@ -39595,7 +39595,7 @@
         {
           "date": "2026-10-02",
           "type": "evaluation",
-          "title": "AI Experiment Notes: The Proliferation of Advanced AI Cyber Capabilities to Open Models",
+          "title": "AI検証ノート：高度なAIサイバー能力のオープンモデルへの拡がり",
           "source_ids": [
             "jp-aisi-note-open-models-2026",
             "r3-jp-activity-index"
@@ -39613,7 +39613,7 @@
         {
           "date": "2026-07-08",
           "type": "evaluation",
-          "title": "AI Experiment Notes: AI Models Differ in the Vulnerabilities They Find!",
+          "title": "AI検証ノート：AIが見つける脆弱性に違い！",
           "source_ids": [
             "jp-aisi-note-vulnerabilities-2026",
             "r3-jp-activity-index"
@@ -39631,7 +39631,7 @@
         {
           "date": "2026-01-09",
           "type": "guidance",
-          "title": "AI Incident Response Approach Book (AI-IRS)",
+          "title": "AIインシデントレスポンス・アプローチブック",
           "source_ids": [
             "jp-aisi-ai-irs-book-2026",
             "jp-aisi-ai-irs-2026",
@@ -39650,8 +39650,9 @@
         {
           "date": "2026-10-30",
           "type": "evaluation",
-          "title": "AI Experiment Notes: How the Cyber Capabilities of Open-Weight AI Models Are Changing (What the GLM-5.3 Evaluation Means for Vulnerability Management)",
+          "title": "AI Evaluation Note: Advances in the Cyber Capabilities of Open-Weight AI Models and Implications for Vulnerability Management",
           "source_ids": [
+            "jp-aisi-note-glm-en-pdf-2026",
             "jp-aisi-note-glm-2026",
             "jp-aisi-note-glm-pdf-2026"
           ],
@@ -78975,7 +78976,7 @@
       "id": "catalogue-jp-6-0",
       "url": "https://aisi.go.jp/assets/pdf/conformity_assessment_swg_report_ja.pdf",
       "title": "適合性評価サブワーキンググループ（適合性評価SWG）2025年度活動報告書",
-      "title_en": "Conformity Assessment Sub-Working Group (Conformity Assessment SWG) FY 2025 activity report",
+      "title_en": "FY 2025 Conformity Assessment Sub-Working Group Activity Report",
       "publisher": "Japan AI Safety Institute",
       "type": "primary",
       "accessed": "2026-10-17",
@@ -79139,7 +79140,7 @@
       "id": "catalogue-jp-8-1",
       "url": "https://aisi.go.jp/assets/pdf/20260415_data_quality_swg_report_ja.pdf",
       "title": "データ品質サブワーキンググループ（データ品質SWG）2025年度活動報告書",
-      "title_en": "Data Quality Sub-Working Group (Data Quality SWG) FY 2025 activity report",
+      "title_en": "FY 2025 Data Quality Sub-Working Group Activity Report",
       "publisher": "Japan AI Safety Institute",
       "type": "primary",
       "accessed": "2026-10-17",
@@ -79220,8 +79221,8 @@
     {
       "id": "catalogue-jp-8-3",
       "url": "https://aisi.go.jp/assets/file/20260415_data_quality_swg_report_gazette_data.zip",
-      "title": "検証で利用した官報データ",
-      "title_en": "Official Gazette data used in the verification",
+      "title": "官報法令改正条文データセット",
+      "title_en": "Dataset of legal amendment provisions from the Official Gazette",
       "publisher": "Japan AI Safety Institute",
       "type": "primary",
       "accessed": "2026-10-17",
@@ -96692,7 +96693,7 @@
     {
       "id": "r3-jp-multilingual-full-report-notice",
       "url": "https://aisi.go.jp/activity/activity_international/250718/",
-      "title": "共同テスト演習の評価レポートが公表されました。 Evaluation reports for the 2nd and 3rd joint testing exercise has been published.",
+      "title": "共同テスト演習の評価レポートが公表されました。",
       "publisher": "Japan AI Safety Institute",
       "type": "primary",
       "language": "ja",
@@ -96719,7 +96720,7 @@
       ],
       "origin": "JP",
       "published": "2025-07-18",
-      "title_en": "Evaluation reports for the second and third joint testing exercises have been published.",
+      "title_en": "Evaluation reports for the 2nd and 3rd joint testing exercise has been published.",
       "output_role": "context",
       "snapshot": {
         "retrieved": "2026-10-17T14:04:19.677261+00:00",
@@ -119378,7 +119379,7 @@
     {
       "id": "jp-aisi-ai-irs-book-2026",
       "url": "https://aisi.go.jp/assets/pdf/ai-irs_v1.0_ja.pdf",
-      "title": "AI インシデントレスポンス・アプローチブック",
+      "title": "AIインシデントレスポンス・アプローチブック",
       "title_en": "AI Incident Response Approach Book",
       "publisher": "Japan AI Safety Institute",
       "type": "primary",
@@ -123314,8 +123315,8 @@
     {
       "id": "jp-aisi-note-glm-pdf-2026",
       "url": "https://aisi.go.jp/assets/pdf/AIEvalNotes_20261030.ja.pdf",
-      "title": "AI検証ノート：オープンウェイトモデルの AI サイバー能力の高度化と脆弱性対策への示唆",
-      "title_en": "AI Experiment Notes: Advancing AI Cyber Capabilities of Open-Weight Models and Implications for Vulnerability Countermeasures",
+      "title": "AI検証ノート：オープンウェイトモデルのAIサイバー能力の高度化と脆弱性対策への示唆",
+      "title_en": "AI Evaluation Note: Advances in the Cyber Capabilities of Open-Weight AI Models and Implications for Vulnerability Management",
       "publisher": "Japan AI Safety Institute",
       "type": "primary",
       "published": "2026-10-30",
@@ -123380,6 +123381,24 @@
             ]
           ],
           "accessed": "2026-11-07"
+        },
+        {
+          "text": "オープンウェイトモデルの AI サイバー能力の 高度化と脆弱性対策への示唆",
+          "gloss": "Advances in the cyber capabilities of open-weight AI models and implications for vulnerability management",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "glm-5-3-cyber-capabilities"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-13"
         }
       ],
       "accessed": "2026-11-07",
@@ -123387,6 +123406,85 @@
         "retrieved": "2026-11-07T23:46:22Z",
         "sha256": "81f1b0b101adab932f7bf3368680ea7d44a1895b937a86179fc12c5c1999c79f",
         "text_sha256": "8ec51a9aa1b3dd59d1b92bc877399f22e0962bd55664892df2438199619b6830",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-aisi-note-glm-en-pdf-2026",
+      "url": "https://aisi.go.jp/assets/pdf/AIEvalNotes_20261030.en.pdf",
+      "title": "AI Evaluation Note: Advances in the Cyber Capabilities of Open-Weight AI Models and Implications for Vulnerability Management",
+      "publisher": "Japan AI Safety Institute",
+      "type": "primary",
+      "published": "2026-10-30",
+      "language": "en",
+      "origin": "JP",
+      "output_role": "document",
+      "output_lineage": "glm-5-3-cyber-capabilities",
+      "accessed": "2026-12-13",
+      "excerpts": [
+        {
+          "text": "AI Evaluation Note Advances in the Cyber Capabilities of Open-Weight AI Models and Implications for Vulnerability Management",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "glm-5-3-cyber-capabilities"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "October 30, 2026 AI Safety Institute",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "glm-5-3-cyber-capabilities"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "glm-5-3-cyber-capabilities"
+              },
+              "credit",
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "glm-5-3-cyber-capabilities"
+              },
+              "credit",
+              "institute_id"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-13T22:22:51Z",
+        "sha256": "7dd5468b2b6faafed96cb450c17ca199c6fc1ec15907baa6d91143880458590f",
+        "text_sha256": "b2dc6c15b61cf88d3813b1a5a1ed7b5fdd77f6c70fa21f2045a9f2972dedecd3",
         "text_scheme": 1
       }
     },
