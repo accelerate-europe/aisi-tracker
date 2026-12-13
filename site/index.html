@@ -618,7 +618,7 @@ main section.first { display: flex; flex-direction: column; gap: var(--sp-5); bo
 .record-rows dd { margin: 0; min-width: 0; overflow-wrap: break-word; font-variant-numeric: tabular-nums; }
 #record .development-label { white-space: normal; }
 .record-more { font: var(--type-body); width: fit-content; } /* body size and weight: a link, never a heading */
-.record-links { margin: 0; font: var(--type-body); }
+.record-links { display: flex; flex-wrap: wrap; align-items: first baseline; gap: 0 var(--sp-4); margin: 0; font: var(--type-body); } /* two links apart by spacing alone, each keeping its hit area */
 .back-map { font: var(--type-meta); color: var(--link); }
 
 /* Flat reference cards */
@@ -3850,8 +3850,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         more.addEventListener("click", function () { showInTable(j); });
       }
       // Beside it, the state's own page (owner, 13 Dec 2026): every state has one, with or without a card.
-      var links = el("p", "record-links inline-links"), own = el("a", "standalone record-page", "Open page"); own.href = j.page_path; own.setAttribute("aria-label", "Open page for " + j.name);
-      links.appendChild(more); links.appendChild(document.createTextNode(" \u00b7 ")); links.appendChild(own); box.appendChild(links);
+      var links = el("p", "record-links"), own = el("a", "standalone record-page", "Open page"); own.href = j.page_path; own.setAttribute("aria-label", "Open page for " + j.name);
+      links.appendChild(more); links.appendChild(own); box.appendChild(links); // set apart by spacing, each with its whole hit area
       enhance(box);
       if (focus) { // the record heading takes focus, brought into view below the section bar when it is out of sight (phones: under the map)
         name.focus({ preventScroll: true });
