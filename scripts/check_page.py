@@ -4405,6 +4405,12 @@ def check_news(soup, data: dict) -> list[str]:
             cited += [sid for sid in line_sources if sid not in linked]
         if [a.get("data-source-id") for a in row.select(".cn")] != in_numeral_order(list(dict.fromkeys(cited)), orders.get(group["jurisdiction"], [])):
             errors.append("development citations differ from retained Developments line sources")
+        # Each numeral is the source's place in the card list of the state the entry belongs to (data-j), also for an
+        # entry that names two states: a numeral must never point past or beside that list.
+        order = orders.get(group["jurisdiction"], [])
+        for a in row.select(".cn"):
+            if a.get("data-source-id") not in order or a.get_text(strip=True) != str(order.index(a.get("data-source-id")) + 1):
+                errors.append(f"Developments {group['jurisdiction']}: citation {a.get_text(strip=True)} is not {a.get('data-source-id')}'s number in the {group['jurisdiction']} card's source list")
         if text:
             for cites in text.select(".cites"):
                 cites.decompose()
