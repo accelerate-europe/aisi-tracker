@@ -37559,11 +37559,14 @@
           "description": "An additional CAD 50m announced through AI for All to expand CAISI capabilities.",
           "source_ids": [
             "r5-ca-additional-funding-qp",
-            "r5-ca-ai-for-all"
+            "r5-ca-ai-for-all",
+            "ca-pm-ai-for-all-2026-06-04",
+            "ca-budget-2026-chapter-5"
           ],
-          "notes": "The retrieved sources publish no funding period or annual profile, so we do not annualise it, do not use it in place of the 2024 five-year allocation, and do not add the two envelopes to a current annual budget. The one-off label denotes this additional fixed envelope, not payment in one fiscal year. The strategy names CAISI as the recipient, and the Question Period Note explicitly calls this additional funding. It is an institute-wide envelope, kept separate from the earlier five-year allocation rather than added to its annual mean. The Question Period Note also associates the envelope with AI transparency and a Canada Trusted AI Certification programme. It gives no split; the explicit CAISI allocation supports the whole-institute classification while the scope of certification spending remains uncertain.",
+          "notes": "The retrieved sources publish no funding period or annual profile, so we do not annualise it, do not use it in place of the 2024 five-year allocation, and do not add the two envelopes to a current annual budget. The one-off label denotes this additional fixed envelope, not payment in one fiscal year. The strategy names CAISI as the recipient, and the Question Period Note explicitly calls this additional funding. It is an institute-wide envelope, kept separate from the earlier five-year allocation rather than added to its annual mean. The Question Period Note also associates the envelope with AI transparency and a Canada Trusted AI Certification programme. It gives no split; the explicit CAISI allocation supports the whole-institute classification while the scope of certification spending remains uncertain. Budget 2026 costs the AI for All strategy, announced on 4 June 2026, at CAD 2,038m over 2026-27 to 2030-31; the chapter does not name the institute or give it a line of its own.",
           "id": "funding-f9ea264762c8593293364a58539295d9",
-          "coverage": "whole_institute"
+          "coverage": "whole_institute",
+          "decision_date": "2026-06-04"
         },
         {
           "kind": "multi_year",
@@ -38402,7 +38405,8 @@
           "description": "JPY 380m",
           "source_ids": [
             "jp-cao-2604",
-            "followup-jp-fiscal-year"
+            "followup-jp-fiscal-year",
+            "jp-bridge-gb-2025-01-23"
           ],
           "confidence": "high",
           "commitment": "adopted",
@@ -38412,7 +38416,7 @@
           "annual_basis": "Nominal FY2024 supplementary amount. This is one-off supplementary funding attributed to that fiscal year, not a recurring allocation or expenditure in that year; no annual disbursement profile was retrieved.",
           "id": "funding-8f4ea7ceaf9d5be69600d6df1c6fa215",
           "coverage": "whole_institute",
-          "notes": "The Cabinet Office comparison lists this amount in Japan AISI's budget cell, so it is treated as the institute's own allocation. It is not recurring annual spending.",
+          "notes": "The Cabinet Office comparison lists this amount in Japan AISI's budget cell, so it is treated as the institute's own allocation. On 23 January 2025 the governing board of the Cabinet Office's BRIDGE programme allocated it to a METI project on surveying, analysing and spreading AI safety work, with an implementation period of FY2024 to FY2025; the record keeps FY2024, the fiscal year of the supplementary budget. It is not recurring annual spending.",
           "annual_period": {
             "start": "2024-04-01",
             "end": "2025-03-31"
@@ -38426,7 +38430,11 @@
           "description": "JPY 8.8bn",
           "source_ids": [
             "jp-cao-2604",
-            "followup-jp-fiscal-year"
+            "followup-jp-fiscal-year",
+            "jp-bridge-gb-2026-01-22",
+            "jp-bridge-plan-aisi-fy2025-supplementary",
+            "jp-bridge-plan-robotics-fy2025-supplementary",
+            "jp-cao-aisi-liaison-2-material-3-1"
           ],
           "confidence": "high",
           "commitment": "adopted",
@@ -38436,7 +38444,7 @@
           "annual_basis": "Nominal FY2025 supplementary amount. This is one-off supplementary funding attributed to that fiscal year, not a recurring allocation or expenditure in that year; no annual disbursement profile was retrieved.",
           "id": "funding-7d0b36a48cc65315865a6d6ec83ddeb6",
           "coverage": "whole_institute",
-          "notes": "Stated purposes include AI evaluation methods, dedicated testbeds and compute. Includes work commissioned to AIST on safety research, guidelines and international standardisation for robots working with people, not model evaluation. The Cabinet Office assigns the full package to strengthening AISI and says AISI itself develops evaluation tools. The AIST commission is listed within that package, so the total is treated as AISI's own funding, not a separate host programme or recurring annual spending. The source does not identify the appropriation recipient for every part.",
+          "notes": "The Cabinet Office assigns the whole JPY 8.8bn to strengthening the institute and calls it the institute's activity budget, so it is treated as the institute's own funding. The parts identified are two METI projects to which the governing board of the Cabinet Office's BRIDGE programme allocated money on 22 January 2026: JPY 1.39bn for strengthening the institute, routed through IPA, which hosts it, and JPY 4.12bn for safety demonstration and research in AI robotics and other fields, including research on collaborative robots, safety standards and benchmark datasets. The robotics plan's funding diagram shows METI paying operating grants both to IPA and, directly, to AIST (the National Institute of Advanced Industrial Science and Technology). Separately from these allocations, the same decision assigns JPY 3.89bn of secretariat costs to two Cabinet Office surveys, one on an environment for evaluating the safety and security of frontier, agent and physical AI; a Cabinet Office slide lists that survey among the uses of the JPY 8.8bn, but no source says how much of the JPY 3.89bn belongs to it. No complete breakdown by recipient was found. The projects run in FY2025, and into FY2026 only if carry-over is approved. Stated purposes include AI evaluation methods, dedicated testbeds and compute. It is not recurring annual spending.",
           "annual_period": {
             "start": "2025-04-01",
             "end": "2026-03-31"
@@ -139767,6 +139775,518 @@
         "retrieved": "2026-12-12T18:05:50Z",
         "sha256": "381bb8cc74955f522a0c6b29dbb6a5554bbc06d6bd7cf49283afb9b76580f22d",
         "text_sha256": "1fd8908e9bb9ec8fb94a916e844360174f27b80810a414513eeef4146a46ffbc",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-bridge-gb-2025-01-23",
+      "url": "https://www8.cao.go.jp/cstp/gaiyo/sip/250123/siryo5.pdf",
+      "title": "令和６年度補正予算措置分 研究開発とSociety 5.0との橋渡しプログラム（BRIDGE）の実施方針",
+      "publisher": "Cabinet Office (Japan)",
+      "type": "primary",
+      "published": "2025-01-23",
+      "accessed": "2026-12-12",
+      "language": "ja",
+      "excerpts": [
+        {
+          "text": "関する調査・分析・普及展開事業",
+          "gloss": "(AI safety:) survey, analysis and dissemination project (the allocated measure's name, split across table lines).",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-8f4ea7ceaf9d5be69600d6df1c6fa215"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "令和６年度経済産業省 3.8",
+          "gloss": "From FY2024; Ministry of Economy, Trade and Industry; 3.8 (hundred million yen), the row's period start, ministry and amount.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-8f4ea7ceaf9d5be69600d6df1c6fa215"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "令和７年１月２３日 ガバニングボード決 定",
+          "gloss": "Governing board decision of 23 January 2025.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-8f4ea7ceaf9d5be69600d6df1c6fa215"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "～令和７年度",
+          "gloss": "To FY2025 (the end of the row's period column; the start, FY2024, is in the excerpt with the amount).",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-8f4ea7ceaf9d5be69600d6df1c6fa215"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        }
+      ],
+      "origin": "JP",
+      "snapshot": {
+        "retrieved": "2026-12-12T17:26:08Z",
+        "sha256": "ba8ec44407abed0b5d2b5fd69bc494ea2a551765dbf1f4f38703b40d7967cf83",
+        "text_sha256": "7d3fc4def110397bcbc29bcb80222a44cf1260f850fa22eb21c0f1c185d06e03",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-bridge-gb-2026-01-22",
+      "url": "https://www8.cao.go.jp/cstp/gaiyo/sip/260122/siryo3.pdf",
+      "title": "令和７年度補正予算措置分 研究開発とSociety 5.0との橋渡しプログラム（BRIDGE）の実施方針",
+      "publisher": "Cabinet Office (Japan)",
+      "type": "primary",
+      "published": "2026-01-22",
+      "accessed": "2026-12-12",
+      "language": "ja",
+      "excerpts": [
+        {
+          "text": "①AI の安全性評価等を中心として、AISI の体制を強化し",
+          "gloss": "(1) Strengthening AISI's organisation, centred on AI safety evaluation (the robotics row's summary).",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-7d0b36a48cc65315865a6d6ec83ddeb6"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "経済産業省 13.9 令和７年度",
+          "gloss": "Ministry of Economy, Trade and Industry; 13.9 (hundred million yen); FY2025 (the AISI strengthening row).",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-7d0b36a48cc65315865a6d6ec83ddeb6"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "経済産業省 41.2 令和７年度",
+          "gloss": "Ministry of Economy, Trade and Industry; 41.2 (hundred million yen); FY2025 (the AI robotics row).",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-7d0b36a48cc65315865a6d6ec83ddeb6"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "令 和 8 年 １ 月 22 日",
+          "gloss": "22 January 2026 (the governing board decision's date).",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-7d0b36a48cc65315865a6d6ec83ddeb6"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "繰越承認がなされた場合に限り、事業期間は令和７年度から令和８年度までとなる。",
+          "gloss": "Only where carry-over is approved does the project period run from FY2025 to FY2026.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-7d0b36a48cc65315865a6d6ec83ddeb6"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "（※）「科学技術イノベーション創造推進費に関する基本方針」（平成 26 年５月 23 日 総合科学技術・イノベーション会議決定（最終改正︓令和４年 12 月 23 日））に基づき、上記配分額とは別に、自動運転・産業ロボット・ドローン等を対象に労働力不足となる分野における AI が認識・判断・行動を一貫して行う End-to-End 実証環境を設計するための調査及び国内外の民間企業が開発したフロンティア AI、エージェント AI およびフィジカル AI の安全性およびセキュリティを評価するための環境の在り方にかかる調査の経費を、事務局運営経費として計 38.9 億円充当する。",
+          "gloss": "(*) Under the basic policy on the promotion fund, separately from the allocations above, a total of JPY 3.89bn is assigned as secretariat operating costs to the costs of two surveys: one to design an end-to-end demonstration environment in which AI recognises, judges and acts, in labour-short fields such as automated driving, industrial robots and drones, and one on the environment for evaluating the safety and security of frontier, agent and physical AI developed by companies in Japan and abroad.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-7d0b36a48cc65315865a6d6ec83ddeb6"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        }
+      ],
+      "origin": "JP",
+      "snapshot": {
+        "retrieved": "2026-12-12T17:26:09Z",
+        "sha256": "88d409d5a8987efba422d586964091e1bf918851dfd9264baac07a8ccfa99359",
+        "text_sha256": "68c6074867bb5ab9b3794df3566ee7d18f04419cb44cd78d97ed4d94d8ef7a2f",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-bridge-plan-aisi-fy2025-supplementary",
+      "url": "https://www8.cao.go.jp/cstp/bridge/keikaku/r7-h04_bridge_r7.pdf",
+      "title": "AIセーフティ・インスティテュート（AISI）の抜本的機能強化の推進",
+      "publisher": "Ministry of Economy, Trade and Industry (Japan)",
+      "type": "primary",
+      "published": "2026-01",
+      "accessed": "2026-12-12",
+      "language": "ja",
+      "excerpts": [
+        {
+          "text": "AIセーフティ・セキュリティのガイド・ツール・評価基盤（ベンチマーク、コンソーシアムによる検証制度）を構築し",
+          "gloss": "Build AI safety and security guides, tools and evaluation infrastructure (benchmarks, a consortium verification scheme).",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-7d0b36a48cc65315865a6d6ec83ddeb6"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "IPA （AISI）",
+          "gloss": "IPA (AISI), the recipient in the plan's funding-flow diagram.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-7d0b36a48cc65315865a6d6ec83ddeb6"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        }
+      ],
+      "origin": "JP",
+      "snapshot": {
+        "retrieved": "2026-12-12T17:26:05Z",
+        "sha256": "842db01de8ced89b9f83e6410e01130f140b06b6fc718cb4b7ad522c742ac2fa",
+        "text_sha256": "8511832c771f8ffbdc3bc9ba791d6db496be64e5cc5afdea0f12535b7b9bf6a1",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-bridge-plan-robotics-fy2025-supplementary",
+      "url": "https://www8.cao.go.jp/cstp/bridge/keikaku/r7-h05_bridge_r7.pdf",
+      "title": "AIロボティクス分野等の安全性に係る事業実証・研究開発事業",
+      "publisher": "Ministry of Economy, Trade and Industry (Japan)",
+      "type": "primary",
+      "published": "2026-01",
+      "accessed": "2026-12-12",
+      "language": "ja",
+      "excerpts": [
+        {
+          "text": "②産業分野のAIセーフティ強化に関する研究開発事業を実施する。",
+          "gloss": "(2) Carry out a research and development project on strengthening AI safety in industrial fields.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-7d0b36a48cc65315865a6d6ec83ddeb6"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "今後の産業利用が特に見込まれる協働ロボット分野等におけるAIセーフティに関する研究開発の実施及びAIセーフティ基準開発、適合評価に必要なベンチマークデータセットの構築",
+          "gloss": "Research and development on AI safety in fields such as collaborative robots, where industrial use is especially expected, and AI safety standard development and the building of benchmark datasets needed for conformity assessment.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-7d0b36a48cc65315865a6d6ec83ddeb6"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "３．資金の流れ移替え 内閣府 運営費交付金 経産省 委託・共同研究 IPA 民間企業 産業技術総合研究所",
+          "gloss": "3. Flow of funds: transfer, Cabinet Office; operating grant, METI; commission or joint research; IPA; private companies; National Institute of Advanced Industrial Science and Technology (AIST). Diagram labels: METI pays operating grants to IPA and to AIST in parallel.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-7d0b36a48cc65315865a6d6ec83ddeb6"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        }
+      ],
+      "origin": "JP",
+      "snapshot": {
+        "retrieved": "2026-12-12T17:26:06Z",
+        "sha256": "a3e1106d4048d5b75e99030dbf72105dfcabd2ea4b10ac1964b6bcac2a5d2e1b",
+        "text_sha256": "d958f8cbd2f612eb1a9bb2606c35f24bc013711a29a8e2448ae12edeae584398",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-cao-aisi-liaison-2-material-3-1",
+      "url": "https://www8.cao.go.jp/cstp/ai/aisi/2kai/renrakukaigi_manager/shiryo3_1.pdf",
+      "title": "自民党AI・WEB３小委員会提言等を踏まえた対応（AISIの機能強化、AIサミットについて）",
+      "publisher": "Cabinet Office (Japan)",
+      "type": "primary",
+      "accessed": "2026-12-12",
+      "language": "ja",
+      "excerpts": [
+        {
+          "text": "国内外の民間企業等が開発したAI（フロンティアAIやAIエージェント、フィジカルAI）の安全性・セキュリティを事前に評価するための調査",
+          "gloss": "A survey on evaluating in advance the safety and security of AI developed by companies in Japan and abroad (frontier AI, AI agents, physical AI).",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-7d0b36a48cc65315865a6d6ec83ddeb6"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13",
+          "anchors": [
+            {
+              "text": "令和7年度補正予算（計：88億円）を活用したAISIの機能強化",
+              "kind": "heading",
+              "gloss": "Strengthening AISI using the FY2025 supplementary budget (total: JPY 8.8bn)"
+            }
+          ]
+        },
+        {
+          "text": "内閣府は、R7補正予算をAISIの活動予算として、経済産業省に移し替え",
+          "gloss": "The Cabinet Office transfers the FY2025 supplementary budget to METI as AISI's activity budget.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-7d0b36a48cc65315865a6d6ec83ddeb6"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        }
+      ],
+      "origin": "JP",
+      "snapshot": {
+        "retrieved": "2026-12-12T17:26:11Z",
+        "sha256": "e0eec006b69dcfcab8ff90a4389daaa3e237199406c7d3e7f2a658d4a0304ae8",
+        "text_sha256": "b08ad68d8e0bbba2076669d32723c8276c70cc5fd9baced37abec136b4a81f24",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-pm-ai-for-all-2026-06-04",
+      "url": "https://www.pm.gc.ca/en/news/news-releases/2026/06/04/prime-minister-carney-launches-ai-all-canadas-new-national-artificial",
+      "title": "Prime Minister Carney launches AI for All: Canada's new national artificial intelligence strategy",
+      "publisher": "Prime Minister of Canada",
+      "type": "primary",
+      "published": "2026-06-04",
+      "accessed": "2026-12-12",
+      "language": "en",
+      "excerpts": [
+        {
+          "text": "June 4, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "funding",
+              {
+                "id": "funding-f9ea264762c8593293364a58539295d9"
+              },
+              "decision_date"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        }
+      ],
+      "origin": "CA",
+      "snapshot": {
+        "retrieved": "2026-12-12T17:26:23Z",
+        "sha256": "d76ce1a6a4e2b9ef9581daff7aa1de3a04e1b58ae5a4fbd69b61ceff66697e54",
+        "text_sha256": "726d88b9e784623853c211608ac7a0652621c1dc5662bbc40830e4a7d70d5d99",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ca-budget-2026-chapter-5",
+      "url": "https://budget.canada.ca/2026/report-rapport/chap5-en.html",
+      "title": "Chapter 5: A safe and sovereign Canada, Budget 2026",
+      "publisher": "Department of Finance Canada",
+      "type": "primary",
+      "accessed": "2026-12-12",
+      "language": "en",
+      "excerpts": [
+        {
+          "text": "millions of dollars 2026-2027 2027-2028 2028-2029 2029-2030 2030-2031 Total",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "funding",
+              {
+                "id": "funding-f9ea264762c8593293364a58539295d9"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "Delivering the benefits of AI for all Canadians – AI for All⁴ 257 346 551 562 323 2,038",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "funding",
+              {
+                "id": "funding-f9ea264762c8593293364a58539295d9"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "Delivering the benefits of AI for all Canadians – AI for All was announced on June 4, 2026.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "funding",
+              {
+                "id": "funding-f9ea264762c8593293364a58539295d9"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        }
+      ],
+      "origin": "CA",
+      "snapshot": {
+        "retrieved": "2026-12-12T17:26:21Z",
+        "sha256": "a433c297b63dcff1c0bd77072d6d3ca035097bdcb4866e881ccf61a8770fe3c7",
+        "text_sha256": "4798ed1541d56a246837c41e04b1a149690a20d46a5d35a18e86f0a80401d53f",
         "text_scheme": 1
       }
     }
