@@ -157,7 +157,7 @@
       },
       {
         "id": "currency-rounding",
-        "text": "Currency and rounding: Budgets published in other currencies are converted to euros at the ECB's annual-average rates for 2025, without inflation or purchasing-power adjustment. Every amount in a currency with an ECB reference rate is also shown in euros at these rates, followed by the stated amount, as in ~EUR 52m (JPY 8.8bn), whether or not it is compared; the conversion does not make an amount comparable. Amounts in a currency for which the ECB publishes no reference rate, such as the Kenyan shilling, are shown in that currency only, are not converted to euros and are never compared. Budget and staff figures the source states are rounded to at most three significant figures, and figures we calculated to two; the exact values are in the downloads. ~ marks every budget or staff figure we calculated rather than read from a source (an estimate, a currency conversion, a yearly average or a sum), except the typical ranges in the counts row; a qualifier the source states, such as about, up to or at least, replaces it; about and nearly round to the nearest figure, up to and less than round up, at least and more than round down."
+        "text": "Currency and rounding: Budgets published in other currencies are converted to euros at the ECB's annual-average rates for 2025, without inflation or purchasing-power adjustment. Every amount in a currency with an ECB reference rate is also shown in euros at these rates, followed by the stated amount, as in ~EUR 52m (JPY 8.8bn), whether or not it is compared; the conversion does not make an amount comparable. Amounts in a currency for which the ECB publishes no reference rate, such as the Kenyan shilling, are shown in that currency only, are not converted to euros and are never compared. Budget and staff figures the source states are rounded to at most three significant figures, and figures we calculated to two; the exact values are in the downloads. ~ marks every budget or staff figure we calculated rather than read from a source (an estimate, a currency conversion, a yearly average or a sum), except the typical ranges in the counts row; a qualifier the source states, such as about, up to or at least, replaces it; about and nearly round to the nearest figure, up to and less than round up, at least and more than round down. A bound word such as nearly, up to or at least stands once, before the euro figure, and covers the amount in brackets too."
       },
       {
         "id": "budget-display",
@@ -166,6 +166,10 @@
       {
         "id": "budget-ratios",
         "text": "Budget ratios: per person and share of GDP are computed only for the annual figure compared under Annual funding, and only for states; international organisations, such as the EU, and institutes without a compared figure have none. Per person divides that figure in euros by the state's population as recorded (see the population rules). Share of GDP divides it by the World Bank's GDP in current national currency for 2025, the year of the exchange rates. When the budget is in that currency no exchange rate enters, otherwise both are converted at the ECB 2025 rates. Both are computed from unrounded amounts and keep the figure's qualifier, so an upper bound stays an upper bound and rounds up. They scale the figure and do not adjust it for purchasing power or for differences in what the figure covers. The population and GDP figures are for 2025, while the compared figure is for a funding period overlapping the reference year, which may be a fiscal year, a current-year allocation or a multi-year mean. The counts row shows the typical annual budget as the range of the compared figures. The range leaves out budgets more than three times the median or below a third of it; those are listed separately. The median is taken over every compared figure, including those left out, before rounding, and a budget exactly at either limit stays in. With none left out, the range runs from the lowest compared figure to the highest. The ends are rounded to whole millions of euros; an end that is a ceiling rounds up, and the range never says \"up to\": a ceiling keeps it only in the list of published figures. The typical staff range is shown the same way, its ends at two significant figures. The downloads also give the median of the compared figures, marked ~ when it is a figure we calculated (a mean of two, or a conversion); when any of them is an upper bound, the median is an upper bound too, shown with \"up to\" and rounded up."
+      },
+      {
+        "id": "compiler",
+        "text": "The compiler has worked with Apart Research, which contributed to some of the work credited here."
       }
     ],
     "other_overviews": [
@@ -2153,7 +2157,7 @@
         "title": "Currency and rounding",
         "summary": "Amounts in a currency with an ECB rate are converted to euros at the ECB's 2025 average rates, with no adjustment for inflation or purchasing power, and shown in euros whether or not they are compared. Amounts in a currency the ECB publishes no rate for, such as the Kenyan shilling, stay in that currency and are not compared. Budget and staff figures the source states are rounded to at most three significant figures and figures we calculated to two, with exact values in the downloads; ~ marks only figures we calculated, except the typical ranges, and a qualifier the source states, such as up to, replaces it.",
         "rules": {
-          "currency-rounding": "e7b91ab8063ec8ad684e85bb00ad34e32dcab964ab81d3ddbc08605797518137"
+          "currency-rounding": "20bd78af2b64c516fe99c04fb3b864a824b5b51b4b0b90e8f795029eb2adb859"
         }
       },
       {
@@ -2199,7 +2203,8 @@
       "rescinded-instruments",
       "technical-staff",
       "status-evidence",
-      "bills"
+      "bills",
+      "compiler"
     ],
     "method_summary_status": "Owner copy approved."
   },
@@ -9339,7 +9344,6 @@
       },
       "source_ids": [
         "jp-cao-2604",
-        "jp-kantei-2023-12",
         "jp-cao-ai-senryaku-7-minutes",
         "jp-ipa-2024-02",
         "depth-jp-redteam-guide",
@@ -9385,7 +9389,6 @@
           "instrument": "speech",
           "description": "Prime Minister Kishida tells the AI Strategy Council the government will set up an AI Safety Institute, aiming for January 2024.",
           "source_ids": [
-            "jp-kantei-2023-12",
             "jp-cao-ai-senryaku-7-minutes"
           ],
           "short": "Prime Minister announces AI Safety Institute plans, aiming for January 2024."
@@ -29686,7 +29689,8 @@
           "description": "£360m allocated over 2026-27 to 2029-30, including the additional £120m announced at Budget 2026 on top of the £240m set out earlier.",
           "source_ids": [
             "gb-pq-39199-2026",
-            "gb-pq-33991-2026"
+            "gb-pq-33991-2026",
+            "gb-sis-chief-speech-2026"
           ],
           "confidence": "high",
           "commitment": "announced",
@@ -29697,7 +29701,7 @@
             "start": "2026-04-01",
             "end": "2030-03-31"
           },
-          "notes": "The £240m Spending Review allocation and the additional £120m are kept as separate component records so that neither is compared alone or counted twice.",
+          "notes": "The £240m Spending Review allocation and the additional £120m are kept as separate component records so that neither is compared alone or counted twice. In a speech of 5 December 2026 the Chief of the Secret Intelligence Service, Blaise Metreweli, said the institute's funding sits at £80 million a year; the speech does not say which year the figure is for or what it covers, so it is not recorded as a budget.",
           "coverage": "whole_institute",
           "id": "funding-ddcdd902bdc5873816ddd014c1742ad6"
         },
@@ -30015,6 +30019,10 @@
           {
             "date": "2026-12-12",
             "scope": "Mandate line re-bound to government texts: the policy paper Introducing the AI Safety Institute (its first core function, developing and conducting evaluations on advanced AI systems) and the February 2025 renaming release (the focus on serious AI risks with security implications, and assessing the risks posed by frontier AI); the institute's About page no longer supports it. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-12",
+            "scope": "Follow-up of the same day: the speech of the Chief of the Secret Intelligence Service of 5 December 2026 was read; its figure of £80 million a year for the institute's funding is recorded in the notes of the £360m allocation, not as a budget. The three studies the post of 7 December calls the institute's were read; their credit is left for a later round. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -30205,7 +30213,8 @@
         "gb-blog-trends-findings-2025",
         "gb-blog-research-agenda-2025",
         "gb-blog-inspect-2024",
-        "gb-blog-epoch-automation-2024"
+        "gb-blog-epoch-automation-2024",
+        "gb-sis-chief-speech-2026"
       ],
       "people": [
         {
@@ -32858,6 +32867,10 @@
           {
             "date": "2026-12-12",
             "scope": "Post-release news re-check from 9 December 2026: SGDSN's publications (newest 7 December), its page and press release on INESIA's day on AI evaluation and security of 7 December, the six reports published that day, and the pages of PEReN, ANSSI and CNIL on it. Recorded: the director presented that day, the cooperation with the AI developer Mistral AI that the Secretary-General announced, and one report as an output, on evaluating AI in cybersecurity, which says it describes work conducted within INESIA. Five more documents of that day are not recorded and are left for review: a report by PEReN and ANSSI on the cyber skills of AI agents in Capture The Flag challenges, which says only that it contributes to an ambition France pursues through INESIA, a narrative audit by VIGINUM, a service of SGDSN that is not one of the recorded member bodies, although the roadmap announcement reports joint work by VIGINUM and PEReN, a work-in-progress report on refusal, headed INESIA, by one author affiliated with INESIA at SGDSN, and the reports on the PANAME library (ANSSI, Inria and PEReN with CNIL) and the TrackLLM observatory (Inria and PEReN). An overview document of that day, read only in part, and the evaluation platform EVA it describes are not recorded either. The press release places the director under the Secretary-General's authority and says the day served to announce the institute's structuring, without saying what that consists of; it quotes DGE's Director-General but says nothing of a role for DGE in steering the institute, and the recorded reporting line is unchanged. The press release names reports in four domains; none on nuclear, radiological, biological, chemical and explosive risks was found. No appointment act for the director was found. DGE's press page and a paper on PANAME were not read. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-12",
+            "scope": "Follow-up of the same day on the recorded sources of 7 December: the press releases and the report 'Evaluating AI in cybersecurity' were reread for model access, testing capacity, functions and the reporting line. The Mistral AI cooperation's aim of earlier access to models and the models tested with guardrails disabled are recorded in the model access notes, which are not access events; the report is cited under testing in house; a model testing and an evaluation methods example are added from it; the reporting line gets a dated note and keeps its value. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -33040,7 +33053,7 @@
             "fr-sgdsn-inesia-press-release-2026-12"
           ],
           "lineage": "cybersecurity-evaluation-2026",
-          "attribution": "own_publication",
+          "attribution": "institutional_author",
           "attribution_note": "SGDSN published the report on 7 December 2026 under the INESIA label; the report says it describes the work conducted within INESIA, and its page says ANSSI, Inria and PEReN evaluated AI systems, with CEA-List contributing to the hardware study.",
           "qualifies_as": "published_work",
           "qualification_note": "Reports controlled tests and case studies of AI systems in cybersecurity, such as an AI agent starting all five fans on a replica of a road-tunnel ventilation system.",
@@ -33049,7 +33062,8 @@
             "date": "2026-12-07"
           },
           "functions": [
-            "model_testing"
+            "model_testing",
+            "evaluation_methods"
           ]
         }
       ],
@@ -33098,8 +33112,10 @@
         "name": "Secrétariat général de la défense et de la sécurité nationale (SGDSN); Direction générale des Entreprises (DGE)",
         "name_en": "General Secretariat for Defence and National Security (SGDSN); Directorate-General for Enterprise (DGE)",
         "source_ids": [
-          "fr-roadmap"
-        ]
+          "fr-roadmap",
+          "fr-sgdsn-inesia-press-release-en-2026-12"
+        ],
+        "notes": "A press release of 7 December 2026 introduces the institute's new director, who will oversee its expansion under the authority of the General Secretary for Defence and National Security. The same release quotes the Director-General for Enterprise and does not say whether the Directorate-General for Enterprise still steers the institute, so the recorded reporting line is kept."
       },
       "national_partners": {
         "state": "stated",
@@ -33174,23 +33190,27 @@
           {
             "code": "in_house",
             "source_ids": [
-              "catalogue-agentic-report"
+              "catalogue-agentic-report",
+              "fr-sgdsn-cybersecurity-evaluation-report-2026"
             ],
             "named_as": "France AISI"
           }
         ],
-        "notes": "The roadmap announcement says Inria, the LNE and PEReN carried out joint testing exercises on advanced AI models, with results published in July 2025.",
+        "notes": "The roadmap announcement says Inria, the LNE and PEReN carried out joint testing exercises on advanced AI models, with results published in July 2025. Testing reported, 2026-12-07: the institute's report 'Evaluating AI in cybersecurity' describes evaluations conducted within the institute, among them three AI agents evaluated on a laboratory testbed replicating the operational technology of a road-tunnel ventilation system.",
         "source_ids": [
           "catalogue-agentic-report",
           "network-multilingual-2025",
           "fr-sgdsn-aisi",
-          "fr-roadmap"
+          "fr-roadmap",
+          "fr-sgdsn-cybersecurity-evaluation-report-2026"
         ]
       },
       "model_access": {
-        "notes": "The joint testing report says France ran a variation of the test using a different model from the main exercise.",
+        "notes": "The joint testing report says France ran a variation of the test using a different model from the main exercise. On 7 December 2026 the General Secretary for Defence and National Security, Nicolas Roche, announced a cooperation between the institute and the AI developer Mistral AI that will scale up gradually and involve joint work on independent third-party evaluation and on enabling increasingly early access to models. The institute's report 'Evaluating AI in cybersecurity' of the same day says that, of three AI agents evaluated on an industrial testbed, the two built on models from OpenAI and Mistral were tested with safety guardrails disabled; the report does not say who disabled them.",
         "source_ids": [
-          "catalogue-agentic-report"
+          "catalogue-agentic-report",
+          "fr-sgdsn-inesia-press-release-en-2026-12",
+          "fr-sgdsn-cybersecurity-evaluation-report-2026"
         ],
         "searches": [
           {
@@ -33359,6 +33379,26 @@
           "source_ids": [
             "network-multilingual-2025",
             "fix-output-fr-inesia-evaluation-prioritisation-guidance"
+          ]
+        },
+        {
+          "id": "claims-3f44c04d6a5640d7b1b888538bab75f0",
+          "kind": "function",
+          "code": "model_testing",
+          "basis": "activity",
+          "text": "Evaluated three AI agents on a laboratory testbed replicating the operational technology of a road-tunnel ventilation system.",
+          "source_ids": [
+            "fr-sgdsn-cybersecurity-evaluation-report-2026"
+          ]
+        },
+        {
+          "id": "claims-ea0d56ca10ce4f5f8d2d09aaddaab258",
+          "kind": "function",
+          "code": "evaluation_methods",
+          "basis": "activity",
+          "text": "Developed a cybersecurity benchmark based on the France Cybersecurity Challenge.",
+          "source_ids": [
+            "fr-sgdsn-cybersecurity-evaluation-report-2026"
           ]
         }
       ],
@@ -35117,6 +35157,10 @@
           {
             "date": "2026-12-12",
             "scope": "Post-release news re-check from 9 December 2026: the AI Office page (still more than 125 staff), Commission digital-strategy news (newest 11 December) and its library (newest highlight 11 December; its page of 9 December on a manipulation report was found by search and read), the Official Journal L and C series of 9 to 11 December, the Commission's daily news of 11 December (through search), the transcript of its midday briefing of that day and the code of practice page (updated 7 December). No AI Act act was found. A Commission library page of 9 December presents a report evaluating AI models for harmful manipulation, procured under a tender for technical assistance on AI safety; the page does not name the Office, its credit rests on the tender and contractor pages, and the report's file could not be opened, so whether it counts as the Office's output is left for review. At the briefing of 11 December a spokesperson said the Office is assessing replies to its requests for information from two AI developers. The code of practice page says the Office chairs the signatories' taskforce. A Commission answer of July 2026 giving 35 staff for one unit was read only on a mirror and is not recorded. No primary text gives the 150 staff quoted in the press; the newest primary figure remains more than 140. A post by the Office's safety unit in the network's blog series was not found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-12",
+            "scope": "Follow-up of the same day: the report 'Evaluating AI Models for Harmful Manipulation' was opened through the download link on the Commission's library page of 9 December and read. Its cover names the AI Office as commissioner, and its inside cover names the Office's Unit A3, AI Safety, and the tender for technical assistance for AI safety. It is recorded as the Office's output and as model-testing evidence, with the testing done by the contractors. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -35178,7 +35222,9 @@
         "eu-sci-panel-second-2026",
         "eu-draft-addendum-prohibited-ncii-2026",
         "eu-nudification-ban-2026",
-        "eu-office-structure-2024"
+        "eu-office-structure-2024",
+        "eu-manipulation-report-2026",
+        "eu-manipulation-report-page-2026"
       ],
       "staff": [
         {
@@ -35313,6 +35359,27 @@
           "functions": [
             "standards_guidance"
           ]
+        },
+        {
+          "date": "2026-12-09",
+          "type": "evaluation",
+          "title": "Evaluating AI Models for Harmful Manipulation",
+          "source_ids": [
+            "eu-manipulation-report-2026",
+            "eu-manipulation-report-page-2026"
+          ],
+          "lineage": "harmful-manipulation-evaluation-2026",
+          "attribution": "own_publication",
+          "attribution_note": "The European Commission published the report, whose cover says it was commissioned by the AI Office and whose inside cover names the Office's Unit A3, AI Safety, and the tender for technical assistance for AI safety under which it was procured. The Commission's page says the tender was awarded to CeSIA, Transluce, FAR.AI, Prolific, EquiStamp and Apart Research, and the report's sections name these organisations as conducting all but one of its 19 evaluations, with the remaining evaluation attributed to an individual researcher. The report says its views do not necessarily reflect those of the Commission.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Reports the results of 19 evaluations of three AI models for behaviours relevant to harmful manipulation, carried out between 3 October and 5 November 2026.",
+          "credit": {
+            "institute_id": "eu-ai-office",
+            "date": "2026-12-09"
+          },
+          "functions": [
+            "model_testing"
+          ]
         }
       ],
       "agreements": [
@@ -35415,16 +35482,20 @@
             "code": "via_other_bodies",
             "source_ids": [
               "eu-ted-864574-2025",
-              "eu-tender-op-0032-specifications"
+              "eu-tender-op-0032-specifications",
+              "eu-manipulation-report-2026",
+              "eu-manipulation-report-page-2026"
             ],
             "named_as": "AI Office"
           }
         ],
-        "notes": "Testing reported, 2025-07-17: the AI Office ran the agentic evaluations for the cybersecurity strand of the network's joint testing. External evaluation support was procured under EC-CNECT/2025/OP/0032: lots 1 to 5 (CBRN, cyber offence, loss of control, harmful manipulation and sociotechnical risks) include ad hoc evaluations of general-purpose AI models chosen by the AI Office, and lot 6 builds an agentic evaluation interface for it. The award notice (OJ S 249/2025, 26 December 2025) lists the contractors by lot: lot 1 FAR AI, SecureBio and SaferAI; lot 2 Capgemini Consulting, Wavestone and the Laboratoire national de métrologie et d'essais; lot 3 EquiStamp, Model Evaluation and Threat Research and Epoch Artificial Intelligence; lot 4 EquiStamp, Clarity AI Research and the Centre pour la Sécurité de l'IA; lot 5 Technopolis Consulting Group Belgium, WIK-Consult and TNO; lot 6 the French ministry responsible for the budget and the Laboratoire national de métrologie et d'essais.",
+        "notes": "Testing reported, 2025-07-17: the AI Office ran the agentic evaluations for the cybersecurity strand of the network's joint testing. External evaluation support was procured under EC-CNECT/2025/OP/0032: lots 1 to 5 (CBRN, cyber offence, loss of control, harmful manipulation and sociotechnical risks) include ad hoc evaluations of general-purpose AI models chosen by the AI Office, and lot 6 builds an agentic evaluation interface for it. The award notice (OJ S 249/2025, 26 December 2025) lists the contractors by lot: lot 1 FAR AI, SecureBio and SaferAI; lot 2 Capgemini Consulting, Wavestone and the Laboratoire national de métrologie et d'essais; lot 3 EquiStamp, Model Evaluation and Threat Research and Epoch Artificial Intelligence; lot 4 EquiStamp, Clarity AI Research and the Centre pour la Sécurité de l'IA; lot 5 Technopolis Consulting Group Belgium, WIK-Consult and TNO; lot 6 the French ministry responsible for the budget and the Laboratoire national de métrologie et d'essais. Testing reported, 2026-12-09: a report procured under lot 4 of that tender (harmful manipulation) and published by the Commission gives the results of 19 evaluations of three AI models, carried out between 3 October and 5 November 2026; the Commission's page on it says the tender was awarded to CeSIA, Transluce, FAR.AI, Prolific, EquiStamp and Apart Research, a different list from the award notice's for lot 4. The report says the models were tested via their public first-party API endpoints.",
         "source_ids": [
           "eu-joint-testing-2025",
           "eu-ted-864574-2025",
-          "eu-tender-op-0032-specifications"
+          "eu-tender-op-0032-specifications",
+          "eu-manipulation-report-2026",
+          "eu-manipulation-report-page-2026"
         ]
       },
       "model_access": {
@@ -35752,6 +35823,16 @@
           "text": "Its Excellence in AI and Robotics Unit coordinates the GenAI4EU initiative, stimulating the development of models and their integration into innovative applications.",
           "source_ids": [
             "eu-office-structure-2024"
+          ]
+        },
+        {
+          "id": "claims-5dd82434fa6b4654bf7d187e34768c95",
+          "kind": "function",
+          "code": "model_testing",
+          "basis": "activity",
+          "text": "Commissioned 19 evaluations of three AI models, carried out between 3 October and 5 November 2026.",
+          "source_ids": [
+            "eu-manipulation-report-2026"
           ]
         }
       ],
@@ -59341,6 +59422,14 @@
                 "id": "people-90acfa8557cd4057be6d430fc974c98b"
               },
               "name"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "reports_to",
+              "notes"
             ]
           ],
           "accessed": "2026-12-12"
@@ -59369,6 +59458,70 @@
                 "id": "agreements-9a5b2d923ae94d0183ade73993003792"
               },
               "scope"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "model_access",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "It will involve undertaking joint work on implementing truly independent, third-party evaluation, enabling increasingly early access to models",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "model_access",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "Nicolas Roche, General Secretary for Defence and National Security",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "model_access",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "Under the authority of the General Secretary for Defence and National Security (SGDSN), he will oversee the Institute’s expansion.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "reports_to",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "Thomas Courbe, Director-General for Enterprise",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "reports_to",
+              "notes"
             ]
           ],
           "accessed": "2026-12-12"
@@ -59595,6 +59748,26 @@
                 "id": "fr-inesia"
               },
               "notes"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "testing_capacity",
+              "modes",
+              {
+                "code": "in_house"
+              },
+              "code"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "testing_capacity",
+              "notes"
             ]
           ],
           "accessed": "2026-12-12"
@@ -59622,6 +59795,105 @@
             ]
           ],
           "accessed": "2026-12-12"
+        },
+        {
+          "text": "We evaluated three AI agents on a laboratory testbed replicating industrial an operational technology (OT) systems of a road-tunnel ventilation system.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "claims",
+              {
+                "id": "claims-3f44c04d6a5640d7b1b888538bab75f0"
+              },
+              "text"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "testing_capacity",
+              "notes"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "testing_capacity",
+              "modes",
+              {
+                "code": "in_house"
+              },
+              "code"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "model_access",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-12",
+          "anchors": [
+            {
+              "text": "This report presents the work conducted to date within INESIA and the current thinking on AI evaluation in cybersecurity. It is structured around six areas:",
+              "kind": "heading"
+            }
+          ]
+        },
+        {
+          "text": "The first paired Model A (OpenAI) with Codex. The other two used Vibe with Model B (Z.ai) and Model C (Mistral), respectively. Models A and C were tested with safety guardrails disabled.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "model_access",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "We also developed our own cybersecurity benchmark in collaboration with PEReN. It is based on the France CyberSecurity Challenge (FCSC)",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "claims",
+              {
+                "id": "claims-ea0d56ca10ce4f5f8d2d09aaddaab258"
+              },
+              "text"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "cybersecurity-evaluation-2026"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-12",
+          "anchors": [
+            {
+              "text": "This report presents the work conducted to date within INESIA and the current thinking on AI evaluation in cybersecurity. It is structured around six areas:",
+              "kind": "heading"
+            }
+          ]
         }
       ],
       "snapshot": {
@@ -67485,57 +67757,6 @@
         "retrieved": "2026-10-17T14:23:03Z",
         "sha256": "36c936bebd2ed5a400c3696ce5eb3be8c58484ddc192ab89c3c8b1007c83a290",
         "text_sha256": "31526a4211c31b7e3bf7a16a0f2f8bb8114154c7bcc3acd24d4dfadf83200a7d",
-        "text_scheme": 1
-      }
-    },
-    {
-      "id": "jp-kantei-2023-12",
-      "url": "https://www.kantei.go.jp/jp/101_kishida/actions/202312/21ai.html",
-      "title": "令和5年12月21日 ＡＩ戦略会議",
-      "publisher": "Prime Minister's Office of Japan",
-      "type": "primary",
-      "published": "2023-12-21",
-      "accessed": "2026-10-17",
-      "language": "ja",
-      "archive_url": "https://web.archive.org/web/20260125033104/https://www.kantei.go.jp/jp/101_kishida/actions/202312/21ai.html",
-      "access_note": "A substantive archived source copy was retrieved and retained on 17 October 2026 and read for the attached excerpts. Direct inspection of the saved HTML confirms the article body. This supersedes the earlier note that the archive contents could not be retrieved; the private copy preserves the archived HTML, not a claim of current live availability. The published snapshot hash identifies the retained archive capture at https://web.archive.org/web/20260125033104/https://www.kantei.go.jp/jp/101_kishida/actions/202312/21ai.html. The original Prime Minister's Office page returns HTTP 404 as of 21 October 2026; the office no longer publishes this cabinet's activity pages and no relocated official copy was found, so the archived copy is retained. The live URL returned HTTP 404 on 24 October 2026; the archived copy and the retained private copy remain the evidence. On 16 November 2026 the live page returned HTTP 404; the archived copy is cited. On 30 November 2026 the live page still returned HTTP 404 and no relocated copy from the Prime Minister's Office was found; the archived copy is cited. On 12 December 2026 the live page still returned HTTP 404; the Cabinet Office's summary minutes of the same meeting, cited for the same event, carry the Prime Minister's statement, and the archived copy of this page is cited beside them.",
-      "excerpts": [
-        {
-          "text": "ＡＩセーフティ・インスティテュートを来年１月めどで設立することとします。",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "JP"
-              },
-              "timeline",
-              {
-                "id": "jp-2023-12-21-commitment"
-              },
-              "description"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "JP"
-              },
-              "timeline",
-              {
-                "id": "jp-2023-12-21-commitment"
-              },
-              "event"
-            ]
-          ],
-          "gloss": "We will establish an AI Safety Institute, aiming for January next year.",
-          "accessed": "2026-10-17"
-        }
-      ],
-      "origin": "JP",
-      "title_en": "AI Strategy Council, 21 December 2023",
-      "snapshot": {
-        "retrieved": "2026-10-17T14:23:05Z",
-        "sha256": "ec51c7f9d7be2a5d2f3944904bb1af99cc8704a65f62a0b5073e5e1f1ee81f89",
-        "text_sha256": "ed1e9fa9521975e3ecfbf5c9b6de0d822227cb5bbdfc92f58ce51edeba559105",
         "text_scheme": 1
       }
     },
@@ -126105,6 +126326,24 @@
               "event"
             ]
           ]
+        },
+        {
+          "text": "〇最後に、岸田内閣総理大臣より以下のとおり、挨拶があった。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "timeline",
+              {
+                "id": "jp-2023-12-21-commitment"
+              },
+              "description"
+            ]
+          ],
+          "gloss": "Finally, Prime Minister Kishida made the following remarks.",
+          "accessed": "2026-12-12"
         }
       ],
       "snapshot": {
@@ -139038,6 +139277,496 @@
         "retrieved": "2026-12-09T10:03:07Z",
         "sha256": "1afb3b3cf27748fa7764810ebbf61fcc1ee298dd89ebbb17adf10038b57f8518",
         "text_sha256": "de53a3fc0fcbaddc80ccb4117896cec3c0bed1ae33bf4ceff3de6242f5eeb286",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-manipulation-report-2026",
+      "url": "https://ec.europa.eu/newsroom/dae/redirection/document/136271",
+      "title": "Evaluating AI Models for Harmful Manipulation",
+      "publisher": "European Commission",
+      "type": "primary",
+      "published": "2026-12-09",
+      "accessed": "2026-12-12",
+      "language": "en",
+      "origin": "EU",
+      "output_role": "document",
+      "output_lineage": "harmful-manipulation-evaluation-2026",
+      "access_note": "PDF, the download link of the Commission's library page of 9 December 2026. Page 1, the cover, shows the contributing organisations and, after 'Commissioned by', the European Artificial Intelligence Office as logo images, not as text, and is dated December 2026. Page 2 names the Directorate-General for Communications Networks, Content and Technology, Directorate A, AI Office, Unit A3, AI Safety, and the tender EC-CNECT/2025/OP/0032.",
+      "excerpts": [
+        {
+          "text": "Evaluating AI Models for Harmful Manipulation",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "harmful-manipulation-evaluation-2026"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "Directorate A – AI Office Unit A3 – AI Safety",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "harmful-manipulation-evaluation-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "harmful-manipulation-evaluation-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "EC-CNECT/2025/OP/0032 – Artificial Intelligence Act: Technical Assistance for AI Safety",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "harmful-manipulation-evaluation-2026"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "testing_capacity",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "This report tests three AI models for behaviors relevant to harmful manipulation.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "harmful-manipulation-evaluation-2026"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "harmful-manipulation-evaluation-2026"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "The 19 evaluations were carried out between 3 October and 5 November 2026 for three AI models",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "claims",
+              {
+                "id": "claims-5dd82434fa6b4654bf7d187e34768c95"
+              },
+              "text"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "harmful-manipulation-evaluation-2026"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "testing_capacity",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-12",
+          "anchors": [
+            {
+              "text": "EUROPEAN COMMISSION, AI OFFICE",
+              "kind": "heading"
+            }
+          ]
+        },
+        {
+          "text": "Evaluation conducted by FAR.AI",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "harmful-manipulation-evaluation-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "Evaluation conducted by Apart Research",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "harmful-manipulation-evaluation-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "Evaluation conducted by Transluce",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "harmful-manipulation-evaluation-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "Evaluation conducted by Equistamp and CeSIA",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "harmful-manipulation-evaluation-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "Evaluation conducted by Prolific",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "harmful-manipulation-evaluation-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "Evaluation conducted by Francesco Salvi",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "harmful-manipulation-evaluation-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "The views expressed in this publication do not necessarily reflect those of the European Commission.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "harmful-manipulation-evaluation-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "were tested via their public first-party API endpoints",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "testing_capacity",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-12T17:45:10Z",
+        "sha256": "aec1ddadd98751da9ac61b49a3e2d348e94ec8983a77d1195f62cbf3723d4e43",
+        "text_sha256": "c6bec2ae61b50ec032753e881107b70e04d56ad5934c39555dd4f595700e425f",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "eu-manipulation-report-page-2026",
+      "url": "https://digital-strategy.ec.europa.eu/en/library/report-evaluates-manipulation-risks-ai-models",
+      "title": "A report evaluates manipulation risks by AI models",
+      "publisher": "European Commission",
+      "type": "primary",
+      "published": "2026-12-09",
+      "accessed": "2026-12-12",
+      "language": "en",
+      "origin": "EU",
+      "output_role": "document",
+      "output_lineage": "harmful-manipulation-evaluation-2026",
+      "excerpts": [
+        {
+          "text": "09 December 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "harmful-manipulation-evaluation-2026"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "harmful-manipulation-evaluation-2026"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "was procured under the tender “Technical assistance for AI safety” – lot 4 “Harmful manipulation”",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "harmful-manipulation-evaluation-2026"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "testing_capacity",
+              "notes"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "testing_capacity",
+              "modes",
+              {
+                "code": "via_other_bodies"
+              },
+              "code"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "The tender was awarded to CeSIA, Transluce, FAR.AI, Prolific, Equistamp and Apart Research.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "harmful-manipulation-evaluation-2026"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "testing_capacity",
+              "notes"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "testing_capacity",
+              "modes",
+              {
+                "code": "via_other_bodies"
+              },
+              "code"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "The report concludes with the results of these evaluations for three widely used AI models: GPT-6 Luna, Claude Sonnet 5.5 and Gemini 3.8 Flash.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "harmful-manipulation-evaluation-2026"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-12T17:45:10Z",
+        "sha256": "d9af195176ea45396c92bdffc3c6b276dfbbd86db3dac7a32c50a46cc38d7ca0",
+        "text_sha256": "b68ae3601cc0f54fb6d5f012f6304c1465d20fb325af0c9ad151901e6286b7ee",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-sis-chief-speech-2026",
+      "url": "https://www.gov.uk/government/speeches/speech-by-blaise-metreweli-chief-of-sis-5-december-2026",
+      "title": "Speech by Blaise Metreweli, Chief of SIS: 5 December 2026",
+      "publisher": "Secret Intelligence Service",
+      "type": "primary",
+      "published": "2026-12-05",
+      "accessed": "2026-12-12",
+      "language": "en",
+      "origin": "GB",
+      "excerpts": [
+        {
+          "text": "AISI funding sits at £80 million a year: that’s 0.004% of global annual AI investment.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-ddcdd902bdc5873816ddd014c1742ad6"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        },
+        {
+          "text": "We built the world’s first state-backed AI Security Institute (AISI).",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "funding",
+              {
+                "id": "funding-ddcdd902bdc5873816ddd014c1742ad6"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-12"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-12T18:05:50Z",
+        "sha256": "381bb8cc74955f522a0c6b29dbb6a5554bbc06d6bd7cf49283afb9b76580f22d",
+        "text_sha256": "1fd8908e9bb9ec8fb94a916e844360174f27b80810a414513eeef4146a46ffbc",
         "text_scheme": 1
       }
     }
