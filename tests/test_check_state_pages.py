@@ -9,6 +9,8 @@ from bs4 import BeautifulSoup
 from scripts import agent_files, check_page
 from scripts.wordmark import WORDMARK_HTML
 
+SAVED_WORDMARK = WORDMARK_HTML.replace("<a ", '<a aria-describedby="opens-new-tab" ')  # as the saved pages carry it
+
 
 @pytest.fixture
 def built_state(tmp_path):
@@ -23,7 +25,7 @@ def built_state(tmp_path):
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text("fixture", encoding="utf-8")
     (tmp_path / "index.html").write_text(
-        f'<body><header>{WORDMARK_HTML}</header><h2 id="world">Worldwide</h2><article id="c-gb"></article><footer>{WORDMARK_HTML}</footer></body>', encoding="utf-8")
+        f'<body><header>{SAVED_WORDMARK}</header><h2 id="world">Worldwide</h2><article id="c-gb"></article><footer>{SAVED_WORDMARK}</footer></body>', encoding="utf-8")
     address = agent_files.PUBLIC_URL + name
     (tmp_path / "sitemap.xml").write_text(
         f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{address}</loc></url></urlset>', encoding="utf-8")
@@ -43,7 +45,7 @@ def built_state(tmp_path):
       <link rel="icon" href="{relative("favicon.svg")}">
       <link rel="alternate" type="application/json" href="{api}">
       <link rel="stylesheet" href="{relative("assets/style.css")}?v=123#style">
-      </head><body><header><div class="topbar">{WORDMARK_HTML}</div><a class="navtitle" href="{back}">Back to the tracker</a>
+      </head><body><header><div class="topbar">{SAVED_WORDMARK}</div><a class="navtitle" href="{back}">Back to the tracker</a>
       <h1 id="state-name">United Kingdom<span class="vh">: Established</span><i class="sw st-established"><svg><circle class="status-fill"></circle></svg></i></h1>
       <div class="state-head" id="c-gb"><p class="state-status">Established 2 Nov 2023</p><div class="state-key"><div class="row">Institute</div></div></div></header>
       <main><div class="measure"><section class="state-section" id="record"><h2>Record</h2><article class="card"><a href="#c-gb">Record</a></article></section>
@@ -52,8 +54,15 @@ def built_state(tmp_path):
       <p class="state-actions"><a href="{api}" download>Download this record (JSON)</a>
       <a href="mailto:editor@example.org">Suggest a correction</a>
       <a href="{back}">See it on the tracker</a><a href="{relative("method.html")}">Full method</a></p></section>
-      </div></main><footer><div class="foot-id">{WORDMARK_HTML}<div id="foot"><p>Code: MIT</p></div></div></footer></body></html>''', encoding="utf-8")
+      </div></main><footer><div class="foot-id">{SAVED_WORDMARK}<div id="foot"><p>Code: MIT</p></div></div></footer></body></html>''', encoding="utf-8")
     return tmp_path, data, path
+
+
+def test_tracker_wordmark_is_the_template_as_saved(built_state):
+    dist, data, _ = built_state
+    index = dist / "index.html"
+    index.write_text(index.read_text(encoding="utf-8").replace("Accelerate Europe</span>", "Accelerate</span>", 1), encoding="utf-8")
+    assert any("header wordmark is not the template's" in error for error in check_page.check_state_pages(dist, data))
 
 
 @pytest.mark.parametrize("change, problem", [

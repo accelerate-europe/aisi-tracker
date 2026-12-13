@@ -50,6 +50,7 @@ from row_checks import RELATIONS as PARTNER_RELATIONS  # noqa: E402  the order t
 from method_copy import rule_label  # noqa: E402
 from release_checks import today  # noqa: E402
 from versioning import parse_version  # noqa: E402
+from wordmark import WORDMARK_HTML  # noqa: E402
 
 def updated_date(data: dict) -> str:
     """The page's update line: recorded work on development builds, otherwise the last release."""
@@ -15151,9 +15152,13 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
     index = BeautifulSoup((dist / "index.html").read_text(encoding="utf-8"), "html.parser")
     anchors = {node["id"] for node in index.find_all(id=True)}
     ids = {(dist / "index.html").resolve(): anchors}  # element ids per built HTML file, for fragment links
-    # A state page's wordmarks are the built tracker page's own, part for part (tests/test_api.py holds the tracker's to scripts/wordmark.py).
+    # A state page's wordmarks are the built tracker page's own, part for part, and the tracker's, as saved, are the
+    # template's (scripts/wordmark.py) with the new-tab description the page's script gives every outside link.
     wordmarks = {region: [wordmark_shape(link) for link in index.select(f"body > {region} .wordmark")] for region in ("header", "footer")}
     errors += [f"index.html: expected one AE wordmark in {region}" for region, found_marks in wordmarks.items() if len(found_marks) != 1]
+    name, attrs, text, parts = wordmark_shape(BeautifulSoup(WORDMARK_HTML, "html.parser").a)
+    saved = [(name, {**attrs, "aria-describedby": "opens-new-tab"}, text, parts)]
+    errors += [f"index.html: the {region} wordmark is not the template's with the new-tab description" for region, found_marks in wordmarks.items() if len(found_marks) == 1 and found_marks != saved]
     try:
         sitemap = {node.text for node in ElementTree.parse(dist / "sitemap.xml").iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
     except (OSError, ElementTree.ParseError):
