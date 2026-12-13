@@ -165,8 +165,8 @@ assert.ok(summary.children.includes(identity)); assert.ok(det.children.includes(
 def test_annual_summary_renders_source_identity_and_amount_and_rate_citations():
     source = PAGE.read_text()
     helpers = source[source.index("  function fieldCitations("):source.index("  // Citations follow the last word;")]
-    start = source.index('        var body = el("div", "fund-detail-body");')
-    summary = source[start:source.index('        var staffMarked = kind === "staff" ? comparedStaff(i) : null', start)]
+    start = source.index('    var body = el("div", "fund-detail-body");')
+    summary = source[start:source.index('    var staffMarked = kind === "staff" && compared ? comparedStaff(i) : null', start)]
     run_node("""
 const assert=require('node:assert/strict');
 function el(tag,className,text){return {tag,className:className||'',text:text||'',dataset:{},children:[],

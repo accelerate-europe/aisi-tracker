@@ -21,7 +21,8 @@ STAFF_FOLD = '<li class="fund-detail" data-j="XX" data-institute="institute" dat
 def test_staff_bars_require_a_dated_total_and_keep_bounds_and_zero():
     source = PAGE.read_text()
     helpers = source[source.index("  function selectedRecord("):source.index("  // Staff counts arrive")]
-    helpers += source[source.index("    function comparedBudget("):source.index("    var fundItems =")]
+    helpers += source[source.index("  function comparedBudget("):source.index("  // The records behind an institute's Budget or Staff")]
+    helpers += source[source.index("    function staffBound("):source.index("    var fundItems =")]
     script = """
 const assert=require('node:assert/strict'), BAR_TIP='Minimum positive width';
 function el(tag,className){return {tag,className,dataset:{},style:{},children:[],setAttribute(k,v){this[k]=v;},appendChild(n){this.children.push(n);}};}
@@ -54,7 +55,7 @@ assert.equal(measureBar(5,10,true).children[0].className,'bar-value pending');
 def test_empty_staff_records_do_not_become_a_target_and_dated_targets_win():
     source = PAGE.read_text()
     helper = source[source.index("  function selectedRecord("):source.index("  // Staff counts arrive")]
-    choice = source[source.index('      var latest = selectedRecord(i, "staff", "total_staff")'):source.index("      function staffSummary(fundingCites)")]
+    choice = source[source.index('      var latest = selectedRecord(i, "staff", "total_staff")'):source.index("      // A chart's opened record holds only the records behind that chart's figure")]
     script = """
 const assert=require('node:assert/strict'), comparedStaff=()=>null;
 """ + helper + "\nfunction choose(i){\n" + choice + "\nreturn described;\n}\n" + """
@@ -70,7 +71,8 @@ assert.equal(choose(institute([empty,z,a])),a);
 
 def test_funding_detail_keeps_each_record_in_its_own_group():
     source = PAGE.read_text()
-    helper = source[source.index("      function detailsBody(kind, fundingCites, fundOrder) {"):source.index("      function fold(kind) {")]
+    helper = source[source.index("  function fundRecordGroups("):source.index("  // A None identified state's record without an institute")]
+    helper += source[source.index("      function detailsBody(kind, fundingCites, fundOrder) {"):source.index("      function fold(kind) {")]
     script = """
 const assert=require('node:assert/strict');
 function el(tag,className,text){return {tag,className:className||'',text:text||'',dataset:{},children:[],
@@ -88,7 +90,7 @@ const staff=[{id:'total',total:25,display:{total:'25'},as_of:'2026-10',notes:'St
   {id:'target',target:50,display:{target:'50'},as_of:'2027'}];
 const i={id:'inst',staffing_profile:'Staff are seconded.',display:{funding_ids:funding.map(r=>r.id),funding_records:Object.fromEntries(funding.map(r=>[r.id,r])),
   staff_ids:staff.map(r=>r.id),staff_records:Object.fromEntries(staff.map(r=>[r.id,r]))}};
-const staffSummary=()=>el('div','fund-staff-summary'), fu=null, latest=staff[0], described=null, comparedStaff=()=>latest;
+const COMPARED_LABEL='In the chart:', selectedRecord=(i,kind,field)=>field==='total_staff'?staff[0]:null, comparedBudget=()=>null, comparedStaff=()=>staff[0];
 const fundingRecord=item=>{const n=el('div','funding-record',item.id);n.dataset.record='funding';n.dataset.recordId=item.id;n.appendChild(el('p','',item.id));return n;};
 const relatedFunding=()=>el('div','related-funding','Related amounts');
 const publishedFunding=item=>item.description;
@@ -120,11 +122,11 @@ for (const [body,order] of [[budget,'own-source'],[staffBody,'staff-source']]) {
 assert.ok(all(staffBody).some(n=>n.text.trim()==='Staffing qualification'));  // notes open with a space that collapses at the block's start
 assert.ok(all(staffBody).some(n=>n.text==='target 50'));
 assert.ok(all(staffBody).some(n=>n.className==='date-text'&&n.text==='2026-10'));  // dates without brackets (owner, 9 Dec 2026)
-assert.equal(staffGroups[0].children.filter(n=>n.className==='fund-staff-summary').length,1);  // the compared staff figure, marked inside its group, once
+assert.equal(staffGroups[0].children.filter(n=>n.className.split(' ').includes('fund-staff-summary')).length,1);  // the compared staff figure, marked inside its group, once
 // A state without records for a chart says Not published there.
 i.display.funding_ids=[]; i.display.staff_ids=[];
 assert.deepEqual(groupsOf(detailsBody('budget',fundingCites,[])).map(g=>g.children.map(n=>n.text)),[['Own funding','Not published']]);
-assert.deepEqual(groupsOf(detailsBody('staff',fundingCites,[])).map(g=>g.children.filter(n=>n.className!=='fund-staff-summary').map(n=>n.text)),[['Staff records','Not published']]);  // this stub's comparedStaff always marks
+assert.deepEqual(groupsOf(detailsBody('staff',fundingCites,[])).map(g=>g.children.filter(n=>!n.className.split(' ').includes('fund-staff-summary')).map(n=>n.text)),[['Staff records','Not published']]);  // this stub's comparedStaff always marks
 """
     subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True)
 
@@ -678,7 +680,7 @@ def card_table_citation_gaps(data):
     ]
     label = source[source.index("  var LABEL = {") : source.index("\n", source.index("  var LABEL = {"))]
     # The table ranks a budget only when it is the Funding chart's compared record (one rule): the page's own helper.
-    compared = source[source.index("    function comparedBudget(") : source.index("\n", source.index("    function comparedBudget("))]
+    compared = source[source.index("  function comparedBudget(") : source.index("\n", source.index("  function comparedBudget("))]
     # The mandate mark's words are the functions display's (one home each): the page's own lines.
     words = source[source.index("  var ACTIVITY_WORDS = {") : source.index("\n", source.index("  var MANDATE_MARK ="))]
     # The status's qualifiers: the page's own helper (one list for card, record and table).

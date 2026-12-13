@@ -2937,6 +2937,186 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       Staff: { shown: true, known: !!staffValue(st), ids: st ? staffCitations(st) : [], value: function () { return staffValue(st) || missing(); } }
     };
   }
+  // An institute's functions, with one home for the Functions section and a state's page (principle: Record): the words for a
+  // value, the columns in order, an institute's row for each, a function's status and its entries.
+  var FN_NAMES = { activity: ACTIVITY_WORDS.active, mandate: ACTIVITY_WORDS.assigned, both: ACTIVITY_WORDS.active, not_found: "not found", not_coded: "not yet coded" };
+  var FN_WORDS = { not_found_help: "Not found in public texts, which may not cover all of an institute's work", not_found_group: "Not found", none_coded: "Functions not yet coded." };
+  // Short page labels have one home; unknown groups keep their recorded names (owner, 18 Nov 2026).
+  var FN_GROUP_LABELS = { "Testing and science": "Testing and science", "Rules": "Rules and standards", "Informing government": "Informing government", "Ecosystem": "Ecosystem and adoption" };
+  function fnGroupName(group) { return Object.prototype.hasOwnProperty.call(FN_GROUP_LABELS, group) ? FN_GROUP_LABELS[group] : group; }
+  function fnCoded(value) { return ["mandate", "activity", "both"].indexOf(value) >= 0; }
+  function fnMark(value, pip) { var span = el("span", "fn-mark fn-" + (value === "both" ? "activity" : value) + (pip ? " fn-pip" : "")); span.setAttribute("aria-hidden", "true"); return span; }
+  // Vocabulary order within each group; new codes may have been appended to the vocabulary.
+  // Keep every non-deprecated function, including columns with no public text found anywhere.
+  function fnColumns(vocab) {
+    var codes = Object.keys(vocab).filter(function (code) { return !vocab[code].deprecated; }), groups = [], columns = [];
+    codes.forEach(function (code) { if (groups.indexOf(vocab[code].group) < 0) groups.push(vocab[code].group); });
+    groups.forEach(function (group) { codes.forEach(function (code) { if (vocab[code].group === group) columns.push(code); }); });
+    return { codes: codes, groups: groups, columns: columns };
+  }
+  function fnRows(i, codes) {
+    var rows = {}; (i.functions || []).forEach(function (row) { rows[row.code] = row; });
+    codes.forEach(function (code) { if (!rows[code]) rows[code] = { code: code, value: "not_coded", claim_ids: [] }; }); // a code without a row reads as not yet coded
+    return rows;
+  }
+  function fnSince(row) { return row.since ? " since " + fmtDate(row.since.slice(0, 7)) : ""; }
+  function fnStatus(row) {
+    var mandates = row.claim_ids.filter(function (id) { return CLAIM_INDEX[id].claim.basis === "mandate"; });
+    var dates = mandates.map(function (id) { return CLAIM_INDEX[id].excerpts[0].source.published; }).filter(Boolean).sort();
+    var parts = [];
+    if (mandates.length) parts.push("assigned" + (dates.length ? " " + fmtDate(dates[0].slice(0, 7)) : "")); // ISO dates sort in time order.
+    if (row.claim_ids.some(function (id) { var c = CLAIM_INDEX[id].claim; return c.basis === "activity" && !c.expired; })) parts.push("active" + fnSince(row));
+    return fnCoded(row.value) ? parts : [FN_NAMES[row.value].toLowerCase()];
+  }
+  function fnEntry(id, cite, preview) {
+    var entry = CLAIM_INDEX[id], bound = entry.excerpts[0], day = bound.source.published; // A function claim has exactly one text binding.
+    // A source's other quotations must not change this entry's re-read notice.
+    var source = Object.assign({}, bound.source, { excerpts: [bound.excerpt] });
+    return claimBlock(entry.claim, cite, null, day && day.slice(0, 7), { entrySource: source, noQuote: !!preview });
+  }
+  // A function's entries under its name: every assigned text, the three newest reports of activity, and the earlier ones behind a counted fold.
+  function fnClaims(detail, row, cite) {
+    var ids = row.claim_ids;
+    var activities = ids.filter(function (id) { return CLAIM_INDEX[id].claim.basis === "activity"; }), shown = 0, earlier;
+    ids.forEach(function (id) {
+      var claim = CLAIM_INDEX[id].claim, item = fnEntry(id, cite); item.classList.add("fn-claim"); item.dataset.claim = id;
+      var target = detail;
+      if (claim.basis === "activity" && ++shown > 3) {
+        if (!earlier) { earlier = el("details", "more quiet fn-earlier"); earlier.appendChild(el("summary", null, (activities.length - 3) + " earlier")); detail.appendChild(earlier); }
+        target = earlier;
+      }
+      target.appendChild(item);
+    });
+  }
+  // Testing and access, one home for the section and a state's page (principle: Record): the four groups from the published
+  // model access value, each group's heading, and an institute's counterpart and testing words.
+  var ACCESS_GROUPS = [["privileged", ["recent_access", "earlier_access"]], ["law", ["by_law"]], ["agreed", ["access_agreed"]], ["none", ["none_found"]]];
+  var ACCESS_TITLE = { privileged: "Privileged access on record", law: "Can require access by law", agreed: "Access agreed", none: "No privileged access found" };
+  function accessWords(m, cite) {
+    var TV = m.vocabularies.testing_capacity;
+    var ACT_SHORT = { "Regulation (EU) 2024/1689": "AI Act" }; // presentation short form; the downloads keep the act's full name
+    // What a provision allows, one sentence from its bound excerpts (owner copy); keyed by act and provision.
+    var LAW_HELP = { "Regulation (EU) 2024/1689 Article 92(3)": "The Commission may request access to a general-purpose AI model, including its source code, to evaluate the provider's compliance or systemic risks; the provider must give the access requested." };
+    var EVENT_KIND = { pre_release: "access before public release", deeper_than_public: "deeper access (fewer safeguards, or weights or internals)" }; // the two event kinds (dataset.method)
+    var MOU = "memorandum of understanding";
+    function cited(text, ids) { var s = el("span", null, text); if (ids && ids.length) s.appendChild(cite(ids)); return s; }
+    function joined(parts) { // a citation follows the list comma, as it follows a full stop: "OpenAI,¹ Anthropic²"
+      var f = document.createDocumentFragment();
+      parts.forEach(function (p, n) {
+        if (n) f.appendChild(document.createTextNode(" "));
+        if (n < parts.length - 1) { var last = p.lastChild, comma = document.createTextNode(","); if (last && last.classList && last.classList.contains("cites")) p.insertBefore(comma, last); else p.appendChild(comma); }
+        f.appendChild(p);
+      });
+      return f;
+    }
+    // Counterpart: the developers of the access events (latest first), the legal provision or the agreement's developer and date.
+    function counterpart(i) {
+      var a = i.model_access, f = document.createDocumentFragment();
+      if (a.value === "recent_access" || a.value === "earlier_access") {
+        var latest = {};
+        a.access_events.forEach(function (e) { if (!latest[e.developer] || e.date > latest[e.developer].date) latest[e.developer] = e; });
+        var devs = Object.keys(latest).sort(function (x, y) { return latest[x].date < latest[y].date ? 1 : latest[x].date > latest[y].date ? -1 : x.localeCompare(y); });
+        var devParts = devs.map(function (dev) {
+          var e = latest[dev], kind = EVENT_KIND[e.kind], tip = kind.charAt(0).toUpperCase() + kind.slice(1) + " to " + e.model + " is the latest on record, on or before " + fmtDate(e.date) + ".", name = term(dev, tip, "developer val"), box = el("span");
+          name.setAttribute("aria-label", dev + ". " + tip); // the visible name, then its tip
+          box.appendChild(name); box.appendChild(cite(fieldCitations(e, ["developer", "kind", "model", "date"]))); return box;
+        });
+        if (a.value === "earlier_access") { var last = a.access_events.filter(function (e) { return e.date === a.latest_event; })[0]; devParts.push(cited(m.vocabularies.model_access.earlier_access.label.replace(/^Yes, /, "").replace("<year>", a.latest_event.slice(0, 4)), fieldCitations(last, ["date"]))); } // the year joins the list, so its comma precedes the last developer's citation
+        f.appendChild(joined(devParts));
+      } else if (a.value === "by_law") {
+        var lp = a.legal_power;
+        var law = (ACT_SHORT[lp.act] || lp.act) + " " + lp.provision.replace(/^Article /, "Art. "), help = LAW_HELP[lp.act + " " + lp.provision], lawBox = el("span");
+        lawBox.appendChild(help ? term(law, help, "provision val") : document.createTextNode(law)); lawBox.appendChild(cite(fieldCitations(lp, ["provision", "conditions"]))); f.appendChild(lawBox);
+      } else if (a.value === "access_agreed") {
+        f.appendChild(joined(a.developer_agreements.map(function (da) {
+          var ag = i.agreements.filter(function (x) { return x.id === da.agreement_id; })[0];
+          var mou = /memorandum of understanding/i.test(ag.scope), box = el("span");
+          box.appendChild(document.createTextNode(ag.counterparty)); if (mou) { box.appendChild(document.createTextNode(" ")); box.appendChild(term("MOU", MOU)); }
+          box.appendChild(document.createTextNode(", " + fmtDate(ag.date.slice(0, 7))));
+          box.appendChild(cite(fieldCitations(da, ["agreement_id"]).concat(fieldCitations(ag, ["counterparty", "date"].concat(mou ? ["scope"] : []))))); return box;
+        })));
+      }
+      return f;
+    }
+    // Testing, for institutes with no access found: the modes, or the one state, in vocabulary wording.
+    function testing(i) {
+      var t = i.testing_capacity;
+      if (t.modes && t.modes.length) return joined(t.modes.map(function (mode, n) { var label = TV[mode.code].label; return cited(n ? label.charAt(0).toLowerCase() + label.slice(1) : label, fieldCitations(mode, ["code"])); }));
+      var label = TV[t.state].label;
+      return cited(/^Test/.test(label) ? label : "Testing " + label.toLowerCase(), fieldCitations(t, ["state"]));
+    }
+    return { counterpart: counterpart, testing: testing };
+  }
+  // Each chart ranks its own comparable figures.
+  function comparedBudget(i) { var f = selectedRecord(i, "funding", "comparison_funding"); return f && f.eur_per_year_est != null ? f : null; }
+  function comparedStaff(i) { var s = selectedRecord(i, "staff", "total_staff"); return s && s.as_of && typeof s.total === "number" && Number.isFinite(s.total) ? s : null; }
+  // The records behind an institute's Budget or Staff, one home for a chart's opened record and a state's page: Budget its own
+  // funding, proposals and related funding, Staff its staff records and staffing note. compared: the Funding chart compares
+  // this institute, so the record its figure comes from carries that figure's mark.
+  function fundRecordGroups(i, kind, fundingCites, compared) {
+    var fu = compared ? comparedBudget(i) : null, latest = selectedRecord(i, "staff", "total_staff"), technical = selectedRecord(i, "staff", "technical_staff");
+    // The staff chart compares a published total only: the mark sits inside that record and adds only the compared count, and the technical count when the same record gives it; the record's own line carries its date and confidence, and other records keep their own counts (owner, 9 Dec 2026).
+    function staffSummary(fundingCites) {
+      var summary = el("div", "fund-staff-summary fund-compared");
+      var count = el("div", "fund-value"); count.appendChild(el("span", "compared-label", COMPARED_LABEL + " ")); count.appendChild(el("strong", null, latest.display.total));
+      count.appendChild(fundingCites(fieldCitations(latest, ["total", "total_qualifier"]))); summary.appendChild(count);
+      if (technical && technical.id === latest.id) {
+        var tech = el("p", "fund-context running-text"), techParts = [technical.display.technical + " of them in technical roles"];
+        tech.appendChild(separated(techParts)); tech.appendChild(fundingCites(fieldCitations(technical, ["technical", "technical_qualifier"]))); summary.appendChild(tech);
+      }
+      return summary;
+    }
+    var body = el("div", "fund-detail-body");
+    if (kind === "budget" && fu) {
+      var budgetSummary = el("div", "fund-budget-summary fund-compared"); budgetSummary.dataset.sourceFundingId = fu.id;
+      var budgetFigure = el("div", "fund-value"); budgetFigure.appendChild(el("span", "compared-label", COMPARED_LABEL + " ")); budgetFigure.appendChild(el("strong", null, pageCurrency(fu.display.value)));
+      var resident = fu.display.per_person && fu.display.per_person.replace(/per person$/, "per resident (" + fu.ratio_denominators.population.year + ")");
+      var units = el("span", "small budget-qualifiers qualifiers"); units.appendChild(separated(confTerms(fu.display.qualifiers).map(pageCurrency)));
+      budgetFigure.appendChild(units); citeTarget(budgetFigure).appendChild(fundingCites(budgetCitations(fu))); budgetSummary.appendChild(budgetFigure);
+      // The per-resident figure describes the compared figure only, so it has its own line under it.
+      if (resident) { var perResident = el("p", "small qualifiers fund-per-resident"); perResident.appendChild(term(pageCurrency(resident), PER_PERSON_TIP, "per-person val")); budgetSummary.appendChild(perResident); }
+    }
+    var staffMarked = kind === "staff" && compared ? comparedStaff(i) : null, staffMark = staffMarked ? staffSummary(fundingCites) : null, /* the chart compares a dated numeric total only */ budgetPlaced = false, staffPlaced = false;
+    var funds = i.display.funding_ids.map(function (identity) { return i.display.funding_records[identity]; });
+    var groups = kind === "budget"
+      ? [["Own funding", funds.filter(function (f) { return f.coverage !== "not_institute_specific" && f.commitment !== "proposed"; }), "funding"], ["Proposals", funds.filter(function (f) { return f.coverage !== "not_institute_specific" && f.commitment === "proposed"; }), "funding"], ["Related funding", funds.filter(function (f) { return f.coverage === "not_institute_specific"; }), "funding"]]
+      : [["Staff records", i.display.staff_ids.map(function (identity) { return i.display.staff_records[identity]; }), "staff"]];
+    groups.forEach(function (pair) {
+      if (!pair[1].length && (pair[0] === "Proposals" || pair[0] === "Related funding")) return;
+      var col = el("div", "fund-record-group"); col.dataset.group = pair[0]; col.appendChild(el("h4", null, pair[0]));
+      if (pair[0] === "Related funding") col.appendChild(relatedFunding(i, fundingCites));
+      pair[1].forEach(function (item) {
+        if (pair[2] === "funding" && item.amount != null) {
+          var record = fundingRecord(item, fundingCites);
+          if (fu && item.id === fu.id) { record.insertBefore(budgetSummary, record.firstChild.nextSibling); budgetPlaced = true; } // after the value line
+          if (item.coverage === "component") {
+            var component = el("p", "fund-component running-text", "Component: " + prose(publishedFunding(item))); component.appendChild(fundingCites(fieldCitations(item, ["description", "coverage"]))); record.insertBefore(component, record.firstChild);
+          }
+          col.appendChild(record); return;
+        }
+        var description = pair[2] === "funding" ? publishedFunding(item) : item.description || "";
+        if (!description && pair[2] === "staff") {
+          var counts = [];
+          if (item.total != null || item.technical != null) counts.push(staffText(item));
+          if (item.target != null) counts.push("target " + item.display.target);
+          description = counts.join("; ");
+        }
+        var descriptionAndPeriod = pair[2] === "funding" ? description : withPeriod(description, item.period);
+        var p = el("p", "running-text"), metadata = recordMetadata(item), recordQualifiers = (pair[2] === "funding" ? item.display.native_qualifiers.slice() : []).concat(metadata.qualifiers);
+        p.appendChild(qualified(descriptionAndPeriod || missing(), recordQualifiers));
+        p.dataset.record = pair[2]; p.dataset.recordId = item.id;
+        var citeLine = p.lastChild.lastChild;
+        if (metadata.notes) { citeLine = metadata.notes; p.appendChild(citeLine); } citeLine.appendChild(fundingCites((pair[2] === "funding" ? publishedCitations(item) : item.description ? fieldCitations(item, ["description", "period"]) : staffCitations(item).concat(fieldCitations(item, ["target", "period"]))).concat(fieldCitations(item, ["as_of", "confidence", "notes"])))); col.appendChild(p);
+        if (pair[2] === "staff" && staffMarked && item.id === staffMarked.id) { col.appendChild(staffMark); staffPlaced = true; }
+      });
+      // A compared figure whose record is not listed here still sits at the head of its group.
+      if (pair[0] === "Own funding" && fu && !budgetPlaced) { col.insertBefore(budgetSummary, col.firstChild.nextSibling); budgetPlaced = true; }
+      if (pair[2] === "staff" && staffMarked && !staffPlaced) { col.insertBefore(staffMark, col.firstChild.nextSibling); staffPlaced = true; }
+      if (!pair[1].length) col.appendChild(missing()); body.appendChild(col);
+    });
+    if (kind === "staff" && i.staffing_profile) body.appendChild(el("p", "staffing-note running-text", prose(i.staffing_profile)));
+    return body;
+  }
   // A None identified state's record without an institute: its finding, the bodies we found, how we checked and its
   // sources, in a fold whose summary row gives the name and the finding's first sentence (a mini card).
   function negativeCard(j, S, m) {
@@ -4282,16 +4462,15 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         how: "We read each institute's founding, legal and plan texts and its own published work, and recorded a function only where a quote meets that function's test. {active}: a public text reports the institute doing it. {assigned}: a government text gives it the function. Last searched for every function: {date}. Each institute's values are in functions.csv and claims.csv under {data}.",
         since: "'Since' after active is the date of the oldest published text in which we found this work. We leave the date out when we know of older work that we have not added yet.",
         data: "Data", caption: "Functions by institute", institute: "Institute", scroll_hint: "Scroll sideways for more columns →",
-        established: "Established", not_found: "not found", blank_legend: "Blank: not found in public texts, which may not cover all of an institute's work", not_coded: "not yet coded",
+        established: "Established", not_found: FN_NAMES.not_found, blank_legend: "Blank: not found in public texts, which may not cover all of an institute's work", not_coded: FN_NAMES.not_coded,
         provisional: "The list of functions is provisional.",
         view_grid: "All {count} functions", view_grouped: "By group",
-        show: "{country}, {institute}: show functions", phone_not_found: "Not found in public texts, which may not cover all of an institute's work",
-        not_found_group: "Not found", phone_not_coded: "Functions not yet coded."
+        show: "{country}, {institute}: show functions", phone_not_found: FN_WORDS.not_found_help,
+        not_found_group: FN_WORDS.not_found_group, phone_not_coded: FN_WORDS.none_coded
       };
-      var names = { activity: ACTIVITY_WORDS.active, mandate: ACTIVITY_WORDS.assigned, both: ACTIVITY_WORDS.active, not_found: FN_COPY.not_found, not_coded: FN_COPY.not_coded };
+      var names = FN_NAMES, coded = fnCoded, mark = fnMark, groupName = fnGroupName; // one home with a state's page (fnStatus, fnEntry, fnClaims)
       var box = $("functions-table"), vocab = m.vocabularies.function || {};
-      var codes = Object.keys(vocab).filter(function (code) { return !vocab[code].deprecated; });
-      var groups = []; codes.forEach(function (code) { if (groups.indexOf(vocab[code].group) < 0) groups.push(vocab[code].group); });
+      var cols = fnColumns(vocab), codes = cols.codes, groups = cols.groups;
       function pending(i) { return mandateNotEstablished(J[i.jurisdiction_id], i); } // one condition with the mandate mark
       function displayName(i) { return i.name.replace(/\s*\((?:planned|proposed|exploring|announced)\)$/i, ""); } // only the trailing status suffix; the recorded name stays unchanged
       function capital(text) { return text.charAt(0).toUpperCase() + text.slice(1); }
@@ -4304,17 +4483,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       }
       var order = FN_ORDER(d.institutes), institutes = order.rows, rows = {}, counts = {};
       institutes.forEach(function (i) {
-        rows[i.id] = {}; (i.functions || []).forEach(function (row) { rows[i.id][row.code] = row; });
-        codes.forEach(function (code) { if (!rows[i.id][code]) rows[i.id][code] = { code: code, value: "not_coded", claim_ids: [] }; }); // a code without a row reads as not yet coded
+        rows[i.id] = fnRows(i, codes);
       });
-      function coded(value) { return ["mandate", "activity", "both"].indexOf(value) >= 0; }
       codes.forEach(function (code) { counts[code] = institutes.filter(function (i) { return coded(rows[i.id][code].value); }).length; });
-      // Vocabulary order within each group; new codes may have been appended to the vocabulary.
-      // Keep every non-deprecated function, including columns with no public text found anywhere.
-      var columns = []; groups.forEach(function (group) { codes.forEach(function (code) { if (vocab[code].group === group) columns.push(code); }); });
-      // Short page labels have one home; unknown groups keep their recorded names (owner, 18 Nov 2026).
-      var GROUP_LABELS = { "Testing and science": "Testing and science", "Rules": "Rules and standards", "Informing government": "Informing government", "Ecosystem": "Ecosystem and adoption" };
-      function groupName(group) { return Object.prototype.hasOwnProperty.call(GROUP_LABELS, group) ? GROUP_LABELS[group] : group; }
+      var columns = cols.columns;
       // A column head's label in two lines broken at its last space, so all four wrap alike where columns are narrow (the grid's
       // head, the phone head); the grouped view's head on wider screens shows each on one line (owner, 18 Nov 2026).
       // The phone head's short form: "&" for "and", from the same constant (owner, 18 Nov 2026; no abbreviations).
@@ -4326,7 +4498,6 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         return box;
       }
       function columnClass(code) { var n = columns.indexOf(code); return "fn-column" + (n === 0 ? " fn-group-first" : vocab[columns[n - 1]].group !== vocab[code].group ? " fn-group-start" : ""); }
-      function mark(value, pip) { var span = el("span", "fn-mark fn-" + (value === "both" ? "activity" : value) + (pip ? " fn-pip" : "")); span.setAttribute("aria-hidden", "true"); return span; }
       function pad() { var c = el("td", "fn-pad"); c.setAttribute("aria-hidden", "true"); return c; }
       function fnSummary() {
         var marked = codes.filter(function (c) { return counts[c]; }).sort(function (a, b) { return counts[b] - counts[a] || codes.indexOf(a) - codes.indexOf(b); });
@@ -4352,21 +4523,6 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         p.appendChild(document.createTextNode(lead[1]));
         return p;
       }
-      function fnSince(row) { return row.since ? " since " + fmtDate(row.since.slice(0, 7)) : ""; }
-      function fnStatus(row) {
-        var mandates = row.claim_ids.filter(function (id) { return CLAIM_INDEX[id].claim.basis === "mandate"; });
-        var dates = mandates.map(function (id) { return CLAIM_INDEX[id].excerpts[0].source.published; }).filter(Boolean).sort();
-        var parts = [];
-        if (mandates.length) parts.push("assigned" + (dates.length ? " " + fmtDate(dates[0].slice(0, 7)) : "")); // ISO dates sort in time order.
-        if (row.claim_ids.some(function (id) { var c = CLAIM_INDEX[id].claim; return c.basis === "activity" && !c.expired; })) parts.push("active" + fnSince(row));
-        return coded(row.value) ? parts : [names[row.value].toLowerCase()];
-      }
-      function fnEntry(id, cite, preview) {
-        var entry = CLAIM_INDEX[id], bound = entry.excerpts[0], day = bound.source.published; // A function claim has exactly one text binding.
-        // A source's other quotations must not change this entry's re-read notice.
-        var source = Object.assign({}, bound.source, { excerpts: [bound.excerpt] });
-        return claimBlock(entry.claim, cite, null, day && day.slice(0, 7), { entrySource: source, noQuote: !!preview });
-      }
       function appendClaims(detail, i, code, inline) {
         var row = rows[i.id][code], cite = citations(S, (SOURCE_ORDERS[i.jurisdiction_id] || []).slice(), {});
         if (!inline) {
@@ -4375,17 +4531,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
           fnStatus(row).forEach(function (part) { context.appendChild(sepGap()); context.appendChild(trailingQualifier(part, "fn-context-status")); });
           detail.appendChild(context);
         }
-        var ids = row.claim_ids;
-        var activities = ids.filter(function (id) { return CLAIM_INDEX[id].claim.basis === "activity"; }), shown = 0, earlier;
-        ids.forEach(function (id) {
-          var claim = CLAIM_INDEX[id].claim, item = fnEntry(id, cite); item.classList.add("fn-claim"); item.dataset.claim = id;
-          var target = detail;
-          if (claim.basis === "activity" && ++shown > 3) {
-            if (!earlier) { earlier = el("details", "more quiet fn-earlier"); earlier.appendChild(el("summary", null, (activities.length - 3) + " earlier")); detail.appendChild(earlier); }
-            target = earlier;
-          }
-          target.appendChild(item);
-        });
+        fnClaims(detail, row, cite);
         enhance(detail);
       }
       function build() {
@@ -4623,69 +4769,16 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     // Testing and access: four groups from the published model access value (dataset.vocabularies.model_access; derived in flag_checks.py, read here, never recomputed).
     // Both access values go in the first group; earlier access says the year of its latest event, so old access never reads as current.
     (function () {
-      var GROUPS = [["privileged", ["recent_access", "earlier_access"]], ["law", ["by_law"]], ["agreed", ["access_agreed"]], ["none", ["none_found"]]];
-      var TITLE = { law: "Can require access by law", agreed: "Access agreed", none: "No privileged access found" };
-      var ACT_SHORT = { "Regulation (EU) 2024/1689": "AI Act" }; // presentation short form; the downloads keep the act's full name
-      // What a provision allows, one sentence from its bound excerpts (owner copy); keyed by act and provision.
-      var LAW_HELP = { "Regulation (EU) 2024/1689 Article 92(3)": "The Commission may request access to a general-purpose AI model, including its source code, to evaluate the provider's compliance or systemic risks; the provider must give the access requested." };
-      var EVENT_KIND = { pre_release: "access before public release", deeper_than_public: "deeper access (fewer safeguards, or weights or internals)" }; // the two event kinds (dataset.method)
-      var MOU = "memorandum of understanding";
       // One order for circles and list: testing (in house, in house and other bodies, other bodies, planned, not published), then status, then name.
       function testRank(i) { var t = i.testing_capacity, codes = (t.modes || []).map(function (x) { return x.code; }); return codes.length ? (codes.indexOf("in_house") < 0 ? 2 : codes.length > 1 ? 1 : 0) : t.state === "planned" ? 3 : 4; }
-      var TV = m.vocabularies.testing_capacity, order = [], cite = citations(S, order, {});
+      var order = [], cite = citations(S, order, {}), words = accessWords(m, cite), counterpart = words.counterpart, testing = words.testing, GROUPS = ACCESS_GROUPS;
       var box = $("access"), left = el("div", "groups-short"), right = el("div", "groups-long");
-      function cited(text, ids) { var s = el("span", null, text); if (ids && ids.length) s.appendChild(cite(ids)); return s; }
-      function joined(parts) { // a citation follows the list comma, as it follows a full stop: "OpenAI,¹ Anthropic²"
-        var f = document.createDocumentFragment();
-        parts.forEach(function (p, n) {
-          if (n) f.appendChild(document.createTextNode(" "));
-          if (n < parts.length - 1) { var last = p.lastChild, comma = document.createTextNode(","); if (last && last.classList && last.classList.contains("cites")) p.insertBefore(comma, last); else p.appendChild(comma); }
-          f.appendChild(p);
-        });
-        return f;
-      }
-      // Counterpart: the developers of the access events (latest first), the legal provision or the agreement's developer and date.
-      function counterpart(i) {
-        var a = i.model_access, f = document.createDocumentFragment();
-        if (a.value === "recent_access" || a.value === "earlier_access") {
-          var latest = {};
-          a.access_events.forEach(function (e) { if (!latest[e.developer] || e.date > latest[e.developer].date) latest[e.developer] = e; });
-          var devs = Object.keys(latest).sort(function (x, y) { return latest[x].date < latest[y].date ? 1 : latest[x].date > latest[y].date ? -1 : x.localeCompare(y); });
-          var devParts = devs.map(function (dev) {
-            var e = latest[dev], kind = EVENT_KIND[e.kind], tip = kind.charAt(0).toUpperCase() + kind.slice(1) + " to " + e.model + " is the latest on record, on or before " + fmtDate(e.date) + ".", name = term(dev, tip, "developer val"), box = el("span");
-            name.setAttribute("aria-label", dev + ". " + tip); // the visible name, then its tip
-            box.appendChild(name); box.appendChild(cite(fieldCitations(e, ["developer", "kind", "model", "date"]))); return box;
-          });
-          if (a.value === "earlier_access") { var last = a.access_events.filter(function (e) { return e.date === a.latest_event; })[0]; devParts.push(cited(m.vocabularies.model_access.earlier_access.label.replace(/^Yes, /, "").replace("<year>", a.latest_event.slice(0, 4)), fieldCitations(last, ["date"]))); } // the year joins the list, so its comma precedes the last developer's citation
-          f.appendChild(joined(devParts));
-        } else if (a.value === "by_law") {
-          var lp = a.legal_power;
-          var law = (ACT_SHORT[lp.act] || lp.act) + " " + lp.provision.replace(/^Article /, "Art. "), help = LAW_HELP[lp.act + " " + lp.provision], lawBox = el("span");
-          lawBox.appendChild(help ? term(law, help, "provision val") : document.createTextNode(law)); lawBox.appendChild(cite(fieldCitations(lp, ["provision", "conditions"]))); f.appendChild(lawBox);
-        } else if (a.value === "access_agreed") {
-          f.appendChild(joined(a.developer_agreements.map(function (da) {
-            var ag = i.agreements.filter(function (x) { return x.id === da.agreement_id; })[0];
-            var mou = /memorandum of understanding/i.test(ag.scope), box = el("span");
-            box.appendChild(document.createTextNode(ag.counterparty)); if (mou) { box.appendChild(document.createTextNode(" ")); box.appendChild(term("MOU", MOU)); }
-            box.appendChild(document.createTextNode(", " + fmtDate(ag.date.slice(0, 7))));
-            box.appendChild(cite(fieldCitations(da, ["agreement_id"]).concat(fieldCitations(ag, ["counterparty", "date"].concat(mou ? ["scope"] : []))))); return box;
-          })));
-        }
-        return f;
-      }
-      // Testing, for institutes with no access found: the modes, or the one state, in vocabulary wording.
-      function testing(i) {
-        var t = i.testing_capacity;
-        if (t.modes && t.modes.length) return joined(t.modes.map(function (mode, n) { var label = TV[mode.code].label; return cited(n ? label.charAt(0).toLowerCase() + label.slice(1) : label, fieldCitations(mode, ["code"])); }));
-        var label = TV[t.state].label;
-        return cited(/^Test/.test(label) ? label : "Testing " + label.toLowerCase(), fieldCitations(t, ["state"]));
-      }
       GROUPS.forEach(function (g) {
         var items = d.institutes.filter(function (i) { return g[1].indexOf(i.model_access.value) >= 0; }).map(function (i) { return [J[i.jurisdiction_id], i]; })
           .sort(function (a, b) { return testRank(a[1]) - testRank(b[1]) || ORDER.indexOf(a[0].status) - ORDER.indexOf(b[0].status) || a[0].name.localeCompare(b[0].name) || a[0].id.localeCompare(b[0].id); });
         if (!items.length) return;
         var grp = el("div", "group-block"), h = el("h3"); grp.dataset.group = g[0];
-        h.textContent = g[0] === "privileged" ? "Privileged access on record" : TITLE[g[0]];
+        h.textContent = ACCESS_TITLE[g[0]];
         grp.appendChild(h); if (g[0] === "privileged") infoAfterHeading(h, info(PRIVILEGED_HELP, "privileged-scope")); /* a heading's definition is its (i) (Tooltip cues) */ grp.appendChild(markRow(items.map(function (x) { return x[0]; })));
         var ul = el("ul", "group-list quiet-links"); ul.setAttribute("role", "list");
         items.forEach(function (x) {
@@ -4967,8 +5060,6 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     });
 
     // Each chart ranks its own comparable figures. Names, then permanent IDs, break ties.
-    function comparedBudget(i) { var f = selectedRecord(i, "funding", "comparison_funding"); return f && f.eur_per_year_est != null ? f : null; }
-    function comparedStaff(i) { var s = selectedRecord(i, "staff", "total_staff"); return s && s.as_of && typeof s.total === "number" && Number.isFinite(s.total) ? s : null; }
     function staffBound(st, field) {
       field = field || "total";
       var words = { about: "about", at_least: "at least", at_most: "up to", more_than: "more than", less_than: "less than", nearly: "nearly" };
@@ -5061,70 +5152,11 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       if (described && !described.description && described.target == null) described = null;
       // Target-only records cannot become a count. Prefer a dated target, then the permanent record ID.
       if (!latest && !technical && !described) described = i.display.staff_ids.map(function (id) { return i.display.staff_records[id]; }).filter(function (s) { return s.target != null; }).sort(function (a, b) { return String(b.as_of || "").localeCompare(String(a.as_of || "")) || a.id.localeCompare(b.id); })[0] || null;
-      // The staff chart compares a published total only: the mark sits inside that record and adds only the compared count, and the technical count when the same record gives it; the record's own line carries its date and confidence, and other records keep their own counts (owner, 9 Dec 2026).
-      function staffSummary(fundingCites) {
-        var summary = el("div", "fund-staff-summary fund-compared");
-        var count = el("div", "fund-value"); count.appendChild(el("span", "compared-label", COMPARED_LABEL + " ")); count.appendChild(el("strong", null, latest.display.total));
-        count.appendChild(fundingCites(fieldCitations(latest, ["total", "total_qualifier"]))); summary.appendChild(count);
-        if (technical && technical.id === latest.id) {
-          var tech = el("p", "fund-context running-text"), techParts = [technical.display.technical + " of them in technical roles"];
-          tech.appendChild(separated(techParts)); tech.appendChild(fundingCites(fieldCitations(technical, ["technical", "technical_qualifier"]))); summary.appendChild(tech);
-        }
-        return summary;
-      }
       // A chart's opened record holds only the records behind that chart's figure (owner, 9 Dec 2026, "Focused per chart"):
       // Budget its own funding, proposals and related funding, Staff its staff records and staffing note; together the two
       // hold every record once. Each ends with its own sources, the correction link and a link to the state's card.
       function detailsBody(kind, fundingCites, fundOrder) {
-        var body = el("div", "fund-detail-body");
-        if (kind === "budget" && fu) {
-          var budgetSummary = el("div", "fund-budget-summary fund-compared"); budgetSummary.dataset.sourceFundingId = fu.id;
-          var budgetFigure = el("div", "fund-value"); budgetFigure.appendChild(el("span", "compared-label", COMPARED_LABEL + " ")); budgetFigure.appendChild(el("strong", null, pageCurrency(fu.display.value)));
-          var resident = fu.display.per_person && fu.display.per_person.replace(/per person$/, "per resident (" + fu.ratio_denominators.population.year + ")");
-          var units = el("span", "small budget-qualifiers qualifiers"); units.appendChild(separated(confTerms(fu.display.qualifiers).map(pageCurrency)));
-          budgetFigure.appendChild(units); citeTarget(budgetFigure).appendChild(fundingCites(budgetCitations(fu))); budgetSummary.appendChild(budgetFigure);
-          // The per-resident figure describes the compared figure only, so it has its own line under it.
-          if (resident) { var perResident = el("p", "small qualifiers fund-per-resident"); perResident.appendChild(term(pageCurrency(resident), PER_PERSON_TIP, "per-person val")); budgetSummary.appendChild(perResident); }
-        }
-        var staffMarked = kind === "staff" ? comparedStaff(i) : null, staffMark = staffMarked ? staffSummary(fundingCites) : null, /* the chart compares a dated numeric total only */ budgetPlaced = false, staffPlaced = false;
-        var funds = i.display.funding_ids.map(function (identity) { return i.display.funding_records[identity]; });
-        var groups = kind === "budget"
-          ? [["Own funding", funds.filter(function (f) { return f.coverage !== "not_institute_specific" && f.commitment !== "proposed"; }), "funding"], ["Proposals", funds.filter(function (f) { return f.coverage !== "not_institute_specific" && f.commitment === "proposed"; }), "funding"], ["Related funding", funds.filter(function (f) { return f.coverage === "not_institute_specific"; }), "funding"]]
-          : [["Staff records", i.display.staff_ids.map(function (identity) { return i.display.staff_records[identity]; }), "staff"]];
-        groups.forEach(function (pair) {
-          if (!pair[1].length && (pair[0] === "Proposals" || pair[0] === "Related funding")) return;
-          var col = el("div", "fund-record-group"); col.dataset.group = pair[0]; col.appendChild(el("h4", null, pair[0]));
-          if (pair[0] === "Related funding") col.appendChild(relatedFunding(i, fundingCites));
-          pair[1].forEach(function (item) {
-            if (pair[2] === "funding" && item.amount != null) {
-              var record = fundingRecord(item, fundingCites);
-              if (fu && item.id === fu.id) { record.insertBefore(budgetSummary, record.firstChild.nextSibling); budgetPlaced = true; } // after the value line
-              if (item.coverage === "component") {
-                var component = el("p", "fund-component running-text", "Component: " + prose(publishedFunding(item))); component.appendChild(fundingCites(fieldCitations(item, ["description", "coverage"]))); record.insertBefore(component, record.firstChild);
-              }
-              col.appendChild(record); return;
-            }
-            var description = pair[2] === "funding" ? publishedFunding(item) : item.description || "";
-            if (!description && pair[2] === "staff") {
-              var counts = [];
-              if (item.total != null || item.technical != null) counts.push(staffText(item));
-              if (item.target != null) counts.push("target " + item.display.target);
-              description = counts.join("; ");
-            }
-            var descriptionAndPeriod = pair[2] === "funding" ? description : withPeriod(description, item.period);
-            var p = el("p", "running-text"), metadata = recordMetadata(item), recordQualifiers = (pair[2] === "funding" ? item.display.native_qualifiers.slice() : []).concat(metadata.qualifiers);
-            p.appendChild(qualified(descriptionAndPeriod || missing(), recordQualifiers));
-            p.dataset.record = pair[2]; p.dataset.recordId = item.id;
-            var citeLine = p.lastChild.lastChild;
-            if (metadata.notes) { citeLine = metadata.notes; p.appendChild(citeLine); } citeLine.appendChild(fundingCites((pair[2] === "funding" ? publishedCitations(item) : item.description ? fieldCitations(item, ["description", "period"]) : staffCitations(item).concat(fieldCitations(item, ["target", "period"]))).concat(fieldCitations(item, ["as_of", "confidence", "notes"])))); col.appendChild(p);
-            if (pair[2] === "staff" && staffMarked && item.id === staffMarked.id) { col.appendChild(staffMark); staffPlaced = true; }
-          });
-          // A compared figure whose record is not listed here still sits at the head of its group.
-          if (pair[0] === "Own funding" && fu && !budgetPlaced) { col.insertBefore(budgetSummary, col.firstChild.nextSibling); budgetPlaced = true; }
-          if (pair[2] === "staff" && staffMarked && !staffPlaced) { col.insertBefore(staffMark, col.firstChild.nextSibling); staffPlaced = true; }
-          if (!pair[1].length) col.appendChild(missing()); body.appendChild(col);
-        });
-        if (kind === "staff" && i.staffing_profile) body.appendChild(el("p", "staffing-note running-text", prose(i.staffing_profile)));
+        var body = fundRecordGroups(i, kind, fundingCites, true);
         body.appendChild(sourcesBlock(fundOrder, S));
         if (m.repository) body.appendChild(correctionLink(j, m));
         // The other chart's records open in their own chart; the state's card is the full record (owner, 9 Dec 2026, "Sibling + card").

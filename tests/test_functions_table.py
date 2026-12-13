@@ -378,8 +378,8 @@ def test_function_group_labels_keep_unknown_names():
     expected = {"Testing and science": "Testing and science", "Rules": "Rules and standards", "Informing government": "Informing government", "Ecosystem": "Ecosystem and adoption",
                 "Other and new": "Other and new", "constructor": "constructor", "__proto__": "__proto__"}
     source = (Path(__file__).resolve().parents[1] / "site/index.html").read_text()
-    helpers = source[source.index("      var GROUP_LABELS ="):source.index("      function columnClass(")]
-    result = subprocess.run(["node", "-e", helpers + "console.log(JSON.stringify(" + json.dumps(list(expected)) + ".map(groupName)));"],
+    helpers = source[source.index("  var FN_GROUP_LABELS ="):source.index("  function fnCoded(")]
+    result = subprocess.run(["node", "-e", helpers + "console.log(JSON.stringify(" + json.dumps(list(expected)) + ".map(fnGroupName)));"],
                             capture_output=True, text=True, check=True)
     assert json.loads(result.stdout) == list(expected.values())
     assert [check_page.fn_group_name(group) for group in expected] == list(expected.values())
@@ -406,8 +406,9 @@ def test_function_claims_keep_status_parts_and_generated_order():
     import subprocess
 
     source = (Path(__file__).resolve().parents[1] / 'site/index.html').read_text()
-    copy = source[source.index('      var FN_COPY ='):source.index('      var names =', source.index('      var FN_COPY ='))]
-    renderer = source[source.index('      function fnSince('):source.index('      function build()', source.index('      function appendClaims('))]
+    copy = next(line for line in source.splitlines() if line.startswith('  var FN_WORDS = ')) + "\n" + source[source.index('      var FN_COPY ='):source.index('      var names =', source.index('      var FN_COPY ='))]
+    renderer = source[source.index('  function fnSince('):source.index('  // Testing and access, one home')]
+    renderer += source[source.index('      function appendClaims('):source.index('      function build()', source.index('      function appendClaims('))]
     dates = source[source.index('  var MON ='):source.index('  // A date inside running text')]
     script = """
 const assert=require('node:assert/strict');
@@ -420,8 +421,8 @@ const document={createTextNode:text=>el('#text','',text)}, S={}, SOURCE_ORDERS={
 const citations=()=>{}, fieldCitations=()=>[], claimBlock=()=>el('div','fn-claim');
 const quoteOnSourceLine=()=>{}, glueCitations=()=>{}, externalLinks=()=>{}, enhance=()=>{};
 const sepGap=()=>el('span','sep-gap',' '), trailingQualifier=(text,cls)=>el('span',cls,text);
-const coded=value=>['mandate','activity','both'].includes(value);
-const instShort=i=>el('span','',i.short_name), names={mandate:'Assigned',activity:'Active',both:'Active'};
+const fnCoded=value=>['mandate','activity','both'].includes(value);
+const instShort=i=>el('span','',i.short_name), FN_NAMES={mandate:'Assigned',activity:'Active',both:'Active',not_found:'not found',not_coded:'not yet coded'};
 const i={id:'sample',jurisdiction_id:'XX',short_name:'UK AISI'}, rows={sample:{test:{}}};
 const CLAIM_INDEX={a:{claim:{basis:'activity',text:'It ran tests.'},excerpts:[{source:{published:'2024-11-20'}}]},
   m:{claim:{basis:'mandate'},excerpts:[{source:{}}]},m2:{claim:{basis:'mandate'},excerpts:[{source:{published:'2022-06-15'}}]},
@@ -481,7 +482,7 @@ def test_function_entries_use_bound_dates_card_citations_and_assignment_marker()
     helpers = source[source.index('  function sepGap('):source.index('  // One footer for full records')]
     helpers += source[source.index('  function quoteOnSourceLine('):source.index('  function shownLead(')]
     helpers += source[source.index('  function claimBlock('):source.index('  // Keep the generated finding')]
-    helpers += source[source.index('      function fnSince('):source.index('      function appendClaims(')]
+    helpers += source[source.index('  function fnSince('):source.index("  // A function's entries under its name")]
     helpers += source[source.index('  var MON ='):source.index('  // A date inside running text')]
     helpers += source[source.index('  function dated('):source.index('  function nonbreakingDates(')]
     helpers += source[source.index('  function citations('):source.index('  // None-identified entries')] + and_join(source)
