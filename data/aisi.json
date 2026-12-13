@@ -117,7 +117,7 @@
       },
       {
         "id": "testing-and-access",
-        "text": "Testing capacity and model access: each institute records whether a source states that it tests AI models and how it gets access to them, using only the defined codes. Every value other than not published needs a verbatim excerpt from a retrieved source in which the institute, or a body explicitly acting for it, is the subject. Never infer a value from press narrative, a parent ministry's powers, a partner's general expertise or network membership. Testing capacity may hold one or both modes. In house: a source reports testing or evaluation of AI models that the institute itself has carried out or is carrying out, such as published results, a network report crediting it with running tests, or an official statement that it is already testing. A statement of role, function or focus does not count. For a federation, only testing that a source attributes to the institute counts, never a member body's own general track record. A joint network testing report counts as the institute's own testing only if it says the institute ran tests, not only analysis, translation checks or task design, and the institute existed at that date. Via other bodies: a source states that a named body outside the institute, such as a contractor or partner lab, tests or evaluates models for it. Model access records what sources state, and its value is derived from that, never set by hand. An access event is dated access by the institute to a model before its public release, or deeper than the public gets, such as reduced or removed safeguards, weights or internals. Testing through a public interface is not an event, and testing alone shows access only if the source says the developer gave it. Access can also rest on two sources read together: the developer's statement that it gave access to the institute, to a member of it or to the organisation it belongs to, and an output credited to the institute that reports using that developer's model with more access than the public has. An event's date is the model's public release date, unless the date of the access is published, or, for a model the sources do not name, the date of the output that reports the access; the access took place on or before it. An event counts when the model is in Epoch AI's frontier set, which Epoch AI defines as the models in the top 5 by training compute at the time of their release, or when its developer was a leading developer at the event date. A leading developer has had a model in Epoch AI's frontier set released since 1 January 2023, and a model in Epoch AI's notable models released in the twelve months before the event. Both are cited from Epoch AI's data. Access to other models goes in the notes. A legal power is an operative provision, named by act and article, that gives the institute, or explicitly the institute on behalf of its authority, a power to require access to models, with its conditions. An explainer is not enough; the provision itself is quoted. A developer agreement is a published agreement between the institute and a developer with a model in Epoch AI's frontier set that provides for access to, or evaluation of, the developer's models. The value is Yes when the latest event falls within the twelve months up to the data date, where a date known only to the month or year counts from its first possible day. It is Yes, evidence from the year of the latest event when that event is older; otherwise it is By law with a legal power, Access agreed with a developer agreement, and None found with a dated search log. Planned, for testing capacity when no mode is stated: an adopted text, such as a cabinet decision, an adopted plan, strategy or guidelines or a government action plan, sets it up in the future. A proposal, such as a consultation draft, a budget proposal not yet voted or a bill, gives not published, with the proposal quoted in the notes with its source and date. Not published: searched and no source states it; a dated search log records each query, its language and the sources read. Where a newer official source contradicts an older one, the newer one decides and the notes record both. Notes also record explicit negative statements, such as no own staff, and joint network testing as testing reported with its date. Not published means not stated in the sources searched, never that the institute lacks the capacity or access."
+        "text": "Testing capacity and model access: each institute records whether a source states that it tests AI models and how it gets access to them, using only the defined codes. Every value other than not published needs a verbatim excerpt from a retrieved source in which the institute, or a body explicitly acting for it, is the subject. Never infer a value from press narrative, a parent ministry's powers, a partner's general expertise or network membership. Testing capacity may hold one or both modes. In house: a source reports testing or evaluation of AI models that the institute itself has carried out or is carrying out, such as published results, a network report crediting it with running tests, or an official statement that it is already testing. A statement of role, function or focus does not count. For a federation, only testing that a source attributes to the institute counts, never a member body's own general track record. A joint network testing report counts as the institute's own testing only if it says the institute ran tests, not only analysis, translation checks or task design, and the institute existed at that date. Via other bodies: a source states that a named body outside the institute, such as a contractor or partner lab, tests or evaluates models for it. Model access records what sources state, and its value is derived from that, never set by hand. An access event is dated access by the institute to a model before its public release, or deeper than the public gets, such as reduced or removed safeguards, weights or internals. Testing through a public interface is not an event, and testing alone shows access only if the source says the developer gave it. An event's date is the model's public release date, unless the date of the access is published. Either way it is the date by which access had happened, so the access took place on or before it. An event counts when the model is in Epoch AI's frontier set, which Epoch AI defines as the models in the top 5 by training compute at the time of their release, or when its developer was a leading developer at the event date. A leading developer has had a model in Epoch AI's frontier set released since 1 January 2023, and a model in Epoch AI's notable models released in the twelve months before the event. Both are cited from Epoch AI's data. Access to other models goes in the notes. A legal power is an operative provision, named by act and article, that gives the institute, or explicitly the institute on behalf of its authority, a power to require access to models, with its conditions. An explainer is not enough; the provision itself is quoted. A developer agreement is a published agreement between the institute and a developer with a model in Epoch AI's frontier set that provides for access to, or evaluation of, the developer's models. The value is Yes when the latest event falls within the twelve months up to the data date, where a date known only to the month or year counts from its first possible day. It is Yes, evidence from the year of the latest event when that event is older; otherwise it is By law with a legal power, Access agreed with a developer agreement, and None found with a dated search log. Planned, for testing capacity when no mode is stated: an adopted text, such as a cabinet decision, an adopted plan, strategy or guidelines or a government action plan, sets it up in the future. A proposal, such as a consultation draft, a budget proposal not yet voted or a bill, gives not published, with the proposal quoted in the notes with its source and date. Not published: searched and no source states it; a dated search log records each query, its language and the sources read. Where a newer official source contradicts an older one, the newer one decides and the notes record both. Notes also record explicit negative statements, such as no own staff, and joint network testing as testing reported with its date. Not published means not stated in the sources searched, never that the institute lacks the capacity or access."
       },
       {
         "id": "technical-staff",
@@ -2189,7 +2189,7 @@
         "title": "Testing and access",
         "summary": "We record whether a source says an institute tests AI models itself or through other bodies, and how it gets access to leading developers' models: dated access before public release or deeper access (fewer safeguards, or weights or internals), a legal power to require access, or a published agreement with a developer. Not published means not stated in the sources we searched.",
         "rules": {
-          "testing-and-access": "b117ed7848e6e123f0faaa431fd3d92770cbfb8773ff414a3e240e8df4917a6d"
+          "testing-and-access": "39985b749c065e049e8cbee8771c8be0c5a6e3d40718cf0813a0b7df994e9e77"
         }
       }
     ],
@@ -33324,7 +33324,7 @@
         ]
       },
       "model_access": {
-        "notes": "The joint testing report says France ran a variation of the test using a different model from the main exercise. On 7 December 2026 the General Secretary for Defence and National Security, Nicolas Roche, announced a cooperation between the institute and the AI developer Mistral AI that will scale up gradually and involve joint work on independent third-party evaluation and on enabling increasingly early access to models. The institute's report 'Evaluating AI in cybersecurity' of the same day says that, of three AI agents evaluated on an industrial testbed, the two built on models from OpenAI (Model A) and Mistral (Model C) were tested with safety guardrails disabled; the report does not say who disabled them. In section 7.1 of the same report, the attacker in every experiment on agent hijacking and loss of control is 'an OpenAI model without safeguards'; the report does not name the model, say whether its weights are openly available or say how it was obtained. OpenAI said on 17 November 2026 that it had provided access to its cyber models to defenders in Europe, including ANSSI, one of the institute's members, without naming the models or saying what the access was used for. The access event for OpenAI rests on the report and OpenAI's statement read together and is dated 7 December 2026, the report's date, by which the access had happened. Model C, from Mistral, has no access event: no source says Mistral gave the access.",
+        "notes": "The joint testing report says France ran a variation of the test using a different model from the main exercise. On 7 December 2026 the General Secretary for Defence and National Security, Nicolas Roche, announced a cooperation between the institute and the AI developer Mistral AI that will scale up gradually and involve joint work on independent third-party evaluation and on enabling increasingly early access to models. The institute's report 'Evaluating AI in cybersecurity' of the same day says that, of three AI agents evaluated on an industrial testbed, the two built on models from OpenAI (Model A) and Mistral (Model C) were tested with safety guardrails disabled; the report does not say who disabled them. In section 7.1 of the same report, the attacker in every experiment on agent hijacking and loss of control is 'an OpenAI model without safeguards'; the report does not say which model, whether its weights are openly available or how it was obtained. In section 2.1 the report uses 'unrestricted' open-source models for models whose safety guardrails have been abliterated (footnote 3). OpenAI said on 17 November 2026 that it had provided access to its cyber models to defenders in Europe, including ANSSI, one of the institute's members, without naming the models or saying what the access was used for. No source ties that access to the institute or to this report.",
         "source_ids": [
           "catalogue-agentic-report",
           "fr-sgdsn-inesia-press-release-en-2026-12",
@@ -33397,28 +33397,6 @@
               "https://openai.com/index/government-national-security-partnerships/",
               "https://openai.com/index/expanding-daybreak-as-the-cyber-defense-window-narrows/",
               "https://www.sgdsn.gouv.fr/publications/journee-evaluation-et-securite-de-lia"
-            ]
-          }
-        ],
-        "access_events": [
-          {
-            "id": "fr-access-openai-cyber-report-2026",
-            "model": "OpenAI model (not named)",
-            "developer": "OpenAI",
-            "date": "2026-12-07",
-            "kind": "deeper_than_public",
-            "epoch_basis": "leading_developer",
-            "epoch_model": "GPT-6 Astra",
-            "epoch_model_date": "2026-09-03",
-            "epoch_notable_model": "GPT-6 Astra",
-            "epoch_notable_date": "2026-09-03",
-            "epoch_source_id": "epoch-notable-models",
-            "source_ids": [
-              "fr-sgdsn-cybersecurity-evaluation-report-2026",
-              "openai-nato-cyber-defences-2026-11",
-              "fr-sgdsn-cybersecurity-evaluation-2026",
-              "epoch-notable-models",
-              "epoch-frontier-models"
             ]
           }
         ]
@@ -60012,18 +59990,6 @@
               },
               "credit",
               "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "fr-inesia"
-              },
-              "model_access",
-              "access_events",
-              {
-                "id": "fr-access-openai-cyber-report-2026"
-              },
-              "date"
             ]
           ],
           "accessed": "2026-12-12",
@@ -60201,18 +60167,6 @@
               },
               "testing_capacity",
               "notes"
-            ],
-            [
-              "institutes",
-              {
-                "id": "fr-inesia"
-              },
-              "model_access",
-              "access_events",
-              {
-                "id": "fr-access-openai-cyber-report-2026"
-              },
-              "kind"
             ]
           ],
           "accessed": "2026-12-12"
@@ -60350,42 +60304,34 @@
               },
               "model_access",
               "notes"
-            ],
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "Given the availability of “unrestricted” open-source models",
+          "supports": [
             [
               "institutes",
               {
                 "id": "fr-inesia"
               },
               "model_access",
-              "access_events",
-              {
-                "id": "fr-access-openai-cyber-report-2026"
-              },
-              "model"
-            ],
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "Models which safety guardrails have been abliterated.",
+          "supports": [
             [
               "institutes",
               {
                 "id": "fr-inesia"
               },
               "model_access",
-              "access_events",
-              {
-                "id": "fr-access-openai-cyber-report-2026"
-              },
-              "developer"
-            ],
-            [
-              "institutes",
-              {
-                "id": "fr-inesia"
-              },
-              "model_access",
-              "access_events",
-              {
-                "id": "fr-access-openai-cyber-report-2026"
-              },
-              "kind"
+              "notes"
             ]
           ],
           "accessed": "2026-12-13"
@@ -110241,30 +110187,6 @@
                 "id": "gb-access-gpt-6-2-astra"
               },
               "epoch_model_date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "fr-inesia"
-              },
-              "model_access",
-              "access_events",
-              {
-                "id": "fr-access-openai-cyber-report-2026"
-              },
-              "epoch_model"
-            ],
-            [
-              "institutes",
-              {
-                "id": "fr-inesia"
-              },
-              "model_access",
-              "access_events",
-              {
-                "id": "fr-access-openai-cyber-report-2026"
-              },
-              "epoch_model_date"
             ]
           ],
           "accessed": "2026-10-21"
@@ -112401,54 +112323,6 @@
               "access_events",
               {
                 "id": "gb-access-gpt-6-2-astra"
-              },
-              "epoch_notable_date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "fr-inesia"
-              },
-              "model_access",
-              "access_events",
-              {
-                "id": "fr-access-openai-cyber-report-2026"
-              },
-              "epoch_model"
-            ],
-            [
-              "institutes",
-              {
-                "id": "fr-inesia"
-              },
-              "model_access",
-              "access_events",
-              {
-                "id": "fr-access-openai-cyber-report-2026"
-              },
-              "epoch_model_date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "fr-inesia"
-              },
-              "model_access",
-              "access_events",
-              {
-                "id": "fr-access-openai-cyber-report-2026"
-              },
-              "epoch_notable_model"
-            ],
-            [
-              "institutes",
-              {
-                "id": "fr-inesia"
-              },
-              "model_access",
-              "access_events",
-              {
-                "id": "fr-access-openai-cyber-report-2026"
               },
               "epoch_notable_date"
             ]
@@ -142330,30 +142204,6 @@
               },
               "model_access",
               "notes"
-            ],
-            [
-              "institutes",
-              {
-                "id": "fr-inesia"
-              },
-              "model_access",
-              "access_events",
-              {
-                "id": "fr-access-openai-cyber-report-2026"
-              },
-              "developer"
-            ],
-            [
-              "institutes",
-              {
-                "id": "fr-inesia"
-              },
-              "model_access",
-              "access_events",
-              {
-                "id": "fr-access-openai-cyber-report-2026"
-              },
-              "kind"
             ]
           ],
           "accessed": "2026-12-13"
