@@ -3230,14 +3230,14 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         // The marks close the record's last line of text, inside it, as on a record without a note (a mark put after a block line would drop to a line of its own).
         function citeHome(line) { var lines = [].filter.call(line.querySelectorAll(":scope > .qualified > *"), function (n) { return n.textContent.trim(); }); return lines.length ? lines[lines.length - 1] : line; }
         [].forEach.call(funding.querySelectorAll(".record-notes"), function (note) {
-          var line = note.parentNode, own = line.matches(".funding-metadata"), fold = el("details", "more quiet record-note"), text = own ? line : el("p", "running-text");
+          var line = note.parentNode, own = line.classList.contains("funding-metadata"), fold = el("details", "more quiet record-note"), text = own ? line : el("p", "running-text");
           fold.appendChild(el("summary", null, STATE_WORDS.note));
           if (own) line.replaceWith(fold); else { var marks = note.querySelector(":scope > .cites"); line.after(fold); text.appendChild(note); if (marks) citeHome(line).appendChild(marks); }
           fold.appendChild(text);
         });
         // A statement that no figure is published is no figure, so it carries no figure's grade here.
-        inst.funding.forEach(function (item) {
-          if (item.kind !== "none_disclosed") return;
+        inst.display.funding_ids.forEach(function (identity) {
+          var item = inst.display.funding_records[identity]; if (item.kind !== "none_disclosed") return;
           var grade = funding.querySelector('[data-record-id="' + item.id + '"] .qualifiers .conf'); if (grade) (grade.closest(".meta-item") || grade).remove();
         });
         return funding;
