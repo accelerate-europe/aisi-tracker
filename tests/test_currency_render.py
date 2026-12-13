@@ -56,11 +56,11 @@ const record={id:'budget',amount:10000000,currency:'USD',description:'US$10m for
 const before=JSON.stringify(record);
 assert.equal(publishedFunding(record),'USD 10m for tests');
 assert.equal(shownAmount(record,record.display.value),'~EUR 5.0m (USD 10m)');
-const shownInst={display:{budget_not_compared:null}}, oneOffInst={display:{budget_not_compared:'one_off'}};
+const shownInst={display:{budget_not_compared:null,budget_lead:null}}, oneOffInst={display:{budget_not_compared:'one_off',budget_lead:'No yearly figure'}}, fiscalInst={display:{budget_not_compared:'one_off',budget_lead:'Supplementary budget'}};
 assert.equal(budgetText(record,shownInst),'~EUR 5.0m (USD 10m); a year');
-assert.equal(words(budgetValue(record,oneOffInst)),'One-off only ~€5.0m (US$10m)');  // a one-off sum is never a year's budget: it follows beneath (owner, 10 Dec 2026)
-assert.equal(words(budgetValue({...record,display:{...record.display,cell_qualifiers:['FY2025 supplementary','proposed']}},oneOffInst)),'One-off only ~€5.0m (US$10m); FY2025 supplementary; proposed');  // display.py leaves one-off out
-assert.equal(budgetText(record,oneOffInst),'One-off only: ~EUR 5.0m (USD 10m); a year');  // the text copy keeps the sum
+assert.equal(words(budgetValue(record,oneOffInst)),'No yearly figure ~€5.0m (US$10m)');  // a one-off sum is never a year's budget: it follows beneath (dataset.method one-off-amounts)
+assert.equal(words(budgetValue({...record,display:{...record.display,cell_qualifiers:['FY2025','adopted']}},fiscalInst)),'Supplementary budget ~€5.0m (US$10m); FY2025; adopted');  // the source's term leads; display.py leaves the kind out
+assert.equal(budgetText(record,oneOffInst),'No yearly figure: ~EUR 5.0m (USD 10m); a year');  // the text copy keeps the sum
 assert.equal(converted(record,'~EUR 5.0m (USD 10m)'),false);
 assert.equal(words(budgetValue(record,shownInst)),'~€5.0m (US$10m)');  // a cell never repeats its unit (display.cell_qualifiers)
 const inst={display:{related_funding_ids:['budget'],funding_records:{budget:record}}};

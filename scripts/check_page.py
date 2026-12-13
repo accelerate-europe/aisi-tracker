@@ -8859,7 +8859,7 @@ def check_no_rate_amounts(html, data: dict) -> list[str]:
                     errors.append(f"{identity}: amount must be in {currency} only, got {amount.get_text()!r}")
                 qualifiers = amount.find_next_sibling(class_="qualifiers")
                 first = qualifiers.select_one(":scope > .meta-item") if qualifiers is not None else None
-                if amount.find_parent(class_="budget-sum"):  # One-off only: the sum leads its own qualifier line, the note next
+                if amount.find_parent(class_="budget-sum"):  # a one-off Budget: the sum leads its own qualifier line, the note next
                     qualifiers = amount.find_parent(class_="budget-sum")
                     first = next(iter(m for m in qualifiers.select(":scope > .meta-item") if not m.select_one(".budget-amount")), None)
                 if first is not None:  # a citation glued to the note's last word, where the note ends the line, is not part of it
@@ -10889,11 +10889,12 @@ EXPECTED_BUDGET_IDS = {
     "au-aisi": EXPECTED_FUNDING_IDS["AU"], "my-aisafe": None,
     "in-aisi": None, "ke-ai-safety-institute": "funding-b60809279d92488ebf5dcea4813d9da9",
 }
-# Hand-worked from the records: institutes whose only own budget figures are one-off sums. Their Budget cell reads
-# "One-off only", since a one-off sum is never a year's budget (owner, 9 Dec 2026), with the sum leading the muted
-# qualifier line beneath it, never "one-off" again (owner, 10 Dec 2026). Japan: the FY2024 and FY2025 supplementary allocations; Kenya: the 2026 proposal.
-ONE_OFF_ONLY_LABEL = "One-off only"
-EXPECTED_ONE_OFF_ONLY = {"jp-aisi", "ke-ai-safety-institute"}
+# Hand-worked from the records: institutes whose only own budget figures are one-off sums, with the words their Budget
+# cell reads in place of a yearly figure (dataset.method one-off-amounts; owner, 13 Dec 2026), the sum leading the muted
+# qualifier line beneath it (owner, 10 Dec 2026), and the fiscal year that line must give, if the source names one.
+# Japan: the FY2025 supplementary allocation, its source naming the fiscal year; Kenya: the 2026 proposal, no period.
+EXPECTED_BUDGET_LEAD = {"jp-aisi": ("Supplementary budget", "FY2025"), "ke-ai-safety-institute": ("No yearly figure", None)}
+BUDGET_LEADS = {"No yearly figure", "Supplementary budget"}
 
 
 def check_budget_output(html, data, expected=None):
@@ -10921,27 +10922,31 @@ def check_budget_output(html, data, expected=None):
                 errors.append(f"{jid}: {view} Budget selected wrong funding ID")
             if wanted is None and node and not node.select_one(".missing"):
                 errors.append(f"{jid}: {view} Budget must be Not published")
-            if identity in EXPECTED_ONE_OFF_ONLY:
+            if identity in EXPECTED_BUDGET_LEAD:
+                lead_words, fiscal_year = EXPECTED_BUDGET_LEAD[identity]
                 words = copy.deepcopy(selected) if selected else None
                 for cites in words.select(".cites") if words else []:
                     cites.decompose()
                 leads = words.select(":scope > .value-line") if words else []
                 line = words.select_one(":scope > .budget-sum.qualifiers.small") if words else None
                 items = [" ".join(m.get_text(" ").split()) for m in line.select(":scope > .meta-item")] if line else []
-                if [lead.get_text(" ", strip=True) for lead in leads] != [ONE_OFF_ONLY_LABEL] or words.select_one(":scope > .budget-amount"):
-                    errors.append(f"{jid}: {view} Budget must read {ONE_OFF_ONLY_LABEL!r}, never as a yearly figure: its only figure is a one-off sum")
+                if [lead.get_text(" ", strip=True) for lead in leads] != [lead_words] or words.select_one(":scope > .budget-amount"):
+                    errors.append(f"{jid}: {view} Budget must read {lead_words!r}, never as a yearly figure: its only figure is a one-off sum")
+                if fiscal_year and fiscal_year not in items[1:]:
+                    errors.append(f"{jid}: {view} Budget must give the fiscal year {fiscal_year} the source names, beneath {lead_words!r}")
                 # The sum, then at most two qualifiers: never one-off again, nor a yearly unit; "proposed" for a proposal
                 # wherever a place is free (the no-rate note and a source type may take both: display.py CELL_PRIORITY).
                 record = next((row for row in institute.get("funding", []) if row.get("id") == wanted), {})
                 if (line is None or not line.select_one(":scope > .meta-item:first-child > .budget-amount") or len(items) > 3
                         or any(re.search(r"one-off|\b(?:a|per) year\b|\byearly\b|\bannual", item, re.I) for item in items[1:])
                         or (record.get("commitment") == "proposed" and "proposed" not in items[1:] and len(items) < 3)):
-                    errors.append(f"{jid}: {view} Budget must give the one-off sum, then at most two qualifiers (\"proposed\" for a proposal; never \"one-off\" or a yearly unit), on the muted line beneath {ONE_OFF_ONLY_LABEL!r}")
+                    errors.append(f"{jid}: {view} Budget must give the one-off sum, then at most two qualifiers (\"proposed\" for a proposal; never \"one-off\" or a yearly unit), on the muted line beneath {lead_words!r}")
             else:
                 if selected and (not selected.select_one(".budget-amount") or not selected.select_one(".budget-qualifiers")):
                     errors.append(f"{jid}: {view} Budget must separate amount and qualifiers")
-                if selected and (selected.get_text(" ", strip=True) == ONE_OFF_ONLY_LABEL or selected.select_one(".budget-sum")):
-                    errors.append(f"{jid}: {view} Budget reads {ONE_OFF_ONLY_LABEL!r}, but the institute has another own figure")
+                if selected and (selected.select_one(".budget-one-off") or selected.select_one(".budget-sum")
+                                 or any(lead.get_text(" ", strip=True) in BUDGET_LEADS for lead in selected.select(":scope > .value-line"))):
+                    errors.append(f"{jid}: {view} Budget reads as a one-off amount, but the institute has another own figure")
         if card and any(row.get("coverage") == "not_institute_specific" for row in institute.get("funding", [])):
             if not card.select_one(f'.row[data-track="{CARD_TRACKS["Related funding"]}"]'):
                 errors.append(f"{jid}: wider funding must use a separate Related funding line")

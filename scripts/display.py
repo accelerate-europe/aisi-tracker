@@ -270,7 +270,7 @@ def allocation_year(annual_period, period=""):
 
 
 # The source's own term for a one-off allocation whose source names the fiscal year of its appropriation (schema
-# funding.appropriation): a reader word, as "one-off" and "multi-year" are.
+# funding.appropriation): a reader word, as "no yearly figure" and "multi-year" are.
 APPROPRIATION_TERMS = {"supplementary_budget": "Supplementary budget"}
 
 
@@ -291,8 +291,8 @@ def funding_label(record, annual=None, context=True, *, rates=None):
 # there is no euro rate (owner, 4 Dec 2026) and a non-primary source type (Figure grades), which every cell must show,
 # then what keeps the figure out of the comparison (one-off, multi-year), since a one-off sum must not read as a year's
 # budget (owner, 9 Dec 2026); then "proposed", since a proposal is not a budget; the period, any other commitment. They
-# show in their usual order; the opened record keeps them all. A one-off sum's cell reads "One-off only" above it (owner,
-# 10 Dec 2026), so its kind is not a qualifier there and does not take a place from "proposed".
+# show in their usual order; the opened record keeps them all. A one-off sum's cell reads its budget_lead above it
+# (dataset.method one-off-amounts), so its kind is not a qualifier there and does not take a place from "proposed".
 CELL_QUALIFIERS = 2
 CELL_PRIORITY = ("no_rate", "source", "kind", "proposal", "period", "commitment")
 NO_RATE_NOTE = "no ECB euro rate"
@@ -300,9 +300,20 @@ NO_RATE_NOTE = "no ECB euro rate"
 
 # Why a shown Budget has no bar in the Funding chart, one rule for the card, map record and table cell, the chart's
 # Not compared line and the figures note. A one-off sum is never converted to a yearly figure, so it comes first: its
-# cell reads "One-off only" with the sum on the line beneath, never as a yearly figure (owner, 10 Dec 2026). None when the
-# Budget is the compared figure or there is no Budget.
+# cell reads its budget_lead with the sum on the line beneath, never as a yearly figure. None when the Budget is the
+# compared figure or there is no Budget.
 NOT_COMPARED_REASONS = ("one_off", "no_rate", "proposal", "other")
+# A one-off amount that is an institute's Budget (dataset.method one-off-amounts): "No yearly figure", or, where its source
+# names the fiscal year of the appropriation, the source's own term ("Supplementary budget"); the line beneath gives the
+# sum, and the fiscal year as the record's period qualifier.
+NO_YEARLY_FIGURE = "No yearly figure"
+
+
+def budget_lead(record, reason):
+    """The words that stand in a one-off Budget's place: None unless the Budget is a one-off amount (budget_not_compared)."""
+    if reason != "one_off":
+        return None
+    return appropriation_term(record) or NO_YEARLY_FIGURE
 
 
 def budget_not_compared(record, compared, rated):
@@ -323,7 +334,11 @@ def cell_qualifiers(record, annual, rated, *, rates=None):
     kept = [(role, text) for role, text in parts
             if role in CELL_PRIORITY and not (role == "source" and record.get("figure_source") == "our_estimate" and marked)
             and not (role == "kind" and record.get("kind") == "one_off")]
-    chosen = sorted(kept, key=lambda part: CELL_PRIORITY.index(part[0]))[:CELL_QUALIFIERS]
+    # A marked one-off allocation's fiscal year completes its lead ("Supplementary budget", FY2025), so it ranks next after
+    # the two notes every cell must show (no euro rate, a non-primary source); only a record with both would lose it.
+    def rank(part):
+        return 1.5 if part[0] == "period" and record.get("appropriation") else CELL_PRIORITY.index(part[0])
+    chosen = sorted(kept, key=rank)[:CELL_QUALIFIERS]
     return [text for role, text in kept if (role, text) in chosen]
 
 
@@ -353,7 +368,7 @@ def funding_parts(record, annual=None, context=True, *, rates=None):
     elif record.get("kind") == "annual":
         qualifiers.append(("unit", per_year))
     else:
-        qualifiers.append(("kind", appropriation_term(record).lower() or {"one_off": "one-off", "multi_year": "multi-year"}.get(record.get("kind"), "")))
+        qualifiers.append(("kind", appropriation_term(record).lower() or {"one_off": NO_YEARLY_FIGURE.lower(), "multi_year": "multi-year"}.get(record.get("kind"), "")))
     # A marked one-off allocation names its kind above, so its period reads as the fiscal year alone ("FY2025").
     period = record["appropriation"]["fiscal_year"] if record.get("appropriation") else record.get("period") or ""
     if annual and record.get("annual_basis_code") == "allocation_current_year" and record.get("annual_period"):
@@ -1432,6 +1447,7 @@ def derive_display(published_data):
             shown is not None and shown["id"] == institute["display"]["comparison_funding"],
             shown is not None and (shown.get("currency") == "EUR" or shown.get("currency") in rate_values),
         )
+        institute["display"]["budget_lead"] = budget_lead(shown, institute["display"]["budget_not_compared"])
     for jurisdiction in data.get("jurisdictions", []):
         jurisdiction["display"]["source_links"] = union(record_sources(jurisdiction))
         # A related body's or closest candidate's own sources, for the marker after its entry (catalogue links, not field evidence).

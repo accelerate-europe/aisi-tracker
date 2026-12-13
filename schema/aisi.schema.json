@@ -2143,6 +2143,7 @@
               "comparison_funding",
               "budget",
               "budget_not_compared",
+              "budget_lead",
               "staff",
               "total_staff",
               "technical_staff",
@@ -2172,13 +2173,20 @@
                 ]
               },
               "budget_not_compared": {
-                "description": "Why the Budget record is not the compared figure: one_off (a one-off amount, never converted to a yearly figure, so the page shows One-off only with the sum on the line beneath), no_rate (no ECB euro rate), proposal or other (another period); checked in that order. Null when the Budget is compared or there is none. Rule: dataset.method, Budget display.",
+                "description": "Why the Budget record is not the compared figure: one_off (a one-off amount, never converted to a yearly figure, so the page shows budget_lead with the sum on the line beneath), no_rate (no ECB euro rate), proposal or other (another period); checked in that order. Null when the Budget is compared or there is none. Rule: dataset.method, Budget display.",
                 "enum": [
                   "one_off",
                   "no_rate",
                   "proposal",
                   "other",
                   null
+                ]
+              },
+              "budget_lead": {
+                "description": "The words shown in place of a yearly figure when the Budget is a one-off amount (budget_not_compared one_off): No yearly figure, or, when the record's appropriation names the fiscal year it comes from, the source's own term, such as Supplementary budget; the sum and that year follow beneath. Null otherwise. Rule: dataset.method, One-off amounts.",
+                "type": [
+                  "string",
+                  "null"
                 ]
               },
               "staff": {

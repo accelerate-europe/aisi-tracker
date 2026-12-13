@@ -46,6 +46,10 @@
       "never": 3,
       "only": 1
     },
+    "one-off-amounts": {
+      "never": 1,
+      "only": 1
+    },
     "ai-act-authorities": {
       "all": 1
     },

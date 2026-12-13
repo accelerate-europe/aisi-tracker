@@ -1043,7 +1043,7 @@ PUBLISHED = ("Published by 2 of the {n} established state institutes: Alpha €9
         ([compared("AA", "Alpha"), compared("BB", "Beta")], PUBLISHED.format(n=2)),
         ([compared("AA", "Alpha"), compared("BB", "Beta"), leftover("JP", "Japan")], PUBLISHED.format(n=3) + " Japan's budget is a one-off amount, so it is not compared."),
         ([compared("AA", "Alpha"), compared("BB", "Beta"), leftover("GB", "United Kingdom", kind="annual", commitment="proposed")], PUBLISHED.format(n=3) + " UK's budget is a proposal, so it is not compared."),
-        # A one-off proposal is a one-off amount first, as its cell reads One-off only.
+        # A one-off proposal is a one-off amount first, as its cell reads No yearly figure.
         ([compared("AA", "Alpha"), compared("BB", "Beta"), leftover("KE", "Kenya", commitment="proposed")], PUBLISHED.format(n=3) + " Kenya's budget is a one-off amount, so it is not compared."),
         ([compared("AA", "Alpha"), compared("BB", "Beta"), leftover("JP", "Japan"), leftover("KR", "South Korea"), leftover("NO", "Norway")],
          PUBLISHED.format(n=5) + " The budgets of Japan, Korea and Norway are one-off amounts, so they are not compared."),
