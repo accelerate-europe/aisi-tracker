@@ -38302,11 +38302,13 @@
           "type": "guidance",
           "source_ids": [
             "ca-ised-agent-containment-2026",
-            "ca-uoft-agent-containment-2026"
+            "ca-uoft-agent-containment-2026",
+            "ca-ised",
+            "ca-ised-archive-2026-11-24"
           ],
           "lineage": "ai-agent-containment-guidelines",
           "attribution": "own_publication",
-          "attribution_note": "The institute's page says it is publishing the guidelines, developed by experts at the University of Toronto and the Vector Institute. The University of Toronto's announcement, published 30 November 2026, says they were released that Monday.",
+          "attribution_note": "The institute's page says it is publishing the guidelines, developed by experts at the University of Toronto and the Vector Institute. The University of Toronto's announcement, published 30 November 2026, says they were released that Monday. The institute's page, modified on 30 November 2026, lists the guidelines under 20 November 2026, but a copy of that page archived on 24 November 2026, last modified on 8 July 2026, does not list them; the date is therefore 30 November 2026, the earliest date on which a source shows them public.",
           "qualifies_as": "none",
           "qualification_note": "Guidance; it does not itself report a qualifying evaluation, test result, benchmark or technical research result.",
           "credit": {
@@ -51839,14 +51841,48 @@
             }
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "Technical guidelines for AI agent containment November 20, 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-agent-containment-guidelines"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "Date modified: 2026-11-30",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-agent-containment-guidelines"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-13"
         }
       ],
       "origin": "CA",
       "output_role": "context",
       "snapshot": {
-        "retrieved": "2026-10-17T14:19:44Z",
-        "sha256": "9a66e334329e1ec9bb5c57bb248eda71acb04170c333d9357d90d0e08d0ad8fc",
-        "text_sha256": "122dc7a523b05c452abb5a088fb7e554ffde9e0bcdfe1b5d31f74e2e3b78fd73",
+        "retrieved": "2026-12-13T16:21:28Z",
+        "sha256": "d324ced030468ff7520e8d22a93855ca223699f02c8fc30daa0789400fe3fbed",
+        "text_sha256": "1e5cbf500d4497c5fb3925d3d682a1d25adffcce90695513141297d646a3561e",
         "text_scheme": 1
       }
     },
@@ -51890,6 +51926,23 @@
             ]
           ],
           "accessed": "2026-12-12"
+        },
+        {
+          "text": "Date modified: 2026-07-08",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-agent-containment-guidelines"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-13"
         }
       ],
       "snapshot": {
