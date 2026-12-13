@@ -2055,11 +2055,13 @@
                     "evaluation",
                     "joint_testing",
                     "report",
+                    "digest",
                     "tool",
                     "guidance",
                     "dataset",
                     "other"
-                  ]
+                  ],
+                  "description": "digest: one issue of a periodic digest, such as a monthly digest; each issue is one item. Whether an item counts towards Known activity is set by qualifies_as, not by its type."
                 },
                 "title": {
                   "type": "string",
@@ -3337,6 +3339,28 @@
         "period": {
           "type": "string",
           "description": "Funding year or period as the source states it; not a launch or announcement year alone."
+        },
+        "appropriation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "term",
+            "fiscal_year"
+          ],
+          "properties": {
+            "term": {
+              "enum": [
+                "supplementary_budget"
+              ],
+              "description": "The kind of allocation as the source names it: supplementary_budget, money from a supplementary budget."
+            },
+            "fiscal_year": {
+              "type": "string",
+              "pattern": "^FY\\d{4}(?:-\\d{2})?$",
+              "description": "The fiscal year of the appropriation as the source writes it, such as FY2025; it appears in period."
+            }
+          },
+          "description": "Authored on a one_off record only, when its source names the fiscal year the money is appropriated from. A recorded period alone is not this marker: an excerpt bound to term and fiscal_year quotes the source naming the year, and annual_period gives that fiscal year's dates."
         },
         "eur_per_year_est": {
           "type": [
