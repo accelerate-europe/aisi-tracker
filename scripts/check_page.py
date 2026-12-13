@@ -10907,10 +10907,11 @@ EXPECTED_BUDGET_IDS = {
 }
 # Hand-worked from the records: institutes whose only own budget figures are one-off sums, with the words their Budget
 # cell reads in place of a yearly figure (dataset.method one-off-amounts; owner, 13 Dec 2026), the sum leading the muted
-# qualifier line beneath it (owner, 10 Dec 2026), and the fiscal year that line must give, if the source names one.
-# Japan: the FY2025 supplementary allocation, its source naming the fiscal year; Kenya: the 2026 proposal, no period.
-EXPECTED_BUDGET_LEAD = {"jp-aisi": ("Supplementary budget", "FY2025"), "ke-ai-safety-institute": ("No yearly figure", None)}
-BUDGET_LEADS = {"No yearly figure", "Supplementary budget"}
+# qualifier line beneath it (owner, 10 Dec 2026), and the source's own term and fiscal year that line must give, if the
+# source names them. Japan: the FY2025 supplementary allocation, its source naming the fiscal year; Kenya: the 2026
+# proposal, no period.
+EXPECTED_BUDGET_LEAD = {"jp-aisi": ("No yearly figure", ("supplementary budget", "FY2025")), "ke-ai-safety-institute": ("No yearly figure", ())}
+BUDGET_LEADS = {"No yearly figure"}
 
 
 def check_budget_output(html, data, expected=None):
@@ -10939,7 +10940,7 @@ def check_budget_output(html, data, expected=None):
             if wanted is None and node and not node.select_one(".missing"):
                 errors.append(f"{jid}: {view} Budget must be Not published")
             if identity in EXPECTED_BUDGET_LEAD:
-                lead_words, fiscal_year = EXPECTED_BUDGET_LEAD[identity]
+                lead_words, beneath = EXPECTED_BUDGET_LEAD[identity]
                 words = copy.deepcopy(selected) if selected else None
                 for cites in words.select(".cites") if words else []:
                     cites.decompose()
@@ -10948,8 +10949,9 @@ def check_budget_output(html, data, expected=None):
                 items = [" ".join(m.get_text(" ").split()) for m in line.select(":scope > .meta-item")] if line else []
                 if [lead.get_text(" ", strip=True) for lead in leads] != [lead_words] or words.select_one(":scope > .budget-amount"):
                     errors.append(f"{jid}: {view} Budget must read {lead_words!r}, never as a yearly figure: its only figure is a one-off sum")
-                if fiscal_year and fiscal_year not in items[1:]:
-                    errors.append(f"{jid}: {view} Budget must give the fiscal year {fiscal_year} the source names, beneath {lead_words!r}")
+                for named in beneath:
+                    if named not in items[1:]:
+                        errors.append(f"{jid}: {view} Budget must give {named!r}, as the source names it, beneath {lead_words!r}")
                 # The sum, then at most two qualifiers: never one-off again, nor a yearly unit; "proposed" for a proposal
                 # wherever a place is free (the no-rate note and a source type may take both: display.py CELL_PRIORITY).
                 record = next((row for row in institute.get("funding", []) if row.get("id") == wanted), {})

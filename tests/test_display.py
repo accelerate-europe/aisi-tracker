@@ -551,19 +551,20 @@ def test_one_off_supplies_budget_only_when_nothing_else_qualifies():
     assert budget_not_compared(None, False, True) is None
 
 
-def test_a_one_off_budget_reads_no_yearly_figure_or_the_sources_term():
-    """dataset.method one-off-amounts (owner, 13 Dec 2026): "No yearly figure", or, where the source names the fiscal year
-    the money comes from (funding.appropriation), the source's own term, with that year as the period beneath."""
+def test_a_one_off_budget_reads_no_yearly_figure_with_the_sources_term_beneath():
+    """dataset.method one-off-amounts (owner, 13 Dec 2026): the Annual budget field reads "No yearly figure"; where the
+    source names the fiscal year the money comes from (funding.appropriation), its own term and that year go beneath."""
     from scripts.display import budget_lead, cell_qualifiers, funding_label
     plain = funding("plain", kind="one_off", amount=2_000, currency="KES", commitment="proposed")
     marked = funding("marked", kind="one_off", amount=8_800_000_000, currency="JPY", period="FY2025 supplementary",
                      appropriation={"term": "supplementary_budget", "fiscal_year": "FY2025"})
     assert budget_lead(plain, "one_off") == "No yearly figure"
-    assert budget_lead(marked, "one_off") == "Supplementary budget"
+    assert budget_lead(marked, "one_off") == "No yearly figure"
     assert budget_lead(marked, "proposal") is None and budget_lead(None, None) is None
     assert funding_label(plain, annual=False, context=False)[1] == ["no yearly figure", "proposed"]
     assert funding_label(marked, annual=False, context=False)[1] == ["supplementary budget", "FY2025", "adopted"]
-    assert cell_qualifiers(marked, False, True) == ["FY2025", "adopted"]
+    # Two places: the term and the year; "adopted" stays in the opened record.
+    assert cell_qualifiers(marked, False, True) == ["supplementary budget", "FY2025"]
     # The fiscal year stays even where the no-rate note and "proposed" would take both places.
     assert cell_qualifiers({**marked, "commitment": "proposed"}, False, False) == ["no ECB euro rate", "FY2025"]
     # The notes every cell must show come first: a non-primary source keeps its place before the year.

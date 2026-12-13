@@ -518,36 +518,41 @@ def test_every_browser_starts_without_a_session_bus(monkeypatch, tmp_path):
 
 
 def test_budget_oracle_rejects_wrong_id_and_missing_value_structure():
-    """Japan's only own figures are one-off allocations whose source names the fiscal year, so its Budget reads the source's
-    term, Supplementary budget, with the sum and FY2025 on the line beneath; Kenya's reads No yearly figure (dataset.method
-    one-off-amounts; owner, 13 Dec 2026)."""
+    """Japan's only own figures are one-off allocations whose source names the fiscal year, so its Budget reads No yearly
+    figure, with the sum, the source's term and FY2025 on the line beneath; Kenya's reads No yearly figure too
+    (dataset.method one-off-amounts; owner, 13 Dec 2026)."""
     data = {"jurisdictions": [{"id": "JP", "status": "established"}], "institutes": [{"id": "jp-aisi", "jurisdiction_id": "JP", "funding": []}]}
     identity = "funding-7d0b36a48cc65315865a6d6ec83ddeb6"
-    line = '<span class="small budget-qualifiers qualifiers budget-sum"><span class="meta-item"><span class="budget-amount">~EUR 52m (JPY 8.8bn)</span></span><span class="sep-gap"> </span><span class="meta-item">FY2025</span></span>'
-    value = f'<span class="budget-value" data-funding-id="{identity}"><span class="value-line budget-one-off">Supplementary budget</span> {line}</span>'
+    gap = '<span class="sep-gap"> </span>'
+    line = ('<span class="small budget-qualifiers qualifiers budget-sum"><span class="meta-item"><span class="budget-amount">~EUR 52m (JPY 8.8bn)</span></span>'
+            f'{gap}<span class="meta-item">supplementary budget</span>{gap}<span class="meta-item">FY2025</span></span>')
+    value = f'<span class="budget-value" data-funding-id="{identity}"><span class="value-line budget-one-off">No yearly figure</span> {line}</span>'
     html = f'<article class="card" data-j="JP"><div class="row" data-track="9"><div class="k">Budget</div><div class="v">{value}</div></div></article><table><tbody id="world-rows"><tr data-j="JP"><td data-col="budget">{value}</td></tr></tbody></table><div id="fund-rows"><div class="fund-list" data-kind="budget"><div class="fund-other-line">Not compared: <span class="fund-name" data-institute="jp-aisi" data-j="JP"><a href="#c-jp">Japan</a> (one-off amount)</span></div></div></div>'
     html = check_page.page_currency(html)
     assert check_page.check_budget_output(html, data) == []
     assert any("wrong funding ID" in error for error in check_page.check_budget_output(html.replace(identity, "older-record"), data))
     figure = check_page.page_currency('<span class="budget-amount">~EUR 52m (JPY 8.8bn)</span><span class="budget-qualifiers"><span class="meta-item">one-off</span></span>')
-    yearly = html.replace('<span class="value-line budget-one-off">Supplementary budget</span> ' + check_page.page_currency(line), figure)
-    assert any("must read 'Supplementary budget'" in error for error in check_page.check_budget_output(yearly, data))
-    assert any("must read 'Supplementary budget'" in error for error in check_page.check_budget_output(html.replace(">Supplementary budget<", ">No yearly figure<"), data))
-    assert any("fiscal year FY2025" in error for error in check_page.check_budget_output(html.replace(">FY2025<", ">adopted<"), data))
+    yearly = html.replace('<span class="value-line budget-one-off">No yearly figure</span> ' + check_page.page_currency(line), figure)
+    assert any("must read 'No yearly figure'" in error for error in check_page.check_budget_output(yearly, data))
+    # The source's term leads no longer: it is a qualifier beneath (owner, 13 Dec 2026).
+    assert any("must read 'No yearly figure'" in error for error in check_page.check_budget_output(html.replace(">No yearly figure<", ">Supplementary budget<"), data))
+    assert any("'FY2025'" in error for error in check_page.check_budget_output(html.replace(">FY2025<", ">adopted<"), data))
+    assert any("'supplementary budget'" in error for error in check_page.check_budget_output(html.replace(">supplementary budget<", ">adopted<"), data))
     for bad in (html.replace(check_page.page_currency(line), ""), html.replace(">FY2025<", ">one-off<"),
-                html.replace('<span class="meta-item">FY2025', '<span class="meta-item">a</span><span class="meta-item">b</span><span class="meta-item">FY2025'),
+                html.replace('<span class="meta-item">FY2025', '<span class="meta-item">a</span><span class="meta-item">FY2025'),
                 html.replace("small budget-qualifiers", "budget-qualifiers"), html.replace(">FY2025<", ">One-off sum<"),
                 html.replace(">FY2025<", ">a year<")):
         assert any("on the muted line beneath" in error for error in check_page.check_budget_output(bad, data)), bad
-    second = html.replace('Supplementary budget</span>', 'Supplementary budget</span><span class="value-line">~EUR 26m</span>')
-    assert any("must read 'Supplementary budget'" in error for error in check_page.check_budget_output(second, data))
+    second = html.replace('No yearly figure</span>', 'No yearly figure</span><span class="value-line">~EUR 26m</span>')
+    assert any("must read 'No yearly figure'" in error for error in check_page.check_budget_output(second, data))
     # A one-off proposal without a period (Kenya) reads No yearly figure and says "proposed" beneath the sum (owner, 10 Dec 2026; a proposal is not a budget).
     ke = "funding-b60809279d92488ebf5dcea4813d9da9"
-    kenya = html.replace(identity, ke).replace(">Supplementary budget<", ">No yearly figure<").replace('data-j="JP"', 'data-j="KE"').replace('data-institute="jp-aisi"', 'data-institute="ke-ai-safety-institute"')
+    kenya = (html.replace(identity, ke).replace(f'{gap}<span class="meta-item">supplementary budget</span>', "")
+             .replace('data-j="JP"', 'data-j="KE"').replace('data-institute="jp-aisi"', 'data-institute="ke-ai-safety-institute"'))
     proposed = {"jurisdictions": [{"id": "KE", "status": "planned"}], "institutes": [{"id": "ke-ai-safety-institute", "jurisdiction_id": "KE", "funding": [{"id": ke, "commitment": "proposed"}]}]}
     assert any("on the muted line beneath" in error for error in check_page.check_budget_output(kenya, proposed))
     assert check_page.check_budget_output(kenya.replace(">FY2025<", ">proposed<"), proposed) == []
-    full = kenya.replace('<span class="meta-item">FY2025</span>', '<span class="meta-item">no ECB euro rate</span><span class="sep-gap"> </span><span class="meta-item">indirect or secondary</span>')
+    full = kenya.replace('<span class="meta-item">FY2025</span>', f'<span class="meta-item">no ECB euro rate</span>{gap}<span class="meta-item">indirect or secondary</span>')
     assert check_page.check_budget_output(full, proposed) == []  # both places taken by qualifiers that rank above "proposed"
     # An institute with another own figure shows it, its amount and qualifiers apart, and never a one-off reading.
     gb = check_page.EXPECTED_BUDGET_IDS["gb-aisi"]

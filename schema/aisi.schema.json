@@ -2189,7 +2189,7 @@
                 ]
               },
               "budget_lead": {
-                "description": "The words shown in place of a yearly figure when the Budget is a one-off amount (budget_not_compared one_off): No yearly figure, or, when the record's appropriation names the fiscal year it comes from, the source's own term, such as Supplementary budget; the sum and that year follow beneath. Null otherwise. Rule: dataset.method, One-off amounts.",
+                "description": "The words shown in place of a yearly figure when the Budget is a one-off amount (budget_not_compared one_off): No yearly figure. The sum follows beneath, with the source's own term and fiscal year when the record's appropriation names them. Null otherwise. Rule: dataset.method, One-off amounts.",
                 "type": [
                   "string",
                   "null"
