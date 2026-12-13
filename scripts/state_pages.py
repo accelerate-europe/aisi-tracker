@@ -1,0 +1,243 @@
+"""Static state pages around the cards drawn by the tracker's own renderer."""
+
+import argparse
+import hashlib
+import html
+import json
+import posixpath
+import re
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from bs4 import BeautifulSoup
+
+if __package__:
+    from .agent_files import PUBLIC_URL, STATE_PAGE, api_root, image_alt_text, share_tags, state_page
+    from .display import has_card
+    from .method_copy import METHOD_TITLE, page_heading
+    from .summaries import long_date
+else:
+    from agent_files import PUBLIC_URL, STATE_PAGE, api_root, image_alt_text, share_tags, state_page
+    from display import has_card
+    from method_copy import METHOD_TITLE, page_heading
+    from summaries import long_date
+
+STYLE = posixpath.join(posixpath.dirname(STATE_PAGE), "style.css")
+SCRIPT = posixpath.join(posixpath.dirname(STATE_PAGE), "state.js")
+SHARED_SCRIPT = ("  // shared-script:start\n", "  // shared-script:end\n")  # the marks in site/index.html's script
+DEPTH = "../" * STATE_PAGE.count("/")
+# GB and DE have an institute card (established, and below it), PL is European with None identified and a closest body,
+# GH is outside Europe with no tracker card.
+STATE_SAMPLE = ("GB", "DE", "PL", "GH")
+
+STATE_STYLE = """
+/* This block is the state pages' only own style. */
+.state-page .state-crumbs { font: var(--type-meta); color: var(--muted); margin: 0 0 var(--sp-3); }
+.state-page .state-crumbs a { color: inherit; }
+.state-page .state-name { margin: 0 0 var(--sp-3); scroll-margin-top: 100vh; } /* "back to top" shows the page from its first line */
+.state-page .state-name > .sw { width: .26em; height: .26em; margin-left: .06em; vertical-align: baseline; } /* the status mark closes the name like a full stop */
+.state-page .state-status { font: var(--type-label); margin: 0; }
+.state-page .state-status .qualifiers { display: block; font: var(--type-meta); font-weight: var(--weight-body, 400); }
+.state-page .state-answer { max-width: var(--content-width); margin: var(--sp-4) 0 0; border-bottom: 0; }
+.state-page .state-key { margin-top: var(--sp-5); max-width: var(--content-width); }
+.state-page .state-key > .row:last-child { margin-bottom: 0; }
+.state-page main > .measure { display: block; } /* the sections set their own distances */
+.state-page .state-nav { flex-wrap: wrap; column-gap: var(--sp-3); margin: 0 0 var(--sp-4); }
+.state-page .state-nav .state-navname { color: var(--ink); font-weight: var(--weight-emphasis); text-decoration-line: none; white-space: nowrap; margin-right: var(--sp-2); }
+.state-page .state-section { display: block; border-top: var(--rule) solid var(--line); padding-top: var(--sp-5); margin: var(--sp-6) 0 0; scroll-margin-top: calc(var(--secnav-height) + var(--hit) + var(--sp-2)); }
+.state-page .state-nav + .state-section { border-top: 0; margin-top: 0; padding-top: var(--sp-2); }
+.state-page .state-section > h2 { font: var(--type-label); font-size: clamp(1.25rem, 1rem + .8vw, 1.5rem); margin: 0 0 var(--sp-4); }
+.state-page :is(.state-rest, .state-bodies, .state-sources, .cite) { max-width: var(--content-width); }
+.state-page .state-sources > ol { margin-top: 0; }
+.state-page .state-sources > details { margin-top: var(--sp-3); }
+.state-page .state-checkline { color: var(--muted); margin: var(--sp-2) 0 0; }
+.state-page .state-checkline a { color: inherit; white-space: nowrap; }
+.state-page .state-sources > .how { display: flex; flex-direction: column; gap: var(--sp-1); margin: 0 0 var(--sp-5); color: var(--muted); scroll-margin-top: calc(var(--secnav-height) + var(--hit) + var(--sp-2)); }
+.state-page .state-sources > .how > .gl { font: var(--type-label); color: var(--ink); }
+.state-page .state-sources > .how .running-text { font: inherit; }
+.state-page .state-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); font: var(--type-meta); margin: var(--sp-4) 0 var(--sp-5); }
+.state-page .secnav .navtitle { display: inline-flex; border-right: 0; }
+:root[data-js] .state-page .secnav .btn.theme-toggle { display: inline-flex; }
+@media print {
+  .state-page .secnav, .state-page .theme-toggle, .state-page .state-nav, .state-page .state-actions { display: none !important; }
+  .state-page details::details-content { content-visibility: visible; display: contents; }
+  .state-page .card .row { break-inside: avoid; }
+}
+"""
+
+PRINT_SCRIPT = """<script>(function () {
+  var opened = [];
+  window.addEventListener("beforeprint", function () {
+    document.querySelectorAll("details:not([open])").forEach(function (fold) { opened.push(fold); fold.open = true; });
+  });
+  window.addEventListener("afterprint", function () {
+    opened.forEach(function (fold) { fold.open = false; }); opened = [];
+  });
+})();</script>"""
+
+
+def state_style(site_source: str) -> str:
+    """Keep the site's CSS and font paths usable from the shared stylesheet."""
+    style = re.search(r"<style>(.*?)</style>", site_source, re.S)
+    if style is None:
+        raise ValueError("the site source has no style block")
+    css = re.sub(r"/\*.*?\*/", "", style[1], flags=re.S)
+    assets = posixpath.relpath("assets", posixpath.dirname(STYLE))
+    css = re.sub(r"(url\(\s*['\"]?)assets/", lambda match: match[1] + assets + "/", css)
+    return css + STATE_STYLE
+
+
+def state_script(site_source: str) -> str:
+    """The state pages' script: the part of the tracker's own script that needs only a page's markup (theme toggle,
+    tips, citation lists, links that leave the site), copied whole between its two marks, so the behaviour has one home.
+    Its last line gives the page's saved links their new tab back, as the tracker's script does when it takes over."""
+    start, end = SHARED_SCRIPT
+    if site_source.count(start) != 1 or site_source.count(end) != 1:
+        raise ValueError("the site script must mark its shared part once (shared-script:start, shared-script:end)")
+    shared = site_source[site_source.index(start) + len(start):site_source.index(end)]
+    shared = re.sub(r"^[ \t]*//.*\n", "", shared, flags=re.M)  # whole-line comments only
+    return "(function () {\n" + shared + "  externalLinks(document.body);\n})();\n"
+
+
+def fix_depth(fragment_html: str, page_ids: frozenset[str] = frozenset()) -> str:
+    """Keep local anchors local (the fragment's own ids and the page's other parts' ids); other root-page links go back to the tracker."""
+    fragment = BeautifulSoup(fragment_html, "html.parser")
+    ids = {tag["id"] for tag in fragment.find_all(id=True)} | page_ids
+    for tag in fragment.find_all(True):
+        for attribute in ("href", "src"):
+            if attribute not in tag.attrs:
+                continue
+            value = tag[attribute]
+            if value.startswith("/") or urlsplit(value).scheme:
+                continue
+            if value.startswith("#"):
+                if value[1:] not in ids:
+                    tag[attribute] = DEPTH + "index.html" + value
+            else:
+                tag[attribute] = DEPTH + value
+    return str(fragment)
+
+
+def static_fragment(fragment_html: str, *, drop_id: bool = False) -> str:
+    """A fragment of the rendered tracker page, with its links made relative to a state page. Links keep the saved
+    form of the tracker's own page: a link that leaves the site says it opens in a new tab, and the script opens it so."""
+    fragment = BeautifulSoup(fragment_html, "html.parser")
+    if drop_id:
+        fragment.find(True).attrs.pop("id", None)
+    return fix_depth(str(fragment))
+
+
+def section_row(name: str, sections: list[dict]) -> str:
+    """The row that stays under the site bar: the state's name, back to the top, and a link to each section."""
+    links = "".join(f'<a href="#{html.escape(section["id"], quote=True)}">{html.escape(section["nav"])}</a>' for section in sections)
+    return (f'<nav class="group-nav state-nav" aria-label="On this page"><a class="state-navname" href="#state-name" aria-label="{html.escape(name, quote=True)}, back to top">'
+            f'{html.escape(name)}</a><span class="group-links">{links}</span></nav>')
+
+
+def section_html(section: dict) -> str:
+    heading = html.escape(section["id"], quote=True) + "-h"
+    return (f'<section class="state-section" id="{html.escape(section["id"], quote=True)}" aria-labelledby="{heading}">'
+            f'<h2 id="{heading}">{html.escape(section["title"])}</h2>{section["html"]}</section>')
+
+
+def render_state_page(published: dict, record_id: str, rendered: dict, site_source: str, style_url: str, *, topbar: str, footer: str, script_url: str = "state.js") -> str:
+    """A state's page: the main page's rendered frame around the parts the tracker's renderer made (statePage in site/index.html)."""
+    dataset = published["dataset"]
+    record = next(j for j in published["jurisdictions"] if j["id"] == record_id)
+    institutes = {i["id"]: i for i in published["institutes"]}
+    institute = institutes[record["institute_id"]] if record.get("institute_id") else None
+    code = record_id.lower()
+    heading_id = "state-name"
+    path = state_page(record_id)
+    site_name = METHOD_TITLE.split(" | ", 1)[1]
+    title = f"{record['name']} | {site_name}"
+    as_of = long_date(dataset["as_of"])
+    description = f"{record['name']}: {rendered['status']}"
+    if institute:
+        description += f", {institute['name']}"
+    description += f". Record from the {site_name}, version {dataset['version']}, data as of {as_of}."
+    description = html.escape(description, quote=True)
+    back = DEPTH + "index.html#" + (f"c-{code}" if has_card(record) else "world")
+    api = DEPTH + f"{api_root(published)}/jurisdictions/{record_id}.json"
+    states = DEPTH + "index.html#" + ("europe" if has_card(record) and record.get("europe_scope") else "world")
+    name = html.escape(record["name"])
+    doi = "https://doi.org/" + dataset["doi"] if dataset.get("doi") else ""
+    page_url = PUBLIC_URL + path
+    cite = (
+        f'<p class="cite running-text" id="cite">{html.escape(dataset["publisher"])} ({dataset["as_of"][:4]}). {name}. In: {html.escape(site_name)}, '
+        f'version {html.escape(dataset["version"])}, data as of {html.escape(as_of)}. <a href="{html.escape(page_url, quote=True)}">{html.escape(page_url)}</a>'
+        + (f'. <a href="{html.escape(doi, quote=True)}">{html.escape(doi)}</a>' if doi else "") + '</p>'
+        + '<p class="state-actions">'
+        f'<a href="{html.escape(api, quote=True)}" download="{record_id}.json">Download this record (JSON)</a>'
+        f'<a href="{html.escape(rendered["correctionHref"], quote=True)}">Suggest a correction</a>'
+        f'<a href="{html.escape(back, quote=True)}">See it on the tracker</a>'
+        + f'<a href="{DEPTH}method.html">Full method</a></p>'
+    )
+    # A link from one part of the record to another (the check line to "How we checked") stays on the page.
+    page_ids = frozenset(tag["id"] for part in [rendered["head"], *(section["html"] for section in rendered["sections"])]
+                         for tag in BeautifulSoup(part, "html.parser").find_all(id=True))
+    sections = [dict(section, html=fix_depth(section["html"], page_ids)) for section in rendered["sections"]] + [{"id": "cite-section", "nav": "Cite", "title": "Cite", "html": cite}]
+    theme = re.search(r'<script id="theme-boot">.*?</script>', site_source, re.S)
+    fonts = re.findall(r'<link rel="preload"[^>]+as="font"[^>]*>', site_source)
+    share = share_tags(title, path, image_alt_text(published, page_heading(site_source) or METHOD_TITLE))
+    return (
+        '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        f'<title>{html.escape(title)}</title>'
+        f'<meta name="description" content="{description}">'
+        f'<meta property="og:description" content="{description}"><meta name="twitter:description" content="{description}">'
+        + share
+        + f'<link rel="canonical" href="{html.escape(PUBLIC_URL + path, quote=True)}">'
+        f'<link rel="alternate" type="application/json" href="{html.escape(api, quote=True)}" title="This record (JSON)">'
+        f'<link rel="icon" href="{DEPTH}favicon.svg" type="image/svg+xml">'
+        + (theme.group() if theme else "")
+        + fix_depth("".join(fonts))
+        + f'<link rel="stylesheet" href="{html.escape(style_url, quote=True)}">'
+        '</head><body class="state-page"><header class="masthead">'
+        + static_fragment(topbar, drop_id=True)
+        + '<nav class="secnav gutter" aria-label="Site"><div class="measure">'
+        f'<a href="{html.escape(back, quote=True)}" class="navtitle" aria-label="Back to the tracker"><span class="long">AI Security Institutes</span><span class="short">AISIs</span></a>'
+        '<button type="button" class="btn ico i-theme theme-toggle" id="theme-toggle" aria-label="Theme: follows system"></button></div></nav>'
+        f'<div class="panel gutter"><div class="measure"><p class="state-crumbs"><a href="{html.escape(states, quote=True)}">States</a> <span aria-hidden="true">/</span> {name}</p>'
+        f'<h1 id="{heading_id}" class="state-name" tabindex="-1">{name}<span class="vh">: {html.escape(rendered["status"])}</span>{rendered["stop"]}</h1>'
+        + fix_depth(rendered["head"], page_ids)
+        + '</div></div></header>'
+        '<main class="gutter" id="content"><div class="measure">'
+        + section_row(record["name"], sections)
+        + "".join(section_html(section) for section in sections)
+        + '</div></main>'
+        + static_fragment(footer)
+        + '<span id="opens-new-tab" hidden>opens in a new tab</span>'
+        f'<script src="{html.escape(script_url, quote=True)}" defer></script>'
+        + PRINT_SCRIPT
+        + '</body></html>\n'
+    )
+
+
+def write_state_pages(dist: Path, rendered: dict[str, dict], site_source: str, *, topbar: str, footer: str) -> dict:
+    """Write selected records beside the tracker and report their UTF-8 sizes."""
+    published = json.loads((dist / "data/aisi.json").read_text(encoding="utf-8"))
+    style = state_style(site_source).encode("utf-8")
+    style_path = dist / STYLE
+    style_path.parent.mkdir(parents=True, exist_ok=True)
+    style_path.write_bytes(style)
+    style_url = posixpath.relpath(STYLE, posixpath.dirname(STATE_PAGE)) + f"?v={hashlib.sha256(style).hexdigest()[:10]}"
+    script = state_script(site_source).encode("utf-8")
+    (dist / SCRIPT).write_bytes(script)
+    script_url = posixpath.relpath(SCRIPT, posixpath.dirname(STATE_PAGE)) + f"?v={hashlib.sha256(script).hexdigest()[:10]}"
+    sizes = {}
+    for record_id, card in rendered.items():
+        path = state_page(record_id)
+        page = render_state_page(published, record_id, card, site_source, style_url, topbar=topbar, footer=footer, script_url=script_url).encode("utf-8")
+        (dist / path).parent.mkdir(parents=True, exist_ok=True)
+        (dist / path).write_bytes(page)
+        sizes[path] = len(page)
+    return {"pages": len(sizes), "bytes": sizes, "style_bytes": len(style), "script_bytes": len(script)}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--sample", action="store_true", help="print sampled page paths, comma-separated")
+    args = parser.parse_args()
+    if args.sample:
+        print(",".join(state_page(record_id) for record_id in STATE_SAMPLE))

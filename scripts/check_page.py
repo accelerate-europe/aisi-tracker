@@ -37,19 +37,20 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from decimal import ROUND_CEILING, ROUND_FLOOR, ROUND_HALF_UP, Decimal, localcontext
 from pathlib import Path
 from xml.etree import ElementTree
-from urllib.parse import quote as url_quote, urljoin, urlsplit
+from urllib.parse import quote as url_quote, unquote, urljoin, urlsplit
 
 from bs4 import BeautifulSoup, Comment, NavigableString
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from agent_files import AI_CRAWLERS  # noqa: E402
+from agent_files import AI_CRAWLERS, PUBLIC_URL, SOCIAL_IMAGE, api_root, state_page  # noqa: E402
 from browser_lock import browser_slot, lock_path  # noqa: E402
 from host_checks import INSTALL_CHROME, chrome_problem as missing_chrome, default_jobs as host_default_jobs, jobs_problem, memory_gib, playwright_version  # noqa: E402
-from display import GENERIC_FIELDS, money, record_sources as entry_sources  # noqa: E402
+from display import GENERIC_FIELDS, money, page_data, record_sources as entry_sources  # noqa: E402
 from row_checks import RELATIONS as PARTNER_RELATIONS  # noqa: E402  the order the card sorts by
 from method_copy import rule_label  # noqa: E402
 from release_checks import today  # noqa: E402
 from versioning import parse_version  # noqa: E402
+from wordmark import WORDMARK_HTML  # noqa: E402
 
 def updated_date(data: dict) -> str:
     """The page's update line: recorded work on development builds, otherwise the last release."""
@@ -750,6 +751,9 @@ USING_THE_DATA = "For programs and agents"
 
 
 PAGE_BYTES_BUDGET = 2_000_000  # search engines read only the first 2 MB of a page, so everything a reader should find must sit within it
+# A state page's own document as the host sends it (gzip, like the budgets below): a fixed limit, set once with room to grow
+# (owner, 12 Dec 2026). The largest page, the United Kingdom's, was about 24,000 bytes then.
+STATE_PAGE_GZIP_BUDGET = 60_000
 # What a first visit downloads, in gzip bytes (level 6, as the host compresses text; woff2 counts as stored). Budgets,
 # not timings, so the check is deterministic: a saved map drawing past its budget, or the data the page reads, or the
 # whole first load, fails the gate and asks for a decision instead of slowing the first screen unnoticed. Set about a
@@ -786,8 +790,8 @@ def check_share_tags(soup, name: str, title: str, address: str) -> list[str]:
         return [str(n.get("content") or "").strip() for n in soup.select(selector)]
 
     want = {'meta[property="og:title"]': title, 'meta[name="twitter:title"]': title,
-            'meta[property="og:url"]': address, 'meta[property="og:image"]': address.rsplit("/", 1)[0] + "/social-preview.png",
-            'meta[name="twitter:image"]': address.rsplit("/", 1)[0] + "/social-preview.png", 'meta[name="twitter:card"]': "summary_large_image", 'meta[property="og:type"]': "website"}
+            'meta[property="og:url"]': address, 'meta[property="og:image"]': PUBLIC_URL + SOCIAL_IMAGE,
+            'meta[name="twitter:image"]': PUBLIC_URL + SOCIAL_IMAGE, 'meta[name="twitter:card"]': "summary_large_image", 'meta[property="og:type"]': "website"}
     errors = [f"{name}: {selector} is {one(selector)}, expected [{value!r}]" for selector, value in want.items() if one(selector) != [value]]
     for selector in ('meta[property="og:site_name"]', 'meta[property="og:title"]', 'meta[name="twitter:title"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]', 'meta[property="og:image:alt"]'):
         if len(one(selector)) != 1 or not one(selector)[0]:
@@ -1730,6 +1734,12 @@ def check_json_ld(soup, dist: Path) -> list[str]:
     if sorted(u[len(site):] for u in urls if site and u.startswith(site)) != wanted or len(urls) != len(wanted):
         errors.append(f"JSON-LD distribution: expected one DataDownload under {site!r} per data file {wanted}, got {urls}")
     return errors
+
+
+def served_page_data(data: dict) -> dict:
+    """A data fixture (the published aisi.json, edited) as the build would serve it to the page: through page_data, which
+    adds the page-only keys the page script reads (card, page_path)."""
+    return json.loads(page_data(data))
 
 
 PAGE_ONLY_DATA = "page.json"  # the page's own data file (build.page_data), not a download
@@ -5293,7 +5303,7 @@ def check_card_grid_edges(browser, base_url: str, data: dict) -> list[str]:
     for width in (1440, 1000, 390):
         page = browser.new_page(viewport={"width": width, "height": 1000})
         refresh_fixture_selections(fixture)
-        page.route(PAGE_DATA, lambda route: route.fulfill(json=fixture))
+        page.route(PAGE_DATA, lambda route: route.fulfill(json=served_page_data(fixture)))
         hydrated(page, base_url)
         page.wait_for_selector("#world-rows tr")
         page.evaluate("document.fonts.ready")
@@ -8219,6 +8229,9 @@ def check_first_screen(page, data: dict, theme_invariant: bool = True) -> list[s
     link = page.locator("#record .record-more")
     if not (link.text_content() or "").strip() or link.get_attribute("href") != f"#c-{de['id'].lower()}":
         errors.append(f"record: Germany's link down reads {link.text_content()!r} to {link.get_attribute('href')!r}")
+    own = page.locator("#record .record-links > a.record-page")
+    if own.count() != 1 or own.get_attribute("href") != state_page(de["id"]):
+        errors.append(f"record: Germany's record needs one link to its own page, {state_page(de['id'])}")
     # Principle Record: one to three rows of known values in priority order, Form first, no Institute row (the heading names it);
     # Germany has unknowns to leave out.
     shown = page.evaluate("""() => { const r = document.getElementById('record');
@@ -9134,15 +9147,12 @@ def check_how_we_checked(html: str, data: dict) -> list[str]:
         expected = [" ".join(page_currency(p).split()) for p in re.split(r"\n\s*\n", j.get("notes", "")) if p.strip()]
         check = j.get("check", {})
         if check.get("method") == "individual":
-            when = "on" if check.get("last_checked_basis") == "recorded_full_check" else "by"
+            when = "on" if check.get("last_checked_basis") == "recorded_full_check" else "on or before"
             prefix = f"Last full check {when} {expected_date(check['last_checked'])}"
             if not expected or not re.fullmatch(re.escape(prefix) + r"(?:, searching in .+)?\.", expected[0]):
                 errors.append(f"{j['id']}: full-check line must start with {prefix!r} and end with a full stop")
-        due = j.get("next_check", {}).get("date")
-        due_lines = [p for p in expected if p.startswith("Next check")]
-        expected_due = [f"Next check by {expected_date(due)}."] if due and due > data["dataset"]["as_of"] else []
-        if due_lines != expected_due:
-            errors.append(f"{j['id']}: next-check line {due_lines!r}, expected {expected_due!r}")
+        if due_lines := [p for p in expected if p.startswith("Next check")]:
+            errors.append(f"{j['id']}: the next check is never said to the reader, found {due_lines!r}")
         if "mini" in card.get("class", []) and len(blocks) != bool(expected):
             errors.append(f"{j['id']}: How we checked block missing or duplicated")
         for block in blocks:
@@ -10834,7 +10844,7 @@ def check_format_edges(browser, base_url: str, data: dict) -> list[str]:
     page_errors = []
     page.on("pageerror", lambda e: page_errors.append(str(e)))
     refresh_fixture_selections(fixture)
-    page.route(PAGE_DATA, lambda route: route.fulfill(json=fixture))
+    page.route(PAGE_DATA, lambda route: route.fulfill(json=served_page_data(fixture)))
     try:
         hydrated(page, base_url)
         page.wait_for_selector("#world-rows > tr")
@@ -11732,7 +11742,7 @@ def check_published_amount_fallback(browser, base_url: str, data: dict) -> list[
         record.pop("description", None)
         record["amount"], record["currency"] = amount, "CHF"
     page = browser.new_page(viewport={"width": 1440, "height": 1000})
-    page.route(PAGE_DATA, lambda route: route.fulfill(json=fixture))
+    page.route(PAGE_DATA, lambda route: route.fulfill(json=served_page_data(fixture)))
     hydrated(page, base_url)
     page.locator(".fund-detail").evaluate_all("folds => folds.forEach(n=>n.open=true)")
     text = page.evaluate("document.body.textContent")
@@ -11750,7 +11760,7 @@ def check_access_edges(browser, base_url: str, data: dict) -> list[str]:
         page = browser.new_page(viewport={"width": width, "height": 1000})
         page_errors: list[str] = []
         page.on("pageerror", lambda e, errs=page_errors: errs.append(str(e)))
-        page.route(PAGE_DATA, lambda route: route.fulfill(json=fixture))
+        page.route(PAGE_DATA, lambda route: route.fulfill(json=served_page_data(fixture)))
         hydrated(page, base_url)
         page.wait_for_selector("#access .group-block")
         soup = BeautifulSoup(page.content(), "html.parser")
@@ -11939,7 +11949,7 @@ def check_development_edges(browser, base_url: str, data: dict) -> list[str]:
         page_errors: list[str] = []
         page.on("pageerror", lambda e, errs=page_errors: errs.append(str(e)))
         refresh_fixture_selections(fixture)
-        page.route(PAGE_DATA, lambda route: route.fulfill(json=fixture))
+        page.route(PAGE_DATA, lambda route: route.fulfill(json=served_page_data(fixture)))
         hydrated(page, base_url)
         page.wait_for_selector("#development-list > li")
         page.evaluate("document.fonts.ready")
@@ -12225,7 +12235,7 @@ def check_claim_quotes(browser, base_url: str, data: dict) -> list[str]:
             page = browser.new_page(viewport={"width": 390 if touch else 1440, "height": 1000}, has_touch=touch, is_mobile=touch)
             try:
                 if payload is fixture:
-                    page.route(PAGE_DATA, lambda route: route.fulfill(json=fixture))
+                    page.route(PAGE_DATA, lambda route: route.fulfill(json=served_page_data(fixture)))
                 hydrated(page, base_url)
                 if payload is fixture:
                     errors.extend(check_claim_cards(page.content(), fixture))
@@ -14002,7 +14012,7 @@ def check_functions_phone(browser, base_url: str, data: dict, widths=PHONE_WIDTH
     errors = []
     page.on("pageerror", lambda error: errors.append("Functions phone JavaScript: " + str(error)))
     if inject:
-        page.route(PAGE_DATA, lambda route: route.fulfill(json=data))
+        page.route(PAGE_DATA, lambda route: route.fulfill(json=served_page_data(data)))
     hydrated(page, base_url)
     page.evaluate("document.fonts.ready")
     page.emulate_media(forced_colors="active")
@@ -14298,7 +14308,7 @@ def check_functions_phone(browser, base_url: str, data: dict, widths=PHONE_WIDTH
     context = browser.new_context(viewport={"width": 390, "height": 900}, has_touch=True, is_mobile=True)
     touch = context.new_page()
     if inject:
-        touch.route(PAGE_DATA, lambda route: route.fulfill(json=data))
+        touch.route(PAGE_DATA, lambda route: route.fulfill(json=served_page_data(data)))
     hydrated(touch, base_url)
     touch.evaluate("document.fonts.ready")
     row = touch.locator('.fn-phone-row').first
@@ -15162,6 +15172,153 @@ def check_page_data(dist: Path, data: dict) -> list[str]:
     return errors
 
 
+def check_state_pages(dist: Path, data: dict) -> list[str]:
+    """Every published jurisdiction has a complete, linked static page, within its byte budget."""
+    dist = dist.resolve()
+    def wordmark_shape(node):
+        return node.name, dict(node.attrs), node.get_text(), [(c.name, dict(c.attrs), c.get_text()) for c in node.find_all(True)]
+    expected = {state_page(j["id"]): j for j in data["jurisdictions"]}
+    folder = Path(state_page("*")).parent
+    found = {p.relative_to(dist).as_posix() for p in (dist / folder).rglob("*.html")}
+    errors = [f"{name}: unexpected state page" for name in sorted(found - expected.keys())[:5]]
+    index = BeautifulSoup((dist / "index.html").read_text(encoding="utf-8"), "html.parser")
+    anchors = {node["id"] for node in index.find_all(id=True)}
+    ids = {(dist / "index.html").resolve(): anchors}  # element ids per built HTML file, for fragment links
+    # A state page's wordmarks are the built tracker page's own, part for part, and the tracker's, as saved, are the
+    # template's (scripts/wordmark.py) with the new-tab description the page's script gives every outside link.
+    wordmarks = {region: [wordmark_shape(link) for link in index.select(f"body > {region} .wordmark")] for region in ("header", "footer")}
+    errors += [f"index.html: expected one AE wordmark in {region}" for region, found_marks in wordmarks.items() if len(found_marks) != 1]
+    name, attrs, text, parts = wordmark_shape(BeautifulSoup(WORDMARK_HTML, "html.parser").a)
+    saved = [(name, {**attrs, "aria-describedby": "opens-new-tab"}, text, parts)]
+    errors += [f"index.html: the {region} wordmark is not the template's with the new-tab description" for region, found_marks in wordmarks.items() if len(found_marks) == 1 and found_marks != saved]
+    try:
+        sitemap = {node.text for node in ElementTree.parse(dist / "sitemap.xml").iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
+    except (OSError, ElementTree.ParseError):
+        sitemap = set()
+        errors.append("sitemap.xml: missing or invalid sitemap")
+    for name, record in expected.items():
+        path = dist / name
+        if not path.is_file():
+            errors.append(f"{name}: missing state page")
+            continue
+        soup = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
+        address, label = PUBLIC_URL + name, STATUS_LABELS[record["status"]]
+        page_errors = []
+
+        def problem(message):
+            page_errors.append(f"{name}: {message}")
+
+        def target(href):
+            parts = urlsplit(href or "")
+            if parts.scheme or parts.netloc or not href:
+                return None
+            resolved = (dist / unquote(urljoin(name, parts.path).lstrip("/"))).resolve()
+            return resolved if resolved.is_relative_to(dist) else None
+
+        titles = soup.select("title")
+        title = titles[0].get_text(strip=True) if len(titles) == 1 else ""
+        if not title or record["name"] not in title:
+            problem("expected one non-empty title naming the state")
+        for selector in ('meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]'):
+            nodes = soup.select(selector)
+            if len(nodes) != 1 or any(word not in nodes[0].get("content", "") for word in (record["name"], label)):
+                problem(f"{selector} must appear once and name the state and status {label!r}")
+        page_errors += check_share_tags(soup, name, title, address)
+        if [n.get("href") for n in soup.select('link[rel="canonical"]')] != [address]:
+            problem(f"expected one canonical link to {address}")
+        icons = soup.select('link[rel="icon"]')
+        if len(icons) != 1 or target(icons[0].get("href")) != dist / "favicon.svg" or not (dist / "favicon.svg").is_file():
+            problem("expected one favicon link resolving to favicon.svg")
+        api = f"{api_root(data)}/jurisdictions/{record['id']}.json"
+        for selector in ('link[rel="alternate"][type="application/json"]', 'main .state-actions > a[download]'):
+            nodes = soup.select(selector)
+            if len(nodes) != 1 or target(nodes[0].get("href")) != dist / api or not (dist / api).is_file():
+                problem(f"{selector} must appear once and resolve to {api}")
+        headings = soup.select("h1")
+        if len(headings) != 1 or next(headings[0].stripped_strings, "") != record["name"]:
+            problem("expected one h1 that opens with the state's name")
+        else:
+            # The status closes the name: its mark as the full stop, its word for a screen reader.
+            said, marks = headings[0].select(":scope > .vh"), headings[0].select(":scope > .sw")
+            if len(marks) != 1 or [node.get_text(strip=True) for node in said] != [": " + label] or headings[0].get_text(strip=True) != record["name"] + ": " + label:
+                problem(f"expected the h1 to end with the status mark and say {label!r}")
+            lines = soup.select("header .state-head > .state-status")
+            if len(lines) != 1 or not lines[0].get_text(strip=True).startswith(label):
+                problem(f"expected one status line under the h1 that opens with {label!r}")
+        # Heading order: the h1 comes first and no level is skipped going down (screen readers navigate by it).
+        levels = [int(h.name[1]) for h in soup.find_all(re.compile(r"^h[1-6]$"))]
+        if levels[:1] != [1] or any(b - a > 1 for a, b in zip(levels, levels[1:])):
+            problem(f"heading levels out of order: {levels}")
+        # The site's frame: a banner header linking back to the tracker and a non-empty footer, as every page has.
+        if len(soup.select("body > header")) != 1 or not any(target(a.get("href")) == dist / "index.html" for a in soup.select("body > header a[href]")):
+            problem("expected one header with a link back to the tracker")
+        if len(soup.select("body > footer")) != 1 or not soup.select_one("body > footer").get_text(strip=True):
+            problem("expected one non-empty footer")
+        for region in ("header", "footer"):
+            if [wordmark_shape(link) for link in soup.select(f"body > {region} .wordmark")] != wordmarks[region]:
+                problem(f"expected one AE wordmark in {region}, the same as the tracker page's")
+        # The owner's layout rule of 12 Dec 2026: How we checked opens Sources, Cite does not repeat the check dates, and a
+        # state without an institute record says in one line in its head when it was last checked.
+        notes = soup.select("main #sources #how")
+        if len(soup.find_all(id="how")) != 1 or len(notes) != 1 or notes[0].find_previous_sibling() is not None:
+            problem("expected one How we checked note opening the Sources section")
+        if "Last full check" in " ".join(node.get_text(" ", strip=True) for node in soup.select("main #cite-section")):
+            problem("Cite must not repeat the check dates")
+        if len(soup.select("header .state-head > .state-checkline")) != (0 if record.get("institute_id") else 1):
+            problem("a state without an institute record needs one check line in its head, and a state with one has none")
+        # The owner's wording rule of 13 Dec 2026: the head line and the note's first line give the record's check date,
+        # "on or before" it unless a full check is recorded on it, and no drawn page says when the next check is.
+        check = record["check"]
+        broad = check.get("method") == "broad_search"  # a search across many states is always an upper bound
+        day = ("on " if check.get("last_checked_basis") == "recorded_full_check" and not broad else "on or before ") + expected_date(check["last_checked"])
+        said = [(" ".join(node.get_text(" ").split()), opening) for selector, opening in (
+            ("header .state-head > .state-checkline", "Multi-state search " if broad else "Last full check "),
+            ("main #how > p.running-text", "Covered by a search across many states " if broad else "Last full check "),
+        ) for node in soup.select(selector)[:1]]
+        if any(re.match(re.escape(opening + day) + r"(?!\d)", text) is None for text, opening in said) or len(said) < (1 if record.get("institute_id") else 2):
+            problem(f"the head's check line and the first line of How we checked must each open with the check date, {day!r}")
+        if "Next check" in " ".join(soup.get_text(" ").split()):
+            problem("a state page never says when the next check is")
+        code = record["id"].lower()
+        if len(soup.find_all(id=f"c-{code}")) != 1:
+            problem(f"expected one #c-{code} record")
+        links = soup.select("main .state-actions > a")
+        if [a.get_text(strip=True) for a in links] != ["Download this record (JSON)", "Suggest a correction", "See it on the tracker", "Full method"]:
+            problem("link line must contain download, Suggest a correction, See it on the tracker, Full method in order")
+        else:
+            if not links[0].has_attr("download") or target(links[3].get("href")) != dist / "method.html":
+                problem("link line must download the record and link to the full method")
+        back_links = soup.select("a.navtitle") + [a for a in links if a.get_text(strip=True) == "See it on the tracker"]
+        if len(back_links) != 2 or any(target(a.get("href")) != dist / "index.html" or urlsplit(a.get("href", "")).fragment not in anchors & {f"c-{code}", "world"} for a in back_links):
+            problem(f"back links must resolve to index.html with an existing #c-{code} or #world")
+        broken = set()
+        ids[path.resolve()] = {node["id"] for node in soup.find_all(id=True)}
+        for node in soup.select("[href], [src]"):
+            for attr in ("href", "src"):
+                if attr not in node.attrs:
+                    continue
+                href = node[attr]
+                parts = urlsplit(href)
+                if parts.scheme or parts.netloc:
+                    continue
+                resolved = None if href.startswith("/") else target(href)  # a root-relative address breaks under a preview's folder
+                if resolved is None or not resolved.is_file():
+                    broken.add(href)
+                elif parts.fragment and resolved.suffix == ".html":
+                    if resolved not in ids:
+                        ids[resolved] = {n["id"] for n in BeautifulSoup(resolved.read_text(encoding="utf-8"), "html.parser").find_all(id=True)}
+                    if unquote(parts.fragment) not in ids[resolved]:
+                        broken.add(href)
+        if broken:
+            problem(f"relative links without a built file or anchor: {sorted(broken)[:5]}")
+        if address not in sitemap:
+            problem("missing from sitemap.xml")
+        if gzip_size(path) > STATE_PAGE_GZIP_BUDGET:
+            problem(f"{gzip_size(path)} bytes gzip, over its budget of {STATE_PAGE_GZIP_BUDGET}")
+        errors.extend(page_errors[:5])
+    return errors
+
+
 def check_launch_assets(dist: Path) -> list[str]:
     """Recovery links must work at nested missing URLs on the custom domain."""
     errors = []
@@ -15308,7 +15465,7 @@ def main(dist: Path = ROOT / "dist", screenshots: Path | None = None, capture: P
             return write_shard(chrome, dist, data, shard, results, jobs, quarantine)
         skip_static = skip_static or merge_only
         html, base_url = ("", None) if skip_static else render(chrome, dist)
-        errors = [] if skip_static else check_method_pages(html, data, dist) + check_dom(html, data, dist, base_url) + check_agent_files(dist) + check_static_page(dist, data) + check_hydrated(html) + check_archive_links(html, data) + check_reread_lines(html, data) + check_launch_assets(dist) + check_page_data(dist, data) + check_budget_ratio_downloads(dist, data) + check_state_downloads(dist, data) + check_state_download_buttons(html, dist, data)
+        errors = [] if skip_static else check_method_pages(html, data, dist) + check_dom(html, data, dist, base_url) + check_agent_files(dist) + check_static_page(dist, data) + check_hydrated(html) + check_archive_links(html, data) + check_reread_lines(html, data) + check_launch_assets(dist) + check_state_pages(dist, data) + check_page_data(dist, data) + check_budget_ratio_downloads(dist, data) + check_state_downloads(dist, data) + check_state_download_buttons(html, dist, data)
         if not errors and not static_only:
             errors.extend(check_merged(dist, data, merge, timings) if merge else check_browser(chrome, dist, data, screenshots, jobs, timings, only, quarantine, job_limit(deadline)))
     except JobsNotRun:

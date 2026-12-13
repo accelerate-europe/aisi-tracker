@@ -20,21 +20,24 @@ import re
 from urllib.parse import quote, urlsplit
 
 if __package__:
-    from .display import recent_publications
     from .versioning import release_metadata
     from .wordmark import WORDMARK_CSS, WORDMARK_HTML
 else:
-    from display import recent_publications
     from versioning import release_metadata
     from wordmark import WORDMARK_CSS, WORDMARK_HTML
 
 # Every absolute site URL the build writes derives from this address, ending in "/".
 PUBLIC_URL = "https://aisi.accelerate-europe.org/"
+STATE_PAGE = "state/{code}.html"
 SITE_NAME = "AI Security Institutes tracker"
 SOCIAL_IMAGE = "social-preview.png"
 
 # Licence names in dataset.license as Frictionless licence objects (datapackage.json uses them too).
 LICENSES = {"CC BY 4.0": {"name": "CC-BY-4.0", "path": "https://creativecommons.org/licenses/by/4.0/", "title": "Creative Commons Attribution 4.0"}}
+
+
+def state_page(record_id: str) -> str:
+    return STATE_PAGE.format(code=record_id.lower())
 
 
 def public_url_errors(url: str | None = None) -> list[str]:
@@ -139,13 +142,13 @@ def record_file(published: dict, kind: str, index: int) -> dict:
 
 def compact_jurisdiction(j: dict) -> dict:
     return {"id": j["id"], "name": j["name"], "status": j["status"], "status_since": j.get("status_since"),
-            "institute": j.get("institute_id")}
+            "institute": j.get("institute_id"), "page": j["page"]}
 
 
 JURISDICTION_IDS = "ISO 3166-1 alpha-2 code, EU for the European Union"
 API_FILES = {
     "index.json": "This index: files, URL patterns and how to read the records.",
-    "jurisdictions.json": "Every jurisdiction in one compact list: id, name, status, status_since and AISI id (institute).",
+    "jurisdictions.json": "Every jurisdiction in one compact list: id, name, status, status_since, AISI id (institute) and page address (page).",
     "jurisdictions/{id}.json": f"Everything on one jurisdiction ({JURISDICTION_IDS}): its record as published in the full dataset, its AISI's record under institute (null when there is no AISI), and the sources both cite with their supporting excerpts.",
     "institutes/{id}.json": "One AISI as published in the full dataset, with the sources it cites and their supporting excerpts.",
 }
@@ -274,7 +277,7 @@ def llms_txt(published: dict) -> str:
         ("Full dataset", "data/aisi.json", None, "every jurisdiction, AISI and source in one file"),
         ("Schema", "data/aisi.schema.json", None, "what each field means"),
         ("Data package", "data/datapackage.json", None, "every download, including one CSV per table, with column descriptions"),
-        ("Jurisdictions list", f"{api}/jurisdictions.json", None, "each jurisdiction's ID, name, status, status date and AISI ID"),
+        ("Jurisdictions list", f"{api}/jurisdictions.json", None, "each jurisdiction's ID, name, status, status date, AISI ID and page address"),
         ("One jurisdiction", f"{api}/jurisdictions/{{id}}.json", gb and f"{gb}.json",
          "the ID is the two-letter ISO 3166-1 code (GB for the UK, GR for Greece) or EU. Holds the jurisdiction (`record`), its AISI where there is one "
          "(`institute.record`, otherwise `institute` is null) and the sources both cite (`sources`)."),
@@ -435,6 +438,12 @@ def feed_entries(published: dict) -> list[dict]:
     Same-date order is developments, publications, releases; each keeps its descending permanent id
     order, with releases ordered by numeric version first. Publications are the page's selection (five, then the last 30 days), so the feed never floods readers with the back catalogue.
     """
+    # display imports the state page address from here, so this module imports display only when it runs.
+    if __package__:
+        from .display import recent_publications
+    else:
+        from display import recent_publications
+
     esc = lambda text: html.escape(text, quote=True)  # noqa: E731
     sources = {x["id"]: x for x in published.get("sources", [])}
     entries = []

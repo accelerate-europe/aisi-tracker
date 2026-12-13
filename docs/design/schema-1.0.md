@@ -16,6 +16,8 @@ The build uses this strict boundary after the authored-data migration (`AUTHORIN
 
 Jurisdictions have optional `iso3` (ISO 3166 alpha-3), `m49` (three-digit string, retaining leading zeroes) and `wikidata` (QID). Institutes have optional `wikidata`. Non-null identifiers require `identifier_source_ids`, separate from the sources for the status. `identifier_notes` records distinctions or search gaps. Null or omission means unknown or inapplicable; the notes distinguish these cases. The EU has no country-equivalent ISO3/M49 code. The tracked roster stays at 193 UN members, Taiwan and the EU; it does not expand to other observers or territories.
 
+Every published jurisdiction record carries `page`, the address of the state's own page on the tracker (`state/<lower-case id>.html` under the site address; `state_page` in `scripts/agent_files.py`). It is generated, so it is forbidden in the authored data, and it is in the JSON download and the API's jurisdiction list, not in the CSV files, where it would be navigation and not a fact.
+
 Each QID is checked against retrieved Wikidata labels and entity type or institutional parent/country, with the retrieval date and label in the source record and research evidence. A headquarters country is not necessarily the institutional jurisdiction. Builds check syntax, uniqueness across jurisdictions and institutes together, and citations, not the live contents of Wikidata.
 
 Related bodies may carry their own `source_ids`. All newly researched AI Act authority records do so and explicitly set `counts_as_aisi: false`. A proposed designation is described as proposed. No entry in a Commission list is not proof of no national designation.

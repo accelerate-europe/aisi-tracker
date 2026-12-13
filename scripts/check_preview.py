@@ -25,11 +25,13 @@ from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright
 
 from browser_lock import browser_slot
+from agent_files import state_page
+from state_pages import STATE_SAMPLE
 from check_page import LOCALE, NOT_RUN, browser_env, chrome_problem, find_chrome
 from preview import NOTICE, REPLACED, replaced_selector, SOURCE_REPO, data_date, frozen_url, index_html, not_found_html, read_json, vienna
 
 PREFIX = "/aisi-tracker-preview/"
-PAGES = ("index.html", "method.html", "api/v1/index.html")
+PAGES = ("index.html", "method.html", "api/v1/index.html", *(state_page(record_id) for record_id in STATE_SAMPLE))
 ROOT_REFERENCE = re.compile(r'''(?:href|src)\s*=\s*["']/|fetch\(\s*["']/|url\(\s*["']?/''', re.I)
 
 
@@ -314,7 +316,7 @@ PAGE_TEXT = """replaced => {
 }"""
 
 
-# Every served file other than the three checked pages: identical to the build's, or listed here with the reason it
+# Every served file other than the checked pages: identical to the build's, or listed here with the reason it
 # must differ in a preview (verdict b in docs/preview.md). Anything else that differs fails.
 CHANGED_FILES = {
     "data/aisi.json": "citation, the dataset DOI and the description marked as an unpublished preview",
@@ -329,6 +331,7 @@ CHANGED_FILES = {
     "robots.txt": "the live crawl rules replaced by Disallow",
     "sitemap.xml": "removed: it lists live addresses",
     "preview-build.json": "added: the preview's own provenance",
+    state_page("*"): "the marks every page gets: band, noindex, no canonical, sharing address or image, citation replaced",
     "404.html": "never served inside a folder; its root links made relative",
 }
 

@@ -384,7 +384,7 @@ def test_signature_ignores_id_text_and_class_order():
 
 def test_grouping_counts_nodes_once_per_view_and_preserves_evidence():
     finding = {"rule": "hit-size", "element": {"tag": "button"}, "node": 1,
-               "label": "Open", "message": "20px < 28px", "view": "320-light", "state": "as loaded"}
+               "label": "Open", "message": "20px < 28px", "page": "index.html", "view": "320-light", "state": "as loaded"}
     grouped = group_findings([finding, {**finding, "state": "all open"},
                               {**finding, "node": 2, "label": "Close"},
                               {**finding, "view": "1440-dark"}, {**finding, "rule": "contrast"}])
@@ -394,6 +394,8 @@ def test_grouping_counts_nodes_once_per_view_and_preserves_evidence():
     assert hit["views"] == ["1440-dark", "320-light"]
     assert hit["states"] == ["all open", "as loaded"]
     assert hit["examples"] == ["Close: 20px < 28px", "Open: 20px < 28px"]
+    separate = group_findings([finding, {**finding, "page": "other.html"}])
+    assert [(g["page"], g["count"]) for g in separate] == [("index.html", 1), ("other.html", 1)]
 
 
 def test_report_and_files_distinguish_pass_failure_and_not_run(tmp_path):
@@ -401,12 +403,14 @@ def test_report_and_files_distinguish_pass_failure_and_not_run(tmp_path):
     missing = write_result(tmp_path, [], "Chromium missing")
     assert missing["status"] == "NOT RUN"
     assert "Chromium missing" in (tmp_path / "report.txt").read_text()
-    logs = [{"view": "320-light", "states": 2, "opened": 0, "discovered": 1, "findings": [
+    logs = [{"page": "index.html", "view": "320-light", "states": 2, "opened": 0, "discovered": 1, "findings": [
         {"rule": "control-completeness", "element": {"tag": "button"}, "node": 1, "label": "Unopened",
-         "message": "control was never seen open", "view": "320-light", "state": "walk"}]}]
+         "message": "control was never seen open", "page": "index.html", "view": "320-light", "state": "walk"}]}]
     failed = write_result(tmp_path, logs)
     assert failed["status"] == "FAIL"
     assert json.loads((tmp_path / "findings.json").read_text()) == failed
     text = (tmp_path / "report.txt").read_text()
     assert "0/1 eligible controls seen open" in text
     assert "Unopened: control was never seen open" in text
+    assert "index.html 320-light:" in text
+    assert "- index.html control-completeness:" in text

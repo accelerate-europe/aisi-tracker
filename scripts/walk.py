@@ -471,34 +471,34 @@ def signature(element: dict) -> str:
 
 
 def group_findings(findings: list[dict]) -> list[dict]:
-    """Count distinct failing nodes per view, not repeated measurements of a node."""
+    """Count distinct failing nodes per page and view, not repeated measurements of a node."""
     groups = {}
     for finding in findings:
-        key = finding["rule"], signature(finding["element"])
-        group = groups.setdefault(key, {"rule": key[0], "signature": key[1], "nodes": set(), "views": set(), "states": set(), "examples": set()})
+        key = finding["page"], finding["rule"], signature(finding["element"])
+        group = groups.setdefault(key, {"page": key[0], "rule": key[1], "signature": key[2], "nodes": set(), "views": set(), "states": set(), "examples": set()})
         group["nodes"].add((finding["view"], finding["node"]))
         group["views"].add(finding["view"])
         group["states"].add(finding["state"])
         group["examples"].add(f"{finding['label']}: {finding['message']}")
-    return [{"rule": g["rule"], "signature": g["signature"], "count": len(g["nodes"]),
+    return [{"page": g["page"], "rule": g["rule"], "signature": g["signature"], "count": len(g["nodes"]),
              "views": sorted(g["views"]), "states": sorted(g["states"]), "examples": sorted(g["examples"])}
             for _, g in sorted(groups.items())]
 
 
 def report(result: dict) -> str:
-    lines = [f"{result['status']}: {len(result['findings'])} finding groups; {len(result['views'])} views."]
+    lines = [f"{result['status']}: {len(result['findings'])} finding groups; {len({v['view'] for v in result['views']})} views."]
     if result.get("reason"):
         lines.append(result["reason"])
     for view in result["views"]:
-        lines.append(f"{view['view']}: {view['states']} states, {view['opened']}/{view['discovered']} eligible controls seen open.")
+        lines.append(f"{view['page']} {view['view']}: {view['states']} states, {view['opened']}/{view['discovered']} eligible controls seen open.")
     for finding in result["findings"]:
-        lines.append(f"- {finding['rule']}: {finding['signature']} ({finding['count']}; {', '.join(finding['views'])})")
+        lines.append(f"- {finding['page']} {finding['rule']}: {finding['signature']} ({finding['count']}; {', '.join(finding['views'])})")
         lines.extend(f"  {example}" for example in finding["examples"])
     return "\n".join(lines) + "\n"
 
 
-def run(browser, base_url: str, view: str) -> dict:
-    """One fresh context per view; discovery is independent of page classes/data."""
+def run(browser, base_url: str, view: str, path: str = "index.html") -> dict:
+    """One fresh context per page and view; discovery is independent of page classes/data."""
     from playwright.sync_api import Error, TimeoutError as PlaywrightTimeout
 
     width, theme = view.split("-")
@@ -511,7 +511,7 @@ def run(browser, base_url: str, view: str) -> dict:
     def issue(rule, message, control=None):
         control = control or {"element": {"tag": "html"}, "id": "document", "label": "document"}
         findings.append({"rule": rule, "element": control["element"], "node": control["id"],
-                         "label": control["label"], "message": message, "view": view, "state": "walk"})
+                         "label": control["label"], "message": message, "page": path, "view": view, "state": "walk"})
 
     page.on("console", lambda m: issue("console-error", m.text) if m.type == "error" else None)
     page.on("pageerror", lambda e: issue("page-error", str(e)))
@@ -526,7 +526,7 @@ def run(browser, base_url: str, view: str) -> dict:
 
     def measure(state, key=None):
         nonlocal states
-        findings.extend({**f, "view": view, "state": state} for f in page.evaluate(MEASURE, key))
+        findings.extend({**f, "page": path, "view": view, "state": state} for f in page.evaluate(MEASURE, key))
         states += 1
 
     deadline = time.monotonic() + 20 * 60
@@ -563,13 +563,13 @@ def run(browser, base_url: str, view: str) -> dict:
 
     try:
         started = time.monotonic()
-        page.goto(base_url, wait_until="domcontentloaded", timeout=30000)
+        page.goto(base_url + path, wait_until="domcontentloaded", timeout=30000)
         try:
             page.wait_for_function("!document.documentElement.hasAttribute('data-prerendered')",
                                    timeout=max(1, 30000 - (time.monotonic() - started) * 1000))
         except PlaywrightTimeout:
             issue("take-over", "html[data-prerendered] remained after 30 s")
-            return {"view": view, "states": states, "discovered": 0, "opened": 0, "findings": findings}
+            return {"page": path, "view": view, "states": states, "discovered": 0, "opened": 0, "findings": findings}
         page.wait_for_load_state("networkidle", timeout=30000)
         page.add_style_tag(content="*, *::before, *::after { content-visibility: visible !important; transition: none !important; animation: none !important; }")
         page.mouse.move(-1, -1)
@@ -605,7 +605,7 @@ def run(browser, base_url: str, view: str) -> dict:
             context.close()
     for key in observed.keys() - seen:
         issue("control-completeness", "control was never seen open", observed[key])
-    return {"view": view, "states": states, "discovered": len(observed), "opened": len(seen), "findings": findings}
+    return {"page": path, "view": view, "states": states, "discovered": len(observed), "opened": len(seen), "findings": findings}
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -641,12 +641,15 @@ def main() -> int:
     parser.add_argument("--dist", type=Path, required=True, help="built site with index.html")
     parser.add_argument("--out", type=Path, required=True, help="findings.json and report.txt directory")
     parser.add_argument("--views", default=",".join(VIEWS), help="comma-separated <width>-<theme>, default all six")
+    parser.add_argument("--pages", default="index.html", help="comma-separated paths relative to --dist, default index.html")
     args = parser.parse_args()
     views = args.views.split(",")
     if any(view not in VIEWS for view in views):
         parser.error(f"choose views from {', '.join(VIEWS)}")
-    if not (args.dist / "index.html").is_file():
-        parser.error(f"no index.html in {args.dist}")
+    pages = args.pages.split(",")
+    for path in pages:
+        if Path(path).is_absolute() or not (args.dist / path).resolve().is_relative_to(args.dist.resolve()) or not (args.dist / path).is_file():
+            parser.error(f"no built file {path!r} within {args.dist}")
     missing = "Chromium missing; uv run --locked scripts/check_page.py --install-chrome"
     try:
         from playwright.sync_api import Error, sync_playwright
@@ -668,9 +671,10 @@ def main() -> int:
                 return NOT_RUN
             try:
                 for view in views:
-                    logs.append(run(browser, url, view))
-                    result = write_result(args.out, logs)
-                    print(f"{view}: {len(logs[-1]['findings'])} observations", flush=True)
+                    for path in pages:
+                        logs.append(run(browser, url, view, path))
+                        result = write_result(args.out, logs)
+                        print(f"{path} {view}: {len(logs[-1]['findings'])} observations", flush=True)
             finally:
                 browser.close()
     print(report(result), end="")

@@ -195,27 +195,25 @@ def language_words(codes: list[str]) -> str:
     return words(list(dict.fromkeys(LANGUAGE_NAMES[code] for code in ordered)))
 
 
-def notes_text(record: dict, as_of: str) -> str:
-    """How we checked: full check, a future due date when shown, then searches newest first (ties in authored order).
-    The page shows the first three paragraphs and folds only the earlier searches."""
+def notes_text(record: dict) -> str:
+    """How we checked: the full check, then searches newest first (ties in authored order), every date in the card format.
+    The next check is never said to the reader. The page shows the first three paragraphs and folds only the earlier searches."""
     check_language_names(record)
     check = record.get("check", {})
     paragraphs = []
     last = check.get("last_checked")
     if check.get("method") == "individual":
         # Without a recorded full check, the historical date is only an upper bound.
-        when = "on" if check.get("last_checked_basis") == "recorded_full_check" else "by"
+        when = "on" if check.get("last_checked_basis") == "recorded_full_check" else "on or before"
         line = f"Last full check {when} {card_date(last)}"
         if searches := check.get("searches"):
             line += f", searching in {language_words([s['language'] for s in searches])}"
         paragraphs.append(line + ".")
     elif check.get("method") == "broad_search":
-        paragraphs.append(f"Covered by a search across many states by {long_date(last)}.")
-    if (due := record.get("next_check", {}).get("date")) and due > as_of:
-        paragraphs.append(f"Next check by {card_date(due)}.")
+        paragraphs.append(f"Covered by a search across many states on or before {card_date(last)}.")
     for entry in sorted(check.get("passes", []), key=lambda entry: entry["date"], reverse=True):
         if entry["date"] > last:
-            paragraphs.append(f"On {long_date(entry['date'])} we searched {words(entry['places'])} in "
+            paragraphs.append(f"On {card_date(entry['date'])} we searched {words(entry['places'])} in "
                               f"{language_words(entry['languages'])}, for information on {words([CHECK_TOPICS[key] for key in entry['fields']])}.")
     return "\n\n".join(paragraphs)
 
@@ -375,7 +373,7 @@ def generate(record: dict, institute: dict | None, basis_event: dict | None, *, 
         raise GeneratorError(f"{record['id']}: a migrated record's closest body names its related body (closest_body.body_id)")
     texts = {
         "summary": summary_text({**record, "status_basis_event": basis_event}, institute),
-        "notes": notes_text(record, as_of),
+        "notes": notes_text(record),
         "roles": {b["id"]: role_text(record, b["id"]) for b in record.get("related_bodies", [])},
         "funding_descriptions": {f["id"]: UNDISCLOSED_FUNDING[f["coverage"]]
                                  for f in (institute or {}).get("funding", []) if f.get("kind") == "none_disclosed"},

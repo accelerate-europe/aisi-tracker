@@ -315,13 +315,18 @@ def mark_html(text: str, logical: str, meta: dict, mail: str, data_urls: tuple[s
     return str(soup).replace('"https://doi.org/" + m.doi', '""')
 
 
-def mark_json(value, meta: dict, citation: str, allow_preview: bool = True):
+def mark_json(value, meta: dict, citation: str, allow_preview: bool = True, frozen: str | None = None):
+    """frozen: the frozen build's address; a jurisdiction's generated page address (its `page` key) on the live site is
+    moved there, as llms.txt and the feed are. Other strings, such as source addresses and quotations, stay."""
     if isinstance(value, list):
-        return [mark_json(item, meta, citation, allow_preview) for item in value]
+        return [mark_json(item, meta, citation, allow_preview, frozen) for item in value]
     if not isinstance(value, dict):
         return NOTICE if isinstance(value, str) and value == citation else value
     # The dataset's own DOI sits next to its citation (agent_files.py); a DOI elsewhere, such as a cited paper's, stays.
-    result = {key: mark_json(item, meta, citation, allow_preview) for key, item in value.items() if not (key == "doi" and "citation" in value)}
+    result = {key: mark_json(item, meta, citation, allow_preview, frozen) for key, item in value.items() if not (key == "doi" and "citation" in value)}
+    page = result.get("page")
+    if frozen and isinstance(page, str) and page.startswith(LIVE_URL):
+        result["page"] = frozen + page[len(LIVE_URL):]
     if isinstance(result.get("dataset"), dict):
         dataset = result["dataset"]
         dataset["citation"] = NOTICE
@@ -426,7 +431,7 @@ def transform(dist: Path, out: Path, *, branch: str, sha: str, run_url: str, bui
     candidate = copy.deepcopy(source)
     candidate["dataset"]["preview"] = meta
     allow_preview = not list(Draft202012Validator(schema).iter_errors(candidate))
-    transformed = mark_json(source, meta, dataset["citation"], allow_preview)
+    transformed = mark_json(source, meta, dataset["citation"], allow_preview, frozen)
     Draft202012Validator(schema).validate(transformed)
     if not allow_preview:
         print("preview: schema rejects dataset.preview; notice is in citation and description")
@@ -446,7 +451,7 @@ def transform(dist: Path, out: Path, *, branch: str, sha: str, run_url: str, bui
         (target / "data/page.json").write_text(page_text, encoding="utf-8")
         (target / "data/datapackage.json").write_text(package_text, encoding="utf-8")
         for path in sorted((target / "api").rglob("*.json")):
-            write_json(path, mark_json(read_json(path), meta, dataset["citation"]))
+            write_json(path, mark_json(read_json(path), meta, dataset["citation"], frozen=frozen))
         for path in sorted(target.rglob("*.html")):
             path.write_text(mark_html(path.read_text(encoding="utf-8"), path.relative_to(target).as_posix(), extra, mail, urls), encoding="utf-8")
         llms = target / "llms.txt"

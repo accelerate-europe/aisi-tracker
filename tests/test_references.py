@@ -16,6 +16,19 @@ from scripts.references import (
 from scripts.shared_claims import resolve
 
 
+def test_authored_page_is_rejected(dataset):
+    from scripts.agent_files import PUBLIC_URL, state_page
+    from scripts.published import materialise_facts
+
+    authored = migrate(dataset)
+    record = next(j for j in authored["jurisdictions"] if j["id"] == "GB")
+    record["page"] = PUBLIC_URL + state_page(record["id"])
+    validator = Draft202012Validator(authored_schema(json.loads(build.SCHEMA.read_text()), strict=True))
+    assert any("False schema" in error.message and record["page"] in error.message for error in validator.iter_errors(authored))
+    with pytest.raises(ValueError, match="jurisdictions/GB/page: derived field must not be authored"):
+        materialise_facts(authored, strict=True)
+
+
 def test_migration_preserves_every_claim_and_is_idempotent(dataset):
     migrated = migrate(dataset)
     assert migrate(migrated) == migrated
