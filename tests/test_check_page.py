@@ -975,9 +975,12 @@ def test_a_card_leaves_out_the_authority_its_finding_names():
     assert check_page.check_nonidentified_folds(card.format(finding + other), data) == []
     assert any("matches no expected group" in e for e in check_page.check_nonidentified_folds(_fold_html().replace("</summary>", "</summary>" + finding), data))
     assert any("lead AI Act authority lacks citation marks" in e for e in check_page.check_nonidentified_folds(card.format(finding.replace(' data-source-id="s1"', "") + other), data))
-    # A lead with role claims of its own keeps its entry, as does one the finding does not name.
+    # A lead with role claims of its own keeps an entry for those sentences, without its name and roles line.
     record["claims"] = [{"kind": "function", "body_id": "b1", "text": "It supervises."}]
-    assert not any("matches no expected group" in e for e in check_page.check_nonidentified_folds(_fold_html().replace("</summary>", "</summary>" + finding), data))
+    sentences = '<div class="body-group"><p class="gl">AI Act authorities</p><ul><li><div class="claim det">It supervises.<span class="cites"><a class="cn">1</a></span></div></li></ul></div>'
+    assert check_page.check_nonidentified_folds(card.format(finding + sentences + other), data) == []
+    assert any("matches no expected group" in e for e in check_page.check_nonidentified_folds(_fold_html().replace("</summary>", "</summary>" + finding), data))
+    assert any("role sentences" in e for e in check_page.check_nonidentified_folds(card.format(finding + sentences.replace("It supervises.", "") + other), data))
     # A development is the finding (pattern 3): a sentence that happens to name the authority removes no entry.
     record["claims"] = [{"kind": "development", "act": "the government adopted a plan", "date": "2026-03-05", "text": "says the Financial Supervision Commission is to supervise"}]
     assert not any("matches no expected group" in e for e in check_page.check_nonidentified_folds(_fold_html().replace("</summary>", "</summary>" + finding), data))

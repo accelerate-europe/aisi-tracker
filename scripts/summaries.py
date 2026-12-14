@@ -49,6 +49,9 @@ COUNT_WORDS = ("zero", "one", "two", "three", "four", "five", "six", "seven", "e
 # Pattern 4: AI Act roles in the order the line names them.
 ROLE_WORDS = {"single_point_of_contact": "single point of contact",
               "market_surveillance": "market-surveillance authority", "notifying": "notifying authority"}
+# How an AI Act authority was designated, in the words the summary and the page's AI Act lines share (dataset.display.designation_bases).
+BASIS_WORDS = {"law": "law", "decree": "decree", "government_decision": "government decision", "cabinet_decision": "cabinet decision",
+               "ministerial_act": "ministerial act"}
 # Generated text names what it refers to, never its place on the page: it is reused in the map record, downloads and API
 # (owner, 1 Dec 2026). State names that take "the" inside a sentence.
 THE_NAMES = {"Netherlands", "United Kingdom", "United States", "Philippines", "Marshall Islands", "Solomon Islands",
@@ -280,7 +283,9 @@ def pattern_4(record: dict) -> str | None:
     state = body.get("designation_state")
     whose = f"{possessive(state_name(record))} AI Act {roles}"
     if state == "designated":
-        line = f"{body_name(body)} is {whose}"
+        # The basis travels with the designation, so a card that lets this sentence stand for the body's entry loses nothing.
+        basis = BASIS_WORDS.get(body.get("designation_basis"))
+        line = f"{body_name(body)} is {whose}" + (f", designated by {basis}" if basis else "")
     elif state == "proposed":
         line = f"{body_name(body)} is proposed as {whose}"
         if step := body.get("designation_step"):
@@ -362,7 +367,7 @@ def summary_leaves(record: dict, institute: dict | None, basis: int | None) -> l
     if authority is None:
         return []
     k = bodies.index(authority)
-    return [("jurisdiction", f"related_bodies/{k}/{key}") for key in ("designation_state", "authority_roles", "designation_step")]
+    return [("jurisdiction", f"related_bodies/{k}/{key}") for key in ("designation_state", "designation_basis", "authority_roles", "designation_step")]
 
 
 def generate(record: dict, institute: dict | None, basis_event: dict | None, *, as_of: str) -> dict:

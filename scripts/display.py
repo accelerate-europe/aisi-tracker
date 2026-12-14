@@ -18,10 +18,10 @@ else:
 
 if __package__:  # one home for the rule heading: method.html headings and the page's "Full rules on" links
     from .method_copy import rule_label
-    from .summaries import ROLE_WORDS, card_date
+    from .summaries import BASIS_WORDS, ROLE_WORDS, card_date
 else:
     from method_copy import rule_label
-    from summaries import ROLE_WORDS, card_date
+    from summaries import BASIS_WORDS, ROLE_WORDS, card_date
 
 if __package__:
     from .agent_files import state_page
@@ -1511,6 +1511,7 @@ def derive_display(published_data):
         "counts": summary_figures(data),
         "rule_labels": {rule["id"]: rule_label(rule) for rule in metadata.get("method", [])},
         "authority_roles": dict(ROLE_WORDS),  # one set of AI Act role words: summary pattern 4 and the page's AI Act lines
+        "designation_bases": dict(BASIS_WORDS),  # and one set of words for how an authority was designated
         "generic_sources": union(
             [
                 sid

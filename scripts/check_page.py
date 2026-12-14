@@ -9380,7 +9380,8 @@ def check_nonidentified_folds(html, data: dict) -> list[str]:
     form, the original stands as it is. Each body with sources cites them inline, and each role text is shown.
 
     A record without a closest body whose finding names its lead AI Act authority (summary pattern 4) lists the other
-    authorities only, and the finding cites that body's sources; a lead with role claims of its own keeps its entry.
+    authorities only, and the finding cites that body's sources; a lead with role claims of its own keeps an entry
+    for those sentences alone, without its name and roles line.
     """
     from summaries import body_name, lead_authority, shown_lead
 
@@ -9402,11 +9403,11 @@ def check_nonidentified_folds(html, data: dict) -> list[str]:
                                      else b["name"] != closest["name"] and not b["name"].startswith(closest["name"] + " ("))]
         development = any(c["kind"] == "development" and not c.get("expired") for c in j.get("claims", []))  # then the finding is the development
         named = None if closest or development else lead_authority([b for b in bodies if b["kind"] == "ai_act_authority"])
-        if named and (f"{body_name(named)} is " not in j.get("summary", "")
-                      or any(c["kind"] == "function" and c.get("body_id") == named["id"] for c in j.get("claims", []))):
+        if named and f"{body_name(named)} is " not in j.get("summary", ""):
             named = None
+        nameless = named if named and any(c["kind"] == "function" and c.get("body_id") == named["id"] for c in j.get("claims", [])) else None
         if named:
-            bodies = [b for b in bodies if b is not named]
+            bodies = [b for b in bodies if b is not named or nameless]
             naming = [p for p in card.select(":scope > p") if body_name(named) in " ".join(p.get_text().split())]
             marked = {a.get("data-source-id") for a in naming[0].select("a.cn")} if naming else set()
             links = named.get("display", {}).get("source_links", named.get("source_ids", []))
@@ -9429,7 +9430,7 @@ def check_nonidentified_folds(html, data: dict) -> list[str]:
             expected["closest"] = [closest]
 
         def shown_names(key, members):
-            return [] if key == "closest" and in_summary else [b.get("name_en") or b["name"] for b in members]
+            return [] if key == "closest" and in_summary else [b.get("name_en") or b["name"] for b in members if b is not nameless]
         if authorities := sorted((b for b in bodies if b["kind"] == "ai_act_authority"), key=authority_key):
             expected["authorities"] = authorities
         if rest := [b for b in bodies if b["kind"] != "ai_act_authority"]:
@@ -9479,11 +9480,13 @@ def check_nonidentified_folds(html, data: dict) -> list[str]:
                     if missing_sources:
                         errors.append(f"{j['id']}: closest body lacks citation marks for {sorted(missing_sources)}")
                 want = b.get("name_en") or b["name"]
-                if b.get("name_en") and not (key == "closest" and in_summary):
+                if b is nameless and li.select(".body-name, .body-roles"):
+                    errors.append(f"{j['id']} body {want!r}: the finding names it, so its entry keeps its role sentences without its name and roles line")
+                if b.get("name_en") and not (key == "closest" and in_summary) and b is not nameless:
                     name = li.select_one(".body-name")
                     if not english_only(name, want):
                         errors.append(f"{j['id']} body {want!r}: summary text shows the English name alone, with no original on hover or focus")
-                if key == "authorities":
+                if key == "authorities" and b is not nameless:
                     # The citation glue stays inside one .body-roles span. Read every span in order, without the
                     # marks, so a split line is still checked for its words as well as its structure.
                     spans = li.select(".body-roles")

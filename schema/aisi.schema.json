@@ -620,7 +620,8 @@
             "generic_sources",
             "counts",
             "rule_labels",
-            "authority_roles"
+            "authority_roles",
+            "designation_bases"
           ],
           "additionalProperties": false,
           "properties": {
@@ -810,6 +811,14 @@
             "authority_roles": {
               "type": "object",
               "description": "The words for each AI Act authority role (related_bodies[].authority_roles), as the generated summaries and the page say them (scripts/summaries.py ROLE_WORDS).",
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "designation_bases": {
+              "type": "object",
+              "description": "The words for how an AI Act authority was designated (related_bodies[].designation_basis), as the generated summaries and the page say them after \"designated by\" (scripts/summaries.py BASIS_WORDS).",
               "additionalProperties": {
                 "type": "string",
                 "minLength": 1
