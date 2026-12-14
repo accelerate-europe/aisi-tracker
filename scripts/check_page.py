@@ -2455,7 +2455,7 @@ def expected_operating(jurisdiction: dict, institute: dict | None, credit_source
 
 def expected_operating_lines(jurisdiction: dict, institute: dict | None, credit_sources=None, interval=None) -> list[str]:
     """Independent displayed lines (layout A): each kind found in date order, then "since" and its earliest date;
-    on cards, the first qualifying item's interval line (expected_intervals) follows its since line."""
+    on cards, one interval line (expected_intervals) follows the kinds, from establishment to the earliest item."""
     evidence = expected_activity(institute, credit_sources) if jurisdiction["status"] == "established" and institute else []
     if not evidence:
         return [expected_operating(jurisdiction, institute, credit_sources)]
@@ -2463,8 +2463,12 @@ def expected_operating_lines(jurisdiction: dict, institute: dict | None, credit_
         line
         for item in evidence
         for line in (kind_label(item["kind"], True), "since " + expected_date(item["date"]))
-        + ((f'{kind_label(item["kind"], True)} began {interval["text"]}',) if interval and interval["kind"] == item["kind"] else ())
-    ]
+    ] + ([first_work_line(interval)] if interval else [])
+
+
+def first_work_line(interval: dict) -> str:
+    """The one interval line under Evaluation work (owner, 14 Dec 2026)."""
+    return f'First evaluation work {interval["text"]}.'
 
 
 def prose(node) -> str:
@@ -2476,16 +2480,16 @@ def prose(node) -> str:
 
 
 def operating_lines(node) -> list[str]:
-    """Rendered lines of an Evaluation work value: per kind, its value line, its since line and any interval line; else the whole value."""
+    """Rendered lines of an Evaluation work value: per kind, its value line and its since line, then the one interval line; else the whole value."""
     kinds = node.select(".activity-kind")
     if not kinds:
         return [prose(node)]
     return [
         prose(part)
         for kind in kinds
-        for part in (kind.select_one(".activity-clause"), kind.select_one(".activity-since"), kind.select_one(".activity-interval"))
+        for part in (kind.select_one(".activity-clause"), kind.select_one(".activity-since"))
         if part is not None
-    ]
+    ] + [prose(line) for line in node.select(".activity-interval")]
 
 
 # Intervals between milestones: an oracle written separately from scripts/published.py and
@@ -2642,8 +2646,9 @@ def check_interval_output(html: str, data: dict, hand_worked: dict | None = None
         activity = rows.get(CARD_TRACKS["Evaluation work"])
         errors.extend(zero_match_errors("interval_output", f'{j["id"]} .row[data-track="{CARD_TRACKS["Evaluation work"]}"]', int(activity is not None), institute is not None and j["status"] == "established"))
         lines = activity.select(".activity-interval") if activity else []
-        found = [(n.find_parent(class_="activity-kind").select_one(".activity-clause").get("data-kind"), " ".join(n.get_text().split())) for n in lines]
-        if found != ([(line["kind"], f"{kind_label(line['kind'], True)} began {line['text']}")] if line else []):
+        # One line, after the kinds and inside no kind: it speaks of the earliest work of either kind.
+        found = [(n.find_parent(class_="activity-kind") is None and n.find_next_sibling(class_="activity-kind") is None, " ".join(n.get_text().split())) for n in lines]
+        if found != ([(True, first_work_line(line))] if line else []):
             errors.append(f"{j['id']}: Evaluation work interval {found!r} differs from {line!r}")
         for n in lines:
             if n.select(".cn") or "qualifiers" not in n.get("class", []):
@@ -2790,13 +2795,13 @@ def check_activity_tooltip(page) -> list[str]:
     )
     if result:
         errors.append(f"Evaluation work card label: {result}")
-    # Each card's label defines "began" exactly where its value shows the interval from establishment.
+    # Each card's label defines the interval line exactly where its value shows the interval from establishment.
     wrong = page.evaluate(
         """() => [...document.querySelectorAll(".card .row[data-track='""" + CARD_TRACKS["Evaluation work"] + """']")].filter(r => {
           const term = r.querySelector(':scope > .k abbr.g'), mark = r.querySelector('.smark.value.activity');
           if (!mark) return false;
           if (!term) return true;
-          return (term.getAttribute('aria-description') || '').includes("'began'") !== mark.hasAttribute('data-interval'); }).map(r => r.closest('.card')?.id)"""
+          return (term.getAttribute('aria-description') || '').includes("'First evaluation work'") !== mark.hasAttribute('data-interval'); }).map(r => r.closest('.card')?.id)"""
     )
     if wrong:
         errors.append(f"Evaluation work card label: its definition and the value's interval disagree in {wrong[:5]}")
@@ -9263,6 +9268,40 @@ def check_status_notes(html: str, data: dict) -> list[str]:
     return [f"{jid}: {fault}" for jid, fault in faults if fault]
 
 
+SINCE_STATUSES = {"exploring", "planned"}  # a status still under way reads "since" its date (owner, 14 Dec 2026)
+
+
+def status_line_fault(line, record: dict, definitions: dict, where: str, *, dated: bool = True) -> str | None:
+    """A status shown as a value: its word is a defined term whose tip is that status's definition, and its date
+    follows as "since <date>" for Exploring and Planned and alone for Proposed and Established."""
+    status, label = record["status"], STATUS_LABELS[record["status"]]
+    word = line.select_one("abbr.g.status-word[aria-description]") if line is not None else None
+    if word is None or " ".join(word.get_text().split()) != label or word["aria-description"] != definitions.get(status):
+        return f"{where} must give the status word {label!r} as a defined term with its status definition"
+    since = record.get("status_since") if dated and status != "none_identified" else None
+    opening = label + (f" {'since ' if status in SINCE_STATUSES else ''}{expected_date(since)}" if since else "")
+    said = " ".join(line.get_text(" ").split())
+    if not said.startswith(opening) or (not since and re.match(re.escape(label) + r" (since )?(\d|[A-Z][a-z]{2} \d)", said)):
+        return f"{where} must open with {opening!r}"
+    return None
+
+
+def check_status_lines(html: str, data: dict) -> list[str]:
+    """Owner, 14 Dec 2026: on the long page, a full card's Status row and the world table's Status column give the
+    status word as a defined term; the card's row carries the date in the status line's form."""
+    soup = BeautifulSoup(html, "html.parser")
+    definitions, errors = data["dataset"]["status_definitions"], []
+    for j in data["jurisdictions"]:
+        card = soup.select_one(f'.card:not(.mini)[data-j="{j["id"]}"]')
+        row = card.select_one(f'.row[data-track="{CARD_TRACKS["Status"]}"] .v .value-line') if card else None
+        if card is not None and (fault := status_line_fault(row, j, definitions, "the card's Status row")):
+            errors.append(f"{j['id']}: {fault}")
+        cell = soup.select_one(f'#world-rows tr[data-j="{j["id"]}"] .smark')
+        if cell is not None and (fault := status_line_fault(cell, j, definitions, "the world table's Status cell", dated=False)):
+            errors.append(f"{j['id']}: {fault}")
+    return errors
+
+
 def check_label_fault(node, check: dict) -> str | None:
     """A check line's label is a term whose tip is true to how the date is recorded: only a recorded full check
     of the record itself is said to be completed on the day; any other date is the day by which it was completed."""
@@ -10939,7 +10978,7 @@ def check_format_output(html: str, data: dict, cases: list[dict]) -> list[str]:
                 status = next(j["status"] for j in data["jurisdictions"] if j["id"] == jid)
                 row = card.select_one(f'.row[data-track="{CARD_TRACKS[label]}"]')
                 actual = prose(row.select_one(".v .value-line")) if row else ""
-                matches = actual == f"{STATUS_LABELS[status]} {case[key]}"
+                matches = actual == f"{STATUS_LABELS[status]} {'since ' if status in SINCE_STATUSES else ''}{case[key]}"
                 actual = case[key] if matches else actual
             else:
                 matches = actual == page_currency(case[key])
@@ -15481,6 +15520,8 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
             lines = soup.select("header .state-head > .state-status")
             if len(lines) != 1 or not lines[0].get_text(strip=True).startswith(label):
                 problem(f"expected one status line under the h1 that opens with {label!r}")
+            elif fault := status_line_fault(lines[0], record, data["dataset"]["status_definitions"], "the status line under the h1"):
+                problem(fault)
         # Heading order: the h1 comes first and no level is skipped going down (screen readers navigate by it).
         levels = [int(h.name[1]) for h in soup.find_all(re.compile(r"^h[1-6]$"))]
         if levels[:1] != [1] or any(b - a > 1 for a, b in zip(levels, levels[1:])):

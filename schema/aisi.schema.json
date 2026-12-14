@@ -3277,7 +3277,7 @@
         "why_none": {
           "type": "string",
           "minLength": 1,
-          "description": "Jurisdictions without an institute record only: why none is recorded, written for readers in one or two sentences, saying what we did not find and what the government has done instead (\"We found no Ghanaian body tasked with testing advanced AI models. The government has approved a national AI strategy.\"). Shown on the state's page under Why none is recorded in place of the finding. Its facts rest on governance_source_ids, which it requires. Optional; a page without it says so in a generated sentence."
+          "description": "Jurisdictions without an institute record only: why none is recorded, written for readers in one or two sentences, saying what we did not find and then what we did find (\"We found no Ghanaian body tasked with testing advanced AI models. What we did find: a national AI strategy (approved).\"). Shown on the state's page under Why none is recorded in place of the finding. Its facts rest on governance_source_ids, which it requires. Optional; a page without it says so in a generated sentence."
         },
         "log": {
           "type": "array",

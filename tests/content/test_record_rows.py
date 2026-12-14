@@ -13,6 +13,7 @@ FAMILY = {
     "leadership rows": lambda html, data: check_page.check_leadership_rows(html, data),
     "access groups": lambda html, data: check_page.check_access_groups(check_page.BeautifulSoup(html, "html.parser"), data),
     "set-up groups": lambda html, data: check_page.check_setup_groups(check_page.BeautifulSoup(html, "html.parser"), data),
+    "status lines": lambda html, data: check_page.check_status_lines(html, data),
 }
 
 

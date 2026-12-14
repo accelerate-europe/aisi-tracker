@@ -19,8 +19,8 @@ SECTIONS = sorted({*check_page.SECTION_HEADINGS, *(group["anchor"] for group in 
 
 @pytest.fixture
 def built_state(tmp_path):
-    data = {"dataset": {"version": "2.0.0"}, "jurisdictions": [
-        {"id": "GB", "name": "United Kingdom", "kind": "state", "europe_scope": True, "status": "established", "institute_id": "gb-aisi",
+    data = {"dataset": {"version": "2.0.0", "status_definitions": {"established": "Created.", "exploring": "Studied.", "none_identified": "Nothing found."}}, "jurisdictions": [
+        {"id": "GB", "name": "United Kingdom", "kind": "state", "europe_scope": True, "status": "established", "status_since": "2023-11-02", "institute_id": "gb-aisi",
          "check": {"last_checked": "2026-10-16", "last_checked_basis": "historical_upper_bound", "method": "individual"}},
     ]}
     name = agent_files.state_page("GB")
@@ -57,7 +57,7 @@ def built_state(tmp_path):
       <link rel="stylesheet" href="{relative("assets/style.css")}?v=123#style">
       </head><body><header><div class="topbar">{SAVED_WORDMARK}</div><a class="navtitle" href="{back}">Back to the tracker</a>
       <h1 id="state-name">United Kingdom<span class="vh">: Established</span><i class="sw st-established"><svg><circle class="status-fill"></circle></svg></i></h1>
-      <div class="state-head" id="c-gb"><p class="state-status">Established 2 Nov 2023</p><div class="state-key"><div class="row">Institute</div></div></div></header>
+      <div class="state-head" id="c-gb"><p class="state-status"><abbr class="g status-word" tabindex="0" aria-description="Created.">Established</abbr> 2 Nov 2023</p><div class="state-key"><div class="row">Institute</div></div></div></header>
       <main><div class="measure"><section class="state-section" id="record"><h2>Record</h2><article class="card"><a href="#c-gb">Record</a></article></section>
       <section class="state-section" id="sources"><h2>Sources</h2><div class="state-sources"><div class="how" id="how"><p>How we checked</p><p class="running-text"><abbr class="g" tabindex="0" aria-description="Completed by this date; the exact day was not recorded.">Last full check</abbr>: 16 Oct 2026.</p></div></div></section>
       <section class="state-section" id="cite-section"><h2>Cite</h2><p class="cite running-text" id="cite">Citation. <a href="https://doi.org/10.5281/zenodo.123456">DOI</a></p>
@@ -142,6 +142,26 @@ def test_a_none_identified_page_answers_why(built_state, answer, passes):
     if answer and "why-none" in answer:
         data["jurisdictions"][0]["check"]["why_none"] = "A written reason."
         assert not any("Why none" in e for e in check_page.check_state_pages(dist, data))
+
+
+def test_the_status_line_defines_its_word_and_says_since_where_the_status_is_under_way(built_state):
+    dist, data, path = built_state
+    record, definitions = data["jurisdictions"][0], data["dataset"]["status_definitions"]
+    page = check_page.BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
+    line = str(page.select_one(".state-status"))
+
+    def fault(html, **changes):
+        return check_page.status_line_fault(check_page.BeautifulSoup(html, "html.parser").p, {**record, **changes}, definitions, "the line")
+
+    assert fault(line) is None
+    assert "defined term" in fault(line.replace(' aria-description="Created."', ""))
+    assert "defined term" in fault('<p class="state-status">Established 2 Nov 2023</p>')
+    exploring = line.replace("Created.", "Studied.").replace("Established", "Exploring")
+    assert fault(exploring, status="exploring") == "the line must open with 'Exploring since 2 Nov 2023'"
+    assert fault(exploring.replace("</abbr> ", "</abbr> since "), status="exploring") is None
+    assert fault(line.replace("</abbr> ", "</abbr> since ")) == "the line must open with 'Established 2 Nov 2023'"
+    undated = {k: v for k, v in record.items() if k != "status_since"}
+    assert check_page.status_line_fault(check_page.BeautifulSoup(line, "html.parser").p, undated, definitions, "the line") == "the line must open with 'Established'"
 
 
 def test_a_finding_never_repeats_the_status_above_it(built_state):

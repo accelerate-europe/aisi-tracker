@@ -48,10 +48,10 @@ def render_record(record, *, state=True, sources=False):
         return line if line.endswith("}") else source[start:source.index("\n  }", start) + 4]
 
     helpers = "\n".join(function(name) for name in (
-        "sourceFooter", "appendUncited", "correctionUrl", "correctionLink", "instituteCard", "negativeCard", "recordCard", "renderStates", "statusMark", "statusSwatch", "statusDrawing", "svgEl", "authorityInSummary", "namedBodySources", "unique", "closestBodyInSummary", "authorityOrder", "bodyClaims", "shownLead",
+        "sourceFooter", "appendUncited", "correctionUrl", "correctionLink", "instituteCard", "negativeCard", "recordCard", "renderStates", "statusMark", "statusSwatch", "statusDrawing", "svgEl", "statusSince", "statusWord", "authorityInSummary", "namedBodySources", "unique", "closestBodyInSummary", "authorityOrder", "bodyClaims", "shownLead",
     ))
     # The row orders, as the page declares them.
-    helpers = "\n".join(line for line in source.splitlines() if line.startswith(("  var CARD_ROWS = ", "  var STATE_KEY = "))) + "\n" + helpers
+    helpers = "\n".join(line for line in source.splitlines() if line.startswith(("  var CARD_ROWS = ", "  var STATE_KEY = ", "  var STATUS_DEFS = ", "  var SINCE = "))) + "\n" + helpers
     script = r'''
 const payload = JSON.parse(require('fs').readFileSync(0, 'utf8'));
 function esc(s) { return String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;'); }
