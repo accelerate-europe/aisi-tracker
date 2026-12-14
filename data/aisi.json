@@ -3637,7 +3637,7 @@
           ]
         }
       ],
-      "status_note": "Parliament's lower house has voted funds for an institute; the Senate has yet to vote and the cabinet still calls the institute possible.",
+      "status_note": "On 10 December 2026 parliament's lower house voted funds for an institute; the Senate has yet to vote and the cabinet still calls the institute possible.",
       "status_note_source_ids": [
         "nl-amendment-37020-xiii-82",
         "nl-amendment-37020-xiii-82-vote",
@@ -3990,7 +3990,7 @@
           "negative-second-ch-2026"
         ],
         "governance_note": "The Federal Office of Justice describes the Swiss AI regulatory approach and preparation of a consultation draft. Absence of AI-specific legislation is context, not an explicit denial of an institute.",
-        "why_none": "We found no Swiss body tasked with testing AI models. The Federal Council in February 2025 tasked the Federal Department of Justice and Police with drafting new AI rules for consultation, which will allow Switzerland to ratify the Council of Europe AI Convention.",
+        "why_none": "We found no Swiss body tasked with testing advanced AI models. What we did find: a Federal Council mandate (February 2025) for the Federal Department of Justice and Police to draft new AI rules for consultation, which will allow Switzerland to ratify the Council of Europe AI Convention.",
         "log": []
       },
       "source_ids": [
@@ -4210,7 +4210,7 @@
           "it-law132-article20"
         ],
         "governance_note": "Article 20 allocates AI Act notifying and market-surveillance roles to AgID and ACN; these regulatory functions do not establish a qualifying institute.",
-        "why_none": "We found no Italian body tasked with testing AI models. The Agency for Digital Italy and the National Cybersecurity Agency were designated national AI authorities by a 2025 law, which also sets up a coordinating committee at the Prime Minister's Office.",
+        "why_none": "We found no Italian body tasked with testing advanced AI models. What we did find: the Agency for Digital Italy and the National Cybersecurity Agency (designated national AI authorities by a 2025 law), and a coordinating committee at the Prime Minister's Office (set up by the same law).",
         "log": []
       },
       "source_ids": [
@@ -4826,7 +4826,7 @@
           "ie-ai-office-established-2026"
         ],
         "governance_note": "The government describes the AI Office of Ireland and a distributed system of sectoral regulators, rather than an institute to evaluate advanced models.",
-        "why_none": "We found no Irish body tasked with testing AI models. The government chose to implement the EU AI Act through sectoral regulators, and the Regulation of Artificial Intelligence Act 2026 established an independent AI Office of Ireland in August 2026.",
+        "why_none": "We found no Irish body tasked with testing advanced AI models. What we did find: a government decision to implement the EU AI Act through sectoral regulators, and an independent AI Office of Ireland (established in August 2026 under the Regulation of Artificial Intelligence Act 2026).",
         "log": [],
         "passes": [
           {
@@ -4979,7 +4979,7 @@
           "at-dsb-ai-faq"
         ],
         "governance_note": "The DSB FAQ explains its sectoral AI Act supervisory competence. Its undated statement on unresolved general designation is not treated as a dated absence finding.",
-        "why_none": "We found no Austrian body tasked with testing AI models. Under current law the Data Protection Authority supervises high-risk AI in areas such as law enforcement, and an AI Service Desk at RTR serves as a contact point and information hub to prepare for the EU AI Act.",
+        "why_none": "We found no Austrian body tasked with testing advanced AI models. What we did find: the Data Protection Authority, supervisor of high-risk AI in areas such as law enforcement under current law, and an AI Service Desk at RTR, contact point and information hub to prepare for the EU AI Act.",
         "log": []
       },
       "source_ids": [
@@ -5251,7 +5251,7 @@
           "fi-ai-supervision-act1377-2025"
         ],
         "governance_note": "The AI supervision act allocates national AI Act responsibilities, including the single contact and sectoral supervision. These regulatory roles do not establish a qualifying model-evaluation institute.",
-        "why_none": "We found no Finnish body tasked with testing AI models. Parliament passed the Act on the Supervision of Certain Artificial Intelligence Systems, in force since January 2026, which names supervising authorities and makes the Transport and Communications Agency the single point of contact.",
+        "why_none": "We found no Finnish body tasked with testing advanced AI models. What we did find: the Act on the Supervision of Certain Artificial Intelligence Systems (passed by Parliament, in force since January 2026), which names supervising authorities and makes the Transport and Communications Agency the single point of contact.",
         "log": []
       },
       "source_ids": [
@@ -5404,7 +5404,7 @@
           "dk-digst-ai-authorities-faq"
         ],
         "governance_note": "The Digital Agency FAQ describes AI Act supervisory responsibilities and the central contact point; no qualifying model-evaluation mandate is established in the reviewed allocation.",
-        "why_none": "We found no Danish body tasked with testing AI models. The Digitalisation Agency coordinates EU AI Act implementation as the central contact point, supervises prohibited AI practices with other authorities and runs a regulatory sandbox with the Data Protection Agency.",
+        "why_none": "We found no Danish body tasked with testing advanced AI models. What we did find: the Digitalisation Agency's role as central contact point coordinating EU AI Act implementation, its supervision of prohibited AI practices with other authorities, and a regulatory sandbox it runs with the Data Protection Agency.",
         "log": []
       },
       "source_ids": [
@@ -5502,7 +5502,7 @@
           "be-parliament-ai-designation-oct2026"
         ],
         "governance_note": "The minister's parliamentary answer describes pending formal AI Act authority designation. It is governance evidence, not an official statement that no institute exists.",
-        "why_none": "We found no Belgian body tasked with testing AI models. The federal government is preparing a law and a cooperation agreement with the federated entities to implement the EU AI Act, with the Belgian Institute for Postal Services and Telecommunications as the planned central supervisor.",
+        "why_none": "We found no Belgian body tasked with testing advanced AI models. What we did find: a federal law and a cooperation agreement with the federated entities (in preparation by the federal government, to implement the EU AI Act), and the Belgian Institute for Postal Services and Telecommunications (planned central supervisor).",
         "log": []
       },
       "source_ids": [
@@ -5616,7 +5616,7 @@
           "cz-ctu-ai-department-2026"
         ],
         "governance_note": "The regulator describes its new AI department and supervisory powers dependent on legislation; this supports the regulatory setup rather than an evaluation institute.",
-        "why_none": "We found no Czech body tasked with testing AI models. The Czech Telecommunication Office, named as one of the market surveillance authorities under the EU AI Act, opened a separate AI supervision department in September 2026.",
+        "why_none": "We found no Czech body tasked with testing advanced AI models. What we did find: the Czech Telecommunication Office (named as one of the market surveillance authorities under the EU AI Act), and a separate AI supervision department at the Office (opened in September 2026).",
         "log": []
       },
       "source_ids": [
@@ -5919,7 +5919,7 @@
           "negative-second-pt-2026"
         ],
         "governance_note": "The government page sets out the National AI Agenda and its implementation structure. ANACOM's separate proposed market-surveillance role is not an established evaluation mandate.",
-        "why_none": "We found no Portuguese body tasked with testing AI models. The government has set out a National AI Agenda in Council of Ministers Resolution 2/2026, with 32 initiatives ranging from strategic computing capacity to responsible AI.",
+        "why_none": "We found no Portuguese body tasked with testing advanced AI models. What we did find: a National AI Agenda (set out in Council of Ministers Resolution 2/2026), with 32 initiatives ranging from strategic computing capacity to responsible AI.",
         "log": []
       },
       "source_ids": [
@@ -6033,7 +6033,7 @@
           "is-stjornarradid-action-plan-2025"
         ],
         "governance_note": "The ministry describes the funded AI action plan and a centre for AI and language technology; this is adoption and research infrastructure rather than evaluation of the safety of advanced models.",
-        "why_none": "We found no Icelandic body tasked with testing AI models. The government published its first AI action plan in July 2025, with 20 funded actions that include a new centre for AI and language technology.",
+        "why_none": "We found no Icelandic body tasked with testing advanced AI models. What we did find: a first AI action plan (published in July 2025) with 20 funded actions, and a planned new centre for AI and language technology (an action in that plan).",
         "log": []
       },
       "source_ids": [
@@ -6150,7 +6150,7 @@
           "li-government-ai-act-implementation-2026"
         ],
         "governance_note": "Government report 59/2026 discusses EEA incorporation and preparatory AI Act responsibilities; final authority allocations remain unresolved.",
-        "why_none": "We found no Liechtenstein body tasked with testing AI models. The government issued an AI strategy for the national administration in 2026, and its Office for Digital Innovation is designing the regulatory AI sandbox required by the EU AI Act.",
+        "why_none": "We found no body in Liechtenstein tasked with testing advanced AI models. What we did find: an AI strategy for the national administration (issued by the government, 2026), and a regulatory AI sandbox required by the EU AI Act (being designed by the Office for Digital Innovation).",
         "log": []
       },
       "source_ids": [
@@ -6446,7 +6446,7 @@
           "lu-gouv-ai-act-2026"
         ],
         "governance_note": "The government describes the proposed AI Act implementation arrangements under bill 8476; the draft remains distinct from enacted authority designation.",
-        "why_none": "We found no Luxembourg body tasked with testing AI models. The National Commission for Data Protection runs a regulatory sandbox and is due to take on new tasks under the EU AI Act, and draft law 8476 proposes the national regulators for the Act.",
+        "why_none": "We found no body in Luxembourg tasked with testing advanced AI models. What we did find: a regulatory sandbox run by the National Commission for Data Protection, which is due to take on new tasks under the EU AI Act, and draft law 8476 (which proposes the national regulators for the Act).",
         "log": []
       },
       "source_ids": [
@@ -6612,7 +6612,7 @@
           "gr-law5321-2026-authorities"
         ],
         "governance_note": "The retrieved law allocates AI Act supervision, notification and coordination roles. The separate Kodiko table of contents is not relied upon as substantive legal text.",
-        "why_none": "We found no Greek body tasked with testing AI models. Parliament passed a 2026 law implementing the EU AI Act that makes the Data Protection Authority the single point of contact and sets up an AI coordination centre at the telecoms and post regulator.",
+        "why_none": "We found no Greek body tasked with testing advanced AI models. What we did find: a 2026 law implementing the EU AI Act (passed by Parliament), which makes the Data Protection Authority the single point of contact and sets up an AI coordination centre at the telecoms and post regulator.",
         "log": []
       },
       "source_ids": [
@@ -6776,7 +6776,7 @@
           "hr-mpudt-plan-2026-10"
         ],
         "governance_note": "The ministry's announcement describes the national AI plan and public consultation; the underlying plan was not opened, so coverage is limited to the announcement.",
-        "why_none": "We found no Croatian body tasked with testing AI models. The Ministry of Justice, Public Administration and Digital Transformation opened a public consultation in October 2026 on a National Plan for AI Development to 2032, which provides for €932.1 million of investment and a large language model for Croatian.",
+        "why_none": "We found no Croatian body tasked with testing advanced AI models. What we did find: a National Plan for AI Development to 2032 (public consultation opened October 2026 by the Ministry of Justice, Public Administration and Digital Transformation), providing for €932.1 million of investment and a Croatian large language model.",
         "log": []
       },
       "source_ids": [
@@ -7059,7 +7059,7 @@
           "si-nsai2030"
         ],
         "governance_note": "The national strategy describes AI governance and national algorithm safety-test procedures, without establishing an institute to evaluate advanced models in the reviewed provisions.",
-        "why_none": "We found no Slovenian body tasked with testing AI models. The National Assembly adopted a law implementing the EU AI Act in October 2025, and the National Strategy on AI 2030 plans national safety tests for algorithms and a Competence Centre for AI.",
+        "why_none": "We found no Slovenian body tasked with testing advanced AI models. What we did find: a law implementing the EU AI Act (adopted by the National Assembly, October 2025), and, in the National Strategy on AI 2030, planned national safety tests for algorithms and a planned Competence Centre for AI.",
         "log": []
       },
       "source_ids": [
@@ -7611,7 +7611,7 @@
           "hu-njt-2025-75"
         ],
         "governance_note": "The AI Act implementation law sets supervisory arrangements and an advisory AI Council without decision-making powers. Later decree amendments were not fully read.",
-        "why_none": "We found no Hungarian body tasked with testing AI models. Parliament passed a law in October 2025 implementing the EU AI Act that provides for an AI Council advising the government on AI strategy and an AI regulatory sandbox run by the market surveillance authority.",
+        "why_none": "We found no Hungarian body tasked with testing advanced AI models. What we did find: a law implementing the EU AI Act (passed by Parliament, October 2025), which provides for an AI Council advising the government on AI strategy and an AI regulatory sandbox run by the market surveillance authority.",
         "log": []
       },
       "source_ids": [
@@ -7812,7 +7812,7 @@
           "ro-ancom-ai-implementation-2026"
         ],
         "governance_note": "ANCOM's July update describes proposed market-surveillance responsibility and the need for implementing legislation; final enactment was not verified.",
-        "why_none": "We found no Romanian body tasked with testing AI models. The government has proposed ANCOM as the national market surveillance authority and single point of contact for the EU AI Act, and the authorities the government named are drafting the national law to apply the Act.",
+        "why_none": "We found no Romanian body tasked with testing advanced AI models. What we did find: ANCOM (proposed by the government as national market surveillance authority and single point of contact for the EU AI Act), and a national law to apply the Act (being drafted by the authorities the government named).",
         "log": []
       },
       "source_ids": [
@@ -8110,7 +8110,7 @@
           "bg-cabinet-ai-legislation-plan-2026"
         ],
         "governance_note": "The scanned parliamentary bill was visually reviewed for proposed AI Act authority allocations; these remain proposals, not enacted designations.",
-        "why_none": "We found no Bulgarian body tasked with testing AI models. In July 2026 the Council of Ministers approved a report saying that a new law to implement the EU AI Act is planned.",
+        "why_none": "We found no Bulgarian body tasked with testing advanced AI models. What we did find: a report (approved by the Council of Ministers, July 2026), and a planned new law to implement the EU AI Act (as the report says).",
         "log": []
       },
       "source_ids": [
@@ -8260,7 +8260,7 @@
           "lt-ai-authorities-ministry"
         ],
         "governance_note": "The ministry describes the Innovation Agency and Communications Regulatory Authority's AI Act functions; this is substantive national governance evidence.",
-        "why_none": "We found no Lithuanian body tasked with testing AI models. Parliament adopted amendments in January 2025 making the Communications Regulatory Authority the market surveillance authority under the EU AI Act, and the government plans an AI Competence and Technology Centre.",
+        "why_none": "We found no Lithuanian body tasked with testing advanced AI models. What we did find: amendments making the Communications Regulatory Authority the market surveillance authority under the EU AI Act (adopted by Parliament, January 2025), and a planned AI Competence and Technology Centre.",
         "log": []
       },
       "source_ids": [
@@ -8479,7 +8479,7 @@
           "lv-r6-centre-defence"
         ],
         "governance_note": "The current consolidated law and Latvian and English ministry accounts establish national governance, applied risk management and sandbox testing. They do not establish the qualifying remit to evaluate advanced models; confidence is medium following both language searches.",
-        "why_none": "We found no Latvian body tasked with testing AI models. Parliament passed the Artificial Intelligence Centre Law in March 2025, creating a centre that joins government, science and industry, and the Cabinet approved rules in January 2026 for its regulatory sandbox for AI solutions.",
+        "why_none": "We found no Latvian body tasked with testing advanced AI models. What we did find: the Artificial Intelligence Centre Law (passed by Parliament, March 2025), which creates a centre joining government, science and industry, and rules for its regulatory sandbox for AI solutions (approved by the Cabinet, January 2026).",
         "log": []
       },
       "source_ids": [
@@ -8927,7 +8927,7 @@
           "mt-mdia-ai-authorities"
         ],
         "governance_note": "MDIA describes its lead AI Act market-surveillance and single-contact responsibilities, consistent with an authority rather than a qualifying evaluation institute.",
-        "why_none": "We found no Maltese body tasked with testing AI models. The Malta Digital Innovation Authority was designated in 2025 as lead market surveillance authority and single point of contact for the EU AI Act, and is responsible for a national AI regulatory sandbox.",
+        "why_none": "We found no Maltese body tasked with testing advanced AI models. What we did find: the Malta Digital Innovation Authority (designated in 2025 as lead market surveillance authority and single point of contact for the EU AI Act), and a national AI regulatory sandbox, for which the Authority is responsible.",
         "log": []
       },
       "source_ids": [
@@ -10898,7 +10898,7 @@
           "vn-mst-ai-law-2026"
         ],
         "governance_note": "The ministry explains the AI Law and high-risk system assessment arrangements; the reviewed account identifies regulation rather than an institute evaluating advanced models for their capabilities or behaviour risks.",
-        "why_none": "We found no Vietnamese body tasked with testing AI models. The National Assembly passed a Law on Artificial Intelligence in December 2025, in force since March 2026, which sorts AI systems into three risk levels and bans uses such as manipulating human behaviour."
+        "why_none": "We found no Vietnamese body tasked with testing advanced AI models. What we did find: a Law on Artificial Intelligence (passed by the National Assembly, December 2025, in force since March 2026), which sorts AI systems into three risk levels and bans uses such as manipulating human behaviour."
       },
       "source_ids": [
         "vn-mst-ai-law-2026",
@@ -10999,7 +10999,7 @@
           "ph-dost-naicri-2026"
         ],
         "governance_note": "DOST describes NAICRI as national infrastructure for AI research, innovation, computing and governance frameworks. Its stated institutional purpose is not evaluation of the safety of advanced models.",
-        "why_none": "We found no Philippine body tasked with testing AI models. The Department of Science and Technology launched a National Artificial Intelligence Center for Research and Innovation in February 2026 and runs a national AI research programme."
+        "why_none": "We found no Philippine body tasked with testing advanced AI models. What we did find: a National Artificial Intelligence Center for Research and Innovation (launched by the Department of Science and Technology, February 2026), and a national AI research programme (run by the Department)."
       },
       "source_ids": [
         "ph-dost-naicri-2026",
@@ -11089,7 +11089,7 @@
           "nz-cabinet-2024"
         ],
         "governance_note": "The national strategy and Cabinet minute describe a light-touch, principles-based approach using existing regulation and coordinated agency work.",
-        "why_none": "We found no New Zealand body tasked with testing AI models. The government published New Zealand's Strategy for Artificial Intelligence in July 2025, which focuses on business adoption and confirms the OECD AI Principles, and the business ministry issued Responsible AI Guidance for Businesses."
+        "why_none": "We found no body in New Zealand tasked with testing advanced AI models. What we did find: New Zealand's Strategy for Artificial Intelligence (published July 2025), which focuses on business adoption and confirms the OECD AI Principles, and Responsible AI Guidance for Businesses (issued by the business ministry)."
       },
       "source_ids": [
         "nz-mbie-strategy-2025",
@@ -11175,7 +11175,7 @@
           "mn-ai-strategy-2026"
         ],
         "governance_note": "The national big-data and AI strategy describes ethics, sectoral adoption and infrastructure, without a qualifying evaluation institute in the reviewed provisions.",
-        "why_none": "We found no Mongolian body tasked with testing AI models. The government's National Strategy on Big Data and Artificial Intelligence plans a legal framework for AI grounded in human rights, ethics and safety, and AI development projects in sectors such as mining and energy."
+        "why_none": "We found no Mongolian body tasked with testing advanced AI models. What we did find: the government's National Strategy on Big Data and Artificial Intelligence, which plans both a legal framework for AI grounded in human rights, ethics and safety and AI development projects in sectors such as mining and energy."
       },
       "source_ids": [
         "mn-mddic-legal",
@@ -11273,7 +11273,7 @@
           "negative-second-pg-2026"
         ],
         "governance_note": "DICT states that AI principles should sit within existing digital laws and governance frameworks, rather than a standalone AI law.",
-        "why_none": "We found no Papua New Guinean body tasked with testing AI models. The Department of Information and Communications Technology told a parliamentary committee in September 2026 that it recommends covering AI within an existing digital framework, with data protection or cybersecurity legislation as a possible basis."
+        "why_none": "We found no Papua New Guinean body tasked with testing advanced AI models. What we did find: a recommendation to cover AI within an existing digital framework, with data protection or cybersecurity legislation as a possible basis (made by the Department of Information and Communications Technology to a parliamentary committee, September 2026)."
       },
       "source_ids": [
         "pg-dict-strategy-2026",
@@ -11373,7 +11373,7 @@
           "bn-aiti-guide-2025"
         ],
         "governance_note": "AITI identifies the AI Governance and Ethics Working Group and its national governance guide. The primary page does not itself establish that the guide is voluntary.",
-        "why_none": "We found no Bruneian body tasked with testing AI models. The Authority for Info-communications Technology Industry issued a Guide on AI Governance and Ethics in April 2025 after a public consultation, setting principles for organisations that develop and use AI."
+        "why_none": "We found no Bruneian body tasked with testing advanced AI models. What we did find: a Guide on AI Governance and Ethics (issued by the Authority for Info-communications Technology Industry, April 2025, after a public consultation), which sets principles for organisations that develop and use AI."
       },
       "source_ids": [
         "bn-aiti-guide-2025",
@@ -11476,7 +11476,7 @@
           "kh-mptc-2025-04"
         ],
         "governance_note": "MPTC identifies itself as lead ministry for the draft national AI strategy and describes the drafting process; subsequent adoption was not verified.",
-        "why_none": "We found no Cambodian body tasked with testing AI models. The Ministry of Post and Telecommunications has drafted a National Artificial Intelligence Strategy with UN-ESCAP support and held consultations on the draft in 2025."
+        "why_none": "We found no Cambodian body tasked with testing advanced AI models. What we did find: a draft National Artificial Intelligence Strategy (drafted by the Ministry of Post and Telecommunications with UN-ESCAP support) and consultations on the draft (held in 2025)."
       },
       "source_ids": [
         "kh-mptc-2025-04",
@@ -11585,7 +11585,7 @@
           "la-kpl-2026-01"
         ],
         "governance_note": "The state news agency's ministry-event account identifies the ministry-led national AI-strategy and UNESCO readiness process; later adoption remains unverified.",
-        "why_none": "We found no Lao body tasked with testing AI models. The government announced in January 2026 that its National Artificial Intelligence Strategy will draw on a UNESCO AI readiness assessment, launched at a workshop of the Ministry of Technology and Communications and UNESCO."
+        "why_none": "We found no Lao body tasked with testing advanced AI models. What we did find: a planned National Artificial Intelligence Strategy, which the government announced in January 2026 will draw on a UNESCO AI readiness assessment (launched at a workshop of the Ministry of Technology and Communications and UNESCO)."
       },
       "source_ids": [
         "la-kpl-2026-01",
@@ -11674,7 +11674,7 @@
           "mm-recheck2-ai-strategy-draft-2025"
         ],
         "governance_note": "State sources describe a National AI Development Department and strategy/policy drafting. The reviewed material does not assign a mandate to evaluate advanced models.",
-        "why_none": "We found no Myanmar body tasked with testing AI models. The Ministry of Digital Development and Communications has established a National Artificial Intelligence Development Department, and the Ministry of Science and Technology was drafting a National AI Strategy and National AI Policy in 2025."
+        "why_none": "We found no body in Myanmar tasked with testing advanced AI models. What we did find: a National Artificial Intelligence Development Department (established by the Ministry of Digital Development and Communications) and a National AI Strategy and National AI Policy (in drafting by the Ministry of Science and Technology, 2025)."
       },
       "source_ids": [
         "mm-recheck2-ai-strategy-draft-2025",
@@ -11812,7 +11812,7 @@
           "tl-catalpa-2026"
         ],
         "governance_note": "Delivery partner Catalpa International's firsthand account identifies the ministry, TIC Timor and UNESCO as the national AI-readiness assessment partners. This is process evidence; the full readiness report was not read.",
-        "why_none": "We found no Timorese body tasked with testing AI models. The Ministry of Transport and Communications and TIC Timor took part, with UNESCO, in the country's first national AI readiness assessment."
+        "why_none": "We found no Timorese body tasked with testing advanced AI models. What we did find: a first national AI readiness assessment (carried out with UNESCO, the Ministry of Transport and Communications and TIC Timor)."
       },
       "source_ids": [
         "tl-unesco-ai-readiness-2025",
@@ -12027,7 +12027,7 @@
           "fj-un-statement-2026"
         ],
         "governance_note": "Fiji's national UN statement says a National AI Framework is to be developed within its digital and cybersecurity strategy programme. The regional Standards Australia project is not used as country-governance proof.",
-        "why_none": "We found no Fijian body tasked with testing AI models. The government plans to develop a National AI Framework, guided by its five-year National Digital Strategy and National Cybersecurity and Resilience Strategy."
+        "why_none": "We found no Fijian body tasked with testing advanced AI models. What we did find: a planned National AI Framework, which is to be guided by the government's five-year National Digital Strategy and National Cybersecurity and Resilience Strategy."
       },
       "source_ids": [
         "fj-un-statement-2026",
@@ -13213,7 +13213,7 @@
           "vu-dailypost-2026-08-primary-proposal"
         ],
         "governance_note": "The government's account states that Vanuatu is procuring development of its National AI Strategy and asks regional assistance to complement national work already underway. The governance finding rests on that country-specific procurement, not on participation in the Pacific principles or the Standards Australia regional project.",
-        "why_none": "We found no Vanuatu body tasked with testing AI models. The government is procuring the development of a National AI Strategy and in 2026 supported the Digital Technologies and AI Principles for the Pacific adopted by regional ICT ministers."
+        "why_none": "We found no body in Vanuatu tasked with testing advanced AI models. What we did find: a National AI Strategy (development being procured by the government) and the Digital Technologies and AI Principles for the Pacific (adopted by regional ICT ministers, supported by the government in 2026)."
       },
       "source_ids": [
         "vu-dailypost-2026-08-primary-proposal",
@@ -13340,7 +13340,7 @@
           "ws-mcit-ict-policy-launch-2026"
         ],
         "governance_note": "The National ICT Policy 2025/26-2030/31, launched by the government in April 2026, commits to using AI responsibly to maximise public value and to strengthening and updating regulatory frameworks for emerging technologies, AI among them, in coordination with the regulator, to manage risks while enabling innovation. It names no body to evaluate advanced models.",
-        "why_none": "We found no Samoan body tasked with testing AI models. The government launched a National ICT Policy for 2025/26 to 2030/31 in April 2026, which plans regulatory frameworks for emerging technologies such as AI and specialist AI training for public servants."
+        "why_none": "We found no Samoan body tasked with testing advanced AI models. What we did find: a National ICT Policy for 2025/26 to 2030/31 (launched April 2026), which plans regulatory frameworks for emerging technologies such as AI and specialist AI training for public servants."
       },
       "source_ids": [
         "r3-ws-mcit-ai-risk-workshop",
@@ -13437,7 +13437,7 @@
           "ad-recheck2-ethics-code"
         ],
         "governance_note": "The government announcement describes an approved ethical code for AI use. The partly read digital-government home page is not used as the governance evidence.",
-        "why_none": "We found no Andorran body tasked with testing AI models. The government approved an ethical code on the use of AI in May 2024 to guide the public sector, businesses and citizens."
+        "why_none": "We found no Andorran body tasked with testing advanced AI models. What we did find: an ethical code on the use of AI (approved May 2024), meant to guide the public sector, businesses and citizens."
       },
       "source_ids": [
         "ad-govern-digital",
@@ -13544,7 +13544,7 @@
           "al-akshi-ai-rights"
         ],
         "governance_note": "AKSHI describes the national AI strategy and AI governance methodology, including alignment with the EU AI Act; a generic site-search page is not the substantive evidence.",
-        "why_none": "We found no Albanian body tasked with testing AI models. The National Agency for Information Society names a National AI Methodology for responsible AI use, a National AI Strategy and alignment with the EU AI Act as the pillars of national AI policy."
+        "why_none": "We found no Albanian body tasked with testing advanced AI models. What we did find: a National AI Methodology for responsible AI use, a National AI Strategy and alignment with the EU AI Act, named by the National Agency for Information Society as the pillars of national AI policy."
       },
       "source_ids": [
         "al-akshi-ai-rights",
@@ -13647,7 +13647,7 @@
           "am-eu4digital-primary-proposal"
         ],
         "governance_note": "The ministry describes its Virtual Institute of AI as a research and innovation platform, with no qualifying evaluation remit in the retrieved account.",
-        "why_none": "We found no Armenian body tasked with testing AI models. The Ministry of High-Tech Industry has a Virtual Institute of Artificial Intelligence initiative, meant as an open platform for innovation, and a 2026 pilot programme to give innovators and researchers access to high-performance computing."
+        "why_none": "We found no Armenian body tasked with testing advanced AI models. What we did find: the Ministry of High-Tech Industry's Virtual Institute of Artificial Intelligence initiative (meant as an open platform for innovation) and 2026 pilot programme to give innovators and researchers access to high-performance computing."
       },
       "source_ids": [
         "am-eu4digital-primary-proposal",
@@ -13747,7 +13747,7 @@
           "az-techaz-primary-proposal"
         ],
         "governance_note": "The primary strategy account assigns AI information-security risk analysis in state bodies; that remit does not establish evaluation of the safety of advanced models.",
-        "why_none": "We found no Azerbaijani body tasked with testing AI models. The President approved an Artificial Intelligence Strategy for 2025 to 2028 in March 2025 and tasked the State Service for Special Communications and Information Security with analysing information security risks where state bodies use AI."
+        "why_none": "We found no Azerbaijani body tasked with testing advanced AI models. What we did find: an Artificial Intelligence Strategy for 2025 to 2028 (approved by the President, March 2025) and a presidential task for the State Service for Special Communications and Information Security to analyse information security risks where state bodies use AI."
       },
       "source_ids": [
         "az-techaz-primary-proposal",
@@ -13862,7 +13862,7 @@
           "ba-recheck2-federation-strategy"
         ],
         "governance_note": "The Federation development strategy's AI-institute provision concerns innovative applications. This is subnational strategy evidence, not proof about all national institutions. National governance coverage remains insufficient for medium confidence.",
-        "why_none": "We found no body in Bosnia and Herzegovina tasked with testing AI models. The government of the Federation of Bosnia and Herzegovina plans an AI institute and platform and a Federation AI strategy in its development strategy for 2021 to 2027."
+        "why_none": "We found no body in Bosnia and Herzegovina tasked with testing advanced AI models. What we did find: a planned AI institute and platform and a planned Federation AI strategy, both set out in the development strategy of the government of the Federation of Bosnia and Herzegovina for 2021 to 2027."
       },
       "source_ids": [
         "ba-council-ministers",
@@ -13973,7 +13973,7 @@
           "negative-second-by-2026"
         ],
         "governance_note": "UNDP's firsthand work with Belarus describes development of AI regulatory and ethical standards and institutional coordination; it does not establish a qualifying evaluation institute.",
-        "why_none": "We found no Belarusian body tasked with testing AI models. Belarus is developing a regulatory framework for AI with UNDP support and plans ten national AI standards, including one on the controllability of automated AI systems."
+        "why_none": "We found no Belarusian body tasked with testing advanced AI models. What we did find: a regulatory framework for AI (in development with UNDP support) and ten planned national AI standards, including one on the controllability of automated AI systems."
       },
       "source_ids": [
         "by-mpt-ai-forum",
@@ -14074,7 +14074,7 @@
           "ge-dga-2026-10-20"
         ],
         "governance_note": "The Digital Governance Agency's report of 20 October 2026 describes the development of the national AI strategy and planned AI-based advisory and self-service initiatives at the House of Justice. This is administrative AI governance, not a national institute to evaluate advanced models. It provides bounded primary governance context, not proof of absence or a complete national inventory.",
-        "why_none": "We found no Georgian body tasked with testing AI models. The government is developing a national AI strategy and plans AI-based advisory and self-service tools at the House of Justice."
+        "why_none": "We found no Georgian body tasked with testing advanced AI models. What we did find: a national AI strategy (in development) and planned AI-based advisory and self-service tools at the House of Justice."
       },
       "source_ids": [
         "ge-dga-2026-10-20",
@@ -14587,7 +14587,7 @@
           "mc-recheck2-data-programme"
         ],
         "governance_note": "A recruitment notice for the head of the Data Programme in the government's Digital Platforms and Resources Department gives the post the supervision of all data and AI projects, from defining needs to deployment; this is deployment governance, not safety evaluation of advanced models.",
-        "why_none": "We found no Monegasque body tasked with testing AI models. The government opened recruitment in January 2025 for a head of its Data Programme, whose duties include overseeing all data and AI projects and building AI projects for the administration and the public."
+        "why_none": "We found no Monegasque body tasked with testing advanced AI models. What we did find: a recruitment for a head of the Data Programme (opened January 2025), whose duties include overseeing all data and AI projects and building AI projects for the administration and the public."
       },
       "source_ids": [
         "mc-gouv-numerique",
@@ -14699,7 +14699,7 @@
           "negative-second-md-2026"
         ],
         "governance_note": "The government consultation notice describes preparation of a national AI legal framework. It is substantive drafting evidence, not adopted law.",
-        "why_none": "We found no Moldovan body tasked with testing AI models. The Ministry of Economic Development and Digitalisation began drafting an artificial intelligence law in May 2026 to set a national legal framework for developing, using and supervising AI systems."
+        "why_none": "We found no Moldovan body tasked with testing advanced AI models. What we did find: a draft artificial intelligence law (drafting begun by the Ministry of Economic Development and Digitalisation, May 2026), meant to set a national legal framework for developing, using and supervising AI systems."
       },
       "source_ids": [
         "negative-second-md-2026",
@@ -14788,7 +14788,7 @@
           "negative-second-me-2026"
         ],
         "governance_note": "The government working-group account describes finalising the 2026-2030 national AI strategy and its coordination process.",
-        "why_none": "We found no Montenegrin body tasked with testing AI models. A government working group is drafting an Artificial Intelligence Strategy for 2026 to 2030 and discussed its first draft in May 2026."
+        "why_none": "We found no Montenegrin body tasked with testing advanced AI models. What we did find: an Artificial Intelligence Strategy for 2026 to 2030 (in drafting by a government working group, first draft discussed May 2026)."
       },
       "source_ids": [
         "negative-second-me-2026",
@@ -14879,7 +14879,7 @@
           "negative-second-mk-2026"
         ],
         "governance_note": "The State Audit Office and digital ministry describe public-sector AI implementation and national-strategy preparation; no qualifying evaluation institute is identified in the reviewed setup.",
-        "why_none": "We found no North Macedonian body tasked with testing AI models. The Ministry of Digital Transformation cited the preparation of a national AI strategy in May 2026, along with Vezilka, an AI Factory antenna project linked to European supercomputing infrastructure."
+        "why_none": "We found no North Macedonian body tasked with testing advanced AI models. What we did find: a national AI strategy (in preparation) and Vezilka, an AI Factory antenna project linked to European supercomputing infrastructure, both cited by the Ministry of Digital Transformation in May 2026."
       },
       "source_ids": [
         "mk-dzr-ai-audit",
@@ -14975,7 +14975,7 @@
           "rs-tanjug-primary-proposal"
         ],
         "governance_note": "The government directly records adoption of the AI Development Strategy 2025-2030. This supports national policy setup; the page does not itself establish the research institute mandate.",
-        "why_none": "We found no Serbian body tasked with testing AI models. The government adopted an Artificial Intelligence Development Strategy for 2025 to 2030 in January 2025."
+        "why_none": "We found no Serbian body tasked with testing advanced AI models. What we did find: an Artificial Intelligence Development Strategy for 2025 to 2030 (adopted by the government, January 2025)."
       },
       "source_ids": [
         "rs-tanjug-primary-proposal",
@@ -15113,7 +15113,7 @@
           "ru-decree-490"
         ],
         "governance_note": "Presidential Decree No. 490, in the version of February 2024, approves the national AI strategy to 2030; the decree text names no body to evaluate advanced models.",
-        "why_none": "We found no Russian body tasked with testing AI models. The President approved a National Strategy for the Development of Artificial Intelligence to 2030 by decree in 2019 and amended the decree in 2024."
+        "why_none": "We found no Russian body tasked with testing advanced AI models. What we did find: a National Strategy for the Development of Artificial Intelligence to 2030 (approved by the President by decree, 2019, with the decree amended in 2024)."
       },
       "source_ids": [
         "ru-law-243fz",
@@ -15253,7 +15253,7 @@
           "sm-cgg-ai-arengo-2024"
         ],
         "governance_note": "A December 2024 record of the Great and General Council says the government is studying AI with the University of San Marino, including investment in the sector, and calls this an ongoing study of whether to use the technology. It names no body to evaluate advanced models. No later government act on AI was found.",
-        "why_none": "We found no San Marino body tasked with testing AI models. The government is studying AI with the University of San Marino, including investment in the sector, after an approved 2023 citizens' petition called for AI regulation."
+        "why_none": "We found no body in San Marino tasked with testing advanced AI models. What we did find: a government study of AI with the University of San Marino, including investment in the sector (under way), and a citizens' petition calling for AI regulation (approved 2023)."
       },
       "source_ids": [
         "sm-gov-home",
@@ -15370,7 +15370,7 @@
           "tj-recheck2-strategy-2040"
         ],
         "governance_note": "The national AI strategy's institutional, coordination and standards provisions were retrieved; the teaching institute and regional centre are not established as evaluators of advanced models.",
-        "why_none": "We found no Tajik body tasked with testing AI models. The government adopted a Strategy for the Development of Artificial Intelligence to 2040 in 2022, which plans a Law on Artificial Intelligence and an Artificial Intelligence Council."
+        "why_none": "We found no Tajik body tasked with testing advanced AI models. What we did find: a Strategy for the Development of Artificial Intelligence to 2040 (adopted by the government, 2022), which plans a Law on Artificial Intelligence and an Artificial Intelligence Council."
       },
       "source_ids": [
         "tj-president-home",
@@ -15500,7 +15500,7 @@
           "r4-tm-ai-legal-framework"
         ],
         "governance_note": "The existing UNDP account describes draft national AI-strategy consultation. The newly retrieved state-agency release records presidential approval of work on AI-use rules, government responsibilities, standards and technical regulations. Neither retrieved account specifies a national institute evaluating advanced models for capabilities or behaviour risks.",
-        "why_none": "We found no Turkmen body tasked with testing AI models. In January 2026 the President approved plans for AI rules and national standards, and in May 2026 the Ministry of Communications and UNDP held a workshop on the key findings of a draft National AI Strategy."
+        "why_none": "We found no Turkmen body tasked with testing advanced AI models. What we did find: planned AI rules and national standards (plans approved by the President, January 2026) and a draft National AI Strategy (key findings discussed at a workshop of the Ministry of Communications and UNDP, May 2026)."
       },
       "source_ids": [
         "tm-recheck2-ai-centre-plan",
@@ -15849,7 +15849,7 @@
           "ua-rada-ai-law"
         ],
         "governance_note": "The parliamentary account describes proposed digital-regulator powers and AI market supervision. A separate historical advocacy statement is not an official current absence finding.",
-        "why_none": "We found no Ukrainian body tasked with testing AI models. A working group on AI regulation is drafting a law in 2026 that takes the EU AI Act into account and would give a digital regulator market supervision of general-purpose AI models."
+        "why_none": "We found no Ukrainian body tasked with testing advanced AI models. What we did find: a draft law (in preparation in 2026 by a working group on AI regulation), which takes the EU AI Act into account and would give a digital regulator market supervision of general-purpose AI models."
       },
       "source_ids": [
         "ua-rada-ai-law",
@@ -15956,7 +15956,7 @@
           "uz-up189"
         ],
         "governance_note": "The presidential decree assigns AI and digital-economy development responsibilities to the ministry's centre, rather than an identified institute to evaluate advanced models.",
-        "why_none": "We found no Uzbek body tasked with testing AI models. A presidential decree of October 2025 provides $100 million from 2026, mostly as an interest-free loan, for AI infrastructure, projects and training, under the Strategy for the Development of AI Technologies to 2030."
+        "why_none": "We found no Uzbek body tasked with testing advanced AI models. What we did find: a presidential decree (October 2025) providing $100 million from 2026, mostly as an interest-free loan, for AI infrastructure, projects and training, under the Strategy for the Development of AI Technologies to 2030."
       },
       "source_ids": [
         "uz-pp358",
@@ -16194,7 +16194,7 @@
           "negative-second-ar-2026"
         ],
         "governance_note": "SIGEN's official guidance describes internal controls for AI implementation across the national public sector, a substantive governance framework rather than a testing institute.",
-        "why_none": "We found no Argentine body tasked with testing AI models. The Comptroller General's Office published an AI controls guide in 2026, which sets a risk-based internal control framework for AI across the national public sector."
+        "why_none": "We found no Argentine body tasked with testing advanced AI models. What we did find: an AI controls guide (published by the Comptroller General's Office, 2026), which sets a risk-based internal control framework for AI across the national public sector."
       },
       "source_ids": [
         "negative-second-ar-2026",
@@ -16404,7 +16404,7 @@
           "bo-agetic-boletin-2026-06"
         ],
         "governance_note": "AGETIC's bulletin describes public-sector AI work and national policy development; the material reviewed does not establish a qualifying evaluation institute.",
-        "why_none": "We found no Bolivian body tasked with testing AI models. The Ministry of the Presidency and the e-government agency AGETIC presented a Digital Nation vision and principles of ethical sovereignty in AI at the Third Ministerial Summit on AI Ethics in June 2026."
+        "why_none": "We found no Bolivian body tasked with testing advanced AI models. What we did find: a Digital Nation vision and principles of ethical sovereignty in AI (both presented by the Ministry of the Presidency and the e-government agency AGETIC at the Third Ministerial Summit on AI Ethics, June 2026)."
       },
       "source_ids": [
         "bo-agetic-boletin-2026-06",
@@ -16586,7 +16586,7 @@
           "br-r6-executive-bill"
         ],
         "governance_note": "Portuguese and English PBIA texts confirm a broad risk-research and audit-support centre, while the scope covering advanced models remains unresolved. Government bill 6237/2025 would assign regulatory and advisory roles, including compliance audits. Neither text establishes a qualifying national model-evaluation designation. The independent AISO report is not treated as a government-appointed inquiry.",
-        "why_none": "We found no Brazilian body tasked with testing AI models. The government's Brazilian AI Plan foresees R$ 23 billion of investment to 2028 and a national centre for research on AI risks, security and transparency, and in 2025 the executive proposed a national AI regulation system."
+        "why_none": "We found no Brazilian body tasked with testing advanced AI models. What we did find: a Brazilian AI Plan, which foresees R$ 23 billion of investment to 2028 and a national centre for research on AI risks, security and transparency, and a national AI regulation system (proposed by the executive, 2025)."
       },
       "source_ids": [
         "br-pbia",
@@ -16746,7 +16746,7 @@
           "bs-opm-throne-2026"
         ],
         "governance_note": "The government's Speech from the Throne of May 2026 says it will introduce an Artificial Intelligence Governance Act providing for a National AI Commission and setting out ethical safeguards for AI. No evaluation remit for advanced models is described.",
-        "why_none": "We found no Bahamian body tasked with testing AI models. The government said in its May 2026 Speech from the Throne that it will introduce an Artificial Intelligence Governance Act to establish a National AI Commission and set ethical safeguards for AI."
+        "why_none": "We found no Bahamian body tasked with testing advanced AI models. What we did find: an Artificial Intelligence Governance Act (to be introduced, according to the government's May 2026 Speech from the Throne), which would establish a National AI Commission and set ethical safeguards for AI."
       },
       "source_ids": [
         "bs-opm-throne-2026",
@@ -16886,7 +16886,7 @@
           "negative-second-bz-2026"
         ],
         "governance_note": "The government's July 2026 press release says Belize intends to advance the development of a national AI policy for innovation, digital transformation and economic competitiveness, with the Ministry of Economic Transformation engaging development partners. The e-governance portal records regional dialogue on ethical AI frameworks. Neither describes a body to evaluate advanced models.",
-        "why_none": "We found no Belizean body tasked with testing AI models. The government said in July 2026 that it intends to develop a national AI policy, and a minister advocated for Belize to host a proposed regional AI hub for Central America."
+        "why_none": "We found no Belizean body tasked with testing advanced AI models. What we did find: a national AI policy (intended, according to the government in July 2026) and a proposed regional AI hub for Central America, which a minister advocated Belize should host."
       },
       "source_ids": [
         "bz-pr172-cabei",
@@ -16994,7 +16994,7 @@
           "cl-senado-bill"
         ],
         "governance_note": "The Senate account describes proposed AI regulation and enforcement responsibilities for the data-protection agency; legislative proposals remain distinct from enacted governance.",
-        "why_none": "We found no Chilean body tasked with testing AI models. In October 2025 the Senate was examining an AI bill partly based on a government proposal."
+        "why_none": "We found no Chilean body tasked with testing advanced AI models. What we did find: an AI bill (before the Senate for its second stage as of October 2025), which began as a parliamentary motion and a government bill."
       },
       "source_ids": [
         "cl-senado-bill",
@@ -17111,7 +17111,7 @@
           "negative-second-co-2026"
         ],
         "governance_note": "MinTIC's published AI security and privacy guidelines define technical, organisational and regulatory controls for AI systems.",
-        "why_none": "We found no Colombian body tasked with testing AI models. The Ministry of Information and Communications Technologies has published security and privacy guidelines for AI systems in public bodies, in line with the 2025 national AI policy."
+        "why_none": "We found no Colombian body tasked with testing advanced AI models. What we did find: security and privacy guidelines for AI systems in public bodies (published by the Ministry of Information and Communications Technologies) and a national AI policy (2025), with which the guidelines are in line."
       },
       "source_ids": [
         "co-camara-pl025",
@@ -17214,7 +17214,7 @@
           "negative-second-cr-2026"
         ],
         "governance_note": "MICITT's launch account describes the National AI Strategy 2024-2027, responsible-use principles and implementation priorities.",
-        "why_none": "We found no Costa Rican body tasked with testing AI models. The science and technology ministry launched a National AI Strategy for 2024 to 2027 in October 2024, which plans a regulatory framework for AI and a National Centre of Excellence in AI."
+        "why_none": "We found no Costa Rican body tasked with testing advanced AI models. What we did find: a National AI Strategy for 2024 to 2027 (launched by the science and technology ministry, October 2024), which plans a regulatory framework for AI and a National Centre of Excellence in AI."
       },
       "source_ids": [
         "negative-second-cr-2026",
@@ -17309,7 +17309,7 @@
           "negative-second-cu-2026"
         ],
         "governance_note": "UNESCO's national readiness assessment identifies the Ministry of Communications as lead for the National AI Strategy launched in 2024 and describes the existing legal framework and governance gaps. Its recommended multisectoral structures are not treated as existing bodies. The substantive Spanish text was retrieved through the saved reader-proxy copy after direct retrieval failed.",
-        "why_none": "We found no Cuban body tasked with testing AI models. The Ministry of Communications has led the drafting of a National AI Strategy, launched in 2024, and the government updated its rules with a Personal Data Protection Law in 2023."
+        "why_none": "We found no Cuban body tasked with testing advanced AI models. What we did find: a National AI Strategy (launched in 2024, with drafting led by the Ministry of Communications) and a Personal Data Protection Law (2023), with which the government updated its rules."
       },
       "source_ids": [
         "cu-oecd-estrategia-ia",
@@ -17553,7 +17553,7 @@
           "do-senado-fusion-2026"
         ],
         "governance_note": "The Senate describes merging proposed AI-regulation initiatives. This establishes legislative development, not an institution to evaluate advanced models.",
-        "why_none": "We found no body in the Dominican Republic tasked with testing AI models. A Senate committee agreed in September 2026 to merge two senators' bills into a single bill setting a legal framework for the development, deployment and oversight of AI systems."
+        "why_none": "We found no body in the Dominican Republic tasked with testing advanced AI models. What we did find: two senators' bills setting a legal framework for the development, deployment and oversight of AI systems (which a Senate committee agreed in September 2026 to merge into a single bill)."
       },
       "source_ids": [
         "do-enia-pdf",
@@ -17669,7 +17669,7 @@
           "ec-an-2026-09-30-education"
         ],
         "governance_note": "The National Assembly reports archiving the AI-regulation bill. This is primary evidence about the legislative governance process, not a denial of an institute.",
-        "why_none": "We found no Ecuadorian body tasked with testing AI models. The telecommunications minister presented a Strategy for the Ethical and Responsible Development and Use of AI in March 2026, and a National Assembly committee has taken up a bill on AI development, ethical use and governance."
+        "why_none": "We found no Ecuadorian body tasked with testing advanced AI models. What we did find: a Strategy for the Ethical and Responsible Development and Use of AI (presented by the telecommunications minister, March 2026) and a bill on AI development, ethical use and governance (taken up by a National Assembly committee)."
       },
       "source_ids": [
         "ec-an-bill-98762",
@@ -17796,7 +17796,7 @@
           "gd-gazette-26-2026"
         ],
         "governance_note": "The Government Gazette of 5 June 2026 designates a Minister for Digital Transformation whose responsibilities include AI policy, embedded across sectors as part of the digital transformation framework, alongside cybersecurity. It assigns no body the evaluation of advanced models.",
-        "why_none": "We found no Grenadian body tasked with testing AI models. In June 2026 the government appointed a Minister for Digital Transformation whose portfolio includes AI policy."
+        "why_none": "We found no Grenadian body tasked with testing advanced AI models. What we did find: a Minister for Digital Transformation (appointed June 2026) whose portfolio includes AI policy."
       },
       "source_ids": [
         "gd-gov-ict",
@@ -17895,7 +17895,7 @@
           "gt-undp-aila-primary-proposal"
         ],
         "governance_note": "GAE's government account describes a multisector AI-policy dialogue with UNDP support and UNDP's presentation of the AI Landscape Assessment.",
-        "why_none": "We found no Guatemalan body tasked with testing AI models. The Presidential Commission for Open and Electronic Government is working towards a national AI framework, and a multisector dialogue on AI was held with UNDP support in September 2025."
+        "why_none": "We found no Guatemalan body tasked with testing advanced AI models. What we did find: a national AI framework (being worked towards by the Presidential Commission for Open and Electronic Government) and a multisector dialogue on AI (held with UNDP support, September 2025)."
       },
       "source_ids": [
         "gt-undp-aila-primary-proposal",
@@ -18406,7 +18406,7 @@
           "jm-jis-draft-policy"
         ],
         "governance_note": "The Prime Minister's Office and government information service describe the National AI Task Force's policy and legislative deliverables, including a draft policy due in November 2026.",
-        "why_none": "We found no Jamaican body tasked with testing AI models. The Office of the Prime Minister convened a reconstituted National AI Task Force in February 2026, charged with a draft national AI policy by November 2026 and a draft legislative framework within 12 months."
+        "why_none": "We found no Jamaican body tasked with testing advanced AI models. What we did find: a reconstituted National AI Task Force (convened by the Office of the Prime Minister, February 2026), charged with a draft national AI policy by November 2026 and a draft legislative framework within 12 months."
       },
       "source_ids": [
         "jm-opm-task-force",
@@ -18859,7 +18859,7 @@
           "mx-r6-sil-followup"
         ],
         "governance_note": "Primary bill provisions and the official legislative follow-up establish the proposed algorithmic audit platform, which the bill lists as pending in committee. The platform's evaluation concerns equity, parity and explainability metrics, and the reviewed provisions do not establish a remit covering capabilities or behaviour risks of advanced models. The preserved ATDT page describes the government's AI programme of AI solutions for public problems; some later official pages could not be retrieved.",
-        "why_none": "We found no Mexican body tasked with testing AI models. The Digital Transformation and Telecommunications Agency offers AI certifications through a Public AI Training Centre and plans the Coatlicue supercomputer, and deputies presented a bill in April 2025 to create a National AI Council."
+        "why_none": "We found no Mexican body tasked with testing advanced AI models. What we did find: a Public AI Training Centre through which the Digital Transformation and Telecommunications Agency offers AI certifications, a Coatlicue supercomputer planned by the Agency, and a bill to create a National AI Council (presented by deputies, April 2025)."
       },
       "source_ids": [
         "mx-atdt-plan",
