@@ -93,7 +93,7 @@ const statePage=(j,card,m)=>({head:'<div class="state-head" id="'+card.id+'"><p 
   status:LABEL[j.status], stop:statusSwatch(j.status).outerHTML, correctionHref:correctionLink(j,m).href});
 const findingText=j=>j.summary, firstSentence=s=>s.split('. ')[0]+'.', nonbreakingDates=s=>s;
 const recordSources=r=>r?r.source_ids || []:[], citations=()=>()=>el('span'), fieldCitations=()=>[], citeTarget=n=>n;
-const nonIdentifiedBodies=()=>[], howWeChecked=()=>null, factClaims=()=>[], statusNote=()=>null;
+const nonIdentifiedBodies=()=>[], howWeChecked=()=>null, factClaims=()=>[], statusNote=()=>null, pageLink=(j,cls)=>{const a=el('a',cls,j.name+' page →');a.href=j.page_path;a.setAttribute('aria-label',j.name+' page');return a;};
 const foldClose=card=>card.appendChild(el('button','fold-close','Close'));
 const stateDownload=()=>el('a','state-dl','JSON'), sourceList=()=>el('ol',null,'Source');
 const separated=parts=>{const n=el('span');n.append(...parts);return n;};
@@ -214,8 +214,7 @@ def test_state_page_metadata_and_links(published_state, page_parts, with_institu
     assert soup.select_one("nav.state-nav .state-navname").get_text() == record["name"]
     for section in soup.select("main section.state-section"):
         assert soup.find(id=section["aria-labelledby"]).name == "h2"
-    crumbs = soup.select_one("header .state-crumbs")
-    assert crumbs.get_text(" ", strip=True) == "States / " + record["name"] and crumbs.a["href"] == ("../index.html#europe" if with_institute else back)
+    assert not soup.select(".state-crumbs")  # the header's title and the foot link lead back
     assert soup.select_one("header .state-head#c-gb > .state-status").get_text() == status
     wordmark_url = BeautifulSoup(WORDMARK_HTML, "html.parser").a["href"]
     assert [a["href"] for a in soup.select("header .topbar a.wordmark, footer a.wordmark")] == [wordmark_url, wordmark_url]
@@ -355,12 +354,12 @@ def test_card_page_links_and_plain_state_record(published_state, status, sources
     assert own.select_one("article.card")
     assert not own.select("h4.name, .top, .state-record-heading, [aria-labelledby]")
     assert not own.select("#c-gb-name, #c-gb-status")
-    open_links = long.find_all("a", string="Open page")
-    assert not own.find_all("a", string="Open page")
+    open_links = long.find_all("a", string=record["name"] + " page →")
+    assert not own.find_all("a", string=record["name"] + " page →")
     if status == "none_identified":
         assert not long.select("summary a")  # a folded card's head is its fold control: its one page link sits in the fold
         after = [a.get_text() for a in long.select(".source-after a")]
-        assert open_links == long.select('details.card > p.card-page > a[aria-label="Open page for ' + record["name"] + '"]') and len(open_links) == 1
+        assert open_links == long.select('details.card > p.card-page > a[aria-label="' + record["name"] + ' page"]') and len(open_links) == 1
         assert long.select_one("p.card-page").find_previous_sibling().name in ("p", "div") and not long.select(".how ~ p.card-page, .foot a.standalone")
         assert after[-1] == "Suggest a correction" or "Suggest a correction" not in after  # the correction link stays last (its hit area)
         assert bool(long.select_one("details.srcs .source-after")) == sources
@@ -371,7 +370,7 @@ def test_card_page_links_and_plain_state_record(published_state, status, sources
         assert not own.select("a.state-dl")
         open_link, = open_links
         assert open_link["href"] == path
-        assert open_link["aria-label"] == "Open page for " + record["name"]
+        assert open_link["aria-label"] == record["name"] + " page"
         assert not open_link.has_attr("title") and not open_link.has_attr("data-tip")
         assert open_link.find_next_sibling() is long.select_one(".top > a.state-dl")
         assert long.select_one("h4.name a").get_text() == record["name"]

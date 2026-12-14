@@ -32,8 +32,6 @@ STATE_SAMPLE = ("GB", "DE", "PL", "GH")
 
 STATE_STYLE = """
 /* This block is the state pages' only own style. */
-.state-page .state-crumbs { font: var(--type-meta); color: var(--muted); margin: 0 0 var(--sp-3); }
-.state-page .state-crumbs a { color: inherit; }
 .state-page .state-name { margin: 0 0 var(--sp-3); scroll-margin-top: 100vh; } /* "back to top" shows the page from its first line */
 .state-page .state-name > .sw { width: .26em; height: .26em; margin-left: .06em; vertical-align: baseline; } /* the status mark closes the name like a full stop */
 .state-page .state-status { font: var(--type-label); margin: 0; }
@@ -172,7 +170,6 @@ def render_state_page(published: dict, record_id: str, rendered: dict, site_sour
     back = DEPTH + "index.html#" + (f"c-{code}" if has_card(record) else f"w-{code}")
     back_text = html.escape(record["name"]) + (" on the main page" if has_card(record) else " in the table of all states")
     api = DEPTH + f"{api_root(published)}/jurisdictions/{record_id}.json"
-    states = DEPTH + "index.html#" + ("europe" if has_card(record) and record.get("europe_scope") else "world" if has_card(record) else f"w-{code}")
     name = html.escape(record["name"])
     doi = "https://doi.org/" + dataset["doi"] if dataset.get("doi") else ""
     page_url = PUBLIC_URL + path
@@ -211,7 +208,7 @@ def render_state_page(published: dict, record_id: str, rendered: dict, site_sour
         + '<nav class="secnav gutter" aria-label="Site"><div class="measure">'
         f'<a href="{html.escape(back, quote=True)}" class="navtitle" aria-label="Back to the tracker"><span class="long">AI Security Institutes</span><span class="short">AISIs</span></a>'
         '<button type="button" class="btn ico i-theme theme-toggle" id="theme-toggle" aria-label="Theme: follows system"></button></div></nav>'
-        f'<div class="panel gutter"><div class="measure"><p class="state-crumbs"><a href="{html.escape(states, quote=True)}">States</a> <span aria-hidden="true">/</span> {name}</p>'
+        f'<div class="panel gutter"><div class="measure">'
         f'<h1 id="{heading_id}" class="state-name" tabindex="-1">{name}<span class="vh">: {html.escape(rendered["status"])}</span>{rendered["stop"]}</h1>'
         + fix_depth(rendered["head"], page_ids)
         + '</div></div></header>'

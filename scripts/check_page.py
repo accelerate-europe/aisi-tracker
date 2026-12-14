@@ -8234,11 +8234,11 @@ def check_first_screen(page, data: dict, theme_invariant: bool = True) -> list[s
         return errors + [f"search: 'ger' then Enter opened {page.locator('#record-name').text_content()!r}, not Germany; later first-screen steps skipped"]
     de = next(j for j in data["jurisdictions"] if j["name"] == "Germany")
     link = page.locator("#record .record-more")
-    if not (link.text_content() or "").strip() or link.get_attribute("href") != f"#c-{de['id'].lower()}":
+    if (link.text_content() or "").strip() != "Card below ↓" or link.get_attribute("href") != f"#c-{de['id'].lower()}":
         errors.append(f"record: Germany's link down reads {link.text_content()!r} to {link.get_attribute('href')!r}")
     own = page.locator("#record .record-links > a.record-page")
-    if own.count() != 1 or own.get_attribute("href") != state_page(de["id"]):
-        errors.append(f"record: Germany's record needs one link to its own page, {state_page(de['id'])}")
+    if own.count() != 1 or own.get_attribute("href") != state_page(de["id"]) or (own.text_content() or "").strip() != "Germany page →":
+        errors.append(f"record: Germany's record needs one link to its own page, {state_page(de['id'])}, named 'Germany page →'")
     # Principle Record: one to three rows of known values in priority order, Form first, no Institute row (the heading names it);
     # Germany has unknowns to leave out.
     shown = page.evaluate("""() => { const r = document.getElementById('record');
@@ -8266,8 +8266,8 @@ def check_first_screen(page, data: dict, theme_invariant: bool = True) -> list[s
     box.fill(nocard["name"])
     box.press("Enter")
     more = page.locator("#record .record-more")
-    if not (more.text_content() or "").strip():
-        errors.append(f"record: {nocard['id']} (no card) offers {more.text_content()!r}")
+    if (more.text_content() or "").strip() != "Table row below ↓" or (page.locator("#record .record-links > a.record-page").text_content() or "").strip() != f"{nocard['name']} page →":
+        errors.append(f"record: {nocard['id']} (no card) offers {more.text_content()!r}, not 'Table row below ↓' and its page link")
     more.click()
     page.wait_for_timeout(100)
     if not page.locator(f'#world-rows tr[data-j="{nocard["id"]}"]').is_visible() or not page.evaluate("() => { const r = document.querySelector('#world-scroll').getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }"):
@@ -9049,8 +9049,8 @@ def check_leadership_rows(html, data: dict) -> list[str]:
                         for mark in name.select(".cites"):
                             mark.decompose()
                         names.append(" ".join(name.get_text().split()).removesuffix(","))  # a list comma sits before the citation
-                    how = clone.select_one(".phow")
-                    folded.append((names, " ".join(how.get_text().split()) if how else ""))
+                    # A sentence that carries its own citation is split by the citation glue, which keeps its last word with the marker.
+                    folded.append((names, " ".join("".join(how.get_text() for how in clone.select(".phow")).split())))
                 grouped = {}
                 for name, how, source_ids in hows:
                     grouped.setdefault(how, []).append((name, source_ids))
@@ -9161,6 +9161,25 @@ def status_note_fault(scope, record: dict, where: str) -> str | None:
     if len(note.split()) > STATUS_NOTE_WORDS:
         return f"the status note has {len(note.split())} words, over the limit of {STATUS_NOTE_WORDS}"
     return None
+
+
+def finding_repeat_fault(row, record: dict) -> str | None:
+    """Owner, 14 Dec 2026: a Finding row sits under the status line, so it never opens with the status again."""
+    text = " ".join(row.select_one(".v").get_text().split())
+    # None identified in words ("No qualifying institute identified. ...", "... confirmed; ..."): allowed only as the whole finding.
+    if text.startswith(STATUS_LABELS[record["status"]] + " ") or record["status"] == "none_identified" and re.match(r"No qualifying[^.;]*[.;]\s*\S", text):
+        return f"the finding repeats the status above it: {text[:60]!r}"
+    return None
+
+
+def finding_rows(scope) -> list:
+    return [row for row in scope.select(".row") if (key := row.select_one(":scope > .k")) and key.get_text(strip=True) == "Finding"]
+
+
+def check_finding_repeats(html: str, data: dict) -> list[str]:
+    soup = BeautifulSoup(html, "html.parser")
+    cards = ((j, soup.find(id=f"c-{j['id'].lower()}")) for j in data["jurisdictions"])
+    return [f"{j['id']}: {fault}" for j, card in cards if card is not None for row in finding_rows(card) if (fault := finding_repeat_fault(row, j))]
 
 
 def check_status_notes(html: str, data: dict) -> list[str]:
@@ -15270,6 +15289,13 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         def problem(message):
             page_errors.append(f"{name}: {message}")
 
+        for row in finding_rows(soup):
+            if fault := finding_repeat_fault(row, record):
+                problem(fault)
+        for row in soup.select(".row:has(> .k):has(> .v)"):  # the same class: a value that opens with its own label
+            key, value = (" ".join(row.select_one(f":scope > .{part}").get_text().split()) for part in "kv")
+            if key and value.lower().startswith(key.lower() + " "):
+                problem(f"the {key} row's value opens with its label again: {value[:60]!r}")
         if fault := status_note_fault(soup.select_one("header .state-head"), record, "the page's head"):
             problem(fault)
         elif len(soup.select(".status-note")) != bool(record.get("status_note")):
@@ -15374,6 +15400,8 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         else:
             if not links[0].has_attr("download") or target(links[3].get("href")) != dist / "method.html":
                 problem("link line must download the record and link to the full method")
+        if soup.select(".state-crumbs"):
+            problem("a state page has no breadcrumb: the header's title and the foot link lead back (owner, 14 Dec 2026)")
         back_links = soup.select("a.navtitle") + [a for a in links if a.get_text(strip=True) == back_text]
         if len(back_links) != 2 or any(target(a.get("href")) != dist / "index.html" or urlsplit(a.get("href", "")).fragment not in anchors & {back_anchor} for a in back_links):
             problem(f"back links must resolve to index.html with an existing #{back_anchor}")
@@ -15551,7 +15579,7 @@ def main(dist: Path = ROOT / "dist", screenshots: Path | None = None, capture: P
             return write_shard(chrome, dist, data, shard, results, jobs, quarantine)
         skip_static = skip_static or merge_only
         html, base_url = ("", None) if skip_static else render(chrome, dist)
-        errors = [] if skip_static else check_method_pages(html, data, dist) + check_dom(html, data, dist, base_url) + check_agent_files(dist) + check_static_page(dist, data) + check_hydrated(html) + check_archive_links(html, data) + check_reread_lines(html, data) + check_status_notes(html, data) + check_launch_assets(dist) + check_state_pages(dist, data) + check_page_data(dist, data) + check_budget_ratio_downloads(dist, data) + check_state_downloads(dist, data) + check_state_download_buttons(html, dist, data)
+        errors = [] if skip_static else check_method_pages(html, data, dist) + check_dom(html, data, dist, base_url) + check_agent_files(dist) + check_static_page(dist, data) + check_hydrated(html) + check_archive_links(html, data) + check_reread_lines(html, data) + check_status_notes(html, data) + check_finding_repeats(html, data) + check_launch_assets(dist) + check_state_pages(dist, data) + check_page_data(dist, data) + check_budget_ratio_downloads(dist, data) + check_state_downloads(dist, data) + check_state_download_buttons(html, dist, data)
         if not errors and not static_only:
             errors.extend(check_merged(dist, data, merge, timings) if merge else check_browser(chrome, dist, data, screenshots, jobs, timings, only, quarantine, job_limit(deadline)))
     except JobsNotRun:

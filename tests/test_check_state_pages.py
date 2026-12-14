@@ -134,6 +134,27 @@ def test_a_none_identified_page_answers_why(built_state, answer, passes):
         assert not any("Why none" in e for e in check_page.check_state_pages(dist, data))
 
 
+def test_a_finding_never_repeats_the_status_above_it(built_state):
+    dist, data, path = built_state
+    record = data["jurisdictions"][0]
+    row = '<div class="row"><div class="k">Finding</div><div class="v">{}</div></div>'
+    said = check_page.STATUS_LABELS[record["status"]]
+    card = '<article id="c-gb">' + row.format(said + " 1 June 2026: Cabinet confirms an exploration.") + "</article>"
+    assert check_page.check_finding_repeats(card, data) == [f"GB: the finding repeats the status above it: '{said} 1 June 2026: Cabinet confirms an exploration.'"]
+    assert check_page.check_finding_repeats(card.replace(said + " 1 June 2026: ", ""), data) == []
+    none = dict(record, status="none_identified")
+
+    def opened(text):
+        return check_page.finding_repeat_fault(BeautifulSoup(row.format(text), "html.parser").div, none)
+
+    assert opened("No qualifying institute identified. NASK describes research.") and opened("No qualifying designation confirmed; the bill is pending.")
+    assert opened("No qualifying institute identified as of October 2026.") is None and opened("NASK describes research.") is None
+    path.write_text(path.read_text(encoding="utf-8").replace('<div class="state-key">', '<div class="state-key">' + row.format(said + " 1 June 2026: Cabinet confirms."), 1), encoding="utf-8")
+    assert any("repeats the status" in e for e in check_page.check_state_pages(dist, data))
+    path.write_text(path.read_text(encoding="utf-8").replace(row.format(said + " 1 June 2026: Cabinet confirms."), row.format("Cabinet confirms.").replace("Finding", "Testing").replace("Cabinet", "Testing planned; cabinet")), encoding="utf-8")
+    assert any("the Testing row's value opens with its label again" in e for e in check_page.check_state_pages(dist, data))
+
+
 def test_a_status_note_is_drawn_wherever_it_is_set(built_state):
     dist, data, path = built_state
     note = "Parliament has voted funds; the cabinet has not decided."

@@ -63,7 +63,7 @@ def test_method_dates_preserve_day_and_month_precision_without_breaking():
 @pytest.mark.skipif(shutil.which("node") is None, reason="node is not installed")
 def test_finding_text_strips_the_dated_and_the_legacy_opener():
     """findingText drops the status-in-words opener, with or without the generated scope (claims-1.1, pattern 1)."""
-    source = re.search(r"  var NONE_OPENING = .*\n  function findingText\(j\) .*", PAGE.read_text()).group()
+    source = re.search(r"  var NONE_OPENING = .*\n  var STATUS_OPENING = .*\n  function findingText\(j\) .*", PAGE.read_text()).group()
     cases = [
         ("No qualifying institute identified as of October 2026. Closest body: Centre.", "Closest body: Centre."),
         ("No qualifying institute identified as of October 2026.", "No qualifying institute identified as of October 2026."),
@@ -80,3 +80,15 @@ def test_finding_text_strips_the_dated_and_the_legacy_opener():
     result = subprocess.run(["node", "-e", script], capture_output=True, text=True)
     assert result.returncode == 0, result.stderr
     assert json.loads(result.stdout) == [expected for _, expected in cases] + ["No qualifying institute identified as of October 2026. X."]
+    # The generated status opener ("Exploring 1 June 2026: ") goes where it is the record's own status; anything else stays.
+    said = [
+        ("exploring", "Exploring 1 June 2026: Cabinet confirms an exploration.", "Cabinet confirms an exploration."),
+        ("planned", "Planned September 2026: Plan commits to an institute.", "Plan commits to an institute."),
+        ("proposed", "Proposed 2026: budget proposes funds.", "Budget proposes funds."),
+        ("planned", "Exploring 1 June 2026: Cabinet confirms an exploration.", "Exploring 1 June 2026: Cabinet confirms an exploration."),
+        ("planned", "Planned institutes are listed in the strategy.", "Planned institutes are listed in the strategy."),
+    ]
+    script = source + "; console.log(JSON.stringify(" + json.dumps([[s, t] for s, t, _ in said]) + ".map(function (c) { return findingText({status: c[0], summary: c[1]}); })));"
+    result = subprocess.run(["node", "-e", script], capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr
+    assert json.loads(result.stdout) == [expected for _, _, expected in said]
