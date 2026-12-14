@@ -63,7 +63,7 @@ def test_method_dates_preserve_day_and_month_precision_without_breaking():
 @pytest.mark.skipif(shutil.which("node") is None, reason="node is not installed")
 def test_finding_text_strips_the_dated_and_the_legacy_opener():
     """findingText drops the status-in-words opener, with or without the generated scope (claims-1.1, pattern 1)."""
-    source = re.search(r"  function findingText\(j\) .*", PAGE.read_text()).group()
+    source = re.search(r"  var NONE_OPENING = .*\n  function findingText\(j\) .*", PAGE.read_text()).group()
     cases = [
         ("No qualifying institute identified as of October 2026. Closest body: Centre.", "Closest body: Centre."),
         ("No qualifying institute identified as of October 2026.", "No qualifying institute identified as of October 2026."),

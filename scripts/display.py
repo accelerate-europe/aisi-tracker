@@ -1526,7 +1526,7 @@ def derive_display(published_data):
 
 # "check" lists what a record's check keeps; functions carries the coding date the Functions note prints. "top" lists
 # the top-level keys left out, and "changelog" what each entry of dataset.display.changelog and latest_change loses.
-PAGE_DATA_DROPPED = {"check": ("last_checked", "last_checked_basis", "method", "functions", "why_none"), "sources": ("snapshot", "access_note"), "records": (),
+PAGE_DATA_DROPPED = {"check": ("last_checked", "last_checked_basis", "method", "functions", "why_none", "governance_source_ids"), "sources": ("snapshot", "access_note"), "records": (),
                      "top": ("changelog",), "changelog": ("changes",)}
 
 
@@ -1559,9 +1559,8 @@ def page_data(published: dict, build_mark: str | None = None) -> str:
     def shown(record: dict) -> dict:
         kept = {k: v for k, v in record.items() if k not in PAGE_DATA_DROPPED["records"]}
         if "check" in record:
-            kept["check"] = {k: record["check"][k] for k in keep if k in record["check"]}
-            if "why_none" in kept["check"]:  # the reason is cited to the governance sources it rests on
-                kept["check"]["governance_source_ids"] = record["check"]["governance_source_ids"]
+            # governance_source_ids only beside why_none, the reason the page cites to them
+            kept["check"] = {k: record["check"][k] for k in keep if k in record["check"] and (k != "governance_source_ids" or "why_none" in record["check"])}
         return kept
 
     if "institutes" in published:
