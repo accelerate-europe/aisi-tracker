@@ -54,7 +54,7 @@ def built_state(tmp_path):
       <section class="state-section" id="cite-section"><h2>Cite</h2><p class="cite running-text" id="cite">Citation. <a href="https://doi.org/10.5281/zenodo.123456">DOI</a></p>
       <p class="state-actions"><a href="{api}" download>Download this record (JSON)</a>
       <a href="mailto:editor@example.org">Suggest a correction</a>
-      <a href="{back}">See it on the tracker</a><a href="{relative("method.html")}">Full method</a></p></section>
+      <a href="{back}">United Kingdom on the main page</a><a href="{relative("method.html")}">Full method</a></p></section>
       </div></main><footer><div class="foot-id">{SAVED_WORDMARK}<div id="foot"><p>Code: MIT</p></div></div></footer></body></html>''', encoding="utf-8")
     return tmp_path, data, path
 

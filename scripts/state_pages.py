@@ -169,7 +169,7 @@ def render_state_page(published: dict, record_id: str, rendered: dict, site_sour
     description = html.escape(description, quote=True)
     # A state with a card goes back to it; any other to its row in the table of all states (the page shows it there).
     back = DEPTH + "index.html#" + (f"c-{code}" if has_card(record) else f"w-{code}")
-    back_text = "See it on the tracker" if has_card(record) else "See it in the table of all states"
+    back_text = html.escape(record["name"]) + (" on the main page" if has_card(record) else " in the table of all states")
     api = DEPTH + f"{api_root(published)}/jurisdictions/{record_id}.json"
     states = DEPTH + "index.html#" + ("europe" if has_card(record) and record.get("europe_scope") else "world" if has_card(record) else f"w-{code}")
     name = html.escape(record["name"])

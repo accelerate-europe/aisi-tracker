@@ -199,7 +199,7 @@ def test_state_page_metadata_and_links(published_state, page_parts, with_institu
     assert soup.select_one('a[download]')["href"] == api
     # A state without a card goes back to its row in the table of all states, and the link says so.
     back = "../index.html#c-gb" if with_institute else "../index.html#w-gb"
-    back_text = "See it on the tracker" if with_institute else "See it in the table of all states"
+    back_text = record["name"] + (" on the main page" if with_institute else " in the table of all states")
     assert soup.select_one(".navtitle")["href"] == back
     assert soup.find("a", string=back_text)["href"] == back
     assert soup.find("a", string="Full method")["href"] == "../method.html"
@@ -305,7 +305,7 @@ def test_back_link_and_page_data_share_card_rule(published_state, page_parts, ki
     assert "card" not in record and "page_path" not in record
     soup = BeautifulSoup(state_pages.render_state_page(published_state, "GB", render_record(record), SITE_SOURCE, "style.css", **page_parts), "html.parser")
     assert soup.select_one(".navtitle")["href"] == "../index.html#" + anchor
-    assert soup.find("a", string="See it on the tracker" if shown["card"] else "See it in the table of all states")["href"] == "../index.html#" + anchor
+    assert soup.find("a", string=record["name"] + (" on the main page" if shown["card"] else " in the table of all states"))["href"] == "../index.html#" + anchor
 
 
 def test_state_style_fonts_and_print():

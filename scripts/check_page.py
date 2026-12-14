@@ -15292,7 +15292,7 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         links = soup.select("main .state-actions > a")
         # A state with a card goes back to it; any other to its row in the table of all states, and the link says which.
         carded = has_card(record)
-        back_text, back_anchor = ("See it on the tracker", f"c-{code}") if carded else ("See it in the table of all states", f"w-{code}")
+        back_text, back_anchor = (f"{record['name']} on the main page", f"c-{code}") if carded else (f"{record['name']} in the table of all states", f"w-{code}")
         if [a.get_text(strip=True) for a in links] != ["Download this record (JSON)", "Suggest a correction", back_text, "Full method"]:
             problem(f"link line must contain download, Suggest a correction, {back_text}, Full method in order")
         else:
