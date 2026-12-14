@@ -19270,7 +19270,8 @@
         "governance_source_ids": [
           "pe-catalogo-ia"
         ],
-        "governance_note": "The government's national AI catalogue identifies administration by the Presidency's digital-government secretariat; this is limited coordination and adoption evidence."
+        "governance_note": "The government's national AI catalogue identifies administration by the Presidency's digital-government secretariat; this is limited coordination and adoption evidence.",
+        "why_none": "We found no Peruvian body tasked with testing AI models. Congress passed a law promoting the use of AI, the government approved its implementing regulation in 2025 and the Presidency of the Council of Ministers has approved a National AI Strategy for 2026 to 2030."
       },
       "source_ids": [
         "pe-catalogo-ia",
@@ -19370,7 +19371,8 @@
         "governance_source_ids": [
           "py-ip-mitic-cumbre"
         ],
-        "governance_note": "The government's account identifies MITIC's national UNESCO AI-readiness assessment process and policy work."
+        "governance_note": "The government's account identifies MITIC's national UNESCO AI-readiness assessment process and policy work.",
+        "why_none": "We found no Paraguayan body tasked with testing AI models. The ICT ministry has presented a National AI Roadmap that starts with governance and the regulatory framework, and has led a national AI readiness assessment based on UNESCO's methodology."
       },
       "source_ids": [
         "py-ip-mitic-cumbre",
@@ -19476,7 +19478,8 @@
           "r3-sr-ezoti-ai-readiness",
           "sr-devdiscourse-ram-primary-proposal"
         ],
-        "governance_note": "EZOTI's own account announces the forthcoming AI readiness assessment; UNESCO's account describes its national AI-governance assessment process."
+        "governance_note": "EZOTI's own account announces the forthcoming AI readiness assessment; UNESCO's account describes its national AI-governance assessment process.",
+        "why_none": "We found no Surinamese body tasked with testing AI models. The government signed the AI Impact Summit Declaration in February 2026 and in August 2026 began a UNESCO AI readiness assessment meant to guide a national AI strategy."
       },
       "source_ids": [
         "r3-sr-ezoti-ai-readiness",
@@ -19595,7 +19598,8 @@
         "governance_source_ids": [
           "sv-ania-resolucion-2025"
         ],
-        "governance_note": "The retrieved ANIA resolution describes the decentralised National AI Agency and its governance remit, without an identified mandate to evaluate advanced models for their capabilities or behaviour risks."
+        "governance_note": "The retrieved ANIA resolution describes the decentralised National AI Agency and its governance remit, without an identified mandate to evaluate advanced models for their capabilities or behaviour risks.",
+        "why_none": "We found no Salvadoran body tasked with testing AI models. A February 2025 law to promote AI created a National AI Agency, which has issued rules on registering AI systems and on a supervised sandbox."
       },
       "source_ids": [
         "sv-ania-resolucion-2025",
@@ -19693,7 +19697,8 @@
         "governance_source_ids": [
           "tt-uwi-validation"
         ],
-        "governance_note": "UWI's firsthand host account describes the ministry/UNESCO national AI-readiness assessment and the February 2026 validation of findings from January consultations, with named ministry participation and a national governance roadmap. This establishes an organised government assessment process; the roadmap and recommended bodies are not treated as adopted institutions."
+        "governance_note": "UWI's firsthand host account describes the ministry/UNESCO national AI-readiness assessment and the February 2026 validation of findings from January consultations, with named ministry participation and a national governance roadmap. This establishes an organised government assessment process; the roadmap and recommended bodies are not treated as adopted institutions.",
+        "why_none": "We found no body in Trinidad and Tobago tasked with testing AI models. The Ministry of Public Administration and Artificial Intelligence joined UNESCO in a February 2026 workshop validating a national AI readiness assessment, which is shaping a national roadmap for responsible AI."
       },
       "source_ids": [
         "tt-uwi-validation",
@@ -19816,7 +19821,8 @@
         "governance_source_ids": [
           "uy-vidart-2026"
         ],
-        "governance_note": "The government launch account describes the Vidart national AI centre and its research role, rather than an identified mandate to evaluate the safety of advanced models."
+        "governance_note": "The government launch account describes the Vidart national AI centre and its research role, rather than an identified mandate to evaluate the safety of advanced models.",
+        "why_none": "We found no Uruguayan body tasked with testing AI models. Uruguay Innova, the national science secretariat and the digital government agency AGESIC launched the Vidart Institute, a National AI Centre, in September 2026 to coordinate AI research between universities, the state and business."
       },
       "source_ids": [
         "uy-vidart-2026",
@@ -20155,7 +20161,8 @@
           "ve-mincyt-ecosistema-digital",
           "ve-r6-assembly-first-reading"
         ],
-        "governance_note": "The ministry and National Assembly provide primary evidence about the pending AI law and proposed national AI institute. Their descriptions do not establish the required remit covering advanced models. An older unofficial draft contains deployment-related risk assessment, leaving the current mandate unresolved."
+        "governance_note": "The ministry and National Assembly provide primary evidence about the pending AI law and proposed national AI institute. Their descriptions do not establish the required remit covering advanced models. An older unofficial draft contains deployment-related risk assessment, leaving the current mandate unresolved.",
+        "why_none": "We found no Venezuelan body tasked with testing AI models. The National Assembly approved an AI bill at first reading in November 2024, and in May 2026 the science ministry said the bill, then in its second reading, would create a National AI Institute."
       },
       "source_ids": [
         "ve-mincyt-ecosistema-digital",
@@ -20622,7 +20629,8 @@
         "governance_source_ids": [
           "sa-sdaia-ai-page"
         ],
-        "governance_note": "SDAIA's AI page describes the authority as the national reference body for regulating the data and AI sector, with an AI adoption framework, AI ethics principles and a national AI readiness index. It describes no model-evaluation institute."
+        "governance_note": "SDAIA's AI page describes the authority as the national reference body for regulating the data and AI sector, with an AI adoption framework, AI ethics principles and a national AI readiness index. It describes no model-evaluation institute.",
+        "why_none": "We found no Saudi body tasked with testing AI models. The Saudi Data and AI Authority has issued an AI adoption framework and generative AI guidelines and runs a National AI Index of government readiness."
       },
       "source_ids": [
         "sa-gowling-2026",
@@ -20820,7 +20828,8 @@
           "il-r6-national-ai-launch",
           "il-r6-nagel-report"
         ],
-        "governance_note": "Retrieved government programme material identifies the Directorate, applied research institute, regulatory testing and AI cyber-defence work. The Hebrew Nagel report concerns national AI research, compute and coordination. The only evidence for the separately reported AI Security Research Unit is a third-party catalogue entry that supplies no primary citation for the unit; its existence and remit have not been verified in a primary source. This evidence gap keeps confidence low."
+        "governance_note": "Retrieved government programme material identifies the Directorate, applied research institute, regulatory testing and AI cyber-defence work. The Hebrew Nagel report concerns national AI research, compute and coordination. The only evidence for the separately reported AI Security Research Unit is a third-party catalogue entry that supplies no primary citation for the unit; its existence and remit have not been verified in a primary source. This evidence gap keeps confidence low.",
+        "why_none": "We found no Israeli body tasked with testing AI models. The Prime Minister and the National AI Directorate launched a National AI Program in 2026, which plans a National Institute for Impact Driven AI and computing facilities running 100,000 graphics processors."
       },
       "source_ids": [
         "il-globes-2026",
@@ -20987,7 +20996,8 @@
         "governance_source_ids": [
           "qa-cabinet-decision-34-2026"
         ],
-        "governance_note": "Council of Ministers Decision No. 34 of 2026, published in the Official Gazette on 19 October 2026, places a National Centre for Artificial Intelligence under the communications minister. It gives the centre the national AI strategy, AI regulatory and technical frameworks, policies and guidance for responsible and safe use, and mechanisms to measure compliance with them. It does not assign the evaluation or testing of AI models; the tasks of the director's office are left to a later ministerial decision."
+        "governance_note": "Council of Ministers Decision No. 34 of 2026, published in the Official Gazette on 19 October 2026, places a National Centre for Artificial Intelligence under the communications minister. It gives the centre the national AI strategy, AI regulatory and technical frameworks, policies and guidance for responsible and safe use, and mechanisms to measure compliance with them. It does not assign the evaluation or testing of AI models; the tasks of the director's office are left to a later ministerial decision.",
+        "why_none": "We found no Qatari body tasked with testing AI models. The Council of Ministers set up a National Centre for AI in the communications ministry in 2026 to prepare the national AI strategy and AI regulatory frameworks for responsible and safe use."
       },
       "source_ids": [
         "qa-qna-2026",
@@ -21236,7 +21246,8 @@
         "governance_source_ids": [
           "r4-ma-ai-conference-report"
         ],
-        "governance_note": "The ministry's English synthesis report describes governance, ethical oversight, auditing/certification, cybersecurity and applied innovation from the July 2025 national conference. The reviewed sections do not assign evaluation of advanced models for capabilities or behaviour risks to a national institute. This is primary context for the governance roadmap, not a complete verification of later Maroc IA 2030 implementation."
+        "governance_note": "The ministry's English synthesis report describes governance, ethical oversight, auditing/certification, cybersecurity and applied innovation from the July 2025 national conference. The reviewed sections do not assign evaluation of advanced models for capabilities or behaviour risks to a national institute. This is primary context for the governance roadmap, not a complete verification of later Maroc IA 2030 implementation.",
+        "why_none": "We found no Moroccan body tasked with testing AI models. The digital transition ministry held the first National AI Conference in July 2025, which set eight pillars for a national AI roadmap, and the ministry co-signed a memorandum to create the Al Jazari Institute."
       },
       "source_ids": [
         "ma-meatechwatch-2026",
@@ -21371,7 +21382,8 @@
         "governance_source_ids": [
           "negative-second-tn-2026"
         ],
-        "governance_note": "The state news agency's July 2026 account of the draft 2026-2030 development plan says Tunisia intends to adopt a national AI strategy with a governance system for responsible and ethical use. It names no body to evaluate advanced models. This is thin evidence of a set-up still being planned."
+        "governance_note": "The state news agency's July 2026 account of the draft 2026-2030 development plan says Tunisia intends to adopt a national AI strategy with a governance system for responsible and ethical use. It names no body to evaluate advanced models. This is thin evidence of a set-up still being planned.",
+        "why_none": "We found no Tunisian body tasked with testing AI models. The draft national development plan for 2026 to 2030 provides for adopting a national AI strategy with a governance system to ensure the responsible and ethical use of AI."
       },
       "source_ids": [
         "negative-second-tn-2026",
@@ -21462,7 +21474,8 @@
         "governance_source_ids": [
           "negative-second-jo-2026"
         ],
-        "governance_note": "The digital economy ministry identifies the 2020 AI policy, 2023-2027 national strategy and implementation plan, and national AI code of ethics."
+        "governance_note": "The digital economy ministry identifies the 2020 AI policy, 2023-2027 national strategy and implementation plan, and national AI code of ethics.",
+        "why_none": "We found no Jordanian body tasked with testing AI models. The government approved the Jordanian AI policy for 2020, then drew up a National AI Strategy and Implementation Plan for 2023 to 2027 and a National AI Code of Ethics."
       },
       "source_ids": [
         "negative-second-jo-2026",
@@ -21581,7 +21594,8 @@
         "governance_source_ids": [
           "negative-second-pk-2026"
         ],
-        "governance_note": "The government's February 2026 account of the Indus AI Summit describes the Islamabad Declaration, whose principles are meant to guide AI implementation across all tiers of government. It names no body to evaluate advanced models. The 2025 National AI Policy itself could not be retrieved from the ministry site (HTTP 404)."
+        "governance_note": "The government's February 2026 account of the Indus AI Summit describes the Islamabad Declaration, whose principles are meant to guide AI implementation across all tiers of government. It names no body to evaluate advanced models. The 2025 National AI Policy itself could not be retrieved from the ministry site (HTTP 404).",
+        "why_none": "We found no Pakistani body tasked with testing AI models. The government announced the Islamabad Declaration on national AI principles in February 2026 and has committed to invest $1 billion in AI by 2030 for sovereign computing and research."
       },
       "source_ids": [
         "negative-second-pk-2026",
@@ -21684,7 +21698,8 @@
         "governance_source_ids": [
           "bd-fe-2026-primary-proposal"
         ],
-        "governance_note": "The retrieved draft national AI policy proposes oversight and AI-system auditing; it is a draft and does not establish a qualifying evaluation institute."
+        "governance_note": "The retrieved draft national AI policy proposes oversight and AI-system auditing; it is a draft and does not establish a qualifying evaluation institute.",
+        "why_none": "We found no Bangladeshi body tasked with testing AI models. The ICT Division published a draft National AI Policy for 2026 to 2030 in January 2026."
       },
       "source_ids": [
         "bd-fe-2026-primary-proposal",
@@ -21826,7 +21841,8 @@
           "negative-second-lk-2026",
           "lk-broad-ai-institute-proposal-2026"
         ],
-        "governance_note": "The Cabinet record approves implementation of the national AI strategy. The ministry separately calls a National AI Institute a top priority; a July 2026 news report of the deputy minister's remarks describes it as strengthening capacity in AI research, ethics and policymaking. The inaccessible archived strategy copy is not relied upon."
+        "governance_note": "The Cabinet record approves implementation of the national AI strategy. The ministry separately calls a National AI Institute a top priority; a July 2026 news report of the deputy minister's remarks describes it as strengthening capacity in AI research, ethics and policymaking. The inaccessible archived strategy copy is not relied upon.",
+        "why_none": "We found no Sri Lankan body tasked with testing AI models. The cabinet approved implementing a National Strategy on Artificial Intelligence in August 2024, and the digital economy ministry calls a planned National AI Institute a top priority."
       },
       "source_ids": [
         "lk-strategy-2024",
@@ -21919,7 +21935,8 @@
         "governance_source_ids": [
           "bh-iga-2025"
         ],
-        "governance_note": "The iGA's account identifies the ministerial ICT committee, its AI framework work and readiness assessment, giving substantive national governance context."
+        "governance_note": "The iGA's account identifies the ministerial ICT committee, its AI framework work and readiness assessment, giving substantive national governance context.",
+        "why_none": "We found no Bahraini body tasked with testing AI models. The government launched a National AI Policy in 2025 and adopted the Gulf Cooperation Council's AI Ethics Guiding Manual in 2023, and the Information & eGovernment Authority worked with UNESCO on an assessment of national AI readiness."
       },
       "source_ids": [
         "bh-iga-2025",
@@ -22290,7 +22307,8 @@
           "bt-govtech-ais-2025",
           "negative-second-bt-2026"
         ],
-        "governance_note": "The retrieved GovTech strategy and civil-service AI guideline provide substantive primary governance evidence. Formal strategy approval remains unconfirmed. Confidence stays low because the retained Dzongkha queries do not establish an adequate national-language check for an AI safety or evaluation institute."
+        "governance_note": "The retrieved GovTech strategy and civil-service AI guideline provide substantive primary governance evidence. Formal strategy approval remains unconfirmed. Confidence stays low because the retained Dzongkha queries do not establish an adequate national-language check for an AI safety or evaluation institute.",
+        "why_none": "We found no Bhutanese body tasked with testing AI models. The GovTech Agency published a National AI Strategy in 2025, which proposes a national AI governing body and ethical guidelines, and the agency co-wrote a 2024 guideline on generative AI use in the civil service."
       },
       "source_ids": [
         "bt-govtech-ais-2025",
@@ -22407,7 +22425,8 @@
           "dj-escwa-2026",
           "r4-dj-cabinet-2026-09"
         ],
-        "governance_note": "ESCWA describes strategy consultation with the digital ministry. The Presidency's September cabinet account describes an AI forum to identify opportunities and prepare an ethical and regulatory framework for responsible use. These are general governance processes, not a study or commitment to establish a national institute to evaluate advanced models."
+        "governance_note": "ESCWA describes strategy consultation with the digital ministry. The Presidency's September cabinet account describes an AI forum to identify opportunities and prepare an ethical and regulatory framework for responsible use. These are general governance processes, not a study or commitment to establish a national institute to evaluate advanced models.",
+        "why_none": "We found no Djiboutian body tasked with testing AI models. The Ministry of Digital Economy and Innovation discussed a draft national AI strategy with UN ESCWA in January 2026, and the President has said an AI forum should prepare an ethical and regulatory framework."
       },
       "source_ids": [
         "dj-escwa-2026",
@@ -22507,7 +22526,8 @@
         "governance_source_ids": [
           "dz-radioalgerie-council-2024-primary-proposal"
         ],
-        "governance_note": "The primary government account describes AI-governance coordination and the scientific advisory council; the strategy's adoption status remains uncertain."
+        "governance_note": "The primary government account describes AI-governance coordination and the scientific advisory council; the strategy's adoption status remains uncertain.",
+        "why_none": "We found no Algerian body tasked with testing AI models. The government has set up a National Scientific Council on AI as an advisory body and a National Higher School of Artificial Intelligence, the higher education minister said in 2024."
       },
       "source_ids": [
         "dz-radioalgerie-council-2024-primary-proposal",
@@ -22628,7 +22648,8 @@
         "governance_source_ids": [
           "iq-cmc-draft-2026"
         ],
-        "governance_note": "The CMC consultation draft sets risk classification and provider testing duties. The reviewed provisions do not create an institute for evaluation of advanced models; all 19 articles were read from the page images on 19 November 2026."
+        "governance_note": "The CMC consultation draft sets risk classification and provider testing duties. The reviewed provisions do not create an institute for evaluation of advanced models; all 19 articles were read from the page images on 19 November 2026.",
+        "why_none": "We found no Iraqi body tasked with testing AI models. The Communications and Media Commission published a draft regulation for public consultation in September 2026, which would set licensing requirements and a risk classification method for AI services."
       },
       "source_ids": [
         "iq-cmc-draft-2026",
@@ -22740,7 +22761,8 @@
         "governance_source_ids": [
           "negative-second-kw-2026"
         ],
-        "governance_note": "CITRA's public-consultation page identifies national AI-adoption guidance and its regulatory process; it is a consultation record, not adopted regulation."
+        "governance_note": "CITRA's public-consultation page identifies national AI-adoption guidance and its regulatory process; it is a consultation record, not adopted regulation.",
+        "why_none": "We found no Kuwaiti body tasked with testing AI models. The Communication and Information Technology Regulatory Authority held a public consultation in 2026 on Guidelines for AI Adoption in Kuwait, aimed at ethical and responsible AI use."
       },
       "source_ids": [
         "negative-second-kw-2026",
@@ -22887,7 +22909,8 @@
         "governance_source_ids": [
           "lb-mitai-strategy-2032"
         ],
-        "governance_note": "The readable ministry draft distinguishes sensitive-deployment evaluation from its separately named security and red-team lab; the latter's technical remit is unspecified. The ministry describes proposals for discussion; formal consultation or submission has not been verified."
+        "governance_note": "The readable ministry draft distinguishes sensitive-deployment evaluation from its separately named security and red-team lab; the latter's technical remit is unspecified. The ministry describes proposals for discussion; formal consultation or submission has not been verified.",
+        "why_none": "We found no Lebanese body tasked with testing AI models. The Office of the Minister of State for Information Technology and AI published a National AI Strategy 2032 in September 2026, which proposes a Lebanese Digital and AI Agency and a National AI Fund."
       },
       "source_ids": [
         "lb-mitai-strategy-2032",
@@ -23027,7 +23050,8 @@
           "r3-ly-gia-ai-charter",
           "ly-escwa-2025"
         ],
-        "governance_note": "The General Information Authority reports adoption of the ethics charter and launch of the AI strategy; UN ESCWA describes the strategy-development process."
+        "governance_note": "The General Information Authority reports adoption of the ethics charter and launch of the AI strategy; UN ESCWA describes the strategy-development process.",
+        "why_none": "We found no Libyan body tasked with testing AI models. The Prime Minister adopted a National Charter for AI Ethics and launched a National AI Strategy 2026-2030 in June 2026, and the government created a Minister of State post for Digital Economy and AI."
       },
       "source_ids": [
         "r3-ly-gia-ai-charter",
@@ -23135,7 +23159,8 @@
         "governance_source_ids": [
           "mv-presidency-2024"
         ],
-        "governance_note": "The President's Office describes the AI masterplan, risk management and planned legal framework with responsible ministries; subsequent adoption was not verified."
+        "governance_note": "The President's Office describes the AI masterplan, risk management and planned legal framework with responsible ministries; subsequent adoption was not verified.",
+        "why_none": "We found no Maldivian body tasked with testing AI models. The President announced in October 2024, on the cabinet's recommendation, the formulation of an AI masterplan covering risk management in AI use and the design of a legal framework for AI."
       },
       "source_ids": [
         "mv-presidency-2024",
@@ -23297,7 +23322,8 @@
           "np-mocit-ai-policy-2025",
           "np-lawcommission-ai-policy"
         ],
-        "governance_note": "The Nepali original and English ministry policy specify Council compliance and Centre coordination, standards and programme evaluation. Neither establishes the qualifying remit to test advanced models. Both search languages were used, supporting medium confidence for this bounded negative."
+        "governance_note": "The Nepali original and English ministry policy specify Council compliance and Centre coordination, standards and programme evaluation. Neither establishes the qualifying remit to test advanced models. Both search languages were used, supporting medium confidence for this bounded negative.",
+        "why_none": "We found no Nepali body tasked with testing AI models. The Ministry of Communication and Information Technology published a National AI Policy in 2025, which provides for an AI Regulation Council, a National AI Centre and AI Excellence Centres in universities."
       },
       "source_ids": [
         "np-mocit-ai-policy-2025",
@@ -23430,7 +23456,8 @@
         "governance_source_ids": [
           "om-mtcit-policy-2025"
         ],
-        "governance_note": "The ministry circular assigns safe and ethical AI-use responsibilities and monitoring; it does not establish a dedicated evaluator of advanced models. The annex was not included in the retrieved text."
+        "governance_note": "The ministry circular assigns safe and ethical AI-use responsibilities and monitoring; it does not establish a dedicated evaluator of advanced models. The annex was not included in the retrieved text.",
+        "why_none": "We found no Omani body tasked with testing AI models. The Ministry of Transport, Communications and Information Technology issued a General Policy for the Safe and Ethical Use of AI Systems in April 2025, which requires bodies using AI to review system performance regularly and keep human oversight."
       },
       "source_ids": [
         "om-mtcit-policy-2025",
@@ -23848,7 +23875,8 @@
           "r4-ao-minttics-consultation",
           "ao-r6-inacom-readiness"
         ],
-        "governance_note": "The ministry draft distinguishes proposed regulatory, classification and evaluation-service functions from developer evaluation duties. It does not specify a qualifying model class and capability or behaviour-risk function for the authority; the scope of its broad evaluation mechanisms requires clarification. The readiness project concerns national AI governance rather than an institute study."
+        "governance_note": "The ministry draft distinguishes proposed regulatory, classification and evaluation-service functions from developer evaluation duties. It does not specify a qualifying model class and capability or behaviour-risk function for the authority; the scope of its broad evaluation mechanisms requires clarification. The readiness project concerns national AI governance rather than an institute study.",
+        "why_none": "We found no Angolan body tasked with testing AI models. The Ministry of Telecommunications, Information Technologies and Social Communication has opened a public consultation on a draft AI law that would create a competent authority for AI, and in March 2026 launched an AI ethics readiness assessment."
       },
       "source_ids": [
         "ao-allafrica-unesco-ram-2026",
@@ -23998,7 +24026,8 @@
         "governance_source_ids": [
           "r4-bf-ministry-ai-plan-2025"
         ],
-        "governance_note": "Ministry account describes national AI action planning and the institutional/legal/ethical framework; it is primary evidence of governance planning, not an evaluation-institute designation."
+        "governance_note": "Ministry account describes national AI action planning and the institutional/legal/ethical framework; it is primary evidence of governance planning, not an evaluation-institute designation.",
+        "why_none": "We found no body in Burkina Faso tasked with testing AI models. The Ministry of Digital Transition, Posts and Electronic Communications began work on a National AI Action Plan in August 2025, with an institutional, legal and ethical AI framework among its priorities."
       },
       "source_ids": [
         "bf-aipolicy-2026",
@@ -24167,7 +24196,8 @@
         "governance_source_ids": [
           "bi-finances-aila-2025"
         ],
-        "governance_note": "The finance and digital economy ministry's November 2025 account of a workshop to make a complete diagnosis of Burundi's AI ecosystem says its conclusions will feed the strategic roadmap for AI development, and that AI must be understood, anticipated and regulated. It names no body to evaluate advanced models."
+        "governance_note": "The finance and digital economy ministry's November 2025 account of a workshop to make a complete diagnosis of Burundi's AI ecosystem says its conclusions will feed the strategic roadmap for AI development, and that AI must be understood, anticipated and regulated. It names no body to evaluate advanced models.",
+        "why_none": "We found no Burundian body tasked with testing AI models. The Ministry of Finance, Budget and Digital Economy opened a workshop with UNDP support in November 2025 to assess the country's AI landscape and inform a strategic roadmap for AI development."
       },
       "source_ids": [
         "bi-digitalbusiness-2026",
@@ -24284,7 +24314,8 @@
         "governance_source_ids": [
           "bj-sniam-2023"
         ],
-        "governance_note": "The retrieved national AI and big-data strategy sets ethics/accountability work and prospective AI regulation; no qualifying mandate to evaluate advanced models is identified."
+        "governance_note": "The retrieved national AI and big-data strategy sets ethics/accountability work and prospective AI regulation; no qualifying mandate to evaluate advanced models is identified.",
+        "why_none": "We found no Beninese body tasked with testing AI models. The Council of Ministers adopted a National AI and Big Data Strategy 2023-2027 in January 2023, which plans a legal text governing AI and is costed at about 4.68 billion CFA francs."
       },
       "source_ids": [
         "bj-sniam-2023",
@@ -24389,7 +24420,8 @@
         "governance_source_ids": [
           "bw-dailynews-ai-policy-2025"
         ],
-        "governance_note": "The government's news service quotes the responsible assistant minister on finalising national AI policy and shaping governance and data-ethics frameworks."
+        "governance_note": "The government's news service quotes the responsible assistant minister on finalising national AI policy and shaping governance and data-ethics frameworks.",
+        "why_none": "We found no body in Botswana tasked with testing AI models. The Assistant Minister of Communications and Innovation said in August 2025 that the government was finalising a National AI Policy following an AI readiness assessment with UNESCO."
       },
       "source_ids": [
         "bw-dailynews-ai-policy-2025",
@@ -24510,7 +24542,8 @@
         "governance_source_ids": [
           "r4-cd-ministry-ai-validation-2026"
         ],
-        "governance_note": "Ministry account describes national AI strategy validation, interministerial steering and a pending cabinet-adoption step."
+        "governance_note": "Ministry account describes national AI strategy validation, interministerial steering and a pending cabinet-adoption step.",
+        "why_none": "We found no body in the Democratic Republic of the Congo tasked with testing AI models. The Ministry of the Digital Economy presented a National AI Strategy for government validation in August 2026 and will submit it to the Council of Ministers for adoption."
       },
       "source_ids": [
         "cd-mediacongo-2026",
@@ -24836,7 +24869,8 @@
         "governance_source_ids": [
           "cg-jo-decree-2025-279-arcai"
         ],
-        "governance_note": "The July 2025 decree approving the statutes of the African Research Centre for Artificial Intelligence makes it a research, training and development establishment under the administrative and technical supervision of the minister responsible for the digital economy. None of its listed missions is the evaluation of advanced models."
+        "governance_note": "The July 2025 decree approving the statutes of the African Research Centre for Artificial Intelligence makes it a research, training and development establishment under the administrative and technical supervision of the minister responsible for the digital economy. None of its listed missions is the evaluation of advanced models.",
+        "why_none": "We found no body in the Republic of the Congo tasked with testing AI models. The President approved statutes in 2025 for the African Research Centre for Artificial Intelligence, which a 2024 law created to research AI, provide AI training and propose national AI strategies."
       },
       "source_ids": [
         "cg-allafrica-2026",
@@ -24982,7 +25016,8 @@
         "governance_source_ids": [
           "ci-snia-2025"
         ],
-        "governance_note": "The 2025 national AI strategy plans a National AI Agency as a single body for governance, coordination and advice, and a SafeAI certification for ethical compliance. Certification does not qualify, and the strategy gives no body a remit to evaluate advanced models."
+        "governance_note": "The 2025 national AI strategy plans a National AI Agency as a single body for governance, coordination and advice, and a SafeAI certification for ethical compliance. Certification does not qualify, and the strategy gives no body a remit to evaluate advanced models.",
+        "why_none": "We found no Ivorian body tasked with testing AI models. The Ministry of Digital Transition and Digitalisation has drawn up a National AI Strategy to 2030 that plans a National AI Agency and a SafeAI certificate for the ethical compliance of AI solutions."
       },
       "source_ids": [
         "ci-snia-2025",
@@ -25082,7 +25117,8 @@
         "governance_source_ids": [
           "r4-cm-minpostel-ai-strategy-tender-2024"
         ],
-        "governance_note": "Official ministry procurement notice describes the national AI strategy-development mandate and governance/coordination work."
+        "governance_note": "Official ministry procurement notice describes the national AI strategy-development mandate and governance/coordination work.",
+        "why_none": "We found no Cameroonian body tasked with testing AI models. The Ministry of Posts and Telecommunications launched a tender in September 2024 to commission a national AI strategy and a government AI roadmap."
       },
       "source_ids": [
         "cm-aipolicy-2026",
@@ -25189,7 +25225,8 @@
         "governance_source_ids": [
           "cv-governo-economiadigital-2026"
         ],
-        "governance_note": "The government programme commits to national AI strategy development and an AI/digital skills centre; the proposed centre is not described as an evaluator of advanced models."
+        "governance_note": "The government programme commits to national AI strategy development and an AI/digital skills centre; the proposed centre is not described as an evaluator of advanced models.",
+        "why_none": "We found no Cape Verdean body tasked with testing AI models. The government plans to implement a National AI Strategy and to create a Digital and AI Centre of Excellence to train young people and attract talent."
       },
       "source_ids": [
         "cv-governo-economiadigital-2026",
@@ -25458,7 +25495,8 @@
           "et-unesco-ram-2026",
           "et-r6-finance-ai-roundtable"
         ],
-        "governance_note": "Medium confidence rests on the retrieved government policy text hosted by Law Ethiopia, a mirrored primary source, and the recorded Amharic and English searches. The policy distinguishes EAII's product and service certification from monitoring policy implementation. The establishing regulation is also held as a mirror; UNESCO provides supporting governance context. The official Finance Ministry account describes dedicated AI institutions and development priorities, without setting out an evaluation mandate. No official-host copy of the policy or establishing regulation was retrieved in the partial check. This remains a bounded negative finding, not proof of absence."
+        "governance_note": "Medium confidence rests on the retrieved government policy text hosted by Law Ethiopia, a mirrored primary source, and the recorded Amharic and English searches. The policy distinguishes EAII's product and service certification from monitoring policy implementation. The establishing regulation is also held as a mirror; UNESCO provides supporting governance context. The official Finance Ministry account describes dedicated AI institutions and development priorities, without setting out an evaluation mandate. No official-host copy of the policy or establishing regulation was retrieved in the partial check. This remains a bounded negative finding, not proof of absence.",
+        "why_none": "We found no Ethiopian body tasked with testing AI models. The Council of Ministers set up the Ethiopian Artificial Intelligence Institute in 2022, and a National AI Policy adopted since tasks it with licensing developers and certifying AI products and services."
       },
       "source_ids": [
         "et-aii-regulation-2022",
@@ -25557,7 +25595,8 @@
         "governance_source_ids": [
           "r4-ga-government-ai-workshop-2026"
         ],
-        "governance_note": "Substantive indexed government article describes national AI strategy consultation and planned regulatory safeguards. Direct original and text copy retrieval failed; the retained web-search body is the accessible copy."
+        "governance_note": "Substantive indexed government article describes national AI strategy consultation and planned regulatory safeguards. Direct original and text copy retrieval failed; the retained web-search body is the accessible copy.",
+        "why_none": "We found no Gabonese body tasked with testing AI models."
       },
       "source_ids": [
         "ga-osiris-2026",
@@ -26098,7 +26137,8 @@
           "gq-decreto-61-2026",
           "r3-gq-government-ministry-2026"
         ],
-        "governance_note": "A June 2026 presidential decree appoints a Secretary of State in the Ministry of Transport, Telecommunications and Civil Aviation responsible for artificial intelligence systems, and the government's account of 30 June 2026 names him in that role. Neither describes an AI strategy, law or body to evaluate advanced models."
+        "governance_note": "A June 2026 presidential decree appoints a Secretary of State in the Ministry of Transport, Telecommunications and Civil Aviation responsible for artificial intelligence systems, and the government's account of 30 June 2026 names him in that role. Neither describes an AI strategy, law or body to evaluate advanced models.",
+        "why_none": "We found no body in Equatorial Guinea tasked with testing AI models. The President appointed a Secretary of State for Artificial Intelligence Systems in the Ministry of Transport, Telecommunications and Civil Aviation in June 2026."
       },
       "source_ids": [
         "r3-gq-government-ministry-2026",
@@ -26209,7 +26249,8 @@
         "governance_source_ids": [
           "gw-bo-10-2025"
         ],
-        "governance_note": "The retrieved digital-transformation decree and annex include AI references and institutional responsibilities. This is limited national digital/AI governance context rather than a dedicated AI policy inventory."
+        "governance_note": "The retrieved digital-transformation decree and annex include AI references and institutional responsibilities. This is limited national digital/AI governance context rather than a dedicated AI policy inventory.",
+        "why_none": "We found no body in Guinea-Bissau tasked with testing AI models."
       },
       "source_ids": [
         "gw-bo-10-2025",
@@ -26465,7 +26506,8 @@
         "governance_source_ids": [
           "km-presidency-ai-readiness-2026"
         ],
-        "governance_note": "The presidency's Cabinet account describes an AI-readiness assessment commission examining national institutional, technical and regulatory capacity."
+        "governance_note": "The presidency's Cabinet account describes an AI-readiness assessment commission examining national institutional, technical and regulatory capacity.",
+        "why_none": "We found no Comorian body tasked with testing AI models. The Minister of Posts and Telecommunications reported to the cabinet in March 2026 on a six-month commission assessing the country's institutional, technical and regulatory readiness for artificial intelligence."
       },
       "source_ids": [
         "km-presidency-ai-readiness-2026",
@@ -26700,7 +26742,8 @@
         "governance_source_ids": [
           "ls-lena-ai-policy-2025"
         ],
-        "governance_note": "The government news agency quotes the minister on the developed and validated national AI policy and its relationship to the continental strategy."
+        "governance_note": "The government news agency quotes the minister on the developed and validated national AI policy and its relationship to the continental strategy.",
+        "why_none": "We found no body in Lesotho tasked with testing AI models. The government had developed and validated a national AI policy by March 2025, aligned with the Africa Continental AI Strategy and aimed at bringing AI into the economy and society."
       },
       "source_ids": [
         "ls-lena-ai-policy-2025",
@@ -26809,7 +26852,8 @@
         "governance_source_ids": [
           "negative-second-mg-2026"
         ],
-        "governance_note": "The government reform programme describes CMIL's role and preparation of a legal framework for judicial AI use. This is sectoral governance evidence, not a full national inventory."
+        "governance_note": "The government reform programme describes CMIL's role and preparation of a legal framework for judicial AI use. This is sectoral governance evidence, not a full national inventory.",
+        "why_none": "We found no Malagasy body tasked with testing AI models. A specific legal framework to regulate the use of AI in the judiciary is in preparation, as part of the government's digital modernisation of the courts."
       },
       "source_ids": [
         "negative-second-mg-2026",
@@ -26925,7 +26969,8 @@
         "governance_source_ids": [
           "ml-un-global-dialogue-2026"
         ],
-        "governance_note": "Mali's statement to the UN Global Dialogue on AI Governance in July 2026 says its national strategy for emergence and sustainable development and its national digital-economy policy document make digital innovation, AI included, a central pillar of its economic transformation, and names the state AI and robotics centre and the national digital economy directorate as the spearheads of its national ambition in this field. It names no body to evaluate advanced models."
+        "governance_note": "Mali's statement to the UN Global Dialogue on AI Governance in July 2026 says its national strategy for emergence and sustainable development and its national digital-economy policy document make digital innovation, AI included, a central pillar of its economic transformation, and names the state AI and robotics centre and the national digital economy directorate as the spearheads of its national ambition in this field. It names no body to evaluate advanced models.",
+        "why_none": "We found no Malian body tasked with testing AI models. The government's development strategy and digital economy policy make AI part of a central pillar of economic transformation, with its Centre for Artificial Intelligence and Robotics and its digital economy directorate as spearheads of its AI ambition."
       },
       "source_ids": [
         "ml-osiris-ciar-2026-primary-proposal",
@@ -27028,7 +27073,8 @@
         "governance_source_ids": [
           "mr-ai-strategy-draft-2024"
         ],
-        "governance_note": "The retrieved draft strategy describes AI governance, data protection, cooperation and a research institute. Draft measures are not treated as implemented institutions."
+        "governance_note": "The retrieved draft strategy describes AI governance, data protection, cooperation and a research institute. Draft measures are not treated as implemented institutions.",
+        "why_none": "We found no Mauritanian body tasked with testing AI models. The Ministry of Digital Transformation, Innovation and Modernization of Administration drafted a national AI strategy for 2024 to 2029 in April 2024, which proposes an AI institute for cutting-edge research."
       },
       "source_ids": [
         "mr-ai-strategy-draft-2024",
@@ -27140,7 +27186,8 @@
         "governance_source_ids": [
           "mu-ai-launch-2026"
         ],
-        "governance_note": "The government launch account identifies the AI Unit, national AI strategy and FAIR guidelines as the governance framework for responsible adoption."
+        "governance_note": "The government launch account identifies the AI Unit, national AI strategy and FAIR guidelines as the governance framework for responsible adoption.",
+        "why_none": "We found no Mauritian body tasked with testing AI models. The government launched a National AI Strategy and FAIR Guidelines for the ethical development and use of AI in April 2026, both developed by its AI Unit."
       },
       "source_ids": [
         "mu-ai-strategy-2026",
@@ -27230,7 +27277,8 @@
         "governance_source_ids": [
           "mw-dmap-ai-2026"
         ],
-        "governance_note": "The eGovernment department states that the national AI strategy is drafted and undergoing consultation, describing the ministry-led governance process."
+        "governance_note": "The eGovernment department states that the national AI strategy is drafted and undergoing consultation, describing the ministry-led governance process.",
+        "why_none": "We found no Malawian body tasked with testing AI models. The government has drafted a National AI Strategy, which was in stakeholder consultation in August 2026 ahead of official adoption."
       },
       "source_ids": [
         "mw-dmap-ai-2026",
@@ -27602,7 +27650,8 @@
           "na-ncrst-institute-launch-2026",
           "na-mict-institute-launch-2026"
         ],
-        "governance_note": "Current primary launch announcements establish the institute and describe its local research and application remit. Together with individual English searches, which also cover an official language, these support medium confidence in the bounded none_identified finding. No mandate to evaluate advanced models was identified."
+        "governance_note": "Current primary launch announcements establish the institute and describe its local research and application remit. Together with individual English searches, which also cover an official language, these support medium confidence in the bounded none_identified finding. No mandate to evaluate advanced models was identified.",
+        "why_none": "We found no Namibian body tasked with testing AI models. The National Commission on Research, Science and Technology launched a National Artificial Intelligence Institute for local AI research, datasets and software in September 2026 and is tasked with developing a national AI strategy."
       },
       "source_ids": [
         "na-brief-readiness-2025",
@@ -27715,7 +27764,8 @@
         "governance_source_ids": [
           "ne-government-ai-strategy-2025"
         ],
-        "governance_note": "The government reports ministry-led AI and data strategy development; the separately described cybersecurity centre secures information systems."
+        "governance_note": "The government reports ministry-led AI and data strategy development; the separately described cybersecurity centre secures information systems.",
+        "why_none": "We found no body in Niger tasked with testing AI models. The government announced in July 2025 that it intends to develop a national strategy for AI and data management and to strengthen the legal and regulatory framework."
       },
       "source_ids": [
         "ne-government-ai-strategy-2025",
@@ -27864,7 +27914,8 @@
         "governance_source_ids": [
           "ng-nais-2025"
         ],
-        "governance_note": "The September 2025 National AI Strategy plans an independent AI governance regulatory body to oversee the national AI principles and compliance with ethical standards. No body in it is given a remit to evaluate advanced models for their capabilities or behaviour risks."
+        "governance_note": "The September 2025 National AI Strategy plans an independent AI governance regulatory body to oversee the national AI principles and compliance with ethical standards. No body in it is given a remit to evaluate advanced models for their capabilities or behaviour risks.",
+        "why_none": "We found no Nigerian body tasked with testing AI models. The government published a National AI Strategy in September 2025, which plans an independent AI governance regulatory body and a national AI risk management framework."
       },
       "source_ids": [
         "ng-nais-2025",
@@ -27970,7 +28021,8 @@
         "governance_source_ids": [
           "rw-ai-policy-2023"
         ],
-        "governance_note": "The ministry-authored National AI Policy recommends a Responsible AI Office within MINICT to coordinate policy implementation and stakeholders; the recommendation is not proof that the office was established. The policy was retrieved from WHO's repository, not a Rwandan government host, and no byte-for-byte comparison with a government-hosted copy was made."
+        "governance_note": "The ministry-authored National AI Policy recommends a Responsible AI Office within MINICT to coordinate policy implementation and stakeholders; the recommendation is not proof that the office was established. The policy was retrieved from WHO's repository, not a Rwandan government host, and no byte-for-byte comparison with a government-hosted copy was made.",
+        "why_none": "We found no Rwandan body tasked with testing AI models. The Ministry of ICT and Innovation and the Rwanda Utilities Regulatory Authority developed a National AI Policy in 2023, which recommends a Responsible AI Office within the ministry to lead its implementation."
       },
       "source_ids": [
         "rw-ai-policy-2023",
@@ -28055,7 +28107,8 @@
         "governance_source_ids": [
           "sc-nation-ai-education-2026-primary-proposal"
         ],
-        "governance_note": "The presidency describes Cabinet approval of a national AI-in-education framework with ministry responsibilities and ethics, procurement and child-protection safeguards. Evidence is sectoral."
+        "governance_note": "The presidency describes Cabinet approval of a national AI-in-education framework with ministry responsibilities and ethics, procurement and child-protection safeguards. Evidence is sectoral.",
+        "why_none": "We found no Seychellois body tasked with testing AI models. The Cabinet approved a National AI in Education Framework for 2026 to 2030 in July 2026, which sets up a steering committee to approve AI tools for use in schools."
       },
       "source_ids": [
         "sc-nation-ai-education-2026-primary-proposal",
@@ -28258,7 +28311,8 @@
           "sd-r6-nic-authorities",
           "sd-r6-justice-ai-bill"
         ],
-        "governance_note": "Arabic primary accounts on the National Information Centre and Justice Ministry websites establish the authority's broad data/public-service role and later preparation of a data and AI regulation bill. No qualifying model-evaluation institute was identified. The decree and bill texts remain unavailable; medium confidence reflects the recorded Arabic and English check, not proof of absence."
+        "governance_note": "Arabic primary accounts on the National Information Centre and Justice Ministry websites establish the authority's broad data/public-service role and later preparation of a data and AI regulation bill. No qualifying model-evaluation institute was identified. The decree and bill texts remain unavailable; medium confidence reflects the recorded Arabic and English check, not proof of absence.",
+        "why_none": "We found no Sudanese body tasked with testing AI models. The Prime Minister created a Sudanese Data and Artificial Intelligence Authority for national data and AI use in November 2025, and the justice and digital ministries have drafted a Data and AI Regulation Bill."
       },
       "source_ids": [
         "sd-ecofin-bodies-2025",
@@ -28380,7 +28434,8 @@
         "governance_source_ids": [
           "r3-sl-mocti-ai-strategy-2026"
         ],
-        "governance_note": "The communications ministry's May 2026 article says it is developing the first national AI strategy with the World Bank, starting from a readiness diagnostic. It describes no body to evaluate advanced models."
+        "governance_note": "The communications ministry's May 2026 article says it is developing the first national AI strategy with the World Bank, starting from a readiness diagnostic. It describes no body to evaluate advanced models.",
+        "why_none": "We found no Sierra Leonean body tasked with testing AI models. The Ministry of Communication, Technology and Innovation is developing the first national AI strategy with the World Bank Group, drawing on a draft AI readiness diagnostic report."
       },
       "source_ids": [
         "r3-sl-mocti-ai-strategy-2026",
@@ -28484,7 +28539,8 @@
         "governance_source_ids": [
           "sn-snia-2023"
         ],
-        "governance_note": "The retrieved national AI strategy sets out responsible and ethical AI development, governance and implementation arrangements, without a qualifying evaluation institute in the reviewed material."
+        "governance_note": "The retrieved national AI strategy sets out responsible and ethical AI development, governance and implementation arrangements, without a qualifying evaluation institute in the reviewed material.",
+        "why_none": "We found no Senegalese body tasked with testing AI models. The Ministry of Communication, Telecommunications and the Digital Economy initiated a 2023 national AI strategy and roadmap to 2028, which plans a regulator for emerging technologies including AI and a national ethics committee."
       },
       "source_ids": [
         "sn-snia-2023"
@@ -28568,7 +28624,8 @@
         "governance_source_ids": [
           "so-nca-ai-center"
         ],
-        "governance_note": "The communications authority describes the Somali National AI Centre's research, training and innovation role, not evaluation of the safety of advanced models."
+        "governance_note": "The communications authority describes the Somali National AI Centre's research, training and innovation role, not evaluation of the safety of advanced models.",
+        "why_none": "We found no Somali body tasked with testing AI models."
       },
       "source_ids": [
         "so-nca-ai-center",
@@ -28776,7 +28833,8 @@
         "governance_source_ids": [
           "st-unesco-hub"
         ],
-        "governance_note": "UNESCO's completed national readiness assessment describes existing institutional anchors and the lack of a dedicated AI governance structure. This is contextual assessment, not a dated official institute-absence statement."
+        "governance_note": "UNESCO's completed national readiness assessment describes existing institutional anchors and the lack of a dedicated AI governance structure. This is contextual assessment, not a dated official institute-absence statement.",
+        "why_none": "We found no body in São Tomé and Príncipe tasked with testing AI models."
       },
       "source_ids": [
         "st-unesco-hub"
@@ -28877,7 +28935,8 @@
         "governance_source_ids": [
           "sz-un-ai-strategy-2024"
         ],
-        "governance_note": "The UN in Eswatini's firsthand account with the ICT ministry describes plans for national AI and 4IR strategies and identifies the national research/innovation institutions. The older date is retained."
+        "governance_note": "The UN in Eswatini's firsthand account with the ICT ministry describes plans for national AI and 4IR strategies and identifies the national research/innovation institutions. The older date is retained.",
+        "why_none": "We found no body in Eswatini tasked with testing AI models. The Ministry of Information Communications and Technology announced plans in 2024 for a National AI Strategy and a Fourth Industrial Revolution Strategy to guide AI in education, health and agriculture."
       },
       "source_ids": [
         "sz-observer-ai-2025",
@@ -28991,7 +29050,8 @@
           "td-mten-2026-10-09",
           "r4-td-uneca-ai-prevalidation-2026"
         ],
-        "governance_note": "The digital ministry's report of 9 October 2026 and UNECA's press release of 8 October 2026 describe prevalidation of the national AI strategy before formal adoption. Neither specifies a national institute to evaluate advanced models."
+        "governance_note": "The digital ministry's report of 9 October 2026 and UNECA's press release of 8 October 2026 describe prevalidation of the national AI strategy before formal adoption. Neither specifies a national institute to evaluate advanced models.",
+        "why_none": "We found no Chadian body tasked with testing AI models. The Ministry of Telecommunications, the Digital Economy and Digitalisation put a draft National AI Strategy for 2027 to 2035 to a pre-validation workshop in October 2026, with a Director-General of Artificial Intelligence on its technical committee."
       },
       "source_ids": [
         "td-mten-2026-10-09",
@@ -29122,7 +29182,8 @@
         "governance_source_ids": [
           "tg-government-ai-strategy-2024"
         ],
-        "governance_note": "The government describes national AI-strategy work; the separate ministry-led Togo AI Lab supports public-policy applications rather than evaluation of the safety of advanced models."
+        "governance_note": "The government describes national AI-strategy work; the separate ministry-led Togo AI Lab supports public-policy applications rather than evaluation of the safety of advanced models.",
+        "why_none": "We found no Togolese body tasked with testing AI models. The Ministry of the Digital Economy opened a call in October 2024 for experts and researchers to help draw up a national AI strategy, meant to set an action plan for AI in public policy."
       },
       "source_ids": [
         "tg-government-ai-strategy-2024",
@@ -29253,7 +29314,8 @@
         "governance_source_ids": [
           "negative-second-tz-2026"
         ],
-        "governance_note": "An April 2026 government answer in the National Assembly says a national strategy for safe AI use has been prepared and that a national digital technology institute is planned for training in emerging technologies. Neither is described as evaluating advanced models."
+        "governance_note": "An April 2026 government answer in the National Assembly says a national strategy for safe AI use has been prepared and that a national digital technology institute is planned for training in emerging technologies. Neither is described as evaluating advanced models.",
+        "why_none": "We found no Tanzanian body tasked with testing AI models. The government has prepared a national strategy for the safe use of AI and is preparing to build a National Institute of Digital Technology in Dodoma for training in emerging technologies including AI."
       },
       "source_ids": [
         "tz-ai-strategy-draft-2025",
@@ -29341,7 +29403,8 @@
         "governance_source_ids": [
           "ug-strategy-consultation-2026"
         ],
-        "governance_note": "The ICT ministry describes nationwide consultation for the National AI and Emerging Technologies Strategy, including governance, ethics, standards and responsible institutions."
+        "governance_note": "The ICT ministry describes nationwide consultation for the National AI and Emerging Technologies Strategy, including governance, ethics, standards and responsible institutions.",
+        "why_none": "We found no Ugandan body tasked with testing AI models. The Ministry of ICT and National Guidance was consulting in March 2026 on a National AI and Emerging Technologies Strategy, begun on a Cabinet directive, to cover governance, ethical use and standards."
       },
       "source_ids": [
         "ug-strategy-consultation-2026",
@@ -29432,9 +29495,11 @@
         "independence_note": "Historical audit under the superseded two-independent-sources rule: The withdrawal instrument and TimesLIVE article concern the same underlying policy withdrawal. A separately investigated institutional assessment was not established. Confidence was low under that rule; none_identified is a bounded search finding, not proof of absence.",
         "governance_source_ids": [
           "za-withdrawal-2026",
-          "za-sanews-2026"
+          "za-sanews-2026",
+          "za-pq5301-reply-2026"
         ],
-        "governance_note": "The official gazette withdraws the draft AI policy in full and the government account explains the decision. Withdrawn draft institutions are not treated as established."
+        "governance_note": "The official gazette withdraws the draft AI policy in full and the government account explains the decision. Withdrawn draft institutions are not treated as established.",
+        "why_none": "We found no South African body tasked with testing AI models. The Minister of Communications and Digital Technologies aims to submit a revised National AI Policy to Cabinet by March 2027, informed by an expert review panel, after withdrawing an earlier draft in June 2026."
       },
       "source_ids": [
         "za-draft-policy-2026",
@@ -29525,7 +29590,8 @@
         "governance_source_ids": [
           "zm-ai-strategy-2025"
         ],
-        "governance_note": "The retrieved national AI strategy defines implementation and governance structures, including ministry coordination and advisory roles, without an identified qualifying evaluator."
+        "governance_note": "The retrieved national AI strategy defines implementation and governance structures, including ministry coordination and advisory roles, without an identified qualifying evaluator.",
+        "why_none": "We found no Zambian body tasked with testing AI models. The Ministry of Technology and Science published a National AI Strategy in 2025, which plans a National AI Council to advise on AI policy and regulation, and regulatory and data sandboxes for AI."
       },
       "source_ids": [
         "zm-ai-strategy-2025",
@@ -29632,7 +29698,8 @@
         "governance_source_ids": [
           "zw-un-ai-strategy-2026"
         ],
-        "governance_note": "The UN country team in Zimbabwe describes the national AI-strategy launch and its own participation. The strategy includes plans to operationalise the Data Protection Act; coordination is described as an implementation requirement, not an achieved result."
+        "governance_note": "The UN country team in Zimbabwe describes the national AI-strategy launch and its own participation. The strategy includes plans to operationalise the Data Protection Act; coordination is described as an implementation requirement, not an achieved result.",
+        "why_none": "We found no Zimbabwean body tasked with testing AI models. The President launched a National AI Strategy for 2026 to 2030 in March 2026, which plans AI Centres of Excellence and flagship AI projects in agriculture, healthcare and mining."
       },
       "source_ids": [
         "zw-un-ai-strategy-2026",
@@ -129600,6 +129667,14 @@
                 "id": "ZA"
               },
               "notes"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "check",
+              "why_none"
             ]
           ],
           "accessed": "2026-11-11"
@@ -129630,6 +129705,20 @@
             ]
           ],
           "accessed": "2026-11-11"
+        },
+        {
+          "text": "The Expert Review Panel is undertaking a comprehensive, multidisciplinary review to support the redesign of the National AI Policy.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "check",
+              "why_none"
+            ]
+          ],
+          "accessed": "2026-12-14"
         }
       ],
       "snapshot": {
