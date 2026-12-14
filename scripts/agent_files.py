@@ -29,6 +29,18 @@ else:
 # Every absolute site URL the build writes derives from this address, ending in "/".
 PUBLIC_URL = "https://aisi.accelerate-europe.org/"
 STATE_PAGE = "state/{code}.html"
+# Whether the state pages have a public entry point (owner, 14 Dec 2026: unlisted in 1.6.0). False: they are built and
+# live at their addresses, each marked noindex, but the main page, the sitemap, the downloads and the API do not name them.
+STATE_PAGES_LISTED = False
+
+
+def state_pages_listed() -> bool:
+    """The flag as it stands when asked, so every consumer follows one value (and a test can set it)."""
+    return STATE_PAGES_LISTED
+
+
+def is_state_page(path: str) -> bool:
+    return bool(re.fullmatch(re.escape(STATE_PAGE).replace(r"\{code\}", "[a-z]{2}"), path))
 SITE_NAME = "AI Security Institutes tracker"
 SOCIAL_IMAGE = "social-preview.png"
 
@@ -142,13 +154,13 @@ def record_file(published: dict, kind: str, index: int) -> dict:
 
 def compact_jurisdiction(j: dict) -> dict:
     return {"id": j["id"], "name": j["name"], "status": j["status"], "status_since": j.get("status_since"),
-            "institute": j.get("institute_id"), "page": j["page"]}
+            "institute": j.get("institute_id")} | ({"page": j["page"]} if "page" in j else {})
 
 
 JURISDICTION_IDS = "ISO 3166-1 alpha-2 code, EU for the European Union"
 API_FILES = {
     "index.json": "This index: files, URL patterns and how to read the records.",
-    "jurisdictions.json": "Every jurisdiction in one compact list: id, name, status, status_since, AISI id (institute) and page address (page).",
+    "jurisdictions.json": "Every jurisdiction in one compact list: id, name, status, status_since" + (", AISI id (institute) and page address (page)." if STATE_PAGES_LISTED else " and AISI id (institute)."),
     "jurisdictions/{id}.json": f"Everything on one jurisdiction ({JURISDICTION_IDS}): its record as published in the full dataset, its AISI's record under institute (null when there is no AISI), and the sources both cite with their supporting excerpts.",
     "institutes/{id}.json": "One AISI as published in the full dataset, with the sources it cites and their supporting excerpts.",
 }
@@ -277,7 +289,7 @@ def llms_txt(published: dict) -> str:
         ("Full dataset", "data/aisi.json", None, "every jurisdiction, AISI and source in one file"),
         ("Schema", "data/aisi.schema.json", None, "what each field means"),
         ("Data package", "data/datapackage.json", None, "every download, including one CSV per table, with column descriptions"),
-        ("Jurisdictions list", f"{api}/jurisdictions.json", None, "each jurisdiction's ID, name, status, status date, AISI ID and page address"),
+        ("Jurisdictions list", f"{api}/jurisdictions.json", None, "each jurisdiction's ID, name, status, status date" + (", AISI ID and page address" if STATE_PAGES_LISTED else " and AISI ID")),
         ("One jurisdiction", f"{api}/jurisdictions/{{id}}.json", gb and f"{gb}.json",
          "the ID is the two-letter ISO 3166-1 code (GB for the UK, GR for Greece) or EU. Holds the jurisdiction (`record`), its AISI where there is one "
          "(`institute.record`, otherwise `institute` is null) and the sources both cite (`sources`)."),
@@ -391,9 +403,11 @@ def robots_txt() -> str:
 
 def sitemap_xml(published: dict, paths: list[str]) -> str:
     """The HTML pages among the built files (the page at its directory URL, method.html, the API landing page) except
-    the noindex error page, dated as_of, sorted. Fonts, scripts, data and licences are not pages."""
+    the noindex error page, and the state pages while they are unlisted, dated as_of, sorted. Fonts, scripts, data and
+    licences are not pages."""
     as_of = published["dataset"]["as_of"]
-    pages = sorted({path.removesuffix("index.html") for path in paths if (path == "" or path.endswith(".html")) and path != "404.html"})
+    pages = sorted({path.removesuffix("index.html") for path in paths
+                    if (path == "" or path.endswith(".html")) and path != "404.html" and (state_pages_listed() or not is_state_page(path))})
     entries = "".join(f"<url><loc>{html.escape(PUBLIC_URL + path)}</loc><lastmod>{as_of}</lastmod></url>\n" for path in pages)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{entries}</urlset>\n'
 

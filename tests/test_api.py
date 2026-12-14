@@ -107,12 +107,16 @@ def test_api_files_match_aisi_json(site):
     root = site / f"api/v{full['dataset']['version'].split('.')[0]}"
     sources = {s["id"]: s for s in full["sources"]}
     compact = load(root / "jurisdictions.json")["jurisdictions"]
+    listed = agent_files.state_pages_listed()  # the built site follows the flag: unlisted pages have no address in data or API
     assert compact == [{"id": j["id"], "name": j["name"], "status": j["status"], "status_since": j.get("status_since"),
-                        "institute": j.get("institute_id"), "page": j["page"]} for j in full["jurisdictions"]]
-    pages = {j["id"]: j for j in load(site / "data/page.json")["jurisdictions"]}
+                        "institute": j.get("institute_id")} | ({"page": j["page"]} if listed else {}) for j in full["jurisdictions"]]
+    page_file = load(site / "data/page.json")
+    assert page_file["state_pages_listed"] is listed
+    pages = {j["id"]: j for j in page_file["jurisdictions"]}
     for j in full["jurisdictions"]:
-        assert j["page"] == agent_files.PUBLIC_URL + agent_files.state_page(j["id"])
-        assert pages[j["id"]]["page"] == j["page"]
+        assert j.get("page") == (agent_files.PUBLIC_URL + agent_files.state_page(j["id"]) if listed else None)
+        assert pages[j["id"]].get("page") == j.get("page")
+        assert pages[j["id"]]["page_path"] == agent_files.state_page(j["id"])  # the state pages' own palette needs it either way
         assert "card" not in j and "page_path" not in j
     for kind in ("jurisdictions", "institutes"):
         assert sorted(p.stem for p in (root / kind).iterdir()) == sorted(r["id"] for r in full[kind])

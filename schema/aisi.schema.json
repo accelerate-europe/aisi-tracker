@@ -895,7 +895,6 @@
           "kind",
           "europe_scope",
           "status",
-          "page",
           "summary",
           "check",
           "source_ids"
@@ -913,7 +912,7 @@
           "page": {
             "type": "string",
             "format": "uri",
-            "description": "The address of the state's own page on the tracker."
+            "description": "The address of the state's own page on the tracker. Present only once the state pages are listed; not in 1.6.0."
           },
           "kind": {
             "enum": [

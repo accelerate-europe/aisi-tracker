@@ -34,8 +34,9 @@ def built_state(tmp_path):
     (tmp_path / "index.html").write_text(
         f'<body><header>{SAVED_WORDMARK}</header>{headings}<article id="c-gb"></article><footer>{SAVED_WORDMARK}</footer></body>', encoding="utf-8")
     address = agent_files.PUBLIC_URL + name
+    listed = check_page.state_pages_listed()  # the fixture is a site as the build makes it under the flag as committed
     (tmp_path / "sitemap.xml").write_text(
-        f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{address}</loc></url></urlset>', encoding="utf-8")
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + (f"<url><loc>{address}</loc></url>" if listed else "") + "</urlset>", encoding="utf-8")
 
     def relative(asset):
         return posixpath.relpath(asset, Path(name).parent.as_posix())
@@ -51,6 +52,7 @@ def built_state(tmp_path):
       <meta property="og:description" content="{description}">
       <meta name="twitter:description" content="{description}">
       {agent_files.share_tags(title, name, "Tracker map")}
+      {"" if listed else '<meta name="robots" content="noindex">'}
       <link rel="canonical" href="{address}">
       <link rel="icon" href="{relative("favicon.svg")}">
       <link rel="alternate" type="application/json" href="{api}">
@@ -290,3 +292,46 @@ def test_state_page_palette(built_state, change, problem):
     dist, data, path = built_state
     change(dist, path)
     assert any(problem in error for error in check_page.check_state_pages(dist, data))
+
+
+@pytest.mark.parametrize("public", [False, True])
+def test_state_page_entry_points_follow_the_listing_flag(tmp_path, public):
+    """Both states of agent_files.STATE_PAGES_LISTED: a site built one way passes that way and fails the other."""
+    data = {"dataset": {"version": "2.0.0"}, "jurisdictions": [{"id": "GB", "name": "United Kingdom"}, {"id": "GH", "name": "Ghana"}]}
+
+    def site(listed: bool) -> Path:
+        root = tmp_path / ("listed" if listed else "unlisted")
+        (root / "state").mkdir(parents=True)
+        (root / "data").mkdir()
+        (root / "api/v2").mkdir(parents=True)
+        card = '<article class="card" data-j="GB"><div class="top">' + ('<a class="state-open" href="state/gb.html">United Kingdom page</a>' if listed else "") + "</div></article>"
+        row = '<table><tbody id="world-rows"><tr data-j="GH"><td>' + ('<a href="state/gh.html">Ghana</a>' if listed else "<strong>Ghana</strong>") + "</td></tr></tbody></table>"
+        (root / "index.html").write_text(f"<body>{card}{row}</body>", encoding="utf-8")
+        (root / "method.html").write_text("<body></body>", encoding="utf-8")
+        pages = [agent_files.PUBLIC_URL + agent_files.state_page(j["id"]) for j in data["jurisdictions"]]
+        (root / "sitemap.xml").write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{p}</loc></url>" for p in pages if listed) + "</urlset>", encoding="utf-8")
+        rows = [dict(j, **({"page": page} if listed else {})) for j, page in zip(data["jurisdictions"], pages)]
+        (root / "data/aisi.json").write_text(json.dumps({"jurisdictions": rows}), encoding="utf-8")
+        (root / "api/v2/jurisdictions.json").write_text(json.dumps({"jurisdictions": rows}), encoding="utf-8")
+        for j in data["jurisdictions"]:
+            (root / agent_files.state_page(j["id"])).write_text("<html><head>" + ("" if listed else '<meta name="robots" content="noindex">') + "</head><body></body></html>", encoding="utf-8")
+        return root
+
+    assert check_page.state_page_listing_errors(site(public), data, public) == []
+    if not public:  # every form of a link to a state page counts as an entry point
+        for href in ("state/gb.html", "./state/gb.html", "/state/gb.html", agent_files.PUBLIC_URL + "state/gb.html", "state/gb.html#sources"):
+            (tmp_path / "unlisted/method.html").write_text(f'<body><a href="{href}">x</a><a href="https://example.org/state/gb.html">elsewhere</a></body>', encoding="utf-8")
+            assert any("method.html: links to state pages" in e for e in check_page.state_page_listing_errors(tmp_path / "unlisted", data, False)), href
+        (tmp_path / "unlisted/method.html").write_text('<body><a href="https://example.org/state/gb.html">elsewhere</a></body>', encoding="utf-8")
+        assert check_page.state_page_listing_errors(tmp_path / "unlisted", data, False) == []
+    wrong = "\n".join(check_page.state_page_listing_errors(site(not public), data, public))
+    for part in ("sitemap.xml", "noindex", "data/aisi.json", "api/v2/jurisdictions.json", "index.html" if not public else "its card has no link", *(["its table row"] if public else [])):
+        assert part in wrong
+
+
+@pytest.mark.parametrize("public", [False, True])
+def test_sitemap_names_state_pages_only_when_listed(monkeypatch, public):
+    monkeypatch.setattr(agent_files, "STATE_PAGES_LISTED", public)
+    sitemap = agent_files.sitemap_xml({"dataset": {"as_of": "2026-12-14"}}, ["index.html", "method.html", "state/gb.html", "state/palette.json"])
+    assert (agent_files.PUBLIC_URL + "state/gb.html" in sitemap) is public
+    assert agent_files.PUBLIC_URL + "method.html" in sitemap

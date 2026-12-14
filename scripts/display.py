@@ -24,12 +24,12 @@ else:
     from summaries import BASIS_WORDS, ROLE_WORDS, card_date
 
 if __package__:
-    from .agent_files import state_page
+    from .agent_files import state_page, state_pages_listed
     from .published import INTERVAL_KEYS, RATIO_FIELDS, announcement, annual_eur_amount, annual_estimate, bound_rounding, budget_ratios, comparable_funding, component_indices, date_bounds, first_designation, milestones, naming_act, significant, status_basis
     from .row_checks import row_display
     from . import summaries
 else:
-    from agent_files import state_page
+    from agent_files import state_page, state_pages_listed
     from published import INTERVAL_KEYS, RATIO_FIELDS, announcement, annual_eur_amount, annual_estimate, bound_rounding, budget_ratios, comparable_funding, component_indices, date_bounds, first_designation, milestones, naming_act, significant, status_basis
     from row_checks import row_display
     import summaries  # type: ignore[no-redef]
@@ -1545,7 +1545,7 @@ def page_data(published: dict, build_mark: str | None = None) -> str:
     entry's changes there and in latest_change, as Version history shows the version, date and summary only),
     minified. Functions, closest-body activity, claims and excerpt anchors stay for
     the cards and their quotes on open. Each jurisdiction gains two page-only keys: card (whether the long page
-    has its card) and page_path (its relative page address). The build mark
+    has its card) and page_path (its relative page address), and the file gains state_pages_listed. The build mark
     (content_mark of the file without it) is its last key. aisi.json stays the public download; the page fetches
     this file by a URL carrying the same mark."""
     page = {k: v for k, v in published.items() if k not in PAGE_DATA_DROPPED["top"]}
@@ -1569,6 +1569,7 @@ def page_data(published: dict, build_mark: str | None = None) -> str:
     if "institutes" in published:
         page["institutes"] = [shown(i) for i in published["institutes"]]
     page["jurisdictions"] = [shown(j) | {"card": has_card(j), "page_path": state_page(j["id"])} for j in published["jurisdictions"]]
+    page["state_pages_listed"] = state_pages_listed()  # whether the page links to the state pages; their own palette needs page_path either way
     def source(s: dict) -> dict:
         kept = {k: v for k, v in s.items() if k not in PAGE_DATA_DROPPED["sources"]}
         return kept

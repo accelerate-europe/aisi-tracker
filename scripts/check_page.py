@@ -21,6 +21,7 @@ import itertools
 import json
 import math
 import os
+import posixpath
 import re
 import subprocess
 import sys
@@ -42,7 +43,7 @@ from urllib.parse import quote as url_quote, unquote, urljoin, urlsplit
 from bs4 import BeautifulSoup, Comment, NavigableString
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from agent_files import AI_CRAWLERS, PUBLIC_URL, SOCIAL_IMAGE, api_root, state_page  # noqa: E402
+from agent_files import AI_CRAWLERS, PUBLIC_URL, SOCIAL_IMAGE, api_root, is_state_page, state_page, state_pages_listed  # noqa: E402
 from browser_lock import browser_slot, lock_path  # noqa: E402
 from host_checks import INSTALL_CHROME, chrome_problem as missing_chrome, default_jobs as host_default_jobs, jobs_problem, memory_gib, playwright_version  # noqa: E402
 from display import GENERIC_FIELDS, has_card, money, page_data, record_sources as entry_sources, state_page_lists  # noqa: E402
@@ -8291,7 +8292,10 @@ def check_first_screen(page, data: dict, theme_invariant: bool = True) -> list[s
     if (link.text_content() or "").strip() != "Card below ↓" or link.get_attribute("href") != f"#c-{de['id'].lower()}":
         errors.append(f"record: Germany's link down reads {link.text_content()!r} to {link.get_attribute('href')!r}")
     own = page.locator("#record .record-links > a.record-page")
-    if own.count() != 1 or own.get_attribute("href") != state_page(de["id"]) or (own.text_content() or "").strip() != "Germany page":
+    public = state_pages_listed()
+    if not public and own.count():
+        errors.append("record: Germany's record links to its state page while the state pages are unlisted")
+    if public and (own.count() != 1 or own.get_attribute("href") != state_page(de["id"]) or (own.text_content() or "").strip() != "Germany page"):
         errors.append(f"record: Germany's record needs one link to its own page, {state_page(de['id'])}, named 'Germany page'")
     # Principle Record: one to three rows of known values in priority order, Form first, no Institute row (the heading names it);
     # Germany has unknowns to leave out.
@@ -8320,8 +8324,9 @@ def check_first_screen(page, data: dict, theme_invariant: bool = True) -> list[s
     box.fill(nocard["name"])
     box.press("Enter")
     more = page.locator("#record .record-more")
-    if (more.text_content() or "").strip() != "Table row below ↓" or (page.locator("#record .record-links > a.record-page").text_content() or "").strip() != f"{nocard['name']} page":
-        errors.append(f"record: {nocard['id']} (no card) offers {more.text_content()!r}, not 'Table row below ↓' and its page link")
+    own = page.locator("#record .record-links > a.record-page")
+    if (more.text_content() or "").strip() != "Table row below ↓" or (own.count() != 0 if not public else (own.text_content() or "").strip() != f"{nocard['name']} page"):
+        errors.append(f"record: {nocard['id']} (no card) offers {more.text_content()!r}, not 'Table row below ↓' and {'its page link' if public else 'no page link'}")
     more.click()
     page.wait_for_timeout(100)
     if not page.locator(f'#world-rows tr[data-j="{nocard["id"]}"]').is_visible() or not page.evaluate("() => { const r = document.querySelector('#world-scroll').getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }"):
@@ -15403,6 +15408,54 @@ def check_page_data(dist: Path, data: dict) -> list[str]:
     return errors
 
 
+def state_page_listing_errors(dist: Path, data: dict, public: bool) -> list[str]:
+    """The state pages' entry points, in both states of agent_files.STATE_PAGES_LISTED (owner, 14 Dec 2026). Unlisted:
+    no link on the main page or the Method page leads to a state page, the sitemap names none, every state page is
+    marked noindex, and the downloads and the API give no page address. Listed: every card links to its state's page,
+    a table row without a card does, the sitemap names every page, none is marked noindex and every jurisdiction
+    carries its page address."""
+    errors = []
+    index = BeautifulSoup((dist / "index.html").read_text(encoding="utf-8"), "html.parser")
+
+    def to_state(node) -> bool:
+        # In any form a link takes: relative, from the root, or the full public address.
+        target = urlsplit(urljoin(PUBLIC_URL, node.get("href") or ""))
+        return target.netloc == urlsplit(PUBLIC_URL).netloc and is_state_page(posixpath.normpath(target.path).removeprefix(urlsplit(PUBLIC_URL).path))
+
+    if public:
+        for j in data["jurisdictions"]:
+            code = j["id"].lower()
+            card, row = index.select_one(f'.card[data-j="{j["id"]}"]'), index.select_one(f'#world-rows tr[data-j="{j["id"]}"]')
+            if card is not None and not [a for a in card.select(":scope > .top > a.state-open, :scope > .card-page > a") if a.get("href") == state_page(j["id"])]:
+                errors.append(f"{j['id']}: its card has no link to its state page")
+            if card is None and row is not None and not row.select_one(f'td a[href="{state_page(j["id"])}"]'):
+                errors.append(f"{j['id']}: its table row (no card) has no link to state/{code}.html")
+    else:
+        for name in ("index.html", "method.html"):
+            soup = index if name == "index.html" else BeautifulSoup((dist / name).read_text(encoding="utf-8"), "html.parser")
+            if found := [a.get("href") for a in soup.find_all("a", href=True) if to_state(a)]:
+                errors.append(f"{name}: links to state pages while they are unlisted: {found[:3]}")
+    try:
+        sitemap = {node.text for node in ElementTree.parse(dist / "sitemap.xml").iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
+    except (OSError, ElementTree.ParseError):
+        sitemap = set()  # check_state_pages reports the missing file
+    named = {j["id"] for j in data["jurisdictions"] if PUBLIC_URL + state_page(j["id"]) in sitemap}
+    wrong = sorted({j["id"] for j in data["jurisdictions"]} - named) if public else sorted(named)
+    if wrong:
+        errors.append(f"sitemap.xml: state pages {'missing' if public else 'named while they are unlisted'}: {wrong[:5]}")
+    for j in data["jurisdictions"]:
+        path = dist / state_page(j["id"])
+        if path.is_file():
+            marked = '<meta name="robots" content="noindex">' in path.read_text(encoding="utf-8").split("</head>", 1)[0]
+            if marked == public:
+                errors.append(f"{state_page(j['id'])}: {'marked noindex while the state pages are listed' if public else 'not marked noindex while the state pages are unlisted'}")
+    lists = {"data/aisi.json": lambda doc: doc["jurisdictions"], f"{api_root(data)}/jurisdictions.json": lambda doc: doc["jurisdictions"] if isinstance(doc, dict) else doc}
+    for name, rows in lists.items():
+        if (dist / name).is_file() and (bad := [j["id"] for j in rows(json.loads((dist / name).read_text(encoding="utf-8"))) if ("page" in j) != public]):
+            errors.append(f"{name}: {'no page address for' if public else 'a page address, while the state pages are unlisted, for'} {bad[:5]}")
+    return errors[:20]
+
+
 def check_state_pages(dist: Path, data: dict) -> list[str]:
     """Every published jurisdiction has a complete, linked static page, within its byte budget."""
     dist = dist.resolve()
@@ -15423,7 +15476,7 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         if any(not {"name", "status", "where", "others"} <= state.keys() for state in palette["states"]):
             errors_palette.append("palette.json: a state lacks its name, status, place or other names")
     found = {p.relative_to(dist).as_posix() for p in (dist / folder).rglob("*.html")}
-    errors = [f"{name}: unexpected state page" for name in sorted(found - expected.keys())[:5]] + errors_palette
+    errors = [f"{name}: unexpected state page" for name in sorted(found - expected.keys())[:5]] + errors_palette + state_page_listing_errors(dist, data, state_pages_listed())
     index = BeautifulSoup((dist / "index.html").read_text(encoding="utf-8"), "html.parser")
     anchors = {node["id"] for node in index.find_all(id=True)}
     if palette is not None:
@@ -15441,9 +15494,8 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
     saved = [(name, {**attrs, "aria-describedby": "opens-new-tab"}, text, parts)]
     errors += [f"index.html: the {region} wordmark is not the template's with the new-tab description" for region, found_marks in wordmarks.items() if len(found_marks) == 1 and found_marks != saved]
     try:
-        sitemap = {node.text for node in ElementTree.parse(dist / "sitemap.xml").iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
+        ElementTree.parse(dist / "sitemap.xml")  # which pages it names: state_page_listing_errors
     except (OSError, ElementTree.ParseError):
-        sitemap = set()
         errors.append("sitemap.xml: missing or invalid sitemap")
     for name, record in expected.items():
         path = dist / name
@@ -15607,8 +15659,6 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
                         broken.add(href)
         if broken:
             problem(f"relative links without a built file or anchor: {sorted(broken)[:5]}")
-        if address not in sitemap:
-            problem("missing from sitemap.xml")
         if gzip_size(path) > STATE_PAGE_GZIP_BUDGET:
             problem(f"{gzip_size(path)} bytes gzip, over its budget of {STATE_PAGE_GZIP_BUDGET}")
         errors.extend(page_errors[:5])

@@ -38,7 +38,7 @@ SITE_SOURCE = '''<!doctype html><html><head><title>Tracker</title>
 </script></body></html>'''
 
 
-def render_record(record, *, state=True, sources=False):
+def render_record(record, *, state=True, sources=False, listed=True):
     """Run the actual card and state adapter with a small DOM, without Chrome."""
     source = (Path(__file__).parents[1] / "site/index.html").read_text()
 
@@ -52,6 +52,7 @@ def render_record(record, *, state=True, sources=False):
     ))
     # The row orders, as the page declares them.
     helpers = "\n".join(line for line in source.splitlines() if line.startswith(("  var CARD_ROWS = ", "  var STATE_KEY = ", "  var STATUS_DEFS = ", "  var SINCE = "))) + "\n" + helpers
+    helpers = "var PAGES_LISTED = " + json.dumps(listed) + ";\n" + helpers
     script = r'''
 const payload = JSON.parse(require('fs').readFileSync(0, 'utf8'));
 function esc(s) { return String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;'); }
@@ -387,6 +388,17 @@ def test_card_page_links_and_plain_state_record(published_state, status, sources
         assert long.select_one("h4.name a").get_text() == record["name"]
         assert long.select_one("h4.name a")["href"] == path
         assert long.select_one("h4.name")["title"] == record["name"]
+
+
+@pytest.mark.parametrize("status", ["none_identified", "established"])
+def test_unlisted_state_pages_have_no_link_on_a_card(published_state, status):
+    """Unlisted (agent_files.STATE_PAGES_LISTED off): a card names its state in plain text and links to no state page."""
+    record, = published_state["jurisdictions"]
+    record["status"] = status
+    long = BeautifulSoup(render_record(record, state=False, listed=False)["html"], "html.parser")
+    assert not long.select(f'a[href="{agent_files.state_page("GB")}"], .state-open, .card-page')
+    assert long.select_one("h4.name").get_text() == record["name"] and not long.select("h4.name a")
+    assert long.select_one("a.state-dl")  # the record's JSON stays
 
 
 def test_address_rule_controls_paths_depth_style_and_preview(monkeypatch, tmp_path, published_state, page_parts):

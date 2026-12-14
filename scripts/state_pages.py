@@ -12,12 +12,12 @@ from urllib.parse import urlsplit
 from bs4 import BeautifulSoup
 
 if __package__:
-    from .agent_files import PUBLIC_URL, STATE_PAGE, api_root, image_alt_text, share_tags, state_page
+    from .agent_files import PUBLIC_URL, STATE_PAGE, api_root, image_alt_text, share_tags, state_page, state_pages_listed
     from .display import has_card
     from .method_copy import METHOD_TITLE, page_heading
     from .summaries import long_date
 else:
-    from agent_files import PUBLIC_URL, STATE_PAGE, api_root, image_alt_text, share_tags, state_page
+    from agent_files import PUBLIC_URL, STATE_PAGE, api_root, image_alt_text, share_tags, state_page, state_pages_listed
     from display import has_card
     from method_copy import METHOD_TITLE, page_heading
     from summaries import long_date
@@ -208,6 +208,7 @@ def render_state_page(published: dict, record_id: str, rendered: dict, site_sour
         f'<meta name="description" content="{description}">'
         f'<meta property="og:description" content="{description}"><meta name="twitter:description" content="{description}">'
         + share
+        + ("" if state_pages_listed() else '<meta name="robots" content="noindex">')  # unlisted: live at its address, kept out of search
         + f'<link rel="canonical" href="{html.escape(PUBLIC_URL + path, quote=True)}">'
         f'<link rel="alternate" type="application/json" href="{html.escape(api, quote=True)}" title="This record (JSON)">'
         f'<link rel="icon" href="{DEPTH}favicon.svg" type="image/svg+xml">'

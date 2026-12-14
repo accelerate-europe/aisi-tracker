@@ -12,13 +12,13 @@ from functools import cmp_to_key
 from urllib.parse import urlsplit
 
 if __package__:
-    from .agent_files import PUBLIC_URL, state_page
+    from .agent_files import PUBLIC_URL, state_page, state_pages_listed
     from . import summaries
     from .claim_checks import function_rows
     from .flag_checks import access_summary
     from .versioning import dated_data, effective_date
 else:
-    from agent_files import PUBLIC_URL, state_page
+    from agent_files import PUBLIC_URL, state_page, state_pages_listed
     import summaries  # type: ignore[import-not-found, no-redef]
     from claim_checks import function_rows  # type: ignore[import-not-found, no-redef]
     from flag_checks import access_summary  # type: ignore[import-not-found, no-redef]
@@ -729,7 +729,8 @@ def materialise_facts(data: dict, *, strict: bool = False) -> dict:
         status, since = timeline_status(jurisdiction.get("timeline", []))
         derived(jurisdiction, "status", status, where)
         derived(jurisdiction, "status_since", since, where, optional=True)
-        derived(jurisdiction, "page", PUBLIC_URL + state_page(jurisdiction["id"]), where)
+        # Unlisted pages are named nowhere in the downloads or the API; the field stays derived, so it is never authored.
+        derived(jurisdiction, "page", PUBLIC_URL + state_page(jurisdiction["id"]) if state_pages_listed() else None, where, optional=True)
 
     for institute in result.get("institutes", []):
         where = f"institutes/{institute['id']}"

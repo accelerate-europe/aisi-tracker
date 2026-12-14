@@ -93,7 +93,7 @@
  * Funding names lines: start at the inset of the row names and keep a gap under the last row (owner, 9 Dec 2026); use the shared inline-links style so links keep their text hit boxes; wrapped and consecutive names lines keep the same normal meta leading (Rhythm; Funding charts; check_page check_funding_large_text).
  * Periods: annual units appear once; retain fiscal/date context without repeating the unit.
  * Check lines (owner, 14 Dec 2026, replacing the ruling of 13 Dec): one wording wherever a record's check date shows (How we checked, a state page's head, a card footer): "Last full check: {date}", and "Multi-state search: {date}" for a record covered by a search across many states. The label is a term whose tip says what the date is: the day the check was completed where a full check is recorded, otherwise the day by which it was completed. The next check is never said to the reader. Every date in the block follows Dates below, with the search languages and full stops retained (check_page check_how_we_checked).
- * State pages (owner, 13 Dec 2026): one column and one order at every width. The head holds the status, whose word is a defined term, and the key facts; facts not published are named together in one row. A row that does not apply and a section with nothing in it are not drawn (cards keep theirs). Sections give every function, funding record, development and publication in full, without a "more" fold, and the key facts repeat no entry a section gives. A record's note on how its source was read opens on request. A state without an institute says why none is recorded: its written reason, or its closest body with why it is not counted, or else one generated sentence that runs on into the finding in one form ("We found no … . What we did find: …"; owner, 14 Dec 2026); then what the tracker counts, with a link to the full definition. Sources opens with the check line, without a heading. A state without a card leads back to its row in the table of all states.
+ * State pages (owner, 13 Dec 2026): unlisted in 1.6.0 (owner, 14 Dec 2026): while agent_files.STATE_PAGES_LISTED is off, this page links to no state page (no page link on a card, in the map record or from a table row; a state without a card is plain text in the table), and what other principles say of those links holds once the flag is on. One column and one order at every width. The head holds the status, whose word is a defined term, and the key facts; facts not published are named together in one row. A row that does not apply and a section with nothing in it are not drawn (cards keep theirs). Sections give every function, funding record, development and publication in full, without a "more" fold, and the key facts repeat no entry a section gives. A record's note on how its source was read opens on request. A state without an institute says why none is recorded: its written reason, or its closest body with why it is not counted, or else one generated sentence that runs on into the finding in one form ("We found no … . What we did find: …"; owner, 14 Dec 2026); then what the tracker counts, with a link to the full definition. Sources opens with the check line, without a heading. A state without a card leads back to its row in the table of all states.
  * One-off Budget cells: the sum, its term and its year each take a line of their own under "No yearly figure", so no line ends in a separator.
  * Dates: day Mon year, Mon year or year, preserving source precision; tabular numerals for dates and figures; a date never breaks across lines.
  * Rhythm: tighter meta leading; line gap < row gap < header gap < card gap < section gap; folds follow content at the row gap; a repeated component keeps the same spacing in every section (an inline mark's or chip strip's outer margin belongs to the context that places it). Text that may wrap never sets its own height: an inline control or link in a line takes its hit area from the absolute ::before layer, never from min-height, padding or a flex gap on itself, so a wrapped line keeps the block's line spacing.
@@ -1502,6 +1502,9 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // has loaded, hydrate() swaps in a fresh copy of the template and renders it in the same task, so nothing flashes.
   var ROOT = document.documentElement, SCRIPT = document.currentScript;
   var PRERENDERED = ROOT.hasAttribute("data-prerendered"), PRERENDERING = !PRERENDERED && navigator.webdriver && /^\?prerender$/.test(location.search);
+  // Whether this page links to the state pages (agent_files.STATE_PAGES_LISTED, through the page's data): while they are unlisted
+  // they are built and live at their addresses, but nothing here leads to them.
+  var PAGES_LISTED = false;
   var STATE_PAGES = !PRERENDERED && navigator.webdriver && /^\?prerender-states$/.test(location.search); // the build's state-page render: records only (renderStates)
   var PRISTINE = PRERENDERING ? pristineBody() : null;
   var SAVED_MAP = null, mapFailed = false, mapArrived = null; // the saved map drawing kept while the map loads (hydrate, drawMap)
@@ -3026,10 +3029,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var card = el("article", "card"); card.id = "c-" + j.id.toLowerCase(); card.dataset.j = j.id;
     var top = el("div", "top"), name = el("h4", "name", j.name); name.id = card.id + "-name"; card.setAttribute("aria-labelledby", name.id); // a focused card announces its state
     name.title = j.name; top.appendChild(name); // full text remains accessible when the one-line name is cut
-    if (!STATE_PAGES) { var page = el("a", "standalone", j.name); page.href = j.page_path; name.replaceChildren(page); }
+    if (!STATE_PAGES && PAGES_LISTED) { var page = el("a", "standalone", j.name); page.href = j.page_path; name.replaceChildren(page); }
     if (grouped) { var said = el("span", "vh", ", " + LABEL[j.status]); said.id = card.id + "-status"; top.appendChild(said); card.setAttribute("aria-labelledby", name.id + " " + said.id); }
     else top.appendChild(statusMark(j.status));
-    if (!STATE_PAGES) { var open = pageLink(j, "standalone state-open"); top.appendChild(open); }
+    if (!STATE_PAGES && PAGES_LISTED) { var open = pageLink(j, "standalone state-open"); top.appendChild(open); }
     top.appendChild(stateDownload(j, m)); card.appendChild(top);
     var order = SOURCE_ORDERS[j.id] = [], roles = {};
     var cite = citations(S, order, roles);
@@ -3413,7 +3416,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     else if ("claims" in j) migratedFinding(card, j, rest, cite);
     else { card.appendChild(el("p", "running-text", prose(rest))); citeTarget(card.lastElementChild).appendChild(cite(unique(fieldCitations(j, ["finding"]).concat(namedBodySources(j))))); }
     // The state's own page: the first thing under the finding, so it shows as soon as the card is open (owner, 13 Dec 2026); the head is the fold's control and carries no link.
-    if (!STATE_PAGES) { var page = pageLink(j, "standalone"); card.appendChild(el("p", "card-page")).appendChild(page); }
+    if (!STATE_PAGES && PAGES_LISTED) { var page = pageLink(j, "standalone"); card.appendChild(el("p", "card-page")).appendChild(page); }
     // The state's page lists its developments before its related bodies, so they are drawn, and numbered, in that order.
     var listed = parts && parts["@developments"] && parts["@developments"](cite); if (listed) card.appendChild(listed);
     nonIdentifiedBodies(j, cite, m).forEach(function (group) { card.appendChild(group); });
@@ -3429,7 +3432,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // The lookups every record needs, from the page data: render() and renderStates() share them.
   function recordSetup(d) {
     var m = d.dataset;
-    useRates(m.exchange_rates); STATUS_DEFS = m.status_definitions || {}; usePublisherTerms(m.glossary, d.sources.map(function (s) { return s.publisher; }), d.jurisdictions.reduce(function (names, j) { names[j.id] = j.name; return names; }, {}));
+    useRates(m.exchange_rates); STATUS_DEFS = m.status_definitions || {}; PAGES_LISTED = !!d.state_pages_listed; usePublisherTerms(m.glossary, d.sources.map(function (s) { return s.publisher; }), d.jurisdictions.reduce(function (names, j) { names[j.id] = j.name; return names; }, {}));
     var S = {}, SOURCE_BY_URL = {}; d.sources.forEach(function (s) { S[s.id] = s; SOURCE_BY_URL[s.url] = s; });
     SOURCE_INDEX = S; CLAIM_INDEX = claimIndex(d);
     var I = {}; d.institutes.forEach(function (i) { I[i.id] = i; });
@@ -4493,8 +4496,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         more.addEventListener("click", function () { showInTable(j); });
       }
       // Beside it, the state's own page (owner, 13 Dec 2026): every state has one, with or without a card.
-      var links = el("p", "record-links"), own = pageLink(j, "standalone record-page");
-      links.appendChild(more); links.appendChild(own); box.appendChild(links); // set apart by spacing, each with its whole hit area
+      var links = el("p", "record-links");
+      links.appendChild(more); if (PAGES_LISTED) links.appendChild(pageLink(j, "standalone record-page")); box.appendChild(links); // set apart by spacing, each with its whole hit area
       enhance(box);
       if (focus) { // the record heading takes focus, brought into view below the section bar when it is out of sight (phones: under the map)
         name.focus({ preventScroll: true });
@@ -5242,7 +5245,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       function cell(value, ids, cls) { var td = el("td", cls); td.appendChild(typeof value === "string" ? document.createTextNode(value) : value); if (ids && ids.length) citeTarget(td).appendChild(cite(ids)); tr.appendChild(td); return td; }
       var c0 = el("td");
       // The name leads to the state's card on this page, or, for a state without one, to its own page, so every state's page is one step from here.
-      var a = el("a", "standalone", j.name), b = el("strong"); a.href = linked(j) ? anchor(j.id) : j.page_path; b.appendChild(a); c0.appendChild(b);
+      var b = c0.appendChild(el("strong"));
+      if (linked(j) || PAGES_LISTED) { var a = el("a", "standalone", j.name); a.href = linked(j) ? anchor(j.id) : j.page_path; b.appendChild(a); } else b.textContent = j.name; // unlisted pages: a state without a card is plain text, as before the pages
       // No tip on the name: the link leads to the card or the page, which shows the finding (Tooltip cues, owner, 4 Dec 2026).
       if (j.kind === "territory") c0.appendChild(el("div", "small qualifiers", "territory"));
       tr.appendChild(c0);
