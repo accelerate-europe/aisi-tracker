@@ -86,7 +86,7 @@ def functions():
     <p class="small fn-use fn-phone-only">Select a country to see its functions, then a function for its quote and source.</p>
     <p class="small">We record quoted public texts.</p>
     <p class="small fn-order">Rows: by the year the institute's current status began, oldest first.</p>
-    <p class="small fn-provisional">The list of functions is provisional.</p></details><span class="section-foot-actions"><a class="standalone section-dl ico i-dl" href="data/functions.csv" download="functions.csv"><span class="vh">Download functions (CSV)</span></a></span></div>
+    <p class="small fn-provisional">The list of functions is provisional.</p></details><span class="section-foot-actions"><a class="standalone section-dl dl-text" href="data/functions.csv" download="functions.csv"><span class="vh">Download functions (CSV)</span><span class="dl-format" aria-hidden="true">CSV</span></a></span></div>
     </div></section></div>'''
     return data, html
 

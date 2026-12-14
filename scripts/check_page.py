@@ -3988,15 +3988,15 @@ def check_per_person(soup, data: dict) -> list[str]:
 
 
 def check_state_download_buttons(html: str, dist: Path, data: dict) -> list[str]:
-    """Every card (a full card in its title row, a mini card in its fold) has an icon-only download of its state's API file, which exists and holds that state."""
+    """Every card (a full card in its title row, a mini card in its fold) has a download of its state's API file, a text button that shows "JSON" and is named for the state; the file exists and holds that state."""
     soup, errors = BeautifulSoup(html, "html.parser"), []
     major = data["dataset"]["version"].split(".")[0]
     for card in soup.select(".card[data-j]"):
         jid = card["data-j"]
         link = card.select_one(":scope > .foot > a.state-dl" if "mini" in card.get("class", []) else ":scope > .top > a.state-dl")
         path = f"api/v{major}/jurisdictions/{jid}.json"
-        if not link or link.get("href") != path or link.get("download") != f"{jid}.json" or [n for n in link.find_all(string=True) if n.strip() and not n.find_parent(class_="vh")] or not tip_of(link).strip() or not link.get_text(strip=True) or "i-dl" not in link.get("class", []):
-            errors.append(f"card {jid}: download button missing or not the decided icon, path and label")
+        if not link or link.get("href") != path or link.get("download") != f"{jid}.json" or [n.strip() for n in link.find_all(string=True) if n.strip() and not n.find_parent(class_="vh")] != ["JSON"] or not tip_of(link).strip() or not (link.select_one(".vh") and link.select_one(".vh").get_text(strip=True)) or "dl-text" not in link.get("class", []):
+            errors.append(f"card {jid}: download button missing or not the decided text button, path and name")
             continue
         file = dist / path
         if not file.is_file() or json.loads(file.read_text(encoding="utf-8")).get("record", {}).get("id") != jid:
@@ -7442,6 +7442,7 @@ def status_marks(page) -> list[dict]:
 # These keep an uncued tip, each for a stated reason; anything else with a tip and no cue is an error.
 UNCUED_TIP_ALLOW = {
     ".ico, a.cn, .close-control": "Symbols: icon controls, citation numbers and the close control name themselves in their tip",
+    ".dl-text": "Downloads: a text button shows its format; its tip says what the file holds",
     "h4.name": "a card's one-line name keeps its full form for when it is cut with an ellipsis (Card heads)",
     "circle.tgt": "map dots, until the map change removes their tip",
     "#publications-more": "the Publications extension's 30-day window",
@@ -10261,10 +10262,10 @@ def check_controls(page) -> list[str]:
         const statusBox = document.querySelector('#world-status').getBoundingClientRect();
         if (statusBox.left < tr.left-1 || statusBox.right > tr.right+1 || statusBox.height < 40) errors.push('phone status select does not fit the toolbar or is too short to tap');
       }
-      // Downloads (principle): the table's Download is its foot row's icon alone, after the table, with its name on hover and for screen readers.
-      const menu = document.querySelector('#world-download'), summary = menu?.querySelector(':scope > summary.ico.i-dl');
+      // Downloads (principle): the table's Download is its foot row's text button alone, after the table, with what it offers on hover.
+      const menu = document.querySelector('#world-download'), summary = menu?.querySelector(':scope > summary.dl-text');
       if (!summary || menu.closest('.tbar') || !menu.closest('.section-foot') || !(menu.closest('.section-foot').compareDocumentPosition(document.querySelector('#world-scroll')) & Node.DOCUMENT_POSITION_PRECEDING)
-          || !(summary.getAttribute('aria-label') || '').trim() || !(summary.dataset.tip || '').trim() || document.querySelector('#world-download .control-label').getBoundingClientRect().width > 1) errors.push('Download is not the icon alone in the foot row after the table, named on hover and for screen readers');
+          || summary.textContent.trim() !== 'Download' || !(summary.dataset.tip || '').trim() || document.querySelector('#world-download .control-label').getBoundingClientRect().width < 20) errors.push('Download is not the text button alone in the foot row after the table, with its tip');
       if (innerWidth <= 640) {
         if ([...document.querySelector('.toolbar-actions').children].some(n => { const r = n.getBoundingClientRect(); return r.left < tr.left-1 || r.right > tr.right+1; })) errors.push('phone toolbar actions overflow');
       }
@@ -10437,8 +10438,8 @@ def check_markers_on_base_line(page) -> list[str]:
 
 
 def check_fold_forms(page) -> list[str]:
-    """Fold forms (owner, 4 Dec 2026, note 8): inline folds have a muted label with the chevron after it; accordion rows
-    put the chevron at the far right in both states; every chevron has one closed and one open look; counts read
+    """Fold forms (owner, 4 Dec 2026, note 8; + and − since 14 Dec 2026): inline folds have a muted label with the fold mark after
+    it; accordion rows put the mark at the far right in both states; every mark has one closed look, +, and one open look, −; counts read
     "N noun", never in parentheses; the world table's Show all is a link in link style."""
     got = page.evaluate(
         """() => {
@@ -10447,46 +10448,48 @@ def check_fold_forms(page) -> list[str]:
       const probe = document.createElement('span'); probe.style.color = muted; document.body.appendChild(probe);
       const mutedRgb = getComputedStyle(probe).color; probe.remove();
       const pseudo = (n, which) => getComputedStyle(n, which);
-      // A generated chevron that paints: content, display, a positive box and a visible stroke.
-      const ink = c => { const m = /rgba?\\(([^)]*)\\)/.exec(c || ''); if (!m) return false; const v = m[1].split(/[ ,\\/]+/).filter(Boolean); return v.length < 4 || parseFloat(v[3]) > 0; };
+      // A generated fold mark that paints: content, display, a positive box and its drawn strokes (a background image).
       const shown = a => a.content !== 'none' && a.content !== 'normal' && a.display !== 'none' && a.visibility === 'visible' && parseFloat(a.opacity) > 0
-        && parseFloat(a.width) > 0 && parseFloat(a.height) > 0
-        && ((parseFloat(a.borderRightWidth) > 0 && a.borderRightStyle !== 'none' && ink(a.borderRightColor)) || (parseFloat(a.borderBottomWidth) > 0 && a.borderBottomStyle !== 'none' && ink(a.borderBottomColor)));
-      // One look: the closed and open chevrons of every fold share the summary chevron's transforms.
+        && parseFloat(a.width) > 0 && parseFloat(a.height) > 0 && a.backgroundImage !== 'none';
+      // One look (owner, 14 Dec 2026): + when closed, − when open; every fold shares the summary mark's two drawings.
       const ref = document.querySelector('details.more:not([open]) > summary');
-      const closed = ref ? pseudo(ref, '::after').transform : null;
-      const openLook = (() => { const d = document.createElement('details'); d.className = 'more'; d.open = true; d.innerHTML = '<summary>x</summary>'; document.body.appendChild(d);
-        const t = pseudo(d.querySelector('summary'), '::after').transform; d.remove(); return t; })();
-      // No jump (sweep finding 11): the V's two strokes, moved by the computed transform about the box centre, are centred on the
-      // box in both looks, so opening a fold turns its chevron without moving it; and no chevron animates its turn.
-      // The painted V: the right and bottom strokes of the border box, inner corners included, moved by the computed transform
-      // about the box centre; its vertical centre must be the box centre in both looks, so it never moves when opened.
-      const vCentre = (t, side, stroke) => { const m = /matrix\\(([^)]*)\\)/.exec(t); if (!m) return null; const [, b, , d, , f] = m[1].split(',').map(Number);
-        const h = side / 2, ys = [[h, -h], [h, h], [-h, h], [h - stroke, -h], [-h, h - stroke]].map(([x, y]) => b * x + d * y + f); return (Math.min(...ys) + Math.max(...ys)) / 2; };
-      // The square's border box: transform percentages and the strokes' outer edges both use it.
-      const outer = st => parseFloat(st.width) + (st.boxSizing === 'content-box' ? parseFloat(st.borderLeftWidth) + parseFloat(st.borderRightWidth) : 0);
-      const refBox = ref && pseudo(ref, '::after'), side = refBox ? outer(refBox) : 0, stroke = refBox ? parseFloat(refBox.borderRightWidth) : 0;
-      const centres = [['closed', closed], ['open', openLook]].map(([look, t]) => [look, vCentre(t, side, stroke)]);
-      for (const [look, y] of centres)
-        if (y === null || Math.abs(y) > .5) err(`fold chevron ${look}: its V sits ${y === null ? 'unmeasured' : y.toFixed(1) + 'px'} off its box centre`);
-      if (centres.every(([, y]) => y !== null) && Math.abs(centres[0][1] - centres[1][1]) > .5) err(`fold chevron: its V moves ${(centres[1][1] - centres[0][1]).toFixed(1)}px when the fold opens`);
+      // A mark's drawing: its strokes with their sizes, places and repetition; a mark that is moved or turned is not the fold's.
+      const look = a => [a.backgroundImage, a.backgroundSize, a.backgroundPosition, a.backgroundRepeat].join(' | ');
+      const still = a => a.transform === 'none';
+      const closed = ref ? look(pseudo(ref, '::after')) : null;
+      const openRef = (() => { const d = document.createElement('details'); d.className = 'more'; d.open = true; d.innerHTML = '<summary>x</summary>'; document.body.appendChild(d);
+        const a = pseudo(d.querySelector('summary'), '::after'), got = { look: look(a), still: still(a), size: a.backgroundSize, image: a.backgroundImage, place: a.backgroundPosition, repeat: a.backgroundRepeat, w: parseFloat(a.width), h: parseFloat(a.height) }; d.remove(); return got; })();
+      const openLook = openRef.look;
+      // Plus is one stroke across and one down, minus the stroke across alone, each one rule thick over the whole square box, centred,
+      // in a colour that paints; neither is moved or turned, so the mark keeps its place when a fold opens (sweep finding 11).
+      const ink = image => { const cs = [...image.matchAll(/rgba?\\(([^)]*)\\)/g)].map(m => m[1].split(/[ ,\\/]+/).filter(Boolean)); return cs.length > 0 && cs.every(v => v.length < 4 || parseFloat(v[3]) > 0); };
+      const refBox = ref && pseudo(ref, '::after');
+      if (refBox) {
+        const rule = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--rule')) || 1;
+        const across = `100% ${rule}px`, down = `${rule}px 100%`;
+        if (refBox.backgroundSize !== `${across}, ${down}` || !ink(refBox.backgroundImage) || !/^(50% 50%|center)(, (50% 50%|center))?$/.test(refBox.backgroundPosition) || !/^no-repeat(, no-repeat)?$/.test(refBox.backgroundRepeat)) err(`closed fold mark: not a plus of one stroke across and one down (${look(refBox)})`);
+        if (openRef.size !== across || !ink(openRef.image) || !/^(50% 50%|center)$/.test(openRef.place) || openRef.repeat !== 'no-repeat') err(`open fold mark: not a minus of one stroke across (${openRef.look})`);
+        for (const [state, box] of [['closed', { w: parseFloat(refBox.width), h: parseFloat(refBox.height), still: still(refBox) }], ['open', openRef]])
+          if (!box.still || !(box.w > 0) || Math.abs(box.w - box.h) > .01) err(`fold mark ${state}: its box is moved, turned or not a square, so the mark could move when the fold opens`);
+        if (Math.abs(parseFloat(refBox.width) - openRef.w) > .01) err('fold mark: its box changes size when the fold opens');
+      }
       const regionChev = document.querySelector('.region-head .chev');
-      if (regionChev && getComputedStyle(regionChev).transitionDuration.split(',').some(v => parseFloat(v) > 0)) err('region chevron: it animates its turn; no chevron does');
+      if (regionChev && getComputedStyle(regionChev).transitionDuration.split(',').some(v => parseFloat(v) > 0)) err('region fold mark: it animates its change; no fold mark does');
       // Inline folds: the News list extensions.
       for (const id of ['developments-more', 'publications-more']) {
         const b = document.getElementById(id); if (!b || b.hidden) continue;
         const s = getComputedStyle(b);
         if (s.color !== mutedRgb) err(`${id}: the inline fold's label is not muted`);
         if (!/^\\d+ earlier$/.test(b.textContent.trim())) err(`${id}: the label reads ${JSON.stringify(b.textContent.trim())}, not "N earlier"`);
-        // Both states: the label stays, so the chevron is the only visible state signal; toggle and restore.
+        // Both states: the label stays, so the fold mark is the only visible state signal; toggle and restore.
         for (let k = 0; k < 2; k++) {
-          const open = b.getAttribute('aria-expanded') === 'true', a = pseudo(b, '::after'), t = a.transform;
-          if (!shown(a)) err(`${id} ${open ? 'open' : 'closed'}: no chevron`);
-          else if (t !== (open ? openLook : closed)) err(`${id} ${open ? 'open' : 'closed'}: its chevron differs from the fold chevron (${t})`);
+          const open = b.getAttribute('aria-expanded') === 'true', a = pseudo(b, '::after'), t = look(a);
+          if (!shown(a)) err(`${id} ${open ? 'open' : 'closed'}: no fold mark`);
+          else if (t !== (open ? openLook : closed) || !still(a)) err(`${id} ${open ? 'open' : 'closed'}: its mark differs from the fold mark (${t}; transform ${a.transform})`);
           b.click();
         }
       }
-      // Accordion rows: the chevron at the far right of the summary, closed and open.
+      // Accordion rows: the fold mark at the far right of the summary, closed and open.
       for (const id of ['changes', 'method-details']) {
         const d = document.getElementById(id); if (!d) { err(`${id}: missing`); continue; }
         const was = d.open;
@@ -10494,8 +10497,8 @@ def check_fold_forms(page) -> list[str]:
           d.open = open;
           const s = d.querySelector(':scope > summary'), r = s.getBoundingClientRect(), a = pseudo(s, '::after'), ss = getComputedStyle(s);
           const row = d.getBoundingClientRect(), state = open ? 'open' : 'closed';
-          if (!shown(a)) { err(`${id} ${state}: no chevron`); continue; }
-          if (a.transform !== (open ? openLook : closed)) err(`${id} ${state}: its chevron differs from the fold chevron`);
+          if (!shown(a)) { err(`${id} ${state}: no fold mark`); continue; }
+          if (look(a) !== (open ? openLook : closed) || !still(a)) err(`${id} ${state}: its mark differs from the fold mark`);
           const count = id === 'changes' ? document.getElementById('changes-latest') : null;
           const items = id !== 'changes' ? null : count ? [...count.querySelectorAll(':scope > .meta-item')].filter(n => n.getClientRects().length).map(n => n.innerText.trim()) : [];
           if (items === null) { /* the Method fold's label has no count */ }
@@ -10503,9 +10506,9 @@ def check_fold_forms(page) -> list[str]:
           else if (open && items.length > 1) err(`${id} open: the row still shows the version and date`);
           else if (!open && items.length < 3) err(`${id} closed: the row does not show the latest version and date`);
           if (Math.abs(r.right - row.right) > 1) err(`${id} ${open ? 'open' : 'closed'}: the accordion row does not span its block`);
-          // The chevron is a pseudo-element: at the far right, its resolved start margin takes all the free space after the text.
+          // The fold mark is a pseudo-element: at the far right, its resolved start margin takes all the free space after the text.
           // Its content's right edge: element children by their (clipped) boxes, direct text by a range over each text
-          // node (the Method summary is text only); neither includes the ::after chevron itself.
+          // node (the Method summary is text only); neither includes the ::after mark itself.
           const rects = [...s.childNodes].flatMap(c => {
             if (c.nodeType === Node.ELEMENT_NODE) return c.getClientRects().length ? [c.getBoundingClientRect()] : [];
             if (c.nodeType !== Node.TEXT_NODE || !c.textContent.trim()) return [];
@@ -10513,23 +10516,23 @@ def check_fold_forms(page) -> list[str]:
           }).filter(x => x.width);
           const lastRight = rects.length ? Math.max(...rects.map(x => x.right)) : r.left + parseFloat(ss.paddingLeft);
           const free = r.right - parseFloat(ss.paddingRight) - lastRight - (parseFloat(ss.columnGap) || 0) - parseFloat(a.width) - parseFloat(a.marginRight);
-          if (![free, parseFloat(a.marginLeft)].every(Number.isFinite)) { err(`${id} ${state}: the chevron's position cannot be measured`); continue; }
-          if (parseFloat(a.marginLeft) < free - 1.5) err(`${id} ${open ? 'open' : 'closed'}: the chevron sits ${(free - parseFloat(a.marginLeft)).toFixed(0)}px short of the far right`);
+          if (![free, parseFloat(a.marginLeft)].every(Number.isFinite)) { err(`${id} ${state}: the fold mark's position cannot be measured`); continue; }
+          if (parseFloat(a.marginLeft) < free - 1.5) err(`${id} ${open ? 'open' : 'closed'}: the fold mark sits ${(free - parseFloat(a.marginLeft)).toFixed(0)}px short of the far right`);
         }
         d.open = was;
       }
       const latest = document.getElementById('changes-latest');
       if (!latest || !/^\\d+ versions?\\b/.test(latest.textContent.trim()) || getComputedStyle(latest).color !== mutedRgb) err('Version history: the row does not start with a muted "N versions"');
-      // Region panels: muted count; the chevron points down when closed, up when open.
+      // Region panels: muted count; the mark is + when closed, − when open.
       for (const h of document.querySelectorAll('#regions .region-head')) {
         if (!h.getClientRects().length) continue;
         const c = h.querySelector('.rcount'), v = h.querySelector('.chev');
-        if (!c || !v) { err(`region ${h.dataset.region}: the heading lacks its count or chevron`); continue; }
+        if (!c || !v) { err(`region ${h.dataset.region}: the heading lacks its count or fold mark`); continue; }
         if (getComputedStyle(c).color !== mutedRgb) err(`region ${h.dataset.region}: the count is not muted`);
         const open = h.getAttribute('aria-expanded') === 'true' || h.getAttribute('aria-pressed') === 'true';
         const vs = getComputedStyle(v);
-        if (!v.getClientRects().length || !shown({ ...Object.fromEntries(['content', 'display', 'visibility', 'opacity', 'width', 'height', 'borderRightWidth', 'borderBottomWidth', 'borderRightStyle', 'borderBottomStyle', 'borderRightColor', 'borderBottomColor'].map(k => [k, vs[k]])), content: '""' })) err(`region ${h.dataset.region}: no chevron`);
-        else if (vs.transform !== (open ? openLook : closed)) err(`region ${h.dataset.region}: its chevron differs from the fold chevron`);
+        if (!v.getClientRects().length || !shown({ ...Object.fromEntries(['display', 'visibility', 'opacity', 'width', 'height', 'backgroundImage'].map(k => [k, vs[k]])), content: '""' })) err(`region ${h.dataset.region}: no fold mark`);
+        else if (look(vs) !== (open ? openLook : closed) || !still(vs)) err(`region ${h.dataset.region}: its mark differs from the fold mark`);
       }
       // Counts never in parentheses in a fold's label.
       for (const n of document.querySelectorAll('summary, .list-more, .region-head')) {
@@ -10547,27 +10550,26 @@ WHOLE_ROWS = {".fund-row": "Funding", ".fn-phone-row": "grouped Functions"}
 
 
 def whole_row_chevron_errors(page) -> list[str]:
-    """Fold forms, whole rows: every grouped Functions row and Funding row has a chevron at its far right, clear of its
-    last mark, pointing down when closed and up when open, in the fold chevron's two turns. Checked at the current
+    """Fold forms, whole rows: every grouped Functions row and Funding row has a fold mark at its far right, clear of its
+    last mark, + when closed and − when open, in the fold mark's two drawings. Checked at the current
     width and at 320 px, opening and closing the first row of each kind; Functions is switched to its grouped view.
-    At 360 px and narrower the phone Functions rows have no chevron (Fold forms, owner, 4 Dec 2026): there it must not
+    At 360 px and narrower the phone Functions rows have no fold mark (Fold forms, owner, 4 Dec 2026): there it must not
     paint, and the row must still open."""
     js = """sel => {
-      const ink = c => { const m = /rgba?\\(([^)]*)\\)/.exec(c || ''); if (!m) return false; const v = m[1].split(/[ ,\\/]+/).filter(Boolean); return v.length < 4 || parseFloat(v[3]) > 0; };
-      const angle = t => { const m = /matrix\\(([^,]+), ([^,]+)/.exec(t); return m ? Math.round(Math.atan2(+m[2], +m[1]) * 180 / Math.PI) : null; };
+      const look = a => [a.backgroundImage, a.backgroundSize, a.backgroundPosition, a.backgroundRepeat].join(' | ');
       const fold = open => { const d = document.createElement('details'); d.className = 'more'; d.open = open; d.innerHTML = '<summary>x</summary>'; document.body.appendChild(d);
-        const t = getComputedStyle(d.querySelector('summary'), '::after').transform; d.remove(); return angle(t); };
+        const t = look(getComputedStyle(d.querySelector('summary'), '::after')); d.remove(); return t; };
       const rows = [...document.querySelectorAll(sel)].filter(n => n.getClientRects().length);
       return { want: [fold(false), fold(true)], rows: rows.map(n => { const b = getComputedStyle(n, '::before'), r = n.getBoundingClientRect();
         const marks = [...n.querySelectorAll('*')].filter(c => c.getClientRects().length && !c.children.length).map(c => c.getBoundingClientRect().right);
         const paints = b.content !== 'none' && b.content !== 'normal' && b.display !== 'none' && b.visibility === 'visible' && parseFloat(b.opacity) > 0
-          && parseFloat(b.width) > 0 && parseFloat(b.height) > 0
-          && ((parseFloat(b.borderRightWidth) > 0 && b.borderRightStyle !== 'none' && ink(b.borderRightColor)) || (parseFloat(b.borderBottomWidth) > 0 && b.borderBottomStyle !== 'none' && ink(b.borderBottomColor)));
-        // The V's centre, from the computed transform about the box centre; the box's top sits at the row's middle, so a V on the
-        // row's middle is half a box above the box centre, in both states (sweep finding 11: no jump).
-        const mt = /matrix\\(([^)]*)\\)/.exec(b.transform), side = parseFloat(b.width) + (b.boxSizing === 'content-box' ? parseFloat(b.borderLeftWidth) + parseFloat(b.borderRightWidth) : 0), stroke = parseFloat(b.borderRightWidth), hs = side / 2;
-        const lift = mt ? (() => { const [, bb, , dd, , ff] = mt[1].split(',').map(Number); const ys = [[hs, -hs], [hs, hs], [-hs, hs], [hs - stroke, -hs], [-hs, hs - stroke]].map(([x, y]) => bb * x + dd * y + ff); return (Math.min(...ys) + Math.max(...ys)) / 2 + hs; })() : null;
-        return { open: n.getAttribute('aria-expanded') === 'true', paints, content: b.content, w: parseFloat(b.width), angle: angle(b.transform), lift,
+          && parseFloat(b.width) > 0 && parseFloat(b.height) > 0 && b.backgroundImage !== 'none';
+        // The mark's centre, from the computed shift: the box's top sits at the row's middle, so a mark on the row's middle is
+        // shifted up by half its box, in both states (sweep finding 11: no jump).
+        // Only a shift: a turned or scaled mark has no lift to report and fails below.
+        const mt = /^matrix\\(1, 0, 0, 1, 0, ([^)]*)\\)$/.exec(b.transform);
+        const lift = mt ? Number(mt[1]) + parseFloat(b.height) / 2 : null;
+        return { open: n.getAttribute('aria-expanded') === 'true', paints, content: b.content, w: parseFloat(b.width), look: look(b), lift,
                  gap: r.right - parseFloat(b.right) - parseFloat(b.width) - Math.max(r.left, ...marks), end: parseFloat(b.right) }; }) };
     }"""
     errors = []
@@ -10589,15 +10591,15 @@ def whole_row_chevron_errors(page) -> list[str]:
 
             def wrong(row, state, want):
                 if bare:
-                    return f"fold forms at {width}px: {name} row ({state}) paints a chevron where its columns leave no room" if row["paints"] else None
+                    return f"fold forms at {width}px: {name} row ({state}) paints a fold mark where its columns leave no room" if row["paints"] else None
                 if not row["paints"] or not 0 <= row["end"] <= 8:
-                    return f"fold forms at {width}px: {name} row ({state}) has no chevron at its far right"
-                if row["angle"] != want:
-                    return f"fold forms at {width}px: {name} row ({state}): its chevron turns {row['angle']} degrees, not the fold's {want}"
+                    return f"fold forms at {width}px: {name} row ({state}) has no fold mark at its far right"
+                if row["look"] != want:
+                    return f"fold forms at {width}px: {name} row ({state}): its mark is not the fold's {'minus' if state == 'open' else 'plus'}"
                 if row["lift"] is None or abs(row["lift"]) > 0.25:  # so closed and open differ by at most half a pixel
-                    return f"fold forms at {width}px: {name} row ({state}): its chevron sits {row['lift']}px off the row's middle, so it moves when the row opens"
+                    return f"fold forms at {width}px: {name} row ({state}): its mark sits {row['lift']}px off the row's middle or is turned, so it moves when the row opens"
                 if not row["gap"] >= 0:
-                    return f"fold forms at {width}px: {name} row ({state}): its chevron overlaps its last mark"
+                    return f"fold forms at {width}px: {name} row ({state}): its fold mark overlaps its last mark"
                 return None
 
             found = next((e for e in (wrong(row, "closed", closed) for row in got["rows"] if not row["open"]) if e), None)
@@ -12789,7 +12791,7 @@ def interaction_pass(browser, base_url: str, dist: Path, data: dict, screenshots
         require(not page.locator("#development-list > li.earlier").first.evaluate(ring), "a mouse open of the earlier developments shows a focus ring on the first revealed item")
         require(
             page.locator("#development-list > li.earlier").first.is_visible()
-            and more.inner_text().strip() == collapsed_name  # Fold forms: the label stays; aria-expanded and the chevron turn
+            and more.inner_text().strip() == collapsed_name  # Fold forms: the label stays; aria-expanded and the fold mark change
             and more.get_attribute("aria-expanded") == "true"
             and page.evaluate(after_last),
             "developments control does not extend the list in place, keeping its 'N earlier' label at its end",
@@ -13881,7 +13883,7 @@ CLICK_WIDTH_JS = r"""allowed => {
     const rects = textRects(n);
     // A graphic is content too. Empty icon controls still have their box tested against the 60px limit.
     for (const graphic of n.querySelectorAll('svg, img, .fn-mark')) if (graphic.getClientRects().length) rects.push(graphic.getBoundingClientRect());
-    // Padding is part of a control, and an icon or chevron drawn by ::before/::after is content: measure the content box,
+    // Padding is part of a control, and an icon or fold mark drawn by ::before/::after is content: measure the content box,
     // and let a drawn pseudo-element extend the content to that edge.
     const rect = n.getBoundingClientRect(), style = getComputedStyle(n);
     const box = {left: rect.left + parseFloat(style.borderLeftWidth) + parseFloat(style.paddingLeft), right: rect.right - parseFloat(style.borderRightWidth) - parseFloat(style.paddingRight)};
