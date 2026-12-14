@@ -8110,7 +8110,7 @@
           "bg-cabinet-ai-legislation-plan-2026"
         ],
         "governance_note": "The scanned parliamentary bill was visually reviewed for proposed AI Act authority allocations; these remain proposals, not enacted designations.",
-        "why_none": "We found no Bulgarian body tasked with testing advanced AI models. What we did find: a report (approved by the Council of Ministers, July 2026), and a planned new law to implement the EU AI Act (as the report says).",
+        "why_none": "We found no Bulgarian body tasked with testing advanced AI models. What we did find: national policies to apply the Apply AI Strategy (in development, with a strategy to be adopted in autumn 2026) and a planned new law to implement the EU AI Act (both stated in a report on an EU telecommunications ministers' meeting, approved by the Council of Ministers in July 2026).",
         "log": []
       },
       "source_ids": [
@@ -11851,7 +11851,7 @@
     {
       "id": "KP",
       "name": "North Korea",
-      "summary": "No qualifying institute identified. Official information is scarce, and reputable outside sources describe state AI work as research institutes plus military and cyber applications, with no safety or evaluation body reported.",
+      "summary": "No qualifying institute identified.",
       "next_check": {
         "date": "2027-04-30",
         "reason": "Any new reporting on a state AI institution or regulation."
@@ -12068,7 +12068,7 @@
     {
       "id": "FM",
       "name": "Federated States of Micronesia",
-      "summary": "No qualifying institute or commitment identified. The government describes Digital FSM as a connectivity, digital public services and digital-economy governance project.",
+      "summary": "No qualifying institute or commitment identified.",
       "related_bodies": [
         {
           "name": "Digital FSM project",
@@ -12208,7 +12208,7 @@
     {
       "id": "KI",
       "name": "Kiribati",
-      "summary": "No qualifying institute or commitment identified. The 2019 National ICT Policy encourages AI applications alongside connectivity, government services and cyber safeguards, without assigning evaluation of advanced models to an institute.",
+      "summary": "No qualifying institute or commitment identified. The 2019 National ICT Policy includes an action to explore technologies including AI for education, health, finance and other sectors.",
       "related_bodies": [
         {
           "name": "Ministry of Information, Communication, Transport and Tourism Development",
@@ -12341,7 +12341,7 @@
     {
       "id": "MH",
       "name": "Marshall Islands",
-      "summary": "No qualifying institute or commitment identified. Digital RMI documents describe digital government platforms, cybersecurity, skills and telecommunications reform, without a national mandate to evaluate advanced models.",
+      "summary": "No qualifying institute or commitment identified.",
       "related_bodies": [
         {
           "name": "Digital RMI project",
@@ -12473,7 +12473,7 @@
     {
       "id": "NR",
       "name": "Nauru",
-      "summary": "No qualifying institute or commitment identified. The 2025-2030 digital transformation strategy assigns digital services and cybersecurity work to ICT authorities; no body to evaluate advanced models was found.",
+      "summary": "No qualifying institute or commitment identified.",
       "related_bodies": [
         {
           "name": "Department of ICT",
@@ -12606,7 +12606,7 @@
     {
       "id": "PW",
       "name": "Palau",
-      "summary": "No qualifying institute or commitment identified. The national development plan and July 2026 cybersecurity legislative record concern digital services and cyber protection, without identifying a national institute to evaluate advanced models.",
+      "summary": "No qualifying institute or commitment identified.",
       "related_bodies": [
         {
           "name": "Standing Committee on Cybersecurity, Telecommunications and Technology, Olbiil Era Kelulau",
@@ -12739,7 +12739,7 @@
     {
       "id": "SB",
       "name": "Solomon Islands",
-      "summary": "No qualifying institute identified. No national AI strategy or evaluation body was found, though the government takes part in an Australian-funded programme on responsible AI adoption (June 2026 to March 2027).",
+      "summary": "No qualifying institute identified. Solomon Islands is one of six governments in an Australian-funded project on responsible AI adoption, running from 1 June 2026 to 31 March 2027 and producing an AI guidance paper for each country.",
       "related_bodies": [
         {
           "name": "Pacific Islands Forum (regional AI principles and planned governance framework)",
@@ -12873,7 +12873,7 @@
     {
       "id": "TO",
       "name": "Tonga",
-      "summary": "No qualifying institute identified. Tonga completed a Digital Readiness Assessment and is building AI tools into digital-first government services, and takes part in an Australian-funded responsible-AI programme, but no national AI evaluation body was found.",
+      "summary": "No qualifying institute identified. A July 2026 UNDP article says Tonga is building AI tools into digital-first government services. Tonga is one of six governments in an Australian-funded responsible AI adoption project running from June 2026 to March 2027.",
       "related_bodies": [
         {
           "name": "Pacific Islands Forum (regional AI principles and planned governance framework)",
@@ -13007,7 +13007,7 @@
     {
       "id": "TV",
       "name": "Tuvalu",
-      "summary": "No qualifying institute or commitment identified. The government 2021 ICT policy recognises AI applications and proposes a computer emergency response team for cyber threats; these do not establish an institute to evaluate advanced models.",
+      "summary": "No qualifying institute or commitment identified. The 2021 National ICT Policy aims to facilitate frameworks that support the growth of emerging technologies including AI.",
       "related_bodies": [
         {
           "name": "Tuvalu Computer Emergency Response Team (proposed in the 2021 ICT policy)",
@@ -14113,7 +14113,7 @@
       "id": "KG",
       "name": "Kyrgyzstan",
       "institute_id": null,
-      "summary": "No qualifying institute identified. The digital ministry plans a national AI centre (a lab and technology hub) and has drafted AI ethics and risk-assessment rules based on self-assessment, with no independent testing body.",
+      "summary": "No qualifying institute identified. As 24.kg reported, the digital ministry put a draft AI risk-assessment resolution to public discussion in September 2025, a draft Cabinet AI ethics resolution followed in September 2026, and a deputy minister said in February 2026 that a national AI centre will be built.",
       "related_bodies": [
         {
           "name": "Planned national AI centre",
@@ -15253,7 +15253,7 @@
           "sm-cgg-ai-arengo-2024"
         ],
         "governance_note": "A December 2024 record of the Great and General Council says the government is studying AI with the University of San Marino, including investment in the sector, and calls this an ongoing study of whether to use the technology. It names no body to evaluate advanced models. No later government act on AI was found.",
-        "why_none": "We found no body in San Marino tasked with testing advanced AI models. What we did find: a government study of AI with the University of San Marino, including investment in the sector (under way), and a citizens' petition calling for AI regulation (approved 2023)."
+        "why_none": "We found no body in San Marino tasked with testing advanced AI models. What we did find: a government study of AI with the University of San Marino, including investment in the sector (under way)."
       },
       "source_ids": [
         "sm-gov-home",
@@ -16021,7 +16021,7 @@
     {
       "id": "AG",
       "name": "Antigua and Barbuda",
-      "summary": "No qualifying institute identified. The government was piloting UNESCO's AI readiness assessment through its ICT ministry in 2024, and a July 2026 regional report lists it as completed; no AI strategy, law or regulator was found.",
+      "summary": "No qualifying institute identified. The Ministry of Information and Communications Technology led a pilot of UNESCO's AI readiness assessment, as ABS TV Radio reported in August 2024, and a July 2026 regional report lists the assessment as completed.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -16260,7 +16260,7 @@
     {
       "id": "BB",
       "name": "Barbados",
-      "summary": "No qualifying institute identified. No national AI strategy, law or regulator was found. In March 2026 the minister unveiled a digital economy plan to 2030 and spoke of the need for a secure AI framework.",
+      "summary": "No qualifying institute identified. In March 2026 the minister of industry, innovation, science and technology told Parliament that a secure AI framework is as critical to sovereignty as roads, as Barbados Today reported.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -17339,7 +17339,7 @@
           "negative-second-cu-2026"
         ],
         "governance_note": "UNESCO's national readiness assessment identifies the Ministry of Communications as lead for the National AI Strategy launched in 2024 and describes the existing legal framework and governance gaps. Its recommended multisectoral structures are not treated as existing bodies. The substantive Spanish text was retrieved through the saved reader-proxy copy after direct retrieval failed.",
-        "why_none": "We found no Cuban body tasked with testing advanced AI models. What we did find: a National AI Strategy (launched in 2024, with drafting led by the Ministry of Communications) and a Personal Data Protection Law (2023), with which the government updated its rules."
+        "why_none": "We found no Cuban body tasked with testing advanced AI models. What we did find: a National AI Strategy (launched in 2024, with drafting led by the Ministry of Communications)."
       },
       "source_ids": [
         "cu-oecd-estrategia-ia",
@@ -17389,7 +17389,7 @@
     {
       "id": "DM",
       "name": "Dominica",
-      "summary": "No qualifying institute or commitment identified. Official project pages describe digital infrastructure and skills, and CARICOM IMPACS reports government cyber-awareness training including safe AI use. A local report describes a government/UNDP AI readiness assessment launched on 12 October 2026, but no study of creating an institute to evaluate advanced models was found.",
+      "summary": "No qualifying institute or commitment identified. The Government of Dominica launched an AI landscape assessment with UNDP support on 12 October 2026, covering the AI ecosystem, AI for government, and AI regulation and ethics, Q95FM reported.",
       "check": {
         "last_checked": "2026-10-17",
         "method": "individual",
@@ -17986,7 +17986,7 @@
     {
       "id": "GY",
       "name": "Guyana",
-      "summary": "No qualifying institute identified. Government accounts describe digitalisation and plans to develop IAST into an AI research and innovation hub.",
+      "summary": "No qualifying institute identified. President Ali announced that the government is engaging technology companies to turn the Institute of Applied Science and Technology into a centre for AI development. In February 2026 Minister Zulfikar Ally said AI will play a transformative role across the economy.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -18101,7 +18101,7 @@
     {
       "id": "HN",
       "name": "Honduras",
-      "summary": "No qualifying institute identified. A January 2026 regional survey recorded no AI law, bill or executive norm in Honduras, and in June 2026 the government and the IDB were setting up a technical table on using AI to simplify state processes.",
+      "summary": "No qualifying institute identified. In June 2026 the government and the Inter-American Development Bank were setting up a technical working group to use AI to simplify state processes, as DPL News reported. In September 2026 the government results directorate DIGER reported processing 365 public procedures with its AI platform.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -18239,7 +18239,7 @@
     {
       "id": "HT",
       "name": "Haiti",
-      "summary": "No qualifying institute identified. Haiti has no AI strategy or law that could be confirmed; the first Ayiti AI Summit (June 2025) was co-organised by the central bank, the finance ministry, UNDP and private partners.",
+      "summary": "No qualifying institute identified. The central bank and the Ministry of Economy and Finance co-organised the first Ayiti AI Summit in June 2025, as Le Nouvelliste reported, where the bank announced an AI Fund. Haiti's delegation to the July 2026 WSIS Forum urged wider adoption of AI solutions.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -18489,7 +18489,7 @@
     {
       "id": "KN",
       "name": "Saint Kitts and Nevis",
-      "summary": "No qualifying institute identified. The government reports a Whole-of-Government Technology Strategy covering digital identity and public services.",
+      "summary": "No qualifying institute identified. Acting Prime Minister Geoffrey Hanley told the UN General Assembly in September 2026 that Saint Kitts and Nevis supports regional cooperation through the Caribbean AI Task Force.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -18593,7 +18593,7 @@
     {
       "id": "LC",
       "name": "Saint Lucia",
-      "summary": "No qualifying institute identified. No Saint Lucia AI policy, law or regulator could be located.",
+      "summary": "No qualifying institute identified. In January 2026 Education and Digital Transformation Minister Kenson Casimir said AI policy discussions are ongoing and will go to Cabinet, as St. Lucia Times reported.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -18958,7 +18958,7 @@
     {
       "id": "NI",
       "name": "Nicaragua",
-      "summary": "No qualifying institute identified. A January 2026 survey of 19 Latin American countries recorded Nicaragua with no AI law, no bill or debate, and no executive-level strategy or norm.",
+      "summary": "No qualifying institute identified.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -19937,7 +19937,7 @@
     {
       "id": "VC",
       "name": "Saint Vincent and the Grenadines",
-      "summary": "No qualifying institute identified. In September 2025 the finance minister said the ruling Unity Labour Party would set out an AI policy in its election manifesto. The party's 2025 manifesto proposed AI-SVG, a national AI policy to be implemented in its next term, but the Unity Labour Party lost the November 2025 general election, in which the New Democratic Party won 14 of the 15 seats. No government AI policy, law or regulator has been found since.",
+      "summary": "No qualifying institute identified.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -22036,7 +22036,7 @@
           "bh-iga-2025"
         ],
         "governance_note": "The iGA's account identifies the ministerial ICT committee, its AI framework work and readiness assessment, giving substantive national governance context.",
-        "why_none": "We found no Bahraini body tasked with testing advanced AI models. What we did find: a National AI Policy (launched 2025), the Gulf Cooperation Council's AI Ethics Guiding Manual (adopted 2023), and an assessment of national AI readiness (worked on by the Information & eGovernment Authority with UNESCO)."
+        "why_none": "We found no Bahraini body tasked with testing advanced AI models. What we did find: a National AI Policy (launched 2025), the Gulf Cooperation Council's AI Ethics Guiding Manual (adopted by Bahrain in 2023), and an assessment of national AI readiness (worked on by the Information & eGovernment Authority with UNESCO)."
       },
       "source_ids": [
         "bh-iga-2025",
@@ -22083,7 +22083,7 @@
       "name": "Iran",
       "kind": "state",
       "institute_id": null,
-      "summary": "No qualifying institute identified. An October 2025 report says Parliament approved creation of a National AI Organisation for coordination and development under presidential supervision.",
+      "summary": "No qualifying institute identified. In October 2025 Iran's Parliament approved creating a National AI Organisation to coordinate AI development under the President's supervision, TV BRICS reported, citing Mehr News Agency.",
       "next_check": {
         "date": "2027-05-15",
         "reason": "Routine re-check on a two-year rotation of states with no reported plans."
@@ -22207,7 +22207,7 @@
       "id": "AF",
       "name": "Afghanistan",
       "institute_id": null,
-      "summary": "No qualifying institute identified; few official sources are available. Ministry material describes applied innovation projects, none with a mandate to evaluate advanced models.",
+      "summary": "No qualifying institute identified.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -23632,7 +23632,7 @@
       "id": "SY",
       "name": "Syria",
       "institute_id": null,
-      "summary": "No qualifying institute identified. The communications ministry is running AI training and partnership activity, and no national AI strategy or evaluation body was found, though official information is scarce after the conflict.",
+      "summary": "No qualifying institute identified. The Ministry of Information held a workshop in Damascus on 30 December 2025 on using AI in the government sector. In June 2026 Syria's first AI conference was held in cooperation with the Ministry of Communications and Technology, as the state news agency SANA reported.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -23758,7 +23758,7 @@
       "id": "YE",
       "name": "Yemen",
       "institute_id": null,
-      "summary": "No qualifying institute identified. In April 2026, Yemeni and Egyptian ministers discussed digital transformation and digital capacity building.",
+      "summary": "No qualifying institute identified.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -24706,7 +24706,7 @@
     {
       "id": "CF",
       "name": "Central African Republic",
-      "summary": "No qualifying institute identified. No national AI strategy or AI regulatory or advisory body found. In June 2025 the government announced a partnership with the Indian company Dure Technologie to create an AI centre of excellence.",
+      "summary": "No qualifying institute identified. In June 2025 the government announced a partnership with the Indian company Dure Technologie to create an AI centre of excellence, as Agence Ecofin reported.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -25386,7 +25386,7 @@
     {
       "id": "ER",
       "name": "Eritrea",
-      "summary": "No qualifying institute or commitment identified. The Ministry of Information reports a locally developed offline AI application, without designating a national evaluation body.",
+      "summary": "No qualifying institute or commitment identified. A 2026 Lawyers Hub profile lists Eritrea as a signatory of the Africa Declaration on Artificial Intelligence, concluded at Kigali on 4 April 2025.",
       "check": {
         "last_checked": "2026-10-17",
         "method": "individual",
@@ -25852,7 +25852,7 @@
     {
       "id": "GM",
       "name": "The Gambia",
-      "summary": "No qualifying institute or commitment identified. The National Misinformation and Disinformation Response Centre uses AI to check public information; the reported mandate does not include evaluating advanced AI models.",
+      "summary": "No qualifying institute or commitment identified. In April 2026 the government launched the National Misinformation and Disinformation Response Centre, an AI-powered platform under the Ministry of Information, funded by ECOWAS. A 2026 Lawyers Hub profile says the National Digital Economy Master Plan identifies the need for an AI Development Policy and Strategy.",
       "check": {
         "last_checked": "2026-10-17",
         "method": "individual",
@@ -25991,7 +25991,7 @@
     {
       "id": "GN",
       "name": "Guinea",
-      "summary": "No qualifying institute identified. Guinea validated a 2026-2035 national AI roadmap in December 2025; a national AI governance council is only proposed and no evaluation body is described.",
+      "summary": "No qualifying institute identified. Guinea's Ministry in charge of Information and Communication Technologies said on 20 December 2025, as Ecofin Agency reported, that it had validated a national AI roadmap for 2026 to 2035, after a workshop held with UNDP. Its second phase provides for introducing AI solutions into public services.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -26661,7 +26661,7 @@
     {
       "id": "LR",
       "name": "Liberia",
-      "summary": "No qualifying institute identified. No national AI strategy was found, and neither the digital plan 'Digital Liberia' nor a new presidential technology office describes AI evaluation.",
+      "summary": "No qualifying institute identified. A 2026 Lawyers Hub profile lists Liberia as a signatory of the Africa Declaration on Artificial Intelligence, concluded at Kigali on 4 April 2025.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -28775,7 +28775,7 @@
     {
       "id": "SS",
       "name": "South Sudan",
-      "summary": "No qualifying institute identified; few sources are available. A June 2025 report records officials calling for AI legislation and digital infrastructure.",
+      "summary": "No qualifying institute identified.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -57040,9 +57040,22 @@
               {
                 "id": "IR"
               },
-              "summary"
+              "notes"
             ]
           ]
+        },
+        {
+          "text": "Iran’s Parliament has approved the establishment of a national Artificial Intelligence organisation, an independent body tasked with coordinating and advancing the country’s AI ecosystem under the supervision of the President.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IR"
+              },
+              "summary"
+            ]
+          ],
+          "accessed": "2026-10-17"
         }
       ],
       "origin": "RU",
@@ -61150,7 +61163,7 @@
               {
                 "id": "KP"
               },
-              "summary"
+              "notes"
             ]
           ],
           "accessed": "2026-10-17"
@@ -61200,7 +61213,22 @@
         "sha256": "4f2f3a33e03543407459321e44ffd6dc3583e320dfd087ac35327ac4dd88a895",
         "text_sha256": "1e9fc3903f9d402d57104e207e2745e939f83845f23945fd4bd0ca32afbac4fc",
         "text_scheme": 1
-      }
+      },
+      "excerpts": [
+        {
+          "text": "is rebuilding its government services around a digital-first model, including AI tools designed to help citizens interact with the state in their own language",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TO"
+              },
+              "summary"
+            ]
+          ],
+          "accessed": "2026-10-16"
+        }
+      ]
     },
     {
       "id": "recheck-eap-pina-leaders-2026",
@@ -61289,7 +61317,102 @@
         "sha256": "4ca3b8d8bd8dfc06fea53cd370b8d24324d67a15f8ff2725c4d4c0c4aa00fd9a",
         "text_sha256": "88857f908ca11f2ad82854db4c47d548a10fb826a2dda0edd06131eeff809448",
         "text_scheme": 1
-      }
+      },
+      "excerpts": [
+        {
+          "text": "Countries Involved: Fiji Solomon Islands Vanuatu Papua New Guinea Tonga Samoa",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SB"
+              },
+              "summary"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TO"
+              },
+              "summary"
+            ]
+          ],
+          "accessed": "2026-10-16"
+        },
+        {
+          "text": "The Responsible Adoption of AI in the Pacific project supports six Pacific Island governments to strengthen their capability to adopt and govern AI with confidence.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SB"
+              },
+              "summary"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TO"
+              },
+              "summary"
+            ]
+          ],
+          "accessed": "2026-10-16"
+        },
+        {
+          "text": "Funded / supported by: Australian Government, Department of Foreign Affairs and Trade (DFAT)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SB"
+              },
+              "summary"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TO"
+              },
+              "summary"
+            ]
+          ],
+          "accessed": "2026-10-16"
+        },
+        {
+          "text": "Project period: 1 June 2026 to 31 March 2027.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SB"
+              },
+              "summary"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TO"
+              },
+              "summary"
+            ]
+          ],
+          "accessed": "2026-10-16"
+        },
+        {
+          "text": "Develop six country-specific AI guidance papers, one for each participating country.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SB"
+              },
+              "summary"
+            ]
+          ],
+          "accessed": "2026-10-16"
+        }
+      ]
     },
     {
       "id": "recheck-eap-devpolicy-2025",
@@ -61974,6 +62097,20 @@
           ],
           "gloss": "It concerns a fully fledged laboratory and technology hub that will bring together IT, research and development",
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "В Кыргызстане уже в 2026 году начнется строительство национального центра искусственного интеллекта.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KG"
+              },
+              "summary"
+            ]
+          ],
+          "gloss": "In Kyrgyzstan, construction of a national artificial intelligence centre will begin as early as 2026.",
+          "accessed": "2026-10-17"
         }
       ],
       "origin": "KG",
@@ -62002,7 +62139,37 @@
         "sha256": "f72251c4fde7c231269bd42d2df8e2f716c2a99b5e9a27cacb45b0c5e46bebee",
         "text_sha256": "e81d94f2fa64cd3e18d63876a3a9ec599875212cd117671423bd4f0408fcf986",
         "text_scheme": 1
-      }
+      },
+      "excerpts": [
+        {
+          "text": "Проект соответствующего постановления кабинета министров вынесен на общественное обсуждение.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KG"
+              },
+              "summary"
+            ]
+          ],
+          "gloss": "The draft of the corresponding Cabinet of Ministers resolution has been put up for public discussion.",
+          "accessed": "2026-10-16"
+        },
+        {
+          "text": "Положение об этике искусственного интеллекта намерены использовать в Кыргызстане.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KG"
+              },
+              "summary"
+            ]
+          ],
+          "gloss": "A regulation on the ethics of artificial intelligence is intended to be used in Kyrgyzstan.",
+          "accessed": "2026-10-16"
+        }
+      ]
     },
     {
       "id": "kg-24kg-ai-risk",
@@ -62021,7 +62188,37 @@
         "sha256": "af2940de6ac5b16b7541da93e4eeab81aaeaa6dbfed0e7ce9cfa0416bfde2add",
         "text_sha256": "e58da8dece84f7b01dd75df8c97ddc897c6501859d1ec8db6126eb9d00e227ee",
         "text_scheme": 1
-      }
+      },
+      "excerpts": [
+        {
+          "text": "разработало и вынесло на общественное обсуждение Министерство цифрового развития и инновационных технологий",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KG"
+              },
+              "summary"
+            ]
+          ],
+          "gloss": "drafted and put up for public discussion by the Ministry of Digital Development and Innovative Technologies",
+          "accessed": "2026-10-16"
+        },
+        {
+          "text": "Проект постановления кабмина «Об утверждении требований к методике оценки опасности систем искусственного интеллекта",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KG"
+              },
+              "summary"
+            ]
+          ],
+          "gloss": "Draft Cabinet resolution \"On approving requirements for the methodology for assessing the danger of artificial intelligence systems",
+          "accessed": "2026-10-16"
+        }
+      ]
     },
     {
       "id": "ba-council-ministers",
@@ -62569,6 +62766,32 @@
               {
                 "id": "AG"
               },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "The initiative is being spearheaded by the Ministry of Information and Communications Technology.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AG"
+              },
+              "summary"
+            ]
+          ],
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "Antigua and Barbuda is engaged in a pilot project to implement the United Nations Educational, Scientific and Cultural Organisation’s Readiness Assessment Methodology regarding the use of artificial intelligence.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AG"
+              },
               "summary"
             ]
           ],
@@ -62874,7 +63097,22 @@
         "sha256": "cd45db0f3e19f5ca00884b619b0454031a3e53244c8f3f5f9ad7e278f2b0a7e1",
         "text_sha256": "fb0cbceadec19bdf94bc47760f830a995e696c2be33e93d3ac1c903f399c962a",
         "text_scheme": 1
-      }
+      },
+      "excerpts": [
+        {
+          "text": "the minister said AI will play a transformative role across the economy, including agriculture, health and public services.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GY"
+              },
+              "summary"
+            ]
+          ],
+          "accessed": "2026-10-16"
+        }
+      ]
     },
     {
       "id": "hn-dpl-bid-ia",
@@ -62895,10 +63133,24 @@
               {
                 "id": "HN"
               },
-              "summary"
+              "notes"
             ]
           ],
           "gloss": "A technical working group will use AI to simplify processes and reduce bureaucracy.",
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "trabajan en la instalación de una mesa técnica que utilizará inteligencia artificial (IA) para realizar la simplificación de procesos",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "HN"
+              },
+              "summary"
+            ]
+          ],
+          "gloss": "are working on setting up a technical table that will use artificial intelligence (AI) to simplify processes",
           "accessed": "2026-10-17"
         }
       ],
@@ -62938,6 +63190,33 @@
               "role"
             ]
           ],
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "Organized by Kenari, Group Croissance, the Bank of the Republic of Haiti (BRH), the Ministry of Economy and Finance (MEF), and the United Nations Development Programme (UNDP)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "HT"
+              },
+              "summary"
+            ]
+          ],
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "La première édition du Sommet Ayiti IA s’est tenue le 27 juin 2025",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "HT"
+              },
+              "summary"
+            ]
+          ],
+          "gloss": "The first edition of the Ayiti IA Summit was held on 27 June 2025",
           "accessed": "2026-10-17"
         }
       ],
@@ -63275,7 +63554,7 @@
               {
                 "id": "VC"
               },
-              "summary"
+              "notes"
             ]
           ]
         }
@@ -63391,10 +63670,23 @@
               {
                 "id": "AG"
               },
-              "summary"
+              "notes"
             ]
           ],
           "accessed": "2026-11-14"
+        },
+        {
+          "text": "Jamaica, Antigua and Barbuda completed",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AG"
+              },
+              "summary"
+            ]
+          ],
+          "accessed": "2026-10-16"
         }
       ]
     },
@@ -63899,6 +64191,19 @@
               {
                 "id": "KN"
               },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "while supporting regional cooperation through the Caribbean AI Task Force.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KN"
+              },
               "summary"
             ]
           ],
@@ -63937,6 +64242,13 @@
                 "id": "related_bodies-327a5cf140895226a83111028746a358"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LC"
+              },
+              "summary"
             ]
           ],
           "accessed": "2026-10-17"
@@ -63987,6 +64299,19 @@
               {
                 "id": "BB"
               },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "In the 21st century, a robust digital ID system or a secure AI framework is just as critical to our sovereignty as our roads, bridges and tunnels,",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BB"
+              },
               "summary"
             ]
           ],
@@ -64019,7 +64344,23 @@
         "sha256": "56e6bcaef58dd3dcfde9066f4e7a34ff0f7c8287c0b4c98a7e619498bd1ae24f",
         "text_sha256": "4b2b6dabcdfa99078b96dd9fee47d3cacfc18f9821883b4637a9f10963f71542",
         "text_scheme": 1
-      }
+      },
+      "excerpts": [
+        {
+          "text": "La délégation haïtienne a souligné la nécessité de promouvoir l’adoption et l’intégration des technologies de l’information et de la communication, en particulier des solutions fondées sur l’intelligence artificielle",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "HT"
+              },
+              "summary"
+            ]
+          ],
+          "gloss": "The Haitian delegation stressed the need to promote the adoption and integration of information and communication technologies, in particular solutions based on artificial intelligence",
+          "accessed": "2026-10-16"
+        }
+      ]
     },
     {
       "id": "ht-brh-ia",
@@ -64038,7 +64379,37 @@
         "sha256": "2f0786b0ca8b8cb105ae6837ea8a9c00b525fa754b41dcfb4ab5bb01c0771f63",
         "text_sha256": "d6803398e6004e00eef5995c1ee6d13eb318e6f9424047952f248c3173dde435",
         "text_scheme": 1
-      }
+      },
+      "excerpts": [
+        {
+          "text": "Au cours de cet événement, la BRH avait annoncé la mise en place d’un Fonds IA.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "HT"
+              },
+              "summary"
+            ]
+          ],
+          "gloss": "During this event, the BRH had announced the setting up of an AI Fund.",
+          "accessed": "2026-10-16"
+        },
+        {
+          "text": "la BRH s’est constituée partenaire fondateur du tout premier Sommet national sur l’intelligence artificielle, baptisé « Ayiti IA 2025 »",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "HT"
+              },
+              "summary"
+            ]
+          ],
+          "gloss": "the BRH became a founding partner of the very first national summit on artificial intelligence, named \"Ayiti IA 2025\"",
+          "accessed": "2026-10-16"
+        }
+      ]
     },
     {
       "id": "do-senado-fusion-2026",
@@ -64836,7 +65207,23 @@
         "sha256": "084299f7e8c7b05ab0b5160aa6505f8c4d8d7c6c8933400f31d98e962cca4f3d",
         "text_sha256": "c6d9d0d6db816bec24a918a1c66885dba00a4b227d684c9415bc23836b876f4b",
         "text_scheme": 1
-      }
+      },
+      "excerpts": [
+        {
+          "text": "en coopération avec le ministère des Communications et de la Technologie, a organisé ce jeudi la première Conférence syrienne sur l’intelligence artificielle",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SY"
+              },
+              "summary"
+            ]
+          ],
+          "gloss": "in cooperation with the Ministry of Communications and Technology, organised this Thursday the first Syrian Conference on Artificial Intelligence",
+          "accessed": "2026-10-16"
+        }
+      ]
     },
     {
       "id": "ye-itweb-2026",
@@ -65314,7 +65701,22 @@
         "sha256": "7be44605a1d90a768e08caf6e2578d7d4ef380accc081e068b07e5860bbb451a",
         "text_sha256": "6839f6bf11d967f45168f662856f97533190dcf06a9489490b0473513b7e9a2f",
         "text_scheme": 1
-      }
+      },
+      "excerpts": [
+        {
+          "text": "Eritrea appears on the official signatory list of the Africa Declaration on Artificial Intelligence, done at Kigali on 4 April 2025",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ER"
+              },
+              "summary"
+            ]
+          ],
+          "accessed": "2026-10-16"
+        }
+      ]
     },
     {
       "id": "ga-aipolicy-2026",
@@ -65352,7 +65754,22 @@
         "sha256": "2a994ed8bafdd88efa245101561152b2f16c9c94c17192256a74990d4cf9a0a3",
         "text_sha256": "6fd4522e5be7993625834d072b126fb3d011d07e11b061ba7cbceae02bb1a9a0",
         "text_scheme": 1
-      }
+      },
+      "excerpts": [
+        {
+          "text": "The National Digital Economy Master Plan identifies the need for an 'AI Development Policy and Strategy",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GM"
+              },
+              "summary"
+            ]
+          ],
+          "accessed": "2026-10-16"
+        }
+      ]
     },
     {
       "id": "gn-aipolicy-2026",
@@ -65447,7 +65864,22 @@
         "sha256": "46fb68ac1872f0f335c90ba89f5db0bb3c307b1c35c8865558e975b236ccc0f7",
         "text_sha256": "b5aa383e92bf42490b2ec8ea2a757b4a5d6b19b7103257df9dd6839616aeba00",
         "text_scheme": 1
-      }
+      },
+      "excerpts": [
+        {
+          "text": "Liberia is a signatory of the Africa Declaration on AI (Kigali, 4 April 2025)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LR"
+              },
+              "summary"
+            ]
+          ],
+          "accessed": "2026-10-16"
+        }
+      ]
     },
     {
       "id": "ao-allafrica-unesco-ram-2026",
@@ -65748,6 +66180,45 @@
             ]
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "Guinea’s Ministry in charge of Information and Communication Technologies said on December 20, 2025, that it has validated a national artificial intelligence (AI) roadmap covering the 2026–2035 period.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GN"
+              },
+              "summary"
+            ]
+          ],
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "The announcement followed a workshop held on December 19 in partnership with the United Nations Development Program (UNDP).",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GN"
+              },
+              "summary"
+            ]
+          ],
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "The second phase provides for the gradual introduction of AI solutions into public services",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GN"
+              },
+              "summary"
+            ]
+          ],
+          "accessed": "2026-10-17"
         }
       ],
       "origin": "CH",
@@ -65963,7 +66434,37 @@
         "sha256": "8f8e1fda8626299b414c2c5d0cd0f4c042fbfae859951072b250e71ea01c3409",
         "text_sha256": "26ee69a993d75b5e780e741731367a0c118839a88745c00c01d3293b1cb73191",
         "text_scheme": 1
-      }
+      },
+      "excerpts": [
+        {
+          "text": "C’est dans ce cadre qu’elles ont annoncé le mardi 24 juin un partenariat avec la société indienne Dure Technologie",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CF"
+              },
+              "summary"
+            ]
+          ],
+          "gloss": "It is in this context that they announced on Tuesday 24 June a partnership with the Indian company Dure Technologie",
+          "accessed": "2026-10-16"
+        },
+        {
+          "text": "Les autorités de la République centrafricaine veulent mettre en place un centre d’excellence pour l’intelligence artificielle.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CF"
+              },
+              "summary"
+            ]
+          ],
+          "gloss": "The authorities of the Central African Republic want to set up a centre of excellence for artificial intelligence.",
+          "accessed": "2026-10-16"
+        }
+      ]
     },
     {
       "id": "ls-lena-ai-policy-2025",
@@ -66299,7 +66800,7 @@
               {
                 "id": "SS"
               },
-              "summary"
+              "notes"
             ]
           ]
         }
@@ -71684,7 +72185,7 @@
               {
                 "id": "ER"
               },
-              "summary"
+              "notes"
             ]
           ],
           "url": "https://shabait.com/2025/11/01/eri-chat-offline-ai-app/",
@@ -71724,6 +72225,32 @@
                 "id": "related_bodies-355e6e65f56a559c934a4c9b4e00529b"
               },
               "name"
+            ]
+          ],
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "a landmark AI-powered government platform for detecting and responding to Misinformation.” It is established under the Ministry of Information and funded by ECOWAS.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GM"
+              },
+              "summary"
+            ]
+          ],
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "April 27, 2026 09:59 The Vice President His Excellency Mohammed B.S Jallow has on behalf of the President H.E Adama Barrow presided over the launch of The Gambia's National Misinformation and Disinformation Response Centre",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GM"
+              },
+              "summary"
             ]
           ],
           "accessed": "2026-10-17"
@@ -72599,6 +73126,39 @@
                 "id": "related_bodies-16cb9a9d51e15e31aeba6888e32a3163"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DM"
+              },
+              "summary"
+            ]
+          ],
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "This Government of Dominica initiative is being conducted with technical and financial support from the United Nations Development Programme (UNDP).",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DM"
+              },
+              "summary"
+            ]
+          ],
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "The assessment focuses on three key areas: the AI ecosystem, AI for government, and AI regulation and ethics.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DM"
+              },
+              "summary"
             ]
           ],
           "accessed": "2026-10-17"
@@ -72689,6 +73249,19 @@
                 "id": "related_bodies-41a6512fdda457f3b85f1065e0f09503"
               },
               "name"
+            ]
+          ],
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "Explore innovative new technologies such as Blockchain, artificial intelligence (AI), big data analytics, deep learning, the internet of Things (IoT), 5G mobile services and mobile applications for education, health, finance and other sectors assisting national development goals.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KI"
+              },
+              "summary"
             ]
           ],
           "accessed": "2026-10-17"
@@ -72854,6 +73427,19 @@
                 "id": "related_bodies-ee71c79e9eeb561784841f46c7837bc3"
               },
               "role"
+            ]
+          ],
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "Facilitate the creation of frameworks to support the growth of emerging technologies like Big Data, IoT, Blockchain, 5G, and AI with the ability to foster a secure and innovative ecosystem.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TV"
+              },
+              "summary"
             ]
           ],
           "accessed": "2026-10-17"
@@ -73795,7 +74381,7 @@
               {
                 "id": "YE"
               },
-              "summary"
+              "notes"
             ]
           ],
           "accessed": "2026-10-17"
@@ -88144,6 +88730,19 @@
               "notes"
             ]
           ]
+        },
+        {
+          "text": "The government is engaging major tech giants to transform the Institute of Applied Science and Technology (IAST) into a centre for research, artificial intelligence (AI) development and technological advancement.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GY"
+              },
+              "summary"
+            ]
+          ],
+          "accessed": "2026-10-17"
         }
       ],
       "origin": "GY",
@@ -88627,6 +89226,34 @@
             ]
           ],
           "gloss": "The Ministry of Information organises a Damascus workshop on applying AI in government."
+        },
+        {
+          "text": "نظمت وزارة الإعلام السورية اليوم ورشة عمل حول آليات الاستفادة من الذكاء الاصطناعي في القطاع الحكومي",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SY"
+              },
+              "summary"
+            ]
+          ],
+          "gloss": "The Syrian Ministry of Information today organised a workshop on mechanisms for benefiting from artificial intelligence in the government sector",
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "تاريخ النشر: 2025/12/30",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SY"
+              },
+              "summary"
+            ]
+          ],
+          "gloss": "Date of publication: 2025/12/30",
+          "accessed": "2026-10-17"
         }
       ],
       "origin": "SY",
@@ -97586,6 +98213,20 @@
           ],
           "accessed": "2026-10-17",
           "gloss": "The second technical meeting follows up the work initiated between the Government of Honduras and the IDB."
+        },
+        {
+          "text": "una plataforma desarrollada por su Unidad de Inteligencia Artificial, que permitió procesar 365 trámites públicos",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "HN"
+              },
+              "summary"
+            ]
+          ],
+          "gloss": "a platform developed by its Artificial Intelligence Unit, which made it possible to process 365 public procedures",
+          "accessed": "2026-10-17"
         }
       ],
       "title_en": "DIGER advances the transformation of public administration with AI",
@@ -105720,7 +106361,7 @@
               {
                 "id": "VC"
               },
-              "summary"
+              "notes"
             ]
           ],
           "accessed": "2026-10-19"
@@ -105733,7 +106374,7 @@
               {
                 "id": "VC"
               },
-              "summary"
+              "notes"
             ]
           ],
           "accessed": "2026-10-19"
@@ -105746,7 +106387,7 @@
               {
                 "id": "VC"
               },
-              "summary"
+              "notes"
             ]
           ],
           "accessed": "2026-10-19"
@@ -105779,7 +106420,7 @@
               {
                 "id": "VC"
               },
-              "summary"
+              "notes"
             ]
           ],
           "accessed": "2026-10-19"
@@ -105813,7 +106454,7 @@
               {
                 "id": "VC"
               },
-              "summary"
+              "notes"
             ]
           ],
           "accessed": "2026-10-19"
@@ -105826,7 +106467,7 @@
               {
                 "id": "VC"
               },
-              "summary"
+              "notes"
             ]
           ],
           "accessed": "2026-10-19"
