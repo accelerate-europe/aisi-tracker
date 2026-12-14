@@ -2471,7 +2471,7 @@ def expected_operating_lines(jurisdiction: dict, institute: dict | None, credit_
 
 def first_work_line(interval: dict) -> str:
     """The one interval line under Evaluation work (owner, 14 Dec 2026)."""
-    return f'First evaluation work {interval["text"]}.'
+    return f'First published evaluation work {interval["text"]}.'
 
 
 def prose(node) -> str:
@@ -2804,7 +2804,7 @@ def check_activity_tooltip(page) -> list[str]:
           const term = r.querySelector(':scope > .k abbr.g'), mark = r.querySelector('.smark.value.activity');
           if (!mark) return false;
           if (!term) return true;
-          return (term.getAttribute('aria-description') || '').includes("'First evaluation work'") !== mark.hasAttribute('data-interval'); }).map(r => r.closest('.card')?.id)"""
+          return (term.getAttribute('aria-description') || '').includes("'First published evaluation work'") !== mark.hasAttribute('data-interval'); }).map(r => r.closest('.card')?.id)"""
     )
     if wrong:
         errors.append(f"Evaluation work card label: its definition and the value's interval disagree in {wrong[:5]}")
