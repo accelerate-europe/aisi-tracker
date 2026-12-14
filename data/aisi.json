@@ -15639,6 +15639,10 @@
           {
             "date": "2026-12-01",
             "scope": "Re-check of every factual field against the saved sources, with Turkish and English searches; the ministry's action plan was re-read in its Education Ministry copy. Action 16 strengthens TÜBİTAK BİLGEM AI Institute's safety-evaluation capacity; no national remit to test advanced models for capabilities or behaviour risks was found. A parliamentary question of October 2026 on independent assessment capacity was unanswered. Recent Official Gazette issues could not be opened. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-14",
+            "scope": "Re-read action 16 of the AI Action Plan in a copy and searched the web in Turkish and English; the ministry's own file and the Official Gazette circular could not be opened. Recorded TÜBİTAK BİLGEM's Artificial Intelligence Institute as the closest body: the plan says its safety evaluation capacity will be strengthened, puts technical safety evaluation under the Cybersecurity Presidency's coordination, and names no task of evaluating general-purpose or frontier models. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -15733,7 +15737,24 @@
           "tr-r6-yze-en",
           "tr-r6-parliament-inquiry"
         ],
-        "governance_note": "The ministry plan strengthens safety-assessment capacity within the existing AI institute; its detailed high-impact definition concerns sensitive uses. The complete inquiry recommendation table proposes governance and deployment-related tests without naming a qualifying institute. The report attributes the inquiry's creation and member selection to Parliament; its background chapters were not read in full. None of these sources resolves the mandate covering advanced models."
+        "governance_note": "The ministry plan strengthens safety-assessment capacity within the existing AI institute; its detailed high-impact definition concerns sensitive uses. The complete inquiry recommendation table proposes governance and deployment-related tests without naming a qualifying institute. The report attributes the inquiry's creation and member selection to Parliament; its background chapters were not read in full. None of these sources resolves the mandate covering advanced models.",
+        "passes": [
+          {
+            "date": "2026-12-14",
+            "languages": [
+              "tr",
+              "en"
+            ],
+            "places": [
+              "copies of the action plan",
+              "web search"
+            ],
+            "fields": [
+              "status",
+              "closest_body"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "tr-action-plan",
@@ -15770,7 +15791,16 @@
       "identifier_source_ids": [
         "un-m49",
         "wikidata-jurisdiction-identifiers"
-      ]
+      ],
+      "closest_body": {
+        "name": "TÜBİTAK BİLGEM Artificial Intelligence Institute",
+        "stage": "exists",
+        "gap": "remit",
+        "note": "Action 16 of the 2026 to 2030 AI Action Plan says capacity to evaluate the safety and security of AI systems will be strengthened within this existing institute, and that high-impact systems will be assessed before going live and at major version updates. Elsewhere the plan says technical safety evaluation will be carried out under the coordination of the Cybersecurity Presidency, in cooperation with the institute. The plan defines high-impact systems by sensitive uses such as health, education and credit scoring, not as general-purpose or frontier models.",
+        "source_ids": [
+          "tr-recheck2-plan-copy"
+        ]
+      }
     },
     {
       "id": "UA",
@@ -21087,7 +21117,7 @@
       "name": "Egypt",
       "kind": "state",
       "institute_id": null,
-      "summary": "No qualifying institute identified. A planned AI safety and security centre for universities supports research and registers high-risk AI used in higher education, without a model-evaluation mandate.",
+      "summary": "No qualifying institute identified. The Egyptian Center for Responsible AI, the technical and executive arm of the National Council for AI, is tasked with managing an AI audit laboratory for testing AI systems before wide deployment; the ministry's page states no task of evaluating advanced models. A planned AI safety and security centre for universities supports research and registers high-risk AI used in higher education.",
       "next_check": {
         "date": "2027-04-15",
         "reason": "Routine re-check on a two-year rotation of states with no reported plans."
@@ -21111,6 +21141,10 @@
           {
             "date": "2026-10-24",
             "scope": "Re-ran searches in English and Arabic for a government-designated institute that evaluates advanced models, or a commitment, proposal or study naming one. No qualifying institute or commitment was identified; results described the National AI Council's governance instruments and strategy work. Retrieved the communications ministry's AI page as new primary governance evidence. Raised confidence to medium under the status-confidence rule: recorded queries in English and a national or official language, and cited primary governance evidence consistent with no qualifying institute. Partial check; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-14",
+            "scope": "Read the communications ministry's AI page in its saved Arabic copy and in English on the ministry's site, and searched the web in Arabic and English for the centre's founding act. Recorded the Egyptian Center for Responsible AI as the closest body: its duties include managing an AI audit laboratory for testing AI systems before wide deployment, and the page states no task of evaluating general-purpose or frontier models. No founding act for the centre was found. Status unchanged. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -21159,7 +21193,24 @@
           "eg-mcit-ai-council",
           "negative-second-eg-2026"
         ],
-        "governance_note": "The communications ministry's AI page describes the National Council for AI, set up in 2019, as the highest body steering AI policy and governance, with duties that include ethical principles, governance policies and standards for AI use. The listed duties include no evaluation of advanced models. The state repository records the second national AI strategy."
+        "governance_note": "The communications ministry's AI page describes the National Council for AI, set up in 2019, as the highest body steering AI policy and governance, with duties that include ethical principles, governance policies and standards for AI use. The listed duties include no evaluation of advanced models. The state repository records the second national AI strategy.",
+        "passes": [
+          {
+            "date": "2026-12-14",
+            "languages": [
+              "ar",
+              "en"
+            ],
+            "places": [
+              "the communications ministry's AI pages",
+              "web search"
+            ],
+            "fields": [
+              "status",
+              "closest_body"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "negative-second-eg-2026",
@@ -21167,6 +21218,16 @@
         "eg-mcit-ai-council"
       ],
       "related_bodies": [
+        {
+          "name": "Egyptian Center for Responsible AI",
+          "role": "The communications ministry's AI page says the centre was set up as the technical and executive arm of the National Council for AI. Its listed duties include managing an AI audit laboratory that gives a governed environment for testing AI systems before they are widely deployed.",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "eg-mcit-ai-council"
+          ],
+          "kind": "other",
+          "id": "related_bodies-c04f5daf18104ee0908d5e9eec58bf21"
+        },
         {
           "name": "AI Safety and Security Centre in Higher Education",
           "role": "Its proposed remit covers research, training and a register of high-risk AI in the sector. The Academy of Scientific Research and Technology called for proposals for the centre in March 2025.",
@@ -21207,7 +21268,16 @@
         "un-m49",
         "wikidata-jurisdiction-identifiers"
       ],
-      "notes": "An official release records the national AI strategy's second edition on 22 January 2025. The higher-education safety-centre proposal remains supported by Masrawy's account; independent primary confirmation was not retrieved. The second strategy edition covers 2025-2030. Searches covered indexed public English and Arabic sources for a government-designated AI safety institute with a remit to evaluate advanced models."
+      "notes": "An official release records the national AI strategy's second edition on 22 January 2025. The higher-education safety-centre proposal remains supported by Masrawy's account; independent primary confirmation was not retrieved. The second strategy edition covers 2025-2030. Searches covered indexed public English and Arabic sources for a government-designated AI safety institute with a remit to evaluate advanced models.",
+      "closest_body": {
+        "name": "Egyptian Center for Responsible AI",
+        "stage": "exists",
+        "gap": "remit",
+        "note": "The communications ministry says the centre was set up as the technical and executive arm of the National Council for AI. Its listed duties include managing an AI audit laboratory for testing AI systems before wide deployment, and research and technical assessments of emerging technology trends and their risks. The page states no task of evaluating general-purpose or frontier models, and our searches found no founding act.",
+        "source_ids": [
+          "eg-mcit-ai-council"
+        ]
+      }
     },
     {
       "id": "MA",
@@ -29495,6 +29565,10 @@
           {
             "date": "2026-11-10",
             "scope": "News search from 17 October 2026 in English and Afrikaans, with the communications department's media listing (newest 12 May, out of date) and the science department's account of 3 November. Left for review: the 3 November account of a 29 October dialogue with Finland, saying the department continues revising the withdrawn AI policy with an independent expert panel, and a TechCentral report of 29 October giving the timetable of revised policy to the minister by 30 November and a Cabinet submission in March 2027 for public consultation. No replacement policy or reinstated institute proposal was found, and support for the Finland and Norway call is not Network membership. The parliamentary reply of 14 October, which gives the March 2027 target, was read, but its printed page numbers could not be checked. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-14",
+            "scope": "Re-read of the saved copies of the gazetted draft policy, the withdrawal notice and the minister's announcement. Recorded the draft of 10 April 2026 and its withdrawal as timeline events and added a status note; the status is unchanged. No new search. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -29560,6 +29634,40 @@
         ]
       },
       "status_confidence": "medium",
+      "status_note": "A draft national AI policy published in April 2026 proposed a national AI safety institute; the minister announced its withdrawal later that month, and the policy is being revised.",
+      "status_note_source_ids": [
+        "za-draft-policy-2026",
+        "za-sanews-2026",
+        "za-dsti-finland-dialogue-2026"
+      ],
+      "timeline": [
+        {
+          "id": "za-2026-draft-policy",
+          "date": "2026-04-10",
+          "event": "proposed",
+          "instrument": "draft_policy",
+          "description": "The communications minister publishes the draft South Africa National Artificial Intelligence Policy in the Government Gazette for public comment; it says a National AI Safety Institute will be established to advance risk science and develop safety standards.",
+          "source_ids": [
+            "za-draft-policy-2026"
+          ],
+          "short": "Draft national AI policy proposes a National AI Safety Institute.",
+          "news": "The government publishes a draft national AI policy for comment; it says a national AI safety institute will be established."
+        },
+        {
+          "id": "za-2026-withdrawal",
+          "date": "2026-06-12",
+          "event": "withdrawn",
+          "withdraws": "za-2026-draft-policy",
+          "instrument": "administrative",
+          "description": "A notice in the Government Gazette withdraws the draft policy in its entirety. The minister had announced the withdrawal on 26 April 2026.",
+          "source_ids": [
+            "za-withdrawal-2026",
+            "za-sanews-2026"
+          ],
+          "short": "Minister withdraws the draft national AI policy.",
+          "news": "The communications minister withdraws the draft national AI policy, and with it the proposed AI safety institute."
+        }
+      ],
       "iso3": "ZAF",
       "m49": "710",
       "wikidata": "Q258",
@@ -58254,7 +58362,122 @@
         "text_scheme": 1
       },
       "archive_url": "https://web.archive.org/web/20261006050245/https://www.gov.za/sites/default/files/gcis_document/202604/54477gen3880.pdf",
-      "access_note": "On 19 October 2026 the linked Wayback capture of 6 October 2026 was checked against this URL; it has no bound quotation, and the recorded title was compared with the document by hand."
+      "access_note": "On 19 October 2026 the linked Wayback capture of 6 October 2026 was checked against this URL; it has no bound quotation, and the recorded title was compared with the document by hand.",
+      "excerpts": [
+        {
+          "text": "A National AI Safety Institute will be established to advance risk science and develop safety standards",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "timeline",
+              {
+                "id": "za-2026-draft-policy"
+              },
+              "event"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "timeline",
+              {
+                "id": "za-2026-draft-policy"
+              },
+              "description"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "timeline",
+              {
+                "id": "za-2026-draft-policy"
+              },
+              "short"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "timeline",
+              {
+                "id": "za-2026-draft-policy"
+              },
+              "news"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "status_note"
+            ]
+          ],
+          "accessed": "2026-12-14"
+        },
+        {
+          "text": "GOVERNMENT GAZETTE, 10 April 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "timeline",
+              {
+                "id": "za-2026-draft-policy"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-14"
+        },
+        {
+          "text": "for public comment",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "timeline",
+              {
+                "id": "za-2026-draft-policy"
+              },
+              "instrument"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "timeline",
+              {
+                "id": "za-2026-draft-policy"
+              },
+              "description"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "timeline",
+              {
+                "id": "za-2026-draft-policy"
+              },
+              "news"
+            ]
+          ],
+          "accessed": "2026-12-14"
+        }
+      ]
     },
     {
       "id": "za-withdrawal-2026",
@@ -58275,9 +58498,132 @@
                 "id": "ZA"
               },
               "summary"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "timeline",
+              {
+                "id": "za-2026-withdrawal"
+              },
+              "event"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "timeline",
+              {
+                "id": "za-2026-withdrawal"
+              },
+              "withdraws"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "timeline",
+              {
+                "id": "za-2026-withdrawal"
+              },
+              "instrument"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "timeline",
+              {
+                "id": "za-2026-withdrawal"
+              },
+              "description"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "timeline",
+              {
+                "id": "za-2026-withdrawal"
+              },
+              "short"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "timeline",
+              {
+                "id": "za-2026-withdrawal"
+              },
+              "news"
             ]
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "is withdrawn in its entirety effective from the date of publication",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "timeline",
+              {
+                "id": "za-2026-withdrawal"
+              },
+              "event"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "timeline",
+              {
+                "id": "za-2026-withdrawal"
+              },
+              "description"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "timeline",
+              {
+                "id": "za-2026-withdrawal"
+              },
+              "news"
+            ]
+          ],
+          "accessed": "2026-12-14"
+        },
+        {
+          "text": "STAATSKOERANT, 12 Junie 2026",
+          "gloss": "Government Gazette, 12 June 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "timeline",
+              {
+                "id": "za-2026-withdrawal"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-14"
         }
       ],
       "origin": "ZA",
@@ -58306,7 +58652,33 @@
         "sha256": "b6cfc39ce0fe0d466e9e587d495c7f236c156e7bee11fcf451d7ecf2cda20440",
         "text_sha256": "ffbb04e25df7029074815f4126b0a04f03d49f5335cf4f674c13433ba6b33045",
         "text_scheme": 1
-      }
+      },
+      "excerpts": [
+        {
+          "text": "Minister announces withdrawal of draft AI Policy Sunday, April 26, 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "timeline",
+              {
+                "id": "za-2026-withdrawal"
+              },
+              "description"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "status_note"
+            ]
+          ],
+          "accessed": "2026-12-14"
+        }
+      ]
     },
     {
       "id": "za-cabinet-2026",
@@ -72035,6 +72407,98 @@
               "role"
             ]
           ]
+        },
+        {
+          "text": "TÜBİTAK BİLGEM Yapay Zekâ Enstitüsü bünyesinde yapay zekâ güvenlik değerlendirme kapasitesi güçlendirilecektir",
+          "gloss": "AI safety and security evaluation capacity will be strengthened within the TÜBİTAK BİLGEM Artificial Intelligence Institute",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TR"
+              },
+              "closest_body",
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TR"
+              },
+              "closest_body",
+              "stage"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TR"
+              },
+              "closest_body",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TR"
+              },
+              "closest_body",
+              "gap"
+            ]
+          ],
+          "accessed": "2026-12-14"
+        },
+        {
+          "text": "Yüksek etkili yapay zekâ sistemleri canlıya alınmadan önce ve büyük sürüm güncellemelerinde bu kriterler bakımından değerlendirmeye tabi tutulacaktır",
+          "gloss": "High-impact AI systems will be assessed against these criteria before going live and at major version updates",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TR"
+              },
+              "closest_body",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TR"
+              },
+              "closest_body",
+              "gap"
+            ]
+          ],
+          "accessed": "2026-12-14"
+        },
+        {
+          "text": "kurumsal altyapı üzerinde Siber Güvenlik Başkanlığı koordinasyonunda ve TÜBİTAK Yapay Zekâ",
+          "gloss": "on [existing] institutional infrastructure, under the coordination of the Cybersecurity Presidency and [in cooperation with] the TÜBİTAK Artificial Intelligence [Institute]",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TR"
+              },
+              "closest_body",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-14"
+        },
+        {
+          "text": "Bireylerin sağlığını, güvenliğini, temel haklarını veya",
+          "gloss": "[an AI application with the potential to affect directly] people's health, safety, fundamental rights or [social welfare]",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TR"
+              },
+              "closest_body",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-14"
         }
       ]
     },
@@ -116041,6 +116505,75 @@
           ],
           "accessed": "2026-10-24",
           "gloss": "Setting ethical principles for AI, governance policies and standards regulating its use."
+        },
+        {
+          "text": "أنشئ المركز المصري للذكاء الاصطناعي المسؤول، وهو الذراع الفني والتنفيذي للمجلس الوطني.",
+          "gloss": "The Egyptian Center for Responsible AI was established; it is the technical and executive arm of the National Council.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EG"
+              },
+              "closest_body",
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EG"
+              },
+              "closest_body",
+              "stage"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EG"
+              },
+              "closest_body",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-14"
+        },
+        {
+          "text": "إدارة معمل تدقيق الذكاء الاصطناعي لتوفير بيئة محوكمة لاختبار أنظمة الذكاء الاصطناعي والتأكد من فاعليتها قبل نشرها على نطاق واسع.",
+          "gloss": "Managing the AI audit laboratory to provide a governed environment for testing AI systems and confirming their effectiveness before they are deployed widely.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EG"
+              },
+              "closest_body",
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "EG"
+              },
+              "closest_body",
+              "gap"
+            ]
+          ],
+          "accessed": "2026-12-14"
+        },
+        {
+          "text": "إجراء بحوث وتقييمات فنية لتحديد التوجهات التكنولوجية الناشئة وأخطارها",
+          "gloss": "Conducting research and technical assessments to identify emerging technology trends and their risks",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EG"
+              },
+              "closest_body",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-14"
         }
       ],
       "snapshot": {
@@ -129653,6 +130186,13 @@
                 "id": "ZA"
               },
               "notes"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "status_note"
             ]
           ],
           "accessed": "2026-11-11"
