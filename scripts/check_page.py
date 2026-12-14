@@ -8290,8 +8290,8 @@ def check_first_screen(page, data: dict, theme_invariant: bool = True) -> list[s
     if (link.text_content() or "").strip() != "Card below ↓" or link.get_attribute("href") != f"#c-{de['id'].lower()}":
         errors.append(f"record: Germany's link down reads {link.text_content()!r} to {link.get_attribute('href')!r}")
     own = page.locator("#record .record-links > a.record-page")
-    if own.count() != 1 or own.get_attribute("href") != state_page(de["id"]) or (own.text_content() or "").strip() != "Germany page →":
-        errors.append(f"record: Germany's record needs one link to its own page, {state_page(de['id'])}, named 'Germany page →'")
+    if own.count() != 1 or own.get_attribute("href") != state_page(de["id"]) or (own.text_content() or "").strip() != "Germany page":
+        errors.append(f"record: Germany's record needs one link to its own page, {state_page(de['id'])}, named 'Germany page'")
     # Principle Record: one to three rows of known values in priority order, Form first, no Institute row (the heading names it);
     # Germany has unknowns to leave out.
     shown = page.evaluate("""() => { const r = document.getElementById('record');
@@ -8319,7 +8319,7 @@ def check_first_screen(page, data: dict, theme_invariant: bool = True) -> list[s
     box.fill(nocard["name"])
     box.press("Enter")
     more = page.locator("#record .record-more")
-    if (more.text_content() or "").strip() != "Table row below ↓" or (page.locator("#record .record-links > a.record-page").text_content() or "").strip() != f"{nocard['name']} page →":
+    if (more.text_content() or "").strip() != "Table row below ↓" or (page.locator("#record .record-links > a.record-page").text_content() or "").strip() != f"{nocard['name']} page":
         errors.append(f"record: {nocard['id']} (no card) offers {more.text_content()!r}, not 'Table row below ↓' and its page link")
     more.click()
     page.wait_for_timeout(100)

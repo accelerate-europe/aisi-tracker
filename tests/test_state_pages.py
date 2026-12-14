@@ -94,7 +94,7 @@ const statePage=(j,card,m)=>({head:'<div class="state-head" id="'+card.id+'"><p 
   status:LABEL[j.status], stop:statusSwatch(j.status).outerHTML, correctionHref:correctionLink(j,m).href});
 const findingText=j=>j.summary, firstSentence=s=>s.split('. ')[0]+'.', nonbreakingDates=s=>s;
 const recordSources=r=>r?r.source_ids || []:[], citations=()=>()=>el('span'), fieldCitations=()=>[], citeTarget=n=>n;
-const nonIdentifiedBodies=()=>[], howWeChecked=()=>null, factClaims=()=>[], statusNote=()=>null, pageLink=(j,cls)=>{const a=el('a',cls,j.name+' page →');a.href=j.page_path;a.setAttribute('aria-label',j.name+' page');return a;};
+const nonIdentifiedBodies=()=>[], howWeChecked=()=>null, factClaims=()=>[], statusNote=()=>null, pageLink=(j,cls)=>{const a=el('a',cls,j.name+' page');a.href=j.page_path;a.setAttribute('aria-label',j.name+' page');return a;};
 const foldClose=card=>card.appendChild(el('button','fold-close','Close'));
 const stateDownload=()=>el('a','state-dl','JSON'), sourceList=()=>el('ol',null,'Source');
 const separated=parts=>{const n=el('span');n.append(...parts);return n;};
@@ -365,8 +365,8 @@ def test_card_page_links_and_plain_state_record(published_state, status, sources
     assert own.select_one("article.card")
     assert not own.select("h4.name, .top, .state-record-heading, [aria-labelledby]")
     assert not own.select("#c-gb-name, #c-gb-status")
-    open_links = long.find_all("a", string=record["name"] + " page →")
-    assert not own.find_all("a", string=record["name"] + " page →")
+    open_links = long.find_all("a", string=record["name"] + " page")
+    assert not own.find_all("a", string=record["name"] + " page")
     if status == "none_identified":
         assert not long.select("summary a")  # a folded card's head is its fold control: its one page link sits in the fold
         after = [a.get_text() for a in long.select(".source-after a")]
