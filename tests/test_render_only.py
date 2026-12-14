@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 from bs4 import BeautifulSoup
 
-from scripts.check_page import GENERIC_PARTNER_HOW, PLURAL_PARTNER_HOW, expected_activity, page_currency, page_amount
+from scripts.check_page import FEDERATED_PARTNER_HOW, FEDERATED_SENTENCE, GENERIC_PARTNER_HOW, PLURAL_PARTNER_HOW, expected_activity, page_currency, page_amount
 from page_helpers import and_join, currency_helpers, dates_line
 
 PAGE = Path(__file__).resolve().parents[1] / "site/index.html"
@@ -240,6 +240,11 @@ def test_partner_how_maps_match_current_data():
     assert generic == GENERIC_PARTNER_HOW, "page and gate disagree on the generic sentences"
     assert plural == set(PLURAL_PARTNER_HOW), "page and gate disagree on the plural sentences"
     assert sorted(generic - used) == [], "generic sentence matches no partner"
+    source = PAGE.read_text()
+    federated = source[source.index("  var FEDERATED_HOW = [") : source.index("];", source.index("  var FEDERATED_HOW = ["))]
+    assert set(re.findall(r'"([^"]+)"', federated)) == FEDERATED_PARTNER_HOW, "page and gate disagree on the federation sentences"
+    assert f'var FEDERATED = "{FEDERATED_SENTENCE}";' in source, "page and gate disagree on the one sentence for federated members"
+    assert sorted(FEDERATED_PARTNER_HOW - used) == [], "federation sentence matches no member"
     assert sorted(plural - shared) == [], "plural sentence is shared by no two partners of one institute"
 
 

@@ -4091,6 +4091,11 @@ def check_access_layout(page, width: int) -> list[str]:
 
 
 GENERIC_PARTNER_HOW = {"Is listed among the institute's partners.", "Is named as a technical partner that the institute works with."}  # owner decision 05.11.2026: the page shows these partners as names only
+FEDERATED_PARTNER_HOW = {  # owner, 14 Dec 2026: members' sentences that say only that the institute federates them
+    "Is first among the national evaluation and security bodies the institute federates without a new legal structure.",
+    "Is one of the national evaluation and security bodies the institute federates without a new legal structure.",
+}
+FEDERATED_SENTENCE = "The institute brings them together without a new legal structure."
 PLURAL_PARTNER_HOW = {
     "Is to be tied to the institute by agreement and can contribute staff, computing capacity and specialist knowledge.": "Are to be tied to the institute by agreement and can contribute staff, computing capacity and specialist knowledge.",
     "Is named among the institute’s partners whose agreements enable evaluations of the latest AI capabilities.": "Are named among the institute’s partners whose agreements enable evaluations of the latest AI capabilities.",
@@ -9048,7 +9053,14 @@ def check_leadership_rows(html, data: dict) -> list[str]:
                 for name, how, source_ids in hows:
                     grouped.setdefault(how, []).append((name, source_ids))
                 want_fold, want_cites = [], []
-                for how, members in grouped.items():
+                # Members whose sentences say only that the institute federates them: one sentence for all, with their sources.
+                federated = label == "Members" and bool(hows) and all(how in FEDERATED_PARTNER_HOW for _, how, _ in hows)
+                if federated:
+                    want_fold = [([], FEDERATED_SENTENCE)]
+                    got_ids = sorted({a.get("data-source-id") for a in value.select(".partner-how li .cn")})
+                    if got_ids != sorted({sid for _, _, ids in hows for sid in ids}):
+                        errors.append(f"{jid} Members: the one sentence for all members must cite their sources, got {got_ids}")
+                for how, members in ({} if federated else grouped).items():
                     if how in GENERIC_PARTNER_HOW:
                         sentence = ""
                     elif len(members) > 1:
@@ -9075,10 +9087,10 @@ def check_leadership_rows(html, data: dict) -> list[str]:
                             errors.append(f"{jid} Members: nested fold")
                         if value.select_one('.member-list').parent != fold or value.select_one('.partner-how') is None or value.select_one('.partner-how').parent != fold:
                             errors.append(f"{jid} Members: list and how must share one fold")
-                    # Both folds share one counted label (Folds, part 2; owner, 1 Dec 2026): "How the N members/partners work together".
+                    # Both folds share one label that says what is inside (Folds, part 2; owner, 14 Dec 2026): "The N members/partners", or "About <name>" for one.
                     summary = fold.select_one(":scope > summary")
                     count = len(value.select(".member-list > li")) if label == "Members" else len(fold.select(".pname"))
-                    want_label = "How they work together" if count < 2 else f"How the {count} {label.lower()} work together"
+                    want_label = f"About {hows[0][0]}" if count < 2 else f"The {count} {label.lower()}"
                     got_label = " ".join(summary.get_text().split()) if summary else ""
                     if got_label != want_label:
                         errors.append(f"{jid} {label}: fold label reads {got_label!r}, expected {want_label!r}")
