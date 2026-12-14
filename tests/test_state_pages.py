@@ -25,7 +25,8 @@ SITE_SOURCE = '''<!doctype html><html><head><title>Tracker</title>
 .quoted { src: url("assets/fonts/quoted.woff2"); }
 .single { src: url('assets/fonts/single.woff2'); }
 .remote { background: url(https://example.org/image.svg); }
-</style></head><body><h1>Tracker heading</h1><script>
+</style></head><body><h1>Tracker heading</h1>
+<dialog class="palette" id="palette" aria-label="Find"><input id="palette-q"></dialog><script>
 (function () {
   var before = 1;
   // shared-script:start
@@ -331,8 +332,18 @@ def test_write_state_pages_sizes_and_shared_style(tmp_path, published_state, pag
     script = (tmp_path / state_pages.SCRIPT).read_bytes()
     assert report == {"pages": 1, "bytes": {path: len(page)}, "style_bytes": len(style), "script_bytes": len(script)}
     # The script is the tracker script's shared part alone, between its marks.
-    assert script.decode() == "(function () {\n  function $(id) { return document.getElementById(id); } // kept\n  externalLinks(document.body);\n})();\n"
+    assert script.decode() == "(function () {\n  function $(id) { return document.getElementById(id); } // kept\n  externalLinks(document.body);\n  statePalette();\n})();\n"
     soup = BeautifulSoup(page, "html.parser")
+    # The palette: the tracker's own dialog, the way back to the site's root and, once the build hands its content over, the palette file.
+    dialog = soup.select_one("body > dialog#palette.palette")
+    assert dialog["data-root"] == state_pages.DEPTH and not dialog.has_attr("data-states") and dialog.select_one("#palette-q")
+    assert not (tmp_path / state_pages.PALETTE).exists()
+    listed = {"states": [{"id": "GB", "name": "United Kingdom", "path": path}], "sections": [], "labels": {}}
+    state_pages.write_state_pages(tmp_path, rendered, SITE_SOURCE, palette=listed, **page_parts)
+    saved = (tmp_path / state_pages.PALETTE).read_bytes()
+    assert json.loads(saved) == listed
+    dialog = BeautifulSoup((tmp_path / path).read_bytes(), "html.parser").select_one("dialog#palette")
+    assert dialog["data-states"] == "palette.json?v=" + hashlib.sha256(saved).hexdigest()[:10]
     assert soup.select_one('link[rel="stylesheet"]')["href"] == "style.css?v=" + hashlib.sha256(style).hexdigest()[:10]
     assert soup.select_one("body > script[src]")["src"] == "state.js?v=" + hashlib.sha256(script).hexdigest()[:10]
 
@@ -430,4 +441,4 @@ def test_prerender_defaults_to_every_record(monkeypatch, tmp_path, published_sta
     monkeypatch.setattr(prerender, "write_state_pages", write)
     assert prerender.main() == 0
     assert captured == [() if mode == "none" else ("GB",)]
-    assert inherited == ([] if mode == "none" else [page_parts])
+    assert inherited == ([] if mode == "none" else [{**page_parts, "palette": None}])  # the fixture render hands over no palette content

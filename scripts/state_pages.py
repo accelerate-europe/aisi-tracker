@@ -24,6 +24,7 @@ else:
 
 STYLE = posixpath.join(posixpath.dirname(STATE_PAGE), "style.css")
 SCRIPT = posixpath.join(posixpath.dirname(STATE_PAGE), "state.js")
+PALETTE = posixpath.join(posixpath.dirname(STATE_PAGE), "palette.json")  # the palette's states and the tracker page's sections, fetched when it first opens
 SHARED_SCRIPT = ("  // shared-script:start\n", "  // shared-script:end\n")  # the marks in site/index.html's script
 DEPTH = "../" * STATE_PAGE.count("/")
 # GB and DE have an institute card (established, and below it), PL is European with None identified and a closest body,
@@ -105,7 +106,7 @@ def state_script(site_source: str) -> str:
         raise ValueError("the site script must mark its shared part once (shared-script:start, shared-script:end)")
     shared = site_source[site_source.index(start) + len(start):site_source.index(end)]
     shared = re.sub(r"^[ \t]*//.*\n", "", shared, flags=re.M)  # whole-line comments only
-    return "(function () {\n" + shared + "  externalLinks(document.body);\n})();\n"
+    return "(function () {\n" + shared + "  externalLinks(document.body);\n  statePalette();\n})();\n"
 
 
 def fix_depth(fragment_html: str, page_ids: frozenset[str] = frozenset()) -> str:
@@ -125,6 +126,15 @@ def fix_depth(fragment_html: str, page_ids: frozenset[str] = frozenset()) -> str
             else:
                 tag[attribute] = DEPTH + value
     return str(fragment)
+
+
+def palette_dialog(site_source: str, palette_url: str) -> str:
+    """The tracker page's own palette dialog, with the way back to the site's root and the address of the palette file."""
+    dialog = re.search(r'<dialog class="palette" id="palette".*?</dialog>', site_source, re.S)
+    if dialog is None:
+        raise ValueError("the site source has no palette dialog")
+    places = f' data-root="{DEPTH}"' + (f' data-states="{html.escape(palette_url, quote=True)}"' if palette_url else "")
+    return dialog.group().replace('<dialog class="palette" id="palette"', '<dialog class="palette" id="palette"' + places, 1)
 
 
 def static_fragment(fragment_html: str, *, drop_id: bool = False) -> str:
@@ -149,7 +159,7 @@ def section_html(section: dict) -> str:
             f'<h2 id="{heading}">{html.escape(section["title"])}</h2>{section["html"]}</section>')
 
 
-def render_state_page(published: dict, record_id: str, rendered: dict, site_source: str, style_url: str, *, topbar: str, footer: str, script_url: str = "state.js") -> str:
+def render_state_page(published: dict, record_id: str, rendered: dict, site_source: str, style_url: str, *, topbar: str, footer: str, script_url: str = "state.js", palette_url: str = "") -> str:
     """A state's page: the main page's rendered frame around the parts the tracker's renderer made (statePage in site/index.html)."""
     dataset = published["dataset"]
     record = next(j for j in published["jurisdictions"] if j["id"] == record_id)
@@ -178,10 +188,11 @@ def render_state_page(published: dict, record_id: str, rendered: dict, site_sour
         f'version {html.escape(dataset["version"])}, data as of {html.escape(as_of)}. <a href="{html.escape(page_url, quote=True)}">{html.escape(page_url)}</a>'
         + (f'. <a href="{html.escape(doi, quote=True)}">{html.escape(doi)}</a>' if doi else "") + '</p>'
         + '<p class="state-actions">'
-        f'<a href="{html.escape(api, quote=True)}" download="{record_id}.json">Download this record (JSON)</a>'
-        f'<a href="{html.escape(rendered["correctionHref"], quote=True)}">Suggest a correction</a>'
-        f'<a href="{html.escape(back, quote=True)}">{back_text}</a>'
-        + f'<a href="{DEPTH}method.html">Full method</a></p>'
+        # data-command: the palette's row for the link (PALETTE_COMMANDS in site/index.html)
+        f'<a href="{html.escape(api, quote=True)}" download="{record_id}.json" data-command="record-json">Download this record (JSON)</a>'
+        f'<a href="{html.escape(rendered["correctionHref"], quote=True)}" data-command="correction">Suggest a correction</a>'
+        f'<a href="{html.escape(back, quote=True)}" data-command="back">{back_text}</a>'
+        + f'<a href="{DEPTH}method.html" data-command="method">Full method</a></p>'
     )
     # A link from one part of the record to another (the check line to "How we checked") stays on the page.
     page_ids = frozenset(tag["id"] for part in [rendered["head"], *(section["html"] for section in rendered["sections"])]
@@ -218,14 +229,16 @@ def render_state_page(published: dict, record_id: str, rendered: dict, site_sour
         + '</div></main>'
         + static_fragment(footer)
         + '<span id="opens-new-tab" hidden>opens in a new tab</span>'
-        f'<script src="{html.escape(script_url, quote=True)}" defer></script>'
+        + palette_dialog(site_source, palette_url)
+        + f'<script src="{html.escape(script_url, quote=True)}" defer></script>'
         + PRINT_SCRIPT
         + '</body></html>\n'
     )
 
 
-def write_state_pages(dist: Path, rendered: dict[str, dict], site_source: str, *, topbar: str, footer: str) -> dict:
-    """Write selected records beside the tracker and report their UTF-8 sizes."""
+def write_state_pages(dist: Path, rendered: dict[str, dict], site_source: str, *, topbar: str, footer: str, palette: dict | None = None) -> dict:
+    """Write selected records beside the tracker and report their UTF-8 sizes. palette: the palette file's content, as the
+    tracker's script gives it (window.paletteData); without it the pages' palettes hold their own commands only."""
     published = json.loads((dist / "data/aisi.json").read_text(encoding="utf-8"))
     style = state_style(site_source).encode("utf-8")
     style_path = dist / STYLE
@@ -235,10 +248,15 @@ def write_state_pages(dist: Path, rendered: dict[str, dict], site_source: str, *
     script = state_script(site_source).encode("utf-8")
     (dist / SCRIPT).write_bytes(script)
     script_url = posixpath.relpath(SCRIPT, posixpath.dirname(STATE_PAGE)) + f"?v={hashlib.sha256(script).hexdigest()[:10]}"
+    palette_url = ""
+    if palette is not None:
+        listed = json.dumps(palette, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+        (dist / PALETTE).write_bytes(listed)
+        palette_url = posixpath.relpath(PALETTE, posixpath.dirname(STATE_PAGE)) + f"?v={hashlib.sha256(listed).hexdigest()[:10]}"
     sizes = {}
     for record_id, card in rendered.items():
         path = state_page(record_id)
-        page = render_state_page(published, record_id, card, site_source, style_url, topbar=topbar, footer=footer, script_url=script_url).encode("utf-8")
+        page = render_state_page(published, record_id, card, site_source, style_url, topbar=topbar, footer=footer, script_url=script_url, palette_url=palette_url).encode("utf-8")
         (dist / path).parent.mkdir(parents=True, exist_ok=True)
         (dist / path).write_bytes(page)
         sizes[path] = len(page)

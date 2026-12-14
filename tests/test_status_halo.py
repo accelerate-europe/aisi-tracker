@@ -13,7 +13,7 @@ from scripts import check_page
 @pytest.fixture(scope="module")
 def harness():
     source = (ROOT / "site/index.html").read_text()
-    drawing = source[source.index("  function svgEl("):source.index("  function statusMark(")]
+    drawing = source[source.index("  function svgEl("):source.index("  // One matcher for the map search")]
     dot = source[source.index("    function dotMark("):source.index("    // Short names:")]
     # Read the actual ordered status rules so CSS regressions reach the gate, too. Layout/paint still need CI.
     rules = []

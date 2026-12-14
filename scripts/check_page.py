@@ -6581,6 +6581,53 @@ ANCHOR_ALIASES = {"map-h": "map", "test-h": "testing", "setup-h": "set-up", "fun
                   "world-h": "world", "data-h": "data", "method-h": "method", "definition-full": "definition"}
 
 
+def check_state_palette(browser, base_url: str, data: dict) -> list[str]:
+    """Principle Command palette, on a state's page (owner, 14 Dec 2026): the tracker page's keys open the same dialog, its
+    list holds the page's sections and links and, once its file is there, every other state; a state's row leads to that state's page."""
+    errors: list[str] = []
+    here, there = (next(j for j in data["jurisdictions"] if j["id"] == code) for code in ("DE", "FR"))
+    page = browser.new_page(viewport={"width": 1280, "height": 800})
+    page.goto(urljoin(base_url, state_page(here["id"])), wait_until="load")
+    is_open = "() => document.getElementById('palette').open"
+    if page.evaluate(is_open):
+        errors.append("state palette: open before any key")
+    page.keyboard.press("Control+k")
+    try:
+        page.wait_for_function(is_open, timeout=3000)
+    except Exception:  # noqa: BLE001 - reported as the gate's own error, with the key
+        page.close()
+        return ["state palette: Ctrl+K does not open the palette on a state page"]
+    if page.evaluate("document.activeElement && document.activeElement.id") != "palette-q":
+        errors.append("state palette: the field does not take focus")
+    page.wait_for_selector('#palette-list [data-row^="j-"]', timeout=5000)
+    rows = page.evaluate("() => [...document.querySelectorAll('#palette-list [role=option]')].map(o => o.dataset.row)")
+    wanted = [f"s-{node}" for node in page.evaluate("() => [...document.querySelectorAll('.state-nav .group-links a')].map(a => a.getAttribute('href').slice(1))")]
+    wanted += ["record-json", "correction", "cite", "back", "method", "feed", "m-top", "m-map", f"j-{there['id']}"]
+    if missing := [row for row in wanted if row not in rows]:
+        errors.append(f"state palette: rows missing from the list: {missing}")
+    if f"j-{here['id']}" in rows or len([row for row in rows if row.startswith("j-")]) != len(data["jurisdictions"]) - 1:
+        errors.append("state palette: the list must hold every state but the page's own")
+    page.keyboard.type(there["name"])
+    page.wait_for_function("id => { const o = document.querySelector('#palette-list [aria-selected=true]'); return !!o && o.dataset.row === id; }", arg=f"j-{there['id']}", timeout=3000)
+    page.keyboard.press("Enter")
+    try:
+        page.wait_for_url("**/" + state_page(there["id"]), timeout=5000)
+    except Exception:  # noqa: BLE001
+        errors.append(f"state palette: {there['name']}'s row does not lead to its page ({page.url})")
+    else:
+        page.wait_for_load_state("load")
+        page.keyboard.press("/")
+        try:
+            page.wait_for_function(is_open, timeout=3000)
+        except Exception:  # noqa: BLE001
+            errors.append('state palette: "/" does not open the palette on a state page')
+        page.keyboard.press("Escape")
+        if page.evaluate(is_open):
+            errors.append("state palette: Escape does not close it")
+    page.close()
+    return errors
+
+
 def check_anchor_aliases(browser, base_url: str) -> list[str]:
     """Principle Anchors: every reader anchor exists once, and each name used before 1.0.2 lands on its new anchor, its heading in the upper half of the window below the sticky rows."""
     errors: list[str] = []
@@ -14501,6 +14548,7 @@ def browser_jobs(dist: Path, data: dict, screenshots: Path | None) -> list[tuple
         ("interactions", check_highlight_fill, ()),
         ("interactions", check_map_highlights, (data,)),
         ("interactions", check_anchor_aliases, ()),
+        ("interactions", check_state_palette, (data,)),
         ("interactions", check_format_edges, (data,)),
         ("interactions", check_card_grid_edges, (data,)),
         ("interactions", check_saved_card_heads, ()),
@@ -15287,10 +15335,27 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
     expected = {state_page(j["id"]): j for j in data["jurisdictions"]}
     listed = state_page_lists(data)
     folder = Path(state_page("*")).parent
+    # The pages' palette file: every state with its page, and the tracker page's sections by their anchors.
+    palette_path = dist / folder / "palette.json"
+    palette = json.loads(palette_path.read_text(encoding="utf-8")) if palette_path.is_file() else None
+    if palette is None:
+        errors_palette = [f"{folder.as_posix()}/palette.json: the state pages' palette file is missing"]
+    else:
+        errors_palette = []
+        if {(state["id"], state["path"]) for state in palette["states"]} != {(j["id"], state_page(j["id"])) for j in data["jurisdictions"]}:
+            errors_palette.append("palette.json must list every jurisdiction with its page")
+        if any(not {"name", "status", "where", "others"} <= state.keys() for state in palette["states"]):
+            errors_palette.append("palette.json: a state lacks its name, status, place or other names")
     found = {p.relative_to(dist).as_posix() for p in (dist / folder).rglob("*.html")}
-    errors = [f"{name}: unexpected state page" for name in sorted(found - expected.keys())[:5]]
+    errors = [f"{name}: unexpected state page" for name in sorted(found - expected.keys())[:5]] + errors_palette
     index = BeautifulSoup((dist / "index.html").read_text(encoding="utf-8"), "html.parser")
     anchors = {node["id"] for node in index.find_all(id=True)}
+    if palette is not None:
+        if gone := [section[1] for section in palette["sections"] if section[1] not in anchors]:
+            errors.append(f"palette.json: sections without an anchor on the tracker's page: {gone}")
+        wanted = {*SECTION_HEADINGS, *(group["anchor"] for group in GROUP_ITEMS), "definition"}
+        if {section[1] for section in palette["sections"]} != wanted or len(palette["sections"]) != len(wanted):
+            errors.append(f"palette.json must list the tracker page's sections once each: {sorted(wanted)}")
     ids = {(dist / "index.html").resolve(): anchors}  # element ids per built HTML file, for fragment links
     # A state page's wordmarks are the built tracker page's own, part for part, and the tracker's, as saved, are the
     # template's (scripts/wordmark.py) with the new-tab description the page's script gives every outside link.
@@ -15433,6 +15498,12 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         else:
             if not links[0].has_attr("download") or target(links[3].get("href")) != dist / "method.html":
                 problem("link line must download the record and link to the full method")
+        # The palette (owner, 14 Dec 2026): the tracker page's dialog, pointed at the site's root and at the palette file.
+        dialog = soup.select_one("body > dialog#palette")
+        if [link.get("data-command") for link in soup.select(".state-actions > a")] != ["record-json", "correction", "back", "method"]:
+            problem("the link line's four links must name their palette commands")
+        if dialog is None or not dialog.select_one("#palette-q") or not dialog.select_one("#palette-list") or target(dialog.get("data-root", "") + "index.html") != dist / "index.html" or target(dialog.get("data-states", "")) != palette_path:
+            problem("the page needs the palette dialog, with the site's root and the palette file")
         if soup.select(".state-crumbs"):
             problem("a state page has no breadcrumb: the header's title and the foot link lead back (owner, 14 Dec 2026)")
         back_links = soup.select("a.navtitle") + [a for a in links if a.get_text(strip=True) == back_text]
