@@ -2113,7 +2113,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         out = out.concat(link("record-json", "download json data record"), link("correction", "correct correction error report"), common.theme(), common.cite(),
           link("back", "main page tracker back card table"), link("method", "method rules definition"), link("feed", "feed follow news atom rss", feed));
         // The tracker's page itself: there before the file is, and after, so a row chosen while the file loads stays where it was.
-        out.push({ id: "m-top", command: "main-sections", group: "main", name: "All states and sections", meta: "Main page", keys: ["main page tracker states"], run: function () { go(root + "index.html"); } });
+        out.push({ id: "m-top", command: "main-sections", group: "main", name: "All states and sections", keys: ["main page tracker states"], run: function () { go(root + "index.html"); } });
         if (!data) return out;
         data.sections.forEach(function (x) { out.push({ id: "m-" + x[1], command: "main-sections", group: "main", name: x[0], meta: x[2] !== x[0] ? x[2] : "", keys: [x[1]], run: function () { go(root + "index.html#" + x[1]); } }); });
         var hits = data.states.map(function (x, n) { var m = s ? matchRank(x.name, x.others, s) : { rank: 0, via: null }; return m && { x: x, rank: m.rank, via: m.via, n: n }; }).filter(Boolean);
