@@ -7466,7 +7466,7 @@ def check_uncued_tips(page) -> list[str]:
 def check_tooltip_cues(page) -> list[str]:
     """Visible tooltip terms and values must have focusable tooltips."""
     got = page.evaluate("""() => [...document.querySelectorAll('abbr.g, a.g')].filter(n => n.getClientRects().length).map(n =>
-      [n.textContent.trim().slice(0, 40), n.tabIndex === 0 && !!(n.dataset.tip || n.getAttribute('aria-description'))])""")
+      [n.textContent.trim().slice(0, 40), n.tabIndex === 0 && !!(n.dataset.tip || n.getAttribute('aria-description') || (n.matches('.status-word') && document.getElementById(n.getAttribute('aria-describedby') || '')?.textContent.trim()))])""")
     return [f"tooltip cues: {text!r} has no focusable tooltip" for text, tip in got if not tip]
 
 
@@ -9276,8 +9276,11 @@ def status_line_fault(line, record: dict, definitions: dict, where: str, *, date
     """A status shown as a value: its word is a defined term whose tip is that status's definition, and its date
     follows as "since <date>" for Exploring and Planned and alone for Proposed and Established."""
     status, label = record["status"], STATUS_LABELS[record["status"]]
-    word = line.select_one("abbr.g.status-word[aria-description]") if line is not None else None
-    if word is None or " ".join(word.get_text().split()) != label or word["aria-description"] != definitions.get(status):
+    word = line.select_one("abbr.g.status-word") if line is not None else None
+    # The definition is the word's own description, or the entry of the page's Status definitions list it names.
+    home = line.find_parent("html").find(id=word["aria-describedby"]) if word is not None and word.get("aria-describedby") and line.find_parent("html") else None
+    described = word.get("aria-description") or (home.get_text() if home is not None else None) if word is not None else None
+    if word is None or " ".join(word.get_text().split()) != label or described != definitions.get(status):
         return f"{where} must give the status word {label!r} as a defined term with its status definition"
     since = record.get("status_since") if dated and status != "none_identified" else None
     opening = label + (f" {'since ' if status in SINCE_STATUSES else ''}{expected_date(since)}" if since else "")

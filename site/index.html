@@ -432,9 +432,9 @@ summary::-webkit-details-marker { display: none; }
 .more > summary { font: var(--type-label); display: flex; align-items: first baseline; gap: var(--sp-2); width: fit-content; min-height: var(--control); color: var(--ink); }
 .selectwrap::after { content: ""; flex: none; width: var(--sp-2); height: var(--sp-2); border-right: var(--rule) solid var(--muted); border-bottom: var(--rule) solid var(--muted); transform: translateY(var(--chev-lift)) rotate(45deg); margin-left: var(--sp-1); margin-right: var(--sp-1); } /* a select's arrow, not a fold: the rotated square's V, lifted by --chev-lift to the centre of its box */
 /* Fold forms (owner, 14 Dec 2026, "+/− folds"): a fold shows + when closed and − when open. The mark is drawn in one square box, two strokes for the plus and one for the minus, with no transform, so it keeps its place when the fold opens and never animates. Forced colours keep it in the text colour. */
-.list-more::after, .more > summary::after, .quote > summary::after, .srcs > summary::after, .mini > summary::after { content: ""; flex: none; width: var(--fold-box); height: var(--fold-box); background: var(--fold-plus); forced-color-adjust: none; margin-left: var(--sp-1); margin-right: var(--sp-1); }
+.list-more::after, .more > summary::after, .quote > summary::after, .srcs > summary::after, .mini > summary::after { content: ""; flex: none; width: var(--fold-box); height: var(--fold-box); background: var(--fold-plus); forced-color-adjust: none; print-color-adjust: exact; margin-left: var(--sp-1); margin-right: var(--sp-1); }
 details[open] > summary::after, .list-more[aria-expanded="true"]::after { background: var(--fold-minus); }
-:is(.fn-phone-row, .fund-row)::before { content: ""; position: absolute; inset-inline-end: var(--sp-1); top: 50%; width: var(--fold-box); height: var(--fold-box); background: var(--fold-plus); forced-color-adjust: none; transform: translateY(-50%); pointer-events: none; } /* Folds: the whole-row mark, at the far right in its own track (::after is the selection bar); top: 50% less half the box */
+:is(.fn-phone-row, .fund-row)::before { content: ""; position: absolute; inset-inline-end: var(--sp-1); top: 50%; width: var(--fold-box); height: var(--fold-box); background: var(--fold-plus); forced-color-adjust: none; print-color-adjust: exact; transform: translateY(-50%); pointer-events: none; } /* Folds: the whole-row mark, at the far right in its own track (::after is the selection bar); top: 50% less half the box */
 :is(.fn-phone-row, .fund-row)[aria-expanded="true"]::before { background: var(--fold-minus); }
 .list-more { font: var(--type-meta); color: var(--muted); display: flex; align-items: first baseline; gap: var(--sp-2); width: fit-content; min-height: var(--control); margin-top: var(--gap-row); padding: 0; background: none; border: 0; cursor: pointer; }
 .more[open] > summary { margin-bottom: var(--sp-4); }
@@ -600,7 +600,7 @@ main section.first { display: flex; flex-direction: column; gap: var(--sp-5); bo
 @media (hover: hover) { .region-head:hover .rname { text-decoration-line: underline; text-underline-offset: var(--underline-offset); } }
 .statusgroup > h3 .gcount { font: var(--type-meta); color: var(--muted); font-variant-numeric: tabular-nums; }
 .region-head .rcount { font: var(--type-meta); color: var(--muted); display: inline-flex; align-items: first baseline; gap: var(--sp-1); font-variant-numeric: tabular-nums; }
-.region-head .chev { flex: none; width: var(--fold-box); height: var(--fold-box); background: var(--fold-plus); forced-color-adjust: none; align-self: center; margin-inline: var(--sp-1); } /* the fold mark: + when closed */
+.region-head .chev { flex: none; width: var(--fold-box); height: var(--fold-box); background: var(--fold-plus); forced-color-adjust: none; print-color-adjust: exact; align-self: center; margin-inline: var(--sp-1); } /* the fold mark: + when closed */
 .region.open .region-head .chev, .region-world .region-head[aria-pressed="true"] .chev { background: var(--fold-minus); }
 .region-world:has(.region-head[aria-pressed="true"]) { --underline-colour: currentColor; background: var(--highlight-fill); box-shadow: inset var(--rule-strong) 0 var(--ink); }
 .region-brief { font: var(--type-meta); color: var(--ink); margin: calc(-1 * var(--sp-1)) 0 0; }
@@ -1760,7 +1760,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   }
   var TIPSEL = "abbr.g, [data-tip], [aria-description], .cite-group";
   // A tip's text has one home: the description screen readers hear (aria-description), or data-tip where an element has none (an (i), a download, a status swatch, a map dot).
-  function tipText(n) { return n.dataset.tip || n.getAttribute("aria-description") || ""; }
+  // A world table status word names its definition in the Status definitions list (aria-describedby) in place of carrying it.
+  function tipText(n) { var own = n.dataset.tip || n.getAttribute("aria-description"), ref = !own && /\bstatus-word\b/.test(n.className) && n.getAttribute("aria-describedby"), home = ref && document.getElementById(ref); return own || (home ? home.textContent : ""); }
   // Touch: a tap fires emulated mouseover and moves focus (which comes back with the tab after a link opened another one), so neither opens a tip after a touch.
   // There a tip opens only from the tap itself: controls keep their action, except citations and translated links, whose tips include a link to the destination.
   // Hover, keyboard focus and a mouse click behave as before; the last pointer (a mouse as soon as it moves) or key decides which input is in use.
@@ -2575,6 +2576,9 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // Headings, group labels and a card's fold control keep the plain word (Tooltip cues: a heading word is never dotted).
   var STATUS_DEFS = {};
   function statusWord(st) { return STATUS_DEFS[st] ? term(LABEL[st], STATUS_DEFS[st], "status-word") : el("span", null, LABEL[st]); }
+  // The world table's status word, once per state: its definition is the one in the page's Status definitions list, named by
+  // aria-describedby, so the page does not carry each definition 195 times within the bytes search engines read.
+  function statusWordRef(st) { var t = el("abbr", "g status-word", LABEL[st]); t.tabIndex = 0; t.setAttribute("aria-describedby", "status-def-" + st); return t; }
   // A status that is still under way reads "since" its date; one that is an act carries the act's date alone (owner, 14 Dec 2026).
   var SINCE = { exploring: "since ", planned: "since " };
   function statusSince(j) { var box = el("span"); box.appendChild(statusWord(j.status)); if (j.status_since) { box.appendChild(document.createTextNode(" " + (SINCE[j.status] || ""))); box.appendChild(dated(j.status_since)); } return box; }
@@ -3706,7 +3710,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // institute's card, the interval from announcement, which belongs to the dated status.
   // Why the status stays where it is, where the record says so (owner, 14 Dec 2026): one muted line under the status, with its sources.
   // A link is named by where it leads (owner, 14 Dec 2026): the state's own page, the card below, the table row below.
-  // The state's name is its own part, so the narrowest card head, where the name stands right beside the link, shows "Page" alone. A link carries no arrow unless it leaves the site (↗) or jumps within the page (↓, ↑); owner, 14 Dec 2026.
+  // The state's name is its own part, so the narrowest card head, where the name stands right beside the link, shows "Page" alone. A link carries no arrow unless it leaves the site or jumps within the page; owner, 14 Dec 2026.
   function pageLink(j, cls) {
     var a = el("a", cls); a.href = j.page_path; a.setAttribute("aria-label", j.name + " page");
     var words = a.appendChild(el("span")); // one box for the words: a link laid out as a flex row would drop the spaces between separate parts
@@ -5243,7 +5247,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       if (j.kind === "territory") c0.appendChild(el("div", "small qualifiers", "territory"));
       tr.appendChild(c0);
       cell(regionOf(j) || missing());
-      var statusCell = el("td"); statusCell.appendChild(statusMark(j.status, null, true));
+      var statusCell = el("td"), statusCellMark = statusMark(j.status); statusCellMark.replaceChild(statusWordRef(j.status), statusCellMark.lastChild); statusCell.appendChild(statusCellMark);
       var statusQ = statusQualifiers(j); // one line, as on the card and the record
       if (statusQ.length) { var sq = el("div", "small qualifiers"); sq.appendChild(separated(statusQ)); statusCell.appendChild(sq); }
       if (j.closest_body) { var cbs = el("div", "small qualifiers"); cbs.appendChild(el("span", "label", "Closest")); cbs.appendChild(document.createTextNode(" ")); cbs.appendChild(term(closestShort(j.closest_body), j.closest_body.name + (j.closest_body.stage !== "exists" ? ", " + STAGE[j.closest_body.stage] : ""))); statusCell.appendChild(cbs); }
@@ -5636,7 +5640,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     } else corr.appendChild(document.createTextNode("Spotted a mistake or a newer source? Write to "));
     var ml = el("a", null, m.contact); ml.href = "mailto:" + m.contact; corr.appendChild(ml); corr.appendChild(document.createTextNode("."));
 
-    ORDER.forEach(function (st) { $("status-defs").appendChild(el("li", "running-text", LABEL[st] + ". " + m.status_definitions[st])); });
+    ORDER.forEach(function (st) { var li = $("status-defs").appendChild(el("li", "running-text", LABEL[st] + ". ")); li.appendChild(el("span", null, m.status_definitions[st])).id = "status-def-" + st; });
     m.method_summaries.forEach(function (s) {
       if (s.summary === m.definition) return; // already shown with its full-rule link at the start of Method
       var li = el("li", "running-text"); li.id = "method-summary-" + s.id;
