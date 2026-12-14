@@ -4048,10 +4048,10 @@
             "single_point_of_contact"
           ],
           "designation_state": "designated",
-          "designation_basis": "decree",
+          "designation_basis": "law",
           "kind": "ai_act_authority",
           "id": "related_bodies-d0f364f988eb57f3ae4326d78d0df766",
-          "designation_note": "Article 20(2), Law 132/2025, first assigned these roles, effective 10 October 2025."
+          "designation_note": "Article 20(2), Law 132/2025, designated ACN in these roles, effective 10 October 2025. Legislative Decree 179/2026 lists it again as a national market-surveillance authority."
         },
         {
           "name": "Agenzia per l'Italia digitale (AgID)",
@@ -4068,10 +4068,10 @@
             "notifying"
           ],
           "designation_state": "designated",
-          "designation_basis": "decree",
+          "designation_basis": "law",
           "kind": "ai_act_authority",
           "id": "related_bodies-86ccb972e5f052fb83f1cd9a4847f890",
-          "designation_note": "Article 20(2), Law 132/2025, first assigned the role."
+          "designation_note": "Article 20(2), Law 132/2025, designated AgID in this role. Legislative Decree 179/2026, Article 4, names it the national notifying authority again."
         },
         {
           "name": "Banca d'Italia",
@@ -6689,7 +6689,7 @@
           "code": "sandbox",
           "basis": "mandate",
           "body_id": "related_bodies-851be243ec5957c69be5f448ac4026cb",
-          "text": "Law 5321/2026 designates it, with EETT, as competent authority for operating the AI regulatory sandbox.",
+          "text": "Law 5321/2026 designates the Hellenic Data Protection Authority, with EETT, as competent authority for operating the AI regulatory sandbox.",
           "source_ids": [
             "gr-law5321-2026-authorities"
           ]
@@ -6700,7 +6700,7 @@
           "code": "regulatory_enforcement",
           "basis": "mandate",
           "body_id": "related_bodies-851be243ec5957c69be5f448ac4026cb",
-          "text": "Law 5321/2026 makes it the market-surveillance authority for AI systems in the AI Act's prohibited practices, high-risk systems in Annex III and systems with transparency obligations under Article 50.",
+          "text": "Law 5321/2026 makes the Hellenic Data Protection Authority the market-surveillance authority for AI systems in the AI Act's prohibited practices, high-risk systems in Annex III and systems with transparency obligations under Article 50.",
           "source_ids": [
             "gr-law5321-2026-authorities"
           ]
@@ -7127,7 +7127,7 @@
           "code": "sandbox",
           "basis": "mandate",
           "body_id": "related_bodies-05a7e29f690e539bb5948550af3fa839",
-          "text": "ZIUDHPUI, the act implementing the AI Act, makes it responsible for setting up AI regulatory sandboxes under Article 57 of the AI Act.",
+          "text": "ZIUDHPUI, the act implementing the AI Act, makes AKOS responsible for setting up AI regulatory sandboxes under Article 57 of the AI Act.",
           "source_ids": [
             "si-ai-act-ziudhpui-2025"
           ]
@@ -7138,7 +7138,7 @@
           "code": "regulatory_enforcement",
           "basis": "mandate",
           "body_id": "related_bodies-05a7e29f690e539bb5948550af3fa839",
-          "text": "ZIUDHPUI makes it responsible for supervising the compliance of high-risk AI systems governed by the Union legislation in Annex I Section A of the AI Act.",
+          "text": "ZIUDHPUI makes AKOS responsible for supervising the compliance of high-risk AI systems governed by the Union legislation in Annex I Section A of the AI Act.",
           "source_ids": [
             "si-ai-act-ziudhpui-2025"
           ]
@@ -8971,7 +8971,7 @@
           "code": "sandbox",
           "basis": "mandate",
           "body_id": "related_bodies-0d7ba905bff754c7b2d682718d6218d8",
-          "text": "Legal Notice 226 of 2025 makes it the national authority responsible for the establishment and functioning of a national AI regulatory sandbox.",
+          "text": "Legal Notice 226 of 2025 makes the Malta Digital Innovation Authority the national authority responsible for the establishment and functioning of a national AI regulatory sandbox.",
           "source_ids": [
             "mt-ai-regulations-ln226-2025"
           ]
@@ -61703,7 +61703,44 @@
       "instrument_status_checked": "2026-10-21",
       "language": "hu",
       "archive_url": "https://web.archive.org/web/20260729234323/https://njt.jog.gov.hu/jogszabaly/2025-344-20-22",
-      "excerpts": [],
+      "excerpts": [
+        {
+          "text": "b) 70. cikke szerinti piacfelügyeleti hatóság (a továbbiakban: MI piacfelügyeleti hatóság) feladatainak ellátására a vállalkozásfejlesztésért felelős minisztert (a továbbiakban: miniszter)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "HU"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-561ab77228a354879fd8de3926340be1"
+              },
+              "designation_basis"
+            ]
+          ],
+          "gloss": "b) to perform the tasks of the market surveillance authority under Article 70 (hereinafter: AI market surveillance authority), the minister responsible for enterprise development (hereinafter: the minister)",
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "a) 28. cikke szerinti bejelentő hatóság (a továbbiakban: MI bejelentő hatóság) feladatainak ellátására a Nemzeti Akkreditáló Hatóságot",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "HU"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-465a88301b9f5fde85c9eac8d8f4c129"
+              },
+              "designation_basis"
+            ]
+          ],
+          "gloss": "a) to perform the tasks of the notifying authority under Article 28 (hereinafter: AI notifying authority), the National Accreditation Authority",
+          "accessed": "2026-10-17"
+        }
+      ],
       "origin": "HU",
       "title_en": "Government Decree 344/2025 of 31 October (AI Act implementation)",
       "snapshot": {
@@ -86268,6 +86305,42 @@
           "accessed": "2026-10-17",
           "gloss": "Until designation of the market-surveillance authority under Article 52(2) of Regulation (EU) 2024/2847, the Federal Office for Information Security performs the task specified in sentence 1.",
           "url": "https://www.gesetze-im-internet.de/ki-mig/__3.html"
+        },
+        {
+          "text": "Die Bundesnetzagentur ist die für die Einhaltung der Verordnung (EU) 2024/1689 zuständige Marktüberwachungsbehörde, soweit in diesem Gesetz nichts anderes bestimmt ist.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-e10c0977415056d28b41b2b8038940bd"
+              },
+              "designation_basis"
+            ]
+          ],
+          "gloss": "The Federal Network Agency is the market surveillance authority responsible for compliance with Regulation (EU) 2024/1689, unless this Act provides otherwise.",
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "Die Bundesanstalt für Finanzdienstleistungsaufsicht ist die zuständige Marktüberwachungsbehörde für in direktem Zusammenhang mit einer regulierten Finanztätigkeit stehende KI-Systeme",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-6d4249d97996520590858ebe894e1f03"
+              },
+              "designation_basis"
+            ]
+          ],
+          "gloss": "The Federal Financial Supervisory Authority is the competent market surveillance authority for AI systems directly connected with a regulated financial activity",
+          "accessed": "2026-10-17"
         }
       ],
       "origin": "DE",
@@ -86566,7 +86639,25 @@
       "type": "primary",
       "accessed": "2026-10-17",
       "language": "en",
-      "excerpts": [],
+      "excerpts": [
+        {
+          "text": "Single point of contact The AI Office of Ireland was established on 2 August 2026. It is an independent statutory body established under the Regulation of Artificial Intelligence Act 2026.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a093d0d1cabc56f5909efe89c0a0fdc7"
+              },
+              "designation_basis"
+            ]
+          ],
+          "accessed": "2026-10-17"
+        }
+      ],
       "origin": "IE",
       "snapshot": {
         "retrieved": "2026-10-17T14:26:14Z",
@@ -86674,7 +86765,42 @@
         "text_sha256": "d5fe93105e37275fb6807b145dd01a70a4fb3ae259ca0856b0760d6e520af958",
         "text_scheme": 1
       },
-      "excerpts": [],
+      "excerpts": [
+        {
+          "text": "the Communications Regulatory Authority (RRT) appointed as the market surveillance authority and the single contact point",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-8c4595e6d7515664b50c7ddcd5cab3a8"
+              },
+              "designation_basis"
+            ]
+          ],
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "According to these amendments, the Innovation Agency was designated with the functions of the notifying authority",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-871b94a361b75d9a9550525d7841cda6"
+              },
+              "designation_basis"
+            ]
+          ],
+          "accessed": "2026-10-17"
+        }
+      ],
       "origin": "LT",
       "access_note": "Snapshot review on 17 October 2026, using cached responses: Original source: an HTTP error (HTTP 403); Fallback text copy: an error or challenge page; Separate archive.ph newest-capture lookup returned HTTP 429; the capture content was not checked. That review retained no usable source copy. A separate web-reader retrieval on 17 October 2026 returned the ministry page, including its 14 January 2025 designation paragraph and sectoral-allocation discussion. Those primary passages were read; the failed complete-copy attempts above remain a distinct preservation limitation. On 19 October 2026 the linked Wayback capture of 10 March 2026 was checked against this URL, the document title and every bound quotation. On 21 October 2026 the complete response of the linked Wayback capture of 10 March 2026 was retained as the private source copy, and every bound quotation was found in it by the automated verifier."
     },
@@ -87286,6 +87412,42 @@
             }
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "Η Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα (εφεξής: Α.Π.Δ.Π.Χ.) ορίζεται ως αρμόδια αρχή εποπτείας της αγοράς, σύμφωνα με την παρ. 1 του άρθρου 70 του Κανονισμού για την ΤΝ",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-851be243ec5957c69be5f448ac4026cb"
+              },
+              "designation_basis"
+            ]
+          ],
+          "gloss": "The Hellenic Data Protection Authority (hereinafter: HDPA) is designated as the competent market surveillance authority, in accordance with paragraph 1 of Article 70 of the AI Regulation",
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "Η Εθνική Επιτροπή Τηλεπικοινωνιών και Ταχυδρομείων (εφεξής: Ε.Ε.Τ.Τ.) ορίζεται ως κοινοποιούσα αρχή, σύμφωνα με την παρ. 1 του άρθρου 28 του Κανονισμού για την ΤΝ",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-80d6cf3c0de758a8929addc5fe775650"
+              },
+              "designation_basis"
+            ]
+          ],
+          "gloss": "The National Telecommunications and Post Commission (hereinafter: EETT) is designated as notifying authority, in accordance with paragraph 1 of Article 28 of the AI Regulation",
+          "accessed": "2026-10-17"
         }
       ],
       "origin": "GR",
@@ -87650,6 +87812,42 @@
               "designation_basis"
             ]
           ]
+        },
+        {
+          "text": "8. Noteikt Patērētāju tiesību aizsardzības centru par MI akta vienoto kontaktpunktu saziņai ar sabiedrību un partneriem dalībvalstu un Eiropas Savienības līmenī.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-0ac057d6004e5ebba0c33e2542dab524"
+              },
+              "designation_basis"
+            ]
+          ],
+          "gloss": "8. To designate the Consumer Rights Protection Centre as the single contact point of the AI Act for communication with the public and partners at the level of the Member States and the European Union.",
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "Ekonomikas ministrija veic MI aktā noteiktās paziņojošās iestādes funkcijas un uzdevumus.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-b6417ce54fe5574a92f19a8f2f110b25"
+              },
+              "designation_basis"
+            ]
+          ],
+          "gloss": "The Ministry of Economics performs the functions and tasks of the notifying authority laid down in the AI Act.",
+          "accessed": "2026-10-17"
         }
       ],
       "origin": "LV",
@@ -87810,6 +88008,96 @@
           ],
           "gloss": "Swedac is otherwise to be the notifying authority responsible for designating and notifying conformity-assessment bodies under the AI Act.",
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "PTS ska vara marknadskontrollmyndighet med ansvar för marknadskontroll över",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2b7055290e825b10b32885aee6de84cd"
+              },
+              "designation_basis"
+            ]
+          ],
+          "gloss": "PTS shall be the market surveillance authority responsible for market surveillance of",
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "Integritetsskyddsmyndigheten ska vara marknadskontrollmyndighet med ansvar för marknadskontroll över",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-0c4e1d192eed5889ac6754fb687f2f13"
+              },
+              "designation_basis"
+            ]
+          ],
+          "gloss": "The Authority for Privacy Protection shall be the market surveillance authority responsible for market surveillance of",
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "Finansinspektionen ska vara marknadskontrollmyndighet med ansvar för marknadskontroll över",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-be4221270d60586697df38052cd5204e"
+              },
+              "designation_basis"
+            ]
+          ],
+          "gloss": "The Financial Supervisory Authority shall be the market surveillance authority responsible for market surveillance of",
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "Läkemedelsverket ska också vara anmälande myndighet med ansvar för att utse och anmäla organ för bedömning av överensstämmelse",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-edce05d619da55c7ad8d443e15e67b2c"
+              },
+              "designation_basis"
+            ]
+          ],
+          "gloss": "The Medical Products Agency shall also be the notifying authority responsible for designating and notifying conformity assessment bodies",
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "Swedac ska i övrigt vara anmälande myndighet med ansvar för att utse och anmäla organ för bedömning av överensstämmelse enligt AI-förordningen",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c7f5891b540f58518a65815f90820dc7"
+              },
+              "designation_basis"
+            ]
+          ],
+          "gloss": "Swedac shall otherwise be the notifying authority responsible for designating and notifying conformity assessment bodies under the AI Regulation",
+          "accessed": "2026-10-17"
         }
       ],
       "origin": "SE",
@@ -87858,6 +88146,17 @@
                 "id": "related_bodies-9abdac50986a5525bca90d58733feba6"
               },
               "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-9abdac50986a5525bca90d58733feba6"
+              },
+              "designation_basis"
             ]
           ],
           "accessed": "2026-10-17"
@@ -87905,6 +88204,17 @@
                 "id": "related_bodies-de1e7f85821a52ce902ccb245f304536"
               },
               "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-de1e7f85821a52ce902ccb245f304536"
+              },
+              "designation_basis"
             ]
           ],
           "accessed": "2026-10-17"
@@ -87930,7 +88240,275 @@
       "instrument_status_checked": "2026-10-21",
       "published": "2025-12-29",
       "language": "fi",
-      "excerpts": [],
+      "excerpts": [
+        {
+          "text": "Suuririskisten tekoälyjärjestelmien markkinavalvontaviranomaiset Tekoälyasetuksen 6 artiklan 1 kohdassa tarkoitettuja suuririskisiä tekoälyjärjestelmiä val vova markkinavalvontaviranomainen on:",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ceae8a0ee8735d3fbb89bf2956f45b65"
+              },
+              "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-b932134d2cda50d9af2101d00a1b6aff"
+              },
+              "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c1f33f9a17125821838ac1bbc2d66a59"
+              },
+              "designation_basis"
+            ]
+          ],
+          "gloss": "Market surveillance authorities for high-risk AI systems. The market surveillance authority supervising the high-risk AI systems referred to in Article 6(1) of the AI Regulation is:",
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "Tekoälyasetuksen 6 artiklan 2 kohdassa tarkoitettuja liitteen III mukaisia suuririskisiä tek oälyjärjestelmiä valvova markkinavalvontaviranomainen on:",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-26df67295a9b5ae5ba47949989b2d0ef"
+              },
+              "designation_basis"
+            ]
+          ],
+          "gloss": "The market surveillance authority supervising the high-risk AI systems under Annex III referred to in Article 6(2) of the AI Regulation is:",
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "8 § Ilmoittamisesta vastaavat viranomaiset Tekoälyasetuksen 28 artiklan 1 kohdassa tarkoitettuja ilmoittamisesta vastaavia viran- omaisia ovat:",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-3fd7835331a359eea89eb87b7653f84f"
+              },
+              "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-63f5a187e1165867b7fd39d6fc6d8067"
+              },
+              "designation_basis"
+            ]
+          ],
+          "gloss": "Section 8. Notifying authorities. The notifying authorities referred to in Article 28(1) of the AI Regulation are:",
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "Liikenne- ja viestintävirasto valvoo markkinavalvontaviranomaisena tekoälyasetuksen 50 artiklan mukaisten avoimuusvelvoitteiden noudattamista.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-dc971bc50f795549805c194a52e7fe38"
+              },
+              "designation_basis"
+            ]
+          ],
+          "gloss": "The Finnish Transport and Communications Agency supervises, as market surveillance authority, compliance with the transparency obligations of Article 50 of the AI Act.",
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "työ- ja elinkeinoministeriö, jos vaatimustenmukaisuuden arviointilaitos hakee",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-3fd7835331a359eea89eb87b7653f84f"
+              },
+              "designation_basis"
+            ]
+          ],
+          "gloss": "the Ministry of Economic Affairs and Employment, if the conformity assessment body applies",
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "sosiaali- ja terveysministeriö, jos vaatimustenmukaisuuden arviointilaitos hakee",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-63f5a187e1165867b7fd39d6fc6d8067"
+              },
+              "designation_basis"
+            ]
+          ],
+          "gloss": "the Ministry of Social Affairs and Health, if the conformity assessment body applies",
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "5) Lääkealan turvallisuus- ja kehittämiskeskus tekoälyasetuksen liitteen I jakson A kohdissa 11 ja 12 mainittujen säädösten osalta.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-b932134d2cda50d9af2101d00a1b6aff"
+              },
+              "designation_basis"
+            ]
+          ],
+          "gloss": "5) the Finnish Medicines Agency in respect of the acts mentioned in points 11 and 12 of Section A of Annex I of the AI Act.",
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "markkinavalvontaviranomainen on: 1) Turvallisuus- ja kemikaalivirasto tekoälyasetuksen liitteen I jakson A kohdissa 4, 5, 7 ja 10 mainittujen säädösten osalta",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-eb6cf2c4cb3d5d8cbb4f6fd8030df070"
+              },
+              "designation_basis"
+            ]
+          ],
+          "gloss": "the market surveillance authority is: 1) the Safety and Chemicals Agency in respect of the acts mentioned in points 4, 5, 7 and 10 of Section A of Annex I of the AI Act",
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "2) Tulli tekoälyasetuksen liitteen I jakson A kohdassa 2 mainitun säädöksen osalta markkinavalvontalain 4 §:n 2 momentin",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ceae8a0ee8735d3fbb89bf2956f45b65"
+              },
+              "designation_basis"
+            ]
+          ],
+          "gloss": "2) Customs in respect of the act mentioned in point 2 of Section A of Annex I of the AI Act, of section 4, subsection 2 of the Market Surveillance Act",
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "4) Lupa- ja valvontavirasto työsuojeluviranomaisena tekoälyasetuksen liitteen I jakson A kohdassa 8 mainitun säädöksen osalta",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c1f33f9a17125821838ac1bbc2d66a59"
+              },
+              "designation_basis"
+            ]
+          ],
+          "gloss": "4) the Licensing and Supervision Agency as occupational safety authority in respect of the act mentioned in point 8 of Section A of Annex I of the AI Act",
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "valvova markkinavalvontaviranomainen on: 1) Energiavirasto mainitun liitteen 2 kohdassa tarkoitetun kriittisen infrastruktuurin osalta",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-b094c15418d859fdb87453a9806e34da"
+              },
+              "designation_basis"
+            ]
+          ],
+          "gloss": "supervising market surveillance authority is: 1) the Energy Authority in respect of the critical infrastructure referred to in point 2 of that Annex",
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "4 § Kiellettyjen tekoälyyn liittyvien käytäntöjen valvonta Tietosuojavaltuutettu valvoo markkinavalvontaviranomaisena tekoälyasetuksen",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-9ec8b098ed3656c5826ed643db278854"
+              },
+              "designation_basis"
+            ]
+          ],
+          "gloss": "4 § Supervision of prohibited AI practices The Data Protection Ombudsman supervises, as market surveillance authority, the AI Regulation's",
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "6) Finanssivalvonta, jos:",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-26df67295a9b5ae5ba47949989b2d0ef"
+              },
+              "designation_basis"
+            ]
+          ],
+          "gloss": "6) the Financial Supervisory Authority, if:",
+          "accessed": "2026-10-17"
+        }
+      ],
       "origin": "FI",
       "title_en": "Act on the Supervision of Certain Artificial Intelligence Systems 1377/2025",
       "snapshot": {
@@ -88088,7 +88666,62 @@
       "instrument_status_checked": "2026-10-21",
       "published": "2025-05-15",
       "language": "da",
-      "excerpts": [],
+      "excerpts": [
+        {
+          "text": "Stk. 2. Digitaliseringsstyrelsen udpeges som bemyndigen- de myndighed, jf. artikel 28, stk. 1, og artikel 70, stk. 1, i forordningen om kunstig intelligens, centralt kontaktpunkt, jf. artikel 70, stk. 2, 3. pkt., i forordningen om kunstig intel- ligens, og markedsovervågningsmyndighed",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-99d6373d4fdc54dc9979c00bee32e8b6"
+              },
+              "designation_basis"
+            ]
+          ],
+          "gloss": "Subsection 2. The Agency for Digital Government is designated as notifying authority, cf. Article 28(1) and Article 70(1) of the regulation on artificial intelligence, central contact point, cf. Article 70(2), third sentence, of the regulation on artificial intelligence, and market surveillance authority",
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "Stk. 3. Datatilsynet udpeges som markedsovervågnings- myndighed for de dele af tilsynet med forbudte former for AI-praksis, der er omfattet af artikel 5, stk. 1, litra d og g, i forordningen om kunstig intelligens.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-4783fb6b79775f88ba826c816866d991"
+              },
+              "designation_basis"
+            ]
+          ],
+          "gloss": "Subsection 3. The Danish Data Protection Agency is designated as market surveillance authority for the parts of the supervision of prohibited AI practices that are covered by Article 5(1)(d) and (g) of the regulation on artificial intelligence.",
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "Stk. 4. Domstolsstyrelsen udpeges som markedsovervåg- ningsmyndighed for de dele af tilsynet med forbudte former for AI-praksis, som vedrører domstolenes anvendelse af AI- systemer",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-e070cd5a05a05d84a3299044ee9d8314"
+              },
+              "designation_basis"
+            ]
+          ],
+          "gloss": "Subsection 4. The Court Administration is designated as market surveillance authority for the parts of the supervision of prohibited AI practices that concern the courts' use of AI systems",
+          "accessed": "2026-10-17"
+        }
+      ],
       "origin": "DK",
       "title_en": "Act No. 467 of 14 May 2025 on supplementary provisions to the Artificial Intelligence Regulation",
       "snapshot": {
@@ -88178,6 +88811,23 @@
                 "id": "claims-d7029e85995e4469a0c9bfe7c61c7d36"
               },
               "text"
+            ]
+          ],
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "Designation of Notifying Authority. 7. (1) The Malta Digital Innovation Authority shall be designated as the Notifying Authority for the purpose of Regulation (EU) 2024/1689",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-0d7ba905bff754c7b2d682718d6218d8"
+              },
+              "designation_basis"
             ]
           ],
           "accessed": "2026-10-17"
@@ -125668,7 +126318,7 @@
               {
                 "id": "related_bodies-86ccb972e5f052fb83f1cd9a4847f890"
               },
-              "designation_basis"
+              "designation_note"
             ]
           ],
           "accessed": "2026-11-07"
@@ -125708,7 +126358,7 @@
               {
                 "id": "related_bodies-d0f364f988eb57f3ae4326d78d0df766"
               },
-              "designation_basis"
+              "designation_note"
             ],
             [
               "jurisdictions",
@@ -125770,7 +126420,7 @@
               {
                 "id": "related_bodies-d0f364f988eb57f3ae4326d78d0df766"
               },
-              "designation_basis"
+              "designation_note"
             ]
           ],
           "accessed": "2026-11-07"
@@ -128321,6 +128971,17 @@
                 "id": "related_bodies-561ab77228a354879fd8de3926340be1"
               },
               "name_en"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "HU"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-561ab77228a354879fd8de3926340be1"
+              },
+              "designation_basis"
             ]
           ]
         }
@@ -128420,6 +129081,42 @@
               "designation_note"
             ]
           ]
+        },
+        {
+          "text": "l'ACN e' designata quale autorita' di vigilanza del mercato e punto di contatto unico con le istituzioni dell'Unione europea ai sensi del medesimo articolo 70",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-d0f364f988eb57f3ae4326d78d0df766"
+              },
+              "designation_basis"
+            ]
+          ],
+          "gloss": "ACN is designated as market surveillance authority and single point of contact with the institutions of the European Union under the same Article 70",
+          "accessed": "2026-11-10"
+        },
+        {
+          "text": "l'AgID e' designata quale autorita' di notifica ai sensi dell'articolo 70 del medesimo regolamento",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-86ccb972e5f052fb83f1cd9a4847f890"
+              },
+              "designation_basis"
+            ]
+          ],
+          "gloss": "AgID is designated as notifying authority under Article 70 of the same regulation",
+          "accessed": "2026-11-10"
         }
       ],
       "snapshot": {
