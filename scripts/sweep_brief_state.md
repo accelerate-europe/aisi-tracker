@@ -8,7 +8,7 @@ $states
 
 - You work only in this pass folder. Each state has `packets/<STATE>/packet.json` (the record, the institutes of that state if any, every cited source with its excerpts, and `copy.file`: the text of our saved copy of the source, relative to the packet folder), the state's `topic_queries` and `entity_seeds`. Read nothing else on disk.
 - Search with Exa (`web_search_exa`, `web_fetch_exa`). Use the built-in web search only when Exa returns nothing useful, and say so in `found_by`. At most 25 searches per state, and at most four subagents searching at the same time. If Exa fails with a quota or rate error twice in a row, stop searching, and record that in `notes.md`.
-- Editorial rules are on the method page; follow the full rule text there, never a summary: https://aisi.accelerate-europe.org/method.html (source preference `#source-preference`, excerpts `#excerpts`, known activity `#known-activity`, AI Act authorities `#ai-act-authorities`, qualifying body `#qualifying-body`, rescinded instruments `#rescinded-instruments`).
+- Editorial rules are on the method page; follow the full rule text there, never a summary: https://aisi.accelerate-europe.org/method.html (source preference `#source-preference`, excerpts `#excerpts`, evaluation work `#known-activity`, AI Act authorities `#ai-act-authorities`, qualifying body `#qualifying-body`, rescinded instruments `#rescinded-instruments`).
 - Never invent or guess URLs, dates, names or figures. Quote only text you read, in the original language.
 - Personal data stays out: name people only as public office holders or institute staff in their official role, as the source names them. Never record a personal social-media profile, not even as a rejected result.
 

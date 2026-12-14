@@ -1803,7 +1803,7 @@
               "established_to_first_qualifying_activity",
               "announced_to_first_qualifying_activity"
             ],
-            "description": "Generated intervals between milestones, in signed whole days, absent from authored data. The announcement is the first commitment or proposal event in the timeline, the establishment the first unwithdrawn designation, the first qualifying activity the earliest institute-credit date of an output that qualifies as Known activity. Rule: dataset.method (Intervals between milestones).",
+            "description": "Generated intervals between milestones, in signed whole days, absent from authored data. The announcement is the first commitment or proposal event in the timeline, the establishment the first unwithdrawn designation, the first qualifying activity the earliest institute-credit date of an output that qualifies as Evaluation work. Rule: dataset.method (Intervals between milestones).",
             "properties": {
               "announced_to_established": {
                 "anyOf": [
@@ -2067,7 +2067,7 @@
                     "dataset",
                     "other"
                   ],
-                  "description": "digest: one issue of a periodic digest, such as a monthly digest; each issue is one item. Whether an item counts towards Known activity is set by qualifies_as, not by its type."
+                  "description": "digest: one issue of a periodic digest, such as a monthly digest; each issue is one item. Whether an item counts towards Evaluation work is set by qualifies_as, not by its type."
                 },
                 "title": {
                   "type": "string",
@@ -2109,13 +2109,13 @@
                     "joint_testing",
                     "none"
                   ],
-                  "description": "Known activity decision: published_work (shown on the page as Technical work) for a published evaluation, test result, benchmark or technical report credited to the institute by name; joint_testing for named participation in a testing exercise, including authored joint reports; none for guidance alone, policy or programme reports, or work without institute credit. Tools and datasets qualify only as evaluation artefacts. See dataset.method; the decision is editorial, never inferred from a title."
+                  "description": "Evaluation work decision: published_work (shown on the page as Technical work) for a published evaluation, test result, benchmark or technical report credited to the institute by name; joint_testing for named participation in a testing exercise, including authored joint reports; none for guidance alone, policy or programme reports, or work without institute credit. Tools and datasets qualify only as evaluation artefacts. See dataset.method; the decision is editorial, never inferred from a title."
                 },
                 "qualification_note": {
                   "type": "string",
                   "minLength": 1,
                   "pattern": "\\S",
-                  "description": "Reason for the Known activity qualification, read with this output's attribution and cited sources."
+                  "description": "Reason for the Evaluation work qualification, read with this output's attribution and cited sources."
                 },
                 "citations": {
                   "$ref": "#/$defs/citations"
@@ -2436,7 +2436,7 @@
                       "text"
                     ],
                     "additionalProperties": false,
-                    "description": "Interval from the establishment to the first qualifying activity (\"about 17 months after it was established\"), shown under the Known activity item dated that day after its kind and \"began\".",
+                    "description": "Interval from the establishment to the first qualifying activity (\"about 17 months after it was established\"), shown under the Evaluation work item dated that day after its kind and \"began\".",
                     "properties": {
                       "kind": {
                         "enum": [
@@ -3859,7 +3859,7 @@
               "published_work",
               "joint_testing"
             ],
-            "description": "Known activity kind from the selected output decision; the page shows published_work as Technical work."
+            "description": "Evaluation work kind from the selected output decision; the page shows published_work as Technical work."
           },
           "date": {
             "$ref": "#/$defs/date_or_partial",
