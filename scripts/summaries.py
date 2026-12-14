@@ -203,14 +203,13 @@ def notes_text(record: dict) -> str:
     paragraphs = []
     last = check.get("last_checked")
     if check.get("method") == "individual":
-        # Without a recorded full check, the historical date is only an upper bound.
-        when = "on" if check.get("last_checked_basis") == "recorded_full_check" else "on or before"
-        line = f"Last full check {when} {card_date(last)}"
+        # One wording for either basis (owner, 14 Dec 2026): last_checked_basis says whether the date is an upper bound.
+        line = f"Last full check: {card_date(last)}"
         if searches := check.get("searches"):
             line += f", searching in {language_words([s['language'] for s in searches])}"
         paragraphs.append(line + ".")
     elif check.get("method") == "broad_search":
-        paragraphs.append(f"Covered by a search across many states on or before {card_date(last)}.")
+        paragraphs.append(f"Multi-state search: {card_date(last)}.")
     for entry in sorted(check.get("passes", []), key=lambda entry: entry["date"], reverse=True):
         if entry["date"] > last:
             paragraphs.append(f"On {card_date(entry['date'])} we searched {words(entry['places'])} in "

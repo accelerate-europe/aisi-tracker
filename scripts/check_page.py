@@ -9130,6 +9130,19 @@ def authority_key(body: dict):
     return ("single_point_of_contact" not in roles, -len(roles), body.get("name_en") or body["name"])
 
 
+def check_label_fault(node, check: dict) -> str | None:
+    """A check line's label is a term whose tip is true to how the date is recorded: only a recorded full check
+    of the record itself is said to be completed on the day; any other date is the day by which it was completed."""
+    label = node.select_one("abbr.g[aria-description]") if node is not None else None
+    want = "Multi-state search" if check.get("method") == "broad_search" else "Last full check"
+    if label is None or " ".join(label.get_text().split()) != want:
+        return f"the check date's label must be the term {want!r} with its tip"
+    exact = check.get("last_checked_basis") == "recorded_full_check" and check.get("method") != "broad_search"
+    if ("by this date" in label["aria-description"]) == exact:
+        return "the check label's tip must say " + ("the day the check was completed" if exact else "the check was completed by this date, not on it")
+    return None
+
+
 def check_how_we_checked(html: str, data: dict) -> list[str]:
     """Migrated notes retain their generated paragraphs, three before a closed fold, without citations or reading logs.
 
@@ -9146,9 +9159,8 @@ def check_how_we_checked(html: str, data: dict) -> list[str]:
         blocks = card.select(".how")
         expected = [" ".join(page_currency(p).split()) for p in re.split(r"\n\s*\n", j.get("notes", "")) if p.strip()]
         check = j.get("check", {})
-        if check.get("method") == "individual":
-            when = "on" if check.get("last_checked_basis") == "recorded_full_check" else "on or before"
-            prefix = f"Last full check {when} {expected_date(check['last_checked'])}"
+        if check.get("method") in ("individual", "broad_search"):
+            prefix = ("Last full check: " if check["method"] == "individual" else "Multi-state search: ") + expected_date(check["last_checked"])
             if not expected or not re.fullmatch(re.escape(prefix) + r"(?:, searching in .+)?\.", expected[0]):
                 errors.append(f"{j['id']}: full-check line must start with {prefix!r} and end with a full stop")
         if due_lines := [p for p in expected if p.startswith("Next check")]:
@@ -9171,12 +9183,14 @@ def check_how_we_checked(html: str, data: dict) -> list[str]:
                 summary = folds[0].find("summary", recursive=False)
                 if summary is None or re.findall(r"\d+", summary.get_text()) != [str(hidden)]:
                     errors.append(f"{j['id']}: How we checked fold count differs from its hidden paragraphs")
+            if check.get("method") in ("individual", "broad_search") and (fault := check_label_fault(block.select_one(":scope > p:not(.gl)"), check)):
+                errors.append(f"{j['id']}: {fault}")
             if block.select(".cn, .cites"):
                 errors.append(f"{j['id']}: generated How we checked has citation marks")
             if re.search(r"\b(?:were|was) read\b|\d{4}-\d{2}-\d{2}-[a-z]", block.get_text(" "), re.I):
                 errors.append(f"{j['id']}: How we checked names a document read or a research pass id")
             footer = card.select_one(".foot .source-after")
-            if expected and footer and re.search(r"\bChecked\b", footer.get_text()):
+            if expected and footer and re.search(r"\b(?:Checked|Last full check|Multi-state search)\b", footer.get_text()):
                 errors.append(f"{j['id']}: footer repeats the check date from How we checked")
     return errors
 
@@ -15273,16 +15287,16 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
             problem("Cite must not repeat the check dates")
         if len(soup.select("header .state-head > .state-checkline")) != (0 if record.get("institute_id") else 1):
             problem("a state without an institute record needs one check line in its head, and a state with one has none")
-        # The owner's wording rule of 13 Dec 2026: the head line and the note's first line give the record's check date,
-        # "on or before" it unless a full check is recorded on it, and no drawn page says when the next check is.
+        # The owner's wording rule of 14 Dec 2026: the head line and the note's first line give the record's check date
+        # after one label, and no drawn page says when the next check is.
         check = record["check"]
-        broad = check.get("method") == "broad_search"  # a search across many states is always an upper bound
-        day = ("on " if check.get("last_checked_basis") == "recorded_full_check" and not broad else "on or before ") + expected_date(check["last_checked"])
-        said = [(" ".join(node.get_text(" ").split()), opening) for selector, opening in (
-            ("header .state-head > .state-checkline", "Multi-state search " if broad else "Last full check "),
-            ("main #how > p.running-text", "Covered by a search across many states " if broad else "Last full check "),
-        ) for node in soup.select(selector)[:1]]
-        if any(re.match(re.escape(opening + day) + r"(?!\d)", text) is None for text, opening in said) or len(said) < (1 if record.get("institute_id") else 2):
+        opening = "Multi-state search: " if check.get("method") == "broad_search" else "Last full check: "
+        day = expected_date(check["last_checked"])
+        lines = [node for selector in ("header .state-head > .state-checkline", "main #how > p.running-text") for node in soup.select(selector)[:1]]
+        said = [" ".join(node.get_text().split()) for node in lines]
+        for fault in filter(None, (check_label_fault(node, check) for node in lines)):
+            problem(fault)
+        if any(re.match(re.escape(opening + day) + r"(?!\d)", text) is None for text in said) or len(said) < (1 if record.get("institute_id") else 2):
             problem(f"the head's check line and the first line of How we checked must each open with the check date, {day!r}")
         if "Next check" in " ".join(soup.get_text(" ").split()):
             problem("a state page never says when the next check is")

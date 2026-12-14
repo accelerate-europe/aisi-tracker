@@ -92,7 +92,7 @@
  * Funding: Budget and Staff each have a head naming their units and their own zero-based scale, following Sticky reading heads. The adopted solid / announced hatched key belongs only to Budget; proposals never make a bar and period means are named in the figure's explanation and the records. Announced bars and key swatches use the same dominant full-ink stripes with narrow page-colour gaps, so they read as strongly as adopted solid ink in both themes and differ by pattern. The gaps stay visible at 1x and 2x pixel ratios, with an even repeat along long bars; forced colours keep system ink and page colours. Staff bars require a published total with a date; a range, technical-only count or target never becomes a total bar. Each bar is value divided by scale, with only a 2px floor for non-zero values and its caveat in How this is chosen, not in a tooltip (Tooltip cues; check_page check_funding_key); a genuine zero has zero width. A charted state budget keeps its per-resident figure, population year and caveat in the opened records. An opened detail has the full institute name, wrapping when needed, and sole close × in its reading head, returning focus to the opener. A chart's opened detail holds only the records behind that chart's figure (owner, 9 Dec 2026, "Focused per chart"): Budget's holds Own funding with components named, Proposals and separately labelled Related funding; Staff's holds every staff record and the staffing note; each canonical record appears once across the two, and a chart with no records for the state says Not published. Each ends with its own sources, the correction link and one line: the other chart's records ("Staff records" or "Budget records"), which open in their own chart, beneath the state's row or, for a state without a bar there, beneath the names line that names it, then "<State> card" (owner, 9 Dec 2026, "Sibling + card"; check_page check_funding_focus). The figure each chart compares is marked inside its own record, "In the chart:" behind a strong rule at its left, rather than repeated above the records; the mark adds only the compared figure (for Staff a published total, with the technical count when that record gives it) and leaves dates, grades and other records' counts to the records' own lines, and a state without a charted figure has no mark; the per-resident figure sits on its own line under the compared budget, since it describes only that figure. Each record's value has one qualifier line (period, commitment, coverage, date, confidence) ending in its citations; notes follow it. Full funding descriptions stay in Source statement disclosures, except a component's visible name and generated undisclosed-funding lines (display.generated_description); notes and confidence stay visible. Citations, row-local Sources, archives, re-read lines and correction link remain in the detail. The explanation and reference year follow all rows, then How this is chosen and the funding CSV foot row, including its staff.csv hint (check_page check_funding_bars, check_staff_figures, check_per_person, check_funding_key).
  * Funding names lines: start at the inset of the row names and keep a gap under the last row (owner, 9 Dec 2026); use the shared inline-links style so links keep their text hit boxes; wrapped and consecutive names lines keep the same normal meta leading (Rhythm; Funding charts; check_page check_funding_large_text).
  * Periods: annual units appear once; retain fiscal/date context without repeating the unit.
- * Check lines (owner, 13 Dec 2026, replacing the ruling of 1 Dec): How we checked says "Last full check on or before {date}" for a historical upper bound and "Last full check on {date}" for a recorded full check; a search across many states reads "on or before {date}" too. The next check is never said to the reader. A card footer's date follows the same rule: "Checked on or before {date}", and "Checked {date}" only for a recorded full check. Every date in the block follows Dates below, with the search languages and full stops retained (check_page check_how_we_checked).
+ * Check lines (owner, 14 Dec 2026, replacing the ruling of 13 Dec): one wording wherever a record's check date shows (How we checked, a state page's head, a card footer): "Last full check: {date}", and "Multi-state search: {date}" for a record covered by a search across many states. The label is a term whose tip says what the date is: the day the check was completed where a full check is recorded, otherwise the day by which it was completed. The next check is never said to the reader. Every date in the block follows Dates below, with the search languages and full stops retained (check_page check_how_we_checked).
  * State pages (owner, 13 Dec 2026): one column and one order at every width. The head holds the status, whose word links to the status definitions, and the key facts; facts not published are named together in one row. A row that does not apply and a section with nothing in it are not drawn (cards keep theirs). Sections give every function, funding record, development and publication in full, without a "more" fold, and the key facts repeat no entry a section gives. A record's note on how its source was read opens on request. A state without an institute says why none is recorded: the finding once, the closest body with why it is not counted, and what the tracker counts. Sources opens with the check line, without a heading. A state without a card leads back to its row in the table of all states.
  * One-off Budget cells: the sum, its term and its year each take a line of their own under "No yearly figure", so no line ends in a separator.
  * Dates: day Mon year, Mon year or year, preserving source precision; tabular numerals for dates and figures; a date never breaks across lines.
@@ -1422,6 +1422,15 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   };
   var MANDATE_MARK = ACTIVITY_WORDS.notYet; // the mandate mark uses these words, never a status word (owner, 8 Dec 2026)
   var HOW_WORDS = { title: "How we checked", earlier: function (n) { return n + (n === 1 ? " earlier search" : " earlier searches"); } };
+  // Check lines (principle): one label for a check date wherever it shows; its tip says what the date is, true to how the date is recorded.
+  var CHECK_WORDS = { full: "Last full check", broad: "Multi-state search",
+    recorded: "The date on which the last full check of this record was completed.",
+    bound: "The last full check of this record was completed by this date; the exact day was not recorded.",
+    broad_tip: "This record was covered by one search across many states, completed by this date." };
+  function checkLabel(check) { return check.method === "broad_search" ? CHECK_WORDS.broad : CHECK_WORDS.full; }
+  function checkTerm(check) { return term(checkLabel(check), check.method === "broad_search" ? CHECK_WORDS.broad_tip : check.last_checked_basis === "recorded_full_check" ? CHECK_WORDS.recorded : CHECK_WORDS.bound); }
+  // The label, as the term its tip defines, then whatever follows it (a date, or a generated note's own words).
+  function checkLine(node, check, rest) { node.appendChild(checkTerm(check)); node.appendChild(document.createTextNode(rest === undefined ? ": " : rest)); return node; }
   var HOW_SHOWN = 3; // Generated notes order: full check, next check when shown, searches newest first (authored order for ties); only earlier searches fold. The gate holds this limit.
   // Status definitions, short: the map legend shows each once, the full text is in Method.
   var SHORT = { established: "Created or designated by government.", planned: "Adopted by government, not yet created.", proposed: "Formally proposed, approval pending.", exploring: "Being studied or drafted, or recommended by an advisory commission.", none_identified: "No decision, plan, proposal or study found." };
@@ -1875,7 +1884,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // One footer for full records and mini cards: the collapsed card shows only the source control; the record's check date and the correction link follow the list, where readers scrutinise evidence.
   function sourceFooter(j, m, order, S, roles, how) {
     var foot = el("div", "foot"), count = el("span", "source-count", order.length + (order.length === 1 ? " source" : " sources")), after = [];
-    if (!("claims" in j && how) && j.check.last_checked !== m.as_of) { var checked = el("span", null, j.check.last_checked_basis === "recorded_full_check" && j.check.method !== "broad_search" ? "Checked " : "Checked on or before "); checked.appendChild(dated(j.check.last_checked)); after.push(checked); }
+    if (!("claims" in j && how) && j.check.last_checked !== m.as_of) { var checked = checkLine(el("span"), j.check); checked.appendChild(dated(j.check.last_checked)); after.push(checked); }
     if (m.repository) after.push(correctionLink(j, m)); // last: its hit area (.correction) would stretch the pitch of a line wrapped after it
     var tail = after.length ? el("p", "source-after running-text") : null;
     if (tail) tail.appendChild(separated(after));
@@ -2725,7 +2734,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var generated = (j.notes || "").split(/\n\s*\n/).map(function (text) { return text.trim(); }).filter(Boolean);
       if (!generated.length) return null;
       var block = el("div", "how"); block.appendChild(el("p", "gl", HOW_WORDS.title));
-      generated.slice(0, HOW_SHOWN).forEach(function (text) { block.appendChild(el("p", "running-text", prose(text))); });
+      generated.slice(0, HOW_SHOWN).forEach(function (text, n) {
+        var label = checkLabel(j.check) + ": ";
+        block.appendChild(n || text.indexOf(label) ? el("p", "running-text", prose(text)) : checkLine(el("p", "running-text"), j.check, prose(text.slice(label.length - 2))));
+      });
       if (generated.length > HOW_SHOWN) {
         var earlier = el("details", "more quiet how-earlier");
         earlier.appendChild(el("summary", null, HOW_WORDS.earlier(generated.length - HOW_SHOWN)));
@@ -3271,11 +3283,11 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     // The check line opens Sources on every page, without a heading (owner, 13 Dec 2026): the last full check, then the record's
     // own note where it has one. A generated note opens with that line itself; any other gets it put first, so no page is without the date.
     var how = card.querySelector(":scope > .how"), broad = j.check.method === "broad_search";
-    var checked = broad ? "Covered by a search across many states on or before " : "Last full check " + (j.check.last_checked_basis === "recorded_full_check" ? "on " : "on or before ");
+    var checked = checkLabel(j.check) + ": ";
     if (!how) how = el("div", "how");
     var title = how.querySelector(":scope > p.gl"); if (title) title.remove();
     var opening = how.querySelector("p.running-text");
-    var last = el("p", "running-text", checked); last.appendChild(dated(j.check.last_checked)); last.appendChild(document.createTextNode("."));
+    var last = checkLine(el("p", "running-text"), j.check); last.appendChild(dated(j.check.last_checked)); last.appendChild(document.createTextNode("."));
     if (!opening || opening.textContent.indexOf(checked) !== 0) how.insertBefore(last, opening);
     // Whether the block says more than the bare check line, in further paragraphs or in the same one.
     var noted = how.textContent.replace(/\s+/g, " ").trim() !== last.textContent.replace(/\s+/g, " ").trim();
@@ -3296,7 +3308,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (key.children.length) head.appendChild(key);
     // A state without an institute record says in one quiet line when we last looked, and leads to the check line and what follows it.
     if (!j.institute_id) {
-      var line = el("p", "small state-checkline", broad ? "Multi-state search on or before " : checked); line.appendChild(dated(j.check.last_checked));
+      var line = checkLine(el("p", "small state-checkline"), j.check); line.appendChild(dated(j.check.last_checked));
       // The link is there only where a note follows the check line; the date alone is already said here.
       if (noted) { var down = el("a", null, "How we searched \u2193"); down.href = "#how"; line.appendChild(document.createTextNode(" \u00b7 ")); line.appendChild(down); }
       head.appendChild(line);
