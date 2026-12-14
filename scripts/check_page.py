@@ -6581,6 +6581,53 @@ ANCHOR_ALIASES = {"map-h": "map", "test-h": "testing", "setup-h": "set-up", "fun
                   "world-h": "world", "data-h": "data", "method-h": "method", "definition-full": "definition"}
 
 
+def check_state_palette(browser, base_url: str, data: dict) -> list[str]:
+    """Principle Command palette, on a state's page (owner, 14 Dec 2026): the tracker page's keys open the same dialog, its
+    list holds the page's sections and links and, once its file is there, every other state; a state's row leads to that state's page."""
+    errors: list[str] = []
+    here, there = (next(j for j in data["jurisdictions"] if j["id"] == code) for code in ("DE", "FR"))
+    page = browser.new_page(viewport={"width": 1280, "height": 800})
+    page.goto(urljoin(base_url, state_page(here["id"])), wait_until="load")
+    is_open = "() => document.getElementById('palette').open"
+    if page.evaluate(is_open):
+        errors.append("state palette: open before any key")
+    page.keyboard.press("Control+k")
+    try:
+        page.wait_for_function(is_open, timeout=3000)
+    except Exception:  # noqa: BLE001 - reported as the gate's own error, with the key
+        page.close()
+        return ["state palette: Ctrl+K does not open the palette on a state page"]
+    if page.evaluate("document.activeElement && document.activeElement.id") != "palette-q":
+        errors.append("state palette: the field does not take focus")
+    page.wait_for_selector('#palette-list [data-row^="j-"]', timeout=5000)
+    rows = page.evaluate("() => [...document.querySelectorAll('#palette-list [role=option]')].map(o => o.dataset.row)")
+    wanted = [f"s-{node}" for node in page.evaluate("() => [...document.querySelectorAll('.state-nav .group-links a')].map(a => a.getAttribute('href').slice(1))")]
+    wanted += ["record-json", "correction", "cite", "back", "method", "feed", "m-top", "m-map", f"j-{there['id']}"]
+    if missing := [row for row in wanted if row not in rows]:
+        errors.append(f"state palette: rows missing from the list: {missing}")
+    if f"j-{here['id']}" in rows or len([row for row in rows if row.startswith("j-")]) != len(data["jurisdictions"]) - 1:
+        errors.append("state palette: the list must hold every state but the page's own")
+    page.keyboard.type(there["name"])
+    page.wait_for_function("id => { const o = document.querySelector('#palette-list [aria-selected=true]'); return !!o && o.dataset.row === id; }", arg=f"j-{there['id']}", timeout=3000)
+    page.keyboard.press("Enter")
+    try:
+        page.wait_for_url("**/" + state_page(there["id"]), timeout=5000)
+    except Exception:  # noqa: BLE001
+        errors.append(f"state palette: {there['name']}'s row does not lead to its page ({page.url})")
+    else:
+        page.wait_for_load_state("load")
+        page.keyboard.press("/")
+        try:
+            page.wait_for_function(is_open, timeout=3000)
+        except Exception:  # noqa: BLE001
+            errors.append('state palette: "/" does not open the palette on a state page')
+        page.keyboard.press("Escape")
+        if page.evaluate(is_open):
+            errors.append("state palette: Escape does not close it")
+    page.close()
+    return errors
+
+
 def check_anchor_aliases(browser, base_url: str) -> list[str]:
     """Principle Anchors: every reader anchor exists once, and each name used before 1.0.2 lands on its new anchor, its heading in the upper half of the window below the sticky rows."""
     errors: list[str] = []
@@ -9292,8 +9339,11 @@ def check_nonidentified_folds(html, data: dict) -> list[str]:
     (dataset.display.authority_roles); with more than four, the first three show and the rest fold behind a summary
     giving their number. An English name carries the original in its own focusable tooltip; without an English
     form, the original stands as it is. Each body with sources cites them inline, and each role text is shown.
+
+    A record without a closest body whose finding names its lead AI Act authority (summary pattern 4) lists the other
+    authorities only, and the finding cites that body's sources; a lead with role claims of its own keeps its entry.
     """
-    from summaries import shown_lead
+    from summaries import body_name, lead_authority, shown_lead
 
     soup = BeautifulSoup(html, "html.parser")
     errors = check_how_we_checked(html, data)
@@ -9311,6 +9361,18 @@ def check_nonidentified_folds(html, data: dict) -> list[str]:
         bodies = [b for b in j.get("related_bodies", [])
                   if not closest or (b["id"] != closest.get("body_id") if "claims" in j
                                      else b["name"] != closest["name"] and not b["name"].startswith(closest["name"] + " ("))]
+        development = any(c["kind"] == "development" and not c.get("expired") for c in j.get("claims", []))  # then the finding is the development
+        named = None if closest or development else lead_authority([b for b in bodies if b["kind"] == "ai_act_authority"])
+        if named and (f"{body_name(named)} is " not in j.get("summary", "")
+                      or any(c["kind"] == "function" and c.get("body_id") == named["id"] for c in j.get("claims", []))):
+            named = None
+        if named:
+            bodies = [b for b in bodies if b is not named]
+            naming = [p for p in card.select(":scope > p") if body_name(named) in " ".join(p.get_text().split())]
+            marked = {a.get("data-source-id") for a in naming[0].select("a.cn")} if naming else set()
+            links = named.get("display", {}).get("source_links", named.get("source_ids", []))
+            if not set(links) <= marked:
+                errors.append(f"{j['id']}: the finding paragraph that names the lead AI Act authority lacks citation marks for {sorted(set(links) - marked)}")
         expected = {}
         lead = shown_lead(j) if "claims" in j else None
         closest_claims = [c for c in j.get("claims", []) if c["kind"] == "function" and closest
@@ -11882,6 +11944,8 @@ def latest_news_errors(latest, news, group: dict, entry: dict | None, data: dict
 
     Only the canonical pair projection may shorten Developments. Newer output
     groups and older Latest groups need no counterpart in the Developments list.
+    Latest's dateline gives the date alone when the line concerns only the record's
+    own state, which the record's heading names; the lines are compared, not the datelines.
     """
     errors = []
 
@@ -11890,7 +11954,7 @@ def latest_news_errors(latest, news, group: dict, entry: dict | None, data: dict
 
     full, = expected_news_page([group])
     copies = []
-    rendered = [("Latest", latest, full["name"], group["texts"])]
+    rendered = [("Latest", latest, "" if full["name"] == group["name"] else full["name"], group["texts"])]
     if entry is not None:
         rendered.append(("Developments", news, entry["name"], entry["texts"]))
     for label, node, names, lines in rendered:
@@ -11920,16 +11984,21 @@ def latest_news_errors(latest, news, group: dict, entry: dict | None, data: dict
                 errors += [f"{label}: {error}" for error in news_title_links(line, data, group["jurisdiction"], line_item, line_sources)[0]]
         if normalise(node.get_text()) != normalise(item.get_text()) or any(n.strip() for n in item.find_all(string=True, recursive=False)):
             errors.append(f"{label} has text outside the Developments dateline and lines")
-        copies.append(normalise(node.get_text()))
+        copies.append(normalise(body.get_text()) if body else "")
     if len(copies) == 2 and entry is not None and group["texts"] == entry["texts"] and copies[0] != copies[1]:
         errors.append("Latest text differs from the same Developments item without citation markers")
     return errors
 
 
 def check_latest_news(browser, base_url: str, data: dict) -> list[str]:
-    """Every rendered Latest uses the shared dateline and lines, including newer outputs and paired developments."""
+    """Every rendered Latest uses the shared dateline and lines, including newer outputs and paired developments.
+
+    No record shows a Latest that is only the act its status rests on, and a state without an institute record
+    shows every other Latest (an institute's record shows its first three known rows, so Latest may be absent there)."""
     # Partial-date funding and agreement groups can share a state, date and empty events. Canonical item IDs
     # select the row in Developments order; latest_news_errors still requires its rendered event IDs, state and date.
+    from published import status_basis
+
     entries = {tuple(g["items"]): (n, g) for n, g in enumerate(expected_news_page(expected_news_groups(data)))}
     errors, compared = [], 0
     page = browser.new_page(viewport={"width": 1440, "height": 1000})
@@ -11948,6 +12017,13 @@ def check_latest_news(browser, base_url: str, data: dict) -> list[str]:
                 continue
             record = BeautifulSoup(page.locator("#record").inner_html(), "html.parser")
             latest = next((dt.find_next_sibling("dd") for dt in record.select(".record-rows dt") if dt.get_text() == "Latest"), None)
+            events = state.get("timeline", [])
+            basis = status_basis(events)[2] if events else None
+            status_act = basis is not None and group["events"] == [events[basis]["id"]] and group["date"] == state.get("status_since")
+            if status_act and latest is not None:
+                errors.append(f"Latest/Developments {state['id']}: Latest repeats the act the status line gives")
+            if not status_act and latest is None and not state.get("institute_id"):
+                errors.append(f"Latest/Developments {state['id']}: a state without an institute record lacks its Latest row")
             if latest is None:
                 continue
             news, entry = None, None
@@ -14501,6 +14577,7 @@ def browser_jobs(dist: Path, data: dict, screenshots: Path | None) -> list[tuple
         ("interactions", check_highlight_fill, ()),
         ("interactions", check_map_highlights, (data,)),
         ("interactions", check_anchor_aliases, ()),
+        ("interactions", check_state_palette, (data,)),
         ("interactions", check_format_edges, (data,)),
         ("interactions", check_card_grid_edges, (data,)),
         ("interactions", check_saved_card_heads, ()),
@@ -15287,10 +15364,27 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
     expected = {state_page(j["id"]): j for j in data["jurisdictions"]}
     listed = state_page_lists(data)
     folder = Path(state_page("*")).parent
+    # The pages' palette file: every state with its page, and the tracker page's sections by their anchors.
+    palette_path = dist / folder / "palette.json"
+    palette = json.loads(palette_path.read_text(encoding="utf-8")) if palette_path.is_file() else None
+    if palette is None:
+        errors_palette = [f"{folder.as_posix()}/palette.json: the state pages' palette file is missing"]
+    else:
+        errors_palette = []
+        if {(state["id"], state["path"]) for state in palette["states"]} != {(j["id"], state_page(j["id"])) for j in data["jurisdictions"]}:
+            errors_palette.append("palette.json must list every jurisdiction with its page")
+        if any(not {"name", "status", "where", "others"} <= state.keys() for state in palette["states"]):
+            errors_palette.append("palette.json: a state lacks its name, status, place or other names")
     found = {p.relative_to(dist).as_posix() for p in (dist / folder).rglob("*.html")}
-    errors = [f"{name}: unexpected state page" for name in sorted(found - expected.keys())[:5]]
+    errors = [f"{name}: unexpected state page" for name in sorted(found - expected.keys())[:5]] + errors_palette
     index = BeautifulSoup((dist / "index.html").read_text(encoding="utf-8"), "html.parser")
     anchors = {node["id"] for node in index.find_all(id=True)}
+    if palette is not None:
+        if gone := [section[1] for section in palette["sections"] if section[1] not in anchors]:
+            errors.append(f"palette.json: sections without an anchor on the tracker's page: {gone}")
+        wanted = {*SECTION_HEADINGS, *(group["anchor"] for group in GROUP_ITEMS), "definition"}
+        if {section[1] for section in palette["sections"]} != wanted or len(palette["sections"]) != len(wanted):
+            errors.append(f"palette.json must list the tracker page's sections once each: {sorted(wanted)}")
     ids = {(dist / "index.html").resolve(): anchors}  # element ids per built HTML file, for fragment links
     # A state page's wordmarks are the built tracker page's own, part for part, and the tracker's, as saved, are the
     # template's (scripts/wordmark.py) with the new-tab description the page's script gives every outside link.
@@ -15433,6 +15527,12 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         else:
             if not links[0].has_attr("download") or target(links[3].get("href")) != dist / "method.html":
                 problem("link line must download the record and link to the full method")
+        # The palette (owner, 14 Dec 2026): the tracker page's dialog, pointed at the site's root and at the palette file.
+        dialog = soup.select_one("body > dialog#palette")
+        if [link.get("data-command") for link in soup.select(".state-actions > a")] != ["record-json", "correction", "back", "method"]:
+            problem("the link line's four links must name their palette commands")
+        if dialog is None or not dialog.select_one("#palette-q") or not dialog.select_one("#palette-list") or target(dialog.get("data-root", "") + "index.html") != dist / "index.html" or target(dialog.get("data-states", "")) != palette_path:
+            problem("the page needs the palette dialog, with the site's root and the palette file")
         if soup.select(".state-crumbs"):
             problem("a state page has no breadcrumb: the header's title and the foot link lead back (owner, 14 Dec 2026)")
         back_links = soup.select("a.navtitle") + [a for a in links if a.get_text(strip=True) == back_text]

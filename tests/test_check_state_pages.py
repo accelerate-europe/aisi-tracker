@@ -1,5 +1,6 @@
 """State-page gate checks against a small built site, without a browser."""
 
+import json
 import posixpath
 from pathlib import Path
 
@@ -10,6 +11,10 @@ from scripts import agent_files, check_page
 from scripts.wordmark import WORDMARK_HTML
 
 SAVED_WORDMARK = WORDMARK_HTML.replace("<a ", '<a aria-describedby="opens-new-tab" ')  # as the saved pages carry it
+
+
+# The tracker page's sections, as the palette lists them
+SECTIONS = sorted({*check_page.SECTION_HEADINGS, *(group["anchor"] for group in check_page.GROUP_ITEMS), "definition"})
 
 
 @pytest.fixture
@@ -25,14 +30,18 @@ def built_state(tmp_path):
         target = tmp_path / asset
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text("fixture", encoding="utf-8")
+    headings = "".join(f'<h2 id="{anchor}">Section</h2>' for anchor in SECTIONS)
     (tmp_path / "index.html").write_text(
-        f'<body><header>{SAVED_WORDMARK}</header><h2 id="world">Worldwide</h2><article id="c-gb"></article><footer>{SAVED_WORDMARK}</footer></body>', encoding="utf-8")
+        f'<body><header>{SAVED_WORDMARK}</header>{headings}<article id="c-gb"></article><footer>{SAVED_WORDMARK}</footer></body>', encoding="utf-8")
     address = agent_files.PUBLIC_URL + name
     (tmp_path / "sitemap.xml").write_text(
         f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{address}</loc></url></urlset>', encoding="utf-8")
 
     def relative(asset):
         return posixpath.relpath(asset, Path(name).parent.as_posix())
+
+    (path.parent / "palette.json").write_text(json.dumps({"labels": {}, "sections": [["Section", anchor, ""] for anchor in SECTIONS], "states": [
+        {"id": "GB", "name": "United Kingdom", "status": "established", "where": "Europe", "path": name, "others": []}]}), encoding="utf-8")
 
     api = relative("api/v2/jurisdictions/GB.json")
     back = relative("index.html") + "#c-gb"
@@ -52,10 +61,11 @@ def built_state(tmp_path):
       <main><div class="measure"><section class="state-section" id="record"><h2>Record</h2><article class="card"><a href="#c-gb">Record</a></article></section>
       <section class="state-section" id="sources"><h2>Sources</h2><div class="state-sources"><div class="how" id="how"><p>How we checked</p><p class="running-text"><abbr class="g" tabindex="0" aria-description="Completed by this date; the exact day was not recorded.">Last full check</abbr>: 16 Oct 2026.</p></div></div></section>
       <section class="state-section" id="cite-section"><h2>Cite</h2><p class="cite running-text" id="cite">Citation. <a href="https://doi.org/10.5281/zenodo.123456">DOI</a></p>
-      <p class="state-actions"><a href="{api}" download>Download this record (JSON)</a>
-      <a href="mailto:editor@example.org">Suggest a correction</a>
-      <a href="{back}">United Kingdom on the main page</a><a href="{relative("method.html")}">Full method</a></p></section>
-      </div></main><footer><div class="foot-id">{SAVED_WORDMARK}<div id="foot"><p>Code: MIT</p></div></div></footer></body></html>''', encoding="utf-8")
+      <p class="state-actions"><a href="{api}" download data-command="record-json">Download this record (JSON)</a>
+      <a href="mailto:editor@example.org" data-command="correction">Suggest a correction</a>
+      <a href="{back}" data-command="back">United Kingdom on the main page</a><a href="{relative("method.html")}" data-command="method">Full method</a></p></section>
+      </div></main><footer><div class="foot-id">{SAVED_WORDMARK}<div id="foot"><p>Code: MIT</p></div></div></footer>
+      <dialog class="palette" id="palette" data-root="{relative("index.html")[:-len("index.html")]}" data-states="palette.json?v=1"><input id="palette-q"><div id="palette-list"></div></dialog></body></html>''', encoding="utf-8")
     return tmp_path, data, path
 
 
@@ -119,7 +129,7 @@ def test_state_page_check_date_wording(built_state, before, after):
 
 @pytest.mark.parametrize("answer, passes", [
     ("", False),
-    ('<p class="running-text why-fallback">We found no body in the United Kingdom tasked with testing AI models.</p>', True),
+    ('<p class="running-text why-fallback">We found no body in the United Kingdom tasked with testing advanced AI models.</p>', True),
     ('<p class="running-text why-none">A written reason.<sup class="cites">1</sup></p>', False),  # the record has no written reason
     ('<p class="running-text why-fallback">We found no body.</p><div class="body-group closest">Closest body</div>', False),
 ])
@@ -246,3 +256,17 @@ def test_state_page_gzip_budget(built_state, monkeypatch):
     dist, data, path = built_state
     monkeypatch.setattr(check_page, "STATE_PAGE_GZIP_BUDGET", check_page.gzip_size(path) - 1)
     assert any("over its budget" in error for error in check_page.check_state_pages(dist, data))
+
+
+@pytest.mark.parametrize("change, problem", [
+    (lambda dist, page: (page.parent / "palette.json").rename(page.parent / "palette.absent"), "the state pages' palette file is missing"),
+    (lambda dist, page: (page.parent / "palette.json").write_text('{"labels": {}, "sections": [], "states": []}', encoding="utf-8"), "palette.json must list every jurisdiction with its page"),
+    (lambda dist, page: (page.parent / "palette.json").write_text((page.parent / "palette.json").read_text(encoding="utf-8").replace('"world"', '"gone"'), encoding="utf-8"), "sections without an anchor on the tracker's page: ['gone']"),
+    (lambda dist, page: (page.parent / "palette.json").write_text((page.parent / "palette.json").read_text(encoding="utf-8").replace('["Section", "map", ""], ', ""), encoding="utf-8"), "palette.json must list the tracker page's sections once each"),
+    (lambda dist, page: page.write_text(page.read_text(encoding="utf-8").replace(' data-states="palette.json?v=1"', ""), encoding="utf-8"), "the page needs the palette dialog"),
+    (lambda dist, page: page.write_text(page.read_text(encoding="utf-8").replace('<dialog class="palette" id="palette"', '<dialog class="palette" id="other"'), encoding="utf-8"), "the page needs the palette dialog"),
+])
+def test_state_page_palette(built_state, change, problem):
+    dist, data, path = built_state
+    change(dist, path)
+    assert any(problem in error for error in check_page.check_state_pages(dist, data))

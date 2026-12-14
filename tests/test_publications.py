@@ -157,7 +157,7 @@ click({detail:0});assert.equal(focused,earlier[0]);assert.ok(!earlier[0].classLi
 def test_news_palette_and_shared_arrival():
     source = (ROOT / "site/index.html").read_text()
     group_items = re.search(r"var GROUP_ITEMS = (\[.*?\]);", source, re.S).group(0)
-    palette = source[source.index("      var SECTIONS ="):source.index("      var GROUPS =")]
+    palette = source[source.index("    var SECTIONS ="):source.index("    return SECTIONS;")]
     entries = json.loads(subprocess.check_output(["node", "-e", group_items + palette + "console.log(JSON.stringify(SECTIONS));"], text=True))
     assert [row for row in entries if row[1] in ("news", "developments", "publications")] == [
         ["News", "news", ""], ["Developments", "developments", "News"], ["Publications", "publications", "News"],

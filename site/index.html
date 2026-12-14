@@ -63,9 +63,9 @@
  * Region tabs: one text tab per view on one hairline, World first and selected by default, then the region list's regions; the selected tab in ink with an ink underline on the hairline, replacing that segment of it where the tab sits in the last line (Lines), the others muted; a tab only moves to its view; the row sits over the map column with its text on the column edge, and the search fills the list column exactly, so the first screen keeps two column axes; where the list stacks under the map, the tabs (hairline under them only) and the search share the map's column, the search ending on the map's right edge or dropping below at full width; they wrap on phones and are hidden without scripting.
  * Controls: buttons and fields are soft fills (--field-fill) without a drawn edge; a field shows focus on its own edge. Disclosures within records and panels share quiet meta text and one chevron. Every Close uses the shared closeButton builder and .close-control: a bare ×, a square at least 44px, --control and --hit, the focus ring and a contextual accessible name from its head (or Close for the command palette); function panels place it at the top right beside the heading's first line. List-level disclosures share the label-sized .more style; a list extension ("N earlier") is an inline fold in muted meta (Folds). Correction links fit their text and keep their hit height. Plain areas in function panels have no pointer cursor and clicks leave the selection unchanged. Desktop controls stay within 60px of their visible content width, apart from the documented Funding bar rows, whole-row mini cards, sortable table heads, truncating Version history summary and whole-row Data downloads (check_page check_clickable_widths).
  * Region list: beside the map (below it and the map legend at 1100px and narrower, so the legend stays directly under the map (check_page check_legend_place), then at most --region-list wide, so a row's state and institute never drift apart), map and list tops aligned; an accordion whose open region (neutral tint, thin ink rule, turned chevron) lists its institutes with status marks (institute names right-aligned, like the counts above them), the others their heading, "established of all states" count in muted ink (Folds) and one line of names in ink; a divider between Europe and the other regions; the EU AI Office under Europe.
- * Record: a map, list or search pick opens the record beside the map (over the list on wide screens, which it hides while open, under the map on narrow ones) and focuses its heading, in view below the section bar. It says what the body is and what it has done: under the status line, the first three with a known value of Form, Evaluation work, Budget, Latest (the state's newest dated item from developments and outputs, rendered by the Developments item function) and Staff, so records differ from state to state (comparing is Compare's job); unknown values stay on the card, and a state without an institute shows its Finding and, where it is newer than the act that set the status, its Latest development (owner, 14 Dec 2026: every state shows its developments, in the map record and as a section of its page). Latest keeps the Developments dateline first, an exception to Values and qualifiers. The heading's institute name links to the institute's website (owner, 1 Dec 2026). Its values are cited and qualified as on the card (status date: advisory recommendation, confidence), never more; "Card below ↓" goes to the card (Arrival), whose "↑ Back to map" returns to the same view with the record open; a state without a card links to its table row, by a button underlined as the link it acts as. Beside that link, "<State> page →" goes to the state's own page; each link is named by where it leads (owner, 14 Dec 2026). Search uses the page's own suggestion list (floating surface, status mark and region per row, keyboard).
+ * Record: a map, list or search pick opens the record beside the map (over the list on wide screens, which it hides while open, under the map on narrow ones) and focuses its heading, in view below the section bar. It says what the body is and what it has done: under the status line, the first three with a known value of Form, Evaluation work, Budget, Latest (the state's newest dated item from developments and outputs, rendered by the Developments item function) and Staff, so records differ from state to state (comparing is Compare's job); unknown values stay on the card, and a state without an institute shows its Finding and its Latest development (owner, 14 Dec 2026: every state shows its developments, in the map record and as a section of its page). No record shows a Latest that is only the act its status line already gives, and Latest's dateline names a state only where the line concerns another state too: the heading names the record's own (owner, 14 Dec 2026). Latest keeps the Developments dateline first, an exception to Values and qualifiers. The heading's institute name links to the institute's website (owner, 1 Dec 2026). Its values are cited and qualified as on the card (status date: advisory recommendation, confidence), never more; "Card below ↓" goes to the card (Arrival), whose "↑ Back to map" returns to the same view with the record open; a state without a card links to its table row, by a button underlined as the link it acts as. Beside that link, "<State> page →" goes to the state's own page; each link is named by where it leads (owner, 14 Dec 2026). Search uses the page's own suggestion list (floating surface, status mark and region per row, keyboard).
  * Naming: one display name per body (no status suffix; the country in brackets where two bodies share a name, omitted in panel identities that already start with the state); tight places such as table cells use the recorded short form (data field short_name, never a bare generic acronym such as AISI) with the full name on hover; check_page check_institute_names. An institute has one display name and one short form; former names are marked as former ('then', 'former' or 'formerly', or 'now' with the current short form), source titles excepted (check_page check_former_names). Originals by layer (owner, 4 Dec 2026, "summary text in English only, with no hover; the detail layer shows the English, then the original muted"): text with an English form shows that form. In summary text (body names, publication titles, Reports to, the Institute name, quotes inside a claim sentence) it shows alone, with no hover or focus stop. The detail layer shows the English, then the original muted in its own language: a source list's title is followed by its original title, a quote fold's translated quote by its original quote, and a citation's popover gives the original title on its second line. Text without an English form shows as it is, with lang where known; check_page check_originals_by_layer, check_source_alignment, check_nonidentified_folds, check_leadership_rows, check_institute_names. Downloads keep both forms.
- * None-identified entries: three groups, Closest body, AI Act authorities and Other bodies; the closest body's text in body type, its stage only where it does not exist yet and never a reason it is not counted (Method says what qualifies); the AI Act authorities one line per body (name, roles in the summary's words from dataset.display.authority_roles, basis), single point of contact first, folded after three when two or more would be hidden; other bodies' roles in ink, citations inline (owner, 15 Nov 2026); migrated bodies' role claims are separate cited sentences, starting --sp-2 below the name; the closest body's lead stays in the finding, and its group omits the name and stage when a migrated summary already gives them, keeping activity and other role claims (expired ones marked) and disappearing only when nothing remains; the name's citations follow it in the finding; a migrated record's muted How we checked block is generated from its full-check date, search languages, later search passes and next-check date, and names no document read; on phones the name sits above a full-width summary; wording every entry shares lives in Method (check_page check_nonidentified_folds).
+ * None-identified entries: three groups, Closest body, AI Act authorities and Other bodies; the closest body's text in body type, its stage only where it does not exist yet and never a reason it is not counted (Method says what qualifies); the AI Act authorities one line per body (name, roles in the summary's words from dataset.display.authority_roles, basis), single point of contact first, folded after three when two or more would be hidden; on a card, the authority the finding already names with its roles (no closest body, summary pattern 4) is left out of that list and its citations follow the finding, unless it has role claims of its own, while a state's page lists every authority (owner, 14 Dec 2026); other bodies' roles in ink, citations inline (owner, 15 Nov 2026); migrated bodies' role claims are separate cited sentences, starting --sp-2 below the name; the closest body's lead stays in the finding, and its group omits the name and stage when a migrated summary already gives them, keeping activity and other role claims (expired ones marked) and disappearing only when nothing remains; the name's citations follow it in the finding; a migrated record's muted How we checked block is generated from its full-check date, search languages, later search passes and next-check date, and names no document read; on phones the name sits above a full-width summary; wording every entry shares lives in Method (check_page check_nonidentified_folds).
  * Claims: current facts, body-role sentences and developments, their citations and closed Quote disclosures are in the saved page; bound excerpts, anchors and source re-read lines are built from page.json only on open. In cards and full records the sentence, Quote label and opened evidence, and in a function's panel the sentence, its source line (ending with the quote control) and the opened evidence (owner, 18 Nov 2026), have one --sp-2 gap between text lines; the label keeps its hit height without adding that height to the visible gap. A fact's sentence ends with " · " and the publication date of its earliest cited source, in muted ink before its citation, unless the sentence already names that year; with no published source date it shows none, never an access date (owner, 23 Nov 2026). Every quote fold shows "Quote" and the chevron. Its accessible name includes every translated quote and anchor language once, "Quote, translated from Norwegian", while the opened body ends with one small "Translated from Norwegian" line; no marker follows an individual quote. Translated quotes follow Naming, including the saved closest-body lead. Languages print by their plain name, never a variant or script (Bokmål and Nynorsk read Norwegian); exact codes stay in the data and downloads (tests/test_language_names.py).
  * Activity line: an ink qualifier after the closest body's name and stage where they are shown, only for live activity claims for that body; institute cards and legacy records show none; words come from ACTIVITY_WORDS and the vocabulary's short.
  * Sources: entry source lists hold sources that support the entry; population and region sources (display.generic_sources) are named once in Method and stay in the downloads; check_page check_generic_sources. A source line reads title, publisher, date. Running lines (a function panel's source line, a citation's hover, Method's inline links) abbreviate with one rule: the publisher without its bracketed parts or a "hosted by", "published by" or "reproducing" tail, a title over 80 characters cut at a word boundary with "…"; a record's source list and the hover (and the link's accessible name) keep the full form (owner, 18 Nov 2026; tests/test_running_source.py). Publisher short forms (owner, 4 Dec 2026, "short forms (BMDS) with the full name as a defined term"; check_page check_source_alignment): where a publisher's bracketed abbreviation is a glossary key with one meaning for the whole dataset, or its name is such a key or that key's full form, source lists and citation tips show the key instead of the full name; a glossary value that names its state in brackets ("... (UK)") stands for that state's body only, so the key shows where the source's origin is that state; in a source list Terms marks its first use as a dotted term with the full name, and a citation tip, being plain text, gives the key alone. The publisher is not printed again where the source's own title (original or English) already contains it, and a citation's tip drops it the same way (owner, 18 Nov 2026).
@@ -120,7 +120,7 @@
  * Disclosures: a control that extends a list with more of the same items sits after the list and keeps its place there ("N earlier", the same in both states as its chevron turns); a control that reveals different content (sources, records, method) sits after what it explains, at the end of its block: a card's counted Sources control or a section's foot row. Grouped Functions and Funding use the whole row as the control for records immediately beneath it; Funding retains its native records fold without the page script (owner, 19 Nov 2026).
  * Fold forms (owner, 4 Dec 2026, "Two forms", "make both folding and unfolding visually consistent"): a fold inside a block is an inline fold, its label in muted meta with the chevron right after it (Quote, N sources, N earlier, The N partners, How this is coded or chosen); a fold whose summary is a whole row is an accordion row, its heading, any count in muted ink and the chevron at the far right (Version history, the Method fold (owner, 4 Dec 2026), the region panels, mini cards, and the grouped Functions and Funding rows, whose chevron has its own narrow track). At 360px and narrower the phone Functions rows have no chevron, as their columns leave no room; the row stays a button with aria-expanded and keeps its open-row highlight (owner, 4 Dec 2026). Counts read "N noun" in muted ink, never in parentheses; "N of M" only where a filter or a part shows a subset of a whole. Every fold has one look: the chevron points down while closed and up while open, and does not move: its V is centred on its box in both states, and no chevron animates its turn (owner, 10 Dec 2026, sweep finding 11). The world table's Show all resets a filter and stays a link in link style (check_page check_fold_forms).
  * Folds (owner, 18 Nov 2026, "one rule, all four"): (1) a source list of more than three sits behind a counted fold, "N sources", and lists only the sources cited in the part it belongs to (a funding row's records number their own sources); three or fewer may stay open. (2) A fold's label names what is inside and carries a count whenever it hides a list ("Funding and staff records", "The 13 partners", "The 4 members", "About" and the name for a single body, "Version history" with its muted "14 versions"). (3) A list of like items shows three, then a counted control or "and N more" when two or more would be hidden (AI Act authorities, Other bodies, the Members and Partners lines); How we checked shows its first three paragraphs and folds every later search, even one, behind "N earlier searches"; nothing is cut without a count. Publications uses its own five-entry limit (Publications). (4) Every fold starts closed; a link opens the fold that holds its target, and the folds around it, and no other; a fold the reader opened stays open while they are on the page. (5) A fold adds content beyond its line: at least three new content words, a new number, a figure, a link with a new content word or destination, or a button or other control with a new content word. A control that only repeats the line's words adds nothing, whatever it opens; put those links on the line itself. Compare a summary or block-level button with its own text; an inline control shares its line's surrounding text, excluding other blocks (check_page check_fold_value); reading a sweep also judges whether that addition is useful (docs/release.md#reading-a-sweep).
- * Command palette: Cmd+K on a Mac, Ctrl+K elsewhere, and "/" outside a text field open one modal dialog over the page, without moving it (a floating surface, wider than a menu, fading in only): the page's search field, then rows grouped under small muted labels, States and territories (status mark and region, as the map search), Sections (the Anchors), Regions (as the tabs) and Actions (the two theme states other than the current one, each its own row, the full JSON and states CSV downloads, copy the citation); a row's search words name only where it goes, so a typed "light" never offers a row that leads elsewhere; an empty field lists Sections and Regions first; the matcher ignores case and accents and ranks a name's start, a word's start, an institute's name, short form or former name (marked formerly), then text inside, one ranking shared by both searches; unmodified arrows, Home, End and Enter (never during input-method composition) work it without the mouse, the hovered or current row takes --highlight-fill, focus stays in the field and Esc returns it to where it was; a quiet ⌘K (or Ctrl K) hint at the map search's right end, none on touch screens and phones; without scripting nothing shows.
+ * Command palette: Cmd+K on a Mac, Ctrl+K elsewhere, and "/" outside a text field open one modal dialog over the page, without moving it (a floating surface, wider than a menu, fading in only): the page's search field, then rows grouped under small muted labels, States and territories (status mark and region, as the map search), Sections (the Anchors), Regions (as the tabs) and Actions (the two theme states other than the current one, each its own row, the full JSON and states CSV downloads, copy the citation); a row's search words name only where it goes, so a typed "light" never offers a row that leads elsewhere; an empty field lists Sections and Regions first; the matcher ignores case and accents and ranks a name's start, a word's start, an institute's name, short form or former name (marked formerly), then text inside, one ranking shared by both searches; unmodified arrows, Home, End and Enter (never during input-method composition) work it without the mouse, the hovered or current row takes --highlight-fill, focus stays in the field and Esc returns it to where it was; a quiet ⌘K (or Ctrl K) hint at the map search's right end, none on touch screens and phones; a state's page has the same dialog and keys and no visible opener, its rows the commands that apply there (one command list says which page each belongs to): On this page (the page's sections), Actions (this record's JSON, Suggest a correction, the theme rows, copy the citation, the link back, Full method, Follow news), Main page (the Anchors, as links to the tracker's page) and States and territories (every other state, each to its own page), the last two from one small file fetched when the palette first opens; filters, the map's regions, the table and the full downloads stay on the tracker's page; without scripting nothing shows.
  */
 /* Fonts: Inter and Source Sans 3, vendored under assets/fonts (SIL OFL 1.1, assets/LICENSES.txt) in the subsets and weights Google Fonts serves, so the page loads nothing from another origin. */
 @font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/inter-v20-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
@@ -1933,6 +1933,208 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       }
     });
   }
+  function svgEl(tag, attrs, parent) { var n = document.createElementNS("http://www.w3.org/2000/svg", tag); Object.keys(attrs).forEach(function (k) { n.setAttribute(k, attrs[k]); }); if (parent) parent.appendChild(n); return n; }
+  // Swatches, map dots and their highlights share the rising level so every view carries the same status.
+  function statusDrawing(parent, status, x, y, r, outerClass) {
+    function n(value) { return +value.toFixed(2); }
+    if (status === "none_identified") svgEl("circle", { cx: x, cy: y, r: r * .6, "class": "dot-ground status-none-ground" }, parent);
+    if (status === "planned" || status === "proposed") {
+      var share = status === "planned" ? 2 / 3 : 1 / 3, top = y + r - 2 * r * share, d = Math.sqrt(r * r - (top - y) * (top - y));
+      svgEl("path", { d: "M" + n(x - d) + " " + n(top) + "A" + r + " " + r + " 0 " + (share > .5 ? 1 : 0) + " 0 " + n(x + d) + " " + n(top) + "Z", "class": "status-level" }, parent);
+    }
+    var kind = status === "established" ? "status-fill" : status === "none_identified" ? "status-none" : "status-ring";
+    return svgEl("circle", { cx: x, cy: y, r: status === "none_identified" ? r * .6 : r, "data-layout-r": r, "class": (outerClass ? outerClass + " " : "") + kind }, parent);
+  }
+  function statusSwatch(status) {
+    var sw = el("i", "sw st-" + status), svg = svgEl("svg", { viewBox: "0 0 100 100", "aria-hidden": "true", focusable: "false" }, sw);
+    statusDrawing(svg, status, 50, 50, 46); return sw;
+  }
+  // One matcher for the map search and the command palette (principle: Command palette), case and accents ignored: a state's name
+  // starting with the text, then a word in it starting so, then an institute's name, short form or former name starting or with a
+  // word starting so, then the text inside the state's name, then inside the others. Ties keep alphabetical order.
+  function fold(t) { return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
+  function textRank(text, s) { // 0: starts with s, 1: a word in it does, 2: contains it, -1: not at all
+    var t = fold(text), i = t.indexOf(s);
+    if (i <= 0) return i;
+    for (; i > 0; i = t.indexOf(s, i + 1)) if (!/[a-z0-9]/.test(t.charAt(i - 1))) return 1;
+    return 2;
+  }
+  function matchRank(name, others, s) { // others: [{ text }]; the best rank, with the other text that gave it
+    var r = textRank(name, s), best = r < 0 ? null : { rank: r < 2 ? r : 3, via: null };
+    others.forEach(function (o) { var k = textRank(o.text, s); if (k < 0) return; k = k < 2 ? 2 : 4; if (!best || k < best.rank) best = { rank: k, via: o }; });
+    return best;
+  }
+  // Command palette (principle: Command palette): one dialog and one set of keys for the tracker's page and the state pages.
+  // One command list, each command with the page it applies to; a row whose command its page does not have is never drawn.
+  var PALETTE_COMMANDS = [
+    ["sections", "both"], ["states", "both"], ["theme", "both"], ["cite", "both"],
+    ["regions", "main"], ["data-files", "main"], // the map's region views and the full downloads belong to the tracker's page
+    ["main-sections", "state"], ["record-json", "state"], ["correction", "state"], ["back", "state"], ["method", "state"], ["feed", "state"]
+  ];
+  function paletteHas(command, where) { return PALETTE_COMMANDS.some(function (c) { return c[0] === command && (c[1] === "both" || c[1] === where); }); }
+  // page: where ("main" or "state"), groups { key: label }, order(typed) (the groups' order; typed, the best match leads and
+  // ties keep it), rows(text, folded text, common) and, optionally, opened(). A row: { id, command, group, name, note, meta,
+  // keys, status, tally, label, stay, keep, run }; a row that comes with its rank is already matched, any other is matched here.
+  // common.theme() and common.cite() are the rows every page has, for the page to place.
+  function installPalette(page) {
+    var box = $("palette"), q = $("palette-q"), list = $("palette-list"), empty = $("palette-empty");
+    if (!box || typeof box.showModal !== "function") return null;
+    box.querySelector(".palette-field").appendChild(closeButton(function () { box.close(); })); // the one close control; the dialog returns focus to its opener
+    var MAC = ROOT.hasAttribute("data-mac"), rows = [], opts = [], act = -1, opener = null, restore = true, copied = false, pointer = null;
+    var said = el("span", "vh"); said.setAttribute("role", "status"); box.appendChild(said);
+    // The theme rows' wording, in one place: [state, label, the words that find it]. A row's own words name only its own
+    // state, so a typed "light" never offers a row that goes elsewhere; THEME_KEYS find them all.
+    var THEME_ROWS = [["light", "Switch to the light theme", "light"], ["dark", "Switch to the dark theme", "dark"], ["system", "Follow the system theme", "system auto"]], THEME_KEYS = "theme mode colour";
+    var common = {
+      theme: function () {
+        if (!CSS.supports("color", "light-dark(white, black)") || !$("theme-toggle")) return [];
+        var now = themeNow(); // the two states other than the current one; after a switch the row of the one just left stays current
+        return THEME_ROWS.filter(function (x) { return x[0] !== now; }).map(function (x) { return { id: "theme-" + x[0], command: "theme", group: "actions", name: x[1], meta: "Theme: " + THEME_NAME[now], keys: [x[2] + " " + THEME_KEYS], stay: true, keep: "theme-" + now, run: function () { setTheme(x[0]); said.textContent = "Theme: " + THEME_NAME[x[0]]; } }; });
+      },
+      cite: function () { return $("cite") && $("cite").textContent.trim() ? [{ id: "cite", command: "cite", group: "actions", name: "Copy the citation", meta: copied ? "Copied" : "Cite as", keys: ["cite citation reference doi"], stay: true, run: copyCite }] : []; }
+    };
+    function fill(keep) {
+      var text = q.value, s = fold(text.trim()), groups = {}, unranked = 0;
+      Object.keys(page.groups).forEach(function (g) { groups[g] = []; });
+      page.rows(text, s, common).forEach(function (it) {
+        if (!paletteHas(it.command, page.where)) return;
+        if (it.rank == null) {
+          var m = s ? matchRank(it.name, [it.note].concat(it.keys).filter(Boolean).map(function (k) { return { text: k }; }), s) : { rank: 0 };
+          it.n = unranked++; if (!m) return; it.rank = m.rank;
+        }
+        groups[it.group].push(it);
+      });
+      var order = page.order(!!s);
+      var best = function (g) { return groups[g].reduce(function (b, r) { return Math.min(b, r.rank); }, 9); };
+      if (s) order = order.map(function (g, n) { return [g, n]; }).sort(function (a, b) { return best(a[0]) - best(b[0]) || a[1] - b[1]; }).map(function (x) { return x[0]; });
+      list.textContent = ""; rows = []; opts = [];
+      order.forEach(function (g) {
+        if (!groups[g].length) return;
+        var wrap = el("div"), label = el("div", "palette-group", page.groups[g]); label.id = "palette-g-" + g; label.setAttribute("role", "presentation");
+        wrap.setAttribute("role", "group"); wrap.setAttribute("aria-labelledby", label.id); wrap.appendChild(label);
+        groups[g].sort(function (a, b) { return a.rank - b.rank || a.n - b.n; }).forEach(function (it) {
+          var o = el("div", "palette-option"); o.id = "palette-" + rows.length; o.setAttribute("role", "option"); o.dataset.n = rows.length; o.dataset.row = it.id; // the row's destination, for the gate
+          if (it.status) { var sw = statusSwatch(it.status); sw.setAttribute("aria-hidden", "true"); o.appendChild(sw); }
+          var name = el("span", "sname", it.name); if (it.note) { name.appendChild(document.createTextNode(" ")); name.appendChild(el("span", "pnote", it.note)); } o.appendChild(name);
+          if (it.tally) { var c = el("span", "small"), es = statusSwatch("established"); es.setAttribute("aria-hidden", "true"); c.appendChild(es); c.appendChild(document.createTextNode(it.tally[0] + " of " + it.tally[1])); o.appendChild(c); }
+          else if (it.meta) o.appendChild(el("span", "small", it.meta));
+          if (it.label) o.setAttribute("aria-label", it.label);
+          wrap.appendChild(o); rows.push(it); opts.push(o);
+        });
+        list.appendChild(wrap);
+      });
+      act = rows.length ? 0 : -1;
+      if (keep) rows.forEach(function (r, n) { if (r.id === keep) act = n; });
+      empty.hidden = !!rows.length; empty.textContent = rows.length ? "" : "Nothing matches.";
+      paint(true);
+    }
+    function paint(scroll) {
+      opts.forEach(function (o, n) { o.setAttribute("aria-selected", String(n === act)); });
+      var cur = opts[act];
+      if (!cur) { q.removeAttribute("aria-activedescendant"); return; }
+      q.setAttribute("aria-activedescendant", cur.id);
+      if (!scroll) return;
+      if (cur.previousElementSibling && cur.previousElementSibling.classList.contains("palette-group")) cur.previousElementSibling.scrollIntoView({ block: "nearest" }); // a group's first row brings its label
+      cur.scrollIntoView({ block: "nearest" });
+    }
+    function choose(n) {
+      var it = rows[n]; if (!it) return;
+      if (it.stay) { if (it.keep) q.value = ""; it.run(); fill(it.keep || it.id); return; } // theme and copy: the palette stays, the row says what changed; after a theme switch the full list, on the state just left
+      restore = false; box.close(); it.run();
+    }
+    function copyCite() {
+      var text = $("cite").textContent.trim();
+      function done() { copied = true; said.textContent = "Citation copied"; if (box.open) fill("cite"); }
+      function fallback() { var t = el("textarea"); t.value = text; box.appendChild(t); t.select(); try { if (document.execCommand("copy")) done(); } catch (err) {} t.remove(); q.focus(); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+    }
+    // The empty list is the same at every opening but for the theme rows: built while the browser is idle, and again
+    // after each closing, so opening only shows it (principle: Command palette).
+    var primed = null;
+    function prime() { if (box.open) return; copied = false; q.value = ""; fill(); primed = themeNow(); }
+    function primeIdle() { primed = null; (window.requestIdleCallback || setTimeout)(prime); }
+    function open() {
+      if (box.open) return;
+      opener = document.activeElement; restore = true; copied = false; said.textContent = "";
+      hideTip(); q.value = ""; if (primed !== themeNow()) fill(); else paint(true);
+      primed = null; box.showModal(); q.focus();
+      if (page.opened) page.opened();
+    }
+    q.addEventListener("input", function () { fill(); });
+    q.addEventListener("keydown", function (e) {
+      var n = rows.length;
+      if (e.key === "Tab") { e.preventDefault(); return; } // the field is the dialog's one stop: focus stays in it
+      if (e.isComposing || e.keyCode === 229 || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return; // text selection and input methods keep their keys
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") { if (n) { act = (act + (e.key === "ArrowDown" ? 1 : n - 1)) % n; paint(true); } e.preventDefault(); }
+      else if (e.key === "Home" || e.key === "End") { if (n) { act = e.key === "Home" ? 0 : n - 1; paint(true); } e.preventDefault(); }
+      else if (e.key === "Enter") { if (act >= 0) choose(act); e.preventDefault(); }
+    });
+    // The pointer highlights the row it moves over (not one the list scrolls under it); a press keeps focus in the field.
+    list.addEventListener("pointermove", function (e) {
+      var o = e.target.closest && e.target.closest('[role="option"]'), at = e.clientX + "," + e.clientY;
+      if (!o || at === pointer) return; pointer = at;
+      if (+o.dataset.n !== act) { act = +o.dataset.n; paint(false); }
+    });
+    list.addEventListener("mousedown", function (e) { e.preventDefault(); });
+    list.addEventListener("click", function (e) { var o = e.target.closest && e.target.closest('[role="option"]'); if (o) choose(+o.dataset.n); });
+    box.addEventListener("click", function (e) { if (e.target === box) box.close(); }); // the backdrop
+    box.addEventListener("close", function () { var back = opener; opener = null; if (restore && back && back.isConnected && back.focus) back.focus({ preventScroll: true }); primeIdle(); });
+    if ($("palette-open")) $("palette-open").addEventListener("click", open);
+    // Cmd+K on a Mac, Ctrl+K elsewhere, from anywhere; "/" outside a text field types nothing and opens it too.
+    document.addEventListener("keydown", function (e) {
+      if (e.defaultPrevented || e.altKey) return;
+      if ((e.key === "k" || e.key === "K") && !e.shiftKey && (MAC ? e.metaKey && !e.ctrlKey : e.ctrlKey && !e.metaKey)) { e.preventDefault(); if (box.open) box.close(); else open(); return; }
+      if (e.key === "/" && !e.metaKey && !e.ctrlKey && !box.open && !(e.target.closest && e.target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])'))) { e.preventDefault(); open(); }
+    });
+    // refill: the page's rows have changed (a state page's list of states has arrived); an open list keeps what is typed.
+    return { prime: primeIdle, refill: function () { if (box.open) fill(rows[act] && rows[act].id); else primed = null; } }; // the chosen row stays chosen
+  }
+  // A state page's palette (scripts/state_pages.py calls it): the page's sections and the links of its link line and foot are
+  // its commands, every state leads to its own page, and the tracker page's sections are links to it. The list of states and
+  // of those sections is one small file, fetched when the palette first opens; until it is there, and if it never comes,
+  // the page's own commands and a link to the tracker's page stand, and no row is taken away when it arrives.
+  function statePalette() {
+    var box = $("palette"); if (!box) return;
+    var root = box.dataset.root || "", data = null, asked = false, here = document.querySelector(".state-head[data-j]");
+    var feed = document.querySelector("footer .foot-feed");
+    function go(href) { location.href = href; }
+    function link(command, keys, a) { // a link of the page's link line, by the command its data-command names
+      a = a || document.querySelector('.state-actions a[data-command="' + command + '"]');
+      return a ? [{ id: command, command: command, group: "actions", name: a.textContent.trim(), keys: [keys], run: function () { a.click(); } }] : []; }
+    var palette = installPalette({
+      where: "state",
+      groups: { page: "On this page", actions: "Actions", main: "Main page", states: "States and territories" },
+      order: function (typed) { return typed ? ["states", "page", "main", "actions"] : ["page", "actions", "main", "states"]; },
+      rows: function (text, s, common) {
+        var out = [].map.call(document.querySelectorAll(".state-nav .group-links a"), function (a) {
+          var id = a.getAttribute("href").slice(1), h = $(id) && $(id).querySelector("h2");
+          return { id: "s-" + id, command: "sections", group: "page", name: h ? h.textContent.trim() : a.textContent.trim(), keys: [id, a.textContent], run: function () { a.click(); } };
+        });
+        out = out.concat(link("record-json", "download json data record"), link("correction", "correct correction error report"), common.theme(), common.cite(),
+          link("back", "main page tracker back card table"), link("method", "method rules definition"), link("feed", "feed follow news atom rss", feed));
+        // The tracker's page itself: there before the file is, and after, so a row chosen while the file loads stays where it was.
+        out.push({ id: "m-top", command: "main-sections", group: "main", name: "All states and sections", keys: ["main page tracker states"], run: function () { go(root + "index.html"); } });
+        if (!data) return out;
+        data.sections.forEach(function (x) { out.push({ id: "m-" + x[1], command: "main-sections", group: "main", name: x[0], meta: x[2] !== x[0] ? x[2] : "", keys: [x[1]], run: function () { go(root + "index.html#" + x[1]); } }); });
+        var hits = data.states.map(function (x, n) { var m = s ? matchRank(x.name, x.others, s) : { rank: 0, via: null }; return m && { x: x, rank: m.rank, via: m.via, n: n }; }).filter(Boolean);
+        if (s) hits = hits.sort(function (a, b) { return a.rank - b.rank || a.n - b.n; }).slice(0, 10);
+        hits.forEach(function (h) {
+          var x = h.x, note = h.via && h.via.note || "";
+          out.push({ id: "j-" + x.id, command: "states", group: "states", name: x.name, note: note, meta: x.where, status: x.status, label: x.name + ", " + data.labels[x.status] + ", " + x.where + (note ? ", " + note : ""), rank: h.rank, n: h.n, run: function () { go(root + x.path); } });
+        });
+        return out;
+      },
+      opened: function () {
+        if (asked || !box.dataset.states) return; asked = true;
+        fetch(box.dataset.states).then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (d) {
+          d.states = d.states.filter(function (x) { return !here || x.id !== here.dataset.j; }); // this page's own state is where the reader is
+          d.states.forEach(function (x) { x.others = x.others.map(function (o) { return { text: o[0], note: o[1] || "" }; }); });
+          data = d; palette.refill();
+        }, function () {});
+      }
+    });
+    if (palette) palette.prime();
+  }
   // Display names omit status suffixes and disambiguate shared names with the country. State-first identities use the base name. Tight places use the recorded short form, with the full name on hover.
   // shared-script:end
   var DISPLAY_NAME = {}, INSTITUTE_NAMES = {};
@@ -2232,6 +2434,17 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   function bodyClaims(j, id) { return (j.claims || []).filter(function (c) { return c.kind === "function" && c.body_id === id && c !== shownLead(j); }); }
   // summaries.pattern_2 includes the stage whenever a migrated summary names the closest body.
   function closestBodyInSummary(j) { return !!(j.closest_body && "claims" in j && (j.summary || "").indexOf(j.closest_body.name) >= 0); }
+  // Without a closest body or a development, the finding leads with the state's first AI Act authority and gives its roles and
+  // designation state (summaries.pattern_4). A card then leaves that body out of the list beneath (owner, 14 Dec 2026) and the finding
+  // takes its citations; a body with role claims of its own keeps its entry, and a state's page keeps the whole list.
+  function authorityInSummary(j) {
+    if (STATE_PAGES || j.closest_body || (j.claims || []).some(function (c) { return c.kind === "development" && !c.expired; })) return null; // a development is the finding then (pattern 3)
+    var lead = (j.related_bodies || []).filter(function (b) { return b.kind === "ai_act_authority" && (b.authority_roles || []).length; }).sort(authorityOrder)[0]; // summaries.lead_authority's order, with its tie-break
+    return lead && (j.summary || "").indexOf((lead.name_en || lead.name) + " is ") >= 0 && !bodyClaims(j, lead.id).length ? lead : null;
+  }
+  // The sources of the body a finding names in place of its entry in the list beneath.
+  function namedBodySources(j) { if (closestBodyInSummary(j)) return j.closest_body.display.source_links; var lead = authorityInSummary(j); return lead ? lead.display.source_links : []; }
+  function unique(ids) { return ids.filter(function (id, n) { return ids.indexOf(id) === n; }); }
   function factClaims(j, inst) { return (j.claims || []).concat(inst && inst.claims || []).filter(function (c) { return c.kind === "fact" && !c.expired; }); }
   // A fact has no date field, so an undated sentence reads as current; its earliest cited source dates it (when it was
   // first on record), never an access date, and a text that already names that year is not dated twice.
@@ -2278,17 +2491,17 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // the finding once, with all three leaves cited, even when a closest body took priority in the summary.
   function migratedFinding(card, j, rest, cite) {
     var lead = shownLead(j), development = (j.claims || []).find(function (c) { return c.kind === "development" && !c.expired; });
-    var closestSources = closestBodyInSummary(j) ? j.closest_body.display.source_links : [];
     // Pattern 3 (a development and no closest body): the development is the finding, with its own citations; the
     // "No qualifying institute identified" opening stays dropped, as on every none-identified card.
     if (development && !j.closest_body) { card.appendChild(claimBlock(development, cite, developmentSentence(development))); return; }
+    var closestSources = namedBodySources(j);
     var leadText = lead ? lead.text.trim() : "";
     if (lead && rest.indexOf(leadText) >= 0) {
       var at = rest.indexOf(leadText), before = rest.slice(0, at).trim(), after = rest.slice(at + leadText.length).trim();
       if (before) { var intro = el("p", "running-text", prose(before)); if (closestSources.length) intro.appendChild(cite(closestSources)); card.appendChild(intro); }
       card.appendChild(claimBlock(lead, cite));
       if (after) card.appendChild(el("p", "small running-text", prose(after)));
-    } else { var finding = el("p", "running-text", prose(rest)); finding.appendChild(cite(fieldCitations(j, ["finding"]).concat(closestSources).filter(function (id, n, ids) { return ids.indexOf(id) === n; }))); card.appendChild(finding); }
+    } else { var finding = el("p", "running-text", prose(rest)); finding.appendChild(cite(unique(fieldCitations(j, ["finding"]).concat(closestSources)))); card.appendChild(finding); }
     if (development) card.appendChild(claimBlock(development, cite, developmentSentence(development)));
   }
   function developmentSentence(c) { return "On " + fmtDate(c.date) + " " + c.act + ", which " + c.text.replace(/\.$/, "") + "."; } // summary pattern 3
@@ -2730,7 +2943,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         groups.push(group);
       }
     }
-    var others = all.filter(function (b) { return !closest || (migrated ? b.id !== closest.body_id : b.name !== closest.name && b.name.indexOf(closest.name + " (") !== 0); });
+    var named = authorityInSummary(j);
+    var others = all.filter(function (b) { return named ? b !== named : !closest || (migrated ? b.id !== closest.body_id : b.name !== closest.name && b.name.indexOf(closest.name + " (") !== 0); });
     var words = (m.display && m.display.authority_roles) || {};
     var acts = others.filter(function (b) { return b.kind === "ai_act_authority"; }).sort(authorityOrder).map(function (b) {
       return item(b.name_en || b.name, null, [b.role], b.display.source_links, b.id, authorityLine(b, words));
@@ -2882,7 +3096,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   var RECORD_ORDER = ["Form", "Evaluation work", "Budget", "Latest", "Staff"]; // the map record's priority: the first three known
   // Developments supplies retained line indices after cross-row pair deduplication; a record keeps every line.
   var STATUS_UNCHANGED = "status unchanged";
-  function developmentItem(group, cite, lines, tag) {
+  // own (the map record's Latest): the record's heading already names the state, so a dateline that would name only that state gives the date alone; a paired line keeps every state it concerns.
+  function developmentItem(group, cite, lines, tag, own) {
     var texts = [], sourceIds = [], pairIds = [], states = [], names = [];
     (lines || group.texts.map(function (_, n) { return n; })).forEach(function (n) {
       var pair = (group.pairs || [])[n], linked = [];
@@ -2901,7 +3116,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     });
     if (states.indexOf(group.jurisdiction) < 0) names.push(group.name);
     var row = el(tag || "div", "development-row"); row.dataset.j = group.jurisdiction; row.dataset.events = group.events.join(" "); row.dataset.pairs = pairIds.join(" ");
-    row.appendChild(updateDateline(group.date, andJoin(names)));
+    row.appendChild(updateDateline(group.date, own && names.length === 1 && names[0] === group.name ? "" : andJoin(names)));
     var text = el("p", "development-text running-text"); text.appendChild(separated(texts));
     text.appendChild(cite(group.line_source_ids ? sourceIds : fieldCitations(group, ["display"]))); row.appendChild(text);
     return row;
@@ -2924,7 +3139,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   function updateDateline(day, name) {
     var label = el("div", "development-label");
     var date = el(day.length > 4 ? "time" : "span", "development-date", fmtDate(day)); date.dataset.date = day; if (date.tagName === "TIME") date.setAttribute("datetime", day);
-    label.appendChild(separated([date, el("span", "development-name", name)]));
+    label.appendChild(name ? separated([date, el("span", "development-name", name)]) : date);
     return label;
   }
   function publicationItem(item, byUrl) {
@@ -2951,6 +3166,9 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       });
     }
   }
+  // The map record leaves out a Latest that is only the act the status line already gives (owner, 14 Dec 2026): one timeline event (an output group has none), dated as the status is.
+  // The published record names no status event, so the date stands for it; a group with a second act or an output keeps its row.
+  function latestIsStatusAct(j, news) { return news.events.length === 1 && news.date === j.status_since; }
   function instituteFields(j, inst) {
     var form = [LEGAL_FORM[inst.legal_form]].filter(Boolean);
     var ht = inst.placement && HOST[inst.placement.host_type];
@@ -2968,7 +3186,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var fu = selectedRecord(inst, "funding", "budget"), st = selectedRecord(inst, "staff", "staff");
     var established = j.status === "established", op = inst.display.operating, news = j.display.latest_development;
     return {
-      Latest: { shown: false, known: !!news, ids: [], value: function (cite) { return developmentItem(news, cite); } },
+      Latest: { shown: false, known: !!news && !latestIsStatusAct(j, news), ids: [], value: function (cite) { return developmentItem(news, cite, null, null, true); } },
       Form: { shown: true, known: kind, ids: fieldCitations(inst, ["form"]), value: function () { return ftxt || missing(); } },
       "Evaluation work": { shown: established, known: established && !!op && op.items.length > 0, ids: [], value: function (cite) { return op ? operatingMark(op, cite, inst.display.intervals.known_activity) : missing(); } },
       Budget: { shown: true, known: !!fu, ids: fu ? budgetCitations(fu) : [], value: function () { return fu ? budgetValue(fu, inst) : missing(); } },
@@ -3173,7 +3391,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var note = statusNote(j, cite); if (note) card.appendChild(note); // a mini card has no Status row: the note opens the open card
     if (STATE_PAGES && j.check.why_none) { card.appendChild(el("p", "running-text why-none", prose(j.check.why_none))); citeTarget(card.lastElementChild).appendChild(cite(j.check.governance_source_ids)); }
     else if ("claims" in j) migratedFinding(card, j, rest, cite);
-    else { card.appendChild(el("p", "running-text", prose(rest))); citeTarget(card.lastElementChild).appendChild(cite(fieldCitations(j, ["finding"]))); }
+    else { card.appendChild(el("p", "running-text", prose(rest))); citeTarget(card.lastElementChild).appendChild(cite(unique(fieldCitations(j, ["finding"]).concat(namedBodySources(j))))); }
     // The state's own page: the first thing under the finding, so it shows as soon as the card is open (owner, 13 Dec 2026); the head is the fold's control and carries no link.
     if (!STATE_PAGES) { var page = pageLink(j, "standalone"); card.appendChild(el("p", "card-page")).appendChild(page); }
     // The state's page lists its developments before its related bodies, so they are drawn, and numbered, in that order.
@@ -3212,7 +3430,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     publications: ["Publications", "Publications"], bodies: ["Related bodies", "Related bodies"], background: ["Partners and background", "Partners"], sources: ["Sources", "Sources"] };
   // Owner copy (13 Dec 2026): what the tracker counts, the line under AI Act authorities, and why a closest body is not an institute, by its recorded gap.
   var STATE_WORDS = { counts: "What the tracker counts", decide: "How we decide", authorities: "Named to enforce the EU AI Act; that role alone does not count as an AI security institute.", testing: "Testing", access: "Model access", note: "Note on this record", background: "Background",
-    none: "We found no body in {state} tasked with testing AI models or named as its AI safety or AI security institute.", done: "What the government has done" };
+    none: "We found no body in {state} tasked with testing advanced AI models or named as its AI safety or AI security institute.", done: "What we found" };
   // A state's name after "in": a plural or descriptive name takes "the" ("in the Philippines"), and one that carries its article keeps it in lower case.
   function inState(name) { return /^The /.test(name) ? "the " + name.slice(4) : /(?:Republic|Islands|Emirates|Kingdom|States|Union|Philippines|Maldives|Comoros|Seychelles|Netherlands)\b/.test(name) ? "the " + name : name; }
   var CLOSEST_REASON = { designation: "Published sources describe qualifying work, but no government text about it is on record, so it is not counted as an institute.",
@@ -3407,6 +3625,32 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     sections.push({ id: "sources", nav: STATE_SECTIONS.sources[1], title: STATE_SECTIONS.sources[0], html: srcs.outerHTML });
     return { head: head.outerHTML, sections: sections, status: LABEL[j.status], stop: statusSwatch(j.status).outerHTML, correctionHref: correctionLink(j, m).href };
   }
+  // Where a state is, as the search and the palette say it: its UN region, or for the EU the name of its institute.
+  function stateWhere(j) { return j.kind === "supranational" ? (j.institute_id ? DISPLAY_NAME[j.institute_id] : j.name) : j.region ? j.region.name : ""; }
+  // One list of states for the map search, the palette and the state pages' palette file, in alphabetical order: each with the
+  // other names that find it (its institute's name, short form, acronym and former names) and the note that says why.
+  function searchableStates(all, I) {
+    var union = all.filter(function (j) { return j.kind === "supranational"; })[0];
+    return all.filter(function (j) { return j.kind !== "supranational"; }).concat(union ? [union] : []).sort(function (a, b) { return a.name.localeCompare(b.name); }).map(function (j) {
+      var i = j.institute_id && I[j.institute_id], others = j.kind === "supranational" ? [{ text: stateWhere(j) }] : [];
+      if (i) {
+        var current = [DISPLAY_NAME[i.id], i.name, i.short_name, i.acronym, i.name + " (" + i.short_name + ")"];
+        current.slice(0, 4).forEach(function (t) { if (t) others.push({ text: t, note: i.short_name }); });
+        (i.names || []).forEach(function (n) { if (current.indexOf(n.name) < 0) others.push({ text: n.name, note: "formerly " + n.name }); });
+      }
+      return { j: j, others: others };
+    });
+  }
+  // The anchors of the principle Anchors, for the palette: [label, id, the section bar's group].
+  function mainSections() {
+    var SECTIONS = [["Map", "map", ""]];
+    GROUP_ITEMS.forEach(function (group) {
+      if (!group.items.some(function (item) { return item.id === group.anchor; })) SECTIONS.push([group.label, group.anchor, ""]);
+      group.items.forEach(function (item) { SECTIONS.push([item.label, item.id, group.label]); });
+    });
+    SECTIONS.push(["Definition", "definition", "Method"]);
+    return SECTIONS;
+  }
   function renderStates(d) {
     var R = recordSetup(d), box = el("div", "cards"); $("entries").appendChild(box); // attached, so citation glue measures in the page's own styles
     window.renderState = function (id, lists) {
@@ -3426,6 +3670,12 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       card.removeAttribute("aria-labelledby"); // the page's h1 names the record
       savedLinks(card); // the saved form, as on the tracker's own saved page
       return statePage(j, card, R.m);
+    };
+    // The state pages' palette file (scripts/state_pages.py): every state as the palette lists it, and the tracker page's sections.
+    window.paletteData = function () {
+      return { labels: LABEL, sections: mainSections(), states: searchableStates(d.jurisdictions, R.I).map(function (x) {
+        return { id: x.j.id, name: x.j.name, status: x.j.status, where: stateWhere(x.j), path: x.j.page_path, others: x.others.map(function (o) { return o.note ? [o.text, o.note] : [o.text]; }) };
+      }) };
     };
     ROOT.setAttribute("data-states-ready", "");
   }
@@ -3454,22 +3704,6 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   }
   var STAGE = { exists: "exists", planned: "planned", proposed: "proposed", under_study: "under study" };
   function closestShort(b) { var m = /\(([^)]+)\)/.exec(b.name); return m ? m[1] : b.name; }
-  function svgEl(tag, attrs, parent) { var n = document.createElementNS("http://www.w3.org/2000/svg", tag); Object.keys(attrs).forEach(function (k) { n.setAttribute(k, attrs[k]); }); if (parent) parent.appendChild(n); return n; }
-  // Swatches, map dots and their highlights share the rising level so every view carries the same status.
-  function statusDrawing(parent, status, x, y, r, outerClass) {
-    function n(value) { return +value.toFixed(2); }
-    if (status === "none_identified") svgEl("circle", { cx: x, cy: y, r: r * .6, "class": "dot-ground status-none-ground" }, parent);
-    if (status === "planned" || status === "proposed") {
-      var share = status === "planned" ? 2 / 3 : 1 / 3, top = y + r - 2 * r * share, d = Math.sqrt(r * r - (top - y) * (top - y));
-      svgEl("path", { d: "M" + n(x - d) + " " + n(top) + "A" + r + " " + r + " 0 " + (share > .5 ? 1 : 0) + " 0 " + n(x + d) + " " + n(top) + "Z", "class": "status-level" }, parent);
-    }
-    var kind = status === "established" ? "status-fill" : status === "none_identified" ? "status-none" : "status-ring";
-    return svgEl("circle", { cx: x, cy: y, r: status === "none_identified" ? r * .6 : r, "data-layout-r": r, "class": (outerClass ? outerClass + " " : "") + kind }, parent);
-  }
-  function statusSwatch(status) {
-    var sw = el("i", "sw st-" + status), svg = svgEl("svg", { viewBox: "0 0 100 100", "aria-hidden": "true", focusable: "false" }, sw);
-    statusDrawing(svg, status, 50, 50, 46); return sw;
-  }
   function statusMark(st, label) { var m = el("span", "smark"), sw = statusSwatch(st); sw.setAttribute("aria-hidden", "true"); m.appendChild(sw); m.appendChild(el("span", null, label || LABEL[st])); return m; }
   function operatingClause(evidence, index) {
     return kindLabel(evidence, index) + " since " + fmtDate(evidence.date);
@@ -4222,7 +4456,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         row("Finding", findingText(j), fieldCitations(j, ["finding"]));
         // A state without an institute record shows its newest development too, unless that is the act the status and the finding already give.
         var news = j.display.latest_development;
-        if (news && news.date !== j.status_since) row("Latest", developmentItem(news, cite));
+        if (news && !latestIsStatusAct(j, news)) row("Latest", developmentItem(news, cite, null, null, true));
       }
       if (rows.childNodes.length) box.appendChild(rows);
       var card = document.getElementById("c-" + j.id.toLowerCase()), more;
@@ -4261,30 +4495,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       if (more) { more.scrollIntoView({ block: "nearest" }); more.focus({ preventScroll: true }); } // on phones the record sits under the map: keep its link in view
     }
 
-    // One matcher for the map search and the command palette (principle: Command palette), case and accents ignored: a state's name
-    // starting with the text, then a word in it starting so, then an institute's name, short form or former name starting or with a
-    // word starting so, then the text inside the state's name, then inside the others. Ties keep alphabetical order.
-    function fold(t) { return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
-    function textRank(text, s) { // 0: starts with s, 1: a word in it does, 2: contains it, -1: not at all
-      var t = fold(text), i = t.indexOf(s);
-      if (i <= 0) return i;
-      for (; i > 0; i = t.indexOf(s, i + 1)) if (!/[a-z0-9]/.test(t.charAt(i - 1))) return 1;
-      return 2;
-    }
-    function matchRank(name, others, s) { // others: [{ text }]; the best rank, with the other text that gave it
-      var r = textRank(name, s), best = r < 0 ? null : { rank: r < 2 ? r : 3, via: null };
-      others.forEach(function (o) { var k = textRank(o.text, s); if (k < 0) return; k = k < 2 ? 2 : 4; if (!best || k < best.rank) best = { rank: k, via: o }; });
-      return best;
-    }
-    var SEARCHABLE = states.concat(EU ? [EU] : []).sort(function (a, b) { return a.name.localeCompare(b.name); }).map(function (j) {
-      var i = j.institute_id && I[j.institute_id], others = j.kind === "supranational" ? [{ text: itemName(j) }] : [];
-      if (i) {
-        var current = [DISPLAY_NAME[i.id], i.name, i.short_name, i.acronym, i.name + " (" + i.short_name + ")"];
-        current.slice(0, 4).forEach(function (t) { if (t) others.push({ text: t, inst: i }); });
-        (i.names || []).forEach(function (n) { if (current.indexOf(n.name) < 0) others.push({ text: n.name, inst: i, former: true }); });
-      }
-      return { j: j, others: others };
-    });
+    var SEARCHABLE = searchableStates(d.jurisdictions, I);
     function findStates(text) {
       var s = fold(text.trim()); if (!s) return [];
       return SEARCHABLE.map(function (x, n) { var m = matchRank(x.j.name, x.others, s); return m && { j: x.j, rank: m.rank, via: m.via, n: n }; })
@@ -4322,90 +4533,24 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     })();
 
     var primePalette = null; // set by the palette, once its list can be built
-    // Command palette (principle: Command palette): states, sections, regions and page actions in one dialog, over the data already drawn.
+    // The tracker page's palette: states, sections, regions and page actions, over the data already drawn (the dialog is installPalette's).
     (function () {
-      var box = $("palette"), q = $("palette-q"), list = $("palette-list"), empty = $("palette-empty");
-      if (!box || typeof box.showModal !== "function") return;
-      box.querySelector(".palette-field").appendChild(closeButton(function () { box.close(); })); // the one close control; the dialog returns focus to its opener
-      var MAC = ROOT.hasAttribute("data-mac"), rows = [], opts = [], act = -1, opener = null, restore = true, copied = false, pointer = null;
-      var said = el("span", "vh"); said.setAttribute("role", "status"); box.appendChild(said);
-      // The anchors of the principle Anchors; the meta is the section bar's group, the note the section's own heading where it says more.
-      var SECTIONS = [["Map", "map", ""]];
-      GROUP_ITEMS.forEach(function (group) {
-        if (!group.items.some(function (item) { return item.id === group.anchor; })) SECTIONS.push([group.label, group.anchor, ""]);
-        group.items.forEach(function (item) { SECTIONS.push([item.label, item.id, group.label]); });
-      });
-      SECTIONS.push(["Definition", "definition", "Method"]);
-      var GROUPS = { states: "States and territories", sections: "Sections", regions: "Regions", actions: "Actions" };
-      // The theme rows' wording, in one place: [state, label, the words that find it]. A row's own words name only its own
-      // state, so a typed "light" never offers a row that goes elsewhere; THEME_KEYS find them all.
-      var THEME_ROWS = [["light", "Switch to the light theme", "light"], ["dark", "Switch to the dark theme", "dark"], ["system", "Follow the system theme", "system auto"]], THEME_KEYS = "theme mode colour";
+      var SECTIONS = mainSections();
       function heading(id) { var h = $(id); return h && /^H[1-6]$/.test(h.tagName) ? h.textContent.trim() : ""; }
-      function items() {
+      function items(common) {
         var out = [];
-        SECTIONS.forEach(function (x) { var h = heading(x[1]); out.push({ id: "s-" + x[1], group: "sections", name: x[0], note: "", meta: x[2] !== x[0] ? x[2] : "", keys: [x[1], h], run: function () { jump(x[1]); } }); });
-        ["World"].concat(LIST_REGIONS).forEach(function (r) { var t = regionTally(r); out.push({ id: "r-" + r, group: "regions", name: r, tally: t, keys: [], label: r + ", " + t[0] + " of " + t[1] + " states " + (t[0] === 1 ? "has" : "have") + " an institute", run: function () { region(r); } }); });
-        if (CSS.supports("color", "light-dark(white, black)") && $("theme-toggle")) {
-          var now = themeNow(); // the two states other than the current one; after a switch the row of the one just left stays current
-          THEME_ROWS.forEach(function (x) { if (x[0] !== now) out.push({ id: "theme-" + x[0], group: "actions", name: x[1], meta: "Theme: " + THEME_NAME[now], keys: [x[2] + " " + THEME_KEYS], stay: true, keep: "theme-" + now, run: function () { setTheme(x[0]); said.textContent = "Theme: " + THEME_NAME[x[0]]; } }); });
-        }
+        SECTIONS.forEach(function (x) { var h = heading(x[1]); out.push({ id: "s-" + x[1], command: "sections", group: "sections", name: x[0], note: "", meta: x[2] !== x[0] ? x[2] : "", keys: [x[1], h], run: function () { jump(x[1]); } }); });
+        ["World"].concat(LIST_REGIONS).forEach(function (r) { var t = regionTally(r); out.push({ id: "r-" + r, command: "regions", group: "regions", name: r, tally: t, keys: [], label: r + ", " + t[0] + " of " + t[1] + " states " + (t[0] === 1 ? "has" : "have") + " an institute", run: function () { region(r); } }); });
+        out = out.concat(common.theme());
         [["aisi.json", "json"], ["jurisdictions.csv", "csv"]].forEach(function (f) { // the full downloads, through their links under Data
           var a = document.querySelector('#downloads a[href="data/' + f[0] + '"]'), t = a && a.querySelector(".dl-title");
-          if (t) out.push({ id: "d-" + f[0], group: "actions", name: "Download " + t.textContent.charAt(0).toLowerCase() + t.textContent.slice(1), meta: f[0], keys: ["download data " + f[1]], run: function () { a.click(); } });
+          if (t) out.push({ id: "d-" + f[0], command: "data-files", group: "actions", name: "Download " + t.textContent.charAt(0).toLowerCase() + t.textContent.slice(1), meta: f[0], keys: ["download data " + f[1]], run: function () { a.click(); } });
         });
-        if ($("cite") && $("cite").textContent.trim()) out.push({ id: "cite", group: "actions", name: "Copy the citation", meta: copied ? "Copied" : "Cite as", keys: ["cite citation reference doi"], stay: true, run: copyCite });
-        return out;
+        return out.concat(common.cite());
       }
       function stateRow(h) {
-        var j = h.j, where = j.kind === "supranational" ? itemName(j) : regionName(j);
-        var note = h.via && h.via.inst ? (h.via.former ? "formerly " + h.via.text : h.via.inst.short_name) : ""; // why an institute's name found its state
-        return { id: "j-" + j.id, group: "states", name: j.name, note: note, meta: where, status: j.status, label: j.name + ", " + LABEL[j.status] + ", " + where + (note ? ", " + note : ""), run: function () { pick(j.id, "search"); } };
-      }
-      function fill(keep) {
-        var text = q.value, s = fold(text.trim()), groups = { states: [], sections: [], regions: [], actions: [] };
-        items().forEach(function (it, n) {
-          var m = s ? matchRank(it.name, [it.note].concat(it.keys).filter(Boolean).map(function (k) { return { text: k }; }), s) : { rank: 0 };
-          if (m) { it.rank = m.rank; it.n = n; groups[it.group].push(it); }
-        });
-        (s ? findStates(text).slice(0, 10) : SEARCHABLE.map(function (x, n) { return { j: x.j, rank: 0, n: n }; })).forEach(function (h) { var r = stateRow(h); r.rank = h.rank; r.n = h.n; groups.states.push(r); });
-        // Empty: Sections and Regions first. Typed: the group with the best match first, ties in this order.
-        var order = s ? ["states", "sections", "regions", "actions"] : ["sections", "regions", "actions", "states"];
-        var best = function (g) { return groups[g].reduce(function (b, r) { return Math.min(b, r.rank); }, 9); };
-        if (s) order = order.map(function (g, n) { return [g, n]; }).sort(function (a, b) { return best(a[0]) - best(b[0]) || a[1] - b[1]; }).map(function (x) { return x[0]; });
-        list.textContent = ""; rows = []; opts = [];
-        order.forEach(function (g) {
-          if (!groups[g].length) return;
-          var wrap = el("div"), label = el("div", "palette-group", GROUPS[g]); label.id = "palette-g-" + g; label.setAttribute("role", "presentation");
-          wrap.setAttribute("role", "group"); wrap.setAttribute("aria-labelledby", label.id); wrap.appendChild(label);
-          groups[g].sort(function (a, b) { return a.rank - b.rank || a.n - b.n; }).forEach(function (it) {
-            var o = el("div", "palette-option"); o.id = "palette-" + rows.length; o.setAttribute("role", "option"); o.dataset.n = rows.length; o.dataset.row = it.id; // the row's destination, for the gate
-            if (it.status) { var sw = statusSwatch(it.status); sw.setAttribute("aria-hidden", "true"); o.appendChild(sw); }
-            var name = el("span", "sname", it.name); if (it.note) { name.appendChild(document.createTextNode(" ")); name.appendChild(el("span", "pnote", it.note)); } o.appendChild(name);
-            if (it.tally) { var c = el("span", "small"), es = statusSwatch("established"); es.setAttribute("aria-hidden", "true"); c.appendChild(es); c.appendChild(document.createTextNode(it.tally[0] + " of " + it.tally[1])); o.appendChild(c); }
-            else if (it.meta) o.appendChild(el("span", "small", it.meta));
-            if (it.label) o.setAttribute("aria-label", it.label);
-            wrap.appendChild(o); rows.push(it); opts.push(o);
-          });
-          list.appendChild(wrap);
-        });
-        act = rows.length ? 0 : -1;
-        if (keep) rows.forEach(function (r, n) { if (r.id === keep) act = n; });
-        empty.hidden = !!rows.length; empty.textContent = rows.length ? "" : "Nothing matches.";
-        paint(true);
-      }
-      function paint(scroll) {
-        opts.forEach(function (o, n) { o.setAttribute("aria-selected", String(n === act)); });
-        var cur = opts[act];
-        if (!cur) { q.removeAttribute("aria-activedescendant"); return; }
-        q.setAttribute("aria-activedescendant", cur.id);
-        if (!scroll) return;
-        if (cur.previousElementSibling && cur.previousElementSibling.classList.contains("palette-group")) cur.previousElementSibling.scrollIntoView({ block: "nearest" }); // a group's first row brings its label
-        cur.scrollIntoView({ block: "nearest" });
-      }
-      function choose(n) {
-        var it = rows[n]; if (!it) return;
-        if (it.stay) { if (it.keep) q.value = ""; it.run(); fill(it.keep || it.id); return; } // theme and copy: the palette stays, the row says what changed; after a theme switch the full list, on the state just left
-        restore = false; box.close(); it.run();
+        var j = h.j, where = stateWhere(j), note = h.via && h.via.note || ""; // why an institute's name found its state
+        return { id: "j-" + j.id, command: "states", group: "states", name: j.name, note: note, meta: where, status: j.status, label: j.name + ", " + LABEL[j.status] + ", " + where + (note ? ", " + note : ""), rank: h.rank, n: h.n, run: function () { pick(j.id, "search"); } };
       }
       function jump(id) { // as an anchor link does: openTarget lands it and focuses it (principle: Arrival)
         if (!$(id)) return;
@@ -4416,50 +4561,16 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         var tr = tab.getBoundingClientRect(); if (tr.top < barsBottom() || tr.bottom > innerHeight) document.querySelector("section.first").scrollIntoView();
         tab.click(); tab.focus({ preventScroll: true });
       }
-      function copyCite() {
-        var text = $("cite").textContent.trim();
-        function done() { copied = true; said.textContent = "Citation copied"; if (box.open) fill("cite"); }
-        function fallback() { var t = el("textarea"); t.value = text; box.appendChild(t); t.select(); try { if (document.execCommand("copy")) done(); } catch (err) {} t.remove(); q.focus(); }
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
-      }
-      // The empty list is the same at every opening but for the theme rows: built while the browser is idle, and again
-      // after each closing, so opening only shows it (principle: Command palette).
-      var primed = null;
-      function prime() { if (box.open) return; copied = false; q.value = ""; fill(); primed = themeNow(); }
-      function primeIdle() { primed = null; (window.requestIdleCallback || setTimeout)(prime); }
-      function open() {
-        if (box.open) return;
-        opener = document.activeElement; restore = true; copied = false; said.textContent = "";
-        hideTip(); q.value = ""; if (primed !== themeNow()) fill(); else paint(true);
-        primed = null; box.showModal(); q.focus();
-      }
-      q.addEventListener("input", function () { fill(); });
-      q.addEventListener("keydown", function (e) {
-        var n = rows.length;
-        if (e.key === "Tab") { e.preventDefault(); return; } // the field is the dialog's one stop: focus stays in it
-        if (e.isComposing || e.keyCode === 229 || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return; // text selection and input methods keep their keys
-        if (e.key === "ArrowDown" || e.key === "ArrowUp") { if (n) { act = (act + (e.key === "ArrowDown" ? 1 : n - 1)) % n; paint(true); } e.preventDefault(); }
-        else if (e.key === "Home" || e.key === "End") { if (n) { act = e.key === "Home" ? 0 : n - 1; paint(true); } e.preventDefault(); }
-        else if (e.key === "Enter") { if (act >= 0) choose(act); e.preventDefault(); }
+      var palette = installPalette({
+        where: "main",
+        groups: { states: "States and territories", sections: "Sections", regions: "Regions", actions: "Actions" },
+        // Empty: Sections and Regions first. Typed: the group with the best match first, ties in this order.
+        order: function (typed) { return typed ? ["states", "sections", "regions", "actions"] : ["sections", "regions", "actions", "states"]; },
+        rows: function (text, s, common) {
+          return items(common).concat((s ? findStates(text).slice(0, 10) : SEARCHABLE.map(function (x, n) { return { j: x.j, rank: 0, n: n }; })).map(stateRow));
+        }
       });
-      // The pointer highlights the row it moves over (not one the list scrolls under it); a press keeps focus in the field.
-      list.addEventListener("pointermove", function (e) {
-        var o = e.target.closest && e.target.closest('[role="option"]'), at = e.clientX + "," + e.clientY;
-        if (!o || at === pointer) return; pointer = at;
-        if (+o.dataset.n !== act) { act = +o.dataset.n; paint(false); }
-      });
-      list.addEventListener("mousedown", function (e) { e.preventDefault(); });
-      list.addEventListener("click", function (e) { var o = e.target.closest && e.target.closest('[role="option"]'); if (o) choose(+o.dataset.n); });
-      box.addEventListener("click", function (e) { if (e.target === box) box.close(); }); // the backdrop
-      box.addEventListener("close", function () { var back = opener; opener = null; if (restore && back && back.isConnected && back.focus) back.focus({ preventScroll: true }); primeIdle(); });
-      if ($("palette-open")) $("palette-open").addEventListener("click", open);
-      primePalette = primeIdle;
-      // Cmd+K on a Mac, Ctrl+K elsewhere, from anywhere; "/" outside a text field types nothing and opens it too.
-      document.addEventListener("keydown", function (e) {
-        if (e.defaultPrevented || e.altKey) return;
-        if ((e.key === "k" || e.key === "K") && !e.shiftKey && (MAC ? e.metaKey && !e.ctrlKey : e.ctrlKey && !e.metaKey)) { e.preventDefault(); if (box.open) box.close(); else open(); return; }
-        if (e.key === "/" && !e.metaKey && !e.ctrlKey && !box.open && !(e.target.closest && e.target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])'))) { e.preventDefault(); open(); }
-      });
+      if (palette) primePalette = palette.prime;
     })();
 
     drawFirst();

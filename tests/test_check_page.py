@@ -964,6 +964,25 @@ def _fold_html(roles="market-surveillance authority, proposed", det='<span class
     )
 
 
+def test_a_card_leaves_out_the_authority_its_finding_names():
+    data = _fold_data()
+    record = data["jurisdictions"][0]
+    record["related_bodies"][0]["id"], record["related_bodies"][1]["id"] = "b1", "b2"
+    record["summary"] = "No qualifying institute identified. Financial Supervision Commission is proposed as Bulgaria's AI Act market-surveillance authority."
+    finding = '<p>Financial Supervision Commission is proposed as Bulgaria\'s AI Act market-surveillance authority.<span class="cites"><a class="cn" data-source-id="s1">1</a></span></p>'
+    other = '<div class="body-group"><p class="gl">Other bodies</p><ul><li><span class="body-name">INSAIT (Sofia University)<span class="cites"><a class="cn">1</a></span></span></li></ul></div>'
+    card = '<details class="card mini" id="c-bg" data-j="BG"><summary><span class="name">Bulgaria</span></summary>{}</details>'
+    assert check_page.check_nonidentified_folds(card.format(finding + other), data) == []
+    assert any("matches no expected group" in e for e in check_page.check_nonidentified_folds(_fold_html().replace("</summary>", "</summary>" + finding), data))
+    assert any("lead AI Act authority lacks citation marks" in e for e in check_page.check_nonidentified_folds(card.format(finding.replace(' data-source-id="s1"', "") + other), data))
+    # A lead with role claims of its own keeps its entry, as does one the finding does not name.
+    record["claims"] = [{"kind": "function", "body_id": "b1", "text": "It supervises."}]
+    assert not any("matches no expected group" in e for e in check_page.check_nonidentified_folds(_fold_html().replace("</summary>", "</summary>" + finding), data))
+    # A development is the finding (pattern 3): a sentence that happens to name the authority removes no entry.
+    record["claims"] = [{"kind": "development", "act": "the government adopted a plan", "date": "2026-03-05", "text": "says the Financial Supervision Commission is to supervise"}]
+    assert not any("matches no expected group" in e for e in check_page.check_nonidentified_folds(_fold_html().replace("</summary>", "</summary>" + finding), data))
+
+
 def test_nonidentified_folds_pass_and_fail_on_each_rule():
     data = _fold_data()
     assert check_page.check_nonidentified_folds(_fold_html(), data) == []
