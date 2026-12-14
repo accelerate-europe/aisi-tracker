@@ -4051,7 +4051,7 @@
           "designation_basis": "law",
           "kind": "ai_act_authority",
           "id": "related_bodies-d0f364f988eb57f3ae4326d78d0df766",
-          "designation_note": "Article 20(2), Law 132/2025, designated ACN in these roles, effective 10 October 2025. Legislative Decree 179/2026 lists it again as a national market-surveillance authority."
+          "designation_note": "Article 20(2), Law 132/2025, designated ACN in these roles, effective 10 October 2025. The legislative decree of October 2026 lists it again as a national market-surveillance authority."
         },
         {
           "name": "Agenzia per l'Italia digitale (AgID)",
@@ -4071,7 +4071,7 @@
           "designation_basis": "law",
           "kind": "ai_act_authority",
           "id": "related_bodies-86ccb972e5f052fb83f1cd9a4847f890",
-          "designation_note": "Article 20(2), Law 132/2025, designated AgID in this role. Legislative Decree 179/2026, Article 4, names it the national notifying authority again."
+          "designation_note": "Article 20(2), Law 132/2025, designated AgID in this role. Article 4 of the legislative decree of October 2026 names it the national notifying authority again."
         },
         {
           "name": "Banca d'Italia",
@@ -18239,7 +18239,7 @@
     {
       "id": "HT",
       "name": "Haiti",
-      "summary": "No qualifying institute identified. The central bank and the Ministry of Economy and Finance co-organised the first Ayiti AI Summit in June 2025, as Le Nouvelliste reported, where the bank announced an AI Fund. Haiti's delegation to the July 2026 WSIS Forum urged wider adoption of AI solutions.",
+      "summary": "No qualifying institute identified. The central bank and the Ministry of Economy and Finance co-organised the first Ayiti AI Summit in June 2025, as Le Nouvelliste reported, where the bank announced an AI Fund. Haiti's delegation to the July 2026 WSIS Forum urged the adoption of information and communication technologies, in particular AI-based solutions.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -23632,7 +23632,7 @@
       "id": "SY",
       "name": "Syria",
       "institute_id": null,
-      "summary": "No qualifying institute identified. The Ministry of Information held a workshop in Damascus on 30 December 2025 on using AI in the government sector. In June 2026 Syria's first AI conference was held in cooperation with the Ministry of Communications and Technology, as the state news agency SANA reported.",
+      "summary": "No qualifying institute identified. The Ministry of Information held a workshop in Damascus on 30 December 2025 on using AI in the government sector. In June 2026 Syria's first AI conference was held in cooperation with the Ministry of Communications and Technology, as SANA reported.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -25991,7 +25991,7 @@
     {
       "id": "GN",
       "name": "Guinea",
-      "summary": "No qualifying institute identified. Guinea's Ministry in charge of Information and Communication Technologies said on 20 December 2025, as Ecofin Agency reported, that it had validated a national AI roadmap for 2026 to 2035, after a workshop held with UNDP. Its second phase provides for introducing AI solutions into public services.",
+      "summary": "No qualifying institute identified. Guinea's Ministry in charge of Information and Communication Technologies said on 20 December 2025, as Ecofin Agency reported, that it had validated a national AI roadmap for 2026 to 2035, after a workshop held with UNDP. The roadmap's second phase provides for introducing AI solutions into public services.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
