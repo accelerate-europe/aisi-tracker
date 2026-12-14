@@ -31,6 +31,7 @@ PROSE_FIELDS = {
     "language_note",
     "independence_note",
     "governance_note",
+    "why_none",
     "designation_note",
     "access_note",
     "title_en",

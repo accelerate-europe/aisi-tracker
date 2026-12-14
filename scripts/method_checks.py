@@ -574,6 +574,8 @@ def check_method_rules(d: dict, *, authored: dict | None = None) -> list[str]:
             not governance or not check.get("governance_note", "").strip()
         ):
             errors.append(f"{record['id']}: governance sources and note must occur together")
+        if "why_none" in check and ("jurisdiction_id" in record or record.get("institute_id")):
+            errors.append(f"{record['id']}: check.why_none belongs to a jurisdiction without an institute record")
         for sid in governance:
             if sid not in record["source_ids"] or sources.get(sid, {}).get("type") != "primary":
                 errors.append(f"{record['id']}: governance evidence must be a cited primary source: {sid}")

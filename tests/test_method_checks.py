@@ -541,6 +541,18 @@ def test_governance_metadata_validated_even_on_low_records(dataset, fault):
     assert any("governance" in e for e in check_method_rules(d))
 
 
+def test_why_none_belongs_to_a_jurisdiction_without_an_institute_record(dataset):
+    d = strict_dataset(dataset)
+    j = next(j for j in d["jurisdictions"] if j.get("institute_id"))
+    j["check"]["why_none"] = "We found no body tasked with testing AI models."
+    assert any("why_none belongs" in e for e in check_method_rules(d))
+    j["check"].pop("why_none")
+    d["institutes"][0]["check"]["why_none"] = "We found no body tasked with testing AI models."
+    assert any("why_none belongs" in e for e in check_method_rules(d))
+    d["institutes"][0]["check"].pop("why_none")
+    assert not any("why_none" in e for e in check_method_rules(d))
+
+
 def test_fiscal_profile_without_annual_amount_and_invalid_ranges(dataset):
     d = strict_dataset(dataset)
     f = d["institutes"][0]["funding"][0]
