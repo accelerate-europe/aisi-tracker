@@ -65,6 +65,9 @@ def test_funding_datapackage_preserves_numeric_eur_and_method_description(datase
     ([event("related_body_planned", "2026-08-11")], ("none_identified", None)),
     ([event("parliament_step", "2026-12-10")], ("none_identified", None)),
     ([event("exploration_started"), event("parliament_step", "2026-12-10", "step")], ("exploring", "2024")),
+    # An enacted budget that the owner rules a commitment is a government event with the existing codes: the step in
+    # parliament before it stays without effect, and the instrument does not decide the status.
+    ([event("parliament_step", "2026-12-10", "step"), {**event("commitment", "2026-12-15", "act"), "instrument": "budget_act"}], ("planned", "2026-12-15")),
     ([event("launched"), event("first_output", eid="output")], ("none_identified", None)),
     ([event("exploration_started")], ("exploring", "2024")),
     ([event("proposed")], ("proposed", "2024")),

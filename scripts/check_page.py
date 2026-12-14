@@ -2091,8 +2091,9 @@ def check_source_alignment(html: str, data: dict) -> list[str]:
                 compared += 1
                 cell = table.select_one(f'[data-col="{column}"]')
                 errors.extend(zero_match_errors("source_alignment", f'{jid} #world-rows [data-col="{column}"]', int(cell is not None)))
-                # The card-only activity sentence has its own evidence, checked by the activity-line content family.
-                card_ids = [a.get("data-source-id") for a in row.select(".cn") if not a.find_parent(class_="activity-line")]
+                # The card-only activity sentence has its own evidence, checked by the activity-line content family;
+                # the status note under the Status value has its own sources too (status_note_fault).
+                card_ids = [a.get("data-source-id") for a in row.select(".cn") if not a.find_parent(class_=["activity-line", "status-note"])]
                 if column == "since" and row.select_one(".qualifiers"):
                     # Only the dated announcement's extra sources may differ (dataset.method/intervals).
                     jurisdiction = next((j for j in data["jurisdictions"] if j["id"] == jid), None)
@@ -2636,7 +2637,7 @@ def check_interval_output(html: str, data: dict, hand_worked: dict | None = None
             wanted = set(j.get("citations", {}).get("since", [])) | {
                 sid for n in counted for sid in j["timeline"][n].get("citations", {}).get("date", [])
             }
-            if {a.get("data-source-id") for a in status.select(".cn") if not a.find_parent(class_="activity-line")} != wanted:
+            if {a.get("data-source-id") for a in status.select(".cn") if not a.find_parent(class_=["activity-line", "status-note"])} != wanted:
                 errors.append(f"{j['id']}: Status citations do not cover the announcement and establishment")
         activity = rows.get(CARD_TRACKS["Evaluation work"])
         errors.extend(zero_match_errors("interval_output", f'{j["id"]} .row[data-track="{CARD_TRACKS["Evaluation work"]}"]', int(activity is not None), institute is not None and j["status"] == "established"))
@@ -4432,7 +4433,7 @@ def check_news(soup, data: dict) -> list[str]:
             for cites in text.select(".cites, .status-unchanged"):  # the qualifier has its own check (check_parliament_steps)
                 cites.decompose()
             # Dates in our prose are joined by no-break spaces (prose(), sweep finding 13): compared word by word.
-            parts = [item.get_text().replace("\u00a0", " ") for item in text.select(':scope > .meta-item')]
+            parts = [item.get_text().replace("\u00a0", " ").rstrip() for item in text.select(':scope > .meta-item')]  # a qualifier taken out leaves its space
             fallback_events = [(part, event) for part, event in zip(parts, group["timeline"]) if "news" not in event]
             errors += first_output_part_errors([part for part, _ in fallback_events], [event for _, event in fallback_events], data, group["jurisdiction"])
             if parts != [page_currency(line) for line in group["texts"]]:
@@ -9151,6 +9152,7 @@ def status_note_fault(scope, record: dict, where: str) -> str | None:
     """A record's status note is drawn once in the scope, word for word and within its length; a record without one has none."""
     note = record.get("status_note")
     found = [copy.copy(node) for node in scope.select(".status-note")] if scope is not None else []
+    cited = [{a.get("data-source-id") for a in node.select(".cn")} for node in found]
     for node in found:
         for mark in node.select(".cites"):
             mark.decompose()
@@ -9158,6 +9160,8 @@ def status_note_fault(scope, record: dict, where: str) -> str | None:
         return f"{where} shows a status note the record does not have" if found else None
     if len(found) != 1 or " ".join(found[0].get_text().split()) != " ".join(page_currency(note).split()):
         return f"{where} must show the record's status note once, under the status"
+    if cited != [set(record["status_note_source_ids"])]:
+        return f"{where} must cite the status note's own sources ({sorted(record['status_note_source_ids'])})"
     if len(note.split()) > STATUS_NOTE_WORDS:
         return f"the status note has {len(note.split())} words, over the limit of {STATUS_NOTE_WORDS}"
     return None
@@ -9189,7 +9193,12 @@ def parliament_step_faults(soup, data: dict) -> list[str]:
     faults = []
     for row in soup.select(".development-row"):
         want = sum((row.get("data-j"), event) in steps for event in row.get("data-events", "").split())
-        marks = [" ".join(node.get_text().split()) for node in row.select(".status-unchanged")]
+        marks = []
+        for node in row.select(".status-unchanged"):
+            node = copy.copy(node)
+            for cites in node.select(".cites"):  # the citation glue keeps the line's marker with the qualifier's last word
+                cites.decompose()
+            marks.append(" ".join(node.get_text().split()))
         if marks != ["status unchanged"] * want:
             faults.append(f"{row.get('data-j')} {row.get('data-events')}: a parliament step's line ends with the muted qualifier 'status unchanged', and only such a line (found {marks}, expected {want})")
     return faults

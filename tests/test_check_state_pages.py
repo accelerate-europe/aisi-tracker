@@ -161,6 +161,8 @@ def test_a_parliament_step_line_says_the_status_is_unchanged(built_state):
     row = '<li class="development-row" data-j="GB" data-events="{}"><p>House adopts an amendment.{}</p></li>'
     mark = ' <span class="small qualifiers status-unchanged">status unchanged</span>'
     assert check_page.check_parliament_steps(row.format("step", mark) + row.format("plan", ""), data) == []
+    glued = mark.replace("unchanged<", '<span class="cite-glue">unchanged<span class="cites"><a class="cn">12</a></span></span><')
+    assert check_page.check_parliament_steps(row.format("step", glued), data) == []  # as saved: the marker sits with the last word
     assert len(check_page.check_parliament_steps(row.format("step", ""), data)) == 1  # the step's line lacks it
     assert len(check_page.check_parliament_steps(row.format("plan", mark), data)) == 1  # another line carries it
     assert len(check_page.check_parliament_steps(row.format("step", mark.replace("unchanged<", "the same<")), data)) == 1
@@ -171,7 +173,7 @@ def test_a_status_note_is_drawn_wherever_it_is_set(built_state):
     note = "Parliament has voted funds; the cabinet has not decided."
     data["jurisdictions"][0].update(status_note=note, status_note_source_ids=["one"])
     assert any("status note" in e for e in check_page.check_state_pages(dist, data))
-    drawn = f'<p class="small status-note">{note}<sup class="cites">1</sup></p>'
+    drawn = f'<p class="small status-note">{note}<sup class="cites"><a class="cn" data-source-id="one">1</a></sup></p>'
     path.write_text(path.read_text(encoding="utf-8").replace('<div class="state-key">', drawn + '<div class="state-key">'), encoding="utf-8")
     assert not any("status note" in e for e in check_page.check_state_pages(dist, data))
     again = path.read_text(encoding="utf-8").replace("<main", drawn + "<main", 1)
@@ -181,6 +183,7 @@ def test_a_status_note_is_drawn_wherever_it_is_set(built_state):
     card = f'<article id="c-gb"><div class="row"><div class="k">Status</div><div class="v">Established</div>{drawn}</div></article>'
     assert check_page.check_status_notes(card, data) == []
     assert check_page.check_status_notes(card.replace(drawn, ""), data) == ["GB: the card must show the record's status note once, under the status"]
+    assert check_page.check_status_notes(card.replace('data-source-id="one"', 'data-source-id="other"'), data) == ["GB: the card must cite the status note's own sources (['one'])"]
     data["jurisdictions"][0]["status_note"] = " ".join(["word"] * 31)
     assert any("over the limit" in e for e in check_page.check_status_notes(card.replace(note, data["jurisdictions"][0]["status_note"]), data))
     del data["jurisdictions"][0]["status_note"]
