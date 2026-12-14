@@ -129,7 +129,7 @@ def test_state_page_check_date_wording(built_state, before, after):
 
 @pytest.mark.parametrize("answer, passes", [
     ("", False),
-    ('<p class="running-text why-fallback">We found no body in the United Kingdom tasked with testing AI models.</p>', True),
+    ('<p class="running-text why-fallback">We found no body in the United Kingdom tasked with testing advanced AI models.</p>', True),
     ('<p class="running-text why-none">A written reason.<sup class="cites">1</sup></p>', False),  # the record has no written reason
     ('<p class="running-text why-fallback">We found no body.</p><div class="body-group closest">Closest body</div>', False),
 ])

@@ -3414,7 +3414,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     publications: ["Publications", "Publications"], bodies: ["Related bodies", "Related bodies"], background: ["Partners and background", "Partners"], sources: ["Sources", "Sources"] };
   // Owner copy (13 Dec 2026): what the tracker counts, the line under AI Act authorities, and why a closest body is not an institute, by its recorded gap.
   var STATE_WORDS = { counts: "What the tracker counts", decide: "How we decide", authorities: "Named to enforce the EU AI Act; that role alone does not count as an AI security institute.", testing: "Testing", access: "Model access", note: "Note on this record", background: "Background",
-    none: "We found no body in {state} tasked with testing AI models or named as its AI safety or AI security institute.", done: "What the government has done" };
+    none: "We found no body in {state} tasked with testing advanced AI models or named as its AI safety or AI security institute.", done: "What we found" };
   // A state's name after "in": a plural or descriptive name takes "the" ("in the Philippines"), and one that carries its article keeps it in lower case.
   function inState(name) { return /^The /.test(name) ? "the " + name.slice(4) : /(?:Republic|Islands|Emirates|Kingdom|States|Union|Philippines|Maldives|Comoros|Seychelles|Netherlands)\b/.test(name) ? "the " + name : name; }
   var CLOSEST_REASON = { designation: "Published sources describe qualifying work, but no government text about it is on record, so it is not counted as an institute.",

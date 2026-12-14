@@ -569,10 +569,10 @@ def test_status_note_length_and_sources(dataset):
 def test_why_none_belongs_to_a_jurisdiction_without_an_institute_record(dataset):
     d = strict_dataset(dataset)
     j = next(j for j in d["jurisdictions"] if j.get("institute_id"))
-    j["check"]["why_none"] = "We found no body tasked with testing AI models."
+    j["check"]["why_none"] = "We found no body tasked with testing advanced AI models."
     assert any("why_none belongs" in e for e in check_method_rules(d))
     j["check"].pop("why_none")
-    d["institutes"][0]["check"]["why_none"] = "We found no body tasked with testing AI models."
+    d["institutes"][0]["check"]["why_none"] = "We found no body tasked with testing advanced AI models."
     assert any("why_none belongs" in e for e in check_method_rules(d))
     d["institutes"][0]["check"].pop("why_none")
     assert not any("why_none" in e for e in check_method_rules(d))
