@@ -65,7 +65,7 @@ NON_DISPLAY_FIELDS = {
     "m49": "Statistical code for downloads and the API.",
     "citations": "Generated evidence bindings; the page draws citation markers.",
     "display": "Generated for the page from the fields above; its own fields are not checked one by one.",
-    "check": "Review bookkeeping; the page draws only its last_checked date, that date's basis and the method.",
+    "check": "Review bookkeeping; the page draws only its last_checked date, that date's basis, the method and, on a state's page, why_none.",
     "page": "The state page's own address, for links from other sites and agents; the page links to it by its path.",
     **DOWNLOAD_ONLY_FIELDS,
     "dataset.method_summary_status": "Release bookkeeping: pending reader copy, read by the release checks.",
@@ -1522,7 +1522,7 @@ def derive_display(published_data):
 
 # "check" lists what a record's check keeps; functions carries the coding date the Functions note prints. "top" lists
 # the top-level keys left out, and "changelog" what each entry of dataset.display.changelog and latest_change loses.
-PAGE_DATA_DROPPED = {"check": ("last_checked", "last_checked_basis", "method", "functions"), "sources": ("snapshot", "access_note"), "records": (),
+PAGE_DATA_DROPPED = {"check": ("last_checked", "last_checked_basis", "method", "functions", "why_none"), "sources": ("snapshot", "access_note"), "records": (),
                      "top": ("changelog",), "changelog": ("changes",)}
 
 
@@ -1533,7 +1533,7 @@ def has_card(j: dict) -> bool:
 
 def page_data(published: dict, build_mark: str | None = None) -> str:
     """data/page.json, what the page script loads: aisi.json without the fields it never reads (a state's or an
-    institute's research log in check, except last_checked, last_checked_basis, method and functions; a source's private-copy metadata,
+    institute's research log in check, except last_checked, last_checked_basis, method, functions and why_none with its governance_source_ids; a source's private-copy metadata,
     snapshot and access_note; the top-level changelog, which dataset.display.changelog repeats newest first, and each
     entry's changes there and in latest_change, as Version history shows the version, date and summary only),
     minified. Functions, closest-body activity, claims and excerpt anchors stay for
@@ -1556,6 +1556,8 @@ def page_data(published: dict, build_mark: str | None = None) -> str:
         kept = {k: v for k, v in record.items() if k not in PAGE_DATA_DROPPED["records"]}
         if "check" in record:
             kept["check"] = {k: record["check"][k] for k in keep if k in record["check"]}
+            if "why_none" in kept["check"]:  # the reason is cited to the governance sources it rests on
+                kept["check"]["governance_source_ids"] = record["check"]["governance_source_ids"]
         return kept
 
     if "institutes" in published:

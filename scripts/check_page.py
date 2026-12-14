@@ -15229,6 +15229,23 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         def problem(message):
             page_errors.append(f"{name}: {message}")
 
+        # Owner, 14 Dec 2026: every None identified page answers why none is recorded, with the record's written reason
+        # alone, or its closest body, or else the generated sentence.
+        if record["status"] == "none_identified":
+            why = soup.select_one("main #why")
+            given = copy.copy(why.select_one("p.why-none")) if why else None
+            for mark in given.select(".cites") if given else []:
+                mark.decompose()
+            reason = record["check"].get("why_none")
+            if why is None:
+                problem("a None identified page needs its Why none is recorded section")
+            elif reason and (given is None or " ".join(given.get_text().split()) != " ".join(page_currency(reason).split()) or why.select_one(".why-fallback, .state-done, .closest")):
+                problem("Why none is recorded must give the record's written reason (check.why_none), alone")
+            elif not reason and (given is not None or bool(why.select_one(".closest")) == bool(why.select_one("p.why-fallback"))):
+                problem("Why none is recorded must answer with the closest body or the generated sentence, not both and not neither")
+            elif not reason and bool(record.get("closest_body")) != bool(why.select_one(".closest")):
+                problem("Why none is recorded must show the record's closest body, and only where it has one")
+
         def target(href):
             parts = urlsplit(href or "")
             if parts.scheme or parts.netloc or not href:

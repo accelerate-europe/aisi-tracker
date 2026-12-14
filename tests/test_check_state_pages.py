@@ -117,6 +117,23 @@ def test_state_page_check_date_wording(built_state, before, after):
     assert bool(check_page.check_state_pages(dist, data)) == ("The date on which" not in after)
 
 
+@pytest.mark.parametrize("answer, passes", [
+    ("", False),
+    ('<p class="running-text why-fallback">We found no body in the United Kingdom tasked with testing AI models.</p>', True),
+    ('<p class="running-text why-none">A written reason.<sup class="cites">1</sup></p>', False),  # the record has no written reason
+    ('<p class="running-text why-fallback">We found no body.</p><div class="body-group closest">Closest body</div>', False),
+])
+def test_a_none_identified_page_answers_why(built_state, answer, passes):
+    dist, data, path = built_state
+    data["jurisdictions"][0].update(status="none_identified")
+    section = f'<section class="state-section" id="why"><h2>Why none is recorded</h2>{answer}</section>' if answer else ""
+    path.write_text(path.read_text(encoding="utf-8").replace('<section class="state-section" id="sources">', section + '<section class="state-section" id="sources">'), encoding="utf-8")
+    assert any("Why none" in e for e in check_page.check_state_pages(dist, data)) is not passes
+    if answer and "why-none" in answer:
+        data["jurisdictions"][0]["check"]["why_none"] = "A written reason."
+        assert not any("Why none" in e for e in check_page.check_state_pages(dist, data))
+
+
 def test_state_page_broad_search_has_its_own_label(built_state):
     dist, data, path = built_state
     data["jurisdictions"][0]["check"].update(method="broad_search", last_checked_basis="recorded_full_check")

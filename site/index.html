@@ -1431,6 +1431,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   function checkTerm(check) { return term(checkLabel(check), check.method === "broad_search" ? CHECK_WORDS.broad_tip : check.last_checked_basis === "recorded_full_check" ? CHECK_WORDS.recorded : CHECK_WORDS.bound); }
   // The label, as the term its tip defines, then whatever follows it (a date, or a generated note's own words).
   function checkLine(node, check, rest) { node.appendChild(checkTerm(check)); node.appendChild(document.createTextNode(rest === undefined ? ": " : rest)); return node; }
+  // A note's opening paragraph: where it is the check line, its label is the term.
+  function checkPara(text, check) { var label = checkLabel(check) + ": "; return text.indexOf(label) ? el("p", "running-text", prose(text)) : checkLine(el("p", "running-text"), check, prose(text.slice(label.length - 2))); }
   var HOW_SHOWN = 3; // Generated notes order: full check, next check when shown, searches newest first (authored order for ties); only earlier searches fold. The gate holds this limit.
   // Status definitions, short: the map legend shows each once, the full text is in Method.
   var SHORT = { established: "Created or designated by government.", planned: "Adopted by government, not yet created.", proposed: "Formally proposed, approval pending.", exploring: "Being studied or drafted, or recommended by an advisory commission.", none_identified: "No decision, plan, proposal or study found." };
@@ -2373,7 +2375,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     return line;
   }
   // A None identified state's finding opens with its status in words; wherever the status shows beside it, the finding starts with what was found (rule: nothing restates its context). A generated finding carries its scope ("identified as of October 2026.").
-  function findingText(j) { var t = j.status === "none_identified" ? j.summary.replace(/^(?:No qualifying (?:national )?(?:government )?(?:institute|designation)(?: or commitment)? (?:identified|confirmed)[.;]|No qualifying institute identified as of (?:January|February|March|April|May|June|July|August|September|October|November|December) \d{4}\.)\s*/, "") : j.summary; t = t || j.summary; return t.charAt(0).toUpperCase() + t.slice(1); }
+  var NONE_OPENING = /^(?:No qualifying (?:national )?(?:government )?(?:institute|designation)(?: or commitment)? (?:identified|confirmed)[.;]|No qualifying institute identified as of (?:January|February|March|April|May|June|July|August|September|October|November|December) \d{4}\.)\s*/;
+  function findingText(j) { var t = j.status === "none_identified" ? j.summary.replace(NONE_OPENING, "") : j.summary; t = t || j.summary; return t.charAt(0).toUpperCase() + t.slice(1); }
   function asOf(day, lead) {
     // The date a figure holds for, in brackets after its lead phrase, if any; only the phrase's last word stays on the date's line, so a long phrase wraps at narrow widths.
     var words = lead ? lead.split(" ") : [], last = words.pop(), span = el("span", "date-text", (last ? last + " " : "") + "(");
@@ -2734,10 +2737,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var generated = (j.notes || "").split(/\n\s*\n/).map(function (text) { return text.trim(); }).filter(Boolean);
       if (!generated.length) return null;
       var block = el("div", "how"); block.appendChild(el("p", "gl", HOW_WORDS.title));
-      generated.slice(0, HOW_SHOWN).forEach(function (text, n) {
-        var label = checkLabel(j.check) + ": ";
-        block.appendChild(n || text.indexOf(label) ? el("p", "running-text", prose(text)) : checkLine(el("p", "running-text"), j.check, prose(text.slice(label.length - 2))));
-      });
+      generated.slice(0, HOW_SHOWN).forEach(function (text, n) { block.appendChild(n ? el("p", "running-text", prose(text)) : checkPara(text, j.check)); });
       if (generated.length > HOW_SHOWN) {
         var earlier = el("details", "more quiet how-earlier");
         earlier.appendChild(el("summary", null, HOW_WORDS.earlier(generated.length - HOW_SHOWN)));
@@ -2754,7 +2754,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (langs) paragraphs.unshift("Searched in " + langs + ".");
     if (!paragraphs.length) return null;
     var box = el("div", "how"); box.appendChild(el("p", "gl", "How we checked"));
-    paragraphs.forEach(function (text) { box.appendChild(el("p", "running-text", prose(text))); });
+    paragraphs.forEach(function (text, n) { box.appendChild(n ? el("p", "running-text", prose(text)) : checkPara(text, j.check)); });
     box.lastElementChild.appendChild(cite(fieldCitations(j, ["notes"])));
     return box;
   }
@@ -3145,7 +3145,9 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var rest = summary; // the open summary keeps only the name; the complete finding appears once beneath it
     foldClose(card);
     var order = SOURCE_ORDERS[j.id] = [], roles = {}, cite = citations(S, order, roles);
-    if ("claims" in j) migratedFinding(card, j, rest, cite);
+    // A state's page answers "why none" with the record's written reason where it has one, cited to the sources it rests on (owner, 14 Dec 2026).
+    if (STATE_PAGES && j.check.why_none) { card.appendChild(el("p", "running-text why-none", prose(j.check.why_none))); citeTarget(card.lastElementChild).appendChild(cite(j.check.governance_source_ids)); }
+    else if ("claims" in j) migratedFinding(card, j, rest, cite);
     else { card.appendChild(el("p", "running-text", prose(rest))); citeTarget(card.lastElementChild).appendChild(cite(fieldCitations(j, ["finding"]))); }
     // The state's own page: the first thing under the finding, so it shows as soon as the card is open (owner, 13 Dec 2026); the head is the fold's control and carries no link.
     if (!STATE_PAGES) { var page = el("a", "standalone", "Open page"); page.href = j.page_path; page.setAttribute("aria-label", "Open page for " + j.name); card.appendChild(el("p", "card-page")).appendChild(page); }
@@ -3182,7 +3184,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   var STATE_SECTIONS = { why: ["Why none is recorded", "Why none"], does: ["What it does", "What it does"], funding: ["Funding and staff", "Funding"], developments: ["Developments and agreements", "Developments"],
     publications: ["Publications", "Publications"], bodies: ["Related bodies", "Related bodies"], background: ["Partners and background", "Partners"], sources: ["Sources", "Sources"] };
   // Owner copy (13 Dec 2026): what the tracker counts, the line under AI Act authorities, and why a closest body is not an institute, by its recorded gap.
-  var STATE_WORDS = { counts: "What the tracker counts", decide: "How we decide", authorities: "Named to enforce the EU AI Act; that role alone does not count as an AI security institute.", testing: "Testing", access: "Model access", note: "Note on this record", background: "Background" };
+  var STATE_WORDS = { counts: "What the tracker counts", decide: "How we decide", authorities: "Named to enforce the EU AI Act; that role alone does not count as an AI security institute.", testing: "Testing", access: "Model access", note: "Note on this record", background: "Background",
+    none: "We found no body in {state} tasked with testing AI models or named as its AI safety or AI security institute.", done: "What the government has done" };
+  // A state's name after "in": a plural or descriptive name takes "the" ("in the Philippines"), and one that carries its article keeps it in lower case.
+  function inState(name) { return /^The /.test(name) ? "the " + name.slice(4) : /(?:Republic|Islands|Emirates|Kingdom|States|Union|Philippines|Maldives|Comoros|Seychelles|Netherlands)\b/.test(name) ? "the " + name : name; }
   var CLOSEST_REASON = { designation: "Published sources describe qualifying work, but no government text about it is on record, so it is not counted as an institute.",
     remit: "A government text names it but gives it no qualifying role, so it is not counted as an institute." };
   // One institute's functions as a list by group: each function found with its status and its entries, then the ones not found in one muted run.
@@ -3317,14 +3322,24 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     // the closest body with why it is not an institute; and what the tracker counts, in the definition's own words.
     var finding = card.querySelectorAll(":scope > p.running-text, :scope > .claim");
     // A state with a status of its own and no institute record yet (Exploring, say) has a finding that is not a "why none": it answers under the status.
-    if (finding.length && j.status === "none_identified") {
+    if (j.status === "none_identified") {
       var why = box("card mini state-why"), closest = card.querySelector(":scope > .body-group.closest");
-      why.append.apply(why, Array.from(finding));
+      // Every such page answers why (owner, 14 Dec 2026): the record's written reason, or its closest body, or else one generated
+      // sentence, with the finding under it as what the government has done.
+      var bare = function (p) { var said = p.textContent.replace(/\u00a0/g, " "); return NONE_OPENING.test(said) && !said.replace(NONE_OPENING, "").replace(/[\d,\s]/g, ""); }; // its citation numbers aside
+      var given = card.querySelector(":scope > p.why-none");
+      if (given) closest = null; // the written reason is the one answer; a closest body then stays with the related bodies
+      if (given || closest) why.append.apply(why, Array.from(finding));
+      else {
+        why.appendChild(el("p", "running-text why-fallback", STATE_WORDS.none.replace("{state}", inState(j.name))));
+        // A finding that only says none was identified adds nothing to the sentence above it.
+        if (finding.length && !(finding.length === 1 && bare(finding[0]))) { var done = el("div", "body-group state-done"); done.appendChild(el("p", "gl", STATE_WORDS.done)); done.append.apply(done, Array.from(finding)); why.appendChild(done); }
+      }
       if (closest) {
         // The finding may already name the body ("Closest body: ..."): then its label is not said twice, and an item with nothing but the name is gone.
         [].forEach.call(closest.querySelectorAll(":scope > ul > li"), function (li) { if (!li.childNodes.length) li.remove(); });
         var names = closest.querySelector(":scope > ul"); if (names && !names.children.length) names.remove();
-        if (/^Closest body:/.test(finding[0].textContent)) closest.querySelector(":scope > p.gl").remove();
+        if (finding.length && /^Closest body:/.test(finding[0].textContent)) closest.querySelector(":scope > p.gl").remove();
         why.appendChild(closest);
       }
       var counts = el("div", "body-group state-counts"), definition = el("p", "running-text", m.definition_short + " "), decide = el("a", null, STATE_WORDS.decide);
@@ -4596,7 +4611,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         rows: "Rows: by the year the institute's current status began, oldest first.",
         summary: "Most common: {functions}.", summary_first: "{function} ({count} of {total} institutes)", summary_next: "{function} ({count})", summary_tied: "{functions} ({count} of {total} institutes each)",
         how_title: "How this is coded",
-        how: "We read each institute's founding, legal and plan texts and its own published work, and recorded a function only where a quote meets that function's test. {active}: a public text reports the institute doing it. {assigned}: a government text gives it the function. Last searched for every function: {date}. Each institute's values are in functions.csv and claims.csv under {data}.",
+        how: "We read each institute's founding, legal and plan texts and its own published work, and recorded a function only where a quote meets that function's test. {active}: a public text reports the institute doing it. {assigned}: a government text gives it the function. Every function last searched for: {date}; entries found in later reading are added as they are read. Each institute's values are in functions.csv and claims.csv under {data}.",
         since: "'Since' after active is the date of the oldest published text in which we found this work. We leave the date out when we know of older work that we have not added yet.",
         data: "Data", caption: "Functions by institute", institute: "Institute", scroll_hint: "Scroll sideways for more columns →",
         established: "Established", not_found: FN_NAMES.not_found, blank_legend: "Blank: not found in public texts, which may not cover all of an institute's work", not_coded: FN_NAMES.not_coded,
