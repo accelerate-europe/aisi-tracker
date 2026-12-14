@@ -1685,6 +1685,8 @@ def check_crawl_files(dist: Path) -> list[str]:
     locs = [loc.text or "" for loc in root.iter(f"{ns}loc")]
     site = min(locs, key=len) if locs else ""
     pages = {"" if p == dist / "index.html" else p.relative_to(dist).as_posix().removesuffix("index.html") for p in dist.rglob("*.html")} - {"404.html"}
+    if not state_pages_listed():  # unlisted state pages are built but stay out of the sitemap (state_page_listing_errors)
+        pages = {page for page in pages if not is_state_page(page)}
     listed = [loc[len(site):] for loc in locs if loc.startswith(site)]
     if not site.endswith("/") or len(listed) != len(locs) or sorted(listed) != sorted(pages):
         errors.append(f"sitemap.xml: expected the HTML pages {sorted(pages)} except 404.html once under one address, got {sorted(locs)}")
