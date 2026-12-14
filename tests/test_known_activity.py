@@ -1,4 +1,4 @@
-"""Known activity uses reviewed decisions, not broad catalogue type guesses."""
+"""Evaluation work uses reviewed decisions, not broad catalogue type guesses."""
 
 import copy
 import json

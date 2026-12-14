@@ -1,5 +1,5 @@
 {
-  "about": "Hand-worked credit sources for each institute's earliest credited outputs, read from the source excerpts, never from the export's citations. scripts/check_page.py checks the page's Known activity and first-output citations against them; an output the page credits with no entry here fails the gate with its key. Edit with the DATA change that adds or changes such an output; the reviewer checks each entry against its source.",
+  "about": "Hand-worked credit sources for each institute's earliest credited outputs, read from the source excerpts, never from the export's citations. scripts/check_page.py checks the page's Evaluation work and first-output citations against them; an output the page credits with no entry here fails the gate with its key. Edit with the DATA change that adds or changes such an output; the reviewer checks each entry against its source.",
   "activity": [
     {
       "institute_id": "gb-aisi",

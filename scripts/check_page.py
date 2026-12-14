@@ -1481,7 +1481,7 @@ def check_origins(browser, base_url: str, dist: Path) -> list[str]:
 
 
 # Structural card field identities, independent of reader-facing labels.
-CARD_TRACKS = {"Institute": "2", "Status": "3", "Form": "4", "Head": "5", "Reports to": "6", "Partners": "7", "Mandate": "8", "Budget": "9", "Staff": "10", "Known activity": "11", "Related funding": "12", "Facts": "13"}
+CARD_TRACKS = {"Institute": "2", "Status": "3", "Form": "4", "Head": "5", "Reports to": "6", "Partners": "7", "Mandate": "8", "Budget": "9", "Staff": "10", "Evaluation work": "11", "Related funding": "12", "Facts": "13"}
 CITED_COLUMNS = ("inst", "since", "op", "budget", "staff", "net")  # Region and status: reference data and derived status
 NOTHING_FOUND = "None found yet"
 
@@ -1502,7 +1502,7 @@ def uncited_values(soup) -> list[str]:
         if not label or not value or (row.get("data-track") == CARD_TRACKS["Institute"] and value.select_one("a[href^='http']")):
             continue
         name = label.get_text(strip=True)
-        # A Known activity value lists each kind found with its own citations.
+        # An Evaluation work value lists each kind found with its own citations.
         parts = value.select(".activity-kind") or [value]
         for part in parts:
             if bare(part):
@@ -1909,7 +1909,7 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 NOT_APPLICABLE = "Not applicable"  # dataset.method/leadership: no institute exists.
 OPERATING_CAVEAT = "not evidence of inactivity"
-ACTIVITY_SINCE_DEFINITION = "earliest known item of that kind"  # the Known activity tooltip defines "since"
+ACTIVITY_SINCE_DEFINITION = "earliest known item of that kind"  # the Evaluation work tooltip defines "since"
 
 
 def structural_mark_ok(mark) -> bool:
@@ -1949,7 +1949,7 @@ def card_source_orders(soup, data) -> dict:
     """Each record's source numbering as the page shows it: its card's source list.
 
     The page numbers a record's sources in the record's own citation order (site/index.html SOURCE_ORDERS), not the
-    dataset's catalogue order; every citation group of that record (card rows, developments, Known activity) reads its
+    dataset's catalogue order; every citation group of that record (card rows, developments, Evaluation work) reads its
     numerals in that order. Records without a card follow the page's own fallback: the jurisdiction's source links,
     then its institute's, each in catalogue order, first occurrence kept.
     """
@@ -2081,7 +2081,7 @@ def check_source_alignment(html: str, data: dict) -> list[str]:
                 "Status": "since",
                 "Budget": "budget",
                 "Staff": "staff",
-                "Known activity": "op",
+                "Evaluation work": "op",
             }
             compared = 0
             for row in rows:
@@ -2475,7 +2475,7 @@ def prose(node) -> str:
 
 
 def operating_lines(node) -> list[str]:
-    """Rendered lines of a Known activity value: per kind, its value line, its since line and any interval line; else the whole value."""
+    """Rendered lines of an Evaluation work value: per kind, its value line, its since line and any interval line; else the whole value."""
     kinds = node.select(".activity-kind")
     if not kinds:
         return [prose(node)]
@@ -2489,7 +2489,7 @@ def operating_lines(node) -> list[str]:
 
 # Intervals between milestones: an oracle written separately from scripts/published.py and
 # scripts/display.py, reading the timeline and output catalogue, never the exported intervals.
-INTERVAL_CAVEAT = "not a measure of speed or quality"  # Known activity tooltip
+INTERVAL_CAVEAT = "not a measure of speed or quality"  # Evaluation work tooltip
 STATUS_INTERVAL_CAVEAT = "It does not measure speed or quality"  # Status since interval tooltip (owner copy, 23 Oct)
 INTERVAL_MONTH = 30.4375
 # Hand-worked card wording for the real records (Status qualifier "Announced <date>, <interval> earlier", owner 1.0.3; "on" dropped 4 Dec 2026) at as_of 2026-10-20 (day counts worked in
@@ -2538,7 +2538,7 @@ def oracle_amount(start, end) -> tuple[str, int] | None:
 
 
 def oracle_phrase(start, end, word: str) -> str | None:
-    """Known activity wording, exact intervals only; signed."""
+    """Evaluation work wording, exact intervals only; signed."""
     found = oracle_amount(start, end)
     if found is None:
         return None
@@ -2561,7 +2561,7 @@ def oracle_announced(start, end, word: str) -> str | None:
 
 
 def expected_intervals(jurisdiction: dict, institute: dict | None, as_of: str | None) -> tuple[str | None, dict | None, list[int]]:
-    """Status since wording, the Known activity interval line and the announcement events it counts from."""
+    """Status since wording, the Evaluation work interval line and the announcement events it counts from."""
     if institute is None or jurisdiction["status"] != "established":
         return None, None, []
     events = jurisdiction.get("timeline", [])
@@ -2638,19 +2638,19 @@ def check_interval_output(html: str, data: dict, hand_worked: dict | None = None
             }
             if {a.get("data-source-id") for a in status.select(".cn") if not a.find_parent(class_="activity-line")} != wanted:
                 errors.append(f"{j['id']}: Status citations do not cover the announcement and establishment")
-        activity = rows.get(CARD_TRACKS["Known activity"])
-        errors.extend(zero_match_errors("interval_output", f'{j["id"]} .row[data-track="{CARD_TRACKS["Known activity"]}"]', int(activity is not None), institute is not None and j["status"] == "established"))
+        activity = rows.get(CARD_TRACKS["Evaluation work"])
+        errors.extend(zero_match_errors("interval_output", f'{j["id"]} .row[data-track="{CARD_TRACKS["Evaluation work"]}"]', int(activity is not None), institute is not None and j["status"] == "established"))
         lines = activity.select(".activity-interval") if activity else []
         found = [(n.find_parent(class_="activity-kind").select_one(".activity-clause").get("data-kind"), " ".join(n.get_text().split())) for n in lines]
         if found != ([(line["kind"], f"{kind_label(line['kind'], True)} began {line['text']}")] if line else []):
-            errors.append(f"{j['id']}: Known activity interval {found!r} differs from {line!r}")
+            errors.append(f"{j['id']}: Evaluation work interval {found!r} differs from {line!r}")
         for n in lines:
             if n.select(".cn") or "qualifiers" not in n.get("class", []):
-                errors.append(f"{j['id']}: Known activity interval is not an uncited muted line")
+                errors.append(f"{j['id']}: Evaluation work interval is not an uncited muted line")
         # The value carries no tip; its card label is the dotted term that defines it (Tooltip cues, owner, 4 Dec 2026).
         term = activity.select_one(":scope > .k abbr.g") if activity else None
         if lines and INTERVAL_CAVEAT not in (tip_of(term) if term else ""):
-            errors.append(f"{j['id']}: Known activity label lacks the interval caveat")
+            errors.append(f"{j['id']}: Evaluation work label lacks the interval caveat")
     return errors
 
 
@@ -2685,14 +2685,14 @@ def check_operating_output(
             else {}
         )
         established = j["status"] == "established"
-        if card is not None and not established and CARD_TRACKS["Known activity"] in card_values:
-            errors.append(f"{j['id']}: card shows Known activity before establishment; the row must be omitted")
+        if card is not None and not established and CARD_TRACKS["Evaluation work"] in card_values:
+            errors.append(f"{j['id']}: card shows Evaluation work before establishment; the row must be omitted")
         if card is not None and institute is not None:
             for label in ("Budget", "Staff"):  # Cards retain both fields for every institute (principle: Scope).
                 if CARD_TRACKS[label] not in card_values:
                     errors.append(f"{j['id']}: card has no {label} row; cards cover every institute")
         for view, node in (
-            ("card", card_values.get(CARD_TRACKS["Known activity"])),
+            ("card", card_values.get(CARD_TRACKS["Evaluation work"])),
             ("table", table.select_one('[data-col="op"]') if table else None),
         ):
             if (view == "card" and (card is None or not established)) or (
@@ -2702,26 +2702,26 @@ def check_operating_output(
             if not established:
                 if id(node) not in structural:
                     errors.append(
-                        f"{j['id']}: table Known activity differs from structural absence"
+                        f"{j['id']}: table Evaluation work differs from structural absence"
                     )
                 continue
             expected = card_expected if view == "card" else expected_operating_lines(j, institute, credit_sources)
             # Every line, and nothing else anywhere in the value (whitespace aside).
             if node is None or operating_lines(node) != expected or "".join(node.get_text().split()) != "".join("".join(expected).split()):
                 errors.append(
-                    f"{j['id']}: {view} Known activity differs from {expected!r}"
+                    f"{j['id']}: {view} Evaluation work differs from {expected!r}"
                 )
             evidence = expected_activity(institute, credit_sources)
             if node and institute is not None:
                 # Each kind line cites its own earliest item; the since lines carry no citations.
                 if any(clause_sources[id(n)] for n in node.select(".activity-since")):
-                    errors.append(f"{j['id']}: {view} Known activity since line carries a citation")
+                    errors.append(f"{j['id']}: {view} Evaluation work since line carries a citation")
                 clauses = node.select(".activity-clause")
                 cited = [in_numeral_order(list(dict.fromkeys(e["source_ids"])), orders.get(j["id"], [])) for e in evidence]
                 if [c.get("data-kind") for c in clauses] != [e["kind"] for e in evidence] or [
                     clause_sources[id(c)] for c in clauses
                 ] != cited:
-                    errors.append(f"{j['id']}: {view} Known activity clause citations differ")
+                    errors.append(f"{j['id']}: {view} Evaluation work clause citations differ")
                 state = "confirmed" if evidence else "not_confirmed"
                 if not node.select_one(f'.smark[data-state="{state}"]'):
                     errors.append(f"{j['id']}: {view} operational text mark missing")
@@ -2729,14 +2729,14 @@ def check_operating_output(
                 # The value carries no tip (Tooltip cues, owner, 4 Dec 2026): a card's label is the dotted term that
                 # defines it with the proxy caveat; the table's legend line under it does the same.
                 if mark is not None and (mark.has_attr("data-tip") or mark.has_attr("aria-description") or mark.has_attr("title")):
-                    errors.append(f"{j['id']}: {view} Known activity value carries a tip")
+                    errors.append(f"{j['id']}: {view} Evaluation work value carries a tip")
                 if view == "card":
                     term = node.find_parent(class_="row").select_one(":scope > .k abbr.g") if node.find_parent(class_="row") else None
                     tip = tip_of(term) if term else ""
                     if OPERATING_CAVEAT not in tip:
-                        errors.append(f"{j['id']}: card Known activity label lacks finding wording")
+                        errors.append(f"{j['id']}: card Evaluation work label lacks finding wording")
                     if evidence and ACTIVITY_SINCE_DEFINITION not in tip:  # None found yet has no since line to define
-                        errors.append(f"{j['id']}: card Known activity label lacks the definition of since")
+                        errors.append(f"{j['id']}: card Evaluation work label lacks the definition of since")
         if table is not None:
             for label in ("Budget", "Staff"):  # a dash only where the state has no institute (principle: Scope)
                 if (id(table.select_one(f'[data-col="{label.lower()}"]')) in structural) != (institute is None):
@@ -2754,7 +2754,7 @@ def check_operating_output(
     # defines the evidence and its caveat.
     header = soup.select_one('table.world thead th[data-k="op"] button')
     if not header or (tip_of(header) or header.get("title") or "").strip():
-        errors.append("Known activity header is missing or carries a tip")
+        errors.append("Evaluation work header is missing or carries a tip")
     for selector, wordings in (
         ("#rules", ("published evaluation", "joint testing", OPERATING_CAVEAT)),
     ):
@@ -2765,16 +2765,16 @@ def check_operating_output(
 
 
 def check_activity_tooltip(page) -> list[str]:
-    """Tooltip cues (owner, 4 Dec 2026): a Known activity value carries no tip; on cards its dotted field label defines
+    """Tooltip cues (owner, 4 Dec 2026): an Evaluation work value carries no tip; on cards its dotted field label defines
     "since" and keeps the caveat, reached by keyboard and dismissed by Escape; the table's legend line defines it."""
     errors = []
     page.mouse.move(0, 0)  # a pointer left over the page would hover whatever scrolls under it
     tipped = page.evaluate("""() => [...document.querySelectorAll('.smark.value.activity')].filter(m => m.dataset.tip || m.getAttribute('aria-description') || m.getAttribute('title') || m.hasAttribute('tabindex')).length""")
     if tipped:
-        errors.append(f"Known activity: {tipped} values carry a tip with no visible cue; the label and the legend define them")
-    label = page.locator(f'.card .row[data-track="{CARD_TRACKS["Known activity"]}"]:has(.smark.value.activity) > .k abbr.g').first
+        errors.append(f"Evaluation work: {tipped} values carry a tip with no visible cue; the label and the legend define them")
+    label = page.locator(f'.card .row[data-track="{CARD_TRACKS["Evaluation work"]}"]:has(.smark.value.activity) > .k abbr.g').first
     if not label.count():
-        return errors + ["Known activity: no card shows its field label as a term to check"]
+        return errors + ["Evaluation work: no card shows its field label as a term to check"]
     if not label.is_visible():
         label.evaluate("n => n.closest('details')?.setAttribute('open', '')")
         page.wait_for_timeout(50)
@@ -2783,25 +2783,25 @@ def check_activity_tooltip(page) -> list[str]:
     result = label.evaluate(
         """m => { const t = document.getElementById('tip'), d = m.getAttribute('aria-description') || '';
           if (!t || t.hidden || m !== document.activeElement) return 'tip not shown on keyboard focus';
-          if (m.textContent.trim() !== 'Known activity' || m.tabIndex !== 0) return 'the label is not the focusable term Known activity';
+          if (m.textContent.trim() !== 'Evaluation work' || m.tabIndex !== 0) return 'the label is not the focusable term Evaluation work';
           if (!t.textContent.includes('""" + ACTIVITY_SINCE_DEFINITION + """') || !d.includes('""" + ACTIVITY_SINCE_DEFINITION + """') || !d.includes('Absence is not evidence of inactivity')) return 'its definition does not define first or lost the caveat';
           return ''; }"""
     )
     if result:
-        errors.append(f"Known activity card label: {result}")
+        errors.append(f"Evaluation work card label: {result}")
     # Each card's label defines "began" exactly where its value shows the interval from establishment.
     wrong = page.evaluate(
-        """() => [...document.querySelectorAll(".card .row[data-track='""" + CARD_TRACKS["Known activity"] + """']")].filter(r => {
+        """() => [...document.querySelectorAll(".card .row[data-track='""" + CARD_TRACKS["Evaluation work"] + """']")].filter(r => {
           const term = r.querySelector(':scope > .k abbr.g'), mark = r.querySelector('.smark.value.activity');
           if (!mark) return false;
           if (!term) return true;
           return (term.getAttribute('aria-description') || '').includes("'began'") !== mark.hasAttribute('data-interval'); }).map(r => r.closest('.card')?.id)"""
     )
     if wrong:
-        errors.append(f"Known activity card label: its definition and the value's interval disagree in {wrong[:5]}")
+        errors.append(f"Evaluation work card label: its definition and the value's interval disagree in {wrong[:5]}")
     page.keyboard.press("Escape")
     if not page.evaluate("() => { const t = document.getElementById('tip'); return !t || t.hidden; }"):
-        errors.append("Known activity card label: Escape does not dismiss the tip")
+        errors.append("Evaluation work card label: Escape does not dismiss the tip")
     page.evaluate("document.activeElement.blur()")
     return errors
 
@@ -3156,7 +3156,7 @@ def check_significant_figures(soup) -> list[str]:
 
 
 def check_glyphs(soup) -> list[str]:
-    """Every swatch is a status circle, and Known activity is text."""
+    """Every swatch is a status circle, and Evaluation work is text."""
     errors = []
     status = re.compile(r"^st-(?:established|planned|proposed|exploring|none_identified)$")
     for sw in soup.select(".sw"):
@@ -3165,7 +3165,7 @@ def check_glyphs(soup) -> list[str]:
             errors.append(f"swatch that is not a status swatch: {classes}")
     for place in soup.select(".smark[data-state], #operating-legend, td[data-col=op]"):
         if place.select(".sw"):
-            errors.append("Known activity carries a status swatch instead of text alone")
+            errors.append("Evaluation work carries a status swatch instead of text alone")
     visible = BeautifulSoup(str(soup), "html.parser")
     for node in visible.select("script, style, template"):
         node.decompose()
@@ -3178,7 +3178,7 @@ def check_glyphs(soup) -> list[str]:
 DASH_COLUMNS = ("inst", "since", "op", "eur", "staff")
 
 
-WORLD_LEGEND = 'A dash means no institute yet. Under Known activity, "since" is the date of the earliest technical work or joint testing we found.'
+WORLD_LEGEND = 'A dash means no institute yet. Under Evaluation work, "since" is the date of the earliest technical work or joint testing we found.'
 
 
 def check_status_qualifiers(soup, data: dict) -> list[str]:
@@ -3260,7 +3260,7 @@ def check_absence_uncited(soup) -> list[str]:
 
 
 def check_absence_wording(soup) -> list[str]:
-    """Missing (owner, 4 Dec 2026): Not published carries no tip (Method defines it); the table's dash and Known activity
+    """Missing (owner, 4 Dec 2026): Not published carries no tip (Method defines it); the table's dash and Evaluation work
     are explained by one legend line under it, not by header tips; None found yet, None identified and a card's dash keep
     focusable tooltips until Method defines them."""
     errors = []
@@ -7206,7 +7206,7 @@ def check_access_fixes(browser, base_url: str) -> list[str]:
     style = page.evaluate("() => { const s = getComputedStyle(document.getElementById('tip')); return [s.maxHeight, s.overflowY, s.pointerEvents]; }")
     # A tooltip taller than a short window scrolls, and scrolling it keeps it open.
     page.set_viewport_size({"width": 800, "height": 220})
-    phrase = page.locator('.card .row > .k > abbr.g').first  # the Known activity label: its value carries no tip (Tooltip cues)
+    phrase = page.locator('.card .row > .k > abbr.g').first  # the Evaluation work label: its value carries no tip (Tooltip cues)
     # Long probe text exercises tooltip scrolling.
     phrase.evaluate("n => { const long = Array(12).fill(n.dataset.tip || n.getAttribute('aria-description') || n.title).join(' '); n.dataset.tip = long; if (n.title) n.title = long; }")
     prepare_pointer_entry(page, phrase, scroll=lambda: phrase.evaluate("n => n.scrollIntoView({ block: 'center', behavior: 'instant' })"))
@@ -7215,7 +7215,7 @@ def check_access_fixes(browser, base_url: str) -> list[str]:
     layout_settled(page)
     b = tip.bounding_box() if tip.is_visible() else None
     if not b:
-        errors.append("tooltip: the Known activity explanation shows no tooltip at 800 x 220")
+        errors.append("tooltip: the Evaluation work explanation shows no tooltip at 800 x 220")
     else:
         page.mouse.move(b["x"] + b["width"] / 2, b["y"] + b["height"] / 2, steps=8)
         page.mouse.wheel(0, 60)
@@ -8236,7 +8236,7 @@ def check_first_screen(page, data: dict, theme_invariant: bool = True) -> list[s
     # Germany has unknowns to leave out.
     shown = page.evaluate("""() => { const r = document.getElementById('record');
       return { rows: [...r.querySelectorAll('.record-rows dt')].map(n => n.textContent), unknown: [...r.querySelectorAll('.missing, [data-state="not_confirmed"]')].map(n => n.textContent) }; }""")
-    order = ["Form", "Known activity", "Annual budget", "Latest", "Staff"]
+    order = ["Form", "Evaluation work", "Annual budget", "Latest", "Staff"]
     if not 1 <= len(shown["rows"]) <= 3 or shown["rows"][0] != "Form" or [label for label in order if label in shown["rows"]] != shown["rows"] or shown["unknown"]:
         errors.append(f"record: Germany's record does not show one to three known values in the order {order}, Form first ({shown})")
     page.locator("#record .cites > :is(a.cn, .cite-group)").first.focus()
@@ -10800,11 +10800,11 @@ def check_format_output(html: str, data: dict, cases: list[dict]) -> list[str]:
                     f"format fixture {jid}: {label} differs from {case[key]!r} in card/table"
                 )
         if case.get("missing_op") and (
-            values.get(CARD_TRACKS["Known activity"]) != "Not published"
+            values.get(CARD_TRACKS["Evaluation work"]) != "Not published"
             or prose(table.select_one('[data-col="op"]')) != "Not published"
         ):
             errors.append(
-                f"format fixture {jid}: absent known activity is not unknown"
+                f"format fixture {jid}: absent evaluation work is not unknown"
             )
         if (
             "figure" in case

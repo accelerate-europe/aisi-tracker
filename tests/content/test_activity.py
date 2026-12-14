@@ -1,4 +1,4 @@
-"""Known activity on the saved page (test strategy D2, family 5): each card's and table row's operating finding and
+"""Evaluation work on the saved page (test strategy D2, family 5): each card's and table row's operating finding and
 its applicability, against the institutes' outputs and their credited sources.
 
 The check is check_page.py's own, with its expectations from the data; here it reads the saved, pre-rendered page

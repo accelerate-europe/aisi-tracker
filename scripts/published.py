@@ -924,7 +924,7 @@ def materialise_facts(data: dict, *, strict: bool = False) -> dict:
         timeline = [e for e in timeline if e["event"] != "first_output"]
         if output is not None:
             # Owner, 1 Dec 2026, item 10: the line names the institute and its works; output_activity_kind remains for
-            # Known activity. short keeps its 12-word contract and names the institute; description adds the works and
+            # Evaluation work. short keeps its 12-word contract and names the institute; description adds the works and
             # is the News line (display.news_timeline_text).
             works = first_output_works(institute)
             sources = {source["id"]: source for source in result.get("sources", [])}

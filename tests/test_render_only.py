@@ -663,7 +663,7 @@ def card_table_citation_gaps(data):
         source.index("  var DISPLAY_NAME =") : source.index("  function recordSources(")
     ]
     card_start = source.index("  function instituteCard(")
-    # Form, Known activity, Budget and Staff: one derivation shared with the map record.
+    # Form, Evaluation work, Budget and Staff: one derivation shared with the map record.
     fields = source[source.index("  var RECORD_ORDER =") : source.index("  // A status set by an advisory commission's report")]
     card_rows = source[
         source.index("    function bodiesRow(", card_start) : source.index(
@@ -699,7 +699,7 @@ function confTerms(qualifiers){return qualifiers;}
 function statusConfidence(j){return j.status_confidence&&j.status_confidence!=='high'?document.createTextNode(j.status_confidence):null;}
 function separated(parts){return document.createTextNode(parts.join(' '));}
 function advisory(j){return j.display.advisory;}
-function operatingMark(){return missing();} // Known activity has its own independent oracle.
+function operatingMark(){return missing();} // Evaluation work has its own independent oracle.
 function operatingText(){return '';}
 function intervalQualifier(text){return document.createTextNode(text);}
 function relatedFunding(){return el('span','','Related');}
@@ -709,7 +709,7 @@ const cite=()=>el("span");
 const parts=null; // a state page's own parts are drawn only in its render (renderStates)
 const rows=[];
 function capture(j,inst,view,label,value,ids){
- if(label==='Known activity'||label==='Related funding')return;
+ if(label==='Evaluation work'||label==='Related funding')return;
  rows.push({jurisdiction:j.id,view,field:label,text:words(value),missing:isMissing(value),
    linkedName:label==='Institute'&&!!(inst&&inst.website),ids:ids||[]});
 }
@@ -736,7 +736,7 @@ for(const j of d.jurisdictions){const inst=I[j.institute_id]||null;
         + """
  }
  if(j.kind!=='supranational'){
-  let column=0;const labels=['Institute','Status since','Known activity','Budget','Staff'];
+  let column=0;const labels=['Institute','Status since','Evaluation work','Budget','Staff'];
   const cell=(value,ids)=>{capture(j,inst,'table',labels[column++],value,ids);return {dataset:{}};};
 """
         + table_rows

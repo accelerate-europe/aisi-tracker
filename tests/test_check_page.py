@@ -1445,7 +1445,7 @@ def interval_html(status="Announced 26 Oct 2023, 7 days earlier", activity="Tech
         '<article class="card" data-j="GB">'
         f'<div class="row" data-track="3"><div class="k">Status</div><div class="v"><span class="qualified"><span class="value-line">Established 2 Nov 2023</span>'
         f'<span class="small qualifiers">{gap}<span class="cites">{links}</span>{"</span>" if status else ""}</span></span></div></div>'
-        f'<div class="row" data-track="11"><div class="k"><abbr class="g" tabindex="0" data-tip="{activity_caveat}">Known activity</abbr></div><div class="v"><span class="smark value activity"><span class="activity-kinds">'
+        f'<div class="row" data-track="11"><div class="k"><abbr class="g" tabindex="0" data-tip="{activity_caveat}">Evaluation work</abbr></div><div class="v"><span class="smark value activity"><span class="activity-kinds">'
         '<span class="qualified activity-kind"><span class="value-line activity-clause" data-kind="published_work">Technical work</span>'
         f'<span class="small qualifiers activity-since">since 9 Feb 2024</span>{line}</span></span></span></div></div></article>'
         f'<table><tbody id="world-rows"><tr data-j="GB"><td>{table}</td></tr></tbody></table>'
@@ -1462,17 +1462,17 @@ def test_interval_oracle_accepts_exact_intervals_with_caveat_and_citations():
     [
         (interval_html(status="Proposed 26 Oct 2023, 7 days earlier"), interval_case(), "Status interval"),
         (interval_html(status="Announced 26 Oct 2023, 8 days earlier"), interval_case(), "Status interval"),
-        (interval_html(activity="Technical work began about 4 months after it was established"), interval_case(), "Known activity interval"),
-        (interval_html(activity=None), interval_case(), "Known activity interval"),
+        (interval_html(activity="Technical work began about 4 months after it was established"), interval_case(), "Evaluation work interval"),
+        (interval_html(activity=None), interval_case(), "Evaluation work interval"),
         (interval_html(cites=("designation",)), interval_case(), "citations do not cover the announcement"),
         (interval_html(caveat="Counted from the dates."), interval_case(), "caveat"),
         (interval_html(caveat="It is not a measure of speed or quality."), interval_case(), "caveat"),
         (interval_html(activity_caveat="Counted from the dates."), interval_case(), "caveat"),
         (interval_html(table='<span class="activity-interval">x</span>'), interval_case(), "table shows an interval"),
         # Option A: an output that does not qualify never ends the interval.
-        (interval_html(), interval_case(kind="none"), "Known activity interval"),
+        (interval_html(), interval_case(kind="none"), "Evaluation work interval"),
         # A month-only credit date gives a range, which never reaches the card.
-        (interval_html(), interval_case(credit="2024-02"), "Known activity interval"),
+        (interval_html(), interval_case(credit="2024-02"), "Evaluation work interval"),
     ],
 )
 def test_interval_oracle_rejects_mutations(html, data, message):
