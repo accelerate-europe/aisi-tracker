@@ -155,6 +155,17 @@ def test_a_finding_never_repeats_the_status_above_it(built_state):
     assert any("the Testing row's value opens with its label again" in e for e in check_page.check_state_pages(dist, data))
 
 
+def test_a_parliament_step_line_says_the_status_is_unchanged(built_state):
+    _, data, _ = built_state
+    data["jurisdictions"][0]["timeline"] = [{"id": "step", "event": "parliament_step"}, {"id": "plan", "event": "commitment"}]
+    row = '<li class="development-row" data-j="GB" data-events="{}"><p>House adopts an amendment.{}</p></li>'
+    mark = ' <span class="small qualifiers status-unchanged">status unchanged</span>'
+    assert check_page.check_parliament_steps(row.format("step", mark) + row.format("plan", ""), data) == []
+    assert len(check_page.check_parliament_steps(row.format("step", ""), data)) == 1  # the step's line lacks it
+    assert len(check_page.check_parliament_steps(row.format("plan", mark), data)) == 1  # another line carries it
+    assert len(check_page.check_parliament_steps(row.format("step", mark.replace("unchanged<", "the same<")), data)) == 1
+
+
 def test_a_status_note_is_drawn_wherever_it_is_set(built_state):
     dist, data, path = built_state
     note = "Parliament has voted funds; the cabinet has not decided."

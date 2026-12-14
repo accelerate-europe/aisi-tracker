@@ -665,7 +665,7 @@ def recent_developments(jurisdictions, union, institutes=(), shared_claims=(), *
     """
     groups = {}
 
-    def add(jurisdiction, record, day, item_id, text, source_ids, pair, links, *, timeline=False):
+    def add(jurisdiction, record, day, item_id, text, source_ids, pair, links, kind, *, timeline=False):
         # Partial dates identify individual records, never an inferred shared day.
         key = (jurisdiction["id"], day, None if len(day) == 10 else item_id)
         if key not in groups:
@@ -679,6 +679,7 @@ def recent_developments(jurisdictions, union, institutes=(), shared_claims=(), *
                 "pairs": [],
                 "line_source_ids": [],
                 "line_links": [],
+                "line_kinds": [],
                 "source_ids": [],
                 "order": record["id"] if timeline else item_id,
             }
@@ -690,6 +691,7 @@ def recent_developments(jurisdictions, union, institutes=(), shared_claims=(), *
         group["pairs"].append(pair)
         group["line_source_ids"].append(source_ids)
         group["line_links"].append(links)
+        group["line_kinds"].append(kind)
         group["source_ids"] = union(group["source_ids"], source_ids)
 
     by_source = {source["id"]: source for source in sources}
@@ -737,7 +739,7 @@ def recent_developments(jurisdictions, union, institutes=(), shared_claims=(), *
                 text = record["news"] if "news" in record else rule["text"](record, owner, pair)
                 links = first_output_links(jurisdiction, record, source_ids) if origin == "timeline" else []
                 add(jurisdiction, record, record[rule["date"]], f"{origin}:{owner['id']}:{record['id']}",
-                    text, source_ids, pair, links, timeline=origin == "timeline")
+                    text, source_ids, pair, links, rule["kind"], timeline=origin == "timeline")
     # The first line follows kind, owner and record order above. Keep its bare
     # record ID as the tie-break even when the partial-date feed ID is scoped.
     ordered = sorted(groups.values(), key=lambda g: (g["jurisdiction"], g["items"][0].split(":", 2)[2], g["items"]))

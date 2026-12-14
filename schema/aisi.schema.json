@@ -745,6 +745,13 @@
                       }
                     }
                   },
+                  "line_kinds": {
+                    "type": "array",
+                    "description": "Parallel to texts: each line's news kind (status, mandate_or_name, budget, agreement or parliament_step). The page marks a parliament_step line \"status unchanged\".",
+                    "items": {
+                      "enum": ["status", "mandate_or_name", "budget", "agreement", "parliament_step"]
+                    }
+                  },
                   "order": {
                     "type": "string",
                     "description": "Stable ID of the first line, used to identify a partial-date Developments item: the event ID for timeline lines, the scoped events-download ID for funding and agreement lines, or the outputs:<institute id>:<lineage> ID for a Latest output group. Equally dated Developments group ties still use the first line's bare record ID. Existing timeline groups retain their event ID when funding or agreement lines join."

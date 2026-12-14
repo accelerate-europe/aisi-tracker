@@ -329,6 +329,7 @@ def test_a_parliament_step_is_news_and_leaves_the_status_alone():
     data["jurisdictions"][0]["timeline"] = [event("step", "2026-12-10", "parliament_step", short="House adopts a budget amendment funding an institute.")]
     group, = collect(data)
     assert group["texts"] == ["House adopts a budget amendment funding an institute."]
+    assert group["line_kinds"] == ["parliament_step"]  # the page ends this line with "status unchanged"
     assert {r["news_kind"] for r in build.event_rows(data)} == {"parliament_step"}
 
 

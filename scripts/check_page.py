@@ -4429,7 +4429,7 @@ def check_news(soup, data: dict) -> list[str]:
             if a.get("data-source-id") not in order or a.get_text(strip=True) != str(order.index(a.get("data-source-id")) + 1):
                 errors.append(f"Developments {group['jurisdiction']}: citation {a.get_text(strip=True)} is not {a.get('data-source-id')}'s number in the {group['jurisdiction']} card's source list")
         if text:
-            for cites in text.select(".cites"):
+            for cites in text.select(".cites, .status-unchanged"):  # the qualifier has its own check (check_parliament_steps)
                 cites.decompose()
             # Dates in our prose are joined by no-break spaces (prose(), sweep finding 13): compared word by word.
             parts = [item.get_text().replace("\u00a0", " ") for item in text.select(':scope > .meta-item')]
@@ -9180,6 +9180,23 @@ def check_finding_repeats(html: str, data: dict) -> list[str]:
     soup = BeautifulSoup(html, "html.parser")
     cards = ((j, soup.find(id=f"c-{j['id'].lower()}")) for j in data["jurisdictions"])
     return [f"{j['id']}: {fault}" for j, card in cards if card is not None for row in finding_rows(card) if (fault := finding_repeat_fault(row, j))]
+
+
+def parliament_step_faults(soup, data: dict) -> list[str]:
+    """Owner, 14 Dec 2026: a step in parliament never moves the status, and each of its lines says "status unchanged",
+    wherever a development line is drawn; no other line does."""
+    steps = {(j["id"], event["id"]) for j in data["jurisdictions"] for event in j.get("timeline", []) if event["event"] == "parliament_step"}
+    faults = []
+    for row in soup.select(".development-row"):
+        want = sum((row.get("data-j"), event) in steps for event in row.get("data-events", "").split())
+        marks = [" ".join(node.get_text().split()) for node in row.select(".status-unchanged")]
+        if marks != ["status unchanged"] * want:
+            faults.append(f"{row.get('data-j')} {row.get('data-events')}: a parliament step's line ends with the muted qualifier 'status unchanged', and only such a line (found {marks}, expected {want})")
+    return faults
+
+
+def check_parliament_steps(html: str, data: dict) -> list[str]:
+    return parliament_step_faults(BeautifulSoup(html, "html.parser"), data)
 
 
 def check_status_notes(html: str, data: dict) -> list[str]:
@@ -15289,6 +15306,8 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         def problem(message):
             page_errors.append(f"{name}: {message}")
 
+        for fault in parliament_step_faults(soup, data):
+            problem(fault)
         for row in finding_rows(soup):
             if fault := finding_repeat_fault(row, record):
                 problem(fault)
@@ -15579,7 +15598,7 @@ def main(dist: Path = ROOT / "dist", screenshots: Path | None = None, capture: P
             return write_shard(chrome, dist, data, shard, results, jobs, quarantine)
         skip_static = skip_static or merge_only
         html, base_url = ("", None) if skip_static else render(chrome, dist)
-        errors = [] if skip_static else check_method_pages(html, data, dist) + check_dom(html, data, dist, base_url) + check_agent_files(dist) + check_static_page(dist, data) + check_hydrated(html) + check_archive_links(html, data) + check_reread_lines(html, data) + check_status_notes(html, data) + check_finding_repeats(html, data) + check_launch_assets(dist) + check_state_pages(dist, data) + check_page_data(dist, data) + check_budget_ratio_downloads(dist, data) + check_state_downloads(dist, data) + check_state_download_buttons(html, dist, data)
+        errors = [] if skip_static else check_method_pages(html, data, dist) + check_dom(html, data, dist, base_url) + check_agent_files(dist) + check_static_page(dist, data) + check_hydrated(html) + check_archive_links(html, data) + check_reread_lines(html, data) + check_status_notes(html, data) + check_finding_repeats(html, data) + check_parliament_steps(html, data) + check_launch_assets(dist) + check_state_pages(dist, data) + check_page_data(dist, data) + check_budget_ratio_downloads(dist, data) + check_state_downloads(dist, data) + check_state_download_buttons(html, dist, data)
         if not errors and not static_only:
             errors.extend(check_merged(dist, data, merge, timings) if merge else check_browser(chrome, dist, data, screenshots, jobs, timings, only, quarantine, job_limit(deadline)))
     except JobsNotRun:
