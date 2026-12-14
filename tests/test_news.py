@@ -364,7 +364,7 @@ def news_html(data, *, latest=None, citation_order=None):
     helpers += currency_helpers(source)
     rendering = source[source.index("    var newsPairs ="):source.index('    updateFold("development-list", "developments-more")')]
     if latest is not None:
-        rendering = 'list.appendChild(developmentItem(payload.latest, citations(S, payload.citation_order || SOURCE_ORDERS[payload.latest.jurisdiction])));'
+        rendering = 'list.appendChild(developmentItem(payload.latest, citations(S, payload.citation_order || SOURCE_ORDERS[payload.latest.jurisdiction]), null, null, true));'
     script = r'''
 function el(tag, cls, text) {
   return {tag, tagName:tag.toUpperCase(), className:cls||'', dataset:{}, attrs:{}, children:text == null ? [] : [{text}],
@@ -645,6 +645,36 @@ def test_latest_gate_distinguishes_partial_dates_without_timeline_events(monkeyp
     assert check_page.check_latest_news(browser, "https://example.org", data) == []
     record = '<dl class="record-rows"><dt>Latest</dt><dd>Agreement signed with Developer A. 2026</dd></dl>'
     assert any("Latest lacks the shared Developments item" in error for error in check_page.check_latest_news(browser, "https://example.org", data))
+
+
+def test_latest_gate_expects_no_row_for_the_status_act_and_one_otherwise(monkeypatch):
+    from types import SimpleNamespace
+
+    data = sample()
+    state = data["jurisdictions"][0]
+    state["timeline"], state["status_since"] = [event()], "2026-10-01"
+    with_news(data)
+    group, = data["dataset"]["display"]["developments"]
+    state["display"] = {"latest_development": group}
+    latest = BeautifulSoup(news_html(data, latest=group), "html.parser").select_one(".development-row")
+    assert latest.select_one(".development-label").get_text() == latest.select_one(".development-date").get_text()  # the record's own state is not named again
+    shown = {"record": f'<dl class="record-rows"><dt>Latest</dt><dd>{latest}</dd></dl>'}
+    selectors = {
+        "#development-list": SimpleNamespace(inner_html=lambda: news_html(data)),
+        "#record": SimpleNamespace(get_attribute=lambda name: "GB", inner_html=lambda: shown["record"]),
+        "#map-search": SimpleNamespace(fill=lambda name: None, press=lambda key: None),
+    }
+    monkeypatch.setattr(check_page, "hydrated", lambda page, url: None)
+    page = SimpleNamespace(locator=lambda selector: selectors[selector], close=lambda: None)
+    browser = SimpleNamespace(new_page=lambda **kwargs: page)
+    assert check_page.check_latest_news(browser, "https://example.org", data) == ["Latest/Developments GB: Latest repeats the act the status line gives"]
+    shown["record"] = ""
+    assert check_page.check_latest_news(browser, "https://example.org", data) == ["Latest/Developments: no state with a Latest row was compared"]
+    state["timeline"].append(event("later", day="2026-11-01", kind="mandate_changed"))
+    with_news(data)
+    state["display"] = {"latest_development": data["dataset"]["display"]["developments"][0]}
+    assert state["display"]["latest_development"]["events"] == ["later"]
+    assert "Latest/Developments GB: a state without an institute record lacks its Latest row" in check_page.check_latest_news(browser, "https://example.org", data)
 
 
 def test_latest_output_group_renders_and_is_checked_without_a_developments_row(monkeypatch):

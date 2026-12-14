@@ -9339,8 +9339,11 @@ def check_nonidentified_folds(html, data: dict) -> list[str]:
     (dataset.display.authority_roles); with more than four, the first three show and the rest fold behind a summary
     giving their number. An English name carries the original in its own focusable tooltip; without an English
     form, the original stands as it is. Each body with sources cites them inline, and each role text is shown.
+
+    A record without a closest body whose finding names its lead AI Act authority (summary pattern 4) lists the other
+    authorities only, and the finding cites that body's sources; a lead with role claims of its own keeps its entry.
     """
-    from summaries import shown_lead
+    from summaries import body_name, lead_authority, shown_lead
 
     soup = BeautifulSoup(html, "html.parser")
     errors = check_how_we_checked(html, data)
@@ -9358,6 +9361,18 @@ def check_nonidentified_folds(html, data: dict) -> list[str]:
         bodies = [b for b in j.get("related_bodies", [])
                   if not closest or (b["id"] != closest.get("body_id") if "claims" in j
                                      else b["name"] != closest["name"] and not b["name"].startswith(closest["name"] + " ("))]
+        development = any(c["kind"] == "development" and not c.get("expired") for c in j.get("claims", []))  # then the finding is the development
+        named = None if closest or development else lead_authority([b for b in bodies if b["kind"] == "ai_act_authority"])
+        if named and (f"{body_name(named)} is " not in j.get("summary", "")
+                      or any(c["kind"] == "function" and c.get("body_id") == named["id"] for c in j.get("claims", []))):
+            named = None
+        if named:
+            bodies = [b for b in bodies if b is not named]
+            naming = [p for p in card.select(":scope > p") if body_name(named) in " ".join(p.get_text().split())]
+            marked = {a.get("data-source-id") for a in naming[0].select("a.cn")} if naming else set()
+            links = named.get("display", {}).get("source_links", named.get("source_ids", []))
+            if not set(links) <= marked:
+                errors.append(f"{j['id']}: the finding paragraph that names the lead AI Act authority lacks citation marks for {sorted(set(links) - marked)}")
         expected = {}
         lead = shown_lead(j) if "claims" in j else None
         closest_claims = [c for c in j.get("claims", []) if c["kind"] == "function" and closest
@@ -11929,6 +11944,8 @@ def latest_news_errors(latest, news, group: dict, entry: dict | None, data: dict
 
     Only the canonical pair projection may shorten Developments. Newer output
     groups and older Latest groups need no counterpart in the Developments list.
+    Latest's dateline gives the date alone when the line concerns only the record's
+    own state, which the record's heading names; the lines are compared, not the datelines.
     """
     errors = []
 
@@ -11937,7 +11954,7 @@ def latest_news_errors(latest, news, group: dict, entry: dict | None, data: dict
 
     full, = expected_news_page([group])
     copies = []
-    rendered = [("Latest", latest, full["name"], group["texts"])]
+    rendered = [("Latest", latest, "" if full["name"] == group["name"] else full["name"], group["texts"])]
     if entry is not None:
         rendered.append(("Developments", news, entry["name"], entry["texts"]))
     for label, node, names, lines in rendered:
@@ -11967,16 +11984,21 @@ def latest_news_errors(latest, news, group: dict, entry: dict | None, data: dict
                 errors += [f"{label}: {error}" for error in news_title_links(line, data, group["jurisdiction"], line_item, line_sources)[0]]
         if normalise(node.get_text()) != normalise(item.get_text()) or any(n.strip() for n in item.find_all(string=True, recursive=False)):
             errors.append(f"{label} has text outside the Developments dateline and lines")
-        copies.append(normalise(node.get_text()))
+        copies.append(normalise(body.get_text()) if body else "")
     if len(copies) == 2 and entry is not None and group["texts"] == entry["texts"] and copies[0] != copies[1]:
         errors.append("Latest text differs from the same Developments item without citation markers")
     return errors
 
 
 def check_latest_news(browser, base_url: str, data: dict) -> list[str]:
-    """Every rendered Latest uses the shared dateline and lines, including newer outputs and paired developments."""
+    """Every rendered Latest uses the shared dateline and lines, including newer outputs and paired developments.
+
+    No record shows a Latest that is only the act its status rests on, and a state without an institute record
+    shows every other Latest (an institute's record shows its first three known rows, so Latest may be absent there)."""
     # Partial-date funding and agreement groups can share a state, date and empty events. Canonical item IDs
     # select the row in Developments order; latest_news_errors still requires its rendered event IDs, state and date.
+    from published import status_basis
+
     entries = {tuple(g["items"]): (n, g) for n, g in enumerate(expected_news_page(expected_news_groups(data)))}
     errors, compared = [], 0
     page = browser.new_page(viewport={"width": 1440, "height": 1000})
@@ -11995,6 +12017,13 @@ def check_latest_news(browser, base_url: str, data: dict) -> list[str]:
                 continue
             record = BeautifulSoup(page.locator("#record").inner_html(), "html.parser")
             latest = next((dt.find_next_sibling("dd") for dt in record.select(".record-rows dt") if dt.get_text() == "Latest"), None)
+            events = state.get("timeline", [])
+            basis = status_basis(events)[2] if events else None
+            status_act = basis is not None and group["events"] == [events[basis]["id"]] and group["date"] == state.get("status_since")
+            if status_act and latest is not None:
+                errors.append(f"Latest/Developments {state['id']}: Latest repeats the act the status line gives")
+            if not status_act and latest is None and not state.get("institute_id"):
+                errors.append(f"Latest/Developments {state['id']}: a state without an institute record lacks its Latest row")
             if latest is None:
                 continue
             news, entry = None, None
