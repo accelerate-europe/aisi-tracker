@@ -89,7 +89,7 @@
       },
       {
         "id": "news",
-        "text": "Developments lists material developments: changes of status, changes of mandate or name, budget decisions for the institute itself, and agreements. A budget decision appears only where its date is known. Individual publications and changes of head are not listed."
+        "text": "Developments lists material developments: changes of status, changes of mandate or name, budget decisions for the institute itself, agreements, and steps in parliament. A step in parliament is a text adopted by a chamber that names the body; it never changes the status. A budget decision appears only where its date is known. Individual publications and changes of head are not listed."
       },
       {
         "id": "agreements",
@@ -379,7 +379,8 @@
         "mandate_changed": "The institute mandate changes without establishing or closing it. No status effect.",
         "named": "A name for the institute or a documented predecessor comes into use where no other recorded event gives it. No status effect.",
         "partner_call": "Call for institutions to collaborate with the institute. No status effect.",
-        "related_body_planned": "An official plan for a related body that does not qualify as an institute under dataset.method. No status effect."
+        "related_body_planned": "An official plan for a related body that does not qualify as an institute under dataset.method. No status effect.",
+        "parliament_step": "A text adopted by a chamber of parliament that names the body, such as a motion or a budget amendment, where no act of government follows from it yet. No status effect."
       },
       "source_origin": {
         "ASEAN": "ASEAN",

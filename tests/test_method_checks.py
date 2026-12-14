@@ -541,6 +541,19 @@ def test_governance_metadata_validated_even_on_low_records(dataset, fault):
     assert any("governance" in e for e in check_method_rules(d))
 
 
+def test_an_event_defined_without_status_effect_is_ignored_by_status_derivation(dataset):
+    from scripts.method_checks import status_effect_errors
+
+    import json
+    from pathlib import Path
+
+    real = json.loads((Path(__file__).resolve().parents[1] / "data/aisi.json").read_text())
+    assert real["dataset"]["vocabularies"]["timeline_event"]["parliament_step"].endswith("No status effect.")
+    assert status_effect_errors(real) == []
+    real["dataset"]["vocabularies"]["timeline_event"]["designated"] = "Wrongly defined. No status effect."
+    assert any("designated" in e for e in status_effect_errors(real))
+
+
 def test_why_none_belongs_to_a_jurisdiction_without_an_institute_record(dataset):
     d = strict_dataset(dataset)
     j = next(j for j in d["jurisdictions"] if j.get("institute_id"))

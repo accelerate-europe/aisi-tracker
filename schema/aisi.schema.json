@@ -4496,8 +4496,8 @@
         },
         "news_kind": {
           "type": "string",
-          "enum": ["", "status", "mandate_or_name", "budget", "agreement"],
-          "description": "Developments selection: status for a status milestone, mandate_or_name for mandate_changed or named, budget for dated announced or adopted whole-institute or component funding, agreement for a dated agreement; empty otherwise. Marks every eligible row, including those outside the newest ten page entries."
+          "enum": ["", "status", "mandate_or_name", "budget", "agreement", "parliament_step"],
+          "description": "Developments selection: status for a status milestone, mandate_or_name for mandate_changed or named, budget for dated announced or adopted whole-institute or component funding, agreement for a dated agreement, parliament_step for a text adopted by a chamber of parliament that names the body; empty otherwise. Marks every eligible row, including those outside the newest ten page entries."
         },
         "news": {
           "type": "string",
@@ -4575,8 +4575,8 @@
         },
         "news_kind": {
           "type": "string",
-          "enum": ["status", "mandate_or_name", "budget", "agreement"],
-          "description": "The item's news_kind from events.csv: status, mandate_or_name, budget or agreement."
+          "enum": ["status", "mandate_or_name", "budget", "agreement", "parliament_step"],
+          "description": "The item's news_kind from events.csv: status, mandate_or_name, budget, agreement or parliament_step."
         },
         "headline": {
           "type": "string",

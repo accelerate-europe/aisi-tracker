@@ -309,7 +309,7 @@ def test_events_news_kind_column(next_data, tmp_path):
             record = record[int(component)] if isinstance(record, list) else record[component]
         kind = ""
         if row["origin_kind"] == "timeline":
-            kind = "status" if record["event"] in STATUS_KINDS else "mandate_or_name" if record["event"] in {"named", "mandate_changed"} else ""
+            kind = "status" if record["event"] in STATUS_KINDS else "mandate_or_name" if record["event"] in {"named", "mandate_changed"} else "parliament_step" if record["event"] == "parliament_step" else ""
         elif row["origin_kind"] == "agreements":
             kind = "agreement"
         elif row["origin_kind"] == "funding" and record["commitment"] in {"announced", "adopted"} and record["coverage"] in {"whole_institute", "component"}:
@@ -322,6 +322,14 @@ def test_events_news_kind_column(next_data, tmp_path):
     fields = build.table_schema(rows, build.table_descriptions(schema, "events"))["fields"]
     field = next(field for field in fields if field["name"] == "news_kind")
     assert field["type"] == "string" and "newest ten" in field["description"]
+
+
+def test_a_parliament_step_is_news_and_leaves_the_status_alone():
+    data = sample()
+    data["jurisdictions"][0]["timeline"] = [event("step", "2026-12-10", "parliament_step", short="House adopts a budget amendment funding an institute.")]
+    group, = collect(data)
+    assert group["texts"] == ["House adopts a budget amendment funding an institute."]
+    assert {r["news_kind"] for r in build.event_rows(data)} == {"parliament_step"}
 
 
 def test_news_exclusions():
@@ -699,7 +707,7 @@ def test_news_kinds_follow_method_weight_before_record_ids():
     assert group["order"] == "z-status"
     assert group["texts"] == ["Institute designated.", "New name adopted.", "Budget announced: GBP 120m.", "Agreement signed with Developer."]
     assert group["pairs"] == [None] * 4
-    assert [rule["kind"] for rule in display.NEWS_KINDS] == ["status", "mandate_or_name", "budget", "agreement"]
+    assert [rule["kind"] for rule in display.NEWS_KINDS] == ["status", "mandate_or_name", "budget", "agreement", "parliament_step"]
     # Owner IDs sort as IDs, not as prefixes of a concatenated events-row ID.
     data["institutes"].append({"id": "gb-test-a", "jurisdiction_id": "GB", "name": "Other institute", "short_name": "UK Other", "funding": [budget("a-budget", amount=10_000_000, display={"native_value": "GBP 10m"})]})
     data["institutes"][0]["funding"][0]["display"] = {"native_value": "GBP 120m"}

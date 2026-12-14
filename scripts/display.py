@@ -636,6 +636,10 @@ NEWS_KINDS = (
     {"kind": "agreement", "owners": "institutes", "origin": "agreements", "date": "date", "where": {},
      "text": news_agreement_text,
      "fields": ("state", "counterparty", "date", "participation"), "owner_fields": ()},
+    # A chamber's adopted text that names the body (owner, 12 Dec 2026): news only, it never moves the status.
+    {"kind": "parliament_step", "owners": "jurisdictions", "origin": "timeline", "date": "date",
+     "where": {"event": {"parliament_step"}},
+     "text": news_timeline_text, "fields": ("description", "short", "date", "event"), "owner_fields": ()},
 )
 
 

@@ -4196,7 +4196,7 @@ def expected_news_groups(data: dict) -> list[dict]:
         for event in sorted(jurisdiction.get("timeline", []), key=lambda e: e["id"]):
             if event["event"] not in {
                 "commitment", "proposed", "designated", "launched", "first_output",
-                "exploration_started", "withdrawn", "closed", "named", "mandate_changed",
+                "exploration_started", "withdrawn", "closed", "named", "mandate_changed", "parliament_step",
             }:
                 continue
             if "news" in event:
@@ -4263,7 +4263,9 @@ def expected_news_groups(data: dict) -> list[dict]:
     # Independently enforce the method's weight order, then owner and record ID.
     def weight(clause):
         event = clause[5]
-        return (1 if event["event"] in {"mandate_changed", "named"} else 0) if event else (2 if clause[3].startswith("funding:") else 3)
+        if event:
+            return 4 if event["event"] == "parliament_step" else 1 if event["event"] in {"mandate_changed", "named"} else 0
+        return 2 if clause[3].startswith("funding:") else 3
 
     clauses.sort(key=lambda c: (weight(c), c[3].split(":")[1], c[2]))
     groups = {}

@@ -200,6 +200,8 @@ Optional `jurisdictions[].closest_body` records one body for a `none_identified`
 
 `closest_bodies.csv` exports one row per selected body, with jurisdiction ID, name, stage, gap, note and citation IDs/URLs. It uses the existing comma-separated file format and semicolon-separated citation lists. The file and dictionary are emitted even when there are no rows. The schema restricts the field to negative jurisdictions and rejects lists, missing fields and unknown codes. The build checks source references and exact excerpt pointers for name, stage and note. Quotes support the factual basis of the note; the gap and absence of an assignment remain editorial judgements. Each body has its own citations, which need not also occur on its parent jurisdiction.
 
+The timeline code `parliament_step` records a text adopted by a chamber of parliament that names the body, such as a motion or a budget amendment. It has no status effect (`method_checks.status_effect_errors` holds the vocabulary and the derivation to that), and it enters Developments with its authored news line as news kind `parliament_step`, after the other kinds.
+
 The timeline code `related_body_planned` records an official plan for a non-qualifying related body, with no jurisdiction-status effect. Panama's retained strategy adoption uses this code; its status reclassification is an editorial change recorded in the changelog, not a government withdrawal.
 
 ## Generated funding values

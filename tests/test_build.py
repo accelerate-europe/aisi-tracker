@@ -63,6 +63,8 @@ def test_funding_datapackage_preserves_numeric_eur_and_method_description(datase
 @pytest.mark.parametrize(("events", "expected"), [
     ([], ("none_identified", None)),
     ([event("related_body_planned", "2026-08-11")], ("none_identified", None)),
+    ([event("parliament_step", "2026-12-10")], ("none_identified", None)),
+    ([event("exploration_started"), event("parliament_step", "2026-12-10", "step")], ("exploring", "2024")),
     ([event("launched"), event("first_output", eid="output")], ("none_identified", None)),
     ([event("exploration_started")], ("exploring", "2024")),
     ([event("proposed")], ("proposed", "2024")),

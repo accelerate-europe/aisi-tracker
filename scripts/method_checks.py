@@ -218,6 +218,15 @@ def check_body_names(d: dict) -> list[str]:
 # Timeline events that move a status (dataset.vocabularies.timeline_event), and the leaves a primary excerpt must bind.
 STATUS_EVENTS = (*IMPLIES, "withdrawn", "closed")
 PRIMARY_LEAVES = {event: ("date", "event") for event in STATUS_EVENTS} | {"launched": ("date",)}
+NO_STATUS_EFFECT = "No status effect."  # how a timeline_event definition says its events never move the status
+
+
+def status_effect_errors(d: dict) -> list[str]:
+    """Status derivation ignores every event the vocabulary defines as having no status effect (a parliament step, say):
+    none of them is an event the derivation acts on."""
+    return [f"timeline_event {code}: defined with {NO_STATUS_EFFECT!r} but status derivation acts on it"
+            for code, definition in d["dataset"].get("vocabularies", {}).get("timeline_event", {}).items()
+            if definition.rstrip().endswith(NO_STATUS_EFFECT) and code in STATUS_EVENTS]
 
 
 def materialised_view(d: dict) -> dict:
@@ -520,7 +529,7 @@ def appropriation_errors(institute_id: str, funding: dict) -> list[str]:
 def check_method_rules(d: dict, *, authored: dict | None = None) -> list[str]:
     """Validate declared evidence metadata, reporting unavailable facts or primary-source flags as errors."""
     authored = d if authored is None else authored
-    status_evidence = primary_source_errors(d)
+    status_evidence = primary_source_errors(d) + status_effect_errors(d)
     try:
         d = materialised_view(d)
     except ValueError as exc:
