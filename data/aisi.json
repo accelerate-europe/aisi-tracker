@@ -3438,7 +3438,8 @@
         "nl-amendment-37020-xiii-82",
         "nl-amendment-37020-xiii-82-vote",
         "nl-amendment-appraisal-2026-12",
-        "nl-bnr-2026-12-10"
+        "nl-bnr-2026-12-10",
+        "nl-ek-37020-xiii-2027"
       ],
       "region": {
         "id": "150",
@@ -3501,6 +3502,20 @@
           ],
           "short": "Cabinet says AI safety institute exploration under way; report due year end.",
           "news": "The cabinet tells parliament it is exploring whether to set up an AI safety institute, and that an advisory report will follow by the end of 2026."
+        },
+        {
+          "id": "nl-6",
+          "date": "2026-12-10",
+          "event": "parliament_step",
+          "instrument": "decision",
+          "description": "The House of Representatives adopts amendment 37020-XIII no. 82 to the economy ministry's 2027 budget. The amendment moves EUR 3m within article 1 to three AI initiatives; its explanatory note gives EUR 1.8m of that, in 2027, to setting up an independent AI safety institute.",
+          "source_ids": [
+            "nl-amendment-37020-xiii-82",
+            "nl-amendment-37020-xiii-82-vote",
+            "nl-ek-37020-xiii-2027"
+          ],
+          "short": "House adopts budget amendment funding an independent AI safety institute.",
+          "news": "The House adopts a budget amendment that moves EUR 3m to three AI initiatives, including EUR 1.8m in 2027 for setting up an independent AI safety institute, and the Senate has yet to vote."
         },
         {
           "id": "nl-5",
@@ -3612,7 +3627,22 @@
           "source_ids": [
             "nl-kamerbrief-2026-12"
           ]
+        },
+        {
+          "id": "claims-7c1f0e52a9d44b6e8f3a2d5b6c9e0a14",
+          "kind": "fact",
+          "text": "The amendment's explanatory note gives the AI safety institute EUR 1.8m in 2027, EUR 3.25m a year in 2028 and 2029 and EUR 8m a year from 2030; these are the amendment's figures, not an adopted budget.",
+          "source_ids": [
+            "nl-amendment-37020-xiii-82"
+          ]
         }
+      ],
+      "status_note": "Parliament's lower house has voted funds for an institute; the Senate has yet to vote and the cabinet still calls the institute possible.",
+      "status_note_source_ids": [
+        "nl-amendment-37020-xiii-82",
+        "nl-amendment-37020-xiii-82-vote",
+        "nl-ek-37020-xiii-2027",
+        "nl-kamerbrief-2026-12"
       ]
     },
     {
@@ -132354,6 +132384,13 @@
                 "id": "nl-5"
               },
               "news"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "status_note"
             ]
           ],
           "gloss": "The starting point for the possible establishment of a Dutch AI safety institute (NL-AISI) should therefore be to strengthen the existing landscape of AI and safety.",
@@ -132511,14 +132548,125 @@
                 "id": "claims-696b2a70be8149b5a27889232cfe37c6"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "timeline",
+              {
+                "id": "nl-6"
+              },
+              "description"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "timeline",
+              {
+                "id": "nl-6"
+              },
+              "event"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "timeline",
+              {
+                "id": "nl-6"
+              },
+              "news"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "status_note"
             ]
           ],
           "gloss": "These are the establishment of an independent AI Safety Institute, an AI adviser to the cabinet and structural funding for AI talent and research.",
           "url": "https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Document(87f8c112-cf81-402f-abad-8531c5cb4fd0)/resource",
           "accessed": "2026-12-11"
+        },
+        {
+          "text": "In artikel 1 Goed functionerende economie en markten worden het verplichtingenbedrag en het uitgavenbedrag verhoogd met € 3.000 (x € 1.000).",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "timeline",
+              {
+                "id": "nl-6"
+              },
+              "description"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "timeline",
+              {
+                "id": "nl-6"
+              },
+              "news"
+            ]
+          ],
+          "gloss": "In article 1, Well-functioning economy and markets, the commitment amount and the expenditure amount are raised by EUR 3,000 (x EUR 1,000).",
+          "url": "https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Document(87f8c112-cf81-402f-abad-8531c5cb4fd0)/resource",
+          "accessed": "2026-12-14"
+        },
+        {
+          "text": "AI-Veiligheidsinstituut 1,80 3,25 3,25 8 8 8",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "timeline",
+              {
+                "id": "nl-6"
+              },
+              "description"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "timeline",
+              {
+                "id": "nl-6"
+              },
+              "news"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "claims",
+              {
+                "id": "claims-7c1f0e52a9d44b6e8f3a2d5b6c9e0a14"
+              },
+              "text"
+            ]
+          ],
+          "gloss": "AI Safety Institute 1.80 3.25 3.25 8 8 8 (expenditure in EUR million for 2027, 2028, 2029, 2030, 2031 and structurally).",
+          "url": "https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Document(87f8c112-cf81-402f-abad-8531c5cb4fd0)/resource",
+          "accessed": "2026-12-14"
         }
       ],
-      "access_note": "Quotations bound to the Tweede Kamer open data copy, document 2026D65026, which open data numbers 82 in dossier 37020-XIII; the document's own header still prints Nr. 81, the number it replaces. The explanatory note's table (EUR million) gives the AI-Veiligheidsinstituut row as 1.80 (2027), 3.25 (2028), 3.25 (2029), 8 (2030), 8 (2031) and 8 structurally, with the 2026 column empty; the table cells were read from the document XML. The operative part moves EUR 3m within article 1 of the budget.",
+      "access_note": "Quotations bound to the Tweede Kamer open data copy, document 2026D65026, which open data numbers 82 in dossier 37020-XIII; the document's own header still prints Nr. 81, the number it replaces. The explanatory note's table (EUR million) gives the AI-Veiligheidsinstituut row as 1.80 (2027), 3.25 (2028), 3.25 (2029), 8 (2030), 8 (2031) and 8 structurally, with the 2026 column empty; the table cells were read from the document XML. The operative part moves EUR 3m within article 1 of the budget. The table row is bound as the saved text gives it, six values without the empty 2026 cell.",
       "snapshot": {
         "retrieved": "2026-12-11T16:01:07Z",
         "sha256": "3b5f6fc357aed161fe7f1b88e2eb5afe9dc2ed7e5488fd2634fb0c19a56438ea",
@@ -132551,6 +132699,46 @@
                 "id": "claims-914a487d7042429bab18009287110398"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "timeline",
+              {
+                "id": "nl-6"
+              },
+              "description"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "timeline",
+              {
+                "id": "nl-6"
+              },
+              "event"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "timeline",
+              {
+                "id": "nl-6"
+              },
+              "news"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "status_note"
             ]
           ],
           "gloss": "Adopted.",
@@ -142878,6 +143066,94 @@
         "retrieved": "2026-12-12T17:26:07Z",
         "sha256": "f58571dbd01b77674f98124708b8a2af898c2767c5e0ca6195fbfeedbb2126b5",
         "text_sha256": "aa57fbbed251b74160012e007418edc23877a8b7c9a997406e5dccbafcaf3ac1",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "nl-ek-37020-xiii-2027",
+      "url": "https://www.eerstekamer.nl/wetsvoorstel/37020_xiii_begrotingsstaten",
+      "title": "Begrotingsstaten Economische Zaken en Klimaat 2027 (37.020 XIII)",
+      "title_en": "Budget statements of Economic Affairs and Climate Policy 2027 (37.020 XIII)",
+      "publisher": "Eerste Kamer der Staten-Generaal",
+      "type": "primary",
+      "accessed": "2026-12-14",
+      "language": "nl",
+      "excerpts": [
+        {
+          "text": "Het voorstel is op 10 december 2026 aangenomen door de Tweede Kamer.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "timeline",
+              {
+                "id": "nl-6"
+              },
+              "description"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "timeline",
+              {
+                "id": "nl-6"
+              },
+              "news"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "status_note"
+            ]
+          ],
+          "gloss": "The bill was adopted by the House of Representatives on 10 December 2026.",
+          "accessed": "2026-12-14"
+        },
+        {
+          "text": "De Eerste Kamercommissie voor Economische Zaken / Klimaat en Groene Groei (EZ/KGG) bespreekt op 15 december 2026 de procedure.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "timeline",
+              {
+                "id": "nl-6"
+              },
+              "news"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "status_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "next_check",
+              "reason"
+            ]
+          ],
+          "gloss": "The Senate committee for Economic Affairs / Climate and Green Growth (EZ/KGG) discusses the procedure on 15 December 2026.",
+          "accessed": "2026-12-14"
+        }
+      ],
+      "origin": "NL",
+      "snapshot": {
+        "retrieved": "2026-12-14T05:06:20Z",
+        "sha256": "ccc970db36d5e63e8aa3366843b2c1874ae25e030ce33f5ae9d23039235755ff",
+        "text_sha256": "cf3653535134f81edaa588476de302b638e1cdeea699922cce703da5bc4bbe31",
         "text_scheme": 1
       }
     }
