@@ -85,7 +85,7 @@ const STATE_PAGES=payload.state, SOURCE_ORDERS={}, TRACK={}, LABEL={established:
 const m={as_of:'2026-11-25',repository:'https://example.org/repository'}, S={source:{}};
 const window={}, ROOT=el('html'), entries=el('div');
 const $=()=>entries, recordSetup=()=>({J:{[j.id]:j},I:{},S,m});
-const enhance=()=>{}, savedLinks=()=>{};
+const enhance=()=>{}, savedLinks=()=>{}, stateParts=()=>({}); // this record has no institute and no developments: no parts
 // statePage() moves the finished record's parts with real selectors, which this small DOM does not have: the gate reads its
 // result on every built page (check_state_pages). Here the record passes through whole, so the frame around it is tested.
 const statePage=(j,card,m)=>({head:'<div class="state-head" id="'+card.id+'"><p class="state-status">'+LABEL[j.status]+'</p></div>',

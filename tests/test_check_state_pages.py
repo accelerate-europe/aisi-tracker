@@ -168,6 +168,15 @@ def test_a_parliament_step_line_says_the_status_is_unchanged(built_state):
     assert len(check_page.check_parliament_steps(row.format("step", mark.replace("unchanged<", "the same<")), data)) == 1
 
 
+def test_a_state_page_lists_its_developments(built_state, monkeypatch):
+    dist, data, path = built_state
+    monkeypatch.setattr(check_page, "state_page_lists", lambda data: {"GB": {"developments": [{"events": ["step"]}, {"events": []}], "publications": []}})
+    assert any("must list the state's 2 developments" in e for e in check_page.check_state_pages(dist, data))
+    rows = '<section id="developments"><ol><li class="development-row" data-events="step"></li><li class="development-row" data-events=""></li></ol></section>'
+    path.write_text(path.read_text(encoding="utf-8").replace("</main>", rows + "</main>", 1), encoding="utf-8")
+    assert not any("developments" in e for e in check_page.check_state_pages(dist, data))
+
+
 def test_a_status_note_is_drawn_wherever_it_is_set(built_state):
     dist, data, path = built_state
     note = "Parliament has voted funds; the cabinet has not decided."

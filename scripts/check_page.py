@@ -45,7 +45,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from agent_files import AI_CRAWLERS, PUBLIC_URL, SOCIAL_IMAGE, api_root, state_page  # noqa: E402
 from browser_lock import browser_slot, lock_path  # noqa: E402
 from host_checks import INSTALL_CHROME, chrome_problem as missing_chrome, default_jobs as host_default_jobs, jobs_problem, memory_gib, playwright_version  # noqa: E402
-from display import GENERIC_FIELDS, has_card, money, page_data, record_sources as entry_sources  # noqa: E402
+from display import GENERIC_FIELDS, has_card, money, page_data, record_sources as entry_sources, state_page_lists  # noqa: E402
 from row_checks import RELATIONS as PARTNER_RELATIONS  # noqa: E402  the order the card sorts by
 from method_copy import rule_label  # noqa: E402
 from release_checks import today  # noqa: E402
@@ -15285,6 +15285,7 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
     def wordmark_shape(node):
         return node.name, dict(node.attrs), node.get_text(), [(c.name, dict(c.attrs), c.get_text()) for c in node.find_all(True)]
     expected = {state_page(j["id"]): j for j in data["jurisdictions"]}
+    listed = state_page_lists(data)
     folder = Path(state_page("*")).parent
     found = {p.relative_to(dist).as_posix() for p in (dist / folder).rglob("*.html")}
     errors = [f"{name}: unexpected state page" for name in sorted(found - expected.keys())[:5]]
@@ -15317,6 +15318,10 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
 
         for fault in parliament_step_faults(soup, data):
             problem(fault)
+        # Owner, 14 Dec 2026: every state's page lists its developments, with or without an institute record.
+        developments = [" ".join(group["events"]) for group in listed.get(record["id"], {}).get("developments", [])]
+        if [row.get("data-events", "") for row in soup.select("main #developments .development-row")] != developments:
+            problem(f"the Developments section must list the state's {len(developments)} developments, newest first")
         for row in finding_rows(soup):
             if fault := finding_repeat_fault(row, record):
                 problem(fault)
