@@ -554,6 +554,18 @@ def test_an_event_defined_without_status_effect_is_ignored_by_status_derivation(
     assert any("designated" in e for e in status_effect_errors(real))
 
 
+def test_status_note_length_and_sources(dataset):
+    d = strict_dataset(dataset)
+    j = d["jurisdictions"][0]
+    j.update(status_note="The lower house has voted funds; the cabinet has not decided.", status_note_source_ids=list(j["source_ids"][:1]))
+    assert not any("status_note" in e for e in check_method_rules(d))
+    j["status_note_source_ids"] = ["not-cited-by-the-record"]
+    assert any("status_note_source_ids must be among" in e for e in check_method_rules(d))
+    j["status_note_source_ids"] = list(j["source_ids"][:1])
+    j["status_note"] = " ".join(["word"] * 31) + "."
+    assert any("status_note has 31 words" in e for e in check_method_rules(d))
+
+
 def test_why_none_belongs_to_a_jurisdiction_without_an_institute_record(dataset):
     d = strict_dataset(dataset)
     j = next(j for j in d["jurisdictions"] if j.get("institute_id"))

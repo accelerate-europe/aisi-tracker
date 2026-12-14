@@ -1286,6 +1286,15 @@
             ],
             "description": "Confidence in the evidence for the status: high, medium or low. Rules, including the separate requirements for none_identified, are in dataset.method."
           },
+          "status_note": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Optional reader's line on why the status stays where it is while something has happened that a reader might take for a change (\"Parliament's lower house has voted funds for an institute; the Senate has yet to vote and the cabinet still calls the institute possible.\"). At most 30 words. Shown as one muted line under the status on the card, in the map record and on the state's page. Requires status_note_source_ids."
+          },
+          "status_note_source_ids": {
+            "$ref": "#/$defs/source_ids_required",
+            "description": "The sources the status note rests on, each among the record's source_ids. Requires status_note."
+          },
           "timeline": {
             "type": "array",
             "description": "Dated events behind the status (docs/design/schema-1.0.md#timeline-and-status). Codes in dataset.vocabularies.timeline_event.",
@@ -1547,6 +1556,14 @@
               }
             }
           }
+        },
+        "dependentRequired": {
+          "status_note": [
+            "status_note_source_ids"
+          ],
+          "status_note_source_ids": [
+            "status_note"
+          ]
         },
         "allOf": [
           {

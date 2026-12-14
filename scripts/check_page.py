@@ -9144,6 +9144,33 @@ def authority_key(body: dict):
     return ("single_point_of_contact" not in roles, -len(roles), body.get("name_en") or body["name"])
 
 
+STATUS_NOTE_WORDS = 30  # owner, 14 Dec 2026: one line under the status
+
+
+def status_note_fault(scope, record: dict, where: str) -> str | None:
+    """A record's status note is drawn once in the scope, word for word and within its length; a record without one has none."""
+    note = record.get("status_note")
+    found = [copy.copy(node) for node in scope.select(".status-note")] if scope is not None else []
+    for node in found:
+        for mark in node.select(".cites"):
+            mark.decompose()
+    if not note:
+        return f"{where} shows a status note the record does not have" if found else None
+    if len(found) != 1 or " ".join(found[0].get_text().split()) != " ".join(page_currency(note).split()):
+        return f"{where} must show the record's status note once, under the status"
+    if len(note.split()) > STATUS_NOTE_WORDS:
+        return f"the status note has {len(note.split())} words, over the limit of {STATUS_NOTE_WORDS}"
+    return None
+
+
+def check_status_notes(html: str, data: dict) -> list[str]:
+    """Owner, 14 Dec 2026: a status note is rendered wherever it is set, here on the long page's cards."""
+    soup = BeautifulSoup(html, "html.parser")
+    cards = ((j, soup.find(id=f"c-{j['id'].lower()}")) for j in data["jurisdictions"])  # a state without a card has its page and the map record
+    faults = ((j["id"], status_note_fault(card, j, "the card")) for j, card in cards if card is not None)
+    return [f"{jid}: {fault}" for jid, fault in faults if fault]
+
+
 def check_label_fault(node, check: dict) -> str | None:
     """A check line's label is a term whose tip is true to how the date is recorded: only a recorded full check
     of the record itself is said to be completed on the day; any other date is the day by which it was completed."""
@@ -15243,6 +15270,10 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         def problem(message):
             page_errors.append(f"{name}: {message}")
 
+        if fault := status_note_fault(soup.select_one("header .state-head"), record, "the page's head"):
+            problem(fault)
+        elif len(soup.select(".status-note")) != bool(record.get("status_note")):
+            problem("the status note belongs in the page's head, once, and nowhere else on the page")
         # Owner, 14 Dec 2026: every None identified page answers why none is recorded, with the record's written reason
         # alone, or its closest body, or else the generated sentence.
         if record["status"] == "none_identified":
@@ -15520,7 +15551,7 @@ def main(dist: Path = ROOT / "dist", screenshots: Path | None = None, capture: P
             return write_shard(chrome, dist, data, shard, results, jobs, quarantine)
         skip_static = skip_static or merge_only
         html, base_url = ("", None) if skip_static else render(chrome, dist)
-        errors = [] if skip_static else check_method_pages(html, data, dist) + check_dom(html, data, dist, base_url) + check_agent_files(dist) + check_static_page(dist, data) + check_hydrated(html) + check_archive_links(html, data) + check_reread_lines(html, data) + check_launch_assets(dist) + check_state_pages(dist, data) + check_page_data(dist, data) + check_budget_ratio_downloads(dist, data) + check_state_downloads(dist, data) + check_state_download_buttons(html, dist, data)
+        errors = [] if skip_static else check_method_pages(html, data, dist) + check_dom(html, data, dist, base_url) + check_agent_files(dist) + check_static_page(dist, data) + check_hydrated(html) + check_archive_links(html, data) + check_reread_lines(html, data) + check_status_notes(html, data) + check_launch_assets(dist) + check_state_pages(dist, data) + check_page_data(dist, data) + check_budget_ratio_downloads(dist, data) + check_state_downloads(dist, data) + check_state_download_buttons(html, dist, data)
         if not errors and not static_only:
             errors.extend(check_merged(dist, data, merge, timings) if merge else check_browser(chrome, dist, data, screenshots, jobs, timings, only, quarantine, job_limit(deadline)))
     except JobsNotRun:

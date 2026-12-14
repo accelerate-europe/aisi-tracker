@@ -655,6 +655,10 @@ main section.first { display: flex; flex-direction: column; gap: var(--sp-5); bo
 @media print { .cards .card > .top { position: relative; top: auto; grid-row: 1; } } /* not sticky, but still the box its opening rule sits on */
 .card .name { font: var(--type-label); margin: 0; } /* h4 below the status group h3 */
 .card .name a { color: inherit; }
+.status-note { color: var(--muted); margin: 0; }
+.card .row > .status-note { grid-column: 2; margin-top: calc(var(--sp-1) - var(--sp-3)); } /* under the status value, close to it */
+.card.mini > .status-note { margin-top: var(--sp-3); }
+.record-status + .status-note { margin-top: var(--sp-1); }
 .card .row { font: var(--type-body); display: grid; align-items: first baseline; grid-template-columns: var(--card-key) minmax(0, 1fr); gap: var(--sp-3); margin-bottom: var(--gap-row); }
 .card .k { font: var(--type-meta); color: var(--muted); }
 .card .v { font-variant-numeric: tabular-nums; min-width: 0; overflow-wrap: break-word; }
@@ -2802,6 +2806,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       r.appendChild(v); card.appendChild(r);
       return v;
     }
+    // The status note sits in the Status row, under its value, as the row's own third part.
+    function noted(v) { var note = v && statusNote(j, cite); if (note) v.parentNode.appendChild(note); }
     function bodiesRow(label, bodies) {
       if (!bodies) return;
       var value = row(label, partnersValue(bodies, m.vocabularies.partner_relation.works_with.label), bodies.state === "stated" ? bodies.cited : []), fold = partnersFold(bodies, cite, label);
@@ -2823,7 +2829,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       };
       steps.Status = function () {
         var gap = j.status_since ? inst.display.intervals.status_since : null; // producer wording, exact intervals only
-        row("Status", qualified(j.status_since ? statusSince(j) : LABEL[j.status], statusQualifiers(j, inst)), j.status_since ? fieldCitations(j, ["since"]).concat(gap ? fieldCitations(inst, [/, /.test(gap) ? "announced_to_established" : "announced"]) : []) : []);
+        noted(row("Status", qualified(j.status_since ? statusSince(j) : LABEL[j.status], statusQualifiers(j, inst)), j.status_since ? fieldCitations(j, ["since"]).concat(gap ? fieldCitations(inst, [/, /.test(gap) ? "announced_to_established" : "announced"]) : []) : []));
       };
       steps.Form = function () {
         var formValue = field("Form");
@@ -2848,7 +2854,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       steps["Related funding"] = function () { if (inst.display.related_funding_ids.length) row("Related funding", relatedFunding(inst, cite)); };
     } else {
       steps.Status = function () {
-        row("Status", qualified(j.status_since ? statusSince(j) : LABEL[j.status], statusQualifiers(j)), fieldCitations(j, ["since"]));
+        noted(row("Status", qualified(j.status_since ? statusSince(j) : LABEL[j.status], statusQualifiers(j)), fieldCitations(j, ["since"])));
       };
       steps.Finding = function () {
         row("Finding", findingText(j), fieldCitations(j, ["finding"]));
@@ -3156,6 +3162,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     foldClose(card);
     var order = SOURCE_ORDERS[j.id] = [], roles = {}, cite = citations(S, order, roles);
     // A state's page answers "why none" with the record's written reason where it has one, cited to the sources it rests on (owner, 14 Dec 2026).
+    var note = statusNote(j, cite); if (note) card.appendChild(note); // a mini card has no Status row: the note opens the open card
     if (STATE_PAGES && j.check.why_none) { card.appendChild(el("p", "running-text why-none", prose(j.check.why_none))); citeTarget(card.lastElementChild).appendChild(cite(j.check.governance_source_ids)); }
     else if ("claims" in j) migratedFinding(card, j, rest, cite);
     else { card.appendChild(el("p", "running-text", prose(rest))); citeTarget(card.lastElementChild).appendChild(cite(fieldCitations(j, ["finding"]))); }
@@ -3288,6 +3295,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     // A section's own headings sit one level under its h2.
     [].forEach.call(card.querySelectorAll(":scope > .state-part h4"), function (h) { var h3 = el("h3"); h3.append.apply(h3, Array.from(h.childNodes)); h.replaceWith(h3); });
     var status = el("p", "state-status"), statusRow = rowOf("Status");
+    var statusNoted = card.querySelector(":scope > .row > .status-note, :scope > .status-note");
     if (statusRow) { status.append.apply(status, Array.from(statusRow.querySelector(".v").childNodes)); statusRow.remove(); } else status.textContent = LABEL[j.status];
     // The status word leads to what the status means (owner, 13 Dec 2026): the first text that opens with it becomes the link.
     var walker = document.createTreeWalker(status, NodeFilter.SHOW_TEXT), word = LABEL[j.status], text;
@@ -3295,6 +3303,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var defs = el("a", null, word); defs.href = "#status-defs"; text.nodeValue = text.nodeValue.slice(word.length); text.parentNode.insertBefore(defs, text); break;
     }
     head.appendChild(status);
+    if (statusNoted) head.appendChild(statusNoted);
     // The check line opens Sources on every page, without a heading (owner, 13 Dec 2026): the last full check, then the record's
     // own note where it has one. A generated note opens with that line itself; any other gets it put first, so no page is without the date.
     var how = card.querySelector(":scope > .how"), broad = j.check.method === "broad_search";
@@ -3413,6 +3422,11 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // A status's qualifiers, one list wherever the status shows (card, map record, World table; sweep finding 7): an advisory
   // recommendation, a confidence below high (never on None identified, whose finding says how far the search went) and, on an
   // institute's card, the interval from announcement, which belongs to the dated status.
+  // Why the status stays where it is, where the record says so (owner, 14 Dec 2026): one muted line under the status, with its sources.
+  function statusNote(j, cite) {
+    if (!j.status_note) return null;
+    var note = el("p", "small status-note", prose(j.status_note)); note.appendChild(cite(j.status_note_source_ids)); return note;
+  }
   function statusQualifiers(j, inst) {
     var gap = inst && j.status_since ? inst.display.intervals.status_since : null;
     return [advisory(j) ? "advisory recommendation" : null, j.status !== "none_identified" ? statusConfidence(j) : null, gap ? intervalQualifier(gap) : null].filter(Boolean);
@@ -4169,6 +4183,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         if (j.status_since) (q || line).appendChild(cite(fieldCitations(j, ["since"])));
       }
       box.appendChild(line);
+      var note = statusNote(j, cite); if (note) box.appendChild(note);
       var rows = el("dl", "record-rows");
       function row(label, value, ids) {
         var dd = el("dd"); dd.appendChild(typeof value === "string" ? document.createTextNode(prose(value)) : value);

@@ -62,6 +62,7 @@ STATE_STYLE = """
 .state-page .state-sources > ol { margin-top: 0; }
 .state-page .state-sources > details { margin-top: var(--sp-3); }
 .state-page .state-checkline { color: var(--muted); margin: var(--sp-2) 0 0; }
+.state-page .state-head > .status-note { margin-top: var(--sp-1); max-width: var(--content-width); }
 .state-page .state-checkline a { color: inherit; white-space: nowrap; }
 .state-page .state-sources > .how { display: flex; flex-direction: column; gap: var(--sp-1); margin: 0 0 var(--sp-5); color: var(--muted); scroll-margin-top: calc(var(--secnav-height) + var(--hit) + var(--sp-2)); }
 .state-page .state-sources > .how .running-text { font: inherit; }

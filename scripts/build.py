@@ -457,6 +457,7 @@ def check_consistency(d: dict, require_roster: bool = False, complete: bool = Fa
             check = record["check"]
             refs(f"{collection} {record['id']} independent sources", check.get("independent_source_ids", []))
             refs(f"{collection} {record['id']} governance sources", check.get("governance_source_ids", []))
+            refs(f"{collection} {record['id']} status note sources", record.get("status_note_source_ids", []))
             for query in check.get("searches", []):
                 refs(f"{collection} {record['id']} search", query.get("source_ids", []))
             if check.get("explicit_absence"):

@@ -93,7 +93,7 @@ const statePage=(j,card,m)=>({head:'<div class="state-head" id="'+card.id+'"><p 
   status:LABEL[j.status], stop:statusSwatch(j.status).outerHTML, correctionHref:correctionLink(j,m).href});
 const findingText=j=>j.summary, firstSentence=s=>s.split('. ')[0]+'.', nonbreakingDates=s=>s;
 const recordSources=r=>r?r.source_ids || []:[], citations=()=>()=>el('span'), fieldCitations=()=>[], citeTarget=n=>n;
-const nonIdentifiedBodies=()=>[], howWeChecked=()=>null, factClaims=()=>[];
+const nonIdentifiedBodies=()=>[], howWeChecked=()=>null, factClaims=()=>[], statusNote=()=>null;
 const foldClose=card=>card.appendChild(el('button','fold-close','Close'));
 const stateDownload=()=>el('a','state-dl','JSON'), sourceList=()=>el('ol',null,'Source');
 const separated=parts=>{const n=el('span');n.append(...parts);return n;};

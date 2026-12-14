@@ -218,6 +218,7 @@ def check_body_names(d: dict) -> list[str]:
 # Timeline events that move a status (dataset.vocabularies.timeline_event), and the leaves a primary excerpt must bind.
 STATUS_EVENTS = (*IMPLIES, "withdrawn", "closed")
 PRIMARY_LEAVES = {event: ("date", "event") for event in STATUS_EVENTS} | {"launched": ("date",)}
+STATUS_NOTE_WORDS = 30  # one muted line under the status (owner, 14 Dec 2026)
 NO_STATUS_EFFECT = "No status effect."  # how a timeline_event definition says its events never move the status
 
 
@@ -583,6 +584,12 @@ def check_method_rules(d: dict, *, authored: dict | None = None) -> list[str]:
             not governance or not check.get("governance_note", "").strip()
         ):
             errors.append(f"{record['id']}: governance sources and note must occur together")
+        note = record.get("status_note")
+        if note is not None and len(note.split()) > STATUS_NOTE_WORDS:
+            errors.append(f"{record['id']}: status_note has {len(note.split())} words, over the limit of {STATUS_NOTE_WORDS}")
+        for sid in record.get("status_note_source_ids", []):
+            if sid not in record["source_ids"]:
+                errors.append(f"{record['id']}: status_note_source_ids must be among the record's cited sources: {sid}")
         if "why_none" in check and ("jurisdiction_id" in record or record.get("institute_id")):
             errors.append(f"{record['id']}: check.why_none belongs to a jurisdiction without an institute record")
         for sid in governance:

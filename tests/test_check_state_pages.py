@@ -134,6 +134,30 @@ def test_a_none_identified_page_answers_why(built_state, answer, passes):
         assert not any("Why none" in e for e in check_page.check_state_pages(dist, data))
 
 
+def test_a_status_note_is_drawn_wherever_it_is_set(built_state):
+    dist, data, path = built_state
+    note = "Parliament has voted funds; the cabinet has not decided."
+    data["jurisdictions"][0].update(status_note=note, status_note_source_ids=["one"])
+    assert any("status note" in e for e in check_page.check_state_pages(dist, data))
+    drawn = f'<p class="small status-note">{note}<sup class="cites">1</sup></p>'
+    path.write_text(path.read_text(encoding="utf-8").replace('<div class="state-key">', drawn + '<div class="state-key">'), encoding="utf-8")
+    assert not any("status note" in e for e in check_page.check_state_pages(dist, data))
+    again = path.read_text(encoding="utf-8").replace("<main", drawn + "<main", 1)
+    path.write_text(again, encoding="utf-8")
+    assert any("nowhere else" in e for e in check_page.check_state_pages(dist, data))
+    path.write_text(again.replace(drawn + "<main", "<main"), encoding="utf-8")
+    card = f'<article id="c-gb"><div class="row"><div class="k">Status</div><div class="v">Established</div>{drawn}</div></article>'
+    assert check_page.check_status_notes(card, data) == []
+    assert check_page.check_status_notes(card.replace(drawn, ""), data) == ["GB: the card must show the record's status note once, under the status"]
+    data["jurisdictions"][0]["status_note"] = " ".join(["word"] * 31)
+    assert any("over the limit" in e for e in check_page.check_status_notes(card.replace(note, data["jurisdictions"][0]["status_note"]), data))
+    del data["jurisdictions"][0]["status_note"]
+    assert check_page.check_status_notes(card, data) == ["GB: the card shows a status note the record does not have"]
+    assert any("status note the record does not have" in e for e in check_page.check_state_pages(dist, data))
+    path.write_text(again.replace(drawn + '<div class="state-key">', '<div class="state-key">'), encoding="utf-8")  # only the stray one is left
+    assert any("nowhere else" in e for e in check_page.check_state_pages(dist, data))
+
+
 def test_state_page_broad_search_has_its_own_label(built_state):
     dist, data, path = built_state
     data["jurisdictions"][0]["check"].update(method="broad_search", last_checked_basis="recorded_full_check")

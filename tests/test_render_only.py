@@ -704,6 +704,7 @@ function confTerms(qualifiers){return qualifiers;}
 function statusConfidence(j){return j.status_confidence&&j.status_confidence!=='high'?document.createTextNode(j.status_confidence):null;}
 function separated(parts){return document.createTextNode(parts.join(' '));}
 function advisory(j){return j.display.advisory;}
+function noted(){} // the status note under the Status row has its own checks
 function operatingMark(){return missing();} // Evaluation work has its own independent oracle.
 function operatingText(){return '';}
 function intervalQualifier(text){return document.createTextNode(text);}
