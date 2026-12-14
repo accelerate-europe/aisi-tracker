@@ -89860,6 +89860,7 @@
       "url": "https://sana.sy/locals/2364219/",
       "title": "وزارة الإعلام تنظم ورشة عمل بدمشق حول آليات توظيف الذكاء الاصطناعي في القطاع الحكومي",
       "publisher": "Syrian Arab News Agency",
+      "published": "2025-12-30",
       "type": "primary",
       "accessed": "2026-10-17",
       "language": "ar",
@@ -89889,20 +89890,6 @@
             ]
           ],
           "gloss": "The Syrian Ministry of Information today organised a workshop on mechanisms for benefiting from artificial intelligence in the government sector",
-          "accessed": "2026-10-17"
-        },
-        {
-          "text": "تاريخ النشر: 2025/12/30",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "SY"
-              },
-              "summary"
-            ]
-          ],
-          "gloss": "Date of publication: 2025/12/30",
           "accessed": "2026-10-17"
         }
       ],
