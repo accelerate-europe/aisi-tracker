@@ -427,7 +427,7 @@ def test_negative_confidence_dispatch_and_official_quote(dataset):
     d["sources"][1]["excerpts"] = [
         {
             "text": "There is no institute and none is planned.",
-            "supports": ["/jurisdictions/0/check/explicit_absence"],
+            "supports": ["/jurisdictions/0/check/explicit_absence", "/jurisdictions/0/summary"],
         }
     ]
     assert build.check_consistency(d, complete=True) == []
@@ -564,6 +564,56 @@ def test_status_note_length_and_sources(dataset):
     j["status_note_source_ids"] = list(j["source_ids"][:1])
     j["status_note"] = " ".join(["word"] * 31) + "."
     assert any("status_note has 31 words" in e for e in check_method_rules(d))
+
+
+def test_found_text_is_what_the_page_gives_after_its_lead_in():
+    record = {"status": "none_identified", "check": {}, "summary": "No qualifying institute identified."}
+    assert method_checks.found_text(record) == (None, None)
+    record["summary"] += " A 2021 ICT policy names AI."
+    assert method_checks.found_text(record) == ("summary", "A 2021 ICT policy names AI.")
+    assert method_checks.found_text({**record, "closest_body": {}}) == (None, None)
+    assert method_checks.found_text({**record, "institute_id": "xx-institute"}) == (None, None)
+    assert method_checks.found_text({**record, "status": "exploring"}) == (None, None)
+    record["check"]["why_none"] = "We found no body. What we did find: a strategy (2024)."
+    assert method_checks.found_text(record) == ("check.why_none", "a strategy (2024).")
+    record["check"]["why_none"] = "We found no body."
+    assert method_checks.found_text(record) == (None, None)
+
+
+@pytest.mark.parametrize("found, negative", [
+    ("No national AI strategy was found.", True), ("None reported.", True), ("There is no AI law.", True), ("We found no strategy.", True),
+    ("Nothing on AI is on record.", True), ("A 2021 ICT policy names AI.", False), ("Norway funds a centre.", False), ("a National AI Strategy (2024).", False),
+])
+def test_what_we_did_find_does_not_open_with_a_negative(found, negative):
+    assert bool(method_checks.NEGATIVE_OPENING.match(found)) is negative
+
+
+def test_what_we_did_find_is_checked_only_where_the_page_gives_it():
+    def errors(reason, **fields):
+        record = {"id": "XX", "status": "none_identified", "check": {"why_none": reason, "governance_source_ids": ["source"]}, **fields}
+        return method_checks.found_text_errors(record)
+    assert errors("We found no body. What we did find: a strategy (2024).") == []
+    assert any("negative" in e for e in errors("We found no body. What we did find: no strategy."))
+    assert any("ends at" in e for e in errors("We found no body. What we did find:"))
+    assert any("cites no source" in e for e in errors("We found no body. What we did find: a strategy.", check={"why_none": "We found no body. What we did find: a strategy."}))
+    assert errors("What we did find: a strategy.", status="exploring") == []
+    assert errors("What we did find:", status="exploring") == []
+    assert errors("We found no body.") == []
+    assert any("negative" in e for e in method_checks.found_text_errors(
+        {"id": "XX", "status": "none_identified", "check": {}, "summary": "No qualifying institute identified. No AI strategy was found."}))
+
+
+def test_a_designated_authority_basis_and_an_authored_finding_need_their_own_quotes():
+    bodies = [{"kind": "ai_act_authority", "designation_state": "designated", "designation_basis": "law"},
+              {"kind": "ai_act_authority", "designation_state": "proposed", "designation_basis": "none_yet"}]
+    j = {"id": "XX", "status": "none_identified", "check": {}, "summary": "No qualifying institute identified. A 2021 ICT policy names AI.", "related_bodies": bodies}
+    d = {"jurisdictions": [j], "institutes": []}
+    required = method_checks.required_excerpt_pointers(d)
+    assert "/jurisdictions/0/related_bodies/0/designation_basis" in required
+    assert "/jurisdictions/0/related_bodies/1/designation_basis" not in required
+    assert "/jurisdictions/0/summary" in required
+    j["summary"] = "No qualifying institute identified."
+    assert "/jurisdictions/0/summary" not in method_checks.required_excerpt_pointers(d)
 
 
 def test_why_none_belongs_to_a_jurisdiction_without_an_institute_record(dataset):

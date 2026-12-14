@@ -46,6 +46,13 @@ def required_excerpt_pointers(d: dict, *, authored: dict | None = None) -> set[s
             required.update(
                 f"{prefix}/closest_body/{key}" for key in ("name", "stage", "gap" if migrated else "note")
             )
+        for k, body in enumerate(record.get("related_bodies", [])):
+            # The page and the generated finding say "designated by <basis>" of every designated authority, so the basis is a claim of its own.
+            if body.get("kind") == "ai_act_authority" and body.get("designation_state") == "designated":
+                required.add(f"{prefix}/related_bodies/{k}/designation_basis")
+        # An authored finding that the page gives as what we did find is quoted; a generated one states only fields that carry their own quotes.
+        if "summary" in authored_jurisdictions[record["id"]] and found_text(record)[0] == "summary":
+            required.add(f"{prefix}/summary")
         institute = authored_institutes.get(record.get("institute_id"))
         primary_institute = institute is not None and "status" not in institute
         if not status_authored or primary_institute:
@@ -219,6 +226,43 @@ def check_body_names(d: dict) -> list[str]:
 STATUS_EVENTS = (*IMPLIES, "withdrawn", "closed")
 PRIMARY_LEAVES = {event: ("date", "event") for event in STATUS_EVENTS} | {"launched": ("date",)}
 STATUS_NOTE_WORDS = 30  # one muted line under the status (owner, 14 Dec 2026)
+# What a None identified page says after "What we did find:" (the page's STATE_WORDS.done): the written reason's own second part, or the
+# finding once the page has dropped its opening words (NONE_OPENING in site/index.html, the same pattern).
+FOUND_LEAD = "What we did find:"
+NONE_OPENING = re.compile(
+    r"(?:No qualifying (?:national )?(?:government )?(?:institute|designation)(?: or commitment)? (?:identified|confirmed)[.;]"
+    r"|No qualifying institute identified as of (?:January|February|March|April|May|June|July|August|September|October|November|December) \d{4}\.)\s*"
+)
+NEGATIVE_OPENING = re.compile(r"(?:No|None|Nothing|There (?:is|are|was|were) no|We found no)\b", re.IGNORECASE)
+
+
+def found_text(record: dict) -> tuple[str, str] | tuple[None, None]:
+    """The field and the words a None identified state's page gives after "What we did find:", if it gives any."""
+    if record.get("status") != "none_identified" or record.get("institute_id"):
+        return None, None
+    reason = record["check"].get("why_none")
+    if reason is not None:
+        _, lead, found = reason.partition(FOUND_LEAD)
+        return ("check.why_none", found.strip()) if lead else (None, None)
+    if "closest_body" in record:
+        return None, None
+    found = NONE_OPENING.sub("", record.get("summary", ""), count=1).strip()
+    return ("summary", found) if found else (None, None)
+
+
+def found_text_errors(record: dict) -> list[str]:
+    """What we did find carries a citation and does not open with a negative (owner, 14 Dec 2026)."""
+    field, found = found_text(record)
+    errors = []
+    if field and NEGATIVE_OPENING.match(found):
+        errors.append(f"{record['id']}: {field} gives a negative as what we did find: {found[:60]!r}")
+    if field == "check.why_none" and not found:
+        errors.append(f"{record['id']}: check.why_none ends at {FOUND_LEAD!r}")
+    if field == "check.why_none" and not record["check"].get("governance_source_ids"):
+        errors.append(f"{record['id']}: check.why_none says what we did find and cites no source")
+    return errors
+
+
 NO_STATUS_EFFECT = "No status effect."  # how a timeline_event definition says its events never move the status
 
 
@@ -590,6 +634,7 @@ def check_method_rules(d: dict, *, authored: dict | None = None) -> list[str]:
         for sid in record.get("status_note_source_ids", []):
             if sid not in record["source_ids"]:
                 errors.append(f"{record['id']}: status_note_source_ids must be among the record's cited sources: {sid}")
+        errors += found_text_errors(record)
         if "why_none" in check and ("jurisdiction_id" in record or record.get("institute_id")):
             errors.append(f"{record['id']}: check.why_none belongs to a jurisdiction without an institute record")
         for sid in governance:

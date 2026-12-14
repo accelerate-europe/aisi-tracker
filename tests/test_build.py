@@ -736,6 +736,7 @@ def test_empty_new_catalogues_have_headers_and_dictionaries(dataset, monkeypatch
     dataset["jurisdictions"][0]["status_confidence"] = "low"
     dataset["jurisdictions"][0].pop("status_since", None)
     dataset["jurisdictions"][0]["institute_id"] = None
+    dataset["jurisdictions"][0]["summary"] = "No qualifying institute identified."  # with no excerpts left, a finding beyond the opening would need a quote
     dataset["jurisdictions"][0]["memberships"] = []
     dataset["institutes"] = []
     write_json(build.DATA, dataset)
