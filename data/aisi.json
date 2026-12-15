@@ -6519,13 +6519,36 @@
         ],
         "governance_note": "The Digital Agency FAQ describes AI Act supervisory responsibilities and the central contact point; no qualifying model-evaluation mandate is established in the reviewed allocation.",
         "why_none": "We found no Danish body tasked with testing advanced AI models. What we did find: the Digitalisation Agency's role as central contact point coordinating EU AI Act implementation, its supervision of prohibited AI practices with other authorities, and a regulatory sandbox it runs with the Data Protection Agency.",
-        "log": []
+        "log": [],
+        "passes": [
+          {
+            "date": "2026-12-15",
+            "languages": [
+              "da",
+              "en"
+            ],
+            "places": [
+              "Retsinformation",
+              "the Folketing's site",
+              "the ministries' and agencies' sites",
+              "web search"
+            ],
+            "fields": [
+              "functions"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "dk-ai-law467-2025",
         "dk-digst-ai-authorities-faq",
         "ai-act-tracker",
-        "fr-elysee-paris-call-2026"
+        "fr-elysee-paris-call-2026",
+        "dk-digst-ai-guides",
+        "dk-datatilsynet-ai-guidance-2023",
+        "dk-digst-ai-sandbox",
+        "dk-ai-strategy-2024",
+        "dk-ai-taskforce-tor"
       ],
       "region": {
         "id": "150",
@@ -6543,7 +6566,186 @@
       "identifier_source_ids": [
         "un-m49",
         "wikidata-jurisdiction-identifiers"
-      ]
+      ],
+      "function_coverage": {
+        "date": "2026-12-15",
+        "cells": [
+          {
+            "code": "model_testing",
+            "bodies": [],
+            "searched": "Law 467/2025 and bill L 3 (2026-27); the government's AI strategy; the agencies' AI pages; searches for national AI model testing.",
+            "source_ids": []
+          },
+          {
+            "code": "evaluation_methods",
+            "bodies": [],
+            "searched": "The government's AI strategy and the 2026-2029 research agreement; the agencies' AI pages; searches for national AI test methods and benchmarks.",
+            "source_ids": []
+          },
+          {
+            "code": "research",
+            "bodies": [
+              {
+                "id": "bodies-4669138112f34133b463b4f8868f570c",
+                "name": "Det Nationale Center for Kunstig Intelligens i Samfundet",
+                "name_en": "National Centre for Artificial Intelligence in Society",
+                "short": "CAISA"
+              }
+            ],
+            "source_ids": [
+              "dk-ai-strategy-2024"
+            ]
+          },
+          {
+            "code": "standards_guidance",
+            "bodies": [
+              {
+                "id": "bodies-ae5156e920184c138469ea3249ce3a63",
+                "body_id": "related_bodies-99d6373d4fdc54dc9979c00bee32e8b6",
+                "name": "Digitaliseringsstyrelsen",
+                "name_en": "Danish Agency for Digital Government"
+              },
+              {
+                "id": "bodies-0a2c7336a34740dbad9936af7038f9cd",
+                "body_id": "related_bodies-4783fb6b79775f88ba826c816866d991",
+                "name": "Datatilsynet",
+                "name_en": "Danish Data Protection Agency"
+              }
+            ],
+            "source_ids": [
+              "dk-digst-ai-guides",
+              "dk-datatilsynet-ai-guidance-2023"
+            ]
+          },
+          {
+            "code": "regulatory_enforcement",
+            "bodies": [
+              {
+                "id": "bodies-d212f9c670e147e8a6066a175ecb46cc",
+                "body_id": "related_bodies-99d6373d4fdc54dc9979c00bee32e8b6",
+                "name": "Digitaliseringsstyrelsen",
+                "name_en": "Danish Agency for Digital Government"
+              },
+              {
+                "id": "bodies-ba87a09a470c48f38ce2d24e45129633",
+                "body_id": "related_bodies-4783fb6b79775f88ba826c816866d991",
+                "name": "Datatilsynet",
+                "name_en": "Danish Data Protection Agency"
+              },
+              {
+                "id": "bodies-6b55a639dbf14b47b610a7998fc19990",
+                "body_id": "related_bodies-e070cd5a05a05d84a3299044ee9d8314",
+                "name": "Domstolsstyrelsen",
+                "name_en": "Court Administration"
+              }
+            ],
+            "source_ids": [
+              "dk-ai-law467-2025"
+            ]
+          },
+          {
+            "code": "regulatory_support",
+            "bodies": [
+              {
+                "id": "bodies-3bb26b35c6244c24971a4b320d0e957b",
+                "body_id": "related_bodies-99d6373d4fdc54dc9979c00bee32e8b6",
+                "name": "Digitaliseringsstyrelsen",
+                "name_en": "Danish Agency for Digital Government"
+              }
+            ],
+            "source_ids": [
+              "dk-ai-law467-2025"
+            ]
+          },
+          {
+            "code": "risk_monitoring",
+            "bodies": [
+              {
+                "id": "bodies-46f24aa6edb4450e86dfbab790cbe91c",
+                "name": "Det Nationale Center for Kunstig Intelligens i Samfundet",
+                "name_en": "National Centre for Artificial Intelligence in Society",
+                "short": "CAISA"
+              }
+            ],
+            "source_ids": [
+              "dk-ai-strategy-2024"
+            ]
+          },
+          {
+            "code": "foresight",
+            "bodies": [],
+            "searched": "The government's AI strategy; the ministries' and agencies' AI pages; searches for national AI forecasts and scenarios.",
+            "source_ids": []
+          },
+          {
+            "code": "policy_advice",
+            "bodies": [
+              {
+                "id": "bodies-776e4bbbc5694074bd813a365e16d7d1",
+                "name": "Den Digitale Taskforce for kunstig intelligens",
+                "name_en": "Digital Taskforce for Artificial Intelligence"
+              }
+            ],
+            "note": "The taskforce is set up for now until the end of 2027, with a decision on extending it due by mid-2027.",
+            "source_ids": [
+              "dk-ai-taskforce-tor"
+            ]
+          },
+          {
+            "code": "incident_response",
+            "bodies": [
+              {
+                "id": "bodies-a04f2234009c47a5b7dccf1d6021d7f5",
+                "body_id": "related_bodies-99d6373d4fdc54dc9979c00bee32e8b6",
+                "name": "Digitaliseringsstyrelsen",
+                "name_en": "Danish Agency for Digital Government"
+              },
+              {
+                "id": "bodies-b38c35feee86425082bde201a0f1f2cc",
+                "body_id": "related_bodies-4783fb6b79775f88ba826c816866d991",
+                "name": "Datatilsynet",
+                "name_en": "Danish Data Protection Agency"
+              },
+              {
+                "id": "bodies-166c9af0c2bc4185bbfdc8a9045742e0",
+                "body_id": "related_bodies-e070cd5a05a05d84a3299044ee9d8314",
+                "name": "Domstolsstyrelsen",
+                "name_en": "Court Administration"
+              }
+            ],
+            "note": "Receives serious-incident reports as market surveillance authority (AI Act, art. 73).",
+            "source_ids": [
+              "dk-ai-law467-2025"
+            ]
+          },
+          {
+            "code": "certification",
+            "bodies": [],
+            "searched": "Law 467/2025 and bill L 3 (2026-27); searches for national AI certification and notified bodies.",
+            "source_ids": []
+          },
+          {
+            "code": "sandbox",
+            "bodies": [
+              {
+                "id": "bodies-0639a25b563a47a6b0e3f3f5c0f97cb6",
+                "body_id": "related_bodies-99d6373d4fdc54dc9979c00bee32e8b6",
+                "name": "Digitaliseringsstyrelsen",
+                "name_en": "Danish Agency for Digital Government"
+              },
+              {
+                "id": "bodies-cc466672825040f1bd1323abcc57e74e",
+                "body_id": "related_bodies-4783fb6b79775f88ba826c816866d991",
+                "name": "Datatilsynet",
+                "name_en": "Danish Data Protection Agency"
+              }
+            ],
+            "source_ids": [
+              "dk-digst-ai-sandbox"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "BE",
@@ -91823,6 +92025,165 @@
           ],
           "gloss": "Subsection 4. The Court Administration is designated as market surveillance authority for the parts of the supervision of prohibited AI practices that concern the courts' use of AI systems",
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "markedsovervågningsmyndighed for de dele af tilsynet med forbudte former for AI-praksis, som er omfattet af artikel 5, stk. 1, litra a-c, e og f, i forordningen om kunstig intelligens.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-d212f9c670e147e8a6066a175ecb46cc"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-a04f2234009c47a5b7dccf1d6021d7f5"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "market surveillance authority for the parts of the supervision of prohibited AI practices covered by Article 5(1)(a) to (c), (e) and (f) of the AI Regulation.",
+          "anchors": [
+            {
+              "text": "Stk. 2. Digitaliseringsstyrelsen udpeges som bemyndigende myndighed",
+              "kind": "provision",
+              "gloss": "(2) The Danish Agency for Digital Government is designated as notifying authority"
+            }
+          ]
+        },
+        {
+          "text": "Datatilsynet udpeges som markedsovervågningsmyndighed for de dele af tilsynet med forbudte former for AI-praksis, der er omfattet af artikel 5, stk. 1, litra d og g, i forordningen om kunstig intelligens.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-ba87a09a470c48f38ce2d24e45129633"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-b38c35feee86425082bde201a0f1f2cc"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "The Danish Data Protection Agency is designated as market surveillance authority for the parts of the supervision of prohibited AI practices covered by Article 5(1)(d) and (g) of the AI Regulation."
+        },
+        {
+          "text": "Domstolsstyrelsen udpeges som markedsovervågningsmyndighed for de dele af tilsynet med forbudte former for AI-praksis, som vedrører domstolenes anvendelse af AI",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-6b55a639dbf14b47b610a7998fc19990"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-166c9af0c2bc4185bbfdc8a9045742e0"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "The Court Administration is designated as market surveillance authority for the parts of the supervision of prohibited AI practices that concern the courts' use of AI"
+        },
+        {
+          "text": "Digitaliseringsstyrelsen udpeges som bemyndigende myndighed, jf. artikel 28, stk. 1, og artikel 70, stk. 1, i forordningen om kunstig intelligens, centralt kontaktpunkt",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-3bb26b35c6244c24971a4b320d0e957b"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "The Danish Agency for Digital Government is designated as notifying authority, cf. Article 28(1) and Article 70(1) of the AI Regulation, single point of contact"
         }
       ],
       "origin": "DK",
@@ -150732,6 +151093,297 @@
         "retrieved": "2026-12-15T17:13:05Z",
         "sha256": "bf02b07e2a1bd8ab6b34c255c7b5d9d6619cd6fc618b7f7e5fc50335b719b19c",
         "text_sha256": "9d1126a08e841a7f439c8195f52490e184aba4e09453f3662b1e8dd29d4379f8",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "dk-digst-ai-guides",
+      "url": "https://digst.dk/kunstig-intelligens/guides-til-brug-af-kunstig-intelligens/",
+      "title": "Guides til brug af kunstig intelligens",
+      "publisher": "Digitaliseringsstyrelsen",
+      "type": "primary",
+      "language": "da",
+      "origin": "DK",
+      "accessed": "2026-12-15",
+      "excerpts": [
+        {
+          "text": "For at hjælpe lidt på vej har Digitaliseringsstyrelsen udarbejdet guides til borgere, myndigheder og virksomheder om ansvarlig og sikker brug af generativ AI.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-ae5156e920184c138469ea3249ce3a63"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "To help, the Danish Agency for Digital Government has prepared guides for citizens, public authorities and businesses on responsible and safe use of generative AI."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T17:25:06Z",
+        "sha256": "e4b3465fb0beb40ddfb892af09645e687e490bd3743d6902070633709f8d9b7b",
+        "text_sha256": "a4f9fb45b9109098b8fefff16ac25d226daab7dbd2450392507185750eaa072d",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "dk-datatilsynet-ai-guidance-2023",
+      "url": "https://cdn.datatilsynet.dk/datatilsynet/Media/638321084132236143/Offentlige%20myndigheders%20brug%20af%20kunstig%20intelligens%20-%20Inden%20I%20g%C3%A5r%20i%20gang.pdf",
+      "title": "Offentlige myndigheders brug af kunstig intelligens: Inden I går i gang",
+      "publisher": "Datatilsynet",
+      "type": "primary",
+      "language": "da",
+      "origin": "DK",
+      "accessed": "2026-12-15",
+      "excerpts": [
+        {
+          "text": "Denne vejledning har til formål at gøre myndigheder i stand til at foretage sig de indledende databeskyttelsesretlige overvejelser, som er en forudsætning for at kunne igangsætte et AI",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-0a2c7336a34740dbad9936af7038f9cd"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "This guidance aims to enable public authorities to make the initial data protection considerations that are a precondition for starting an AI",
+          "anchors": [
+            {
+              "text": "Datatilsynet",
+              "kind": "heading",
+              "gloss": "Danish Data Protection Agency"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T17:25:06Z",
+        "sha256": "f785d3ff1c8b1c7557133f37f33b0372ca30ab76902f4594249400716c5bb4d4",
+        "text_sha256": "c0b27323ba3c21db2e9b2b0d55242d2493faa3ca128a84b8264388624c43501d",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "dk-digst-ai-sandbox",
+      "url": "https://digst.dk/tilsyn/ai-forordningen/regulatorisk-sandkasse-for-ai/",
+      "title": "Regulatorisk sandkasse for AI",
+      "publisher": "Digitaliseringsstyrelsen",
+      "type": "primary",
+      "language": "da",
+      "origin": "DK",
+      "accessed": "2026-12-15",
+      "excerpts": [
+        {
+          "text": "Som led i regeringens digitaliseringsstrategi har Digitaliseringsstyrelsen og Datatilsynet etableret en regulatorisk sandkasse for AI",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-0639a25b563a47a6b0e3f3f5c0f97cb6"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-cc466672825040f1bd1323abcc57e74e"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "As part of the government's digitalisation strategy, the Danish Agency for Digital Government and the Danish Data Protection Agency have set up a regulatory sandbox for AI"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T17:25:07Z",
+        "sha256": "b4c5fb97982f64a5148d6458a5bd31904016d4969e9fbbe9dce7568b30b900ec",
+        "text_sha256": "232b460dff0f94842d3b6f14245f2e38190ef7685da14cfd0cfcea296abc2c50",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "dk-ai-strategy-2024",
+      "url": "https://cdn2.gopublic.dk/digmin/Media/638687214351712933/Strategisk%20indsats%20for%20kunstig%20intelligens.pdf",
+      "title": "Strategisk indsats for kunstig intelligens",
+      "publisher": "Digitaliseringsministeriet",
+      "type": "primary",
+      "language": "da",
+      "origin": "DK",
+      "accessed": "2026-12-15",
+      "excerpts": [
+        {
+          "text": "Centeret skal blandt andet forske i, hvordan vi kan skabe mere værdi og sikre mere transparens og færre fejl og misinformation, når vi bruger generativ kunstig intelligens.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-4669138112f34133b463b4f8868f570c"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "The centre shall, among other things, research how we can create more value and ensure more transparency and fewer errors and less misinformation when we use generative artificial intelligence.",
+          "anchors": [
+            {
+              "text": "Initiativ 2 Center for kunstig intelligens i samfundet",
+              "kind": "heading",
+              "gloss": "Initiative 2: Centre for artificial intelligence in society"
+            }
+          ]
+        },
+        {
+          "text": "Samtidig vil centeret udøve uafhængig forskning og praksisrettet evaluering og monitorering af generativ kunstig intelligens.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-46f24aa6edb4450e86dfbab790cbe91c"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "At the same time, the centre will carry out independent research and practice-oriented evaluation and monitoring of generative artificial intelligence.",
+          "anchors": [
+            {
+              "text": "Initiativ 2 Center for kunstig intelligens i samfundet",
+              "kind": "heading",
+              "gloss": "Initiative 2: Centre for artificial intelligence in society"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T17:25:06Z",
+        "sha256": "8c41de4e1f3473862c1b6042309bdad261c18e316f7d6753609889af0c27a339",
+        "text_sha256": "d91b449a3643db078e458faa7a42d764587afafc409c8ebe4cb311f054e2a91d",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "dk-ai-taskforce-tor",
+      "url": "https://www.digmin.gopublic.dk/digitalisering/mere-om-digitalisering/digital-taskforce-for-kunstig-intelligens",
+      "title": "Digital taskforce for kunstig intelligens",
+      "publisher": "Digitaliseringsministeriet",
+      "type": "primary",
+      "language": "da",
+      "origin": "DK",
+      "accessed": "2026-12-15",
+      "excerpts": [
+        {
+          "text": "om nødvendigt foreslå tilpasning af regler, lovgivning eller organisering",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-776e4bbbc5694074bd813a365e16d7d1"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "if necessary, propose adjustments to rules, legislation or organisation",
+          "anchors": [
+            {
+              "text": "Taskforcen skal sætte rammerne for ansvarlig udbredelse af kunstig intelligens mv. i den offentlige sektor",
+              "kind": "provision",
+              "gloss": "The taskforce shall set the framework for responsible roll-out of artificial intelligence etc. in the public sector"
+            }
+          ]
+        },
+        {
+          "text": "Den Digitale Taskforce nedsættes foreløbigt frem til udgangen af 2027. Der tages stilling til forlængelse senest medio 2027.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "The Digital Taskforce is set up for now until the end of 2027. A decision on extending it will be taken by mid-2027 at the latest."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T17:25:07Z",
+        "sha256": "89459a76e74dcb154f4150b0a4133c616991cc3b0a93489c3f3df24199c8109e",
+        "text_sha256": "ea25f05e940fe591f8d0503718ffe61eea39dfcf40ca9e938573b4d0ac4d9e38",
         "text_scheme": 1
       }
     }
