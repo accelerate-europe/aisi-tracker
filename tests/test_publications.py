@@ -417,7 +417,7 @@ def test_feed_publications_are_complete_stable_and_checked(tmp_path, monkeypatch
 def test_method_rename_only_and_generated_contract():
     data = json.loads((ROOT / "data/aisi.json").read_text())
     rule, = [r for r in data["dataset"]["method"] if r["id"] == "news"]
-    assert rule["text"] == "Developments lists material developments: changes of status, changes of mandate or name, budget decisions for the institute itself, agreements, and steps in parliament. A step in parliament is a text adopted by a chamber that names the body; it never changes the status. A budget decision appears only where its date is known. Individual publications and changes of head are not listed."
+    assert rule["text"] == "Developments lists material developments: changes of status, changes of mandate or name, budget decisions for the institute itself, agreements, and steps in parliament. A step in parliament is a text adopted by a chamber that names the body before the act is complete; the completed act, such as an enacted budget or law, is recorded as its own event and can change the status. A budget decision appears only where its date is known. Individual publications and changes of head are not listed."
     assert method_copy.rule_label(rule) == "Developments"
     assert method_copy.check_method_copy(data["dataset"]) == []
     schema = json.loads((ROOT / "schema/aisi.schema.json").read_text())

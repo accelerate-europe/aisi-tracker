@@ -89,7 +89,7 @@
       },
       {
         "id": "news",
-        "text": "Developments lists material developments: changes of status, changes of mandate or name, budget decisions for the institute itself, agreements, and steps in parliament. A step in parliament is a text adopted by a chamber that names the body; it never changes the status. A budget decision appears only where its date is known. Individual publications and changes of head are not listed."
+        "text": "Developments lists material developments: changes of status, changes of mandate or name, budget decisions for the institute itself, agreements, and steps in parliament. A step in parliament is a text adopted by a chamber that names the body before the act is complete; the completed act, such as an enacted budget or law, is recorded as its own event and can change the status. A budget decision appears only where its date is known. Individual publications and changes of head are not listed."
       },
       {
         "id": "agreements",
@@ -161,7 +161,7 @@
       },
       {
         "id": "currency-rounding",
-        "text": "Currency and rounding: Budgets published in other currencies are converted to euros at the ECB's annual-average rates for 2025, without inflation or purchasing-power adjustment. Every amount in a currency with an ECB reference rate is also shown in euros at these rates, followed by the stated amount, as in ~EUR 52m (JPY 8.8bn), whether or not it is compared; the conversion does not make an amount comparable. Amounts in a currency for which the ECB publishes no reference rate, such as the Kenyan shilling, are shown in that currency only, are not converted to euros and are never compared. Budget and staff figures the source states are rounded to at most three significant figures, and figures we calculated to two; the exact values are in the downloads. ~ marks every budget or staff figure we calculated rather than read from a source (an estimate, a currency conversion, a yearly average or a sum), except the typical ranges in the counts row; a qualifier the source states, such as about, up to or at least, replaces it; about and nearly round to the nearest figure, up to and less than round up, at least and more than round down. A bound word such as nearly, up to or at least stands once, before the euro figure, and covers the amount in brackets too."
+        "text": "Currency and rounding: Budgets published in other currencies are converted to euros at the ECB's annual-average rates for 2025, without inflation or purchasing-power adjustment. Every amount in a currency with an ECB reference rate is also shown in euros at these rates, followed by the stated amount, as in ~EUR 52m (JPY 8.8bn), whether or not it is compared; the conversion does not make an amount comparable. Amounts in a currency for which the ECB publishes no reference rate, such as the Kenyan shilling, are shown in that currency only, are not converted to euros and are never compared. Budget and staff figures the source states are rounded to at most three significant figures, and figures we calculated to two; the exact values are in the downloads. ~ marks every budget or staff figure we calculated rather than read from a source (an estimate, a currency conversion, a yearly average or a sum), except the typical ranges in the counts row; a qualifier the source states, such as about, up to or at least, replaces it; about and nearly round to the nearest figure, up to and less than round up, at least and more than round down. A word such as nearly, up to or at least is written once, before the euro figure, and applies to the amount in brackets as well."
       },
       {
         "id": "budget-display",
@@ -380,7 +380,7 @@
         "named": "A name for the institute or a documented predecessor comes into use where no other recorded event gives it. No status effect.",
         "partner_call": "Call for institutions to collaborate with the institute. No status effect.",
         "related_body_planned": "An official plan for a related body that does not qualify as an institute under dataset.method. No status effect.",
-        "parliament_step": "A text adopted by a chamber of parliament that names the body, such as a budget amendment or a bill passed by one chamber. No status effect."
+        "parliament_step": "A text adopted by a chamber of parliament that names the body before the act is complete, such as a budget amendment or a bill passed by one chamber. The completed act, such as an enacted budget or law, is recorded as its own event and can change the status."
       },
       "source_origin": {
         "ASEAN": "ASEAN",
@@ -2163,7 +2163,7 @@
         "title": "Currency and rounding",
         "summary": "Amounts in a currency with an ECB rate are converted to euros at the ECB's 2025 average rates, with no adjustment for inflation or purchasing power, and shown in euros whether or not they are compared. Amounts in a currency the ECB publishes no rate for, such as the Kenyan shilling, stay in that currency and are not compared. Budget and staff figures the source states are rounded to at most three significant figures and figures we calculated to two, with exact values in the downloads; ~ marks only figures we calculated, except the typical ranges, and a qualifier the source states, such as up to, replaces it.",
         "rules": {
-          "currency-rounding": "20bd78af2b64c516fe99c04fb3b864a824b5b51b4b0b90e8f795029eb2adb859"
+          "currency-rounding": "429bc524b7876197f0f57335647a17088c0f2f830565cbb4c8c9532d6b4b818d"
         }
       },
       {
@@ -3637,7 +3637,7 @@
           ]
         }
       ],
-      "status_note": "On 10 December 2026 parliament's lower house voted funds for an institute; the Senate has yet to vote and the cabinet still calls the institute possible.",
+      "status_note": "On 10 December 2026 parliament's lower house adopted a budget amendment with funding for an institute; the Senate has yet to vote and the cabinet still calls the institute possible.",
       "status_note_source_ids": [
         "nl-amendment-37020-xiii-82",
         "nl-amendment-37020-xiii-82-vote",

@@ -264,14 +264,17 @@ def found_text_errors(record: dict) -> list[str]:
 
 
 NO_STATUS_EFFECT = "No status effect."  # how a timeline_event definition says its events never move the status
+# A step in parliament never moves the status either; its definition says so by pointing to the completed act, which
+# is recorded as its own event and can (owner, 15 Dec 2026).
+STEPS_BEFORE_THE_ACT = ("parliament_step",)
 
 
 def status_effect_errors(d: dict) -> list[str]:
-    """Status derivation ignores every event the vocabulary defines as having no status effect (a parliament step, say):
-    none of them is an event the derivation acts on."""
-    return [f"timeline_event {code}: defined with {NO_STATUS_EFFECT!r} but status derivation acts on it"
+    """Status derivation ignores every event the vocabulary defines as having no status effect, and a parliament
+    step: none of them is an event the derivation acts on."""
+    return [f"timeline_event {code}: has no status effect but status derivation acts on it"
             for code, definition in d["dataset"].get("vocabularies", {}).get("timeline_event", {}).items()
-            if definition.rstrip().endswith(NO_STATUS_EFFECT) and code in STATUS_EVENTS]
+            if (definition.rstrip().endswith(NO_STATUS_EFFECT) or code in STEPS_BEFORE_THE_ACT) and code in STATUS_EVENTS]
 
 
 def materialised_view(d: dict) -> dict:
