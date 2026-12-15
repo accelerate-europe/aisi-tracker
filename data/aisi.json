@@ -36354,9 +36354,10 @@
           "kind": "function",
           "code": "model_testing",
           "basis": "activity",
-          "text": "Published a report on 19 evaluations of three AI models for harmful manipulation, carried out between 3 October and 5 November 2026.",
+          "text": "Commissioned a report, published on 9 December 2026, on 19 evaluations of three AI models for harmful manipulation, run by contractors between 3 October and 5 November 2026.",
           "source_ids": [
-            "eu-manipulation-report-2026"
+            "eu-manipulation-report-2026",
+            "eu-manipulation-report-page-2026"
           ]
         }
       ],
