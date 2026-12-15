@@ -9251,7 +9251,7 @@ def check_finding_repeats(html: str, data: dict) -> list[str]:
 
 
 def parliament_step_faults(soup, data: dict) -> list[str]:
-    """Owner, 14 Dec 2026: a step in parliament never moves the status, and each of its lines says "status unchanged",
+    """Owner, 14 Dec 2026: a step in parliament never moves the status itself (the completed act is its own event and can), and each of its lines says "status unchanged",
     wherever a development line is drawn; no other line does."""
     steps = {(j["id"], event["id"]) for j in data["jurisdictions"] for event in j.get("timeline", []) if event["event"] == "parliament_step"}
     faults = []

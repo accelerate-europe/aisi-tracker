@@ -3129,7 +3129,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     (lines || group.texts.map(function (_, n) { return n; })).forEach(function (n) {
       var pair = (group.pairs || [])[n], linked = [];
       var line = developmentText(group.texts[n], (group.line_links || [])[n] || [], linked);
-      // A step in parliament never moves the status (dataset.method, news), and its line says so (owner, 14 Dec 2026): a muted qualifier ends it.
+      // A step in parliament comes before the completed act and never moves the status itself (vocabulary timeline_event, parliament_step; the completed act is its own event), and its line says so (owner, 14 Dec 2026): a muted qualifier ends it.
       if ((group.line_kinds || [])[n] === "parliament_step") { line.appendChild(document.createTextNode(" ")); line.appendChild(el("span", "small qualifiers status-unchanged", STATUS_UNCHANGED)); }
       texts.push(line);
       // A title that links to its document carries no number for that source (Citation links); the line's other sources keep theirs.
