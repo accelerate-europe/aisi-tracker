@@ -34024,6 +34024,10 @@
           {
             "date": "2026-12-15",
             "scope": "Re-read the National Security Council's release of 8 June 2026, the digital ministry's founding release of 31 August 2026 and the government's answer in Drucksache 21/8727, and searched in German for a published founding instrument. No source calls the founding a cabinet decision and no decree, administrative agreement or cabinet decision was found: the two ministries entrusted BSI and the Bundesnetzagentur with the tasks, implementing the Council's decision, and the government says the final legal form is undecided. The legal basis is therefore recorded as a ministerial act, no longer a cabinet decision. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-15",
+            "scope": "Source re-check after the change monitor's run of 14 December: the Bundestag replaced the preliminary version of Drucksache 21/8470 with the edited one, which words the answer to question 153 slightly differently; two quotations were bound to the new wording and no fact changed. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -42037,6 +42041,10 @@
           {
             "date": "2026-12-12",
             "scope": "Post-release news re-check from 9 December 2026: the institute page (newest items from October), the department's news (newest 11 December), publications (newest 25 November) and disclosure log (newest 11 December), and the ministers' media centre (newest 10 December). No new output, agreement or funding decision was found. The Joint Select Committee on AI's final report of 24 November recommends funding for the institute and model access for it; no government response was found. A ministerial submission of February 2026, published in the department's disclosure log, says the department expected operational capability from April 2026; it is left for a date review, as is whether its description of the institute's functions can back testing and regulator-support tasks. An unofficial transcript of the Senate estimates hearing of 29 October has the institute's head say it tested frontier models with technical partners in June; it is not recorded until matched against the official Hansard. Answers to questions on notice from that hearing are due on 17 December and were not yet published. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-15",
+            "scope": "Source re-check after the change monitor's run of 14 December: the 2025-26 mid-year outlook's Appendix A moved to the budget archive, and its old address now serves the 2026-27 outlook's file; the archived file is identical to the saved copy and the source now cites it. Appendix A of the 2026-27 outlook was read for the institute and names no measure for it. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -55467,7 +55475,7 @@
       "type": "secondary",
       "accessed": "2026-10-17",
       "language": "en",
-      "access_note": "The live site failed during the earlier review. On 2026-10-17 the declared Wayback capture was retrieved in full and read, including its mission, research and contact text. The private copy and published checksum refer to that capture. The earlier private non-profit characterisation was not substantiated by the retained capture. The published snapshot hash identifies the retained archive capture at https://web.archive.org/web/20260608151050/https://www.kaisi.kz/. In a separate status review, live home and about pages failed direct retrieval and their single fallback requests for text copies. The archived page also failed a fresh web request and one text-only fallback. The previously retained 8 June 2026 capture was read locally; it describes research on the safety of advanced models, but does not itself substantiate the private non-profit label or staff count. The original saved capture and checksum remain unchanged. On 21 October 2026 kaisi.kz did not resolve, directly or through one text-copy attempt; the KazNIC registry record shows the domain expired on 1 October 2026 and is on server hold. The 8 June 2026 capture remains the latest copy of the site read. The domain still does not resolve as of 23 October 2026. On 16 November 2026 the host no longer resolved; the archived copy is cited. On 30 November 2026 the host still did not resolve and no new address for the institute was found; the archived copy is cited. On 12 December 2026 the host still did not resolve and a web search found no new address for the institute; the archived copy is cited.",
+      "access_note": "The live site failed during the earlier review. On 2026-10-17 the declared Wayback capture was retrieved in full and read, including its mission, research and contact text. The private copy and published checksum refer to that capture. The earlier private non-profit characterisation was not substantiated by the retained capture. The published snapshot hash identifies the retained archive capture at https://web.archive.org/web/20260608151050/https://www.kaisi.kz/. In a separate status review, live home and about pages failed direct retrieval and their single fallback requests for text copies. The archived page also failed a fresh web request and one text-only fallback. The previously retained 8 June 2026 capture was read locally; it describes research on the safety of advanced models, but does not itself substantiate the private non-profit label or staff count. The original saved capture and checksum remain unchanged. On 21 October 2026 kaisi.kz did not resolve, directly or through one text-copy attempt; the KazNIC registry record shows the domain expired on 1 October 2026 and is on server hold. The 8 June 2026 capture remains the latest copy of the site read. The domain still does not resolve as of 23 October 2026. On 16 November 2026 the host no longer resolved; the archived copy is cited. On 30 November 2026 the host still did not resolve and no new address for the institute was found; the archived copy is cited. On 12 December 2026 the host still did not resolve and a web search found no new address for the institute; the archived copy is cited. On 15 December 2026 the host still did not resolve and a web search found no new address for the institute; the archived copy of 8 June 2026 opens and is cited.",
       "archive_url": "https://web.archive.org/web/20260608151050/https://www.kaisi.kz/",
       "origin": "KZ",
       "snapshot": {
@@ -60052,7 +60060,7 @@
       "type": "primary",
       "accessed": "2026-10-17",
       "language": "fr",
-      "access_note": "Substantive SGDSN text, including the network-representation sentence, was retrieved through a web research tool on 17 October 2026. Direct retrieval that day returned a cookie or JavaScript validation page instead of the article, despite an HTTP 200 response. That response was rejected as evidence and is not retained as a private source snapshot. A separate snapshot review that day, using cached responses, found error or challenge pages for both the original source and a fallback text copy; the Wayback capture connection was refused. A separate archive.ph newest-capture lookup returned HTTP 404. No usable copy was retained from those attempts. On 18 October 2026, the declared Wayback capture was retrieved and its complete article text was retained. The snapshot checksum identifies that archived copy. Direct retrieval of the original remains blocked by a validation page.",
+      "access_note": "Substantive SGDSN text, including the network-representation sentence, was retrieved through a web research tool on 17 October 2026. Direct retrieval that day returned a cookie or JavaScript validation page instead of the article, despite an HTTP 200 response. That response was rejected as evidence and is not retained as a private source snapshot. A separate snapshot review that day, using cached responses, found error or challenge pages for both the original source and a fallback text copy; the Wayback capture connection was refused. A separate archive.ph newest-capture lookup returned HTTP 404. No usable copy was retained from those attempts. On 18 October 2026, the declared Wayback capture was retrieved and its complete article text was retained. The snapshot checksum identifies that archived copy. Direct retrieval of the original remains blocked by a validation page. On 14 December 2026 a plain request returned the site's navigation without the article, so the weekly re-read reported its quotations as lost; read on 15 December 2026 through a web research tool, the page (dated 5 February 2026) carries every quoted passage, its sentence on the network now continues with a clause on the network's renaming in December 2025, and the archived copy saved on 18 October 2026 remains the copy cited because direct retrieval is still blocked.",
       "archive_url": "https://web.archive.org/web/20261017005049/https://www.sgdsn.gouv.fr/nos-missions/anticiper-et-prevenir/evaluer-et-securiser-lia",
       "published": "2026-02-05",
       "origin": "FR",
@@ -62125,7 +62133,8 @@
         "sha256": "9fb79eb5c3466323ccbf0f2b8563772a323b703ffd6f2ab1054ba0d852b35c7e",
         "text_sha256": "94f217d4cad51f149c13a7b3bee2e009bb4dfa8603a999d4f4d0b800dc81329f",
         "text_scheme": 1
-      }
+      },
+      "access_note": "On 15 December 2026 the page returned HTTP 404 and no new address was found on the agency's site; the archived copy of 19 August 2026 opens and shows the article, and is cited."
     },
     {
       "id": "al-akshi-ai-search",
@@ -73612,7 +73621,7 @@
     },
     {
       "id": "au-myefo-2025-26",
-      "url": "https://budget.gov.au/content/myefo/download/08_App_A.pdf",
+      "url": "https://archive.budget.gov.au/2025-26/myefo/download/08_App_A.pdf",
       "title": "Mid-Year Economic and Fiscal Outlook 2025-26, Appendix A, page 266",
       "publisher": "Australian Government",
       "type": "primary",
@@ -73770,7 +73779,8 @@
         "sha256": "afa1d387e1d4e3f02911a5fd98ddd698e00b7980b9133371451ea63d87e35563",
         "text_sha256": "a1665b7de4fd9b43c4cca0950c298a102cd350d74cae055b2538b39230e2f2a6",
         "text_scheme": 1
-      }
+      },
+      "access_note": "The file was previously at https://budget.gov.au/content/myefo/download/08_App_A.pdf, which now serves the 2026-27 outlook's Appendix A. The file in the budget archive, checked on 15 December 2026, is identical to the copy saved on 17 October 2026."
     },
     {
       "id": "nl-hansard-2026-09-17",
@@ -103127,7 +103137,7 @@
         "text_scheme": 1
       },
       "published": "2026-02-27",
-      "access_note": "The displayed page date is 2026-02-27, despite 20260225 in the URL. Original speech date and speaker are not identified on the retrieved page; its reference to a March earthquake also makes the chronology unclear. Used only for the explicitly attributed government-support claim, not as a designation act or a foundation date. On 30 November 2026 the page returned HTTP 404; no archived capture or relocated copy was found, and the copy read on 17 October 2026 remains the evidence. A search on 9 December 2026 found no relocated copy or original WeChat article, and the web archive could not be queried; the same title and a matching opening sentence appear in the table of contents of the journal 中国经贸导刊 (2025, No. 23); the full article could not be read. On 12 December 2026 the page still returned HTTP 404, the Wayback Machine's availability lookup returned no capture, and a search for the quoted sentence found no other copy; the copy read on 17 October 2026 remains the evidence.",
+      "access_note": "The displayed page date is 2026-02-27, despite 20260225 in the URL. Original speech date and speaker are not identified on the retrieved page; its reference to a March earthquake also makes the chronology unclear. Used only for the explicitly attributed government-support claim, not as a designation act or a foundation date. On 30 November 2026 the page returned HTTP 404; no archived capture or relocated copy was found, and the copy read on 17 October 2026 remains the evidence. A search on 9 December 2026 found no relocated copy or original WeChat article, and the web archive could not be queried; the same title and a matching opening sentence appear in the table of contents of the journal 中国经贸导刊 (2025, No. 23); the full article could not be read. On 12 December 2026 the page still returned HTTP 404, the Wayback Machine's availability lookup returned no capture, and a search for the quoted sentence found no other copy; the copy read on 17 October 2026 remains the evidence. On 15 December 2026 the page still returned HTTP 404, the Wayback Machine's availability lookup returned no capture and searches in Chinese found no official copy; the copy read on 17 October 2026 remains the evidence.",
       "title_en": "Coordinating development and safety to create a new future for artificial intelligence",
       "excerpts": [
         {
@@ -103876,7 +103886,7 @@
       "accessed": "2026-10-21",
       "language": "en",
       "origin": "KZ",
-      "access_note": "Registry data retrieved on 21 October 2026. It records registration on 1 October 2025, expiration on 1 October 2026 and the status server hold; on the same day kaisi.kz did not resolve. A fresh lookup on 2 November 2026 returned HTTP 404 with the registry message \"The domain kaisi.kz does not exist in the registry.\" The snapshot tool does not preserve HTTP error bodies; the cited snapshot remains the valid 21 October registration record, not a copy of the later response. On 2 November www.kaisi.kz also returned DNS NXDOMAIN. Domain removal does not establish that the organisation has closed. A further lookup on 10 November 2026 returned the same HTTP 404 registry message. On 16 November 2026 the registry returned HTTP 404 for this record. On 30 November 2026 the registry again returned HTTP 404 with the same message. On 12 December 2026 the registry again returned HTTP 404 for this record.",
+      "access_note": "Registry data retrieved on 21 October 2026. It records registration on 1 October 2025, expiration on 1 October 2026 and the status server hold; on the same day kaisi.kz did not resolve. A fresh lookup on 2 November 2026 returned HTTP 404 with the registry message \"The domain kaisi.kz does not exist in the registry.\" The snapshot tool does not preserve HTTP error bodies; the cited snapshot remains the valid 21 October registration record, not a copy of the later response. On 2 November www.kaisi.kz also returned DNS NXDOMAIN. Domain removal does not establish that the organisation has closed. A further lookup on 10 November 2026 returned the same HTTP 404 registry message. On 16 November 2026 the registry returned HTTP 404 for this record. On 30 November 2026 the registry again returned HTTP 404 with the same message. On 12 December 2026 the registry again returned HTTP 404 for this record. On 15 December 2026 the registry again returned HTTP 404 for this record.",
       "excerpts": [
         {
           "text": "server hold",
@@ -122657,12 +122667,12 @@
       "publisher": "Deutscher Bundestag",
       "type": "primary",
       "published": "2026-10-09",
-      "accessed": "2026-10-24",
+      "accessed": "2026-12-15",
       "language": "de",
       "origin": "DE",
       "excerpts": [
         {
-          "text": "wird 2027 aus dem Einzelplan 24 finanziert werden",
+          "text": "wird im Jahr 2027 aus dem Einzelplan 24 finanziert werden",
           "gloss": "will be financed in 2027 from budget section 24",
           "supports": [
             [
@@ -122688,7 +122698,7 @@
               "notes"
             ]
           ],
-          "accessed": "2026-10-24"
+          "accessed": "2026-12-15"
         },
         {
           "text": "2401 686 12",
@@ -122782,7 +122792,7 @@
           "accessed": "2026-10-24"
         },
         {
-          "text": "Die konkrete Ausgestaltung des Instituts, seines Aufgabenzuschnitts sowie weiterer organisatorischer und haushalterischer Fragen, die den Personalbedarf maßgeblich beeinflussen, sind Gegenstand laufender regierungsinterner Abstimmungen.",
+          "text": "Aufgabenzuschnitts sowie weiterer organisatorischer und haushalterischer Fragen, die den Personalbedarf maßgeblich beeinflussen, sind Gegenstand laufender regierungsinterner Abstimmungen.",
           "supports": [
             [
               "institutes",
@@ -122796,8 +122806,8 @@
               "notes"
             ]
           ],
-          "gloss": "The institute's design, remit and further organisational and budget questions that materially influence staffing needs are subject to continuing discussions within government.",
-          "accessed": "2026-10-24"
+          "gloss": "remit and further organisational and budget questions that materially influence staffing needs are the subject of ongoing coordination within government.",
+          "accessed": "2026-12-15"
         },
         {
           "text": "Antwort des Staatssekretärs Dr. Géza Andreas von Geyr vom 6. Oktober 2026",
@@ -122816,11 +122826,12 @@
         }
       ],
       "snapshot": {
-        "retrieved": "2026-10-24T16:06:48Z",
-        "sha256": "e28a3a5b2adf93b87f679a2c2e6b162f24bd19182cfa6d7bb504ee1ca734b321",
-        "text_sha256": "f1bc177465121cab128f3cfd53d7587c8468b41aa0a14e3d10eb9a33a9d6c6d3",
+        "retrieved": "2026-12-15T05:50:23Z",
+        "sha256": "0e86a11421c9c44714411ec1cd868c8fb242e33cdd53193a3b524a6d72c2861c",
+        "text_sha256": "e8943d5581dba9ee1f6acd36dbfc0c2c6d0dc78a9897d12b2e8094d6394ee6dc",
         "text_scheme": 1
-      }
+      },
+      "access_note": "The copy saved on 24 October 2026 was the Bundestag's preliminary version (marked \"Vorabfassung - wird durch die lektorierte Version ersetzt\"). The edited version, saved on 15 December 2026, words the answer to question 153 slightly differently (\"wird im Jahr 2027 aus dem Einzelplan 24 finanziert werden\"); the quotations follow it, and no figure or statement changed."
     },
     {
       "id": "de-hib-653-2026",
