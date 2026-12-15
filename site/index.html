@@ -93,7 +93,7 @@
  * Funding names lines: start at the inset of the row names and keep a gap under the last row (owner, 9 Dec 2026); use the shared inline-links style so links keep their text hit boxes; wrapped and consecutive names lines keep the same normal meta leading (Rhythm; Funding charts; check_page check_funding_large_text).
  * Periods: annual units appear once; retain fiscal/date context without repeating the unit.
  * Check lines (owner, 14 Dec 2026, replacing the ruling of 13 Dec): one wording wherever a record's check date shows (How we checked, a state page's head, a card footer): "Last full check: {date}", and "Multi-state search: {date}" for a record covered by a search across many states. The label is a term whose tip says what the date is: the day the check was completed where a full check is recorded, otherwise the day by which it was completed. The next check is never said to the reader. Every date in the block follows Dates below, with the search languages and full stops retained (check_page check_how_we_checked).
- * State pages (owner, 13 Dec 2026): unlisted in 1.6.0 (owner, 14 Dec 2026): while agent_files.STATE_PAGES_LISTED is off, this page links to no state page (no page link on a card, in the map record or from a table row; a state without a card is plain text in the table), and what other principles say of those links holds once the flag is on. One column and one order at every width. The head holds the status, whose word is a defined term, and the key facts; facts not published are named together in one row. A row that does not apply and a section with nothing in it are not drawn (cards keep theirs). Sections give every function, funding record, development and publication in full, without a "more" fold, and the key facts repeat no entry a section gives. Section order (owner, 15 Dec 2026): an established institute's page runs What it does, How it was set up, Funding and staff, Outputs, Place in the EU framework, Partners and networks, News, Sources, Cite; where no institute is set up yet, Steps so far comes first and the announced partners are a key fact; a state with none identified runs Why none is recorded, Related bodies, AISI functions (who covers them), News. The set-up steps are one dated list on a line at every width, each with its sources, with neutral dots. An agreement stands under Partners and networks and not in News. Partners are name chips by group; a chip opens its one line under the group, one at a time; without the script and in print every line shows and no chip does. Place in the EU framework is on EU member states' pages only. A record's note on how its source was read opens on request. A state without an institute says why none is recorded: its written reason, or its closest body with why it is not counted, or else one generated sentence that runs on into the finding in one form ("We found no … . What we did find: …"; owner, 14 Dec 2026); then what the tracker counts, with a link to the full definition. Sources opens with the check line, without a heading. A state without a card leads back to its row in the table of all states. The index of the state pages (in their folder, listed and unlisted with them) names every state under its status, in the order of the status definitions and by name within one, each with its status mark; no state page and no other page links to it while the pages are unlisted.
+ * State pages (owner, 13 Dec 2026): unlisted in 1.6.0 (owner, 14 Dec 2026): while agent_files.STATE_PAGES_LISTED is off, this page links to no state page (no page link on a card, in the map record or from a table row; a state without a card is plain text in the table), and what other principles say of those links holds once the flag is on. One column and one order at every width. The head holds the status, whose word is a defined term, and the key facts; facts not published are named together in one row. A row that does not apply and a section with nothing in it are not drawn (cards keep theirs). Sections give every function, funding record, development and publication in full, without a "more" fold, and the key facts repeat no entry a section gives. Section order (owner, 15 Dec 2026): an established institute's page runs What it does, How it was set up, Funding and staff, Outputs, Place in the EU framework, Partners and networks, News, Sources, Cite; where no institute is set up yet, Steps so far comes first and the announced partners are a key fact; a state with none identified runs Why none is recorded, Related bodies, AISI functions (who covers them), News. The set-up steps are one dated list on a line at every width, each with its sources, with neutral dots. An agreement stands under Partners and networks and not in News. Partners are name chips by group; a chip opens its one line under the group, one at a time; without the script and in print every line shows and no chip does. Place in the EU framework is on EU member states' pages only. It gives the state's authorities first, then the institute's own role, where it sits and its dated direct links with the AI Office, each only where a source gives it; outside the EU the same place holds Place in the national AI framework where held. A board stands in the head, a publication rule as one line above Outputs, who took a step as By: under it, and the next dated step last under Steps so far. A record's note on how its source was read opens on request. A state without an institute says why none is recorded: its written reason, or its closest body with why it is not counted, or else one generated sentence that runs on into the finding in one form ("We found no … . What we did find: …"; owner, 14 Dec 2026); then what the tracker counts, with a link to the full definition. Sources opens with the check line, without a heading. A state without a card leads back to its row in the table of all states. The index of the state pages (in their folder, listed and unlisted with them) names every state under its status, in the order of the status definitions and by name within one, each with its status mark; no state page and no other page links to it while the pages are unlisted.
  * One-off Budget cells: the sum, its term and its year each take a line of their own under "No yearly figure", so no line ends in a separator.
  * Dates: day Mon year, Mon year or year, preserving source precision; tabular numerals for dates and figures; a date never breaks across lines.
  * Rhythm: tighter meta leading; line gap < row gap < header gap < card gap < section gap; folds follow content at the row gap; a repeated component keeps the same spacing in every section (an inline mark's or chip strip's outer margin belongs to the context that places it). Text that may wrap never sets its own height: an inline control or link in a line takes its hit area from the absolute ::before layer, never from min-height, padding or a flex gap on itself, so a wrapped line keeps the block's line spacing.
@@ -3029,7 +3029,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // the page's own parts (stateParts), drawn in its place, so source numbers count 1, 2, 3 down the page. Related funding and the
   // latest development are not key facts there: Funding and staff and News give them in full, once (owner, 13 Dec 2026). An established
   // institute's partners have their own section; a planned one's announced partners are a key fact (owner, 15 Dec 2026).
-  var STATE_KEY = ["Institute", "Form", "Reports to", "Partners", "Mandate", "Finding", "Budget", "Staff", "Head"];
+  var STATE_KEY = ["Institute", "Form", "Reports to", "Board", "Partners", "Mandate", "Finding", "Budget", "Staff", "Head"];
   // What follows the head (owner, 15 Dec 2026): an established institute's page opens with what it does, then how it was set up; where none is set up yet, the steps so far come first.
   function stateRowOrder(j) {
     var does = ["Evaluation work", "@does"], steps = ["@steps", "Facts"];
@@ -3098,6 +3098,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         // A named head's note (the UK's two directors) is a quiet line under the name, with its own source; a not published head's note is the search log, never shown (owner, 1 Dec 2026).
         if (headValue && hn && hn.state === "stated" && hn.notes) { var headNote = el("span", "small qualifiers head-note value-aside", hn.notes), noteIds = fieldCitations(hn, ["notes"]); if (noteIds.length) headNote.appendChild(cite(noteIds, "Head")); headValue.appendChild(headNote); }
       };
+      steps.Board = function () { if (STATE_PAGES && inst.board) row("Board", el("span", null, prose(inst.board.name + ": " + inst.board.text)), fieldCitations(inst.board, ["name", "text"])); };
       steps["Reports to"] = function () { if (rr && rr.reports_to) row("Reports to", rowValue(rr.reports_to), rr.reports_to.state === "stated" ? rr.reports_to.cited : []); };
       steps.Partners = function () { if (rr && (!STATE_PAGES || j.status !== "established")) bodiesRow("Partners", rr.partners); };
       steps.Mandate = function () {
@@ -3468,10 +3469,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // Layout (owner, 13 Dec 2026): one column and one order at every width; a row that does not apply and a section with nothing
   // in it are not drawn (cards keep theirs); a page lists every development and publication, with no fold.
   var STATE_SECTIONS = { why: ["Why none is recorded", "Why none"], does: ["What it does", "What it does"], setup: ["How it was set up", "Set-up"], steps: ["Steps so far", "Steps"], funding: ["Funding and staff", "Funding"],
-    outputs: ["Outputs", "Outputs"], framework: ["Place in the EU framework", "EU framework"], partners: ["Partners and networks", "Partners"], news: ["News", "News"],
+    outputs: ["Outputs", "Outputs"], framework: ["Place in the EU framework", "EU framework"], national: ["Place in the national AI framework", "National framework"], partners: ["Partners and networks", "Partners"], news: ["News", "News"],
     bodies: ["Related bodies", "Related bodies"], coverage: ["AISI functions: who covers them", "Functions"], background: ["Background", "Background"], sources: ["Sources", "Sources"] };
   // Owner copy (13 Dec 2026): what the tracker counts, the line under AI Act authorities, and why a closest body is not an institute, by its recorded gap.
-  var STATE_WORDS = { counts: "What the tracker counts", decide: "Full definition", authorities: "Named to enforce the EU AI Act; that role alone does not count as an AI security institute.", testing: "Testing", access: "Model access", note: "Note on this record", unnamed: "No body named", read: "Read: ", searched: "Searched ", member: "Member", notMember: "Not a member of the ",
+  var STATE_WORDS = { counts: "What the tracker counts", decide: "Full definition", authorities: "Named to enforce the EU AI Act; that role alone does not count as an AI security institute.", testing: "Testing", access: "Model access", note: "Note on this record", unnamed: "No body named", read: "Read: ", searched: "Searched ", member: "Member", by: "By: ", next: "Next", actRole: "Institute's role under the Act", sits: "Where it sits", aiOffice: "Work with the EU AI Office", publication: "Publication: ", notMember: "Not a member of the ",
     none: "We found no body in {state} tasked with testing advanced AI models or named as its AI safety or AI security institute.", done: "What we did find:" };
   // A state's name after "in": a plural or descriptive name takes "the" ("in the Philippines"), and one that carries its article keeps it in lower case.
   function inState(name) { return /^The /.test(name) ? "the " + name.slice(4) : /(?:Republic|Islands|Emirates|Kingdom|States|Union|Philippines|Maldives|Comoros|Seychelles|Netherlands)\b/.test(name) ? "the " + name : name; }
@@ -3532,18 +3533,21 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // The set-up steps (display.setup_steps: oldest first, each with its line and sources), each under its date and what it was (owner, 15 Dec 2026).
   var STEP_LABEL = { exploration_started: "Exploring", proposed: "Proposed", commitment: "Announced", designated: "Set up", launched: "Started work", withdrawn: "Withdrawn", closed: "Closed",
     mandate_changed: "Mandate changed", named: "Named", partner_call: "Call for partners", parliament_step: "Step in parliament" };
-  function stateSteps(steps, cite) {
+  function stateSteps(steps, next, cite) {
+    if (next) steps = steps.concat([next]); // the next step a government source dates, last (owner, 15 Dec 2026); it has no event code
     if (!steps.length) return null;
     var ol = el("ol", "setup-steps"); ol.setAttribute("role", "list");
     steps.forEach(function (e) {
       var li = el("li"), text = el("p", "running-text", prose(e.text)); li.dataset.event = e.id;
-      text.appendChild(cite(e.cited)); li.appendChild(updateDateline(e.date, STEP_LABEL[e.event])); li.appendChild(text); ol.appendChild(li);
+      text.appendChild(cite(e.cited)); li.appendChild(updateDateline(e.date, e.event ? STEP_LABEL[e.event] : STATE_WORDS.next)); li.appendChild(text);
+      if (e.by) { var by = el("p", "small running-text", STATE_WORDS.by + prose(e.by)); by.appendChild(cite(e.by_cited)); li.appendChild(by); }
+      ol.appendChild(li);
     });
     return ol;
   }
   // Place in the EU framework, for an EU member state: its status and its AI Act authorities, kept apart from the institute's own role.
   // A None identified page gives the authorities under Related bodies instead.
-  function stateFramework(j, m, cite) {
+  function stateFramework(j, inst, m, cite, links) {
     if (!j.eu_member || j.status === "none_identified") return null;
     var box = el("div", "card state-rows"), acts = (j.related_bodies || []).filter(function (b) { return b.kind === "ai_act_authority"; }).sort(authorityOrder);
     stateRow(box, "EU status", el("span", null, "EU member"));
@@ -3552,8 +3556,20 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       acts.forEach(function (b) { list.appendChild(bodyItem(b.name_en || b.name, null, [], b.display.source_links, cite, authorityLine(b, m.display.authority_roles, m.display.designation_bases))); });
       stateRow(box, AI_ACT_GROUP, list);
     }
+    // The institute's own role and place, kept apart from the state's authorities (owner, 15 Dec 2026), each only where a source gives it.
+    function said(line) { var p = el("span", null, prose(line.text)); p.appendChild(cite(fieldCitations(line, ["text"]))); return p; }
+    if (inst && inst.ai_act_role) stateRow(box, STATE_WORDS.actRole, said(inst.ai_act_role));
+    if (inst && inst.eu_position) stateRow(box, STATE_WORDS.sits, said(inst.eu_position));
+    if (links.length) stateRow(box, STATE_WORDS.aiOffice, datedList(links, cite));
     return box;
   }
+  function datedList(lines, cite) {
+    var ol = el("ol", "framework-lines"); ol.setAttribute("role", "list");
+    lines.forEach(function (line) { var li = el("li"), p = el("p", "running-text", prose(line.text)); p.appendChild(cite(line.cited)); li.appendChild(updateDateline(line.date)); li.appendChild(p); ol.appendChild(li); });
+    return ol;
+  }
+  // Outside the EU, where held (the United Kingdom first): how the state governs AI and where its institute sits in that.
+  function stateNational(lines, cite) { return lines.length ? datedList(lines, cite) : null; }
   // Partners and networks (owner, 15 Dec 2026): groups of name chips; a chip opens its line (the script's partner lines, shared part).
   // Without the script, and in print, the chips are gone and every line shows with its name.
   var PARTNER_GROUPS = { domestic: "Domestic partners", countries: "Countries", networks: "International networks", developers: "AI developers", others: "Other organisations" };
@@ -3615,7 +3631,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     function list(rows) { if (!rows.length) return null; var ol = el("ol", "development-list"); rows.forEach(function (row) { ol.appendChild(row); }); return ol; }
     // Every state's page lists its developments (owner, 14 Dec 2026): a state without an institute record has that part alone.
     var developments = function (cite) { return part("developments", [list(lists.developments.map(function (group) { return dateOnly(developmentItem(group, cite, null, "li")); }))]); };
-    var framework = function (cite) { return part("framework", [stateFramework(j, m, cite)]); }, steps = function (cite) { return part("steps", [stateSteps(lists.steps || [], cite)]); };
+    var framework = function (cite) { return j.eu_member ? part("framework", [stateFramework(j, inst, m, cite, lists.ai_office || [])]) : part("national", [stateNational(lists.framework || [], cite)]); }, steps = function (cite) { return part("steps", [stateSteps(lists.steps || [], j.status === "established" ? null : lists.next, cite)]); };
     if (!inst) return { "@developments": developments, "@steps": steps, "@framework": framework, "@coverage": function (cite) { return part("coverage", stateCoverage(j, m, cite)); } };
     return {
       "@does": function (cite) { return part("does", [stateAccess(inst, m, cite), stateFunctions(inst, m, cite)]); },
@@ -3643,9 +3659,11 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       "@steps": steps,
       "@framework": framework,
       "@partners": function (cite) { return part("partners", statePartners(j, inst, m, cite, lists.partners || {})); },
-      "@publications": function () {
+      "@publications": function (cite) {
         var own = m.display.institute_names[inst.id].display; // a contribution keeps its publisher's name beside the date
-        return part("publications", [list(lists.publications.map(function (item) { var row = publicationItem(item, R.SOURCE_BY_URL); return item.name === own ? dateOnly(row) : row; }))]);
+        var rule = inst.publication_rule && el("p", "running-text publication-rule", STATE_WORDS.publication + prose(inst.publication_rule.text));
+        if (rule) rule.appendChild(cite(fieldCitations(inst.publication_rule, ["text"])));
+        return part("publications", [rule, list(lists.publications.map(function (item) { var row = publicationItem(item, R.SOURCE_BY_URL); return item.name === own ? dateOnly(row) : row; }))]);
       }
     };
   }
@@ -3745,7 +3763,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       if (node) place(j.status === "established" ? "setup" : "steps", "steps"); else if (kept) section("background", kept);
     }
     if (j.status === "established") { place("does"); steps(); } else { steps(); place("does"); }
-    place("funding"); place("outputs", "publications"); place("framework"); place("partners");
+    place("funding"); place("outputs", "publications"); place("framework"); place("national"); place("partners");
     // Related bodies: the AI Act authorities say in one line why that role is not an institute's (owner, 13 Dec 2026).
     var bodies = box("card mini state-bodies");
     [].forEach.call(card.querySelectorAll(":scope > .body-group"), function (node) { bodies.appendChild(node); });

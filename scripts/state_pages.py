@@ -57,6 +57,9 @@ STATE_STYLE = """
 .state-page .setup-steps > li:not(:last-child)::after { content: ""; position: absolute; left: calc(var(--sp-1) - var(--rule) / 2); top: calc(var(--size-meta) * var(--leading-meta) / 2 + var(--sp-2)); bottom: calc(var(--sp-1) - var(--size-meta) * var(--leading-meta) / 2); width: var(--rule); background: var(--link-line); }
 .state-page .setup-steps .development-label { white-space: normal; }
 .state-page .setup-steps p, .state-page .partner-line p { margin: 0; }
+.state-page .framework-lines { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-3); }
+.state-page .framework-lines p, .state-page .publication-rule { margin: 0; }
+.state-page .publication-rule { max-width: var(--text-width); margin-bottom: var(--sp-4); }
 .state-page .framework-bodies { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-2); }
 .state-page .partner-chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
 .state-page .partner-chip { max-width: 100%; height: auto; white-space: normal; text-align: start; font: var(--type-body); }

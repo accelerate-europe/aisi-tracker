@@ -1082,3 +1082,12 @@ def test_setup_steps_run_oldest_first_and_leave_out_outputs_and_related_body_pla
                           event("c", "2025-03-01", "launched"), event("out", "2024-06", "first_output"), event("rb", "2023", "related_body_planned")]}
     steps = display.setup_steps(state, union)
     assert [(s["id"], s["text"]) for s in steps] == [("a", "Institute designated."), ("b", "Institute designated."), ("c", "Institute designated.")]
+
+
+def test_an_agreement_line_cites_the_field_it_shows():
+    data = paired_sample()
+    gb = data["institutes"][0]
+    gb["agreements"] = [agreement("scoped", counterparty_type="developer", scope="Access.", news="A line.", citations={"scope": ["s"], "news": ["n"], "date": ["d"]}),
+                        agreement("unscoped", date="2025-01", counterparty_type="developer", news="A line.", citations={"news": ["n"], "date": ["d"]})]
+    lines = display.agreement_partners(gb, {})["developers"][0]["lines"]
+    assert [(line["text"], line["cited"]) for line in lines] == [("Access.", ["s", "d"]), ("A line.", ["n", "d"])]

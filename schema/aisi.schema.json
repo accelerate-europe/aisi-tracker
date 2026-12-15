@@ -1354,6 +1354,16 @@
             "$ref": "#/$defs/source_ids_required",
             "description": "The sources the status note rests on, each among the record's source_ids. Requires status_note."
           },
+          "next_step": {
+            "$ref": "#/$defs/dated_line",
+            "description": "The next step a government source dates, for a state where no institute is set up yet (\"The cabinet is to report the outcome of its follow-up exploration in spring 2027.\"). Shown last under Steps so far and next. Provisional (dataset.provisional)."
+          },
+          "national_framework": {
+            "type": "array",
+            "minItems": 1,
+            "description": "Outside the EU: how the state governs AI and where the institute sits in that, one sentence each in our words, each quoted. Shown as Place in the national AI framework. Provisional (dataset.provisional).",
+            "items": {"$ref": "#/$defs/dated_line"}
+          },
           "timeline": {
             "type": "array",
             "description": "Dated events behind the status (docs/design/schema-1.0.md#timeline-and-status). Codes in dataset.vocabularies.timeline_event.",
@@ -1410,6 +1420,11 @@
                 },
                 "short": {
                   "$ref": "#/$defs/event_short"
+                },
+                "by": {
+                  "type": "string",
+                  "pattern": "^\\S(.*\\S)?$",
+                  "description": "The body or office that took the step, in English, as the source names it (\"Federal Ministry of the Interior\"); never a person. Left out where the source names none, as a passive sentence does. Shown on the state's page as By: under the step. Provisional (dataset.provisional)."
                 },
                 "news": {
                   "$ref": "#/$defs/news"
@@ -2684,6 +2699,36 @@
               }
             ],
             "description": "The body one level above the institute's host that it reports to."
+          },
+          "board": {
+            "type": "object",
+            "required": ["name", "text", "source_ids"],
+            "additionalProperties": false,
+            "description": "A board, council or advisory board of the institute's own, as a source names it; a host's board is not the institute's. Shown in the head as Board. Provisional (dataset.provisional).",
+            "properties": {
+              "name": {"type": "string", "pattern": "^\\S(.*\\S)?$"},
+              "text": {"type": "string", "pattern": "^\\S(.*\\S)?$", "description": "What the source says the board does, and who appoints it where the source says so."},
+              "source_ids": {"$ref": "#/$defs/source_ids_required"},
+              "citations": {"$ref": "#/$defs/citations"}
+            }
+          },
+          "publication_rule": {
+            "$ref": "#/$defs/sourced_line",
+            "description": "What a source says decides what the institute publishes of its work (\"Results of pre-release tests are shared as each agreement with the developer sets out.\"). Shown as one line above Outputs."
+          },
+          "ai_act_role": {
+            "$ref": "#/$defs/sourced_line",
+            "description": "An EU institute's own role under the AI Act, as the government states it, apart from the state's authorities (\"None: the government says it takes on no supervisory tasks under the AI Act.\"). Shown under Place in the EU framework."
+          },
+          "eu_position": {
+            "$ref": "#/$defs/sourced_line",
+            "description": "Where an EU institute sits relative to the state's AI Act authorities, one sentence. Shown under Place in the EU framework."
+          },
+          "ai_office_links": {
+            "type": "array",
+            "minItems": 1,
+            "description": "Direct links between the institute and the European AI Office that a source dates, in our words; links only through the International Network are not listed. Shown under Place in the EU framework, newest first. Provisional (dataset.provisional).",
+            "items": {"$ref": "#/$defs/dated_line"}
           },
           "national_partners": {
             "type": "object",
@@ -4674,6 +4719,30 @@
       "type": "string",
       "minLength": 1,
       "description": "The News line for this act, one sentence, bound to a quote. Required while the act is among the items the page's Developments list shows; older acts without one get a generated line in the events download and feed."
+    },
+    "sourced_line": {
+      "type": "object",
+      "required": ["text", "source_ids"],
+      "additionalProperties": false,
+      "description": "One sentence in our words that a quoted excerpt supports (its pointer ends in /text). Provisional (dataset.provisional).",
+      "properties": {
+        "text": {"type": "string", "pattern": "^\\S(.*\\S)?$"},
+        "source_ids": {"$ref": "#/$defs/source_ids_required"},
+        "citations": {"$ref": "#/$defs/citations"}
+      }
+    },
+    "dated_line": {
+      "type": "object",
+      "required": ["id", "date", "text", "source_ids"],
+      "additionalProperties": false,
+      "description": "A dated sentence in our words; excerpts support its date and its text. Provisional (dataset.provisional).",
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z_]+-[0-9a-f]{32}$"},
+        "date": {"$ref": "#/$defs/date_or_partial"},
+        "text": {"type": "string", "pattern": "^\\S(.*\\S)?$"},
+        "source_ids": {"$ref": "#/$defs/source_ids_required"},
+        "citations": {"$ref": "#/$defs/citations"}
+      }
     },
     "event_short": {
       "type": "string",
