@@ -1047,3 +1047,38 @@ def test_news_budget_line_opens_with_its_kind():
     data["institutes"][0]["funding"] = [budget(amount_qualifier="at_most", commitment="adopted")]
     text = collect(data)[0]["texts"][0]
     assert text.startswith("Budget adopted: ") and text[0].isupper() and "for the institute" not in text
+
+
+def test_state_pages_give_agreements_under_partners_only(next_data):
+    """Owner, 15 Dec 2026: every agreement stands once under its state's partners and in no Developments line there; every other line stays."""
+    lists = display.state_page_lists(next_data)
+    for institute in next_data["institutes"]:
+        listed = [line["id"] for partners in lists.get(institute["jurisdiction_id"], {}).get("partners", {}).values() for partner in partners for line in partner["lines"]]
+        assert sorted(listed) == sorted(a["id"] for a in institute.get("agreements", []))
+    drawn = [(g["jurisdiction"], item) for page in lists.values() for g in page["developments"] for item in g["items"]]
+    everything = [(g["jurisdiction"], item) for g in collect(next_data, limit=None) for item in g["items"]]
+    assert drawn and sorted(drawn) == sorted(row for row in everything if not row[1].startswith("agreements:"))
+    for page in lists.values():
+        for group in page["developments"]:
+            assert len({len(group[key]) for key in display.NEWS_LINES}) == 1
+
+
+def test_agreement_partners_take_the_state_of_the_registered_pair():
+    data = paired_sample()
+    gb = data["institutes"][0]
+    gb["agreements"][0].update(counterparty_type="government", scope="Joint work.")
+    gb["agreements"] += [agreement("older", date="2025-01", counterparty="Canadian institute", counterparty_type="institute", scope="Earlier work."),
+                         agreement("undated", date=None, counterparty="Developer", counterparty_type="developer", scope="Access."),
+                         agreement("other", counterparty="A foundation", counterparty_type="other", scope="Research.")]
+    groups = display.agreement_partners(gb, {("gb-test", "agreement"): "Canada", ("gb-test", "older"): "Canada"})
+    assert [(p["name"], [line["id"] for line in p["lines"]]) for p in groups["countries"]] == [("Canada", ["agreement", "older"])]
+    assert groups["developers"][0]["lines"][0]["date"] == ""
+    assert groups["countries"][0]["lines"][1]["date"] == "2025-01"  # the page shows the date at the source's precision
+    assert groups["others"][0]["name"] == "A foundation"
+
+
+def test_setup_steps_run_oldest_first_and_leave_out_outputs_and_related_body_plans():
+    state = {"timeline": [event("b", "2025-03-01", "designated"), event("a", "2024", "commitment", short=""),
+                          event("c", "2025-03-01", "launched"), event("out", "2024-06", "first_output"), event("rb", "2023", "related_body_planned")]}
+    steps = display.setup_steps(state, union)
+    assert [(s["id"], s["text"]) for s in steps] == [("a", "Institute designated."), ("b", "Institute designated."), ("c", "Institute designated.")]

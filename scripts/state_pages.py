@@ -47,6 +47,27 @@ STATE_STYLE = """
 .state-page .state-functions > h3, .state-page .fn-not-found > h3 { font: var(--type-label); margin: var(--sp-5) 0 var(--sp-2); }
 .state-page .state-functions > h3:first-child { margin-top: 0; }
 .state-page .fn-not-found h3 .fn-pip { margin-inline-end: var(--sp-2); }
+.state-page .state-part > h3 { font: var(--type-label); margin: var(--sp-6) 0 var(--sp-3); }
+.state-page .state-part > h3:first-child { margin-top: 0; }
+.state-page .state-part > h3 + * { margin-top: 0; }
+.state-page .setup-steps { list-style: none; margin: 0; padding: 0; }
+.state-page .setup-steps > li { position: relative; padding: 0 0 var(--sp-4) var(--sp-5); } /* a dot per step on one line; neutral ink, as orange is for status marks */
+.state-page .setup-steps > li:last-child { padding-bottom: 0; }
+.state-page .setup-steps > li::before { content: ""; position: absolute; left: 0; top: calc(var(--size-meta) * var(--leading-meta) / 2 - var(--sp-1)); width: var(--sp-2); height: var(--sp-2); border-radius: 50%; background: var(--muted); }
+.state-page .setup-steps > li:not(:last-child)::after { content: ""; position: absolute; left: calc(var(--sp-1) - var(--rule) / 2); top: calc(var(--size-meta) * var(--leading-meta) / 2 + var(--sp-2)); bottom: calc(var(--sp-1) - var(--size-meta) * var(--leading-meta) / 2); width: var(--rule); background: var(--link-line); }
+.state-page .setup-steps .development-label { white-space: normal; }
+.state-page .setup-steps p, .state-page .partner-line p { margin: 0; }
+.state-page .framework-bodies { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-2); }
+.state-page .partner-chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.state-page .partner-chip { max-width: 100%; height: auto; white-space: normal; text-align: start; font: var(--type-body); }
+.state-page .partner-chip[aria-expanded="true"] { background: var(--selected-fill); box-shadow: inset 0 calc(-1 * var(--rule-strong)) var(--ink); }
+.state-page .partner-lines { max-width: var(--text-width); }
+.state-page .partner-line { display: flex; flex-direction: column; gap: var(--sp-1); }
+.state-page .partner-line + .partner-line { margin-top: var(--sp-3); }
+.state-page .partner-name { font-weight: var(--weight-emphasis); }
+:root[data-js] .state-page .partner-line:not(.open) { display: none; } /* a chip opens its line; without the script every line shows and no chip does */
+:root[data-js] .state-page .partner-line.open { margin-top: var(--sp-3); }
+:root:not([data-js]) .state-page .partner-chips { display: none; }
 .state-page .fund-detail-body { padding-top: 0; }
 .state-page .fund-detail-body h3 { font: var(--type-label); margin: 0 0 var(--sp-3); }
 .state-page .fund-detail-body > div > :not(h3) + * { margin-top: var(--sp-3); }
@@ -73,6 +94,8 @@ STATE_STYLE = """
 :root[data-js] .state-page .secnav .btn.theme-toggle { display: inline-flex; }
 @media print {
   .state-page .secnav, .state-page .theme-toggle, .state-page .state-nav, .state-page .state-actions { display: none !important; }
+  .state-page .partner-chips { display: none; }
+  :root[data-js] .state-page .partner-line:not(.open) { display: flex; }
   .state-page details::details-content { content-visibility: visible; display: contents; }
   .state-page .card .row { break-inside: avoid; }
 }

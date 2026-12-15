@@ -15517,10 +15517,11 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
 
         for fault in parliament_step_faults(soup, data):
             problem(fault)
-        # Owner, 14 Dec 2026: every state's page lists its developments, with or without an institute record.
+        # Owner, 14 Dec 2026: every state's page lists its developments, with or without an institute record; agreements
+        # stand under Partners and networks instead (owner, 15 Dec 2026).
         developments = [" ".join(group["events"]) for group in listed.get(record["id"], {}).get("developments", [])]
-        if [row.get("data-events", "") for row in soup.select("main #developments .development-row")] != developments:
-            problem(f"the Developments section must list the state's {len(developments)} developments, newest first")
+        if [row.get("data-events", "") for row in soup.select("main #news .development-row")] != developments:
+            problem(f"the News section must list the state's {len(developments)} developments, newest first")
         for row in finding_rows(soup):
             if fault := finding_repeat_fault(row, record):
                 problem(fault)
