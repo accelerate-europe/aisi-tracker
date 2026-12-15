@@ -15401,6 +15401,24 @@ def check_page_data(dist: Path, data: dict) -> list[str]:
     package = (dist / "data/datapackage.json").read_text(encoding="utf-8")
     if len(meta) == 1 and meta[0].get("data-package") != f"data/datapackage.json?v={data['dataset']['version']}-{hashlib.sha256(package.encode('utf-8')).hexdigest()[:10]}":
         errors.append(f"index.html: the data package URL {meta[0].get('data-package')!r} is not versioned by its content")
+    # The fields only the state pages draw: out of the main page's data, in every record's full download (the API record file).
+    from agent_files import api_root
+
+    only = PAGE_DATA_DROPPED["state_only"]
+    for kind in ("jurisdictions", "institutes"):
+        shown = {r["id"]: r for r in page.get(kind, [])}
+        for record in data.get(kind, []):
+            fields = [f for f in only[kind] if f in record] + [f"timeline {e['id']} {f}" for e in record.get("timeline", []) for f in only["timeline"] if f in e]
+            if not fields:
+                continue
+            leaked = [f for f in only[kind] if f in shown.get(record["id"], {})] + [f"timeline {e['id']} {f}" for e in shown.get(record["id"], {}).get("timeline", []) for f in only["timeline"] if f in e]
+            if leaked:
+                errors.append(f"data/page.json: {kind} {record['id']} carries {', '.join(leaked)}, which only the state pages draw")
+            path = dist / api_root(data) / kind / f"{record['id']}.json"
+            full = json.loads(path.read_text(encoding="utf-8"))["record"] if path.is_file() else {}
+            missing = [f for f in fields if (f not in full if not f.startswith("timeline ") else not any(f == f"timeline {e['id']} {g}" and g in e for e in full.get("timeline", []) for g in only["timeline"]))]
+            if missing:
+                errors.append(f"{path.relative_to(dist)}: lacks {', '.join(missing)}, which the full record download keeps")
     script = "\n".join(node.get_text() for node in soup.select("body > script:not([src])"))
     kept = "|".join(PAGE_DATA_DROPPED["check"])
     dropped = [rf"\b{key}\b" for key in (*PAGE_DATA_DROPPED["sources"], *PAGE_DATA_DROPPED["records"])]
