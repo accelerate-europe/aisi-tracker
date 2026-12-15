@@ -2949,14 +2949,17 @@
           "counts_as_aisi": false,
           "source_ids": [
             "es-cabinet-ai-governance-bill-2026",
-            "eu-ai-act-authorities-2026"
+            "eu-ai-act-authorities-2026",
+            "es-congreso-121-000096-2026",
+            "es-bocg-a-97-1-2026",
+            "es-rd-806-2026"
           ],
-          "designation_state": "proposed",
           "authority_roles": [
             "market_surveillance",
             "single_point_of_contact"
           ],
           "designation_basis": "none_yet",
+          "designation_note": "The government's AI governance bill (121/000096) named AESIA as a market surveillance authority (Article 5.2) and as the single point of contact (Article 6.1). The Congress records the bill as lapsed (Caducado) from 6 October 2026, the day parliament was dissolved. The European Commission's list names AESIA as Spain's single point of contact and marks the national designation as still pending final adoption. No act in force designating AESIA was found.",
           "kind": "ai_act_authority",
           "id": "related_bodies-ac6e5fc2826b586cb53ec652868a94d3"
         },
@@ -2966,13 +2969,16 @@
           "counts_as_aisi": false,
           "source_ids": [
             "es-cabinet-ai-governance-bill-2026",
-            "eu-ai-act-authorities-2026"
+            "eu-ai-act-authorities-2026",
+            "es-congreso-121-000096-2026",
+            "es-bocg-a-97-1-2026",
+            "es-rd-806-2026"
           ],
-          "designation_state": "proposed",
           "authority_roles": [
             "market_surveillance"
           ],
           "designation_basis": "none_yet",
+          "designation_note": "Its role here rests on the text of the government's AI governance bill (121/000096), whose Article 5.3 named the AEPD and the regional data protection authorities as market surveillance authorities within their competences. The Congress records the bill as lapsed (Caducado) from 6 October 2026, the day parliament was dissolved. No act in force designating it was found.",
           "kind": "ai_act_authority",
           "id": "related_bodies-1b12ed097c015828a8b266c6506845fc"
         },
@@ -2982,13 +2988,16 @@
           "counts_as_aisi": false,
           "source_ids": [
             "es-cabinet-ai-governance-bill-2026",
-            "eu-ai-act-authorities-2026"
+            "eu-ai-act-authorities-2026",
+            "es-congreso-121-000096-2026",
+            "es-bocg-a-97-1-2026",
+            "es-rd-806-2026"
           ],
-          "designation_state": "proposed",
           "authority_roles": [
             "market_surveillance"
           ],
           "designation_basis": "none_yet",
+          "designation_note": "Its role here rests on the text of the government's AI governance bill (121/000096), whose Article 5.4 named the CGPJ as a market surveillance authority. The Congress records the bill as lapsed (Caducado) from 6 October 2026, the day parliament was dissolved. No act in force designating it was found.",
           "kind": "ai_act_authority",
           "id": "related_bodies-a4c3a4ec842b528f8f1b134df249879b"
         }
@@ -3016,6 +3025,10 @@
           {
             "date": "2026-11-24",
             "scope": "Re-read of the French presidency's Paris Call for AI Safety and Security page. Left for review: Spain's place on its endorsement list, published on 9 November and since updated. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-15",
+            "scope": "Read the Congress's record of the government's AI governance bill 121/000096, the bill as tabled, the royal decree dissolving parliament and the Commission's list of single points of contact (its page dated 25 November 2026 gives Spain's row and the note on pending designations as the saved copy does), and searched in Spanish for a new bill or a designation act. The Congress records the bill as lapsed from 6 October 2026, the day parliament was dissolved; no new bill and no act in force designating AESIA, the AEPD or the CGPJ under the AI Act was found, so the three are no longer recorded as proposed. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -3034,6 +3047,23 @@
             "query": "site:aesia.digital.gob.es \"instituto de seguridad\"",
             "source_ids": []
           }
+        ],
+        "passes": [
+          {
+            "date": "2026-12-15",
+            "languages": [
+              "es"
+            ],
+            "places": [
+              "the Congress's site",
+              "the Official State Gazette",
+              "the Commission's list of AI Act authorities",
+              "web search"
+            ],
+            "fields": [
+              "related_bodies"
+            ]
+          }
         ]
       },
       "source_ids": [
@@ -3041,7 +3071,10 @@
         "es-moncloa",
         "es-cabinet-ai-governance-bill-2026",
         "eu-ai-act-authorities-2026",
-        "fr-elysee-paris-call-2026"
+        "fr-elysee-paris-call-2026",
+        "es-congreso-121-000096-2026",
+        "es-bocg-a-97-1-2026",
+        "es-rd-806-2026"
       ],
       "region": {
         "id": "150",
@@ -6577,6 +6610,10 @@
           {
             "date": "2026-11-10",
             "scope": "News search from 17 October 2026 in English and Greek, with the digital governance ministry's homepage (newest 6 November). No qualifying item was found. Nothing identified a new evaluator, developer safety or access agreement or Network joining beyond the Law 5321/2026 framework of July already in the record. The ministry's page on the government directory could not be read for news. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-15",
+            "scope": "Read Article 58 of Law 5321/2026 in the Government Gazette (the law enters into force on publication unless individual provisions state otherwise) and Part A, the part that implements the AI Act, for a later date: none was found there. Part B, which amends other laws, was only partly read. The statement that the law has been in force since its publication on 20 July 2026 is now bound to the article. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -33983,6 +34020,10 @@
           {
             "date": "2026-12-13",
             "scope": "BSI's monthly digests 08 to 11/2026 are recorded as outputs, one per issue, dated as BSI's institute page lists them: each issue's imprint calls it a product of BSI as part of setting up AISI Deutschland. They report no evaluation or test result of their own, so Known activity is unchanged. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-15",
+            "scope": "Re-read the National Security Council's release of 8 June 2026, the digital ministry's founding release of 31 August 2026 and the government's answer in Drucksache 21/8727, and searched in German for a published founding instrument. No source calls the founding a cabinet decision and no decree, administrative agreement or cabinet decision was found: the two ministries entrusted BSI and the Bundesnetzagentur with the tasks, implementing the Council's decision, and the government says the final legal form is undecided. The legal basis is therefore recorded as a ministerial act, no longer a cabinet decision. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -34043,16 +34084,16 @@
         "de-br-687-2026",
         "de-bsi-digest-2026-11"
       ],
-      "notes": "Intends to take an active part in the international network. The BSI institute page describes AISI Deutschland as still being set up. BSI publishes a digest, 'Aktuelle KI-Sicherheitsthemen', whose imprint calls each issue a product of BSI as part of setting up AISI Deutschland; issues 08 to 11/2026 are listed as institute outputs. The August issue names AISI Deutschland as recommending in-depth investigation of frontier models but not their broad deployment. The government's answer of 19 October 2026 leaves the institute's further design, remit, organisational and legal form, staffing, technical equipment and budget under discussion. Parliamentary scrutiny runs through the responsible ministries. The federal government's AI taskforce report of 2 November 2026 calls the current stage an initiation phase and plans to expand the institute step by step into an independent national competence and evaluation institute (build-up phase II).",
+      "notes": "Intends to take an active part in the international network. The BSI institute page describes AISI Deutschland as still being set up. BSI publishes a digest, 'Aktuelle KI-Sicherheitsthemen', whose imprint calls each issue a product of BSI as part of setting up AISI Deutschland; issues 08 to 11/2026 are listed as institute outputs. The August issue names AISI Deutschland as recommending in-depth investigation of frontier models but not their broad deployment. The government's answer of 19 October 2026 leaves the institute's further design, remit, organisational and legal form, staffing, technical equipment and budget under discussion. It says the digital and interior ministries initiated the founding of the first phase and the transfer of tasks to BSI and the Bundesnetzagentur, and that no decision on the final legal form has been taken. Parliamentary scrutiny runs through the responsible ministries. The federal government's AI taskforce report of 2 November 2026 calls the current stage an initiation phase and plans to expand the institute step by step into an independent national competence and evaluation institute (build-up phase II).",
       "name_local": "AI Safety and Security Institute Deutschland",
       "short_name": "AISI Deutschland",
       "mandate_short": "Analysing leading AI models, especially their cyber capabilities and risks.",
       "legal_basis": {
-        "type": "cabinet_decision",
+        "type": "ministerial_act",
         "state": "in_force",
         "source_ids": [
-          "de-nsr-2026",
-          "de-bmds"
+          "de-bmds",
+          "de-bt-8727-2026"
         ]
       },
       "placement": {
@@ -45647,6 +45688,21 @@
           ],
           "gloss": "In the current first phase of the institute's operation, an important focus is the analysis and assessment of leading AI models.",
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "wurden von BMI und BMDS mit den entsprechenden Aufgaben betraut",
+          "gloss": "were entrusted with the corresponding tasks by the interior and digital ministries",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "legal_basis",
+              "type"
+            ]
+          ],
+          "accessed": "2026-12-15"
         }
       ],
       "origin": "DE",
@@ -71454,14 +71510,6 @@
           "gloss": "Furthermore, the National Security Council assessed the consequences of advanced AI models for cybersecurity in Germany and decided to establish an AI safety institute.",
           "supports": [
             [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "legal_basis",
-              "type"
-            ],
-            [
               "jurisdictions",
               {
                 "id": "DE"
@@ -85025,39 +85073,6 @@
             [
               "jurisdictions",
               {
-                "id": "ES"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-ac6e5fc2826b586cb53ec652868a94d3"
-              },
-              "designation_state"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "ES"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-1b12ed097c015828a8b266c6506845fc"
-              },
-              "designation_state"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "ES"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-a4c3a4ec842b528f8f1b134df249879b"
-              },
-              "designation_state"
-            ],
-            [
-              "jurisdictions",
-              {
                 "id": "FR"
               },
               "related_bodies",
@@ -85296,6 +85311,17 @@
                 "id": "related_bodies-fd0ceba52edc5398bd88a11e86d08191"
               },
               "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ac6e5fc2826b586cb53ec652868a94d3"
+              },
+              "designation_note"
             ]
           ],
           "accessed": "2026-11-10"
@@ -85464,45 +85490,6 @@
               "related_bodies",
               {
                 "id": "related_bodies-e9418b44f082585ea0aaa36f10f7beae"
-              },
-              "designation_state"
-            ]
-          ],
-          "accessed": "2026-11-14"
-        },
-        {
-          "text": "Spain *Agencia Española de Supervisión de Inteligencia Artificial",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "ES"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-ac6e5fc2826b586cb53ec652868a94d3"
-              },
-              "designation_state"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "ES"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-1b12ed097c015828a8b266c6506845fc"
-              },
-              "designation_state"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "ES"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-a4c3a4ec842b528f8f1b134df249879b"
               },
               "designation_state"
             ]
@@ -86182,6 +86169,23 @@
                 "id": "related_bodies-fd0ceba52edc5398bd88a11e86d08191"
               },
               "designation_state"
+            ]
+          ],
+          "accessed": "2026-11-14"
+        },
+        {
+          "text": "Spain *Agencia Española de Supervisión de Inteligencia Artificial",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ac6e5fc2826b586cb53ec652868a94d3"
+              },
+              "designation_note"
             ]
           ],
           "accessed": "2026-11-14"
@@ -87268,7 +87272,7 @@
     {
       "id": "gr-law5321-2026-authorities",
       "url": "https://ia37rg02wpsa01.blob.core.windows.net/fek/01/2026/20260100114.pdf",
-      "title": "Νόμος 5321/2026, άρθρα 3–5",
+      "title": "Νόμος 5321/2026, άρθρα 3–5 και 58",
       "publisher": "Εφημερίδα της Κυβερνήσεως",
       "type": "primary",
       "accessed": "2026-10-17",
@@ -87448,10 +87452,47 @@
           ],
           "gloss": "The National Telecommunications and Post Commission (hereinafter: EETT) is designated as notifying authority, in accordance with paragraph 1 of Article 28 of the AI Regulation",
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "Η ισχύς του παρόντος νόμου αρχίζει από τη δημοσίευσή του στην Εφημερίδα της Κυβερνήσεως, εκτός αν ορίζεται διαφορετικά σε επιμέρους διατάξεις.",
+          "gloss": "This law enters into force on its publication in the Government Gazette, unless individual provisions state otherwise.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GR"
+              },
+              "check",
+              "why_none"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "anchors": [
+            {
+              "text": "Άρθρο 58",
+              "kind": "heading",
+              "gloss": "Article 58"
+            }
+          ]
+        },
+        {
+          "text": "Τεύχος A’ 114/20.07.2026",
+          "gloss": "Issue A 114 of 20 July 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GR"
+              },
+              "check",
+              "why_none"
+            ]
+          ],
+          "accessed": "2026-12-15"
         }
       ],
       "origin": "GR",
-      "title_en": "Law 5321/2026, Articles 3–5",
+      "title_en": "Law 5321/2026, Articles 3–5 and 58",
       "snapshot": {
         "retrieved": "2026-10-17T14:26:26Z",
         "sha256": "f5d3ccb03a811b872a7babd4733c523a66e2635f6e05e36fa2f8e74e1dd8e73b",
@@ -124287,6 +124328,50 @@
           ],
           "gloss": "(the answer was) sent on 19 October 2026",
           "accessed": "2026-11-02"
+        },
+        {
+          "text": "Die beiden Ressorts haben die Gründung der ersten Phase des AISI Deutschland sowie die entsprechende Aufgabenübertragung an den zunächst aus BSI und Bundesnetzagentur gebildeten virtuellen „BSI/ BNetzA-Nukleus“ veranlasst.",
+          "gloss": "The two ministries initiated the founding of the first phase of AISI Deutschland and the corresponding transfer of tasks to the virtual 'BSI/BNetzA core', formed at first of BSI and the Bundesnetzagentur.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "legal_basis",
+              "type"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "Eine Entscheidung über die endgültige Rechtsform des AISI Deutschland ist noch nicht gefallen.",
+          "gloss": "No decision on the final legal form of AISI Deutschland has been taken yet.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "legal_basis",
+              "type"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-15"
         }
       ],
       "snapshot": {
@@ -145021,6 +145106,397 @@
         "text_sha256": "cf3653535134f81edaa588476de302b638e1cdeea699922cce703da5bc4bbe31",
         "text_scheme": 1
       }
+    },
+    {
+      "id": "es-congreso-121-000096-2026",
+      "url": "https://www.congreso.es/es/busqueda-de-iniciativas?p_p_id=iniciativas&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_iniciativas_mode=mostrarDetalle&_iniciativas_legislatura=XV&_iniciativas_id=121%2F000096",
+      "title": "Proyecto de Ley Orgánica para el buen uso y la gobernanza de la inteligencia artificial (121/000096)",
+      "title_en": "Organic bill on the proper use and governance of artificial intelligence (121/000096): legislative history",
+      "publisher": "Congreso de los Diputados",
+      "type": "primary",
+      "accessed": "2026-12-15",
+      "language": "es",
+      "origin": "ES",
+      "snapshot": {
+        "retrieved": "2026-12-15T05:46:02Z",
+        "sha256": "70bd98ea542e03e45eb7186770e1082d9f1ca1120f81a18b1bae681334350e08",
+        "text_sha256": "2f735548227ff0261c0a475a0f066a7a42672807066df055b88922346f5ad5f9",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Caducado",
+          "gloss": "Lapsed",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ac6e5fc2826b586cb53ec652868a94d3"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-1b12ed097c015828a8b266c6506845fc"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a4c3a4ec842b528f8f1b134df249879b"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "anchors": [
+            {
+              "text": "Resultado tramitación",
+              "kind": "heading",
+              "gloss": "Outcome of proceedings"
+            }
+          ]
+        },
+        {
+          "text": "desde 06/10/2026 hasta 04/11/2026",
+          "gloss": "from 6 October 2026 to 4 November 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ac6e5fc2826b586cb53ec652868a94d3"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-1b12ed097c015828a8b266c6506845fc"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a4c3a4ec842b528f8f1b134df249879b"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "anchors": [
+            {
+              "text": "Concluido - (Caducado)",
+              "kind": "heading",
+              "gloss": "Concluded (lapsed)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es-bocg-a-97-1-2026",
+      "url": "https://www.congreso.es/public_oficiales/L15/CONG/BOCG/A/BOCG-15-A-97-1.PDF",
+      "title": "Proyecto de Ley Orgánica para el buen uso y la gobernanza de la inteligencia artificial (BOCG, Congreso de los Diputados, serie A, núm. 97-1)",
+      "title_en": "Organic bill on the proper use and governance of artificial intelligence, as tabled (Official Bulletin of the Cortes, Congress, series A, no. 97-1)",
+      "publisher": "Congreso de los Diputados",
+      "type": "primary",
+      "published": "2026-06-12",
+      "accessed": "2026-12-15",
+      "language": "es",
+      "origin": "ES",
+      "snapshot": {
+        "retrieved": "2026-12-15T05:46:03Z",
+        "sha256": "b0d534b7d3473d28f31abb2a63a7935bcdd95f434bb3f736c29085ab9b809ab0",
+        "text_sha256": "b248d1bdf454ef79758084b89e19e14fd455a685a86261b875449875ada70b49",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "2. Se designa a la AESIA como autoridad de vigilancia del mercado de los siguientes sistemas de IA:",
+          "gloss": "2. AESIA is designated as market surveillance authority for the following AI systems:",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ac6e5fc2826b586cb53ec652868a94d3"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ac6e5fc2826b586cb53ec652868a94d3"
+              },
+              "authority_roles"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "1. Se designa a la AESIA como punto de contacto único de acuerdo con lo establecido en el artículo 70.2 del Reglamento (UE) 2024/1689, de 13 de junio.",
+          "gloss": "1. AESIA is designated as single point of contact in accordance with Article 70(2) of Regulation (EU) 2024/1689 of 13 June.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ac6e5fc2826b586cb53ec652868a94d3"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ac6e5fc2826b586cb53ec652868a94d3"
+              },
+              "authority_roles"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "3. Se designa a la Agencia Española de Protección de Datos y las autoridades autonómicas de protección de datos, dentro del ámbito de sus respectivas competencias, como autoridades de vigilancia del mercado de los siguientes sistemas de IA:",
+          "gloss": "3. The Spanish Data Protection Agency and the regional data protection authorities, within their respective competences, are designated as market surveillance authorities for the following AI systems:",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-1b12ed097c015828a8b266c6506845fc"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-1b12ed097c015828a8b266c6506845fc"
+              },
+              "authority_roles"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "4. Se designa al Consejo General del Poder Judicial, de conformidad con lo previsto en el capítulo I bis del título III del libro III de la Ley Orgánica 6/1985, de 1 de julio, del Poder Judicial, como autoridad de vigilancia del mercado de los siguientes sistemas de IA:",
+          "gloss": "4. The General Council of the Judiciary is designated, in accordance with Chapter I bis of Title III of Book III of Organic Law 6/1985 of 1 July on the Judiciary, as market surveillance authority for the following AI systems:",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a4c3a4ec842b528f8f1b134df249879b"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a4c3a4ec842b528f8f1b134df249879b"
+              },
+              "authority_roles"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "es-rd-806-2026",
+      "url": "https://boe.es/boe/dias/2026/10/06/pdfs/BOE-A-2026-20742.pdf",
+      "title": "Real Decreto 806/2026, de 5 de octubre, de disolución del Congreso de los Diputados y del Senado y de convocatoria de elecciones",
+      "title_en": "Royal Decree 806/2026 of 5 October dissolving the Congress and the Senate and calling elections",
+      "publisher": "Boletín Oficial del Estado",
+      "type": "primary",
+      "legal_text": true,
+      "instrument_status_checked": "2026-12-15",
+      "published": "2026-10-06",
+      "accessed": "2026-12-15",
+      "language": "es",
+      "origin": "ES",
+      "snapshot": {
+        "retrieved": "2026-12-15T05:46:02Z",
+        "sha256": "ffb9da47295e6d9f4a75657428ad3ba755fb9e313a61f7d044f18f77fdf005d5",
+        "text_sha256": "205a0ff4c3ae1f0cc178200ff0a11720fb15c00cc4aefc660380cf85916d9f53",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Quedan disueltos el Congreso de los Diputados y el Senado elegidos el día 23 de julio de 2023.",
+          "gloss": "The Congress of Deputies and the Senate elected on 23 July 2023 are dissolved.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ac6e5fc2826b586cb53ec652868a94d3"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-1b12ed097c015828a8b266c6506845fc"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a4c3a4ec842b528f8f1b134df249879b"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "Martes 6 de octubre de 2026",
+          "gloss": "Tuesday 6 October 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ac6e5fc2826b586cb53ec652868a94d3"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-1b12ed097c015828a8b266c6506845fc"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a4c3a4ec842b528f8f1b134df249879b"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "El presente real decreto entrará en vigor el mismo día de su publicación en el «Boletín Oficial del Estado».",
+          "gloss": "This royal decree enters into force on the day of its publication in the Official State Gazette.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ac6e5fc2826b586cb53ec652868a94d3"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-1b12ed097c015828a8b266c6506845fc"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a4c3a4ec842b528f8f1b134df249879b"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        }
+      ]
     }
   ],
   "changelog": [
