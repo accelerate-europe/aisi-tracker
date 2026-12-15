@@ -4238,11 +4238,12 @@
         "it-dlgs179-2026-art6",
         "it-dlgs179-2026-art15",
         "it-dlgs179-2026-art16",
-        "it-dlgs179-2026-art26",
-        "it-gu-law132-2025-art19",
         "it-dm173-2025",
         "it-gu-agid-lg-ia-pa-2026",
-        "it-agid-lg-adozione-ia-pa-2026"
+        "it-agid-lg-adozione-ia-pa-2026",
+        "it-dlgs179-2026-art1",
+        "it-dlgs179-2026-art30",
+        "it-dl34-2019-art36"
       ],
       "region": {
         "id": "150",
@@ -4384,8 +4385,8 @@
               }
             ],
             "source_ids": [
-              "it-dlgs179-2026-art15",
-              "it-dlgs179-2026-art5"
+              "it-dlgs179-2026-art5",
+              "it-dlgs179-2026-art15"
             ]
           },
           {
@@ -4397,17 +4398,28 @@
                 "name": "Agenzia per l'Italia digitale (AgID)",
                 "name_en": "Agency for Digital Italy (AgID)",
                 "short": "AgID"
+              },
+              {
+                "id": "bodies-394e07abccd345fc910073a56c16f849",
+                "name": "Comitato di coordinamento",
+                "name_en": "Coordination Committee"
               }
             ],
             "source_ids": [
-              "it-dlgs179-2026-art4"
+              "it-dlgs179-2026-art4",
+              "it-dlgs179-2026-art1"
             ]
           },
           {
             "code": "risk_monitoring",
-            "bodies": [],
-            "note": "A ministerial decree tasks the labour ministry's observatory on AI in the world of work with monitoring technological trends and emerging innovations in AI.",
-            "searched": "Legislative Decree 179/2026 and Law 132/2025, in full; the labour ministry's decrees 173/2025 and 180/2025 on its AI observatory and the observatory's first annual report; the national AI strategy 2024-2026; the statute of ACN.",
+            "bodies": [
+              {
+                "id": "bodies-e022be9edcba4d4d8ad6f913aee3e41a",
+                "name": "Osservatorio sull'adozione di sistemi di intelligenza artificiale nel mondo del lavoro",
+                "name_en": "Observatory on the Adoption of AI Systems in the World of Work"
+              }
+            ],
+            "note": "The observatory's remit is the use of AI in the world of work.",
             "source_ids": [
               "it-dm173-2025"
             ]
@@ -4421,18 +4433,23 @@
                 "name_en": "Observatory on the Adoption of AI Systems in the World of Work"
               }
             ],
-            "note": "The observatory's forecasts concern labour-market trends arising from the adoption of AI.",
+            "note": "The decree tasks the observatory with forecasting labour-market trends by analysing the changes that come from adopting AI.",
             "source_ids": [
               "it-dm173-2025"
             ]
           },
           {
             "code": "policy_advice",
-            "bodies": [],
-            "note": "The national AI strategy is prepared and updated by the Prime Minister's Office's structure for technological innovation and digital transition, in agreement with the national AI authorities.",
-            "searched": "Legislative Decree 179/2026 and Law 132/2025, in full; the labour ministry's decree 173/2025; ACN's statute and budget document; searches for bodies tasked with AI policy advice.",
+            "bodies": [
+              {
+                "id": "bodies-7fdad23d61b044e59a8652ce3f7b9134",
+                "name": "Osservatorio sull'adozione di sistemi di intelligenza artificiale nel mondo del lavoro",
+                "name_en": "Observatory on the Adoption of AI Systems in the World of Work"
+              }
+            ],
+            "note": "The observatory's remit is the use of AI in the world of work.",
             "source_ids": [
-              "it-gu-law132-2025-art19"
+              "it-dm173-2025"
             ]
           },
           {
@@ -4475,12 +4492,31 @@
                 "name": "Agenzia per la cybersicurezza nazionale (ACN)",
                 "name_en": "National Cybersecurity Agency (ACN)",
                 "short": "ACN"
+              },
+              {
+                "id": "bodies-28b2853c36404567b2c8d6de7b081b04",
+                "body_id": "related_bodies-cfb18691f52652f9b1cf8001f6aa073a",
+                "name": "Banca d'Italia",
+                "name_en": "Bank of Italy"
+              },
+              {
+                "id": "bodies-98063b9ddcc648a690d88fec6faaa9b3",
+                "body_id": "related_bodies-51b3a2a2081650b98424fc5125a8ce28",
+                "name": "CONSOB",
+                "short": "CONSOB"
+              },
+              {
+                "id": "bodies-cdf841c94f274ae7b2ba050cf5283e64",
+                "body_id": "related_bodies-4e74849e95025a8a87dd5a67d9253985",
+                "name": "IVASS",
+                "short": "IVASS"
               }
             ],
-            "note": "The rules for access to the Italian AI sandbox, its management and its operation are to be set by a decree adopted jointly by the directors-general of AgID and ACN.",
+            "note": "The FinTech sandbox keeps its rules and competence for testing AI systems in banking, finance and insurance under Legislative Decree 179/2026, art. 30(5).",
             "source_ids": [
-              "it-dlgs179-2026-art26",
-              "it-gu-law132-2025-art20"
+              "it-gu-law132-2025-art20",
+              "it-dlgs179-2026-art30",
+              "it-dl34-2019-art36"
             ]
           }
         ]
@@ -147259,86 +147295,6 @@
       }
     },
     {
-      "id": "it-dlgs179-2026-art26",
-      "url": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticolo?art.codiceRedazionale=26G00200&art.dataPubblicazioneGazzetta=2026-10-08&art.flagTipoArticolo=0&art.idArticolo=26&art.idGruppo=7&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.progressivo=0&art.versione=1",
-      "title": "Decreto legislativo 7 ottobre 2026, n. 179, art. 26",
-      "title_en": "Legislative Decree No. 179 of 7 October 2026, Article 26",
-      "publisher": "Istituto Poligrafico e Zecca dello Stato (Gazzetta Ufficiale)",
-      "type": "primary",
-      "published": "2026-10-08",
-      "language": "it",
-      "origin": "IT",
-      "legal_text": true,
-      "accessed": "2026-12-15",
-      "excerpts": [
-        {
-          "text": "Le modalita' di accesso, di gestione e di funzionamento dello Spazio di sperimentazione italiano, di cui al primo periodo, sono stabilite con decreto adottato in forma congiunta dai direttori generali dell'AgID e dell'ACN",
-          "gloss": "The arrangements for access to, management of and operation of the Italian sandbox referred to in the first sentence are set by a decree adopted jointly by the directors-general of AgID and ACN",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "IT"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "sandbox"
-              },
-              "note"
-            ]
-          ],
-          "accessed": "2026-12-15"
-        }
-      ],
-      "snapshot": {
-        "retrieved": "2026-12-15T16:18:55Z",
-        "sha256": "fc612fbbbd45c4cefb920c3e41b893765c5431c6c1060915002d905a2eeea5ae",
-        "text_sha256": "4bb7b8db19b1f81bf9b4925a6290b083c2d2b92e844cfc8806dc9f6a044dce7b",
-        "text_scheme": 1
-      }
-    },
-    {
-      "id": "it-gu-law132-2025-art19",
-      "url": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticolo?art.codiceRedazionale=25G00143&art.dataPubblicazioneGazzetta=2025-09-25&art.flagTipoArticolo=0&art.idArticolo=19&art.idGruppo=3&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.progressivo=0&art.versione=1",
-      "title": "Legge 23 settembre 2025, n. 132, articolo 19",
-      "title_en": "Law No. 132 of 23 September 2025, Article 19",
-      "publisher": "Istituto Poligrafico e Zecca dello Stato (Gazzetta Ufficiale)",
-      "type": "primary",
-      "published": "2025-09-25",
-      "language": "it",
-      "origin": "IT",
-      "legal_text": true,
-      "accessed": "2026-12-15",
-      "excerpts": [
-        {
-          "text": "La strategia nazionale per l'intelligenza artificiale e' predisposta e aggiornata dalla struttura della Presidenza del Consiglio dei ministri competente in materia di innovazione tecnologica e transizione digitale, d'intesa con le Autorita' nazionali per l'intelligenza artificiale",
-          "gloss": "The national strategy for artificial intelligence is prepared and updated by the structure of the Presidency of the Council of Ministers competent for technological innovation and digital transition, in agreement with the national AI authorities",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "IT"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "policy_advice"
-              },
-              "note"
-            ]
-          ],
-          "accessed": "2026-12-15"
-        }
-      ],
-      "snapshot": {
-        "retrieved": "2026-12-15T16:18:56Z",
-        "sha256": "75c64e977ecdd2b6b41d5c0b1c8154defdacf917411a298d837189d8ba1ae3af",
-        "text_sha256": "0479f526aa8a6c11ce33d298723d36ead8cd911beddefb9b078be2e19b203e91",
-        "text_scheme": 1
-      }
-    },
-    {
       "id": "it-dm173-2025",
       "url": "https://lavoro.gov.it/documenti-e-norme/dm-173-del-15122025",
       "title": "Decreto ministeriale n. 173 del 15 dicembre 2025",
@@ -147394,6 +147350,79 @@
           ]
         },
         {
+          "text": "con il compito di definire una strategia sull'utilizzo dell'intelligenza artificiale in ambito lavorativo, monitorare l'impatto sul mercato del lavoro",
+          "gloss": "with the task of defining a strategy on the use of artificial intelligence at work and monitoring the impact on the labour market",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "anchors": [
+            {
+              "text": "Istituzione dell'Osservatorio sull'adozione di sistemi di intelligenza artificiale nel mondo del lavoro",
+              "gloss": "Establishment of the Observatory on the adoption of AI systems in the world of work",
+              "kind": "provision"
+            }
+          ]
+        },
+        {
+          "text": "L'Osservatorio si esprime, altresì, su ogni altra questione segnalata dal Ministro del lavoro e delle politiche sociali.",
+          "gloss": "The Observatory also gives its view on any other question that the Minister of Labour and Social Policies raises with it.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-7fdad23d61b044e59a8652ce3f7b9134"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "anchors": [
+            {
+              "text": "Istituzione dell'Osservatorio sull'adozione di sistemi di intelligenza artificiale nel mondo del lavoro",
+              "gloss": "Establishment of the Observatory on the adoption of AI systems in the world of work",
+              "kind": "definition"
+            },
+            {
+              "text": "Funzioni dell'Osservatorio",
+              "kind": "provision",
+              "gloss": "Functions of the Observatory"
+            }
+          ]
+        },
+        {
           "text": "raccogliere e analizzare dati sull'adozione e l'uso dell'IA nei diversi settori lavorativi in Italia e monitorare le tendenze tecnologiche e le innovazioni emergenti nel campo dell'IA",
           "gloss": "collecting and analysing data on the adoption and use of AI in the various sectors of work in Italy, and monitoring technological trends and emerging innovations in AI",
           "supports": [
@@ -147407,7 +147436,11 @@
               {
                 "code": "risk_monitoring"
               },
-              "note"
+              "bodies",
+              {
+                "id": "bodies-e022be9edcba4d4d8ad6f913aee3e41a"
+              },
+              "name"
             ]
           ],
           "accessed": "2026-12-15",
@@ -147511,6 +147544,166 @@
         "retrieved": "2026-12-15T16:18:54Z",
         "sha256": "704c940c0b1284e73344d4ca5d4173a49a38342a6875a9f0f743f7244334a208",
         "text_sha256": "fa400bb3b8a5151fbbd89b81aa051bb9a711640d10e4069e4da485d59ae8e3e9",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "it-dlgs179-2026-art1",
+      "url": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticolo?art.codiceRedazionale=26G00200&art.dataPubblicazioneGazzetta=2026-10-08&art.flagTipoArticolo=0&art.idArticolo=1&art.idGruppo=1&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.progressivo=0&art.versione=1",
+      "title": "Decreto legislativo 7 ottobre 2026, n. 179, art. 1",
+      "title_en": "Legislative Decree No. 179 of 7 October 2026, Article 1",
+      "publisher": "Istituto Poligrafico e Zecca dello Stato (Gazzetta Ufficiale)",
+      "type": "primary",
+      "published": "2026-10-08",
+      "language": "it",
+      "origin": "IT",
+      "legal_text": true,
+      "accessed": "2026-12-15",
+      "excerpts": [
+        {
+          "text": "«Comitato di coordinamento»: il comitato istituito presso la Presidenza del Consiglio dei ministri, ai sensi dell'articolo 20, comma 3, della legge 23 settembre 2025, n. 132, al fine di assicurare il coordinamento e la collaborazione tra le Autorita' Nazionali",
+          "gloss": "'Coordination Committee': the committee set up at the Presidency of the Council of Ministers under Article 20(3) of Law No. 132 of 23 September 2025, to ensure coordination and collaboration between the National Authorities",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-394e07abccd345fc910073a56c16f849"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T16:42:16Z",
+        "sha256": "1c8de6c7d54b6c0322b3ff191a662c960faca6a69bdd8d4387087b9b46dc0191",
+        "text_sha256": "b2145750ce39ff379861f29810cbd248c495e537c890e290c5ac0bfd258b24b8",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "it-dlgs179-2026-art30",
+      "url": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticolo?art.codiceRedazionale=26G00200&art.dataPubblicazioneGazzetta=2026-10-08&art.flagTipoArticolo=0&art.idArticolo=30&art.idGruppo=7&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.progressivo=0&art.versione=1",
+      "title": "Decreto legislativo 7 ottobre 2026, n. 179, art. 30",
+      "title_en": "Legislative Decree No. 179 of 7 October 2026, Article 30",
+      "publisher": "Istituto Poligrafico e Zecca dello Stato (Gazzetta Ufficiale)",
+      "type": "primary",
+      "published": "2026-10-08",
+      "language": "it",
+      "origin": "IT",
+      "legal_text": true,
+      "accessed": "2026-12-15",
+      "excerpts": [
+        {
+          "text": "Ferme restando la disciplina e la competenza dello spazio di sperimentazione FinTech per quanto riguarda la sperimentazione di sistemi di IA applicati a prodotti, servizi o processi dei settori bancario, finanziario o assicurativo",
+          "gloss": "Without prejudice to the rules and competence of the FinTech sandbox as regards the testing of AI systems applied to products, services or processes in the banking, financial or insurance sectors",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T16:42:17Z",
+        "sha256": "10695b997dc155d38fa390d869ccddf92d8da981a95802824332ac601895588d",
+        "text_sha256": "95f75aff1ee5b714b83ce0781ee4efde12885d91a8fabf96b703eef37ba6d579",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "it-dl34-2019-art36",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2019-04-30;34~art36",
+      "title": "Decreto-legge 30 aprile 2019, n. 34, art. 36 (testo vigente)",
+      "title_en": "Decree-Law No. 34 of 30 April 2019, Article 36 (text in force)",
+      "publisher": "Istituto Poligrafico e Zecca dello Stato (Normattiva)",
+      "type": "primary",
+      "published": "2019-04-30",
+      "language": "it",
+      "origin": "IT",
+      "legal_text": true,
+      "accessed": "2026-12-15",
+      "excerpts": [
+        {
+          "text": "la Banca d'Italia, la CONSOB e l'IVASS, nell'ambito delle proprie competenze e delle materie seguite, adottano i provvedimenti per l'ammissione alla sperimentazione delle attività di cui al comma 2-bis e ogni altra iniziativa ad essi propedeutica",
+          "gloss": "the Bank of Italy, CONSOB and IVASS, within their own competences and the matters they oversee, adopt the measures for admission to the testing of the activities referred to in paragraph 2-bis and any other preparatory initiative",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-28b2853c36404567b2c8d6de7b081b04"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-98063b9ddcc648a690d88fec6faaa9b3"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-cdf841c94f274ae7b2ba050cf5283e64"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T16:42:16Z",
+        "sha256": "6628b50031a6b1c6c8d9adfb5e53ea733cfa0461687a135eafcd644a7494d712",
+        "text_sha256": "65a2f6f82598a6c981a7d08892131f0adb99d64ccd86812cb244eb6bef76a6bf",
         "text_scheme": 1
       }
     }
