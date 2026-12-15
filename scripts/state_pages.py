@@ -67,8 +67,7 @@ STATE_STYLE = """
 .state-page .state-sources > .how { display: flex; flex-direction: column; gap: var(--sp-1); margin: 0 0 var(--sp-5); color: var(--muted); scroll-margin-top: calc(var(--secnav-height) + var(--hit) + var(--sp-2)); }
 .state-page .state-sources > .how .running-text { font: inherit; }
 .state-page .state-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); font: var(--type-meta); margin: var(--sp-4) 0 var(--sp-5); }
-.state-page .state-list { list-style: none; margin: 0; padding: 0; }
-.state-page .state-list > li + li { margin-top: var(--sp-2); } /* one column; the gap keeps neighbouring links' hit areas apart */
+.state-page .state-list { list-style: none; margin: 0; padding: 0; } /* one column; the page's own gap between list items keeps the links' hit areas apart */
 .state-page .state-list .smark { white-space: normal; }
 .state-page .secnav .navtitle { display: inline-flex; border-right: 0; }
 :root[data-js] .state-page .secnav .btn.theme-toggle { display: inline-flex; }
@@ -259,7 +258,7 @@ def render_state_index(published: dict, rendered: dict[str, dict], site_source: 
     states = sorted((j for j in published["jurisdictions"] if j["id"] in rendered), key=lambda j: (order.index(j["status"]), j["name"], j["id"]))
     site_name = METHOD_TITLE.split(" | ", 1)[1]
     title = f"State pages | {site_name}"
-    summary = f"{len(states)} states and territories by status. Version {dataset['version']}, data as of {long_date(dataset['as_of'])}."
+    summary = f"{len(states)} pages, by status. Version {dataset['version']}, data as of {long_date(dataset['as_of'])}."
     folder = posixpath.dirname(INDEX)
     sections = []
     for status in order:
