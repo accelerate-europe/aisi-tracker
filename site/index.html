@@ -3550,7 +3550,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       codes.forEach(function (code) {
         var cell = cells[code], value = el("div");
         cell.bodies.forEach(function (b) {
-          var name = b.name_en || b.name, line = el("div", "body-name", name + (b.short && b.short !== name ? " (" + b.short + ")" : ""));
+          var name = b.name_en || b.name, line = el("div", "body-name", name + (b.short && b.short !== name && name.indexOf("(" + b.short + ")") < 0 ? " (" + b.short + ")" : "")); // a name that already ends in its short form keeps it once
           line.appendChild(cite(fieldCitations(b, ["name"]))); value.appendChild(line);
           if (b.note) { var told = el("p", "small running-text", prose(b.note)); told.appendChild(cite(fieldCitations(b, ["note"]))); value.appendChild(told); } // the body's part, right after its name
         });
@@ -3620,6 +3620,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     nodes.push(chips, lines); return nodes;
   }
   function statePartners(j, inst, m, cite, agreed) {
+    function agreedLine(line) { return { text: line.text, mark: line.state.charAt(0).toUpperCase() + line.state.slice(1) + (line.date ? " " + fmtDate(line.date) : ""), cited: line.cited }; } // "Signed 1 Jul 2026"
     var nodes = [], rows = inst.display.rows, own = j.status === "established" && rows && rows.partners; // a planned institute's announced partners stand in the head
     var network = (m.vocabularies.membership_body[NETWORK] || "").split(" (")[0], membership = (j.memberships || []).filter(function (x) { return x.body === NETWORK; })[0];
     if (own) {
@@ -3627,13 +3628,24 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         var e = inst.national_partners.entries.filter(function (x) { return x.id === item.id; })[0], full = e.name_en || e.name;
         return { name: item.name, full: full + (item.name !== full ? " (" + item.name + ")" : "") + ", " + e.what, lines: [{ text: e.how, mark: e.relation === "planned" ? m.vocabularies.partner_relation.planned.label : null, cited: fieldCitations(e, ["name", "what", "relation", "how"]) }] };
       });
+      // An agreement with a body already under Domestic partners joins that entry, so no partner stands in two groups.
+      agreed = Object.assign({}, agreed);
+      ["developers", "others"].forEach(function (key) {
+        if (!agreed[key]) return;
+        agreed[key] = agreed[key].filter(function (partner) {
+          var home = entries.filter(function (x, n) { var e = inst.national_partners.entries.filter(function (y) { return y.id === own.fold_items[n].id; })[0]; return [x.name, e.name, e.name_en].indexOf(partner.name) >= 0; })[0];
+          if (home) home.lines = home.lines.concat(partner.lines.map(agreedLine));
+          return !home;
+        });
+        if (!agreed[key].length) delete agreed[key];
+      });
       if (entries.length) nodes = nodes.concat(partnerGroup("domestic", entries, cite));
       else if (own.state !== "not_applicable") nodes.push(el("h3", null, PARTNER_GROUPS.domestic), el("p", null, own.tail || MISSING));
       if (entries.length && own.tail) nodes.push(el("p", "small running-text", own.tail));
     }
     function group(key) {
       if (agreed[key]) nodes = nodes.concat(partnerGroup(key, agreed[key].map(function (partner) {
-        return { name: partner.name, lines: partner.lines.map(function (line) { return { text: line.text, mark: line.state.charAt(0).toUpperCase() + line.state.slice(1) + (line.date ? " " + fmtDate(line.date) : ""), cited: line.cited }; }) };
+        return { name: partner.name, lines: partner.lines.map(agreedLine) };
       }), cite));
     }
     group("countries");
@@ -3671,7 +3683,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       "@does": function (cite) { return part("does", [stateAccess(inst, m, cite), stateFunctions(inst, m, cite)]); },
       "@funding": function (cite) {
         if (!inst.display.funding_ids.length && !inst.display.staff_ids.length && !inst.staffing_profile) return null; // nothing on record: the key facts already say Not published
-        var compared = j.status === "established"; // the Funding chart compares established institutes only
+        var compared = false; // a state's page has no Funding chart, so no record is marked as the chart's figure (owner rule: an amount reads once)
         var funding = part("funding", [fundRecordGroups(inst, "budget", cite, compared), fundRecordGroups(inst, "staff", cite, compared)]);
         // A record's note on how its source was read opens on request (owner, 13 Dec 2026); the record's own citations stay on its line.
         // The marks close the record's last line of text, inside it, as on a record without a note (a mark put after a block line would drop to a line of its own).
