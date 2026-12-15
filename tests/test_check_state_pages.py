@@ -332,6 +332,10 @@ def test_state_page_entry_points_follow_the_listing_flag(tmp_path, public):
 @pytest.mark.parametrize("public", [False, True])
 def test_sitemap_names_state_pages_only_when_listed(monkeypatch, public):
     monkeypatch.setattr(agent_files, "STATE_PAGES_LISTED", public)
-    sitemap = agent_files.sitemap_xml({"dataset": {"as_of": "2026-12-14"}}, ["index.html", "method.html", "state/gb.html", "state/palette.json"])
+    sitemap = agent_files.sitemap_xml({"dataset": {"as_of": "2026-12-14"}}, ["index.html", "method.html", "state/gb.html", "state/index.html", "state/palette.json"])
     assert (agent_files.PUBLIC_URL + "state/gb.html" in sitemap) is public
+    # The index of the state pages is listed and unlisted with them, under its folder's address.
+    assert (f"<loc>{agent_files.PUBLIC_URL}state/</loc>" in sitemap) is public
+    assert all(agent_files.is_state_page(path) for path in ("state/index.html", "state/", "state", "state/gb.html"))
+    assert not any(agent_files.is_state_page(path) for path in ("", "index.html", "method.html", "state/palette.json", "api/v1/"))
     assert agent_files.PUBLIC_URL + "method.html" in sitemap

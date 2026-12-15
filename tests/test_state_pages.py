@@ -119,6 +119,7 @@ def published_state():
             "license": "CC BY 4.0", "license_note": "Quotations remain with their rights holders.",
             "doi": "10.5281/zenodo.123456",
             "citation": f'<Citation> & {agent_files.PUBLIC_URL} https://doi.org/10.5281/zenodo.123456',
+            "status_definitions": {"established": "Created.", "planned": "Committed.", "none_identified": "None found."},
         },
         "jurisdictions": [{
             "id": "GB", "name": 'Synthetic & <State>', "kind": "state",
@@ -347,6 +348,41 @@ def test_write_state_pages_sizes_and_shared_style(tmp_path, published_state, pag
     assert dialog["data-states"] == "palette.json?v=" + hashlib.sha256(saved).hexdigest()[:10]
     assert soup.select_one('link[rel="stylesheet"]')["href"] == "style.css?v=" + hashlib.sha256(style).hexdigest()[:10]
     assert soup.select_one("body > script[src]")["src"] == "state.js?v=" + hashlib.sha256(script).hexdigest()[:10]
+
+
+@pytest.mark.parametrize("public", [False, True])
+def test_state_index_lists_the_built_pages_by_status_and_follows_the_listing(monkeypatch, tmp_path, published_state, page_parts, public):
+    monkeypatch.setattr(agent_files, "STATE_PAGES_LISTED", public)
+    first, = published_state["jurisdictions"]
+    others = [dict(first, id=code, name=name, status=status, institute_id=None) for code, name, status in
+              (("ZA", "Zeta & <Land>", "none_identified"), ("AL", "Alpha", "none_identified"), ("PL", "Planland", "planned"), ("XX", "Not built", "planned"))]
+    published_state["jurisdictions"] += others
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data/aisi.json").write_text(json.dumps(published_state), encoding="utf-8")
+    # The renderer's own result for one state; for the others the parts the index reads, in the renderer's shape.
+    labels = {"planned": "Planned", "none_identified": "None identified"}
+    rendered = {"GB": render_record(first)} | {j["id"]: {"head": "", "sections": [], "status": labels[j["status"]], "stop": f'<i class="sw st-{j["status"]}"></i>', "correctionHref": "mailto:editor@example.org"}
+                                               for j in others if j["id"] != "XX"}
+    report = state_pages.write_state_pages(tmp_path, rendered, SITE_SOURCE, **page_parts)
+    assert report["pages"] == 4 and state_pages.INDEX not in report["bytes"]
+    soup = BeautifulSoup((tmp_path / state_pages.INDEX).read_text(encoding="utf-8"), "html.parser")
+    # Status order from the definitions, names within a status; only pages that were built; each link resolves beside the index.
+    groups = [(section.h2.get_text(), [(a.get_text(), a["href"]) for a in section.select("ul.state-list > li a")]) for section in soup.select("main section.state-section")]
+    words = [rendered[code]["status"] for code in ("GB", "PL", "ZA")]
+    assert groups == [(f"{words[0]} (1)", [("Synthetic & <State>", "gb.html")]), (f"{words[1]} (1)", [("Planland", "pl.html")]),
+                      (f"{words[2]} (2)", [("Alpha", "al.html"), ("Zeta & <Land>", "za.html")])]
+    assert all((tmp_path / state_pages.INDEX).with_name(href).is_file() for _, links in groups for _, href in links)
+    assert [a.get_text() for a in soup.select(".state-nav .group-links a")] == words and all(soup.select_one(a["href"]) for a in soup.select(".state-nav a"))
+    assert len(soup.select("ul.state-list > li > .smark > i.sw")) == 4
+    assert (soup.select_one('meta[name="robots"][content="noindex"]') is None) is public
+    assert soup.select_one('link[rel="canonical"]')["href"] == agent_files.PUBLIC_URL + state_pages.INDEX.removesuffix("index.html")
+    assert soup.select_one(".secnav a.navtitle")["href"] == state_pages.DEPTH + "index.html" and soup.h1.get_text() == "State pages"
+    # No page built, no index.
+    empty = tmp_path / "empty"
+    (empty / "data").mkdir(parents=True)
+    (empty / "data/aisi.json").write_text(json.dumps(published_state), encoding="utf-8")
+    state_pages.write_state_pages(empty, {}, SITE_SOURCE, **page_parts)
+    assert not (empty / state_pages.INDEX).exists()
 
 
 @pytest.mark.parametrize("status", ["none_identified", "established"])

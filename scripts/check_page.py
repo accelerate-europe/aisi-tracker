@@ -43,7 +43,7 @@ from urllib.parse import quote as url_quote, unquote, urljoin, urlsplit
 from bs4 import BeautifulSoup, Comment, NavigableString
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from agent_files import AI_CRAWLERS, PUBLIC_URL, SOCIAL_IMAGE, api_root, is_state_page, state_page, state_pages_listed  # noqa: E402
+from agent_files import AI_CRAWLERS, PUBLIC_URL, SOCIAL_IMAGE, api_root, is_state_page, state_index, state_page, state_pages_listed  # noqa: E402
 from browser_lock import browser_slot, lock_path  # noqa: E402
 from host_checks import INSTALL_CHROME, chrome_problem as missing_chrome, default_jobs as host_default_jobs, jobs_problem, memory_gib, playwright_version  # noqa: E402
 from display import GENERIC_FIELDS, has_card, money, page_data, record_sources as entry_sources, state_page_lists  # noqa: E402
@@ -15482,7 +15482,7 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         if any(not {"name", "status", "where", "others"} <= state.keys() for state in palette["states"]):
             errors_palette.append("palette.json: a state lacks its name, status, place or other names")
     found = {p.relative_to(dist).as_posix() for p in (dist / folder).rglob("*.html")}
-    errors = [f"{name}: unexpected state page" for name in sorted(found - expected.keys())[:5]] + errors_palette + state_page_listing_errors(dist, data, state_pages_listed())
+    errors = [f"{name}: unexpected state page" for name in sorted(found - expected.keys() - {state_index()})[:5]] + errors_palette + state_page_listing_errors(dist, data, state_pages_listed())
     index = BeautifulSoup((dist / "index.html").read_text(encoding="utf-8"), "html.parser")
     anchors = {node["id"] for node in index.find_all(id=True)}
     if palette is not None:

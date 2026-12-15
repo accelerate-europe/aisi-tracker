@@ -16,6 +16,7 @@ from __future__ import annotations
 import datetime as dt
 import html
 import json
+import posixpath
 import re
 from urllib.parse import quote, urlsplit
 
@@ -40,7 +41,10 @@ def state_pages_listed() -> bool:
 
 
 def is_state_page(path: str) -> bool:
-    return bool(re.fullmatch(re.escape(STATE_PAGE).replace(r"\{code\}", "[a-z]{2}"), path))
+    """A state's page or the index of the state pages, which is listed and unlisted with them; the index by its file
+    or by its folder, as a sitemap and a link name it."""
+    folder = state_index().removesuffix("index.html")
+    return path in (state_index(), folder, folder.rstrip("/")) or bool(re.fullmatch(re.escape(STATE_PAGE).replace(r"\{code\}", "[a-z]{2}"), path))
 SITE_NAME = "AI Security Institutes tracker"
 SOCIAL_IMAGE = "social-preview.png"
 
@@ -50,6 +54,11 @@ LICENSES = {"CC BY 4.0": {"name": "CC-BY-4.0", "path": "https://creativecommons.
 
 def state_page(record_id: str) -> str:
     return STATE_PAGE.format(code=record_id.lower())
+
+
+def state_index() -> str:
+    """The index of the state pages, in their folder; it follows STATE_PAGES_LISTED as the pages do."""
+    return posixpath.join(posixpath.dirname(STATE_PAGE), "index.html")
 
 
 def public_url_errors(url: str | None = None) -> list[str]:

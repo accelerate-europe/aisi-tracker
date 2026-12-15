@@ -12,16 +12,17 @@ from urllib.parse import urlsplit
 from bs4 import BeautifulSoup
 
 if __package__:
-    from .agent_files import PUBLIC_URL, STATE_PAGE, api_root, image_alt_text, share_tags, state_page, state_pages_listed
+    from .agent_files import PUBLIC_URL, STATE_PAGE, api_root, image_alt_text, share_tags, state_index, state_page, state_pages_listed
     from .display import has_card
     from .method_copy import METHOD_TITLE, page_heading
     from .summaries import long_date
 else:
-    from agent_files import PUBLIC_URL, STATE_PAGE, api_root, image_alt_text, share_tags, state_page, state_pages_listed
+    from agent_files import PUBLIC_URL, STATE_PAGE, api_root, image_alt_text, share_tags, state_index, state_page, state_pages_listed
     from display import has_card
     from method_copy import METHOD_TITLE, page_heading
     from summaries import long_date
 
+INDEX = state_index()
 STYLE = posixpath.join(posixpath.dirname(STATE_PAGE), "style.css")
 SCRIPT = posixpath.join(posixpath.dirname(STATE_PAGE), "state.js")
 PALETTE = posixpath.join(posixpath.dirname(STATE_PAGE), "palette.json")  # the palette's states and the tracker page's sections, fetched when it first opens
@@ -66,6 +67,9 @@ STATE_STYLE = """
 .state-page .state-sources > .how { display: flex; flex-direction: column; gap: var(--sp-1); margin: 0 0 var(--sp-5); color: var(--muted); scroll-margin-top: calc(var(--secnav-height) + var(--hit) + var(--sp-2)); }
 .state-page .state-sources > .how .running-text { font: inherit; }
 .state-page .state-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); font: var(--type-meta); margin: var(--sp-4) 0 var(--sp-5); }
+.state-page .state-list { list-style: none; margin: 0; padding: 0; }
+.state-page .state-list > li + li { margin-top: var(--sp-2); } /* one column; the gap keeps neighbouring links' hit areas apart */
+.state-page .state-list .smark { white-space: normal; }
 .state-page .secnav .navtitle { display: inline-flex; border-right: 0; }
 :root[data-js] .state-page .secnav .btn.theme-toggle { display: inline-flex; }
 @media print {
@@ -166,7 +170,6 @@ def render_state_page(published: dict, record_id: str, rendered: dict, site_sour
     institutes = {i["id"]: i for i in published["institutes"]}
     institute = institutes[record["institute_id"]] if record.get("institute_id") else None
     code = record_id.lower()
-    heading_id = "state-name"
     path = state_page(record_id)
     site_name = METHOD_TITLE.split(" | ", 1)[1]
     title = f"{record['name']} | {site_name}"
@@ -198,9 +201,21 @@ def render_state_page(published: dict, record_id: str, rendered: dict, site_sour
     page_ids = frozenset(tag["id"] for part in [rendered["head"], *(section["html"] for section in rendered["sections"])]
                          for tag in BeautifulSoup(part, "html.parser").find_all(id=True))
     sections = [dict(section, html=fix_depth(section["html"], page_ids)) for section in rendered["sections"]] + [{"id": "cite-section", "nav": "Cite", "title": "Cite", "html": cite}]
+    share = share_tags(title, path, image_alt_text(published, page_heading(site_source) or METHOD_TITLE))
+    return page_frame(
+        site_source, title=title, description=description, share=share, path=path, style_url=style_url, back=back,
+        links=f'<link rel="alternate" type="application/json" href="{html.escape(api, quote=True)}" title="This record (JSON)">',
+        heading=f'{name}<span class="vh">: {html.escape(rendered["status"])}</span>{rendered["stop"]}', head=fix_depth(rendered["head"], page_ids),
+        main=section_row(record["name"], sections) + "".join(section_html(section) for section in sections),
+        topbar=topbar, footer=footer, script_url=script_url, palette_url=palette_url)
+
+
+def page_frame(site_source: str, *, title: str, description: str, share: str, path: str, style_url: str, back: str, links: str, heading: str, head: str,
+               main: str, topbar: str, footer: str, script_url: str, palette_url: str) -> str:
+    """The frame every page in the state folder has: the main page's head, bar and footer around a name and its parts.
+    description, links, heading, head and main arrive as HTML."""
     theme = re.search(r'<script id="theme-boot">.*?</script>', site_source, re.S)
     fonts = re.findall(r'<link rel="preload"[^>]+as="font"[^>]*>', site_source)
-    share = share_tags(title, path, image_alt_text(published, page_heading(site_source) or METHOD_TITLE))
     return (
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
@@ -210,8 +225,8 @@ def render_state_page(published: dict, record_id: str, rendered: dict, site_sour
         + share
         + ("" if state_pages_listed() else '<meta name="robots" content="noindex">')  # unlisted: live at its address, kept out of search
         + f'<link rel="canonical" href="{html.escape(PUBLIC_URL + path, quote=True)}">'
-        f'<link rel="alternate" type="application/json" href="{html.escape(api, quote=True)}" title="This record (JSON)">'
-        f'<link rel="icon" href="{DEPTH}favicon.svg" type="image/svg+xml">'
+        + links
+        + f'<link rel="icon" href="{DEPTH}favicon.svg" type="image/svg+xml">'
         + (theme.group() if theme else "")
         + fix_depth("".join(fonts))
         + f'<link rel="stylesheet" href="{html.escape(style_url, quote=True)}">'
@@ -221,12 +236,11 @@ def render_state_page(published: dict, record_id: str, rendered: dict, site_sour
         f'<a href="{html.escape(back, quote=True)}" class="navtitle" aria-label="Back to the tracker"><span class="long">AI Security Institutes</span><span class="short">AISIs</span></a>'
         '<button type="button" class="btn ico i-theme theme-toggle" id="theme-toggle" aria-label="Theme: follows system"></button></div></nav>'
         f'<div class="panel gutter"><div class="measure">'
-        f'<h1 id="{heading_id}" class="state-name" tabindex="-1">{name}<span class="vh">: {html.escape(rendered["status"])}</span>{rendered["stop"]}</h1>'
-        + fix_depth(rendered["head"], page_ids)
+        f'<h1 id="state-name" class="state-name" tabindex="-1">{heading}</h1>'
+        + head
         + '</div></div></header>'
         '<main class="gutter" id="content"><div class="measure">'
-        + section_row(record["name"], sections)
-        + "".join(section_html(section) for section in sections)
+        + main
         + '</div></main>'
         + static_fragment(footer)
         + '<span id="opens-new-tab" hidden>opens in a new tab</span>'
@@ -235,6 +249,33 @@ def render_state_page(published: dict, record_id: str, rendered: dict, site_sour
         + PRINT_SCRIPT
         + '</body></html>\n'
     )
+
+
+def render_state_index(published: dict, rendered: dict[str, dict], site_source: str, style_url: str, *, topbar: str, footer: str, script_url: str = "state.js", palette_url: str = "") -> str:
+    """The index of the state pages that were built: every state under its status, in the order of the status
+    definitions, by name within one, each with the status mark its own page shows."""
+    dataset = published["dataset"]
+    order = list(dataset["status_definitions"])
+    states = sorted((j for j in published["jurisdictions"] if j["id"] in rendered), key=lambda j: (order.index(j["status"]), j["name"], j["id"]))
+    site_name = METHOD_TITLE.split(" | ", 1)[1]
+    title = f"State pages | {site_name}"
+    summary = f"{len(states)} states and territories by status. Version {dataset['version']}, data as of {long_date(dataset['as_of'])}."
+    folder = posixpath.dirname(INDEX)
+    sections = []
+    for status in order:
+        group = [j for j in states if j["status"] == status]
+        if not group:
+            continue
+        word = rendered[group[0]["id"]]["status"]
+        rows = "".join(f'<li><span class="smark">{rendered[j["id"]]["stop"]}<a href="{html.escape(posixpath.relpath(state_page(j["id"]), folder), quote=True)}">{html.escape(j["name"])}</a></span></li>' for j in group)
+        sections.append({"id": "status-" + status.replace("_", "-"), "nav": word, "title": f"{word} ({len(group)})", "html": f'<ul class="state-list quiet-links">{rows}</ul>'})
+    return page_frame(
+        site_source, title=title, description=html.escape(f"State pages of the {site_name}: {summary}", quote=True),
+        share=share_tags(title, INDEX.removesuffix("index.html"), image_alt_text(published, page_heading(site_source) or METHOD_TITLE)),
+        path=INDEX.removesuffix("index.html"), style_url=style_url, back=DEPTH + "index.html", links="", heading="State pages",
+        head=f'<p class="state-checkline">{html.escape(summary)}</p>',
+        main=section_row("State pages", sections) + "".join(section_html(section) for section in sections),
+        topbar=topbar, footer=footer, script_url=script_url, palette_url=palette_url)
 
 
 def write_state_pages(dist: Path, rendered: dict[str, dict], site_source: str, *, topbar: str, footer: str, palette: dict | None = None) -> dict:
@@ -261,6 +302,8 @@ def write_state_pages(dist: Path, rendered: dict[str, dict], site_source: str, *
         (dist / path).parent.mkdir(parents=True, exist_ok=True)
         (dist / path).write_bytes(page)
         sizes[path] = len(page)
+    if rendered:  # the index names the pages built here, so a sample build links to no missing page
+        (dist / INDEX).write_text(render_state_index(published, rendered, site_source, style_url, topbar=topbar, footer=footer, script_url=script_url, palette_url=palette_url), encoding="utf-8")
     return {"pages": len(sizes), "bytes": sizes, "style_bytes": len(style), "script_bytes": len(script)}
 
 
