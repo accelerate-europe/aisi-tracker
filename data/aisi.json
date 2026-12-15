@@ -3300,6 +3300,10 @@
           {
             "date": "2026-12-12",
             "scope": "Read the Senate's page for the economy ministry's 2027 budget bill (37.020 XIII): the House adopted the bill on 10 December 2026 and the Senate's committee for economic affairs discusses its procedure on 15 December 2026; the Senate's plenary agendas published for 14 and 15 December do not list it, so the vote date is not yet known. Read the transcript of the Prime Minister's press conference of 11 December 2026: it discusses AI computing capacity, and the word veiligheidsinstituut does not occur in it. Read the news pages of Volt and Pro: neither lists a statement on the amendment or on an AI safety institute up to 11 December 2026; Pro's item of 8 December reports an agreement with the cabinet on making homes more energy efficient. Status unchanged. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-15",
+            "scope": "Re-read the Senate's page for the economy ministry's 2027 budget in the evening after its committee met on 15 December 2026: no Senate decision is shown yet. The page now links the bill text inside the line on the House vote, so the quotation starts after the link. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -146548,11 +146552,11 @@
       "title_en": "Budget statements of Economic Affairs and Climate Policy 2027 (37.020 XIII)",
       "publisher": "Eerste Kamer der Staten-Generaal",
       "type": "primary",
-      "accessed": "2026-12-14",
+      "accessed": "2026-12-15",
       "language": "nl",
       "excerpts": [
         {
-          "text": "Het voorstel is op 10 december 2026 aangenomen door de Tweede Kamer.",
+          "text": "is op 10 december 2026 aangenomen door de Tweede Kamer.",
           "supports": [
             [
               "jurisdictions",
@@ -146584,8 +146588,8 @@
               "status_note"
             ]
           ],
-          "gloss": "The bill was adopted by the House of Representatives on 10 December 2026.",
-          "accessed": "2026-12-14"
+          "gloss": "was adopted by the House of Representatives on 10 December 2026.",
+          "accessed": "2026-12-15"
         },
         {
           "text": "De Eerste Kamercommissie voor Economische Zaken / Klimaat en Groene Groei (EZ/KGG) bespreekt op 15 december 2026 de procedure.",
