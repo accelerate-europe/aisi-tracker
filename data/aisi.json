@@ -10262,6 +10262,10 @@
           {
             "date": "2026-10-18",
             "scope": "Changed status confidence from low to medium because the individual check has recorded English and national or official-language queries and retrieved primary governance evidence; classification disagreement no longer lowers confidence. Partial check; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-15",
+            "scope": "Re-check of the record against the saved copies of its sources, with searches by the names of the bodies and acts it names (8 December 2026). Applied: the AI Basic Act's promulgation on 14 January 2026 and the wording of its duty to provide or recommend evaluation tools. Partial check; the last full-check date is unchanged."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -10347,7 +10351,28 @@
           "tw-r6-aiec-sovereign-en",
           "tw-aiec-service"
         ],
-        "governance_note": "The ministry's establishment announcement, later accounts and ministerial transcript confirm government responsibility for AIEC and language-model evaluation. Safety is one item in its trustworthiness criteria, alongside fairness, explainability and other criteria; the transcript also discusses frontier-model progress. These tasks do not by themselves establish the qualifying capability or behaviour-risk assignment. AIEC's methods site lists accuracy, reliability, fairness, privacy and security as its main evaluation items."
+        "governance_note": "The ministry's establishment announcement, later accounts and ministerial transcript confirm government responsibility for AIEC and language-model evaluation. Safety is one item in its trustworthiness criteria, alongside fairness, explainability and other criteria; the transcript also discusses frontier-model progress. These tasks do not by themselves establish the qualifying capability or behaviour-risk assignment. AIEC's methods site lists accuracy, reliability, fairness, privacy and security as its main evaluation items.",
+        "passes": [
+          {
+            "date": "2026-12-08",
+            "languages": [
+              "zh",
+              "en"
+            ],
+            "places": [
+              "the national law database",
+              "the Executive Yuan's site",
+              "the Ministry of Digital Affairs' sites",
+              "the Legislative Yuan's records",
+              "web search"
+            ],
+            "fields": [
+              "status",
+              "closest_body",
+              "related_bodies"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "tw-moda-aiec-2023",
@@ -10359,9 +10384,11 @@
         "tw-r6-aiec-sovereign-en",
         "tw-r6-nics-deepseek",
         "tw-r6-nics-agent-tests",
-        "tw-aiec-service"
+        "tw-aiec-service",
+        "tw-moj-ai-basic-act-history-2026",
+        "tw-moj-ai-basic-act-2026"
       ],
-      "notes": "Not a UN member; tracked as a territory. The AI Basic Act (passed 23 Dec 2025) requires the Ministry of Digital Affairs to provide AI evaluation and verification tools. AIEC is tracked as a related body because product testing alone does not meet the definition.\n\nChinese and English government accounts confirm AIEC's language-model evaluations, including Taiwan's language, social context and values. A 2024 ministerial transcript also discusses evaluating frontier models and working with international safety institutes. Separately, the National Institute of Cyber Security published DeepSeek jailbreak tests in February 2025 and AI-agent security tests in May 2026. The AIEC criteria concern trustworthiness and performance; NICS tests protection against attacks. Neither these activities nor the ministerial discussion alone establishes designation under route (a) or an ongoing qualifying public assignment under route (b). AIEC's methods site lists accuracy, reliability, fairness, privacy and security as its main evaluation items; security there means protecting the system against attack and misuse.",
+      "notes": "Not a UN member; tracked as a territory. The AI Basic Act passed its third reading on 23 Dec 2025 and was promulgated on 14 Jan 2026, in force from that day. It requires the Ministry of Digital Affairs and other relevant agencies to provide or recommend evaluation and verification tools or methods, to help the authorities for each sector with applications found to be high-risk, which must carry clear notices or warnings. AIEC is tracked as a related body because product testing alone does not meet the definition.\n\nChinese and English government accounts confirm AIEC's language-model evaluations, including Taiwan's language, social context and values. A 2024 ministerial transcript also discusses evaluating frontier models and working with international safety institutes. Separately, the National Institute of Cyber Security published DeepSeek jailbreak tests in February 2025 and AI-agent security tests in May 2026. The AIEC criteria concern trustworthiness and performance; NICS tests protection against attacks. Neither these activities nor the ministerial discussion alone establishes designation under route (a) or an ongoing qualifying public assignment under route (b). AIEC's methods site lists accuracy, reliability, fairness, privacy and security as its main evaluation items; security there means protecting the system against attack and misuse.",
       "region": {
         "id": "142",
         "name": "Asia",
@@ -20478,6 +20505,10 @@
           {
             "date": "2026-11-19",
             "scope": "Checked the notes against their sources. Removed an unsourced comparison with other states. Bound the October 2026 remarks on independent testing to the Khaleej Times report of 6 October 2026; no primary text of the remarks was found on the news agency's, the council's or the conference's pages. Corrected the Authority's role: the announcement brings together the functions of three entities. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-15",
+            "scope": "Re-check of the record against the saved copies of its sources, with searches by the names of the bodies it names (8 December 2026). Applied: the news agency's own page is cited for the test lab, and the AI and data authority takes the government's English name. Partial check; the last full-check date is unchanged."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -20547,7 +20578,27 @@
           "ae-dmo-ai-data-authority-2026",
           "ae-zawya-2026-primary-proposal"
         ],
-        "governance_note": "The June 2026 announcement creates the Artificial Intelligence and Data Authority as the single national body for data, AI and digital government, reporting to the Cabinet; its listed functions cover strategy, policy, standards and compliance across federal entities, not evaluation of advanced models. The Cyber Security Council's National AI Test and Validation Lab tests, validates and certifies models, agents and applications for security, safety and trustworthiness; its classification is set out in the closest-candidate note."
+        "governance_note": "The June 2026 announcement creates the Artificial Intelligence and Data Authority as the single national body for data, AI and digital government, reporting to the Cabinet; its listed functions cover strategy, policy, standards and compliance across federal entities, not evaluation of advanced models. The Cyber Security Council's National AI Test and Validation Lab tests, validates and certifies models, agents and applications for security, safety and trustworthiness; its classification is set out in the closest-candidate note.",
+        "passes": [
+          {
+            "date": "2026-12-08",
+            "languages": [
+              "en",
+              "ar"
+            ],
+            "places": [
+              "the Emirates News Agency's site",
+              "the UAE Cabinet's site",
+              "the UAE government portal",
+              "web search"
+            ],
+            "fields": [
+              "status",
+              "closest_body",
+              "related_bodies"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "ae-wam-2026",
@@ -20578,7 +20629,7 @@
           "id": "related_bodies-4130419392c35d04ad9188e1a10a392d"
         },
         {
-          "name": "Federal Authority for Artificial Intelligence and Data",
+          "name": "Artificial Intelligence and Data Authority",
           "role": "Policy, legislation, standards and compliance are its announced responsibilities. The June 2026 announcement says it brings together the functions previously held by the AI office, the digital government sector of the telecommunications regulator and the UAE Data Office; no testing mandate was found.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -20622,8 +20673,9 @@
         "name": "National AI Test and Validation Lab",
         "stage": "exists",
         "gap": "remit",
-        "note": "A joint release announces the government-governed lab for security, safety and trustworthiness testing and certification of models, agents and applications, including continuous red-teaming. Its listed evaluations include risks of agent tool-use, but the release presents the service as policy conformance and verification against security standards for organisations, without identifying a qualifying national evaluation role. The government news-agency copy was unreadable.",
+        "note": "A joint release announces the government-governed lab for security, safety and trustworthiness testing and certification of models, agents and applications, including continuous red-teaming. Its listed evaluations include risks of agent tool-use, but the release presents the service as policy conformance and verification against security standards for organisations, without identifying a qualifying national evaluation role.",
         "source_ids": [
+          "ae-zawya-2026-primary-proposal",
           "ae-zawya-2026"
         ],
         "body_id": "related_bodies-ef587708babd5273ab213348c3f527a8"
@@ -24642,6 +24694,10 @@
           {
             "date": "2026-10-17",
             "scope": "English searches for a national AI safety, security or evaluation institute, commitment, proposal or study. No qualifying institute was identified. The digital economy ministry's August 2026 account describes governmental presentation/validation of the AI strategy, an interministerial steering mechanism and subsequent submission for cabinet adoption. Monitoring of strategy implementation is not technical model evaluation. Partial check only; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-15",
+            "scope": "Re-check of the record against the saved copies of its sources, with searches by the names of the bodies it names (8 December 2026). Applied: the ministry's role after the validation ceremony of 4 August 2026. Partial check; the last full-check date is unchanged."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -24680,7 +24736,26 @@
           "r4-cd-ministry-ai-validation-2026"
         ],
         "governance_note": "Ministry account describes national AI strategy validation, interministerial steering and a pending cabinet-adoption step.",
-        "why_none": "We found no body in the Democratic Republic of the Congo tasked with testing advanced AI models. What we did find: a National AI Strategy (presented for government validation by the Ministry of the Digital Economy, August 2026), which the ministry will submit to the Council of Ministers for adoption."
+        "why_none": "We found no body in the Democratic Republic of the Congo tasked with testing advanced AI models. What we did find: a National AI Strategy (presented for government validation by the Ministry of the Digital Economy, August 2026), which the ministry will submit to the Council of Ministers for adoption.",
+        "passes": [
+          {
+            "date": "2026-12-08",
+            "languages": [
+              "fr",
+              "en"
+            ],
+            "places": [
+              "the Ministry of the Digital Economy's site",
+              "the Council of Ministers' minutes",
+              "web search"
+            ],
+            "fields": [
+              "status",
+              "closest_body",
+              "related_bodies"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "cd-mediacongo-2026",
@@ -24691,10 +24766,13 @@
       "related_bodies": [
         {
           "name": "Ministry of the Digital Economy",
-          "role": "It leads the draft national AI strategy and digital plan 2026-2030; it owns the policy.",
+          "role": "It presented the digital economy sector policy and the national AI strategy at their governmental validation ceremony on 4 August 2026.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-a0d2f85d53015121b5a364b091047fa9"
+          "id": "related_bodies-a0d2f85d53015121b5a364b091047fa9",
+          "source_ids": [
+            "r4-cd-ministry-ai-validation-2026"
+          ]
         },
         {
           "name": "Congolese Academy of Artificial Intelligence (planned)",
@@ -53715,7 +53793,105 @@
         "text_sha256": "66dcd9e9cbc6e2289d3e8ae89312fdc44b0617b2e96ba4788b140983734a2669",
         "text_scheme": 1
       },
-      "access_note": "The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://www.nstc.gov.tw/folksonomy/detail/ed981806-1852-4b63-8dfd-9eea04157971."
+      "access_note": "The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://www.nstc.gov.tw/folksonomy/detail/ed981806-1852-4b63-8dfd-9eea04157971.",
+      "excerpts": [
+        {
+          "text": "立法院於114年12月23日三讀通過共20條之《人工智慧基本法》",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "notes"
+            ]
+          ],
+          "gloss": "On 23 December of year 114 the Legislative Yuan passed the 20-article Artificial Intelligence Basic Act at third reading",
+          "accessed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "tw-moj-ai-basic-act-history-2026",
+      "url": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=H0160093",
+      "title": "人工智慧基本法 沿革",
+      "title_en": "Artificial Intelligence Basic Act: history",
+      "publisher": "Laws and Regulations Database of the Republic of China (Taiwan), Ministry of Justice",
+      "type": "primary",
+      "published": "2026-01-14",
+      "accessed": "2026-12-15",
+      "language": "zh",
+      "origin": "TW",
+      "excerpts": [
+        {
+          "text": "中華民國一百十五年一月十四日總統華總一義字第 11500001671 號令 制定公布全文 20 條；並自公布之日起施行",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "notes"
+            ]
+          ],
+          "gloss": "Enacted and promulgated in full, 20 articles, by Presidential Order Hua-Zong-Yi-Yi-Zi No. 11500001671 of 14 January of year 115 of the Republic of China; in force from the date of promulgation.",
+          "accessed": "2026-12-15"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T05:37:38Z",
+        "sha256": "682ff165b4b3b810380c6fccf296c9930ff5638308afa60fbe9ee5109b072cf1",
+        "text_sha256": "d440fe68e50f91e87d6c73bbea976db504a16caf386ffb9c749c4dcd8c42ea45",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "tw-moj-ai-basic-act-2026",
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0160093",
+      "title": "人工智慧基本法",
+      "title_en": "Artificial Intelligence Basic Act",
+      "publisher": "Laws and Regulations Database of the Republic of China (Taiwan), Ministry of Justice",
+      "type": "primary",
+      "published": "2026-01-14",
+      "accessed": "2026-12-15",
+      "language": "zh",
+      "origin": "TW",
+      "excerpts": [
+        {
+          "text": "數位發展部及其他相關機關應提供或建議評估驗證之工具或方法，以利各目的事業主管機關辦理前項事項。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "notes"
+            ]
+          ],
+          "gloss": "The Ministry of Digital Affairs and other relevant agencies shall provide or recommend evaluation and verification tools or methods, to help each competent authority for a sector handle the matters in the preceding paragraph.",
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "人工智慧產品或系統經中央目的事業主管機關會商數位發展部認定為高風險應用者，應明確標示注意事項或警語。",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TW"
+              },
+              "notes"
+            ]
+          ],
+          "gloss": "AI products or systems that the central competent authority for a sector, in consultation with the Ministry of Digital Affairs, finds to be high-risk applications shall be clearly labelled with notices or warnings.",
+          "accessed": "2026-12-15"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T05:37:39Z",
+        "sha256": "cf1bfe67cbadd2680426a2e7dde50a12eb349bf1cc5904a70762b0ef4d66467d",
+        "text_sha256": "9d1d9a0ba37992d143a2fd1b1f41ac8cb2b0c6b727aa258638c1f94bea93eed2",
+        "text_scheme": 1
+      }
     },
     {
       "id": "tw-moi-pop-2025",
@@ -74324,6 +74500,50 @@
             ]
           ],
           "accessed": "2026-10-24"
+        },
+        {
+          "text": "today announced the establishment of the National AI Test and Validation Lab",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "closest_body",
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "closest_body",
+              "stage"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "closest_body",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "operated under the governance of the Cybersecurity Council",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "closest_body",
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-15"
         }
       ]
     },
@@ -100583,7 +100803,44 @@
       "archive_url": null,
       "language": "fr",
       "origin": "CD",
-      "excerpts": [],
+      "excerpts": [
+        {
+          "text": "la cérémonie officielle de présentation et de validation gouvernementale de la Politique sectorielle de l’économie numérique (PSEN) et de la Stratégie nationale de l’intelligence artificielle (SNIA), organisée ce mardi 4 août 2026 à Kinshasa",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CD"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a0d2f85d53015121b5a364b091047fa9"
+              },
+              "role"
+            ]
+          ],
+          "gloss": "the official ceremony of presentation and governmental validation of the digital economy sector policy (PSEN) and the national AI strategy (SNIA), held this Tuesday 4 August 2026 in Kinshasa",
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "le ministre de l’Économie numérique, Augustin Kibassa Maliba, a présenté les grandes orientations",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CD"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a0d2f85d53015121b5a364b091047fa9"
+              },
+              "role"
+            ]
+          ],
+          "gloss": "the Minister of the Digital Economy, Augustin Kibassa Maliba, presented the main lines",
+          "accessed": "2026-12-15"
+        }
+      ],
       "title_en": "DRC: Augustin Kibassa launches the digital economy sector policy and national AI strategy to build a sovereign, connected, innovative and inclusive Congo",
       "snapshot": {
         "retrieved": "2026-10-17T18:52:56Z",
@@ -118121,6 +118378,17 @@
               },
               "check",
               "governance_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ad17cafd315a5637b6f3ced1174bbcc3"
+              },
+              "name"
             ]
           ],
           "accessed": "2026-10-24"
