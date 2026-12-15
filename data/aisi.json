@@ -4884,6 +4884,23 @@
               "status",
               "closest_body"
             ]
+          },
+          {
+            "date": "2026-12-15",
+            "languages": [
+              "pl",
+              "en"
+            ],
+            "places": [
+              "the Journal of Laws (ELI)",
+              "the Monitor Polski",
+              "the digital ministry's and the AI commission's pages",
+              "NASK's site",
+              "web search"
+            ],
+            "fields": [
+              "functions"
+            ]
           }
         ]
       },
@@ -4982,7 +4999,163 @@
             "pl-nask-openai-2026"
           ]
         }
-      ]
+      ],
+      "function_coverage": {
+        "date": "2026-12-15",
+        "cells": [
+          {
+            "code": "model_testing",
+            "bodies": [],
+            "searched": "The Act on AI Systems of 3 July 2026 in full; the State Digitalisation Strategy (Council of Ministers resolution 130/2026); NASK's statute and news; searches for national AI model testing.",
+            "source_ids": []
+          },
+          {
+            "code": "evaluation_methods",
+            "bodies": [
+              {
+                "id": "bodies-9abea6f73a69415fb221782e7ee63825",
+                "body_id": "related_bodies-8e2bf69316145732aea04a2f9bbd82eb",
+                "name": "NASK AI Safety Research Centre"
+              }
+            ],
+            "source_ids": [
+              "pl-r8-research-teams"
+            ]
+          },
+          {
+            "code": "research",
+            "bodies": [
+              {
+                "id": "bodies-92ffd98793fb4cb5ba8fe2e29fa788c3",
+                "body_id": "related_bodies-8e2bf69316145732aea04a2f9bbd82eb",
+                "name": "NASK AI Safety Research Centre"
+              }
+            ],
+            "source_ids": [
+              "pl-nask-openai-2026"
+            ]
+          },
+          {
+            "code": "standards_guidance",
+            "bodies": [],
+            "note": "The minister for digitalisation carries out the AI Regulation's article 95 tasks by issuing recommendations of best practice in using AI systems.",
+            "searched": "The Act on AI Systems of 3 July 2026; the digital ministry's and the Commission's pages; searches for national AI guidance, codes and standards addressed to AI developers, providers or deployers.",
+            "source_ids": [
+              "pl-ai-act1003-2026"
+            ]
+          },
+          {
+            "code": "regulatory_enforcement",
+            "bodies": [
+              {
+                "id": "bodies-d6eb150ab7424f35b0d94441f3d6d9a8",
+                "body_id": "related_bodies-9abdac50986a5525bca90d58733feba6",
+                "name": "Komisja Rozwoju i Bezpieczeństwa Sztucznej Inteligencji (KRiBSI)",
+                "name_en": "Commission for the Development and Security of Artificial Intelligence (KRiBSI)",
+                "short": "KRiBSI"
+              }
+            ],
+            "source_ids": [
+              "pl-ai-act1003-2026"
+            ]
+          },
+          {
+            "code": "regulatory_support",
+            "bodies": [
+              {
+                "id": "bodies-374968e1451542428e233369abebf4b0",
+                "body_id": "related_bodies-de1e7f85821a52ce902ccb245f304536",
+                "name": "Minister właściwy do spraw informatyzacji",
+                "name_en": "Minister responsible for digitalisation"
+              }
+            ],
+            "source_ids": [
+              "pl-ai-act1003-2026"
+            ]
+          },
+          {
+            "code": "risk_monitoring",
+            "bodies": [
+              {
+                "id": "bodies-e4e50d0b3b3a423aa7b2e1ee88669141",
+                "body_id": "related_bodies-9abdac50986a5525bca90d58733feba6",
+                "name": "Komisja Rozwoju i Bezpieczeństwa Sztucznej Inteligencji (KRiBSI)",
+                "name_en": "Commission for the Development and Security of Artificial Intelligence (KRiBSI)",
+                "short": "KRiBSI"
+              }
+            ],
+            "source_ids": [
+              "pl-ai-act1003-2026"
+            ]
+          },
+          {
+            "code": "foresight",
+            "bodies": [
+              {
+                "id": "bodies-7032ad1977e145ec822d1f5d85cf85c4",
+                "body_id": "related_bodies-de1e7f85821a52ce902ccb245f304536",
+                "name": "Minister właściwy do spraw informatyzacji",
+                "name_en": "Minister responsible for digitalisation"
+              }
+            ],
+            "source_ids": [
+              "pl-ai-act1003-2026"
+            ]
+          },
+          {
+            "code": "policy_advice",
+            "bodies": [
+              {
+                "id": "bodies-3b8a6c94db294da3b0bd3af4739ec008",
+                "body_id": "related_bodies-9abdac50986a5525bca90d58733feba6",
+                "name": "Komisja Rozwoju i Bezpieczeństwa Sztucznej Inteligencji (KRiBSI)",
+                "name_en": "Commission for the Development and Security of Artificial Intelligence (KRiBSI)",
+                "short": "KRiBSI"
+              }
+            ],
+            "source_ids": [
+              "pl-ai-act1003-2026"
+            ]
+          },
+          {
+            "code": "incident_response",
+            "bodies": [
+              {
+                "id": "bodies-363185cd0b58442b98ac3c625a4185ea",
+                "body_id": "related_bodies-9abdac50986a5525bca90d58733feba6",
+                "name": "Komisja Rozwoju i Bezpieczeństwa Sztucznej Inteligencji (KRiBSI)",
+                "name_en": "Commission for the Development and Security of Artificial Intelligence (KRiBSI)",
+                "short": "KRiBSI"
+              }
+            ],
+            "note": "Receives serious-incident reports as market surveillance authority (AI Act, art. 73).",
+            "source_ids": [
+              "pl-ai-act1003-2026"
+            ]
+          },
+          {
+            "code": "certification",
+            "bodies": [],
+            "searched": "The Act on AI Systems, chapter 6 on notified bodies; NASK's statute; the defence ministry's AI strategy to 2039; searches for national AI certification.",
+            "source_ids": []
+          },
+          {
+            "code": "sandbox",
+            "bodies": [
+              {
+                "id": "bodies-6ec1d9917dd4423b8981f88d062e6509",
+                "body_id": "related_bodies-9abdac50986a5525bca90d58733feba6",
+                "name": "Komisja Rozwoju i Bezpieczeństwa Sztucznej Inteligencji (KRiBSI)",
+                "name_en": "Commission for the Development and Security of Artificial Intelligence (KRiBSI)",
+                "short": "KRiBSI"
+              }
+            ],
+            "source_ids": [
+              "pl-ai-act1003-2026"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "IE",
@@ -89902,6 +90075,50 @@
                 "id": "related_bodies-9abdac50986a5525bca90d58733feba6"
               },
               "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-363185cd0b58442b98ac3c625a4185ea"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-d6eb150ab7424f35b0d94441f3d6d9a8"
+              },
+              "name"
             ]
           ],
           "accessed": "2026-10-17"
@@ -89960,9 +90177,187 @@
                 "id": "related_bodies-de1e7f85821a52ce902ccb245f304536"
               },
               "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-374968e1451542428e233369abebf4b0"
+              },
+              "name"
             ]
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "Minister właściwy do spraw informatyzacji wykonuje zadania, o których mowa w art. 95 rozporządzenia 2024/1689, przez wydawanie rekomendacji najlepszych praktyk stosowania systemów sztucznej inteligencji.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "The minister responsible for digitalisation performs the tasks referred to in Article 95 of Regulation 2024/1689 by issuing recommendations of best practice in the use of artificial intelligence systems."
+        },
+        {
+          "text": "Komisja nakłada na podmiot obowiązany do przestrzegania rozporządzenia 2024/1689, w drodze decyzji, administracyjną karę pieniężną w przypadkach, wysokości i na warunkach określonych w rozdziale XII rozporządzenia 2024/1689.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-d6eb150ab7424f35b0d94441f3d6d9a8"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "The Commission imposes, by decision, an administrative fine on an entity obliged to comply with Regulation 2024/1689, in the cases, amounts and conditions set out in Chapter XII of Regulation 2024/1689.",
+          "anchors": [
+            {
+              "text": "Komisja Rozwoju i Bezpieczeństwa Sztucznej Inteligencji, zwana dalej „Komisją”",
+              "kind": "definition",
+              "gloss": "the Commission for the Development and Security of Artificial Intelligence, hereinafter 'the Commission'"
+            }
+          ]
+        },
+        {
+          "text": "4) analizie zidentyfikowanych kierunków rozwoju tworzenia i stosowania systemów sztucznej inteligencji oraz modeli sztucznej inteligencji ogólnego przeznaczenia w Rzeczypospolitej Polskiej wraz ze wskazaniem ryzyk, jakie są lub mogą być ich rezultatem",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-e4e50d0b3b3a423aa7b2e1ee88669141"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "4) an analysis of the identified directions of development in creating and using artificial intelligence systems and general-purpose AI models in the Republic of Poland, indicating the risks that are or may be their result",
+          "anchors": [
+            {
+              "text": "Przewodniczący Komisji do dnia 31 marca przedstawia Sejmowi sprawozdanie z działalności Komisji za rok poprzedni.",
+              "kind": "provision",
+              "gloss": "By 31 March the Chair of the Commission presents to the Sejm a report on the Commission's activity in the previous year."
+            }
+          ]
+        },
+        {
+          "text": "Minister właściwy do spraw informatyzacji do dnia 31 marca każdego roku przekazuje Radzie Ministrów oraz Komisji informację na temat wymaganych zasobów obliczeniowych do dalszego rozwoju systemów sztucznej inteligencji i prognozowanego zużycia energii z tego tytułu.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-7032ad1977e145ec822d1f5d85cf85c4"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "By 31 March each year the minister responsible for digitalisation gives the Council of Ministers and the Commission information on the computing resources required for the further development of artificial intelligence systems and the forecast energy consumption this entails."
+        },
+        {
+          "text": "5) udział w opracowywaniu i opiniowaniu projektów dokumentów rządowych z zakresu sztucznej inteligencji, w tym projektów aktów prawnych;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-3b8a6c94db294da3b0bd3af4739ec008"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "5) taking part in drafting and giving opinions on draft government documents on artificial intelligence, including draft legislation;",
+          "anchors": [
+            {
+              "text": "Art. 6. Do zadań Komisji należy:",
+              "kind": "provision",
+              "gloss": "Art. 6. The tasks of the Commission include:"
+            }
+          ]
+        },
+        {
+          "text": "Komisja ustanawia piaskownicę regulacyjną",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-6ec1d9917dd4423b8981f88d062e6509"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "The Commission establishes the regulatory sandbox",
+          "anchors": [
+            {
+              "text": "Komisja Rozwoju i Bezpieczeństwa Sztucznej Inteligencji, zwana dalej „Komisją”",
+              "kind": "definition",
+              "gloss": "the Commission for the Development and Security of Artificial Intelligence, hereinafter 'the Commission'"
+            }
+          ]
         }
       ],
       "origin": "PL",
@@ -107173,6 +107568,22 @@
                 "id": "claims-1bf9b314ae6a4e4d8bf782ce4dfa908c"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-9abea6f73a69415fb221782e7ee63825"
+              },
+              "name"
             ]
           ],
           "anchors": [
@@ -132472,6 +132883,22 @@
                 "id": "claims-1e75bf0fbfcd4b829a0294ed13f131bb"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-92ffd98793fb4cb5ba8fe2e29fa788c3"
+              },
+              "name"
             ]
           ],
           "gloss": "On NASK's side the cooperation will be led by the AI Safety Research Centre, which serves as the Polish Artificial Intelligence Safety Institute (AISI). Together with OpenAI it will research the safety of increasingly advanced AI systems.",
