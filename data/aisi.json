@@ -10767,11 +10767,11 @@
       "id": "TH",
       "name": "Thailand",
       "kind": "state",
-      "summary": "No qualifying institute identified. ETDA tested an 'Ethical LLM' with the banking sector and, through its AI Governance Practice Center (AIGPC), plans Thai-language test prompts to assess chatbot responses to risky situations.",
+      "summary": "No qualifying institute identified. ETDA, the agency behind the AI Governance Practice Center (AIGPC), tested an 'Ethical LLM' with the banking sector and plans, with Singapore, Thai-language test prompts to assess chatbot responses to risky situations.",
       "related_bodies": [
         {
           "name": "AI Governance Practice Center (AIGPC), ETDA",
-          "role": "It provides guidance, training and some language-model testing with the banking sector. It is the AI governance centre of the Electronic Transactions Development Agency. A governance sandbox is planned for 2027. The centre has no mandate to evaluate advanced models.",
+          "role": "It is the AI governance centre of the Electronic Transactions Development Agency (ETDA). The agency's page credits ETDA itself with developing governance guidelines and toolkits and with testing an 'Ethical LLM' with the banking sector, and has ETDA and the centre link knowledge, experts and agencies. A governance sandbox is planned for 2027. The centre has no mandate to evaluate advanced models.",
           "counts_as_aisi": false,
           "source_ids": [
             "th-etda-aigpc-2027"
@@ -10811,6 +10811,10 @@
           {
             "date": "2026-11-19",
             "scope": "Checked the note on the draft AI law against its sources and searched in Thai and English for the draft's latest step. Corrected the note: the committee the draft names already exists, the 2025 consultation was on draft principles, and the hearing on the full draft ran in July and August 2026 as a law firm reports it. Added the committee's resolution of 7 September 2026; no later step was found. The consultation listing for the full draft could not be read (HTTP 403). Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-15",
+            "scope": "Re-check of the record against the saved copies of its sources, with searches by the names of the bodies and acts it names (1 December 2026). Applied: the summary and the centre's role credit the banking-sector test, the planned test prompts and the governance guidelines to ETDA, as the agency's page does, not to its centre. Partial check; the last full-check date is unchanged."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -10836,7 +10840,28 @@
         "governance_source_ids": [
           "th-etda-draft-law-2025"
         ],
-        "governance_note": "ETDA's consultation describes proposed AI-law governance and support structures; this is not an adopted mandate for an institute to evaluate advanced models."
+        "governance_note": "ETDA's consultation describes proposed AI-law governance and support structures; this is not an adopted mandate for an institute to evaluate advanced models.",
+        "passes": [
+          {
+            "date": "2026-12-01",
+            "languages": [
+              "en",
+              "th"
+            ],
+            "places": [
+              "the agency's site",
+              "the higher education ministry's site",
+              "the central law portal",
+              "the Royal Gazette",
+              "web search"
+            ],
+            "fields": [
+              "status",
+              "closest_body",
+              "related_bodies"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "th-etda-aigpc-2027",
@@ -16598,7 +16623,7 @@
       "related_bodies": [
         {
           "name": "AGETIC",
-          "role": "The bill the Senate passed names it as the entity to supervise and regulate the use of AI and gives it 180 days from the law's publication to draft technical guidelines and the national AI strategy. It is a digital government agency. No model evaluation mandate was found.",
+          "role": "The bill the Senate passed names it as the entity to supervise and regulate the use of AI and gives it 180 days from the law's publication to draft technical guidelines and the national AI strategy. It is a digital government agency. The bill also has it update the benchmarks and technical indicators used to class general-purpose models as of systemic risk; it gives no body the task of testing models.",
           "counts_as_aisi": false,
           "kind": "other",
           "id": "related_bodies-4ea646a24916584ba8d6f74c543d1225",
@@ -16619,7 +16644,7 @@
           "id": "related_bodies-d013d7e9caf45ea2a58041dbdff7f325"
         }
       ],
-      "notes": "The Senate's text of bill 178/2024-2025 names AGETIC as the entity to supervise and regulate the use of AI in Bolivia, and has administrative sanctions applied by AGETIC's highest executive authority; a separate regulator named ARIA appears in the bill's statement of reasons. No mandate to evaluate advanced models is described. Two further bills (310/2025-2026 and 288/2025-2026) were identified in a secondary search summary. The AGETIC bulletin of 29 June 2026 (primary) mentions a 'Nacion Digital' vision and an ethics summit, not an evaluation body. The Library of the Chilean Congress review (September 2026) reports that bill 178 was approved by the Senate and sent to the Chamber of Deputies, where bills 288/2025-2026 and 310/2025-2026 are also being processed; it describes bill 178 as strengthening AGETIC and setting prohibitions by severity of use.",
+      "notes": "The Senate's text of bill 178/2024-2025 names AGETIC as the entity to supervise and regulate the use of AI in Bolivia, and has administrative sanctions applied by AGETIC's highest executive authority; a separate regulator named ARIA appears in the bill's statement of reasons. The bill sets conditions for classing a general-purpose model as of systemic risk under the bill, among them high-impact capabilities evaluated with technical tools and benchmarks, and has AGETIC update those benchmarks and indicators; it gives no body the task of testing models. Two further bills (310/2025-2026 and 288/2025-2026) were identified in a secondary search summary. The AGETIC bulletin of 29 June 2026 (primary) mentions a 'Nacion Digital' vision and an ethics summit, not an evaluation body. The Library of the Chilean Congress review (September 2026) reports that bill 178 was approved by the Senate and sent to the Chamber of Deputies, where bills 288/2025-2026 and 310/2025-2026 are also being processed; it describes bill 178 as strengthening AGETIC and setting prohibitions by severity of use.",
       "next_check": {
         "date": "2027-01-16",
         "reason": "Check whether the Chamber of Deputies passed the bill and, if so, read the final text for any testing or evaluation function."
@@ -21950,7 +21975,7 @@
       "summary": "No qualifying institute identified. Draft V1.1 of the National AI Policy 2026-2030 proposes an Independent Oversight Committee to monitor and evaluate AI-related developments, and is not yet adopted.",
       "next_check": {
         "date": "2027-01-15",
-        "reason": "Routine re-check on a two-year rotation of states with no reported plans."
+        "reason": "Check whether the draft National AI Policy 2026-2030 is adopted and what its final text gives the proposed oversight committee and testing unit."
       },
       "check": {
         "last_checked": "2026-10-16",
@@ -22072,7 +22097,8 @@
       "identifier_source_ids": [
         "un-m49",
         "wikidata-jurisdiction-identifiers"
-      ]
+      ],
+      "notes": "Draft V1.1 also proposes an AI Testing and Evaluation Unit at the Bangladesh Computer Council to audit all public-sector AI deployments. The policy is a draft."
     },
     {
       "id": "LK",
@@ -22270,7 +22296,7 @@
           "bh-iga-2025"
         ],
         "governance_note": "The iGA's account identifies the ministerial ICT committee, its AI framework work and readiness assessment, giving substantive national governance context.",
-        "why_none": "We found no Bahraini body tasked with testing advanced AI models. What we did find: a National AI Policy (launched 2025), the Gulf Cooperation Council's AI Ethics Guiding Manual (adopted by Bahrain in 2023), and an assessment of national AI readiness (worked on by the Information & eGovernment Authority with UNESCO).",
+        "why_none": "We found no Bahraini body tasked with testing advanced AI models. What we did find: the General Policy for the Use of Artificial Intelligence (approved 20 May 2025), the Gulf Cooperation Council's AI Ethics Guiding Manual (adopted by Bahrain in 2023), and an assessment of national AI readiness (worked on by the Information & eGovernment Authority with UNESCO).",
         "passes": [
           {
             "date": "2026-11-24",
@@ -24831,7 +24857,7 @@
           "id": "related_bodies-81633c4e38365b7eae9fbdad98df2369"
         }
       ],
-      "notes": "Primary sources are Botswana Government Daily News reports of statements by the Assistant Minister of Communications and Innovation. The secondary profile reports no adoption through September 2026. Searched in English.",
+      "notes": "Primary sources are Botswana Government Daily News reports of statements by the Assistant Minister of Communications and Innovation and the minister's policy statement to the ITU's PP-26 conference. The secondary profile reports no adoption through September 2026. Searched in English.",
       "next_check": {
         "date": "2027-03-31",
         "reason": "Check whether the national AI policy is adopted and whether it creates an AI body."
@@ -25460,7 +25486,7 @@
     {
       "id": "CM",
       "name": "Cameroon",
-      "summary": "No qualifying institute identified. Cameroon unveiled a national AI strategy in July 2025; in October 2026 the telecommunications ministry gave its drafting as at the validation stage with the Prime Minister's Office. A proposed AI authority and presidential AI council are reported as not yet established, and no evaluation body is described.",
+      "summary": "No qualifying institute identified. Cameroon's telecommunications minister presented a national AI strategy in July 2025; in October 2026 the ministry said its drafting was at the validation stage with the Prime Minister's Office. A proposed AI authority and presidential AI council are reported as not yet established, and no evaluation body is described.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -25575,7 +25601,7 @@
           "id": "related_bodies-9c4006c2fec75a8b8196d34b60005201"
         }
       ],
-      "notes": "MINPOSTEL's 2024 CONIA account was retrieved and records consultations and a recommended AI-strategy roadmap. Lawyers Hub and Osiris's republication of Ecofin reporting supply the later governance context, including the strategy's unveiling on 7 July 2025 (Osiris) and Lawyers Hub's account that it was formally adopted that day; a MINPOSTEL presentation of 21 October 2026 gives the drafting process as at the validation stage with the Prime Minister's Office. The strategy text was not found. The earlier allAfrica request returned HTTP 403. Searched in French and English.",
+      "notes": "MINPOSTEL's 2024 CONIA account was retrieved and records consultations and a recommended AI-strategy roadmap. Lawyers Hub and Osiris's republication of Ecofin reporting supply the later governance context, including the strategy's unveiling on 7 July 2025 (Osiris) and Lawyers Hub's account that it was formally adopted that day; a MINPOSTEL presentation of 21 October 2026 contradicts that account: it gives the drafting process as at the validation stage with the Prime Minister's Office. The strategy text was not found. The earlier allAfrica request returned HTTP 403. Searched in French and English.",
       "next_check": {
         "date": "2027-03-31",
         "reason": "Check whether the proposed AI authority is created and has an evaluation mandate."
@@ -54956,6 +54982,24 @@
               },
               "closest_body",
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TH"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-6e5dda272a7556cb85bc981b9de88d5d"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TH"
+              },
+              "summary"
             ]
           ],
           "gloss": "ETDA is upgrading its AI Governance Practice Center.",
@@ -55026,6 +55070,49 @@
           ],
           "accessed": "2026-10-18",
           "gloss": "ETDA plans to work with Singapore to develop test prompts, or Thai-language Test Prompts."
+        },
+        {
+          "text": "โดย ETDA และ AIGPC จะทำหน้าที่เชื่อมโยงองค์ความรู้ ผู้เชี่ยวชาญ และหน่วยงานที่เกี่ยวข้อง",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TH"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-6e5dda272a7556cb85bc981b9de88d5d"
+              },
+              "role"
+            ]
+          ],
+          "gloss": "ETDA and AIGPC will link knowledge, experts and the agencies concerned.",
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "ในปี 2569 ETDA ได้วางฐานสำคัญรองรับการขยายผล ด้วยการทำงานร่วมกับเครือข่ายกว่า 140 หน่วยงาน ครอบคลุม 20 กระทรวง พร้อมพัฒนา AI Governance Guideline, Toolkit และ AI EIA Playbook ตลอดจนร่วมกับภาคธนาคารในการทดสอบ Ethical LLM",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TH"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-6e5dda272a7556cb85bc981b9de88d5d"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TH"
+              },
+              "summary"
+            ]
+          ],
+          "gloss": "In 2569 (2026) ETDA laid important groundwork for scaling up by working with a network of more than 140 agencies across 20 ministries, developing an AI Governance Guideline, a Toolkit and an AI EIA Playbook, and working with the banking sector to test Ethical LLM",
+          "accessed": "2026-12-15"
         }
       ],
       "origin": "TH",
@@ -57484,6 +57571,19 @@
             ]
           ],
           "accessed": "2026-12-15"
+        },
+        {
+          "text": "released a global report on artificial intelligence (AI) readiness assessment of the Kingdom of Bahrain",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BH"
+              },
+              "summary"
+            ]
+          ],
+          "accessed": "2026-12-15"
         }
       ]
     },
@@ -57507,6 +57607,14 @@
                 "id": "BH"
               },
               "summary"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BH"
+              },
+              "check",
+              "why_none"
             ]
           ],
           "accessed": "2026-12-15"
@@ -63585,6 +63693,131 @@
           ],
           "gloss": "Administrative sanctions shall be applied by the highest executive authority of the Agency for Electronic Government and Information and Communication Technologies (AGETIC)",
           "accessed": "2026-12-15"
+        },
+        {
+          "text": "los indicadores técnicos establecidos en la presente ley, para mantener su adecuación al estado actual de la técnica en Inteligencia Artificial",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BO"
+              },
+              "notes"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-4ea646a24916584ba8d6f74c543d1225"
+              },
+              "role"
+            ]
+          ],
+          "gloss": "the technical indicators set out in this law, to keep them in line with the current state of the art in artificial intelligence",
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "modelo de Inteligencia Artificial es de uso general de riesgo sistémico se considerará las siguientes condiciones:",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BO"
+              },
+              "notes"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-4ea646a24916584ba8d6f74c543d1225"
+              },
+              "role"
+            ]
+          ],
+          "gloss": "an artificial intelligence model is a general-purpose model of systemic risk, the following conditions shall be considered:",
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "apacidades de gran impacto evaluadas a partir de herramientas y metodologías técnicas adecuadas, como indicadores y parámetros de referencia",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BO"
+              },
+              "notes"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-4ea646a24916584ba8d6f74c543d1225"
+              },
+              "role"
+            ]
+          ],
+          "gloss": "capabilities of high impact, evaluated with appropriate technical tools and methodologies, such as indicators and benchmarks",
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "TÉCNiCOS). La Agencia de Gobierno Electrónico y Tecnologías de la Información y",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BO"
+              },
+              "notes"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-4ea646a24916584ba8d6f74c543d1225"
+              },
+              "role"
+            ]
+          ],
+          "gloss": "TECHNICAL). The Agency for Electronic Government and Information and",
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "tualizará periódicamente los parámetros de referencia y",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BO"
+              },
+              "notes"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-4ea646a24916584ba8d6f74c543d1225"
+              },
+              "role"
+            ]
+          ],
+          "gloss": "shall periodically update the benchmarks and",
+          "accessed": "2026-12-15"
         }
       ],
       "snapshot": {
@@ -67253,6 +67486,13 @@
                 "id": "related_bodies-9d832a7637a65c36ab42449a4e338064"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CM"
+              },
+              "summary"
             ]
           ],
           "gloss": "The posts and telecommunications minister unveiled the national AI strategy on 7 July.",
@@ -74796,6 +75036,45 @@
                 "id": "related_bodies-5c59014320525d2a9d8a4fe69b807c52"
               },
               "role"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "(DRAFT V1.1)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BD"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "Bangladesh Computer Council (BCC) as the lead implementing agency",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BD"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "A dedicated AI Testing and Evaluation Unit in SHQTC, BCC shall audit all public-sector AI deployments for accuracy, security vulnerabilities, bias, and alignment with national values and human-rights standards.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BD"
+              },
+              "notes"
             ]
           ],
           "accessed": "2026-12-15"
