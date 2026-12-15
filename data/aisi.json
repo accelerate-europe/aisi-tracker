@@ -3983,7 +3983,25 @@
           "se-gov"
         ],
         "governance_note": "The government assigns NCSC coordination of AI-driven cyber threats and a developer contact role; the retrieved mandate does not establish evaluation of advanced models.",
-        "log": []
+        "log": [],
+        "passes": [
+          {
+            "date": "2026-12-15",
+            "languages": [
+              "sv",
+              "en"
+            ],
+            "places": [
+              "the government's site",
+              "the statute database",
+              "the regulators' sites",
+              "web search"
+            ],
+            "fields": [
+              "functions"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "se-gov",
@@ -3995,7 +4013,10 @@
         "se-r4-ai-commission-roadmap-en",
         "se-r8-report",
         "se-r8-publication",
-        "se-sou-2025-12"
+        "se-sou-2025-12",
+        "se-gov-genai-guidelines-assignment-2024",
+        "se-gov-ai-strategy-assignment-2026",
+        "se-gov-fra-ai-cyber-assignment-2026"
       ],
       "region": {
         "id": "150",
@@ -4071,7 +4092,201 @@
             "se-government-ai-authorities-decision-2026"
           ]
         }
-      ]
+      ],
+      "function_coverage": {
+        "date": "2026-12-15",
+        "cells": [
+          {
+            "code": "model_testing",
+            "bodies": [],
+            "searched": "The government's decision of 4 June 2026 on AI Act authorities and its AI strategy assignments; the regulators' pages; searches for national AI model testing.",
+            "source_ids": []
+          },
+          {
+            "code": "evaluation_methods",
+            "bodies": [],
+            "searched": "The government's AI strategy, its action plan and assignments; searches for national AI test methods and tools.",
+            "source_ids": []
+          },
+          {
+            "code": "research",
+            "bodies": [],
+            "searched": "The government's AI strategy and action plan; the defence radio establishment's AI assignment; searches for national AI risk research.",
+            "source_ids": []
+          },
+          {
+            "code": "standards_guidance",
+            "bodies": [
+              {
+                "id": "bodies-aff0972be5934892b5ae53ba56ef8a08",
+                "name": "Myndigheten för digital förvaltning (Digg)",
+                "name_en": "Agency for Digital Government (Digg)",
+                "short": "Digg"
+              },
+              {
+                "id": "bodies-e16fd52bfa934db6b2aa2a392a3e34a8",
+                "body_id": "related_bodies-0c4e1d192eed5889ac6754fb687f2f13",
+                "name": "Integritetsskyddsmyndigheten",
+                "name_en": "Swedish Authority for Privacy Protection",
+                "short": "IMY"
+              }
+            ],
+            "source_ids": [
+              "se-gov-genai-guidelines-assignment-2024"
+            ]
+          },
+          {
+            "code": "regulatory_enforcement",
+            "bodies": [
+              {
+                "id": "bodies-1010196ad55646de9be69b254ff37057",
+                "body_id": "related_bodies-2b7055290e825b10b32885aee6de84cd",
+                "name": "Post- och telestyrelsen (PTS)",
+                "name_en": "Post and Telecom Authority (PTS)",
+                "short": "PTS"
+              },
+              {
+                "id": "bodies-827f934abaf548caa797ab4f93b1bfb8",
+                "body_id": "related_bodies-0c4e1d192eed5889ac6754fb687f2f13",
+                "name": "Integritetsskyddsmyndigheten",
+                "name_en": "Swedish Authority for Privacy Protection",
+                "short": "IMY"
+              },
+              {
+                "id": "bodies-5f528f8610eb4b08bd6144642b427567",
+                "body_id": "related_bodies-be4221270d60586697df38052cd5204e",
+                "name": "Finansinspektionen",
+                "name_en": "Financial Supervisory Authority"
+              },
+              {
+                "id": "bodies-2efd8f5db1014250af3dd2cab09df219",
+                "body_id": "related_bodies-edce05d619da55c7ad8d443e15e67b2c",
+                "name": "Läkemedelsverket",
+                "name_en": "Medical Products Agency"
+              }
+            ],
+            "note": "The government's assignment of these roles runs until 31 December 2026.",
+            "source_ids": [
+              "se-government-ai-authorities-decision-2026"
+            ]
+          },
+          {
+            "code": "regulatory_support",
+            "bodies": [
+              {
+                "id": "bodies-135be9ee33b84270b1b54bf242a7400d",
+                "body_id": "related_bodies-c7f5891b540f58518a65815f90820dc7",
+                "name": "Styrelsen för ackreditering och teknisk kontroll (Swedac)",
+                "name_en": "Board for Accreditation and Technical Control (Swedac)",
+                "short": "Swedac"
+              },
+              {
+                "id": "bodies-20dd96999ddc47898a505577da4e4c5e",
+                "body_id": "related_bodies-edce05d619da55c7ad8d443e15e67b2c",
+                "name": "Läkemedelsverket",
+                "name_en": "Medical Products Agency"
+              }
+            ],
+            "note": "The government's assignment of these roles runs until 31 December 2026.",
+            "source_ids": [
+              "se-government-ai-authorities-decision-2026"
+            ]
+          },
+          {
+            "code": "risk_monitoring",
+            "bodies": [],
+            "note": "The government tasked the National Cyber Security Centre at FRA with coordinating the analysis of risks from advanced AI models in cyber security, reporting by 13 November 2026.",
+            "searched": "The government's AI strategy and its assignments to agencies; the agencies' AI pages and reports; searches for national AI risk or capability monitoring.",
+            "source_ids": [
+              "se-gov-fra-ai-cyber-assignment-2026"
+            ]
+          },
+          {
+            "code": "foresight",
+            "bodies": [],
+            "searched": "The government's AI strategy, its action plan and assignments; searches for national AI forecasts and scenarios.",
+            "source_ids": []
+          },
+          {
+            "code": "policy_advice",
+            "bodies": [
+              {
+                "id": "bodies-65f5c7e1a2da44dda03125b08ee970b8",
+                "name": "Myndigheten för digital förvaltning (Digg)",
+                "name_en": "Agency for Digital Government (Digg)",
+                "short": "Digg"
+              },
+              {
+                "id": "bodies-4ecd9f35c34f4fe29700aeb59c578cdc",
+                "body_id": "related_bodies-2b7055290e825b10b32885aee6de84cd",
+                "name": "Post- och telestyrelsen (PTS)",
+                "name_en": "Post and Telecom Authority (PTS)",
+                "short": "PTS"
+              }
+            ],
+            "source_ids": [
+              "se-gov-ai-strategy-assignment-2026"
+            ]
+          },
+          {
+            "code": "incident_response",
+            "bodies": [
+              {
+                "id": "bodies-f1df8257e8b44295a17ebd661681b20e",
+                "body_id": "related_bodies-2b7055290e825b10b32885aee6de84cd",
+                "name": "Post- och telestyrelsen (PTS)",
+                "name_en": "Post and Telecom Authority (PTS)",
+                "short": "PTS"
+              },
+              {
+                "id": "bodies-3c6d4b23285c449998e95f42c0fe9a1b",
+                "body_id": "related_bodies-0c4e1d192eed5889ac6754fb687f2f13",
+                "name": "Integritetsskyddsmyndigheten",
+                "name_en": "Swedish Authority for Privacy Protection",
+                "short": "IMY"
+              },
+              {
+                "id": "bodies-ae59bcba7abd468291dec828b6057226",
+                "body_id": "related_bodies-be4221270d60586697df38052cd5204e",
+                "name": "Finansinspektionen",
+                "name_en": "Financial Supervisory Authority"
+              },
+              {
+                "id": "bodies-79727c2dbdd441e9857e54ad7679645e",
+                "body_id": "related_bodies-edce05d619da55c7ad8d443e15e67b2c",
+                "name": "Läkemedelsverket",
+                "name_en": "Medical Products Agency"
+              }
+            ],
+            "note": "Receives serious-incident reports as market surveillance authority (AI Act, art. 73), under a government assignment that runs until 31 December 2026.",
+            "source_ids": [
+              "se-government-ai-authorities-decision-2026"
+            ]
+          },
+          {
+            "code": "certification",
+            "bodies": [],
+            "searched": "The government's decision of 4 June 2026 on AI Act authorities; Swedac's pages; searches for national AI certification.",
+            "source_ids": []
+          },
+          {
+            "code": "sandbox",
+            "bodies": [
+              {
+                "id": "bodies-8c9829a75dcd4853a144d6ae20484ac4",
+                "body_id": "related_bodies-2b7055290e825b10b32885aee6de84cd",
+                "name": "Post- och telestyrelsen (PTS)",
+                "name_en": "Post and Telecom Authority (PTS)",
+                "short": "PTS"
+              }
+            ],
+            "note": "The government's assignment of this role runs until 31 December 2026.",
+            "source_ids": [
+              "se-government-ai-authorities-decision-2026"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "CH",
@@ -89905,6 +90120,18 @@
                 "id": "related_bodies-c7f5891b540f58518a65815f90820dc7"
               },
               "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-11-14"
@@ -89922,6 +90149,22 @@
                 "id": "claims-59d7edad46ee4af3aaf0331e0bd8a377"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-135be9ee33b84270b1b54bf242a7400d"
+              },
+              "name"
             ]
           ],
           "gloss": "Swedac is otherwise to be the notifying authority responsible for designating and notifying conformity-assessment bodies under the AI Act.",
@@ -89940,6 +90183,38 @@
                 "id": "related_bodies-2b7055290e825b10b32885aee6de84cd"
               },
               "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-1010196ad55646de9be69b254ff37057"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-f1df8257e8b44295a17ebd661681b20e"
+              },
+              "name"
             ]
           ],
           "gloss": "PTS shall be the market surveillance authority responsible for market surveillance of",
@@ -89958,6 +90233,38 @@
                 "id": "related_bodies-0c4e1d192eed5889ac6754fb687f2f13"
               },
               "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-827f934abaf548caa797ab4f93b1bfb8"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-3c6d4b23285c449998e95f42c0fe9a1b"
+              },
+              "name"
             ]
           ],
           "gloss": "The Authority for Privacy Protection shall be the market surveillance authority responsible for market surveillance of",
@@ -89976,6 +90283,38 @@
                 "id": "related_bodies-be4221270d60586697df38052cd5204e"
               },
               "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-5f528f8610eb4b08bd6144642b427567"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-ae59bcba7abd468291dec828b6057226"
+              },
+              "name"
             ]
           ],
           "gloss": "The Financial Supervisory Authority shall be the market surveillance authority responsible for market surveillance of",
@@ -89994,6 +90333,22 @@
                 "id": "related_bodies-edce05d619da55c7ad8d443e15e67b2c"
               },
               "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-20dd96999ddc47898a505577da4e4c5e"
+              },
+              "name"
             ]
           ],
           "gloss": "The Medical Products Agency shall also be the notifying authority responsible for designating and notifying conformity assessment bodies",
@@ -90016,6 +90371,130 @@
           ],
           "gloss": "Swedac shall otherwise be the notifying authority responsible for designating and notifying conformity assessment bodies under the AI Regulation",
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "Läkemedelsverket ska vara marknadskontrollmyndighet med ansvar för marknadskontroll över",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-2efd8f5db1014250af3dd2cab09df219"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-79727c2dbdd441e9857e54ad7679645e"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "The Medical Products Agency shall be the market surveillance authority responsible for market surveillance of"
+        },
+        {
+          "text": "Uppdraget ska pågå t.o.m. den 31 december 2026.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "The assignment shall run until 31 December 2026."
+        },
+        {
+          "text": "inrätta en regulatorisk sandlåda för AI enligt artikel 57",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-8c9829a75dcd4853a144d6ae20484ac4"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "set up a regulatory sandbox for AI under Article 57",
+          "anchors": [
+            {
+              "text": "PTS ska därutöver",
+              "kind": "provision",
+              "gloss": "PTS shall in addition"
+            }
+          ]
         }
       ],
       "origin": "SE",
@@ -148618,6 +149097,196 @@
         "retrieved": "2026-12-15T16:37:55Z",
         "sha256": "1084b426dde624afe0e0ef024496d152fc15c73917ab92b1ef25cf7ac0ff4b12",
         "text_sha256": "427791fa5da28f3e9d3eb985544ab0afab890a9701a85857adad5d950aa8647f",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "se-gov-genai-guidelines-assignment-2024",
+      "url": "https://www.regeringen.se/regeringsuppdrag/2024/08/uppdrag-till-myndigheten-for-digital-forvaltning-och-integritetsskyddsmyndigheten-att-ta-fram-riktlinjer-for-anvandningen-av-generativ-artificiell-intelligens-inom-den-offentliga-forvaltningen/",
+      "title": "Uppdrag till Myndigheten för digital förvaltning och Integritetsskyddsmyndigheten att ta fram riktlinjer för användningen av generativ artificiell intelligens inom den offentliga förvaltningen",
+      "title_en": "Assignment to the Agency for Digital Government and the Authority for Privacy Protection to develop guidelines for the use of generative AI in public administration",
+      "publisher": "Regeringen",
+      "type": "primary",
+      "published": "2024-08-08",
+      "language": "sv",
+      "origin": "SE",
+      "accessed": "2026-12-15",
+      "excerpts": [
+        {
+          "text": "Regeringen ger Myndigheten för digital förvaltning (Digg) och Integritetsskyddsmyndigheten (IMY) i uppdrag att ta fram vägledande riktlinjer för användning av generativ artificiell intelligens (AI) inom den offentliga förvaltningen.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-aff0972be5934892b5ae53ba56ef8a08"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-e16fd52bfa934db6b2aa2a392a3e34a8"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "The government tasks the Agency for Digital Government (Digg) and the Authority for Privacy Protection (IMY) with developing guidelines for the use of generative artificial intelligence (AI) in public administration."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T17:04:17Z",
+        "sha256": "3879773494e5ed70ea273534f58b1e82f15364929b1749c5f982bb34055c628a",
+        "text_sha256": "8d127f0e073bc27d8c9f1540a432b3c95a3e3fb5e63d129201db517c26a895fd",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "se-gov-ai-strategy-assignment-2026",
+      "url": "https://www.regeringen.se/contentassets/011455813e314306899974db8f917c68/uppdrag-till-myndigheten-for-digital-forvaltning-och-post--och-telestyrelsen-att-stodja-genomforandet-av-sveriges-ai-strategi.pdf",
+      "title": "Regeringsbeslut Fi2026/00398: Uppdrag till Myndigheten för digital förvaltning och Post- och telestyrelsen att stödja genomförandet av Sveriges AI-strategi",
+      "title_en": "Government decision: assignment to the Agency for Digital Government and the Post and Telecom Authority to support the implementation of Sweden's AI strategy",
+      "publisher": "Regeringen, Finansdepartementet",
+      "type": "primary",
+      "published": "2026-02-19",
+      "language": "sv",
+      "origin": "SE",
+      "accessed": "2026-12-15",
+      "excerpts": [
+        {
+          "text": "vid behov föreslå åtgärder för att nå strategins målsättningar",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-65f5c7e1a2da44dda03125b08ee970b8"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-4ecd9f35c34f4fe29700aeb59c578cdc"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "where needed, propose measures to reach the strategy's objectives",
+          "anchors": [
+            {
+              "text": "Regeringen ger Myndigheten för digital förvaltning (Digg) och Post- och telestyrelsen (PTS) i uppdrag att stödja genomförandet av Sveriges AI",
+              "kind": "provision",
+              "gloss": "The government tasks the Agency for Digital Government (Digg) and the Post and Telecom Authority (PTS) with supporting the implementation of Sweden's AI"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T17:04:18Z",
+        "sha256": "50e1d434bb43aaeb32497b34222052da1a548830548d9d2aff2a49fe11c9f4bb",
+        "text_sha256": "77129019bee28b76ab2c7882dcd1a5af45df8bac5f3e6ceed3fc8e8cf94579cb",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "se-gov-fra-ai-cyber-assignment-2026",
+      "url": "https://www.regeringen.se/contentassets/4f262bac346448cc859e82b2870ec0dd/uppdrag-till-forsvarets-radioanstalt-att-samordna-och-starka-samhallets-arbete-med-cybersakerhet-kopplat-till-artificiell-intelligens.pdf",
+      "title": "Regeringsbeslut Fö2026/01143: Uppdrag till Försvarets radioanstalt att samordna och stärka samhällets arbete med cybersäkerhet kopplat till artificiell intelligens",
+      "title_en": "Government decision: assignment to the National Defence Radio Establishment to coordinate and strengthen society's work on cyber security linked to artificial intelligence",
+      "publisher": "Regeringen, Försvarsdepartementet",
+      "type": "primary",
+      "published": "2026-07-09",
+      "language": "sv",
+      "origin": "SE",
+      "accessed": "2026-12-15",
+      "excerpts": [
+        {
+          "text": "I uppdraget ingår att samordna arbetet med att analysera risker, sårbarheter och beroenden kopplade till användningen av avancerade AI-modeller inom cybersäkerhetsområdet, samt att identifiera behov av åtgärder.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "The assignment includes coordinating the work of analysing risks, vulnerabilities and dependencies linked to the use of advanced AI models in cyber security, and identifying the need for measures.",
+          "anchors": [
+            {
+              "text": "Regeringen ger Försvarets radioanstalt (FRA) genom Nationellt cybersäkerhetscenter (NCSC) i uppdrag att på nationell nivå samordna",
+              "kind": "provision",
+              "gloss": "The government tasks the National Defence Radio Establishment (FRA), through the National Cyber Security Centre (NCSC), with coordinating at national level"
+            }
+          ]
+        },
+        {
+          "text": "Uppdraget ska redovisas muntligt till Regeringskansliet senast 13 november 2026.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "The assignment shall be reported orally to the Government Offices by 13 November 2026."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T17:04:19Z",
+        "sha256": "36e29819bf2f76533c7d454d38a7e7ba9f41e9f239be3ed707a45a2ef75a60a4",
+        "text_sha256": "7cb06bea412277c129db9974e4ea9b58da87e67cc8fc45b6755fe1a6f9c2f91d",
         "text_scheme": 1
       }
     }
