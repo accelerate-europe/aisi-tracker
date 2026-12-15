@@ -86,6 +86,10 @@ def check_coverage(record: dict, vocabularies: dict) -> list[str]:
         note = cell.get("note", "").strip()
         if note and (not note.rstrip(CLOSERS).endswith(SENTENCE_END) or SENTENCE_BREAK.search(note)):
             errors.append(f"{at}: note is one sentence, ending with its full stop")
+        for body in cell["bodies"]:
+            told = body.get("note", "").strip()
+            if told and (not told.rstrip(CLOSERS).endswith(SENTENCE_END) or SENTENCE_BREAK.search(told)):
+                errors.append(f"{at}: {body['name']!r} note is one sentence, ending with its full stop")
         if not cell["source_ids"] and (cell["bodies"] or note):
             errors.append(f"{at}: a cell that names a body or has a note cites its sources")
     return errors
@@ -174,7 +178,7 @@ def required_claim_pointers(d: dict, authored: dict | None = None) -> set[str]:
 
     Every claim's text, and a development's act and date; the gap of a closest body that names its
     related body (closest_body.body_id) in a migrated record, judged on the authored input (no authored
-    summary); each designation_step's text and date; each body's name and each note in function_coverage.
+    summary); each designation_step's text and date; each body's name and each note, a cell's or a body's, in function_coverage.
     """
     authored_summary = {j["id"]: "summary" in j for j in (d if authored is None else authored)["jurisdictions"]}
     required = set()
@@ -192,6 +196,7 @@ def required_claim_pointers(d: dict, authored: dict | None = None) -> set[str]:
         for k, cell in enumerate(record.get("function_coverage", {}).get("cells", [])):
             prefix = f"/jurisdictions/{n}/function_coverage/cells/{k}"
             required.update(f"{prefix}/bodies/{b}/name" for b in range(len(cell["bodies"])))
+            required.update(f"{prefix}/bodies/{b}/note" for b, body in enumerate(cell["bodies"]) if "note" in body)
             if "note" in cell:
                 required.add(f"{prefix}/note")
     return required

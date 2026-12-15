@@ -1234,6 +1234,7 @@
                           "name_en": {"type": "string", "pattern": "\\S", "description": "English translation of a name that is not in English, as in related_bodies."},
                           "short": {"type": "string", "pattern": "\\S", "description": "Short name or acronym the page shows ('AgID')."},
                           "body_id": {"type": "string", "minLength": 1, "description": "The related_bodies id of the same body, where the state's record lists it."},
+                          "note": {"type": "string", "pattern": "\\S", "description": "One sentence in the source's terms on this body's part in the task; an excerpt binds it, and its source is among the cell's source_ids. A fact about the whole cell goes in the cell's note."},
                           "citations": {"$ref": "#/$defs/citations"}
                         }
                       }

@@ -3552,6 +3552,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         cell.bodies.forEach(function (b) {
           var name = b.name_en || b.name, line = el("div", "body-name", name + (b.short && b.short !== name ? " (" + b.short + ")" : ""));
           line.appendChild(cite(fieldCitations(b, ["name"]))); value.appendChild(line);
+          if (b.note) { var told = el("p", "small running-text", prose(b.note)); told.appendChild(cite(fieldCitations(b, ["note"]))); value.appendChild(told); } // the body's part, right after its name
         });
         if (!cell.bodies.length) value.appendChild(el("div", null, STATE_WORDS.unnamed));
         if (cell.note) { var note = el("p", "small running-text", prose(cell.note)); note.appendChild(cite(fieldCitations(cell, ["note"]))); value.appendChild(note); }
