@@ -13565,7 +13565,7 @@
       "related_bodies": [
         {
           "name": "AKSHI AI Directorate",
-          "role": "It works on public-sector AI and EU alignment. It is part of the National Agency for Information Society. No model-evaluation mandate was stated.",
+          "role": "It is a directorate of the National Agency for Information Society (AKSHI). No model-evaluation mandate was stated.",
           "counts_as_aisi": false,
           "kind": "other",
           "id": "related_bodies-330c48d8be855d1ab71dcccd58d4348c"
@@ -13594,6 +13594,10 @@
           {
             "date": "2026-10-17",
             "scope": "English searches for a national AI safety, security or evaluation institute, commitment, proposal or study. English search excerpts pointed to an official AI draft-law consultation and strategy planning, without a qualifying institute or institute-specific commitment. Those newly surfaced pages were not opened in this pass. The selected AKSHI governance page and its fallback text copy were inaccessible, so no fresh reading of that source is claimed. Partial check only; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-15",
+            "scope": "Read the related body's role against the saved AKSHI copies after the weekly sweep flagged it: the agency's article of 19 November 2025 attributes the work on alignment with the EU AI Act to the agency, presented by its director for the digital agenda, not to the AI Directorate, so the role no longer credits the directorate with it. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
