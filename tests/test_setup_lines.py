@@ -128,3 +128,13 @@ def test_the_state_page_receives_steps_with_who_took_them_the_next_step_and_date
 def test_a_line_with_an_abbreviation_is_one_sentence(lined):
     lined["institutes"][0]["publication_rule"]["text"] = "Results are shared with public bodies, e.g. EU authorities, as each agreement sets out."
     assert build.check_consistency(lined, require_roster=False, complete=True) == []
+
+
+def test_a_source_cited_only_by_a_line_is_cited_and_an_unknown_one_fails(lined):
+    only = {**copy.deepcopy(lined["sources"][0]), "id": "line-only", "url": "https://example.org/line-only", "excerpts": []}
+    only.pop("snapshot", None)
+    lined["sources"].append(only)
+    lined["institutes"][0]["board"]["source_ids"].append("line-only")
+    assert not any("never cited" in e for e in build.check_consistency(lined, require_roster=False, complete=True))
+    lined["jurisdictions"][0]["national_framework"][0]["source_ids"].append("nowhere")
+    assert any("national_framework[0]: unknown source id 'nowhere'" in e for e in build.check_consistency(lined, require_roster=False, complete=True))

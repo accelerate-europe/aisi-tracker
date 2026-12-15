@@ -123,3 +123,8 @@ SHAPES = {
 def test_shape_fails(covered, name):
     SHAPES[name](covered)
     assert shape_errors(covered)
+
+
+def test_a_source_cited_only_by_a_cell_is_cited(covered):
+    cells(covered)[1]["source_ids"].append("nowhere")
+    assert any("function_coverage.cells[policy_advice]: unknown source id 'nowhere'" in e for e in build.check_consistency(covered, require_roster=False, complete=True))
