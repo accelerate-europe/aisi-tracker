@@ -5624,6 +5624,22 @@
             "fields": [
               "status"
             ]
+          },
+          {
+            "date": "2026-12-15",
+            "languages": [
+              "en"
+            ],
+            "places": [
+              "the Irish Statute Book",
+              "the government's publications site",
+              "the regulators' and agencies' sites",
+              "the Oireachtas debates",
+              "web search"
+            ],
+            "fields": [
+              "functions"
+            ]
           }
         ]
       },
@@ -5632,7 +5648,15 @@
         "ie-ai-designation-si366-2025",
         "ai-act-tracker",
         "eu-ai-act-authorities-2026",
-        "fr-elysee-paris-call-2026"
+        "fr-elysee-paris-call-2026",
+        "ie-si405-2026",
+        "ie-act31-2026-s9",
+        "ie-act31-2026-s59",
+        "ie-digital-ireland-2030",
+        "ie-dper-ai-guidelines-2025",
+        "ie-ncsc-secure-ai-2026",
+        "ie-hiqa-ai-guidance-2026",
+        "ie-dpc-ai-llm-2024"
       ],
       "region": {
         "id": "150",
@@ -5650,7 +5674,313 @@
       "identifier_source_ids": [
         "un-m49",
         "wikidata-jurisdiction-identifiers"
-      ]
+      ],
+      "function_coverage": {
+        "date": "2026-12-15",
+        "cells": [
+          {
+            "code": "model_testing",
+            "bodies": [],
+            "note": "Where a market surveillance authority has proposed that testing is required, it organises the testing of a high-risk AI system that a fundamental rights body requested (AI Act, art. 77(3)).",
+            "searched": "The Regulation of Artificial Intelligence Act 2026 and the designation regulations S.I. 366/2025 and S.I. 405/2026; the national AI strategies; searches for national AI model testing.",
+            "source_ids": [
+              "ie-act31-2026-s59"
+            ]
+          },
+          {
+            "code": "evaluation_methods",
+            "bodies": [],
+            "searched": "The Regulation of Artificial Intelligence Act 2026; the national AI strategies; the standards authority's AI roadmap; searches for national AI test methods and tools.",
+            "source_ids": []
+          },
+          {
+            "code": "research",
+            "bodies": [],
+            "searched": "The national AI strategies and the Intelligence: Applied programme; searches for national AI risk research.",
+            "source_ids": []
+          },
+          {
+            "code": "standards_guidance",
+            "bodies": [
+              {
+                "id": "bodies-7ac83917067f4604aeb2b57c60f2d6e5",
+                "name": "Department of Public Expenditure, Infrastructure, Public Service Reform and Digitalisation"
+              },
+              {
+                "id": "bodies-ee70630acc404d8b8ed7db1f644acdd1",
+                "name": "National Cyber Security Centre",
+                "short": "NCSC"
+              },
+              {
+                "id": "bodies-42782d06de6a43338703f4816673bcac",
+                "name": "Health Information and Quality Authority",
+                "short": "HIQA"
+              },
+              {
+                "id": "bodies-c5179cf4be7a44ab8b102637b960d45c",
+                "body_id": "related_bodies-ad4d9a0811ae5cf9b321e51cc4b69103",
+                "name": "Data Protection Commission"
+              }
+            ],
+            "source_ids": [
+              "ie-dper-ai-guidelines-2025",
+              "ie-ncsc-secure-ai-2026",
+              "ie-hiqa-ai-guidance-2026",
+              "ie-dpc-ai-llm-2024"
+            ]
+          },
+          {
+            "code": "regulatory_enforcement",
+            "bodies": [
+              {
+                "id": "bodies-81ebf52817314e72b9d85a6fd4ae5d7f",
+                "body_id": "related_bodies-a093d0d1cabc56f5909efe89c0a0fdc7",
+                "name": "AI Office of Ireland"
+              },
+              {
+                "id": "bodies-56dd4a16eacc46bc835b3e463c3b1107",
+                "name": "Coimisiún na Meán"
+              },
+              {
+                "id": "bodies-9cf18cdcb933455ba875a4a30ea402aa",
+                "body_id": "related_bodies-d4735b5177315fc088857ac981629879",
+                "name": "Central Bank of Ireland"
+              },
+              {
+                "id": "bodies-e17eed8751cc43b7b72985e55ea0903f",
+                "body_id": "related_bodies-ad4d9a0811ae5cf9b321e51cc4b69103",
+                "name": "Data Protection Commission"
+              },
+              {
+                "id": "bodies-0f99b123a0fc4b82a971bf3ad77989c8",
+                "body_id": "related_bodies-01fa81e941bc5bae8ca9fa7f877e8e91",
+                "name": "Commission for Communications Regulation",
+                "short": "ComReg"
+              },
+              {
+                "id": "bodies-87e016d688934384b84f52a4f61542d5",
+                "body_id": "related_bodies-250e4a0cc7ea503d8b82dd2b1330124e",
+                "name": "Competition and Consumer Protection Commission",
+                "short": "CCPC"
+              },
+              {
+                "id": "bodies-471bbc693144465fbc58aaf9d15999f5",
+                "body_id": "related_bodies-75a1658fb5e6592795a2b74ee717ee85",
+                "name": "Health and Safety Authority"
+              },
+              {
+                "id": "bodies-056ebb455a614537a804e25995eb78cf",
+                "body_id": "related_bodies-d6b400feeca05b98b9703755489ccf98",
+                "name": "Marine Survey Office"
+              },
+              {
+                "id": "bodies-4441e9d47a6548458b92b8328e15f4c3",
+                "body_id": "related_bodies-36ef31d0268f5dea9a304af6da4d8887",
+                "name": "Commission for Railway Regulation"
+              },
+              {
+                "id": "bodies-66d141d1ba02477aa6e030af33257a82",
+                "body_id": "related_bodies-8bb24817e55b56d6ab517c100d63e903",
+                "name": "Health Products Regulatory Authority",
+                "short": "HPRA"
+              },
+              {
+                "id": "bodies-44d1061f80e04e54a8104434083ccb8c",
+                "name": "Workplace Relations Commission"
+              },
+              {
+                "id": "bodies-acbf0524cf4f4044ab77af2167565858",
+                "name": "Health Service Executive",
+                "short": "HSE"
+              },
+              {
+                "id": "bodies-ebc788932bcd4f16afe9aa136162f98d",
+                "name": "National Transport Authority"
+              },
+              {
+                "id": "bodies-eb16d0bcc9d34c32b0250f36deec54b3",
+                "name": "Commission for Regulation of Utilities"
+              }
+            ],
+            "source_ids": [
+              "ie-si405-2026",
+              "ie-ai-designation-si366-2025"
+            ]
+          },
+          {
+            "code": "regulatory_support",
+            "bodies": [
+              {
+                "id": "bodies-2601e464f41b48b489c8ce79ea8bef0b",
+                "body_id": "related_bodies-a093d0d1cabc56f5909efe89c0a0fdc7",
+                "name": "AI Office of Ireland"
+              },
+              {
+                "id": "bodies-d5104b6ba35546eb8ff522d7aea2ac8b",
+                "name": "Irish National Accreditation Board",
+                "short": "INAB"
+              },
+              {
+                "id": "bodies-d3056280eacd468f878bed1072b2e0da",
+                "body_id": "related_bodies-d7bc6145865158ddb5d236ca9dc89aec",
+                "name": "Minister for Enterprise, Tourism and Employment"
+              },
+              {
+                "id": "bodies-2bf2f3410df14ab0a0fa6e7addac7466",
+                "body_id": "related_bodies-2e8d666d7b52507b80c55efa7ce08470",
+                "name": "Minister for Transport"
+              },
+              {
+                "id": "bodies-8a21381bd6e94b6a8aee3d7d1ff87a11",
+                "body_id": "related_bodies-8bb24817e55b56d6ab517c100d63e903",
+                "name": "Health Products Regulatory Authority",
+                "short": "HPRA"
+              },
+              {
+                "id": "bodies-14dea4d2a03f45539e4aa8195206be51",
+                "body_id": "related_bodies-01fa81e941bc5bae8ca9fa7f877e8e91",
+                "name": "Commission for Communications Regulation",
+                "short": "ComReg"
+              }
+            ],
+            "source_ids": [
+              "ie-act31-2026-s9",
+              "ie-si405-2026",
+              "ie-ai-designation-si366-2025"
+            ]
+          },
+          {
+            "code": "risk_monitoring",
+            "bodies": [
+              {
+                "id": "bodies-023cbd2370644daeba733df101837321",
+                "name": "National Cyber Security Centre",
+                "short": "NCSC"
+              }
+            ],
+            "source_ids": [
+              "ie-ncsc-secure-ai-2026"
+            ]
+          },
+          {
+            "code": "foresight",
+            "bodies": [],
+            "searched": "The national AI strategies and the Intelligence: Applied programme; the AI Advisory Council's papers; searches for national AI forecasts and scenarios.",
+            "source_ids": []
+          },
+          {
+            "code": "policy_advice",
+            "bodies": [
+              {
+                "id": "bodies-668bd18a29a14af784ba9a755ba9f3cb",
+                "body_id": "related_bodies-a093d0d1cabc56f5909efe89c0a0fdc7",
+                "name": "AI Office of Ireland"
+              }
+            ],
+            "source_ids": [
+              "ie-act31-2026-s9"
+            ]
+          },
+          {
+            "code": "incident_response",
+            "bodies": [
+              {
+                "id": "bodies-e57ac9114724415082c905a6e5bf3062",
+                "body_id": "related_bodies-a093d0d1cabc56f5909efe89c0a0fdc7",
+                "name": "AI Office of Ireland"
+              },
+              {
+                "id": "bodies-0992371b222348dcb1b58f97068a4836",
+                "name": "Coimisiún na Meán"
+              },
+              {
+                "id": "bodies-48d7deba883e43f4b8a57dbc6fa4d547",
+                "body_id": "related_bodies-d4735b5177315fc088857ac981629879",
+                "name": "Central Bank of Ireland"
+              },
+              {
+                "id": "bodies-b459da461bd542b691ce61f99aec083d",
+                "body_id": "related_bodies-ad4d9a0811ae5cf9b321e51cc4b69103",
+                "name": "Data Protection Commission"
+              },
+              {
+                "id": "bodies-fe3ac6a946294203ba2966752490c116",
+                "body_id": "related_bodies-01fa81e941bc5bae8ca9fa7f877e8e91",
+                "name": "Commission for Communications Regulation",
+                "short": "ComReg"
+              },
+              {
+                "id": "bodies-5dbcd1282b274e9c9627d9c83754f10e",
+                "body_id": "related_bodies-250e4a0cc7ea503d8b82dd2b1330124e",
+                "name": "Competition and Consumer Protection Commission",
+                "short": "CCPC"
+              },
+              {
+                "id": "bodies-ebebe44b02f542de83a2283461df4360",
+                "body_id": "related_bodies-75a1658fb5e6592795a2b74ee717ee85",
+                "name": "Health and Safety Authority"
+              },
+              {
+                "id": "bodies-5ec6e578beda40e7a005b09f6c43a34d",
+                "body_id": "related_bodies-d6b400feeca05b98b9703755489ccf98",
+                "name": "Marine Survey Office"
+              },
+              {
+                "id": "bodies-ab328f9424cb444b8f1504bedc8b1e1a",
+                "body_id": "related_bodies-36ef31d0268f5dea9a304af6da4d8887",
+                "name": "Commission for Railway Regulation"
+              },
+              {
+                "id": "bodies-d7ae0fb0f8b744f4b99eb99709cbde8f",
+                "body_id": "related_bodies-8bb24817e55b56d6ab517c100d63e903",
+                "name": "Health Products Regulatory Authority",
+                "short": "HPRA"
+              },
+              {
+                "id": "bodies-7c209cfc6a2a4819821a3a1a3a5dffb8",
+                "name": "Workplace Relations Commission"
+              },
+              {
+                "id": "bodies-12981a820b8a421183af3c348263ec99",
+                "name": "Health Service Executive",
+                "short": "HSE"
+              },
+              {
+                "id": "bodies-eee0b290319d454793197fdd6dc59bf4",
+                "name": "National Transport Authority"
+              },
+              {
+                "id": "bodies-b7bca49d45214de49640a79b09988c8e",
+                "name": "Commission for Regulation of Utilities"
+              }
+            ],
+            "note": "Receives serious-incident reports as market surveillance authority (AI Act, art. 73).",
+            "source_ids": [
+              "ie-si405-2026",
+              "ie-ai-designation-si366-2025"
+            ]
+          },
+          {
+            "code": "certification",
+            "bodies": [],
+            "searched": "The designation regulations S.I. 366/2025 and S.I. 405/2026; the standards authority's AI roadmap; searches for national AI certification.",
+            "source_ids": []
+          },
+          {
+            "code": "sandbox",
+            "bodies": [
+              {
+                "id": "bodies-1f99fbce59794a46a52a0d5146c26a74",
+                "body_id": "related_bodies-a093d0d1cabc56f5909efe89c0a0fdc7",
+                "name": "AI Office of Ireland"
+              }
+            ],
+            "source_ids": [
+              "ie-digital-ireland-2030"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "AT",
@@ -91264,6 +91594,160 @@
               "designation_basis"
             ]
           ]
+        },
+        {
+          "text": "The Data Protection Commission is designated as the market surveillance authority for the purposes of Article 74(8).",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-e17eed8751cc43b7b72985e55ea0903f"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-b459da461bd542b691ce61f99aec083d"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "(a) in respect of Union harmonisation legislation listed in points 1, 2, 4, 5, 7, 9 and 10 of Section A, Annex I, the Minister;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-d3056280eacd468f878bed1072b2e0da"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "anchors": [
+            {
+              "text": "For the purposes of Article 28, the following bodies are designated as notifying authorities:",
+              "kind": "provision"
+            },
+            {
+              "text": "“Minister” means the Minister for Enterprise, Tourism and Employment.",
+              "kind": "definition"
+            }
+          ]
+        },
+        {
+          "text": "(b) in respect of Union harmonisation legislation listed in points 3 and 8 of Section A, Annex I, the Minister for Transport;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-2bf2f3410df14ab0a0fa6e7addac7466"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "anchors": [
+            {
+              "text": "For the purposes of Article 28, the following bodies are designated as notifying authorities:",
+              "kind": "provision"
+            }
+          ]
+        },
+        {
+          "text": "(c) in respect of Union harmonisation legislation listed in points 11 and 12 of Section A, Annex I, the Health Products Regulatory Authority;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-8a21381bd6e94b6a8aee3d7d1ff87a11"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "anchors": [
+            {
+              "text": "For the purposes of Article 28, the following bodies are designated as notifying authorities:",
+              "kind": "provision"
+            }
+          ]
+        },
+        {
+          "text": "(d) in respect of Union harmonisation legislation listed in point 6 of Section A, Annex I, the Commission for Communications Regulation.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-14dea4d2a03f45539e4aa8195206be51"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "anchors": [
+            {
+              "text": "For the purposes of Article 28, the following bodies are designated as notifying authorities:",
+              "kind": "provision"
+            }
+          ]
         }
       ],
       "origin": "IE",
@@ -149287,6 +149771,967 @@
         "retrieved": "2026-12-15T17:04:19Z",
         "sha256": "36e29819bf2f76533c7d454d38a7e7ba9f41e9f239be3ed707a45a2ef75a60a4",
         "text_sha256": "7cb06bea412277c129db9974e4ea9b58da87e67cc8fc45b6755fe1a6f9c2f91d",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ie-si405-2026",
+      "url": "https://www.irishstatutebook.ie/eli/2026/si/405/made/en/print",
+      "title": "S.I. No. 405/2026 European Union (Artificial Intelligence) (Designation) (Amendment) Regulations 2026",
+      "publisher": "Irish Statute Book",
+      "type": "primary",
+      "language": "en",
+      "origin": "IE",
+      "published": "2026-07-31",
+      "legal_text": true,
+      "accessed": "2026-12-15",
+      "excerpts": [
+        {
+          "text": "Oifig IS na hÉireann is designated as a market surveillance authority for the purposes of Article 70(1).",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-81ebf52817314e72b9d85a6fd4ae5d7f"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-e57ac9114724415082c905a6e5bf3062"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "The AI Office of Ireland is designated as a market surveillance authority for the purposes of Article 70(1)."
+        },
+        {
+          "text": "Coimisiún na Meán is designated as the market surveillance authority for the purposes of Article 50",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-56dd4a16eacc46bc835b3e463c3b1107"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-0992371b222348dcb1b58f97068a4836"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "The Media Commission is designated as the market surveillance authority for the purposes of Article 50"
+        },
+        {
+          "text": "The Central Bank of Ireland is designated as the market surveillance authority for the purposes of paragraph (6) of Article 74",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-9cf18cdcb933455ba875a4a30ea402aa"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-48d7deba883e43f4b8a57dbc6fa4d547"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "6. Point 6 Commission for Communications Regulation",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-0f99b123a0fc4b82a971bf3ad77989c8"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-fe3ac6a946294203ba2966752490c116"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "anchors": [
+            {
+              "text": "Schedule 1 Regulation 3 Designation of market surveillance authorities for the purposes of Section A, Annex I",
+              "kind": "heading"
+            }
+          ]
+        },
+        {
+          "text": "2. Point 2 Competition and Consumer Protection Commission",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-87e016d688934384b84f52a4f61542d5"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-5dbcd1282b274e9c9627d9c83754f10e"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "anchors": [
+            {
+              "text": "Schedule 1 Regulation 3 Designation of market surveillance authorities for the purposes of Section A, Annex I",
+              "kind": "heading"
+            }
+          ]
+        },
+        {
+          "text": "4. Point 4 Health and Safety Authority",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-471bbc693144465fbc58aaf9d15999f5"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-ebebe44b02f542de83a2283461df4360"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "anchors": [
+            {
+              "text": "Schedule 1 Regulation 3 Designation of market surveillance authorities for the purposes of Section A, Annex I",
+              "kind": "heading"
+            }
+          ]
+        },
+        {
+          "text": "3. Point 3 Marine Survey Office",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-056ebb455a614537a804e25995eb78cf"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-5ec6e578beda40e7a005b09f6c43a34d"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "anchors": [
+            {
+              "text": "Schedule 1 Regulation 3 Designation of market surveillance authorities for the purposes of Section A, Annex I",
+              "kind": "heading"
+            }
+          ]
+        },
+        {
+          "text": "8. Point 8 Commission for Railway Regulation",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-4441e9d47a6548458b92b8328e15f4c3"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-ab328f9424cb444b8f1504bedc8b1e1a"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "anchors": [
+            {
+              "text": "Schedule 1 Regulation 3 Designation of market surveillance authorities for the purposes of Section A, Annex I",
+              "kind": "heading"
+            }
+          ]
+        },
+        {
+          "text": "13. Point 11 Health Products Regulatory Authority",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-66d141d1ba02477aa6e030af33257a82"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-d7ae0fb0f8b744f4b99eb99709cbde8f"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "anchors": [
+            {
+              "text": "Schedule 1 Regulation 3 Designation of market surveillance authorities for the purposes of Section A, Annex I",
+              "kind": "heading"
+            }
+          ]
+        },
+        {
+          "text": "6. Point 4 Workplace Relations Commission",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-44d1061f80e04e54a8104434083ccb8c"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-7c209cfc6a2a4819821a3a1a3a5dffb8"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "anchors": [
+            {
+              "text": "Schedule 2 Regulation 4 Designation of market surveillance authorities for the purposes of Annex III",
+              "kind": "heading"
+            }
+          ]
+        },
+        {
+          "text": "used for access to essential public healthcare services and benefits) Health Service Executive",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-acbf0524cf4f4044ab77af2167565858"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-12981a820b8a421183af3c348263ec99"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "anchors": [
+            {
+              "text": "Schedule 2 Regulation 4 Designation of market surveillance authorities for the purposes of Annex III",
+              "kind": "heading"
+            }
+          ]
+        },
+        {
+          "text": "entry no. 2(d) in columns (1) and (2) of the Table set out in the Schedule to the Regulations of 2024) National Transport Authority",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-ebc788932bcd4f16afe9aa136162f98d"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-eee0b290319d454793197fdd6dc59bf4"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "anchors": [
+            {
+              "text": "Schedule 2 Regulation 4 Designation of market surveillance authorities for the purposes of Annex III",
+              "kind": "heading"
+            }
+          ]
+        },
+        {
+          "text": "entry no. 6 and entry no. 7 in column (1) of the Table set out in the Schedule to the Regulations of 2024) Commission for Regulation of Utilities",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-eb16d0bcc9d34c32b0250f36deec54b3"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-b7bca49d45214de49640a79b09988c8e"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "anchors": [
+            {
+              "text": "Schedule 2 Regulation 4 Designation of market surveillance authorities for the purposes of Annex III",
+              "kind": "heading"
+            }
+          ]
+        },
+        {
+          "text": "The Irish National Accreditation Board shall carry out the assessment and monitoring referred to in Article 28(1) in relation to the notifying authorities designated under subparagraphs (a), (b) and (d) of paragraph (1).",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-d5104b6ba35546eb8ff522d7aea2ac8b"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T17:12:49Z",
+        "sha256": "0fb3ba5ddffa851f6df24dd77ae358cb23a4bb041c65775ef82b5cf89f041661",
+        "text_sha256": "0d69f416de56eb9eacd334b6d8dd91f7c6a1fcaba33e48b50a0f5144338468fe",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ie-act31-2026-s9",
+      "url": "https://www.irishstatutebook.ie/eli/2026/act/31/section/9/enacted/en/html",
+      "title": "Regulation of Artificial Intelligence Act 2026, section 9",
+      "publisher": "Irish Statute Book",
+      "type": "primary",
+      "language": "en",
+      "origin": "IE",
+      "published": "2026-07-21",
+      "legal_text": true,
+      "accessed": "2026-12-15",
+      "excerpts": [
+        {
+          "text": "coordinate the activities of relevant competent authorities to encourage consistent implementation and supervision of the Artificial Intelligence Regulation",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-2601e464f41b48b489c8ce79ea8bef0b"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "anchors": [
+            {
+              "text": "Functions of Office",
+              "kind": "heading"
+            }
+          ]
+        },
+        {
+          "text": "provide advice to the Minister on any matter related to its functions as the Minister may request",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-668bd18a29a14af784ba9a755ba9f3cb"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "anchors": [
+            {
+              "text": "Functions of Office",
+              "kind": "heading"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T17:12:48Z",
+        "sha256": "fd31dbe1cdc8bbfdd9c2fda47d2e5b92a17254aca827461a882d30c2ea1e3be4",
+        "text_sha256": "4e0f517c3229682193333fd8a57560b5535194c427caa9b0cdbd93e58422f9c4",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ie-act31-2026-s59",
+      "url": "https://www.irishstatutebook.ie/eli/2026/act/31/section/59/enacted/en/html",
+      "title": "Regulation of Artificial Intelligence Act 2026, section 59",
+      "publisher": "Irish Statute Book",
+      "type": "primary",
+      "language": "en",
+      "origin": "IE",
+      "published": "2026-07-21",
+      "legal_text": true,
+      "accessed": "2026-12-15",
+      "excerpts": [
+        {
+          "text": "Where a relevant market surveillance authority has proposed under subsection (3) that testing is required, it shall organise the testing requested in accordance with Article 77(3)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "anchors": [
+            {
+              "text": "Request by relevant fundamental rights public body to organise testing of a high-risk system",
+              "kind": "heading"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T17:12:50Z",
+        "sha256": "77b1b78f456d48be1ec903b415dc51467e5717dbc19a501656098a3b8c706542",
+        "text_sha256": "9dfa651f1cae48063c08c14172b3f140ee721ee96e68bb23c84cf079a49b41fa",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ie-digital-ireland-2030",
+      "url": "https://assets.gov.ie/static/documents/5e511b3a/National_Digital_and_AI_Strategy_2030.pdf",
+      "title": "Digital Ireland: National Digital and AI Strategy 2030",
+      "publisher": "Government of Ireland",
+      "type": "primary",
+      "language": "en",
+      "origin": "IE",
+      "published": "2026-02-18",
+      "accessed": "2026-12-15",
+      "excerpts": [
+        {
+          "text": "The AI Office will establish an AI Regulatory Sandbox, to provide a safe, supervised environment for innovators to test new digital and AI solutions in partnership with compliance experts.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-1f99fbce59794a46a52a0d5146c26a74"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T17:12:48Z",
+        "sha256": "69f09d2ec7f56fd708a05c14e6b8e8295c4682008695eaf83858ce1093ba107e",
+        "text_sha256": "056f9e65a2559125563b2363e2b364b50e4b8426745af3e4553bb17e8d92134a",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ie-dper-ai-guidelines-2025",
+      "url": "https://assets.gov.ie/static/documents/09fe3ad4/Guidelines_for_the_Responsible_Use_of_AI_in_the_Public_Service_20250918.pdf",
+      "title": "Guidelines for the Responsible Use of Artificial Intelligence in the Public Service",
+      "publisher": "Department of Public Expenditure, Infrastructure, Public Service Reform and Digitalisation",
+      "type": "primary",
+      "language": "en",
+      "origin": "IE",
+      "published": "2025-09-18",
+      "accessed": "2026-12-15",
+      "excerpts": [
+        {
+          "text": "The purpose of these Guidelines is to provide practical information and resources for all public servants and Government officials on how to design, develop, deploy and maintain AI solutions responsibly.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-7ac83917067f4604aeb2b57c60f2d6e5"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "anchors": [
+            {
+              "text": "Guidelines for the Responsible Use of Artificial Intelligence in the Public Service Department of Public Expenditure, Infrastructure, Public Service Reform and Digitalisation",
+              "kind": "heading"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T17:12:49Z",
+        "sha256": "c064ed658f89714c73d27db5c473ad257af2395312e421d841e971ff24f8fc82",
+        "text_sha256": "e0b2ea253f2fd53335a5c18598b5aa833e2397e4f9a79fcb10b8aeb9205a0323",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ie-ncsc-secure-ai-2026",
+      "url": "https://www.ncsc.gov.ie/pdfs/NCSC_Secure_AI_Adoption_2026.pdf",
+      "title": "Securing AI Adoption in the Public Sector: Cyber Security Guidelines for AI Deployments",
+      "publisher": "National Cyber Security Centre",
+      "type": "primary",
+      "language": "en",
+      "origin": "IE",
+      "accessed": "2026-12-15",
+      "excerpts": [
+        {
+          "text": "These guidelines are intended for public sector organisations in Ireland that are developing, procuring, deploying, or already operating AI",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-ee70630acc404d8b8ed7db1f644acdd1"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "NCSC-IE will continually assess the AI threat and capability landscape and will review its AI security guidance as the operational environment, feedback from public sector bodies, and regulatory context evolve.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-023cbd2370644daeba733df101837321"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T17:12:49Z",
+        "sha256": "b51404c6e77db27f3ad35eb9e5ab10096082bc8e44936162826098b6b7bc6d08",
+        "text_sha256": "43785c6a07287fdbbd1549750f23e34d351790f63afcabecf65f57426e6b4241",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ie-hiqa-ai-guidance-2026",
+      "url": "https://www.hiqa.ie/sites/default/files/2026-07/National-Guidance-for-the-Responsible-and-Safe-Use-of-Artificial-Intelligence-in-Health-and-Social-Care.pdf",
+      "title": "National Guidance for the Responsible and Safe Use of Artificial Intelligence in Health and Social Care Services",
+      "publisher": "Health Information and Quality Authority",
+      "type": "primary",
+      "language": "en",
+      "origin": "IE",
+      "accessed": "2026-12-15",
+      "excerpts": [
+        {
+          "text": "The guidance is intended for use by all services and organisations that provide health and social care in Ireland",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-42782d06de6a43338703f4816673bcac"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T17:12:50Z",
+        "sha256": "093d8d35b36143500c94b5bf71e208d3fd0015d2f95f62a8de490f139278f1ab",
+        "text_sha256": "5229931b9ee410d782a3e1a7d8f0da54428f587920d49ff30db9953e3f54c56e",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ie-dpc-ai-llm-2024",
+      "url": "https://www.dataprotection.ie/en/dpc-guidance/blogs/AI-LLMs-and-Data-Protection",
+      "title": "AI, Large Language Models and Data Protection",
+      "publisher": "Data Protection Commission",
+      "type": "primary",
+      "language": "en",
+      "origin": "IE",
+      "published": "2024-07-18",
+      "accessed": "2026-12-15",
+      "excerpts": [
+        {
+          "text": "If your organisation intends to create an AI product that uses personal data, if you intend to offer it to others or if you intend to repurpose an existing AI product for a new purpose, you need to assess your GDPR compliance obligations.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-c5179cf4be7a44ab8b102637b960d45c"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T17:13:05Z",
+        "sha256": "bf02b07e2a1bd8ab6b34c255c7b5d9d6619cd6fc618b7f7e5fc50335b719b19c",
+        "text_sha256": "9d1126a08e841a7f439c8195f52490e184aba4e09453f3662b1e8dd29d4379f8",
         "text_scheme": 1
       }
     }
