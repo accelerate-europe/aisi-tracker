@@ -6256,12 +6256,13 @@
           "id": "related_bodies-d1592b40ae4855c7a79b78d30199ea92"
         },
         {
-          "name": "Commissariat du gouvernement à la protection des données auprès de l'État",
-          "name_en": "Government Commissioner for Data Protection with the State",
+          "name": "Commissariat du Gouvernement à la souveraineté des données",
+          "name_en": "Office of the Government Commissioner for Data Sovereignty",
           "counts_as_aisi": false,
           "source_ids": [
             "lu-bill8476-authority-allocations",
-            "eu-ai-act-authorities-2026"
+            "eu-ai-act-authorities-2026",
+            "lu-bill8476-conseil-etat-avis-2026"
           ],
           "authority_roles": [
             "notifying"
@@ -6396,6 +6397,10 @@
           {
             "date": "2026-11-10",
             "scope": "News search from 17 October 2026 in English, French, German and Luxembourgish, with the digitalisation ministry's page (newest 22 October). No qualifying item was found. The minister's research and innovation visit to the UK on 22 October mentions safe and trustworthy AI but no evaluator mandate, developer agreement or model access. No adoption of AI Act bill 8476 or national institute was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-15",
+            "scope": "Re-check of the record against the saved copies of its sources, with searches by the names of the bodies and acts it names (17 November 2026). Applied: the new name of the government commissioner's office, renamed by the law of 19 December 2025. Partial check; the last full-check date is unchanged."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -6441,7 +6446,27 @@
         ],
         "governance_note": "The government describes the proposed AI Act implementation arrangements under bill 8476; the draft remains distinct from enacted authority designation.",
         "why_none": "We found no body in Luxembourg tasked with testing advanced AI models. What we did find: a regulatory sandbox run by the National Commission for Data Protection, which is due to take on new tasks under the EU AI Act, and draft law 8476 (which proposes the national regulators for the Act).",
-        "log": []
+        "log": [],
+        "passes": [
+          {
+            "date": "2026-11-17",
+            "languages": [
+              "fr",
+              "de",
+              "en"
+            ],
+            "places": [
+              "the Chamber of Deputies' files",
+              "the government's sites",
+              "the official journal",
+              "web search"
+            ],
+            "fields": [
+              "status",
+              "related_bodies"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "lu-gouv-ai-act-2026",
@@ -6452,7 +6477,8 @@
         "lu-paperjam-ai-factory",
         "ai-act-tracker",
         "eu-ai-act-authorities-2026",
-        "fr-elysee-paris-call-2026"
+        "fr-elysee-paris-call-2026",
+        "lu-bill8476-conseil-etat-avis-2026"
       ],
       "region": {
         "id": "150",
@@ -13608,14 +13634,16 @@
       "name": "Armenia",
       "kind": "state",
       "institute_id": null,
-      "summary": "No qualifying institute identified. The Ministry of High-Tech Industry's Virtual Institute of AI is a platform for researchers, start-ups and companies, with no evaluation mandate described.",
+      "summary": "No qualifying institute identified. The Virtual Institute of AI of the Ministry of High-Tech Industry and Artificial Intelligence is a platform for researchers, start-ups and companies, with no evaluation mandate described.",
       "related_bodies": [
         {
           "name": "Virtual Institute of AI",
-          "role": "It links researchers and start-ups to mentoring, funding and cloud support as a Ministry of High-Tech Industry platform. No model-evaluation mandate was described.",
+          "role": "It links researchers and start-ups to mentoring, high-performance computing and shared data storage as a platform of the Ministry of High-Tech Industry and Artificial Intelligence. No model-evaluation mandate was described.",
           "counts_as_aisi": false,
           "source_ids": [
-            "am-eu4digital-primary-proposal"
+            "am-eu4digital-primary-proposal",
+            "am-law-ho-413-n-2026",
+            "am-r4-ai-institute-homepage"
           ],
           "kind": "other",
           "id": "related_bodies-3d8ea1b564b95a1193712516f4512ac0"
@@ -13644,6 +13672,10 @@
           {
             "date": "2026-10-17",
             "scope": "English searches for a national AI safety, security or evaluation institute, commitment, proposal or study. English search and the ministry's Virtual Institute page describe computational-resource support, research collaboration and ethical leadership. Neither retrieved primary page establishes an institute, or commitment to one, to evaluate advanced models for severe risks. The additional ministry-branded AI website, ai.gov.am/en, carries the generic page title Ministry of the Republic of Armenia; it is recorded as am-r4-ai-institute-homepage. Partial check only; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-15",
+            "scope": "Re-check of the record against the saved copies of its sources, with searches by the names of the bodies and acts it names (17 November 2026). Applied: the ministry's new name under law HO-413-N; the Virtual Institute's role lists what its own site offers, without funding, which no saved copy carries. Partial check; the last full-check date is unchanged."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -13672,12 +13704,32 @@
           "am-eu4digital-primary-proposal"
         ],
         "governance_note": "The ministry describes its Virtual Institute of AI as a research and innovation platform, with no qualifying evaluation remit in the retrieved account.",
-        "why_none": "We found no Armenian body tasked with testing advanced AI models. What we did find: the Ministry of High-Tech Industry's Virtual Institute of Artificial Intelligence initiative (meant as an open platform for innovation) and 2026 pilot programme to give innovators and researchers access to high-performance computing."
+        "why_none": "We found no Armenian body tasked with testing advanced AI models. What we did find: the Virtual Institute of Artificial Intelligence initiative of the Ministry of High-Tech Industry and Artificial Intelligence (meant as an open platform for innovation) and 2026 pilot programme to give innovators and researchers access to high-performance computing.",
+        "passes": [
+          {
+            "date": "2026-11-17",
+            "languages": [
+              "hy",
+              "en"
+            ],
+            "places": [
+              "the legal information system ARLIS",
+              "the ministry's sites",
+              "the government's site",
+              "web search"
+            ],
+            "fields": [
+              "status",
+              "related_bodies"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "am-eu4digital-primary-proposal",
         "am-eu4digital",
-        "am-r4-ai-institute-homepage"
+        "am-r4-ai-institute-homepage",
+        "am-law-ho-413-n-2026"
       ],
       "region": {
         "id": "142",
@@ -13710,13 +13762,14 @@
       "name": "Azerbaijan",
       "kind": "state",
       "institute_id": null,
-      "summary": "No qualifying institute identified. The 2025-2028 AI strategy tasks the special communications and information security service with analysing information-security risks of AI in state bodies, not evaluating AI models.",
+      "summary": "No qualifying institute identified. The presidential order approving the 2025-2028 AI strategy tasks the special communications and information security service with analysing information-security risks of AI in state bodies, not evaluating AI models.",
       "related_bodies": [
         {
           "name": "State Service for Special Communications and Information Security",
-          "role": "It is tasked by the AI strategy with analysing information-security risks of AI in state bodies; this is not model evaluation.",
+          "role": "It is tasked by the presidential order approving the 2025-2028 AI strategy with analysing information-security risks of AI in state bodies; this is not model evaluation.",
           "counts_as_aisi": false,
           "source_ids": [
+            "az-techaz-primary-proposal",
             "az-techaz"
           ],
           "kind": "other",
@@ -13746,6 +13799,10 @@
           {
             "date": "2026-10-17",
             "scope": "English searches for a national AI safety, security or evaluation institute, commitment, proposal or study. English search did not identify a qualifying institute, commitment, proposal or institute-specific study. The presidential strategy order assigns information-security risk analysis for AI use in state bodies; it does not designate an institute for the safety of advanced models. Partial check only; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-15",
+            "scope": "Re-check of the record against the saved copies of its sources, with searches by the names of the bodies and acts it names (17 November 2026). Applied: the security service's task is attributed to the presidential order of 19 March 2025 approving the strategy, which is now cited first. Partial check; the last full-check date is unchanged."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -13772,7 +13829,27 @@
           "az-techaz-primary-proposal"
         ],
         "governance_note": "The primary strategy account assigns AI information-security risk analysis in state bodies; that remit does not establish evaluation of the safety of advanced models.",
-        "why_none": "We found no Azerbaijani body tasked with testing advanced AI models. What we did find: an Artificial Intelligence Strategy for 2025 to 2028 (approved by the President, March 2025) and a presidential task for the State Service for Special Communications and Information Security to analyse information security risks where state bodies use AI."
+        "why_none": "We found no Azerbaijani body tasked with testing advanced AI models. What we did find: an Artificial Intelligence Strategy for 2025 to 2028 (approved by the President, March 2025) and a presidential task for the State Service for Special Communications and Information Security to analyse information security risks where state bodies use AI.",
+        "passes": [
+          {
+            "date": "2026-11-17",
+            "languages": [
+              "az",
+              "ru",
+              "en"
+            ],
+            "places": [
+              "the President's site",
+              "the digital ministry's site",
+              "the security service's site",
+              "web search"
+            ],
+            "fields": [
+              "status",
+              "related_bodies"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "az-techaz-primary-proposal",
@@ -74078,7 +74155,34 @@
         "text_scheme": 1
       },
       "instrument_status_checked": "2026-11-08",
-      "access_note": "Order No. 530 of 19 March 2025. Its status was confirmed in the Ministry of Justice's register of legal acts, e-qanun.az (https://e-qanun.az/framework/59218), on 8 November 2026: Qüvvədədir (in force), with no later versions."
+      "access_note": "Order No. 530 of 19 March 2025. Its status was confirmed in the Ministry of Justice's register of legal acts, e-qanun.az (https://e-qanun.az/framework/59218), on 8 November 2026: Qüvvədədir (in force), with no later versions.",
+      "excerpts": [
+        {
+          "text": "Государственной службе специальной связи и информационной безопасности Азербайджанской Республики провести анализ рисков информационной безопасности в сферах применения искусственного интеллекта в государственных органах (структурах)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AZ"
+              },
+              "summary"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a0ab98032aaa598eb83e904f3b012d82"
+              },
+              "role"
+            ]
+          ],
+          "gloss": "The State Service for Special Communications and Information Security of the Republic of Azerbaijan is to analyse information-security risks in the areas where AI is applied in state bodies (structures)",
+          "accessed": "2026-12-15"
+        }
+      ]
     },
     {
       "id": "bd-fe-2026-primary-proposal",
@@ -89156,6 +89260,44 @@
       }
     },
     {
+      "id": "lu-bill8476-conseil-etat-avis-2026",
+      "url": "https://wdocs-pub.chd.lu/docs/Dossiers_parlementaires/8476/20260710_Avis_2.pdf",
+      "title": "Avis du Conseil d’État (10 juillet 2026), N° CE : 62.024, N° dossier parl. : 8476",
+      "title_en": "Opinion of the Council of State (10 July 2026), No. CE 62.024, parliamentary file No. 8476",
+      "publisher": "Conseil d'État, published by the Chambre des Députés",
+      "type": "primary",
+      "published": "2026-07-10",
+      "accessed": "2026-12-15",
+      "language": "fr",
+      "origin": "LU",
+      "excerpts": [
+        {
+          "text": "depuis la loi du 19 décembre 2025 portant création du Commissariat du Gouvernement à la souveraineté des données, le Commissariat du gouvernement à la protection des données auprès de l’État a été renommé en Commissariat du Gouvernement à la souveraineté des données",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LU"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-dc3fc564a1f55aaab0380fab1e66419f"
+              },
+              "name"
+            ]
+          ],
+          "gloss": "since the law of 19 December 2025 creating the Commissariat du Gouvernement à la souveraineté des données, the Commissariat du gouvernement à la protection des données auprès de l’État has been renamed Commissariat du Gouvernement à la souveraineté des données",
+          "accessed": "2026-12-15"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T06:07:13Z",
+        "sha256": "6a58e1ad865cc9a9b8682403589d6f0c109623982723faf9aa22540e755dfc91",
+        "text_sha256": "64b035d3114c9489fc04aa7417b1fa9557249373e728b7ec032ff558a2553252",
+        "text_scheme": 1
+      }
+    },
+    {
       "id": "fr-dge-ai-governance-plan-2025",
       "url": "https://www.entreprises.gouv.fr/priorites-et-actions/transition-numerique/soutenir-le-developpement-de-lia-au-service-de-0",
       "title": "Les autorités compétentes pour la mise en œuvre du règlement européen sur l’intelligence artificielle",
@@ -100508,6 +100650,112 @@
         "retrieved": "2026-10-17T18:52:45Z",
         "sha256": "7907b3fca4a3323fc265fefb9b34811f0acbae6db8621355f1cc9537959582fe",
         "text_sha256": "720de1e5a8cd995c58134aa611415ef2869d6da43f30508a41e33b026d9874e6",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Mentorship Accelerate your growth by connecting with experienced AI professionals.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AM"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-3d8ea1b564b95a1193712516f4512ac0"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "Data Storage Gain access to robust, shared data storage solutions.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AM"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-3d8ea1b564b95a1193712516f4512ac0"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "High-Performance Computing",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AM"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-3d8ea1b564b95a1193712516f4512ac0"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "am-law-ho-413-n-2026",
+      "url": "https://arlis.am/en/acts/230376/print/act_changes",
+      "title": "ՀՀ ՕՐԵՆՔԸ «ԿԱՌԱՎԱՐՈՒԹՅԱՆ ԿԱՌՈՒՑՎԱԾՔԻ ԵՎ ԳՈՐԾՈՒՆԵՈՒԹՅԱՆ ՄԱՍԻՆ» ՕՐԵՆՔՈՒՄ ՓՈՓՈԽՈՒԹՅՈՒՆՆԵՐ ԿԱՏԱՐԵԼՈՒ ՄԱՍԻՆ",
+      "title_en": "Law of the Republic of Armenia on making amendments to the Law on the Structure and Activity of the Government",
+      "publisher": "Armenian Legal Information System (ARLIS)",
+      "type": "primary",
+      "published": "2026-08-31",
+      "accessed": "2026-12-15",
+      "language": "hy",
+      "origin": "AM",
+      "excerpts": [
+        {
+          "text": "բարձր տեխնոլոգիական արդյունաբերության նախարարությունն անվանափոխել բարձր տեխնոլոգիական արդյունաբերության և արհեստական բանականության նախարարության",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AM"
+              },
+              "summary"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AM"
+              },
+              "check",
+              "why_none"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AM"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-3d8ea1b564b95a1193712516f4512ac0"
+              },
+              "role"
+            ]
+          ],
+          "gloss": "rename the Ministry of High-Tech Industry the Ministry of High-Tech Industry and Artificial Intelligence",
+          "accessed": "2026-12-15"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T06:07:13Z",
+        "sha256": "22cc2a8db3376facdacf21ad8f768260050adb615ac355a68785a3cc428574d2",
+        "text_sha256": "8f6a6ab949787fd49c18332e6b1febe753d0410459b2d0325cecb1bed08b6e64",
         "text_scheme": 1
       }
     },
