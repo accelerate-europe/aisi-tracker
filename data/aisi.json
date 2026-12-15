@@ -4840,13 +4840,15 @@
               {
                 "id": "bodies-7fdad23d61b044e59a8652ce3f7b9134",
                 "name": "Osservatorio sull'adozione di sistemi di intelligenza artificiale nel mondo del lavoro",
-                "name_en": "Observatory on the Adoption of AI Systems in the World of Work"
+                "name_en": "Observatory on the Adoption of AI Systems in the World of Work",
+                "note": "The observatory's remit is the use of AI in the world of work."
               }
             ],
-            "note": "The observatory's remit is the use of AI in the world of work.",
             "source_ids": [
-              "it-dm173-2025"
-            ]
+              "it-dm173-2025",
+              "it-gu-law132-2025-art19"
+            ],
+            "note": "The national AI strategy is prepared and updated by the Prime Minister's Office's structure for technological innovation and digital transition, in agreement with the national AI authorities."
           },
           {
             "code": "incident_response",
@@ -4880,14 +4882,16 @@
                 "body_id": "related_bodies-86ccb972e5f052fb83f1cd9a4847f890",
                 "name": "Agenzia per l'Italia digitale (AgID)",
                 "name_en": "Agency for Digital Italy (AgID)",
-                "short": "AgID"
+                "short": "AgID",
+                "note": "Is to set the rules for access to the Italian AI sandbox, its management and its operation by a decree adopted jointly with ACN."
               },
               {
                 "id": "bodies-3dd278c3828043a5bc8b1380f56ac25d",
                 "body_id": "related_bodies-d0f364f988eb57f3ae4326d78d0df766",
                 "name": "Agenzia per la cybersicurezza nazionale (ACN)",
                 "name_en": "National Cybersecurity Agency (ACN)",
-                "short": "ACN"
+                "short": "ACN",
+                "note": "Is to set the rules for access to the Italian AI sandbox, its management and its operation by a decree adopted jointly with AgID."
               },
               {
                 "id": "bodies-28b2853c36404567b2c8d6de7b081b04",
@@ -4912,7 +4916,8 @@
             "source_ids": [
               "it-gu-law132-2025-art20",
               "it-dlgs179-2026-art30",
-              "it-dl34-2019-art36"
+              "it-dl34-2019-art36",
+              "it-dlgs179-2026-art26"
             ]
           }
         ]
@@ -151125,6 +151130,10 @@
               {
                 "code": "policy_advice"
               },
+              "bodies",
+              {
+                "id": "bodies-7fdad23d61b044e59a8652ce3f7b9134"
+              },
               "note"
             ]
           ],
@@ -153983,6 +153992,106 @@
         "retrieved": "2026-12-15T18:46:34Z",
         "sha256": "ef6e0acf11094765ab012981b893e5990b484c97db1b73fd45bef0091c7cbf19",
         "text_sha256": "ed17c58e2444dcf85c76b165af259b973025db140ae64522de5e8e19a35e0410",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "it-gu-law132-2025-art19",
+      "url": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticolo?art.codiceRedazionale=25G00143&art.dataPubblicazioneGazzetta=2025-09-25&art.flagTipoArticolo=0&art.idArticolo=19&art.idGruppo=3&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.progressivo=0&art.versione=1",
+      "title": "Legge 23 settembre 2025, n. 132, articolo 19",
+      "title_en": "Law No. 132 of 23 September 2025, Article 19",
+      "publisher": "Istituto Poligrafico e Zecca dello Stato (Gazzetta Ufficiale)",
+      "type": "primary",
+      "published": "2025-09-25",
+      "language": "it",
+      "origin": "IT",
+      "legal_text": true,
+      "accessed": "2026-12-15",
+      "excerpts": [
+        {
+          "text": "La strategia nazionale per l'intelligenza artificiale e' predisposta e aggiornata dalla struttura della Presidenza del Consiglio dei ministri competente in materia di innovazione tecnologica e transizione digitale, d'intesa con le Autorita' nazionali per l'intelligenza artificiale",
+          "gloss": "The national strategy for artificial intelligence is prepared and updated by the structure of the Presidency of the Council of Ministers competent for technological innovation and digital transition, in agreement with the national AI authorities",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T16:18:56Z",
+        "sha256": "75c64e977ecdd2b6b41d5c0b1c8154defdacf917411a298d837189d8ba1ae3af",
+        "text_sha256": "0479f526aa8a6c11ce33d298723d36ead8cd911beddefb9b078be2e19b203e91",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "it-dlgs179-2026-art26",
+      "url": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticolo?art.codiceRedazionale=26G00200&art.dataPubblicazioneGazzetta=2026-10-08&art.flagTipoArticolo=0&art.idArticolo=26&art.idGruppo=7&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.progressivo=0&art.versione=1",
+      "title": "Decreto legislativo 7 ottobre 2026, n. 179, art. 26",
+      "title_en": "Legislative Decree No. 179 of 7 October 2026, Article 26",
+      "publisher": "Istituto Poligrafico e Zecca dello Stato (Gazzetta Ufficiale)",
+      "type": "primary",
+      "published": "2026-10-08",
+      "language": "it",
+      "origin": "IT",
+      "legal_text": true,
+      "accessed": "2026-12-15",
+      "excerpts": [
+        {
+          "text": "Le modalita' di accesso, di gestione e di funzionamento dello Spazio di sperimentazione italiano, di cui al primo periodo, sono stabilite con decreto adottato in forma congiunta dai direttori generali dell'AgID e dell'ACN",
+          "gloss": "The arrangements for access to, management of and operation of the Italian sandbox referred to in the first sentence are set by a decree adopted jointly by the directors-general of AgID and ACN",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-718b479c641940eca7980fdca7f095a1"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-3dd278c3828043a5bc8b1380f56ac25d"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T16:18:55Z",
+        "sha256": "fc612fbbbd45c4cefb920c3e41b893765c5431c6c1060915002d905a2eeea5ae",
+        "text_sha256": "4bb7b8db19b1f81bf9b4925a6290b083c2d2b92e844cfc8806dc9f6a044dce7b",
         "text_scheme": 1
       }
     }
