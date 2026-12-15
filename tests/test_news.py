@@ -1091,3 +1091,26 @@ def test_an_agreement_line_cites_the_field_it_shows():
                         agreement("unscoped", date="2025-01", counterparty_type="developer", news="A line.", citations={"news": ["n"], "date": ["d"]})]
     lines = display.agreement_partners(gb, {})["developers"][0]["lines"]
     assert [(line["text"], line["cited"]) for line in lines] == [("Access.", ["s", "d"]), ("A line.", ["n", "d"])]
+
+
+def test_same_day_steps_sharing_a_source_are_one_step():
+    state = {"timeline": [event("work", "2026-08-31", "launched", source_ids=["a"], citations={"short": ["c"]}),
+                          event("set", "2026-08-31", "designated", source_ids=["a", "b"], by="Ministries", citations={"short": ["a"]}),
+                          event("other", "2026-08-31", "named", source_ids=["z"])]}
+    steps = display.setup_steps(state, union)
+    assert [(s["id"], s["event"], s["also"]) for s in steps] == [("set", "designated", ["work"]), ("other", "named", [])]
+    assert steps[0]["cited"] == ["a", "c"] and steps[0]["by"] == "Ministries"  # the designation leads, though authored second
+
+
+def test_a_source_that_bridges_two_same_day_steps_makes_them_one():
+    state = {"timeline": [event("one", "2026-08-31", "designated", source_ids=["a"]), event("two", "2026-08-31", "designated", source_ids=["b"]),
+                          event("bridge", "2026-08-31", "launched", source_ids=["a", "b"])]}
+    assert [(s["id"], sorted(s["also"])) for s in display.setup_steps(state, union)] == [("one", ["bridge", "two"])]
+    apart = {"timeline": [event("one", "2026-08-31", "designated", source_ids=["a"]), event("two", "2026-08-31", "designated", source_ids=["b"])]}
+    assert [s["id"] for s in display.setup_steps(apart, union)] == ["one", "two"]
+
+
+def test_a_merged_step_keeps_its_leading_events_actor_or_none():
+    state = {"timeline": [event("set", "2026-08-31", "designated", source_ids=["a"]), event("work", "2026-08-31", "launched", source_ids=["a"], by="Minister")]}
+    (step,) = display.setup_steps(state, union)
+    assert step["id"] == "set" and "by" not in step

@@ -339,3 +339,23 @@ def test_sitemap_names_state_pages_only_when_listed(monkeypatch, public):
     assert all(agent_files.is_state_page(path) for path in ("state/index.html", "state/", "state", "state/gb.html"))
     assert not any(agent_files.is_state_page(path) for path in ("", "index.html", "method.html", "state/palette.json", "api/v1/"))
     assert agent_files.PUBLIC_URL + "method.html" in sitemap
+
+
+def test_a_section_link_reads_as_its_heading(built_state):
+    dist, data, path = built_state
+    row = '<nav class="state-nav"><span class="group-links"><a href="#funding">{}</a></span></nav><section id="funding"><h2 id="funding-h">Funding and staff</h2></section>'
+    page = path.read_text(encoding="utf-8")
+    path.write_text(page.replace("</main>", row.format("Funding and staff") + "</main>", 1), encoding="utf-8")
+    assert not any("section link" in e for e in check_page.check_state_pages(dist, data))
+    path.write_text(page.replace("</main>", row.format("Funding") + "</main>", 1), encoding="utf-8")
+    assert any("section link 'Funding' must read as its section's heading 'Funding and staff'" in e for e in check_page.check_state_pages(dist, data))
+
+
+@pytest.mark.parametrize("extra, fault", [('<details><summary>Quote</summary></details>', None), ('<details><summary>Quotation</summary></details>', "fold label 'Quotation'"),
+                                          ('<time datetime="2026-08-31">31 Aug 2026</time>', None), ('<time datetime="2026-08-31">Aug 2026</time>', "date 'Aug 2026'"),
+                                          ('<time datetime="2026-08">Aug 2026</time>', None), ('<time datetime="2026">31 Aug 2026</time>', "date '31 Aug 2026'")])
+def test_folds_and_dates_keep_one_form(built_state, extra, fault):
+    dist, data, path = built_state
+    path.write_text(path.read_text(encoding="utf-8").replace("</main>", extra + "</main>", 1), encoding="utf-8")
+    found = [e for e in check_page.check_state_pages(dist, data) if "fold label" in e or "does not give its datetime" in e]
+    assert (found == []) if fault is None else any(fault in e for e in found)

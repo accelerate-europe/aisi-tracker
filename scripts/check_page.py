@@ -15462,6 +15462,13 @@ def state_page_listing_errors(dist: Path, data: dict, public: bool) -> list[str]
     return errors[:20]
 
 
+# The fold labels a state's page may use, each in one form; a new one is added here, never by a variant spelling.
+STATE_FOLD_LABELS = re.compile(r"Quote|Source statement|Note on this record|\d+ more sources? on record|\d+ more (?:AI Act|other) bod(?:y|ies)"
+                               r"|\d+ earlier(?: search(?:es)?)?")
+# A date in the form of its precision: day "7 Jul 2026", month "Jul 2026", year "2026".
+DATE_FORMS = {10: re.compile(r"[1-9]\d? [A-Z][a-z]{2} \d{4}"), 7: re.compile(r"[A-Z][a-z]{2} \d{4}"), 4: re.compile(r"\d{4}")}
+
+
 def check_state_pages(dist: Path, data: dict) -> list[str]:
     """Every published jurisdiction has a complete, linked static page, within its byte budget."""
     dist = dist.resolve()
@@ -15589,6 +15596,21 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
                 problem(f"expected one status line under the h1 that opens with {label!r}")
             elif fault := status_line_fault(lines[0], record, data["dataset"]["status_definitions"], "the status line under the h1"):
                 problem(fault)
+        # One form per pattern (owner, 15 Dec 2026, "consistency generally"): a fold's label comes from STATE_FOLD_LABELS, and a
+        # date shows exactly the precision its datetime gives, which is its source's.
+        for summary in soup.select("main summary"):
+            if not STATE_FOLD_LABELS.fullmatch(said := " ".join(summary.get_text().split())):
+                problem(f"fold label {said!r} is not one of the page's forms")
+        for stamp_node in soup.select("main time[datetime]"):
+            stamp, said = stamp_node["datetime"], " ".join(stamp_node.get_text().split())
+            if not DATE_FORMS.get(len(stamp), re.compile("(?!)")).fullmatch(said):
+                problem(f"date {said!r} does not give its datetime {stamp!r} at that precision")
+        # A link in the section row reads as the heading it jumps to (owner, 15 Dec 2026).
+        for link in soup.select("nav.state-nav .group-links a[href^='#']"):
+            heading = soup.select_one(f"#{link['href'][1:]} > h2")
+            said, named = " ".join(link.get_text().split()), " ".join(heading.get_text().split()) if heading else None
+            if said != named:
+                problem(f"section link {said!r} must read as its section's heading {named!r}")
         # Heading order: the h1 comes first and no level is skipped going down (screen readers navigate by it).
         levels = [int(h.name[1]) for h in soup.find_all(re.compile(r"^h[1-6]$"))]
         if levels[:1] != [1] or any(b - a > 1 for a, b in zip(levels, levels[1:])):

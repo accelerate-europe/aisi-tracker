@@ -93,7 +93,7 @@
  * Funding names lines: start at the inset of the row names and keep a gap under the last row (owner, 9 Dec 2026); use the shared inline-links style so links keep their text hit boxes; wrapped and consecutive names lines keep the same normal meta leading (Rhythm; Funding charts; check_page check_funding_large_text).
  * Periods: annual units appear once; retain fiscal/date context without repeating the unit.
  * Check lines (owner, 14 Dec 2026, replacing the ruling of 13 Dec): one wording wherever a record's check date shows (How we checked, a state page's head, a card footer): "Last full check: {date}", and "Multi-state search: {date}" for a record covered by a search across many states. The label is a term whose tip says what the date is: the day the check was completed where a full check is recorded, otherwise the day by which it was completed. The next check is never said to the reader. Every date in the block follows Dates below, with the search languages and full stops retained (check_page check_how_we_checked).
- * State pages (owner, 13 Dec 2026): unlisted in 1.6.0 (owner, 14 Dec 2026): while agent_files.STATE_PAGES_LISTED is off, this page links to no state page (no page link on a card, in the map record or from a table row; a state without a card is plain text in the table), and what other principles say of those links holds once the flag is on. One column and one order at every width. The head holds the status, whose word is a defined term, and the key facts; facts not published are named together in one row. A row that does not apply and a section with nothing in it are not drawn (cards keep theirs). Sections give every function, funding record, development and publication in full, without a "more" fold, and the key facts repeat no entry a section gives. Section order (owner, 15 Dec 2026): an established institute's page runs What it does, How it was set up, Funding and staff, Outputs, Place in the EU framework, Partners and networks, News, Sources, Cite; where no institute is set up yet, Steps so far comes first and the announced partners are a key fact; a state with none identified runs Why none is recorded, Related bodies, AISI functions (who covers them), News. The set-up steps are one dated list on a line at every width, each with its sources, with neutral dots. An agreement stands under Partners and networks and not in News. Partners are name chips by group; a chip opens its one line under the group, one at a time; without the script and in print every line shows and no chip does. Place in the EU framework is on EU member states' pages only. It gives the state's authorities first, then the institute's own role, where it sits and its dated direct links with the AI Office, each only where a source gives it; outside the EU the same place holds Place in the national AI framework where held. A board stands in the head, a publication rule as one line above Outputs, who took a step as By: under it, and the next dated step last under Steps so far. A record's note on how its source was read opens on request. A state without an institute says why none is recorded: its written reason, or its closest body with why it is not counted, or else one generated sentence that runs on into the finding in one form ("We found no … . What we did find: …"; owner, 14 Dec 2026); then what the tracker counts, with a link to the full definition. Sources opens with the check line, without a heading. A state without a card leads back to its row in the table of all states. The index of the state pages (in their folder, listed and unlisted with them) names every state under its status, in the order of the status definitions and by name within one, each with its status mark; no state page and no other page links to it while the pages are unlisted.
+ * State pages (owner, 13 Dec 2026): unlisted in 1.6.0 (owner, 14 Dec 2026): while agent_files.STATE_PAGES_LISTED is off, this page links to no state page (no page link on a card, in the map record or from a table row; a state without a card is plain text in the table), and what other principles say of those links holds once the flag is on. One column and one order at every width. The head holds the status, whose word is a defined term, and the key facts; facts not published are named together in one row. A row that does not apply and a section with nothing in it are not drawn (cards keep theirs). Sections give every function, funding record, development and publication in full, without a "more" fold, and the key facts repeat no entry a section gives. Section order (owner, 15 Dec 2026): an established institute's page runs What it does, How it was set up, Funding and staff, Outputs, Place in the EU framework, Partners and networks, News, Sources, Cite; where no institute is set up yet, Steps so far comes first and the announced partners are a key fact; a state with none identified runs Why none is recorded, Related bodies, AISI functions (who covers them), News. The set-up steps are one dated list on a line at every width, each with its sources, with neutral dots. An agreement stands under Partners and networks and not in News. Partners are name chips by group; a chip opens its one line under the group, one at a time; without the script and in print every line shows and no chip does. Place in the EU framework is on EU member states' pages only. It gives the state's authorities first, then the institute's own role, where it sits and its dated direct links with the AI Office, each only where a source gives it; outside the EU the same place holds Place in the national AI framework where held. A board stands in the head, a publication rule as one line above Outputs, who took a step as By: under it, and the next dated step last under Steps so far. A record's note on how its source was read opens on request. A state without an institute says why none is recorded: its written reason, or its closest body with why it is not counted, or else one generated sentence that runs on into the finding in one form ("We found no … . What we did find: …"; owner, 14 Dec 2026); then what the tracker counts, with a link to the full definition. Sources opens with the check line, without a heading. A state without a card leads back to its row in the table of all states. The index of the state pages (in their folder, listed and unlisted with them) names every state under its status, in the order of the status definitions and by name within one, each with its status mark; no state page and no other page links to it while the pages are unlisted. Section row (owner, 15 Dec 2026): each link reads as its section's heading; with the script the row is one line at every width, its links scrolling sideways under a fade, the section being read marked and kept in view, and on a phone the h1 alone names the state; its measured height sets where a heading lands after a jump; without the script it is a wrapped list at the top that does not stick. Same-day set-up steps from one source are one step (display.setup_steps); a related amount reads once, its figure with the source's sentence as caption; a fold's label and a date's form each have one form, checked by check_page (STATE_FOLD_LABELS, DATE_FORMS).
  * One-off Budget cells: the sum, its term and its year each take a line of their own under "No yearly figure", so no line ends in a separator.
  * Dates: day Mon year, Mon year or year, preserving source precision; tabular numerals for dates and figures; a date never breaks across lines.
  * Rhythm: tighter meta leading; line gap < row gap < header gap < card gap < section gap; folds follow content at the row gap; a repeated component keeps the same spacing in every section (an inline mark's or chip strip's outer margin belongs to the context that places it). Text that may wrap never sets its own height: an inline control or link in a line takes its hit area from the absolute ::before layer, never from min-height, padding or a flex gap on itself, so a wrapped line keeps the block's line spacing.
@@ -2157,6 +2157,31 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var shown = c === chip && open; c.setAttribute("aria-expanded", String(shown)); $(c.getAttribute("aria-controls")).classList.toggle("open", shown);
     });
   });
+  // A state page's section row: its height in one variable (--state-nav-h) that places a heading just under it, and the
+  // section being read marked and kept in view in the row, which scrolls sideways (owner, 15 Dec 2026).
+  (function stateRow() {
+    var nav = document.querySelector(".state-nav"), strip = nav && nav.querySelector(".group-links");
+    if (!strip || typeof PRERENDERING !== "undefined" && PRERENDERING) return;
+    var links = [].slice.call(strip.querySelectorAll("a")), targets = links.map(function (a) { return $(a.getAttribute("href").slice(1)); }), frame = 0, shown = -1;
+    function measure() { document.documentElement.style.setProperty("--state-nav-h", nav.offsetHeight + "px"); }
+    function spy() {
+      frame = 0;
+      var y = nav.getBoundingClientRect().bottom + 24, cur = -1;
+      targets.forEach(function (t, n) { if (t && t.getBoundingClientRect().top <= y) cur = n; });
+      if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = links.length - 1; // a short last section never reaches the row
+      if (cur === shown) return;
+      shown = cur;
+      links.forEach(function (a, n) { a.classList.toggle("active", n === cur); if (n === cur) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current"); });
+      if (cur < 0) { strip.scrollLeft = 0; return; }
+      var r = links[cur].getBoundingClientRect(), box = strip.getBoundingClientRect();
+      var fade = parseFloat(getComputedStyle(document.documentElement).fontSize) * 1.5; // the mask's --sp-6, always on, with the row's end padding as wide
+      if (r.left < box.left || r.right > box.right - fade) strip.scrollLeft += (r.left + r.right - box.left - (box.right - fade)) / 2; // centred in the part clear of the fade
+    }
+    function later() { if (!frame) frame = requestAnimationFrame(spy); }
+    measure(); spy();
+    window.addEventListener("scroll", later, { passive: true });
+    window.addEventListener("resize", function () { measure(); shown = -1; later(); }); // a narrower row may have moved the marked link out of view
+  })();
   // Display names omit status suffixes and disambiguate shared names with the country. State-first identities use the base name. Tight places use the recorded short form, with the full name on hover.
   // shared-script:end
   var DISPLAY_NAME = {}, INSTITUTE_NAMES = {};
@@ -2727,7 +2752,14 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     // Opened records (owner, 9 Dec 2026): the value, then one line of period, date and qualifiers with the citations at its end.
     var parts = recordMetadata(item), qualifiers = el("span", "small budget-qualifiers qualifiers"); qualifiers.appendChild(separated(noRateNote(item.currency).concat(item.display.native_qualifiers.map(pageCurrency)).concat(parts.qualifiers))); qualifiers.appendChild(cite(withRateCitations(nativeFundingCitations(item), item, item.display.native_value).concat(fieldCitations(item, ["as_of", "confidence"])))); native.appendChild(qualifiers); record.appendChild(native);
     var description = publishedFunding(item);
-    if (!item.display.generated_description && item.description && description !== item.display.native_value) {
+    // On a state's page a related amount's sentence is its caption, shown beneath the figure without the amount it opens with,
+    // so the amount reads once and the sentence's steps (such as a vote) sit beside the commitment label (owner, 15 Dec 2026).
+    // Only a plain link word may follow the amount; a hedge ("nearly", "or more") or a bracketed second figure keeps the sentence whole, under Source statement.
+    var lead = description.match(new RegExp("^" + item.currency + " \\d[\\d.,]*(?:m|bn|k)? (?=(?:for|from|over|in|to|adopted|proposed|announced|allocated) )"));
+    if (STATE_PAGES && item.coverage === "not_institute_specific" && !item.display.generated_description && item.description && lead) {
+      var rest = description.slice(lead[0].length), caption = el("p", "running-text funding-caption", prose(rest.charAt(0).toUpperCase() + rest.slice(1)));
+      caption.appendChild(cite(fieldCitations(item, ["description"]))); record.appendChild(caption);
+    } else if (!item.display.generated_description && item.description && description !== item.display.native_value) {
       var statement = el("details", "more quiet source-statement"); statement.appendChild(el("summary", null, "Source statement"));
       var text = el("p", "running-text", prose(description)); text.appendChild(cite(fieldCitations(item, ["description"]))); statement.appendChild(text); record.appendChild(statement);
     }
@@ -3270,7 +3302,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var entry = CLAIM_INDEX[id], bound = entry.excerpts[0], day = bound.source.published; // A function claim has exactly one text binding.
     // A source's other quotations must not change this entry's re-read notice.
     var source = Object.assign({}, bound.source, { excerpts: [bound.excerpt] });
-    return claimBlock(entry.claim, cite, null, day && day.slice(0, 7), { entrySource: source, noQuote: !!preview });
+    // A state's page gives an entry's date as its source does (owner, 15 Dec 2026); the long page's function detail keeps the month.
+    return claimBlock(entry.claim, cite, null, day && (STATE_PAGES ? day : day.slice(0, 7)), { entrySource: source, noQuote: !!preview });
   }
   // A function's entries under its name: every assigned text, the three newest reports of activity, and the earlier ones behind a counted fold.
   function fnClaims(detail, row, cite) {
@@ -3384,7 +3417,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     groups.forEach(function (pair) {
       if (!pair[1].length && (pair[0] === "Proposals" || pair[0] === "Related funding")) return;
       var col = el("div", "fund-record-group"); col.dataset.group = pair[0]; col.appendChild(el("h4", null, pair[0]));
-      if (pair[0] === "Related funding") col.appendChild(relatedFunding(i, fundingCites));
+      // A state's page gives each related amount once, as its record's figure with the source's sentence under Source statement (owner, 15 Dec 2026).
+      if (pair[0] === "Related funding" && !STATE_PAGES) col.appendChild(relatedFunding(i, fundingCites));
       pair[1].forEach(function (item) {
         if (pair[2] === "funding" && item.amount != null) {
           var record = fundingRecord(item, fundingCites);
@@ -3468,9 +3502,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // different things. state_pages.py puts the frame, the section row and the headings around these parts.
   // Layout (owner, 13 Dec 2026): one column and one order at every width; a row that does not apply and a section with nothing
   // in it are not drawn (cards keep theirs); a page lists every development and publication, with no fold.
-  var STATE_SECTIONS = { why: ["Why none is recorded", "Why none"], does: ["What it does", "What it does"], setup: ["How it was set up", "Set-up"], steps: ["Steps so far", "Steps"], funding: ["Funding and staff", "Funding"],
-    outputs: ["Outputs", "Outputs"], framework: ["Place in the EU framework", "EU framework"], national: ["Place in the national AI framework", "National framework"], partners: ["Partners and networks", "Partners"], news: ["News", "News"],
-    bodies: ["Related bodies", "Related bodies"], coverage: ["AISI functions: who covers them", "Functions"], background: ["Background", "Background"], sources: ["Sources", "Sources"] };
+  // Each section has one name: its heading, which its link in the section row repeats (owner, 15 Dec 2026, "links match headings").
+  var STATE_SECTIONS = { why: "Why none is recorded", does: "What it does", setup: "How it was set up", steps: "Steps so far", funding: "Funding and staff", outputs: "Outputs", framework: "Place in the EU framework", national: "Place in the national AI framework", partners: "Partners and networks", news: "News", bodies: "Related bodies", coverage: "AISI functions: who covers them", background: "Background", sources: "Sources" };
   // Owner copy (13 Dec 2026): what the tracker counts, the line under AI Act authorities, and why a closest body is not an institute, by its recorded gap.
   var STATE_WORDS = { counts: "What the tracker counts", decide: "Full definition", authorities: "Named to enforce the EU AI Act; that role alone does not count as an AI security institute.", testing: "Testing", access: "Model access", note: "Note on this record", unnamed: "No body named", read: "Read: ", searched: "Searched ", member: "Member", by: "By: ", next: "Next", actRole: "Institute's role under the Act", sits: "Where it sits", aiOffice: "Work with the EU AI Office", publication: "Publication: ", notMember: "Not a member of the ",
     none: "We found no body in {state} tasked with testing advanced AI models or named as its AI safety or AI security institute.", done: "What we did find:" };
@@ -3671,7 +3704,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     function box(cls) { var node = el("div", cls); node.dataset.j = j.id; return node; }
     function rowOf(label) { return card.querySelector(':scope > .row[data-row="' + label + '"]'); }
     function partOf(name) { return card.querySelector(':scope > .state-part[data-part="' + name + '"]'); }
-    function section(id, node) { if (node && node.children.length) sections.push({ id: id, nav: STATE_SECTIONS[id][1], title: STATE_SECTIONS[id][0], html: node.outerHTML }); }
+    function section(id, node) { if (node && node.children.length) sections.push({ id: id, nav: STATE_SECTIONS[id], title: STATE_SECTIONS[id], html: node.outerHTML }); }
     var head = box("state-head"), key = box("card state-key"), sections = [];
     head.id = card.id; // the record opens here; its other parts follow in the page's sections
     // A row that does not apply to this state is not drawn on its page (owner, 13 Dec 2026).
@@ -3783,7 +3816,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         others.append.apply(others, more); fold.appendChild(others); srcs.appendChild(fold);
       }
     }
-    sections.push({ id: "sources", nav: STATE_SECTIONS.sources[1], title: STATE_SECTIONS.sources[0], html: srcs.outerHTML });
+    sections.push({ id: "sources", nav: STATE_SECTIONS.sources, title: STATE_SECTIONS.sources, html: srcs.outerHTML });
     return { head: head.outerHTML, sections: sections, status: LABEL[j.status], stop: statusSwatch(j.status).outerHTML, correctionHref: correctionLink(j, m).href };
   }
   // Where a state is, as the search and the palette say it: its UN region, or for the EU the name of its institute.

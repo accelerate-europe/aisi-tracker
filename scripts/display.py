@@ -1091,12 +1091,34 @@ SETUP_STEPS = ("exploration_started", "proposed", "commitment", "designated", "l
 
 
 def setup_steps(jurisdiction, union):
-    """A state's set-up steps, oldest first (authored order breaks a tie), each with its line and the sources bound to it."""
-    events = [e for e in jurisdiction.get("timeline", []) if e["event"] in SETUP_STEPS]
-    return [{"id": e["id"], "date": e["date"], "event": e["event"], "text": e.get("short") or first_sentence(e.get("description")),
-             "cited": union(*(e.get("citations", {}).get(field, []) for field in ("short", "description", "date", "event"))),
-             **({"by": e["by"], "by_cited": e.get("citations", {}).get("by", [])} if "by" in e else {})}
-            for e in sorted(events, key=lambda e: e["date"])]
+    """A state's set-up steps, oldest first (on one day, SETUP_STEPS order, then authored order), each with its line and the sources bound to it.
+    Steps on the same day that share a source say one thing to a reader ("Set up" and "Started work" from one release), so
+    they are one step: the step whose event comes first in SETUP_STEPS (a designation before a launch) gives its label, line
+    and By:, never another event's actor, and the step cites all of them (owner, 15 Dec 2026). The others' lines stay in News."""
+    steps = []
+    timeline = [e for e in jurisdiction.get("timeline", []) if e["event"] in SETUP_STEPS]
+    for e in sorted(timeline, key=lambda e: (e["date"], SETUP_STEPS.index(e["event"]))):
+        cited = union(*(e.get("citations", {}).get(field, []) for field in ("short", "description", "date", "event")))
+        # Every step of the day that shares a source with this event joins it, the earliest (highest-ranked) leading, so a
+        # source that bridges two steps makes them one.
+        same = [s for s in steps if s["date"] == e["date"] and set(s["sources"]) & set(e["source_ids"])]
+        if not same:
+            steps.append({"id": e["id"], "date": e["date"], "event": e["event"], "text": e.get("short") or first_sentence(e.get("description")),
+                          "cited": cited, "sources": list(e["source_ids"]), "also": [],
+                          **({"by": e["by"], "by_cited": e.get("citations", {}).get("by", [])} if "by" in e else {})})
+            continue
+        lead = same[0]
+        for other in same[1:]:
+            lead["cited"] = union(lead["cited"], other["cited"])
+            lead["sources"] += other["sources"]
+            lead["also"] += [other["id"], *other["also"]]
+            steps.remove(other)
+        lead["cited"] = union(lead["cited"], cited)
+        lead["sources"] += e["source_ids"]
+        lead["also"].append(e["id"])
+    for step in steps:
+        del step["sources"]
+    return steps
 
 
 def dated_lines(lines, union, *, newest_first=False):

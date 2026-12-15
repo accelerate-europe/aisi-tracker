@@ -372,7 +372,7 @@ def test_state_index_lists_the_built_pages_by_status_and_follows_the_listing(mon
     assert groups == [(f"{words[0]} (1)", [("Synthetic & <State>", "gb.html")]), (f"{words[1]} (1)", [("Planland", "pl.html")]),
                       (f"{words[2]} (2)", [("Alpha", "al.html"), ("Zeta & <Land>", "za.html")])]
     assert all((tmp_path / state_pages.INDEX).with_name(href).is_file() for _, links in groups for _, href in links)
-    assert [a.get_text() for a in soup.select(".state-nav .group-links a")] == words and all(soup.select_one(a["href"]) for a in soup.select(".state-nav a"))
+    assert [a.get_text() for a in soup.select(".state-nav .group-links a")] == [heading for heading, _ in groups] and all(soup.select_one(a["href"]) for a in soup.select(".state-nav a"))
     assert len(soup.select("ul.state-list > li > .smark > i.sw")) == 4
     assert (soup.select_one('meta[name="robots"][content="noindex"]') is None) is public
     assert soup.select_one('link[rel="canonical"]')["href"] == agent_files.PUBLIC_URL + state_pages.INDEX.removesuffix("index.html")
