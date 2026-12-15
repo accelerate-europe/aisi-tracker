@@ -90,11 +90,24 @@ Evidence: `staffing_model/code` needs a bound excerpt unless the code is `not_pu
 
 Generated outputs: per-record `citations`; `institutes.csv` columns `staffing_model`, `staffing_model_source_ids`, `staffing_model_notes` and `staffing_model_searches`. Tests: `tests/test_staffing_model.py`, each gate with its mutation.
 
+## Set-up and framework lines
+
+Provisional fields (`dataset.provisional`) for the state pages of 1.7.0 (owner, 15 Dec 2026), filled where a source gives them and left out otherwise; a page without them shows no empty row or section. Each is a sentence in our words that a quoted excerpt supports, with its own `source_ids`:
+
+- `jurisdictions[].timeline[].by`: the body or office that took the step, never a person, left out where the source names none. Shown as By: under the step.
+- `jurisdictions[].next_step` (`{id, date, text, source_ids}`): the next step a government source dates, for a state where no institute is set up yet. Shown last under Steps so far.
+- `jurisdictions[].national_framework[]` (the same shape): outside the EU, how the state governs AI and where its institute sits in that. Shown as Place in the national AI framework.
+- `institutes[].board` (`{name, text, source_ids}`): a board of the institute's own; a host's board is not one. Shown in the head.
+- `institutes[].publication_rule` (`{text, source_ids}`): what decides what the institute publishes of its work. One line above Outputs.
+- `institutes[].ai_act_role`, `institutes[].eu_position` (`{text, source_ids}`) and `institutes[].ai_office_links[]` (`{id, date, text, source_ids}`, direct links only, newest first): an EU institute's own role under the AI Act, where it sits relative to the state's authorities, and its dated links with the European AI Office. Shown under Place in the EU framework, after the state's EU status and its AI Act authorities.
+
+Evidence: every `text`, every dated line's `date`, the board's `name` and every `by` need a bound excerpt. Checks in `scripts/row_checks.py` (`check_lines`): `next_step` only while no institute is set up, `national_framework` only outside the EU, the three EU lines only for an institute in an EU member state, one sentence each, and ids `<field>-<32 hex>`. No CSV columns while the fields are provisional. Tests: `tests/test_setup_lines.py`.
+
 ## Claims and functions
 
 Added in 1.1.0: `claims[]` on jurisdictions and institutes, `check.log`, `check.functions` and the generated `institutes[].functions[]`, exported as `claims.csv` and `functions.csv`; the development claim (`act`, `date`) with `dataset.vocabularies.development`, the `lead` mark, `closest_body.body_id` and `related_bodies[].designation_step`, exported as columns of `claims.csv`, `closest_bodies.csv` and `related_bodies.csv`. The design is [claims-1.1](claims-1.1.md); field meanings are in the schema; checks in `scripts/claim_checks.py`, tests in `tests/test_claims.py` and `tests/test_claims_development.py`.
 
-Added in 1.7.0, provisional: `jurisdictions[].function_coverage`, the bodies the public record names for each function outside the Ecosystem group in a state without an institute. It holds one cell per current code in vocabulary order; a body's name and a note each need a bound excerpt, and a cell with no body says what was read (`searched`). It is separate from the role claims on related bodies and from `check.functions`, which stays for institutes only. It is in the JSON download and the API; it gets no CSV table while it is provisional. `check.passes[].fields` names its search `functions`.
+Added in 1.7.0, provisional: `jurisdictions[].function_coverage`, the bodies the public record names for each function outside the Ecosystem group in a state without an institute. It holds one cell per current code in vocabulary order; a body's name and a note each need a bound excerpt, and a cell with no body says what was read (`searched`). A note on one body (`bodies[].note`) gives that body's part in the task, its source among the cell's `source_ids`; the cell's own note stays for facts about the cell as a whole. It is separate from the role claims on related bodies and from `check.functions`, which stays for institutes only. It is in the JSON download and the API; it gets no CSV table while it is provisional. `check.passes[].fields` names its search `functions`.
 
 Also added in 1.1.0: `dataset.vocabularies.function` entries require `summary`, the short reader's sentence shown in an expanded grouped row; `definition` remains the coding rule. The vocabulary is included in the JSON download, page data and datapackage; no CSV column is added.
 

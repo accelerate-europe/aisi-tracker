@@ -85,9 +85,57 @@ def partner_text(entry: dict, vocabularies: dict) -> str:
     return with_aside(partner_name(entry), f"{entry['what']}, {relation}")
 
 
+# The set-up and framework lines of 15 Dec 2026 (docs/design/schema-1.0.md#set-up-and-framework-lines), each with the leaves its excerpts bind.
+INSTITUTE_LINES = {"board": ("name", "text"), "publication_rule": ("text",), "ai_act_role": ("text",), "eu_position": ("text",)}
+EU_ONLY = ("ai_act_role", "eu_position", "ai_office_links")
+
+
+def line_pointers(d: dict) -> set[str]:
+    required: set[str] = set()
+    for n, record in enumerate(d["jurisdictions"]):
+        prefix = f"/jurisdictions/{n}"
+        required.update(f"{prefix}/timeline/{k}/by" for k, event in enumerate(record.get("timeline", [])) if "by" in event)
+        if "next_step" in record:
+            required.update(f"{prefix}/next_step/{key}" for key in ("date", "text"))
+        required.update(f"{prefix}/national_framework/{k}/{key}" for k in range(len(record.get("national_framework", []))) for key in ("date", "text"))
+    for n, institute in enumerate(d["institutes"]):
+        prefix = f"/institutes/{n}"
+        required.update(f"{prefix}/{field}/{key}" for field, keys in INSTITUTE_LINES.items() if field in institute for key in keys)
+        required.update(f"{prefix}/ai_office_links/{k}/{key}" for k in range(len(institute.get("ai_office_links", []))) for key in ("date", "text"))
+    return required
+
+
+def check_lines(d: dict) -> list[str]:
+    """Where each set-up and framework line may stand; shape is the schema's."""
+    errors: list[str] = []
+    states = {j["id"]: j for j in d["jurisdictions"]}
+    for record in d["jurisdictions"]:
+        if "next_step" in record and (record.get("status") in ("established", "none_identified") or not record.get("status")):
+            errors.append(f"{record['id']}: next_step is for a state where no institute is set up yet (status {record.get('status')})")
+        if record.get("national_framework") and record.get("eu_member"):
+            errors.append(f"{record['id']}: national_framework is for a state outside the EU; an EU state's lines are its institute's ai_act_role, eu_position and ai_office_links")
+        lines = [("next_step", record["next_step"])] if "next_step" in record else []
+        lines += [("national_framework", line) for line in record.get("national_framework", [])]
+        errors += [f"{record['id']}: {field} {line['id']} must have the id {field}-<32 hex>" for field, line in lines if not line["id"].startswith(field + "-")]
+        errors += [f"{record['id']}: {field}: {line['text']!r} must be one sentence ending in a full stop" for field, line in lines if not one_sentence(line["text"])]
+    for institute in d["institutes"]:
+        iid, state = institute["id"], states.get(institute["jurisdiction_id"], {})
+        if not state.get("eu_member") and (have := [f for f in EU_ONLY if f in institute]):
+            errors.append(f"{iid}: {', '.join(have)} only for an institute in an EU member state")
+        lines = [(f, institute[f]) for f in INSTITUTE_LINES if f in institute] + [("ai_office_links", line) for line in institute.get("ai_office_links", [])]
+        errors += [f"{iid}: ai_office_links {line['id']} must have the id ai_office_links-<32 hex>" for f, line in lines if f == "ai_office_links" and not line["id"].startswith("ai_office_links-")]
+        errors += [f"{iid}: {f}: {line['text']!r} must be one sentence ending in a full stop" for f, line in lines if not one_sentence(line["text"])]
+    return errors
+
+
+def one_sentence(text: str) -> bool:
+    """The sentence rule claims use (SENTENCE_BREAK), so a line and a claim pass and fail alike."""
+    return text.rstrip("\"'’”)]").endswith((".", "!", "?")) and not SENTENCE_BREAK.search(text)
+
+
 def required_row_pointers(d: dict) -> set[str]:
     """Exact claim leaves that need a bound excerpt (unchanged-quotation rule: never a parent)."""
-    required: set[str] = set()
+    required: set[str] = line_pointers(d)
     for n, institute in enumerate(d["institutes"]):
         prefix = f"/institutes/{n}"
         for field, value_key in (("head", "person_id"), ("reports_to", "name")):

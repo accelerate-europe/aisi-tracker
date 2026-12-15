@@ -554,6 +554,14 @@
       "institutes[].functions",
       "institutes[].outputs[].functions",
       "jurisdictions[].function_coverage",
+      "jurisdictions[].timeline[].by",
+      "jurisdictions[].next_step",
+      "jurisdictions[].national_framework",
+      "institutes[].board",
+      "institutes[].publication_rule",
+      "institutes[].ai_act_role",
+      "institutes[].eu_position",
+      "institutes[].ai_office_links",
       "vocabularies.function",
       "vocabularies.development"
     ],
@@ -2308,7 +2316,8 @@
             "gb-taskforce-rename",
             "gb-aisi-launch"
           ],
-          "short": "Foundation Model Taskforce announced with £100 million initial funding."
+          "short": "Foundation Model Taskforce announced with £100 million initial funding.",
+          "by": "Prime Minister and Technology Secretary"
         },
         {
           "id": "gb-2023-09-07-named",
@@ -2330,7 +2339,8 @@
           "source_ids": [
             "gb-pm-speech-2023"
           ],
-          "short": "Prime Minister announces plans to establish an AI Safety Institute."
+          "short": "Prime Minister announces plans to establish an AI Safety Institute.",
+          "by": "Prime Minister"
         },
         {
           "id": "gb-2",
@@ -2342,7 +2352,8 @@
             "gb-aisi-launch",
             "gb-cp960-2023"
           ],
-          "short": "Frontier AI Taskforce becomes the AI Safety Institute."
+          "short": "Frontier AI Taskforce becomes the AI Safety Institute.",
+          "by": "Prime Minister"
         },
         {
           "id": "gb-3",
@@ -2373,6 +2384,32 @@
       "identifier_source_ids": [
         "un-m49",
         "wikidata-jurisdiction-identifiers"
+      ],
+      "national_framework": [
+        {
+          "id": "national_framework-f1bc483e43a4501aa8269aaed03416a8",
+          "date": "2023-11",
+          "text": "The government's 2023 overview says the institute is not a regulator and does not decide government regulation.",
+          "source_ids": [
+            "gb-cp960-2023"
+          ]
+        },
+        {
+          "id": "national_framework-fc418f880ac150268e3802c0ca7e0012",
+          "date": "2026-12-11",
+          "text": "AI-enabled physical products in Great Britain are regulated sector by sector.",
+          "source_ids": [
+            "gb-pq-48060-2026"
+          ]
+        },
+        {
+          "id": "national_framework-ce019fc906b75f6aa0d2fd61ffb41bd4",
+          "date": "2026-12-11",
+          "text": "The government does not intend to align with the EU AI Act, which the UK and the EU agreed will apply in Northern Ireland only in a limited form, mainly to physical products.",
+          "source_ids": [
+            "gb-pq-48060-2026"
+          ]
+        }
       ]
     },
     {
@@ -2735,7 +2772,8 @@
           "source_ids": [
             "de-nsr-2026"
           ],
-          "short": "National Security Council decides to found an AI security institute."
+          "short": "National Security Council decides to found an AI security institute.",
+          "by": "National Security Council"
         },
         {
           "id": "de-2",
@@ -2747,7 +2785,8 @@
             "de-bmds",
             "de-breg"
           ],
-          "short": "Ministries establish AISI Deutschland, initially within BSI and BNetzA."
+          "short": "Ministries establish AISI Deutschland, initially within BSI and BNetzA.",
+          "by": "Federal Ministry for Digital Transformation and Government Modernisation and Federal Ministry of the Interior"
         },
         {
           "id": "de-3",
@@ -3060,7 +3099,8 @@
             "es-moncloa"
           ],
           "short": "Government AI plan commits to an AI Security Institute within AESIA.",
-          "news": "Prime Minister Pedro Sánchez presents a government AI plan that commits to setting up an AI security institute within AESIA, the national AI supervisory agency, to evaluate the most advanced AI models before and after deployment."
+          "news": "Prime Minister Pedro Sánchez presents a government AI plan that commits to setting up an AI security institute within AESIA, the national AI supervisory agency, to evaluate the most advanced AI models before and after deployment.",
+          "by": "President of the Government"
         }
       ],
       "iso3": "ESP",
@@ -3069,7 +3109,15 @@
       "identifier_source_ids": [
         "un-m49",
         "wikidata-jurisdiction-identifiers"
-      ]
+      ],
+      "next_step": {
+        "id": "next_step-7880fb75f4485bedb7558ffafcc351ad",
+        "date": "2026",
+        "text": "The plan's milestone is to set up the institute's initial technical core before the end of 2026.",
+        "source_ids": [
+          "es-plan"
+        ]
+      }
     },
     {
       "id": "NO",
@@ -3479,7 +3527,8 @@
           "source_ids": [
             "nl-ah-2093-2026"
           ],
-          "short": "Cabinet confirms an interdepartmental exploration of an independent AI safety institute."
+          "short": "Cabinet confirms an interdepartmental exploration of an independent AI safety institute.",
+          "by": "Minister of Justice and Security and State Secretary for Economic Affairs and Climate"
         },
         {
           "id": "nl-0",
@@ -3546,7 +3595,8 @@
             "nl-doetank-2026"
           ],
           "short": "Cabinet shares two advisory reports and starts a follow-up exploration.",
-          "news": "The cabinet sends parliament two advisory reports on a Dutch AI safety institute but has not yet decided to set one up: a follow-up exploration of its possible form will report in spring 2027."
+          "news": "The cabinet sends parliament two advisory reports on a Dutch AI safety institute but has not yet decided to set one up: a follow-up exploration of its possible form will report in spring 2027.",
+          "by": "State Secretary for Economic Affairs and Climate, also for four other members of the government"
         }
       ],
       "iso3": "NLD",
@@ -3798,6 +3848,14 @@
               "nl-rdi-dars-2026"
             ]
           }
+        ]
+      },
+      "next_step": {
+        "id": "next_step-066e2168a08d5f54b648f20d4340ba9d",
+        "date": "2027",
+        "text": "The cabinet is to send parliament the outcome of its follow-up exploration in spring 2027.",
+        "source_ids": [
+          "nl-kamerbrief-2026-12"
         ]
       }
     },
@@ -35293,7 +35351,20 @@
             "gb-hansard-lords-ai-2026-11-30"
           ]
         }
-      ]
+      ],
+      "board": {
+        "name": "External Advisory Board",
+        "text": "The government's 2023 overview says the taskforce's advisory board advises the institute.",
+        "source_ids": [
+          "gb-cp960-2023"
+        ]
+      },
+      "publication_rule": {
+        "text": "Its evaluations are governed by its agreements with AI developers, and it does not usually publish each evaluation's results.",
+        "source_ids": [
+          "gb-pq-38559-2026"
+        ]
+      }
     },
     {
       "id": "fr-inesia",
@@ -36784,6 +36855,29 @@
             "de-bsi-llm-benchmarking-2026"
           ]
         }
+      ],
+      "ai_act_role": {
+        "text": "The government says the institute takes on no supervisory tasks under the AI Act.",
+        "source_ids": [
+          "de-bt-8727-2026"
+        ]
+      },
+      "eu_position": {
+        "text": "The ministries entrusted its first phase to the BSI and the Federal Network Agency, the market surveillance authority under the AI Act unless the implementing law provides otherwise.",
+        "source_ids": [
+          "de-bmds",
+          "de-ki-mig-2026"
+        ]
+      },
+      "ai_office_links": [
+        {
+          "id": "ai_office_links-9d93b274cbac5720a82d4da0bc8ccfa5",
+          "date": "2026-08-31",
+          "text": "The founding ministry says a technical exchange with the EU AI Office, among other partners, is already taking place.",
+          "source_ids": [
+            "de-bmds"
+          ]
+        }
       ]
     },
     {
@@ -37191,7 +37285,19 @@
             "es-plan"
           ]
         }
-      ]
+      ],
+      "ai_act_role": {
+        "text": "Planned: AESIA is to carry out market surveillance under the Act with the institute's technical support.",
+        "source_ids": [
+          "es-plan"
+        ]
+      },
+      "eu_position": {
+        "text": "The plan places the institute inside AESIA, the AI supervisory authority, which is to direct it.",
+        "source_ids": [
+          "es-plan"
+        ]
+      }
     },
     {
       "id": "no-ki-norge",
@@ -47547,6 +47653,17 @@
                 "id": "de-3"
               },
               "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "ai_office_links",
+              {
+                "id": "ai_office_links-9d93b274cbac5720a82d4da0bc8ccfa5"
+              },
+              "date"
             ]
           ],
           "gloss": "31 August 2026",
@@ -47979,6 +48096,57 @@
             ]
           ],
           "accessed": "2026-12-15"
+        },
+        {
+          "text": "Das Bundesministerium für Digitales und Staatsmodernisierung (BMDS) und das Bundesministerium des Innern (BMI) richten das AISI Deutschland in Berlin ein. Sie setzen damit einen Beschluss des Nationalen Sicherheitsrates vom Juni 2026 um.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "timeline",
+              {
+                "id": "de-2"
+              },
+              "by"
+            ]
+          ],
+          "gloss": "The Federal Ministry for Digital Transformation and Government Modernisation (BMDS) and the Federal Ministry of the Interior (BMI) are setting up AISI Deutschland in Berlin. In doing so they implement a decision of the National Security Council of June 2026.",
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "Das Bundesamt für Sicherheit in der Informationstechnik (BSI) und die Bundesnetzagentur (BNetzA) bilden in einer ersten Phase den „virtuellen“ Nukleus des KI-Sicherheitsinstituts und wurden von BMI und BMDS mit den entsprechenden Aufgaben betraut.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "eu_position",
+              "text"
+            ]
+          ],
+          "gloss": "The Federal Office for Information Security (BSI) and the Federal Network Agency (BNetzA) form the “virtual” core of the AI security institute in a first phase and were entrusted with the tasks by the BMI and the BMDS.",
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "Bereits jetzt findet ein fachlicher Austausch zwischen den beteiligten Behörden sowie mit internationalen Partnerinstitutionen, unter anderem mit Frankreich, dem Vereinigten Königreich und dem EU AI Office, statt.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "ai_office_links",
+              {
+                "id": "ai_office_links-9d93b274cbac5720a82d4da0bc8ccfa5"
+              },
+              "text"
+            ]
+          ],
+          "gloss": "A technical exchange is already taking place between the authorities involved and with international partner institutions, including France, the United Kingdom and the EU AI Office.",
+          "accessed": "2026-12-15"
         }
       ],
       "origin": "DE",
@@ -48234,6 +48402,14 @@
                 "id": "es-1"
               },
               "news"
+            ],
+            [
+              "institutes",
+              {
+                "id": "es-isia"
+              },
+              "eu_position",
+              "text"
             ]
           ],
           "gloss": "The Institute will be born within AESIA, which will take on its leadership and contribute its status as a supervisory authority",
@@ -48631,6 +48807,14 @@
                 "id": "claims-43bbb1c65d3447d4943af63125102155"
               },
               "text"
+            ],
+            [
+              "institutes",
+              {
+                "id": "es-isia"
+              },
+              "ai_act_role",
+              "text"
             ]
           ],
           "accessed": "2026-10-17",
@@ -48805,6 +48989,29 @@
           ],
           "gloss": "4. Institute for the Security of Artificial Intelligence within AESIA. Spain will establish an Institute for the Security of Artificial Intelligence",
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "Hitos: constitución del núcleo técnico inicial antes de final de 2026 y despliegue modular por sectores.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "next_step",
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "next_step",
+              "text"
+            ]
+          ],
+          "gloss": "Milestones: constitution of the initial technical core before the end of 2026 and modular roll-out by sector.",
+          "accessed": "2026-12-15"
         }
       ],
       "origin": "ES",
@@ -48871,6 +49078,23 @@
               "date"
             ]
           ]
+        },
+        {
+          "text": "The President of the Government of Spain, Pedro Sánchez, has presented the IA360 Plan, which sets out a roadmap with specific actions to be implemented over the next 12 months",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "timeline",
+              {
+                "id": "es-1"
+              },
+              "by"
+            ]
+          ],
+          "accessed": "2026-12-15"
         }
       ],
       "origin": "ES",
@@ -53057,6 +53281,17 @@
                 "id": "gb-2023-04-24-named"
               },
               "description"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "timeline",
+              {
+                "id": "gb-2023-04-24-named"
+              },
+              "by"
             ]
           ],
           "accessed": "2026-10-21"
@@ -53674,6 +53909,23 @@
             ]
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "Prime Minister launches new AI Safety Institute",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "timeline",
+              {
+                "id": "gb-2"
+              },
+              "by"
+            ]
+          ],
+          "accessed": "2026-12-15"
         }
       ],
       "origin": "GB",
@@ -74241,6 +74493,23 @@
             ]
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "I can announce that we will establish the world’s first AI Safety Institute – right here in the UK.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "timeline",
+              {
+                "id": "gb-1"
+              },
+              "by"
+            ]
+          ],
+          "accessed": "2026-12-15"
         }
       ],
       "origin": "GB",
@@ -74494,6 +74763,17 @@
                 "id": "de-1"
               },
               "description"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "timeline",
+              {
+                "id": "de-1"
+              },
+              "by"
             ]
           ]
         }
@@ -89485,6 +89765,14 @@
                 "id": "related_bodies-e10c0977415056d28b41b2b8038940bd"
               },
               "designation_basis"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "eu_position",
+              "text"
             ]
           ],
           "gloss": "The Federal Network Agency is the market surveillance authority responsible for compliance with Regulation (EU) 2024/1689, unless this Act provides otherwise.",
@@ -128492,6 +128780,24 @@
           ],
           "accessed": "2026-10-26",
           "gloss": "(received 1 June 2026)"
+        },
+        {
+          "text": "Antwoord van Minister Van Weel (Justitie en Veiligheid) en van Staatssecretaris Aerdts (Economische Zaken en Klimaat) (ontvangen 1 juni 2026).",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "timeline",
+              {
+                "id": "nl-3"
+              },
+              "by"
+            ]
+          ],
+          "gloss": "Answer from the Minister of Justice and Security and the State Secretary for Economic Affairs and Climate (received 1 June 2026).",
+          "accessed": "2026-12-15"
         }
       ],
       "snapshot": {
@@ -129230,6 +129536,21 @@
               "notes"
             ]
           ],
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "Das AISI Deutschland wird keine Aufsichtsaufgaben nach der KI-VO übernehmen.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "ai_act_role",
+              "text"
+            ]
+          ],
+          "gloss": "AISI Deutschland will take on no supervisory tasks under the AI Act.",
           "accessed": "2026-12-15"
         }
       ],
@@ -133834,6 +134155,14 @@
               },
               "model_access",
               "notes"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "publication_rule",
+              "text"
             ]
           ]
         }
@@ -133842,6 +134171,109 @@
         "retrieved": "2026-11-10T04:25:58Z",
         "sha256": "eb57c37f804bdae4f2f8491a653dafcd99d5dc56f1ace9d3e60854468c18b79c",
         "text_sha256": "eb57c37f804bdae4f2f8491a653dafcd99d5dc56f1ace9d3e60854468c18b79c",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "gb-pq-48060-2026",
+      "url": "https://questions-statements.parliament.uk/written-questions/detail/2026-11-30/48060",
+      "title": "Windsor Framework (UIN 48060)",
+      "publisher": "UK Parliament, House of Commons (answer by the Cabinet Office)",
+      "type": "primary",
+      "published": "2026-12-11",
+      "accessed": "2026-12-15",
+      "language": "en",
+      "origin": "GB",
+      "access_note": "The page returns a browser challenge to automated requests; quotations are checked against the official written questions API record for this answer (excerpt url).",
+      "excerpts": [
+        {
+          "text": "AI-enabled physical products in Great Britain continue to be regulated on a sector-by-sector basis",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-fc418f880ac150268e3802c0ca7e0012"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "url": "https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1965921?expandMember=true"
+        },
+        {
+          "text": "2026-12-11T00:00:00",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-fc418f880ac150268e3802c0ca7e0012"
+              },
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-ce019fc906b75f6aa0d2fd61ffb41bd4"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "url": "https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1965921?expandMember=true"
+        },
+        {
+          "text": "Our approach to regulation will continue to be guided by domestic priorities, and we do not intend to align with the EU AI Act.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-ce019fc906b75f6aa0d2fd61ffb41bd4"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "url": "https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1965921?expandMember=true"
+        },
+        {
+          "text": "The UK and EU agreed to the addition of a limited and targeted application of the AI Act to the Windsor Framework: it will mainly apply to physical products as a product safety update.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-ce019fc906b75f6aa0d2fd61ffb41bd4"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "url": "https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1965921?expandMember=true"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T16:37:53Z",
+        "sha256": "46df0fb6d75798b27659096f4915f21c149746ad952fe779e1ceae03e333cead",
+        "text_sha256": "46df0fb6d75798b27659096f4915f21c149746ad952fe779e1ceae03e333cead",
         "text_scheme": 1
       }
     },
@@ -138542,6 +138974,62 @@
               "kind": "definition"
             }
           ]
+        },
+        {
+          "text": "the External Advisory Board for the Taskforce will now advise the AI Safety Institute.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "board",
+              "name"
+            ],
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "board",
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "The Institute is not a regulator and will not determine government regulation.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-f1bc483e43a4501aa8269aaed03416a8"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "November 2023 CP 960",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GB"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-f1bc483e43a4501aa8269aaed03416a8"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-15"
         }
       ],
       "snapshot": {
@@ -139525,6 +140013,22 @@
               },
               "next_check",
               "reason"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "next_step",
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "next_step",
+              "text"
             ]
           ],
           "gloss": "In spring 2027 you will receive a letter with the outcome of this interdepartmental follow-up exploration.",
@@ -139549,6 +140053,44 @@
           "gloss": "The reports point in particular to the added value of building up in phases and pooling (internationally) capacity to evaluate AI models and frontier models for safety risks.",
           "url": "https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Document(b7bb7bbc-eb49-44fd-8177-9e6e5d58ce2e)/resource",
           "accessed": "2026-12-11"
+        },
+        {
+          "text": "Mede namens mijn collega bewindspersonen de Minister van Justitie en Veiligheid, de Staatssecretaris van Binnenlandse Zaken en Koninkrijksrelaties, de Minister van Defensie en de Minister van Buitenlandse Zaken deel ik hierbij de adviesrapporten",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "timeline",
+              {
+                "id": "nl-5"
+              },
+              "by"
+            ]
+          ],
+          "gloss": "Also on behalf of my fellow ministers, the Minister of Justice and Security, the State Secretary for the Interior and Kingdom Relations, the Minister of Defence and the Minister of Foreign Affairs, I hereby share the advisory reports",
+          "url": "https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Document(b7bb7bbc-eb49-44fd-8177-9e6e5d58ce2e)/resource",
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "Staatssecretaris van Economische Zaken en Klimaat",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "timeline",
+              {
+                "id": "nl-5"
+              },
+              "by"
+            ]
+          ],
+          "gloss": "State Secretary for Economic Affairs and Climate",
+          "url": "https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Document(b7bb7bbc-eb49-44fd-8177-9e6e5d58ce2e)/resource",
+          "accessed": "2026-12-15"
         }
       ],
       "access_note": "The quotations are bound to the Tweede Kamer open data copy of the letter, document 2026D65620 (case 2026Z28316). The letter covers several digitalisation topics; the AI safety institute passage is its first section. The two advisory reports are attachments 2026D65621 (Digitale Doetank) and 2026D65622 (TNO).",

@@ -30,6 +30,8 @@ ID_COLLECTIONS = {
     "access_events",  # institutes[].model_access.access_events
     "developer_agreements",  # institutes[].model_access.developer_agreements
     "bodies",  # jurisdictions[].function_coverage.cells[].bodies
+    "ai_office_links",  # institutes[].ai_office_links
+    "national_framework",  # jurisdictions[].national_framework
     "claims",  # jurisdictions[].claims, institutes[].claims (docs/design/claims-1.1.md)
 }
 

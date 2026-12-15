@@ -47,6 +47,30 @@ STATE_STYLE = """
 .state-page .state-functions > h3, .state-page .fn-not-found > h3 { font: var(--type-label); margin: var(--sp-5) 0 var(--sp-2); }
 .state-page .state-functions > h3:first-child { margin-top: 0; }
 .state-page .fn-not-found h3 .fn-pip { margin-inline-end: var(--sp-2); }
+.state-page .state-part > h3 { font: var(--type-label); margin: var(--sp-6) 0 var(--sp-3); }
+.state-page .state-part > h3:first-child { margin-top: 0; }
+.state-page .state-part > h3 + * { margin-top: 0; }
+.state-page .setup-steps { list-style: none; margin: 0; padding: 0; }
+.state-page .setup-steps > li { position: relative; padding: 0 0 var(--sp-4) var(--sp-5); } /* a dot per step on one line; neutral ink, as orange is for status marks */
+.state-page .setup-steps > li:last-child { padding-bottom: 0; }
+.state-page .setup-steps > li::before { content: ""; position: absolute; left: 0; top: calc(var(--size-meta) * var(--leading-meta) / 2 - var(--sp-1)); width: var(--sp-2); height: var(--sp-2); border-radius: 50%; background: var(--muted); }
+.state-page .setup-steps > li:not(:last-child)::after { content: ""; position: absolute; left: calc(var(--sp-1) - var(--rule) / 2); top: calc(var(--size-meta) * var(--leading-meta) / 2 + var(--sp-2)); bottom: calc(var(--sp-1) - var(--size-meta) * var(--leading-meta) / 2); width: var(--rule); background: var(--link-line); }
+.state-page .setup-steps .development-label { white-space: normal; }
+.state-page .setup-steps p, .state-page .partner-line p { margin: 0; }
+.state-page .framework-lines { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-3); }
+.state-page .framework-lines p, .state-page .publication-rule { margin: 0; }
+.state-page .publication-rule { max-width: var(--text-width); margin-bottom: var(--sp-4); }
+.state-page .framework-bodies { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-2); }
+.state-page .partner-chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.state-page .partner-chip { max-width: 100%; height: auto; white-space: normal; text-align: start; font: var(--type-body); }
+.state-page .partner-chip[aria-expanded="true"] { background: var(--selected-fill); box-shadow: inset 0 calc(-1 * var(--rule-strong)) var(--ink); }
+.state-page .partner-lines { max-width: var(--text-width); }
+.state-page .partner-line { display: flex; flex-direction: column; gap: var(--sp-1); }
+.state-page .partner-line + .partner-line { margin-top: var(--sp-3); }
+.state-page .partner-name { font-weight: var(--weight-emphasis); }
+:root[data-js] .state-page .partner-line:not(.open) { display: none; } /* a chip opens its line; without the script every line shows and no chip does */
+:root[data-js] .state-page .partner-line.open { margin-top: var(--sp-3); }
+:root:not([data-js]) .state-page .partner-chips { display: none; }
 .state-page .fund-detail-body { padding-top: 0; }
 .state-page .fund-detail-body h3 { font: var(--type-label); margin: 0 0 var(--sp-3); }
 .state-page .fund-detail-body > div > :not(h3) + * { margin-top: var(--sp-3); }
@@ -54,8 +78,17 @@ STATE_STYLE = """
 .state-page .state-key > .row:last-child { margin-bottom: 0; }
 .state-page main > .measure { display: block; } /* the sections set their own distances */
 .state-page .state-nav { flex-wrap: wrap; column-gap: var(--sp-3); margin: 0 0 var(--sp-4); }
+:root:not([data-js]) .state-page .state-nav { position: static; box-shadow: none; } /* without the script the row is a list at the top, not a bar */
+/* With the script the row is one line at every width: the links scroll sideways under a fade at the edge, and the current
+   section's link stays in view (the shared part's state row spy). Its measured height places a heading just under it. */
+:root[data-js] .state-page .state-nav { flex-wrap: nowrap; min-width: 0; }
+:root[data-js] .state-page .state-nav .group-links { flex-wrap: nowrap; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding-bottom: var(--sp-1); padding-inline: var(--sp-6); white-space: nowrap;
+  mask-image: linear-gradient(to right, transparent, #000 var(--sp-6), #000 calc(100% - var(--sp-6)), transparent); } /* a fade at each edge, always on; the padding at each end is as wide, so the first and last links scroll clear of it; stateRow keeps the marked link clear too */
+:root[data-js] .state-page .state-nav .group-links::-webkit-scrollbar { display: none; }
+:root[data-js] .state-page .state-nav .group-links a { position: relative; flex: none; }
+@media (width <= 640px) { :root[data-js] .state-page .state-nav .state-navname { display: none; } } /* the h1 names the state; on a phone the line is for the sections */
 .state-page .state-nav .state-navname { color: var(--ink); font-weight: var(--weight-emphasis); text-decoration-line: none; white-space: nowrap; margin-right: var(--sp-2); }
-.state-page .state-section { display: block; border-top: var(--rule) solid var(--line); padding-top: var(--sp-5); margin: var(--sp-6) 0 0; scroll-margin-top: calc(var(--secnav-height) + var(--hit) + var(--sp-2)); }
+.state-page .state-section { display: block; border-top: var(--rule) solid var(--line); padding-top: var(--sp-5); margin: var(--sp-6) 0 0; scroll-margin-top: calc(var(--secnav-height) + var(--state-nav-h, var(--groupnav-height)) + var(--sp-2)); }
 .state-page .state-nav + .state-section { border-top: 0; margin-top: 0; padding-top: var(--sp-2); }
 .state-page .state-section > h2 { font: var(--type-label); font-size: clamp(1.25rem, 1rem + .8vw, 1.5rem); margin: 0 0 var(--sp-4); }
 .state-page :is(.state-rest, .state-bodies, .state-why, .state-sources, .cite) { max-width: var(--content-width); }
@@ -64,7 +97,7 @@ STATE_STYLE = """
 .state-page .state-checkline { color: var(--muted); margin: var(--sp-2) 0 0; }
 .state-page .state-head > .status-note { margin-top: var(--sp-1); max-width: var(--content-width); }
 .state-page .state-checkline a { color: inherit; white-space: nowrap; }
-.state-page .state-sources > .how { display: flex; flex-direction: column; gap: var(--sp-1); margin: 0 0 var(--sp-5); color: var(--muted); scroll-margin-top: calc(var(--secnav-height) + var(--hit) + var(--sp-2)); }
+.state-page .state-sources > .how { display: flex; flex-direction: column; gap: var(--sp-1); margin: 0 0 var(--sp-5); color: var(--muted); scroll-margin-top: calc(var(--secnav-height) + var(--state-nav-h, var(--groupnav-height)) + var(--sp-2)); }
 .state-page .state-sources > .how .running-text { font: inherit; }
 .state-page .state-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); font: var(--type-meta); margin: var(--sp-4) 0 var(--sp-5); }
 .state-page .state-list { list-style: none; margin: 0; padding: 0; } /* one column; the page's own gap between list items keeps the links' hit areas apart */
@@ -73,6 +106,8 @@ STATE_STYLE = """
 :root[data-js] .state-page .secnav .btn.theme-toggle { display: inline-flex; }
 @media print {
   .state-page .secnav, .state-page .theme-toggle, .state-page .state-nav, .state-page .state-actions { display: none !important; }
+  .state-page .partner-chips { display: none; }
+  :root[data-js] .state-page .partner-line:not(.open) { display: flex; }
   .state-page details::details-content { content-visibility: visible; display: contents; }
   .state-page .card .row { break-inside: avoid; }
 }
@@ -267,7 +302,7 @@ def render_state_index(published: dict, rendered: dict[str, dict], site_source: 
             continue
         word = rendered[group[0]["id"]]["status"]
         rows = "".join(f'<li><span class="smark">{rendered[j["id"]]["stop"]}<a href="{html.escape(posixpath.relpath(state_page(j["id"]), folder), quote=True)}">{html.escape(j["name"])}</a></span></li>' for j in group)
-        sections.append({"id": "status-" + status.replace("_", "-"), "nav": word, "title": f"{word} ({len(group)})", "html": f'<ul class="state-list quiet-links">{rows}</ul>'})
+        sections.append({"id": "status-" + status.replace("_", "-"), "nav": f"{word} ({len(group)})", "title": f"{word} ({len(group)})", "html": f'<ul class="state-list quiet-links">{rows}</ul>'})
     return page_frame(
         site_source, title=title, description=html.escape(f"State pages of the {site_name}: {summary}", quote=True),
         share=share_tags(title, INDEX.removesuffix("index.html"), image_alt_text(published, page_heading(site_source) or METHOD_TITLE)),

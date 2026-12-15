@@ -1071,19 +1071,131 @@ def catalogue_union(sources):
     return union
 
 
+NEWS_LINES = ("items", "texts", "pairs", "line_source_ids", "line_links", "line_kinds")  # a Developments group's parallel lists
+
+
+def without_agreements(group, union):
+    """A Developments group without its agreement lines, or None when it holds nothing else."""
+    kept = [n for n, kind in enumerate(group["line_kinds"]) if kind != "agreement"]
+    if len(kept) == len(group["line_kinds"]):
+        return group
+    if not kept:
+        return None
+    lines = {key: [group[key][n] for n in kept] for key in NEWS_LINES}
+    cited = union(*lines["line_source_ids"])
+    return {**group, **lines, "source_ids": cited, "citations": {"display": list(cited)}}
+
+
+SETUP_STEPS = ("exploration_started", "proposed", "commitment", "designated", "launched", "withdrawn", "closed", "mandate_changed", "named",
+               "partner_call", "parliament_step")  # a first output stays in Outputs; a plan for a related body is no step of this one
+
+
+def setup_steps(jurisdiction, union):
+    """A state's set-up steps, oldest first (on one day, SETUP_STEPS order, then authored order), each with its line and the sources bound to it.
+    Steps on the same day that share a source say one thing to a reader ("Set up" and "Started work" from one release), so
+    they are one step: the step whose event comes first in SETUP_STEPS (a designation before a launch) gives its label, line
+    and By:, never another event's actor, and the step cites all of them (owner, 15 Dec 2026). The others' lines stay in News."""
+    steps = []
+    timeline = [e for e in jurisdiction.get("timeline", []) if e["event"] in SETUP_STEPS]
+    for e in sorted(timeline, key=lambda e: (e["date"], SETUP_STEPS.index(e["event"]))):
+        cited = union(*(e.get("citations", {}).get(field, []) for field in ("short", "description", "date", "event")))
+        # Every step of the day that shares a source with this event joins it, the earliest (highest-ranked) leading, so a
+        # source that bridges two steps makes them one.
+        same = [s for s in steps if s["date"] == e["date"] and set(s["sources"]) & set(e["source_ids"])]
+        if not same:
+            steps.append({"id": e["id"], "date": e["date"], "event": e["event"], "text": e.get("short") or first_sentence(e.get("description")),
+                          "cited": cited, "sources": list(e["source_ids"]), "also": [],
+                          **({"by": e["by"], "by_cited": e.get("citations", {}).get("by", [])} if "by" in e else {})})
+            continue
+        lead = same[0]
+        for other in same[1:]:
+            lead["cited"] = union(lead["cited"], other["cited"])
+            lead["sources"] += other["sources"]
+            lead["also"] += [other["id"], *other["also"]]
+            steps.remove(other)
+        lead["cited"] = union(lead["cited"], cited)
+        lead["sources"] += e["source_ids"]
+        lead["also"].append(e["id"])
+    for step in steps:
+        del step["sources"]
+    return steps
+
+
+def dated_lines(lines, union, *, newest_first=False):
+    """Dated lines (next_step, national_framework, ai_office_links) as the page draws them; newest first where asked, authored order breaking a tie."""
+    ordered = sorted(lines, key=lambda line: line["date"], reverse=newest_first)
+    return [{"id": line["id"], "date": line["date"], "text": line["text"],
+             "cited": union(*(line.get("citations", {}).get(field, []) for field in ("date", "text")))} for line in ordered]
+
+
+AGREEMENT_GROUPS = {"government": "countries", "institute": "countries", "developer": "developers"}  # any other counterparty: "others"
+
+
+def agreement_partners(institute, pairs):
+    """An institute's agreements by partner, in the groups of its state's page: a state (named through the registered pair of
+    both sides' records), an AI developer or another organisation. Partners and their lines run newest first, undated
+    last; ties by name, then record ID."""
+    groups = {}
+    for record in institute.get("agreements", []):
+        group = AGREEMENT_GROUPS.get(record["counterparty_type"], "others")
+        name = pairs.get((institute["id"], record["id"]), record["counterparty"]) if group == "countries" else record["counterparty"]
+        citations = record.get("citations", {})
+        shown = "scope" if record.get("scope") else "news"  # cite the line the page shows, never one it does not
+        cited = list(dict.fromkeys(sid for field in ("counterparty", shown, "state", "date") for sid in citations.get(field, [])))
+        groups.setdefault(group, {}).setdefault(name, []).append(
+            {"id": record["id"], "text": record.get("scope") or record.get("news") or "", "state": record["state"], "date": record.get("date") or "", "cited": cited})
+    out = {}
+    for group, partners in groups.items():
+        rows = [{"name": name, "lines": sorted(sorted(lines, key=lambda line: line["id"]), key=lambda line: line["date"], reverse=True)} for name, lines in partners.items()]
+        out[group] = sorted(sorted(rows, key=lambda row: row["name"]), key=lambda row: row["lines"][0]["date"], reverse=True)
+    return out
+
+
 def state_page_lists(published):
     """What a state's page lists in full and the long page only in part, by jurisdiction id: every Developments group
     (recent_developments without its row limit; a line shared by two states is a group under each) and every credited
-    output (publication_rows without the Publications fold), each newest first, in the shapes the page's own lists use.
+    output (publication_rows without the Publications fold), each newest first, in the shapes the page's own lists use;
+    the institute's agreements by partner; the state's set-up steps and the next dated step; its national framework
+    lines outside the EU; and the institute's dated links with the EU AI Office, newest first. An agreement stands under Partners and networks only, so the
+    Developments groups leave it out (owner, 15 Dec 2026).
     The build hands them to the state-page render (scripts/prerender.py); they are no part of the downloads."""
     dataset = published.get("dataset", {})
     institutes = {i["id"]: i["jurisdiction_id"] for i in published.get("institutes", [])}
+    names = {j["id"]: j["name"] for j in published.get("jurisdictions", [])}
+    union = catalogue_union(published.get("sources", []))
     lists = {}
-    for group in recent_developments(published.get("jurisdictions", []), catalogue_union(published.get("sources", [])), published.get("institutes", []),
+
+    def of(jurisdiction):
+        return lists.setdefault(jurisdiction, {"developments": [], "publications": [], "partners": {}, "steps": []})
+
+    for jurisdiction in published.get("jurisdictions", []):
+        if steps := setup_steps(jurisdiction, union):
+            of(jurisdiction["id"])["steps"] = steps
+        if "next_step" in jurisdiction:
+            of(jurisdiction["id"])["next"] = dated_lines([jurisdiction["next_step"]], union)[0]
+        if jurisdiction.get("national_framework"):
+            of(jurisdiction["id"])["framework"] = dated_lines(jurisdiction["national_framework"], union)
+    for institute in published.get("institutes", []):
+        if institute.get("ai_office_links"):
+            of(institute["jurisdiction_id"])["ai_office"] = dated_lines(institute["ai_office_links"], union, newest_first=True)
+
+    for group in recent_developments(published.get("jurisdictions", []), union, published.get("institutes", []),
                                      dataset.get("shared_claims", []), limit=None, sources=published.get("sources", [])):
-        lists.setdefault(group["jurisdiction"], {"developments": [], "publications": []})["developments"].append(group)
+        if kept := without_agreements(group, union):
+            of(group["jurisdiction"])["developments"].append(kept)
     for row in publication_rows(published):
-        lists.setdefault(institutes[row["institute_id"]], {"developments": [], "publications": []})["publications"].append(row)
+        of(institutes[row["institute_id"]])["publications"].append(row)
+    pairs = {}
+    for claim in dataset.get("shared_claims", []):
+        if claim["kind"] == "agreement":
+            parties = [(target[1]["id"], target[3]["id"]) for target in claim["targets"]]
+            for party in parties:
+                other = next((iid for iid, _ in parties if iid != party[0]), None)
+                if other in institutes:
+                    pairs[party] = names[institutes[other]]
+    for institute in published.get("institutes", []):
+        if partners := agreement_partners(institute, pairs):
+            of(institute["jurisdiction_id"])["partners"] = partners
     return lists
 
 
@@ -1149,7 +1261,7 @@ def derive_display(published_data):
     for n, jurisdiction in enumerate(data.get("jurisdictions", [])):
         for k, cell in enumerate(jurisdiction.get("function_coverage", {}).get("cells", [])):
             for b, body in enumerate(cell["bodies"]):
-                body["citations"] = {"name": cited(f"/jurisdictions/{n}/function_coverage/cells/{k}/bodies/{b}/name")}
+                body["citations"] = {field: cited(f"/jurisdictions/{n}/function_coverage/cells/{k}/bodies/{b}/{field}") for field in ("name", "note") if field in body}
 
     for n, institute in enumerate(data.get("institutes", [])):
         path = f"/institutes/{n}"

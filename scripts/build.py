@@ -555,6 +555,12 @@ def check_consistency(d: dict, require_roster: bool = False, complete: bool = Fa
                 if e["date"][:k] < prev["date"][:k]:
                     errors.append(f"jurisdiction {j['id']}: timeline not in date order at {e['id']} (before {prev['id']})")
                     break
+        for cell in j.get("function_coverage", {}).get("cells", []):
+            refs(f"jurisdiction {j['id']} function_coverage.cells[{cell['code']}]", cell["source_ids"])
+        if "next_step" in j:
+            refs(f"jurisdiction {j['id']} next_step", j["next_step"]["source_ids"])
+        for n, line in enumerate(j.get("national_framework", [])):
+            refs(f"jurisdiction {j['id']} national_framework[{n}]", line["source_ids"])
     for i in d["institutes"]:
         for k in ("legal_basis", "placement"):
             if i.get(k):
@@ -566,6 +572,11 @@ def check_consistency(d: dict, require_roster: bool = False, complete: bool = Fa
                 refs(f"institute {i['id']} {k}", i[k].get("source_ids", []))
         for n, e in enumerate(i.get("national_partners", {}).get("entries", [])):
             refs(f"institute {i['id']} national_partners.entries[{n}]", e["source_ids"])
+        for k in ("board", "publication_rule", "ai_act_role", "eu_position"):
+            if k in i:
+                refs(f"institute {i['id']} {k}", i[k]["source_ids"])
+        for n, line in enumerate(i.get("ai_office_links", [])):
+            refs(f"institute {i['id']} ai_office_links[{n}]", line["source_ids"])
         for key, span in (i.get("intervals") or {}).items():
             if span is not None and span["days_min"] > span["days_max"]:
                 errors.append(f"institute {i['id']}: intervals.{key} days_min exceeds days_max")

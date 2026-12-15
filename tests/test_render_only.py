@@ -78,6 +78,7 @@ const assert=require('node:assert/strict');
 function el(tag,className,text){return {tag,className:className||'',text:text||'',dataset:{},children:[],
   appendChild(n){this.children.push(n);return n;},insertBefore(n,before){this.children.splice(this.children.indexOf(before),0,n);},
   get firstChild(){return this.children[0];},get lastChild(){return this.children[this.children.length-1];}};}
+let STATE_PAGES=false;
 const document={createTextNode:text=>el('text','',text)}, S={}, m={repository:'r'}, j={id:'XX',name:'Example'};
 const correctionLink=()=>el('a','correction','Suggest a correction'), anchor=id=>'#c-'+id.toLowerCase(), FUND_DETAIL={budget:'Budget records',staff:'Staff records'};
 const funding=[
@@ -109,6 +110,9 @@ assert.deepEqual(groups.map(ids),[['own','component'],['proposal'],['related']])
 assert.deepEqual(staffGroups.map(ids),[['total','target']]);
 assert.equal(groups[0].children.find(n=>n.dataset.recordId==='component').firstChild.text,'Component: Shared computing programme');
 assert.ok(groups[2].children.some(n=>n.className==='related-funding'));
+// A state's page gives each related amount once, as its record (owner, 15 Dec 2026).
+STATE_PAGES=true; const stateRelated=groupsOf(detailsBody('budget',fundingCites,['own-source']))[2]; STATE_PAGES=false;
+assert.ok(!stateRelated.children.some(n=>n.className==='related-funding') && stateRelated.children.some(n=>n.dataset.recordId==='related'));
 const all=node=>[node,...node.children.flatMap(all)];
 assert.ok(!all(budget).some(n=>/staffing-note|fund-staff-summary/.test(n.className)));
 assert.equal(staffBody.children.find(n=>n.className.split(' ').includes('staffing-note')).text,'Staff are seconded.');
@@ -791,10 +795,10 @@ def test_funding_descriptions_never_append_bracketed_periods(record, description
     assert json.loads(result.stdout) == description
 
 
-def funding_record_tree(record, rates=()):
+def funding_record_tree(record, rates=(), state=False):
     source = PAGE.read_text()
     helpers = dates_line(source) + source[source.index("  function fieldCitations("):source.index("  // Citations follow the last word;")]
-    stub = """
+    stub = "let STATE_PAGES=" + json.dumps(state) + ";" + """
 function el(tag, className, text) { return {tag, className:className||'', text:text||'', dataset:{}, children:[], appendChild(child){this.children.push(child); return child;}}; }
 const document={createTextNode:text=>el('text','',text)};
 function separated(parts){const n=el('span','');parts.forEach((part,index)=>{
@@ -1300,3 +1304,20 @@ assert.equal(text(null,7,null,'~7'),'~7 in technical roles');
 assert.equal(text(25,null,'25',null),'25');
 """
     subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True)
+
+
+@pytest.mark.parametrize("description, caption", [
+    ("EUR 68.5m for the budget title that the Bundestag passed.", "For the budget title that the Bundestag passed."),
+    ("EUR 50m or more was pledged.", None),  # a hedge after the amount
+    ("EUR 20.5m (Rs 1 crore) for the mission.", None),  # a bracketed second figure
+    ("Nearly EUR 15m proposed for the parent body.", None),  # a hedge before it
+])
+def test_a_related_amount_reads_once_on_a_state_page(description, caption):
+    record = {"id": "related", "kind": "not_institute_specific", "coverage": "not_institute_specific", "amount": 68473000, "currency": "EUR",
+              "commitment": "proposed", "confidence": "high", "description": description,
+              "display": {"native_value": "EUR 68.5m", "native_qualifiers": ["proposed"]}, "citations": {"description": ["budget"]}}
+    tree = funding_record_tree(record, state=True)
+    shown = [tree_text(child).strip() for child in tree["children"] if "funding-caption" in child["className"].split()]
+    folded = [child for child in tree["children"] if "source-statement" in child["className"].split()]
+    assert (shown, len(folded)) == (([caption], 0) if caption else ([], 1))
+    assert not any("funding-caption" in child["className"] for child in funding_record_tree(record)["children"])  # the main page keeps its fold

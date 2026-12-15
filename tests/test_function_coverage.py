@@ -31,7 +31,7 @@ def covered(dataset):
     named = {"id": "bodies-" + "1" * 32, "body_id": "test-regulator", **{k: related[k] for k in ("name", "name_en") if k in related}}
     state["function_coverage"] = {"date": "2026-10-17", "cells": [
         {"code": "model_testing", "bodies": [], "searched": "The body's founding act.", "source_ids": []},
-        {"code": "policy_advice", "bodies": [named, {"id": "bodies-" + "2" * 32, "name": "Synthetic Council", "short": "SC"}],
+        {"code": "policy_advice", "bodies": [named, {"id": "bodies-" + "2" * 32, "name": "Synthetic Council", "short": "SC", "note": "It advises on research funding."}],
          "note": "It advises on digital policy.", "source_ids": ["gb-source"]},
         {"code": "certification", "bodies": [], "searched": "The national AI law.", "source_ids": []},
     ]}
@@ -40,6 +40,7 @@ def covered(dataset):
         {"text": "The regulator advises the government.", "supports": [f"{CELL}/1/bodies/0/name"]},
         {"text": "The council advises the government.", "supports": [f"{CELL}/1/bodies/1/name"]},
         {"text": "Advice on digital policy.", "supports": [f"{CELL}/1/note"]},
+        {"text": "The council advises on research funding.", "supports": [f"{CELL}/1/bodies/1/note"]},
     ]
     assert shape_errors(d) == []
     assert build.check_consistency(d, require_roster=False, complete=True) == []
@@ -93,6 +94,7 @@ CHECKS = {
     "two names for one body": (lambda d: cells(d)[1]["bodies"][0].update(name="Another name"), "differs from the name or name_en of related body"),
     "a body named twice": (lambda d: cells(d)[1]["bodies"][1].update(name=cells(d)[1]["bodies"][0]["name"]), "a body is named twice"),
     "two sentences in a note": (lambda d: cells(d)[1].update(note="It advises. It also plans."), "note is one sentence"),
+    "two sentences in a body's note": (lambda d: cells(d)[1]["bodies"][1].update(note="It advises. It also plans."), "'Synthetic Council' note is one sentence"),
     "bodies without sources": (lambda d: cells(d)[1].update(source_ids=[]), "a cell that names a body or has a note cites its sources"),
 }
 
@@ -105,7 +107,7 @@ def test_check_fails(covered, name):
     assert any(message in e for e in errors), errors
 
 
-@pytest.mark.parametrize("leaf", ["bodies/0/name", "bodies/1/name", "note"])
+@pytest.mark.parametrize("leaf", ["bodies/0/name", "bodies/1/name", "note", "bodies/1/note"])
 def test_every_body_and_note_needs_an_excerpt(covered, leaf):
     unbind(covered, f"{CELL}/1/{leaf}")
     errors = build.check_consistency(covered, require_roster=False, complete=True)
@@ -123,3 +125,13 @@ SHAPES = {
 def test_shape_fails(covered, name):
     SHAPES[name](covered)
     assert shape_errors(covered)
+
+
+def test_a_source_cited_only_by_a_cell_is_cited(covered):
+    cells(covered)[1]["source_ids"].append("nowhere")
+    assert any("function_coverage.cells[policy_advice]: unknown source id 'nowhere'" in e for e in build.check_consistency(covered, require_roster=False, complete=True))
+
+
+def test_a_body_note_carries_its_own_citations(covered):
+    body = build.export_dataset(covered)["jurisdictions"][1]["function_coverage"]["cells"][1]["bodies"][1]
+    assert body["note"] == "It advises on research funding." and body["citations"]["note"] == ["gb-source"]
