@@ -8991,6 +8991,10 @@ def check_euro_amounts(html, data: dict) -> list[str]:
             states_native = re.search(r"\b" + re.escape(record["currency"]) + r" \d", statement)
             # The renderer decides on the ISO statement before pageCurrency preserves quotes or changes symbols.
             related_value = page_currency(re.sub(r" \([^()]*\)$", "", expected_iso) if states_native else expected_iso)
+            # The source's qualifier is written once, before the euro figure (rule currency-rounding).
+            led = re.match(r"(about|up to|at least|nearly|more than|less than) ", expected_iso)
+            if led and re.match(re.escape(led.group(0) + record["currency"]) + r" \d", statement, re.IGNORECASE):
+                statement = statement[len(led.group(0)):]
             related_text = related_value + ": " + page_currency(statement)
             for line in soup.select(f'.related-funding-item[data-funding-id="{identity}"]'):
                 if line.select_one(".related-funding-eur") is None:

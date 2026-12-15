@@ -2532,6 +2532,23 @@ def test_related_funding_native_detection_uses_iso_before_display_formatting(des
         assert any("source statement" in error for error in check_page.check_euro_amounts(wrong_amount, data))
 
 
+def test_related_funding_writes_a_stated_qualifier_once_before_the_euro_figure():
+    """Rule currency-rounding: wording that opens with the qualifier the euro figure already carries follows without it."""
+    record = {"id": "funding", "currency": "USD", "amount": 5_000_000, "amount_qualifier": "nearly",
+              "description": "Nearly USD 5m proposed for tests", "citations": {"amount": ["amount-source"]}}
+    data = {"dataset": {"exchange_rates": [{"currency": "USD", "eur_per_unit": 0.5, "source_ids": ["rate-source"]}]},
+            "institutes": [{"id": "institute", "funding": [record]}]}
+
+    def line(statement):
+        return check_page.page_currency('<span class="related-funding-item" data-funding-id="funding"><span class="related-funding-eur">nearly EUR 2.5m</span>: ' + statement
+                                        + '<span class="cites"><a class="cn" data-source-id="amount-source">1</a><a class="cn" data-source-id="rate-source">2</a></span></span>')
+
+    assert check_page.check_euro_amounts(line("USD 5m proposed for tests"), data) == []
+    assert any("differs from its amount and source statement" in e for e in check_page.check_euro_amounts(line("Nearly USD 5m proposed for tests"), data))
+    record["description"] = "A proposal of nearly USD 5m for tests"
+    assert check_page.check_euro_amounts(line("A proposal of nearly USD 5m for tests"), data) == []
+
+
 def test_annual_budget_summary_keeps_the_source_record_separate_and_cites_both_sources():
     record = {"id": "multi-year", "currency": "USD", "amount": 120_000_000, "years": 4,
               "annual_amount": 30_000_000, "annual_basis_code": "period_mean", "citations": {"amount": ["amount-source"]}}
