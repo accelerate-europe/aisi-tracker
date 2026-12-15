@@ -6280,7 +6280,7 @@
           {
             "code": "sandbox",
             "bodies": [],
-            "note": "The AI Regulation requires member states to have at least one national AI regulatory sandbox operational by 2 August 2027.",
+            "note": "The AI Regulation requires member states to ensure that their competent authorities establish at least one AI regulatory sandbox at national level, operational by 2 August 2027.",
             "searched": "The federal budget and AI strategy; searches for a national AI regulatory sandbox.",
             "source_ids": [
               "r5-eu-ai-act-article74"
@@ -6756,6 +6756,12 @@
                 "body_id": "related_bodies-b094c15418d859fdb87453a9806e34da",
                 "name": "Energiavirasto",
                 "name_en": "Energy Authority"
+              },
+              {
+                "id": "bodies-7afc9822523d485aaee078d855051e9a",
+                "body_id": "related_bodies-9ec8b098ed3656c5826ed643db278854",
+                "name": "Tietosuojavaltuutettu",
+                "name_en": "Data Protection Ombudsman"
               },
               {
                 "id": "bodies-3f6cf5c9d00d4a4497e4e726a07852d2",
@@ -7383,7 +7389,7 @@
           {
             "code": "incident_response",
             "bodies": [],
-            "note": "The economy minister told the Chamber on 6 October 2026 that Belgium had not yet formally designated its AI Regulation authorities.",
+            "note": "A minister told the Chamber's Economy Committee on 6 October 2026 that Belgium had not yet formally designated its notifying authorities and market surveillance authorities under the AI Regulation.",
             "searched": "The federal and Flemish AI texts; the Chamber's questions and policy notes; searches for national AI incident reporting.",
             "source_ids": [
               "be-parliament-ai-designation-oct2026"
@@ -7398,7 +7404,7 @@
           {
             "code": "sandbox",
             "bodies": [],
-            "note": "The AI Regulation requires member states to have at least one national AI regulatory sandbox operational by 2 August 2027.",
+            "note": "The AI Regulation requires member states to ensure that their competent authorities establish at least one AI regulatory sandbox at national level, operational by 2 August 2027.",
             "searched": "The federal and Flemish AI texts; the national AI strategy; searches for a national AI regulatory sandbox.",
             "source_ids": [
               "r5-eu-ai-act-article74"
@@ -7603,7 +7609,7 @@
           {
             "code": "regulatory_enforcement",
             "bodies": [],
-            "note": "Under a bill the government approved on 9 November 2026, the Czech Telecommunication Office would be the main supervisory authority for the AI Regulation.",
+            "note": "Under an implementing bill the government has approved, the Czech Telecommunication Office would be the main supervisory authority and single point of contact for the AI Regulation.",
             "searched": "The 2025 AI Act implementation plan and the 2026 bill; searches for designated market surveillance authorities.",
             "source_ids": [
               "cz-mpo-ai-council-bill-2026"
@@ -7619,7 +7625,7 @@
                 "short": "MPO"
               }
             ],
-            "note": "The government's 2025 AI Act implementation plan assigns ÚNMZ the role of notifying authority.",
+            "note": "Under the government's 2025 AI Act implementation plan, ÚNMZ is to be the notifying authority.",
             "source_ids": [
               "cz-mpo-ai-act-gestor-2025",
               "cz-cas-ai-implementation-plan-2025"
@@ -7661,7 +7667,7 @@
           {
             "code": "incident_response",
             "bodies": [],
-            "note": "Under a bill the government approved on 9 November 2026, the Czech Telecommunication Office would be the main supervisory authority for the AI Regulation.",
+            "note": "Under an implementing bill the government has approved, the Czech Telecommunication Office would be the main supervisory authority and single point of contact for the AI Regulation.",
             "searched": "The 2025 AI Act implementation plan and the 2026 bill; searches for national AI incident reporting.",
             "source_ids": [
               "cz-mpo-ai-council-bill-2026"
@@ -7676,7 +7682,7 @@
           {
             "code": "sandbox",
             "bodies": [],
-            "note": "The government's 2025 AI Act implementation plan makes the Czech Standards Agency responsible for a regulatory sandbox, whose conditions a bill approved by the government on 9 November 2026 would set.",
+            "note": "The government's 2025 AI Act implementation plan makes the Czech Standards Agency responsible for a regulatory sandbox, whose conditions an implementing bill the government has approved would set.",
             "searched": "The 2025 AI Act implementation plan and the 2026 bill; searches for a national AI regulatory sandbox.",
             "source_ids": [
               "cz-cas-ai-implementation-plan-2025",
@@ -90368,6 +90374,25 @@
       "language": "de",
       "excerpts": [
         {
+          "text": "Zudem ist in Art. 74 Abs. 8 KI-VO festgelegt, dass die für die DSGVO oder für die Richtlinie Polizei und Justiz zuständigen Aufsichtsbehörden die Funktion der Marktüberwachungsbehörde für KI-Systeme mit hohem Risiko u.a. im Bereich der Strafverfolgung",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "In addition, Art. 74(8) of the AI Regulation provides that the supervisory authorities responsible for the GDPR or for the Law Enforcement Directive have the function of market surveillance authority for high-risk AI systems in, among others, law enforcement"
+        },
+        {
           "text": "In Österreich kommt diese Zuständigkeit (nach aktueller Rechtslage) gemäß §§ 18, § 31 DSG der Datenschutzbehörde zu.",
           "supports": [
             [
@@ -90413,25 +90438,6 @@
           ],
           "gloss": "In preparation for implementing the AI Act there is an AI service desk, set up in RTR GmbH, which serves as a contact point and information hub on AI.",
           "accessed": "2026-10-17"
-        },
-        {
-          "text": "Zudem ist in Art. 74 Abs. 8 KI-VO festgelegt, dass die für die DSGVO oder für die Richtlinie Polizei und Justiz zuständigen Aufsichtsbehörden die Funktion der Marktüberwachungsbehörde für KI-Systeme mit hohem Risiko u.a. im Bereich der Strafverfolgung",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "AT"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_enforcement"
-              },
-              "note"
-            ]
-          ],
-          "accessed": "2026-12-15",
-          "gloss": "In addition, Art. 74(8) of the AI Regulation provides that the supervisory authorities responsible for the GDPR or for the Law Enforcement Directive act as market surveillance authority for high-risk AI systems in, among others, law enforcement"
         }
       ],
       "access_note": "The FAQ is undated. Its sectoral competence statement was read with RIS §§18 and 31 DSG. Earlier EUR-Lex access attempts failed; a later review retrieved the original Article 74 and a rendered consolidated text, registered separately. The undated statement about the general market-surveillance authority is not treated as a dated absence finding.",
@@ -90998,7 +91004,7 @@
       "language": "fr",
       "excerpts": [
         {
-          "text": "La Belgique n'a pas encore procédé à cette désignation formelle.",
+          "text": "Le 2 août 2025, les États membres devaient désigner leurs autorités notifiantes et leurs autorités de surveillance de marché. La Belgique n'a pas encore procédé à cette désignation formelle.",
           "supports": [
             [
               "jurisdictions",
@@ -91024,7 +91030,7 @@
               "note"
             ]
           ],
-          "gloss": "Belgium has not yet made this formal designation."
+          "gloss": "By 2 August 2025, member states were to designate their notifying authorities and their market surveillance authorities. Belgium has not yet made this formal designation."
         }
       ],
       "access_note": "The browser retrieval tool could not reliably fetch the page; direct HTTP retrieval succeeded (261577 bytes) on 17 October 2026. The official parliamentary HTML and its earlier plain-text extraction were read, including minister Vanessa Matz's answer on formal designation.",
@@ -92524,7 +92530,14 @@
             ]
           ],
           "gloss": "the Ministry of Economic Affairs and Employment, if the conformity assessment body applies",
-          "accessed": "2026-10-17"
+          "accessed": "2026-10-17",
+          "anchors": [
+            {
+              "text": "8 § Ilmoittamisesta vastaavat viranomaiset",
+              "kind": "heading",
+              "gloss": "Section 8: Notifying authorities"
+            }
+          ]
         },
         {
           "text": "sosiaali- ja terveysministeriö, jos vaatimustenmukaisuuden arviointilaitos hakee",
@@ -92558,7 +92571,14 @@
             ]
           ],
           "gloss": "the Ministry of Social Affairs and Health, if the conformity assessment body applies",
-          "accessed": "2026-10-17"
+          "accessed": "2026-10-17",
+          "anchors": [
+            {
+              "text": "8 § Ilmoittamisesta vastaavat viranomaiset",
+              "kind": "heading",
+              "gloss": "Section 8: Notifying authorities"
+            }
+          ]
         },
         {
           "text": "5) Lääkealan turvallisuus- ja kehittämiskeskus tekoälyasetuksen liitteen I jakson A kohdissa 11 ja 12 mainittujen säädösten osalta.",
@@ -92608,7 +92628,14 @@
             ]
           ],
           "gloss": "5) the Finnish Medicines Agency in respect of the acts mentioned in points 11 and 12 of Section A of Annex I of the AI Act.",
-          "accessed": "2026-10-17"
+          "accessed": "2026-10-17",
+          "anchors": [
+            {
+              "text": "Suuririskisten tekoälyjärjestelmien markkinavalvontaviranomaiset",
+              "kind": "heading",
+              "gloss": "Market surveillance authorities for high-risk AI systems"
+            }
+          ]
         },
         {
           "text": "markkinavalvontaviranomainen on: 1) Turvallisuus- ja kemikaalivirasto tekoälyasetuksen liitteen I jakson A kohdissa 4, 5, 7 ja 10 mainittujen säädösten osalta",
@@ -92658,7 +92685,14 @@
             ]
           ],
           "gloss": "the market surveillance authority is: 1) the Safety and Chemicals Agency in respect of the acts mentioned in points 4, 5, 7 and 10 of Section A of Annex I of the AI Act",
-          "accessed": "2026-10-17"
+          "accessed": "2026-10-17",
+          "anchors": [
+            {
+              "text": "Suuririskisten tekoälyjärjestelmien markkinavalvontaviranomaiset",
+              "kind": "heading",
+              "gloss": "Market surveillance authorities for high-risk AI systems"
+            }
+          ]
         },
         {
           "text": "2) Tulli tekoälyasetuksen liitteen I jakson A kohdassa 2 mainitun säädöksen osalta markkinavalvontalain 4 §:n 2 momentin",
@@ -92708,7 +92742,14 @@
             ]
           ],
           "gloss": "2) Customs in respect of the act mentioned in point 2 of Section A of Annex I of the AI Act, of section 4, subsection 2 of the Market Surveillance Act",
-          "accessed": "2026-10-17"
+          "accessed": "2026-10-17",
+          "anchors": [
+            {
+              "text": "Suuririskisten tekoälyjärjestelmien markkinavalvontaviranomaiset",
+              "kind": "heading",
+              "gloss": "Market surveillance authorities for high-risk AI systems"
+            }
+          ]
         },
         {
           "text": "4) Lupa- ja valvontavirasto työsuojeluviranomaisena tekoälyasetuksen liitteen I jakson A kohdassa 8 mainitun säädöksen osalta",
@@ -92758,7 +92799,14 @@
             ]
           ],
           "gloss": "4) the Licensing and Supervision Agency as occupational safety authority in respect of the act mentioned in point 8 of Section A of Annex I of the AI Act",
-          "accessed": "2026-10-17"
+          "accessed": "2026-10-17",
+          "anchors": [
+            {
+              "text": "Suuririskisten tekoälyjärjestelmien markkinavalvontaviranomaiset",
+              "kind": "heading",
+              "gloss": "Market surveillance authorities for high-risk AI systems"
+            }
+          ]
         },
         {
           "text": "valvova markkinavalvontaviranomainen on: 1) Energiavirasto mainitun liitteen 2 kohdassa tarkoitetun kriittisen infrastruktuurin osalta",
@@ -92808,7 +92856,14 @@
             ]
           ],
           "gloss": "supervising market surveillance authority is: 1) the Energy Authority in respect of the critical infrastructure referred to in point 2 of that Annex",
-          "accessed": "2026-10-17"
+          "accessed": "2026-10-17",
+          "anchors": [
+            {
+              "text": "Suuririskisten tekoälyjärjestelmien markkinavalvontaviranomaiset",
+              "kind": "heading",
+              "gloss": "Market surveillance authorities for high-risk AI systems"
+            }
+          ]
         },
         {
           "text": "4 § Kiellettyjen tekoälyyn liittyvien käytäntöjen valvonta Tietosuojavaltuutettu valvoo markkinavalvontaviranomaisena tekoälyasetuksen",
@@ -92892,7 +92947,14 @@
             ]
           ],
           "gloss": "6) the Financial Supervisory Authority, if:",
-          "accessed": "2026-10-17"
+          "accessed": "2026-10-17",
+          "anchors": [
+            {
+              "text": "Tekoälyasetuksen 6 artiklan 2 kohdassa tarkoitettuja liitteen III mukaisia suuririskisiä",
+              "kind": "provision",
+              "gloss": "Those referred to in Article 6(2) of the AI Regulation as high-risk under Annex III"
+            }
+          ]
         },
         {
           "text": "Lisäksi se tarjoaa tekoälyjärjestelmiä koskevaa asiantuntijatukea tämän lain nojalla toimivaltaisille viranomaisille",
@@ -92920,7 +92982,7 @@
             {
               "text": "Liikenne- ja viestintävirasto toimii tekoälyasetuksen 70 artiklan 2 kohdassa",
               "kind": "provision",
-              "gloss": "The Finnish Transport and Communications Agency acts as the single point of contact referred to in Article 70(2) of the AI Regulation"
+              "gloss": "The Finnish Transport and Communications Agency acts under Article 70(2) of the AI Regulation"
             }
           ]
         },
@@ -92975,7 +93037,7 @@
             ]
           ],
           "accessed": "2026-12-15",
-          "gloss": "The Data Protection Ombudsman acts as notified body where law enforcement, immigration or asylum authorities intend to put into service a high-risk AI system referred to in Annex III",
+          "gloss": "The Data Protection Ombudsman acts as notified body where law enforcement, immigration or asylum authorities intend to put into service a system under Annex III of the AI Regulation",
           "anchors": [
             {
               "text": "11 § Ilmoitettu laitos eräiden suuririskisten tekoälyjärjestelmien osalta",
@@ -93012,6 +93074,51 @@
               "kind": "heading",
               "gloss": "Market surveillance authorities for high-risk AI systems"
             }
+          ]
+        },
+        {
+          "text": "4) tietosuojavaltuutettu, jos tekoälyjärjestelmä on tarkoitettu käytettäväksi mainitun liitteen 1, 3, 4 tai 6–8 kohdassa tarkoitetuilla aloilla",
+          "gloss": "4) the Data Protection Ombudsman, where the AI system is intended to be used in the areas referred to in points 1, 3, 4 or 6 to 8 of that Annex",
+          "anchors": [
+            {
+              "text": "Tekoälyasetuksen 6 artiklan 2 kohdassa tarkoitettuja liitteen III mukaisia suuririskisiä",
+              "kind": "provision",
+              "gloss": "Those referred to in Article 6(2) of the AI Regulation as high-risk under Annex III"
+            }
+          ],
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-b5a3e8de70ba4a6f901b9daec1aea2f7"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-7afc9822523d485aaee078d855051e9a"
+              },
+              "name"
+            ]
           ]
         }
       ],
@@ -93546,6 +93653,31 @@
               "kind": "definition",
               "gloss": "Czech Standards Agency (ČAS):"
             }
+          ]
+        },
+        {
+          "text": "Tím se v ČR stane ÚNMZ, který bude nad subjekty posuzování shody vykonávat dozor a registrovat je (oznamovat)",
+          "gloss": "In Czechia this will be ÚNMZ, which will supervise the conformity assessment bodies and register (notify) them",
+          "anchors": [
+            {
+              "text": "rozhodne tzv. „oznamující orgán“.",
+              "kind": "provision",
+              "gloss": "the so-called notifying authority decides."
+            }
+          ],
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "note"
+            ]
           ]
         }
       ],
@@ -137014,6 +137146,55 @@
           ],
           "accessed": "2026-12-15",
           "gloss": "The law will set out the responsibility of the supervisory authorities and the conditions for controlled testing of new AI solutions through a so-called regulatory sandbox."
+        },
+        {
+          "text": "Zřídila Radu vlády pro umělou inteligenci a schválila návrh zákona, který v Česku zajistí uplatňování evropského aktu o umělé inteligenci a AI omnibusu.",
+          "gloss": "It set up the Government Council for Artificial Intelligence and approved a bill that will ensure the application of the European AI Act and the AI omnibus in Czechia.",
+          "anchors": [
+            {
+              "text": "Vláda schválila dva návrhy Ministerstva průmyslu a obchodu (MPO)",
+              "kind": "provision",
+              "gloss": "The government approved two proposals of the Ministry of Industry and Trade (MPO)"
+            }
+          ],
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
+            ]
+          ]
         }
       ],
       "snapshot": {
@@ -153434,7 +153615,7 @@
       "accessed": "2026-12-15",
       "excerpts": [
         {
-          "text": "Que vous utilisiez, achetiez ou développiez des solutions basées sur l’intelligence artificielle, l’AI Act fixe les règles qui encadrent votre activité.",
+          "text": "Ce guide vous aide à comprendre le rôle de votre entreprise, le niveau de risque auquel sont soumises vos applications d’IA et les obligations auxquelles vous devez donc vous conformer.",
           "supports": [
             [
               "jurisdictions",
@@ -153454,7 +153635,7 @@
             ]
           ],
           "accessed": "2026-12-15",
-          "gloss": "Whether you use, buy or develop solutions based on artificial intelligence, the AI Act sets the rules for your activity."
+          "gloss": "This guide helps you understand your company's role, the level of risk your AI applications are subject to and so the obligations you must comply with."
         }
       ],
       "snapshot": {
@@ -153889,9 +154070,9 @@
           "gloss": "In this respect ČTÚ points out that, under Article 50(5) of the AI Act, clear and distinguishable forms of labelling must be used.",
           "anchors": [
             {
-              "text": "Naproti tomu povinnost zavádějícího subjektu podle čl. 50 odst. 4 se vztahuje toliko na tzv. deep fake",
+              "text": "Naproti tomu povinnost zavádějícího subjektu podle čl. 50 odst. 4 se vztahuje toliko na tzv. deep fake a texty zveřejňované za účelem informování veřejnosti o záležitostech veřejného zájmu",
               "kind": "provision",
-              "gloss": "By contrast, the deployer's obligation under Article 50(4) applies only to so-called deep fakes"
+              "gloss": "By contrast, the deployer's obligation under Article 50(4) applies only to so-called deep fakes and texts published to inform the public on matters of public interest"
             }
           ]
         }
@@ -153914,6 +154095,35 @@
       "origin": "CZ",
       "accessed": "2026-12-15",
       "excerpts": [
+        {
+          "text": "Průvodce nabízí praktická a obecně použitelná doporučení, jak využívat AI",
+          "gloss": "The guide offers practical and generally applicable recommendations on how to use AI",
+          "anchors": [
+            {
+              "text": "Kolektiv autorů z organizací: Sekce pro státní službu Úřadu vlády České republiky - garant",
+              "kind": "provision",
+              "gloss": "Authors from the following organisations: State Service Section of the Office of the Government of the Czech Republic (guarantor)"
+            }
+          ],
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-047d2053c2ae41b8b3dccd70dde24abc"
+              },
+              "name"
+            ]
+          ]
+        },
         {
           "text": "Není to závazný předpis, ale opora pro organizace veřejné správy různého typu a velikosti.",
           "supports": [
