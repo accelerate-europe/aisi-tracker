@@ -3113,7 +3113,7 @@
       "next_step": {
         "id": "next_step-7880fb75f4485bedb7558ffafcc351ad",
         "date": "2026",
-        "text": "The plan sets up the institute's initial technical core before the end of 2026.",
+        "text": "The plan's milestone is to set up the institute's initial technical core before the end of 2026.",
         "source_ids": [
           "es-plan"
         ]
@@ -35154,7 +35154,7 @@
         ]
       },
       "eu_position": {
-        "text": "The ministries entrusted its first phase to the BSI and the Federal Network Agency, which is the market surveillance authority under the AI Act.",
+        "text": "The ministries entrusted its first phase to the BSI and the Federal Network Agency, the market surveillance authority under the AI Act unless the implementing law provides otherwise.",
         "source_ids": [
           "de-bmds",
           "de-ki-mig-2026"
