@@ -1501,8 +1501,8 @@
         "subject": "no-ki-norge",
         "metric": "annual funding",
         "unit": "NOK",
-        "period": "2027 budget proposal",
-        "scope": "proposed annual nominal amount; not expenditure",
+        "period": "2027 adopted budget",
+        "scope": "adopted annual nominal amount; not expenditure",
         "source_ids": [
           "no-budget"
         ],
@@ -3119,8 +3119,8 @@
         }
       ],
       "next_check": {
-        "date": "2026-12-15",
-        "reason": "Storting budget vote."
+        "date": "2027-01-31",
+        "reason": "The ministry's 2027 letter of allocation to the Norwegian Digitalisation Agency, which should give KI Norge its AI safety task."
       },
       "check": {
         "last_checked": "2026-10-16",
@@ -3141,6 +3141,10 @@
           {
             "date": "2026-10-19",
             "scope": "Compared the appointment announcement with KI Norge’s June article. Removed the unconfirmed actual start date and distinguished the existing agency department from its proposed safety mandate. Partial check only."
+          },
+          {
+            "date": "2026-12-15",
+            "scope": "Read the Storting's record of its vote of 15 December 2026 on the 2027 budget chapters that include KI Norge's budget post, the committee's recommendation and the government's proposal: the post was adopted at the proposed NOK 45.1m. Added the vote as a commitment; the status is planned from it, at medium confidence because the AI safety task is set out in the government's proposal, not in the adopted decision. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -3152,7 +3156,11 @@
         "no-government-ai-law-consultation",
         "eu-ai-act-authorities-2026",
         "no-ki-holte-june",
-        "no-storting-budget-2027"
+        "no-storting-budget-2027",
+        "no-storting-sak-200447-2026",
+        "no-innst-16s-2026-27",
+        "no-storting-votes-200447-2026",
+        "no-prop1s-2026-27-dfd"
       ],
       "region": {
         "id": "150",
@@ -3163,7 +3171,13 @@
           "un-m49"
         ]
       },
-      "status_confidence": "high",
+      "status_confidence": "medium",
+      "status_note": "Parliament adopted KI Norge's 2027 funding on 15 December 2026; under the government's proposal, KI Norge takes on AI safety and model evaluation work in 2027.",
+      "status_note_source_ids": [
+        "no-storting-votes-200447-2026",
+        "no-innst-16s-2026-27",
+        "no-prop1s-2026-27-dfd"
+      ],
       "timeline": [
         {
           "id": "no-1",
@@ -3178,6 +3192,21 @@
           ],
           "short": "Budget proposes NOK 45.1m and an AI safety mandate for KI Norge.",
           "news": "The government proposes extending the institute's mandate to AI safety and giving it NOK 45.1m in total for 2027, including a NOK 30m increase for evaluating AI models and studying the risks of advanced AI."
+        },
+        {
+          "id": "no-2",
+          "date": "2026-12-15",
+          "event": "commitment",
+          "instrument": "decision",
+          "description": "The Storting adopts the 2027 budget chapters under its local government and public administration committee as recommended, including NOK 45.1m for KI Norge (chapter 1540, post 28), the amount the government proposed together with an AI safety and model evaluation mandate for KI Norge.",
+          "source_ids": [
+            "no-storting-votes-200447-2026",
+            "no-storting-sak-200447-2026",
+            "no-innst-16s-2026-27",
+            "no-prop1s-2026-27-dfd"
+          ],
+          "short": "Parliament adopts NOK 45.1m for KI Norge in the 2027 budget.",
+          "news": "Parliament adopts the institute's 2027 budget as the government proposed it, with funding to add AI safety and model evaluation to the institute's work."
         }
       ],
       "iso3": "NOR",
@@ -35264,20 +35293,23 @@
           "kind": "annual",
           "amount": 45100000,
           "currency": "NOK",
-          "period": "2027 budget proposal",
-          "description": "NOK 45.1m proposed for KI Norge (budget post 28) in 2027, including the NOK 30m for model evaluation",
+          "period": "2027 adopted budget",
+          "description": "NOK 45.1m adopted for KI Norge (budget post 28) in 2027, including the NOK 30m for model evaluation",
           "source_ids": [
             "no-prop1s-2026-27-dfd",
             "no-budget",
             "r11-no-fiscal-year",
-            "no-storting-budget-2027"
+            "no-storting-budget-2027",
+            "no-storting-votes-200447-2026",
+            "no-innst-16s-2026-27",
+            "no-storting-sak-200447-2026"
           ],
           "confidence": "high",
-          "commitment": "proposed",
+          "commitment": "adopted",
           "funding_source": "national_government",
           "annual_amount": 45100000,
-          "annual_basis": "Proposed 2027 appropriation for KI Norge's budget post as a whole; not enacted funding or expenditure.",
-          "decision_date": "2026-10-07",
+          "annual_basis": "Adopted 2027 appropriation for KI Norge's budget post as a whole; not expenditure.",
+          "decision_date": "2026-12-15",
           "annual_basis_code": "other",
           "annual_period": {
             "start": "2027-01-01",
@@ -35285,26 +35317,30 @@
           },
           "coverage": "whole_institute",
           "id": "funding-07dc8b2c007b4b80a356aef8e5afa53c",
-          "notes": "The appropriation covers the development and running of KI Norge as a whole, not only its AI safety work."
+          "notes": "The appropriation covers the development and running of KI Norge as a whole, not only its AI safety work.",
+          "news": "Parliament adopts NOK 45.1m in total funding for the institute for 2027."
         },
         {
           "kind": "annual",
           "amount": 30000000,
           "currency": "NOK",
-          "period": "2027 budget proposal",
-          "description": "NOK 30m proposed for AI safety and model-evaluation capacity in KI Norge in 2027",
+          "period": "2027 adopted budget",
+          "description": "NOK 30m for AI safety and model-evaluation capacity in KI Norge in 2027, within the adopted budget post",
           "source_ids": [
             "no-budget",
             "r11-no-fiscal-year",
             "no-prop1s-2026-27-dfd",
-            "no-storting-budget-2027"
+            "no-storting-budget-2027",
+            "no-storting-votes-200447-2026",
+            "no-innst-16s-2026-27",
+            "no-storting-sak-200447-2026"
           ],
           "confidence": "high",
-          "commitment": "proposed",
+          "commitment": "adopted",
           "funding_source": "national_government",
           "annual_amount": 30000000,
-          "annual_basis": "Proposed allocation for 2027 for the added AI safety and model-evaluation remit in KI Norge; not enacted funding or expenditure.",
-          "decision_date": "2026-10-07",
+          "annual_basis": "Part of the 2027 appropriation adopted for KI Norge's budget post; the share for the added AI safety and model-evaluation remit is set out in the government's proposal; not expenditure.",
+          "decision_date": "2026-12-15",
           "annual_basis_code": "other",
           "annual_period": {
             "start": "2027-01-01",
@@ -35312,7 +35348,8 @@
           },
           "coverage": "component",
           "id": "funding-0475119a71cc5e2099e293d3a48356b0",
-          "notes": "The 2027 budget proposal puts the whole KI Norge budget post (post 28) at NOK 45.1m, which includes this NOK 30m. The ministry recommended Prop. 1 S and the Council of State approved it on 25 September 2026; it was published on 7 October 2026, the decision date recorded."
+          "notes": "The 2027 budget proposal puts the whole KI Norge budget post (post 28) at NOK 45.1m, which includes this NOK 30m; the Storting adopted the post at that amount on 15 December 2026. The ministry recommended Prop. 1 S and the Council of State approved it on 25 September 2026; it was published on 7 October 2026.",
+          "news": "The adopted 2027 budget includes the NOK 30m share the government proposed for the institute's AI safety and model evaluation work."
         },
         {
           "currency": "NOK",
@@ -35451,6 +35488,10 @@
           {
             "date": "2026-12-12",
             "scope": "Post-release news re-check from 9 December 2026: KI Norge's home page (an undated item, then 17 September), Digdir news (newest 11 December, seen in a search result), the digitalisation ministry's releases (newest 10 December, through search) and the Storting's budget pages. The committee recommendation on the ministry's budget (Innst. 16 S) was submitted on 8 December; its majority supports NOK 45.1m for KI Norge (chapter 1540, post 28). The plenary debate and vote are scheduled for 15 December, so the 2027 funding stays proposed. The action plan for digital skills in the public sector of 7 December, for 2027 to 2029, was read in full: four measures name KI Norge among the bodies responsible, and the plan has no deadline column. They add no function to the record. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-15",
+            "scope": "The Storting adopted KI Norge's 2027 budget post at the proposed NOK 45.1m on 15 December 2026: the two 2027 funding records are now adopted, dated from the vote. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -35512,7 +35553,10 @@
         "no-digdir-holte-2026",
         "no-digital-norway-ki-norge-2026",
         "no-ki-anskaffe-guide",
-        "no-dn-course-ki-anskaffelser-2026"
+        "no-dn-course-ki-anskaffelser-2026",
+        "no-innst-16s-2026-27",
+        "no-storting-votes-200447-2026",
+        "no-storting-sak-200447-2026"
       ],
       "mandate_short": "Working on AI safety, including evaluating AI models.",
       "placement": {
@@ -35524,7 +35568,7 @@
       },
       "name_local": "KI Norge",
       "short_name": "KI Norge",
-      "notes": "The budget proposal combines an AI safety mandate with a contact-point role for international safety communities, including AI Safety Institutes. It also describes guidance on risk and suitable use when choosing specific models. The counterpart route supports proposed status. Other staff figures differ: a May 2026 press report gave about ten staff, and a Digdir job advertisement for KI Norge with an application deadline of 4 October 2026 offered 16 permanent full-time posts for social scientists, lawyers, technologists and AI security specialists.",
+      "notes": "The budget proposal combines an AI safety mandate with a contact-point role for international safety communities, including AI Safety Institutes. It also describes guidance on risk and suitable use when choosing specific models. The counterpart route supported the proposed status; the Storting's adoption of the budget post on 15 December 2026 makes it planned. Other staff figures differ: a May 2026 press report gave about ten staff, and a Digdir job advertisement for KI Norge with an application deadline of 4 October 2026 offered 16 permanent full-time posts for social scientists, lawyers, technologists and AI security specialists.",
       "wikidata": null,
       "identifier_notes": "No matching Wikidata institute item verified in label and official-name searches on 17 October 2026; null does not establish that no item exists.",
       "agreements": [
@@ -46978,17 +47022,6 @@
               },
               "staffing_model",
               "notes"
-            ],
-            [
-              "institutes",
-              {
-                "id": "no-ki-norge"
-              },
-              "funding",
-              {
-                "id": "funding-07dc8b2c007b4b80a356aef8e5afa53c"
-              },
-              "decision_date"
             ]
           ],
           "gloss": "7 October 2026",
@@ -121884,6 +121917,17 @@
                 "id": "no-1"
               },
               "news"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "timeline",
+              {
+                "id": "no-2"
+              },
+              "description"
             ]
           ],
           "accessed": "2026-10-24"
@@ -121961,6 +122005,24 @@
                 "id": "claims-7fd387533a8f45fe918533a749033b3a"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "timeline",
+              {
+                "id": "no-2"
+              },
+              "description"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "status_note"
             ]
           ],
           "accessed": "2026-10-24",
@@ -122050,6 +122112,39 @@
                 "id": "no-1"
               },
               "news"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "timeline",
+              {
+                "id": "no-2"
+              },
+              "description"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "timeline",
+              {
+                "id": "no-2"
+              },
+              "news"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "funding",
+              {
+                "id": "funding-0475119a71cc5e2099e293d3a48356b0"
+              },
+              "news"
             ]
           ],
           "gloss": "From 2027, an increase of NOK 30 million is proposed to strengthen KI Norge's capacity to evaluate AI models and obtain knowledge about the consequences and risks of advanced artificial intelligence.",
@@ -122090,17 +122185,6 @@
                 "id": "funding-e47a2c9b1d5f4086b3c8a1e6d9f2b705"
               },
               "notes"
-            ],
-            [
-              "institutes",
-              {
-                "id": "no-ki-norge"
-              },
-              "funding",
-              {
-                "id": "funding-07dc8b2c007b4b80a356aef8e5afa53c"
-              },
-              "period"
             ],
             [
               "jurisdictions",
@@ -137946,28 +138030,6 @@
                 "id": "no-1"
               },
               "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "no-ki-norge"
-              },
-              "funding",
-              {
-                "id": "funding-07dc8b2c007b4b80a356aef8e5afa53c"
-              },
-              "decision_date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "no-ki-norge"
-              },
-              "funding",
-              {
-                "id": "funding-0475119a71cc5e2099e293d3a48356b0"
-              },
-              "decision_date"
             ]
           ],
           "accessed": "2026-11-25",
@@ -146815,6 +146877,424 @@
           "accessed": "2026-12-15"
         }
       ]
+    },
+    {
+      "id": "no-storting-sak-200447-2026",
+      "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Saker/Sak/?p=200447",
+      "title": "Statsbudsjettet 2027 (kapitler fordelt til kommunal- og forvaltningskomiteen)",
+      "title_en": "The 2027 state budget (chapters assigned to the local government and public administration committee): case record",
+      "publisher": "Stortinget",
+      "type": "primary",
+      "accessed": "2026-12-15",
+      "language": "nb",
+      "origin": "NO",
+      "excerpts": [
+        {
+          "text": "Status: Stortinget har ferdigbehandlet saken.",
+          "gloss": "Status: the Storting has completed its consideration of the case.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "timeline",
+              {
+                "id": "no-2"
+              },
+              "event"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "timeline",
+              {
+                "id": "no-2"
+              },
+              "news"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "timeline",
+              {
+                "id": "no-2"
+              },
+              "short"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "status_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "funding",
+              {
+                "id": "funding-07dc8b2c007b4b80a356aef8e5afa53c"
+              },
+              "news"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "funding",
+              {
+                "id": "funding-0475119a71cc5e2099e293d3a48356b0"
+              },
+              "news"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T18:10:46Z",
+        "sha256": "203a57768381f7b755c94e8bd58d93da23c3d459f42cdc62dba9a77e97e350b6",
+        "text_sha256": "3f52cab5e3ecfe1a34c751ba91c88b259807d172cd2f9052209c71fdf83eb89d",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "no-innst-16s-2026-27",
+      "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/2026-2027/inns-202627-016s/?m=5",
+      "title": "Innstilling fra kommunal- og forvaltningskomiteen om bevilgninger på statsbudsjettet for 2027 (Innst. 16 S (2026–2027)), 6. Komiteens tilråding",
+      "title_en": "Recommendation of the local government and public administration committee on appropriations in the 2027 state budget (Innst. 16 S (2026-2027)), section 6: the committee's recommendation",
+      "publisher": "Stortinget",
+      "type": "primary",
+      "published": "2026-12-08",
+      "accessed": "2026-12-15",
+      "language": "nb",
+      "origin": "NO",
+      "excerpts": [
+        {
+          "text": "På statsbudsjettet for 2027 bevilges under:",
+          "gloss": "In the state budget for 2027, the following is appropriated under:",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "timeline",
+              {
+                "id": "no-2"
+              },
+              "description"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "funding",
+              {
+                "id": "funding-07dc8b2c007b4b80a356aef8e5afa53c"
+              },
+              "period"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "funding",
+              {
+                "id": "funding-0475119a71cc5e2099e293d3a48356b0"
+              },
+              "period"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "1540 Digitaliseringsdirektoratet",
+          "gloss": "1540 Norwegian Digitalisation Agency",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "timeline",
+              {
+                "id": "no-2"
+              },
+              "description"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "28 KI Norge 45 100 000",
+          "gloss": "28 KI Norge 45,100,000",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "timeline",
+              {
+                "id": "no-2"
+              },
+              "description"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "timeline",
+              {
+                "id": "no-2"
+              },
+              "short"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "timeline",
+              {
+                "id": "no-2"
+              },
+              "news"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "status_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "funding",
+              {
+                "id": "funding-07dc8b2c007b4b80a356aef8e5afa53c"
+              },
+              "amount"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "funding",
+              {
+                "id": "funding-07dc8b2c007b4b80a356aef8e5afa53c"
+              },
+              "description"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "funding",
+              {
+                "id": "funding-07dc8b2c007b4b80a356aef8e5afa53c"
+              },
+              "news"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "funding",
+              {
+                "id": "funding-0475119a71cc5e2099e293d3a48356b0"
+              },
+              "notes"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "funding",
+              {
+                "id": "funding-0475119a71cc5e2099e293d3a48356b0"
+              },
+              "news"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T17:50:03Z",
+        "sha256": "e6e47439e8b53d3077567b7aab1b648eb8b514637ce077179f4bc037ce34fe1f",
+        "text_sha256": "2243cf239b26b505fb86613e06be1b1eeca5e95a883248c58e8865edb61ed8d1",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "no-storting-votes-200447-2026",
+      "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Saker/Sak/Voteringsoversikt/?p=200447&dnid=1",
+      "title": "Voteringsoversikt for sak: Statsbudsjettet 2027 (kapitler fordelt til kommunal- og forvaltningskomiteen)",
+      "title_en": "Votes on the case: the 2027 state budget (chapters assigned to the local government and public administration committee)",
+      "publisher": "Stortinget",
+      "type": "primary",
+      "accessed": "2026-12-15",
+      "language": "nb",
+      "origin": "NO",
+      "excerpts": [
+        {
+          "text": "(15.12.2026 Kl. 17:47:33) For",
+          "gloss": "(15 December 2026, 17:47:33) In favour",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "timeline",
+              {
+                "id": "no-2"
+              },
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "timeline",
+              {
+                "id": "no-2"
+              },
+              "event"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "timeline",
+              {
+                "id": "no-2"
+              },
+              "description"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "timeline",
+              {
+                "id": "no-2"
+              },
+              "short"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "timeline",
+              {
+                "id": "no-2"
+              },
+              "news"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "status_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "funding",
+              {
+                "id": "funding-07dc8b2c007b4b80a356aef8e5afa53c"
+              },
+              "decision_date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "funding",
+              {
+                "id": "funding-0475119a71cc5e2099e293d3a48356b0"
+              },
+              "decision_date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "funding",
+              {
+                "id": "funding-07dc8b2c007b4b80a356aef8e5afa53c"
+              },
+              "news"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "funding",
+              {
+                "id": "funding-0475119a71cc5e2099e293d3a48356b0"
+              },
+              "news"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "Stor bokstav A samtlige romertall Stor bokstav B samtlige romertall Stor bokstav C romertall I",
+          "gloss": "Capital letter A, all roman numerals; capital letter B, all roman numerals; capital letter C, roman numeral I",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "timeline",
+              {
+                "id": "no-2"
+              },
+              "description"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T18:10:47Z",
+        "sha256": "f9c3900ddd29dac3c773fca8764b10d2503ec981380d2c256115cdea6c38822b",
+        "text_sha256": "e143506b039f5b107344fec43dcdeeb38323a65549114dd68c9cc0f2640f1e8d",
+        "text_scheme": 1
+      }
     }
   ],
   "changelog": [
