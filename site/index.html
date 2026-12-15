@@ -2752,12 +2752,16 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     // Opened records (owner, 9 Dec 2026): the value, then one line of period, date and qualifiers with the citations at its end.
     var parts = recordMetadata(item), qualifiers = el("span", "small budget-qualifiers qualifiers"); qualifiers.appendChild(separated(noRateNote(item.currency).concat(item.display.native_qualifiers.map(pageCurrency)).concat(parts.qualifiers))); qualifiers.appendChild(cite(withRateCitations(nativeFundingCitations(item), item, item.display.native_value).concat(fieldCitations(item, ["as_of", "confidence"])))); native.appendChild(qualifiers); record.appendChild(native);
     var description = publishedFunding(item);
-    // On a state's page a related amount's sentence is its caption, shown beneath the figure without the amount it opens with,
-    // so the amount reads once and the sentence's steps (such as a vote) sit beside the commitment label (owner, 15 Dec 2026).
-    // Only a plain link word may follow the amount; a hedge ("nearly", "or more") or a bracketed second figure keeps the sentence whole, under Source statement.
-    var lead = description.match(new RegExp("^" + item.currency + " \\d[\\d.,]*(?:m|bn|k)? (?=(?:for|from|over|in|to|adopted|proposed|announced|allocated) )"));
-    if (STATE_PAGES && item.coverage === "not_institute_specific" && !item.display.generated_description && item.description && lead) {
-      var rest = description.slice(lead[0].length), caption = el("p", "running-text funding-caption", prose(rest.charAt(0).toUpperCase() + rest.slice(1)));
+    // On a state's page a related amount's or a component's sentence is its caption, shown beneath the figure without the amount it
+    // opens with, so the amount reads once and the sentence's steps (such as a vote) sit beside the commitment label (owner, 15 Dec 2026).
+    // A component's caption keeps its "Component:" identity, and fundRecordGroups then adds no component line of its own.
+    // A word that bounds or extends the amount ("or more", "to 10m", "each") after it, a hedge before it ("nearly"), a range or a
+    // bracketed second figure keeps the sentence whole, under Source statement; any other word starts the caption.
+    var lead = description.match(new RegExp("^" + item.currency + " \\d[\\d.,]*(?:m|bn|k)? (?=[a-z])(?!(?:or|and|plus|more|less|at|up|to|minus|each|per)\\b)"));
+    var component = item.coverage === "component";
+    if (STATE_PAGES && (item.coverage === "not_institute_specific" || component) && !item.display.generated_description && item.description && lead) {
+      var rest = description.slice(lead[0].length), caption = el("p", "running-text funding-caption", (component ? "Component: " : "") + prose(component ? rest : rest.charAt(0).toUpperCase() + rest.slice(1)));
+      record.dataset.caption = "shown";
       caption.appendChild(cite(fieldCitations(item, ["description"]))); record.appendChild(caption);
     } else if (!item.display.generated_description && item.description && description !== item.display.native_value) {
       var statement = el("details", "more quiet source-statement"); statement.appendChild(el("summary", null, "Source statement"));
@@ -3063,9 +3067,13 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // institute's partners have their own section; a planned one's announced partners are a key fact (owner, 15 Dec 2026).
   var STATE_KEY = ["Institute", "Form", "Reports to", "Board", "Partners", "Mandate", "Finding", "Budget", "Staff", "Head"];
   // What follows the head (owner, 15 Dec 2026): an established institute's page opens with what it does, then how it was set up; where none is set up yet, the steps so far come first.
-  function stateRowOrder(j) {
+  function hasFundingRecords(inst) { return !!(inst.display.funding_ids.length || inst.display.staff_ids.length || inst.staffing_profile); } // the Funding and staff section is drawn
+  function stateRowOrder(j, inst) {
     var does = ["Evaluation work", "@does"], steps = ["@steps", "Facts"];
-    return ["Status"].concat(STATE_KEY, j.status === "established" ? does.concat(steps) : steps.concat(does), ["@funding", "@publications", "@framework", "@partners", "@coverage", "@developments"]);
+    // Each figure reads once on a page (owner, 15 Dec 2026): where the Funding and staff section draws the records, the head leaves out their Budget and Staff rows.
+    var funded = inst && hasFundingRecords(inst);
+    var key = STATE_KEY.filter(function (label) { return !(funded && (label === "Budget" || label === "Staff")); });
+    return ["Status"].concat(key, j.status === "established" ? does.concat(steps) : steps.concat(does), ["@funding", "@publications", "@framework", "@partners", "@coverage", "@developments"]);
   }
   var TRACK = { Institute: 2, Status: 3, Form: 4, Head: 5, "Reports to": 6, Partners: 7, Mandate: 8, Finding: 8, Budget: 9, Staff: 10, "Evaluation work": 11, "Related funding": 12 };
   TRACK[FACTS_LABEL] = 13;
@@ -3150,7 +3158,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         row("Finding", findingText(j), fieldCitations(j, ["finding"]));
       };
     }
-    (STATE_PAGES ? stateRowOrder(j) : CARD_ROWS).forEach(function (label) {
+    (STATE_PAGES ? stateRowOrder(j, inst) : CARD_ROWS).forEach(function (label) {
       if (steps[label]) steps[label]();
       else if (parts && parts[label]) { var part = parts[label](cite); if (part) card.appendChild(part); }
     });
@@ -3423,8 +3431,9 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         if (pair[2] === "funding" && item.amount != null) {
           var record = fundingRecord(item, fundingCites);
           if (fu && item.id === fu.id) { record.insertBefore(budgetSummary, record.firstChild.nextSibling); budgetPlaced = true; } // after the value line
-          if (item.coverage === "component") {
-            var component = el("p", "fund-component running-text", "Component: " + prose(publishedFunding(item))); component.appendChild(fundingCites(fieldCitations(item, ["description", "coverage"]))); record.insertBefore(component, record.firstChild);
+          if (item.coverage === "component" && record.dataset.caption !== "shown") {
+            // A state page keeps the sentence in its fold, so the amount reads once.
+            var component = el("p", "fund-component running-text", STATE_PAGES ? "Component" : "Component: " + prose(publishedFunding(item))); component.appendChild(fundingCites(fieldCitations(item, ["description", "coverage"]))); record.insertBefore(component, record.firstChild);
           }
           col.appendChild(record); return;
         }
@@ -3566,7 +3575,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   }
   // The set-up steps (display.setup_steps: oldest first, each with its line and sources), each under its date and what it was (owner, 15 Dec 2026).
   var STEP_LABEL = { exploration_started: "Exploring", proposed: "Proposed", commitment: "Announced", designated: "Set up", launched: "Started work", withdrawn: "Withdrawn", closed: "Closed",
-    mandate_changed: "Mandate changed", named: "Named", partner_call: "Call for partners", parliament_step: "Step in parliament" };
+    mandate_changed: "Mandate changed", named: "New name", partner_call: "Call for partners", parliament_step: "Step in parliament" };
   function stateSteps(steps, next, cite) {
     if (next) steps = steps.concat([next]); // the next step a government source dates, last (owner, 15 Dec 2026); it has no event code
     if (!steps.length) return null;
@@ -3682,7 +3691,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     return {
       "@does": function (cite) { return part("does", [stateAccess(inst, m, cite), stateFunctions(inst, m, cite)]); },
       "@funding": function (cite) {
-        if (!inst.display.funding_ids.length && !inst.display.staff_ids.length && !inst.staffing_profile) return null; // nothing on record: the key facts already say Not published
+        if (!hasFundingRecords(inst)) return null; // nothing on record: the key facts already say Not published
         var compared = false; // a state's page has no Funding chart, so no record is marked as the chart's figure (owner rule: an amount reads once)
         var funding = part("funding", [fundRecordGroups(inst, "budget", cite, compared), fundRecordGroups(inst, "staff", cite, compared)]);
         // A record's note on how its source was read opens on request (owner, 13 Dec 2026); the record's own citations stay on its line.

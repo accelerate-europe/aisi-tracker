@@ -113,6 +113,10 @@ assert.ok(groups[2].children.some(n=>n.className==='related-funding'));
 // A state's page gives each related amount once, as its record (owner, 15 Dec 2026).
 STATE_PAGES=true; const stateRelated=groupsOf(detailsBody('budget',fundingCites,['own-source']))[2]; STATE_PAGES=false;
 assert.ok(!stateRelated.children.some(n=>n.className==='related-funding') && stateRelated.children.some(n=>n.dataset.recordId==='related'));
+// A component that keeps its fold says only that it is a component; its sentence stays in the fold (owner, 15 Dec 2026).
+STATE_PAGES=true; const stateOwn=groupsOf(detailsBody('budget',fundingCites,['own-source']))[0]; STATE_PAGES=false;
+const componentLine=n=>n.children.find(c=>c.className==='fund-component running-text');
+assert.equal(componentLine(stateOwn.children.find(n=>n.dataset.recordId==='component')).text,'Component');
 const all=node=>[node,...node.children.flatMap(all)];
 assert.ok(!all(budget).some(n=>/staffing-note|fund-staff-summary/.test(n.className)));
 assert.equal(staffBody.children.find(n=>n.className.split(' ').includes('staffing-note')).text,'Staff are seconded.');
@@ -1321,3 +1325,13 @@ def test_a_related_amount_reads_once_on_a_state_page(description, caption):
     folded = [child for child in tree["children"] if "source-statement" in child["className"].split()]
     assert (shown, len(folded)) == (([caption], 0) if caption else ([], 1))
     assert not any("funding-caption" in child["className"] for child in funding_record_tree(record)["children"])  # the main page keeps its fold
+
+
+def test_a_component_reads_once_on_a_state_page():
+    record = {"id": "part", "kind": "multi_year", "coverage": "component", "amount": 30000000, "currency": "NOK", "commitment": "proposed",
+              "confidence": "high", "description": "NOK 30m proposed for model-evaluation capacity in 2027.",
+              "display": {"native_value": "NOK 30m", "native_qualifiers": ["proposed"]}, "citations": {"description": ["budget"]}}
+    tree = funding_record_tree(record, state=True)
+    shown = [tree_text(child).strip() for child in tree["children"] if "funding-caption" in child["className"].split()]
+    assert shown == ["Component: proposed for model-evaluation capacity in 2027."] and tree["dataset"]["caption"] == "shown"
+    assert not any("source-statement" in child["className"] for child in tree["children"])

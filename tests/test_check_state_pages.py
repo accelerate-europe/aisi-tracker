@@ -359,3 +359,20 @@ def test_folds_and_dates_keep_one_form(built_state, extra, fault):
     path.write_text(path.read_text(encoding="utf-8").replace("</main>", extra + "</main>", 1), encoding="utf-8")
     found = [e for e in check_page.check_state_pages(dist, data) if "fold label" in e or "does not give its datetime" in e]
     assert (found == []) if fault is None else any(fault in e for e in found)
+
+
+FUNDING = ('<section class="state-section" id="funding"><h2>Funding and staff</h2><div data-record="funding" data-record-id="r">'
+           '<p class="funding-native"><span class="budget-amount">€68.5m</span> proposed</p>{text}</div></section>')
+
+
+@pytest.mark.parametrize("head, text, fault", [
+    ("", '<p class="funding-caption">For the budget title.</p>', None),
+    ("", '<p class="funding-caption">€68.5m for the budget title.</p>', "repeats its figure €68.5m"),
+    ("", '<details><summary>Source statement</summary><p>€68.5m for the budget title.</p></details>', None),  # a closed fold
+    ('<div class="row"><div class="v">€68.5m</div></div>', "", "the head repeats €68.5m"),
+])
+def test_each_figure_reads_once(built_state, head, text, fault):
+    dist, data, path = built_state
+    path.write_text(path.read_text(encoding="utf-8").replace("</main>", head + FUNDING.format(text=text) + "</main>", 1), encoding="utf-8")
+    found = [e for e in check_page.check_state_pages(dist, data) if "repeats" in e]
+    assert (found == []) if fault is None else any(fault in e for e in found)

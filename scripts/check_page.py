@@ -15465,6 +15465,8 @@ def state_page_listing_errors(dist: Path, data: dict, public: bool) -> list[str]
 # The fold labels a state's page may use, each in one form; a new one is added here, never by a variant spelling.
 STATE_FOLD_LABELS = re.compile(r"Quote|Source statement|Note on this record|\d+ more sources? on record|\d+ more (?:AI Act|other) bod(?:y|ies)"
                                r"|\d+ earlier(?: search(?:es)?)?")
+# An amount as the pages write it: a currency sign or code, a number and its unit.
+STATE_AMOUNT = re.compile(r"(?:US\$|S\$|A\$|C\$|CA\$|€|£|¥|₩|(?:EUR|USD|GBP|NOK|SEK|DKK|CHF|JPY|KRW|SGD|CAD|AUD|INR|MYR|KES|PLN|CZK|HUF) ?)\d[\d.,]*(?: ?(?:m|bn|k|million|billion))?")
 # A date in the form of its precision: day "7 Jul 2026", month "Jul 2026", year "2026".
 DATE_FORMS = {10: re.compile(r"[1-9]\d? [A-Z][a-z]{2} \d{4}"), 7: re.compile(r"[A-Z][a-z]{2} \d{4}"), 4: re.compile(r"\d{4}")}
 
@@ -15605,6 +15607,27 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
             stamp, said = stamp_node["datetime"], " ".join(stamp_node.get_text().split())
             if not DATE_FORMS.get(len(stamp), re.compile("(?!)")).fullmatch(said):
                 problem(f"date {said!r} does not give its datetime {stamp!r} at that precision")
+        # Each figure reads once (owner, 15 Dec 2026): in what a reader sees (folds closed), a funding record's text does not repeat
+        # its figure, and the head gives no amount the Funding and staff section gives. News and steps may quote an act's amount: that is another fact.
+        def amounts(node):
+            seen = copy.copy(node)
+            for hidden in seen.select("details > :not(summary), [hidden], .visually-hidden, [aria-hidden=true]"):
+                hidden.decompose()
+            return [m.group(0).replace(" ", "") for m in STATE_AMOUNT.finditer(" ".join(seen.get_text(" ").split()))]
+        for shown in soup.select("main #funding [data-record='funding']"):
+            figure = shown.select_one(".funding-native .budget-amount")
+            rest = copy.copy(shown)
+            for line in rest.select(".funding-native"):
+                line.decompose()
+            if figure and (twice := sorted(set(amounts(figure)) & set(amounts(rest)))):
+                problem(f"funding record {shown.get('data-record-id')} repeats its figure {', '.join(twice)} in its text")
+        funding_section = soup.select_one("main #funding")
+        if funding_section:
+            head = copy.copy(soup.select_one("main"))
+            for section in head.select("section.state-section"):
+                section.decompose()
+            if both := sorted(set(amounts(head)) & set(amounts(funding_section))):
+                problem(f"the head repeats {', '.join(both)} from Funding and staff")
         # A link in the section row reads as the heading it jumps to (owner, 15 Dec 2026).
         for link in soup.select("nav.state-nav .group-links a[href^='#']"):
             heading = soup.select_one(f"#{link['href'][1:]} > h2")
