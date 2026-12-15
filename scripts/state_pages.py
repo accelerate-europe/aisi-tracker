@@ -82,8 +82,8 @@ STATE_STYLE = """
 /* With the script the row is one line at every width: the links scroll sideways under a fade at the edge, and the current
    section's link stays in view (the shared part's state row spy). Its measured height places a heading just under it. */
 :root[data-js] .state-page .state-nav { flex-wrap: nowrap; min-width: 0; }
-:root[data-js] .state-page .state-nav .group-links { flex-wrap: nowrap; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding-bottom: var(--sp-1); padding-inline-end: var(--sp-6); white-space: nowrap;
-  mask-image: linear-gradient(to right, #000 calc(100% - var(--sp-6)), transparent); } /* the end padding is the fade's width, so the last link scrolls clear of it; stateRow keeps the marked link clear too */
+:root[data-js] .state-page .state-nav .group-links { flex-wrap: nowrap; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding-bottom: var(--sp-1); padding-inline: var(--sp-6); white-space: nowrap;
+  mask-image: linear-gradient(to right, transparent, #000 var(--sp-6), #000 calc(100% - var(--sp-6)), transparent); } /* a fade at each edge, always on; the padding at each end is as wide, so the first and last links scroll clear of it; stateRow keeps the marked link clear too */
 :root[data-js] .state-page .state-nav .group-links::-webkit-scrollbar { display: none; }
 :root[data-js] .state-page .state-nav .group-links a { position: relative; flex: none; }
 @media (width <= 640px) { :root[data-js] .state-page .state-nav .state-navname { display: none; } } /* the h1 names the state; on a phone the line is for the sections */
