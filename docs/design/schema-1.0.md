@@ -202,7 +202,7 @@ Optional `jurisdictions[].closest_body` records one body for a `none_identified`
 
 `jurisdictions[].status_note`, optional, is one reader's line of at most 30 words on why the status stays where it is; `status_note_source_ids` names the sources it rests on, each among the record's own. The page shows it under the status on the card, in the map record and on the state's page.
 
-The timeline code `parliament_step` records a text adopted by a chamber of parliament that names the body, such as a motion or a budget amendment. It has no status effect (`method_checks.status_effect_errors` holds the vocabulary and the derivation to that), and it enters Developments with its authored news line as news kind `parliament_step`, after the other kinds.
+The timeline code `parliament_step` records a text adopted by a chamber of parliament that names the body before the act is complete, such as a budget amendment or a bill passed by one chamber. The completed act, such as an enacted budget or law, is recorded as its own event and can change the status; the step itself never moves it (`method_checks.status_effect_errors` holds the status derivation to that), and it enters Developments with its authored news line as news kind `parliament_step`, after the other kinds.
 
 The timeline code `related_body_planned` records an official plan for a non-qualifying related body, with no jurisdiction-status effect. Panama's retained strategy adoption uses this code; its status reclassification is an editorial change recorded in the changelog, not a government withdrawal.
 

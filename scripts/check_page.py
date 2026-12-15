@@ -8991,6 +8991,10 @@ def check_euro_amounts(html, data: dict) -> list[str]:
             states_native = re.search(r"\b" + re.escape(record["currency"]) + r" \d", statement)
             # The renderer decides on the ISO statement before pageCurrency preserves quotes or changes symbols.
             related_value = page_currency(re.sub(r" \([^()]*\)$", "", expected_iso) if states_native else expected_iso)
+            # The source's qualifier is written once, before the euro figure (rule currency-rounding).
+            led = re.match(r"(about|up to|at least|nearly|more than|less than) ", expected_iso)
+            if led and re.match(re.escape(led.group(0) + record["currency"]) + r" \d", statement, re.IGNORECASE):
+                statement = statement[len(led.group(0)):]
             related_text = related_value + ": " + page_currency(statement)
             for line in soup.select(f'.related-funding-item[data-funding-id="{identity}"]'):
                 if line.select_one(".related-funding-eur") is None:
@@ -9247,7 +9251,7 @@ def check_finding_repeats(html: str, data: dict) -> list[str]:
 
 
 def parliament_step_faults(soup, data: dict) -> list[str]:
-    """Owner, 14 Dec 2026: a step in parliament never moves the status, and each of its lines says "status unchanged",
+    """Owner, 14 Dec 2026: a step in parliament never moves the status itself (the completed act is its own event and can), and each of its lines says "status unchanged",
     wherever a development line is drawn; no other line does."""
     steps = {(j["id"], event["id"]) for j in data["jurisdictions"] for event in j.get("timeline", []) if event["event"] == "parliament_step"}
     faults = []

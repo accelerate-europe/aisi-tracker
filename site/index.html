@@ -2751,7 +2751,11 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var record = inst.display.funding_records[identity], line = el("span", "related-funding-item running-text"); line.dataset.fundingId = identity;
       // The source wording, led by the euro figure for an amount in another currency (rule currency-rounding).
       var stated = publishedFunding(record);
-      if (converted(record, record.display.value)) { var eur = shownAmount(record, record.display.value); var statesNative = stated && new RegExp("\\b" + record.currency + " \\d").test(stated); line.appendChild(el("span", "related-funding-eur", pageCurrency(statesNative ? eur.replace(/ \([^()]*\)$/, "") : eur))); if (stated) line.appendChild(document.createTextNode(": " + prose(stated))); } // the euro figure drops its bracket only when the source wording itself states the native amount (Korea's does not)
+      if (converted(record, record.display.value)) { var eur = shownAmount(record, record.display.value); var statesNative = stated && new RegExp("\\b" + record.currency + " \\d").test(stated);
+        // A word such as nearly or up to is written once, before the euro figure (rule currency-rounding): wording that opens with the same word before the stated amount follows without it.
+        var word = (eur.match(/^(?:about|up to|at least|nearly|more than|less than) /) || [""])[0];
+        if (word && new RegExp("^" + word + record.currency + " \\d", "i").test(stated)) stated = stated.slice(word.length);
+        line.appendChild(el("span", "related-funding-eur", pageCurrency(statesNative ? eur.replace(/ \([^()]*\)$/, "") : eur))); if (stated) line.appendChild(document.createTextNode(": " + prose(stated))); } // the euro figure drops its bracket only when the source wording itself states the native amount (Korea's does not)
       else line.appendChild(document.createTextNode(prose(stated || record.display.value)));
       line.appendChild(cite(withRateCitations(publishedCitations(record), record, record.display.value), "Related funding")); box.appendChild(line);
     });
@@ -3125,7 +3129,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     (lines || group.texts.map(function (_, n) { return n; })).forEach(function (n) {
       var pair = (group.pairs || [])[n], linked = [];
       var line = developmentText(group.texts[n], (group.line_links || [])[n] || [], linked);
-      // A step in parliament never moves the status (dataset.method, news), and its line says so (owner, 14 Dec 2026): a muted qualifier ends it.
+      // A step in parliament comes before the completed act and never moves the status itself (vocabulary timeline_event, parliament_step; the completed act is its own event), and its line says so (owner, 14 Dec 2026): a muted qualifier ends it.
       if ((group.line_kinds || [])[n] === "parliament_step") { line.appendChild(document.createTextNode(" ")); line.appendChild(el("span", "small qualifiers status-unchanged", STATUS_UNCHANGED)); }
       texts.push(line);
       // A title that links to its document carries no number for that source (Citation links); the line's other sources keep theirs.

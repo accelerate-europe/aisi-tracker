@@ -80,6 +80,14 @@ delete record.description;
 assert.equal(words(relatedFunding(inst,cite)),'~€5.0m: US$10m');
 record.description='Supports tests';
 assert.equal(words(relatedFunding(inst,cite)),'~€5.0m (US$10m): Supports tests');
+// A stated qualifier is written once, before the euro figure (rule currency-rounding); wording that opens otherwise keeps every word.
+const hedged={id:'hedged',amount:10000000,currency:'USD',amount_qualifier:'nearly',description:'Nearly US$10m proposed for tests',display:{value:'nearly USD 10m',qualifiers:[],cell_qualifiers:[],native_value:'nearly USD 10m'}};
+const hedgedInst={display:{related_funding_ids:['hedged'],funding_records:{hedged}}};
+assert.equal(words(relatedFunding(hedgedInst,cite)),'nearly €5.0m: US$10m proposed for tests');
+hedged.description='A proposal of nearly USD 10m for tests';
+assert.equal(words(relatedFunding(hedgedInst,cite)),'nearly €5.0m: A proposal of nearly US$10m for tests');
+hedged.description='Up to USD 10m for tests';
+assert.equal(words(relatedFunding(hedgedInst,cite)),'nearly €5.0m: Up to US$10m for tests');
 record.display.value='~EUR 5.0m (USD 10m)';
 assert.equal(shownAmount(record,record.display.value),record.display.value);
 assert.equal(words(budgetValue(record,shownInst)),'~€5.0m (US$10m)');  // a cell never repeats its unit (display.cell_qualifiers)
