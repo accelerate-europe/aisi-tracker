@@ -6612,7 +6612,7 @@
           "gr-law5321-2026-authorities"
         ],
         "governance_note": "The retrieved law allocates AI Act supervision, notification and coordination roles. The separate Kodiko table of contents is not relied upon as substantive legal text.",
-        "why_none": "We found no Greek body tasked with testing advanced AI models. What we did find: a 2026 law implementing the EU AI Act (passed by Parliament), which makes the Data Protection Authority the single point of contact and sets up an AI coordination centre at the telecoms and post regulator.",
+        "why_none": "We found no Greek body tasked with testing advanced AI models. What we did find: a 2026 law implementing the EU AI Act, in force since its publication on 20 July 2026, which makes the Data Protection Authority the single point of contact and sets up an AI coordination centre at the telecoms and post regulator.",
         "log": []
       },
       "source_ids": [
@@ -13224,7 +13224,7 @@
         "vu-dt-act-2025",
         "vu-pmo-newsletter-2024-11"
       ],
-      "notes": "The strategy statement rests on a newspaper report of the delegation's speech (secondary); the PMO release on the same speech was only partly readable. Vanuatu is one of six governments in the Standards Australia responsible-AI project. English and French-term searches.",
+      "notes": "The strategy statement rests on the Prime Minister's Office release on the delegation's speech, with a newspaper report of the same speech. Vanuatu is one of six governments in the Standards Australia responsible-AI project. English and French-term searches.",
       "region": {
         "id": "009",
         "name": "Oceania",
@@ -17741,7 +17741,7 @@
     {
       "id": "GD",
       "name": "Grenada",
-      "summary": "No qualifying institute identified. The digital transformation minister's portfolio explicitly includes AI policy across sectors.",
+      "summary": "No qualifying institute identified. In June 2026 the minister for digital transformation was given AI policy across sectors in his portfolio.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -17826,7 +17826,7 @@
           "gd-gazette-26-2026"
         ],
         "governance_note": "The Government Gazette of 5 June 2026 designates a Minister for Digital Transformation whose responsibilities include AI policy, embedded across sectors as part of the digital transformation framework, alongside cybersecurity. It assigns no body the evaluation of advanced models.",
-        "why_none": "We found no Grenadian body tasked with testing advanced AI models. What we did find: a Minister for Digital Transformation (appointed June 2026) whose portfolio includes AI policy."
+        "why_none": "We found no Grenadian body tasked with testing advanced AI models. What we did find: a Minister for Digital Transformation, appointed in June 2026, whose portfolio was then given AI policy."
       },
       "source_ids": [
         "gd-gov-ict",
@@ -17835,10 +17835,10 @@
         "gd-nowgrenada-redhead",
         "gd-gazette-26-2026"
       ],
-      "notes": "The Cabinet Office ICT division page lists 'AI-Powered Government Tools' among its services. The minister for digital transformation appointed in June 2026, before the November 2026 election, was given AI policy in his portfolio (Government Gazette No. 26 of 2026; NOW Grenada). The Digital Transformation Agency Act 2026 (Act No. 10 of 2026, assented on 31 August 2026) establishes an agency to lead, coordinate and oversee digital transformation across the public sector, and lets it audit public bodies' operations against the Government's digital transformation initiatives; no provision names artificial intelligence. It comes into operation on a day the minister appoints by notice in the Gazette. The CTU report (July 2026) lists 'None reported' for a national AI strategy. This is an absence of findings.",
+      "notes": "The Cabinet Office ICT division page lists 'AI-Powered Government Tools' among its services. The minister for digital transformation appointed in June 2026 was given AI policy in his portfolio (Government Gazette No. 26 of 2026; NOW Grenada). The Digital Transformation Agency Act 2026 (Act No. 10 of 2026, assented on 31 August 2026) establishes an agency to lead, coordinate and oversee digital transformation across the public sector, and lets it audit public bodies' operations against the Government's digital transformation initiatives; no provision names artificial intelligence. It comes into operation on a day the minister appoints by notice in the Gazette. The CTU report (July 2026) lists 'None reported' for a national AI strategy. This is an absence of findings.",
       "next_check": {
         "date": "2027-01-15",
-        "reason": "Gazette Nos. 58 and 60 of November 2026, the rest of Nos. 59 and 61 and S.R.&O. No. 28 of 2026, none read in full on 9 December; any gazetted assignment of AI policy or digital transformation after the 2026 election; and the Gazette basis of the June 2026 AI policy portfolio, not found again."
+        "reason": "Gazette Nos. 58 and 60 of November 2026, the rest of Nos. 59 and 61 and S.R.&O. No. 28 of 2026, none read in full on 9 December; and any gazetted assignment of AI policy or digital transformation after the 2026 election."
       },
       "region": {
         "id": "019",
@@ -18204,7 +18204,7 @@
         "recheck-lac-dl-2026",
         "hn-dpl-bid-ia"
       ],
-      "notes": "DIGER's September 2026 release confirms a second government-IDB technical meeting on AI-assisted administrative simplification. The January 2026 absence-of-legislation observation comes from Directorio Legislativo's regional map, read from its colours rather than a legal-text review. No qualifying institute to evaluate advanced models was identified in this bounded search. Direct DIGER fetch returned HTTP 403; substantive indexed text is retained as research evidence.",
+      "notes": "DIGER's September 2026 release confirms a second government-IDB technical meeting on AI-assisted administrative simplification. The January 2026 absence-of-legislation observation comes from Directorio Legislativo's regional map, read from its colours rather than a legal-text review. No qualifying institute to evaluate advanced models was identified in this bounded search. An earlier direct fetch of the DIGER page returned HTTP 403; the publisher's page was saved on 17 October 2026.",
       "next_check": {
         "date": "2027-04-16",
         "reason": "Check for a national AI policy or bill."
@@ -21117,7 +21117,7 @@
       "name": "Egypt",
       "kind": "state",
       "institute_id": null,
-      "summary": "No qualifying institute identified. The Egyptian Center for Responsible AI, the technical and executive arm of the National Council for AI, is tasked with managing an AI audit laboratory for testing AI systems before wide deployment; the ministry's page states no task of evaluating advanced models. A planned AI safety and security centre for universities supports research and registers high-risk AI used in higher education.",
+      "summary": "No qualifying institute identified. The Egyptian Center for Responsible AI, the technical and executive arm of the National Council for AI, is tasked with managing an AI audit laboratory for testing AI systems before wide deployment; the ministry's page states no task of evaluating advanced models. A planned AI safety and security centre for universities is to support research and register high-risk AI used in higher education.",
       "next_check": {
         "date": "2027-04-15",
         "reason": "Routine re-check on a two-year rotation of states with no reported plans."
@@ -38480,8 +38480,8 @@
           "type": "joint_testing",
           "title": "Improving Methodologies for LLM Evaluations Across Global Languages",
           "source_ids": [
-            "ca-qp-caisi-2025",
             "network-multilingual-2025",
+            "ca-qp-caisi-2025",
             "fix-output-network-multilingual-arxiv",
             "jp-joint-2025",
             "r3-jp-activity-index",
