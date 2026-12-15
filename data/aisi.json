@@ -2955,51 +2955,12 @@
             "es-rd-806-2026"
           ],
           "authority_roles": [
-            "market_surveillance",
             "single_point_of_contact"
           ],
           "designation_basis": "none_yet",
-          "designation_note": "The government's AI governance bill (121/000096) named AESIA as a market surveillance authority (Article 5.2) and as the single point of contact (Article 6.1). The Congress records the bill as lapsed (Caducado) from 6 October 2026, the day parliament was dissolved. The European Commission's list names AESIA as Spain's single point of contact and marks the national designation as still pending final adoption. No act in force designating AESIA was found.",
+          "designation_note": "The European Commission's list names AESIA as Spain's single point of contact and marks the national designation as still pending final adoption. The government's AI governance bill (121/000096), whose Article 6.1 named AESIA as the single point of contact, is recorded by the Congress as lapsed (Caducado) from 6 October 2026, the day parliament was dissolved. No act in force designating AESIA was found.",
           "kind": "ai_act_authority",
           "id": "related_bodies-ac6e5fc2826b586cb53ec652868a94d3"
-        },
-        {
-          "name": "Agencia Española de Protección de Datos (AEPD)",
-          "name_en": "Spanish Data Protection Agency (AEPD)",
-          "counts_as_aisi": false,
-          "source_ids": [
-            "es-cabinet-ai-governance-bill-2026",
-            "eu-ai-act-authorities-2026",
-            "es-congreso-121-000096-2026",
-            "es-bocg-a-97-1-2026",
-            "es-rd-806-2026"
-          ],
-          "authority_roles": [
-            "market_surveillance"
-          ],
-          "designation_basis": "none_yet",
-          "designation_note": "Its role here rests on the text of the government's AI governance bill (121/000096), whose Article 5.3 named the AEPD and the regional data protection authorities as market surveillance authorities within their competences. The Congress records the bill as lapsed (Caducado) from 6 October 2026, the day parliament was dissolved. No act in force designating it was found.",
-          "kind": "ai_act_authority",
-          "id": "related_bodies-1b12ed097c015828a8b266c6506845fc"
-        },
-        {
-          "name": "Consejo General del Poder Judicial (CGPJ)",
-          "name_en": "General Council of the Judiciary (CGPJ)",
-          "counts_as_aisi": false,
-          "source_ids": [
-            "es-cabinet-ai-governance-bill-2026",
-            "eu-ai-act-authorities-2026",
-            "es-congreso-121-000096-2026",
-            "es-bocg-a-97-1-2026",
-            "es-rd-806-2026"
-          ],
-          "authority_roles": [
-            "market_surveillance"
-          ],
-          "designation_basis": "none_yet",
-          "designation_note": "Its role here rests on the text of the government's AI governance bill (121/000096), whose Article 5.4 named the CGPJ as a market surveillance authority. The Congress records the bill as lapsed (Caducado) from 6 October 2026, the day parliament was dissolved. No act in force designating it was found.",
-          "kind": "ai_act_authority",
-          "id": "related_bodies-a4c3a4ec842b528f8f1b134df249879b"
         }
       ],
       "next_check": {
@@ -3028,7 +2989,7 @@
           },
           {
             "date": "2026-12-15",
-            "scope": "Read the Congress's record of the government's AI governance bill 121/000096, the bill as tabled, the royal decree dissolving parliament and the Commission's list of single points of contact (its page dated 25 November 2026 gives Spain's row and the note on pending designations as the saved copy does), and searched in Spanish for a new bill or a designation act. The Congress records the bill as lapsed from 6 October 2026, the day parliament was dissolved; no new bill and no act in force designating AESIA, the AEPD or the CGPJ under the AI Act was found, so the three are no longer recorded as proposed. Partial check, not a full record re-check."
+            "scope": "Read the Congress's record of the government's AI governance bill 121/000096, the bill as tabled, the royal decree dissolving parliament and the Commission's list of single points of contact (the saved copy, last updated on 9 November 2026), and searched in Spanish for a new bill or a designation act. The Congress records the bill as lapsed from 6 October 2026, the day parliament was dissolved; no new bill and no act in force designating an authority under the AI Act was found. The bill named AESIA as a market surveillance authority and as single point of contact (Articles 5.2 and 6.1), and the data protection agency AEPD and the judicial council CGPJ as market surveillance authorities (Articles 5.3 and 5.4). With the bill lapsed, AESIA is recorded only as the single point of contact that the Commission's list names, its designation not yet identified, and the AEPD and the CGPJ are no longer listed. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -34105,7 +34066,7 @@
           },
           {
             "date": "2026-12-15",
-            "scope": "Source re-check after the change monitor's run of 14 December: the Bundestag replaced the preliminary version of Drucksache 21/8470 with the edited one, which words the answer to question 153 slightly differently; two quotations were bound to the new wording and no fact changed. Partial check, not a full record re-check."
+            "scope": "Source re-check after the change monitor's run of 14 December: the Bundestag replaced the preliminary version of Drucksache 21/8470 with the edited one, which words one quoted passage of the answer to question 153 slightly differently and breaks another over two pages; the two quotations were bound to the new copy and no fact changed. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -86417,6 +86378,17 @@
                 "id": "related_bodies-ac6e5fc2826b586cb53ec652868a94d3"
               },
               "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ac6e5fc2826b586cb53ec652868a94d3"
+              },
+              "authority_roles"
             ]
           ],
           "accessed": "2026-11-14"
@@ -123099,7 +123071,7 @@
         "text_sha256": "e8943d5581dba9ee1f6acd36dbfc0c2c6d0dc78a9897d12b2e8094d6394ee6dc",
         "text_scheme": 1
       },
-      "access_note": "The copy saved on 24 October 2026 was the Bundestag's preliminary version (marked \"Vorabfassung - wird durch die lektorierte Version ersetzt\"). The edited version, saved on 15 December 2026, words the answer to question 153 slightly differently (\"wird im Jahr 2027 aus dem Einzelplan 24 finanziert werden\"); the quotations follow it, and no figure or statement changed."
+      "access_note": "The copy saved on 24 October 2026 was the Bundestag's preliminary version (marked \"Vorabfassung - wird durch die lektorierte Version ersetzt\"). The edited version, saved on 15 December 2026, words one quoted passage of the answer to question 153 slightly differently (\"wird im Jahr 2027 aus dem Einzelplan 24 finanziert werden\"), and a second quoted sentence, unchanged in wording, now runs over a page break and is quoted from after the break; no figure or statement changed."
     },
     {
       "id": "de-hib-653-2026",
@@ -145418,28 +145390,6 @@
                 "id": "related_bodies-ac6e5fc2826b586cb53ec652868a94d3"
               },
               "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "ES"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-1b12ed097c015828a8b266c6506845fc"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "ES"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-a4c3a4ec842b528f8f1b134df249879b"
-              },
-              "designation_note"
             ]
           ],
           "accessed": "2026-12-15",
@@ -145463,28 +145413,6 @@
               "related_bodies",
               {
                 "id": "related_bodies-ac6e5fc2826b586cb53ec652868a94d3"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "ES"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-1b12ed097c015828a8b266c6506845fc"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "ES"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-a4c3a4ec842b528f8f1b134df249879b"
               },
               "designation_note"
             ]
@@ -145519,35 +145447,6 @@
       },
       "excerpts": [
         {
-          "text": "2. Se designa a la AESIA como autoridad de vigilancia del mercado de los siguientes sistemas de IA:",
-          "gloss": "2. AESIA is designated as market surveillance authority for the following AI systems:",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "ES"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-ac6e5fc2826b586cb53ec652868a94d3"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "ES"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-ac6e5fc2826b586cb53ec652868a94d3"
-              },
-              "authority_roles"
-            ]
-          ],
-          "accessed": "2026-12-15"
-        },
-        {
           "text": "1. Se designa a la AESIA como punto de contacto único de acuerdo con lo establecido en el artículo 70.2 del Reglamento (UE) 2024/1689, de 13 de junio.",
           "gloss": "1. AESIA is designated as single point of contact in accordance with Article 70(2) of Regulation (EU) 2024/1689 of 13 June.",
           "supports": [
@@ -145561,75 +145460,6 @@
                 "id": "related_bodies-ac6e5fc2826b586cb53ec652868a94d3"
               },
               "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "ES"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-ac6e5fc2826b586cb53ec652868a94d3"
-              },
-              "authority_roles"
-            ]
-          ],
-          "accessed": "2026-12-15"
-        },
-        {
-          "text": "3. Se designa a la Agencia Española de Protección de Datos y las autoridades autonómicas de protección de datos, dentro del ámbito de sus respectivas competencias, como autoridades de vigilancia del mercado de los siguientes sistemas de IA:",
-          "gloss": "3. The Spanish Data Protection Agency and the regional data protection authorities, within their respective competences, are designated as market surveillance authorities for the following AI systems:",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "ES"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-1b12ed097c015828a8b266c6506845fc"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "ES"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-1b12ed097c015828a8b266c6506845fc"
-              },
-              "authority_roles"
-            ]
-          ],
-          "accessed": "2026-12-15"
-        },
-        {
-          "text": "4. Se designa al Consejo General del Poder Judicial, de conformidad con lo previsto en el capítulo I bis del título III del libro III de la Ley Orgánica 6/1985, de 1 de julio, del Poder Judicial, como autoridad de vigilancia del mercado de los siguientes sistemas de IA:",
-          "gloss": "4. The General Council of the Judiciary is designated, in accordance with Chapter I bis of Title III of Book III of Organic Law 6/1985 of 1 July on the Judiciary, as market surveillance authority for the following AI systems:",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "ES"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-a4c3a4ec842b528f8f1b134df249879b"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "ES"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-a4c3a4ec842b528f8f1b134df249879b"
-              },
-              "authority_roles"
             ]
           ],
           "accessed": "2026-12-15"
@@ -145670,28 +145500,6 @@
                 "id": "related_bodies-ac6e5fc2826b586cb53ec652868a94d3"
               },
               "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "ES"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-1b12ed097c015828a8b266c6506845fc"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "ES"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-a4c3a4ec842b528f8f1b134df249879b"
-              },
-              "designation_note"
             ]
           ],
           "accessed": "2026-12-15"
@@ -145710,28 +145518,6 @@
                 "id": "related_bodies-ac6e5fc2826b586cb53ec652868a94d3"
               },
               "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "ES"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-1b12ed097c015828a8b266c6506845fc"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "ES"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-a4c3a4ec842b528f8f1b134df249879b"
-              },
-              "designation_note"
             ]
           ],
           "accessed": "2026-12-15"
@@ -145748,28 +145534,6 @@
               "related_bodies",
               {
                 "id": "related_bodies-ac6e5fc2826b586cb53ec652868a94d3"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "ES"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-1b12ed097c015828a8b266c6506845fc"
-              },
-              "designation_note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "ES"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-a4c3a4ec842b528f8f1b134df249879b"
               },
               "designation_note"
             ]
