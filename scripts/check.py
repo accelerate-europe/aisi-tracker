@@ -819,7 +819,7 @@ def diff(old, new, pointer: str = "", base: str | None = None) -> list[tuple[str
         # Keep the staged coordinator self-contained: the pre-commit hook executes
         # it from stdin, before the snapshot exists, without checkout imports.
         collection = pointer.rsplit("/", 1)[-1]
-        identity_key = {"outputs": "lineage", "operating": "kind", "exchange_rates": "currency", "memberships": "body", "modes": "code"}.get(collection, "id")
+        identity_key = {"outputs": "lineage", "operating": "kind", "exchange_rates": "currency", "memberships": "body", "modes": "code", "cells": "code"}.get(collection, "id")
         keyed = all(isinstance(x, dict) and identity_key in x for x in old + new)
         if keyed and any(len({x[identity_key] for x in rows}) != len(rows) for rows in (old, new)):
             raise ValueError(f"{pointer}: duplicate stable record identity")

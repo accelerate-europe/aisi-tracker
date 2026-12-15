@@ -94,6 +94,8 @@ Generated outputs: per-record `citations`; `institutes.csv` columns `staffing_mo
 
 Added in 1.1.0: `claims[]` on jurisdictions and institutes, `check.log`, `check.functions` and the generated `institutes[].functions[]`, exported as `claims.csv` and `functions.csv`; the development claim (`act`, `date`) with `dataset.vocabularies.development`, the `lead` mark, `closest_body.body_id` and `related_bodies[].designation_step`, exported as columns of `claims.csv`, `closest_bodies.csv` and `related_bodies.csv`. The design is [claims-1.1](claims-1.1.md); field meanings are in the schema; checks in `scripts/claim_checks.py`, tests in `tests/test_claims.py` and `tests/test_claims_development.py`.
 
+Added in 1.7.0, provisional: `jurisdictions[].function_coverage`, the bodies the public record names for each function outside the Ecosystem group in a state without an institute. It holds one cell per current code in vocabulary order; a body's name and a note each need a bound excerpt, and a cell with no body says what was read (`searched`). It is separate from the role claims on related bodies and from `check.functions`, which stays for institutes only. It is in the JSON download and the API; it gets no CSV table while it is provisional. `check.passes[].fields` names its search `functions`.
+
 Also added in 1.1.0: `dataset.vocabularies.function` entries require `summary`, the short reader's sentence shown in an expanded grouped row; `definition` remains the coding rule. The vocabulary is included in the JSON download, page data and datapackage; no CSV column is added.
 
 ## Evaluation work

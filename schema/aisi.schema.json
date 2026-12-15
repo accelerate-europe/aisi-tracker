@@ -1205,6 +1205,50 @@
           "check": {
             "$ref": "#/$defs/check"
           },
+          "function_coverage": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["date", "cells"],
+            "description": "Provisional (dataset.provisional): which public bodies the public record names for each function of an AI security institute, in a state without one. One cell for every current code in dataset.vocabularies.function outside the Ecosystem group, in vocabulary order. It states who holds a task, never that a state misses one.",
+            "properties": {
+              "date": {"$ref": "#/$defs/date", "description": "The day the search behind the cells was completed."},
+              "cells": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["code", "bodies", "source_ids"],
+                  "properties": {
+                    "code": {"type": "string", "pattern": "^[a-z_]+$", "description": "A current function code; the cell's stable key."},
+                    "bodies": {
+                      "type": "array",
+                      "description": "The bodies a text gives this task, in the order shown. Empty when none was named; searched then says what was read.",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": ["id", "name"],
+                        "properties": {
+                          "id": {"type": "string", "pattern": "^bodies-[0-9a-f]{32}$", "description": "Permanent ID: 'bodies-' plus a new UUID hex value; never reused."},
+                          "name": {"type": "string", "pattern": "\\S", "description": "The body's name; an excerpt that gives it this task binds here. Equal to the related body's name where body_id is set."},
+                          "name_en": {"type": "string", "pattern": "\\S", "description": "English translation of a name that is not in English, as in related_bodies."},
+                          "short": {"type": "string", "pattern": "\\S", "description": "Short name or acronym the page shows ('AgID')."},
+                          "body_id": {"type": "string", "minLength": 1, "description": "The related_bodies id of the same body, where the state's record lists it."},
+                          "citations": {"$ref": "#/$defs/citations"}
+                        }
+                      }
+                    },
+                    "note": {"type": "string", "pattern": "\\S", "description": "One sentence in the source's terms on what the task covers; an excerpt binds it."},
+                    "searched": {"type": "string", "pattern": "\\S", "description": "What was read for this function, in one line. Required when no body is named."},
+                    "source_ids": {"$ref": "#/$defs/source_ids", "description": "The sources of the cell's excerpts; empty only in a cell with no body and no note."},
+                    "citations": {"$ref": "#/$defs/citations"}
+                  },
+                  "if": {"properties": {"bodies": {"maxItems": 0}}},
+                  "then": {"required": ["searched"]}
+                }
+              }
+            }
+          },
           "claims": {
             "$ref": "#/$defs/claims",
             "items": {
@@ -3228,7 +3272,8 @@
                     "testing_capacity",
                     "outputs",
                     "closest_body",
-                    "related_bodies"
+                    "related_bodies",
+                    "functions"
                   ]
                 }
               }

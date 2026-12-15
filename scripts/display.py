@@ -1145,6 +1145,12 @@ def derive_display(published_data):
             f"/dataset/exchange_rates/{n}/units_per_eur"
         )
 
+    # A cell cites its sources as one list; each body in it still carries the sources that give that body the task.
+    for n, jurisdiction in enumerate(data.get("jurisdictions", [])):
+        for k, cell in enumerate(jurisdiction.get("function_coverage", {}).get("cells", [])):
+            for b, body in enumerate(cell["bodies"]):
+                body["citations"] = {"name": cited(f"/jurisdictions/{n}/function_coverage/cells/{k}/bodies/{b}/name")}
+
     for n, institute in enumerate(data.get("institutes", [])):
         path = f"/institutes/{n}"
         citations = institute.setdefault("citations", {})

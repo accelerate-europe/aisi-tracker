@@ -31,7 +31,7 @@ def search_pass():
         "fields": [
             "status", "head", "reports_to", "national_partners", "staff",
             "funding", "agreements", "model_access", "testing_capacity",
-            "outputs", "closest_body", "related_bodies",
+            "outputs", "closest_body", "related_bodies", "functions",
         ],
     }
 

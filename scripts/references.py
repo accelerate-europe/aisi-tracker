@@ -16,6 +16,7 @@ IDENTITY_KEYS = {
     "exchange_rates": "currency",
     "memberships": "body",
     "modes": "code",  # institutes[].testing_capacity.modes
+    "cells": "code",  # jurisdictions[].function_coverage.cells
 }
 ID_COLLECTIONS = {
     "funding",
@@ -28,6 +29,7 @@ ID_COLLECTIONS = {
     "entries",  # institutes[].national_partners.entries
     "access_events",  # institutes[].model_access.access_events
     "developer_agreements",  # institutes[].model_access.developer_agreements
+    "bodies",  # jurisdictions[].function_coverage.cells[].bodies
     "claims",  # jurisdictions[].claims, institutes[].claims (docs/design/claims-1.1.md)
 }
 

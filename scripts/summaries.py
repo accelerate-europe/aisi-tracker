@@ -38,7 +38,7 @@ CHECK_TOPICS = {
     "status": "status", "head": "head", "reports_to": "reporting line", "national_partners": "partners",
     "staff": "staff", "funding": "budget", "agreements": "agreements", "model_access": "model access",
     "testing_capacity": "testing capacity", "outputs": "published work", "closest_body": "closest body",
-    "related_bodies": "AI Act authorities and related bodies",
+    "related_bodies": "AI Act authorities and related bodies", "functions": "who covers each function",
 }
 # Pattern 2: the body's stage after its name, where it does not exist yet. The stage is the body's, not our choice of
 # it, so no stage word stands before "closest body" (owner, 17 November: "Proposed closest body" read as our proposal).

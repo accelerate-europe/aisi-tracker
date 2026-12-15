@@ -553,6 +553,7 @@
     "provisional": [
       "institutes[].functions",
       "institutes[].outputs[].functions",
+      "jurisdictions[].function_coverage",
       "vocabularies.function",
       "vocabularies.development"
     ],
