@@ -3701,7 +3701,7 @@
           {
             "code": "regulatory_enforcement",
             "bodies": [],
-            "note": "Under a draft implementing act, the AP, the AFM and De Nederlandsche Bank would be market surveillance authorities for the AI Regulation's prohibited practices.",
+            "note": "Under a draft implementing act, the AP, the AFM and De Nederlandsche Bank would be market surveillance authorities for Chapter II of the AI Regulation.",
             "searched": "The draft AI Regulation Implementation Act (consultation 20 April to 1 June 2026) and the cabinet's letters on AI Act supervision; no designating act is in force.",
             "source_ids": [
               "nl-ai-act-consultation-bill-2026"
@@ -3718,7 +3718,7 @@
                 "short": "AP"
               }
             ],
-            "note": "Under a draft implementing act, the Minister of Economic Affairs and Climate would be the notifying authority under the AI Regulation.",
+            "note": "Under a draft implementing act, the Minister of Economic Affairs and Climate would be the notifying authority for AI systems in Annex III, point 1, of the AI Regulation.",
             "source_ids": [
               "nl-ai-act-consultation-bill-2026",
               "nl-inrichtingsnota-algoritmetoezicht-2022"
@@ -3762,7 +3762,7 @@
           {
             "code": "incident_response",
             "bodies": [],
-            "note": "Under a draft implementing act, the AP, the AFM and De Nederlandsche Bank would be market surveillance authorities for the AI Regulation's prohibited practices.",
+            "note": "Under a draft implementing act, the AP would be market surveillance authority for high-risk AI systems in most Annex III areas, including under sections 1 to 4 of Chapter IX of the AI Regulation.",
             "searched": "The draft AI Regulation Implementation Act and the data protection authority's pages; no designating act is in force.",
             "source_ids": [
               "nl-ai-act-consultation-bill-2026"
@@ -4116,24 +4116,12 @@
           },
           {
             "code": "standards_guidance",
-            "bodies": [
-              {
-                "id": "bodies-aff0972be5934892b5ae53ba56ef8a08",
-                "name": "Myndigheten för digital förvaltning (Digg)",
-                "name_en": "Agency for Digital Government (Digg)",
-                "short": "Digg"
-              },
-              {
-                "id": "bodies-e16fd52bfa934db6b2aa2a392a3e34a8",
-                "body_id": "related_bodies-0c4e1d192eed5889ac6754fb687f2f13",
-                "name": "Integritetsskyddsmyndigheten",
-                "name_en": "Swedish Authority for Privacy Protection",
-                "short": "IMY"
-              }
-            ],
+            "bodies": [],
             "source_ids": [
               "se-gov-genai-guidelines-assignment-2024"
-            ]
+            ],
+            "note": "A government assignment tasked Digg and IMY with drawing up guiding guidelines for the use of generative AI in public administration.",
+            "searched": "The government's assignments to agencies on AI; the agencies' own AI guidance pages; searches for national AI guidance addressed to AI developers, providers or deployers."
           },
           {
             "code": "regulatory_enforcement",
@@ -4195,7 +4183,7 @@
           {
             "code": "risk_monitoring",
             "bodies": [],
-            "note": "The government tasked the National Cyber Security Centre at FRA with coordinating the analysis of risks from advanced AI models in cyber security, reporting by 13 November 2026.",
+            "note": "The government tasked FRA, through the National Cyber Security Centre, with coordinating the analysis of risks, vulnerabilities and dependencies linked to the use of advanced AI models in cyber security, reporting orally by 13 November 2026.",
             "searched": "The government's AI strategy and its assignments to agencies; the agencies' AI pages and reports; searches for national AI risk or capability monitoring.",
             "source_ids": [
               "se-gov-fra-ai-cyber-assignment-2026"
@@ -4230,38 +4218,12 @@
           },
           {
             "code": "incident_response",
-            "bodies": [
-              {
-                "id": "bodies-f1df8257e8b44295a17ebd661681b20e",
-                "body_id": "related_bodies-2b7055290e825b10b32885aee6de84cd",
-                "name": "Post- och telestyrelsen (PTS)",
-                "name_en": "Post and Telecom Authority (PTS)",
-                "short": "PTS"
-              },
-              {
-                "id": "bodies-3c6d4b23285c449998e95f42c0fe9a1b",
-                "body_id": "related_bodies-0c4e1d192eed5889ac6754fb687f2f13",
-                "name": "Integritetsskyddsmyndigheten",
-                "name_en": "Swedish Authority for Privacy Protection",
-                "short": "IMY"
-              },
-              {
-                "id": "bodies-ae59bcba7abd468291dec828b6057226",
-                "body_id": "related_bodies-be4221270d60586697df38052cd5204e",
-                "name": "Finansinspektionen",
-                "name_en": "Financial Supervisory Authority"
-              },
-              {
-                "id": "bodies-79727c2dbdd441e9857e54ad7679645e",
-                "body_id": "related_bodies-edce05d619da55c7ad8d443e15e67b2c",
-                "name": "Läkemedelsverket",
-                "name_en": "Medical Products Agency"
-              }
-            ],
-            "note": "Receives serious-incident reports as market surveillance authority (AI Act, art. 73), under a government assignment that runs until 31 December 2026.",
+            "bodies": [],
+            "note": "PTS, IMY, Finansinspektionen and Läkemedelsverket are market surveillance authorities under a government assignment that runs until 31 December 2026.",
             "source_ids": [
               "se-government-ai-authorities-decision-2026"
-            ]
+            ],
+            "searched": "The government's decision designating the AI Regulation's authorities; the agencies' AI pages; searches for national AI incident reporting."
           },
           {
             "code": "certification",
@@ -5247,7 +5209,7 @@
               }
             ],
             "source_ids": [
-              "pl-nask-openai-2026"
+              "pl-r8-research-teams"
             ]
           },
           {
@@ -5888,10 +5850,6 @@
                 "id": "bodies-e57ac9114724415082c905a6e5bf3062",
                 "body_id": "related_bodies-a093d0d1cabc56f5909efe89c0a0fdc7",
                 "name": "AI Office of Ireland"
-              },
-              {
-                "id": "bodies-0992371b222348dcb1b58f97068a4836",
-                "name": "Coimisiún na Meán"
               },
               {
                 "id": "bodies-48d7deba883e43f4b8a57dbc6fa4d547",
@@ -7073,30 +7031,9 @@
           },
           {
             "code": "incident_response",
-            "bodies": [
-              {
-                "id": "bodies-a04f2234009c47a5b7dccf1d6021d7f5",
-                "body_id": "related_bodies-99d6373d4fdc54dc9979c00bee32e8b6",
-                "name": "Digitaliseringsstyrelsen",
-                "name_en": "Danish Agency for Digital Government"
-              },
-              {
-                "id": "bodies-b38c35feee86425082bde201a0f1f2cc",
-                "body_id": "related_bodies-4783fb6b79775f88ba826c816866d991",
-                "name": "Datatilsynet",
-                "name_en": "Danish Data Protection Agency"
-              },
-              {
-                "id": "bodies-166c9af0c2bc4185bbfdc8a9045742e0",
-                "body_id": "related_bodies-e070cd5a05a05d84a3299044ee9d8314",
-                "name": "Domstolsstyrelsen",
-                "name_en": "Court Administration"
-              }
-            ],
-            "note": "Receives serious-incident reports as market surveillance authority (AI Act, art. 73).",
-            "source_ids": [
-              "dk-ai-law467-2025"
-            ]
+            "bodies": [],
+            "source_ids": [],
+            "searched": "Law 467/2025, which designates authorities only for the AI Regulation's prohibited practices, and bill L 3 (2026-27); searches for national AI incident reporting."
           },
           {
             "code": "certification",
@@ -90836,7 +90773,7 @@
           "accessed": "2026-10-17"
         },
         {
-          "text": "Onze Minister is de aanmeldende autoriteit, bedoeld in artikel 28, eerste lid, van de verordening artificiële intelligentie",
+          "text": "Onze Minister is de aanmeldende autoriteit, bedoeld in artikel 28, eerste lid, van de verordening artificiële intelligentie, ten aanzien van de AI-systemen, bedoeld in bijlage III, onderdeel 1, van de verordening artificiële intelligentie",
           "supports": [
             [
               "jurisdictions",
@@ -90852,7 +90789,7 @@
             ]
           ],
           "accessed": "2026-12-15",
-          "gloss": "Our Minister is the notifying authority referred to in Article 28(1) of the AI Regulation",
+          "gloss": "Our Minister is the notifying authority referred to in Article 28(1) of the AI Regulation for the AI systems referred to in Annex III, point 1, of the AI Regulation",
           "anchors": [
             {
               "text": "Onze Minister: Onze Minister van Economische Zaken en Klimaat.",
@@ -90901,7 +90838,29 @@
                 "code": "regulatory_enforcement"
               },
               "note"
-            ],
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "b. Chapter II: the Dutch Data Protection Authority, the Netherlands Authority for the Financial Markets and De Nederlandsche Bank;",
+          "anchors": [
+            {
+              "text": "Artikel 2.2 (aanwijzing markttoezichtautoriteiten)",
+              "kind": "provision",
+              "gloss": "Article 2.2 (designation of market surveillance authorities)"
+            }
+          ]
+        },
+        {
+          "text": "c. de hoofdstukken III, afdeling 3, VI, VIII en IX, afdelingen 1 tot en met 4, ten aanzien van AI-systemen met een hoog risico als bedoeld in artikel 6, tweede lid, van de verordening artificiële intelligentie",
+          "gloss": "c. Chapters III (section 3), VI, VIII and IX (sections 1 to 4), as regards high-risk AI systems referred to in Article 6(2) of the AI Regulation",
+          "anchors": [
+            {
+              "text": "Artikel 2.2 (aanwijzing markttoezichtautoriteiten)",
+              "kind": "provision",
+              "gloss": "Article 2.2 (designation of market surveillance authorities)"
+            }
+          ],
+          "supports": [
             [
               "jurisdictions",
               {
@@ -90914,15 +90873,24 @@
               },
               "note"
             ]
-          ],
-          "accessed": "2026-12-15",
-          "gloss": "b. Chapter II: the Dutch Data Protection Authority, the Netherlands Authority for the Financial Markets and De Nederlandsche Bank;",
-          "anchors": [
-            {
-              "text": "Artikel 2.2 (aanwijzing markttoezichtautoriteiten)",
-              "kind": "provision",
-              "gloss": "Article 2.2 (designation of market surveillance authorities)"
-            }
+          ]
+        },
+        {
+          "text": "1˚. onderdelen 1, 3, 4, 5, onder a en d, 6, 7 en 8, onder b, van bijlage III: de Autoriteit persoonsgegevens;",
+          "gloss": "1. points 1, 3, 4, 5(a) and (d), 6, 7 and 8(b) of Annex III: the Dutch Data Protection Authority;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ]
           ]
         }
       ],
@@ -91386,18 +91354,6 @@
                 "id": "related_bodies-c7f5891b540f58518a65815f90820dc7"
               },
               "designation_state"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "SE"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "note"
             ]
           ],
           "accessed": "2026-11-14"
@@ -91476,11 +91432,7 @@
               {
                 "code": "incident_response"
               },
-              "bodies",
-              {
-                "id": "bodies-f1df8257e8b44295a17ebd661681b20e"
-              },
-              "name"
+              "note"
             ]
           ],
           "gloss": "PTS shall be the market surveillance authority responsible for market surveillance of",
@@ -91526,11 +91478,7 @@
               {
                 "code": "incident_response"
               },
-              "bodies",
-              {
-                "id": "bodies-3c6d4b23285c449998e95f42c0fe9a1b"
-              },
-              "name"
+              "note"
             ]
           ],
           "gloss": "The Authority for Privacy Protection shall be the market surveillance authority responsible for market surveillance of",
@@ -91576,11 +91524,7 @@
               {
                 "code": "incident_response"
               },
-              "bodies",
-              {
-                "id": "bodies-ae59bcba7abd468291dec828b6057226"
-              },
-              "name"
+              "note"
             ]
           ],
           "gloss": "The Financial Supervisory Authority shall be the market surveillance authority responsible for market surveillance of",
@@ -91639,7 +91583,7 @@
           "accessed": "2026-10-17"
         },
         {
-          "text": "Läkemedelsverket ska vara marknadskontrollmyndighet med ansvar för marknadskontroll över",
+          "text": "Läkemedelsverket ska vara marknadskontrollmyndighet med ansvar för marknadskontroll över sådana AI-system med hög risk som avses i artikel 6.1 i AI-förordningen",
           "supports": [
             [
               "jurisdictions",
@@ -91667,15 +91611,11 @@
               {
                 "code": "incident_response"
               },
-              "bodies",
-              {
-                "id": "bodies-79727c2dbdd441e9857e54ad7679645e"
-              },
-              "name"
+              "note"
             ]
           ],
           "accessed": "2026-12-15",
-          "gloss": "The Medical Products Agency shall be the market surveillance authority responsible for market surveillance of"
+          "gloss": "The Medical Products Agency shall be the market surveillance authority responsible for market surveillance of the high-risk AI systems referred to in Article 6(1) of the AI Regulation"
         },
         {
           "text": "Uppdraget ska pågå t.o.m. den 31 december 2026.",
@@ -91712,7 +91652,7 @@
               "function_coverage",
               "cells",
               {
-                "code": "incident_response"
+                "code": "sandbox"
               },
               "note"
             ],
@@ -91724,7 +91664,7 @@
               "function_coverage",
               "cells",
               {
-                "code": "sandbox"
+                "code": "incident_response"
               },
               "note"
             ]
@@ -92982,10 +92922,6 @@
             {
               "text": "For the purposes of Article 28, the following bodies are designated as notifying authorities:",
               "kind": "provision"
-            },
-            {
-              "text": "“Minister” means the Minister for Enterprise, Tourism and Employment.",
-              "kind": "definition"
             }
           ]
         },
@@ -93166,34 +93102,6 @@
                 "id": "bodies-d212f9c670e147e8a6066a175ecb46cc"
               },
               "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "DK"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "bodies",
-              {
-                "id": "bodies-a04f2234009c47a5b7dccf1d6021d7f5"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "DK"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "note"
             ]
           ],
           "accessed": "2026-12-15",
@@ -93224,22 +93132,6 @@
                 "id": "bodies-ba87a09a470c48f38ce2d24e45129633"
               },
               "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "DK"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "bodies",
-              {
-                "id": "bodies-b38c35feee86425082bde201a0f1f2cc"
-              },
-              "name"
             ]
           ],
           "accessed": "2026-12-15",
@@ -93261,22 +93153,6 @@
               "bodies",
               {
                 "id": "bodies-6b55a639dbf14b47b610a7998fc19990"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "DK"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "bodies",
-              {
-                "id": "bodies-166c9af0c2bc4185bbfdc8a9045742e0"
               },
               "name"
             ]
@@ -110128,6 +110004,33 @@
             }
           ],
           "accessed": "2026-10-18"
+        },
+        {
+          "text": "We conduct research on the security, explainability, and interpretability of fundamental models.",
+          "anchors": [
+            {
+              "text": "Department of Security and Transparency of Artificial Intelligence",
+              "kind": "heading"
+            }
+          ],
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-92ffd98793fb4cb5ba8fe2e29fa788c3"
+              },
+              "name"
+            ]
+          ]
         }
       ],
       "snapshot": {
@@ -135418,22 +135321,6 @@
                 "id": "claims-1e75bf0fbfcd4b829a0294ed13f131bb"
               },
               "text"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "PL"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "research"
-              },
-              "bodies",
-              {
-                "id": "bodies-92ffd98793fb4cb5ba8fe2e29fa788c3"
-              },
-              "name"
             ]
           ],
           "gloss": "On NASK's side the cooperation will be led by the AI Safety Research Centre, which serves as the Polish Artificial Intelligence Safety Institute (AISI). Together with OpenAI it will research the safety of increasingly advanced AI systems.",
@@ -151289,27 +151176,7 @@
               {
                 "code": "standards_guidance"
               },
-              "bodies",
-              {
-                "id": "bodies-aff0972be5934892b5ae53ba56ef8a08"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "SE"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "standards_guidance"
-              },
-              "bodies",
-              {
-                "id": "bodies-e16fd52bfa934db6b2aa2a392a3e34a8"
-              },
-              "name"
+              "note"
             ]
           ],
           "accessed": "2026-12-15",
@@ -151533,22 +151400,6 @@
               "bodies",
               {
                 "id": "bodies-56dd4a16eacc46bc835b3e463c3b1107"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "IE"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "bodies",
-              {
-                "id": "bodies-0992371b222348dcb1b58f97068a4836"
               },
               "name"
             ]
@@ -152055,6 +151906,33 @@
             ]
           ],
           "accessed": "2026-12-15"
+        },
+        {
+          "text": "in paragraph (a), by the substitution of “the Minister for Enterprise, Tourism and Employment” for “the Minister”",
+          "anchors": [
+            {
+              "text": "(d) in Regulation 5",
+              "kind": "provision"
+            }
+          ],
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-d3056280eacd468f878bed1072b2e0da"
+              },
+              "name"
+            ]
+          ]
         }
       ],
       "snapshot": {
@@ -152364,7 +152242,13 @@
               "name"
             ]
           ],
-          "accessed": "2026-12-15"
+          "accessed": "2026-12-15",
+          "anchors": [
+            {
+              "text": "National Guidance for the Responsible and Safe Use of Artificial Intelligence in Health and Social Care Services",
+              "kind": "heading"
+            }
+          ]
         }
       ],
       "snapshot": {
@@ -152490,9 +152374,9 @@
           "gloss": "This guidance aims to enable public authorities to make the initial data protection considerations that are a precondition for starting an AI",
           "anchors": [
             {
-              "text": "Datatilsynet",
-              "kind": "heading",
-              "gloss": "Danish Data Protection Agency"
+              "text": "Efter Datatilsynets opfattelse er innovation og databeskyttelse ikke hinandens modsætninger.",
+              "kind": "provision",
+              "gloss": "In the Danish Data Protection Agency's view, innovation and data protection are not opposites."
             }
           ]
         }
