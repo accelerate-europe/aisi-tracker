@@ -16025,7 +16025,7 @@
       "related_bodies": [
         {
           "name": "Centre for the Development of AI and the Digital Economy",
-          "role": "It runs the national AI portal and monitors AI projects. It is a state body under the Ministry of Digital Technologies. It is not a model-evaluation institute.",
+          "role": "It runs the national AI portal and monitors AI projects. It is a state institution under the Ministry of Digital Technologies. It is not a model-evaluation institute.",
           "counts_as_aisi": false,
           "source_ids": [
             "uz-up189"
@@ -16057,6 +16057,10 @@
           {
             "date": "2026-10-17",
             "scope": "English searches for a national AI safety, security or evaluation institute, commitment, proposal or study. English searches concern the digital ministry, the AI centre and AI-development policy. No returned evidence identified a separate government-designated evaluator of the safety of advanced models or a commitment, formal proposal or study specifically to create one. The existing decree URLs were retained as context; no new claim about their full text is made. Partial check only; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-15",
+            "scope": "Re-check of the record against the saved copies of its sources, with searches by the names of the bodies and acts it names (1 December 2026). Applied: the centre is a state institution, the decree's own term. Partial check; the last full-check date is unchanged."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -16090,7 +16094,25 @@
           "uz-up189"
         ],
         "governance_note": "The presidential decree assigns AI and digital-economy development responsibilities to the ministry's centre, rather than an identified institute to evaluate advanced models.",
-        "why_none": "We found no Uzbek body tasked with testing advanced AI models. What we did find: a presidential decree (October 2025) providing $100 million from 2026, mostly as an interest-free loan, for AI infrastructure, projects and training, under the Strategy for the Development of AI Technologies to 2030."
+        "why_none": "We found no Uzbek body tasked with testing advanced AI models. What we did find: a presidential decree (October 2025) providing $100 million from 2026, mostly as an interest-free loan, for AI infrastructure, projects and training, under the Strategy for the Development of AI Technologies to 2030.",
+        "passes": [
+          {
+            "date": "2026-12-01",
+            "languages": [
+              "uz",
+              "ru",
+              "en"
+            ],
+            "places": [
+              "the national legislation database",
+              "web search"
+            ],
+            "fields": [
+              "status",
+              "related_bodies"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "uz-pp358",
@@ -16485,7 +16507,7 @@
     {
       "id": "BO",
       "name": "Bolivia",
-      "summary": "No qualifying institute identified. A general AI bill passed the Senate in October 2025 and is reported to be with the Chamber of Deputies; it would set up an AI regulator and have the digital government agency draft an AI strategy.",
+      "summary": "No qualifying institute identified. The Senate passed a general AI bill on 22 October 2025 and sent it to the Chamber of Deputies for review. Its text names the digital government agency AGETIC as the entity to supervise and regulate the use of AI and gives it 180 days to draft a national AI strategy.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -16505,6 +16527,10 @@
           {
             "date": "2026-10-17",
             "scope": "English searches for a national AI safety, security or evaluation institute, commitment, proposal or study. English searches returned AI-law/governance discussion but no qualifying evaluator. The cached AGETIC June 2026 bulletin concerns digital-government modernisation and participation in an AI ethics summit. This does not resolve the existing discrepancy over the proposed regulator's identity, nor does it establish a mandate to test advanced models. Partial check only; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-15",
+            "scope": "Re-check of the record against the saved copies of its sources, with searches by the names of the bodies and acts it names (1 December 2026). Applied: the Senate's own text of bill 178/2024-2025 and its statement of reasons replace press accounts of what the bill says and where it stands. Partial check; the last full-check date is unchanged."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -16538,34 +16564,62 @@
           "bo-agetic-boletin-2026-06"
         ],
         "governance_note": "AGETIC's bulletin describes public-sector AI work and national policy development; the material reviewed does not establish a qualifying evaluation institute.",
-        "why_none": "We found no Bolivian body tasked with testing advanced AI models. What we did find: a Digital Nation vision and principles of ethical sovereignty in AI (both presented by the Ministry of the Presidency and the e-government agency AGETIC at the Third Ministerial Summit on AI Ethics, June 2026)."
+        "why_none": "We found no Bolivian body tasked with testing advanced AI models. What we did find: a Digital Nation vision and principles of ethical sovereignty in AI (both presented by the Ministry of the Presidency and the e-government agency AGETIC at the Third Ministerial Summit on AI Ethics, June 2026).",
+        "passes": [
+          {
+            "date": "2026-12-01",
+            "languages": [
+              "es",
+              "en"
+            ],
+            "places": [
+              "the Senate's site",
+              "the Chamber of Deputies' site",
+              "the digital government agency's site",
+              "the official gazette",
+              "the planning ministry's site",
+              "web search"
+            ],
+            "fields": [
+              "status",
+              "related_bodies"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "bo-agetic-boletin-2026-06",
         "bo-correodelsur-senado",
         "bo-dpl-ley-178",
-        "bo-bcn-regulacion-ia-2026"
+        "bo-bcn-regulacion-ia-2026",
+        "bo-senado-pl-178-texto-2025",
+        "bo-senado-pl-178-motivos"
       ],
       "related_bodies": [
         {
           "name": "AGETIC",
-          "role": "It is reported as regulator or strategy author under the Senate bill. It is a digital government agency. No model evaluation mandate was found.",
+          "role": "The bill the Senate passed names it as the entity to supervise and regulate the use of AI and gives it 180 days from the law's publication to draft technical guidelines and the national AI strategy. It is a digital government agency. No model evaluation mandate was found.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-4ea646a24916584ba8d6f74c543d1225"
+          "id": "related_bodies-4ea646a24916584ba8d6f74c543d1225",
+          "source_ids": [
+            "bo-senado-pl-178-texto-2025"
+          ]
         },
         {
           "name": "Autoridad de Regulacion de la Inteligencia Artificial (ARIA, proposed)",
-          "role": "It is a regulator with sanctioning powers in the Senate bill as reported; it is not an evaluation institute.",
+          "role": "The bill's statement of reasons speaks of creating this authority, with powers to issue regulations and impose sanctions; the articles the Senate passed give supervision and sanctions to AGETIC. It is not an evaluation institute.",
           "counts_as_aisi": false,
           "source_ids": [
+            "bo-senado-pl-178-motivos",
+            "bo-senado-pl-178-texto-2025",
             "bo-correodelsur-senado"
           ],
           "kind": "other",
           "id": "related_bodies-d013d7e9caf45ea2a58041dbdff7f325"
         }
       ],
-      "notes": "Bill 178/2024-2025 (31 articles) is known only from press reports, which disagree on whether the regulator is a new body (named ARIA) or AGETIC itself; the bill articles were not read and no mandate to evaluate advanced models is described. Two further bills (310/2025-2026 and 288/2025-2026) were identified in a secondary search summary. The AGETIC bulletin of 29 June 2026 (primary) mentions a 'Nacion Digital' vision and an ethics summit, not an evaluation body. The Library of the Chilean Congress review (September 2026) reports that bill 178 was approved by the Senate and sent to the Chamber of Deputies, where bills 288/2025-2026 and 310/2025-2026 are also being processed; it describes bill 178 as strengthening AGETIC and setting prohibitions by severity of use.",
+      "notes": "The Senate's text of bill 178/2024-2025 names AGETIC as the entity to supervise and regulate the use of AI in Bolivia, and has administrative sanctions applied by AGETIC's highest executive authority; a separate regulator named ARIA appears in the bill's statement of reasons. No mandate to evaluate advanced models is described. Two further bills (310/2025-2026 and 288/2025-2026) were identified in a secondary search summary. The AGETIC bulletin of 29 June 2026 (primary) mentions a 'Nacion Digital' vision and an ethics summit, not an evaluation body. The Library of the Chilean Congress review (September 2026) reports that bill 178 was approved by the Senate and sent to the Chamber of Deputies, where bills 288/2025-2026 and 310/2025-2026 are also being processed; it describes bill 178 as strengthening AGETIC and setting prohibitions by severity of use.",
       "next_check": {
         "date": "2027-01-16",
         "reason": "Check whether the Chamber of Deputies passed the bill and, if so, read the final text for any testing or evaluation function."
@@ -18509,6 +18563,10 @@
           {
             "date": "2026-12-01",
             "scope": "National AI policy only: read the Jamaica Information Service, the Office of the Prime Minister's news and post-Cabinet notes, Parliament's Green and White Paper lists and the government's AI policy feedback site. No draft or final policy, Cabinet approval or tabling was found; the feedback site places a Green Paper consultation ahead. The summary now gives November 2026 as a past target. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-15",
+            "scope": "Re-check of the record against the saved copies of its sources, with searches by the names of the bodies and acts it names (24 November 2026). Applied: the task force's role follows the minister's statement of its mandate, and the note on UNESCO's assessment says only what the Office of the Prime Minister's page carries. Partial check; the last full-check date is unchanged."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -18540,7 +18598,24 @@
           "jm-jis-draft-policy"
         ],
         "governance_note": "The Prime Minister's Office and government information service describe the National AI Task Force's policy and legislative deliverables, including a draft policy due in November 2026.",
-        "why_none": "We found no Jamaican body tasked with testing advanced AI models. What we did find: a reconstituted National AI Task Force (convened by the Office of the Prime Minister, February 2026), charged with a draft national AI policy by November 2026 and a draft legislative framework within 12 months."
+        "why_none": "We found no Jamaican body tasked with testing advanced AI models. What we did find: a reconstituted National AI Task Force (convened by the Office of the Prime Minister, February 2026), charged with a draft national AI policy by November 2026 and a draft legislative framework within 12 months.",
+        "passes": [
+          {
+            "date": "2026-11-24",
+            "languages": [
+              "en"
+            ],
+            "places": [
+              "the Office of the Prime Minister's site",
+              "the government information service",
+              "web search"
+            ],
+            "fields": [
+              "status",
+              "related_bodies"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "jm-opm-task-force",
@@ -18549,16 +18624,17 @@
       "related_bodies": [
         {
           "name": "National AI Task Force (Office of the Prime Minister)",
-          "role": "It is drafting the national AI policy and a legislative framework; it is advisory, with no model evaluation mandate.",
+          "role": "Its core mandate is to support the development of a national AI policy and to analyse Jamaica's legal and regulatory framework, recommending new legislation or amendments. No model-evaluation mandate was described.",
           "counts_as_aisi": false,
           "source_ids": [
+            "jm-opm-task-force",
             "jm-jis-draft-policy"
           ],
           "kind": "other",
           "id": "related_bodies-db33754f4f9752359987e5af5703a161"
         }
       ],
-      "notes": "Both sources are government (primary). The task force of 23 members, chaired by Christopher Reckord, was convened on 19 February 2026. No regulator or safety institute is named; the Jamaica ICT Authority and the Management Institute for National Development were mentioned only in training and partner roles. A UNESCO readiness assessment finding of no dedicated AI regulator was seen in a search summary but not opened.",
+      "notes": "Both sources are government (primary). The task force of 23 members, chaired by Christopher Reckord, was convened on 19 February 2026. No regulator or safety institute is named; the Jamaica ICT Authority and the Management Institute for National Development were mentioned only in training and partner roles. The minister said the government would build on the task force's earlier work, including a UNESCO AI readiness assessment completed in 2025.",
       "next_check": {
         "date": "2026-12-15",
         "reason": "Check whether the draft AI policy was published in November and whether it proposes a regulator or testing body."
@@ -21871,7 +21947,7 @@
       "name": "Bangladesh",
       "kind": "state",
       "institute_id": null,
-      "summary": "No qualifying institute identified. A draft National AI Policy 2026-2030 proposes an oversight committee to audit AI systems for bias, and is not yet adopted.",
+      "summary": "No qualifying institute identified. Draft V1.1 of the National AI Policy 2026-2030 proposes an Independent Oversight Committee to monitor and evaluate AI-related developments, and is not yet adopted.",
       "next_check": {
         "date": "2027-01-15",
         "reason": "Routine re-check on a two-year rotation of states with no reported plans."
@@ -21895,6 +21971,10 @@
           {
             "date": "2026-10-17",
             "scope": "English searches for a national AI safety, security or evaluation institute, commitment, proposal or study. English searches returned the official National AI Policy portal describing a revised draft and consultation process. Direct opening timed out; indexed text is retained. A separate Atlas AI Institute framework that proposes a Bangladesh AI Safety Institute is independent policy advocacy, not a verified government text, and must not be conflated with the official draft. No retrieved government act established a qualifying institute; the complete latest official draft was not reviewed. Partial check only; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-15",
+            "scope": "Re-check of the record against the saved copies of its sources, with searches by the names of the bodies and acts it names (24 November 2026). Applied: the summary and the committee's role follow the text of Draft V1.1, published by the ICT Division, in place of a press account. Partial check; the last full-check date is unchanged."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -21928,9 +22008,29 @@
           "bd-fe-2026-primary-proposal"
         ],
         "governance_note": "The retrieved draft national AI policy proposes oversight and AI-system auditing; it is a draft and does not establish a qualifying evaluation institute.",
-        "why_none": "We found no Bangladeshi body tasked with testing advanced AI models. What we did find: a draft National AI Policy for 2026 to 2030 (published by the ICT Division, January 2026)."
+        "why_none": "We found no Bangladeshi body tasked with testing advanced AI models. What we did find: a draft National AI Policy for 2026 to 2030 (published by the ICT Division, January 2026).",
+        "passes": [
+          {
+            "date": "2026-11-24",
+            "languages": [
+              "en",
+              "bn"
+            ],
+            "places": [
+              "the ICT Division's files",
+              "the AI policy portal",
+              "the national laws database",
+              "web search"
+            ],
+            "fields": [
+              "status",
+              "related_bodies"
+            ]
+          }
+        ]
       },
       "source_ids": [
+        "bd-ictd-ai-policy-draft-v1-1-2026",
         "bd-fe-2026-primary-proposal",
         "bd-dailystar-2026",
         "bd-fe-2026"
@@ -21938,9 +22038,10 @@
       "related_bodies": [
         {
           "name": "Independent Oversight Committee (proposed)",
-          "role": "It would audit AI systems for bias under the draft policy; it is not an evaluation institute.",
+          "role": "Under Draft V1.1 of the policy its tasks would include periodic evaluation of algorithmic performance, including bias audits, error-rate analysis and red-teaming results. No mandate specifically to test the safety of advanced AI models is described.",
           "counts_as_aisi": false,
           "source_ids": [
+            "bd-ictd-ai-policy-draft-v1-1-2026",
             "bd-dailystar-2026"
           ],
           "kind": "other",
@@ -22111,7 +22212,7 @@
       "name": "Bahrain",
       "kind": "state",
       "institute_id": null,
-      "summary": "No qualifying institute identified. Bahrain has a national AI policy and a UNESCO readiness assessment, and nothing more was found.",
+      "summary": "No qualifying institute identified. Bahrain's General Policy for the Use of Artificial Intelligence was approved by the ministerial ICT committee on 20 May 2025, and UNESCO has published a report on the country's AI readiness.",
       "next_check": {
         "date": "2027-02-15",
         "reason": "Routine re-check on a two-year rotation of states with no reported plans."
@@ -22131,6 +22232,10 @@
           {
             "date": "2026-10-17",
             "scope": "Attempted preservation of cited source copies and checked saved-copy hashes; failures remain in source access notes. This source-evidence work is not a full factual recheck of the record."
+          },
+          {
+            "date": "2026-12-15",
+            "scope": "Re-check of the record against the saved copies of its sources, with searches by the names of the bodies and acts it names (24 November 2026). Applied: the summary names the policy and its approval from the policy's own text and no longer says nothing more was found; the authority's role follows the policy and its own account. Partial check; the last full-check date is unchanged."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -22165,19 +22270,43 @@
           "bh-iga-2025"
         ],
         "governance_note": "The iGA's account identifies the ministerial ICT committee, its AI framework work and readiness assessment, giving substantive national governance context.",
-        "why_none": "We found no Bahraini body tasked with testing advanced AI models. What we did find: a National AI Policy (launched 2025), the Gulf Cooperation Council's AI Ethics Guiding Manual (adopted by Bahrain in 2023), and an assessment of national AI readiness (worked on by the Information & eGovernment Authority with UNESCO)."
+        "why_none": "We found no Bahraini body tasked with testing advanced AI models. What we did find: a National AI Policy (launched 2025), the Gulf Cooperation Council's AI Ethics Guiding Manual (adopted by Bahrain in 2023), and an assessment of national AI readiness (worked on by the Information & eGovernment Authority with UNESCO).",
+        "passes": [
+          {
+            "date": "2026-11-24",
+            "languages": [
+              "en",
+              "ar"
+            ],
+            "places": [
+              "the eGovernment authority's site",
+              "the state news agency's site",
+              "the Crown Prince's site",
+              "web search"
+            ],
+            "fields": [
+              "status",
+              "related_bodies"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "bh-iga-2025",
-        "negative-second-bh-2026"
+        "negative-second-bh-2026",
+        "bh-iga-ai-policy-2025"
       ],
       "related_bodies": [
         {
           "name": "Information & eGovernment Authority",
-          "role": "It leads digital government and AI readiness work.",
+          "role": "Under the General Policy for the Use of Artificial Intelligence, government entities must adopt AI technologies in cooperation with it. Government and private entities worked with it to provide the data for UNESCO's report on Bahrain's AI readiness.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-97a0d1e4a658529ab8ef0a32916f61fd"
+          "id": "related_bodies-97a0d1e4a658529ab8ef0a32916f61fd",
+          "source_ids": [
+            "bh-iga-ai-policy-2025",
+            "bh-iga-2025"
+          ]
         }
       ],
       "region": {
@@ -24605,7 +24734,7 @@
     {
       "id": "BW",
       "name": "Botswana",
-      "summary": "No qualifying institute identified. Botswana's national AI policy was described as being in its final stage in August 2025; no adoption or evaluation body found.",
+      "summary": "No qualifying institute identified. Botswana's communications minister said in a policy statement to the International Telecommunication Union's plenipotentiary conference (PP-26) that the country is developing an AI policy; no adoption or evaluation body found.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -24621,6 +24750,10 @@
           {
             "date": "2026-10-17",
             "scope": "Attempted preservation of cited source copies and checked saved-copy hashes; failures remain in source access notes. This source-evidence work is not a full factual recheck of the record."
+          },
+          {
+            "date": "2026-12-15",
+            "scope": "Re-check of the record against the saved copies of its sources, with searches by the names of the bodies and acts it names (1 December 2026). Applied: the summary gives the minister's policy statement to the ITU's PP-26 conference that an AI policy is being developed, in place of the August 2025 account. Partial check; the last full-check date is unchanged."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -24650,12 +24783,31 @@
           "bw-dailynews-ai-policy-2025"
         ],
         "governance_note": "The government's news service quotes the responsible assistant minister on finalising national AI policy and shaping governance and data-ethics frameworks.",
-        "why_none": "We found no body in Botswana tasked with testing advanced AI models. What we did find: a National AI Policy (under finalisation, the Assistant Minister of Communications and Innovation said in August 2025), following an AI readiness assessment with UNESCO."
+        "why_none": "We found no body in Botswana tasked with testing advanced AI models. What we did find: a National AI Policy (under finalisation, the Assistant Minister of Communications and Innovation said in August 2025), following an AI readiness assessment with UNESCO.",
+        "passes": [
+          {
+            "date": "2026-12-01",
+            "languages": [
+              "en"
+            ],
+            "places": [
+              "the government's news service",
+              "the government portal",
+              "the ITU's conference site",
+              "web search"
+            ],
+            "fields": [
+              "status",
+              "related_bodies"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "bw-dailynews-ai-policy-2025",
         "bw-dailynews-ram-2025",
-        "bw-aipolicy-2026"
+        "bw-aipolicy-2026",
+        "bw-itu-pp26-statement-2026"
       ],
       "related_bodies": [
         {
@@ -25308,7 +25460,7 @@
     {
       "id": "CM",
       "name": "Cameroon",
-      "summary": "No qualifying institute identified. Cameroon adopted a National AI Strategy in July 2025; a proposed AI authority and presidential AI council are reported as not yet established, and no evaluation body is described.",
+      "summary": "No qualifying institute identified. Cameroon unveiled a national AI strategy in July 2025; in October 2026 the telecommunications ministry gave its drafting as at the validation stage with the Prime Minister's Office. A proposed AI authority and presidential AI council are reported as not yet established, and no evaluation body is described.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -25328,6 +25480,10 @@
           {
             "date": "2026-10-17",
             "scope": "English searches for a national AI safety, security or evaluation institute, commitment, proposal or study. No qualifying institute was identified. The retrieved official MINPOSTEL procurement notice commissions a national AI strategy and roadmap with governance/coordination arrangements. It is a strategy-development study, not a study of an institute for the safety of advanced models. Partial check only; the last full-check date is unchanged. A recorded query uses site. rather than the valid site: operator; it was a general search, not a reliable domain restriction."
+          },
+          {
+            "date": "2026-12-15",
+            "scope": "Re-check of the record against the saved copies of its sources, with searches by the names of the bodies and acts it names (8 December 2026). Applied: the summary no longer says the strategy was adopted in July 2025: the ministry's presentation of 21 October 2026 gives it as at the validation stage with the Prime Minister's Office. Partial check; the last full-check date is unchanged."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -25373,21 +25529,40 @@
           "r4-cm-minpostel-ai-strategy-tender-2024"
         ],
         "governance_note": "Official ministry procurement notice describes the national AI strategy-development mandate and governance/coordination work.",
-        "why_none": "We found no Cameroonian body tasked with testing advanced AI models. What we did find: a tender to commission a national AI strategy and a government AI roadmap (launched by the Ministry of Posts and Telecommunications, September 2024)."
+        "why_none": "We found no Cameroonian body tasked with testing advanced AI models. What we did find: a tender to commission a national AI strategy and a government AI roadmap (launched by the Ministry of Posts and Telecommunications, September 2024).",
+        "passes": [
+          {
+            "date": "2026-12-08",
+            "languages": [
+              "fr",
+              "en"
+            ],
+            "places": [
+              "the public procurement regulator's site",
+              "web search"
+            ],
+            "fields": [
+              "status",
+              "related_bodies"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "cm-aipolicy-2026",
         "cm-osiris-snia-2025",
-        "r4-cm-minpostel-ai-strategy-tender-2024"
+        "r4-cm-minpostel-ai-strategy-tender-2024",
+        "cm-minpostel-ai-for-good-lab-2026"
       ],
       "related_bodies": [
         {
           "name": "Ministry of Posts and Telecommunications (MINPOSTEL)",
-          "role": "It is responsible for CONIA consultations and development of a national AI strategy. Its 2024 account records a recommendation for a strategy roadmap, not a model-evaluation institute.",
+          "role": "It is responsible for CONIA consultations and development of a national AI strategy, whose first draft a consultancy firm prepared after a call for tenders before the ministry took it over. Its 2024 account records a recommendation for a strategy roadmap, not a model-evaluation institute.",
           "counts_as_aisi": false,
           "source_ids": [
             "r3-cm-minpostel-conia",
-            "cm-osiris-snia-2025"
+            "cm-osiris-snia-2025",
+            "cm-minpostel-ai-for-good-lab-2026"
           ],
           "kind": "other",
           "id": "related_bodies-9d832a7637a65c36ab42449a4e338064"
@@ -25400,7 +25575,7 @@
           "id": "related_bodies-9c4006c2fec75a8b8196d34b60005201"
         }
       ],
-      "notes": "MINPOSTEL's 2024 CONIA account was retrieved and records consultations and a recommended AI-strategy roadmap. Lawyers Hub and Osiris's republication of Ecofin reporting supply the later governance context, including the strategy's unveiling on 7 July 2025 (Osiris) and Lawyers Hub's account that it was formally adopted that day; the strategy text was not found. The earlier allAfrica request returned HTTP 403. Searched in French and English.",
+      "notes": "MINPOSTEL's 2024 CONIA account was retrieved and records consultations and a recommended AI-strategy roadmap. Lawyers Hub and Osiris's republication of Ecofin reporting supply the later governance context, including the strategy's unveiling on 7 July 2025 (Osiris) and Lawyers Hub's account that it was formally adopted that day; a MINPOSTEL presentation of 21 October 2026 gives the drafting process as at the validation stage with the Prime Minister's Office. The strategy text was not found. The earlier allAfrica request returned HTTP 403. Searched in French and English.",
       "next_check": {
         "date": "2027-03-31",
         "reason": "Check whether the proposed AI authority is created and has an evaluation mandate."
@@ -55834,6 +56009,24 @@
           "gloss": "are assigned to the Centre for the Development of Artificial Intelligence and the Digital Economy under the Ministry of Digital Technologies",
           "url": "https://web.archive.org/web/20261016205357/https://lex.uz/en/acts/7790236",
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "Государственное учреждение «Центр развития искусственного интеллекта и цифровой экономики»",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "UZ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-e406f8a2db38576b9352b8d890c52b8b"
+              },
+              "role"
+            ]
+          ],
+          "gloss": "State institution \"Centre for the Development of Artificial Intelligence and the Digital Economy\"",
+          "accessed": "2026-12-15"
         }
       ],
       "origin": "UZ",
@@ -57272,6 +57465,74 @@
         "retrieved": "2026-10-17T14:20:33Z",
         "sha256": "7de04f1ca9145732838c461b4a73352cffa211ab967a75931ea3ddeee320aec3",
         "text_sha256": "8374b455b938c15aaf9ea643e6fbbebaa34e713bd333488ceb3454a4be84e77a",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "all government and private entities that collaborated with the iGA to provide the data required for the report",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BH"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-97a0d1e4a658529ab8ef0a32916f61fd"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "bh-iga-ai-policy-2025",
+      "url": "https://www.iga.gov.bh/Media/Publications/National%20Digital%20Policies/General%20Policy%20for%20the%20Use%20of%20AI%20-%20%20Final%2030%20Jul%202025.pdf",
+      "title": "General Policy for the Use of Artificial Intelligence, Version 1.0",
+      "publisher": "Information & eGovernment Authority, Bahrain",
+      "type": "primary",
+      "published": "2025-05-20",
+      "accessed": "2026-12-15",
+      "language": "en",
+      "origin": "BH",
+      "excerpts": [
+        {
+          "text": "This policy was approved by the Ministerial Committee for Information and Communication Technology (MCICT) during its meeting on May 20, 2025.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BH"
+              },
+              "summary"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "Government entities must adopt AI technologies in cooperation with the Information & eGovernment Authority and coordinate regarding the development of AI initiatives.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BH"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-97a0d1e4a658529ab8ef0a32916f61fd"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T06:24:33Z",
+        "sha256": "452691e386a58b3573bd9ee4b5f435b3c4b7da367e6393b0eee82ebd92ec2ea1",
+        "text_sha256": "b9167897b8a7acc93e3af742e404e41d83c9ddbeb89adcfbb4164eaa9ba7a2d0",
         "text_scheme": 1
       }
     },
@@ -63193,6 +63454,191 @@
       }
     },
     {
+      "id": "bo-senado-pl-178-texto-2025",
+      "url": "https://apisi.senado.gob.bo/images/a03f4132-9dc5-4a12-a4fb-2c1218845dcb_1761935372.pdf",
+      "title": "Proyecto de Ley N° 178/2024-2025 CS “Promoción, gestión y uso de la inteligencia artificial”",
+      "title_en": "Bill No. 178/2024-2025 CS, \"Promotion, management and use of artificial intelligence\"",
+      "publisher": "Cámara de Senadores, Bolivia",
+      "type": "primary",
+      "published": "2025-10-22",
+      "accessed": "2026-12-15",
+      "language": "es",
+      "origin": "BO",
+      "excerpts": [
+        {
+          "text": "La Agencia de Gobierno Electrónico y Tecnologías de la Información y Comunicación (AGETIC), será la entidad encargada de supervisar y regular el uso de Inteligencia Artificial en Bolivia",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BO"
+              },
+              "summary"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BO"
+              },
+              "notes"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-4ea646a24916584ba8d6f74c543d1225"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-d013d7e9caf45ea2a58041dbdff7f325"
+              },
+              "role"
+            ]
+          ],
+          "gloss": "The Agency for Electronic Government and Information and Communication Technologies (AGETIC) shall be the entity in charge of supervising and regulating the use of artificial intelligence in Bolivia",
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "en el plazo de 180 días a partir de la publicación de la presente ley deberá elaborar los lineamientos técnicos necesarios y la Estrategia Nacional señalada en la presente ley",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BO"
+              },
+              "summary"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-4ea646a24916584ba8d6f74c543d1225"
+              },
+              "role"
+            ]
+          ],
+          "gloss": "within 180 days of the publication of this law shall draw up the necessary technical guidelines and the National Strategy referred to in this law",
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "Remítase a la Camara de Diputados, para fines constitucionales de revisión.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BO"
+              },
+              "summary"
+            ]
+          ],
+          "gloss": "To be sent to the Chamber of Deputies for the constitutional purposes of review.",
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "Es dada en la Asamblea Legislativa Plurinacional, a los veintidós días del mes de octubre del año dos mil veinticinco.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BO"
+              },
+              "summary"
+            ]
+          ],
+          "gloss": "Given in the Plurinational Legislative Assembly on the twenty-second day of October of the year two thousand and twenty-five.",
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "Las sanciones administrativas serán aplicadas por la Máxima Autoridad Ejecutiva de la Agencia de Gobierno Electrónico y Tecnologías de la Información y Comunicación (AGETIC)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BO"
+              },
+              "notes"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-d013d7e9caf45ea2a58041dbdff7f325"
+              },
+              "role"
+            ]
+          ],
+          "gloss": "Administrative sanctions shall be applied by the highest executive authority of the Agency for Electronic Government and Information and Communication Technologies (AGETIC)",
+          "accessed": "2026-12-15"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T06:24:33Z",
+        "sha256": "e091624a48126feaaacc47f0cb5afeeb11132edf511d9a641e84e8d55faa8d20",
+        "text_sha256": "42455d164604f7178f2ff8acad109071665d746b08876ac1001998f3a53df30e",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "bo-senado-pl-178-motivos",
+      "url": "https://apisi.senado.gob.bo/images/9e4c0190-a4d1-4806-aab3-25e72c2a26b9_1740492809.pdf",
+      "title": "Proyecto de Ley de Promoción, Gestión y Uso de la Inteligencia Artificial: exposición de motivos",
+      "title_en": "Bill on the promotion, management and use of artificial intelligence: statement of reasons",
+      "publisher": "Cámara de Senadores, Bolivia",
+      "type": "primary",
+      "accessed": "2026-12-15",
+      "language": "es",
+      "origin": "BO",
+      "excerpts": [
+        {
+          "text": "a partir de la creación de la Autoridad de Regulación de la Inteligencia Artificial ARIA, con facultades para establecer reglamentación específica e imponer y generar sanciones por incumplimientos e infracciones",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BO"
+              },
+              "notes"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-d013d7e9caf45ea2a58041dbdff7f325"
+              },
+              "role"
+            ]
+          ],
+          "gloss": "starting from the creation of the Artificial Intelligence Regulation Authority ARIA, with powers to establish specific regulations and to impose and generate sanctions for non-compliance and infringements",
+          "accessed": "2026-12-15"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T06:24:34Z",
+        "sha256": "6347632c5ebcf6485367b562752a8ad351d7e5fd241786f2e565f889495beab8",
+        "text_sha256": "3ad56ac9e5ea8cfdf3a15493d83fbb14453dcc03ae73f8161745d46a367b3b82",
+        "text_scheme": 1
+      }
+    },
+    {
       "id": "bs-ewnews-ai-law",
       "url": "https://ewnews.com/government-advances-digital-economy-push-with-national-id-ai-law-and-skills-drive/",
       "title": "Government advances digital economy push with national ID, AI law and skills drive",
@@ -63534,7 +63980,39 @@
         "sha256": "f2638aa53b47b3c5d637b51d2bef4b30d82ee6aa67b724c9214d3494e183b7a7",
         "text_sha256": "f5443fc4928dd68a940babde96a1328e3a8ea8e62f7ff0ed14ccdce118720011",
         "text_scheme": 1
-      }
+      },
+      "excerpts": [
+        {
+          "text": "The Minister reaffirmed the Government’s intent to build directly on the Task Force’s prior work, particularly the National AI Policy Recommendations and the UNESCO AI Readiness Assessment Methodology (RAM), completed in 2025.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JM"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "Minister Wheatley underscored that the Task Force’s core mandate is to support the development of a National AI Policy and to analyze Jamaica’s current legal and regulatory framework, including identifying gaps and recommending new legislation and/or amendments to existing legislation.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "JM"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-db33754f4f9752359987e5af5703a161"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        }
+      ]
     },
     {
       "id": "jm-jis-draft-policy",
@@ -66322,6 +66800,89 @@
         "retrieved": "2026-10-17T14:22:53Z",
         "sha256": "61f056f20dd9dab371617ead7fea26a7f9560c61c57018d8a11b705a8ff4cd98",
         "text_sha256": "2e513e31a56911446b38f9f79b9f042d282d4561a303bb5327dcec568d04ed41",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "bw-itu-pp26-statement-2026",
+      "url": "https://pp.itu.int/2026/en/itu_policy_statements/botswana/",
+      "title": "Botswana: Policy statement",
+      "publisher": "Minister of Communications and Innovation, Botswana, published by the International Telecommunication Union",
+      "type": "primary",
+      "accessed": "2026-12-15",
+      "language": "en",
+      "origin": "BW",
+      "excerpts": [
+        {
+          "text": "Botswana is developing an AI Policy recognising its impact across every stage of the public policy cycle.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BW"
+              },
+              "summary"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "Minister of Communications and Innovation",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BW"
+              },
+              "summary"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "Since the 2022 Plenipotentiary Conference",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BW"
+              },
+              "summary"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "Botswana - PP-26",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BW"
+              },
+              "summary"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "Policy statement",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BW"
+              },
+              "summary"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T06:24:34Z",
+        "sha256": "439e20883a0bcacfff05251093806bf1d27e992a470d07e323ab1e7dd1e72923",
+        "text_sha256": "e0d951427cb2f20adbd869f93891e3bc9897f69213301d7f4e56514123e26e4b",
         "text_scheme": 1
       }
     },
@@ -74179,6 +74740,71 @@
         "retrieved": "2026-10-17T14:23:28Z",
         "sha256": "9e4db002009defc0389df0f806da9e42e5fcf715d1c8acaf7c3c3f6ca2fbe466",
         "text_sha256": "e0ff0792d3927f65778322bfe9cb483bffc3217a7c09454723a2824bb78f6407",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "bd-ictd-ai-policy-draft-v1-1-2026",
+      "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-ictd/2026/0/50b97cd0-16dd-4b71-876e-437651749b29.pdf",
+      "title": "National AI Policy Bangladesh 2026-2030 (Draft V1.1)",
+      "publisher": "Information and Communication Technology Division, Bangladesh",
+      "type": "primary",
+      "accessed": "2026-12-15",
+      "language": "en",
+      "origin": "BD",
+      "excerpts": [
+        {
+          "text": "Independent Oversight Committee to monitor and evaluate AI-related developments.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BD"
+              },
+              "summary"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "Evaluate algorithmic performance periodically including bias audits, error rate analysis,",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BD"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-5c59014320525d2a9d8a4fe69b807c52"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "red-teaming results.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BD"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-5c59014320525d2a9d8a4fe69b807c52"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T06:24:35Z",
+        "sha256": "7ea17c05f3d801ceaa258c28aca18a406f13da22a39accea73ed285b6ec60bbf",
+        "text_sha256": "8bca8a736c550bcecc07596ad077fbaf53eed4d8c5503ab1c8a528ea762c0938",
         "text_scheme": 1
       }
     },
@@ -101062,6 +101688,119 @@
         "retrieved": "2026-10-17T18:52:57Z",
         "sha256": "ad0e3e5f973a68280fc1fffa050b431199d9d9ac57ed814b58a3bdd968053bd2",
         "text_sha256": "7cae38c4af51cbcf614c7db8c3f593a7d6dd999ecd9d862c67ae425a3d177005",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "cm-minpostel-ai-for-good-lab-2026",
+      "url": "https://s41721.pcdn.co/wp-content/uploads/2022/06/4.-Pauline_Presentation_Cameroon_Responsible_AI_AI_for_Good_Lab_EN.pdf",
+      "title": "Promoting responsible innovation in Artificial Intelligence in Cameroon: National Strategy, AI for Good Sandbox and multi-stakeholder collaboration",
+      "publisher": "Ministry of Posts and Telecommunications (MINPOSTEL), Cameroon",
+      "type": "primary",
+      "published": "2026-10-21",
+      "accessed": "2026-12-15",
+      "language": "en",
+      "origin": "CM",
+      "excerpts": [
+        {
+          "text": "Status: drafting process at the validation stage with the",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CM"
+              },
+              "summary"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CM"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "Prime Minister’s Office",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CM"
+              },
+              "summary"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CM"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "AI for Good Lab · Dubai · 21 October 2026 · MINPOSTEL, Republic of Cameroon",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CM"
+              },
+              "summary"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CM"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "Prepared by a consultancy firm following a call for tenders, then taken over by MINPOSTEL",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CM"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-9d832a7637a65c36ab42449a4e338064"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "First draft",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CM"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-9d832a7637a65c36ab42449a4e338064"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T06:24:39Z",
+        "sha256": "0f309352fc9f479bb4da55393dc1effe9e10af7e7606956de7e370972fbf51dc",
+        "text_sha256": "a65da0d2e874db594d52388e77ecd477f6e18e5dd5088b4a9124ea049ad9a08f",
         "text_scheme": 1
       }
     },
