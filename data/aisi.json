@@ -3399,6 +3399,24 @@
             "fields": [
               "status"
             ]
+          },
+          {
+            "date": "2026-12-15",
+            "languages": [
+              "nl",
+              "en"
+            ],
+            "places": [
+              "the House of Representatives' documents",
+              "the internet consultation site",
+              "the data protection authority's site",
+              "the digital infrastructure inspectorate's site",
+              "the government's algorithm framework site",
+              "web search"
+            ],
+            "fields": [
+              "functions"
+            ]
           }
         ]
       },
@@ -3434,7 +3452,12 @@
         "nl-amendment-37020-xiii-82-vote",
         "nl-amendment-appraisal-2026-12",
         "nl-bnr-2026-12-10",
-        "nl-ek-37020-xiii-2027"
+        "nl-ek-37020-xiii-2027",
+        "nl-ap-coordinatie-algoritmes-2026",
+        "nl-ap-toezicht-coordinatie-ai-2026",
+        "nl-inrichtingsnota-algoritmetoezicht-2022",
+        "nl-rdi-dars-2026",
+        "nl-rdi-jaarbericht-2025"
       ],
       "region": {
         "id": "150",
@@ -3638,7 +3661,145 @@
         "nl-amendment-37020-xiii-82-vote",
         "nl-ek-37020-xiii-2027",
         "nl-kamerbrief-2026-12"
-      ]
+      ],
+      "function_coverage": {
+        "date": "2026-12-15",
+        "cells": [
+          {
+            "code": "model_testing",
+            "bodies": [],
+            "searched": "The draft AI Regulation Implementation Act; the 2022 note setting up the algorithm supervisor; the data protection authority's and the digital infrastructure inspectorate's pages and reports; searches for national AI model testing.",
+            "source_ids": []
+          },
+          {
+            "code": "evaluation_methods",
+            "bodies": [],
+            "searched": "The draft AI Regulation Implementation Act; the digital infrastructure inspectorate's pages and reports; searches for national AI test methods and benchmarks.",
+            "source_ids": []
+          },
+          {
+            "code": "research",
+            "bodies": [],
+            "searched": "The cabinet's AI vision of 2026; the digital infrastructure inspectorate's and TNO's pages; searches for national AI risk research.",
+            "source_ids": []
+          },
+          {
+            "code": "standards_guidance",
+            "bodies": [
+              {
+                "id": "bodies-eededddcf4c54da88744cc929425cf03",
+                "body_id": "related_bodies-37f51ebd899d5c18b8e5f5ae70373124",
+                "name": "Autoriteit Persoonsgegevens (AP)",
+                "name_en": "Dutch Data Protection Authority (AP)",
+                "short": "AP"
+              }
+            ],
+            "source_ids": [
+              "nl-ap-toezicht-coordinatie-ai-2026"
+            ]
+          },
+          {
+            "code": "regulatory_enforcement",
+            "bodies": [],
+            "note": "Under a draft implementing act, the AP, the AFM and De Nederlandsche Bank would be market surveillance authorities for the AI Regulation's prohibited practices.",
+            "searched": "The draft AI Regulation Implementation Act (consultation 20 April to 1 June 2026) and the cabinet's letters on AI Act supervision; no designating act is in force.",
+            "source_ids": [
+              "nl-ai-act-consultation-bill-2026"
+            ]
+          },
+          {
+            "code": "regulatory_support",
+            "bodies": [
+              {
+                "id": "bodies-9d63ea68d8944a8d9fa4b2a97da7ff86",
+                "body_id": "related_bodies-37f51ebd899d5c18b8e5f5ae70373124",
+                "name": "Autoriteit Persoonsgegevens (AP)",
+                "name_en": "Dutch Data Protection Authority (AP)",
+                "short": "AP"
+              }
+            ],
+            "note": "Under a draft implementing act, the Minister of Economic Affairs and Climate would be the notifying authority under the AI Regulation.",
+            "source_ids": [
+              "nl-ai-act-consultation-bill-2026",
+              "nl-inrichtingsnota-algoritmetoezicht-2022"
+            ]
+          },
+          {
+            "code": "risk_monitoring",
+            "bodies": [
+              {
+                "id": "bodies-e4f2ecf18e3f4707b729f907f4e784e9",
+                "body_id": "related_bodies-37f51ebd899d5c18b8e5f5ae70373124",
+                "name": "Autoriteit Persoonsgegevens (AP)",
+                "name_en": "Dutch Data Protection Authority (AP)",
+                "short": "AP"
+              },
+              {
+                "id": "bodies-ab1f11ca8f154fee975bec904781bbe9",
+                "body_id": "related_bodies-88c94229d9d359b39401c860242deda6",
+                "name": "Rijksinspectie Digitale Infrastructuur (RDI)",
+                "name_en": "Dutch Authority for Digital Infrastructure (RDI)",
+                "short": "RDI"
+              }
+            ],
+            "source_ids": [
+              "nl-ap-coordinatie-algoritmes-2026",
+              "nl-rdi-jaarbericht-2025"
+            ]
+          },
+          {
+            "code": "foresight",
+            "bodies": [],
+            "searched": "The digital infrastructure inspectorate's annual report and pages; the cabinet's AI vision of 2026; searches for national AI forecasts and scenarios.",
+            "source_ids": []
+          },
+          {
+            "code": "policy_advice",
+            "bodies": [],
+            "searched": "The cabinet's letters on AI Act supervision and on an AI safety institute; the 2027 budget amendment on an AI adviser to the cabinet; searches for bodies tasked with AI policy advice.",
+            "source_ids": []
+          },
+          {
+            "code": "incident_response",
+            "bodies": [],
+            "note": "Under a draft implementing act, the AP, the AFM and De Nederlandsche Bank would be market surveillance authorities for the AI Regulation's prohibited practices.",
+            "searched": "The draft AI Regulation Implementation Act and the data protection authority's pages; no designating act is in force.",
+            "source_ids": [
+              "nl-ai-act-consultation-bill-2026"
+            ]
+          },
+          {
+            "code": "certification",
+            "bodies": [],
+            "searched": "The draft AI Regulation Implementation Act; searches for national AI certification.",
+            "source_ids": []
+          },
+          {
+            "code": "sandbox",
+            "bodies": [
+              {
+                "id": "bodies-9ee4730002ca4d029cdad28be7001718",
+                "body_id": "related_bodies-37f51ebd899d5c18b8e5f5ae70373124",
+                "name": "Autoriteit Persoonsgegevens (AP)",
+                "name_en": "Dutch Data Protection Authority (AP)",
+                "short": "AP"
+              },
+              {
+                "id": "bodies-5c8db7aee29740af86f3e34bcfab9a08",
+                "body_id": "related_bodies-88c94229d9d359b39401c860242deda6",
+                "name": "Rijksinspectie Digitale Infrastructuur (RDI)",
+                "name_en": "Dutch Authority for Digital Infrastructure (RDI)",
+                "short": "RDI"
+              }
+            ],
+            "note": "Under a draft implementing act, the market surveillance authorities would jointly set up an AI regulatory sandbox.",
+            "source_ids": [
+              "nl-ai-act-consultation-bill-2026",
+              "nl-rdi-dars-2026"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "SE",
@@ -89019,6 +89180,96 @@
           ],
           "gloss": "Our Minister is the central contact point referred to in Article 70(2) of the Artificial Intelligence Regulation.",
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "Onze Minister is de aanmeldende autoriteit, bedoeld in artikel 28, eerste lid, van de verordening artificiële intelligentie",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "Our Minister is the notifying authority referred to in Article 28(1) of the AI Regulation",
+          "anchors": [
+            {
+              "text": "Onze Minister: Onze Minister van Economische Zaken en Klimaat.",
+              "kind": "definition",
+              "gloss": "Our Minister: Our Minister of Economic Affairs and Climate."
+            }
+          ]
+        },
+        {
+          "text": "De markttoezichtautoriteiten dragen gezamenlijk zorg voor het opzetten van een",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "The market surveillance authorities are jointly responsible for setting up a",
+          "anchors": [
+            {
+              "text": "Artikel 4.1 (AI-testomgeving voor regelgeving)",
+              "kind": "provision",
+              "gloss": "Article 4.1 (AI regulatory sandbox)"
+            }
+          ]
+        },
+        {
+          "text": "b. hoofdstuk II: de Autoriteit persoonsgegevens, de Autoriteit Financiële Markten en de Nederlandsche Bank;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "b. Chapter II: the Dutch Data Protection Authority, the Netherlands Authority for the Financial Markets and De Nederlandsche Bank;",
+          "anchors": [
+            {
+              "text": "Artikel 2.2 (aanwijzing markttoezichtautoriteiten)",
+              "kind": "provision",
+              "gloss": "Article 2.2 (designation of market surveillance authorities)"
+            }
+          ]
         }
       ],
       "origin": "NL",
@@ -147704,6 +147955,242 @@
         "retrieved": "2026-12-15T16:42:16Z",
         "sha256": "6628b50031a6b1c6c8d9adfb5e53ea733cfa0461687a135eafcd644a7494d712",
         "text_sha256": "65a2f6f82598a6c981a7d08892131f0adb99d64ccd86812cb244eb6bef76a6bf",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "nl-ap-coordinatie-algoritmes-2026",
+      "url": "https://www.autoriteitpersoonsgegevens.nl/themas/algoritmes-ai/coordinatie-toezicht-algoritmes-ai",
+      "title": "Coördinatie toezicht algoritmes & AI",
+      "title_en": "Coordination of algorithm and AI supervision",
+      "publisher": "Autoriteit Persoonsgegevens",
+      "type": "primary",
+      "language": "nl",
+      "origin": "NL",
+      "accessed": "2026-12-15",
+      "excerpts": [
+        {
+          "text": "De AP publiceert elk halfjaar een Rapportage AI & Algoritmes Nederland (RAN), om daarmee een beeld te geven van recente ontwikkelingen, actuele risico’s en bijbehorende uitdagingen.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-e4f2ecf18e3f4707b729f907f4e784e9"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "Every six months the AP publishes an AI & Algorithms Report Netherlands (RAN), to give a picture of recent developments, current risks and the related challenges."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T16:37:54Z",
+        "sha256": "9c1a858545e7aeb378b01dc940a9dea251c302621fd636e2c8bb21b56959f111",
+        "text_sha256": "ecb427e64f325575f231d5cfcd02b6cc2a61537c90d13147523366e5bcdcf8f0",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "nl-ap-toezicht-coordinatie-ai-2026",
+      "url": "https://autoriteitpersoonsgegevens.nl/themas/algoritmes-ai/coordinatie-toezicht-algoritmes-ai/toezicht-en-coordinatie-aialgoritmes",
+      "title": "Toezicht en coördinatie AI & algoritmes",
+      "title_en": "Supervision and coordination of AI and algorithms",
+      "publisher": "Autoriteit Persoonsgegevens",
+      "type": "primary",
+      "language": "nl",
+      "origin": "NL",
+      "accessed": "2026-12-15",
+      "excerpts": [
+        {
+          "text": "De AP draagt met guidance en discussiedocumenten bij aan beleid en verduidelijkt de regels voor algoritmes. Daarmee wordt voor bedrijven, overheden en andere organisaties duidelijker wat er van hen wordt verwacht en voor burgers wat zij kunnen verwachten.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-eededddcf4c54da88744cc929425cf03"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "The AP contributes to policy with guidance and discussion papers and clarifies the rules for algorithms. This makes it clearer for businesses, governments and other organisations what is expected of them, and for citizens what they can expect."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T16:37:54Z",
+        "sha256": "03922807c195034dda636b7c984810c1a2a434a4faf833b726775086db42a65a",
+        "text_sha256": "f961767c5af12b61052cefdaa06ba2347431d88d38dee24a665cef022b8184ff",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "nl-inrichtingsnota-algoritmetoezicht-2022",
+      "url": "https://open.overheid.nl/documenten/ronl-f06bda396eb995839765314c6ee4a872c49cad10/pdf",
+      "title": "Inrichtingsnota algoritmetoezichthouder",
+      "title_en": "Note on setting up the algorithm supervisor",
+      "publisher": "Ministerie van Binnenlandse Zaken en Koninkrijksrelaties",
+      "type": "primary",
+      "published": "2022-12-22",
+      "language": "nl",
+      "origin": "NL",
+      "accessed": "2026-12-15",
+      "excerpts": [
+        {
+          "text": "Met de AP is overeenstemming bereikt over de volgende activiteiten: Het versterken en faciliteren van (bestaande) samenwerkingen op toezichtsgebied.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-9d63ea68d8944a8d9fa4b2a97da7ff86"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "Agreement has been reached with the AP on the following activities: strengthening and facilitating (existing) cooperation in supervision."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T16:37:54Z",
+        "sha256": "498517854d8cfa3f71d6aed91bc244781e1fa68648d85a6cd9d1c535685ab34e",
+        "text_sha256": "7bd9f3ddef07e2a9e3eccc0a0b9a9cd346cb072a191a5d92e0b694a7e003bf5d",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "nl-rdi-dars-2026",
+      "url": "https://www.rdi.nl/actueel/nieuws/2026/12/09/dutch-ai-regulatory-sandbox-biedt-ontwikkelaars-duidelijkheid-over-ai-regels",
+      "title": "Dutch AI Regulatory Sandbox biedt ontwikkelaars duidelijkheid over AI-regels",
+      "title_en": "Dutch AI Regulatory Sandbox gives developers clarity on AI rules",
+      "publisher": "Rijksinspectie Digitale Infrastructuur",
+      "type": "primary",
+      "published": "2026-12-09",
+      "language": "nl",
+      "origin": "NL",
+      "accessed": "2026-12-15",
+      "excerpts": [
+        {
+          "text": "Met dit gezamenlijke initiatief van de Autoriteit Persoonsgegevens (AP) en de Rijksinspectie Digitale Infrastructuur (RDI) krijgen ontwikkelaars al tijdens het ontwikkelproces meer duidelijkheid over de toepassing van de Europese AI-verordening.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-9ee4730002ca4d029cdad28be7001718"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-5c8db7aee29740af86f3e34bcfab9a08"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "With this joint initiative of the Dutch Data Protection Authority (AP) and the Dutch Authority for Digital Infrastructure (RDI), developers get more clarity on how the European AI Regulation applies while they are still developing.",
+          "anchors": [
+            {
+              "text": "Dutch AI Regulatory Sandbox biedt ontwikkelaars duidelijkheid over AI-regels",
+              "kind": "heading",
+              "gloss": "Dutch AI Regulatory Sandbox gives developers clarity on AI rules"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T16:37:54Z",
+        "sha256": "5524238025c935dbe47087829adcae58dd78cb51ba07a088bbe42fe5c9effc7f",
+        "text_sha256": "75e1dbf16ffdaf62e80ae5e9b1c4fc77e45fb448235c3ff043124eeb30cb290e",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "nl-rdi-jaarbericht-2025",
+      "url": "https://www.rdi.nl/site/binaries/site-content/collections/documenten/2026/05/04/jaarbericht-2025/rdi-jaarbericht-2025-def.pdf",
+      "title": "RDI Jaarbericht 2025",
+      "title_en": "RDI annual report 2025",
+      "publisher": "Rijksinspectie Digitale Infrastructuur",
+      "type": "primary",
+      "published": "2026-05-04",
+      "language": "nl",
+      "origin": "NL",
+      "accessed": "2026-12-15",
+      "excerpts": [
+        {
+          "text": "Sinds 2025 werkt het AI Lab (AI Safety & Security Lab) langs drie pilaren: Observatorium (vroeg signaleren en duiden van nieuwe AI-capaciteiten en risico’s)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-ab1f11ca8f154fee975bec904781bbe9"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "Since 2025 the AI Lab (AI Safety & Security Lab) has worked along three pillars: Observatory (early detection and interpretation of new AI capabilities and risks)"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T16:37:55Z",
+        "sha256": "1084b426dde624afe0e0ef024496d152fc15c73917ab92b1ef25cf7ac0ff4b12",
+        "text_sha256": "427791fa5da28f3e9d3eb985544ab0afab890a9701a85857adad5d950aa8647f",
         "text_scheme": 1
       }
     }
