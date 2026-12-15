@@ -7477,14 +7477,35 @@
         ],
         "governance_note": "The regulator describes its new AI department and supervisory powers dependent on legislation; this supports the regulatory setup rather than an evaluation institute.",
         "why_none": "We found no Czech body tasked with testing advanced AI models. What we did find: the Czech Telecommunication Office (named as one of the market surveillance authorities under the EU AI Act), and a separate AI supervision department at the Office (opened in September 2026).",
-        "log": []
+        "log": [],
+        "passes": [
+          {
+            "date": "2026-12-15",
+            "languages": [
+              "cs",
+              "en"
+            ],
+            "places": [
+              "the government's and ministries' sites",
+              "the agencies' sites",
+              "web search"
+            ],
+            "fields": [
+              "functions"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "cz-ctu-ai-department-2026",
         "cz-cas-ai-implementation-plan-2025",
         "ai-act-tracker",
         "eu-ai-act-authorities-2026",
-        "cz-mpo-ai-council-bill-2026"
+        "cz-mpo-ai-council-bill-2026",
+        "cz-mpo-ai-act-gestor-2025",
+        "cz-ctu-digimajak-ai",
+        "cz-uv-ai-public-admin-guide-2026",
+        "cz-nukib-frontier-models-2026"
       ],
       "region": {
         "id": "150",
@@ -7537,7 +7558,133 @@
           "kind": "ai_act_authority",
           "id": "related_bodies-e4c8fb3e338f53ceac078210be4fd4a1"
         }
-      ]
+      ],
+      "function_coverage": {
+        "date": "2026-12-15",
+        "cells": [
+          {
+            "code": "model_testing",
+            "bodies": [],
+            "searched": "The 2025 AI Act implementation plan and the 2026 bill; the supervisory authority's AI pages; searches for national AI model testing.",
+            "source_ids": []
+          },
+          {
+            "code": "evaluation_methods",
+            "bodies": [],
+            "searched": "The National AI Strategy and the implementation plan; the agencies' AI pages; searches for national AI test methods and benchmarks.",
+            "source_ids": []
+          },
+          {
+            "code": "research",
+            "bodies": [],
+            "searched": "The National AI Strategy; searches for national AI risk research.",
+            "source_ids": []
+          },
+          {
+            "code": "standards_guidance",
+            "bodies": [
+              {
+                "id": "bodies-e465266b1c0043a191925a5585991e72",
+                "body_id": "related_bodies-37a2089a60165502bdc297538657f264",
+                "name": "Český telekomunikační úřad (ČTÚ)",
+                "name_en": "Czech Telecommunication Office (ČTÚ)"
+              },
+              {
+                "id": "bodies-047d2053c2ae41b8b3dccd70dde24abc",
+                "name": "Úřad vlády České republiky",
+                "name_en": "Office of the Government of the Czech Republic"
+              }
+            ],
+            "source_ids": [
+              "cz-ctu-digimajak-ai",
+              "cz-uv-ai-public-admin-guide-2026"
+            ]
+          },
+          {
+            "code": "regulatory_enforcement",
+            "bodies": [],
+            "note": "Under a bill the government approved on 9 November 2026, the Czech Telecommunication Office would be the main supervisory authority for the AI Regulation.",
+            "searched": "The 2025 AI Act implementation plan and the 2026 bill; searches for designated market surveillance authorities.",
+            "source_ids": [
+              "cz-mpo-ai-council-bill-2026"
+            ]
+          },
+          {
+            "code": "regulatory_support",
+            "bodies": [
+              {
+                "id": "bodies-4716f0064f7e471fbe8ca9fb60339326",
+                "name": "Ministerstvo průmyslu a obchodu",
+                "name_en": "Ministry of Industry and Trade",
+                "short": "MPO"
+              }
+            ],
+            "note": "The government's 2025 AI Act implementation plan assigns ÚNMZ the role of notifying authority.",
+            "source_ids": [
+              "cz-mpo-ai-act-gestor-2025",
+              "cz-cas-ai-implementation-plan-2025"
+            ]
+          },
+          {
+            "code": "risk_monitoring",
+            "bodies": [],
+            "searched": "NÚKIB's reports; the National AI Strategy; searches for national AI risk or capability monitoring.",
+            "source_ids": []
+          },
+          {
+            "code": "foresight",
+            "bodies": [
+              {
+                "id": "bodies-7a49727bbc4e4dcabb8eccd3f3fbc611",
+                "name": "Národní úřad pro kybernetickou a informační bezpečnost",
+                "name_en": "National Cyber and Information Security Agency",
+                "short": "NÚKIB"
+              }
+            ],
+            "source_ids": [
+              "cz-nukib-frontier-models-2026"
+            ]
+          },
+          {
+            "code": "policy_advice",
+            "bodies": [
+              {
+                "id": "bodies-d5e5d41c52d4400f9f0607a9e7f75e67",
+                "name": "Rada vlády pro umělou inteligenci",
+                "name_en": "Government Council for Artificial Intelligence"
+              }
+            ],
+            "source_ids": [
+              "cz-mpo-ai-council-bill-2026"
+            ]
+          },
+          {
+            "code": "incident_response",
+            "bodies": [],
+            "note": "Under a bill the government approved on 9 November 2026, the Czech Telecommunication Office would be the main supervisory authority for the AI Regulation.",
+            "searched": "The 2025 AI Act implementation plan and the 2026 bill; searches for national AI incident reporting.",
+            "source_ids": [
+              "cz-mpo-ai-council-bill-2026"
+            ]
+          },
+          {
+            "code": "certification",
+            "bodies": [],
+            "searched": "The 2025 AI Act implementation plan; searches for national AI certification and notified bodies.",
+            "source_ids": []
+          },
+          {
+            "code": "sandbox",
+            "bodies": [],
+            "note": "The government's 2025 AI Act implementation plan makes the Czech Standards Agency responsible for a regulatory sandbox, whose conditions a bill approved by the government on 9 November 2026 would set.",
+            "searched": "The 2025 AI Act implementation plan and the 2026 bill; searches for a national AI regulatory sandbox.",
+            "source_ids": [
+              "cz-cas-ai-implementation-plan-2025",
+              "cz-mpo-ai-council-bill-2026"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "EE",
@@ -93179,7 +93326,60 @@
       "accessed": "2026-10-17",
       "published": "2025-05-28",
       "language": "cs",
-      "excerpts": [],
+      "excerpts": [
+        {
+          "text": "Působí jako oznamující orgán, který bude jmenovat a oznamovat subjekty posuzování shody a monitorovat jejich činnost v souladu s požadavky AI Aktu.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "It acts as notifying authority, which will designate and notify conformity assessment bodies and monitor their activity in line with the AI Act's requirements.",
+          "anchors": [
+            {
+              "text": "Úřad pro technickou normalizaci, metrologii a státní zkušebnictví (ÚNMZ):",
+              "kind": "definition",
+              "gloss": "Office for Technical Standardisation, Metrology and State Testing (ÚNMZ):"
+            }
+          ]
+        },
+        {
+          "text": "Zodpovídá za vytvoření a správu regulatorního sandboxu, který podpoří inovace a testování AI technologií.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "It is responsible for creating and running a regulatory sandbox that will support innovation and the testing of AI technologies.",
+          "anchors": [
+            {
+              "text": "Česká agentura pro standardizaci (ČAS):",
+              "kind": "definition",
+              "gloss": "Czech Standards Agency (ČAS):"
+            }
+          ]
+        }
+      ],
       "origin": "CZ",
       "title_en": "Government approved key document for AI development and safety in Czechia",
       "snapshot": {
@@ -136403,7 +136603,95 @@
       "language": "cs",
       "origin": "CZ",
       "access_note": "The page's date is shown only in its rendered form; the date quotation is from the r.jina.ai text rendering read on 11 November 2026.",
-      "excerpts": [],
+      "excerpts": [
+        {
+          "text": "Hlavním dozorovým orgánem a jednotným kontaktním místem bude Český telekomunikační úřad.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "The Czech Telecommunication Office will be the main supervisory authority and single point of contact.",
+          "anchors": [
+            {
+              "text": "Návrh zákona o implementaci předpisu Evropské unie v oblasti umělé inteligence",
+              "kind": "provision",
+              "gloss": "The bill implementing the European Union's AI legislation"
+            }
+          ]
+        },
+        {
+          "text": "Rada bude koordinovat plnění Národní strategie umělé inteligence a připravovat návrhy zásadních rozhodnutí pro vládu.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-d5e5d41c52d4400f9f0607a9e7f75e67"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "The council will coordinate the implementation of the National AI Strategy and prepare proposals for key decisions for the government.",
+          "anchors": [
+            {
+              "text": "Radu vlády pro umělou inteligenci povede předseda vlády.",
+              "kind": "provision",
+              "gloss": "The Government Council for Artificial Intelligence will be chaired by the Prime Minister."
+            }
+          ]
+        },
+        {
+          "text": "Zákon vymezí odpovědnost dozorových orgánů a podmínky pro kontrolované testování nových AI řešení prostřednictvím takzvaného regulačního sandboxu.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "The law will set out the responsibility of the supervisory authorities and the conditions for controlled testing of new AI solutions through a so-called regulatory sandbox."
+        }
+      ],
       "snapshot": {
         "retrieved": "2026-11-11T04:52:50Z",
         "sha256": "df775f8e856f0939f8bac1de7dca73d87cd1bf5bbb540079d7261094fcc801d1",
@@ -153078,6 +153366,197 @@
         "retrieved": "2026-12-15T18:36:48Z",
         "sha256": "c3852be325f67bfa7b582c33801b197cdb2a59d5a1e92f7b6564981ec3588bbb",
         "text_sha256": "d62047636300726dced958df3a7c8ca0bc7e2242f3a34d36e96310e34d5da84c",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "cz-mpo-ai-act-gestor-2025",
+      "url": "https://mpo.gov.cz/cz/rozcestnik/pro-media/tiskove-zpravy/dalsi-krok-k-rozvoji-umele-inteligence-v-cesku--vlada-schvalila-navrh-na-zajisteni-implementace-ai-aktu--novym-gestorem-je-mpo--287763/",
+      "title": "Další krok k rozvoji umělé inteligence v Česku: vláda schválila návrh na zajištění implementace AI Aktu, novým gestorem je MPO",
+      "title_en": "Next step for AI in Czechia: the government approved the AI Act implementation proposal, with the Ministry of Industry and Trade as the new lead",
+      "publisher": "Ministerstvo průmyslu a obchodu",
+      "type": "primary",
+      "language": "cs",
+      "origin": "CZ",
+      "published": "2025-05-28",
+      "accessed": "2026-12-15",
+      "excerpts": [
+        {
+          "text": "Ministerstvo bude jako gestor koordinovat implementaci AI Aktu v České republice",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-4716f0064f7e471fbe8ca9fb60339326"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "As lead body, the ministry will coordinate the implementation of the AI Act in the Czech Republic",
+          "anchors": [
+            {
+              "text": "Ministerstvo průmyslu a obchodu (MPO)",
+              "kind": "definition",
+              "gloss": "Ministry of Industry and Trade (MPO)"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T18:46:34Z",
+        "sha256": "71fd614cb0f855d0ca847894ab24049838e41fbb0325a4555a5981378aa83d25",
+        "text_sha256": "c1b72712bad12bc2df12000a2316e4cea5b0280139acb4f7c333307070ef8a8d",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "cz-ctu-digimajak-ai",
+      "url": "https://digimajak.ctu.gov.cz/dohled-nad-umelou-inteligenci/",
+      "title": "Dohled nad umělou inteligencí",
+      "title_en": "Supervision of artificial intelligence",
+      "publisher": "Český telekomunikační úřad",
+      "type": "primary",
+      "language": "cs",
+      "origin": "CZ",
+      "accessed": "2026-12-15",
+      "excerpts": [
+        {
+          "text": "ČTÚ v tomto směru upozorňuje, že podle čl. 50 odst. 5 AI Aktu je třeba využívat jasné a rozlišitelné způsoby označení.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-e465266b1c0043a191925a5585991e72"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "In this respect ČTÚ points out that, under Article 50(5) of the AI Act, clear and distinguishable forms of labelling must be used.",
+          "anchors": [
+            {
+              "text": "Naproti tomu povinnost zavádějícího subjektu podle čl. 50 odst. 4 se vztahuje toliko na tzv. deep fake",
+              "kind": "provision",
+              "gloss": "By contrast, the deployer's obligation under Article 50(4) applies only to so-called deep fakes"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T18:46:34Z",
+        "sha256": "116bf591806adc0783aa65a11c5ca9b2eef85b3f0ec4b43cd66224c4c79cda3c",
+        "text_sha256": "10cd24db8c35df5431138aef8ae0cfc9a584a9f97506a89b4293aa56547caf8b",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "cz-uv-ai-public-admin-guide-2026",
+      "url": "https://vlada.gov.cz/assets/Statni_sluzba/Dokumenty/Ostatni_dokumenty/Pruvodce-pro-eticke-a-odpovedne-vyuzivani-AI-ve-VS.pdf",
+      "title": "Etické a odpovědné využívání AI ve veřejné správě",
+      "title_en": "Ethical and responsible use of AI in public administration",
+      "publisher": "Úřad vlády České republiky",
+      "type": "primary",
+      "language": "cs",
+      "origin": "CZ",
+      "accessed": "2026-12-15",
+      "excerpts": [
+        {
+          "text": "Není to závazný předpis, ale opora pro organizace veřejné správy různého typu a velikosti.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-047d2053c2ae41b8b3dccd70dde24abc"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "It is not a binding regulation but support for public administration organisations of different types and sizes.",
+          "anchors": [
+            {
+              "text": "Kolektiv autorů z organizací: Sekce pro státní službu Úřadu vlády České republiky - garant",
+              "kind": "provision",
+              "gloss": "Authors from the following organisations: State Service Section of the Office of the Government of the Czech Republic (guarantor)"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T18:46:34Z",
+        "sha256": "b32799c2bee8eba8c6c2255b02a81a619bec86614282154cafa43c184ed10d3c",
+        "text_sha256": "32b9241c9d5a39659d2ad374477c166e8d9078bf15c36a99f5ee744022bd2de2",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "cz-nukib-frontier-models-2026",
+      "url": "https://nukib.gov.cz/download/publikace/analyzy/AI%20frontier%20modely%20.pdf",
+      "title": "Nové AI frontier modely",
+      "title_en": "New AI frontier models",
+      "publisher": "Národní úřad pro kybernetickou a informační bezpečnost",
+      "type": "primary",
+      "language": "cs",
+      "origin": "CZ",
+      "published": "2026-06-18",
+      "accessed": "2026-12-15",
+      "excerpts": [
+        {
+          "text": "Je téměř jisté (90–100 %), že nejpozději v horizontu jednoho roku dojde k širokému uvedení dalších komerčních modelů s těmito schopnostmi v oblasti kybernetické bezpečnosti.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "CZ"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-7a49727bbc4e4dcabb8eccd3f3fbc611"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "It is almost certain (90–100%) that within one year at the latest further commercial models with these cyber security capabilities will be widely released."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T18:46:34Z",
+        "sha256": "ef6e0acf11094765ab012981b893e5990b484c97db1b73fd45bef0091c7cbf19",
+        "text_sha256": "ed17c58e2444dcf85c76b165af259b973025db140ae64522de5e8e19a35e0410",
         "text_scheme": 1
       }
     }
