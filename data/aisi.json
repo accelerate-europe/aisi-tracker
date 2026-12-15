@@ -6501,7 +6501,25 @@
         ],
         "governance_note": "The AI supervision act allocates national AI Act responsibilities, including the single contact and sectoral supervision. These regulatory roles do not establish a qualifying model-evaluation institute.",
         "why_none": "We found no Finnish body tasked with testing advanced AI models. What we did find: the Act on the Supervision of Certain Artificial Intelligence Systems (passed by Parliament, in force since January 2026), which names supervising authorities and makes the Transport and Communications Agency the single point of contact.",
-        "log": []
+        "log": [],
+        "passes": [
+          {
+            "date": "2026-12-15",
+            "languages": [
+              "fi",
+              "en"
+            ],
+            "places": [
+              "Finlex",
+              "the government's and ministries' sites",
+              "the agencies' sites",
+              "web search"
+            ],
+            "fields": [
+              "functions"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "fi-ai-supervision-act1377-2025",
@@ -6509,7 +6527,9 @@
         "ai-act-tracker",
         "fr-elysee-paris-call-2026",
         "fi-president-frontier-ai-meeting-2026",
-        "fi-he-270-2026"
+        "fi-he-270-2026",
+        "fi-traficom-ai-agents-2026",
+        "fi-traficom-cyber-year-2025"
       ],
       "region": {
         "id": "150",
@@ -6527,7 +6547,232 @@
       "identifier_source_ids": [
         "un-m49",
         "wikidata-jurisdiction-identifiers"
-      ]
+      ],
+      "function_coverage": {
+        "date": "2026-12-15",
+        "cells": [
+          {
+            "code": "model_testing",
+            "bodies": [],
+            "searched": "Act 1377/2025 and bill HE 270/2026; the government's and the agencies' AI pages; searches for national AI model testing.",
+            "source_ids": []
+          },
+          {
+            "code": "evaluation_methods",
+            "bodies": [],
+            "searched": "Act 1377/2025; the agencies' AI pages and publications; searches for national AI test methods and benchmarks.",
+            "source_ids": []
+          },
+          {
+            "code": "research",
+            "bodies": [],
+            "searched": "The government's AI programmes; searches for national AI risk research.",
+            "source_ids": []
+          },
+          {
+            "code": "standards_guidance",
+            "bodies": [
+              {
+                "id": "bodies-9c208f28e12c4a10840f3c7a8d3d4863",
+                "body_id": "related_bodies-dc971bc50f795549805c194a52e7fe38",
+                "name": "Traficom"
+              },
+              {
+                "id": "bodies-70bf3795a87b4c0c8dc4ae8da22b00ff",
+                "name": "Huoltovarmuuskeskus",
+                "name_en": "National Emergency Supply Agency"
+              }
+            ],
+            "source_ids": [
+              "fi-traficom-ai-agents-2026"
+            ]
+          },
+          {
+            "code": "regulatory_enforcement",
+            "bodies": [
+              {
+                "id": "bodies-5589fdc0a1c94eb28f37b69ee5ed6b6e",
+                "body_id": "related_bodies-eb6cf2c4cb3d5d8cbb4f6fd8030df070",
+                "name": "Turvallisuus- ja kemikaalivirasto (Tukes)",
+                "name_en": "Safety and Chemicals Agency (Tukes)"
+              },
+              {
+                "id": "bodies-6117e9252edf4c0ab25197692fe1393a",
+                "body_id": "related_bodies-ceae8a0ee8735d3fbb89bf2956f45b65",
+                "name": "Tulli",
+                "name_en": "Customs"
+              },
+              {
+                "id": "bodies-65b311f79e3341d7a0079afcb1e72eb9",
+                "body_id": "related_bodies-dc971bc50f795549805c194a52e7fe38",
+                "name": "Traficom"
+              },
+              {
+                "id": "bodies-77898b5bebb14db1b10aea7928bda44b",
+                "body_id": "related_bodies-c1f33f9a17125821838ac1bbc2d66a59",
+                "name": "Lupa- ja valvontavirasto",
+                "name_en": "Finnish Supervisory Agency"
+              },
+              {
+                "id": "bodies-0a6c6d3ca9cc4a31b306506a565d07fa",
+                "body_id": "related_bodies-b932134d2cda50d9af2101d00a1b6aff",
+                "name": "Lääkealan turvallisuus- ja kehittämiskeskus (Fimea)",
+                "name_en": "Finnish Medicines Agency (Fimea)"
+              },
+              {
+                "id": "bodies-c0394c1660d94492a9dec1669443a673",
+                "body_id": "related_bodies-b094c15418d859fdb87453a9806e34da",
+                "name": "Energiavirasto",
+                "name_en": "Energy Authority"
+              },
+              {
+                "id": "bodies-b5a3e8de70ba4a6f901b9daec1aea2f7",
+                "body_id": "related_bodies-9ec8b098ed3656c5826ed643db278854",
+                "name": "Tietosuojavaltuutettu",
+                "name_en": "Data Protection Ombudsman"
+              },
+              {
+                "id": "bodies-879346b1813e467d8ecaba678f19a753",
+                "body_id": "related_bodies-26df67295a9b5ae5ba47949989b2d0ef",
+                "name": "Finanssivalvonta",
+                "name_en": "Financial Supervisory Authority"
+              }
+            ],
+            "source_ids": [
+              "fi-ai-supervision-act1377-2025"
+            ]
+          },
+          {
+            "code": "regulatory_support",
+            "bodies": [
+              {
+                "id": "bodies-7134c930b34e4ea698010f9cafef2c95",
+                "body_id": "related_bodies-dc971bc50f795549805c194a52e7fe38",
+                "name": "Traficom"
+              },
+              {
+                "id": "bodies-f41021ae85814101b3bdaf3cf0c513d8",
+                "body_id": "related_bodies-3fd7835331a359eea89eb87b7653f84f",
+                "name": "Työ- ja elinkeinoministeriö",
+                "name_en": "Ministry of Economic Affairs and Employment"
+              },
+              {
+                "id": "bodies-8d550f3085364ff99897420a62c44303",
+                "body_id": "related_bodies-63f5a187e1165867b7fd39d6fc6d8067",
+                "name": "Sosiaali- ja terveysministeriö",
+                "name_en": "Ministry of Social Affairs and Health"
+              },
+              {
+                "id": "bodies-010eaf8e64f54f808a7e273be52986f3",
+                "body_id": "related_bodies-b932134d2cda50d9af2101d00a1b6aff",
+                "name": "Lääkealan turvallisuus- ja kehittämiskeskus (Fimea)",
+                "name_en": "Finnish Medicines Agency (Fimea)"
+              }
+            ],
+            "source_ids": [
+              "fi-ai-supervision-act1377-2025"
+            ]
+          },
+          {
+            "code": "risk_monitoring",
+            "bodies": [],
+            "searched": "Act 1377/2025; Traficom's cyber security reviews; searches for national AI risk or capability monitoring.",
+            "source_ids": []
+          },
+          {
+            "code": "foresight",
+            "bodies": [
+              {
+                "id": "bodies-8cf34e1f36bf45b2859d902592265170",
+                "body_id": "related_bodies-dc971bc50f795549805c194a52e7fe38",
+                "name": "Traficom"
+              }
+            ],
+            "source_ids": [
+              "fi-traficom-cyber-year-2025"
+            ]
+          },
+          {
+            "code": "policy_advice",
+            "bodies": [],
+            "searched": "The government's AI decisions and press releases; searches for national AI advisory bodies.",
+            "source_ids": []
+          },
+          {
+            "code": "incident_response",
+            "bodies": [
+              {
+                "id": "bodies-75928af66bed472b9159b87a69ca10f3",
+                "body_id": "related_bodies-eb6cf2c4cb3d5d8cbb4f6fd8030df070",
+                "name": "Turvallisuus- ja kemikaalivirasto (Tukes)",
+                "name_en": "Safety and Chemicals Agency (Tukes)"
+              },
+              {
+                "id": "bodies-ccf3232f4a5048bfbfc339a6abd4e1b0",
+                "body_id": "related_bodies-ceae8a0ee8735d3fbb89bf2956f45b65",
+                "name": "Tulli",
+                "name_en": "Customs"
+              },
+              {
+                "id": "bodies-b2ee62a31c0d490b932e0592fadeaee1",
+                "body_id": "related_bodies-dc971bc50f795549805c194a52e7fe38",
+                "name": "Traficom"
+              },
+              {
+                "id": "bodies-300ef2b1e89a4fb0a9cc7db5d5c51b16",
+                "body_id": "related_bodies-c1f33f9a17125821838ac1bbc2d66a59",
+                "name": "Lupa- ja valvontavirasto",
+                "name_en": "Finnish Supervisory Agency"
+              },
+              {
+                "id": "bodies-f8d7445691e84c67a87e751f6f5b568b",
+                "body_id": "related_bodies-b932134d2cda50d9af2101d00a1b6aff",
+                "name": "Lääkealan turvallisuus- ja kehittämiskeskus (Fimea)",
+                "name_en": "Finnish Medicines Agency (Fimea)"
+              },
+              {
+                "id": "bodies-1b822301b556402685793f16bfbf06fb",
+                "body_id": "related_bodies-b094c15418d859fdb87453a9806e34da",
+                "name": "Energiavirasto",
+                "name_en": "Energy Authority"
+              },
+              {
+                "id": "bodies-3f6cf5c9d00d4a4497e4e726a07852d2",
+                "body_id": "related_bodies-26df67295a9b5ae5ba47949989b2d0ef",
+                "name": "Finanssivalvonta",
+                "name_en": "Financial Supervisory Authority"
+              }
+            ],
+            "note": "Receives serious-incident reports as market surveillance authority (AI Act, art. 73).",
+            "source_ids": [
+              "fi-ai-supervision-act1377-2025"
+            ]
+          },
+          {
+            "code": "certification",
+            "bodies": [
+              {
+                "id": "bodies-d0c6831bee6c4ff6a3f894c0a683f3b5",
+                "body_id": "related_bodies-9ec8b098ed3656c5826ed643db278854",
+                "name": "Tietosuojavaltuutettu",
+                "name_en": "Data Protection Ombudsman"
+              }
+            ],
+            "source_ids": [
+              "fi-ai-supervision-act1377-2025"
+            ]
+          },
+          {
+            "code": "sandbox",
+            "bodies": [],
+            "note": "Under a government bill, Traficom would set up and run an AI regulatory sandbox.",
+            "searched": "Act 1377/2025 and bill HE 270/2026; searches for a national AI regulatory sandbox.",
+            "source_ids": [
+              "fi-he-270-2026"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "DK",
@@ -91769,6 +92014,18 @@
                 "id": "related_bodies-c1f33f9a17125821838ac1bbc2d66a59"
               },
               "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
             ]
           ],
           "gloss": "Market surveillance authorities for high-risk AI systems. The market surveillance authority supervising the high-risk AI systems referred to in Article 6(1) of the AI Regulation is:",
@@ -91834,6 +92091,22 @@
                 "id": "related_bodies-dc971bc50f795549805c194a52e7fe38"
               },
               "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-65b311f79e3341d7a0079afcb1e72eb9"
+              },
+              "name"
             ]
           ],
           "gloss": "The Finnish Transport and Communications Agency supervises, as market surveillance authority, compliance with the transparency obligations of Article 50 of the AI Act.",
@@ -91852,6 +92125,22 @@
                 "id": "related_bodies-3fd7835331a359eea89eb87b7653f84f"
               },
               "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-f41021ae85814101b3bdaf3cf0c513d8"
+              },
+              "name"
             ]
           ],
           "gloss": "the Ministry of Economic Affairs and Employment, if the conformity assessment body applies",
@@ -91870,6 +92159,22 @@
                 "id": "related_bodies-63f5a187e1165867b7fd39d6fc6d8067"
               },
               "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-8d550f3085364ff99897420a62c44303"
+              },
+              "name"
             ]
           ],
           "gloss": "the Ministry of Social Affairs and Health, if the conformity assessment body applies",
@@ -91888,6 +92193,38 @@
                 "id": "related_bodies-b932134d2cda50d9af2101d00a1b6aff"
               },
               "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-0a6c6d3ca9cc4a31b306506a565d07fa"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-f8d7445691e84c67a87e751f6f5b568b"
+              },
+              "name"
             ]
           ],
           "gloss": "5) the Finnish Medicines Agency in respect of the acts mentioned in points 11 and 12 of Section A of Annex I of the AI Act.",
@@ -91906,6 +92243,38 @@
                 "id": "related_bodies-eb6cf2c4cb3d5d8cbb4f6fd8030df070"
               },
               "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-5589fdc0a1c94eb28f37b69ee5ed6b6e"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-75928af66bed472b9159b87a69ca10f3"
+              },
+              "name"
             ]
           ],
           "gloss": "the market surveillance authority is: 1) the Safety and Chemicals Agency in respect of the acts mentioned in points 4, 5, 7 and 10 of Section A of Annex I of the AI Act",
@@ -91924,6 +92293,38 @@
                 "id": "related_bodies-ceae8a0ee8735d3fbb89bf2956f45b65"
               },
               "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-6117e9252edf4c0ab25197692fe1393a"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-ccf3232f4a5048bfbfc339a6abd4e1b0"
+              },
+              "name"
             ]
           ],
           "gloss": "2) Customs in respect of the act mentioned in point 2 of Section A of Annex I of the AI Act, of section 4, subsection 2 of the Market Surveillance Act",
@@ -91942,6 +92343,38 @@
                 "id": "related_bodies-c1f33f9a17125821838ac1bbc2d66a59"
               },
               "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-77898b5bebb14db1b10aea7928bda44b"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-300ef2b1e89a4fb0a9cc7db5d5c51b16"
+              },
+              "name"
             ]
           ],
           "gloss": "4) the Licensing and Supervision Agency as occupational safety authority in respect of the act mentioned in point 8 of Section A of Annex I of the AI Act",
@@ -91960,6 +92393,38 @@
                 "id": "related_bodies-b094c15418d859fdb87453a9806e34da"
               },
               "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-c0394c1660d94492a9dec1669443a673"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-1b822301b556402685793f16bfbf06fb"
+              },
+              "name"
             ]
           ],
           "gloss": "supervising market surveillance authority is: 1) the Energy Authority in respect of the critical infrastructure referred to in point 2 of that Annex",
@@ -91978,6 +92443,22 @@
                 "id": "related_bodies-9ec8b098ed3656c5826ed643db278854"
               },
               "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-b5a3e8de70ba4a6f901b9daec1aea2f7"
+              },
+              "name"
             ]
           ],
           "gloss": "4 § Supervision of prohibited AI practices The Data Protection Ombudsman supervises, as market surveillance authority, the AI Regulation's",
@@ -91996,10 +92477,162 @@
                 "id": "related_bodies-26df67295a9b5ae5ba47949989b2d0ef"
               },
               "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-879346b1813e467d8ecaba678f19a753"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-3f6cf5c9d00d4a4497e4e726a07852d2"
+              },
+              "name"
             ]
           ],
           "gloss": "6) the Financial Supervisory Authority, if:",
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "Lisäksi se tarjoaa tekoälyjärjestelmiä koskevaa asiantuntijatukea tämän lain nojalla toimivaltaisille viranomaisille",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-7134c930b34e4ea698010f9cafef2c95"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "In addition, it provides expert support on AI systems to the authorities competent under this Act",
+          "anchors": [
+            {
+              "text": "Liikenne- ja viestintävirasto toimii tekoälyasetuksen 70 artiklan 2 kohdassa",
+              "kind": "provision",
+              "gloss": "The Finnish Transport and Communications Agency acts as the single point of contact referred to in Article 70(2) of the AI Regulation"
+            }
+          ]
+        },
+        {
+          "text": "3) Lääkealan turvallisuus- ja kehittämiskeskus, jos vaatimustenmukaisuuden",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-010eaf8e64f54f808a7e273be52986f3"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "3) the Finnish Medicines Agency, if a conformity",
+          "anchors": [
+            {
+              "text": "8 § Ilmoittamisesta vastaavat viranomaiset",
+              "kind": "heading",
+              "gloss": "Section 8: Notifying authorities"
+            }
+          ]
+        },
+        {
+          "text": "Tietosuojavaltuutettu toimii ilmoitettuna laitoksena, jos lainvalvonta-, maahanmuutto- tai turvapaikkaviranomaisten on tarkoitus ottaa käyttöön tekoälyasetuksen liitteen III",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "bodies",
+              {
+                "id": "bodies-d0c6831bee6c4ff6a3f894c0a683f3b5"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "The Data Protection Ombudsman acts as notified body where law enforcement, immigration or asylum authorities intend to put into service a high-risk AI system referred to in Annex III",
+          "anchors": [
+            {
+              "text": "11 § Ilmoitettu laitos eräiden suuririskisten tekoälyjärjestelmien osalta",
+              "kind": "heading",
+              "gloss": "Section 11: Notified body for certain high-risk AI systems"
+            }
+          ]
+        },
+        {
+          "text": "3) Liikenne- ja viestintävirasto tekoälyasetuksen liitteen I jakson A kohdissa 3 ja 6 mainittujen säädösten osalta",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-b2ee62a31c0d490b932e0592fadeaee1"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "3) the Finnish Transport and Communications Agency for the acts listed in Annex I, Section A, points 3 and 6 of the AI Regulation",
+          "anchors": [
+            {
+              "text": "Suuririskisten tekoälyjärjestelmien markkinavalvontaviranomaiset",
+              "kind": "heading",
+              "gloss": "Market surveillance authorities for high-risk AI systems"
+            }
+          ]
         }
       ],
       "origin": "FI",
@@ -136614,7 +137247,27 @@
       "accessed": "2026-11-13",
       "language": "fi",
       "origin": "FI",
-      "excerpts": [],
+      "excerpts": [
+        {
+          "text": "Liikenne- ja viestintäviraston tehtävänä olisi perustaa tekoälyn sääntelyn testiympäristö, ylläpitää sen toimintaa ja vastata siihen liittyvästä yhteistyöstä.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "The Finnish Transport and Communications Agency would be tasked with setting up an AI regulatory sandbox, running it and being responsible for the related cooperation."
+        }
+      ],
       "snapshot": {
         "retrieved": "2026-11-13T19:42:42Z",
         "sha256": "98222abe969fd320fb39b62de0e8ee416a273840dd255c96dfbb822888ec8d4d",
@@ -152288,6 +152941,143 @@
         "retrieved": "2026-12-15T18:06:58Z",
         "sha256": "2105cfa77f40194a1fe4fac8aaf1cd0fb680b31d723813c274217472ebdcf016",
         "text_sha256": "73fb543d07990fd41a679efe2181c7e758d9394b1e80727548c7f27c8daed112",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "fi-traficom-ai-agents-2026",
+      "url": "https://www.traficom.fi/fi/julkaisut/tekoalyagenttien-kyberturvallisuus",
+      "title": "Tekoälyagenttien kyberturvallisuus",
+      "title_en": "Cyber security of AI agents",
+      "publisher": "Traficom",
+      "type": "primary",
+      "language": "fi",
+      "origin": "FI",
+      "accessed": "2026-12-15",
+      "excerpts": [
+        {
+          "text": "Traficomin ja Huoltovarmuuskeskuksen uusi ohjeistus auttaa organisaatioita kehittämään ja innovoimaan tekoälyagentteja turvallisesti.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-9c208f28e12c4a10840f3c7a8d3d4863"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-70bf3795a87b4c0c8dc4ae8da22b00ff"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "Traficom's and the National Emergency Supply Agency's new guidance helps organisations develop and innovate AI agents securely."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T18:36:48Z",
+        "sha256": "bdb46c3cbc57b72a3f743e8d9e04947c41dab504cc339714c4a665e5c84b6c48",
+        "text_sha256": "62f9b1ef2c1cd76d5aee0615dea122a5fd599a38b31a70f053eee2dbf8a3c42e",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "fi-traficom-cyber-year-2025",
+      "url": "https://vuosiraportit.traficom.fi/fi/kyberturvallisuuden-vuosi-2025/kybertilannekuva-2025",
+      "title": "Kybertilannekuva 2025",
+      "title_en": "Cyber situation picture 2025",
+      "publisher": "Traficom",
+      "type": "primary",
+      "language": "fi",
+      "origin": "FI",
+      "accessed": "2026-12-15",
+      "excerpts": [
+        {
+          "text": "Keskeisiksi seurattavaksi ilmiöiksi valikoituivat tekoälyn kehitys, infrastruktuurin kehitys, toimitusketjut, kvanttiteknologia, geopolitiikan kehitys sekä kyberuhat ja haavoittuvuudet.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-8cf34e1f36bf45b2859d902592265170"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "The key phenomena chosen to follow were AI development, infrastructure development, supply chains, quantum technology, geopolitical development, and cyber threats and vulnerabilities.",
+          "anchors": [
+            {
+              "text": "Kyberturvallisuuden skenaariot ja jatkuva ennakointimalli",
+              "kind": "heading",
+              "gloss": "Cyber security scenarios and continuous foresight model"
+            }
+          ]
+        },
+        {
+          "text": "Kyberturvallisuuden skenaariot 2035 kuvaavat geopolitiikan, kyberturvallisuuden ja teknologian toimintaympäristön muutoksia, syy-seuraussuhteita ja vaikutuksia Suomeen/suomalaiseen yhteiskuntaan.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-8cf34e1f36bf45b2859d902592265170"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "The Cyber Security Scenarios 2035 describe changes in the geopolitical, cyber security and technology environment, their causal links and their effects on Finland and Finnish society.",
+          "anchors": [
+            {
+              "text": "Vuonna 2025 rakennettiin Kyberturvallisuuden skenaariot 2035",
+              "kind": "provision",
+              "gloss": "In 2025 the Cyber Security Scenarios 2035 were built"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T18:36:48Z",
+        "sha256": "c3852be325f67bfa7b582c33801b197cdb2a59d5a1e92f7b6564981ec3588bbb",
+        "text_sha256": "d62047636300726dced958df3a7c8ca0bc7e2242f3a34d36e96310e34d5da84c",
         "text_scheme": 1
       }
     }
