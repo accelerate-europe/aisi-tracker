@@ -6094,13 +6094,33 @@
         ],
         "governance_note": "The DSB FAQ explains its sectoral AI Act supervisory competence. Its undated statement on unresolved general designation is not treated as a dated absence finding.",
         "why_none": "We found no Austrian body tasked with testing advanced AI models. What we did find: the Data Protection Authority, supervisor of high-risk AI in areas such as law enforcement under current law, and an AI Service Desk at RTR, contact point and information hub to prepare for the EU AI Act.",
-        "log": []
+        "log": [],
+        "passes": [
+          {
+            "date": "2026-12-15",
+            "languages": [
+              "de",
+              "en"
+            ],
+            "places": [
+              "the federal statute database",
+              "Parliament's site",
+              "the Federal Chancellery's and RTR's sites",
+              "web search"
+            ],
+            "fields": [
+              "functions"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "at-dsb-ai-faq",
         "ai-act-tracker",
         "fr-elysee-paris-call-2026",
-        "at-bka-ai-centre-vienna-2026"
+        "at-bka-ai-centre-vienna-2026",
+        "at-kog-20c",
+        "at-rtr-ki-servicestelle"
       ],
       "region": {
         "id": "150",
@@ -6131,7 +6151,122 @@
             "at-dsb-ai-faq"
           ]
         }
-      ]
+      ],
+      "function_coverage": {
+        "date": "2026-12-15",
+        "cells": [
+          {
+            "code": "model_testing",
+            "bodies": [],
+            "searched": "The KommAustria Act and the Telecommunications Act 2021; the federal AI strategy and its implementation plan; searches for national AI model testing.",
+            "source_ids": []
+          },
+          {
+            "code": "evaluation_methods",
+            "bodies": [],
+            "searched": "The federal AI strategy and its implementation plan; RTR's and the ministries' AI pages; searches for national AI test methods and benchmarks.",
+            "source_ids": []
+          },
+          {
+            "code": "research",
+            "bodies": [],
+            "searched": "The federal AI strategy and its implementation plan; searches for national AI risk research.",
+            "source_ids": []
+          },
+          {
+            "code": "standards_guidance",
+            "bodies": [
+              {
+                "id": "bodies-42ef3c103a8140b0b83d4d2518b0fcfa",
+                "body_id": "related_bodies-18d1df10e92a59df8106f78e76a7b25e",
+                "name": "RTR KI-Servicestelle",
+                "name_en": "RTR AI Service Desk"
+              }
+            ],
+            "source_ids": [
+              "at-kog-20c"
+            ]
+          },
+          {
+            "code": "regulatory_enforcement",
+            "bodies": [],
+            "note": "The data protection authority says that under current law it holds the AI Regulation's market surveillance role for high-risk AI systems in areas including law enforcement.",
+            "searched": "The federal statute database; parliamentary answers on the AI Regulation's implementing act; searches for designated market surveillance authorities.",
+            "source_ids": [
+              "at-dsb-ai-faq"
+            ]
+          },
+          {
+            "code": "regulatory_support",
+            "bodies": [
+              {
+                "id": "bodies-03b5729a8c5e4bb3b821454229c07ce2",
+                "body_id": "related_bodies-18d1df10e92a59df8106f78e76a7b25e",
+                "name": "RTR KI-Servicestelle",
+                "name_en": "RTR AI Service Desk"
+              }
+            ],
+            "source_ids": [
+              "at-rtr-ki-servicestelle"
+            ]
+          },
+          {
+            "code": "risk_monitoring",
+            "bodies": [
+              {
+                "id": "bodies-18c1d5713cb9455a80a5ec673e28f79a",
+                "name": "Beirat für Künstliche Intelligenz",
+                "name_en": "Artificial Intelligence Advisory Board",
+                "short": "KI-Beirat"
+              }
+            ],
+            "source_ids": [
+              "at-kog-20c"
+            ]
+          },
+          {
+            "code": "foresight",
+            "bodies": [],
+            "searched": "The federal AI strategy and its implementation plan; the advisory board's publications; searches for national AI forecasts and scenarios.",
+            "source_ids": []
+          },
+          {
+            "code": "policy_advice",
+            "bodies": [
+              {
+                "id": "bodies-61888eaf9ed34ecb9a35e4ca7be0ddf4",
+                "name": "Beirat für Künstliche Intelligenz",
+                "name_en": "Artificial Intelligence Advisory Board",
+                "short": "KI-Beirat"
+              }
+            ],
+            "source_ids": [
+              "at-kog-20c"
+            ]
+          },
+          {
+            "code": "incident_response",
+            "bodies": [],
+            "searched": "The federal statute database; parliamentary answers on the AI Regulation's implementing act; searches for national AI incident reporting.",
+            "source_ids": []
+          },
+          {
+            "code": "certification",
+            "bodies": [],
+            "searched": "The federal statute database; searches for national AI certification and notified bodies.",
+            "source_ids": []
+          },
+          {
+            "code": "sandbox",
+            "bodies": [],
+            "note": "The AI Regulation requires member states to have at least one national AI regulatory sandbox operational by 2 August 2027.",
+            "searched": "The federal budget and AI strategy; searches for a national AI regulatory sandbox.",
+            "source_ids": [
+              "r5-eu-ai-act-article74"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "FI",
@@ -89623,6 +89758,18 @@
                 "id": "related_bodies-eb4847beae095e15994e517c89757ed3"
               },
               "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
             ]
           ],
           "gloss": "In Austria, under the current legal position, this competence falls to the Data Protection Authority under sections 18 and 31 DSG."
@@ -89644,6 +89791,25 @@
           ],
           "gloss": "In preparation for implementing the AI Act there is an AI service desk, set up in RTR GmbH, which serves as a contact point and information hub on AI.",
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "Zudem ist in Art. 74 Abs. 8 KI-VO festgelegt, dass die für die DSGVO oder für die Richtlinie Polizei und Justiz zuständigen Aufsichtsbehörden die Funktion der Marktüberwachungsbehörde für KI-Systeme mit hohem Risiko u.a. im Bereich der Strafverfolgung",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "In addition, Art. 74(8) of the AI Regulation provides that the supervisory authorities responsible for the GDPR or for the Law Enforcement Directive act as market surveillance authority for high-risk AI systems in, among others, law enforcement"
         }
       ],
       "access_note": "The FAQ is undated. Its sectoral competence statement was read with RIS §§18 and 31 DSG. Earlier EUR-Lex access attempts failed; a later review retrieved the original Article 74 and a rendered consolidated text, registered separately. The undated statement about the general market-surveillance authority is not treated as a dated absence finding.",
@@ -106598,6 +106764,18 @@
               "jurisdictions",
               {
                 "id": "BE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
               },
               "function_coverage",
               "cells",
@@ -151951,6 +152129,165 @@
         "retrieved": "2026-12-15T17:38:16Z",
         "sha256": "a47590b33a03183286694a57f61706f3a7c29d87c4c8a717ecf7b9e6af150edf",
         "text_sha256": "b5f9bbc9a63f87e603b85232e7b0da48c8bc3039a962c9a8617cdf73580472f2",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "at-kog-20c",
+      "url": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20001213&Paragraf=20c",
+      "title": "KommAustria-Gesetz § 20c",
+      "title_en": "KommAustria Act, section 20c",
+      "publisher": "Rechtsinformationssystem des Bundes",
+      "type": "primary",
+      "language": "de",
+      "origin": "AT",
+      "legal_text": true,
+      "accessed": "2026-12-15",
+      "excerpts": [
+        {
+          "text": "Bereitstellung von KI-Informationen für die interessierte Fachöffentlichkeit, insbesondere Web-Leitfäden für KI-Einsatz und Best Practices im Medienbereich;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-42ef3c103a8140b0b83d4d2518b0fcfa"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "providing AI information for interested professionals, in particular web guides for using AI and best practices in the media sector;",
+          "anchors": [
+            {
+              "text": "Im Rahmen dieser Servicestelle umfasst die Aufgabe der RTR-GmbH im Fachbereich Medien die nachstehenden Tätigkeiten:",
+              "kind": "provision",
+              "gloss": "Within this service desk, the task of RTR's media division comprises the following activities:"
+            }
+          ]
+        },
+        {
+          "text": "Beobachtung der technologischen Entwicklung von KI in- und außerhalb der Europäischen Union und Bewertung der damit verbundenen Chancen und Herausforderungen für Österreich;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-18c1d5713cb9455a80a5ec673e28f79a"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "observing the technological development of AI inside and outside the European Union and assessing the related opportunities and challenges for Austria;",
+          "anchors": [
+            {
+              "text": "Bei der RTR-GmbH wird ein „Beirat für Künstliche Intelligenz“ (KI-Beirat) eingerichtet. Die Aufgaben des Beirates, zu denen er auch Empfehlungen beschließen kann, sind:",
+              "kind": "provision",
+              "gloss": "An 'Artificial Intelligence Advisory Board' (KI-Beirat) is set up at RTR. The board's tasks, on which it may also adopt recommendations, are:"
+            }
+          ]
+        },
+        {
+          "text": "Strategische Planung und Beratung der Bundesregierung im Rahmen des AI Policy Forums bei der Entwicklung und Umsetzung der Strategie für Künstliche Intelligenz einschließlich der Festlegung von Zielen, Prioritäten und Maßnahmen.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-61888eaf9ed34ecb9a35e4ca7be0ddf4"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "strategic planning and advice to the federal government within the AI Policy Forum on developing and implementing the AI strategy, including setting goals, priorities and measures.",
+          "anchors": [
+            {
+              "text": "Bei der RTR-GmbH wird ein „Beirat für Künstliche Intelligenz“ (KI-Beirat) eingerichtet. Die Aufgaben des Beirates, zu denen er auch Empfehlungen beschließen kann, sind:",
+              "kind": "provision",
+              "gloss": "An 'Artificial Intelligence Advisory Board' (KI-Beirat) is set up at RTR. The board's tasks, on which it may also adopt recommendations, are:"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T18:06:58Z",
+        "sha256": "32f9bbbb646259665695ad1a96385155aa81bfb5b0f4bf0dafd2eba4260899f8",
+        "text_sha256": "aa542a81a68a9227702e58c067d7bd4668d60e01a458a7327949a95bc750d866",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "at-rtr-ki-servicestelle",
+      "url": "https://www.rtr.at/rtr/service/ki-servicestelle/ki-servicestelle.de.html",
+      "title": "KI-Servicestelle",
+      "title_en": "AI Service Desk",
+      "publisher": "RTR",
+      "type": "primary",
+      "language": "de",
+      "origin": "AT",
+      "accessed": "2026-12-15",
+      "excerpts": [
+        {
+          "text": "Sie unterstützt auch bei der Umsetzung des europäischen AI Act.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-03b5729a8c5e4bb3b821454229c07ce2"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "It also supports the implementation of the European AI Act.",
+          "anchors": [
+            {
+              "text": "Die in der RTR eingerichtete Servicestelle für Künstliche Intelligenz dient als Ansprechpartner und Informationshub einer breiten Öffentlichkeit zum Thema KI.",
+              "kind": "provision",
+              "gloss": "The AI Service Desk set up at RTR is a contact point and information hub on AI for the wider public."
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T18:06:58Z",
+        "sha256": "2105cfa77f40194a1fe4fac8aaf1cd0fb680b31d723813c274217472ebdcf016",
+        "text_sha256": "73fb543d07990fd41a679efe2181c7e758d9394b1e80727548c7f27c8daed112",
         "text_scheme": 1
       }
     }
