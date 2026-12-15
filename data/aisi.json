@@ -6819,12 +6819,39 @@
         ],
         "governance_note": "The minister's parliamentary answer describes pending formal AI Act authority designation. It is governance evidence, not an official statement that no institute exists.",
         "why_none": "We found no Belgian body tasked with testing advanced AI models. What we did find: a federal law and a cooperation agreement with the federated entities (in preparation by the federal government, to implement the EU AI Act), and the Belgian Institute for Postal Services and Telecommunications (planned central supervisor).",
-        "log": []
+        "log": [],
+        "passes": [
+          {
+            "date": "2026-12-15",
+            "languages": [
+              "fr",
+              "nl",
+              "en"
+            ],
+            "places": [
+              "the Belgian Official Gazette",
+              "the Chamber's site",
+              "the federal services' and regulators' sites",
+              "web search"
+            ],
+            "fields": [
+              "functions"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "be-parliament-ai-designation-oct2026",
         "negative-second-be-2026",
-        "ai-act-tracker"
+        "ai-act-tracker",
+        "be-coalition-agreement-2025",
+        "be-bipt-policy-note-2026",
+        "be-fpseco-ai-act-page",
+        "be-rd-ai-steering-committee-2024",
+        "be-bosa-ai-page",
+        "be-apd-ai-brochure-2024",
+        "be-fpseco-ai-act-guide-2026",
+        "be-vl-media-decree-2026"
       ],
       "region": {
         "id": "150",
@@ -6861,7 +6888,144 @@
           "kind": "ai_act_authority",
           "id": "related_bodies-6713d36a74925313b05d8bebcda3ffc3"
         }
-      ]
+      ],
+      "function_coverage": {
+        "date": "2026-12-15",
+        "cells": [
+          {
+            "code": "model_testing",
+            "bodies": [],
+            "searched": "The federal and Flemish AI texts; the national AI strategy; searches for national AI model testing.",
+            "source_ids": []
+          },
+          {
+            "code": "evaluation_methods",
+            "bodies": [],
+            "searched": "The national AI strategy and convergence plan; the agencies' AI pages; searches for national AI test methods and benchmarks.",
+            "source_ids": []
+          },
+          {
+            "code": "research",
+            "bodies": [],
+            "searched": "The national AI strategy and convergence plan; searches for national AI risk research.",
+            "source_ids": []
+          },
+          {
+            "code": "standards_guidance",
+            "bodies": [
+              {
+                "id": "bodies-29876fe849804eed8313798a3b6524d7",
+                "name": "Autorité de protection des données",
+                "name_en": "Data Protection Authority",
+                "short": "APD"
+              },
+              {
+                "id": "bodies-a2c3fb99592a4263bf4dad4166838b07",
+                "name": "SPF Economie, P.M.E., Classes moyennes et Energie",
+                "name_en": "FPS Economy, SMEs, Self-employed and Energy",
+                "short": "FPS Economy"
+              }
+            ],
+            "source_ids": [
+              "be-apd-ai-brochure-2024",
+              "be-fpseco-ai-act-guide-2026"
+            ]
+          },
+          {
+            "code": "regulatory_enforcement",
+            "bodies": [
+              {
+                "id": "bodies-59f95c266b1a4311aafc3e85a6424b08",
+                "name": "Vlaamse Regulator voor de Media",
+                "name_en": "Flemish Regulator for the Media",
+                "short": "VRM"
+              }
+            ],
+            "note": "The federal government agreement says the supervisory and coordination powers under the AI Regulation will be given to the BIPT.",
+            "source_ids": [
+              "be-vl-media-decree-2026",
+              "be-coalition-agreement-2025"
+            ]
+          },
+          {
+            "code": "regulatory_support",
+            "bodies": [
+              {
+                "id": "bodies-b0d5a8747a60477785580592ef3a1040",
+                "name": "SPF Economie, P.M.E., Classes moyennes et Energie",
+                "name_en": "FPS Economy, SMEs, Self-employed and Energy",
+                "short": "FPS Economy"
+              },
+              {
+                "id": "bodies-a38a8718061c4aa38d3e504fc6f1a9de",
+                "body_id": "related_bodies-6713d36a74925313b05d8bebcda3ffc3",
+                "name": "Institut belge des services postaux et des télécommunications (IBPT/BIPT)",
+                "name_en": "Belgian Institute for Postal Services and Telecommunications (IBPT/BIPT)"
+              }
+            ],
+            "source_ids": [
+              "be-fpseco-ai-act-page",
+              "be-bipt-policy-note-2026"
+            ]
+          },
+          {
+            "code": "risk_monitoring",
+            "bodies": [],
+            "searched": "The national AI strategy; the agencies' AI pages and reports; searches for national AI risk or capability monitoring.",
+            "source_ids": []
+          },
+          {
+            "code": "foresight",
+            "bodies": [],
+            "searched": "The national AI strategy; searches for national AI forecasts and scenarios.",
+            "source_ids": []
+          },
+          {
+            "code": "policy_advice",
+            "bodies": [
+              {
+                "id": "bodies-eb6b92218fc649548de41125f9e2aa37",
+                "name": "Comité d'orientation en matière d'intelligence artificielle",
+                "name_en": "Steering Committee on Artificial Intelligence"
+              },
+              {
+                "id": "bodies-2049dff9092f4e04bf0490ee8fd61844",
+                "name": "SPF Stratégie et Appui",
+                "name_en": "FPS Policy and Support",
+                "short": "FPS BOSA"
+              }
+            ],
+            "source_ids": [
+              "be-rd-ai-steering-committee-2024",
+              "be-bosa-ai-page"
+            ]
+          },
+          {
+            "code": "incident_response",
+            "bodies": [],
+            "note": "The economy minister told the Chamber on 6 October 2026 that Belgium had not yet formally designated its AI Regulation authorities.",
+            "searched": "The federal and Flemish AI texts; the Chamber's questions and policy notes; searches for national AI incident reporting.",
+            "source_ids": [
+              "be-parliament-ai-designation-oct2026"
+            ]
+          },
+          {
+            "code": "certification",
+            "bodies": [],
+            "searched": "The federal AI texts; searches for national AI certification and notified bodies.",
+            "source_ids": []
+          },
+          {
+            "code": "sandbox",
+            "bodies": [],
+            "note": "The AI Regulation requires member states to have at least one national AI regulatory sandbox operational by 2 August 2027.",
+            "searched": "The federal and Flemish AI texts; the national AI strategy; searches for a national AI regulatory sandbox.",
+            "source_ids": [
+              "r5-eu-ai-act-article74"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "CZ",
@@ -90058,6 +90222,18 @@
                 "id": "related_bodies-6713d36a74925313b05d8bebcda3ffc3"
               },
               "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
             ]
           ],
           "gloss": "Belgium has not yet made this formal designation."
@@ -106414,6 +106590,30 @@
             }
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "Member States shall ensure that their competent authorities establish at least one AI regulatory sandbox at national level, which shall be operational by 2 August 2027.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "anchors": [
+            {
+              "text": "Article 57 AI regulatory sandboxes",
+              "kind": "heading"
+            }
+          ]
         }
       ],
       "legal_text": true,
@@ -151384,6 +151584,373 @@
         "retrieved": "2026-12-15T17:25:07Z",
         "sha256": "89459a76e74dcb154f4150b0a4133c616991cc3b0a93489c3f3df24199c8109e",
         "text_sha256": "ea25f05e940fe591f8d0503718ffe61eea39dfcf40ca9e938573b4d0ac4d9e38",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "be-coalition-agreement-2025",
+      "url": "https://www.belgium.be/sites/default/files/resources/publication/files/Accord_gouvernemental-Bart_De_Wever_fr.pdf",
+      "title": "Accord de gouvernement 2025-2029",
+      "publisher": "Gouvernement fédéral",
+      "type": "primary",
+      "language": "fr",
+      "origin": "BE",
+      "published": "2025-01-31",
+      "title_en": "Federal government agreement 2025-2029",
+      "accessed": "2026-12-15",
+      "excerpts": [
+        {
+          "text": "les compétences de contrôle et de coordination seront confiées à un régulateur spécifique, à savoir l’IBPT.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "the supervisory and coordination powers will be given to a specific regulator, namely the BIPT.",
+          "anchors": [
+            {
+              "text": "le règlement sur les données, le règlement sur l’IA, et le règlement sur les infrastructures Gigabit",
+              "kind": "provision",
+              "gloss": "the Data Act, the AI Act and the Gigabit Infrastructure Act"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T17:38:14Z",
+        "sha256": "2c6a518b4f3635aae93295aa9fd3796769fd3f40b901add7596098b8483ffe18",
+        "text_sha256": "6d1238c854aedb6782cbf5a15eddcff664be1aae64ae3bb5f0baca37176155e1",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "be-bipt-policy-note-2026",
+      "url": "https://www.dekamer.be/FLWB/PDF/56/1282/56K1282007.pdf",
+      "title": "Note de politique générale: Institut belge des services postaux et des télécommunications (DOC 56 1282/007)",
+      "publisher": "Chambre des représentants de Belgique",
+      "type": "primary",
+      "language": "fr",
+      "origin": "BE",
+      "published": "2026-01-26",
+      "title_en": "General policy note: BIPT (DOC 56 1282/007)",
+      "accessed": "2026-12-15",
+      "excerpts": [
+        {
+          "text": "Parallèlement, l’IBPT continue d’offrir son assistance au SPF Économie en ce qui concerne la mise en œuvre de ce règlement.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-a38a8718061c4aa38d3e504fc6f1a9de"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "In parallel, the BIPT continues to assist the FPS Economy with implementing this regulation.",
+          "anchors": [
+            {
+              "text": "l’expertise technique et juridique spécifiquement requise pour le règlement sur l’intelligence artificielle sera également acquise.",
+              "kind": "provision",
+              "gloss": "the technical and legal expertise specifically needed for the AI Regulation will also be acquired."
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T17:38:14Z",
+        "sha256": "ca55ccfb53e14f64e0fead36dbf09cdfd773487b4deac7a5c1a81d0a7aa0b115",
+        "text_sha256": "08213d8a8d4feff112217893b463a626e79b7e442fcc051c811bfa742490e8c7",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "be-fpseco-ai-act-page",
+      "url": "https://economie.fgov.be/fr/themes/line/intelligence-artificielle/reglement-sur-lintelligence",
+      "title": "Règlement sur l’intelligence artificielle",
+      "publisher": "SPF Economie, P.M.E., Classes moyennes et Energie",
+      "type": "primary",
+      "language": "fr",
+      "origin": "BE",
+      "title_en": "AI Regulation",
+      "accessed": "2026-12-15",
+      "excerpts": [
+        {
+          "text": "En Belgique, c’est le SPF Economie, P.M.E., Classes moyennes et Energie qui se charge de la coordination générale de la mise en œuvre de l’AI Act.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-b0d5a8747a60477785580592ef3a1040"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "In Belgium, the FPS Economy, SMEs, Self-employed and Energy is in charge of the overall coordination of implementing the AI Act."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T17:38:14Z",
+        "sha256": "b77330b5c539a664968b2fffd4e62feb088e7bf3196e7dc7f50ff4024b8fc819",
+        "text_sha256": "df0c9a733443432e30bf7c283da3d18be7b9f0c2eb22f03cbfc666eb28d134c4",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "be-rd-ai-steering-committee-2024",
+      "url": "https://www.ejustice.just.fgov.be/eli/arrete/2024/05/25/2024005621/justel",
+      "title": "Arrêté royal du 25 mai 2024 instituant un Comité d'orientation en matière d'intelligence artificielle",
+      "publisher": "Moniteur belge",
+      "type": "primary",
+      "language": "fr",
+      "origin": "BE",
+      "published": "2024-05-25",
+      "legal_text": true,
+      "title_en": "Royal Decree of 25 May 2024 establishing a Steering Committee on Artificial Intelligence",
+      "accessed": "2026-12-15",
+      "excerpts": [
+        {
+          "text": "le Comité d'orientation a pour mission : 1° de donner des avis au gouvernement fédéral sur les questions relatives à l'intelligence artificielle;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-eb6b92218fc649548de41125f9e2aa37"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "the Steering Committee's task is: 1° to give opinions to the federal government on questions relating to artificial intelligence;",
+          "anchors": [
+            {
+              "text": "Arrêté royal instituant un Comité d'orientation en matière d'intelligence artificielle",
+              "kind": "definition",
+              "gloss": "Royal Decree establishing a Steering Committee on Artificial Intelligence"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T17:38:14Z",
+        "sha256": "bc718eb1ad18dbd3427d01f66c5a9a888f28e117c7117f2f95160b7e464fd2c3",
+        "text_sha256": "07487253c220b0cecdc01f5af29fcc2c7515a0c9abfdfeff1f09f756e255c2e7",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "be-bosa-ai-page",
+      "url": "https://bosa.belgium.be/fr/themes/administration-numerique/intelligence-artificielle-et-nouvelles-technologies",
+      "title": "Intelligence artificielle et nouvelles technologies",
+      "publisher": "SPF Stratégie et Appui",
+      "type": "primary",
+      "language": "fr",
+      "origin": "BE",
+      "title_en": "Artificial intelligence and new technologies",
+      "accessed": "2026-12-15",
+      "excerpts": [
+        {
+          "text": "Nous apportons un appui stratégique aux décideurs politiques sur les thématiques liées à l’intelligence artificielle et à la technologie des registres distribués (Blockchain).",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-2049dff9092f4e04bf0490ee8fd61844"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "We provide strategic support to policymakers on topics related to artificial intelligence and distributed ledger technology (blockchain)."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T17:38:14Z",
+        "sha256": "1740f4290d93eedd01c907193877ca3f2a0fec10d1a3c44ca26b567439ddcdeb",
+        "text_sha256": "c8e4a4286b9c13d1e83b07ad8ecffb02dd6b47dcad1ee0bde47e3451f5230e1c",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "be-apd-ai-brochure-2024",
+      "url": "https://www.autoriteprotectiondonnees.be/professionnel/actualites/2024/09/19/l-apd-publie-une-brochure-informative-et-un-dossier-thematique-dedies-a-l-ia",
+      "title": "L'APD publie une brochure informative et un dossier thématique dédiés à l'IA",
+      "publisher": "Autorité de protection des données",
+      "type": "primary",
+      "language": "fr",
+      "origin": "BE",
+      "published": "2024-09-19",
+      "title_en": "The DPA publishes an information brochure and a thematic file on AI",
+      "accessed": "2026-12-15",
+      "excerpts": [
+        {
+          "text": "Elle cible également les responsables du traitement et les sous-traitants impliqués dans le développement et le déploiement des systèmes d’IA.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-29876fe849804eed8313798a3b6524d7"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "It is also aimed at controllers and processors involved in developing and deploying AI systems.",
+          "anchors": [
+            {
+              "text": "Le Secrétariat Général de l’Autorité de protection des données a rédigé une brochure afin d’expliquer les exigences du RGPD spécifiquement applicables aux système d’IA.",
+              "kind": "provision",
+              "gloss": "The General Secretariat of the Data Protection Authority has written a brochure explaining the GDPR requirements that apply specifically to AI systems."
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T17:38:14Z",
+        "sha256": "d8c40c1990a31b341e27333596576cb5a5845a3514c844e52cf82cc11bed7aa2",
+        "text_sha256": "648869a20ab975ba77c56071e35d14839498f59668485b46c22b9695e2f0ed47",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "be-fpseco-ai-act-guide-2026",
+      "url": "https://economie.fgov.be/sites/default/files/Files/Publications/files/L-AI-ACT-Aussi-pour-moi-Guide-pour-les-entrepreneurs.pdf",
+      "title": "L’AI Act, ça me concerne ? Guide pour les entrepreneurs",
+      "publisher": "SPF Economie, P.M.E., Classes moyennes et Energie",
+      "type": "primary",
+      "language": "fr",
+      "origin": "BE",
+      "title_en": "Does the AI Act concern me? A guide for entrepreneurs",
+      "accessed": "2026-12-15",
+      "excerpts": [
+        {
+          "text": "Que vous utilisiez, achetiez ou développiez des solutions basées sur l’intelligence artificielle, l’AI Act fixe les règles qui encadrent votre activité.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-a2c3fb99592a4263bf4dad4166838b07"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "Whether you use, buy or develop solutions based on artificial intelligence, the AI Act sets the rules for your activity."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T17:38:16Z",
+        "sha256": "efda6d192078d47bfcecf80e08e0797c641efb1d1db8151691e1988e80c3ad58",
+        "text_sha256": "4b16e30aa3cf5d0701298293f5560ac11cb26b0ab2d7886f03c8508d977780a8",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "be-vl-media-decree-2026",
+      "url": "https://etaamb.openjustice.be/nl/decreet-van-16-oktober-2026_n2026008360",
+      "title": "Decreet van 16 oktober 2026 tot wijziging van het decreet van 27 maart 2009 betreffende radio-omroep en televisie",
+      "publisher": "Belgisch Staatsblad",
+      "type": "primary",
+      "language": "nl",
+      "origin": "BE",
+      "published": "2026-11-19",
+      "legal_text": true,
+      "title_en": "Flemish decree of 16 October 2026 amending the radio and television decree of 27 March 2009",
+      "accessed": "2026-12-15",
+      "excerpts": [
+        {
+          "text": "De Vlaamse Regulator voor de Media is een markttoezichtautoriteit als vermeld in artikel 70 van de verordening artificiële intelligentie, voor het toezicht op artikel 50.4 van deze verordening voor wat betreft omroepactiviteiten.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-59f95c266b1a4311aafc3e85a6424b08"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-15",
+          "gloss": "The Flemish Regulator for the Media is a market surveillance authority as referred to in Article 70 of the AI Regulation, for supervising Article 50(4) of that Regulation as regards broadcasting activities."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T17:38:16Z",
+        "sha256": "a47590b33a03183286694a57f61706f3a7c29d87c4c8a717ecf7b9e6af150edf",
+        "text_sha256": "b5f9bbc9a63f87e603b85232e7b0da48c8bc3039a962c9a8617cdf73580472f2",
         "text_scheme": 1
       }
     }
