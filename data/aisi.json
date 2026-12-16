@@ -5,8 +5,8 @@
     "description": "Which states have an AI Security Institute (AISI), covering all 193 UN member states plus Taiwan and the EU AI Office, with funding, staff and leadership where published. Every record cites its sources.",
     "definition": "We count a body as an AI Security Institute (AISI) if a national government or an international organisation, such as the EU, has tasked it with testing general-purpose or frontier AI models for their capabilities and risks, or has named it its AI safety institute or its AI security institute. Being a regulator, certification body or cyber security agency is not enough on its own.",
     "definition_short": "A body that a government has tasked with testing advanced AI models for their risks, or has named its AI safety or AI security institute.",
-    "version": "1.6.1-dev",
-    "as_of": "2026-12-15",
+    "version": "1.6.2-dev",
+    "as_of": "2026-12-16",
     "license": "CC BY 4.0",
     "license_note": "The licence covers our own compilation, text and data. Quotations from sources remain with their rights holders.",
     "publisher": "Accelerate Europe",
@@ -19,7 +19,7 @@
     ],
     "contact": "contact@accelerate-europe.org",
     "repository": "https://github.com/accelerate-europe/aisi-tracker",
-    "citation": "Accelerate Europe (2026). AI Security Institutes tracker, version 1.6.0, data as of 15 December 2026. Compiled by Jason Hoelscher-Obermaier. https://doi.org/10.5281/zenodo.23600431",
+    "citation": "Accelerate Europe (2026). AI Security Institutes tracker, version 1.6.1, data as of 16 December 2026. Compiled by Jason Hoelscher-Obermaier. https://doi.org/10.5281/zenodo.23600431",
     "doi": "10.5281/zenodo.23600431",
     "scope": "Status is tracked for all 193 UN member states, Taiwan (as a territory) and the EU AI Office. The Europe page counts the 27 EU member states, Iceland, Liechtenstein, Norway, the United Kingdom and Switzerland.",
     "method": [
@@ -1510,8 +1510,8 @@
         "subject": "no-ki-norge",
         "metric": "annual funding",
         "unit": "NOK",
-        "period": "2027 budget proposal",
-        "scope": "proposed annual nominal amount; not expenditure",
+        "period": "2027 adopted budget",
+        "scope": "adopted annual nominal amount; not expenditure",
         "source_ids": [
           "no-budget"
         ],
@@ -3168,8 +3168,8 @@
         }
       ],
       "next_check": {
-        "date": "2026-12-15",
-        "reason": "Storting budget vote."
+        "date": "2027-01-31",
+        "reason": "The ministry's 2027 letter of allocation to the Norwegian Digitalisation Agency, which should give KI Norge its AI safety task."
       },
       "check": {
         "last_checked": "2026-10-16",
@@ -3190,6 +3190,10 @@
           {
             "date": "2026-10-19",
             "scope": "Compared the appointment announcement with KI Norge’s June article. Removed the unconfirmed actual start date and distinguished the existing agency department from its proposed safety mandate. Partial check only."
+          },
+          {
+            "date": "2026-12-15",
+            "scope": "Read the Storting's record of its vote of 15 December 2026 on the 2027 budget chapters that include KI Norge's budget post, the committee's recommendation and the government's proposal: the post was adopted at the proposed NOK 45.1m. Added the vote as a commitment; the status is planned from it, at medium confidence because the AI safety task is set out in the government's proposal, not in the adopted decision. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -3201,7 +3205,11 @@
         "no-government-ai-law-consultation",
         "eu-ai-act-authorities-2026",
         "no-ki-holte-june",
-        "no-storting-budget-2027"
+        "no-storting-budget-2027",
+        "no-storting-sak-200447-2026",
+        "no-innst-16s-2026-27",
+        "no-storting-votes-200447-2026",
+        "no-prop1s-2026-27-dfd"
       ],
       "region": {
         "id": "150",
@@ -3212,7 +3220,13 @@
           "un-m49"
         ]
       },
-      "status_confidence": "high",
+      "status_confidence": "medium",
+      "status_note": "Parliament adopted KI Norge's 2027 funding on 15 December 2026; under the government's proposal, KI Norge takes on AI safety and model evaluation work in 2027.",
+      "status_note_source_ids": [
+        "no-storting-votes-200447-2026",
+        "no-innst-16s-2026-27",
+        "no-prop1s-2026-27-dfd"
+      ],
       "timeline": [
         {
           "id": "no-1",
@@ -3227,6 +3241,21 @@
           ],
           "short": "Budget proposes NOK 45.1m and an AI safety mandate for KI Norge.",
           "news": "The government proposes extending the institute's mandate to AI safety and giving it NOK 45.1m in total for 2027, including a NOK 30m increase for evaluating AI models and studying the risks of advanced AI."
+        },
+        {
+          "id": "no-2",
+          "date": "2026-12-15",
+          "event": "commitment",
+          "instrument": "decision",
+          "description": "The Storting adopts the 2027 budget chapters under its local government and public administration committee as recommended, including NOK 45.1m for KI Norge (chapter 1540, post 28), the amount the government proposed together with an AI safety and model evaluation mandate for KI Norge.",
+          "source_ids": [
+            "no-storting-votes-200447-2026",
+            "no-storting-sak-200447-2026",
+            "no-innst-16s-2026-27",
+            "no-prop1s-2026-27-dfd"
+          ],
+          "short": "Parliament adopts NOK 45.1m for KI Norge in the 2027 budget.",
+          "news": "Parliament adopts the institute's 2027 budget as the government proposed it, with funding to add AI safety and model evaluation to the institute's work."
         }
       ],
       "iso3": "NOR",
@@ -3303,8 +3332,8 @@
         }
       ],
       "next_check": {
-        "date": "2026-12-16",
-        "reason": "The Senate's committee for economic affairs discusses the procedure for the economy ministry's 2027 budget, to which the House added amendment 37020-XIII no. 82, on 15 December 2026; check the outcome and record any Senate vote date. Also the cabinet's choice among the amendment's proposals and its letter on the follow-up exploration of an AI safety institute, expected in spring 2027."
+        "date": "2027-01-12",
+        "reason": "The Senate's committee for economic affairs was scheduled to discuss the procedure for the economy ministry's 2027 budget, to which the House added amendment 37020-XIII no. 82, on 15 December 2026; no decision was published by 16 December 2026. Check the outcome and record any Senate vote date. Also the cabinet's choice among the amendment's proposals and its letter on the follow-up exploration of an AI safety institute, expected in spring 2027."
       },
       "check": {
         "last_checked": "2026-10-16",
@@ -3349,6 +3378,14 @@
           {
             "date": "2026-12-12",
             "scope": "Read the Senate's page for the economy ministry's 2027 budget bill (37.020 XIII): the House adopted the bill on 10 December 2026 and the Senate's committee for economic affairs discusses its procedure on 15 December 2026; the Senate's plenary agendas published for 14 and 15 December do not list it, so the vote date is not yet known. Read the transcript of the Prime Minister's press conference of 11 December 2026: it discusses AI computing capacity, and the word veiligheidsinstituut does not occur in it. Read the news pages of Volt and Pro: neither lists a statement on the amendment or on an AI safety institute up to 11 December 2026; Pro's item of 8 December reports an agreement with the cabinet on making homes more energy efficient. Status unchanged. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-15",
+            "scope": "Re-read the Senate's page for the economy ministry's 2027 budget in the evening after its committee met on 15 December 2026: no Senate decision is shown yet. The page now links the bill text inside the line on the House vote, so the quotation starts after the link. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-16",
+            "scope": "Re-read the Senate's page for the economy ministry's 2027 budget, its committee meeting of 15 December 2026 and that day's plenary agenda: no committee decision is published, and the bill was not listed on the 15 December plenary agenda, the last before the Christmas recess. The next check moves to the Senate's first plenary after the recess, on 12 January 2027. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -13864,7 +13901,7 @@
       "related_bodies": [
         {
           "name": "AKSHI AI Directorate",
-          "role": "It works on public-sector AI and EU alignment. It is part of the National Agency for Information Society. No model-evaluation mandate was stated.",
+          "role": "It is a directorate of the National Agency for Information Society (AKSHI). No model-evaluation mandate was stated.",
           "counts_as_aisi": false,
           "kind": "other",
           "id": "related_bodies-330c48d8be855d1ab71dcccd58d4348c"
@@ -13893,6 +13930,10 @@
           {
             "date": "2026-10-17",
             "scope": "English searches for a national AI safety, security or evaluation institute, commitment, proposal or study. English search excerpts pointed to an official AI draft-law consultation and strategy planning, without a qualifying institute or institute-specific commitment. Those newly surfaced pages were not opened in this pass. The selected AKSHI governance page and its fallback text copy were inaccessible, so no fresh reading of that source is claimed. Partial check only; the last full-check date is unchanged."
+          },
+          {
+            "date": "2026-12-15",
+            "scope": "Read the related body's role against the saved AKSHI copies after the weekly sweep flagged it: the agency's article of 19 November 2025 attributes the work on alignment with the EU AI Act to the agency, presented by its director for the digital agenda, not to the AI Directorate, so the role no longer credits the directorate with it. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -35603,20 +35644,23 @@
           "kind": "annual",
           "amount": 45100000,
           "currency": "NOK",
-          "period": "2027 budget proposal",
-          "description": "NOK 45.1m proposed for KI Norge (budget post 28) in 2027, including the NOK 30m for model evaluation",
+          "period": "2027 adopted budget",
+          "description": "NOK 45.1m adopted for KI Norge (budget post 28) in 2027, including the NOK 30m for model evaluation",
           "source_ids": [
             "no-prop1s-2026-27-dfd",
             "no-budget",
             "r11-no-fiscal-year",
-            "no-storting-budget-2027"
+            "no-storting-budget-2027",
+            "no-storting-votes-200447-2026",
+            "no-innst-16s-2026-27",
+            "no-storting-sak-200447-2026"
           ],
           "confidence": "high",
-          "commitment": "proposed",
+          "commitment": "adopted",
           "funding_source": "national_government",
           "annual_amount": 45100000,
-          "annual_basis": "Proposed 2027 appropriation for KI Norge's budget post as a whole; not enacted funding or expenditure.",
-          "decision_date": "2026-10-07",
+          "annual_basis": "Adopted 2027 appropriation for KI Norge's budget post as a whole; not expenditure.",
+          "decision_date": "2026-12-15",
           "annual_basis_code": "other",
           "annual_period": {
             "start": "2027-01-01",
@@ -35624,26 +35668,30 @@
           },
           "coverage": "whole_institute",
           "id": "funding-07dc8b2c007b4b80a356aef8e5afa53c",
-          "notes": "The appropriation covers the development and running of KI Norge as a whole, not only its AI safety work."
+          "notes": "The appropriation covers the development and running of KI Norge as a whole, not only its AI safety work.",
+          "news": "Parliament adopts NOK 45.1m in total funding for the institute for 2027."
         },
         {
           "kind": "annual",
           "amount": 30000000,
           "currency": "NOK",
-          "period": "2027 budget proposal",
-          "description": "NOK 30m proposed for AI safety and model-evaluation capacity in KI Norge in 2027",
+          "period": "2027 adopted budget",
+          "description": "NOK 30m for AI safety and model-evaluation capacity in KI Norge in 2027, within the adopted budget post",
           "source_ids": [
             "no-budget",
             "r11-no-fiscal-year",
             "no-prop1s-2026-27-dfd",
-            "no-storting-budget-2027"
+            "no-storting-budget-2027",
+            "no-storting-votes-200447-2026",
+            "no-innst-16s-2026-27",
+            "no-storting-sak-200447-2026"
           ],
           "confidence": "high",
-          "commitment": "proposed",
+          "commitment": "adopted",
           "funding_source": "national_government",
           "annual_amount": 30000000,
-          "annual_basis": "Proposed allocation for 2027 for the added AI safety and model-evaluation remit in KI Norge; not enacted funding or expenditure.",
-          "decision_date": "2026-10-07",
+          "annual_basis": "Part of the 2027 appropriation adopted for KI Norge's budget post; the share for the added AI safety and model-evaluation remit is set out in the government's proposal; not expenditure.",
+          "decision_date": "2026-12-15",
           "annual_basis_code": "other",
           "annual_period": {
             "start": "2027-01-01",
@@ -35651,7 +35699,8 @@
           },
           "coverage": "component",
           "id": "funding-0475119a71cc5e2099e293d3a48356b0",
-          "notes": "The 2027 budget proposal puts the whole KI Norge budget post (post 28) at NOK 45.1m, which includes this NOK 30m. The ministry recommended Prop. 1 S and the Council of State approved it on 25 September 2026; it was published on 7 October 2026, the decision date recorded."
+          "notes": "The 2027 budget proposal puts the whole KI Norge budget post (post 28) at NOK 45.1m, which includes this NOK 30m; the Storting adopted the post at that amount on 15 December 2026. The ministry recommended Prop. 1 S and the Council of State approved it on 25 September 2026; it was published on 7 October 2026.",
+          "news": "The adopted 2027 budget includes the NOK 30m share the government proposed for the institute's AI safety and model evaluation work."
         },
         {
           "currency": "NOK",
@@ -35790,6 +35839,10 @@
           {
             "date": "2026-12-12",
             "scope": "Post-release news re-check from 9 December 2026: KI Norge's home page (an undated item, then 17 September), Digdir news (newest 11 December, seen in a search result), the digitalisation ministry's releases (newest 10 December, through search) and the Storting's budget pages. The committee recommendation on the ministry's budget (Innst. 16 S) was submitted on 8 December; its majority supports NOK 45.1m for KI Norge (chapter 1540, post 28). The plenary debate and vote are scheduled for 15 December, so the 2027 funding stays proposed. The action plan for digital skills in the public sector of 7 December, for 2027 to 2029, was read in full: four measures name KI Norge among the bodies responsible, and the plan has no deadline column. They add no function to the record. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-15",
+            "scope": "The Storting adopted KI Norge's 2027 budget post at the proposed NOK 45.1m on 15 December 2026: the two 2027 funding records are now adopted, dated from the vote. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -35851,7 +35904,10 @@
         "no-digdir-holte-2026",
         "no-digital-norway-ki-norge-2026",
         "no-ki-anskaffe-guide",
-        "no-dn-course-ki-anskaffelser-2026"
+        "no-dn-course-ki-anskaffelser-2026",
+        "no-innst-16s-2026-27",
+        "no-storting-votes-200447-2026",
+        "no-storting-sak-200447-2026"
       ],
       "mandate_short": "Working on AI safety, including evaluating AI models.",
       "placement": {
@@ -35863,7 +35919,7 @@
       },
       "name_local": "KI Norge",
       "short_name": "KI Norge",
-      "notes": "The budget proposal combines an AI safety mandate with a contact-point role for international safety communities, including AI Safety Institutes. It also describes guidance on risk and suitable use when choosing specific models. The counterpart route supports proposed status. Other staff figures differ: a May 2026 press report gave about ten staff, and a Digdir job advertisement for KI Norge with an application deadline of 4 October 2026 offered 16 permanent full-time posts for social scientists, lawyers, technologists and AI security specialists.",
+      "notes": "The budget proposal combines an AI safety mandate with a contact-point role for international safety communities, including AI Safety Institutes. It also describes guidance on risk and suitable use when choosing specific models. The Storting's adoption of the budget post on 15 December 2026 makes Norway's status planned. Other staff figures differ: a May 2026 press report gave about ten staff, and a Digdir job advertisement for KI Norge with an application deadline of 4 October 2026 offered 16 permanent full-time posts for social scientists, lawyers, technologists and AI security specialists.",
       "wikidata": null,
       "identifier_notes": "No matching Wikidata institute item verified in label and official-name searches on 17 October 2026; null does not establish that no item exists.",
       "agreements": [
@@ -35954,7 +36010,7 @@
             "no-budget",
             "no-digdir-holte-2026"
           ],
-          "notes": "Digdir's release distributed through NTB on 7 May 2026 and the ministry's announcement of the same day gave August 2026 as the planned start; Digdir's own announcement page, created 6 May 2026, says he takes up the post before summer 2026. KI Norge's article published on 1 June 2026 presents Holte as director and gives 12 June 2026 as the organisation's official launch. The additional AI safety and model-evaluation mandate remains proposed.",
+          "notes": "Digdir's release distributed through NTB on 7 May 2026 and the ministry's announcement of the same day gave August 2026 as the planned start; Digdir's own announcement page, created 6 May 2026, says he takes up the post before summer 2026. KI Norge's article published on 1 June 2026 presents Holte as director and gives 12 June 2026 as the organisation's official launch. Parliament adopted KI Norge's 2027 funding on 15 December 2026; under the government's proposal, KI Norge takes on AI safety and model evaluation work in 2027.",
           "id": "people-2d72b937814c5e4885e71e2f8af219e3",
           "background": "Holte was Director of Labour and Welfare from 2020 to 2025."
         }
@@ -47435,17 +47491,6 @@
               },
               "staffing_model",
               "notes"
-            ],
-            [
-              "institutes",
-              {
-                "id": "no-ki-norge"
-              },
-              "funding",
-              {
-                "id": "funding-07dc8b2c007b4b80a356aef8e5afa53c"
-              },
-              "decision_date"
             ]
           ],
           "gloss": "7 October 2026",
@@ -122405,6 +122450,17 @@
                 "id": "no-1"
               },
               "news"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "timeline",
+              {
+                "id": "no-2"
+              },
+              "description"
             ]
           ],
           "accessed": "2026-10-24"
@@ -122482,6 +122538,24 @@
                 "id": "claims-7fd387533a8f45fe918533a749033b3a"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "timeline",
+              {
+                "id": "no-2"
+              },
+              "description"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "status_note"
             ]
           ],
           "accessed": "2026-10-24",
@@ -122571,6 +122645,39 @@
                 "id": "no-1"
               },
               "news"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "timeline",
+              {
+                "id": "no-2"
+              },
+              "description"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "timeline",
+              {
+                "id": "no-2"
+              },
+              "news"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "funding",
+              {
+                "id": "funding-0475119a71cc5e2099e293d3a48356b0"
+              },
+              "news"
             ]
           ],
           "gloss": "From 2027, an increase of NOK 30 million is proposed to strengthen KI Norge's capacity to evaluate AI models and obtain knowledge about the consequences and risks of advanced artificial intelligence.",
@@ -122611,17 +122718,6 @@
                 "id": "funding-e47a2c9b1d5f4086b3c8a1e6d9f2b705"
               },
               "notes"
-            ],
-            [
-              "institutes",
-              {
-                "id": "no-ki-norge"
-              },
-              "funding",
-              {
-                "id": "funding-07dc8b2c007b4b80a356aef8e5afa53c"
-              },
-              "period"
             ],
             [
               "jurisdictions",
@@ -138859,28 +138955,6 @@
                 "id": "no-1"
               },
               "date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "no-ki-norge"
-              },
-              "funding",
-              {
-                "id": "funding-07dc8b2c007b4b80a356aef8e5afa53c"
-              },
-              "decision_date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "no-ki-norge"
-              },
-              "funding",
-              {
-                "id": "funding-0475119a71cc5e2099e293d3a48356b0"
-              },
-              "decision_date"
             ]
           ],
           "accessed": "2026-11-25",
@@ -147465,11 +147539,11 @@
       "title_en": "Budget statements of Economic Affairs and Climate Policy 2027 (37.020 XIII)",
       "publisher": "Eerste Kamer der Staten-Generaal",
       "type": "primary",
-      "accessed": "2026-12-14",
+      "accessed": "2026-12-15",
       "language": "nl",
       "excerpts": [
         {
-          "text": "Het voorstel is op 10 december 2026 aangenomen door de Tweede Kamer.",
+          "text": "is op 10 december 2026 aangenomen door de Tweede Kamer.",
           "supports": [
             [
               "jurisdictions",
@@ -147501,8 +147575,8 @@
               "status_note"
             ]
           ],
-          "gloss": "The bill was adopted by the House of Representatives on 10 December 2026.",
-          "accessed": "2026-12-14"
+          "gloss": "was adopted by the House of Representatives on 10 December 2026.",
+          "accessed": "2026-12-15"
         },
         {
           "text": "De Eerste Kamercommissie voor Economische Zaken / Klimaat en Groene Groei (EZ/KGG) bespreekt op 15 december 2026 de procedure.",
@@ -148248,6 +148322,424 @@
         "text_sha256": "65a2f6f82598a6c981a7d08892131f0adb99d64ccd86812cb244eb6bef76a6bf",
         "text_scheme": 1
       }
+    },
+    {
+      "id": "no-storting-sak-200447-2026",
+      "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Saker/Sak/?p=200447",
+      "title": "Statsbudsjettet 2027 (kapitler fordelt til kommunal- og forvaltningskomiteen)",
+      "title_en": "The 2027 state budget (chapters assigned to the local government and public administration committee): case record",
+      "publisher": "Stortinget",
+      "type": "primary",
+      "accessed": "2026-12-15",
+      "language": "nb",
+      "origin": "NO",
+      "excerpts": [
+        {
+          "text": "Status: Stortinget har ferdigbehandlet saken.",
+          "gloss": "Status: the Storting has completed its consideration of the case.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "timeline",
+              {
+                "id": "no-2"
+              },
+              "event"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "timeline",
+              {
+                "id": "no-2"
+              },
+              "news"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "timeline",
+              {
+                "id": "no-2"
+              },
+              "short"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "status_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "funding",
+              {
+                "id": "funding-07dc8b2c007b4b80a356aef8e5afa53c"
+              },
+              "news"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "funding",
+              {
+                "id": "funding-0475119a71cc5e2099e293d3a48356b0"
+              },
+              "news"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T18:10:46Z",
+        "sha256": "203a57768381f7b755c94e8bd58d93da23c3d459f42cdc62dba9a77e97e350b6",
+        "text_sha256": "3f52cab5e3ecfe1a34c751ba91c88b259807d172cd2f9052209c71fdf83eb89d",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "no-innst-16s-2026-27",
+      "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/2026-2027/inns-202627-016s/?m=5",
+      "title": "Innstilling fra kommunal- og forvaltningskomiteen om bevilgninger på statsbudsjettet for 2027 (Innst. 16 S (2026–2027)), 6. Komiteens tilråding",
+      "title_en": "Recommendation of the local government and public administration committee on appropriations in the 2027 state budget (Innst. 16 S (2026-2027)), section 6: the committee's recommendation",
+      "publisher": "Stortinget",
+      "type": "primary",
+      "published": "2026-12-08",
+      "accessed": "2026-12-15",
+      "language": "nb",
+      "origin": "NO",
+      "excerpts": [
+        {
+          "text": "På statsbudsjettet for 2027 bevilges under:",
+          "gloss": "In the state budget for 2027, the following is appropriated under:",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "timeline",
+              {
+                "id": "no-2"
+              },
+              "description"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "funding",
+              {
+                "id": "funding-07dc8b2c007b4b80a356aef8e5afa53c"
+              },
+              "period"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "funding",
+              {
+                "id": "funding-0475119a71cc5e2099e293d3a48356b0"
+              },
+              "period"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "1540 Digitaliseringsdirektoratet",
+          "gloss": "1540 Norwegian Digitalisation Agency",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "timeline",
+              {
+                "id": "no-2"
+              },
+              "description"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "28 KI Norge 45 100 000",
+          "gloss": "28 KI Norge 45,100,000",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "timeline",
+              {
+                "id": "no-2"
+              },
+              "description"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "timeline",
+              {
+                "id": "no-2"
+              },
+              "short"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "timeline",
+              {
+                "id": "no-2"
+              },
+              "news"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "status_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "funding",
+              {
+                "id": "funding-07dc8b2c007b4b80a356aef8e5afa53c"
+              },
+              "amount"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "funding",
+              {
+                "id": "funding-07dc8b2c007b4b80a356aef8e5afa53c"
+              },
+              "description"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "funding",
+              {
+                "id": "funding-07dc8b2c007b4b80a356aef8e5afa53c"
+              },
+              "news"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "funding",
+              {
+                "id": "funding-0475119a71cc5e2099e293d3a48356b0"
+              },
+              "notes"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "funding",
+              {
+                "id": "funding-0475119a71cc5e2099e293d3a48356b0"
+              },
+              "news"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T17:50:03Z",
+        "sha256": "e6e47439e8b53d3077567b7aab1b648eb8b514637ce077179f4bc037ce34fe1f",
+        "text_sha256": "2243cf239b26b505fb86613e06be1b1eeca5e95a883248c58e8865edb61ed8d1",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "no-storting-votes-200447-2026",
+      "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Saker/Sak/Voteringsoversikt/?p=200447&dnid=1",
+      "title": "Voteringsoversikt for sak: Statsbudsjettet 2027 (kapitler fordelt til kommunal- og forvaltningskomiteen)",
+      "title_en": "Votes on the case: the 2027 state budget (chapters assigned to the local government and public administration committee)",
+      "publisher": "Stortinget",
+      "type": "primary",
+      "accessed": "2026-12-15",
+      "language": "nb",
+      "origin": "NO",
+      "excerpts": [
+        {
+          "text": "(15.12.2026 Kl. 17:47:33) For",
+          "gloss": "(15 December 2026, 17:47:33) In favour",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "timeline",
+              {
+                "id": "no-2"
+              },
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "timeline",
+              {
+                "id": "no-2"
+              },
+              "event"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "timeline",
+              {
+                "id": "no-2"
+              },
+              "description"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "timeline",
+              {
+                "id": "no-2"
+              },
+              "short"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "timeline",
+              {
+                "id": "no-2"
+              },
+              "news"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "status_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "funding",
+              {
+                "id": "funding-07dc8b2c007b4b80a356aef8e5afa53c"
+              },
+              "decision_date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "funding",
+              {
+                "id": "funding-0475119a71cc5e2099e293d3a48356b0"
+              },
+              "decision_date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "funding",
+              {
+                "id": "funding-07dc8b2c007b4b80a356aef8e5afa53c"
+              },
+              "news"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "funding",
+              {
+                "id": "funding-0475119a71cc5e2099e293d3a48356b0"
+              },
+              "news"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        },
+        {
+          "text": "Stor bokstav A samtlige romertall Stor bokstav B samtlige romertall Stor bokstav C romertall I",
+          "gloss": "Capital letter A, all roman numerals; capital letter B, all roman numerals; capital letter C, roman numeral I",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "timeline",
+              {
+                "id": "no-2"
+              },
+              "description"
+            ]
+          ],
+          "accessed": "2026-12-15"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-15T18:10:47Z",
+        "sha256": "f9c3900ddd29dac3c773fca8764b10d2503ec981380d2c256115cdea6c38822b",
+        "text_sha256": "e143506b039f5b107344fec43dcdeeb38323a65549114dd68c9cc0f2640f1e8d",
+        "text_scheme": 1
+      }
     }
   ],
   "changelog": [
@@ -148856,6 +149348,39 @@
         "Sources: the unrelated UK blog index is removed from the EU record's sources; \"OpenAI\" is spelt so in the title of the UK memorandum with OpenAI; and publisher fields use one name for NASK (was also \"NASK National Research Institute\"), the European Commission (DG CONNECT) (was also \"European Commission, DG CNECT\"), Innovation, Science and Economic Development Canada (was \"ISED\" or \"ISED Canada\"; Canadian source lists show ISED) and, in five sources, the Croatian and Slovak ministries.",
         "Downloads and API: every change to the data format is an addition: check.why_none, status_note and status_note_source_ids, the timeline event type parliament_step and line_kinds on Developments groups, the output type digest, appropriation on funding records, display.budget_lead, dataset.display.designation_bases and outliers in the counts. No field is removed or renamed.",
         "1,418 sources (38 added, 2 removed) and 165 outputs."
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.6.1",
+      "summary": "Norway is now Planned after parliament adopted KI Norge's 2027 budget on 15 December 2026. Spain's AI Act list drops AEPD and CGPJ after the bill naming them lapsed; AESIA stays as single point of contact.",
+      "changes": [
+        "Norway: on 15 December 2026 parliament adopted the 2027 budget post for KI Norge, NOK 45.1m in total, as the government had proposed it together with an AI safety and model evaluation mandate. Norway's status is Planned from that date (was Proposed, from 7 October 2026), with medium confidence, and a note under the status says that under the government's proposal KI Norge takes on AI safety and model evaluation work in 2027. The two 2027 funding records, NOK 45.1m and the NOK 30m share for AI safety and model evaluation, read adopted (was proposed), and Developments lists the vote. The institute's notes in the downloads and API now say the same.",
+        "Spain: the government's AI governance bill (121/000096) lapsed when parliament was dissolved on 6 October 2026. The Spanish Data Protection Agency (AEPD) and the General Council of the Judiciary (CGPJ) are no longer listed as AI Act authorities, and AESIA is listed only as the single point of contact named on the European Commission's list, its designation not yet identified (was: all three proposed under the bill, AESIA also for market surveillance).",
+        "Downloads and API: with Spain's correction, the related-body IDs related_bodies-1b12ed097c015828a8b266c6506845fc (AEPD) and related_bodies-a4c3a4ec842b528f8f1b134df249879b (CGPJ) are removed, so anything that refers to them finds nothing. AESIA's entry drops designation_state, keeps only single_point_of_contact in authority_roles and gains designation_note.",
+        "Germany: the institute's legal basis reads ministerial act (was cabinet decision). The notes say the digital and interior ministries initiated the founding of its first phase and the transfer of its tasks to BSI and the Federal Network Agency (Bundesnetzagentur), and that no decision on its final legal form has been taken.",
+        "Greece: in the downloads and API, the statement that Law 5321/2026 has been in force since its publication on 20 July 2026 now rests on a quotation of the law's Article 58 and the Gazette issue. Its wording is unchanged.",
+        "Malaysia, Related funding: the line reads \"nearly €3.1m: MYR 15m proposed ...\" (was \"nearly €3.1m: Nearly MYR 15m proposed ...\"): a qualifier such as nearly is written once, before the euro figure, as Method's currency rule says.",
+        "EU AI Office: the model testing example reads \"Commissioned a report, published on 9 December 2026, on 19 evaluations of three AI models for harmful manipulation, run by contractors between 3 October and 5 November 2026.\" (was \"Published a report on 19 evaluations ..., carried out between 3 October and 5 November 2026.\").",
+        "Netherlands: the downloads and API note that no Senate committee decision on the economy ministry's 2027 budget was published by 16 December 2026. The status remains Exploring.",
+        "Albania: the AI Directorate's role no longer credits it with public-sector AI or EU alignment work. Its listing as a directorate of the National Agency for Information Society (AKSHI) has no cited source yet and is under review.",
+        "Taiwan: the notes say the AI Basic Act passed its third reading on 23 December 2025 and was promulgated and entered into force on 14 January 2026, and that the Ministry of Digital Affairs and other relevant agencies must provide or recommend evaluation and verification tools or methods to help sector authorities with high-risk applications, which must carry clear notices or warnings.",
+        "United Arab Emirates: the AI and data authority takes the government's English name, Artificial Intelligence and Data Authority (was Federal Authority for Artificial Intelligence and Data), and the closest body's note cites the news agency's own page.",
+        "DR Congo: the Ministry of the Digital Economy's role reads that it presented the digital economy sector policy and the national AI strategy at their government validation ceremony on 4 August 2026 (was \"It leads the draft national AI strategy ...\").",
+        "Luxembourg: the proposed notifying authority carries its new name, Commissariat du Gouvernement à la souveraineté des données (Office of the Government Commissioner for Data Sovereignty).",
+        "Armenia: the ministry is the Ministry of High-Tech Industry and Artificial Intelligence, and the Virtual Institute of AI's role lists high-performance computing and shared data storage (was funding and cloud support).",
+        "Azerbaijan: the special communications and information security service's task of analysing AI's information-security risks in state bodies is attributed to the presidential order approving the 2025-2028 AI strategy (was the strategy).",
+        "Bolivia: the finding, notes and related bodies describe the AI bill the Senate passed on 22 October 2025 from its own text. The bill names the digital government agency AGETIC as supervisor and regulator, has administrative sanctions applied by its highest executive authority, and gives it 180 days from the law's publication to draft technical guidelines and a national AI strategy; the regulator ARIA appears only in its statement of reasons. It also has AGETIC update the benchmarks and indicators used to class general-purpose models as of systemic risk, and gives no body the task of testing models.",
+        "Botswana: the finding cites the communications minister's policy statement to the International Telecommunication Union's plenipotentiary conference (PP-26), that the country is developing an AI policy (was: the policy described as in its final stage in August 2025).",
+        "Uzbekistan: the Centre for the Development of AI and the Digital Economy is described as a state institution (was a state body) under the Ministry of Digital Technologies.",
+        "Bahrain: the finding names the General Policy for the Use of Artificial Intelligence, approved by the ministerial ICT committee on 20 May 2025, and no longer says nothing more was found. The Information & eGovernment Authority's role says government entities must adopt AI in cooperation with it, and that government and private entities worked with it to supply data for UNESCO's readiness report.",
+        "Jamaica: the National AI Task Force's role follows the minister's statement of its mandate, to support the development of a national AI policy and to analyse the legal and regulatory framework. The notes replace an unverified claim that UNESCO found no dedicated AI regulator with the minister's statement that the government would build on the task force's earlier work, including a UNESCO AI readiness assessment completed in 2025.",
+        "Bangladesh: the finding describes Draft V1.1's proposed Independent Oversight Committee as monitoring and evaluating AI developments, and its role now includes bias audits, error-rate analysis and red-teaming results. The notes add the proposed AI Testing and Evaluation Unit at the Bangladesh Computer Council, which would audit all public-sector AI deployments. The policy remains a draft.",
+        "Cameroon: the finding says the telecommunications minister presented a national AI strategy in July 2025 and that in October 2026 the ministry gave its drafting as at the validation stage with the Prime Minister's Office (was: adopted in July 2025). The ministry's role records that a consultancy prepared the first draft after a call for tenders, before the ministry took it over.",
+        "Thailand: the AI Governance Practice Center's role attributes the banking-sector \"Ethical LLM\" tests and the governance guidelines to its parent agency, ETDA, as the agency's page does. The finding adds Singapore as ETDA's partner in the planned Thai-language test prompts for risky chatbot responses. The closest body is unchanged.",
+        "Sources: Australia's 2025-26 mid-year outlook is cited at the budget archive; Germany's Drucksache 21/8470 is cited in its edited version, with no fact changed; access notes are updated for one French, one Chinese, one Albanian and two Kazakh sources. Albania's AKSHI article is marked offline and links its archived copy, and a re-read fault marks the quotations of the SGDSN's page on evaluating AI as not found; the passages are on the page.",
+        "Downloads and API: no field definitions are added, removed or renamed. The schema's status_note example now uses the Netherlands' current note.",
+        "1,434 sources (16 added, none removed) and 165 outputs."
       ]
     }
   ]
