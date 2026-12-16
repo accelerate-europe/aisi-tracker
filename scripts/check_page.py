@@ -6633,6 +6633,59 @@ STATE_READING_WIDTH_JS = """() => {
 }"""
 
 
+# One content column (owner, 16 Dec 2026, item 31): everything that draws (text, a rule, a fill, a table) stays between the column's
+# left and right edges: on the main page its 80rem content column, on a state's page the one text edge. Only the site bar, the
+# section rows, the bands' window-wide shells (.gutter; their content is measured), scrollers' contents and floating layers are free.
+COLUMN_EDGE_JS = """() => {
+  const state = !!document.querySelector('.state-page');
+  const measure = document.querySelector('main > .measure, main .measure');
+  const box = measure.getBoundingClientRect(), ms = getComputedStyle(measure);
+  const left = box.left + parseFloat(ms.paddingLeft);
+  const inner = box.right - parseFloat(ms.paddingRight), right = state ? Math.min(inner, left + parseFloat(ms.getPropertyValue('--text-edge'))) : inner;
+  const free = '.topbar, .secnav, .state-nav, .skip, dialog, .vh, [hidden], .tip, .popover';  // the site bar, the section rows, controls shown on focus and floating layers
+  const out = [];
+  // Each block of the page's measures spans the column exactly: a section narrowed or centred inside it is a fault, however ragged its text.
+  for (const el of document.querySelectorAll(':is(.panel, main, footer) > .measure > *')) {
+    if (el.closest(free) || !el.getClientRects().length || ['fixed', 'sticky', 'absolute'].includes(getComputedStyle(el).position)) continue;
+    const r = el.getBoundingClientRect();
+    if (Math.abs(r.left - left) > 2 || Math.abs(r.right - right) > 2) out.push('block ' + el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + '.' + [...el.classList].slice(0, 2).join('.') + ' spans ' + Math.round(r.left) + '-' + Math.round(r.right) + ', the column is ' + Math.round(left) + '-' + Math.round(right));
+  }
+  for (const el of document.querySelectorAll('body *')) {
+    if (el.closest(free) || !el.getClientRects().length) continue;
+    if (el.matches('.gutter')) continue;  // a band's shell spans the window by design; its content is measured
+    let p = el.parentElement, scrolled = false;
+    for (; p && p !== document.body; p = p.parentElement) { const o = getComputedStyle(p).overflowX; if (o !== 'visible' && o !== 'clip' || getComputedStyle(p).position === 'fixed') { scrolled = true; break; } }
+    if (scrolled) continue;
+    const cs = getComputedStyle(el), r = el.getBoundingClientRect();
+    if (cs.position === 'fixed' || cs.position === 'sticky') continue;
+    const text = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+    const draws = text || el.matches('table, img, svg, canvas, hr') || ['Top', 'Bottom', 'Right', 'Left'].some(s => parseFloat(cs['border' + s + 'Width']) > 0 && cs['border' + s + 'Style'] !== 'none') || cs.backgroundColor !== 'rgba(0, 0, 0, 0)';
+    if (!draws) continue;
+    let rr = r.right, ll = r.left;
+    if (text && !el.matches('table, img, svg') && cs.backgroundColor === 'rgba(0, 0, 0, 0)' && !['Top','Bottom','Right','Left'].some(s => parseFloat(cs['border' + s + 'Width']) > 0)) {
+      rr = 0; ll = Infinity;  // its own text only: a child, a visually hidden one included, is measured as itself
+      for (const n of el.childNodes) { if (n.nodeType !== 3 || !n.textContent.trim()) continue; const rg = document.createRange(); rg.selectNodeContents(n); for (const q of rg.getClientRects()) { if (q.width) { rr = Math.max(rr, q.right); ll = Math.min(ll, q.left); } } }
+    }
+    if (rr > right + 2 || ll < left - 2) out.push(el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + '.' + [...el.classList].slice(0, 3).join('.') + ' ' + Math.round(ll) + '-' + Math.round(rr) + ' column ' + Math.round(left) + '-' + Math.round(right));
+  }
+  return out;
+}"""
+
+
+def check_column_edges(browser, base_url: str, data: dict) -> list[str]:
+    """Principle Width system: both page types keep every drawn box inside their one column, at four widths, folds open."""
+    errors: list[str] = []
+    for width in (1920, 1440, 1000, 390):
+        page = browser.new_page(viewport={"width": width, "height": 900})
+        for path in ("index.html", *(state_page(record_id) for record_id in (*STATE_SAMPLE, "IT", "NL"))):
+            page.goto(urljoin(base_url, path), wait_until="load")
+            page.locator("details").evaluate_all("nodes => nodes.forEach(n => n.open = true)")
+            page.evaluate("async () => { await document.fonts.ready; await new Promise(requestAnimationFrame); }")
+            errors.extend(f"column edge: {path} at {width}px: {e}" for e in page.evaluate(COLUMN_EDGE_JS)[:5])
+        page.close()
+    return errors
+
+
 def check_state_reading_width(browser, base_url: str, data: dict) -> list[str]:
     """Principle Width system, on the state pages: every text container ends at one right edge at 1440 and 1000px, folds open."""
     errors: list[str] = []
@@ -14768,6 +14821,7 @@ def browser_jobs(dist: Path, data: dict, screenshots: Path | None) -> list[tuple
         ("interactions", check_anchor_aliases, ()),
         ("interactions", check_state_palette, (data,)),
         ("interactions", check_state_reading_width, (data,)),
+        ("interactions", check_column_edges, (data,)),
         ("interactions", check_format_edges, (data,)),
         ("interactions", check_card_grid_edges, (data,)),
         ("interactions", check_saved_card_heads, ()),

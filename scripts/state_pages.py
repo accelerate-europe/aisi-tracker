@@ -52,6 +52,10 @@ STATE_STYLE = """
    end at the same edge, with ragged lines inside. The exceptions: the section row, the EU comparison tables and chip rows. */
 @property --text-edge { syntax: "<length>"; inherits: true; initial-value: 0px; }
 .state-section { --text-edge: var(--text-width); }
+/* One content column (owner, 16 Dec 2026, item 31): everything but the site bar and the section row ends at the one edge, left-aligned,
+   the head, the section dividers, tables and the footer included; resolved once, in body type, for the whole page. */
+.state-page { --text-edge: var(--text-width); } /* resolved in the page's body type, inherited as a length by the head, main and footer alike */
+.state-page :is(.panel, main, footer) > .measure > :not(.state-nav) { max-width: var(--text-edge); }
 .state-section :is(p, li, h3, blockquote, .original, .small, .running-text, .development-label, .quote-text, .body-name, .fn-row, .partner-lines, .publication-rule), .state-section .row > .v { max-width: none; }
 .state-section > :not(h2, .state-part), .state-part > :not(table, .partner-chips, .state-functions:has(table.eu-compare)), .state-functions:has(table.eu-compare) > :not(table) { max-width: var(--text-edge); } /* after the fill rule, which it outranks or ties */
 /* The EU comparison (owner, 16 Dec 2026, item 1): a real two-column table, fixed 60/40, at every width; the Office's role carries
@@ -269,8 +273,8 @@ def render_state_page(published: dict, record_id: str, rendered: dict, site_sour
     page_url = PUBLIC_URL + path
     cite = (
         f'<p class="cite running-text" id="cite">{html.escape(dataset["publisher"])} ({dataset["as_of"][:4]}). {name}. In: {html.escape(site_name)}, '
-        f'version {html.escape(dataset["version"])}, data as of {html.escape(as_of)}. <a href="{html.escape(page_url, quote=True)}">{html.escape(page_url)}</a>'
-        + (f'. <a href="{html.escape(doi, quote=True)}">{outside_text(doi)}</a>' if doi else "") + '</p>'
+        f'version {html.escape(dataset["version"])}, data as of {html.escape(as_of)}. <a class="url" href="{html.escape(page_url, quote=True)}">{html.escape(page_url)}</a>'
+        + (f'. <a class="url" href="{html.escape(doi, quote=True)}">{outside_text(doi)}</a>' if doi else "") + '</p>'
         # The citation names the version only; a development build also names its build, on its own line.
         + (f'<p class="small running-text build-line">{html.escape(version_line(dataset))}</p>' if build_stamp(dataset["version"]) else "")
         + '<p class="state-actions">'
