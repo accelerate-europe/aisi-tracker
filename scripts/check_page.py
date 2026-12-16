@@ -4589,7 +4589,7 @@ def check_publications(soup, data: dict, *, expanded: bool = False) -> list[str]
     count = max(0, len(expected) - 5)
     if not control or control.get("aria-controls") != "publication-list" or control.has_attr("hidden") != (count == 0) or control.get("aria-expanded") != str(expanded).lower():
         errors.append("Publications fold control has the wrong target, visibility or state")
-    elif count and (control.get_text(strip=True) != f"{count} earlier" or "30 days" not in tip_of(control)):
+    elif count and (control.get_text(strip=True) != f"Show earlier ({count})" or "30 days" not in tip_of(control)):
         errors.append("Publications fold must count its hidden items and name the 30-day window")
     if control and (not control.find_previous_sibling() or control.find_previous_sibling().get("id") != "publication-list" or not control.find_next_sibling(class_="section-foot")):
         errors.append("Publications fold must follow its list and precede the foot row")
@@ -6823,7 +6823,7 @@ def check_publications_browser(browser, base_url: str, data: dict) -> list[str]:
         more = page.locator("#publications-more")
         if len(expected_publications(data)) > 5:
             more.click()
-            if page.locator("#publication-list > li:visible").count() != len(expected_publications(data)) or more.get_attribute("aria-expanded") != "true" or more.inner_text() != f"{len(expected_publications(data)) - 5} earlier":
+            if page.locator("#publication-list > li:visible").count() != len(expected_publications(data)) or more.get_attribute("aria-expanded") != "true" or more.inner_text() != f"Show earlier ({len(expected_publications(data)) - 5})":
                 errors.append(f"Publications {width}: expanding does not reveal the whole expected list")
             if not page.locator("#publication-list > .earlier").first.evaluate("n => n === document.activeElement"):
                 errors.append(f"Publications {width}: expanding does not focus the first revealed item")
@@ -10668,7 +10668,7 @@ def check_fold_forms(page) -> list[str]:
         const b = document.getElementById(id); if (!b || b.hidden) continue;
         const s = getComputedStyle(b);
         if (s.color !== mutedRgb) err(`${id}: the inline fold's label is not muted`);
-        if (!/^\\d+ earlier$/.test(b.textContent.trim())) err(`${id}: the label reads ${JSON.stringify(b.textContent.trim())}, not "N earlier"`);
+        if (!/^Show earlier \\(\\d+\\)$/.test(b.textContent.trim())) err(`${id}: the label reads ${JSON.stringify(b.textContent.trim())}, not "Show earlier (N)"`);
         // Both states: the label stays, so the fold mark is the only visible state signal; toggle and restore.
         for (let k = 0; k < 2; k++) {
           const open = b.getAttribute('aria-expanded') === 'true', a = pseudo(b, '::after'), t = look(a);
@@ -14244,11 +14244,11 @@ const checkClaims = async (detail, cell, key) => {
   const items = [...detail.querySelectorAll('.fn-claim')];
   const order = cell.claim_ids;
   need(JSON.stringify(items.map(n => n.dataset.claim)) === JSON.stringify(order), key + ': claim order differs from generated claim_ids');
-  const activities = order.filter(id => quotes[id]?.claim.basis === 'activity'), earlierIds = activities.slice(3);
+  const activities = order.filter(id => quotes[id]?.claim.basis === 'activity'), earlierIds = activities.length - 3 >= 2 ? activities.slice(3) : []; // a fold hides two or more (item 60)
   const earlier = detail.querySelector(':scope > details.fn-earlier'), summary = earlier?.querySelector(':scope > summary');
   need(detail.querySelectorAll('details.fn-earlier').length === (earlierIds.length ? 1 : 0), key + ': earlier disclosure count differs');
   if (earlierIds.length) {
-    need(earlier && !earlier.open && summary?.textContent === earlierIds.length + ' earlier' && earlier === detail.lastElementChild, key + ': earlier entries need one closed disclosure after the recent entries');
+    need(earlier && !earlier.open && summary?.textContent === 'Show earlier entries (' + earlierIds.length + ')' && earlier === detail.lastElementChild, key + ': earlier entries need one closed disclosure after the recent entries');
     need(JSON.stringify([...earlier?.querySelectorAll('.fn-claim') || []].map(n => n.dataset.claim)) === JSON.stringify(earlierIds), key + ': earlier disclosure claims differ');
     const probe = document.createElement('span'); probe.style.cssText = 'font:var(--type-meta);color:var(--muted)'; detail.appendChild(probe);
     if (summary) need(['fontFamily', 'fontSize', 'fontWeight', 'lineHeight', 'color'].every(k => getComputedStyle(summary)[k] === getComputedStyle(probe)[k]), key + ': earlier summary is not muted meta type');
@@ -15734,7 +15734,7 @@ def state_page_listing_errors(dist: Path, data: dict, public: bool) -> list[str]
 
 # The fold labels a state's page may use, each in one form; a new one is added here, never by a variant spelling.
 STATE_FOLD_LABELS = re.compile(r"Quote|Source statement|Note on this record|\d+ more sources? on record|\d+ more (?:AI Act|other) bod(?:y|ies)"
-                               r"|\d+ earlier(?: search(?:es)?)?|Earlier and other (?:funding|staff) records \(\d+\)|Show earlier steps \(\d+\)")
+                               r"|\d+ earlier search(?:es)?|Show earlier (?:entries|outputs) \(\d+\)|Earlier and other (?:funding|staff) records \(\d+\)|Show earlier steps \(\d+\)")
 # An amount as the pages write it: a currency sign or code, a number and its unit.
 STATE_AMOUNT = re.compile(r"(?:US\$|S\$|A\$|C\$|CA\$|€|£|¥|₩|(?:EUR|USD|GBP|NOK|SEK|DKK|CHF|JPY|KRW|SGD|CAD|AUD|INR|MYR|KES|PLN|CZK|HUF) ?)\d[\d.,]*(?: ?(?:m|bn|k|million|billion))?")
 # A date in the form of its precision: day "7 Jul 2026", month "Jul 2026", year "2026".

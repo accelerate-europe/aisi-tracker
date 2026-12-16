@@ -37,3 +37,20 @@ def test_runs_are_glued_before_marks_split_the_text():
     page = PAGE.read_text()
     enhance = next(line for line in page.splitlines() if line.startswith("  function enhance("))
     assert enhance.index("glueTerms(") < enhance.index("glossify(") < enhance.index("glueYears(")
+
+
+def test_split_text_stays_one_item_in_a_flex_parent():
+    """A fold's summary is a flex row: a held phrase or glossary mark split from its text would become its own item, and the
+    row's gap would open inside "13 more AI Act bodies" (state pages, 16 Dec 2026). Elsewhere the pieces go in as they are."""
+    page = PAGE.read_text()
+    start = page.index("  function replaceText(")
+    source = page[start:page.index("\n  }\n", start) + 4]
+    script = source + """
+function node(display) { var p = { display: display, kids: [], replaceChild: function (x, old) { p.kids.push(x); } }; return { parentNode: p }; }
+var document = { createElement: function (tag) { var s = { tag: tag, kids: [], appendChild: function (x) { s.kids.push(x); } }; return s; } };
+function getComputedStyle(p) { return { display: p.display }; }
+var out = {};
+["flex", "inline-flex", "grid", "block", "inline"].forEach(function (d) { var n = node(d), frag = { frag: true }; replaceText(n, frag); out[d] = n.parentNode.kids[0].frag ? "pieces" : n.parentNode.kids[0].tag; });
+console.log(JSON.stringify(out));"""
+    got = json.loads(subprocess.run(["node", "-"], input=script, text=True, capture_output=True, check=True).stdout)
+    assert got == {"flex": "span", "inline-flex": "span", "grid": "span", "block": "pieces", "inline": "pieces"}

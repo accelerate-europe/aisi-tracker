@@ -461,12 +461,13 @@ for(const count of [1,3,4,6]) for(const value of ['activity','both']) for(const 
   const assignments=value==='both'?['m','m2']:[], ids=[...assignments,...activityIds];
   rows.sample.test={value,claim_ids:ids,since:null};
   const detail=el('div'); appendClaims(detail,i,'test',inline);
-  assert.deepEqual(detail.children.filter(n=>n.className==='fn-claim').map(n=>n.dataset.claim),[...assignments,...activityIds.slice(0,3)]);
+  const folding=count-3>=2; // a fold hides two entries or more, never one
+  assert.deepEqual(detail.children.filter(n=>n.className==='fn-claim').map(n=>n.dataset.claim),[...assignments,...activityIds.slice(0,folding?3:count)]);
   const folds=detail.children.filter(n=>n.className.split(' ').includes('fn-earlier'));
-  assert.equal(folds.length,count>3?1:0);
-  if(count>3) {
+  assert.equal(folds.length,folding?1:0);
+  if(folding) {
     const fold=folds[0]; assert.equal(fold.tag,'details'); assert.equal(fold.open,false);
-    assert.equal(fold.children[0].tag,'summary'); assert.equal(fold.children[0].textContent,(count-3)+' earlier');
+    assert.equal(fold.children[0].tag,'summary'); assert.equal(fold.children[0].textContent,'Show earlier entries ('+(count-3)+')');
     assert.deepEqual(fold.children.slice(1).map(n=>n.dataset.claim),activityIds.slice(3));
     assert.equal(detail.children.at(-1),fold);
     assert.deepEqual(fold.className.split(' '),['more','quiet','fn-earlier']);
