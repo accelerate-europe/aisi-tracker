@@ -161,7 +161,7 @@
       },
       {
         "id": "function-coverage",
-        "text": "AISI functions in a state without an institute: for each function outside the Ecosystem group, the national bodies an official text names for the task, each with the quotation that names it; EU bodies are not national bodies. A body is named on a mandate when a law, decree, designation or government decision gives it the task, or a government body's own text states the task as its remit; it is named on its activity when only its own account of work done shows it, such as an annual report, a team page, its own press release or a guide it published. Where texts of both kinds are bound, the body is named on both. A strategy's or plan's \"will\", a bill, a draft and a power the text says a body \"may\" use name no body, nor does a one-off task such as a single study, test or report, even when a government assigns it; they can be the function's note. The count line counts the functions with at least one body named on a mandate, alone or with its activity. A function with no body named says what was read."
+        "text": "AISI functions in a state without an institute: for each function outside the Ecosystem group, the national bodies an official text names for the task, each with the quotation that names it; EU bodies are not national bodies. A body is named on a mandate when a law, decree, designation or government decision gives it the task, or a public body's own text describes the task as its remit, focus or standing work (a team page saying what it researches, a standing pillar in its annual report); it is named on its activity when only a report of a named piece of work it did shows it (a guide it published, a programme it set up, a single forecast or report), as for institutes' function claims. Where texts of both kinds are bound, the body is named on both. A strategy's or plan's \"will\", a bill, a draft and a power the text says a body \"may\" use name no body, and the assignment of a one-off task such as a single study, test, report or set of guidelines is no mandate, even from a government; they can be the function's note. A one-off piece of work the body reports as done can show its activity. The count line counts the functions with at least one body named on a mandate, alone or with its activity. A function with no body named says what was read."
       },
       {
         "id": "currency-rounding",
@@ -3843,7 +3843,7 @@
                 "name": "Rijksinspectie Digitale Infrastructuur (RDI)",
                 "name_en": "Dutch Authority for Digital Infrastructure (RDI)",
                 "short": "RDI",
-                "basis": "activity"
+                "basis": "mandate"
               }
             ],
             "source_ids": [
@@ -5383,7 +5383,7 @@
                 "id": "bodies-9abea6f73a69415fb221782e7ee63825",
                 "body_id": "related_bodies-8e2bf69316145732aea04a2f9bbd82eb",
                 "name": "NASK AI Safety Research Centre",
-                "basis": "activity"
+                "basis": "mandate"
               }
             ],
             "source_ids": [
@@ -5397,7 +5397,7 @@
                 "id": "bodies-92ffd98793fb4cb5ba8fe2e29fa788c3",
                 "body_id": "related_bodies-8e2bf69316145732aea04a2f9bbd82eb",
                 "name": "NASK AI Safety Research Centre",
-                "basis": "activity"
+                "basis": "mandate"
               }
             ],
             "source_ids": [

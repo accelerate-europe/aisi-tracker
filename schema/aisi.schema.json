@@ -1230,7 +1230,7 @@
                         "required": ["id", "name", "basis"],
                         "properties": {
                           "id": {"type": "string", "pattern": "^bodies-[0-9a-f]{32}$", "description": "Permanent ID: 'bodies-' plus a new UUID hex value; never reused."},
-                          "basis": {"enum": ["mandate", "activity", "both"], "description": "Why the body is named, as dataset.method (function-coverage) sets out: mandate when a bound text gives it the task, activity when only its own account of work done shows it, both when bound texts of each kind exist. The values are those of institutes[].functions[].value, with this field's own rule."},
+                          "basis": {"enum": ["mandate", "activity", "both"], "description": "Why the body is named, as dataset.method (function-coverage) sets out: mandate when a bound text gives it the task or describes the task as its remit or standing work, activity when only a report of a named piece of its work shows it, both when bound texts of each kind exist. The values are those of institutes[].functions[].value, with this field's own rule."},
                           "name": {"type": "string", "pattern": "\\S", "description": "The body's name; an excerpt that gives it this task binds here. Equal to the related body's name where body_id is set."},
                           "name_en": {"type": "string", "pattern": "\\S", "description": "English translation of a name that is not in English, as in related_bodies."},
                           "short": {"type": "string", "pattern": "\\S", "description": "Short name or acronym the page shows ('AgID')."},
