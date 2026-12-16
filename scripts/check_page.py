@@ -9990,7 +9990,8 @@ FOLD_VALUE_JS = r"""async ({selector, nonContent}) => {
   function snapshot(roots, omit = []) {
     const text = new Map(), elements = new Set();
     for (const n of nodes(roots)) {
-      if (omit.some(o => o.contains(n)) || !visible(n)) continue;
+      // A quote's language tag names the original's language; it is not new content, so a one-word quote cannot pass on it (hub, 16 Dec 2026).
+      if (omit.some(o => o.contains(n)) || !visible(n) || n.closest('.quote-lang')) continue;
       elements.add(n);
       for (const child of n.childNodes) {
         if (child.nodeType !== Node.TEXT_NODE || !child.textContent.trim()) continue;
