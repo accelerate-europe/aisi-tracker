@@ -42,7 +42,9 @@ STATE_SAMPLE = ("GB", "DE", "PL", "GH")
 STATE_STYLE = """
 /* This block is the state pages' only own style. */
 .state-page .state-name { margin: 0 0 var(--sp-3); scroll-margin-top: 100vh; } /* "back to top" shows the page from its first line */
-.state-page .state-name > .sw { width: .26em; height: .26em; margin-left: .06em; vertical-align: baseline; } /* the status mark closes the name like a full stop */
+.state-page .state-name > .sw { width: .32em; height: .32em; margin-left: .06em; vertical-align: baseline; } /* the status mark closes the name like a full stop: its bottom on the baseline, a period's gap after the last letter */
+.state-page .state-name > .sw :is(.status-fill, .status-ring, .status-none, .status-level) { stroke-width: .05em; } /* the stroke scales with the heading; radius 42 of 50 keeps the outer edge inside the box at every width */
+.state-page .state-name > .sw .status-none-ground { stroke-width: .12em; }
 .state-page .state-status { font: var(--type-label); margin: 0; }
 .state-page .state-status .qualifiers { display: block; font: var(--type-meta); font-weight: var(--weight-body, 400); }
 .state-page .state-answer { max-width: var(--content-width); margin: var(--sp-4) 0 0; border-bottom: 0; }

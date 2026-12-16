@@ -1993,9 +1993,13 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var kind = status === "established" ? "status-fill" : status === "none_identified" ? "status-none" : "status-ring";
     return svgEl("circle", { cx: x, cy: y, r: status === "none_identified" ? r * .6 : r, "data-layout-r": r, "class": (outerClass ? outerClass + " " : "") + kind }, parent);
   }
-  function statusSwatch(status) {
-    var sw = el("i", "sw st-" + status), svg = svgEl("svg", { viewBox: "0 0 100 100", "aria-hidden": "true", focusable: "false" }, sw);
-    statusDrawing(svg, status, 50, 50, 46); return sw;
+  // stop: the mark that closes a state's name like a full stop (owner, 16 Dec 2026, item 17) takes one size for every status; the
+  // smaller None identified ring only tells ring marks apart where they stand side by side (map, legend, lists, timeline).
+  function statusSwatch(status, stop) {
+    var sw = el("i", "sw st-" + status + (stop ? " sw-stop" : "")), svg = svgEl("svg", { viewBox: "0 0 100 100", "aria-hidden": "true", focusable: "false" }, sw);
+    statusDrawing(svg, status, 50, 50, stop ? 42 : 46);
+    if (stop) [].forEach.call(svg.querySelectorAll("circle"), function (c) { c.setAttribute("r", 42); });
+    return sw;
   }
   // One matcher for the map search and the command palette (principle: Command palette), case and accents ignored: a state's name
   // starting with the text, then a word in it starting so, then an institute's name, short form or former name starting or with a
@@ -3893,7 +3897,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       }
     }
     sections.push({ id: "sources", nav: STATE_SECTIONS.sources, title: STATE_SECTIONS.sources, html: srcs.outerHTML });
-    return { head: head.outerHTML, sections: sections, status: LABEL[j.status], stop: statusSwatch(j.status).outerHTML, correctionHref: correctionLink(j, m).href };
+    return { head: head.outerHTML, sections: sections, status: LABEL[j.status], stop: statusSwatch(j.status, true).outerHTML, correctionHref: correctionLink(j, m).href };
   }
   // Where a state is, as the search and the palette say it: its UN region, or for the EU the name of its institute.
   function stateWhere(j) { return j.kind === "supranational" ? (j.institute_id ? DISPLAY_NAME[j.institute_id] : j.name) : j.region ? j.region.name : ""; }
