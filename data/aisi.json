@@ -3609,6 +3609,7 @@
         "nl-ah-2895-2026",
         "nl-motion-37020-49",
         "nl-motion-37020-49-vote",
+        "nl-motions-apb-2026-votes",
         "nl-budget-xiii-2027",
         "nl-budget-vii-2027",
         "nl-miljoenennota-2027",
@@ -3620,6 +3621,7 @@
         "nl-doetank-2026",
         "nl-amendment-37020-xiii-82",
         "nl-amendment-37020-xiii-82-vote",
+        "nl-budget-xiii-2027-votes",
         "nl-amendment-appraisal-2026-12",
         "nl-bnr-2026-12-10",
         "nl-ek-37020-xiii-2027",
@@ -3743,7 +3745,7 @@
           "kind": "fact",
           "text": "The House of Representatives' vote record marks motion 37020 no. 49 as adopted.",
           "source_ids": [
-            "nl-motion-37020-49-vote"
+            "nl-motions-apb-2026-votes"
           ]
         },
         {
@@ -3783,7 +3785,7 @@
           "kind": "fact",
           "text": "The House of Representatives' vote record marks amendment 37020-XIII no. 82 as adopted.",
           "source_ids": [
-            "nl-amendment-37020-xiii-82-vote"
+            "nl-budget-xiii-2027-votes"
           ]
         },
         {
@@ -129776,9 +129778,30 @@
       "language": "nl",
       "origin": "NL",
       "title_en": "Motion by member Dassen on establishing an AI Safety Institute in close cooperation with similar institutes in Germany and France",
+      "excerpts": [],
+      "access_note": "The open data record for case 2026Z19154 links the adopted decision to the voting activity on 17 September 2026. Its subject omits England; the published motion text includes England.",
+      "snapshot": {
+        "retrieved": "2026-10-26T08:57:32Z",
+        "sha256": "e1114aa6227bd8e3f1d4a6b1caa4201830df01aeabdbe3966810f569529619d5",
+        "text_sha256": "e1114aa6227bd8e3f1d4a6b1caa4201830df01aeabdbe3966810f569529619d5",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "nl-motions-apb-2026-votes",
+      "url": "https://www.tweedekamer.nl/kamerstukken/stemmingsuitslagen/detail?id=2026P14830",
+      "title": "Moties ingediend bij de Algemene Politieke Beschouwingen",
+      "title_en": "Motions submitted during the General Political Debate",
+      "publisher": "Tweede Kamer der Staten-Generaal",
+      "type": "primary",
+      "published": "2026-09-17",
+      "accessed": "2026-12-16",
+      "language": "nl",
+      "origin": "NL",
       "excerpts": [
         {
-          "text": "Aangenomen.",
+          "text": "Motie van het lid Dassen over het oprichten van een AI-Veiligheidsinstituut, in nauwe samenwerking met soortgelijke instituten in Duitsland en Frankrijk Besluit: Aangenomen",
+          "gloss": "Motion by member Dassen on establishing an AI Safety Institute in close cooperation with similar institutes in Germany and France. Decision: adopted",
           "supports": [
             [
               "jurisdictions",
@@ -129792,15 +129815,13 @@
               "text"
             ]
           ],
-          "accessed": "2026-10-26",
-          "gloss": "Adopted."
+          "accessed": "2026-12-16"
         }
       ],
-      "access_note": "The open data record for case 2026Z19154 links the adopted decision to the voting activity on 17 September 2026. Its subject omits England; the published motion text includes England.",
       "snapshot": {
-        "retrieved": "2026-10-26T08:57:32Z",
-        "sha256": "e1114aa6227bd8e3f1d4a6b1caa4201830df01aeabdbe3966810f569529619d5",
-        "text_sha256": "e1114aa6227bd8e3f1d4a6b1caa4201830df01aeabdbe3966810f569529619d5",
+        "retrieved": "2026-12-16T13:11:54Z",
+        "sha256": "0e1ac1c104e8cd70f6f0bdf879a2f773b32bf56c48e2ffd7b67042244b5f0a45",
+        "text_sha256": "c444df3d5c3d6ad3d70003069658b8c795a414c7bd701874021f9055cfc9edd4",
         "text_scheme": 1
       }
     },
@@ -141155,17 +141176,6 @@
               {
                 "id": "NL"
               },
-              "claims",
-              {
-                "id": "claims-914a487d7042429bab18009287110398"
-              },
-              "text"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
               "timeline",
               {
                 "id": "nl-6"
@@ -141211,6 +141221,44 @@
         "retrieved": "2026-12-11T16:00:49Z",
         "sha256": "34500ad409cb45060f0fd2e6a57ebf211e82744d4892f10c089e6bdcf1d0f3f6",
         "text_sha256": "34500ad409cb45060f0fd2e6a57ebf211e82744d4892f10c089e6bdcf1d0f3f6",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "nl-budget-xiii-2027-votes",
+      "url": "https://www.tweedekamer.nl/kamerstukken/stemmingsuitslagen/detail?id=2026P20784",
+      "title": "Vaststelling van de begrotingsstaten van het Ministerie van Economische Zaken en Klimaat (XIII) voor het jaar 2027",
+      "title_en": "Adoption of the budget of the Ministry of Economic Affairs and Climate Policy (XIII) for 2027",
+      "publisher": "Tweede Kamer der Staten-Generaal",
+      "type": "primary",
+      "published": "2026-12-10",
+      "accessed": "2026-12-16",
+      "language": "nl",
+      "origin": "NL",
+      "excerpts": [
+        {
+          "text": "Amendement van de leden Dassen en Klaver ter vervanging van nr. 81 over over herverdeling van AI middelen Besluit: Aangenomen",
+          "gloss": "Amendment by members Dassen and Klaver replacing No. 81, on reallocating AI funds. Decision: adopted",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "claims",
+              {
+                "id": "claims-914a487d7042429bab18009287110398"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-16"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-16T13:11:56Z",
+        "sha256": "49c7ecf4ebbb5e81b320c421b8deb005eeb526f0c8d23aef286c7f197223140d",
+        "text_sha256": "7f1c24fcddad3b85b023b353ee1ea9025c8da0d9f6f7fe8807ee7b6e3de810fc",
         "text_scheme": 1
       }
     },
