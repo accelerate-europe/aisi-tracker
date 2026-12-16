@@ -3662,7 +3662,9 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (!steps.length) return null;
     var ol = el("ol", "setup-steps"); ol.setAttribute("role", "list");
     steps.forEach(function (e) {
-      var li = el("li"), text = el("p", "running-text", prose(e.text)); li.dataset.event = e.id;
+      var li = el("li"), text = el("p", "running-text"); li.dataset.event = e.id;
+      if (e.actor) { text.appendChild(term(e.actor.word, e.actor.full)); text.appendChild(document.createTextNode(prose(e.text.slice(e.actor.word.length)))); } // the line's collective word carries the full names (display.actor_once)
+      else text.textContent = prose(e.text);
       text.appendChild(cite(e.cited)); li.appendChild(updateDateline(e.date, e.event ? STEP_LABEL[e.event] : STATE_WORDS.next)); li.appendChild(text);
       if (e.by) { var by = el("p", "small running-text", STATE_WORDS.by + prose(e.by)); by.appendChild(cite(e.by_cited)); li.appendChild(by); }
       ol.appendChild(li);
