@@ -1227,8 +1227,9 @@ def test_generic_sources_stay_out_of_card_lists_and_in_method():
 
 
 def _archive_data():
-    failed = {"text": "q", "supports": [], "reread": {"state": "blocked_or_failed", "last_found": "2026-10-17", "since": "2026-11-10"}}
+    failed = {"text": "q", "supports": ["/sources/0/title"], "reread": {"state": "blocked_or_failed", "last_found": "2026-10-17", "since": "2026-11-10"}}
     return {
+        "jurisdictions": [],
         "sources": [
             {"id": "kept", "url": "https://k.example/", "archive_url": "https://web.archive.org/web/1/https://k.example/"},
             {"id": "live", "url": "https://l.example/"},
@@ -1261,7 +1262,7 @@ def _archive_html(kept_archive=True, live_archive=False, claim_archive=False, go
 
 
 def _reread(state, last_found="2026-11-10", since=None):
-    return {"text": "q", "supports": [], "reread": {"state": state, "last_found": last_found, "since": since}}
+    return {"text": "q", "supports": ["/sources/0/title"], "reread": {"state": state, "last_found": last_found, "since": since}}
 
 
 def test_reread_line_follows_the_worst_quotation():
@@ -1288,7 +1289,7 @@ def test_reread_line_follows_the_worst_quotation():
 
 
 def test_reread_lines_match_the_data():
-    data = {"sources": [{"id": "a", "excerpts": [_reread("confirmed")]}, {"id": "b", "excerpts": []}]}
+    data = {"jurisdictions": [], "sources": [{"id": "a", "excerpts": [_reread("confirmed")]}, {"id": "b", "excerpts": []}]}
     item = '<li data-source-id="a"><a href="https://a.example/">A</a>, P{}</li><li data-source-id="b"><a href="https://b.example/">B</a>, P</li>'
     good = '<span class="reread">Last re-read <span class="date-text">10 Nov 2026</span>.</span>'
     assert check_page.check_reread_lines(item.format(good), data) == []
@@ -1298,8 +1299,8 @@ def test_reread_lines_match_the_data():
     assert any("not the item's last part" in e for e in check_page.check_reread_lines(item.format(good + "<span>x</span>"), data))
     assert any("not the item's last part" in e for e in check_page.check_reread_lines(item.format(good + " trailing text"), data))
     # A page whose sources have no states shows no line, and that is valid.
-    assert check_page.check_reread_lines(item.format(""), {"sources": [{"id": "a", "excerpts": []}, {"id": "b"}]}) == []
-    verified = {"sources": [{"id": "a", "excerpts": []}]}
+    assert check_page.check_reread_lines(item.format(""), {"jurisdictions": [], "sources": [{"id": "a", "excerpts": []}, {"id": "b"}]}) == []
+    verified = {"jurisdictions": [], "sources": [{"id": "a", "excerpts": []}]}
     assert "a re-read line says verified" in check_page.check_reread_lines(item.format('<span class="reread">Verified.</span>'), verified)
 
 

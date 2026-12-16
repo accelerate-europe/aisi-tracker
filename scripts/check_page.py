@@ -9958,7 +9958,7 @@ def check_reread_lines(html, data: dict) -> list[str]:
     " · last read {date}" (the full sentence as its tip and for screen readers), any other source with a re-read
     state ends with its own re-read line; none says verified."""
     soup = BeautifulSoup(html, "html.parser")
-    sources = {s["id"]: s for s in data["sources"]}
+    sources = {s["id"]: s for s in served_page_data(data)["sources"]}  # the main page states only the quotes its own data carries
     errors, items = [], soup.select("li[data-source-id]")
     for li in items:
         sid = str(li["data-source-id"])
@@ -12644,6 +12644,7 @@ def check_claim_quotes(browser, base_url: str, data: dict) -> list[str]:
             selected.append(min(candidates, key=lambda j: j["id"])["id"])
     fixture, fixture_ids = claim_quote_fixture(data)
     for payload, ids in ((data, selected), (fixture, fixture_ids)):
+        page_payload = served_page_data(payload)  # the page numbers a source's quotes within its own data
         for touch in (False, True):
             page = browser.new_page(viewport={"width": 390 if touch else 1440, "height": 1000}, has_touch=touch, is_mobile=touch)
             try:
@@ -12665,14 +12666,14 @@ def check_claim_quotes(browser, base_url: str, data: dict) -> list[str]:
                     jurisdiction = next(j for j in payload["jurisdictions"] if j["id"] == jid)
                     lead = shown_lead(jurisdiction) if jurisdiction["status"] == "none_identified" else None
                     if lead:
-                        bound = claim_bindings(payload, lead["id"])
+                        bound = claim_bindings(page_payload, lead["id"])
                         original = bound[0][2] if len(bound) == 1 else None  # text has exactly one binding
                         quote = card.locator(f'.claim[data-claim-id="{lead["id"]}"] > .claim-text .quote-text')
                         if original and original.get("gloss") and (quote.count() != 1 or quote.get_attribute("aria-description") is not None or quote.get_attribute("tabindex") is not None):
                             errors.append(f"{jid}: saved lead's quote must be its translation alone (summary text)")
                     for fold in card.locator("details.quote").all():
                         identity = fold.get_attribute("data-quote-claim")
-                        expected = claim_bindings(payload, identity)
+                        expected = claim_bindings(page_payload, identity)
                         if fold.locator(".quote-body").count():
                             errors.append(f"{identity}: quote loaded before opening")
                         fold.locator("summary").tap() if touch else fold.locator("summary").click()
@@ -12685,7 +12686,7 @@ def check_claim_quotes(browser, base_url: str, data: dict) -> list[str]:
                             if block.count() != 1:
                                 errors.append(f"{identity}: missing bound excerpt {source['id']}/{ei}")
                                 continue
-                            spans, anchors = quoted_spans(payload, source, ei, excerpt)
+                            spans, anchors = quoted_spans(page_payload, source, ei, excerpt)
                             shown = block.locator(".quote-text").all_text_contents()
                             # The quote block is bare (its rule marks it); its anchor lines quote in curly marks (owner, 16 Dec 2026).
                             marks = [("", "")] + [("\u201c", "\u201d")] * (len(spans) - 1)
