@@ -16,9 +16,11 @@ from __future__ import annotations
 import datetime as dt
 import html
 import json
+import os
 import posixpath
 import re
 from urllib.parse import quote, urlsplit
+from zoneinfo import ZoneInfo
 
 if __package__:
     from .versioning import release_metadata
@@ -29,6 +31,19 @@ else:
 
 # Every absolute site URL the build writes derives from this address, ending in "/".
 PUBLIC_URL = "https://aisi.accelerate-europe.org/"
+# "<sha> <commit time>" of the commit a build is made from; check.py sets it only when the built files are that commit's.
+BUILD_COMMIT_ENV = "AISI_BUILD_COMMIT"
+BUILD_ZONE = "Europe/Vienna"
+
+
+def build_stamp(version: str) -> str:
+    """On a development build, the commit it was built from and that commit's time, so the owner can tell which build
+    a page is (owner, 16 Dec 2026): "build <sha>, 16 Dec 2026, 15:07 CET" (seven characters of the sha). A release, or a build without a commit, has none."""
+    found = os.environ.get(BUILD_COMMIT_ENV, "").split()
+    if not version.endswith("-dev") or len(found) != 2:
+        return ""
+    at = dt.datetime.fromisoformat(found[1]).astimezone(ZoneInfo(BUILD_ZONE))
+    return f"build {found[0][:7]}, {at.day} {at:%b %Y, %H:%M %Z}"
 STATE_PAGE = "state/{code}.html"
 # Whether the state pages have a public entry point (owner, 14 Dec 2026: unlisted in 1.6.0). False: they are built and
 # live at their addresses, each marked noindex, but the main page, the sitemap, the downloads and the API do not name them.

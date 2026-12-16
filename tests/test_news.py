@@ -1050,14 +1050,19 @@ def test_news_budget_line_opens_with_its_kind():
 
 
 def test_state_pages_give_agreements_under_partners_only(next_data):
-    """Owner, 15 Dec 2026: every agreement stands once under its state's partners and in no Developments line there; every other line stays."""
+    """Owner, 15 Dec 2026: every agreement stands once under its state's partners and in no Developments line there; every other line stays,
+    except the acts the page's Timeline already gives (owner, 16 Dec 2026)."""
     lists = display.state_page_lists(next_data)
     for institute in next_data["institutes"]:
         listed = [line["id"] for partners in lists.get(institute["jurisdiction_id"], {}).get("partners", {}).values() for partner in partners for line in partner["lines"]]
         assert sorted(listed) == sorted(a["id"] for a in institute.get("agreements", []))
     drawn = [(g["jurisdiction"], item) for page in lists.values() for g in page["developments"] for item in g["items"]]
-    everything = [(g["jurisdiction"], item) for g in collect(next_data, limit=None) for item in g["items"]]
+    timeline = {j["id"]: {e for step in lists.get(j["id"], {}).get("steps", []) for e in (step["id"], *step["also"])}
+                for j in next_data["jurisdictions"] if j["status"] != "none_identified"}
+    everything = [(g["jurisdiction"], item) for g in collect(next_data, limit=None) for item in g["items"]
+                  if not set(g["events"]) <= timeline.get(g["jurisdiction"], set())]
     assert drawn and sorted(drawn) == sorted(row for row in everything if not row[1].startswith("agreements:"))
+    assert not lists["NL"]["developments"]  # its every act stands in the Timeline (16 Dec 2026)
     for page in lists.values():
         for group in page["developments"]:
             assert len({len(group[key]) for key in display.NEWS_LINES}) == 1

@@ -4976,7 +4976,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var up = $("updated"); up.textContent = "";
     var wc = el("a", "meta-link", "v" + m.version); wc.href = "#changes"; // no tooltip: the link text says where it goes (owner, 4 Nov 2026)
     wc.addEventListener("click", function () { $("changes").open = true; }); var updated = el("span", null, "Updated "); updated.appendChild(dated(m.version.endsWith("-dev") ? m.as_of : last ? last.date : m.as_of));
-    up.appendChild(separated([updated, wc])); // the feed is linked from both News subsections and the head
+    var stamp = document.querySelector('meta[name="aisi-page-data"]'); stamp = stamp && stamp.getAttribute("data-stamp"); // a development build's commit (build.py)
+    up.appendChild(separated([updated, wc].concat(stamp ? [el("span", null, stamp)] : []))); // the feed is linked from both News subsections and the head
     // The section box includes its trailing space, so adjacent items share a reading boundary.
     var navLinks = [].slice.call(document.querySelectorAll(".secnav a:not(.navtitle)"));
     var hdr = $("top"), nav = document.querySelector(".secnav");

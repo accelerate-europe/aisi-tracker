@@ -495,3 +495,13 @@ def test_prerender_defaults_to_every_record(monkeypatch, tmp_path, published_sta
     assert prerender.main() == 0
     assert captured == [() if mode == "none" else ("GB",)]
     assert inherited == ([] if mode == "none" else [{**page_parts, "palette": None}])  # the fixture render hands over no palette content
+
+
+def test_version_line_names_the_build_on_development_builds_only(monkeypatch):
+    """Owner, 16 Dec 2026: a development build names its commit and the commit's time; a release reads as before."""
+    monkeypatch.setenv(agent_files.BUILD_COMMIT_ENV, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa 2026-07-16T14:07:31+00:00")
+    assert state_pages.version_line({"version": "1.7.0-dev", "as_of": "2026-12-16"}) == (
+        "Version 1.7.0-dev, build aaaaaaa, 16 Jul 2026, 16:07 CEST; data as of 16 December 2026.")
+    assert state_pages.version_line({"version": "1.7.0", "as_of": "2026-12-16"}) == "Version 1.7.0, data as of 16 December 2026."
+    monkeypatch.delenv(agent_files.BUILD_COMMIT_ENV)
+    assert state_pages.version_line({"version": "1.7.0-dev", "as_of": "2026-12-16"}) == "Version 1.7.0-dev, data as of 16 December 2026."

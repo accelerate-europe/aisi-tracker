@@ -43,7 +43,7 @@ if __package__:
     from .function_gaps import function_gaps, report_lines as function_gap_lines
     from . import rereads
     from .versioning import dated_data, effective_date, parse_version, require_release
-    from .agent_files import LICENSES, doi_url, api_files, api_landing_html, api_root, citation_cff, zenodo_json, head_links, share_tags, image_alt_text, json_ld_script, llms_txt, robots_txt, sitemap_xml, feed_xml, FEED_PATH, orientation_html, definition_markdown, public_url_errors
+    from .agent_files import LICENSES, build_stamp, doi_url, api_files, api_landing_html, api_root, citation_cff, zenodo_json, head_links, share_tags, image_alt_text, json_ld_script, llms_txt, robots_txt, sitemap_xml, feed_xml, FEED_PATH, orientation_html, definition_markdown, public_url_errors
     from .release_checks import check_metadata, check_readme_licence, check_readme_doi, check_markdown, generated_block, generated_citation, generated_counts, check_launch_wording, write_citation, check_instrument_status_dates, instrument_status_warnings, dates_after_as_of, check_changelog_entry, write_release_citation
 else:  # Direct script execution.
     from display import PAGE_DATA_DROPPED as PAGE_DATA_DROPPED, check_news_lines, check_news_required, check_output_titles, news_kind, page_data as page_data
@@ -60,7 +60,7 @@ else:  # Direct script execution.
     from function_gaps import function_gaps, report_lines as function_gap_lines
     import rereads  # type: ignore[no-redef]
     from versioning import dated_data, effective_date, parse_version, require_release
-    from agent_files import LICENSES, doi_url, api_files, api_landing_html, api_root, citation_cff, zenodo_json, head_links, share_tags, image_alt_text, json_ld_script, llms_txt, robots_txt, sitemap_xml, feed_xml, FEED_PATH, orientation_html, definition_markdown, public_url_errors
+    from agent_files import LICENSES, build_stamp, doi_url, api_files, api_landing_html, api_root, citation_cff, zenodo_json, head_links, share_tags, image_alt_text, json_ld_script, llms_txt, robots_txt, sitemap_xml, feed_xml, FEED_PATH, orientation_html, definition_markdown, public_url_errors
     from release_checks import check_metadata, check_readme_licence, check_readme_doi, check_markdown, generated_block, generated_citation, generated_counts, check_launch_wording, write_citation, check_instrument_status_dates, instrument_status_warnings, dates_after_as_of, check_changelog_entry, write_release_citation
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -1142,6 +1142,8 @@ def generated_page(page: str, published: dict, resources: list[dict], data_urls:
     found = re.search(r"<title>([^<]+)</title>", page)
     title = html.unescape(found[1]) if found else published["dataset"]["title"]
     build = f' data-build="{html.escape(build_mark)}"' if build_mark else ""
+    if stamp := build_stamp(published["dataset"]["version"]):
+        build += f' data-stamp="{html.escape(stamp)}"'
     data_meta = f'<meta name="aisi-page-data" content="{html.escape(data_urls[0])}" data-package="{html.escape(data_urls[1])}"{build}>'
     inserts = {"head": head_links(published, title, page_heading(page) or title) + "\n" + json_ld_script(published, resources) + "\n" + data_meta, "using-data": orientation_html(published)}
     for name, text in inserts.items():

@@ -205,6 +205,16 @@ def clean_env() -> dict:
     return env
 
 
+BUILD_COMMIT_ENV = "AISI_BUILD_COMMIT"  # read by agent_files.build_stamp
+
+
+def built_commit(repo: Path, from_head: bool) -> str | None:
+    """'<sha> <commit time>' of HEAD when the snapshot is HEAD's tree; a staged change is no commit, so none."""
+    if not from_head and subprocess.run(["git", "-C", str(repo), "diff", "--cached", "--quiet", "HEAD"]).returncode:
+        return None
+    return git(repo, "show", "-s", "--format=%H %cI", "HEAD", check=False).strip() or None
+
+
 def git(repo: Path, *args: str, check: bool = True) -> str:
     return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True, check=check).stdout
 
@@ -1228,6 +1238,8 @@ def main() -> int:
         dist = args.gate_dist.resolve() if args.gate_dist else args.out.resolve() if args.out else work / "dist"
         env = clean_env()
         env[RUN_DATE_ENV] = env.get(RUN_DATE_ENV) or dt.datetime.now(ZoneInfo(RUN_ZONE)).date().isoformat()
+        if commit := built_commit(ROOT, bool(args.commits)):
+            env.setdefault(BUILD_COMMIT_ENV, commit)
         ctx = Context(ROOT, work / "snapshot", work, report, base, args.release, dist, args.cache.resolve(), env, serve_url=args.serve_url,
                       snapshots=args.snapshots, gate_args=gate_arguments(args), test_workers=args.test_workers, built=bool(args.gate_dist),
                       commits=args.commits or [], ref_names=args.ref_names, release_wording=args.release_wording, version_ref=args.version_ref)

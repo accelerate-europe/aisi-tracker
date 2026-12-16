@@ -13,18 +13,24 @@ from urllib.parse import urlsplit
 from bs4 import BeautifulSoup
 
 if __package__:
-    from .agent_files import PUBLIC_URL, STATE_PAGE, api_root, image_alt_text, share_tags, state_index, state_page, state_pages_listed
+    from .agent_files import PUBLIC_URL, build_stamp, STATE_PAGE, api_root, image_alt_text, share_tags, state_index, state_page, state_pages_listed
     from .display import has_card, institute_names
     from .method_copy import METHOD_TITLE, page_heading
     from .summaries import long_date
 else:
-    from agent_files import PUBLIC_URL, STATE_PAGE, api_root, image_alt_text, share_tags, state_index, state_page, state_pages_listed
+    from agent_files import PUBLIC_URL, build_stamp, STATE_PAGE, api_root, image_alt_text, share_tags, state_index, state_page, state_pages_listed
     from display import has_card, institute_names
     from method_copy import METHOD_TITLE, page_heading
     from summaries import long_date
 
 INDEX = state_index()
 EU_LEVEL = "EU level"  # the tracker page's heading for the EU's own row
+
+
+def version_line(dataset: dict) -> str:
+    """The version, with the build on a development build, and the data date, as the state index and pages give them."""
+    stamp, version, as_of = build_stamp(dataset["version"]), dataset["version"], long_date(dataset["as_of"])
+    return f"Version {version}, {stamp}; data as of {as_of}." if stamp else f"Version {version}, data as of {as_of}."
 
 
 def collation_key(name: str) -> str:
@@ -248,6 +254,8 @@ def render_state_page(published: dict, record_id: str, rendered: dict, site_sour
         f'<p class="cite running-text" id="cite">{html.escape(dataset["publisher"])} ({dataset["as_of"][:4]}). {name}. In: {html.escape(site_name)}, '
         f'version {html.escape(dataset["version"])}, data as of {html.escape(as_of)}. <a href="{html.escape(page_url, quote=True)}">{html.escape(page_url)}</a>'
         + (f'. <a href="{html.escape(doi, quote=True)}">{html.escape(doi)}</a>' if doi else "") + '</p>'
+        # The citation names the version only; a development build also names its build, on its own line.
+        + (f'<p class="small running-text build-line">{html.escape(version_line(dataset))}</p>' if build_stamp(dataset["version"]) else "")
         + '<p class="state-actions">'
         # data-command: the palette's row for the link (PALETTE_COMMANDS in site/index.html)
         f'<a href="{html.escape(api, quote=True)}" download="{record_id}.json" data-command="record-json">Download this record (JSON)</a>'
@@ -318,7 +326,7 @@ def render_state_index(published: dict, rendered: dict[str, dict], site_source: 
     states = sorted((j for j in published["jurisdictions"] if j["id"] in rendered), key=lambda j: (order.index(j["status"]), collation_key(j["name"]), j["id"]))
     site_name = METHOD_TITLE.split(" | ", 1)[1]
     title = f"State pages | {site_name}"
-    summary = f"{len(states)} pages, by status. Version {dataset['version']}, data as of {long_date(dataset['as_of'])}."
+    summary = f"{len(states)} pages, by status. {version_line(dataset)}"
     folder = posixpath.dirname(INDEX)
     sections = []
 
