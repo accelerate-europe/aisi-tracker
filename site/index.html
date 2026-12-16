@@ -3819,7 +3819,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   function stateNational(lines, cite) { return lines.length ? datedList(lines, cite) : null; }
   // Partners and networks (owner, 15 Dec 2026): groups of name chips; a chip opens its line (the script's partner lines, shared part).
   // Without the script, and in print, the chips are gone and every line shows with its name.
-  var PARTNER_GROUPS = { domestic: "Domestic partners", countries: "Countries", networks: "International networks", developers: "AI developers", others: "Other organisations" };
+  var PARTNER_GROUPS = { domestic: "Domestic partners", countries: "Agreements with other countries", networks: "International networks", developers: "AI developers", others: "Other organisations" };
   var NETWORK = "intl-network";
   // A group of one, or of entries whose one line each is short, shows its lines directly, with no chips (owner, 16 Dec 2026,
   // item 26); a short line follows its name on one line, as a fragment after the colon.
@@ -3852,7 +3852,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     nodes.push(chips, lines); return nodes;
   }
   function statePartners(j, inst, m, cite, agreed) {
-    function agreedLine(line) { return { text: line.text, mark: line.state.charAt(0).toUpperCase() + line.state.slice(1) + (line.date ? " " + fmtDate(line.date) : ""), cited: line.cited }; } // "Signed 1 Jul 2026"
+    function agreedLine(line) { return { text: (line.with ? line.with + ": " : "") + line.text, mark: line.state.charAt(0).toUpperCase() + line.state.slice(1) + (line.date ? " " + fmtDate(line.date) : ""), cited: line.cited }; } // "Signed 1 Jul 2026"
     var nodes = [], rows = inst.display.rows, own = j.status === "established" && rows && rows.partners; // a planned institute's announced partners stand in the head
     var network = (m.vocabularies.membership_body[NETWORK] || "").split(" (")[0], membership = (j.memberships || []).filter(function (x) { return x.body === NETWORK; })[0];
     if (own) {

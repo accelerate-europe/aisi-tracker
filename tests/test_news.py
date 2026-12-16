@@ -1080,6 +1080,9 @@ def test_agreement_partners_take_the_state_of_the_registered_pair():
     assert groups["developers"][0]["lines"][0]["date"] == ""
     assert groups["countries"][0]["lines"][1]["date"] == "2025-01"  # the page shows the date at the source's precision
     assert groups["others"][0]["name"] == "A foundation"
+    # A line names its counterpart where the group's name does not (item 42): the state's body, never a developer twice.
+    assert [line["with"] for line in groups["countries"][0]["lines"]] == [gb["agreements"][0]["counterparty"], "Canadian institute"]
+    assert groups["developers"][0]["lines"][0]["with"] == "" and groups["others"][0]["lines"][0]["with"] == ""
 
 
 def test_setup_steps_run_oldest_first_and_leave_out_outputs_and_related_body_plans():

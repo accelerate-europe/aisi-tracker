@@ -1191,8 +1191,11 @@ def agreement_partners(institute, pairs):
         citations = record.get("citations", {})
         shown = "scope" if record.get("scope") else "news"  # cite the line the page shows, never one it does not
         cited = list(dict.fromkeys(sid for field in ("counterparty", shown, "state", "date") for sid in citations.get(field, [])))
+        # A line names its counterpart where the group's name does not (owner, 16 Dec 2026, item 42): a state's ministry or institute
+        # under Countries; a developer or organisation is the group's name already.
         groups.setdefault(group, {}).setdefault(name, []).append(
-            {"id": record["id"], "text": record.get("scope") or record.get("news") or "", "state": record["state"], "date": record.get("date") or "", "cited": cited})
+            {"id": record["id"], "with": record["counterparty"] if record["counterparty"] != name else "",
+             "text": record.get("scope") or record.get("news") or "", "state": record["state"], "date": record.get("date") or "", "cited": cited})
     out = {}
     for group, partners in groups.items():
         rows = [{"name": name, "lines": sorted(sorted(lines, key=lambda line: line["id"]), key=lambda line: line["date"], reverse=True)} for name, lines in partners.items()]
