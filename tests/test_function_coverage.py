@@ -95,6 +95,8 @@ CHECKS = {
     "a body named twice": (lambda d: cells(d)[1]["bodies"][1].update(name=cells(d)[1]["bodies"][0]["name"]), "a body is named twice"),
     "two sentences in a note": (lambda d: cells(d)[1].update(note="It advises. It also plans."), "note is one sentence"),
     "two sentences in a body's note": (lambda d: cells(d)[1]["bodies"][1].update(note="It advises. It also plans."), "'Synthetic Council' note is one sentence"),
+    "a note opening on a verb": (lambda d: cells(d)[1].update(note="Is to advise the government."), "note opens with ['Is'], not with its subject"),
+    "a body's note opening on a verb": (lambda d: cells(d)[1]["bodies"][1].update(note="Advises the government."), "'Synthetic Council' note opens with ['Advises']"),
     "bodies without sources": (lambda d: cells(d)[1].update(source_ids=[]), "a cell that names a body or has a note cites its sources"),
 }
 

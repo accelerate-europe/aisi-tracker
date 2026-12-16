@@ -4884,7 +4884,7 @@
           {
             "code": "model_testing",
             "bodies": [],
-            "note": "ACN exercises the supervisory and inspection powers that the AI Regulation provides.",
+            "note": "ACN exercises the supervisory and inspection powers that the AI Act provides.",
             "searched": "Legislative Decree 179/2026 and Law 132/2025, in full; the founding law of the AI institute AI4I (Decree-Law 73/2021, article 62-bis); searches for national AI model testing.",
             "source_ids": [
               "it-dlgs179-2026-art15"
@@ -5502,7 +5502,7 @@
                 "body_id": "related_bodies-de1e7f85821a52ce902ccb245f304536",
                 "id": "bodies-8f8ed150b3354869a571e300bdd7db0b",
                 "basis": "mandate",
-                "note": "The minister carries out the AI Regulation's article 95 tasks by issuing recommendations of best practice in using AI systems."
+                "note": "The minister carries out the AI Act's article 95 tasks by issuing recommendations of best practice in using AI systems."
               }
             ],
             "source_ids": [
@@ -6577,7 +6577,7 @@
                 "name_en": "Data Protection Authority",
                 "short": "DSB",
                 "basis": "mandate",
-                "note": "The authority says that under current law it holds the AI Regulation's market surveillance role for high-risk AI systems in areas including law enforcement."
+                "note": "The authority says that under current law it holds the AI Act's market surveillance role for high-risk AI systems in areas including law enforcement."
               }
             ],
             "source_ids": [
@@ -6661,7 +6661,7 @@
           {
             "code": "sandbox",
             "bodies": [],
-            "note": "The AI Regulation requires member states to ensure that their competent authorities establish at least one AI regulatory sandbox at national level, operational by 2 August 2027.",
+            "note": "The AI Act requires member states to ensure that their competent authorities establish at least one AI regulatory sandbox at national level, operational by 2 August 2027.",
             "searched": "The federal budget and AI strategy; searches for a national AI regulatory sandbox.",
             "source_ids": [
               "r5-eu-ai-act-article74"
@@ -7504,7 +7504,7 @@
             "code": "incident_response",
             "bodies": [],
             "source_ids": [],
-            "searched": "Law 467/2025, which designates authorities only for the AI Regulation's prohibited practices, and bill L 3 (2026-27); searches for national AI incident reporting."
+            "searched": "Law 467/2025, which designates authorities only for the AI Act's prohibited practices, and bill L 3 (2026-27); searches for national AI incident reporting."
           },
           {
             "code": "certification",
@@ -7751,7 +7751,7 @@
                 "body_id": "related_bodies-fd2bb4ba682a41a59f30034e12e41590"
               }
             ],
-            "note": "The federal government agreement says the supervisory and coordination powers under the AI Regulation will be given to the BIPT.",
+            "note": "The federal government agreement says the supervisory and coordination powers under the AI Act will be given to the BIPT.",
             "source_ids": [
               "be-vl-media-decree-2026",
               "be-coalition-agreement-2025"
@@ -7817,8 +7817,8 @@
           {
             "code": "incident_response",
             "bodies": [],
-            "note": "On 6 October 2026, a minister told the Chamber's Economy Committee that Belgium had not yet formally designated its notifying authorities and market surveillance authorities under the AI Regulation.",
-            "searched": "The federal and Flemish AI texts; the Chamber's questions and policy notes; searches for national AI incident reporting; the Flemish media decree of 16 October 2026, which designates the VRM for article 50(4) of the AI Regulation only.",
+            "note": "On 6 October 2026, a minister told the Chamber's Economy Committee that Belgium had not yet formally designated its notifying authorities and market surveillance authorities under the AI Act.",
+            "searched": "The federal and Flemish AI texts; the Chamber's questions and policy notes; searches for national AI incident reporting; the Flemish media decree of 16 October 2026, which designates the VRM for article 50(4) of the AI Act only.",
             "source_ids": [
               "be-parliament-ai-designation-oct2026"
             ]
@@ -7832,7 +7832,7 @@
           {
             "code": "sandbox",
             "bodies": [],
-            "note": "The AI Regulation requires member states to ensure that their competent authorities establish at least one AI regulatory sandbox at national level, operational by 2 August 2027.",
+            "note": "The AI Act requires member states to ensure that their competent authorities establish at least one AI regulatory sandbox at national level, operational by 2 August 2027.",
             "searched": "The federal and Flemish AI texts; the national AI strategy; searches for a national AI regulatory sandbox.",
             "source_ids": [
               "r5-eu-ai-act-article74"
@@ -8039,7 +8039,7 @@
           {
             "code": "regulatory_enforcement",
             "bodies": [],
-            "note": "Under an implementing bill the government has approved, the Czech Telecommunication Office would be the main supervisory authority and single point of contact for the AI Regulation.",
+            "note": "Under an implementing bill the government has approved, the Czech Telecommunication Office would be the main supervisory authority and single point of contact for the AI Act.",
             "searched": "The 2025 AI Act implementation plan and the 2026 bill; searches for designated market surveillance authorities.",
             "source_ids": [
               "cz-mpo-ai-council-bill-2026"

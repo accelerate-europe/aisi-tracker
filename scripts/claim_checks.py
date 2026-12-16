@@ -69,6 +69,11 @@ def coverage_codes(vocabularies: dict) -> list[str]:
     return [code for code in current_codes(vocabularies) if vocabulary[code].get("group") != UNCOVERED_GROUP]
 
 
+# Subjects a coverage note may open on besides the bodies' own names: AI Act roles named as a class ("Market surveillance
+# authorities receive ...").
+NOTE_SUBJECTS = ("Market surveillance authorities",)
+
+
 def check_coverage(record: dict, vocabularies: dict) -> list[str]:
     """One cell per code, no body twice in a cell, and the related body's own names where a cell points to one."""
     coverage = record.get("function_coverage")
@@ -82,6 +87,9 @@ def check_coverage(record: dict, vocabularies: dict) -> list[str]:
     if codes != expected:
         errors.append(f"{where}: cells are one per current function code outside {UNCOVERED_GROUP}, in vocabulary order: {expected}, not {codes}")
     related = {b["id"]: b for b in record.get("related_bodies", []) if "id" in b}
+    # A note opens with its subject, not a verb ("It is to ...", not "Is to ..."), as a claim's text does (owner, 16 Dec 2026).
+    subjects = [*NOTE_SUBJECTS, *(body.get(key, "") for cell in coverage["cells"] for body in cell["bodies"] for key in ("name", "name_en", "short")),
+                *(body.get(key, "") for body in related.values() for key in ("name", "name_en", "short"))]
     for cell in coverage["cells"]:
         at = f"{where} {cell['code']}"
         names = [body["name"] for body in cell["bodies"]]
@@ -97,10 +105,14 @@ def check_coverage(record: dict, vocabularies: dict) -> list[str]:
         note = cell.get("note", "").strip()
         if note and (not note.rstrip(CLOSERS).endswith(SENTENCE_END) or SENTENCE_BREAK.search(note)):
             errors.append(f"{at}: note is one sentence, ending with its full stop")
+        if note and not opens_with_subject(note, subjects):
+            errors.append(f"{at}: note opens with {note.split()[:1]}, not with its subject")
         for body in cell["bodies"]:
             told = body.get("note", "").strip()
             if told and (not told.rstrip(CLOSERS).endswith(SENTENCE_END) or SENTENCE_BREAK.search(told)):
                 errors.append(f"{at}: {body['name']!r} note is one sentence, ending with its full stop")
+            if told and not opens_with_subject(told, subjects):
+                errors.append(f"{at}: {body['name']!r} note opens with {told.split()[:1]}, not with its subject")
         if not cell["source_ids"] and (cell["bodies"] or note):
             errors.append(f"{at}: a cell that names a body or has a note cites its sources")
     return errors
