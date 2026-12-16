@@ -15738,6 +15738,11 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
             problem(fault)
         for fault in functions_vocabulary_faults(soup, record, data):
             problem(fault)
+        # A chip group has at least two chips; a single partner shows its line directly (owner, 16 Dec 2026, item 26).
+        for chips in soup.select("main .partner-chips"):
+            if len(chips.select(".partner-chip")) < 2:
+                heading = chips.find_previous_sibling("h3")
+                problem(f"partner group {heading.get_text(strip=True) if heading else '?'!r} renders chips for a single entry")
         # Timeline marks (owner, 16 Dec 2026, items 10 and 24): every step shows the legend mark of the status in effect after it.
         def step_mark(li):  # the one mark of a step: one wrapper holding one legend mark (or the next step's dot)
             wrappers = li.select(":scope > .step-mark")

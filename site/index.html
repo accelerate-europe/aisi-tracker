@@ -3746,8 +3746,27 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // Without the script, and in print, the chips are gone and every line shows with its name.
   var PARTNER_GROUPS = { domestic: "Domestic partners", countries: "Countries", networks: "International networks", developers: "AI developers", others: "Other organisations" };
   var NETWORK = "intl-network";
+  // A group of one, or of entries whose one line each is short, shows its lines directly, with no chips (owner, 16 Dec 2026,
+  // item 26); a short line follows its name on one line, as a fragment after the colon.
+  var SHORT_LINE = 40;
   function partnerGroup(key, items, cite) {
     var nodes = [el("h3", null, PARTNER_GROUPS[key])], chips = el("div", "partner-chips"), lines = el("div", "partner-lines");
+    function short(item) { return item.lines.length === 1 && item.lines[0].text.length <= SHORT_LINE; }
+    if (items.length === 1 || items.every(short)) {
+      lines.classList.add("direct");
+      items.forEach(function (item) {
+        var line = el("div", "partner-line"), name = el("span", "partner-name", item.full || item.name);
+        if (short(item)) {
+          var row = item.lines[0], p = el("p", "running-text"); p.appendChild(name); p.appendChild(document.createTextNode(": "));
+          p.appendChild(qualified(prose(row.text.replace(/^[A-Z](?=[a-z])/, function (c) { return c.toLowerCase(); })), [row.mark || null])); citeTarget(p).appendChild(cite(row.cited)); line.appendChild(p);
+        } else {
+          line.appendChild(el("p", "partner-name", item.full || item.name));
+          item.lines.forEach(function (row) { var p = el("p", "running-text"); p.appendChild(qualified(prose(row.text), [row.mark || null])); citeTarget(p).appendChild(cite(row.cited)); line.appendChild(p); });
+        }
+        lines.appendChild(line);
+      });
+      nodes.push(lines); return nodes;
+    }
     items.forEach(function (item, n) {
       var line = el("div", "partner-line"), chip = el("button", "btn partner-chip", item.name); line.id = "partner-" + key + "-" + (n + 1);
       chip.type = "button"; chip.setAttribute("aria-expanded", "false"); chip.setAttribute("aria-controls", line.id); chips.appendChild(chip);

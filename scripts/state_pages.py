@@ -102,7 +102,7 @@ table.eu-compare .fn-mark { margin-inline-end: var(--sp-1); vertical-align: base
 .state-page .partner-line { display: flex; flex-direction: column; gap: var(--sp-1); }
 .state-page .partner-line + .partner-line { margin-top: var(--sp-3); }
 .state-page .partner-name { font-weight: var(--weight-emphasis); }
-:root[data-js] .state-page .partner-line:not(.open) { display: none; } /* a chip opens its line; without the script every line shows and no chip does */
+:root[data-js] .state-page .partner-lines:not(.direct) > .partner-line:not(.open) { display: none; } /* a chip opens its line; without the script every line shows and no chip does; a group without chips shows its lines */
 :root[data-js] .state-page .partner-line.open { margin-top: var(--sp-3); }
 :root:not([data-js]) .state-page .partner-chips { display: none; }
 .state-page .fund-detail-body { padding-top: 0; }
@@ -141,7 +141,7 @@ table.eu-compare .fn-mark { margin-inline-end: var(--sp-1); vertical-align: base
 @media print {
   .state-page .secnav, .state-page .theme-toggle, .state-page .state-nav, .state-page .state-actions { display: none !important; }
   .state-page .partner-chips { display: none; }
-  :root[data-js] .state-page .partner-line:not(.open) { display: flex; }
+  :root[data-js] .state-page .partner-lines:not(.direct) > .partner-line:not(.open) { display: flex; }
   .state-page details::details-content { content-visibility: visible; display: contents; }
   .state-page .card .row { break-inside: avoid; }
 }
