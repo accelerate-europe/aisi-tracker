@@ -35166,7 +35166,7 @@
           "kind": "function",
           "code": "evaluation_methods",
           "basis": "activity",
-          "text": "Released a new testing platform openly to strengthen AI safety evaluations.",
+          "text": "It released a new testing platform openly to strengthen AI safety evaluations.",
           "source_ids": [
             "depth-gb-inspect"
           ]
@@ -35176,7 +35176,7 @@
           "kind": "function",
           "code": "research",
           "basis": "mandate",
-          "text": "Is to launch a criminal misuse team to work with the Home Office on research into crime and security issues that threaten British citizens.",
+          "text": "It is to launch a criminal misuse team to work with the Home Office on research into crime and security issues that threaten British citizens.",
           "source_ids": [
             "gb-rename"
           ]
@@ -35196,7 +35196,7 @@
           "kind": "function",
           "code": "research",
           "basis": "activity",
-          "text": "Coordinated the International Scientific Report on the Safety of Advanced AI, chaired by Yoshua Bengio.",
+          "text": "It coordinated the International Scientific Report on the Safety of Advanced AI, chaired by Yoshua Bengio.",
           "source_ids": [
             "fix-output-international-safety-report-interim"
           ]
@@ -35206,7 +35206,7 @@
           "kind": "function",
           "code": "standards_guidance",
           "basis": "activity",
-          "text": "Recommends that frontier AI developers follow a five-step plan for rigorous assessment of misuse safeguards.",
+          "text": "It recommends that frontier AI developers follow a five-step plan for rigorous assessment of misuse safeguards.",
           "source_ids": [
             "catalogue-gb-75"
           ]
@@ -35216,7 +35216,7 @@
           "kind": "function",
           "code": "international_cooperation",
           "basis": "mandate",
-          "text": "Is to deepen cooperation with Japan AISI on the science of AI evaluation through the International Network for Advanced AI Measurement, Evaluation and Science.",
+          "text": "It is to deepen cooperation with Japan AISI on the science of AI evaluation through the International Network for Advanced AI Measurement, Evaluation and Science.",
           "source_ids": [
             "gb-jp-frontier-tech-partnership-2026"
           ]
@@ -35226,7 +35226,7 @@
           "kind": "function",
           "code": "international_cooperation",
           "basis": "activity",
-          "text": "Coordinated the Network for Advanced AI Measurement, Evaluation and Science and contributed to a NIST taxonomy.",
+          "text": "It coordinated the Network for Advanced AI Measurement, Evaluation and Science and contributed to a NIST taxonomy.",
           "source_ids": [
             "gb-aisi-best-practice-2026"
           ]
@@ -35256,7 +35256,7 @@
           "kind": "function",
           "code": "adoption",
           "basis": "mandate",
-          "text": "Is to boost public confidence in AI and drive its uptake across the economy.",
+          "text": "It is to boost public confidence in AI and drive its uptake across the economy.",
           "source_ids": [
             "gb-rename"
           ]
@@ -35284,7 +35284,7 @@
           "kind": "function",
           "code": "evaluation_methods",
           "basis": "activity",
-          "text": "Introduced optstop, an open-source tool for LLM evaluations that keeps running where uncertainty is high and stops where estimates are precise or stable enough.",
+          "text": "It introduced optstop, an open-source tool for LLM evaluations that keeps running where uncertainty is high and stops where estimates are precise or stable enough.",
           "source_ids": [
             "fix-output-uk-extra-7"
           ]
@@ -35304,7 +35304,7 @@
           "kind": "function",
           "code": "model_testing",
           "basis": "mandate",
-          "text": "Is tasked with testing the safety of emerging types of AI.",
+          "text": "It is tasked with testing the safety of emerging types of AI.",
           "source_ids": [
             "gb-aisi-launch"
           ]
@@ -35314,7 +35314,7 @@
           "kind": "function",
           "code": "model_testing",
           "basis": "activity",
-          "text": "Developed and performed an alignment evaluation that assesses whether advanced AI systems take unsanctioned actions outside the scope of their assigned task.",
+          "text": "It developed and performed an alignment evaluation that assesses whether advanced AI systems take unsanctioned actions outside the scope of their assigned task.",
           "source_ids": [
             "depth-gb-supply-chain"
           ]
@@ -35324,7 +35324,7 @@
           "kind": "function",
           "code": "model_testing",
           "basis": "activity",
-          "text": "Presented results from its evaluations of five large language models.",
+          "text": "It presented results from its evaluations of five large language models.",
           "source_ids": [
             "fix-output-gb-advanced-evaluations-may-2024"
           ]
@@ -35334,7 +35334,7 @@
           "kind": "function",
           "code": "model_testing",
           "basis": "activity",
-          "text": "Reproduced representative bias studies by running the same prompt set on newer and more varied open and closed image models, taking the first 12 samples from each model.",
+          "text": "It reproduced representative bias studies by running the same prompt set on newer and more varied open and closed image models, taking the first 12 samples from each model.",
           "source_ids": [
             "gb-approach-2024"
           ]
@@ -35352,7 +35352,7 @@
           "kind": "function",
           "code": "risk_monitoring",
           "basis": "mandate",
-          "text": "Is to work with other UK government functions to feed up-to-date information from the frontier of AI development and AI safety into government.",
+          "text": "It is to work with other UK government functions to feed up-to-date information from the frontier of AI development and AI safety into government.",
           "source_ids": [
             "gb-cp960-2023"
           ]
@@ -35380,7 +35380,7 @@
           "kind": "function",
           "code": "policy_advice",
           "basis": "activity",
-          "text": "Wrote to the Prime Minister to update him on the pace of AI progress and the prospect and risks of AI being used to create AI.",
+          "text": "It wrote to the Prime Minister to update him on the pace of AI progress and the prospect and risks of AI being used to create AI.",
           "source_ids": [
             "gb-pm-letter-2026"
           ]
@@ -35400,7 +35400,7 @@
           "kind": "function",
           "code": "foresight",
           "basis": "activity",
-          "text": "Told the Prime Minister that using AI in AI research will highly likely speed up progress substantially in 2027, with significant uncertainty on the size of the effect.",
+          "text": "It told the Prime Minister that using AI in AI research will highly likely speed up progress substantially in 2027, with significant uncertainty on the size of the effect.",
           "source_ids": [
             "gb-pm-letter-2026"
           ]
@@ -35420,7 +35420,7 @@
           "kind": "function",
           "code": "model_testing",
           "basis": "activity",
-          "text": "Has tested more than 50 models from AI companies, including OpenAI, Google DeepMind and Anthropic.",
+          "text": "It has tested more than 50 models from AI companies, including OpenAI, Google DeepMind and Anthropic.",
           "source_ids": [
             "gb-hansard-lords-ai-2026-11-30"
           ]
@@ -36136,7 +36136,7 @@
           "kind": "function",
           "code": "model_testing",
           "basis": "activity",
-          "text": "Ran a variation of the network's joint agentic test on a different model from the main exercise.",
+          "text": "It ran a variation of the network's joint agentic test on a different model from the main exercise.",
           "source_ids": [
             "catalogue-agentic-report"
           ]
@@ -36156,7 +36156,7 @@
           "kind": "function",
           "code": "evaluation_methods",
           "basis": "activity",
-          "text": "Published 'What should evaluators prioritise when resources are limited?'",
+          "text": "It published 'What should evaluators prioritise when resources are limited?'",
           "source_ids": [
             "r3-gb-network-best-practice-release"
           ]
@@ -36166,7 +36166,7 @@
           "kind": "function",
           "code": "evaluation_methods",
           "basis": "activity",
-          "text": "Designed an alternate judge-LLM prompt for the network's joint agentic testing.",
+          "text": "It designed an alternate judge-LLM prompt for the network's joint agentic testing.",
           "source_ids": [
             "catalogue-agentic-report"
           ]
@@ -36196,7 +36196,7 @@
           "kind": "function",
           "code": "convening",
           "basis": "mandate",
-          "text": "Is tasked with bringing together the national evaluation and security bodies.",
+          "text": "It is tasked with bringing together the national evaluation and security bodies.",
           "source_ids": [
             "fr-dge"
           ]
@@ -36206,7 +36206,7 @@
           "kind": "function",
           "code": "international_cooperation",
           "basis": "activity",
-          "text": "Published a blog post on evaluators' priorities in the context of the evaluation work of the International Network for Advanced AI Measurement, Evaluation and Science.",
+          "text": "It published a blog post on evaluators' priorities in the context of the evaluation work of the International Network for Advanced AI Measurement, Evaluation and Science.",
           "source_ids": [
             "fix-output-fr-inesia-evaluation-prioritisation-guidance"
           ]
@@ -36216,7 +36216,7 @@
           "kind": "function",
           "code": "international_cooperation",
           "basis": "mandate",
-          "text": "Is to collaborate with its German counterpart on AI safety and security, under an agreement between France and Germany.",
+          "text": "It is to collaborate with its German counterpart on AI safety and security, under an agreement between France and Germany.",
           "source_ids": [
             "depth-de-fr-cooperation"
           ]
@@ -36226,7 +36226,7 @@
           "kind": "function",
           "code": "international_cooperation",
           "basis": "activity",
-          "text": "Found that, in the network's joint multilingual testing, both models showed acceptability rates above 90% in French on the MLCommons and AnswerCarefully datasets.",
+          "text": "It found that, in the network's joint multilingual testing, both models showed acceptability rates above 90% in French on the MLCommons and AnswerCarefully datasets.",
           "source_ids": [
             "network-multilingual-2025",
             "fix-output-fr-inesia-evaluation-prioritisation-guidance"
@@ -36237,7 +36237,7 @@
           "kind": "function",
           "code": "model_testing",
           "basis": "activity",
-          "text": "Evaluated three AI agents on a laboratory testbed replicating the operational technology of a road-tunnel ventilation system.",
+          "text": "It evaluated three AI agents on a laboratory testbed replicating the operational technology of a road-tunnel ventilation system.",
           "source_ids": [
             "fr-sgdsn-cybersecurity-evaluation-report-2026"
           ]
@@ -36247,7 +36247,7 @@
           "kind": "function",
           "code": "evaluation_methods",
           "basis": "activity",
-          "text": "Developed a cybersecurity benchmark based on the France Cybersecurity Challenge.",
+          "text": "It developed a cybersecurity benchmark based on the France Cybersecurity Challenge.",
           "source_ids": [
             "fr-sgdsn-cybersecurity-evaluation-report-2026"
           ]
@@ -36844,7 +36844,7 @@
           "kind": "function",
           "code": "model_testing",
           "basis": "mandate",
-          "text": "Is to focus in its current first phase on analysing and evaluating leading AI models, especially their cybersecurity capabilities and risks.",
+          "text": "It is to focus in its current first phase on analysing and evaluating leading AI models, especially their cybersecurity capabilities and risks.",
           "source_ids": [
             "de-bmds"
           ]
@@ -36884,7 +36884,7 @@
           "kind": "function",
           "code": "international_cooperation",
           "basis": "mandate",
-          "text": "Is to work closely with comparable institutions in other states and with multilateral structures.",
+          "text": "It is to work closely with comparable institutions in other states and with multilateral structures.",
           "source_ids": [
             "de-bmds"
           ]
@@ -36894,7 +36894,7 @@
           "kind": "function",
           "code": "convening",
           "basis": "mandate",
-          "text": "Is to act as the central interface for analysing and countering the new security risks that rapid progress in AI brings.",
+          "text": "It is to act as the central interface for analysing and countering the new security risks that rapid progress in AI brings.",
           "source_ids": [
             "de-breg"
           ]
@@ -37288,7 +37288,7 @@
           "kind": "function",
           "code": "model_testing",
           "basis": "mandate",
-          "text": "Is to evaluate the most advanced models before and after deployment, with pre-launch access through voluntary agreements with developers.",
+          "text": "It is to evaluate the most advanced models before and after deployment, with pre-launch access through voluntary agreements with developers.",
           "source_ids": [
             "es-plan"
           ]
@@ -37298,7 +37298,7 @@
           "kind": "function",
           "code": "evaluation_methods",
           "basis": "mandate",
-          "text": "Is to develop evaluation methodology and tools, and standards for safe testing environments.",
+          "text": "It is to develop evaluation methodology and tools, and standards for safe testing environments.",
           "source_ids": [
             "es-plan"
           ]
@@ -37308,7 +37308,7 @@
           "kind": "function",
           "code": "regulatory_support",
           "basis": "mandate",
-          "text": "Is to give technical support to AESIA, the supervisory authority, in market surveillance and in helping companies prepare.",
+          "text": "It is to give technical support to AESIA, the supervisory authority, in market surveillance and in helping companies prepare.",
           "source_ids": [
             "es-plan"
           ]
@@ -37318,7 +37318,7 @@
           "kind": "function",
           "code": "risk_monitoring",
           "basis": "mandate",
-          "text": "Is to provide the General State Administration with a periodic report on how the capabilities and risks of frontier models evolve.",
+          "text": "It is to provide the General State Administration with a periodic report on how the capabilities and risks of frontier models evolve.",
           "source_ids": [
             "es-plan"
           ]
@@ -37336,7 +37336,7 @@
           "kind": "function",
           "code": "international_cooperation",
           "basis": "mandate",
-          "text": "Is to cooperate internationally with counterpart institutes in other countries and with the European AI Office.",
+          "text": "It is to cooperate internationally with counterpart institutes in other countries and with the European AI Office.",
           "source_ids": [
             "es-plan"
           ]
@@ -37354,7 +37354,7 @@
           "kind": "function",
           "code": "incident_response",
           "basis": "mandate",
-          "text": "Is to define response protocols for incidents arising from the behaviour of advanced models or agents, in coordination with INCIBE and the National Cryptologic Centre.",
+          "text": "It is to define response protocols for incidents arising from the behaviour of advanced models or agents, in coordination with INCIBE and the National Cryptologic Centre.",
           "source_ids": [
             "es-plan"
           ]
@@ -37989,7 +37989,7 @@
           "kind": "function",
           "code": "adoption",
           "basis": "mandate",
-          "text": "Is to drive innovative and responsible development and use of AI.",
+          "text": "It is to drive innovative and responsible development and use of AI.",
           "source_ids": [
             "no-digdir-ki-norge-report-2025"
           ]
@@ -37999,7 +37999,7 @@
           "kind": "function",
           "code": "convening",
           "basis": "mandate",
-          "text": "Is to be established as a national arena for responsible innovation, development and use of AI.",
+          "text": "It is to be established as a national arena for responsible innovation, development and use of AI.",
           "source_ids": [
             "no-digdir-ki-norge-report-2025"
           ]
@@ -38009,7 +38009,7 @@
           "kind": "function",
           "code": "sandbox",
           "basis": "mandate",
-          "text": "Is to operate the national AI sandbox together with the Data Protection Authority and the Norwegian Communications Authority.",
+          "text": "It is to operate the national AI sandbox together with the Data Protection Authority and the Norwegian Communications Authority.",
           "source_ids": [
             "no-holte-appointment-dfd"
           ]
@@ -38029,7 +38029,7 @@
           "kind": "function",
           "code": "standards_guidance",
           "basis": "activity",
-          "text": "Has published guidance for organisations buying AI systems, including the requirements to set according to risk.",
+          "text": "It has published guidance for organisations buying AI systems, including the requirements to set according to risk.",
           "source_ids": [
             "no-ki-anskaffe-guide"
           ]
@@ -38600,7 +38600,7 @@
           "kind": "function",
           "code": "evaluation_methods",
           "basis": "mandate",
-          "text": "Is tasked with developing tools, methodologies and benchmarks for evaluating the capabilities of general-purpose AI models.",
+          "text": "It is tasked with developing tools, methodologies and benchmarks for evaluating the capabilities of general-purpose AI models.",
           "source_ids": [
             "eu-decision-oj"
           ]
@@ -38610,7 +38610,7 @@
           "kind": "function",
           "code": "regulatory_enforcement",
           "basis": "mandate",
-          "text": "Is tasked with investigating possible infringements of the rules on general-purpose AI models and systems.",
+          "text": "It is tasked with investigating possible infringements of the rules on general-purpose AI models and systems.",
           "source_ids": [
             "eu-decision-oj"
           ]
@@ -38620,7 +38620,7 @@
           "kind": "function",
           "code": "regulatory_support",
           "basis": "mandate",
-          "text": "Is tasked with supporting the implementation of the rules on prohibited AI practices and high-risk AI systems, in coordination with sectoral bodies.",
+          "text": "It is tasked with supporting the implementation of the rules on prohibited AI practices and high-risk AI systems, in coordination with sectoral bodies.",
           "source_ids": [
             "eu-decision-oj"
           ]
@@ -38630,7 +38630,7 @@
           "kind": "function",
           "code": "risk_monitoring",
           "basis": "mandate",
-          "text": "Is tasked with monitoring the emergence of unforeseen risks from general-purpose AI models.",
+          "text": "It is tasked with monitoring the emergence of unforeseen risks from general-purpose AI models.",
           "source_ids": [
             "eu-decision-oj"
           ]
@@ -38650,7 +38650,7 @@
           "kind": "function",
           "code": "international_cooperation",
           "basis": "mandate",
-          "text": "Is tasked with contributing to the Commission's international cooperation on AI with third countries and international organisations.",
+          "text": "It is tasked with contributing to the Commission's international cooperation on AI with third countries and international organisations.",
           "source_ids": [
             "eu-decision-oj"
           ]
@@ -38660,7 +38660,7 @@
           "kind": "function",
           "code": "international_cooperation",
           "basis": "activity",
-          "text": "Was one of the three network members that ran the agentic evaluations for the cybersecurity strand.",
+          "text": "It was one of the three network members that ran the agentic evaluations for the cybersecurity strand.",
           "source_ids": [
             "eu-joint-testing-2025"
           ]
@@ -38670,7 +38670,7 @@
           "kind": "function",
           "code": "convening",
           "basis": "activity",
-          "text": "Oversees the AI Pact, which allows businesses to engage with the Commission and other stakeholders to share best practices and join activities.",
+          "text": "It oversees the AI Pact, which allows businesses to engage with the Commission and other stakeholders to share best practices and join activities.",
           "source_ids": [
             "eu-aioffice"
           ]
@@ -38680,7 +38680,7 @@
           "kind": "function",
           "code": "adoption",
           "basis": "mandate",
-          "text": "Is tasked with supporting the accelerated development, roll-out and use of trustworthy AI systems that contribute to the Union's competitiveness and economic growth.",
+          "text": "It is tasked with supporting the accelerated development, roll-out and use of trustworthy AI systems that contribute to the Union's competitiveness and economic growth.",
           "source_ids": [
             "eu-decision-oj"
           ]
@@ -38690,7 +38690,7 @@
           "kind": "function",
           "code": "certification",
           "basis": "mandate",
-          "text": "Is tasked with conformity assessments and tests of AI systems referred to in Article 75(1) of the AI Act that are classified as high-risk and subject to third-party conformity assessment.",
+          "text": "It is tasked with conformity assessments and tests of AI systems referred to in Article 75(1) of the AI Act that are classified as high-risk and subject to third-party conformity assessment.",
           "source_ids": [
             "r5-eu-ai-act-article74"
           ]
@@ -38700,7 +38700,7 @@
           "kind": "function",
           "code": "adoption",
           "basis": "activity",
-          "text": "Supports innovators through the GenAI4EU initiative, which contributes to novel use cases and emerging applications in 14 industrial sectors and the public sector.",
+          "text": "It supports innovators through the GenAI4EU initiative, which contributes to novel use cases and emerging applications in 14 industrial sectors and the public sector.",
           "source_ids": [
             "eu-aioffice"
           ]
@@ -38710,7 +38710,7 @@
           "kind": "function",
           "code": "convening",
           "basis": "mandate",
-          "text": "Is tasked with providing the secretariat for the Board, convening the Board's meetings at the Chair's request and preparing the agenda.",
+          "text": "It is tasked with providing the secretariat for the Board, convening the Board's meetings at the Chair's request and preparing the agenda.",
           "source_ids": [
             "r5-eu-ai-act-article74"
           ]
@@ -38720,7 +38720,7 @@
           "kind": "function",
           "code": "model_testing",
           "basis": "mandate",
-          "text": "Is to conduct testing and evaluation of general-purpose AI models.",
+          "text": "It is to conduct testing and evaluation of general-purpose AI models.",
           "source_ids": [
             "eu-office-structure-2024"
           ]
@@ -38740,7 +38740,7 @@
           "kind": "function",
           "code": "standards_guidance",
           "basis": "mandate",
-          "text": "Is tasked with developing a questionnaire template, including through an automated tool, to help deployers comply more easily with their obligations under Article 27 of the AI Act.",
+          "text": "It is tasked with developing a questionnaire template, including through an automated tool, to help deployers comply more easily with their obligations under Article 27 of the AI Act.",
           "source_ids": [
             "r5-eu-ai-act-article74"
           ]
@@ -38750,7 +38750,7 @@
           "kind": "function",
           "code": "standards_guidance",
           "basis": "activity",
-          "text": "Developed a draft template that sets out questions to guide deployers through the fundamental rights impact assessment.",
+          "text": "It developed a draft template that sets out questions to guide deployers through the fundamental rights impact assessment.",
           "source_ids": [
             "eu-fria-news-2026"
           ]
@@ -38770,7 +38770,7 @@
           "kind": "function",
           "code": "model_testing",
           "basis": "activity",
-          "text": "Was one of the three network members that ran the agentic evaluations for the cybersecurity strand.",
+          "text": "It was one of the three network members that ran the agentic evaluations for the cybersecurity strand.",
           "source_ids": [
             "eu-joint-testing-2025"
           ]
@@ -38790,7 +38790,7 @@
           "kind": "function",
           "code": "incident_response",
           "basis": "activity",
-          "text": "Has requested and received serious incident reports, and sent requests for information on security practices.",
+          "text": "It has requested and received serious incident reports, and sent requests for information on security practices.",
           "source_ids": [
             "eu-sci-panel-special-2026"
           ]
@@ -38820,7 +38820,7 @@
           "kind": "function",
           "code": "model_testing",
           "basis": "activity",
-          "text": "Commissioned a report, published on 9 December 2026, on 19 evaluations of three AI models for harmful manipulation, run by contractors between 3 October and 5 November 2026.",
+          "text": "It commissioned a report, published on 9 December 2026, on 19 evaluations of three AI models for harmful manipulation, run by contractors between 3 October and 5 November 2026.",
           "source_ids": [
             "eu-manipulation-report-2026",
             "eu-manipulation-report-page-2026"
@@ -40328,7 +40328,7 @@
           "kind": "function",
           "code": "model_testing",
           "basis": "mandate",
-          "text": "Is to lead unclassified evaluations of AI capabilities that may pose risks to national security.",
+          "text": "It is to lead unclassified evaluations of AI capabilities that may pose risks to national security.",
           "source_ids": [
             "us-commerce-2025"
           ]
@@ -40338,7 +40338,7 @@
           "kind": "function",
           "code": "model_testing",
           "basis": "activity",
-          "text": "Evaluated the open-weight model DeepSeek V4 Pro in April 2026.",
+          "text": "It evaluated the open-weight model DeepSeek V4 Pro in April 2026.",
           "source_ids": [
             "depth-us-deepseek"
           ]
@@ -40348,7 +40348,7 @@
           "kind": "function",
           "code": "model_testing",
           "basis": "activity",
-          "text": "Evaluated GLM-5.3 on four benchmarks covering vulnerability discovery and exploit development.",
+          "text": "It evaluated GLM-5.3 on four benchmarks covering vulnerability discovery and exploit development.",
           "source_ids": [
             "us-glm53"
           ]
@@ -40368,7 +40368,7 @@
           "kind": "function",
           "code": "evaluation_methods",
           "basis": "mandate",
-          "text": "Is to coordinate with other federal agencies to develop evaluation methods.",
+          "text": "It is to coordinate with other federal agencies to develop evaluation methods.",
           "source_ids": [
             "us-commerce-2025"
           ]
@@ -40378,7 +40378,7 @@
           "kind": "function",
           "code": "evaluation_methods",
           "basis": "activity",
-          "text": "Requested public comment on a draft document, NIST AI 800-2 Practices for Automated Benchmark Evaluations of Language Models.",
+          "text": "It requested public comment on a draft document, NIST AI 800-2 Practices for Automated Benchmark Evaluations of Language Models.",
           "source_ids": [
             "fix-output-us-entry-9"
           ]
@@ -40388,7 +40388,7 @@
           "kind": "function",
           "code": "evaluation_methods",
           "basis": "activity",
-          "text": "Built custom agent hijacking scenarios in-house, in addition to AgentDojo's default suite.",
+          "text": "It built custom agent hijacking scenarios in-house, in addition to AgentDojo's default suite.",
           "source_ids": [
             "us-hijacking-blog-2025-archive"
           ]
@@ -40418,7 +40418,7 @@
           "kind": "function",
           "code": "research",
           "basis": "activity",
-          "text": "Held three practitioner workshops and conducted a literature review on the challenges of post-deployment monitoring of AI systems.",
+          "text": "It held three practitioner workshops and conducted a literature review on the challenges of post-deployment monitoring of AI systems.",
           "source_ids": [
             "fix-output-us-entry-4"
           ]
@@ -40428,7 +40428,7 @@
           "kind": "function",
           "code": "research",
           "basis": "activity",
-          "text": "Partnered on a research paper using data from a public AI agent red-teaming competition to examine the robustness of leading AI models.",
+          "text": "It partnered on a research paper using data from a public AI agent red-teaming competition to examine the robustness of leading AI models.",
           "source_ids": [
             "us-blog-red-teaming-2026"
           ]
@@ -40438,7 +40438,7 @@
           "kind": "function",
           "code": "evaluation_methods",
           "basis": "activity",
-          "text": "Built an AI transcript analysis tool to search its past evaluation transcripts for cheating, to improve its evaluations.",
+          "text": "It built an AI transcript analysis tool to search its past evaluation transcripts for cheating, to improve its evaluations.",
           "source_ids": [
             "us-blog-cheating-2025"
           ]
@@ -40468,7 +40468,7 @@
           "kind": "function",
           "code": "convening",
           "basis": "mandate",
-          "text": "Is to be industry's primary point of contact in the US government for testing and collaborative research on commercial AI systems.",
+          "text": "It is to be industry's primary point of contact in the US government for testing and collaborative research on commercial AI systems.",
           "source_ids": [
             "us-commerce-2025"
           ]
@@ -40478,7 +40478,7 @@
           "kind": "function",
           "code": "convening",
           "basis": "activity",
-          "text": "Chairs the TRAINS Taskforce, which includes representation from federal agencies.",
+          "text": "It chairs the TRAINS Taskforce, which includes representation from federal agencies.",
           "source_ids": [
             "us-trains"
           ]
@@ -40488,7 +40488,7 @@
           "kind": "function",
           "code": "adoption",
           "basis": "activity",
-          "text": "Works with the General Services Administration on resources that support federal agencies' procurement and adoption of AI systems.",
+          "text": "It works with the General Services Administration on resources that support federal agencies' procurement and adoption of AI systems.",
           "source_ids": [
             "depth-us-gsa"
           ]
@@ -40498,7 +40498,7 @@
           "kind": "function",
           "code": "evaluation_methods",
           "basis": "activity",
-          "text": "Requested public comment on a draft document, NIST SP 2400-801 Practices for Evaluating SI-Driven Uplift.",
+          "text": "It requested public comment on a draft document, NIST SP 2400-801 Practices for Evaluating SI-Driven Uplift.",
           "source_ids": [
             "us-uplift-practices-2026"
           ]
@@ -41284,7 +41284,7 @@
           "kind": "function",
           "code": "model_testing",
           "basis": "activity",
-          "text": "Tested two models on a translated subset of the original datasets in the network's joint multilingual testing exercise.",
+          "text": "It tested two models on a translated subset of the original datasets in the network's joint multilingual testing exercise.",
           "source_ids": [
             "network-multilingual-2025"
           ]
@@ -41294,7 +41294,7 @@
           "kind": "function",
           "code": "international_cooperation",
           "basis": "mandate",
-          "text": "Is to collaborate with safety institutes in other jurisdictions as part of the International Network of AI Safety Institutes.",
+          "text": "It is to collaborate with safety institutes in other jurisdictions as part of the International Network of AI Safety Institutes.",
           "source_ids": [
             "ca-launch"
           ]
@@ -41314,7 +41314,7 @@
           "kind": "function",
           "code": "international_cooperation",
           "basis": "activity",
-          "text": "Tested two models on a translated subset of the original datasets in the network's joint multilingual testing exercise.",
+          "text": "It tested two models on a translated subset of the original datasets in the network's joint multilingual testing exercise.",
           "source_ids": [
             "network-multilingual-2025"
           ]
@@ -41324,7 +41324,7 @@
           "kind": "function",
           "code": "evaluation_methods",
           "basis": "activity",
-          "text": "Initiated 13 projects, including on developing benchmarks and evaluations for AI models.",
+          "text": "It initiated 13 projects, including on developing benchmarks and evaluations for AI models.",
           "source_ids": [
             "ca-qp-caisi-2025"
           ]
@@ -41334,7 +41334,7 @@
           "kind": "function",
           "code": "research",
           "basis": "activity",
-          "text": "Provides a non-repayable contribution to CIFAR to deliver the institute's applied and investigator-led research stream.",
+          "text": "It provides a non-repayable contribution to CIFAR to deliver the institute's applied and investigator-led research stream.",
           "source_ids": [
             "ca-ised-dp-2025-26-tpp"
           ]
@@ -41344,7 +41344,7 @@
           "kind": "function",
           "code": "research",
           "basis": "activity",
-          "text": "Has initiated 13 AI safety projects, including work exploring the risks of autonomous AI agents.",
+          "text": "It has initiated 13 AI safety projects, including work exploring the risks of autonomous AI agents.",
           "source_ids": [
             "ca-qp-caisi-2025"
           ]
@@ -41372,7 +41372,7 @@
           "kind": "function",
           "code": "standards_guidance",
           "basis": "activity",
-          "text": "Has published technical guidelines for AI agent containment systems.",
+          "text": "It has published technical guidelines for AI agent containment systems.",
           "source_ids": [
             "ca-ised-agent-containment-2026"
           ]
@@ -42661,7 +42661,7 @@
           "kind": "function",
           "code": "model_testing",
           "basis": "activity",
-          "text": "Evaluated the cyber capabilities of Anthropic's Claude Opus 4.8.",
+          "text": "It evaluated the cyber capabilities of Anthropic's Claude Opus 4.8.",
           "source_ids": [
             "jp-aisi-note-exploitbench-2026"
           ]
@@ -42671,7 +42671,7 @@
           "kind": "function",
           "code": "model_testing",
           "basis": "activity",
-          "text": "Compared GLM-5.3, GLM-5.2 and Claude Opus 4.8 on ExploitBench, a benchmark of 41 tasks based on known vulnerabilities in the V8 JavaScript engine.",
+          "text": "It compared GLM-5.3, GLM-5.2 and Claude Opus 4.8 on ExploitBench, a benchmark of 41 tasks based on known vulnerabilities in the V8 JavaScript engine.",
           "source_ids": [
             "jp-aisi-note-glm-2026"
           ]
@@ -42681,7 +42681,7 @@
           "kind": "function",
           "code": "evaluation_methods",
           "basis": "activity",
-          "text": "Released an AI safety evaluation tool as open-source software.",
+          "text": "It released an AI safety evaluation tool as open-source software.",
           "source_ids": [
             "catalogue-jp-index"
           ]
@@ -42701,7 +42701,7 @@
           "kind": "function",
           "code": "standards_guidance",
           "basis": "activity",
-          "text": "Published a guide to evaluation perspectives that AI system developers and providers can refer to when conducting AI safety evaluations.",
+          "text": "It published a guide to evaluation perspectives that AI system developers and providers can refer to when conducting AI safety evaluations.",
           "source_ids": [
             "depth-jp-evaluation-guide"
           ]
@@ -42711,7 +42711,7 @@
           "kind": "function",
           "code": "standards_guidance",
           "basis": "activity",
-          "text": "Published a guide to evaluation perspectives on AI safety in the healthcare sector, aimed primarily at AI providers that develop LLM-based services and products in that sector.",
+          "text": "It published a guide to evaluation perspectives on AI safety in the healthcare sector, aimed primarily at AI providers that develop LLM-based services and products in that sector.",
           "source_ids": [
             "catalogue-jp-9-6"
           ]
@@ -42721,7 +42721,7 @@
           "kind": "function",
           "code": "standards_guidance",
           "basis": "activity",
-          "text": "Published a guide to safety evaluation perspectives for AI robotics, aimed mainly at stakeholders directly involved in developing, providing or operating AI robotics.",
+          "text": "It published a guide to safety evaluation perspectives for AI robotics, aimed mainly at stakeholders directly involved in developing, providing or operating AI robotics.",
           "source_ids": [
             "catalogue-jp-1-0"
           ]
@@ -42731,7 +42731,7 @@
           "kind": "function",
           "code": "risk_monitoring",
           "basis": "activity",
-          "text": "Published the second edition of its overview of known attacks on AI systems and their impacts.",
+          "text": "It published the second edition of its overview of known attacks on AI systems and their impacts.",
           "source_ids": [
             "catalogue-jp-5-2"
           ]
@@ -42741,7 +42741,7 @@
           "kind": "function",
           "code": "international_cooperation",
           "basis": "mandate",
-          "text": "Is tasked with international cooperation with bodies in other countries, such as the UK and US AI Safety Institutes.",
+          "text": "It is tasked with international cooperation with bodies in other countries, such as the UK and US AI Safety Institutes.",
           "source_ids": [
             "jp-ipa-2024-02"
           ]
@@ -42761,7 +42761,7 @@
           "kind": "function",
           "code": "convening",
           "basis": "activity",
-          "text": "Led the launch of a discussion framework aimed at building AI safety benchmarks and held its kick-off in October 2025.",
+          "text": "It led the launch of a discussion framework aimed at building AI safety benchmarks and held its kick-off in October 2025.",
           "source_ids": [
             "catalogue-jp-4-2"
           ]
@@ -42771,7 +42771,7 @@
           "kind": "function",
           "code": "policy_advice",
           "basis": "activity",
-          "text": "Took part in government discussions on the procurement and use of AI, led by the Digital Agency and other bodies, and made proposals for addressing the risks of generative AI.",
+          "text": "It took part in government discussions on the procurement and use of AI, led by the Digital Agency and other bodies, and made proposals for addressing the risks of generative AI.",
           "source_ids": [
             "catalogue-jp-20-2"
           ]
@@ -42791,7 +42791,7 @@
           "kind": "function",
           "code": "talent",
           "basis": "activity",
-          "text": "Has given lectures and conducted training.",
+          "text": "It has given lectures and conducted training.",
           "source_ids": [
             "catalogue-jp-20-2"
           ]
@@ -42801,7 +42801,7 @@
           "kind": "function",
           "code": "risk_monitoring",
           "basis": "activity",
-          "text": "Published an overview of known attacks on AI systems and their impacts.",
+          "text": "It published an overview of known attacks on AI systems and their impacts.",
           "source_ids": [
             "catalogue-jp-5-6"
           ]
@@ -43570,7 +43570,7 @@
           "kind": "function",
           "code": "foresight",
           "basis": "activity",
-          "text": "Published the fifth edition of its AI Safety Forecast Report, in which an expert group designed future scenarios from an analysis of news coverage from May to July 2026.",
+          "text": "It published the fifth edition of its AI Safety Forecast Report, in which an expert group designed future scenarios from an analysis of news coverage from May to July 2026.",
           "source_ids": [
             "kr-forecast-5-2026"
           ]
@@ -43600,7 +43600,7 @@
           "kind": "function",
           "code": "international_cooperation",
           "basis": "activity",
-          "text": "Signed a memorandum of understanding with the Singapore AI Safety Institute to strengthen cooperation centred on AI safety evaluation.",
+          "text": "It signed a memorandum of understanding with the Singapore AI Safety Institute to strengthen cooperation centred on AI safety evaluation.",
           "source_ids": [
             "kr-sg-mou-2026"
           ]
@@ -43610,7 +43610,7 @@
           "kind": "function",
           "code": "international_cooperation",
           "basis": "activity",
-          "text": "Found that, across the network's joint evaluation, the models showed generally high fluency and surface-level coherence in Korean.",
+          "text": "It found that, across the network's joint evaluation, the models showed generally high fluency and surface-level coherence in Korean.",
           "source_ids": [
             "network-multilingual-2025"
           ]
@@ -43620,7 +43620,7 @@
           "kind": "function",
           "code": "convening",
           "basis": "mandate",
-          "text": "Is to be the centre of a planned AI safety partnership of industry, academia and research to promote research cooperation.",
+          "text": "It is to be the centre of a planned AI safety partnership of industry, academia and research to promote research cooperation.",
           "source_ids": [
             "kr-policy-briefing-2024-10-18"
           ]
@@ -43630,7 +43630,7 @@
           "kind": "function",
           "code": "model_testing",
           "basis": "activity",
-          "text": "Ran variation tests on temperature and model size to assess their impact on agent behaviour and safety performance.",
+          "text": "It ran variation tests on temperature and model size to assess their impact on agent behaviour and safety performance.",
           "source_ids": [
             "catalogue-agentic-report"
           ]
@@ -43650,7 +43650,7 @@
           "kind": "function",
           "code": "model_testing",
           "basis": "activity",
-          "text": "Evaluated two open-weight AI models and a variant of each with its refusal alignment removed, for harmfulness.",
+          "text": "It evaluated two open-weight AI models and a variant of each with its refusal alignment removed, for harmfulness.",
           "source_ids": [
             "kr-uncensored-eval-2026"
           ]
@@ -43660,7 +43660,7 @@
           "kind": "function",
           "code": "research",
           "basis": "mandate",
-          "text": "Is tasked with AI safety research to respond to risks arising from AI's technical limitations, human misuse of AI technology and loss of control over AI.",
+          "text": "It is tasked with AI safety research to respond to risks arising from AI's technical limitations, human misuse of AI technology and loss of control over AI.",
           "source_ids": [
             "kr-msit-2024-11-pdf"
           ]
@@ -43670,7 +43670,7 @@
           "kind": "function",
           "code": "talent",
           "basis": "mandate",
-          "text": "Is tasked with advice and education related to AI safety.",
+          "text": "It is tasked with advice and education related to AI safety.",
           "source_ids": [
             "kr-ai-basic-act-decree"
           ]
@@ -43680,7 +43680,7 @@
           "kind": "function",
           "code": "evaluation_methods",
           "basis": "mandate",
-          "text": "Is to develop AI safety evaluation methodology.",
+          "text": "It is to develop AI safety evaluation methodology.",
           "source_ids": [
             "kr-policy-briefing-2024-10-18"
           ]
@@ -43690,7 +43690,7 @@
           "kind": "function",
           "code": "risk_monitoring",
           "basis": "mandate",
-          "text": "Is to collect and analyse information on major domestic and international AI risks.",
+          "text": "It is to collect and analyse information on major domestic and international AI risks.",
           "source_ids": [
             "kr-policy-briefing-2024-10-18"
           ]
@@ -43710,7 +43710,7 @@
           "kind": "function",
           "code": "risk_monitoring",
           "basis": "activity",
-          "text": "Published the second report in its AI safety trend analysis series, on human judgment and control in military AI.",
+          "text": "It published the second report in its AI safety trend analysis series, on human judgment and control in military AI.",
           "source_ids": [
             "kr-trend-26-02-2026"
           ]
@@ -43720,7 +43720,7 @@
           "kind": "function",
           "code": "research",
           "basis": "activity",
-          "text": "Has carried out research analysing AI risks in democracy and healthcare.",
+          "text": "It has carried out research analysing AI risks in democracy and healthcare.",
           "source_ids": [
             "kr-seminar-8-2026"
           ]
@@ -44232,7 +44232,7 @@
           "kind": "function",
           "code": "evaluation_methods",
           "basis": "activity",
-          "text": "Authored 'How should evaluators test AI systems (as opposed to models)?'",
+          "text": "It authored 'How should evaluators test AI systems (as opposed to models)?'",
           "source_ids": [
             "r3-gb-network-best-practice-release"
           ]
@@ -44252,7 +44252,7 @@
           "kind": "function",
           "code": "international_cooperation",
           "basis": "mandate",
-          "text": "Is to work with other countries' AI safety institutes on AI safety research.",
+          "text": "It is to work with other countries' AI safety institutes on AI safety research.",
           "source_ids": [
             "sg-imda"
           ]
@@ -44272,7 +44272,7 @@
           "kind": "function",
           "code": "international_cooperation",
           "basis": "activity",
-          "text": "Tested Llama-3.1 405B with the US and UK institutes.",
+          "text": "It tested Llama-3.1 405B with the US and UK institutes.",
           "source_ids": [
             "sg-pilot-2024"
           ]
@@ -45044,7 +45044,7 @@
           "kind": "function",
           "code": "research",
           "basis": "activity",
-          "text": "Commissioned CSIRO to explore scalable oversight, an aspect of AI alignment.",
+          "text": "It commissioned CSIRO to explore scalable oversight, an aspect of AI alignment.",
           "source_ids": [
             "au-oversight-news-2026"
           ]
@@ -45064,7 +45064,7 @@
           "kind": "function",
           "code": "risk_monitoring",
           "basis": "mandate",
-          "text": "Is to monitor, test and share information on emerging AI capabilities, risks and harms.",
+          "text": "It is to monitor, test and share information on emerging AI capabilities, risks and harms.",
           "source_ids": [
             "au-plan"
           ]
@@ -45074,7 +45074,7 @@
           "kind": "function",
           "code": "policy_advice",
           "basis": "mandate",
-          "text": "Is to advise where updates to legislation might be needed.",
+          "text": "It is to advise where updates to legislation might be needed.",
           "source_ids": [
             "au-minister"
           ]
@@ -45084,7 +45084,7 @@
           "kind": "function",
           "code": "international_cooperation",
           "basis": "mandate",
-          "text": "Is to support global efforts to address AI risks and harms in collaboration with partners including the International Network of AI Safety Institutes.",
+          "text": "It is to support global efforts to address AI risks and harms in collaboration with partners including the International Network of AI Safety Institutes.",
           "source_ids": [
             "au-minister"
           ]
@@ -45456,7 +45456,7 @@
           "kind": "function",
           "code": "regulatory_support",
           "basis": "mandate",
-          "text": "Is to provide governance, safety and regulatory support through the development of standards, risk management and compliance assurance.",
+          "text": "It is to provide governance, safety and regulatory support through the development of standards, risk management and compliance assurance.",
           "source_ids": [
             "my-digital-2026-07"
           ]
@@ -45496,7 +45496,7 @@
           "kind": "function",
           "code": "talent",
           "basis": "mandate",
-          "text": "Is to work through strategic collaborations for talent development, expertise sharing and technology transfer at national and international levels.",
+          "text": "It is to work through strategic collaborations for talent development, expertise sharing and technology transfer at national and international levels.",
           "source_ids": [
             "my-digital-2026-07"
           ]
@@ -45826,7 +45826,7 @@
           "kind": "function",
           "code": "model_testing",
           "basis": "mandate",
-          "text": "Provides the technical expertise needed to perform safety testing.",
+          "text": "It provides the technical expertise needed to perform safety testing.",
           "source_ids": [
             "in-guidelines-2025"
           ]
@@ -45836,7 +45836,7 @@
           "kind": "function",
           "code": "evaluation_methods",
           "basis": "mandate",
-          "text": "Is to drive research and development on indigenous tools, benchmarks and measurement systems to mitigate AI risks.",
+          "text": "It is to drive research and development on indigenous tools, benchmarks and measurement systems to mitigate AI risks.",
           "source_ids": [
             "in-indiaai-partners-2025"
           ]
@@ -45846,7 +45846,7 @@
           "kind": "function",
           "code": "standards_guidance",
           "basis": "mandate",
-          "text": "Provides the technical expertise needed to develop draft standards.",
+          "text": "It provides the technical expertise needed to develop draft standards.",
           "source_ids": [
             "in-guidelines-2025"
           ]
@@ -45856,7 +45856,7 @@
           "kind": "function",
           "code": "convening",
           "basis": "mandate",
-          "text": "Is to be set up on a hub and spoke model, with research and academic institutions and private sector partners joining the hub and taking up projects.",
+          "text": "It is to be set up on a hub and spoke model, with research and academic institutions and private sector partners joining the hub and taking up projects.",
           "source_ids": [
             "in-indiaai-2025"
           ]
@@ -45866,7 +45866,7 @@
           "kind": "function",
           "code": "talent",
           "basis": "mandate",
-          "text": "Is to lead training and awareness programmes for key stakeholders.",
+          "text": "It is to lead training and awareness programmes for key stakeholders.",
           "source_ids": [
             "in-indiaai-partners-2025"
           ]
@@ -45876,7 +45876,7 @@
           "kind": "function",
           "code": "adoption",
           "basis": "mandate",
-          "text": "Is responsible for promoting the safe, secure, inclusive and trustworthy development, deployment and adoption of AI in India.",
+          "text": "It is responsible for promoting the safe, secure, inclusive and trustworthy development, deployment and adoption of AI in India.",
           "source_ids": [
             "in-pib-2026-07-27"
           ]
@@ -45886,7 +45886,7 @@
           "kind": "function",
           "code": "model_testing",
           "basis": "mandate",
-          "text": "Is to test AI systems.",
+          "text": "It is to test AI systems.",
           "source_ids": [
             "in-ls-q1645-2026"
           ]
@@ -46273,7 +46273,7 @@
           "kind": "function",
           "code": "evaluation_methods",
           "basis": "activity",
-          "text": "Constructed a new set of tasks and tools for the network's joint testing exercise on agentic safety.",
+          "text": "It constructed a new set of tasks and tools for the network's joint testing exercise on agentic safety.",
           "source_ids": [
             "catalogue-agentic-report"
           ]

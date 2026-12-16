@@ -41,6 +41,17 @@ CLAIM_LEAVES = {"function": ("text",), "fact": ("text",), "development": ("text"
 UNCOVERED_GROUP = "Ecosystem"  # function_coverage leaves this group out: its functions are not an institute's own tasks
 DEVELOPMENT_YEARS = 3  # the level 2 bar: an act dated within three years before check.last_checked
 QUOTED = re.compile(r'"([^"]*)"|“([^”]*)”')
+# The check reads the opening word only. It accepts closed-class words that can stand before or as a subject, names the
+# record or the source's publisher holds, and acts cited by name or number. An unknown word fails, so a verb never needs
+# listing; what follows an introduction ("In 2026, published ...") stays the reviewer's to read.
+SUBJECT_OPENERS = frozenset(
+    "It Its The A An This That These Those One Two Three Both Each Every All Some Several Many Most Another Other No"
+    " After Alongside Among As At Because Before Besides Between By During For From If In On Over Since Through To"
+    " Together Under Until Upon When Where While With Within Without".split()
+)
+NAMED_ACT = re.compile(r"(?:Act|Amendment|Bill|Decree|Directive|Law|Motion|Order|Regulation|Resolution) (?:[Nn]os?\.? )?(?:\d|[IVXLC]+\b)"
+                       r"|(?:Executive|Legal|Legislative|Royal) [A-Z]|Scale AI ")
+OPENING_WORD = re.compile(r"[\w-]+")
 
 
 def current_codes(vocabularies: dict) -> list[str]:
@@ -251,6 +262,17 @@ def check_development(where: str, record: dict, claim: dict, vocabularies: dict,
     return errors
 
 
+def opens_with_subject(text: str, names: list[str]) -> bool:
+    """Whether an entry opens with a subject or the words before it, not with a verb ("Is to ...", "Published ...")."""
+    found = OPENING_WORD.match(text.strip())
+    if not found:
+        return False
+    word = found.group(0)
+    if word in SUBJECT_OPENERS or NAMED_ACT.match(text.strip()) or not word[1:].islower():  # an acronym or a name such as IndiaAI
+        return True
+    return any(word in OPENING_WORD.findall(name) for name in names)
+
+
 def check_lead(where: str, claim: dict, leaves: dict) -> list[str]:
     """The lead claim quotes its excerpt: a quoted span in the gloss, or in the excerpt when it has none (case ignored)."""
     spans = quoted_spans(claim["text"])
@@ -306,6 +328,7 @@ def check_claims(d: dict) -> list[str]:
         for excerpt in source.get("excerpts", []):
             for pointer in excerpt["supports"]:
                 binding.setdefault(pointer, []).append((source, excerpt))
+    publishers = {s.get("id"): s.get("publisher", "") for s in d["sources"]}
     seen: set[str] = set()
     for collection in ("jurisdictions", "institutes"):
         for n, record in enumerate(d[collection]):
@@ -342,6 +365,8 @@ def check_claims(d: dict) -> list[str]:
                             f"{record['id']}: check.functions code {code!r} is not a current function code"
                         )
             bodies = {b.get("id") for b in record.get("related_bodies", [])}
+            own_names = [entry.get(key, "") for entry in (record, *record.get("related_bodies", []), *record.get("people", []))
+                         for key in ("name", "name_en", "short_name")]
             for k, claim in enumerate(record.get("claims", [])):
                 where = f"{record['id']} claim {claim['id']}"
                 if claim["id"] in seen:
@@ -375,6 +400,8 @@ def check_claims(d: dict) -> list[str]:
                     text = claim["text"].strip()
                     if not text.rstrip(CLOSERS).endswith(SENTENCE_END) or SENTENCE_BREAK.search(text):
                         errors.append(f"{where}: text is one sentence, ending with its full stop")
+                    if not opens_with_subject(text, own_names + [publishers.get(sid, "") for sid in claim.get("source_ids", [])]):
+                        errors.append(f"{where}: text opens with {text.split()[:1]}, not with its subject (\"It is to ...\", \"It published ...\")")
                 if claim.get("lead"):
                     if not any(role is claim for role in roles):
                         errors.append(f"{where}: lead marks a role claim of the closest body (closest_body.body_id)")
