@@ -10346,9 +10346,25 @@ def check_controls(page) -> list[str]:
         const r = node.getBoundingClientRect(), p = pseudoBox(node);
         if (Math.abs(r.width-20) > 1 || Math.abs(r.height-20) > 1 || !p || p.height < 39 || p.width < 39) errors.push('checkbox lacks 20px visual / 40px effective target');
       });
-      document.querySelectorAll('#col-opts label, .more > summary').forEach(node => {
-        if (visible(node) && node.getBoundingClientRect().height < 39) errors.push(`control/disclosure label is below 40px: ${node.textContent.trim().slice(0,60)}`);
+      // A fold's toggle sits a line gap under its line (owner, 16 Dec 2026, item 12b): its real target, the height a
+      // pointer at the label's start reaches it, is at least 34px; every other control keeps 40px.
+      const FOLD = 'details:is(.more, .srcs):not(.fund-detail, .foot > *) > summary', sx = scrollX, sy = scrollY;
+      document.querySelectorAll('#col-opts label, .more > summary, ' + FOLD).forEach(node => {
+        if (!visible(node)) return;
+        if (!node.matches(FOLD)) {
+          if (node.getBoundingClientRect().height < 39) errors.push(`control/disclosure label is below 40px: ${node.textContent.trim().slice(0,60)}`);
+          return;
+        }
+        node.scrollIntoView({block: 'center', behavior: 'instant'});
+        const r = node.getBoundingClientRect(), x = r.left + Math.min(5, r.width / 2);
+        let reach = 0;
+        for (let y = Math.round(r.top + r.height / 2 - 30); y < r.top + r.height / 2 + 30; y++) {
+          const hit = document.elementFromPoint(x, y);
+          if (hit && node.contains(hit)) reach++;
+        }
+        if (reach < 34) errors.push(`fold toggle's real target is below 34px (${reach}px): ${node.textContent.trim().slice(0,60)}`);
       });
+      scrollTo({left: sx, top: sy, behavior: 'instant'});
       const tr = document.querySelector('.tbar').getBoundingClientRect();
       const region = document.querySelector('#world-region');
       if (!(region.getAttribute('aria-label') || '').trim()) errors.push('region filter lacks an accessible name');
