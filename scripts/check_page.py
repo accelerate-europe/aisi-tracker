@@ -12511,7 +12511,7 @@ def multiline_quotes(data: dict) -> list[dict]:
 QUOTE_BREAKS_JS = r"""spans => {
   const errors=[], host=document.createElement('div');host.className='quote-body';document.body.appendChild(host);
   for(const span of spans) {
-    const quote=window.quoteNode(span.text,span.gloss,''), expected='"'+(span.gloss || span.text)+'"';host.appendChild(quote);
+    const quote=window.quoteNode(span.text,span.gloss,''), expected='\u201c'+(span.gloss || span.text)+'\u201d';host.appendChild(quote);
     const shown=quote.querySelector('.quote-text'), breaks=[...shown.querySelectorAll('br')];
     if(shown.textContent!==expected) errors.push(span.key+': stored quote text changed');
     if(breaks.length!==(expected.match(/\r\n|\r|\n/g)||[]).length) errors.push(span.key+': a stored line break was lost');
@@ -12528,7 +12528,7 @@ QUOTE_BREAKS_JS = r"""spans => {
     }
     if(span.gloss) { // the fold shows the original muted under its translation, with the same stored breaks
       const original=quote.querySelector('.quote-original');
-      if(!original || original.textContent!=='"'+span.text+'"' || original.querySelectorAll('br').length!==(span.text.match(/\r\n|\r|\n/g)||[]).length) errors.push(span.key+': the original under its translation loses its text or line breaks');
+      if(!original || original.textContent!=='\u201c'+span.text+'\u201d' || original.querySelectorAll('br').length!==(span.text.match(/\r\n|\r|\n/g)||[]).length) errors.push(span.key+': the original under its translation loses its text or line breaks');
     }
     quote.remove();
   }
@@ -12592,7 +12592,9 @@ def check_claim_quotes(browser, base_url: str, data: dict) -> list[str]:
                                 continue
                             spans, anchors = quoted_spans(payload, source, ei, excerpt)
                             shown = block.locator(".quote-text").all_text_contents()
-                            if shown != ['"' + (span.get("gloss") or span["text"]) + '"' for span in spans]:
+                            # The quote block is bare (its rule marks it); its anchor lines quote in curly marks (owner, 16 Dec 2026).
+                            marks = [("", "")] + [("\u201c", "\u201d")] * (len(spans) - 1)
+                            if shown != [o + (span.get("gloss") or span["text"]) + c for span, (o, c) in zip(spans, marks)]:
                                 errors.append(f"{identity}: quote or anchor text differs")
                             failed = (excerpt.get("reread") or {}).get("state") in {"blocked_or_failed", "source_gone", "quote_gone"}
                             if block.locator(".quote-anchor").count() != len(spans) - 1 or bool(block.locator(".reread").count()) != failed:
@@ -12608,11 +12610,11 @@ def check_claim_quotes(browser, base_url: str, data: dict) -> list[str]:
                                         errors.append(f"{identity}: other-copy anchor source title is missing")
                                     if anchor.get("gloss") and (anchor.get("language") or named.get("language") or "") and LANGUAGE_NAMES.get(anchor.get("language") or named["language"], anchor.get("language") or named["language"]) not in (fold.locator("summary").get_attribute('aria-label') or ''):
                                         errors.append(f"{identity}: other-copy anchor language is missing from the Quote label")
-                            for node, span in zip(block.locator(".quote-text").all(), spans):
+                            for node, span, (o, c) in zip(block.locator(".quote-text").all(), spans, marks):
                                 after = node.evaluate("n => { const o = n.nextElementSibling; return o && o.matches('.quote-original') ? o.textContent : null; }")
                                 if not span.get("gloss") and after is not None:
                                     errors.append(f"{identity}: English original gained a translation line")
-                                if span.get("gloss") and after != '"' + span["text"] + '"':
+                                if span.get("gloss") and after != o + span["text"] + c:
                                     errors.append(f"{identity}: original differs from the bound span")
                         fold.evaluate("n => n.open = false")
                         fold.locator("summary").tap() if touch else fold.locator("summary").click()
@@ -14184,9 +14186,9 @@ const checkClaims = async (detail, cell, key) => {
     const lead = ((data.dataset.display || {}).lead_ins?.[q.source.id] || {})[String(q.index)], la = lead === undefined ? null : q.excerpt.anchors[lead];
     const said = la ? {text: la.text + ' […] ' + q.excerpt.text, gloss: la.gloss ? la.gloss + ' […] ' + q.excerpt.gloss : q.excerpt.gloss} : q.excerpt;
     const shown = block?.querySelector(':scope > .quotation > .quote-text');
-    need(shown?.textContent === '"' + (said.gloss || said.text) + '"', key + ': quote differs');
+    need(shown?.textContent === (said.gloss || said.text), key + ': quote differs'); // a bare quote block (owner, 16 Dec 2026)
     const shownOriginal = shown?.nextElementSibling?.matches('.quote-original') ? shown.nextElementSibling.textContent : null;
-    need(said.gloss ? shownOriginal === '"' + said.text + '"' : shownOriginal === null, key + ': original differs');
+    need(said.gloss ? shownOriginal === said.text : shownOriginal === null, key + ': original differs');
     need(!item.querySelector('.translation'), key + ': a translation marker follows a quote');
     const anchors = [...(block?.querySelectorAll('.quote-anchor') || [])];
     const lines = (q.excerpt.anchors || []).filter((_, n) => n !== lead);
@@ -14194,7 +14196,7 @@ const checkClaims = async (detail, cell, key) => {
     lines.forEach((anchor, n) => {
       const quote = anchors[n]?.querySelector('.quote-text');
       const after = quote?.nextElementSibling?.matches('.quote-original') ? quote.nextElementSibling.textContent : null;
-      need(quote?.textContent === '"' + (anchor.gloss || anchor.text) + '"' && after === (anchor.gloss ? '"' + anchor.text + '"' : null), key + ': anchor quote differs');
+      need(quote?.textContent === '\u201c' + (anchor.gloss || anchor.text) + '\u201d' && after === (anchor.gloss ? '\u201c' + anchor.text + '\u201d' : null), key + ': anchor quote differs');
     });
     need(!!block?.querySelector('.reread') === ['blocked_or_failed', 'source_gone', 'quote_gone'].includes(q.excerpt.reread?.state), key + ': a quote shows a re-read line only for a failed state');
     const reread = block?.querySelector('.reread');
@@ -15054,10 +15056,60 @@ def job_ids(text: str) -> list[str]:
     return wanted
 
 
+# Italic belongs to originals (owner, 16 Dec 2026); a source list's role words keep theirs.
+ITALIC_ALLOW = {".quote-original", ".srcs .role"}
+
+
+def top_level_selectors(selector: str) -> list[str]:
+    """A selector list split at its own commas, not those inside :is(), :not() or attribute values."""
+    parts, depth, start = [], 0, 0
+    for n, char in enumerate(selector):
+        depth += (char in "([") - (char in ")]")
+        if char == "," and not depth:
+            parts.append(selector[start:n])
+            start = n + 1
+    return [*parts, selector[start:]]
+
+
+def toggle_subject(selector: str) -> bool:
+    """Whether a selector's subject (its last compound) is a fold's summary, in any state."""
+    selector, depth, start = selector.strip(), 0, 0
+    for n, char in enumerate(selector):
+        depth += (char in "([") - (char in ")]")
+        if not depth and char in " >+~":
+            start = n + 1
+    subject = selector[start:].strip()
+    # No state is exempt: the shared focus ring's subject is the :is() list of every control, never a bare summary.
+    return bool(re.match(r"summary(?![\w-])", subject))
+
+
+def check_toggle_and_quote_styles(html: str) -> list[str]:
+    """One fold toggle and one style per quotation role (owner, 16 Dec 2026, item 25): no rule gives a fold's summary a
+    box (a drawn edge or radius: the toggles are a plain label with + or -), and only an original is set in italic."""
+    errors = []
+    for style in re.findall(r"<style\b[^>]*>(.*?)</style\s*>", html, re.S | re.I):
+        css = re.sub(r"/\*.*?\*/", "", style, flags=re.S)
+        for rule in re.finditer(r"([^{}]+)\{([^{}]*)\}", css):
+            selector = " ".join(rule[1].split())
+            declarations = dict((name.strip().lower(), value.strip()) for name, _, value in
+                                (d.partition(":") for d in rule[2].split(";") if ":" in d))
+            # Per selector in the list, so one summary in a list of other controls still counts.
+            toggles = [s.strip() for s in top_level_selectors(selector) if toggle_subject(s)]
+            # A drawn edge or rounded box makes a pill; fills are left out (an open panel's sticky head paints the ground).
+            boxed = [n for n, v in declarations.items() if v not in {"0", "none", "transparent", "0px"}
+                     and re.fullmatch(r"border(?:-(?:top|right|bottom|left|block|inline)(?:-(?:start|end))?)?(?:-(?:width|style|color))?|border(?:-[a-z]+)*-radius", n)]
+            if toggles and boxed:
+                errors.append(f"toggle styles: {', '.join(toggles)} gives a fold's toggle a box ({', '.join(boxed)}); toggles are one plain label with + or -")
+            if any("italic" in v for n, v in declarations.items() if n in {"font", "font-style"}) and "@font-face" not in selector:
+                if not set(s.strip() for s in top_level_selectors(selector)) <= ITALIC_ALLOW:
+                    errors.append(f"quotation styles: {selector} sets italic; italic is reserved for originals ({', '.join(sorted(ITALIC_ALLOW))})")
+    return errors
+
+
 def browser_seeds(dist: Path) -> dict:
     def style_checks():
         html = (dist / "index.html").read_text()
-        return check_css_tokens(html)
+        return check_css_tokens(html) + check_toggle_and_quote_styles(html)
 
     return {"interactions": style_checks}
 

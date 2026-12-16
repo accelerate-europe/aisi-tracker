@@ -3045,3 +3045,18 @@ def test_an_absence_carries_no_citation():
     assert check_page.check_absence_uncited(BeautifulSoup(separate, "html.parser")) == []
     assert check_page.check_absence_uncited(BeautifulSoup(between, "html.parser")) == []
     assert check_page.check_absence_uncited(BeautifulSoup("<p></p>", "html.parser")) == ["no Not published mark to check for a citation"]
+
+
+def test_toggle_and_quote_styles_allow_one_plain_toggle_and_italic_originals_only():
+    """Owner, 16 Dec 2026 (item 25): fold toggles are one plain label, and italic is reserved for originals."""
+    page = "<style>.quote > summary { color: red; } .quote-original { font: italic 1em serif; } html :is(a, summary):focus-visible { border-radius: 2px; }</style>"
+    assert check_page.check_toggle_and_quote_styles(page) == []
+    pill = page.replace("</style>", ".fn-entry details.quote-inline > summary { border: 1px solid; border-radius: 999px; }</style>")
+    assert check_page.check_toggle_and_quote_styles(pill)[0].startswith("toggle styles: .fn-entry details.quote-inline > summary")
+    for rule in ("summary { border-width: 1px; border-style: solid; }", "summary, button:focus-visible { border: 1px solid; }", ".x > summary { border-top-left-radius: 4px; }",
+                 "summary.quote-inline { border: 1px solid; }", "summary:not(:focus-visible) { border-radius: 4px; }", "details[open] > summary::before { border: 1px solid; }",
+                 "summary , button { border: 1px solid; }", "summary:not(:is(:focus-visible, :where(.x))) { border-radius: 4px; }",
+                 "summary:is(:hover, :focus-visible) { border: 1px solid; }", "summary:focus-visible { border-radius: 2px; }"):
+        assert check_page.check_toggle_and_quote_styles(page.replace("</style>", rule + "</style>")), rule
+    slanted = page.replace("</style>", ".quote-anchor .quote-text { font-style: italic; }</style>")
+    assert check_page.check_toggle_and_quote_styles(slanted)[0].startswith("quotation styles: .quote-anchor .quote-text")

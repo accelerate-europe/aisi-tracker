@@ -415,7 +415,7 @@ footer .measure { font: var(--type-meta); padding-block: var(--sp-4) var(--sp-7)
 .close-glyph { position: relative; display: block; width: .8em; height: .8em; }
 .close-glyph::before, .close-glyph::after { content: ""; position: absolute; left: 50%; top: 50%; width: 141.4214%; height: .06em; background: currentColor; transform: translate(-50%, -50%) rotate(45deg); }
 .close-glyph::after { transform: translate(-50%, -50%) rotate(-45deg); }
-.close-in-place .close-glyph::before { width: 100%; transform: translate(-50%, -50%); }
+.close-in-place .close-glyph::before { transform: translate(-50%, -50%) scaleX(.707107); } /* the diagonal's length scaled back to the square's side */
 .close-in-place .close-glyph::after { display: none; }
 .close-control:focus-visible { color: var(--ink); }
 @media (hover: hover) { .close-control:hover { color: var(--ink); } }
@@ -899,18 +899,19 @@ details:is(.more, .srcs):not(.fund-detail, .foot > *)[open]::details-content { m
 /* The toggle keeps its full control height, with its one line at the bottom: the room sits above it, and the opened content follows close below. */
 details:is(.more, .srcs):not(.fund-detail, .foot > *) > summary { min-height: var(--control); box-sizing: border-box; padding-top: max(0px, calc(var(--control) - 1lh)); margin-bottom: 0; }
 details:is(.more, .srcs):not(.fund-detail, .foot > *)[open] > summary + * { margin-top: 0; }
-.quote-excerpt > .quotation { display: block; border-inline-start: var(--rule-strong) solid var(--brand); padding-inline-start: var(--sp-3); }
+.quote-excerpt > .quotation { display: flex; flex-direction: column; margin: 0; border-inline-start: var(--rule-strong) solid var(--brand); padding-inline-start: var(--sp-3); }
 .quote-excerpt > .quotation > .quote-text { display: block; font: var(--type-body); color: var(--ink); }
 .quote-original { font: italic var(--type-meta); color: var(--muted); }
-.quotation:has(> .quote-lang) { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--sp-2); align-items: first baseline; }
-.quotation:has(> .quote-lang) > .quote-text { grid-column: 1 / -1; }
-.quote-lang { grid-row: 2; grid-column: 1; padding: 0 var(--sp-1); border: 1px solid var(--line); border-radius: var(--r-sm); font: var(--type-meta); color: var(--muted); }
-.quotation > .quote-original { grid-column: 2; }
-.quote-anchor { margin-top: var(--sp-2); }
-.quote-anchor .quotation > .quote-text { font-style: italic; }
-.fn-entry details.quote-inline > summary { padding: 0 var(--sp-2); border: 1px solid var(--line); border-radius: 999px; }
-.fn-entry details.quote-inline > summary::after { display: none; }
-.fn-entry details.quote-inline[open] > summary { background: var(--surface); color: var(--ink); }
+/* A translated quote: the English upright in body ink, then the language as a plain muted label on its own line, then the
+   original small, italic and muted at the same left edge (owner, 16 Dec 2026). The label follows the original in the
+   text (copying keeps the original whole) and is drawn above it. */
+.quotation:has(> .quote-lang) { display: flex; flex-direction: column; }
+.quotation:has(> .quote-lang) > .quote-text { order: 0; }
+.quote-lang { order: 1; margin-top: var(--sp-1); font: var(--type-meta); color: var(--muted); }
+.quotation > .quote-original { order: 2; }
+/* Context in the source: small, upright and muted, outside the quote's rule; italic is the original's alone. */
+.quote-anchor { display: block; margin-top: var(--sp-2); font: var(--type-meta); color: var(--muted); }
+.quote-anchor .quotation > .quote-text { font: inherit; color: inherit; }
 .fn-entry > :is(.reread-tail, .archive-copy) { font: var(--type-meta); color: var(--muted); }
 .fn-detail .quote-body .reread { display: block; font: var(--type-meta); color: var(--muted); }
 .fn-detail .quote-body .reread.failed { display: none; } /* a source that could not be re-read says so after the entry's citation marks */
@@ -2436,16 +2437,20 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   var QUOTE_LANGUAGES = { am: "Amharic", ar: "Arabic", az: "Azerbaijani", bg: "Bulgarian", bm: "Bambara", bn: "Bengali", bs: "Bosnian", ca: "Catalan", cnr: "Montenegrin", cs: "Czech", da: "Danish", de: "German", dv: "Dhivehi", dz: "Dzongkha", el: "Greek", en: "English", es: "Spanish", et: "Estonian", fa: "Persian", fi: "Finnish", fr: "French", ha: "Hausa", he: "Hebrew", hr: "Croatian", ht: "Haitian Creole", hu: "Hungarian", hy: "Armenian", id: "Indonesian", is: "Icelandic", it: "Italian", ja: "Japanese", ka: "Georgian", kk: "Kazakh", km: "Khmer", ko: "Korean", ky: "Kyrgyz", lo: "Lao", lt: "Lithuanian", lv: "Latvian", mk: "Macedonian", mn: "Mongolian", mos: "Mossi", ms: "Malay", my: "Burmese", nb: "Norwegian", ne: "Nepali", nl: "Dutch", nn: "Norwegian", no: "Norwegian", pl: "Polish", ps: "Pashto", pt: "Portuguese", rn: "Kirundi", ro: "Romanian", ru: "Russian", si: "Sinhala", sk: "Slovak", sl: "Slovenian", sq: "Albanian", sr: "Serbian", sv: "Swedish", sw: "Swahili", ta: "Tamil", tg: "Tajik", th: "Thai", ti: "Tigrinya", tk: "Turkmen", tr: "Turkish", uk: "Ukrainian", ur: "Urdu", uz: "Uzbek", vi: "Vietnamese", zh: "Chinese" };
   function languageName(code) { return QUOTE_LANGUAGES[code] || code || "an unknown language"; }
   // The line under a quote says where its context sits in the source (owner, 18 Nov 2026, "say where it is").
-  var ANCHOR_LABELS = { heading: "Under the heading", definition: "Earlier in the source:", provision: "In the provision", membership: "Context in the source:" };
-  function quoteNode(text, gloss, lang) { // lang given: the quote fold's detail layer, where a translated quote shows its original muted below
-    var box = el("span", "quotation"), quote = el("span", "quote-text");
+  var ANCHOR_LABELS = { heading: "Under the heading", definition: "Context in the source:", provision: "In the provision", membership: "Context in the source:" };
+  // block: a quote block (a blockquote whose start rule marks it, so no outer marks: around a translation they would
+  // overclaim verbatimness; owner, 16 Dec 2026). Otherwise a quote inside a line, in curly marks.
+  function quoteNode(text, gloss, lang, block, cite) { // lang given: the quote fold's detail layer, where a translated quote shows its original muted below
+    var open = block ? "" : "\u201c", close = block ? "" : "\u201d";
+    var box = el(block ? "blockquote" : "span", "quotation"), quote = el("span", "quote-text");
+    if (block && cite) box.cite = cite;
     // Keep the text itself verbatim for copying and citations; explicit breaks also survive normal inline whitespace rules.
-    ('"' + (gloss || text) + '"').split(/(\r\n|\r|\n)/).forEach(function (part) {
+    (open + (gloss || text) + close).split(/(\r\n|\r|\n)/).forEach(function (part) {
       quote.appendChild(document.createTextNode(part));
       if (/^[\r\n]+$/.test(part)) quote.appendChild(el("br"));
     });
     box.appendChild(quote);
-    if (gloss && lang !== undefined) { var original = originalNote("", lang); original.classList.add("quote-original");  ('"' + text + '"').split(/(\r\n|\r|\n)/).forEach(function (part) { original.appendChild(document.createTextNode(part)); if (/^[\r\n]+$/.test(part)) original.appendChild(el("br")); }); box.appendChild(original); box.appendChild(el("span", "quote-lang", languageName(lang))); } // breaks kept as in the quote above; the language tag is text after the verbatim original, drawn before it
+    if (gloss && lang !== undefined) { var original = originalNote("", lang); original.classList.add("quote-original");  (open + text + close).split(/(\r\n|\r|\n)/).forEach(function (part) { original.appendChild(document.createTextNode(part)); if (/^[\r\n]+$/.test(part)) original.appendChild(el("br")); }); box.appendChild(original); box.appendChild(el("span", "quote-lang", languageName(lang))); } // breaks kept as in the quote above; the language label is text after the verbatim original, drawn on its own line above it
     return box;
   }
   window.quoteNode = quoteNode;
@@ -2474,7 +2479,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var s = bound.source, e = bound.excerpt, block = el("div", "quote-excerpt running-text"); block.dataset.sourceId = s.id; block.dataset.excerptIndex = bound.index;
       // A quote cut from a list reads with its lead-in, "lead-in […] item", the original likewise (owner, 16 Dec 2026; display.lead_ins).
       var lead = (LEAD_INS[s.id] || {})[bound.index], la = lead === undefined ? null : e.anchors[lead];
-      block.appendChild(la ? quoteNode(la.text + " […] " + e.text, la.gloss ? la.gloss + " […] " + e.gloss : e.gloss, e.language || s.language || "") : quoteNode(e.text, e.gloss, e.language || s.language || "")); // a quote may carry its own language
+      block.appendChild(la ? quoteNode(la.text + " […] " + e.text, la.gloss ? la.gloss + " […] " + e.gloss : e.gloss, e.language || s.language || "", true, s.url) : quoteNode(e.text, e.gloss, e.language || s.language || "", true, s.url)); // a quote may carry its own language
       (e.anchors || []).forEach(function (a, n) {
         if (n === lead) return; // already in the quote
         var named = a.source_id && entry.sources[a.source_id], line = el("span", "quote-anchor running-text", ANCHOR_LABELS[a.kind] + " ");

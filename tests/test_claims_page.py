@@ -53,7 +53,7 @@ def test_quote_rule_translation_alone_in_summary_and_original_muted_in_the_fold(
     """Originals by layer (Naming, owner, 4 Dec 2026): no tip or focus stop on a quote; the fold adds the original muted."""
     quote = page_call(f"window.quoteNode('<b>Modelle</b>', {json.dumps(gloss)})")
     english, = quote["children"]  # summary text: the shown quote alone, no marker and no original
-    assert texts(english) == '"' + (gloss or "<b>Modelle</b>") + '"'
+    assert texts(english) == "\u201c" + (gloss or "<b>Modelle</b>") + "\u201d"  # a quote inside a line: curly marks
     assert english["tag"] == "span" and english["attrs"] == {} and "tabIndex" not in english
     folded = page_call(f"window.quoteNode('<b>Modelle</b>', {json.dumps(gloss)}, 'de')")
     if gloss:
@@ -61,9 +61,13 @@ def test_quote_rule_translation_alone_in_summary_and_original_muted_in_the_fold(
         assert tag["className"] == "quote-lang" and texts(tag) == "German"  # the language tag is text after the verbatim original
         assert english["attrs"] == {} and "tabIndex" not in english
         assert original["className"].split() == ["original", "small"] and original["lang"] == "de"
-        assert texts(original) == '"<b>Modelle</b>"'  # verbatim text, never parsed into markup
+        assert texts(original) == "\u201c<b>Modelle</b>\u201d"  # verbatim text, never parsed into markup
     else:
         assert len(folded["children"]) == 1  # an English quote has no original line
+    block = page_call(f"window.quoteNode('<b>Modelle</b>', {json.dumps(gloss)}, 'de', true, 'https://example.org/')")
+    assert block["tag"] == "blockquote" and texts(block["children"][0]) == (gloss or "<b>Modelle</b>")  # a quote block: no outer marks (owner, 16 Dec 2026)
+    if gloss:
+        assert texts(block["children"][1]) == "<b>Modelle</b>"
 
 
 @pytest.mark.parametrize('text, gloss', [('has\ninitiated13', None), ('projects.\nwhich', None),
@@ -72,7 +76,7 @@ def test_quote_rule_translation_alone_in_summary_and_original_muted_in_the_fold(
 def test_quote_renderer_keeps_word_boundaries_and_statutory_lines(text, gloss):
     quote = page_call(f'window.quoteNode({json.dumps(text)}, {json.dumps(gloss)})')
     shown = quote['children'][0]
-    assert texts(shown) == '"' + (gloss or text) + '"'
+    assert texts(shown) == "\u201c" + (gloss or text) + "\u201d"
     assert sum(child.get('tag') == 'br' for child in shown['children']) == len(re.findall(r'\r\n|\r|\n', gloss or text))
 
 
@@ -83,7 +87,7 @@ def test_every_stored_multiline_excerpt_gloss_and_anchor_keeps_its_breaks():
     for span, quote in zip(spans, quotes, strict=True):
         shown = quote['children'][0]
         expected = span.get('gloss') or span['text']
-        assert texts(shown) == '"' + expected + '"', span['key']
+        assert texts(shown) == "\u201c" + expected + "\u201d", span['key']
         assert sum(child.get('tag') == 'br' for child in shown['children']) == len(re.findall(r'\r\n|\r|\n', expected)), span['key']
 
 
@@ -117,10 +121,10 @@ def test_bindings_use_required_leaves_and_deduplicate_a_shared_act_and_date_exce
     assert [i for _, i, _ in check_page.claim_bindings(data, "development")] == [1, 2]
     body = page_call(f"(CLAIM_INDEX = claimIndex({json.dumps(data)}), claimQuoteBody('fact'))")
     assert len(body["children"]) == 1
-    assert texts(body) == '"A fact""Fakt"GermanUnder the heading "Title""Titel"German'  # the fold shows each translated quote's original after it; a confirmed or unchecked quote shows no re-read line (source lists only)
+    assert texts(body) == "A factFaktGermanUnder the heading \u201cTitle\u201d\u201cTitel\u201dGerman"  # the fold shows each translated quote's original after it; a confirmed or unchecked quote shows no re-read line (source lists only)
     data["sources"][0]["excerpts"][0]["reread"] = {"state": "source_gone", "since": "2026-11-10", "last_found": "2026-10-17"}
     failed = page_call(f"(CLAIM_INDEX = claimIndex({json.dumps(data)}), claimQuoteBody('fact'))")
-    assert texts(failed) == '"A fact""Fakt"GermanUnder the heading "Title""Titel"GermanR1'  # a failed state shows, the quotation's own (R1), never its source's
+    assert texts(failed) == "A factFaktGermanUnder the heading \u201cTitle\u201d\u201cTitel\u201dGermanR1"  # a failed state shows, the quotation's own (R1), never its source's
     assert body["children"][0]["dataset"] == {"sourceId": "s", "excerptIndex": 0}
 
 
@@ -130,7 +134,7 @@ def test_lead_keeps_its_authored_quoted_substring_with_the_translation_alone(end
     claim = data["jurisdictions"][0]["claims"][0]
     claim.update(lead=True, text='It says "fact"' + ending)
     line = page_call(f"(CLAIM_INDEX = claimIndex({json.dumps(data)}), claimSentence(CLAIM_INDEX.fact.claim, CLAIM_INDEX.fact.claim.text))")
-    assert texts(line) == 'It says "fact"' + ending
+    assert texts(line) == "It says \u201cfact\u201d" + ending  # a quote inside a line takes curly marks
     quotation = line["children"][1]
     assert len(quotation["children"]) == 1  # summary text: no original line in the claim sentence
     assert quotation["children"][0]["attrs"] == {} and "tabIndex" not in quotation["children"][0]
@@ -142,11 +146,11 @@ def test_currency_conversion_preserves_quoted_lead_and_original_gloss():
     claim.update(lead=True, text='EUR 10m for "GBP 20m" and USD 30m.')
     data["sources"][0]["excerpts"][0].update(text="GBP 20m original", gloss="GBP 20m")
     line = page_call(f"(CLAIM_INDEX = claimIndex({json.dumps(data)}), claimSentence(CLAIM_INDEX.fact.claim, CLAIM_INDEX.fact.claim.text))")
-    assert texts(line) == '€10m for "GBP 20m" and US$30m.'
+    assert texts(line) == "€10m for \u201cGBP 20m\u201d and US$30m."
     assert line["children"][1]["children"][0]["attrs"] == {}
     quote = page_call("quoteNode('EUR 10m original', 'GBP 20m gloss', 'en')")
-    assert texts(quote["children"][0]) == '"GBP 20m gloss"'
-    assert texts(quote["children"][1]) == '"EUR 10m original"'  # the fold's original keeps its own currency wording
+    assert texts(quote["children"][0]) == "\u201cGBP 20m gloss\u201d"
+    assert texts(quote["children"][1]) == "\u201cEUR 10m original\u201d"  # the fold's original keeps its own currency wording
 
 
 @pytest.mark.parametrize("state, kept", [("source_gone", True), ("blocked_or_failed", True), ("quote_gone", False)])
@@ -241,11 +245,11 @@ def test_other_copy_anchor_shows_its_source_title_language_and_original():
     body = page_call(f"(CLAIM_INDEX = claimIndex({json.dumps(data)}), claimQuoteBody('fact'))")
     line, = [n for n in body["children"][0]["children"] if "quote-anchor" in n.get("className", "").split() and texts(n).startswith("Context in the source:")]
     # the quote, its muted original (a block), then the copy's title on its own line
-    assert texts(line) == 'Context in the source: "The lab belongs to the institute."' + '"' + anchor["text"] + '"French(Unit <membership>)'
+    assert texts(line) == "Context in the source: \u201cThe lab belongs to the institute.\u201d\u201c" + anchor["text"] + "\u201dFrench(Unit <membership>)"
     assert line["children"][-1]["className"] == "anchor-copy"
     quote, original, tag = line["children"][1]["children"]
     assert texts(tag) == "French"
-    assert quote["attrs"] == {} and texts(original) == '"' + anchor["text"] + '"' and original["lang"] == "fr"  # the fold: the original muted, in its language
+    assert quote["attrs"] == {} and texts(original) == "\u201c" + anchor["text"] + "\u201d" and original["lang"] == "fr"  # the fold: the original muted, in its language
     copy = line["children"][-1]["children"]
     assert copy[-1] == {"text": ")"} and texts(copy[-2]) == "Unit <membership>"
     assert copy[-2].get("lang") == "fr" or copy[-2].get("attrs", {}).get("lang") == "fr"
