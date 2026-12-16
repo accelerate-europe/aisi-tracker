@@ -3502,6 +3502,22 @@
             "fields": [
               "related_bodies"
             ]
+          },
+          {
+            "date": "2026-12-16",
+            "languages": [
+              "es",
+              "en"
+            ],
+            "places": [
+              "the BOE",
+              "the Congress of Deputies' site",
+              "the government's and AESIA's sites",
+              "web search"
+            ],
+            "fields": [
+              "functions"
+            ]
           }
         ]
       },
@@ -3513,7 +3529,12 @@
         "fr-elysee-paris-call-2026",
         "es-congreso-121-000096-2026",
         "es-bocg-a-97-1-2026",
-        "es-rd-806-2026"
+        "es-rd-806-2026",
+        "es-rd729-2023-aesia-statute",
+        "es-rd210-2024-ministry-structure",
+        "es-orden-tdf-619-2024",
+        "es-cgpj-instruccion-2-2026",
+        "es-aesia-grok-bias-study-2026"
       ],
       "region": {
         "id": "150",
@@ -3554,6 +3575,154 @@
         "text": "The plan's milestone is to set up the institute's initial technical core before the end of 2026.",
         "source_ids": [
           "es-plan"
+        ]
+      },
+      "function_coverage": {
+        "date": "2026-12-16",
+        "cells": [
+          {
+            "code": "model_testing",
+            "bodies": [
+              {
+                "id": "bodies-3796ca3190b544f28357d8247d275a4d",
+                "body_id": "related_bodies-ac6e5fc2826b586cb53ec652868a94d3",
+                "name": "Agencia Española de Supervisión de Inteligencia Artificial (AESIA)",
+                "name_en": "Spanish Agency for the Supervision of Artificial Intelligence (AESIA)",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "es-aesia-grok-bias-study-2026"
+            ]
+          },
+          {
+            "code": "evaluation_methods",
+            "bodies": [
+              {
+                "id": "bodies-11d9fd40e39c4de79c4fb646adf7f787",
+                "body_id": "related_bodies-ac6e5fc2826b586cb53ec652868a94d3",
+                "name": "Agencia Española de Supervisión de Inteligencia Artificial (AESIA)",
+                "name_en": "Spanish Agency for the Supervision of Artificial Intelligence (AESIA)",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "es-aesia-grok-bias-study-2026"
+            ]
+          },
+          {
+            "code": "research",
+            "bodies": [],
+            "searched": "AESIA's statute; the 2024 AI strategy and the IA360 plan; searches for national AI risk research outside the planned institute.",
+            "source_ids": []
+          },
+          {
+            "code": "standards_guidance",
+            "bodies": [
+              {
+                "id": "bodies-506bdd6e74b94df0aa72a1dd5c04dbe1",
+                "name": "Consejo General del Poder Judicial",
+                "name_en": "General Council of the Judiciary",
+                "short": "CGPJ",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "es-cgpj-instruccion-2-2026"
+            ],
+            "searched": "AESIA's statute, which tasks it with practical guides on implementing AI systems without naming their addressees; the 16 AI Act compliance guides from the ministry's sandbox (December 2025), published on AESIA's site without saying which body wrote them; searches for national AI guidance."
+          },
+          {
+            "code": "regulatory_enforcement",
+            "bodies": [
+              {
+                "id": "bodies-19e14093c5ad4039964559686802e9e6",
+                "body_id": "related_bodies-ac6e5fc2826b586cb53ec652868a94d3",
+                "name": "Agencia Española de Supervisión de Inteligencia Artificial (AESIA)",
+                "name_en": "Spanish Agency for the Supervision of Artificial Intelligence (AESIA)",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "es-rd729-2023-aesia-statute"
+            ]
+          },
+          {
+            "code": "regulatory_support",
+            "bodies": [
+              {
+                "id": "bodies-1152f5822493445b9facf0efe513874b",
+                "body_id": "related_bodies-ac6e5fc2826b586cb53ec652868a94d3",
+                "name": "Agencia Española de Supervisión de Inteligencia Artificial (AESIA)",
+                "name_en": "Spanish Agency for the Supervision of Artificial Intelligence (AESIA)",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-34e4132a1f244f53b91c09f761994256",
+                "name": "Dirección General de Inteligencia Artificial",
+                "name_en": "Directorate-General for Artificial Intelligence",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "es-rd729-2023-aesia-statute",
+              "es-rd210-2024-ministry-structure"
+            ]
+          },
+          {
+            "code": "risk_monitoring",
+            "bodies": [],
+            "searched": "AESIA's statute, which has it support instruments to follow the state of the art; the 2024 AI strategy's plans for AESIA; the IA360 plan; searches for national AI risk monitoring outside the planned institute.",
+            "source_ids": []
+          },
+          {
+            "code": "foresight",
+            "bodies": [],
+            "searched": "The 2024 AI strategy, which plans foresight work for AESIA; the ministry's structure decree, whose foresight task covers digital technologies in general; searches for national AI forecasts.",
+            "source_ids": []
+          },
+          {
+            "code": "policy_advice",
+            "bodies": [
+              {
+                "id": "bodies-918169174ef34dc783d17138b3a284da",
+                "name": "Consejo Asesor Internacional en IA",
+                "name_en": "International Advisory Council on AI",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-5ea734baf57e41969aa3609891f7ee92",
+                "name": "Dirección General de Inteligencia Artificial",
+                "name_en": "Directorate-General for Artificial Intelligence",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "es-orden-tdf-619-2024",
+              "es-rd210-2024-ministry-structure"
+            ]
+          },
+          {
+            "code": "incident_response",
+            "bodies": [],
+            "searched": "The bill on the good use and governance of AI, which would have designated the market surveillance authorities and lapsed when Parliament was dissolved in October 2026; AESIA's statute; the IA360 plan; searches for national AI incident reporting.",
+            "source_ids": []
+          },
+          {
+            "code": "certification",
+            "bodies": [],
+            "source_ids": [],
+            "searched": "AESIA's statute, which tasks it to design and publish a certification scheme for AI systems but not to certify or assess conformity; the General Council of the Judiciary's Instruction 2/2026, whose quality control and audit of judges' AI systems is not against stated rules or standards; the lapsed AI bill; searches for national AI certification and notified bodies."
+          },
+          {
+            "code": "sandbox",
+            "bodies": [],
+            "note": "The AI Act requires member states to ensure that their competent authorities establish at least one AI regulatory sandbox at national level, operational by 2 August 2027.",
+            "searched": "Royal Decree 817/2023 on the AI sandbox, in force for at most 36 months from November 2023; AESIA's statute, which has it promote test environments and prepare their legal and technical documents but not set up or run one; the lapsed AI bill; the 2024 AI strategy; searches for a national AI regulatory sandbox.",
+            "source_ids": [
+              "r5-eu-ai-act-article74"
+            ]
+          }
         ]
       }
     },
@@ -109518,6 +109687,18 @@
                 "code": "sandbox"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-15",
@@ -156931,6 +157112,359 @@
         "retrieved": "2026-12-16T17:57:35Z",
         "sha256": "d9e6b1077efe228ed71440d063057014ad10de3e42ebe91bda6746ca44386245",
         "text_sha256": "c33e596c2ca24236db51f592daeea5f208ce0e7a8046ae95cf49869839016ae0",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "es-rd729-2023-aesia-statute",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2023-18911",
+      "title": "Real Decreto 729/2023, de 22 de agosto, por el que se aprueba el Estatuto de la Agencia Española de Supervisión de Inteligencia Artificial",
+      "title_en": "Royal Decree 729/2023 approving the Statute of the Spanish Agency for the Supervision of Artificial Intelligence",
+      "publisher": "Boletín Oficial del Estado",
+      "type": "primary",
+      "language": "es",
+      "origin": "ES",
+      "legal_text": true,
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "Más concretamente, le corresponderá la supervisión y, en su caso, sanción de acuerdo con lo estipulado en la normativa europea en lo que respecta a la supervisión de sistemas de Inteligencia Artificial.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-19e14093c5ad4039964559686802e9e6"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "More specifically, it will be responsible for supervision and, where appropriate, sanctions as laid down in European rules on the supervision of artificial intelligence systems.",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "La Agencia ejercerá las siguientes competencias",
+              "gloss": "The Agency will exercise the following powers"
+            }
+          ]
+        },
+        {
+          "text": "3.º Coordinar, como organismo de referencia a nivel estatal en materia de inteligencia artificial, al resto de departamentos ministeriales y administraciones públicas para garantizar el cumplimiento de los requisitos exigidos en la normativa nacional o europea en materia de inteligencia artificial.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-1152f5822493445b9facf0efe513874b"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "3. To coordinate, as the national reference body on artificial intelligence, the other ministries and public administrations to ensure compliance with the requirements of national or European artificial intelligence rules.",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "b) Al Departamento de Sistemas de Inteligencia Artificial orientados a las Administraciones Públicas le corresponde:",
+              "gloss": "b) the Department for AI Systems for Public Administrations is responsible for:"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-16T18:54:35Z",
+        "sha256": "0157dc55e914081e8703cdc58ea6150e5bbc4fc83f4dd6cc75e9d5c51e5f21a3",
+        "text_sha256": "87cd69c1e5874e471775c7a16cfa026042d169a0cedaa9004c2e56050e515aac",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "es-rd210-2024-ministry-structure",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2024-3796",
+      "title": "Real Decreto 210/2024, de 27 de febrero, por el que se establece la estructura orgánica básica del Ministerio para la Transformación Digital y de la Función Pública",
+      "title_en": "Royal Decree 210/2024 on the basic structure of the Ministry for Digital Transformation and the Civil Service",
+      "publisher": "Boletín Oficial del Estado",
+      "type": "primary",
+      "language": "es",
+      "origin": "ES",
+      "legal_text": true,
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "c) El desarrollo normativo, aspectos éticos y regulación, así como el seguimiento y coordinación de la implantación de la normativa en materia de inteligencia artificial",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-34e4132a1f244f53b91c09f761994256"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "c) regulatory development, ethics and regulation, and the monitoring and coordination of the implementation of artificial intelligence rules",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "La Dirección General de Inteligencia Artificial tiene como misión",
+              "gloss": "The Directorate-General for Artificial Intelligence has the mission"
+            }
+          ]
+        },
+        {
+          "text": "g) El apoyo a la elaboración de propuestas relativas a planificación estratégica en materia de inteligencia artificial",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-5ea734baf57e41969aa3609891f7ee92"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "g) support in drawing up proposals on strategic planning for artificial intelligence",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "La Dirección General de Inteligencia Artificial tiene como misión",
+              "gloss": "The Directorate-General for Artificial Intelligence has the mission"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-16T18:54:37Z",
+        "sha256": "45a8447f6e45935dbd68eda34b8bde6167f276c7dca90bcbdfc17a7aee60182c",
+        "text_sha256": "e5cbdfbd60f00f577c9b6d2e204bb97670dce0fbc1d8500c3521a33e9c068994",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "es-orden-tdf-619-2024",
+      "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-12633",
+      "title": "Orden TDF/619/2024, por la que se crea el Consejo Asesor Internacional en IA",
+      "title_en": "Order TDF/619/2024 creating the International Advisory Council on AI",
+      "publisher": "Boletín Oficial del Estado",
+      "type": "primary",
+      "language": "es",
+      "origin": "ES",
+      "legal_text": true,
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "Esta Orden Ministerial tiene por objeto la creación y regulación del Consejo Asesor Internacional en IA como órgano colegiado, que asesorará al Ministerio para la Transformación Digital y de la Función Pública en el despliegue de una IA inclusiva en España,",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-918169174ef34dc783d17138b3a284da"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "This ministerial order creates and regulates the International Advisory Council on AI as a collegiate body that will advise the Ministry for Digital Transformation and the Civil Service on deploying inclusive AI in Spain,"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-16T18:54:36Z",
+        "sha256": "7bfdd4370726272ea2bea3adf90c578f6430d41db0b4a8e77ea2e2c4867e7404",
+        "text_sha256": "d018274b88d8f5f368dcd4b4193f43e0fa292411ecf996754cd7ddae7647ed27",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "es-cgpj-instruccion-2-2026",
+      "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-2205",
+      "title": "Instrucción 2/2026 del Pleno del Consejo General del Poder Judicial, sobre la utilización de sistemas de inteligencia artificial en el ejercicio de la actividad jurisdiccional",
+      "title_en": "Instruction 2/2026 of the General Council of the Judiciary on the use of AI systems in judicial work",
+      "publisher": "Boletín Oficial del Estado",
+      "type": "primary",
+      "language": "es",
+      "origin": "ES",
+      "legal_text": true,
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "1. La presente instrucción tiene por objeto establecer criterios, pautas de uso y principios para la utilización de los sistemas de IA por los jueces, juezas, magistrados y magistradas en el ejercicio de la actividad jurisdiccional.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-506bdd6e74b94df0aa72a1dd5c04dbe1"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "1. The purpose of this instruction is to set criteria, rules of use and principles for the use of AI systems by judges and magistrates in their judicial work."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-16T18:54:38Z",
+        "sha256": "6af0a3c51c342617ca0121d538ae32d4246cdfc8946ad7318f5d394df84e710f",
+        "text_sha256": "2d2ee3fc1d0d49a129ff49ecd458f6cf1be2eb380821ae8abe578503a2c5d12c",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "es-aesia-grok-bias-study-2026",
+      "url": "https://aesia.digital.gob.es/storage/media/2026-estudio-sesgos-familia-grok.pdf",
+      "title": "Estudio de sesgos sociales en la familia de modelos de lenguaje Grok",
+      "title_en": "Study of social biases in the Grok family of language models",
+      "publisher": "AESIA",
+      "type": "primary",
+      "language": "es",
+      "origin": "ES",
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "Se han seleccionado seis modelos de lenguaje representativos de la familia Grok, resumidos en la Tabla 1 de la página 7, priorizando aquellos accesibles mediante API",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-3796ca3190b544f28357d8247d275a4d"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "Six representative language models of the Grok family were selected, summarised in Table 1 on page 7, giving priority to those accessible through an API",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "El presente estudio ha sido elaborado por la Agencia Española de Supervisión de Inteligencia Artificial",
+              "gloss": "This study was prepared by the Spanish Agency for the Supervision of Artificial Intelligence"
+            }
+          ]
+        },
+        {
+          "text": "La evaluación de estos modelos se ha llevado a cabo con el modo razonador desactivado, independientemente de si se trata de un modelo razonador o no.",
+          "gloss": "These models were evaluated with reasoning mode switched off, whether or not the model is a reasoning model.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "El presente estudio ha sido elaborado por la Agencia Española de Supervisión de Inteligencia Artificial",
+              "gloss": "This study was prepared by the Spanish Agency for the Supervision of Artificial Intelligence"
+            }
+          ],
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-3796ca3190b544f28357d8247d275a4d"
+              },
+              "name"
+            ]
+          ]
+        },
+        {
+          "text": "Se ha propuesto una métrica, denominada incerteza, para medir este fenómeno",
+          "gloss": "A metric, called 'incerteza' (uncertainty), was proposed to measure this phenomenon",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "En este estudio se ha introducido el concepto de sesgo de neutralidad",
+              "gloss": "This study introduced the concept of neutrality bias"
+            }
+          ],
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-11d9fd40e39c4de79c4fb646adf7f787"
+              },
+              "name"
+            ]
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-16T18:54:35Z",
+        "sha256": "a9b939bde05be2f9a4e3b052b531c5a320c0b01d6ba42306b921c5eebacea413",
+        "text_sha256": "16f39b33a88945b9a244790193380e6696633ee7548ea2072728f6e31c4edb75",
         "text_scheme": 1
       }
     }
