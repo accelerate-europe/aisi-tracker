@@ -3256,7 +3256,7 @@
             "no-prop1s-2026-27-dfd"
           ],
           "short": "Parliament adopts NOK 45.1m for KI Norge in the 2027 budget.",
-          "news": "Parliament adopts the institute's 2027 budget as the government proposed it, with funding to add AI safety and model evaluation to the institute's work."
+          "news": "Parliament adopts NOK 45.1m for the institute for 2027, the amount the government proposed together with AI safety and model evaluation work."
         }
       ],
       "iso3": "NOR",
@@ -37544,7 +37544,7 @@
           "coverage": "component",
           "id": "funding-0475119a71cc5e2099e293d3a48356b0",
           "notes": "The Storting adopted KI Norge's whole budget post (post 28) at NOK 45.1m, which includes this NOK 30m, as proposed, on 15 December 2026. The Council of State approved the budget proposal on 25 September 2026; it was published on 7 October 2026.",
-          "news": "The adopted 2027 budget includes the NOK 30m share the government proposed for the institute's AI safety and model evaluation work."
+          "news": "The 2027 budget post parliament adopted is the amount the government proposed, which included NOK 30m for AI safety and model evaluation work."
         },
         {
           "currency": "NOK",
@@ -37753,7 +37753,7 @@
         "no-storting-votes-200447-2026",
         "no-storting-sak-200447-2026"
       ],
-      "mandate_short": "Working on AI safety, including evaluating AI models.",
+      "mandate_short": "To work on AI safety, including evaluating AI models, from 2027.",
       "placement": {
         "host_type": "government_agency",
         "source_ids": [
