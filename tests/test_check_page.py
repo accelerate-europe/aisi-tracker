@@ -2936,17 +2936,18 @@ def test_form_row_without_a_host_name(form, text, errors):
 
 
 def test_quote_translations_fold_shows_the_original_muted_and_no_tip():
-    """Originals by layer (owner, 4 Dec 2026): in a Quote fold the translation is followed by its original, muted;
-    no quote keeps a tip or a focus stop."""
+    """Originals by layer (owner, 4 Dec 2026): in a Quote fold the translation is followed by its original, muted, tagged with
+    its language (owner, 16 Dec 2026); no quote keeps a tip or a focus stop."""
     fold = ('<details class="quote" data-translated="Translated from German"><summary aria-label="Quote, translated from German">Quote</summary><div class="quote-body">'
             '<div class="quote-excerpt"><span class="quotation"><span class="quote-text">"tests models"</span>'
-            '<span class="original small quote-original" lang="de">"prüft Modelle"</span></span></div>'
-            '<span class="quote-translation">Translated from German</span></div></details>')
+            '<span class="original small quote-original" lang="de" data-language="German">"prüft Modelle"</span></span></div></div></details>')
     assert check_page.check_quote_translations(BeautifulSoup(fold, "html.parser")) == []
     for broken, error in (
         (fold.replace('<span class="quote-text">', '<span class="quote-text" tabindex="0">'), "focus stop"),
         (fold.replace('<span class="quote-text">', '<span class="quote-text" aria-description="prüft Modelle">'), "as a tip"),
-        (fold.replace('<span class="original small quote-original" lang="de">"prüft Modelle"</span></span>', '</span><span class="original small quote-original" lang="de">"prüft Modelle"</span>'), "muted line after its translation"),
+        (fold.replace('<span class="original small quote-original" lang="de" data-language="German">"prüft Modelle"</span></span>', '</span><span class="original small quote-original" lang="de" data-language="German">"prüft Modelle"</span>'), "muted line after its translation"),
+        (fold.replace(' data-language="German"', ''), "tags each original with its language"),
+        (fold.replace('</span></span></div></div>', '</span></span></div><span class="quote-translation">Translated from German</span></div>'), "no separate translation line"),
     ):
         assert any(error in e for e in check_page.check_quote_translations(BeautifulSoup(broken, "html.parser"))), broken
 

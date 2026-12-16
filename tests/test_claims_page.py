@@ -238,9 +238,9 @@ def test_other_copy_anchor_shows_its_source_title_language_and_original():
     anchor = {"kind": "membership", "text": "Le laboratoire appartient à l'institut.", "gloss": "The lab belongs to the institute.", "source_id": named["id"]}
     data["sources"][0]["excerpts"][0]["anchors"].append(anchor)
     body = page_call(f"(CLAIM_INDEX = claimIndex({json.dumps(data)}), claimQuoteBody('fact'))")
-    line, = [n for n in body["children"][0]["children"] if "quote-anchor" in n.get("className", "").split() and texts(n).startswith("On what it is part of:")]
+    line, = [n for n in body["children"][0]["children"] if "quote-anchor" in n.get("className", "").split() and texts(n).startswith("Context in the source:")]
     # the quote, its muted original (a block), then the copy's title on its own line
-    assert texts(line) == 'On what it is part of: "The lab belongs to the institute."' + '"' + anchor["text"] + '"(Unit <membership>)'
+    assert texts(line) == 'Context in the source: "The lab belongs to the institute."' + '"' + anchor["text"] + '"(Unit <membership>)'
     assert line["children"][-1]["className"] == "anchor-copy"
     quote, original = line["children"][1]["children"]
     assert quote["attrs"] == {} and texts(original) == '"' + anchor["text"] + '"' and original["lang"] == "fr"  # the fold: the original muted, in its language
@@ -256,7 +256,7 @@ def test_other_copy_anchor_title_shows_english_then_the_original_muted():
     anchor = {"kind": "membership", "text": "Le laboratoire appartient à l'institut.", "gloss": "The lab belongs to the institute.", "source_id": named["id"]}
     data["sources"][0]["excerpts"][0]["anchors"].append(anchor)
     body = page_call(f"(CLAIM_INDEX = claimIndex({json.dumps(data)}), claimQuoteBody('fact'))")
-    line, = [n for n in body["children"][0]["children"] if "quote-anchor" in n.get("className", "").split() and texts(n).startswith("On what it is part of:")]
+    line, = [n for n in body["children"][0]["children"] if "quote-anchor" in n.get("className", "").split() and texts(n).startswith("Context in the source:")]
     assert texts(line).endswith("(Unit <membership> Unité <membership>)")
     copy = line["children"][-1]  # after the quote's muted original, the copy's title takes its own line
     assert copy["className"] == "anchor-copy" and texts(copy) == "(Unit <membership> Unité <membership>)"

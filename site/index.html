@@ -900,7 +900,19 @@ table.world.empty-inst [data-col="inst"], table.world.empty-since [data-col="sin
 .fn-entry > .meta-item:not(:has(> .claim-text)) { display: inline-block; } /* the source date stays whole */
 .fn-entry .fn-entry-date, .fn-assigned { font: var(--type-meta); color: var(--muted); }
 .fn-entry .claim-text { color: var(--ink); }
-.quote-translation { display: block; font: var(--type-meta); color: var(--muted); }
+/* Quotation roles (owner, 16 Dec 2026, items 2/5/6/7): one style per role. The quote stands in its own block on a brand start rule;
+   its original sits directly beneath inside that rule, smaller, italic and muted, after its language tag; context from the source is
+   a separate secondary block in meta type outside the rule; a note (re-read) keeps the meta style. The same 2px start rule marks an
+   opened fold's content (principle Folds). */
+.quote-excerpt > .quotation { display: block; border-inline-start: var(--rule-strong) solid var(--brand); padding-inline-start: var(--sp-3); }
+.quote-excerpt > .quotation > .quote-text { display: block; font: var(--type-body); color: var(--ink); }
+.quote-original { font: italic var(--type-meta); color: var(--muted); }
+.quote-original[data-language]::before { content: attr(data-language); display: inline-block; margin-inline-end: var(--sp-2); padding: 0 var(--sp-1); border: 1px solid var(--line); border-radius: var(--r-sm); font: var(--type-meta); font-style: normal; color: var(--muted); }
+.quote-anchor { margin-top: var(--sp-2); }
+.quote-anchor .quotation > .quote-text { font-style: italic; }
+.fn-entry details.quote-inline > summary { padding: 0 var(--sp-2); border: 1px solid var(--line); border-radius: 999px; }
+.fn-entry details.quote-inline > summary::after { display: none; } /* the pill is the control; open state is its fill */
+.fn-entry details.quote-inline[open] > summary { background: var(--surface); color: var(--ink); }
 .fn-entry > :is(.reread-tail, .archive-copy) { font: var(--type-meta); color: var(--muted); }
 .fn-detail .quote-body .reread { display: block; font: var(--type-meta); color: var(--muted); }
 .fn-detail .quote-body .reread.failed { display: none; } /* a source that could not be re-read says so after the entry's citation marks */
@@ -2400,7 +2412,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   var QUOTE_LANGUAGES = { am: "Amharic", ar: "Arabic", az: "Azerbaijani", bg: "Bulgarian", bm: "Bambara", bn: "Bengali", bs: "Bosnian", ca: "Catalan", cnr: "Montenegrin", cs: "Czech", da: "Danish", de: "German", dv: "Dhivehi", dz: "Dzongkha", el: "Greek", en: "English", es: "Spanish", et: "Estonian", fa: "Persian", fi: "Finnish", fr: "French", ha: "Hausa", he: "Hebrew", hr: "Croatian", ht: "Haitian Creole", hu: "Hungarian", hy: "Armenian", id: "Indonesian", is: "Icelandic", it: "Italian", ja: "Japanese", ka: "Georgian", kk: "Kazakh", km: "Khmer", ko: "Korean", ky: "Kyrgyz", lo: "Lao", lt: "Lithuanian", lv: "Latvian", mk: "Macedonian", mn: "Mongolian", mos: "Mossi", ms: "Malay", my: "Burmese", nb: "Norwegian", ne: "Nepali", nl: "Dutch", nn: "Norwegian", no: "Norwegian", pl: "Polish", ps: "Pashto", pt: "Portuguese", rn: "Kirundi", ro: "Romanian", ru: "Russian", si: "Sinhala", sk: "Slovak", sl: "Slovenian", sq: "Albanian", sr: "Serbian", sv: "Swedish", sw: "Swahili", ta: "Tamil", tg: "Tajik", th: "Thai", ti: "Tigrinya", tk: "Turkmen", tr: "Turkish", uk: "Ukrainian", ur: "Urdu", uz: "Uzbek", vi: "Vietnamese", zh: "Chinese" };
   function languageName(code) { return QUOTE_LANGUAGES[code] || code || "an unknown language"; }
   // The line under a quote says where its context sits in the source (owner, 18 Nov 2026, "say where it is").
-  var ANCHOR_LABELS = { heading: "Under the heading", definition: "Earlier in the source:", provision: "In the provision", membership: "On what it is part of:" };
+  var ANCHOR_LABELS = { heading: "Under the heading", definition: "Earlier in the source:", provision: "In the provision", membership: "Context in the source:" };
   function quoteNode(text, gloss, lang) { // lang given: the quote fold's detail layer, where a translated quote shows its original muted below
     var box = el("span", "quotation"), quote = el("span", "quote-text");
     // Keep the text itself verbatim for copying and citations; explicit breaks also survive normal inline whitespace rules.
@@ -2409,7 +2421,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       if (/^[\r\n]+$/.test(part)) quote.appendChild(el("br"));
     });
     box.appendChild(quote);
-    if (gloss && lang !== undefined) { var original = originalNote("", lang); original.classList.add("quote-original"); ('"' + text + '"').split(/(\r\n|\r|\n)/).forEach(function (part) { original.appendChild(document.createTextNode(part)); if (/^[\r\n]+$/.test(part)) original.appendChild(el("br")); }); box.appendChild(original); } // breaks kept as in the quote above
+    if (gloss && lang !== undefined) { var original = originalNote("", lang); original.classList.add("quote-original"); original.dataset.language = languageName(lang); /* drawn as its tag ("German"), outside the verbatim text */ ('"' + text + '"').split(/(\r\n|\r|\n)/).forEach(function (part) { original.appendChild(document.createTextNode(part)); if (/^[\r\n]+$/.test(part)) original.appendChild(el("br")); }); box.appendChild(original); } // breaks kept as in the quote above
     return box;
   }
   window.quoteNode = quoteNode;
@@ -2461,7 +2473,6 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   function loadClaimQuote(fold) {
     if (!fold.open || fold.querySelector(".quote-body") || !CLAIM_INDEX[fold.dataset.quoteClaim]) return;
     var body = claimQuoteBody(fold.dataset.quoteClaim);
-    if (fold.dataset.translated) body.appendChild(el("span", "quote-translation running-text", fold.dataset.translated));
     fold.appendChild(body); enhance(body);
   }
   document.addEventListener("toggle", function (e) { if (e.target.matches("details.quote")) loadClaimQuote(e.target); }, true);
@@ -2481,7 +2492,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   function quoteOnSourceLine(fold, li) {
     var summary = fold.querySelector("summary"), label = summary.textContent; summary.textContent = "";
     summary.appendChild(trailingQualifier(label, "quote-label"));
-    fold.classList.add("quote-inline"); li.appendChild(sepGap()); li.appendChild(fold);
+    fold.classList.add("quote-inline"); li.appendChild(document.createTextNode(" ")); li.appendChild(fold); // a control, not a like item: no middle dot before it (owner, 16 Dec 2026, item 7)
   }
   function quoteDisclosure(c) {
     var fold = el("details", "quote"), summary = el("summary", null, QUOTE_LABEL), langs = quoteLanguages(c.id);
@@ -2532,7 +2543,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       block.classList.add("fn-entry", "running-text");
       var parts = [];
       if (date) { var day = dated(date); day.classList.add("fn-entry-date"); parts.push(day); }
-      if (c.basis === "mandate") line.insertBefore(el("span", "fn-assigned", "Assigned: "), line.firstChild);
+      // no "Assigned:" in the line: the function's heading says assigned or active (owner, 16 Dec 2026, item 6)
       line.appendChild(cite(fieldCitations(c, ["text"])));
       parts.push(line); block.appendChild(separated(parts));
       if (rereadTail(block, options.entrySource)) archiveCopy(block, options.entrySource);

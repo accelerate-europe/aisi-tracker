@@ -12306,10 +12306,8 @@ def check_quote_translations(soup) -> list[str]:
             errors.append('a quote fold translation differs from its accessible name')
         body = fold.select_one(':scope > .quote-body')
         if body is not None:
-            markers = body.select('.quote-translation')
-            if ([m.get_text(strip=True) for m in markers] != ([translated] if translated else [])
-                    or any(m.parent is not body for m in markers)):
-                errors.append('an opened quote must name its translation once inside the fold')
+            if body.select('.quote-translation') or any(not o.get('data-language') for o in body.select('.quote-original')):
+                errors.append('an opened quote tags each original with its language, with no separate translation line')
     # Originals by layer (Naming, owner, 4 Dec 2026): a quote never hides its original in a tip; a translated quote in the
     # Quote fold is followed by its original, muted; a quote inside a claim sentence is summary text, English only.
     if soup.select(".quote-text[aria-description], .quote-text[data-tip]"):
@@ -14054,7 +14052,7 @@ const checkEntry = (item, q, key, preview, panelOrder) => {
   text?.querySelector('.fn-assigned')?.remove(); text?.querySelector('.cites')?.remove();
   const day = item?.querySelector(':scope > .meta-item > .fn-entry-date');
   need(text?.textContent.replace(/\u00a0/g, ' ') === q.claim.text, key + ': claim text differs');
-  need(q.claim.basis === 'mandate' ? assigned?.textContent === 'Assigned: ' && assigned === sentence?.firstChild : !assigned, key + ': assignment marker differs');
+  need(!assigned, key + ': an entry repeats its status label; the function heading says assigned or active (owner, 16 Dec 2026)');
   need(q.source.published ? day?.textContent.replace(/\u00a0/g, ' ') === functionMonth(q.source.published) : !day, key + ': entry date differs from its bound source');
   const parts = [...item?.querySelectorAll(':scope > .meta-item') || []].map(n => n.firstElementChild);
   need(JSON.stringify(parts.map(n => n?.className)) === JSON.stringify([...(q.source.published ? [day?.className] : []), sentence?.className]) &&
@@ -14075,8 +14073,8 @@ const checkEntry = (item, q, key, preview, panelOrder) => {
   const tail = item?.querySelector(':scope > .archive-copy') || item?.querySelector(':scope > .reread-tail') || sentence?.parentElement;
   if (preview) need(!item?.querySelector('details.quote') && tail === item?.lastElementChild, key + ': a preview line carries a Quote control or extra tail');
   else need(fold && !fold.open && !fold.querySelector('.quote-body') && fold.dataset.quoteClaim === q.claim.id && fold === item.lastElementChild &&
-       summary.querySelector('.qualifier-text')?.textContent === 'Quote' && fold.previousElementSibling?.matches('.sep-gap') && fold.previousElementSibling.previousElementSibling === tail,
-       key + ': the quote control is not a closed, lazy Quote fold after the cited entry separator');
+       summary.querySelector('.qualifier-text')?.textContent === 'Quote' && fold.previousElementSibling === tail,
+       key + ': the quote control is not a closed, lazy Quote fold right after the cited entry, with no separator before it');
   if (item && sentence && cites) {
     const probe = document.createElement('span'); probe.style.cssText = 'font:var(--type-meta);color:var(--muted)'; item.appendChild(probe);
     need([assigned, day, summary, item.querySelector(':scope > .reread-tail'), item.querySelector(':scope > .archive-copy')].filter(Boolean).every(n => ['fontSize', 'fontWeight', 'color'].every(k => getComputedStyle(n)[k] === getComputedStyle(probe)[k])), key + ': entry apparatus is not muted meta type');
@@ -14122,7 +14120,7 @@ const checkClaims = async (detail, cell, key) => {
     need(fold.open && fold.querySelector('.quote-body')?.getClientRects().length, key + ': Quote does not open to visible evidence');
     const body = fold.querySelector('.quote-body');
     need(body && body.getBoundingClientRect().left > item.getBoundingClientRect().left + 4 && body.getBoundingClientRect().top >= summary.getBoundingClientRect().bottom - 1, key + ': the quote does not open beneath its entry, indented');
-    need(glossed ? /^Translated from \S/.test(body?.querySelector(':scope > .quote-translation')?.textContent || '') : !body?.querySelector('.quote-translation'), key + ': an opened translated quote does not say what it was translated from');
+    need(!body?.querySelector('.quote-translation') && [...(body?.querySelectorAll('.quote-original') || [])].every(o => o.dataset.language && getComputedStyle(o, '::before').content === JSON.stringify(o.dataset.language)), key + ': an opened translated quote does not tag each original with its language');
     const block = item.querySelector('.quote-body > .quote-excerpt');
     need(item.querySelectorAll('.quote-excerpt').length === 1 && block?.dataset.sourceId === q.source.id, key + ': shared quote block differs');
     const shown = block?.querySelector(':scope > .quotation > .quote-text');
