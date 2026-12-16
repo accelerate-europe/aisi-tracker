@@ -2486,7 +2486,8 @@
         "fr-cian-missions",
         "fr-peren-roadmap-2026",
         "fr-cnil-ai-model-gdpr-status",
-        "fr-anssi-genai-security-guide"
+        "fr-anssi-genai-security-guide",
+        "fr-sgdsn-aisi"
       ],
       "region": {
         "id": "150",
@@ -2703,9 +2704,19 @@
         "cells": [
           {
             "code": "model_testing",
-            "bodies": [],
-            "searched": "The decrees on INESIA's member bodies, AMIAD and the AI council; the government's AI Act governance scheme and the DDADUE bill; searches for national AI model testing outside the institute.",
-            "source_ids": []
+            "bodies": [
+              {
+                "id": "bodies-03df82dda8224f7493d9533733b95a5f",
+                "name": "Laboratoire national de métrologie et d'essais",
+                "name_en": "National Metrology and Testing Laboratory",
+                "short": "LNE",
+                "basis": "activity"
+              }
+            ],
+            "searched": "The SGDSN's page on INESIA's member bodies; PEReN's 2026 roadmap, whose remit of evaluating AI does not say what it evaluates; the decrees on AMIAD and the AI council; the government's AI Act governance scheme and the DDADUE bill; searches for national AI model testing.",
+            "source_ids": [
+              "fr-sgdsn-aisi"
+            ]
           },
           {
             "code": "evaluation_methods",
@@ -2774,10 +2785,18 @@
                 "name_en": "Directorate-General for Enterprise (DGE)",
                 "short": "DGE",
                 "basis": "mandate"
+              },
+              {
+                "id": "bodies-62bcd816bcbf40a8a3af44f63101b56a",
+                "name": "Pôle d'expertise de la régulation numérique",
+                "name_en": "Digital Regulation Expertise Centre",
+                "short": "PEReN",
+                "basis": "mandate"
               }
             ],
             "source_ids": [
-              "fr-dge-ai-governance-plan-2025"
+              "fr-dge-ai-governance-plan-2025",
+              "fr-peren-roadmap-2026"
             ]
           },
           {
@@ -63808,6 +63827,28 @@
               "kind": "heading",
               "gloss": "INESIA's action rests on four fundamental principles: building a scientific and strategic approach, structuring a sovereign evaluation capacity, coordinating public expertise and pooling resources, being visible and active in international networks. These four lines are set out in three strategic pillars and one cross-cutting line, which translate into eleven operational projects, described in its 2026-2027 roadmap:"
             }
+          ]
+        },
+        {
+          "text": "Le LNE a ainsi mené, depuis 2008, plus de 1 500 évaluations de modèles d’IA, notamment en traitement du langage, en traitement des images et en robotique.",
+          "gloss": "LNE has thus carried out, since 2008, more than 1,500 evaluations of AI models, notably in language processing, image processing and robotics.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-03df82dda8224f7493d9533733b95a5f"
+              },
+              "name"
+            ]
           ]
         }
       ],
@@ -156492,6 +156533,35 @@
               "kind": "definition",
               "text": "le PEReN a identifié trois axes de travaux de recherche",
               "gloss": "PEReN has identified three lines of research work"
+            }
+          ]
+        },
+        {
+          "text": "Cette expertise est mise à disposition des services de l’État et des administrations indépendantes en charge de la régulation des plateformes numériques et de l’intelligence artificielle",
+          "gloss": "This expertise is made available to the State's services and to the independent administrations responsible for regulating digital platforms and artificial intelligence",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-62bcd816bcbf40a8a3af44f63101b56a"
+              },
+              "name"
+            ]
+          ],
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "Le Pôle d’Expertise de la Régulation Numérique (PEReN)",
+              "gloss": "The Digital Regulation Expertise Centre (PEReN)"
             }
           ]
         }
