@@ -12409,7 +12409,8 @@ def check_claim_cards(html: str, data: dict) -> list[str]:
             plain = copy.copy(line)
             for extra in plain.select(".cites, .claim-date"):
                 extra.decompose()
-            text = " ".join(plain.get_text().split())
+            # Marks compared as one kind: a lead's quoted words take curly marks on the page (owner, 16 Dec 2026).
+            text = " ".join(plain.get_text().replace("“", '"').replace("”", '"').split())
             if c["kind"] == "development":
                 expected_text = f"On {expected_date(c['date'])} {c['act']}, which {c['text'].rstrip('.')}."
             else:
@@ -14179,7 +14180,7 @@ const checkClaims = async (detail, cell, key) => {
     need(fold.open && fold.querySelector('.quote-body')?.getClientRects().length, key + ': Quote does not open to visible evidence');
     const body = fold.querySelector('.quote-body');
     need(body && body.getBoundingClientRect().left > item.getBoundingClientRect().left + 4 && body.getBoundingClientRect().top >= summary.getBoundingClientRect().bottom - 1, key + ': the quote does not open beneath its entry, indented');
-    need(!body?.querySelector('.quote-translation') && [...(body?.querySelectorAll('.quote-original') || [])].every(o => o.nextElementSibling?.matches('.quote-lang') && o.nextElementSibling.textContent.trim() && o.nextElementSibling.getBoundingClientRect().right <= o.getBoundingClientRect().left + 1), key + ': an opened translated quote does not tag each original with its language');
+    need(!body?.querySelector('.quote-translation') && [...(body?.querySelectorAll('.quote-original') || [])].every(o => o.nextElementSibling?.matches('.quote-lang') && o.nextElementSibling.textContent.trim() && o.nextElementSibling.getBoundingClientRect().bottom <= o.getBoundingClientRect().top + 1), key + ': an opened translated quote does not tag each original with its language'); // the label on its own line above the original (owner, 16 Dec 2026)
     const block = item.querySelector('.quote-body > .quote-excerpt');
     need(item.querySelectorAll('.quote-excerpt').length === 1 && block?.dataset.sourceId === q.source.id, key + ': shared quote block differs');
     // A quote cut from a list reads "lead-in […] item" (display.lead_ins); its lead-in is then no anchor line.
