@@ -3739,7 +3739,7 @@
             "code": "certification",
             "bodies": [],
             "source_ids": [],
-            "searched": "AESIA's statute, which tasks it to design and publish a certification scheme for AI systems but not to certify or assess conformity; the General Council of the Judiciary's Instruction 2/2026, whose quality control and audit of judges' AI systems is not against stated rules or standards; the lapsed AI bill; searches for national AI certification and notified bodies."
+            "searched": "AESIA's statute, which tasks it to design and publish a certification scheme for AI systems but not to certify or assess conformity; the General Council of the Judiciary's Instruction 2/2026, whose quality control and audit of the AI systems given to judges does not say what they are checked against (its criteria govern judges' use, not the systems); the lapsed AI bill; searches for national AI certification and notified bodies."
           },
           {
             "code": "sandbox",
