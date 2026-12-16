@@ -1090,12 +1090,26 @@ SETUP_STEPS = ("exploration_started", "proposed", "commitment", "designated", "l
                "partner_call", "parliament_step")  # a first output stays in Outputs; a plan for a related body is no step of this one
 
 
-def setup_steps(jurisdiction, union):
+def named_kinds(jurisdiction, institutes):
+    """What each of the state's `named` events is, read from the institutes' name histories (owner, 16 Dec 2026, item 29): a
+    later name is a rename; a first name dated before the institute was set up is its predecessor's; a first name from set-up on is
+    the institute's own first name. The page labels the step from this; the data keeps the one code."""
+    setup = min((e["date"] for e in jurisdiction.get("timeline", []) if e["event"] == "designated"), default=None)
+    dates = {e["id"]: e["date"] for e in jurisdiction.get("timeline", []) if e["event"] == "named"}  # other events that give a name keep their own label
+    kinds = {}
+    for institute in institutes:
+        for n, name in enumerate(institute.get("names", [])):
+            if name.get("event") in dates:
+                kinds[name["event"]] = "renamed" if n else "predecessor" if setup and dates[name["event"]] < setup else "first_name"
+    return kinds
+
+
+def setup_steps(jurisdiction, union, institutes=()):
     """A state's set-up steps, oldest first (on one day, SETUP_STEPS order, then authored order), each with its line and the sources bound to it.
     Steps on the same day that share a source say one thing to a reader ("Set up" and "Started work" from one release), so
     they are one step: the step whose event comes first in SETUP_STEPS (a designation before a launch) gives its label, line
     and By:, never another event's actor, and the step cites all of them (owner, 15 Dec 2026). News leaves them all out (state_page_lists)."""
-    steps = []
+    steps, kinds = [], named_kinds(jurisdiction, institutes)
     timeline = [e for e in jurisdiction.get("timeline", []) if e["event"] in SETUP_STEPS]
     for e in sorted(timeline, key=lambda e: (e["date"], SETUP_STEPS.index(e["event"]))):
         cited = union(*(e.get("citations", {}).get(field, []) for field in ("short", "description", "date", "event")))
@@ -1103,7 +1117,8 @@ def setup_steps(jurisdiction, union):
         # source that bridges two steps makes them one.
         same = [s for s in steps if s["date"] == e["date"] and set(s["sources"]) & set(e["source_ids"])]
         if not same:
-            steps.append({"id": e["id"], "date": e["date"], "event": e["event"], "text": e.get("short") or first_sentence(e.get("description")),
+            steps.append({"id": e["id"], "date": e["date"], "event": e["event"], **({"named": kinds[e["id"]]} if e["id"] in kinds else {}),
+                          "text": e.get("short") or first_sentence(e.get("description")),
                           "cited": cited, "sources": list(e["source_ids"]), "also": [],
                           **({"by": e["by"], "by_cited": e.get("citations", {}).get("by", [])} if "by" in e else {})})
             continue
@@ -1215,7 +1230,7 @@ def state_page_lists(published):
         return lists.setdefault(jurisdiction, {"developments": [], "publications": [], "partners": {}, "steps": []})
 
     for jurisdiction in published.get("jurisdictions", []):
-        if steps := setup_steps(jurisdiction, union):
+        if steps := setup_steps(jurisdiction, union, [i for i in published.get("institutes", []) if i["jurisdiction_id"] == jurisdiction["id"]]):
             of(jurisdiction["id"])["steps"] = steps
         if "next_step" in jurisdiction:
             of(jurisdiction["id"])["next"] = dated_lines([jurisdiction["next_step"]], union)[0]

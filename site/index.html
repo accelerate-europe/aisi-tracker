@@ -3705,7 +3705,9 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   }
   // The set-up steps (display.setup_steps: oldest first, each with its line and sources), each under its date and what it was (owner, 15 Dec 2026).
   var STEP_LABEL = { exploration_started: "Exploring", proposed: "Proposed", commitment: "Announced", designated: "Set up", launched: "Started work", withdrawn: "Withdrawn", closed: "Closed",
-    mandate_changed: "Mandate changed", named: "New name", partner_call: "Call for partners", parliament_step: "Step in parliament" };
+    mandate_changed: "Mandate changed", named: "Renamed", partner_call: "Call for partners", parliament_step: "Step in parliament" };
+  // A `named` step is a rename, a predecessor's announcement or the institute's first name, by the name history (display.named_kinds; owner, 16 Dec 2026, item 29).
+  var NAMED_LABEL = { renamed: "Renamed", predecessor: "Predecessor announced", first_name: "Named" };
   function stateSteps(steps, next, cite) {
     if (next) steps = steps.concat([next]); // the next step a government source dates, last (owner, 15 Dec 2026); it has no event code
     if (!steps.length) return null;
@@ -3717,7 +3719,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       mark.appendChild(e.status ? statusSwatch(e.status) : el("i", "step-dot")); li.appendChild(mark); li.appendChild(body);
       if (e.actor) { text.appendChild(term(e.actor.word, e.actor.full)); text.appendChild(document.createTextNode(prose(e.text.slice(e.actor.word.length)))); } // the line's collective word carries the full names (display.actor_once)
       else text.textContent = prose(e.text);
-      text.appendChild(cite(e.cited)); body.appendChild(updateDateline(e.date, e.event ? STEP_LABEL[e.event] : STATE_WORDS.next)); body.appendChild(text);
+      text.appendChild(cite(e.cited)); body.appendChild(updateDateline(e.date, e.named ? NAMED_LABEL[e.named] : e.event ? STEP_LABEL[e.event] : STATE_WORDS.next)); body.appendChild(text);
       if (e.by) { var by = el("p", "small running-text", STATE_WORDS.by + prose(e.by)); by.appendChild(cite(e.by_cited)); body.appendChild(by); }
       ol.appendChild(li);
     });

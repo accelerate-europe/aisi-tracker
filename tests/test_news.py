@@ -1130,3 +1130,25 @@ def test_every_timeline_step_shows_the_status_in_effect_after_it(next_data):
         assert all(step["status"] in statuses for step in steps), j["id"]
         if steps and j["timeline"][-1]["id"] in (steps[-1]["id"], *steps[-1]["also"]):
             assert steps[-1]["status"] == j["status"], j["id"]
+
+
+def test_named_steps_are_labelled_from_the_name_history():
+    """Owner, 16 Dec 2026 (item 29): a later name is a rename, a first name before set-up a predecessor, from set-up on the first name."""
+    jurisdiction = {"timeline": [
+        {"id": "first", "date": "2023-04-24", "event": "named"}, {"id": "set", "date": "2023-11-02", "event": "designated"},
+        {"id": "again", "date": "2025-02-14", "event": "named"}]}
+    institute = {"names": [{"name": "Task Force", "event": "first"}, {"name": "Institute", "event": "set"}, {"name": "Security Institute", "event": "again"}]}
+    assert display.named_kinds(jurisdiction, [institute]) == {"first": "predecessor", "again": "renamed"}  # the designation gives a name too, but keeps its own label
+    jurisdiction["timeline"][0]["date"] = "2023-11-02"  # a first name on the set-up day is the institute's own
+    assert display.named_kinds(jurisdiction, [institute])["first"] == "first_name"
+
+
+def test_a_named_event_states_the_name_it_gives(next_data):
+    data = copy.deepcopy(next_data)
+    assert method_checks.check_named_events(data) == []
+    gb = next(j for j in data["jurisdictions"] if j["id"] == "GB")
+    rename = next(e for e in gb["timeline"] if e["id"] == "gb-2025-mandate-changed")
+    rename["short"] = "Government renames the institute and announces a criminal misuse team."
+    assert any("must state the name" in e for e in method_checks.check_named_events(data))
+    del next(i for i in data["institutes"] if i["id"] == "gb-aisi")["names"][-1]
+    assert any("gives no name" in e for e in method_checks.check_named_events(data))

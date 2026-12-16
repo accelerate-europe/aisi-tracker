@@ -209,6 +209,24 @@ def check_naming(d: dict) -> list[str]:
     return errors
 
 
+def check_named_events(d: dict) -> list[str]:
+    """A `named` event gives a name in an institute's name history, and its line states that name (owner, 16 Dec 2026, item 29):
+    the page labels it a rename, a predecessor's announcement or a first name from that history, so the line must show the name."""
+    given = {name["event"]: name["name"] for institute in d["institutes"] for name in institute.get("names", []) if name.get("event")}
+    errors = []
+    for j in d["jurisdictions"]:
+        for event in j.get("timeline", []):
+            if event["event"] != "named":
+                continue
+            name = given.get(event["id"])
+            line = event.get("short") or event.get("description", "")
+            if name is None:
+                errors.append(f"{j['id']} {event['id']}: a named event gives no name in any institute's name history")
+            elif name.split(" (")[0].casefold() not in line.casefold():
+                errors.append(f"{j['id']} {event['id']}: a named event's line must state the name it gives ({name!r})")
+    return errors
+
+
 NON_LATIN = re.compile(r"[\u0370-\u03ff\u0400-\u052f\u0530-\u058f\u0590-\u06ff\u0900-\u0dff\u0e00-\u0eff\u10a0-\u10ff\u1f00-\u1fff\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]")
 
 
@@ -585,7 +603,7 @@ def check_method_rules(d: dict, *, authored: dict | None = None) -> list[str]:
         d = materialised_view(d)
     except ValueError as exc:
         return [f"authored facts or references: {exc}"]
-    errors = check_method_copy(d["dataset"]) + check_reader_text(d) + check_naming(d) + check_body_names(d)
+    errors = check_method_copy(d["dataset"]) + check_reader_text(d) + check_naming(d) + check_named_events(d) + check_body_names(d)
     errors += status_evidence
     errors += check_rows(d)
     errors += check_lines(d)
