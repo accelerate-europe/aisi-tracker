@@ -11345,7 +11345,7 @@
         "un-m49",
         "wikidata-jurisdiction-identifiers"
       ],
-      "notes": "The status date is the first retrieved official confirmation that the institute was established, published on 7 February 2024. It is not a verified exact founding date. The Commerce Department announced on 1 November 2023 that it would establish the institute; that announcement is recorded as a commitment, not as the founding."
+      "notes": "The status date is that of the first official confirmation found that the institute had been established, published on 7 February 2024; no exact founding date was found. The Commerce Department announced on 1 November 2023 that it would establish the institute; that announcement counts as a commitment, not as the founding."
     },
     {
       "id": "CA",
@@ -12628,7 +12628,7 @@
         "eap-asean-ai-safe-2025",
         "my-bernama-asean-2026"
       ],
-      "notes": "The government release says the institute has been established. In September 2026, AI Malaysia's chair still listed the institute as a priority; the sources reviewed do not identify its staff, budget or head. The ASEAN AI Safety Network secretariat is to be based in Kuala Lumpur, as announced in January 2026.",
+      "notes": "The government release says the institute has been established. In September 2026, AI Malaysia's chair still listed the institute as a priority; the sources found do not name its staff, budget or head. The ASEAN AI Safety Network secretariat is to be based in Kuala Lumpur, as announced in January 2026.",
       "region": {
         "id": "142",
         "name": "Asia",
@@ -22687,7 +22687,7 @@
         "un-m49",
         "wikidata-jurisdiction-identifiers"
       ],
-      "notes": "The year 2025 is an inferred interval: the January 2025 announcement describes an institute being established, and the India AI Governance Guidelines, released on 5 November 2025, call it recently established. The founding day is not verified; the guidelines publication day is not used as the founding date. The IndiaAI call for partnerships, published on 9 May 2025, already says the institute has been established."
+      "notes": "The year 2025 is inferred: the January 2025 announcement describes an institute being established, and the India AI Governance Guidelines, released on 5 November 2025, call it recently established. No exact founding date was found. The IndiaAI call for partnerships, published on 9 May 2025, already says the institute has been established."
     },
     {
       "id": "AE",
@@ -28906,7 +28906,7 @@
         "fix-output-network-multilingual-arxiv",
         "r5-sg-multilingual-full-report-page"
       ],
-      "notes": "Kenya is a member of the International Network for Advanced AI Measurement, Evaluation and Science. Kenya News Agency reports that Special Envoy for Technology Philip Thigo represented Kenya at the November 2024 network launch. The draft policy, including sections 3.7.5 and 4.5, would establish the institute; the document reviewed was issued for consultation. Neither the representation report nor the 'Kenya AISI' testing-report credit establishes the institute's formal institutional status.\n\nKenya's status is Planned because its adopted AI strategy lists the institute as flagship project 5.2.3, 'Develop a national AI risk and safety institute'. The project's wording names no model testing; the testing and evaluation remit appears only in the July 2026 draft policy, which has not been adopted.",
+      "notes": "Kenya is a member of the International Network for Advanced AI Measurement, Evaluation and Science. Kenya News Agency reports that Special Envoy for Technology Philip Thigo represented Kenya at the November 2024 network launch. The draft policy, including sections 3.7.5 and 4.5, would establish the institute; it was issued for consultation. Neither Kenya's representation at the launch nor the credit to 'Kenya AISI' in a testing report shows that the institute formally exists.\n\nKenya's status is Planned because its adopted AI strategy lists the institute as flagship project 5.2.3, 'Develop a national AI risk and safety institute'. The project's wording names no model testing; the testing and evaluation remit appears only in the July 2026 draft policy, which has not been adopted.",
       "region": {
         "id": "002",
         "name": "Africa",
@@ -32408,7 +32408,7 @@
             "start": "2026-04-01",
             "end": "2030-03-31"
           },
-          "notes": "The £240m Spending Review allocation and the additional £120m are kept as separate component records so that neither is compared alone or counted twice. In a speech of 5 December 2026 the Chief of the Secret Intelligence Service, Blaise Metreweli, said the institute's funding sits at £80 million a year; the speech does not say which year the figure is for or what it covers, so it is not recorded as a budget.",
+          "notes": "In a speech of 5 December 2026 the Chief of the Secret Intelligence Service, Blaise Metreweli, said the institute's funding sits at £80 million a year; the speech does not say which year the figure is for or what it covers.",
           "coverage": "whole_institute",
           "id": "funding-ddcdd902bdc5873816ddd014c1742ad6"
         },
@@ -32467,7 +32467,7 @@
               "id": "annual_profile-2d55967d51115bdf802fa7816d23107d"
             }
           ],
-          "notes": "DSIT says the figures guide planned activity to maintain current operations and may change; they need not reconcile to year-end outturn. Part of the £360m allocated to the institute over 2026-27 to 2029-30 (written answer of 6 November 2026), so recorded as a component and not compared alone.",
+          "notes": "DSIT says the figures guide planned activity to maintain current operations and will not necessarily match year-end outturn. This amount is part of the £360m allocated to the institute over the same years (written answer of 6 November 2026).",
           "coverage": "component",
           "id": "funding-9efb56f77c7a5a6c8ca9eee9f9db9191"
         },
@@ -32488,7 +32488,7 @@
           "funding_source": "national_government",
           "annual_amount": 66000000,
           "annual_basis": "Historical planned allocation for 2025-26, not the current fiscal year or expenditure. Rounded to the nearest £1m.",
-          "notes": "The institute's undated About page states £66m per financial year. DSIT's dated profile is used for fiscal comparisons; the 2025-26 figure is from that published table, not final outturn. The 2025-26 Supplementary Estimate later gave £69.0m for the same year (a separate record), so the two figures are successive plans for one year, not two budgets. A written answer of 2 November 2026 says the institute spent £3.34m on compute in 2025-26; that is spending on one item, not a budget.",
+          "notes": "The institute's undated About page also states £66m per financial year. The figure is a plan, not final outturn. The 2025-26 Supplementary Estimate later gave £69.0m for the same year, so the two figures are successive plans for one year, not two budgets. A written answer of 2 November 2026 says the institute spent £3.34m on compute in 2025-26.",
           "annual_basis_code": "other",
           "annual_period": {
             "start": "2025-04-01",
@@ -32535,7 +32535,7 @@
           "commitment": "announced",
           "funding_source": "national_government",
           "decision_date": "2026-10-24",
-          "notes": "A written answer of 6 November 2026 places the £120m over 2026-27 to 2029-30, within the institute's £360m allocation.",
+          "notes": "This amount is part of the £360m allocated to the institute over the same years (written answer of 6 November 2026).",
           "coverage": "component",
           "id": "funding-618ed3226ee75def870a5fb0f9501479",
           "years": 4,
@@ -33015,7 +33015,7 @@
         {
           "state": "pledged",
           "date": "2023-06-12",
-          "scope": "Company commitment to early or priority model access for research and safety, announced by the Prime Minister in June 2023 for the Foundation Model Taskforce, the institute's predecessor. This is an access pledge, with no signed agreement established by the retrieved speech.",
+          "scope": "Company commitment to early or priority model access for research and safety, announced by the Prime Minister in June 2023 for the Foundation Model Taskforce, the institute's predecessor. This is a pledge; the speech mentions no signed agreement.",
           "source_ids": [
             "gb-ltw-2023",
             "gb-taskforce-rename",
@@ -33030,7 +33030,7 @@
         {
           "state": "pledged",
           "date": "2023-06-12",
-          "scope": "Company commitment to early or priority model access for research and safety, announced by the Prime Minister in June 2023 for the Foundation Model Taskforce, the institute's predecessor. This is an access pledge, with no signed agreement established by the retrieved speech.",
+          "scope": "Company commitment to early or priority model access for research and safety, announced by the Prime Minister in June 2023 for the Foundation Model Taskforce, the institute's predecessor. This is a pledge; the speech mentions no signed agreement.",
           "source_ids": [
             "gb-ltw-2023",
             "gb-taskforce-rename",
@@ -33045,7 +33045,7 @@
         {
           "state": "pledged",
           "date": "2023-06-12",
-          "scope": "Company commitment to early or priority model access for research and safety, announced by the Prime Minister in June 2023 for the Foundation Model Taskforce, the institute's predecessor. This is an access pledge, with no signed agreement established by the retrieved speech.",
+          "scope": "Company commitment to early or priority model access for research and safety, announced by the Prime Minister in June 2023 for the Foundation Model Taskforce, the institute's predecessor. This is a pledge; the speech mentions no signed agreement.",
           "source_ids": [
             "gb-ltw-2023",
             "gb-taskforce-rename",
@@ -35475,7 +35475,7 @@
           "confidence": "high",
           "commitment": "announced",
           "funding_source": "national_government",
-          "notes": "Inria identifies itself as the programme operator and France 2030 as funder. The source's à hauteur de is read as stating the allocated amount, not a maximum, so no amount bound is recorded.",
+          "notes": "Inria runs the programme as part of its remit as the digital programme agency.",
           "id": "funding-ff6f1638b2625427bba577f6303e0621",
           "coverage": "not_institute_specific"
         }
@@ -35614,6 +35614,10 @@
           {
             "date": "2026-10-21",
             "text": "Model access: searched on 21 October 2026 in French and English for an access event, legal power or agreement with a developer that has a model in Epoch AI's frontier set, and the joint testing report was read for an access arrangement."
+          },
+          {
+            "date": "2026-12-16",
+            "text": "Re-read Inria's funding statement: \"à hauteur de\" is read as stating the allocated amount, not a maximum."
           }
         ],
         "functions": {
@@ -35663,7 +35667,7 @@
         "fr-sgdsn-overview-report-2026",
         "fr-sgdsn-inesia-day-2026-12"
       ],
-      "notes": "The 2026-27 roadmap was announced on 12 February 2026; SGDSN's press release of 7 December 2026 says it was adopted in January 2026. The roadmap announcement says Inria, the LNE and PEReN carried out joint testing exercises on advanced AI models, with results published in July 2025. The cybersecurity report of 7 December 2026 describes evaluations by ANSSI, Inria and PEReN as work conducted within INESIA.\n\nOn 10 November 2026 the French presidency announced the handover of the report of the expert commission on generative AI and vulnerabilities; the report recommends strengthening INESIA's mandate and resources, with lasting funding and recruitment of experts. These are recommendations.\n\nINESIA's overview of 7 December 2026, 'Evaluating AI for national security', presents the year's evaluations as the institute's and cites as sources the evaluation reports recorded as its outputs, among them the five published that day. It also cites a report on misuse of AI for chemical, biological, radiological, nuclear and explosive (CBRN-E) risks, which SGDSN did not publish and which was not found elsewhere as of 13 December 2026.",
+      "notes": "The 2026-27 roadmap was announced on 12 February 2026; SGDSN's press release of 7 December 2026 says it was adopted in January 2026. The roadmap announcement says Inria, the LNE and PEReN carried out joint testing exercises on advanced AI models, with results published in July 2025. The cybersecurity report of 7 December 2026 describes evaluations by ANSSI, Inria and PEReN as work conducted within INESIA.\n\nOn 10 November 2026 the French presidency announced the handover of the report of the expert commission on generative AI and vulnerabilities; the report recommends strengthening INESIA's mandate and resources, with lasting funding and recruitment of experts. These are recommendations.\n\nINESIA's overview of 7 December 2026, 'Evaluating AI for national security', presents the year's evaluations as the institute's and cites as sources the evaluation reports listed among its publications, among them the five published that day. It also cites a report on misuse of AI for chemical, biological, radiological, nuclear and explosive (CBRN-E) risks, which SGDSN did not publish and which was not found elsewhere as of 13 December 2026.",
       "mandate_short": "Analysing systemic risks to national security, supporting the implementation of AI regulation and evaluating AI models.",
       "legal_basis": {
         "type": "administrative",
@@ -35953,7 +35957,7 @@
           "fr-roadmap",
           "fr-sgdsn-inesia-press-release-en-2026-12"
         ],
-        "notes": "A press release of 7 December 2026 introduces the institute's new director, who will oversee its expansion under the authority of the General Secretary for Defence and National Security. The same release quotes the Director-General for Enterprise and does not say whether the Directorate-General for Enterprise still steers the institute, so the recorded reporting line is kept."
+        "notes": "A press release of 7 December 2026 introduces the institute's new director, who will oversee its expansion under the authority of the General Secretary for Defence and National Security. The same release quotes the Director-General for Enterprise and does not say whether the Directorate-General for Enterprise still steers the institute, so the reporting line shown is the earlier one."
       },
       "national_partners": {
         "state": "stated",
@@ -36288,14 +36292,14 @@
           "funding_source": "unknown",
           "id": "funding-ec218d998f89595bba604d03e1c3f308",
           "coverage": "whole_institute",
-          "notes": "The government's answer of 19 October 2026 refers the question on the institute's 2026 budget funds to its answers to questions 8 and 9. The answer says that budget questions, among others, are the subject of continuing discussions within government."
+          "notes": "Asked what budget funds it had provided for the institute's work in 2026, the government answered on 19 October 2026 that budget questions, among others, are still under discussion within government."
         },
         {
           "kind": "not_institute_specific",
           "amount": 68473000,
           "currency": "EUR",
           "period": "2027 federal budget",
-          "description": "EUR 68.5m for the BMDS budget title \"Souveräne Dateninfrastruktur, Datenverfügbarkeit und Künstliche Intelligenz\" (2401 686 12) in the 2027 budget that the Bundestag passed on 27 November 2026 and that goes to the Bundesrat on 18 December 2026, down from EUR 81.2m in the government draft; the institute is to be funded from this title in 2027, and the line is broader than the institute.",
+          "description": "EUR 68.5m for the digital ministry's budget title \"Sovereign data infrastructure, data availability and artificial intelligence\" (2401 686 12) in the 2027 budget that the Bundestag passed on 27 November 2026 and that goes to the Bundesrat on 18 December 2026, down from EUR 81.2m in the government draft; the institute is to be funded from this title in 2027, and the line is broader than the institute.",
           "source_ids": [
             "de-bt-9061-2026",
             "de-br-687-2026",
@@ -36316,7 +36320,7 @@
             "start": "2027-01-01",
             "end": "2027-12-31"
           },
-          "notes": "The Budget Committee's recommendation (printed paper 21/9061 of 20 November 2026, p. 325) set the title at EUR 68,473 thousand against EUR 81,212 thousand in the draft. The Bundestag passed the 2027 budget law on 27 November 2026 with the budget sections as the committee recommended; the Bundesrat must deal with the law by 18 December 2026 and has it on the agenda of its session that day, and its Finance Committee recommends letting it pass. The law is not adopted until the Bundesrat has dealt with it. The government's written answer of 5 October 2026 names the title as the institute's 2027 funding source and says organisational and budget questions that shape staffing are still being settled within government; its answer of 19 October 2026 leaves budget questions under discussion. The government draft, adopted by the cabinet on 6 July 2026, had EUR 81.2m for the title (2026: EUR 89m), as the Bundestag press service's summary of the draft gives it.",
+          "notes": "The cut from the draft follows the Budget Committee's recommendation of 20 November 2026 (printed paper 21/9061, p. 325). The government's written answer of 5 October 2026 names this title as the institute's 2027 funding source; there and in its answer of 19 October 2026 the government says budget questions are still under discussion within government. The title had EUR 89m in 2026.",
           "coverage": "not_institute_specific",
           "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
         }
@@ -37441,7 +37445,7 @@
           },
           "coverage": "component",
           "id": "funding-0475119a71cc5e2099e293d3a48356b0",
-          "notes": "The 2027 budget proposal puts the whole KI Norge budget post (post 28) at NOK 45.1m, which includes this NOK 30m; the Storting adopted the post at that amount on 15 December 2026. The ministry recommended Prop. 1 S and the Council of State approved it on 25 September 2026; it was published on 7 October 2026.",
+          "notes": "The Storting adopted the whole post at NOK 45.1m, as proposed, on 15 December 2026. The Council of State approved the budget proposal on 25 September 2026; it was published on 7 October 2026.",
           "news": "The adopted 2027 budget includes the NOK 30m share the government proposed for the institute's AI safety and model evaluation work."
         },
         {
@@ -37466,7 +37470,7 @@
             "start": "2026-01-01",
             "end": "2026-12-31"
           },
-          "notes": "This is the body's budget before the proposed AI safety remit. The appropriation covers the costs of developing and running KI Norge.",
+          "notes": "The appropriation covers the costs of developing and running KI Norge.",
           "id": "funding-e47a2c9b1d5f4086b3c8a1e6d9f2b705"
         }
       ],
@@ -38221,7 +38225,7 @@
           "total": 140,
           "total_qualifier": "at_least",
           "as_of": "2026-06-03",
-          "description": "More than 140 staff, including over 40 in the AI safety unit, most of them with technical profiles (Commission answer to parliamentary question P-001672/2026). The AI Office's own page (updated 8 September 2026) gives more than 125 staff; the answer to Parliament is kept as the more specific source.",
+          "description": "More than 140 staff, including over 40 in the AI safety unit, most of them with technical profiles (Commission answer to parliamentary question P-001672/2026). The AI Office's own page (updated 8 September 2026) gives more than 125 staff; the answer to Parliament is the more specific of the two.",
           "source_ids": [
             "eu-pq-p001672-2026",
             "eu-aioffice"
@@ -38403,7 +38407,7 @@
           "id": "agreements-8ca5744acde3539a888e75c7d1c28dcb"
         }
       ],
-      "notes": "The first General-Purpose AI Code of Practice draft is excluded from the output catalogue: independent experts drafted it and the AI Office published it as facilitator. This does not meet the institute-authorship or own-work credit rule. The announcement-to-establishment interval counts from the Commission decision of 24 January 2024; earlier announcements of the AI Act's political agreement are not counted. POLITICO reported on 31 July 2026 that the Commission was hiring contract agents for two units of the Office, one for AI regulation and compliance and one for the risks of cutting-edge models, which had a combined staff of 71, and that it expected 40 jobs to open in the two units during 2027; this press report does not change the staff figure. The Office's call for tenders EC-CNECT/2025/OP/0032 of 10 July 2025 for technical support on general-purpose AI safety has a total budget of EUR 9m from the Digital Europe Programme, in six lots with maximum values of EUR 1.08m to EUR 2m and durations of 24 or 36 months. This is a procurement ceiling, not a funding record. POLITICO reported on 6 March 2024 that the MEP Dragoș Tudorache, citing conversations with Commission officials, said the Office's starting budget would be EUR 46.5m; a Commission spokesperson said its funding would be reallocated from the Digital Europe Programme but declined to give specifics. This press report is not a funding record. The same report said that a Commission spokesperson had put the Office's planned total staff at 98, two of them working at the European Data Protection Supervisor, with 18 coming from other Commission units and 80 hired externally as contract staff or seconded national experts; this press report does not change the staff figure.",
+      "notes": "The first draft of the General-Purpose AI Code of Practice is not listed among the Office's publications, because independent experts drafted it and the Office published it as facilitator. The time from announcement to establishment is counted from the Commission decision of 24 January 2024, not from earlier announcements of the AI Act's political agreement. POLITICO reported on 31 July 2026 that the Commission was hiring contract agents for two units of the Office, one for AI regulation and compliance and one for the risks of cutting-edge models, which had a combined staff of 71, and that it expected 40 jobs to open in the two units during 2027. The Office's call for tenders EC-CNECT/2025/OP/0032 of 10 July 2025 for technical support on general-purpose AI safety has a total budget of EUR 9m from the Digital Europe Programme, in six lots with maximum values of EUR 1.08m to EUR 2m and durations of 24 or 36 months. This is a ceiling for one purchase, not the Office's budget. POLITICO reported on 6 March 2024 that the MEP Dragoș Tudorache, citing conversations with Commission officials, said the Office's starting budget would be EUR 46.5m; a Commission spokesperson said its funding would be reallocated from the Digital Europe Programme but declined to give specifics. The same report said that a Commission spokesperson had put the Office's planned total staff at 98, two of them working at the European Data Protection Supervisor, with 18 coming from other Commission units and 80 hired externally as contract staff or seconded national experts.",
       "head": {
         "state": "stated",
         "person_id": "people-ff3044c04c6d5bc490489df29a84f83a",
@@ -38830,7 +38834,7 @@
       "funding": [
         {
           "kind": "none_disclosed",
-          "description": "The decision assigns external statutory staff costs and operational expenditure to Digital Europe Programme appropriations.",
+          "description": "No budget published for the Office as a whole; the Commission decision of 24 January 2024 charges its external statutory staff and operational costs to the Digital Europe Programme.",
           "source_ids": [
             "eu-decision-oj"
           ],
@@ -38839,7 +38843,7 @@
           "funding_source": "supranational",
           "coverage": "whole_institute",
           "id": "funding-7507fd8b7767470bbecb06ab3f94cca2",
-          "notes": "The Commission decision of 24 January 2024 covers the human resources costs of the Office's external statutory staff by redeploying Digital Europe Programme administrative support appropriations, and its operational expenditure from the Programme's Specific Objective 2."
+          "notes": "The staff costs come from the programme's administrative support appropriations, the operational costs from its Specific Objective 2, 'Artificial Intelligence'."
         }
       ]
     },
@@ -38897,7 +38901,7 @@
             "r11-us-fiscal-year"
           ],
           "confidence": "medium",
-          "notes": "Enacted levels as stated in a committee minority release.",
+          "notes": "The amount is as reported afterwards by the Senate Commerce Committee minority.",
           "funding_source": "national_government",
           "annual_amount": 10000000,
           "annual_basis": "FY2024 and FY2025 enacted levels as reported retrospectively by the Senate Commerce Committee minority; not actual expenditure.",
@@ -38923,7 +38927,7 @@
             "r5-us-fy2027-request"
           ],
           "confidence": "high",
-          "notes": "The named ceiling appears in the Congressional Record explanatory statement, not as an institute-specific amount in the act itself. Section 4 gives the statement effect for allocation and implementation. NIST's FY2027 request describes an existing base of USD 11m for CAISI (now CAISSI), consistent with treating this ceiling as the institute's funding.",
+          "notes": "The ceiling is named in the explanatory statement in the Congressional Record, not in the act itself; section 4 of the act gives the statement effect. NIST's FY2027 request describes an existing base of USD 11m.",
           "funding_source": "national_government",
           "annual_amount": 10000000,
           "annual_basis": "FY2026 ceiling of up to USD 10m in the explanatory statement given effect by section 4 of Public Law 119-74; not a guaranteed allocation or expenditure.",
@@ -38953,7 +38957,7 @@
             "r5-us-fy2027-request",
             "r11-us-fiscal-year"
           ],
-          "notes": "The request describes USD 11m existing base plus USD 16m increase. This base is not a revision to the FY2026 enacted ceiling of up to USD 10m.",
+          "notes": "The request adds USD 16m to an existing base of USD 11m. That base is not a revision of the FY2026 ceiling of up to USD 10m.",
           "annual_period": {
             "start": "2026-10-01",
             "end": "2027-09-30"
@@ -38970,8 +38974,7 @@
           "description": "Up to USD 15m for CAISI (now CAISSI) in FY2027 in the House Appropriations Committee report, including a grant programme on AI chip security.",
           "source_ids": [
             "us-hrpt-119-652",
-            "r11-us-fiscal-year",
-            "us-senate-cjs-2027-explstmt"
+            "r11-us-fiscal-year"
           ],
           "confidence": "high",
           "commitment": "proposed",
@@ -38984,7 +38987,7 @@
             "start": "2026-10-01",
             "end": "2027-09-30"
           },
-          "notes": "Committee report language accompanying the House bill, not an enacted appropriation. The Senate committee's proposal of November 2026 is recorded separately.",
+          "notes": "This is report language accompanying the House bill, not an enacted appropriation.",
           "coverage": "whole_institute",
           "id": "funding-8d2f4b6a1c9e47f3b05a7e3c1d6f2b98"
         },
@@ -39000,7 +39003,7 @@
           "commitment": "announced",
           "funding_source": "national_government",
           "decision_date": "2024-07-19",
-          "notes": "One-off investment from the Technology Modernization Fund, outside the annual appropriation. The announcement states no funding period, so no annual figure is derived.",
+          "notes": "The investment is outside the annual appropriation, and the announcement states no funding period.",
           "coverage": "whole_institute",
           "id": "funding-3a7c9e1f5b2d48a6c4e0f8b2d6a1c973"
         },
@@ -39027,7 +39030,7 @@
             "start": "2026-10-01",
             "end": "2027-09-30"
           },
-          "notes": "Committee language accompanying the Senate bill, not an enacted appropriation. The House committee report proposes up to USD 15m and the President's request USD 27m for the same year. The statement does not say when the committee approved it, so no decision date is recorded.",
+          "notes": "This is committee language accompanying the Senate bill, not an enacted appropriation. For the same year the House committee report proposes up to USD 15m and the President's request USD 27m. The statement does not say when the committee approved it.",
           "coverage": "whole_institute",
           "id": "funding-93ffdfa6fc7b429c8f777ff8a00f8d75"
         }
@@ -39276,7 +39279,7 @@
         "us-uplift-practices-2026",
         "us-senate-cjs-2027-explstmt"
       ],
-      "notes": "The current NIST pages use CAISSI. The name-history start is the earliest archived use of the name found, NIST's super intelligence page as captured on 30 September 2026. Executive Order 14434 of 29 September 2026, which directs the executive branch to use 'Super Intelligence' in place of 'Artificial Intelligence', is the likely trigger, but it does not name this centre or set a date for its rename. The current ministerial basis refers to the June 2025 CAISI decision; the retained establishment date refers to its US AISI predecessor. Canada's CAISI, the Canadian AI Safety Institute, is a different body.",
+      "notes": "The current NIST pages use CAISSI. The start date given for the name is that of the earliest archived use found, NIST's super intelligence page as captured on 30 September 2026. Executive Order 14434 of 29 September 2026, which directs the executive branch to use 'Super Intelligence' in place of 'Artificial Intelligence', is the likely trigger, but it does not name this centre or set a date for its rename. The ministerial act shown is the June 2025 decision on CAISI; the establishment date is that of its predecessor, the US AI Safety Institute. Canada's CAISI, the Canadian AI Safety Institute, is a different body.",
       "mandate_short": "Leading national security evaluations of superintelligence (SI) systems and developing guidelines to measure and improve their security.",
       "legal_basis": {
         "type": "ministerial_act",
@@ -39299,7 +39302,7 @@
         {
           "state": "signed",
           "date": "2024-08-29",
-          "scope": "Historical MOU signed in August 2024, providing model access before and after release and collaborative research on capabilities, safety risks and mitigations. In May 2026 NIST said its previously announced partnerships had been renegotiated, without naming the counterparties in that statement. Current terms are not published in the retrieved announcements; the historical signed state does not establish that the original terms remain in force.",
+          "scope": "MOU signed in August 2024, providing model access before and after release and collaborative research on capabilities, safety risks and mitigations. In May 2026 NIST said its previously announced partnerships had been renegotiated, without naming the counterparties in that statement. The announcements do not give the current terms or say whether the original ones still apply.",
           "source_ids": [
             "us-nist-mou-2024",
             "us-nist-agreements-2026",
@@ -39314,7 +39317,7 @@
         {
           "state": "signed",
           "date": "2024-08-29",
-          "scope": "Historical MOU signed in August 2024, providing model access before and after release and collaborative research on capabilities, safety risks and mitigations. In May 2026 NIST said its previously announced partnerships had been renegotiated, without naming the counterparties in that statement. Current terms are not published in the retrieved announcements; the historical signed state does not establish that the original terms remain in force.",
+          "scope": "MOU signed in August 2024, providing model access before and after release and collaborative research on capabilities, safety risks and mitigations. In May 2026 NIST said its previously announced partnerships had been renegotiated, without naming the counterparties in that statement. The announcements do not give the current terms or say whether the original ones still apply.",
           "source_ids": [
             "us-nist-mou-2024",
             "us-nist-agreements-2026",
@@ -40554,7 +40557,7 @@
             "ca-pm-ai-for-all-2026-06-04",
             "ca-budget-2026-chapter-5"
           ],
-          "notes": "The retrieved sources publish no funding period or annual profile, so we do not annualise it, do not use it in place of the 2024 five-year allocation, and do not add the two envelopes to a current annual budget. It is recorded as a one-off amount because it is an additional fixed envelope, not because it is paid in one fiscal year. The strategy names CAISI as the recipient, and the Question Period Note explicitly calls this additional funding. It is an institute-wide envelope, kept separate from the earlier five-year allocation rather than added to its annual mean. The Question Period Note also associates the envelope with AI transparency and a Canada Trusted AI Certification programme. It gives no split; the explicit CAISI allocation supports the whole-institute classification while the scope of certification spending remains uncertain. Budget 2026's costing table puts the AI for All strategy, announced on 4 June 2026, at CAD 2,038m over 2026-27 to 2030-31; the chapter does not name the institute or give it a line of its own.",
+          "notes": "The sources give no funding period and no yearly split. The Question Period Note says the money is also for work on AI transparency and a Canada Trusted AI Certification programme, without saying how much goes to each. Budget 2026 puts the whole AI for All strategy at CAD 2,038m over 2026-27 to 2030-31 and gives the institute no line of its own.",
           "id": "funding-f9ea264762c8593293364a58539295d9",
           "coverage": "whole_institute",
           "decision_date": "2026-06-04"
@@ -40636,7 +40639,7 @@
               "id": "annual_profile-a6cb2b90cb4c464a9be20f9b57f9bf3d"
             }
           ],
-          "notes": "ISED's 2026-27 Departmental Plan lists the CAISI project under the Advanced and Emerging Technology programme with a start of 2024-25 and an end of 2028-29 (CAISI Budget 2024), as does its 2025-26 results report, so this stream sits inside the CAD 50m five-year allocation and is not additional to it. ISED's 2024-25 results report and its 2025-26 Departmental Plan give the start as 2025-26, but the 2024-25 results report also records CAD 2,999,545 of actual spending in 2024-25 against nothing planned, as funding received in-year, and says the stream was launched in November 2024; the record therefore starts in 2024-25. ISED's 2025-26 Departmental Results Report gives CAD 6m as 2025-26 actual spending (authorities used), equal to planned spending. CIFAR reported on 21 January 2026 that the government awarded it CAD 27m through the institute for its AI safety research programme, which matches our sum of ISED's yearly figures but states no period, and that the programme awarded CAD 2.4m in 2025 to 12 projects; both concern this stream and are not added to it.",
+          "notes": "This stream is part of the CAD 50m five-year allocation, not additional to it. ISED's 2026-27 Departmental Plan and its 2025-26 results report date its start to 2024-25; its 2025-26 Departmental Plan and 2024-25 results report give 2025-26, although the latter records CAD 2,999,545 of spending in 2024-25 and says the stream was launched in November 2024. CIFAR reported on 21 January 2026 that the government awarded it CAD 27m for its AI safety research programme, which states no period but matches the sum of ISED's yearly figures, and that the programme awarded CAD 2.4m in 2025 to 12 projects.",
           "coverage": "component",
           "id": "funding-b61e4d8a2f0c4937a8d5c2e7f1b3a046"
         }
@@ -40856,7 +40859,7 @@
         {
           "state": "announced",
           "date": "2025-06-15",
-          "scope": "Government MOU with Cohere, announced on 15 June 2025, to deepen understanding of AI risks and their evaluation and mitigation. The joint government statement names CAISI as collaborator; ISED's briefing for a February 2026 appearance says CAISI concluded the MOU in June 2025. No signed institute document was retrieved, so the recorded role is named implementer and the state remains announced.",
+          "scope": "Government MOU with Cohere, announced on 15 June 2025, to deepen understanding of AI risks and their evaluation and mitigation. The joint government statement names CAISI as collaborator; ISED's briefing for a February 2026 appearance says CAISI concluded the MOU in June 2025. No document signed by the institute was found.",
           "source_ids": [
             "ca-cohere-2025",
             "ca-qp-caisi-2025",
@@ -41414,7 +41417,7 @@
           "annual_basis": "Nominal FY2024 supplementary amount. This is one-off supplementary funding attributed to that fiscal year, not a recurring allocation or expenditure in that year; no annual disbursement profile was retrieved.",
           "id": "funding-8f4ea7ceaf9d5be69600d6df1c6fa215",
           "coverage": "whole_institute",
-          "notes": "The Cabinet Office comparison lists this amount in Japan AISI's budget cell, so it is treated as the institute's own allocation. On 23 January 2025 the governing board of the Cabinet Office's BRIDGE programme allocated it to a METI project on surveying, analysing and disseminating AI safety work; the project's plan shows the money passing from the Cabinet Office through METI to IPA, which hosts the institute, as an operating grant. The implementation period runs from FY2024 to FY2025; it is listed under FY2024, the fiscal year of the supplementary budget. It is not recurring annual spending.",
+          "notes": "The Cabinet Office's comparison of institutes lists this amount as the institute's budget. On 23 January 2025 the governing board of the Cabinet Office's BRIDGE programme allocated it to a METI project on surveying, analysing and disseminating AI safety work, which runs from FY2024 to FY2025. The money passes from the Cabinet Office through METI to IPA, which hosts the institute, as an operating grant.",
           "annual_period": {
             "start": "2024-04-01",
             "end": "2025-03-31"
@@ -42831,7 +42834,6 @@
           ],
           "confidence": "low",
           "figure_source": "press_report",
-          "notes": "Figure from a lawmaker's office, reported in the press. The stated-currency annual amount is one component, not a comparable whole institute-related budget.",
           "funding_source": "national_government",
           "annual_amount": 8900000000,
           "annual_basis": "2026 non-R&D component reported in domestic press from lawmaker/MSIT material; excludes the separately reported R&D component. This amount alone is not the whole institute-related budget. It is not expenditure.",
@@ -42861,7 +42863,7 @@
           "annual_basis": "2026 nominal total of ministry AI safety and trust items, classified by the ministry using a lawmaker's criteria and reported by Digital Daily. This is broader than the institute, is press-sourced and is not expenditure.",
           "id": "funding-0c50c85a75475b80a745207537a2bd0b",
           "coverage": "not_institute_specific",
-          "notes": "The newspaper reports that the ministry classified detailed programmes using functional criteria from the lawmaker's office. The category includes evaluation, red-teaming, deepfake response, ethics and impact assessment. It does not identify this total as the institute's allocation."
+          "notes": "The ministry classified its detailed programmes by criteria from the lawmaker's office. The category includes evaluation, red-teaming, deepfake response, ethics and impact assessment; the newspaper does not call the total the institute's allocation."
         },
         {
           "kind": "annual",
@@ -42877,7 +42879,7 @@
             "r5-kr-aju-budget-2027",
             "kr-national-finance-act"
           ],
-          "notes": "The underlying primary table was not retrieved. This R&D component is distinct from the KRW 8.9bn non-R&D amount; neither component alone is the whole institute-related budget.",
+          "notes": "The ministry's own budget table was not found.",
           "annual_amount": 3975000000,
           "annual_basis_code": "other",
           "annual_period": {
@@ -42905,7 +42907,7 @@
             "r5-kr-aju-budget-2027",
             "kr-national-finance-act"
           ],
-          "notes": "The underlying primary table was not retrieved. The amount has a broader scope than the existing 2026 non-R&D amount, so no like-for-like growth comparison is made.",
+          "notes": "The ministry's own budget table was not found. The amount covers R&D and other spending, so it cannot be compared with the 2026 non-R&D amount alone.",
           "annual_period": {
             "start": "2027-01-01",
             "end": "2027-12-31"
@@ -42926,7 +42928,7 @@
           ],
           "confidence": "low",
           "figure_source": "our_estimate",
-          "notes": "ZDNet describes KRW 8.9bn as the institute budget without separating R&D. The retrieved Aju News account separates non-R&D and R&D; this derived total adds those components. The underlying primary budget table was not retrieved; confidence remains low.",
+          "notes": "ZDNet Korea gives KRW 8.9bn as the institute's budget without separating R&D; Aju News gives non-R&D and R&D separately. The ministry's own budget table was not found.",
           "funding_source": "national_government",
           "annual_basis": "Sum of the recorded 2026 non-R&D component (KRW 8.9bn) and R&D component (KRW 3.975bn), reported in domestic press; not expenditure.",
           "annual_basis_code": "other",
@@ -43749,7 +43751,7 @@
           "confidence": "high",
           "commitment": "adopted",
           "funding_source": "national_government",
-          "notes": "The source dates the establishment of the Digital Trust Centre to June 2022 and states initial funding of SGD 50m. NTU's page on the centre states that the SGD 50m grant from IMDA and the National Research Foundation started on 1 October 2022 and that they invested it over the next five years; the annual figure is the mean over five years counted from that start, and the founding year is not treated as a spending period. DTC itself was later designated Singapore AISI. The earlier allocation covered trust technologies, including AI testing and privacy-enhancing technologies; the source does not state an AI-safety allocation. This broader pre-designation funding remains related funding.",
+          "notes": "IMDA dates the centre to June 2022; NTU's page says the grant from IMDA and the National Research Foundation started on 1 October 2022. The centre was later designated as Singapore's AI safety institute. The money was for trust technologies, including AI testing and privacy-enhancing technologies; no share for AI safety is stated.",
           "id": "funding-aa4eb9dd0f8e5c199d30dbd5b4354075",
           "coverage": "not_institute_specific",
           "years": 5,
@@ -44333,7 +44335,7 @@
           ],
           "confidence": "high",
           "funding_source": "national_government",
-          "notes": "MYEFO states AUD 29.8m over four years; its rounded yearly rows sum to AUD 29.9m. The ministerial announcement also states AUD 29.9m. The current annual figure uses the published MYEFO row, not a mean. The payment profile is on printed page 266 (PDF page 98).",
+          "notes": "The rounded yearly amounts in MYEFO (p. 266) sum to AUD 29.9m, the total the ministerial announcement gives.",
           "annual_basis_code": "allocation_current_year",
           "annual_profile": [
             {
@@ -45140,8 +45142,7 @@
           "commitment": "not_applicable",
           "funding_source": "unknown",
           "id": "funding-e0bbc501458f5e98b1de48188017e135",
-          "coverage": "whole_institute",
-          "notes": "The absence of a published budget concerns MY-AISafe itself. This record supplies no amount."
+          "coverage": "whole_institute"
         },
         {
           "kind": "not_institute_specific",
@@ -45157,7 +45158,7 @@
             "r5-my-budget2027-ms",
             "r5-my-budget2027-en"
           ],
-          "notes": "The budget speech names AI Malaysia Berhad, the parent body, as recipient and states no MY-AISafe earmark or share, so the proposal is not an institute budget.",
+          "notes": "The budget speech states no share for MY-AISafe.",
           "annual_amount": 15000000,
           "annual_basis_code": "other",
           "annual_basis": "Nearly MYR 15m proposed for parent body AI Malaysia Berhad in the 2027 budget; approximate annual parent-body amount, not a MY-AISafe allocation or expenditure.",
@@ -45534,8 +45535,7 @@
           "commitment": "not_applicable",
           "funding_source": "unknown",
           "id": "funding-6e6d3f865072561abd59e69a6074094e",
-          "coverage": "whole_institute",
-          "notes": "The absence of a dedicated budget concerns India AISI as a whole. A recommendation to resource it does not supply a funding amount."
+          "coverage": "whole_institute"
         },
         {
           "kind": "not_institute_specific",
@@ -45554,7 +45554,7 @@
           "decision_date": "2024-03",
           "annual_basis": "Arithmetic mean of the five-year pillar outlay; the pillar is broader than the institute, and the figure is not expenditure.",
           "annual_basis_code": "period_mean",
-          "notes": "The answer gives the pillar outlay, not an institute allocation, and does not name the institute. IndiaAI places the institute within this pillar. The mission was launched in March 2024 with a five-year outlay; the answer does not give exact start and end dates, so no annual period is recorded.",
+          "notes": "The answer does not name the institute, which IndiaAI places within this pillar, and gives no exact start and end dates. The mission was launched in March 2024.",
           "coverage": "not_institute_specific",
           "id": "funding-c93e1a7d5b2f4e80a6d4b9c1e7f3a512"
         }
@@ -46264,7 +46264,7 @@
           "coverage": "whole_institute",
           "decision_date": "2026-07",
           "id": "funding-b60809279d92488ebf5dcea4813d9da9",
-          "notes": "Estimated cost in the draft policy's implementation matrix, with a timeframe of 0 to 24 months and no annual profile, to come from the Exchequer and development partners. The draft was issued for consultation and is not adopted, so the figure is a proposal, not a budget. The ECB publishes no reference rate for the Kenyan shilling, so the amount is not converted to euros and is not compared."
+          "notes": "The estimate is in the draft policy's implementation matrix, to be paid by the Exchequer and development partners. The draft was issued for consultation and is not adopted. The European Central Bank publishes no reference rate for the Kenyan shilling, so the amount is not converted to euros."
         }
       ],
       "claims": [
@@ -106463,17 +106463,6 @@
                 "id": "funding-ff6f1638b2625427bba577f6303e0621"
               },
               "currency"
-            ],
-            [
-              "institutes",
-              {
-                "id": "fr-inesia"
-              },
-              "funding",
-              {
-                "id": "funding-ff6f1638b2625427bba577f6303e0621"
-              },
-              "notes"
             ]
           ]
         },
@@ -106491,17 +106480,6 @@
                 "id": "funding-ff6f1638b2625427bba577f6303e0621"
               },
               "description"
-            ],
-            [
-              "institutes",
-              {
-                "id": "fr-inesia"
-              },
-              "funding",
-              {
-                "id": "funding-ff6f1638b2625427bba577f6303e0621"
-              },
-              "notes"
             ]
           ]
         },
@@ -106530,17 +106508,6 @@
                 "id": "funding-ff6f1638b2625427bba577f6303e0621"
               },
               "coverage"
-            ],
-            [
-              "institutes",
-              {
-                "id": "fr-inesia"
-              },
-              "funding",
-              {
-                "id": "funding-ff6f1638b2625427bba577f6303e0621"
-              },
-              "notes"
             ]
           ]
         },
@@ -106839,17 +106806,6 @@
                 "id": "funding-f9ea264762c8593293364a58539295d9"
               },
               "coverage"
-            ],
-            [
-              "institutes",
-              {
-                "id": "ca-caisi"
-              },
-              "funding",
-              {
-                "id": "funding-f9ea264762c8593293364a58539295d9"
-              },
-              "notes"
             ]
           ]
         },
@@ -106924,17 +106880,6 @@
                 "id": "funding-f9ea264762c8593293364a58539295d9"
               },
               "coverage"
-            ],
-            [
-              "institutes",
-              {
-                "id": "ca-caisi"
-              },
-              "funding",
-              {
-                "id": "funding-f9ea264762c8593293364a58539295d9"
-              },
-              "notes"
             ]
           ]
         },
@@ -122175,7 +122120,7 @@
               {
                 "id": "funding-ddcdd902bdc5873816ddd014c1742ad6"
               },
-              "notes"
+              "description"
             ]
           ],
           "accessed": "2026-10-24"
@@ -128336,17 +128281,6 @@
                 "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
               },
               "description"
-            ],
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
-                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
-              },
-              "notes"
             ]
           ],
           "accessed": "2026-10-24"
@@ -134381,17 +134315,6 @@
                 "id": "funding-ddcdd902bdc5873816ddd014c1742ad6"
               },
               "description"
-            ],
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "funding",
-              {
-                "id": "funding-ddcdd902bdc5873816ddd014c1742ad6"
-              },
-              "notes"
             ],
             [
               "institutes",
@@ -147159,17 +147082,6 @@
                 "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
               },
               "description"
-            ],
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
-                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
-              },
-              "notes"
             ]
           ],
           "accessed": "2026-12-05"
@@ -147188,17 +147100,6 @@
                 "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
               },
               "period"
-            ],
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
-                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
-              },
-              "notes"
             ]
           ],
           "accessed": "2026-12-05"
@@ -147228,17 +147129,6 @@
                 "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
               },
               "annual_amount"
-            ],
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
-                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
-              },
-              "notes"
             ]
           ],
           "accessed": "2026-12-05"
@@ -147256,7 +147146,7 @@
               {
                 "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
               },
-              "notes"
+              "description"
             ]
           ],
           "accessed": "2026-12-05"
@@ -147305,17 +147195,6 @@
               {
                 "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
               },
-              "notes"
-            ],
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
-                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
-              },
               "description"
             ]
           ],
@@ -147335,35 +147214,6 @@
                 "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
               },
               "commitment"
-            ],
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
-                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
-              },
-              "notes"
-            ]
-          ],
-          "accessed": "2026-12-11"
-        },
-        {
-          "text": "Der Finanzausschuss empfiehlt dem Bundesrat, nicht den Vermittlungsausschuss anzurufen und das Gesetz damit passieren zu lassen.",
-          "gloss": "The Finance Committee recommends that the Bundesrat not call the mediation committee and so let the law pass.",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
-                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
-              },
-              "notes"
             ]
           ],
           "accessed": "2026-12-11"
@@ -147475,17 +147325,6 @@
               },
               "funding",
               {
-                "id": "funding-8d2f4b6a1c9e47f3b05a7e3c1d6f2b98"
-              },
-              "notes"
-            ],
-            [
-              "institutes",
-              {
-                "id": "us-caissi"
-              },
-              "funding",
-              {
                 "id": "funding-93ffdfa6fc7b429c8f777ff8a00f8d75"
               },
               "currency"
@@ -147576,25 +147415,7 @@
               {
                 "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
               },
-              "notes"
-            ]
-          ],
-          "accessed": "2026-12-05"
-        },
-        {
-          "text": "06.07.2026",
-          "gloss": "6 July 2026 (the release's date)",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "de-aisi"
-              },
-              "funding",
-              {
-                "id": "funding-17b1d56a90d341c2ac15c30e7a1f4893"
-              },
-              "notes"
+              "description"
             ]
           ],
           "accessed": "2026-12-05"
