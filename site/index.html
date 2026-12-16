@@ -3698,8 +3698,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (cols.columns.every(function (code) { return rows[code].value === "not_coded"; })) return null;
     if (roles) gapSentences(cols.columns, vocab, function (c) { return roleFound(rows[c].value); }, function (c) { return roleFound(roles[c].value); }, name)
       .forEach(function (s) { box.appendChild(gapLine(s)); });
+    var firstGap = box.querySelector(".fn-gaps"); if (firstGap && cols.columns.some(function (c) { return rows[c].value === "not_found"; })) firstGap.appendChild(info(FN_WORDS.not_found_help)); // the caveat the closing group carried
     cols.groups.forEach(function (group) {
-      var shown = cols.columns.filter(function (code) { return vocab[code].group === group && rows[code].value !== "not_found"; });
+      // Beside the Office's column a function not found is a row like the others (owner, 16 Dec 2026, item 37, interim for 1.7.0).
+      var shown = cols.columns.filter(function (code) { return vocab[code].group === group && (roles || rows[code].value !== "not_found"); });
       if (!shown.length) return;
       var list = el("ul", "fn-phone-functions"), grid = roles && euTable(name, eu.record); list.setAttribute("role", "list");
       shown.forEach(function (code) {
@@ -3714,21 +3716,12 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       });
       box.appendChild(el("h3", null, fnGroupName(group))); box.appendChild(grid ? grid.table : list);
     });
-    var notFound = cols.columns.filter(function (code) { return rows[code].value === "not_found"; });
+    var notFound = roles ? [] : cols.columns.filter(function (code) { return rows[code].value === "not_found"; });
     if (notFound.length) {
       var closing = el("div", "fn-not-found"), head = el("h3"), run = el("p", "fn-not-found-names running-text");
       head.appendChild(fnMark("not_found", true)); head.appendChild(document.createTextNode(FN_WORDS.not_found_group));
       closing.appendChild(head); infoAfterHeading(head, info(FN_WORDS.not_found_help));
       run.appendChild(separated(notFound.map(function (code) { return vocab[code].label; }))); closing.appendChild(run);
-      if (roles) { // the Office's role for these, by kind, in the run's own order
-        var grid = euTable(name, eu.record), left = el("div"), right = null; left.appendChild(run);
-        ["activity", "mandate", "not_found", "not_coded"].forEach(function (kind) {
-          var codes = notFound.filter(function (code) { return (roles[code].value === "both" ? "activity" : roles[code].value) === kind; }); if (!codes.length) return;
-          var line = el("p", "eu-role-line"); if (kind !== "not_coded") line.appendChild(fnMark(kind, true)); line.appendChild(document.createTextNode(EU_ROLE[kind] + ": " + codes.map(function (code) { return vocab[code].label; }).join(", ")));
-          if (!right) { right = grid.add(left, "not_coded"); right.textContent = ""; } right.appendChild(line);
-        });
-        closing.appendChild(grid.table);
-      }
       box.appendChild(closing);
     }
     return box;
@@ -3744,13 +3737,13 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   }
   // An EU member's functions block sets the EU AI Office's role beside each national cell (owner, 16 Dec 2026): read from the
   // Office's own function rows, the ones its page draws, so the two pages cannot differ; its sources stay on its page, which the head links.
-  var EU_ROLE = { head: "EU AI Office: its role", both: ACTIVITY_WORDS.active, activity: ACTIVITY_WORDS.active, mandate: ACTIVITY_WORDS.assigned, not_found: "No role found", not_coded: "Not yet coded" };
+  var EU_ROLE = { head: "EU AI Office", both: ACTIVITY_WORDS.active, activity: ACTIVITY_WORDS.active, mandate: ACTIVITY_WORDS.assigned, not_found: "No role found", not_coded: "Not yet coded" };
   // The comparison as a real table (owner, 16 Dec 2026, item 1): the state's or institute's column and the Office's, heads in the
   // header row, the Office's role as the main page's function mark with its word (a mark is never colour alone).
   function euTable(nationalHead, eu) {
     var table = el("table", "eu-compare"), head = el("thead", "quiet-links") /* the column names are the table's items; its cells hold sentences (item 28) */, tr = el("tr"), body = el("tbody");
-    var th = el("th", null, nationalHead), office = el("th"), cut = EU_ROLE.head.indexOf(":"), link = el("a", null, EU_ROLE.head.slice(0, cut));
-    th.scope = "col"; office.scope = "col"; link.href = eu.page_path + "#does"; office.appendChild(link); office.appendChild(document.createTextNode(EU_ROLE.head.slice(cut))); // the Office's name leads to its page, where its role is sourced
+    var th = el("th", null, nationalHead), office = el("th"), link = el("a", null, EU_ROLE.head); // symmetric heads, two names (item 37)
+    th.scope = "col"; office.scope = "col"; link.href = eu.page_path + "#does"; office.appendChild(link); // the Office's name leads to its page, where its role is sourced
     tr.appendChild(th); tr.appendChild(office); head.appendChild(tr); table.appendChild(head); table.appendChild(body);
     return { table: table, add: function (left, value) { var row = el("tr"), cell = el("td"), role = el("td", "eu-role-v"); cell.appendChild(left);
       if (value !== "not_coded") role.appendChild(fnMark(value, true)); role.appendChild(document.createTextNode(EU_ROLE[value])); row.appendChild(cell); row.appendChild(role); body.appendChild(row); return role; } };
