@@ -904,6 +904,13 @@ table.world.empty-inst [data-col="inst"], table.world.empty-since [data-col="sin
    its original sits directly beneath inside that rule, smaller, italic and muted, after its language tag; context from the source is
    a separate secondary block in meta type outside the rule; a note (re-read) keeps the meta style. The same 2px start rule marks an
    opened fold's content (principle Folds). */
+/* Folds on a state's page (owner, 16 Dec 2026, item 12): room above the toggle, little below it, and the opened content attached to
+   it, indented on the quotation's 2px start rule in line colour. Quote folds are exempt: their quote carries the rule already. */
+.state-section details:not(.quote) { margin-top: var(--sp-4); }
+.state-section details:not(.quote)[open]::details-content { margin-top: var(--sp-1); padding-inline-start: var(--sp-3); border-inline-start: var(--rule-strong) solid var(--line); }
+.state-section details:not(.quote) > summary { min-height: 0; margin-bottom: 0; position: relative; } /* its hit area is the layer below, so the content can sit close */
+.state-section details:not(.quote) > summary::before { content: ""; position: absolute; inset-inline: 0; bottom: 0; min-height: var(--hit); height: 100%; } /* grows upward into the space above, never over the opened content */
+.state-section details:not(.quote)[open] > summary + * { margin-top: 0; } /* the content starts at the rule, not a paragraph gap below it */
 .quote-excerpt > .quotation { display: block; border-inline-start: var(--rule-strong) solid var(--brand); padding-inline-start: var(--sp-3); }
 .quote-excerpt > .quotation > .quote-text { display: block; font: var(--type-body); color: var(--ink); }
 .quote-original { font: italic var(--type-meta); color: var(--muted); }
