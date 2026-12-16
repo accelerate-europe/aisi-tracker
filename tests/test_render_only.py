@@ -71,7 +71,9 @@ assert.equal(choose(institute([empty,z,a])),a);
 
 def test_funding_detail_keeps_each_record_in_its_own_group():
     source = PAGE.read_text()
-    helper = source[source.index("  function fundRecordGroups("):source.index("  // A None identified state's record without an institute")]
+    # The state page's default view (item 40) folds records after this; tests/test_state_funding_default.py covers its choice.
+    helper = source[source.index("  function fundRecordGroups("):source.index("  // One current figure by default on a state's page")]
+    helper += "function currentRecords() { return []; } function foldOtherRecords() {}\n"
     helper += source[source.index("      function detailsBody(kind, fundingCites, fundOrder) {"):source.index("      function fold(kind) {")]
     script = """
 const assert=require('node:assert/strict');
