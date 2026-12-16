@@ -6830,7 +6830,7 @@ def check_publications_browser(browser, base_url: str, data: dict) -> list[str]:
                 errors.append(f"Publications {width}: collapsing does not restore five items and focus to the control")
         for identity in ("development-section", "publication-section", "development-section"):
             page.locator(f"#{identity}").evaluate("n => scrollTo(0, scrollY + n.getBoundingClientRect().top + Math.min(80, n.offsetHeight / 2))")
-            page.wait_for_timeout(150)
+            settle(page, f"() => {STILL} && [...document.querySelectorAll('.secnav a.active[aria-current=\"location\"]')].map(a => a.getAttribute('href')).join() === '#news'")
             if page.locator('.secnav a.active[aria-current="location"]').evaluate_all("links => links.map(a => a.getAttribute('href'))") != ["#news"]:
                 errors.append(f"News {width}: scrolling inside {identity} does not keep News current")
         page.close()
@@ -6967,6 +6967,19 @@ NAVIGATION_ROWS_JS = """() => {
 }"""
 
 
+# The scroll spy and the bar's scrolled state follow scroll events a frame or more later, and a followed link may scroll
+# smoothly: a check settles on its own condition (with STILL, the scroll position has held between two frames), never a
+# fixed time, then asserts as before, so a slow runner gives the same verdict (hub, 16 Dec 2026: run 49876716198).
+STILL = "(() => { const y = scrollY, same = window.__settleY === y; window.__settleY = y; return same; })()"
+
+
+def marked(current: bool) -> str:
+    """The section-row condition, as each check asserts it: the scroll has stopped and the row marks #k (active, and with
+    current, aria-current="location")."""
+    extra = '[aria-current="location"]' if current else ""
+    return "k => " + STILL + " && !!document.querySelector('.group-nav a.active[href=\"#' + k + '\"]" + extra + "')"
+
+
 def check_group_rows(browser, base_url: str) -> list[str]:
     """Phones and sticky group rows (owner report from an Android phone): at 360, 375, 390 and 412px, also with the root
     text 10% larger, the bar shows all five items without sideways scroll. Group links mark the current section,
@@ -7000,7 +7013,7 @@ def check_group_rows(browser, base_url: str) -> list[str]:
             page.evaluate(f"document.documentElement.style.fontSize = '{scale}'")
             page.evaluate("document.fonts.ready")
             page.evaluate("scrollTo(0, document.querySelector('#testing').closest('section').offsetTop)")
-            page.wait_for_timeout(150)
+            settle(page, f"() => {STILL} && document.querySelector('.secnav').classList.contains('scrolled')")
             got = page.evaluate(bar)
             if got[0] != 0 or got[1] != [label for label, _ in SECTION_BAR]:
                 errors.append(f"{width}px at {scale} text: the bar cuts off or lacks one of the five items (overflow, items: {got[0]}, {got[1]})")
@@ -7015,7 +7028,7 @@ def check_group_rows(browser, base_url: str) -> list[str]:
         for key, label in (("set-up", "Compare"), ("funding", "Compare"), ("developments", "News"), ("publications", "News"), ("world", "States"), ("method", "Data")):
             page.evaluate("scrollTo(0, 0)")
             page.locator(f'.group-nav a[href="#{key}"]').click()
-            page.wait_for_timeout(200)
+            settle(page, marked(False), key)
             got = page.evaluate(rows)
             heading = page.evaluate("""k => { const h = document.getElementById(k).getBoundingClientRect(), nav = document.querySelector('.secnav').getBoundingClientRect().bottom;
               const row = [...document.querySelectorAll('.group-nav')].map(r => r.getBoundingClientRect()).find(b => b.top <= nav + 1 && b.bottom > nav);
@@ -7030,7 +7043,7 @@ def check_group_rows(browser, base_url: str) -> list[str]:
             page.evaluate("""k => { const nav = document.querySelector('.secnav').getBoundingClientRect().bottom, row = document.querySelector('.group-nav:has(a[href="#'+k+'"])');
               const h = document.getElementById(k), target = h.tagName === 'H2' ? h.closest('section') : h;
               scrollTo(0, target.getBoundingClientRect().top + scrollY - nav - row.offsetHeight + 8); }""", key)
-            page.wait_for_timeout(150)
+            settle(page, marked(True), key)
             got = page.evaluate("""k => [...document.querySelectorAll('.group-nav:has(a[href="#'+k+'"]) a')].filter(a => a.classList.contains('active') || a.hasAttribute('aria-current')).map(a => [a.getAttribute('href'), a.getAttribute('aria-current')])""", key)
             if got != [[f"#{key}", "location"]]:
                 errors.append(f"{width}px: scrolled to #{key}, its group row marks {got}")
@@ -7319,7 +7332,7 @@ def check_access_fixes(browser, base_url: str) -> list[str]:
         page.evaluate("document.fonts.ready")
         if width == 390:  # the bar is one row of the five items, the title hidden on phones, with no sideways scroll (320px may scroll)
             page.evaluate("scrollTo(0, document.querySelector('#testing').closest('section').offsetTop)")
-            page.wait_for_timeout(150)
+            settle(page, f"() => {STILL} && document.querySelector('.secnav').classList.contains('scrolled')")
             got = page.evaluate("""() => { const n = document.querySelector('.secnav'), m = n.querySelector('.measure'), items = [...m.children].filter(a => a.getBoundingClientRect().width);
               return [n.classList.contains('scrolled'), m.scrollWidth - m.clientWidth, items.map(a => a.innerText.trim())]; }""")
             if got[0] is not True or got[1] != 0 or len(got[2]) != len(SECTION_BAR) or not all(got[2]):
