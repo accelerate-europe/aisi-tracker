@@ -14,8 +14,9 @@ unmigrated record's gap stays explained by its authored note, as no quote can sh
 default, 15 November, awaiting the owner); designation_step is optional.
 Function codes, their tests and groups live only in dataset.vocabularies.function; a retired code
 stays there with deprecated and replaced_by. A jurisdiction's function_coverage names who holds each
-function outside the Ecosystem group in a state without an institute: one cell per code, each body's
-name and each note quoted. check.functions (institutes only) lists the codes an
+function outside the Ecosystem group, by bodies other than the state's own institute: one cell per code,
+each body's name and each note quoted, or the body linked to the state's function claim that already
+quotes the task with the same quotation (claim_id), so the quotation has one home. check.functions (institutes only) lists the codes an
 institute was coded against: a listed code with no claim is not_found, an unlisted current code
 not_coded. The code list and the functions rows are provisional (dataset.provisional).
 """
@@ -74,15 +75,18 @@ def coverage_codes(vocabularies: dict) -> list[str]:
 NOTE_SUBJECTS = ("Market surveillance authorities",)
 
 
-def check_coverage(record: dict, vocabularies: dict) -> list[str]:
-    """One cell per code, no body twice in a cell, and the related body's own names where a cell points to one."""
+def check_coverage(record: dict, vocabularies: dict, institutes: dict[str, dict]) -> list[str]:
+    """One cell per code, no body twice in a cell, never the state's own institute, the related body's own names where a
+    cell points to one, and a linked claim that matches the body."""
     coverage = record.get("function_coverage")
     if coverage is None:
         return []
     where = f"{record['id']} function_coverage"
     errors = []
-    if record.get("institute_id"):
-        errors.append(f"{where}: is for a jurisdiction without an institute record; an institute's functions are its own claims")
+    # The institute's functions are its own claims; a cell names the other bodies (owner, 16 Dec 2026).
+    institute = institutes.get(record.get("institute_id") or "", {})
+    own = {institute.get(key) for key in ("name", "name_en", "short_name")} - {None, ""}
+    claims = {c["id"]: c for c in record.get("claims", []) if "id" in c}
     codes, expected = [cell["code"] for cell in coverage["cells"]], coverage_codes(vocabularies)
     if codes != expected:
         errors.append(f"{where}: cells are one per current function code outside {UNCOVERED_GROUP}, in vocabulary order: {expected}, not {codes}")
@@ -96,6 +100,14 @@ def check_coverage(record: dict, vocabularies: dict) -> list[str]:
         if len(set(names)) != len(names):
             errors.append(f"{at}: a body is named twice")
         for body in cell["bodies"]:
+            if own & {body.get(key) for key in ("name", "name_en", "short")}:
+                errors.append(f"{at}: {body['name']!r} is the state's own institute, whose functions are its own claims")
+            if "claim_id" in body:
+                claim = claims.get(body["claim_id"], {})
+                if (claim.get("kind"), claim.get("code"), claim.get("body_id"), claim.get("basis")) != ("function", cell["code"], body.get("body_id"), body["basis"]):
+                    errors.append(f"{at}: {body['name']!r} claim_id names no function claim of this jurisdiction with the cell's code and the body's body_id and basis")
+                elif not set(claim["source_ids"]) <= set(cell["source_ids"]):
+                    errors.append(f"{at}: the cell lists the sources of {body['name']!r}'s claim")
             if "body_id" not in body:
                 continue
             if body["body_id"] not in related:
@@ -115,6 +127,28 @@ def check_coverage(record: dict, vocabularies: dict) -> list[str]:
                 errors.append(f"{at}: {body['name']!r} note opens with {told.split()[:1]}, not with its subject")
         if not cell["source_ids"] and (cell["bodies"] or note):
             errors.append(f"{at}: a cell that names a body or has a note cites its sources")
+    return errors
+
+
+def check_coverage_links(record: dict, path: str, binding: dict[str, list[tuple[dict, dict]]]) -> list[str]:
+    """A coverage body keeps no quotation of its own that a function claim of the state already holds for the same body and
+    function: it links the claim (claim_id), and a linked body's name is bound by the claim's text alone."""
+    errors = []
+    claim_at = {c["id"]: k for k, c in enumerate(record.get("claims", [])) if "id" in c}
+    for k, cell in enumerate(record.get("function_coverage", {}).get("cells", [])):
+        for b, body in enumerate(cell["bodies"]):
+            at = f"{record['id']} function_coverage {cell['code']}: {body['name']!r}"
+            own = {(source["id"], excerpt["text"]) for source, excerpt in binding.get(f"{path}/function_coverage/cells/{k}/bodies/{b}/name", [])}
+            if "claim_id" in body:
+                if own:
+                    errors.append(f"{at} is linked to a claim, whose text alone binds its name")
+                continue
+            for claim in record.get("claims", []):
+                if (claim.get("kind"), claim.get("code"), claim.get("body_id")) != ("function", cell["code"], body.get("body_id")) or "id" not in claim:
+                    continue
+                quoted = {(source["id"], excerpt["text"]) for source, excerpt in binding.get(f"{path}/claims/{claim_at[claim['id']]}/text", [])}
+                if own & quoted:
+                    errors.append(f"{at} repeats the quotation of claim {claim['id']}; link it with claim_id")
     return errors
 
 
@@ -201,7 +235,8 @@ def required_claim_pointers(d: dict, authored: dict | None = None) -> set[str]:
 
     Every claim's text, and a development's act and date; the gap of a closest body that names its
     related body (closest_body.body_id) in a migrated record, judged on the authored input (no authored
-    summary); each designation_step's text and date; each body's name and each note, a cell's or a body's, in function_coverage.
+    summary); each designation_step's text and date; each body's name, unless the body is linked to a claim,
+    and each note, a cell's or a body's, in function_coverage.
     """
     authored_summary = {j["id"]: "summary" in j for j in (d if authored is None else authored)["jurisdictions"]}
     required = set()
@@ -218,7 +253,8 @@ def required_claim_pointers(d: dict, authored: dict | None = None) -> set[str]:
                 required.update(f"/jurisdictions/{n}/related_bodies/{k}/designation_step/{key}" for key in ("text", "date"))
         for k, cell in enumerate(record.get("function_coverage", {}).get("cells", [])):
             prefix = f"/jurisdictions/{n}/function_coverage/cells/{k}"
-            required.update(f"{prefix}/bodies/{b}/name" for b in range(len(cell["bodies"])))
+            # A body linked to a claim is quoted by that claim's text, which is required above.
+            required.update(f"{prefix}/bodies/{b}/name" for b, body in enumerate(cell["bodies"]) if "claim_id" not in body)
             required.update(f"{prefix}/bodies/{b}/note" for b, body in enumerate(cell["bodies"]) if "note" in body)
             if "note" in cell:
                 required.add(f"{prefix}/note")
@@ -351,7 +387,8 @@ def check_claims(d: dict) -> list[str]:
                             errors.append(
                                 f"{record['id']} output {output['lineage']}: functions lists {code!r}, which is not a current function code"
                             )
-            errors += check_coverage(record, vocabularies)
+            errors += check_coverage(record, vocabularies, {i["id"]: i for i in d["institutes"]})
+            errors += check_coverage_links(record, f"/{collection}/{n}", binding)
             closest = record.get("closest_body", {}) if collection == "jurisdictions" else {}
             closest_id = closest.get("body_id")
             if closest_id is not None and closest_id not in {b.get("id") for b in record.get("related_bodies", [])}:

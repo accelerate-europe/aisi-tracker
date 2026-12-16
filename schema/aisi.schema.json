@@ -1221,7 +1221,7 @@
             "type": "object",
             "additionalProperties": false,
             "required": ["date", "cells"],
-            "description": "Provisional (dataset.provisional): which public bodies the public record names for each function of an AI security institute, in a state without one. One cell for every current code in dataset.vocabularies.function outside the Ecosystem group, in vocabulary order. It states who holds a task, never that a state misses one.",
+            "description": "Provisional (dataset.provisional): which public bodies the public record names for each function of an AI security institute, other than the state's own institute, whose functions are its own claims. One cell for every current code in dataset.vocabularies.function outside the Ecosystem group, in vocabulary order. It states who holds a task, never that a state misses one.",
             "properties": {
               "date": {"$ref": "#/$defs/date", "description": "The day the search behind the cells was completed."},
               "cells": {
@@ -1243,10 +1243,11 @@
                         "properties": {
                           "id": {"type": "string", "pattern": "^bodies-[0-9a-f]{32}$", "description": "Permanent ID: 'bodies-' plus a new UUID hex value; never reused."},
                           "basis": {"enum": ["mandate", "activity", "both"], "description": "Why the body is named, as dataset.method (function-coverage) sets out: mandate when a bound text gives it the task or describes the task as its remit or standing work, activity when only a report of a named piece of its work shows it, both when bound texts of each kind exist. The values are those of institutes[].functions[].value, with this field's own rule."},
-                          "name": {"type": "string", "pattern": "\\S", "description": "The body's name; an excerpt that gives it this task binds here. Equal to the related body's name where body_id is set."},
+                          "name": {"type": "string", "pattern": "\\S", "description": "The body's name; an excerpt that gives it this task binds here, or, for a body with claim_id, to the claim's text. Equal to the related body's name where body_id is set."},
                           "name_en": {"type": "string", "pattern": "\\S", "description": "English translation of a name that is not in English, as in related_bodies."},
                           "short": {"type": "string", "pattern": "\\S", "description": "Short name or acronym the page shows ('AgID')."},
                           "body_id": {"type": "string", "minLength": 1, "description": "The related_bodies id of the same body, where the state's record lists it."},
+                          "claim_id": {"type": "string", "pattern": "^claims-[0-9a-f]{32}$", "description": "The state's function claim on the same related body and function, required where the body would rest on that claim's quotation: the claim's quoted text gives the body the task in place of an excerpt on the name, so the quotation has one home. Its code, body_id and basis equal the cell's and the body's, and the cell lists its sources."},
                           "note": {"type": "string", "pattern": "\\S", "description": "One sentence in the source's terms on this body's part in the task; an excerpt binds it, and its source is among the cell's source_ids. A fact about the whole cell goes in the cell's note."},
                           "citations": {"$ref": "#/$defs/citations"}
                         }

@@ -161,7 +161,7 @@
       },
       {
         "id": "function-coverage",
-        "text": "AISI functions in a state without an institute: for each function outside the Ecosystem group, the national bodies an official text names for the task, each with the quotation that names it; EU bodies are not national bodies. A body is named on a mandate when a law, decree, designation or government decision gives it the task, or a public body's own text describes the task as its remit, focus or standing work (a team page saying what it researches, a standing pillar in its annual report); it is named on its activity when only a report of a named piece of work it did shows it (a guide it published, a programme it set up, a single forecast or report), as for institutes' function claims. Where texts of both kinds are bound, the body is named on both. A strategy's or plan's \"will\", a bill, a draft and a power the text says a body \"may\" use name no body, and the assignment of a one-off task such as a single study, test, report or set of guidelines is no mandate, even from a government; they can be the function's note. A one-off piece of work the body reports as done can show its activity. The count line counts the functions with at least one body named on a mandate, alone or with its activity. A function with no body named says what was read."
+        "text": "AISI functions held by other national bodies: for each function outside the Ecosystem group, the national bodies other than the state's own institute that an official text names for the task, each with the quotation that names it; the institute's own functions are its function claims, and EU bodies are not national bodies. Where the state's record already quotes a related body's function in a function claim, a cell that rests on the same quotation names the body from that claim. A body is named on a mandate when a law, decree, designation or government decision gives it the task, or a public body's own text describes the task as its remit, focus or standing work (a team page saying what it researches, a standing pillar in its annual report); it is named on its activity when only a report of a named piece of work it did shows it (a guide it published, a programme it set up, a single forecast or report), as for institutes' function claims. Where texts of both kinds are bound, the body is named on both. A strategy's or plan's \"will\", a bill, a draft and a power the text says a body \"may\" use name no body, and the assignment of a one-off task such as a single study, test, report or set of guidelines is no mandate, even from a government; they can be the function's note. A one-off piece of work the body reports as done can show its activity. The count line counts the functions with at least one body named on a mandate, alone or with its activity. A function with no body named says what was read."
       },
       {
         "id": "currency-rounding",
@@ -4364,7 +4364,8 @@
                 "name": "Styrelsen för ackreditering och teknisk kontroll (Swedac)",
                 "name_en": "Board for Accreditation and Technical Control (Swedac)",
                 "short": "Swedac",
-                "basis": "mandate"
+                "basis": "mandate",
+                "claim_id": "claims-59d7edad46ee4af3aaf0331e0bd8a377"
               },
               {
                 "id": "bodies-20dd96999ddc47898a505577da4e4c5e",
@@ -4906,28 +4907,32 @@
                 "body_id": "related_bodies-cfb18691f52652f9b1cf8001f6aa073a",
                 "name": "Banca d'Italia",
                 "name_en": "Bank of Italy",
-                "basis": "mandate"
+                "basis": "mandate",
+                "claim_id": "claims-c510dde35bf44ac5b67c5081f3fadac8"
               },
               {
                 "id": "bodies-f9c6e4a0688942398a07da3429583edc",
                 "body_id": "related_bodies-51b3a2a2081650b98424fc5125a8ce28",
                 "name": "CONSOB",
                 "short": "CONSOB",
-                "basis": "mandate"
+                "basis": "mandate",
+                "claim_id": "claims-e22fda0962444fb484341b399dd083c0"
               },
               {
                 "id": "bodies-a341b98f623844a3be2a41bffa22a93d",
                 "body_id": "related_bodies-4e74849e95025a8a87dd5a67d9253985",
                 "name": "IVASS",
                 "short": "IVASS",
-                "basis": "mandate"
+                "basis": "mandate",
+                "claim_id": "claims-6a6ef170229346458d09a39c3dee79c9"
               },
               {
                 "id": "bodies-a0697680148f4fffa788c2de98e3bcc0",
                 "body_id": "related_bodies-9542f4c8ca8d43fba362f5198c45c7e6",
                 "name": "Garante per la protezione dei dati personali",
                 "name_en": "Italian Data Protection Authority",
-                "basis": "mandate"
+                "basis": "mandate",
+                "claim_id": "claims-3d356c439f29421d96cd6dc9c19bc484"
               }
             ],
             "source_ids": [
@@ -5442,7 +5447,8 @@
                 "id": "bodies-9abea6f73a69415fb221782e7ee63825",
                 "body_id": "related_bodies-8e2bf69316145732aea04a2f9bbd82eb",
                 "name": "NASK AI Safety Research Centre",
-                "basis": "mandate"
+                "basis": "mandate",
+                "claim_id": "claims-1bf9b314ae6a4e4d8bf782ce4dfa908c"
               }
             ],
             "source_ids": [
@@ -92526,22 +92532,6 @@
                 "id": "claims-59d7edad46ee4af3aaf0331e0bd8a377"
               },
               "text"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "SE"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_support"
-              },
-              "bodies",
-              {
-                "id": "bodies-135be9ee33b84270b1b54bf242a7400d"
-              },
-              "name"
             ]
           ],
           "gloss": "Swedac is otherwise to be the notifying authority responsible for designating and notifying conformity-assessment bodies under the AI Act.",
@@ -111290,22 +111280,6 @@
                 "id": "claims-1bf9b314ae6a4e4d8bf782ce4dfa908c"
               },
               "text"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "PL"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "evaluation_methods"
-              },
-              "bodies",
-              {
-                "id": "bodies-9abea6f73a69415fb221782e7ee63825"
-              },
-              "name"
             ]
           ],
           "anchors": [
@@ -132828,22 +132802,6 @@
               "function_coverage",
               "cells",
               {
-                "code": "regulatory_enforcement"
-              },
-              "bodies",
-              {
-                "id": "bodies-a5994f9a00714e2f9b7f5c6d6b84704c"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "IT"
-              },
-              "function_coverage",
-              "cells",
-              {
                 "code": "incident_response"
               },
               "bodies",
@@ -132908,22 +132866,6 @@
               "function_coverage",
               "cells",
               {
-                "code": "regulatory_enforcement"
-              },
-              "bodies",
-              {
-                "id": "bodies-f9c6e4a0688942398a07da3429583edc"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "IT"
-              },
-              "function_coverage",
-              "cells",
-              {
                 "code": "incident_response"
               },
               "bodies",
@@ -132979,22 +132921,6 @@
                 "id": "claims-6a6ef170229346458d09a39c3dee79c9"
               },
               "text"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "IT"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_enforcement"
-              },
-              "bodies",
-              {
-                "id": "bodies-a341b98f623844a3be2a41bffa22a93d"
-              },
-              "name"
             ],
             [
               "jurisdictions",
@@ -133070,22 +132996,6 @@
                 "id": "claims-3d356c439f29421d96cd6dc9c19bc484"
               },
               "text"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "IT"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_enforcement"
-              },
-              "bodies",
-              {
-                "id": "bodies-a0697680148f4fffa788c2de98e3bcc0"
-              },
-              "name"
             ],
             [
               "jurisdictions",

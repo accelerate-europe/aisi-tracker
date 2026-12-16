@@ -1324,11 +1324,15 @@ def derive_display(published_data):
             f"/dataset/exchange_rates/{n}/units_per_eur"
         )
 
-    # A cell cites its sources as one list; each body in it still carries the sources that give that body the task.
+    # A cell cites its sources as one list; each body in it still carries the sources that give that body the task, which
+    # for a body linked to a claim are the claim's.
     for n, jurisdiction in enumerate(data.get("jurisdictions", [])):
+        claim_at = {c.get("id"): m for m, c in enumerate(jurisdiction.get("claims", []))}
         for k, cell in enumerate(jurisdiction.get("function_coverage", {}).get("cells", [])):
             for b, body in enumerate(cell["bodies"]):
                 body["citations"] = {field: cited(f"/jurisdictions/{n}/function_coverage/cells/{k}/bodies/{b}/{field}") for field in ("name", "note") if field in body}
+                if "claim_id" in body:
+                    body["citations"]["name"] = cited(f"/jurisdictions/{n}/claims/{claim_at[body['claim_id']]}/text")
 
     for n, institute in enumerate(data.get("institutes", [])):
         path = f"/institutes/{n}"
