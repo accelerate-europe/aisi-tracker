@@ -1765,3 +1765,40 @@ def test_prepass_error_is_reported_for_its_source_only(source, tmp_path, monkeyp
     lines = capsys.readouterr().out.splitlines()
     assert "headless renders: 1" in lines
     assert sorted(line.split(" ", 1)[1] for line in lines[1:]) == ["bad: failed", "test-report: saved (new_snapshot) via headless"]
+
+
+def test_tiny_shell_without_wall_phrase_takes_the_longer_reader_copy(source, tmp_path):
+    source["excerpts"] = []
+    fetcher = FakeFetcher(tmp_path / "cache")
+    fetcher.add(
+        source["url"],
+        "<html><body>Legilux Merci d'avoir rejoint le site du Journal Officiel; celui-ci n'est disponible qu'avec un "
+        "navigateur supportant javascript. Afin de profiter d'une expérience maximale sur ce site, nous vous "
+        "conseillons d'utiliser un navigateur récent.</body></html>".encode(),
+    )
+    rendered = "https://r.jina.ai/" + source["url"]
+    fetcher.add(
+        rendered,
+        ("Title: Institute annual report on frontier safety evaluations 2026\nMarkdown Content:\n"
+         + "Article 1. The institute evaluates frontier models and reports to the minister each year. " * 40).encode(),
+        mime="text/plain",
+    )
+    result = run(source, fetcher, tmp_path)
+    assert result["evidence_url"] == rendered
+    assert result["method"] == "render"
+    assert {"url": rendered, "status": "longer_render"} in result["attempts"]
+
+
+@pytest.mark.parametrize("identity", [True, False])
+def test_real_short_page_stays_live(source, tmp_path, identity):
+    source["excerpts"] = []
+    fetcher = FakeFetcher(tmp_path / "cache")
+    notice = "Institute annual report on frontier safety evaluations 2026. The consultation closes on 26 June 2026."
+    fetcher.add(source["url"], f"<html><body><p>{notice}</p></body></html>".encode())
+    rendered = "https://r.jina.ai/" + source["url"]
+    # The reader gives the same notice; when it is much longer, it must still carry the source's identity.
+    body = f"Title: Notice\nMarkdown Content:\n{notice}" if identity else "Title: Other\nMarkdown Content:\n" + "Unrelated text. " * 200
+    fetcher.add(rendered, body.encode(), mime="text/plain")
+    result = run(source, fetcher, tmp_path)
+    assert result["method"] == "live"
+    assert result["evidence_url"] == source["url"]

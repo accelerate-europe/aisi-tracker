@@ -67,6 +67,12 @@ PRIVATE_SNAPSHOTS = Path(_snapshot_directory).expanduser() if _snapshot_director
 # main_text() or to the extraction it reuses is a new scheme and one deliberate re-hash
 # of every stored copy (--rehash).
 TEXT_SCHEME = 1
+# A live HTML copy with less visible text than this is checked against the reader route; on the store (16 Dec 2026)
+# 6 of 1,217 newest HTML copies were this short: walls, an error page, a data feed and one programme page.
+SHORT_PAGE = 500
+# The reader text must be this many times longer before it replaces such a copy; the Legilux shell gave 240
+# characters live and about 19,000 through the reader.
+READER_RATIO = 5
 # Page furniture dropped before hashing; header and footer only outside main/article.
 FURNITURE = (
     "head, title, script, style, template, noscript, nav, aside, "
@@ -650,25 +656,28 @@ def prefer_rendered_html(
     quotes = [
         e["text"] for e in source.get("excerpts", []) if len(normalise(e["text"])) >= 25
     ]
-    if not quotes:
+    live_text = html_text(body, visible_only=True)[0]
+    if any(literal_match(quote, text) for quote in quotes for text in (fetcher.text(live), live_text)):
         return live
-    original_views = [fetcher.text(live), html_text(body, visible_only=True)[0]]
-    if any(literal_match(quote, text) for quote in quotes for text in original_views):
+    live_length = len(" ".join(live_text.split()))
+    if not quotes and live_length >= SHORT_PAGE:
         return live
     render_url = "https://r.jina.ai/" + source["url"]
     rendered = normalise_method(fetcher.fetch(render_url, "render"), "render")
     _, problem = valid_response(fetcher, rendered)
-    matched = problem is None and any(
-        literal_match(quote, fetcher.text(rendered)) for quote in quotes
+    rendered_text = fetcher.text(rendered) if problem is None else ""
+    matched = any(literal_match(quote, rendered_text) for quote in quotes)
+    # A shell that names no wall phrase still shows as a tiny page beside a much longer reader text that carries the
+    # source's identity; a real short page gives the reader about as much text, so it stays.
+    longer = (
+        problem is None
+        and live_length < SHORT_PAGE
+        and len(" ".join(rendered_text.split())) >= READER_RATIO * max(live_length, 1)
+        and identity_matches(source, rendered_text)
     )
-    attempts.append(
-        {
-            "url": render_url,
-            "status": problem
-            or ("matched_excerpt" if matched else "no_matching_excerpt"),
-        }
-    )
-    return rendered if matched else live
+    status = problem or ("matched_excerpt" if matched else "longer_render" if longer else "no_matching_excerpt")
+    attempts.append({"url": render_url, "status": status})
+    return rendered if matched or longer else live
 
 
 def preserved_original(
