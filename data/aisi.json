@@ -3702,7 +3702,7 @@
           "description": "The House of Representatives adopts amendment 37020-XIII no. 82 to the economy ministry's 2027 budget. The amendment moves EUR 3m within article 1 to three AI initiatives; its explanatory note gives EUR 1.8m of that, in 2027, to setting up an independent AI safety institute.",
           "source_ids": [
             "nl-amendment-37020-xiii-82",
-            "nl-amendment-37020-xiii-82-vote",
+            "nl-budget-xiii-2027-votes",
             "nl-ek-37020-xiii-2027"
           ],
           "short": "House adopts budget amendment funding an independent AI safety institute.",
@@ -3832,7 +3832,7 @@
       "status_note": "On 10 December 2026 parliament's lower house adopted a budget amendment with funding for an institute; the Senate has yet to vote and the cabinet still calls the institute possible.",
       "status_note_source_ids": [
         "nl-amendment-37020-xiii-82",
-        "nl-amendment-37020-xiii-82-vote",
+        "nl-budget-xiii-2027-votes",
         "nl-ek-37020-xiii-2027",
         "nl-kamerbrief-2026-12"
       ],
@@ -141167,10 +141167,42 @@
       "accessed": "2026-12-11",
       "language": "nl",
       "origin": "NL",
+      "excerpts": [],
+      "access_note": "The open data record for case 2026Z28072 links the adopted decision (by show of hands) to the House's budget votes of 10 December 2026.",
+      "snapshot": {
+        "retrieved": "2026-12-11T16:00:49Z",
+        "sha256": "34500ad409cb45060f0fd2e6a57ebf211e82744d4892f10c089e6bdcf1d0f3f6",
+        "text_sha256": "34500ad409cb45060f0fd2e6a57ebf211e82744d4892f10c089e6bdcf1d0f3f6",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "nl-budget-xiii-2027-votes",
+      "url": "https://www.tweedekamer.nl/kamerstukken/stemmingsuitslagen/detail?id=2026P20784",
+      "title": "Vaststelling van de begrotingsstaten van het Ministerie van Economische Zaken en Klimaat (XIII) voor het jaar 2027",
+      "title_en": "Adoption of the budget of the Ministry of Economic Affairs and Climate Policy (XIII) for 2027",
+      "publisher": "Tweede Kamer der Staten-Generaal",
+      "type": "primary",
+      "published": "2026-12-10",
+      "accessed": "2026-12-16",
+      "language": "nl",
+      "origin": "NL",
       "excerpts": [
         {
-          "text": "Aangenomen.",
+          "text": "Amendement van de leden Dassen en Klaver ter vervanging van nr. 81 over over herverdeling van AI middelen Besluit: Aangenomen",
+          "gloss": "Amendment by members Dassen and Klaver replacing No. 81, on reallocating AI funds. Decision: adopted",
           "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "claims",
+              {
+                "id": "claims-914a487d7042429bab18009287110398"
+              },
+              "text"
+            ],
             [
               "jurisdictions",
               {
@@ -141210,46 +141242,6 @@
                 "id": "NL"
               },
               "status_note"
-            ]
-          ],
-          "gloss": "Adopted.",
-          "accessed": "2026-12-11"
-        }
-      ],
-      "access_note": "The open data record for case 2026Z28072 links the adopted decision (by show of hands) to the House's budget votes of 10 December 2026.",
-      "snapshot": {
-        "retrieved": "2026-12-11T16:00:49Z",
-        "sha256": "34500ad409cb45060f0fd2e6a57ebf211e82744d4892f10c089e6bdcf1d0f3f6",
-        "text_sha256": "34500ad409cb45060f0fd2e6a57ebf211e82744d4892f10c089e6bdcf1d0f3f6",
-        "text_scheme": 1
-      }
-    },
-    {
-      "id": "nl-budget-xiii-2027-votes",
-      "url": "https://www.tweedekamer.nl/kamerstukken/stemmingsuitslagen/detail?id=2026P20784",
-      "title": "Vaststelling van de begrotingsstaten van het Ministerie van Economische Zaken en Klimaat (XIII) voor het jaar 2027",
-      "title_en": "Adoption of the budget of the Ministry of Economic Affairs and Climate Policy (XIII) for 2027",
-      "publisher": "Tweede Kamer der Staten-Generaal",
-      "type": "primary",
-      "published": "2026-12-10",
-      "accessed": "2026-12-16",
-      "language": "nl",
-      "origin": "NL",
-      "excerpts": [
-        {
-          "text": "Amendement van de leden Dassen en Klaver ter vervanging van nr. 81 over over herverdeling van AI middelen Besluit: Aangenomen",
-          "gloss": "Amendment by members Dassen and Klaver replacing No. 81, on reallocating AI funds. Decision: adopted",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
-              "claims",
-              {
-                "id": "claims-914a487d7042429bab18009287110398"
-              },
-              "text"
             ]
           ],
           "accessed": "2026-12-16"
