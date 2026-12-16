@@ -1094,7 +1094,7 @@ def setup_steps(jurisdiction, union):
     """A state's set-up steps, oldest first (on one day, SETUP_STEPS order, then authored order), each with its line and the sources bound to it.
     Steps on the same day that share a source say one thing to a reader ("Set up" and "Started work" from one release), so
     they are one step: the step whose event comes first in SETUP_STEPS (a designation before a launch) gives its label, line
-    and By:, never another event's actor, and the step cites all of them (owner, 15 Dec 2026). The others' lines stay in News."""
+    and By:, never another event's actor, and the step cites all of them (owner, 15 Dec 2026). News leaves them all out (state_page_lists)."""
     steps = []
     timeline = [e for e in jurisdiction.get("timeline", []) if e["event"] in SETUP_STEPS]
     for e in sorted(timeline, key=lambda e: (e["date"], SETUP_STEPS.index(e["event"]))):
@@ -1225,12 +1225,18 @@ def state_page_lists(published):
             of(jurisdiction["id"])["next"] = dated_lines([jurisdiction["next_step"]], union)[0]
         if jurisdiction.get("national_framework"):
             of(jurisdiction["id"])["framework"] = dated_lines(jurisdiction["national_framework"], union)
+    in_timeline = {j["id"]: {event for step in lists.get(j["id"], {}).get("steps", []) for event in (step["id"], *step["also"])}
+                   for j in published.get("jurisdictions", []) if j["status"] != "none_identified"}
     for institute in published.get("institutes", []):
         if institute.get("ai_office_links"):
             of(institute["jurisdiction_id"])["ai_office"] = dated_lines(institute["ai_office_links"], union, newest_first=True)
 
     for group in recent_developments(published.get("jurisdictions", []), union, published.get("institutes", []),
                                      dataset.get("shared_claims", []), limit=None, sources=published.get("sources", [])):
+        # News leaves out the acts the page's Timeline already gives (owner, 16 Dec 2026, item 50): a group whose every event
+        # stands in a drawn step, its own or merged into it. A page with no qualifying step towards an AISI draws no Timeline.
+        if set(group["events"]) <= in_timeline.get(group["jurisdiction"], set()):
+            continue
         if kept := without_agreements(group, union):
             of(group["jurisdiction"])["developments"].append(kept)
     for row in publication_rows(published):

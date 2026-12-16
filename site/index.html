@@ -3612,6 +3612,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // Who covers each function in a state without an institute (function_coverage): the functions by group, each with the bodies a
   // text gives the task and what the text says of it, or that none is named and what was read. Facts only: no line says what a state misses.
   // The count line above the functions block, from the national column only (owner and hub, 16 Dec 2026): one home for its wording.
+  var BODY_BASIS = { mandate: ACTIVITY_WORDS.assigned.toLowerCase(), activity: ACTIVITY_WORDS.active.toLowerCase(), both: ACTIVITY_WORDS.assigned.toLowerCase() + ", " + ACTIVITY_WORDS.active.toLowerCase() };
   function coverageCount(state, assigned, total) {
     if (assigned === total) return "All " + total + " of these functions are assigned to national bodies in official texts.";
     if (!assigned) return "For none of these " + total + " functions did we find an official text assigning it to a national body.";
@@ -3635,15 +3636,19 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     coverage.cells.forEach(function (cell) { cells[cell.code] = cell; });
     var cols = fnColumns(vocab), nodes = [], drawn = cols.columns.filter(function (code) { return cells[code]; });
     var eu = R.J.EU, office = j.eu_member && eu && eu.institute_id && R.I[eu.institute_id], roles = office && fnRows(office, cols.codes);
-    nodes.push(el("p", "running-text coverage-count", coverageCount(j.name, drawn.filter(function (code) { return cells[code].bodies.length; }).length, drawn.length)));
+    // The count counts the cells a text assigns (a body on mandate or both); a cell with only reported work is not assigned (owner, 16 Dec 2026, item 50).
+    var assigned = drawn.filter(function (code) { return cells[code].bodies.some(function (b) { return b.basis !== "activity"; }); }).length;
+    nodes.push(el("p", "running-text coverage-count", coverageCount(j.name, assigned, drawn.length)));
     cols.groups.forEach(function (group) {
       var codes = drawn.filter(function (code) { return vocab[code].group === group; }); if (!codes.length) return;
       var box = roles ? null : el("div", "card state-rows"), grid = roles && euTable("In " + inState(j.name), eu);
       codes.forEach(function (code) {
         var cell = cells[code], value = el("div");
         cell.bodies.forEach(function (b) {
-          var name = b.name_en || b.name, line = el("div", "body-name", name + (b.short && b.short !== name && name.indexOf("(" + b.short + ")") < 0 ? " (" + b.short + ")" : "")); // a name that already ends in its short form keeps it once
-          line.appendChild(cite(fieldCitations(b, ["name"]))); value.appendChild(line);
+          var name = b.name_en || b.name, line = el("div", "body-name"), named = el("span", null, name + (b.short && b.short !== name && name.indexOf("(" + b.short + ")") < 0 ? " (" + b.short + ")" : "")); // a name that already ends in its short form keeps it once
+          // Each body's mark and word, as in an institute's functions: hollow Assigned, filled Active (a mark is never shape alone).
+          line.appendChild(fnMark(b.basis, true)); line.appendChild(named); line.appendChild(cite(fieldCitations(b, ["name"])));
+          line.appendChild(sepGap()); line.appendChild(trailingQualifier(BODY_BASIS[b.basis], "fn-function-status")); value.appendChild(line);
           if (b.note) { var told = el("p", "small running-text", prose(b.note)); told.appendChild(cite(fieldCitations(b, ["note"]))); value.appendChild(told); } // the body's part, right after its name
         });
         if (!cell.bodies.length) value.appendChild(el("div", null, STATE_WORDS.unnamed));
@@ -3654,6 +3659,9 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       });
       nodes.push(el("h3", null, fnGroupName(group)), grid ? grid.table : box);
     });
+    // One legend line under the block (owner, 16 Dec 2026, item 50), its words the owner's, with the full definitions in the Method.
+    var legend = el("p", "small running-text coverage-legend", "The " + drawn.length + " functions a national body could hold for an AI security institute (AISI). " + ACTIVITY_WORDS.active + ": a public text reports the work. " + ACTIVITY_WORDS.assigned + ": a government text gives the job. Full definitions in the "), method = el("a", null, "Method");
+    method.href = "method.html#function-coverage"; legend.appendChild(method); legend.appendChild(document.createTextNode(".")); nodes.push(legend);
     var day = el("p", "small running-text", STATE_WORDS.searched); day.appendChild(dated(coverage.date)); day.appendChild(document.createTextNode(".")); nodes.push(day);
     return nodes;
   }
@@ -3779,8 +3787,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       "@does": function (cite) { var eu = R.J.EU, office = j.eu_member && eu && eu.institute_id && R.I[eu.institute_id]; return part("does", [stateFunctions(inst, m, cite, office && { office: office, record: eu })]); },
       "@funding": function (cite) {
         if (!hasFundingRecords(inst)) return null; // nothing on record: the key facts already say Not published
-        var compared = false; // a state's page has no Funding chart, so no record is marked as the chart's figure (owner rule: an amount reads once)
-        var funding = part("funding", [fundRecordGroups(inst, "budget", cite, compared), fundRecordGroups(inst, "staff", cite, compared)]);
+        // The main page's chart figure is marked inside its record only where it differs from the amount the record shows, a year's share
+        // of a multi-year amount (owner, 16 Dec 2026, item 50); an amount reads once. A staff total compared is the record's own, so never.
+        var chart = comparedBudget(inst), compared = !!chart && chart.amount != null && chart.annual_amount != null && chart.amount !== chart.annual_amount;
+        var funding = part("funding", [fundRecordGroups(inst, "budget", cite, compared), fundRecordGroups(inst, "staff", cite, false)]);
         // A record's note on how its source was read opens on request (owner, 13 Dec 2026); the record's own citations stay on its line.
         // The marks close the record's last line of text, inside it, as on a record without a note (a mark put after a block line would drop to a line of its own).
         function citeHome(line) { var lines = [].filter.call(line.querySelectorAll(":scope > .qualified > *"), function (n) { return n.textContent.trim(); }); return lines.length ? lines[lines.length - 1] : line; }
