@@ -86,7 +86,10 @@ def test_selectors_are_stable(covered):
 
 
 CHECKS = {
-    "a state with an institute": (lambda d: d["jurisdictions"][1].update(institute_id="gb-test"), "is for a jurisdiction without an institute record"),
+    "the state's own institute": (lambda d: (d["jurisdictions"][1].update(institute_id="gb-test"), cells(d)[1]["bodies"][1].update(name="Synthetic institute")),
+                                  "'Synthetic institute' is the state's own institute"),
+    "the institute by its short name": (lambda d: (d["jurisdictions"][1].update(institute_id="gb-test"), cells(d)[1]["bodies"][1].update(short="UK Synthetic")),
+                                        "'Synthetic Council' is the state's own institute"),
     "a missing cell": (lambda d: cells(d).pop(), "cells are one per current function code"),
     "an Ecosystem code": (lambda d: cells(d)[2].update(code="convening"), "cells are one per current function code"),
     "cells out of order": (lambda d: cells(d).insert(0, cells(d).pop()), "cells are one per current function code"),
@@ -99,6 +102,11 @@ CHECKS = {
     "a body's note opening on a verb": (lambda d: cells(d)[1]["bodies"][1].update(note="Advises the government."), "'Synthetic Council' note opens with ['Advises']"),
     "bodies without sources": (lambda d: cells(d)[1].update(source_ids=[]), "a cell that names a body or has a note cites its sources"),
 }
+
+
+def test_a_state_with_an_institute_names_its_other_bodies(covered):
+    covered["jurisdictions"][1]["institute_id"] = "gb-test"
+    assert not [e for e in check_claims(covered) if "function_coverage" in e]
 
 
 @pytest.mark.parametrize("name", CHECKS)
@@ -151,3 +159,51 @@ def test_an_excerpt_inside_a_cell_comes_from_one_of_its_sources(covered):
     assert any("excerpt from gb-second binds" in e and "the cell does not list that source" in e for e in errors), errors
     cells(covered)[1]["source_ids"].append("gb-second")
     assert not any("the cell does not list that source" in e for e in build.check_consistency(covered, require_roster=False, complete=True))
+
+
+CLAIM = "claims-" + "3" * 32
+
+
+@pytest.fixture
+def linked(covered):
+    """The regulator's policy-advice body linked to the state's claim on it, whose text quotes the task in place of the name."""
+    state = covered["jurisdictions"][1]
+    state["claims"] = [{"id": CLAIM, "kind": "function", "code": "policy_advice", "basis": "mandate", "body_id": "test-regulator",
+                        "text": "It advises the government.", "source_ids": ["gb-source"]}]
+    cells(covered)[1]["bodies"][0]["claim_id"] = CLAIM
+    unbind(covered, f"{CELL}/1/bodies/0/name")
+    covered["sources"][0]["excerpts"].append({"text": "The regulator advises the government.", "supports": ["/jurisdictions/1/claims/0/text"]})
+    assert shape_errors(covered) == []
+    assert build.check_consistency(covered, require_roster=False, complete=True) == []
+    return covered
+
+
+def test_a_linked_body_cites_its_claim(linked):
+    other = copy.deepcopy(linked["sources"][0])
+    other.update(id="gb-second", url="https://example.org/second", excerpts=[{"text": "The regulator advises the government.", "supports": ["/jurisdictions/1/claims/0/text"]}])
+    unbind(linked, "/jurisdictions/1/claims/0/text")
+    linked["sources"].append(other)
+    linked["jurisdictions"][1]["claims"][0]["source_ids"] = ["gb-second"]
+    cells(linked)[1]["source_ids"].append("gb-second")
+    body = build.export_dataset(linked)["jurisdictions"][1]["function_coverage"]["cells"][1]["bodies"][0]
+    assert body["claim_id"] == CLAIM and body["citations"]["name"] == ["gb-second"]
+
+
+LINKS = {
+    "no such claim": (lambda d: cells(d)[1]["bodies"][0].update(claim_id="claims-" + "4" * 32), "claim_id names no function claim"),
+    "a claim of another kind": (lambda d: d["jurisdictions"][1]["claims"][0].update(kind="fact"), "claim_id names no function claim"),
+    "the claim's quotation on the name too": (lambda d: d["sources"][0]["excerpts"][-1]["supports"].append(f"{CELL}/1/bodies/0/name"), "is linked to a claim, whose text alone binds its name"),
+    "the claim's quotation kept unlinked": (lambda d: (cells(d)[1]["bodies"][0].pop("claim_id"), d["sources"][0]["excerpts"][-1]["supports"].append(f"{CELL}/1/bodies/0/name")),
+                                            "repeats the quotation of claim"),
+    "another function": (lambda d: d["jurisdictions"][1]["claims"][0].update(code="certification"), "claim_id names no function claim"),
+    "another basis": (lambda d: d["jurisdictions"][1]["claims"][0].update(basis="activity"), "claim_id names no function claim"),
+    "another body": (lambda d: cells(d)[1]["bodies"][0].pop("body_id"), "claim_id names no function claim"),
+    "the claim's sources not in the cell": (lambda d: d["jurisdictions"][1]["claims"][0]["source_ids"].append("gb-second"), "the cell lists the sources of"),
+}
+
+
+@pytest.mark.parametrize("name", LINKS)
+def test_link_fails(linked, name):
+    mutate, message = LINKS[name]
+    mutate(linked)
+    assert any(message in e for e in check_claims(linked)), check_claims(linked)

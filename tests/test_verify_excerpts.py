@@ -289,6 +289,48 @@ def test_rejects_unusable_responses(body, text, title, url, expected):
     assert verify.content_problem(body, text, title, url) == expected
 
 
+@pytest.mark.parametrize(
+    "body, text, url, content_type, expected",
+    [
+        # A PDF address answered by a wall worded by the site itself (ministère des Armées, 16 Dec 2026).
+        (b"<html>wall</html>", "This website requires JS enabled and cookies", "https://www.defense.gouv.fr/a/Instruction.pdf", "", "not_pdf"),
+        (b"<html>wall</html>", "Please wait", "https://example.org/download?id=7", "application/pdf; charset=binary", "not_pdf"),
+        # The same wall at an HTML address, and other wordings of it.
+        (b"<html>wall</html>", "This website requires JS enabled and cookies", "https://example.org/page", "text/html", "javascript_shell"),
+        (b"<html>wall</html>", "Cookies must be enabled to view this site.", "https://example.org/page", "text/html", "javascript_shell"),
+        (b"<html>wall</html>", "Bitte aktivieren Sie JavaScript.", "https://example.org/page", "text/html", "javascript_shell"),
+        (b"<html>wall</html>", "Veuillez activer JavaScript pour afficher ce site.", "https://example.org/page", "text/html", "javascript_shell"),
+        (b"<html>wall</html>", "Es necesario habilitar las cookies para continuar.", "https://example.org/page", "text/html", "javascript_shell"),
+        (b"<html>wall</html>", "Per continuare abilita JavaScript nel browser.", "https://example.org/page", "text/html", "javascript_shell"),
+        # A declared PDF type needs the PDF signature even from an exempt host.
+        (b"<html>viewer</html>", "Wayback Machine viewer", "https://web.archive.org/web/2024id_/https://example.org/a.pdf", "application/pdf", "not_pdf"),
+    ],
+)
+def test_rejects_walls_and_non_documents(body, text, url, content_type, expected):
+    assert verify.content_problem(body, text, "", url, content_type) == expected
+
+
+@pytest.mark.parametrize(
+    "body, text, url, content_type",
+    [
+        (b"%PDF-1.7 real", "Instruction du 10 mars 2026 relative à l'autorité technique", "https://example.org/a.pdf", "application/pdf"),
+        # A text reader and the archive answer a PDF address with text.
+        (b"Title: Instruction", "Title: Instruction\nURL Source: https://example.org/a.pdf\nMarkdown Content:\nL'agence est responsable de la certification.", "https://r.jina.ai/https://example.org/a.pdf", "text/plain"),
+        # A real PDF served with a generic type, and the archive's viewer page for a PDF address.
+        (b"%PDF-1.4 real", "Décret relatif à l'agence", "https://example.org/get?id=3", "application/octet-stream"),
+        (b"<html>viewer</html>", "Le décret fixe les missions de l'agence ministérielle pour l'intelligence artificielle.", "https://web.archive.org/web/2024/https://example.org/a.pdf", "text/html"),
+        # Short pages that mention cookies or JavaScript without asking for them, and a long page with a cookie banner.
+        (b"<html>x</html>", "The court's ruling on cookies is published today.", "https://example.org/n", "text/html"),
+        (b"<html>x</html>", "The court ruled that cookies require consent.", "https://example.org/n", "text/html"),
+        (b"<html>x</html>", "Consultation closes on Friday. We use cookies. Allow all.", "https://example.org/n", "text/html"),
+        (b"<html>x</html>", "The ministry's JavaScript library is published under an open licence.", "https://example.org/n", "text/html"),
+        (b"<html>x</html>", "We use cookies. Allow all. " + "The ministry published its decision on the agency's tasks. " * 6, "https://example.org/n", "text/html"),
+    ],
+)
+def test_documents_and_real_pages_pass_the_wall_rules(body, text, url, content_type):
+    assert verify.content_problem(body, text, "", url, content_type) is None
+
+
 @pytest.mark.parametrize("text, title", [
     ("Notice: the consultation closes on 26 June 2026.", "Consultation"),  # a short page that loads Incapsula's script
     ("Title: Access denied to public records: the court's ruling\nURL Source: https://example.org\nMarkdown Content:\nThe court ruled.", ""),

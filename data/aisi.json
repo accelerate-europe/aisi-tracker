@@ -161,7 +161,7 @@
       },
       {
         "id": "function-coverage",
-        "text": "AISI functions in a state without an institute: for each function outside the Ecosystem group, the national bodies an official text names for the task, each with the quotation that names it; EU bodies are not national bodies. A body is named on a mandate when a law, decree, designation or government decision gives it the task, or a public body's own text describes the task as its remit, focus or standing work (a team page saying what it researches, a standing pillar in its annual report); it is named on its activity when only a report of a named piece of work it did shows it (a guide it published, a programme it set up, a single forecast or report), as for institutes' function claims. Where texts of both kinds are bound, the body is named on both. A strategy's or plan's \"will\", a bill, a draft and a power the text says a body \"may\" use name no body, and the assignment of a one-off task such as a single study, test, report or set of guidelines is no mandate, even from a government; they can be the function's note. A one-off piece of work the body reports as done can show its activity. The count line counts the functions with at least one body named on a mandate, alone or with its activity. A function with no body named says what was read."
+        "text": "AISI functions held by other national bodies: for each function outside the Ecosystem group, the national bodies other than the state's own institute that an official text names for the task, each with the quotation that names it; the institute's own functions are its function claims, and EU bodies are not national bodies. Where the state's record already quotes a related body's function in a function claim, a cell that rests on the same quotation names the body from that claim. A body is named on a mandate when a law, decree, designation or government decision gives it the task, or a public body's own text describes the task as its remit, focus or standing work (a team page saying what it researches, a standing pillar in its annual report); it is named on its activity when only a report of a named piece of work it did shows it (a guide it published, a programme it set up, a single forecast or report), as for institutes' function claims. Where texts of both kinds are bound, the body is named on both. A strategy's or plan's \"will\", a bill, a draft and a power the text says a body \"may\" use name no body, and the assignment of a one-off task such as a single study, test, report or set of guidelines is no mandate, even from a government; they can be the function's note. A one-off piece of work the body reports as done can show its activity. The count line counts the functions with at least one body named on a mandate, alone or with its activity. A function with no body named says what was read."
       },
       {
         "id": "currency-rounding",
@@ -2453,7 +2453,25 @@
           }
         ],
         "last_checked_basis": "historical_upper_bound",
-        "log": []
+        "log": [],
+        "passes": [
+          {
+            "date": "2026-12-16",
+            "languages": [
+              "fr",
+              "en"
+            ],
+            "places": [
+              "Légifrance",
+              "the ministries' and agencies' sites",
+              "the Senate's site",
+              "web search"
+            ],
+            "fields": [
+              "functions"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "fr-dge",
@@ -2464,7 +2482,12 @@
         "network-multilingual-2025",
         "eu-ai-act-authorities-2026",
         "fix-output-network-multilingual-arxiv",
-        "r5-sg-multilingual-full-report-page"
+        "r5-sg-multilingual-full-report-page",
+        "fr-cian-missions",
+        "fr-peren-roadmap-2026",
+        "fr-cnil-ai-model-gdpr-status",
+        "fr-anssi-genai-security-guide",
+        "fr-sgdsn-aisi"
       ],
       "region": {
         "id": "150",
@@ -2667,7 +2690,158 @@
           "id": "related_bodies-4220d49ce76f5ffdbf4df1e4d9cc52d9"
         }
       ],
-      "claims": []
+      "claims": [],
+      "function_coverage": {
+        "date": "2026-12-16",
+        "cells": [
+          {
+            "code": "model_testing",
+            "bodies": [
+              {
+                "id": "bodies-03df82dda8224f7493d9533733b95a5f",
+                "name": "Laboratoire national de métrologie et d'essais",
+                "name_en": "National Metrology and Testing Laboratory",
+                "short": "LNE",
+                "basis": "activity"
+              }
+            ],
+            "searched": "The SGDSN's page on INESIA's member bodies; PEReN's 2026 roadmap, whose remit of evaluating AI does not say that it tests AI models or systems; the decrees on AMIAD and the AI council; the government's AI Act governance scheme and the DDADUE bill; searches for national AI model testing.",
+            "source_ids": [
+              "fr-sgdsn-aisi"
+            ]
+          },
+          {
+            "code": "evaluation_methods",
+            "bodies": [],
+            "note": "PEReN's 2026 roadmap says it will develop shared methods, metrics and tools to measure the fairness, explainability and transparency of the systems it evaluates.",
+            "searched": "PEReN's 2026 roadmap; the SGDSN's page on INESIA's members, which says LNE has developed methods to evaluate AI systems without naming a piece of work; the decrees on AMIAD and the AI council; searches for national AI test methods and benchmarks outside the institute.",
+            "source_ids": [
+              "fr-peren-roadmap-2026"
+            ]
+          },
+          {
+            "code": "research",
+            "bodies": [
+              {
+                "id": "bodies-383beb3078c34c7eb690f1564d3c83f3",
+                "name": "Pôle d'expertise de la régulation numérique",
+                "name_en": "Digital Regulation Expertise Centre",
+                "short": "PEReN",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "fr-peren-roadmap-2026"
+            ]
+          },
+          {
+            "code": "standards_guidance",
+            "bodies": [
+              {
+                "id": "bodies-56efd0c31a0242168cb877f2bec811b4",
+                "body_id": "related_bodies-f610ed0737415b45919de7073ff161f1",
+                "name": "Commission nationale de l'informatique et des libertés (CNIL)",
+                "name_en": "National Commission for Information Technology and Civil Liberties (CNIL)",
+                "short": "CNIL",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-7cf17d99e4404103a6027b7eb046e34a",
+                "name": "Agence nationale de la sécurité des systèmes d'information",
+                "name_en": "National Cybersecurity Agency of France",
+                "short": "ANSSI",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "fr-cnil-ai-model-gdpr-status",
+              "fr-anssi-genai-security-guide"
+            ]
+          },
+          {
+            "code": "regulatory_enforcement",
+            "bodies": [],
+            "note": "The DGE says the government's scheme for the AI Act's authorities will be put into effect only if Parliament accepts it in a bill.",
+            "searched": "The government's AI Act governance scheme and the DDADUE bill as adopted by the Senate; searches for designated market surveillance authorities.",
+            "source_ids": [
+              "fr-dge-ai-governance-plan-2025"
+            ]
+          },
+          {
+            "code": "regulatory_support",
+            "bodies": [
+              {
+                "id": "bodies-1ef8446fc6794382be315ee3b4b7e377",
+                "body_id": "related_bodies-4220d49ce76f5ffdbf4df1e4d9cc52d9",
+                "name": "Direction générale des entreprises (DGE)",
+                "name_en": "Directorate-General for Enterprise (DGE)",
+                "short": "DGE",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-62bcd816bcbf40a8a3af44f63101b56a",
+                "name": "Pôle d'expertise de la régulation numérique",
+                "name_en": "Digital Regulation Expertise Centre",
+                "short": "PEReN",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "fr-dge-ai-governance-plan-2025",
+              "fr-peren-roadmap-2026"
+            ],
+            "searched": "The DGE's page on the government's AI Act governance scheme, under which the DGCCRF would coordinate the market surveillance authorities and PEReN and ANSSI would pool technical support for them; the DGE says the scheme takes effect only if Parliament passes the bill; searches for national support to AI regulators."
+          },
+          {
+            "code": "risk_monitoring",
+            "bodies": [],
+            "searched": "PEReN's 2026 roadmap; the decrees on the AI council and AMIAD; searches for national AI risk monitoring outside the institute.",
+            "source_ids": []
+          },
+          {
+            "code": "foresight",
+            "bodies": [],
+            "searched": "The decree on the AI council, which may be given foresight missions; searches for national AI forecasts and scenarios.",
+            "source_ids": []
+          },
+          {
+            "code": "policy_advice",
+            "bodies": [
+              {
+                "id": "bodies-bd114d146f2948ef91532f435bb06166",
+                "name": "Conseil de l'intelligence artificielle et du numérique",
+                "name_en": "Council for Artificial Intelligence and Digital Affairs",
+                "short": "CIAN",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "fr-cian-missions"
+            ]
+          },
+          {
+            "code": "incident_response",
+            "bodies": [],
+            "searched": "The government's AI Act governance scheme and the DDADUE bill, which designate no market surveillance authority in force; searches for national AI incident reporting.",
+            "source_ids": []
+          },
+          {
+            "code": "certification",
+            "bodies": [],
+            "source_ids": [],
+            "searched": "The decree on AMIAD, whose technical authority certifies the projects of the ministry's staffs, directorates and services, without saying that these are AI systems; LNE's voluntary process certification; the DDADUE bill; searches for national AI certification and notified bodies."
+          },
+          {
+            "code": "sandbox",
+            "bodies": [],
+            "note": "The AI Act requires member states to ensure that their competent authorities establish at least one AI regulatory sandbox at national level, operational by 2 August 2027.",
+            "searched": "The government's AI Act governance scheme; the CNIL's 2023 to 2024 support programme, which it says is not a regulatory sandbox; searches for a national AI regulatory sandbox.",
+            "source_ids": [
+              "r5-eu-ai-act-article74"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "DE",
@@ -2739,6 +2913,24 @@
             "query": "Germany AISI \"International Network\" membership November 2026",
             "source_ids": []
           }
+        ],
+        "passes": [
+          {
+            "date": "2026-12-16",
+            "languages": [
+              "de",
+              "en"
+            ],
+            "places": [
+              "gesetze-im-internet.de",
+              "the federal agencies' sites",
+              "the federal ministries' sites",
+              "web search"
+            ],
+            "fields": [
+              "functions"
+            ]
+          }
         ]
       },
       "source_ids": [
@@ -2748,7 +2940,13 @@
         "de-bnetza-notifying-authorities",
         "eu-ai-act-authorities-2026",
         "de-bt-8727-2026",
-        "fr-elysee-paris-call-2026"
+        "fr-elysee-paris-call-2026",
+        "de-bsi-ki-topic",
+        "de-bsi-aicriv-finance-2026",
+        "de-bsi-evasion-checklist-2026",
+        "de-bafin-ai-ict-guidance-2025",
+        "de-bfdi-ki-handreichung-2025",
+        "de-ptb-ki-metrology"
       ],
       "region": {
         "id": "150",
@@ -2956,7 +3154,269 @@
             "de-bnetza-notifying-authorities"
           ]
         }
-      ]
+      ],
+      "function_coverage": {
+        "date": "2026-12-16",
+        "cells": [
+          {
+            "code": "model_testing",
+            "bodies": [],
+            "source_ids": [],
+            "searched": "The KI-MIG; the BSI's, the Federal Network Agency's and BaFin's AI pages outside the institute's work, including the BSI's 2026 publication on indirect prompt injection, which builds on red-teaming examinations of several LLM chats without saying who ran them; searches for national AI model testing outside the institute."
+          },
+          {
+            "code": "evaluation_methods",
+            "bodies": [
+              {
+                "id": "bodies-d4bd4970677c4736b2e879192bb03e4f",
+                "body_id": "related_bodies-3691133321315a2a9958c88783232fab",
+                "name": "Bundesamt für Sicherheit in der Informationstechnik (BSI)",
+                "name_en": "Federal Office for Information Security (BSI)",
+                "short": "BSI",
+                "basis": "both"
+              },
+              {
+                "id": "bodies-19cb952f72f54b738a047ab211b0e56b",
+                "body_id": "related_bodies-e10c0977415056d28b41b2b8038940bd",
+                "name": "Bundesnetzagentur",
+                "name_en": "Federal Network Agency",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-0009a7dcad2c442099e7a9ef0c81933f",
+                "body_id": "related_bodies-6d4249d97996520590858ebe894e1f03",
+                "name": "Bundesanstalt für Finanzdienstleistungsaufsicht (BaFin)",
+                "name_en": "Federal Financial Supervisory Authority (BaFin)",
+                "short": "BaFin",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-33631e9d96424199a0e35301a803b7c9",
+                "name": "Physikalisch-Technische Bundesanstalt",
+                "name_en": "National Metrology Institute",
+                "short": "PTB",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "de-bsi-ki-topic",
+              "de-bsi-aicriv-finance-2026",
+              "de-ki-mig-2026",
+              "de-ptb-ki-metrology"
+            ]
+          },
+          {
+            "code": "research",
+            "bodies": [
+              {
+                "id": "bodies-658e4660bf3e45beb302a8d72467ba5c",
+                "body_id": "related_bodies-3691133321315a2a9958c88783232fab",
+                "name": "Bundesamt für Sicherheit in der Informationstechnik (BSI)",
+                "name_en": "Federal Office for Information Security (BSI)",
+                "short": "BSI",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "de-bsi-ki-topic"
+            ]
+          },
+          {
+            "code": "standards_guidance",
+            "bodies": [
+              {
+                "id": "bodies-83751bd4b9cf430bb6cec02b7ff1f496",
+                "body_id": "related_bodies-e10c0977415056d28b41b2b8038940bd",
+                "name": "Bundesnetzagentur",
+                "name_en": "Federal Network Agency",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-9daf078beeff479ca2bafc978b410c48",
+                "body_id": "related_bodies-3691133321315a2a9958c88783232fab",
+                "name": "Bundesamt für Sicherheit in der Informationstechnik (BSI)",
+                "name_en": "Federal Office for Information Security (BSI)",
+                "short": "BSI",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-d730c1b1b73f4bbb9d695c1471bf0ea0",
+                "body_id": "related_bodies-6d4249d97996520590858ebe894e1f03",
+                "name": "Bundesanstalt für Finanzdienstleistungsaufsicht (BaFin)",
+                "name_en": "Federal Financial Supervisory Authority (BaFin)",
+                "short": "BaFin",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-a1587941e2c64b068a000c51ab6172df",
+                "name": "Die Bundesbeauftragte für den Datenschutz und die Informationsfreiheit",
+                "name_en": "Federal Commissioner for Data Protection and Freedom of Information",
+                "short": "BfDI",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "de-ki-mig-2026",
+              "de-bsi-evasion-checklist-2026",
+              "de-bafin-ai-ict-guidance-2025",
+              "de-bfdi-ki-handreichung-2025"
+            ]
+          },
+          {
+            "code": "regulatory_enforcement",
+            "bodies": [
+              {
+                "id": "bodies-d4387feca67046c0baa3c3996fdd9257",
+                "body_id": "related_bodies-e10c0977415056d28b41b2b8038940bd",
+                "name": "Bundesnetzagentur",
+                "name_en": "Federal Network Agency",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-c18046e7bb304a8790852344f535b754",
+                "body_id": "related_bodies-6d4249d97996520590858ebe894e1f03",
+                "name": "Bundesanstalt für Finanzdienstleistungsaufsicht (BaFin)",
+                "name_en": "Federal Financial Supervisory Authority (BaFin)",
+                "short": "BaFin",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "de-ki-mig-2026"
+            ]
+          },
+          {
+            "code": "regulatory_support",
+            "bodies": [
+              {
+                "id": "bodies-e44efd4a18824ac8b1a54a0f7b5180fd",
+                "body_id": "related_bodies-e10c0977415056d28b41b2b8038940bd",
+                "name": "Bundesnetzagentur",
+                "name_en": "Federal Network Agency",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-f2beba3e9eab4cf2b58c3cfa7f62ac39",
+                "body_id": "related_bodies-3691133321315a2a9958c88783232fab",
+                "claim_id": "claims-152ad39acb034344bd4965bfa7eafb67",
+                "name": "Bundesamt für Sicherheit in der Informationstechnik (BSI)",
+                "basis": "mandate",
+                "name_en": "Federal Office for Information Security (BSI)",
+                "short": "BSI",
+                "note": "The BSI holds this role until the market surveillance authority under the Cyber Resilience Act is designated."
+              },
+              {
+                "id": "bodies-0b1550c0d55d4c41af64404d5423e1d8",
+                "body_id": "related_bodies-d1b9be1654f05dd39b51600931e78fc4",
+                "claim_id": "claims-a7a66365aa494dd38f58f9df3c293569",
+                "name": "Zentralstelle der Länder für Gesundheitsschutz bei Arzneimitteln und Medizinprodukten (ZLG)",
+                "basis": "mandate",
+                "name_en": "Central Authority of the Länder for Health Protection regarding Medicinal Products and Medical Devices (ZLG)",
+                "short": "ZLG"
+              },
+              {
+                "id": "bodies-c5f96fc8f198427eb05bc2953226e133",
+                "body_id": "related_bodies-3bcdf1206feb5293826eab1060d7f1dd",
+                "claim_id": "claims-e211d9b3009d4d45af08511da21c6aee",
+                "name": "Bayerisches Staatsministerium für Wohnen, Bau und Verkehr",
+                "basis": "mandate",
+                "name_en": "Bavarian State Ministry for Housing, Construction and Transport"
+              },
+              {
+                "id": "bodies-a25d52a2152a456b8ca8c04550395bcf",
+                "body_id": "related_bodies-28b4121e14c756dbb9146baaedddf010",
+                "claim_id": "claims-e93b60c2385746d293650baed8961f54",
+                "name": "Zentralstelle der Länder für Sicherheitstechnik (ZLS)",
+                "basis": "mandate",
+                "name_en": "Central Authority of the Länder for Safety Technology (ZLS)",
+                "short": "ZLS"
+              },
+              {
+                "id": "bodies-0e05a4da28a045c8ac626acc5c40ec25",
+                "name": "Deutsche Akkreditierungsstelle",
+                "name_en": "German Accreditation Body",
+                "short": "DAkkS",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-31d9794b38f6406f8f4b0827738304c5",
+                "name": "Bundesanstalt für Arbeitsschutz und Arbeitsmedizin",
+                "name_en": "Federal Institute for Occupational Safety and Health",
+                "short": "BAuA",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "de-ki-mig-2026",
+              "de-bnetza-notifying-authorities"
+            ]
+          },
+          {
+            "code": "risk_monitoring",
+            "bodies": [],
+            "searched": "The KI-MIG; the BSI's and the Federal Network Agency's AI pages outside the institute's work, including the BSI's assessments of AI's effect on the cyber threat landscape (2024, superseded, and June 2026, version 1.0), two editions rather than a series; searches for national AI risk monitoring outside the institute.",
+            "source_ids": []
+          },
+          {
+            "code": "foresight",
+            "bodies": [],
+            "searched": "The KI-MIG; the federal ministries' AI pages; searches for national AI forecasts and scenarios outside the institute.",
+            "source_ids": []
+          },
+          {
+            "code": "policy_advice",
+            "bodies": [],
+            "searched": "The federal ministries' AI pages, including the economy ministry's expert commission on competition and AI, which ended its work in April 2026; searches for standing AI policy advice bodies.",
+            "source_ids": []
+          },
+          {
+            "code": "incident_response",
+            "bodies": [
+              {
+                "id": "bodies-cb08c31656c24579801bb31d7c3e308a",
+                "body_id": "related_bodies-e10c0977415056d28b41b2b8038940bd",
+                "name": "Bundesnetzagentur",
+                "name_en": "Federal Network Agency",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-0daacb48958b4c34b0494c206ab15e71",
+                "body_id": "related_bodies-6d4249d97996520590858ebe894e1f03",
+                "name": "Bundesanstalt für Finanzdienstleistungsaufsicht (BaFin)",
+                "name_en": "Federal Financial Supervisory Authority (BaFin)",
+                "short": "BaFin",
+                "basis": "mandate"
+              }
+            ],
+            "note": "Market surveillance authorities receive serious-incident reports (AI Act, art. 73).",
+            "source_ids": [
+              "de-ki-mig-2026",
+              "r5-eu-ai-act-article74"
+            ]
+          },
+          {
+            "code": "certification",
+            "bodies": [],
+            "searched": "The KI-MIG, whose notifying authorities and accreditation body designate and monitor conformity assessment bodies rather than certify; searches for national AI certification and notified bodies.",
+            "source_ids": []
+          },
+          {
+            "code": "sandbox",
+            "bodies": [
+              {
+                "id": "bodies-7bd7291071fd4b55b80dc7dbede45147",
+                "body_id": "related_bodies-e10c0977415056d28b41b2b8038940bd",
+                "name": "Bundesnetzagentur",
+                "name_en": "Federal Network Agency",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "de-ki-mig-2026"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "ES",
@@ -3054,6 +3514,22 @@
             "fields": [
               "related_bodies"
             ]
+          },
+          {
+            "date": "2026-12-16",
+            "languages": [
+              "es",
+              "en"
+            ],
+            "places": [
+              "the BOE",
+              "the Congress of Deputies' site",
+              "the government's and AESIA's sites",
+              "web search"
+            ],
+            "fields": [
+              "functions"
+            ]
           }
         ]
       },
@@ -3065,7 +3541,12 @@
         "fr-elysee-paris-call-2026",
         "es-congreso-121-000096-2026",
         "es-bocg-a-97-1-2026",
-        "es-rd-806-2026"
+        "es-rd-806-2026",
+        "es-rd729-2023-aesia-statute",
+        "es-rd210-2024-ministry-structure",
+        "es-orden-tdf-619-2024",
+        "es-cgpj-instruccion-2-2026",
+        "es-aesia-grok-bias-study-2026"
       ],
       "region": {
         "id": "150",
@@ -3106,6 +3587,154 @@
         "text": "The plan's milestone is to set up the institute's initial technical core before the end of 2026.",
         "source_ids": [
           "es-plan"
+        ]
+      },
+      "function_coverage": {
+        "date": "2026-12-16",
+        "cells": [
+          {
+            "code": "model_testing",
+            "bodies": [
+              {
+                "id": "bodies-3796ca3190b544f28357d8247d275a4d",
+                "body_id": "related_bodies-ac6e5fc2826b586cb53ec652868a94d3",
+                "name": "Agencia Española de Supervisión de Inteligencia Artificial (AESIA)",
+                "name_en": "Spanish Agency for the Supervision of Artificial Intelligence (AESIA)",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "es-aesia-grok-bias-study-2026"
+            ]
+          },
+          {
+            "code": "evaluation_methods",
+            "bodies": [
+              {
+                "id": "bodies-11d9fd40e39c4de79c4fb646adf7f787",
+                "body_id": "related_bodies-ac6e5fc2826b586cb53ec652868a94d3",
+                "name": "Agencia Española de Supervisión de Inteligencia Artificial (AESIA)",
+                "name_en": "Spanish Agency for the Supervision of Artificial Intelligence (AESIA)",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "es-aesia-grok-bias-study-2026"
+            ]
+          },
+          {
+            "code": "research",
+            "bodies": [],
+            "searched": "AESIA's statute; the 2024 AI strategy and the IA360 plan; searches for national AI risk research outside the planned institute.",
+            "source_ids": []
+          },
+          {
+            "code": "standards_guidance",
+            "bodies": [
+              {
+                "id": "bodies-506bdd6e74b94df0aa72a1dd5c04dbe1",
+                "name": "Consejo General del Poder Judicial",
+                "name_en": "General Council of the Judiciary",
+                "short": "CGPJ",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "es-cgpj-instruccion-2-2026"
+            ],
+            "searched": "AESIA's statute, which tasks it with practical guides on implementing AI systems without naming their addressees; the 16 AI Act compliance guides from the ministry's sandbox (December 2025), published on AESIA's site without saying which body wrote them; searches for national AI guidance."
+          },
+          {
+            "code": "regulatory_enforcement",
+            "bodies": [
+              {
+                "id": "bodies-19e14093c5ad4039964559686802e9e6",
+                "body_id": "related_bodies-ac6e5fc2826b586cb53ec652868a94d3",
+                "name": "Agencia Española de Supervisión de Inteligencia Artificial (AESIA)",
+                "name_en": "Spanish Agency for the Supervision of Artificial Intelligence (AESIA)",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "es-rd729-2023-aesia-statute"
+            ]
+          },
+          {
+            "code": "regulatory_support",
+            "bodies": [
+              {
+                "id": "bodies-1152f5822493445b9facf0efe513874b",
+                "body_id": "related_bodies-ac6e5fc2826b586cb53ec652868a94d3",
+                "name": "Agencia Española de Supervisión de Inteligencia Artificial (AESIA)",
+                "name_en": "Spanish Agency for the Supervision of Artificial Intelligence (AESIA)",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-34e4132a1f244f53b91c09f761994256",
+                "name": "Dirección General de Inteligencia Artificial",
+                "name_en": "Directorate-General for Artificial Intelligence",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "es-rd729-2023-aesia-statute",
+              "es-rd210-2024-ministry-structure"
+            ]
+          },
+          {
+            "code": "risk_monitoring",
+            "bodies": [],
+            "searched": "AESIA's statute, which has it support instruments to follow the state of the art; the 2024 AI strategy's plans for AESIA; the IA360 plan; searches for national AI risk monitoring outside the planned institute.",
+            "source_ids": []
+          },
+          {
+            "code": "foresight",
+            "bodies": [],
+            "searched": "The 2024 AI strategy, which plans foresight work for AESIA; the ministry's structure decree, whose foresight task covers digital technologies in general; searches for national AI forecasts.",
+            "source_ids": []
+          },
+          {
+            "code": "policy_advice",
+            "bodies": [
+              {
+                "id": "bodies-918169174ef34dc783d17138b3a284da",
+                "name": "Consejo Asesor Internacional en IA",
+                "name_en": "International Advisory Council on AI",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-5ea734baf57e41969aa3609891f7ee92",
+                "name": "Dirección General de Inteligencia Artificial",
+                "name_en": "Directorate-General for Artificial Intelligence",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "es-orden-tdf-619-2024",
+              "es-rd210-2024-ministry-structure"
+            ]
+          },
+          {
+            "code": "incident_response",
+            "bodies": [],
+            "searched": "The bill on the good use and governance of AI, which would have designated the market surveillance authorities and lapsed when Parliament was dissolved in October 2026; AESIA's statute; the IA360 plan; searches for national AI incident reporting.",
+            "source_ids": []
+          },
+          {
+            "code": "certification",
+            "bodies": [],
+            "source_ids": [],
+            "searched": "AESIA's statute, which tasks it to design and publish a certification scheme for AI systems but not to certify or assess conformity; the General Council of the Judiciary's Instruction 2/2026, whose quality control and audit of the AI systems given to judges does not say what they are checked against (its criteria govern judges' use, not the systems); the lapsed AI bill; searches for national AI certification and notified bodies."
+          },
+          {
+            "code": "sandbox",
+            "bodies": [],
+            "note": "The AI Act requires member states to ensure that their competent authorities establish at least one AI regulatory sandbox at national level, operational by 2 August 2027.",
+            "searched": "Royal Decree 817/2023 on the AI sandbox, in force for at most 36 months from November 2023; AESIA's statute, which has it promote test environments and prepare their legal and technical documents but not set up or run one; the lapsed AI bill; the 2024 AI strategy; searches for a national AI regulatory sandbox.",
+            "source_ids": [
+              "r5-eu-ai-act-article74"
+            ]
+          }
         ]
       }
     },
@@ -4257,7 +4886,8 @@
                 "name": "Styrelsen för ackreditering och teknisk kontroll (Swedac)",
                 "name_en": "Board for Accreditation and Technical Control (Swedac)",
                 "short": "Swedac",
-                "basis": "mandate"
+                "basis": "mandate",
+                "claim_id": "claims-59d7edad46ee4af3aaf0331e0bd8a377"
               },
               {
                 "id": "bodies-20dd96999ddc47898a505577da4e4c5e",
@@ -4315,7 +4945,8 @@
             "bodies": [],
             "note": "PTS, IMY, Finansinspektionen and Läkemedelsverket receive serious-incident reports as market surveillance authorities (AI Act, art. 73), under a government assignment that runs until 31 December 2026.",
             "source_ids": [
-              "se-government-ai-authorities-decision-2026"
+              "se-government-ai-authorities-decision-2026",
+              "r5-eu-ai-act-article74"
             ],
             "searched": "The government's decision designating the AI Act's authorities; the agencies' AI pages; searches for national AI incident reporting."
           },
@@ -4799,28 +5430,32 @@
                 "body_id": "related_bodies-cfb18691f52652f9b1cf8001f6aa073a",
                 "name": "Banca d'Italia",
                 "name_en": "Bank of Italy",
-                "basis": "mandate"
+                "basis": "mandate",
+                "claim_id": "claims-c510dde35bf44ac5b67c5081f3fadac8"
               },
               {
                 "id": "bodies-f9c6e4a0688942398a07da3429583edc",
                 "body_id": "related_bodies-51b3a2a2081650b98424fc5125a8ce28",
                 "name": "CONSOB",
                 "short": "CONSOB",
-                "basis": "mandate"
+                "basis": "mandate",
+                "claim_id": "claims-e22fda0962444fb484341b399dd083c0"
               },
               {
                 "id": "bodies-a341b98f623844a3be2a41bffa22a93d",
                 "body_id": "related_bodies-4e74849e95025a8a87dd5a67d9253985",
                 "name": "IVASS",
                 "short": "IVASS",
-                "basis": "mandate"
+                "basis": "mandate",
+                "claim_id": "claims-6a6ef170229346458d09a39c3dee79c9"
               },
               {
                 "id": "bodies-a0697680148f4fffa788c2de98e3bcc0",
                 "body_id": "related_bodies-9542f4c8ca8d43fba362f5198c45c7e6",
                 "name": "Garante per la protezione dei dati personali",
                 "name_en": "Italian Data Protection Authority",
-                "basis": "mandate"
+                "basis": "mandate",
+                "claim_id": "claims-3d356c439f29421d96cd6dc9c19bc484"
               }
             ],
             "source_ids": [
@@ -4940,7 +5575,8 @@
             ],
             "source_ids": [
               "it-dlgs179-2026-art16",
-              "it-dlgs179-2026-art5"
+              "it-dlgs179-2026-art5",
+              "r5-eu-ai-act-article74"
             ],
             "note": "Market surveillance authorities receive serious-incident reports (AI Act, art. 73)."
           },
@@ -5335,7 +5971,8 @@
                 "id": "bodies-9abea6f73a69415fb221782e7ee63825",
                 "body_id": "related_bodies-8e2bf69316145732aea04a2f9bbd82eb",
                 "name": "NASK AI Safety Research Centre",
-                "basis": "mandate"
+                "basis": "mandate",
+                "claim_id": "claims-1bf9b314ae6a4e4d8bf782ce4dfa908c"
               }
             ],
             "source_ids": [
@@ -5476,7 +6113,8 @@
             ],
             "note": "Market surveillance authorities receive serious-incident reports (AI Act, art. 73).",
             "source_ids": [
-              "pl-ai-act1003-2026"
+              "pl-ai-act1003-2026",
+              "r5-eu-ai-act-article74"
             ]
           },
           {
@@ -6203,7 +6841,8 @@
             "note": "Market surveillance authorities receive serious-incident reports (AI Act, art. 73).",
             "source_ids": [
               "ie-si405-2026",
-              "ie-ai-designation-si366-2025"
+              "ie-ai-designation-si366-2025",
+              "r5-eu-ai-act-article74"
             ]
           },
           {
@@ -6511,7 +7150,8 @@
               }
             ],
             "source_ids": [
-              "at-dsb-ai-faq"
+              "at-dsb-ai-faq",
+              "r5-eu-ai-act-article74"
             ],
             "note": "Market surveillance authorities receive serious-incident reports (AI Act, art. 73)."
           },
@@ -7039,7 +7679,8 @@
             ],
             "note": "Market surveillance authorities receive serious-incident reports (AI Act, art. 73).",
             "source_ids": [
-              "fi-ai-supervision-act1377-2025"
+              "fi-ai-supervision-act1377-2025",
+              "r5-eu-ai-act-article74"
             ]
           },
           {
@@ -63252,6 +63893,28 @@
               "gloss": "INESIA's action rests on four fundamental principles: building a scientific and strategic approach, structuring a sovereign evaluation capacity, coordinating public expertise and pooling resources, being visible and active in international networks. These four lines are set out in three strategic pillars and one cross-cutting line, which translate into eleven operational projects, described in its 2026-2027 roadmap:"
             }
           ]
+        },
+        {
+          "text": "Le LNE a ainsi mené, depuis 2008, plus de 1 500 évaluations de modèles d’IA, notamment en traitement du langage, en traitement des images et en robotique.",
+          "gloss": "LNE has thus carried out, since 2008, more than 1,500 evaluations of AI models, notably in language processing, image processing and robotics.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-03df82dda8224f7493d9533733b95a5f"
+              },
+              "name"
+            ]
+          ]
         }
       ],
       "title_en": "Evaluating and securing AI",
@@ -90156,6 +90819,38 @@
               },
               "eu_position",
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-d4387feca67046c0baa3c3996fdd9257"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-cb08c31656c24579801bb31d7c3e308a"
+              },
+              "name"
             ]
           ],
           "gloss": "The Federal Network Agency is the market surveillance authority responsible for compliance with Regulation (EU) 2024/1689, unless this Act provides otherwise.",
@@ -90178,6 +90873,252 @@
           ],
           "gloss": "The Federal Financial Supervisory Authority is the competent market surveillance authority for AI systems directly connected with a regulated financial activity",
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "1. allgemeine Informationen und Anleitungen zur Anwendung der Verordnung (EU) 2024/1689 für die durch die Verordnung adressierten Akteure sowie zukünftigen Akteure im Sinne des Artikels 3 Nummer 8 der Verordnung (EU) 2024/1689,",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-83751bd4b9cf430bb6cec02b7ff1f496"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "1. general information and guidance on applying Regulation (EU) 2024/1689 for the actors the Regulation addresses and future actors within the meaning of Article 3(8) of Regulation (EU) 2024/1689,",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "Die Bundesnetzagentur führt innovationsfördernde Maßnahmen gemäß der Verordnung (EU) 2024/1689 durch. Sie hat insbesondere folgende Aufgaben:",
+              "gloss": "The Federal Network Agency carries out innovation-promoting measures under Regulation (EU) 2024/1689. Its tasks include in particular:"
+            }
+          ]
+        },
+        {
+          "text": "Bei der Bundesnetzagentur wird ein zentrales Koordinierungs- und Kompetenzzentrum für die Verordnung (EU) 2024/1689 eingerichtet.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-e44efd4a18824ac8b1a54a0f7b5180fd"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "A central coordination and competence centre for Regulation (EU) 2024/1689 is set up at the Federal Network Agency."
+        },
+        {
+          "text": "Konformitätsbewertungen für die in Anhang III Nummer 1 der Verordnung (EU) 2024/1689 genannten Hochrisiko-KI-Systeme durchführen, obliegt abweichend von Satz 1 der Deutschen Akkreditierungsstelle.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-0e05a4da28a045c8ac626acc5c40ec25"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "[conformity assessment bodies based in Germany that] carry out conformity assessments for the high-risk AI systems listed in Annex III point 1 of Regulation (EU) 2024/1689 [are assessed and monitored], by way of derogation from sentence 1, by the German Accreditation Body.",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "Die Bewertung und Überwachung von Konformitätsbewertungsstellen gemäß Artikel 3 Nummer 21 der Verordnung (EU) 2024/1689, die ihren Sitz in Deutschland haben und",
+              "gloss": "The assessment and monitoring of conformity assessment bodies within the meaning of Article 3(21) of Regulation (EU) 2024/1689 that are based in Germany and"
+            }
+          ]
+        },
+        {
+          "text": "Die Bundesnetzagentur errichtet und betreibt mindestens ein KI-Reallabor nach den Artikeln 57 und 58 der Verordnung (EU) 2024/1689.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-7bd7291071fd4b55b80dc7dbede45147"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "The Federal Network Agency sets up and runs at least one AI regulatory sandbox under Articles 57 and 58 of Regulation (EU) 2024/1689."
+        },
+        {
+          "text": "Die Bundesanstalt für Finanzdienstleistungsaufsicht ist die zuständige Marktüberwachungsbehörde für in direktem Zusammenhang mit einer regulierten Finanztätigkeit stehende KI-Systeme, die durch folgende, von der Bundesanstalt für Finanzdienstleistungsaufsicht beaufsichtigte Unternehmen",
+          "gloss": "The Federal Financial Supervisory Authority is the competent market surveillance authority for AI systems directly linked to a regulated financial activity that [are placed on the market, put into service or used] by the following firms it supervises",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-c18046e7bb304a8790852344f535b754"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-0daacb48958b4c34b0494c206ab15e71"
+              },
+              "name"
+            ]
+          ]
+        },
+        {
+          "text": "unterstützt im Rahmen ihrer Aufgaben die Marktüberwachung von KI-Systemen, die in ein Produkt gemäß einer der Rechtsakte der Europäischen Union nach Anhang I Abschnitt A Nummer 4, 5, 7, 9 oder 10 der Verordnung (EU) 2024/1689 oder nach der Verordnung (EU) 2023/1230 integriert sind",
+          "gloss": "[The Federal Institute for Occupational Safety and Health] supports, within its tasks, the market surveillance of AI systems built into a product under one of the EU acts in Annex I Section A points 4, 5, 7, 9 or 10 of Regulation (EU) 2024/1689 or under Regulation (EU) 2023/1230 (machinery)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-31d9794b38f6406f8f4b0827738304c5"
+              },
+              "name"
+            ]
+          ],
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "(3) Die Bundesanstalt für Arbeitsschutz und Arbeitsmedizin",
+              "gloss": "(3) The Federal Institute for Occupational Safety and Health"
+            }
+          ]
+        },
+        {
+          "text": "Die Bundesnetzagentur und die nach Artikel 52 Absatz 2 der Verordnung (EU) 2024/2847 zu benennende Marktüberwachungsbehörde erstellen hierfür gemeinsame Vorgaben für die Prüfung der für Hochrisiko-KI-Systeme gemäß Artikel 6 der Verordnung (EU) 2024/1689 geltenden Anforderungen an die Cybersicherheit",
+          "gloss": "The Federal Network Agency and the market surveillance authority to be designated under Article 52(2) of Regulation (EU) 2024/2847 draw up for this purpose joint specifications for testing the cybersecurity requirements that apply to high-risk AI systems under Article 6 of Regulation (EU) 2024/1689",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-19cb952f72f54b738a047ab211b0e56b"
+              },
+              "name"
+            ]
+          ]
+        },
+        {
+          "text": "erstellt die Bundesanstalt für Finanzdienstleistungsaufsicht im Einvernehmen mit der Bundesnetzagentur und der nach Artikel 52 Absatz 2 der Verordnung (EU) 2024/2847 zu benennenden Marktüberwachungsbehörde eigenständige Vorgaben für die Prüfung der Anforderungen an die Cybersicherheit",
+          "gloss": "[in its market surveillance] the Federal Financial Supervisory Authority, in agreement with the Federal Network Agency and the market surveillance authority to be designated under Article 52(2) of Regulation (EU) 2024/2847, draws up its own specifications for testing the cybersecurity requirements",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-0009a7dcad2c442099e7a9ef0c81933f"
+              },
+              "name"
+            ]
+          ],
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "Im Rahmen der Marktüberwachung nach § 2 Absatz 3",
+              "gloss": "In market surveillance under section 2(3)"
+            }
+          ]
+        },
+        {
+          "text": "Bis zur Benennung der Marktüberwachungsbehörde nach Artikel 52 Absatz 2 der Verordnung (EU) 2024/2847 nimmt das Bundesamt für Sicherheit in der Informationstechnik die in Satz 1 genannte Aufgabe wahr.",
+          "gloss": "Until the market surveillance authority under Article 52(2) of Regulation (EU) 2024/2847 is designated, the Federal Office for Information Security performs the task named in sentence 1.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-f2beba3e9eab4cf2b58c3cfa7f62ac39"
+              },
+              "note"
+            ]
+          ]
         }
       ],
       "origin": "DE",
@@ -90806,18 +91747,6 @@
                 "id": "bodies-ad26f70df75e41c089c5b2847b1d63a0"
               },
               "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "AT"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "note"
             ]
           ],
           "accessed": "2026-12-15",
@@ -90884,18 +91813,6 @@
                 "id": "bodies-ad26f70df75e41c089c5b2847b1d63a0"
               },
               "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "AT"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "note"
             ]
           ],
           "gloss": "In Austria, under the current legal position, this responsibility falls to the Data Protection Authority under sections 18 and 31 DSG."
@@ -92378,22 +93295,6 @@
                 "id": "claims-59d7edad46ee4af3aaf0331e0bd8a377"
               },
               "text"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "SE"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_support"
-              },
-              "bodies",
-              {
-                "id": "bodies-135be9ee33b84270b1b54bf242a7400d"
-              },
-              "name"
             ]
           ],
           "gloss": "Swedac is otherwise to be the notifying authority responsible for designating and notifying conformity-assessment bodies under the AI Act.",
@@ -92792,18 +93693,6 @@
               "function_coverage",
               "cells",
               {
-                "code": "incident_response"
-              },
-              "note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "PL"
-              },
-              "function_coverage",
-              "cells",
-              {
                 "code": "regulatory_enforcement"
               },
               "bodies",
@@ -93186,18 +94075,6 @@
                 "id": "related_bodies-c1f33f9a17125821838ac1bbc2d66a59"
               },
               "designation_basis"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "FI"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "note"
             ]
           ],
           "gloss": "Market surveillance authorities for high-risk AI systems. The market surveillance authority supervising the high-risk AI systems referred to in Article 6(1) of the AI Regulation is:",
@@ -94702,6 +95579,48 @@
           ],
           "gloss": "DGCCRF: operational coordination, single point of contact and representation of market-surveillance authorities in the AI Board coordination subgroup.",
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "Le schéma retenu par le Gouvernement sera mis en œuvre, sous réserve qu’il soit accepté par le Parlement par le biais d'un projet de loi.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "The scheme the government has chosen will be put into effect, provided that Parliament accepts it through a bill."
+        },
+        {
+          "text": "La DGE continue d’apporter son soutien à la mise en œuvre de ce texte en tant qu’autorité réglementaire en charge du règlement IA et de son rôle au sein du Comité européen de l’IA, où elle représente la France.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-1ef8446fc6794382be315ee3b4b7e377"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "The DGE continues to support the implementation of this text as the regulatory authority in charge of the AI Act and of its role in the European AI Board, where it represents France."
         }
       ],
       "origin": "FR",
@@ -108655,6 +109574,30 @@
                 "code": "sandbox"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-15",
@@ -108663,6 +109606,101 @@
               "text": "Article 57 AI regulatory sandboxes",
               "kind": "heading"
             }
+          ]
+        },
+        {
+          "text": "Providers of high-risk AI systems placed on the Union market shall report any serious incident to the market surveillance authorities of the Member States where that incident occurred.",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "Article 73 Reporting of serious incidents"
+            }
+          ],
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ]
           ]
         }
       ],
@@ -111142,22 +112180,6 @@
                 "id": "claims-1bf9b314ae6a4e4d8bf782ce4dfa908c"
               },
               "text"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "PL"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "evaluation_methods"
-              },
-              "bodies",
-              {
-                "id": "bodies-9abea6f73a69415fb221782e7ee63825"
-              },
-              "name"
             ]
           ],
           "anchors": [
@@ -132709,22 +133731,6 @@
               "function_coverage",
               "cells",
               {
-                "code": "regulatory_enforcement"
-              },
-              "bodies",
-              {
-                "id": "bodies-a5994f9a00714e2f9b7f5c6d6b84704c"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "IT"
-              },
-              "function_coverage",
-              "cells",
-              {
                 "code": "incident_response"
               },
               "bodies",
@@ -132732,18 +133738,6 @@
                 "id": "bodies-a28a53e63574441baa19347695fd3539"
               },
               "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "IT"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "note"
             ]
           ],
           "accessed": "2026-11-07",
@@ -132789,22 +133783,6 @@
               "function_coverage",
               "cells",
               {
-                "code": "regulatory_enforcement"
-              },
-              "bodies",
-              {
-                "id": "bodies-f9c6e4a0688942398a07da3429583edc"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "IT"
-              },
-              "function_coverage",
-              "cells",
-              {
                 "code": "incident_response"
               },
               "bodies",
@@ -132812,18 +133790,6 @@
                 "id": "bodies-66d4850e002c4a22aff294f5d211cdb9"
               },
               "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "IT"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "note"
             ]
           ],
           "accessed": "2026-11-07",
@@ -132869,22 +133835,6 @@
               "function_coverage",
               "cells",
               {
-                "code": "regulatory_enforcement"
-              },
-              "bodies",
-              {
-                "id": "bodies-a341b98f623844a3be2a41bffa22a93d"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "IT"
-              },
-              "function_coverage",
-              "cells",
-              {
                 "code": "incident_response"
               },
               "bodies",
@@ -132892,18 +133842,6 @@
                 "id": "bodies-2aa38c48544a469ab547a6f9c2858896"
               },
               "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "IT"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "note"
             ]
           ],
           "accessed": "2026-11-07",
@@ -132960,22 +133898,6 @@
               "function_coverage",
               "cells",
               {
-                "code": "regulatory_enforcement"
-              },
-              "bodies",
-              {
-                "id": "bodies-a0697680148f4fffa788c2de98e3bcc0"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "IT"
-              },
-              "function_coverage",
-              "cells",
-              {
                 "code": "incident_response"
               },
               "bodies",
@@ -132983,18 +133905,6 @@
                 "id": "bodies-b809cf069ea9413fa591d1063df1e9d8"
               },
               "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "IT"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "note"
             ]
           ],
           "accessed": "2026-11-07",
@@ -151741,18 +152651,6 @@
                 "id": "bodies-6d6bb641590347bcadcc7e0a9456101e"
               },
               "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "IT"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "note"
             ]
           ],
           "accessed": "2026-12-15",
@@ -153047,18 +153945,6 @@
                 "id": "bodies-e57ac9114724415082c905a6e5bf3062"
               },
               "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "IE"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "note"
             ]
           ],
           "accessed": "2026-12-15",
@@ -155428,6 +156314,897 @@
         "retrieved": "2026-12-16T12:04:24Z",
         "sha256": "5d891e2f570f19af35bd66b55116f87a807ee03926a2e1707deb1ad7d9c6275b",
         "text_sha256": "5e719ebd739710591083f3a68a2eb87298d093a8b909eea8ee08377f32bfd047",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "fr-cian-missions",
+      "url": "https://www.conseil-ia-numerique.fr/le-conseil",
+      "title": "Le Conseil",
+      "title_en": "The Council",
+      "publisher": "Conseil de l'intelligence artificielle et du numérique",
+      "type": "primary",
+      "language": "fr",
+      "origin": "FR",
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "D’informer et de conseiller les choix du Gouvernement en matière de numérique et d’intelligence artificielle et d’éclairer le débat public",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-bd114d146f2948ef91532f435bb06166"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "to inform and advise the Government's choices on digital technology and artificial intelligence and to inform public debate",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "Le Conseil de l’intelligence artificielle et du numérique a pour mission d’étudier toute question relative au développement du numérique et de l’intelligence artificielle",
+              "gloss": "The Council for Artificial Intelligence and Digital Affairs is tasked with studying any question on the development of digital technology and artificial intelligence"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-16T17:46:10Z",
+        "sha256": "ef43cd16f3cc9322cf89c258009d823f78418f48f7d93584a17dde04c01dffeb",
+        "text_sha256": "ad30cd98c71ed62f7ef0bc4587ace72f8bbb234661ca3ea917951565a4905f0b",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "fr-peren-roadmap-2026",
+      "url": "https://www.peren.gouv.fr/static/rapports/Feuille_de_route_2026_PEReN.pdf",
+      "title": "Feuille de route 2026 du PEReN",
+      "title_en": "PEReN 2026 roadmap",
+      "publisher": "PEReN",
+      "type": "primary",
+      "language": "fr",
+      "origin": "FR",
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "Il développera dans ce cadre des méthodologies, des métriques et des outils mutualisables, permettant notamment d’objectiver les degrés d’équité, d’explicabilité et de transparence du fonctionnement des systèmes évalués.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "In this context it will develop shared methods, metrics and tools, in particular to measure the degrees of fairness, explainability and transparency of how the systems it evaluates work.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "En 2026, le PEReN renforcera et consolidera ses compétences en évaluation des modèles et des systèmes d’intelligence artificielle.",
+              "gloss": "In 2026 PEReN will strengthen and consolidate its skills in evaluating AI models and systems."
+            }
+          ]
+        },
+        {
+          "text": "l’audit de systèmes d’IA, en particulier l’étude des questions de sécurité soulevées par les grands modèles de langage ainsi que par les modèles d’IA agentique",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-383beb3078c34c7eb690f1564d3c83f3"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "the audit of AI systems, in particular the study of the security questions raised by large language models and by agentic AI models",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "la vocation du programme de recherche du PEReN est de",
+              "gloss": "the purpose of PEReN's research programme is to"
+            },
+            {
+              "kind": "definition",
+              "text": "le PEReN a identifié trois axes de travaux de recherche",
+              "gloss": "PEReN has identified three lines of research work"
+            }
+          ]
+        },
+        {
+          "text": "Cette expertise est mise à disposition des services de l’État et des administrations indépendantes en charge de la régulation des plateformes numériques et de l’intelligence artificielle",
+          "gloss": "This expertise is made available to the State's services and to the independent administrations responsible for regulating digital platforms and artificial intelligence",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-62bcd816bcbf40a8a3af44f63101b56a"
+              },
+              "name"
+            ]
+          ],
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "Le Pôle d’Expertise de la Régulation Numérique (PEReN)",
+              "gloss": "The Digital Regulation Expertise Centre (PEReN)"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-16T17:42:17Z",
+        "sha256": "b65a519f52620be29e7ad716d86ecd7144c5ca139751413599fbee5ba77cb86b",
+        "text_sha256": "044e601aa393a9ba6e2387237b02e92331e24f5d14e3de159030a17098657272",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "fr-cnil-ai-model-gdpr-status",
+      "url": "https://cnil.fr/fr/ia-analyser-le-statut-dun-modele-dia-au-regard-du-rgpd",
+      "title": "IA : Analyser le statut d'un modèle d'IA au regard du RGPD",
+      "title_en": "AI: analysing the status of an AI model under the GDPR",
+      "publisher": "CNIL",
+      "type": "primary",
+      "language": "fr",
+      "origin": "FR",
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "La CNIL propose une méthode à destination des fournisseurs pour évaluer si leurs modèles sont soumis au RGPD ou non.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-56efd0c31a0242168cb877f2bec811b4"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "The CNIL offers providers a method for assessing whether their models are subject to the GDPR."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-16T17:42:17Z",
+        "sha256": "1c6d6478ac00dbaf34ecd61481c239a6d25ca89fdf430daeaf28b31d59a00724",
+        "text_sha256": "c132e05dc6198a2f94115b04c405729c01c6f93e949433100262d329720486bc",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "fr-anssi-genai-security-guide",
+      "url": "https://messervices.cyber.gouv.fr/guides/recommandations-de-securite-pour-un-systeme-dia-generative",
+      "title": "Recommandations de sécurité pour un système d'IA générative",
+      "title_en": "Security recommendations for a generative AI system",
+      "publisher": "ANSSI",
+      "type": "primary",
+      "language": "fr",
+      "origin": "FR",
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "ainsi qu’à promouvoir les bonnes pratiques à mettre en œuvre depuis la phase de conception et d’entrainement d’un modèle d’IA jusqu’à la phase de déploiement et d’utilisation en production.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-7cf17d99e4404103a6027b7eb046e34a"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "and to promote the good practices to apply from the design and training of an AI model through to its deployment and use in production.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "Il vise à sensibiliser les administrations et entreprises",
+              "gloss": "It aims to make administrations and companies aware"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-16T17:42:17Z",
+        "sha256": "62fb4dc312340171700cd5e14c6b3ded9520b49304452e0fa1908e7105ff69f1",
+        "text_sha256": "80dbb96ab7c42fbb98129ee5628aa4bc2d8299648d0d301b525638a70bce3166",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "de-bsi-ki-topic",
+      "url": "https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Kuenstliche-Intelligenz/KI.html",
+      "title": "Künstliche Intelligenz",
+      "title_en": "Artificial intelligence",
+      "publisher": "BSI",
+      "type": "primary",
+      "language": "de",
+      "origin": "DE",
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "Das Bundesamt für Sicherheit in der Informationstechnik (BSI) leistet Grundlagenforschung und entwickelt bedarfsorientierte wie praxisnahe Anforderungen, Prüfkriterien und Prüfmethodologien, um den Einsatz von KI zum Wohle der Allgemeinheit sicher zu gestalten.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-d4bd4970677c4736b2e879192bb03e4f"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "The Federal Office for Information Security (BSI) does basic research and develops needs-based and practical requirements, test criteria and test methodologies to make the use of AI secure for the common good."
+        },
+        {
+          "text": "Im Projekt 464 \"Security of AI-Systems: Fundamentals\" hat das BSI in mehreren Studien den aktuellen Stand der Forschung im Bereich der „Sicherheit von KI-Systemen“ erfasst",
+          "gloss": "In project 464, \"Security of AI-Systems: Fundamentals\", the BSI has surveyed the current state of research on the \"security of AI systems\" in several studies",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-658e4660bf3e45beb302a8d72467ba5c"
+              },
+              "name"
+            ]
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-16T17:57:34Z",
+        "sha256": "ae1ec1c2561f6d71d7e2e11d566ae3b0d790e1e69e96ce335704c388148b70c0",
+        "text_sha256": "c371e208dae1468c89931e6dd3bbea8f84688a71ef801615bba75fd88dfcfac0",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "de-bsi-aicriv-finance-2026",
+      "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/KI/AI-Finance_Test-Criteria.pdf?__blob=publicationFile&v=8",
+      "title": "Test Criteria Catalogue for AI Systems in Finance",
+      "publisher": "BSI",
+      "type": "primary",
+      "language": "en",
+      "origin": "DE",
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "The catalogue provides practical criteria for testing AI systems and suggests suitable test methods and tools for technical and document-based testing.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-d4bd4970677c4736b2e879192bb03e4f"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "The evaluation criteria and requirements are motivated by specific threat scenarios and attack vectors and cover security-related risks that affect the trustworthy use of AI systems."
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-16T17:57:36Z",
+        "sha256": "9c60d957d7d81c19e63706382090da2afadb9a72e7eeedcdf39581296a4f9aa4",
+        "text_sha256": "2439e53987c0385f99fe2f52bebdd69ecf4e7615db8f5962ea70303fac67851c",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "de-bsi-evasion-checklist-2026",
+      "url": "https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/KI/Evasion-Angriffe_auf_LLMs-Checkliste.html",
+      "title": "Evasion-Angriffe auf LLMs – Checkliste",
+      "title_en": "Evasion attacks on LLMs: checklist",
+      "publisher": "BSI",
+      "type": "primary",
+      "language": "de",
+      "origin": "DE",
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "Diese Veröffentlichung richtet sich an Entwickelnde sowie IT-Sicherheitsbeauftragte in Unternehmen und Behörden, die sich dafür entschieden haben ein vortrainiertes LLM als Basismodell in einer spezifischen Anwendung zu nutzen",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-9daf078beeff479ca2bafc978b410c48"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "This publication is addressed to developers and IT security officers in companies and public authorities that have decided to use a pre-trained LLM as the base model in a specific application"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-16T17:57:35Z",
+        "sha256": "b4692cf9e5c4997f6765552466b3e1084e7add334493d0bade3a0191bf04f15b",
+        "text_sha256": "7df5b3a237dfd182395b195b9cc0beabb01479139c135efc894a0f9310f75462",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "de-bafin-ai-ict-guidance-2025",
+      "url": "https://www.bafin.de/SharedDocs/Veroeffentlichungen/DE/Meldung/2025/meldung_2025_12_18_orientierungshilfe_ikt_risiken.html",
+      "title": "Orientierungshilfe zu IKT-Risiken beim Einsatz von KI",
+      "title_en": "Guidance on ICT risks in the use of AI",
+      "publisher": "BaFin",
+      "type": "primary",
+      "language": "de",
+      "origin": "DE",
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "Die Finanzaufsicht BaFin hat eine Orientierungshilfe zu IKT-Risiken beim Einsatz von Künstlicher Intelligenz in Finanzunternehmen herausgegeben.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-d730c1b1b73f4bbb9d695c1471bf0ea0"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "The financial supervisor BaFin has issued guidance on ICT risks in the use of artificial intelligence in financial firms."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-16T17:57:34Z",
+        "sha256": "fdc3a356cba1bee88aacec8f2e9cc44c7507597b25a259642b07e681c82d6eb7",
+        "text_sha256": "43b8f74bd79d75a918176f84fbf676179d74966c8fb144e23503dd603ef1865f",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "de-bfdi-ki-handreichung-2025",
+      "url": "https://www.bfdi.bund.de/SharedDocs/Downloads/DE/DokumenteBfDI/Dokumente-allg/2025/Handreichung-KI.pdf?__blob=publicationFile&v=3",
+      "title": "KI in Behörden – Datenschutz von Anfang an mitdenken",
+      "title_en": "AI in public authorities: thinking of data protection from the start",
+      "publisher": "BfDI",
+      "type": "primary",
+      "language": "de",
+      "origin": "DE",
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "Sie bezieht sich dabei auf die spezifischen datenschutzrechtlichen Fragen, die im Zusammenhang mit LLMs aufgeworfen werden. Die Handreichung soll dabei helfen, zentrale Fragestellungen zu identifizieren und eine strukturierte Herangehensweise an KI-Projekte zu entwickeln.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-a1587941e2c64b068a000c51ab6172df"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "It addresses the specific data protection questions raised by LLMs. The handout is meant to help identify the central questions and develop a structured approach to AI projects.",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "KI in Behörden – Datenschutz von Anfang an mitdenken",
+              "gloss": "AI in public authorities: data protection from the start"
+            },
+            {
+              "kind": "definition",
+              "text": "Diese Handreichung soll öffentlichen Stellen helfen, sich im komplexen Geflecht relevanter Rechtsakte zurechtzufinden.",
+              "gloss": "This handout is meant to help public bodies find their way through the complex web of relevant legal acts."
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-16T17:57:35Z",
+        "sha256": "d9e6b1077efe228ed71440d063057014ad10de3e42ebe91bda6746ca44386245",
+        "text_sha256": "c33e596c2ca24236db51f592daeea5f208ce0e7a8046ae95cf49869839016ae0",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "es-rd729-2023-aesia-statute",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2023-18911",
+      "title": "Real Decreto 729/2023, de 22 de agosto, por el que se aprueba el Estatuto de la Agencia Española de Supervisión de Inteligencia Artificial",
+      "title_en": "Royal Decree 729/2023 approving the Statute of the Spanish Agency for the Supervision of Artificial Intelligence",
+      "publisher": "Boletín Oficial del Estado",
+      "type": "primary",
+      "language": "es",
+      "origin": "ES",
+      "legal_text": true,
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "Más concretamente, le corresponderá la supervisión y, en su caso, sanción de acuerdo con lo estipulado en la normativa europea en lo que respecta a la supervisión de sistemas de Inteligencia Artificial.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-19e14093c5ad4039964559686802e9e6"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "More specifically, it will be responsible for supervision and, where appropriate, sanctions as laid down in European rules on the supervision of artificial intelligence systems.",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "La Agencia ejercerá las siguientes competencias",
+              "gloss": "The Agency will exercise the following powers"
+            }
+          ]
+        },
+        {
+          "text": "3.º Coordinar, como organismo de referencia a nivel estatal en materia de inteligencia artificial, al resto de departamentos ministeriales y administraciones públicas para garantizar el cumplimiento de los requisitos exigidos en la normativa nacional o europea en materia de inteligencia artificial.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-1152f5822493445b9facf0efe513874b"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "3. To coordinate, as the national reference body on artificial intelligence, the other ministries and public administrations to ensure compliance with the requirements of national or European artificial intelligence rules.",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "b) Al Departamento de Sistemas de Inteligencia Artificial orientados a las Administraciones Públicas le corresponde:",
+              "gloss": "b) the Department for AI Systems for Public Administrations is responsible for:"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-16T18:54:35Z",
+        "sha256": "0157dc55e914081e8703cdc58ea6150e5bbc4fc83f4dd6cc75e9d5c51e5f21a3",
+        "text_sha256": "87cd69c1e5874e471775c7a16cfa026042d169a0cedaa9004c2e56050e515aac",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "es-rd210-2024-ministry-structure",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2024-3796",
+      "title": "Real Decreto 210/2024, de 27 de febrero, por el que se establece la estructura orgánica básica del Ministerio para la Transformación Digital y de la Función Pública",
+      "title_en": "Royal Decree 210/2024 on the basic structure of the Ministry for Digital Transformation and the Civil Service",
+      "publisher": "Boletín Oficial del Estado",
+      "type": "primary",
+      "language": "es",
+      "origin": "ES",
+      "legal_text": true,
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "c) El desarrollo normativo, aspectos éticos y regulación, así como el seguimiento y coordinación de la implantación de la normativa en materia de inteligencia artificial",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-34e4132a1f244f53b91c09f761994256"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "c) regulatory development, ethics and regulation, and the monitoring and coordination of the implementation of artificial intelligence rules",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "La Dirección General de Inteligencia Artificial tiene como misión",
+              "gloss": "The Directorate-General for Artificial Intelligence has the mission"
+            }
+          ]
+        },
+        {
+          "text": "g) El apoyo a la elaboración de propuestas relativas a planificación estratégica en materia de inteligencia artificial",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-5ea734baf57e41969aa3609891f7ee92"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "g) support in drawing up proposals on strategic planning for artificial intelligence",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "La Dirección General de Inteligencia Artificial tiene como misión",
+              "gloss": "The Directorate-General for Artificial Intelligence has the mission"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-16T18:54:37Z",
+        "sha256": "45a8447f6e45935dbd68eda34b8bde6167f276c7dca90bcbdfc17a7aee60182c",
+        "text_sha256": "e5cbdfbd60f00f577c9b6d2e204bb97670dce0fbc1d8500c3521a33e9c068994",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "es-orden-tdf-619-2024",
+      "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-12633",
+      "title": "Orden TDF/619/2024, por la que se crea el Consejo Asesor Internacional en IA",
+      "title_en": "Order TDF/619/2024 creating the International Advisory Council on AI",
+      "publisher": "Boletín Oficial del Estado",
+      "type": "primary",
+      "language": "es",
+      "origin": "ES",
+      "legal_text": true,
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "Esta Orden Ministerial tiene por objeto la creación y regulación del Consejo Asesor Internacional en IA como órgano colegiado, que asesorará al Ministerio para la Transformación Digital y de la Función Pública en el despliegue de una IA inclusiva en España,",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-918169174ef34dc783d17138b3a284da"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "This ministerial order creates and regulates the International Advisory Council on AI as a collegiate body that will advise the Ministry for Digital Transformation and the Civil Service on deploying inclusive AI in Spain,"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-16T18:54:36Z",
+        "sha256": "7bfdd4370726272ea2bea3adf90c578f6430d41db0b4a8e77ea2e2c4867e7404",
+        "text_sha256": "d018274b88d8f5f368dcd4b4193f43e0fa292411ecf996754cd7ddae7647ed27",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "es-cgpj-instruccion-2-2026",
+      "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-2205",
+      "title": "Instrucción 2/2026 del Pleno del Consejo General del Poder Judicial, sobre la utilización de sistemas de inteligencia artificial en el ejercicio de la actividad jurisdiccional",
+      "title_en": "Instruction 2/2026 of the General Council of the Judiciary on the use of AI systems in judicial work",
+      "publisher": "Boletín Oficial del Estado",
+      "type": "primary",
+      "language": "es",
+      "origin": "ES",
+      "legal_text": true,
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "1. La presente instrucción tiene por objeto establecer criterios, pautas de uso y principios para la utilización de los sistemas de IA por los jueces, juezas, magistrados y magistradas en el ejercicio de la actividad jurisdiccional.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-506bdd6e74b94df0aa72a1dd5c04dbe1"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "1. The purpose of this instruction is to set criteria, rules of use and principles for the use of AI systems by judges and magistrates in their judicial work."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-16T18:54:38Z",
+        "sha256": "6af0a3c51c342617ca0121d538ae32d4246cdfc8946ad7318f5d394df84e710f",
+        "text_sha256": "2d2ee3fc1d0d49a129ff49ecd458f6cf1be2eb380821ae8abe578503a2c5d12c",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "es-aesia-grok-bias-study-2026",
+      "url": "https://aesia.digital.gob.es/storage/media/2026-estudio-sesgos-familia-grok.pdf",
+      "title": "Estudio de sesgos sociales en la familia de modelos de lenguaje Grok",
+      "title_en": "Study of social biases in the Grok family of language models",
+      "publisher": "AESIA",
+      "type": "primary",
+      "language": "es",
+      "origin": "ES",
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "Se han seleccionado seis modelos de lenguaje representativos de la familia Grok, resumidos en la Tabla 1 de la página 7, priorizando aquellos accesibles mediante API",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-3796ca3190b544f28357d8247d275a4d"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "Six representative language models of the Grok family were selected, summarised in Table 1 on page 7, giving priority to those accessible through an API",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "El presente estudio ha sido elaborado por la Agencia Española de Supervisión de Inteligencia Artificial",
+              "gloss": "This study was prepared by the Spanish Agency for the Supervision of Artificial Intelligence"
+            }
+          ]
+        },
+        {
+          "text": "La evaluación de estos modelos se ha llevado a cabo con el modo razonador desactivado, independientemente de si se trata de un modelo razonador o no.",
+          "gloss": "These models were evaluated with reasoning mode switched off, whether or not the model is a reasoning model.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "El presente estudio ha sido elaborado por la Agencia Española de Supervisión de Inteligencia Artificial",
+              "gloss": "This study was prepared by the Spanish Agency for the Supervision of Artificial Intelligence"
+            }
+          ],
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-3796ca3190b544f28357d8247d275a4d"
+              },
+              "name"
+            ]
+          ]
+        },
+        {
+          "text": "Se ha propuesto una métrica, denominada incerteza, para medir este fenómeno",
+          "gloss": "A metric, called 'incerteza' (uncertainty), was proposed to measure this phenomenon",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "En este estudio se ha introducido el concepto de sesgo de neutralidad",
+              "gloss": "This study introduced the concept of neutrality bias"
+            }
+          ],
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ES"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-11d9fd40e39c4de79c4fb646adf7f787"
+              },
+              "name"
+            ]
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-16T18:54:35Z",
+        "sha256": "a9b939bde05be2f9a4e3b052b531c5a320c0b01d6ba42306b921c5eebacea413",
+        "text_sha256": "16f39b33a88945b9a244790193380e6696633ee7548ea2072728f6e31c4edb75",
+        "text_scheme": 1
+      }
+    },
+    {
+      "type": "primary",
+      "language": "de",
+      "origin": "DE",
+      "id": "de-ptb-ki-metrology",
+      "url": "https://www.ptb.de/cms/ptb/kompetenzzentren/ki-und-metrologie/",
+      "title": "Kompetenzzentrum KI und Metrologie",
+      "title_en": "Competence centre for AI and metrology",
+      "publisher": "Physikalisch-Technische Bundesanstalt",
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "Die unter Leitung der Physikalisch-Technische Bundesanstalt, PTB und des Fraunhofer IAIS erarbeitete Vornorm zum Thema “Allgemeine Anforderungen an Testdatensätze” für maschinelles Lernen ist veröffentlicht.",
+          "gloss": "The pre-standard on \"general requirements for test datasets\" for machine learning, drawn up under the lead of the National Metrology Institute (PTB) and Fraunhofer IAIS, has been published.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-33631e9d96424199a0e35301a803b7c9"
+              },
+              "name"
+            ]
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-16T19:32:03Z",
+        "sha256": "01fd9a3a780454fa102e26910296af70e206426170a0c3d6bfc7b5a5cc05a803",
+        "text_sha256": "ce4eb27d1dc6205246e96f257fce0d0e899a303d48a0f1b5d6a3ee583ab346a9",
         "text_scheme": 1
       }
     }
