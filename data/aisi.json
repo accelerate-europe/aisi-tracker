@@ -11595,7 +11595,24 @@
         ],
         "governance_note": "The scanned parliamentary bill was visually reviewed for proposed AI Act authority allocations; these remain proposals, not enacted designations.",
         "why_none": "We found no Bulgarian body tasked with testing advanced AI models. What we did find: national policies to apply the Apply AI Strategy (in development, with a strategy to be adopted in autumn 2026) and a planned new law to implement the EU AI Act (both stated in a report on an EU telecommunications ministers' meeting, approved by the Council of Ministers in July 2026).",
-        "log": []
+        "log": [],
+        "passes": [
+          {
+            "date": "2026-12-16",
+            "languages": [
+              "bg",
+              "en"
+            ],
+            "places": [
+              "the government's and ministries' sites",
+              "the National Assembly's site",
+              "web search"
+            ],
+            "fields": [
+              "functions"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "bg-parliament-ai-bill",
@@ -11604,7 +11621,11 @@
         "bg-cabinet-ai-legislation-plan-2026",
         "bg-regulations-ai",
         "ai-act-tracker",
-        "bg-bta-2026-11-04"
+        "bg-bta-2026-11-04",
+        "bg-midt-rules-2026",
+        "bg-cpdp-ai-images-statement-2026",
+        "bg-meu-ai-act-answer-2025",
+        "bg-decree-104-2026"
       ],
       "region": {
         "id": "150",
@@ -11645,7 +11666,115 @@
             "bg-insait-digitalk"
           ]
         }
-      ]
+      ],
+      "function_coverage": {
+        "date": "2026-12-16",
+        "cells": [
+          {
+            "code": "model_testing",
+            "bodies": [],
+            "searched": "The draft Digital Transformation Strategy 2026 to 2030; the AI Concept 2020; the organisational rules of the Ministry of Innovation and Digital Transformation; bill 52-654-01-151, rejected by the lead committee on 4 November 2026; searches for national AI model testing, of which none was found.",
+            "source_ids": []
+          },
+          {
+            "code": "evaluation_methods",
+            "bodies": [],
+            "searched": "The same texts; searches for national AI test methods or benchmarks, of which none assigned to or published by a national body was found.",
+            "source_ids": []
+          },
+          {
+            "code": "research",
+            "bodies": [],
+            "searched": "INSAIT's state funding and its role in the ministry's programme for AI in the state administration, which concerns the use of AI; searches for national AI risk research, of which neither a government text assigning the task nor a report of such research by a national body was found.",
+            "source_ids": []
+          },
+          {
+            "code": "standards_guidance",
+            "bodies": [
+              {
+                "id": "bodies-8b61aaf7528341229bfed9cb88500532",
+                "name": "Комисия за защита на личните данни",
+                "name_en": "Commission for Personal Data Protection",
+                "basis": "activity"
+              }
+            ],
+            "searched": "The Bulgarian Institute for Standardization, which published ISO/IEC 42001 on AI management systems as a national standard, an adoption of an international text, which counts as facilitating others' text; searches for national AI guidance.",
+            "source_ids": [
+              "bg-cpdp-ai-images-statement-2026"
+            ]
+          },
+          {
+            "code": "regulatory_enforcement",
+            "bodies": [],
+            "searched": "Council of Ministers Decision 398/2025, which lists the authorities protecting fundamental rights under article 77 of the AI Act, not market surveillance authorities; the Financial Supervision Commission's rules, which give a directorate AI Act supervision once the commission is designated; bill 52-654-01-151, rejected by the lead committee; the Council of Ministers' legislative programme, which plans the implementing law, of which no draft was found published; searches for designated market surveillance authorities, of which none was found.",
+            "source_ids": []
+          },
+          {
+            "code": "regulatory_support",
+            "bodies": [
+              {
+                "id": "bodies-0e4ffef023a14baa8758890f95c31ff4",
+                "name": "Министерство на иновациите и дигиталната трансформация",
+                "name_en": "Ministry of Innovation and Digital Transformation",
+                "basis": "mandate",
+                "note": "The Ministry of Electronic Governance reported its designation as lead agency for applying the AI Act; a 2026 decree makes this ministry its legal successor."
+              }
+            ],
+            "searched": "A draft government decision naming the accreditation agency notifying authority, not adopted; bill 52-654-01-151; searches for a notifying authority or support to AI regulators.",
+            "source_ids": [
+              "bg-meu-ai-act-answer-2025",
+              "bg-decree-104-2026"
+            ]
+          },
+          {
+            "code": "risk_monitoring",
+            "bodies": [],
+            "searched": "Bill 52-654-01-151, whose national AI coordinator would report yearly on AI risks, a bill rejected by the lead committee; the AI Concept 2020, whose monitoring concerns its own implementation; searches for national AI risk monitoring, of which none was found.",
+            "source_ids": []
+          },
+          {
+            "code": "foresight",
+            "bodies": [],
+            "searched": "The organisational rules of the Ministry of Innovation and Digital Transformation, whose foresight task covers innovation sectors without naming AI; searches for national AI forecasts or scenarios, of which none was found.",
+            "source_ids": []
+          },
+          {
+            "code": "policy_advice",
+            "bodies": [
+              {
+                "id": "bodies-d750530d2f8c4400830d316fc9348de9",
+                "name": "Дирекция „Иновационна политика и предприемачество“",
+                "name_en": "Innovation Policy and Entrepreneurship Directorate, Ministry of Innovation and Digital Transformation",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "bg-midt-rules-2026"
+            ]
+          },
+          {
+            "code": "incident_response",
+            "bodies": [],
+            "searched": "Council of Ministers Decision 398/2025 and bill 52-654-01-151; searches for national AI incident reporting or response and for designated market surveillance authorities, of which none was found.",
+            "source_ids": []
+          },
+          {
+            "code": "certification",
+            "bodies": [],
+            "searched": "Bill 52-654-01-151, which would make the accreditation agency a conformity assessment body, a bill rejected by the lead committee; searches for national AI certification or conformity assessment, of which none was found.",
+            "source_ids": []
+          },
+          {
+            "code": "sandbox",
+            "bodies": [],
+            "note": "The AI Act requires member states to ensure that their competent authorities establish at least one AI regulatory sandbox at national level, operational by 2 August 2027.",
+            "searched": "Bill 52-654-01-151; the Council of Ministers' legislative programme for July to December 2026, which plans a law creating a national AI regulatory sandbox, of which no draft was found published; searches for a national AI regulatory sandbox.",
+            "source_ids": [
+              "r5-eu-ai-act-article74"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "LT",
@@ -110249,6 +110378,18 @@
                 "code": "sandbox"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-15",
@@ -158639,6 +158780,257 @@
         "retrieved": "2026-12-16T22:03:11Z",
         "sha256": "1e7e10023485c733dfbc4e7484c7aa1ce2625051fde8784016571b23aa36986e",
         "text_sha256": "a62e0e33835b19c415cc78fb086f508ceccb66dd43d48e4e77d640f09ddefb2b",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "bg-midt-rules-2026",
+      "url": "https://midt.gov.bg/upload/3582/ustroistven_pravilnik_midt.pdf",
+      "title": "Устройствен правилник на Министерството на иновациите и дигиталната трансформация",
+      "title_en": "Organisational Rules of the Ministry of Innovation and Digital Transformation",
+      "publisher": "Министерство на иновациите и дигиталната трансформация",
+      "type": "primary",
+      "published": "2026-08-21",
+      "language": "bg",
+      "origin": "BG",
+      "legal_text": true,
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "7. предлага мерки за насърчаване на прехода към Индустрия 4.0 и Индустрия 5.0, развитието на микроелектрониката, космическите технологии, дълбоките и подривните технологии, квантовите технологии и изкуствения интелект",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-d750530d2f8c4400830d316fc9348de9"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "7. proposes measures to promote the transition to Industry 4.0 and Industry 5.0 and the development of microelectronics, space technologies, deep and disruptive technologies, quantum technologies and artificial intelligence",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "Чл. 23. Дирекция \"Иновационна политика и предприемачество\" подпомага министъра при разработването и провеждането на държавната политика",
+              "gloss": "Art. 23. The Innovation Policy and Entrepreneurship Directorate assists the minister in developing and conducting state policy"
+            }
+          ]
+        },
+        {
+          "text": "12. разработва и провежда политиката за развитие на изкуствения интелект, включително и за насърчаване внедряването му в предприятията;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-d750530d2f8c4400830d316fc9348de9"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "12. develops and conducts the policy for the development of artificial intelligence, including for promoting its uptake in enterprises;",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "Чл. 23. Дирекция \"Иновационна политика и предприемачество\" подпомага министъра при разработването и провеждането на държавната политика",
+              "gloss": "Art. 23. The Innovation Policy and Entrepreneurship Directorate assists the minister in developing and conducting state policy"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-16T22:35:49Z",
+        "sha256": "7377b609151b83d7fde92735071f89ca1a9bb75ca33ef5801cddff6905040082",
+        "text_sha256": "4659bd2d39334295053e30f03366e1a315577d3665e447d7a76d5fecd101ddc7",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "bg-cpdp-ai-images-statement-2026",
+      "url": "https://cpdp.bg/%D1%88%D0%B5%D1%81%D1%82%D0%B4%D0%B5%D1%81%D0%B5%D1%82-%D0%B8-%D0%B5%D0%B4%D0%B8%D0%BD-%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B0-%D0%B7%D0%B0-%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D0%B0-%D0%BD%D0%B0-%D0%B4%D0%B0/",
+      "title": "Шестдесет и един органа за защита на данните подписаха Съвместно изявление относно изображения, генерирани с изкуствен интелект",
+      "title_en": "Sixty-one data protection authorities signed a Joint Statement on AI-generated images",
+      "publisher": "Комисия за защита на личните данни",
+      "type": "primary",
+      "published": "2026-02-24",
+      "language": "bg",
+      "origin": "BG",
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "В изявлението се очертават основните очаквания и принципи за всички организации, които разработват и използват системи за генериране на съдържание с ИИ",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-8b61aaf7528341229bfed9cb88500532"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "The statement sets out the main expectations and principles for all organisations that develop and use AI content-generation systems",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "На 23 февруари 2026 г. Комисията за защита на личните данни (КЗЛД) се включи в Съвместното изявление относно генерираните от изкуствен интелект (ИИ) изображения и защитата на неприкосновеността.",
+              "gloss": "On 23 February 2026 the Commission for Personal Data Protection (CPDP) joined the Joint Statement on AI-generated images and privacy protection."
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-16T22:47:22Z",
+        "sha256": "980aceeb6266a3a2a7721a64afa9d82f3507639dae11d9e5a44d1e079d3957fe",
+        "text_sha256": "45fa95181efe8075ae83e56e2ee2350af074761ad1af232b90ace77f0751a4db",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "bg-meu-ai-act-answer-2025",
+      "url": "https://ask.government.bg/application/17911/view",
+      "title": "Решение по заявление за достъп до обществена информация № 17911",
+      "title_en": "Decision on access-to-information request no. 17911",
+      "publisher": "Министерство на електронното управление",
+      "type": "primary",
+      "published": "2025-12-22",
+      "language": "bg",
+      "origin": "BG",
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "Министерството на електронното управление (МЕУ) е определено от Съвета по европейски въпроси за водещо ведомство по прилагането на Регламент (ЕС) 2024/1689 (Акта за ИИ).",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-0e4ffef023a14baa8758890f95c31ff4"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-0e4ffef023a14baa8758890f95c31ff4"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "The Ministry of Electronic Governance (MEU) has been designated by the Council for European Affairs as lead agency for applying Regulation (EU) 2024/1689 (the AI Act)."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-16T22:47:15Z",
+        "sha256": "477c2f161dea682aad466d8cf6ac2ca42eeb5c26a0d57549e65f63297fa3d239",
+        "text_sha256": "8787531b99f83f44c859418d8bb69a4110357fd2cfd45adb3866745e22a807d5",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "bg-decree-104-2026",
+      "url": "https://kik-info.com/normativna-baza/darzhaven-vestnik/2026/76/",
+      "title": "Постановление № 104 от 18 август 2026 г. за приемане на Устройствен правилник на Министерството на икономиката, инвестициите и индустрията и на Устройствен правилник на Министерството на иновациите и дигиталната трансформация",
+      "title_en": "Decree no. 104 of 18 August 2026 adopting the organisational rules of the Ministry of Economy, Investment and Industry and of the Ministry of Innovation and Digital Transformation",
+      "publisher": "Министерски съвет",
+      "type": "secondary",
+      "published": "2026-08-21",
+      "language": "bg",
+      "origin": "BG",
+      "legal_text": true,
+      "access_note": "The State Gazette text of issue 76/2026 as reproduced by kik-info.com; no copy on the State Gazette's or the Council of Ministers' sites was found in the time available.",
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "Министерството на иновациите и дигиталната трансформация е правоприемник на Министерството на иновациите и растежа и на Министерството на електронното управление с изключение на посоченото в § 12 – 20.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-0e4ffef023a14baa8758890f95c31ff4"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BG"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-0e4ffef023a14baa8758890f95c31ff4"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "The Ministry of Innovation and Digital Transformation is the legal successor of the Ministry of Innovation and Growth and of the Ministry of Electronic Governance, except as set out in §§ 12 to 20."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-16T22:47:15Z",
+        "sha256": "0d1eac7a582baae0c21c32116fc751d6bae7d81d03abb5a7cf6da2f019ff8678",
+        "text_sha256": "1196a8a415172a5410d73651c35f195185be412d54ff8d2597a18b529894ae51",
         "text_scheme": 1
       }
     }
