@@ -3589,7 +3589,32 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       if (!pair[1].length) col.appendChild(missing()); body.appendChild(col);
     });
     if (kind === "staff" && i.staffing_profile) body.appendChild(el("p", "staffing-note running-text", prose(i.staffing_profile)));
+    if (STATE_PAGES) foldOtherRecords(body, kind, currentRecords(i, kind));
     return body;
+  }
+  // One current figure by default on a state's page (owner, 16 Dec 2026, item 40), chosen as the Funding chart and the card
+  // choose it, never by hand: Budget's record (display.budget) with the parts it sums (sum_of), Staff's compared total, else its
+  // latest record (display.staff). Every other record waits in one fold beneath, under its own group heading.
+  function currentRecords(i, kind) {
+    if (kind === "staff") { var s = comparedStaff(i); return s ? [s.id] : i.display.staff ? [i.display.staff] : []; }
+    var b = i.display.budget, record = b && i.display.funding_records[b];
+    if (record) return [b].concat(record.sum_of || []);
+    // No charted figure: the institute's own latest record (funding_ids run newest first, ID order on ties), else the latest.
+    var own = i.display.funding_ids.filter(function (id) { return i.display.funding_records[id].coverage !== "not_institute_specific"; });
+    return (own.length ? own : i.display.funding_ids).slice(0, 1);
+  }
+  function foldOtherRecords(body, kind, keep) {
+    var fold = el("details", "more quiet fund-earlier"), inside = el("div", "fund-detail-body"), n = 0;
+    [].slice.call(body.querySelectorAll(":scope > .fund-record-group")).forEach(function (col) {
+      var rest = [].slice.call(col.children).filter(function (node) { return node.dataset.recordId && keep.indexOf(node.dataset.recordId) < 0; });
+      if (!rest.length) return;
+      var copy = el("div", "fund-record-group"); copy.dataset.group = col.dataset.group; copy.appendChild(el("h4", null, col.dataset.group));
+      rest.forEach(function (node) { copy.appendChild(node); n += 1; }); inside.appendChild(copy);
+      if (!col.querySelector("[data-record-id], .fund-compared")) col.remove(); // a group with nothing current stands only in the fold
+    });
+    if (!n) return;
+    fold.appendChild(el("summary", null, STATE_WORDS[kind === "staff" ? "otherStaff" : "otherFunding"] + " (" + n + ")")); fold.appendChild(inside);
+    body.insertBefore(fold, body.querySelector(":scope > .staffing-note"));
   }
   // A None identified state's record without an institute: its finding, the bodies we found, how we checked and its
   // sources, in a fold whose summary row gives the name and the finding's first sentence (a mini card).
@@ -3645,7 +3670,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // Each section has one name: its heading, which its link in the section row repeats (owner, 15 Dec 2026, "links match headings").
   var STATE_SECTIONS = { why: "Why none is recorded", does: "Functions", setup: "Timeline", steps: "Timeline", funding: "Funding", outputs: "Outputs", framework: "EU framework", national: "National framework", partners: "Partners", news: "News", bodies: "Related bodies", coverage: "Who covers AISI functions", sources: "Sources" };
   // Owner copy (13 Dec 2026): what the tracker counts, the line under AI Act authorities, and why a closest body is not an institute, by its recorded gap.
-  var STATE_WORDS = { counts: "What the tracker counts", decide: "Full definition", authorities: "Named to enforce the EU AI Act; that role alone does not count as an AI security institute.", access: "Privileged model access", access_none: "Privileged model access: none found", note: "Note on this record", unnamed: "No body named", read: "Read: ", searched: "Searched ", member: "Member", seeOutputs: "see Outputs", next: "Next", actRole: "Role under the AI Act", sits: "Link to AI Act authorities", aiOffice: "Work with the EU AI Office", publication: "Publication: ", notMember: "Not a member of the ",
+  var STATE_WORDS = { otherFunding: "Earlier and other funding records", otherStaff: "Earlier and other staff records", counts: "What the tracker counts", decide: "Full definition", authorities: "Named to enforce the EU AI Act; that role alone does not count as an AI security institute.", access: "Privileged model access", access_none: "Privileged model access: none found", note: "Note on this record", unnamed: "No body named", read: "Read: ", searched: "Searched ", member: "Member", seeOutputs: "see Outputs", next: "Next", actRole: "Role under the AI Act", sits: "Link to AI Act authorities", aiOffice: "Work with the EU AI Office", publication: "Publication: ", notMember: "Not a member of the ",
     none: "We found no body in {state} tasked with testing advanced AI models or named as its AI safety or AI security institute.", done: "What we did find:" };
   // A state's name after "in": a plural or descriptive name takes "the" ("in the Philippines"), and one that carries its article keeps it in lower case.
   function inState(name) { return /^The /.test(name) ? "the " + name.slice(4) : /(?:Republic|Islands|Emirates|Kingdom|States|Union|Philippines|Maldives|Comoros|Seychelles|Netherlands)\b/.test(name) ? "the " + name : name; }
@@ -3921,7 +3946,11 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         var anchored = {};
         return part("publications", [rule, list(lists.publications.map(function (item) {
           var row = publicationItem(item, R.SOURCE_BY_URL), id = outputAnchor(item); if (!anchored[id]) { row.id = id; anchored[id] = true; } // News refers back to it
-          return item.name === own ? dateOnly(row) : row;
+          if (item.name === own) return dateOnly(row);
+          // Compact rows: the date column holds the date alone, so the publisher's credit reads under the title.
+          var credit = row.querySelector(".development-label .development-name"); dateOnly(row);
+          if (credit) { var under = el("p", "small publication-credit"); under.appendChild(credit); row.appendChild(under); }
+          return row;
         }), true)]); // Outputs is a list of titles: quiet links, as Sources (owner, 16 Dec 2026, item 28)
       }
     };
