@@ -8827,6 +8827,22 @@
             "fields": [
               "related_bodies"
             ]
+          },
+          {
+            "date": "2026-12-16",
+            "languages": [
+              "et",
+              "en"
+            ],
+            "places": [
+              "Riigi Teataja",
+              "the ministries' and agencies' sites",
+              "the Government Office's site",
+              "web search"
+            ],
+            "fields": [
+              "functions"
+            ]
           }
         ]
       },
@@ -8839,7 +8855,10 @@
         "ee-sisekaitse-t3",
         "ee-aisi-ee",
         "ee-valitsus-ee-fi-letter-2026",
-        "ee-valitsus-pm-dublin-2026"
+        "ee-valitsus-pm-dublin-2026",
+        "ee-jdm-ai-test-environment",
+        "ee-jdm-ai-assessment-service-2026",
+        "ee-ria-ai-page"
       ],
       "region": {
         "id": "150",
@@ -8900,7 +8919,114 @@
         ],
         "body_id": "related_bodies-3c9e6a1f5d2b4e8a9f07c1d2e3b4a5f6"
       },
-      "claims": []
+      "claims": [],
+      "function_coverage": {
+        "date": "2026-12-16",
+        "cells": [
+          {
+            "code": "model_testing",
+            "bodies": [],
+            "searched": "The ministry's AI test environment pages, whose testing serves compliance and is recorded under certification; the Information System Authority's and TTJA's AI pages; the Eesti.ai project list; searches for national AI model testing.",
+            "source_ids": []
+          },
+          {
+            "code": "evaluation_methods",
+            "bodies": [],
+            "searched": "The Eesti.ai project list, whose method for measuring language models' Estonian is a single project on language quality; the ministry's test environment pages; the AI action plan 2024 to 2026; searches for national AI test methods.",
+            "source_ids": []
+          },
+          {
+            "code": "research",
+            "bodies": [],
+            "searched": "The Information System Authority's AI pages, whose AI risk analysis of March 2024 was a one-off commissioned study, which names no body under the tracker's rules, and predates its window (from August 2024); the Academy of Security Sciences' secure-AI initiative, for which no government text assigning the task was found; the AI action plan 2024 to 2026; searches for national AI risk research.",
+            "source_ids": []
+          },
+          {
+            "code": "standards_guidance",
+            "bodies": [
+              {
+                "id": "bodies-934e064236f04bbab733886f02e896b0",
+                "body_id": "related_bodies-e9418b44f082585ea0aaa36f10f7beae",
+                "name": "Tarbijakaitse ja Tehnilise Järelevalve Amet (TTJA)",
+                "name_en": "Consumer Protection and Technical Regulatory Authority (TTJA)",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "ee-ttja-ai-supervision"
+            ]
+          },
+          {
+            "code": "regulatory_enforcement",
+            "bodies": [],
+            "searched": "TTJA's AI page, which says it will supervise AI systems; TTJA's statute, which names no AI task; the Commission's list of market surveillance authorities; searches for an AI Act implementing bill, of which none was found.",
+            "source_ids": []
+          },
+          {
+            "code": "regulatory_support",
+            "bodies": [],
+            "searched": "The Digital Society Programme 2027 to 2030, a plan under which transposition of the AI Act is to start, published with the 2027 budget bill and assigning no operative role at the date of this record; the ministry's agreement with TTJA, seen only on an unofficial copy; searches for an AI Act notifying authority, of which no designation was found.",
+            "source_ids": []
+          },
+          {
+            "code": "risk_monitoring",
+            "bodies": [
+              {
+                "id": "bodies-fae83084ef7d46338619bade8d883670",
+                "name": "Riigi Infosüsteemi Amet",
+                "name_en": "Information System Authority",
+                "short": "RIA",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "ee-ria-ai-page"
+            ]
+          },
+          {
+            "code": "foresight",
+            "bodies": [],
+            "searched": "The Foresight Centre Act, whose foresight duty does not mention AI; the Academy of Security Sciences' secure-AI initiative, for which no government text assigning the task was found; searches for national AI forecasts.",
+            "source_ids": []
+          },
+          {
+            "code": "policy_advice",
+            "bodies": [],
+            "source_ids": [],
+            "searched": "The Government Office's page on the Eesti.ai council, a government commission that sets goals for AI adoption and reports to the government each year, and the government's release saying it will come up with proposals; the ministry's statute, whose policy task covers digital development in general; searches for national AI policy advice."
+          },
+          {
+            "code": "incident_response",
+            "bodies": [],
+            "searched": "The AI Act page of the Ministry of Economic Affairs, under which the article 77 bodies are told of serious incidents but are not market surveillance authorities; TTJA's AI page; the Information System Authority's AI pages; searches for national AI incident reporting.",
+            "source_ids": []
+          },
+          {
+            "code": "certification",
+            "bodies": [
+              {
+                "id": "bodies-969de6412d554d52b889f2f7f2ed794e",
+                "name": "Justiits- ja Digiministeerium",
+                "name_en": "Ministry of Justice and Digital Affairs",
+                "basis": "mandate",
+                "note": "TTJA, the Data Protection Inspectorate, the State Agency of Medicines, the Transport Administration and the Financial Supervision Authority take part in later assessment stages, according to the system's field."
+              }
+            ],
+            "source_ids": [
+              "ee-jdm-ai-assessment-service-2026"
+            ]
+          },
+          {
+            "code": "sandbox",
+            "bodies": [],
+            "note": "The ministry describes an AI test environment where new AI systems, including high-risk ones, can be tested before wider use or placing on the market; testing in real conditions under the competent authorities' supervision is planned from the second half of 2026.",
+            "searched": "The ministry's AI test environment pages; the Digital Society Programme 2027 to 2030; the AI action plan 2024 to 2026; searches for a national AI regulatory sandbox.",
+            "source_ids": [
+              "ee-jdm-ai-test-environment"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "PT",
@@ -91824,7 +91950,37 @@
       "type": "primary",
       "accessed": "2026-10-17",
       "language": "et",
-      "excerpts": [],
+      "excerpts": [
+        {
+          "text": "Koostada juba enne turule laskmist põhjalik tehniline dokumentatsioon, riskihinnang ja vastavusdeklaratsioon.",
+          "gloss": "Draw up thorough technical documentation, a risk assessment and a declaration of conformity before placing on the market.",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "Soovitused arendajatele ja pakkujatele",
+              "gloss": "Recommendations for developers and providers"
+            }
+          ],
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-934e064236f04bbab733886f02e896b0"
+              },
+              "name"
+            ]
+          ]
+        }
+      ],
       "origin": "EE",
       "title_en": "Artificial intelligence systems",
       "snapshot": {
@@ -157576,6 +157732,177 @@
         "retrieved": "2026-12-16T19:32:03Z",
         "sha256": "01fd9a3a780454fa102e26910296af70e206426170a0c3d6bfc7b5a5cc05a803",
         "text_sha256": "ce4eb27d1dc6205246e96f257fce0d0e899a303d48a0f1b5d6a3ee583ab346a9",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ee-jdm-ai-test-environment",
+      "url": "https://www.justdigi.ee/tehisaru-testkeskkond-usaldusvaarse-ja-oigusparase-tehisaru-arendamiseks",
+      "title": "Tehisaru testkeskkond – usaldusväärse ja õiguspärase tehisaru arendamiseks",
+      "title_en": "AI test environment: for developing trustworthy and lawful AI",
+      "publisher": "Justiits- ja Digiministeerium",
+      "type": "primary",
+      "language": "et",
+      "origin": "EE",
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "Tehisaru testkeskkond on kontrollitud tehniline ja regulatiivne keskkond, kus saab katsetada uusi – sealhulgas suure riskiga – tehisarusüsteeme enne nende laialdasemat kasutuselevõttu või turule toomist.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "The AI test environment is a controlled technical and regulatory environment where new AI systems, including high-risk ones, can be tested before wider use or placing on the market."
+        },
+        {
+          "text": "Testimine tegelikes tingimustes hakkab toimuma rangelt piiritletud ulatuses, ajaliselt määratletuna ning pädevate asutuste järelevalve all. Praeguse plaani järgi on kavas võimaldada 2026 aasta teisest poolest.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "Testing in real conditions will take place within a strictly limited scope, for a defined time and under the supervision of the competent authorities. Under the current plan it is to be possible from the second half of 2026."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-16T21:06:34Z",
+        "sha256": "db7e7558924a522fae4c6966076f4b5f82d45485cee7b52a81180e9a358125c5",
+        "text_sha256": "774d38296cea25693901761de05dc1e84395fbe3103bc89faaddb6d43c953ed9",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ee-jdm-ai-assessment-service-2026",
+      "url": "https://www.justdigi.ee/uudised/riik-kaivitas-tehisaru-lahenduste-hindamise-taisteenuse-ettevotetele-ja-asutustele",
+      "title": "Riik käivitas tehisaru lahenduste hindamise täisteenuse ettevõtetele ja asutustele",
+      "title_en": "The state launches a full service for assessing AI solutions for companies and public bodies",
+      "publisher": "Justiits- ja Digiministeerium",
+      "type": "primary",
+      "published": "2026-02-26",
+      "language": "et",
+      "origin": "EE",
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "See tähendab, et riik aitab tuvastada, kas tehisaru süsteem vastab Euroopa Liidu tehisaru määruse nõuetele, andmekaitse põhimõtetele ning üldistele eetilistele standarditele.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "bodies",
+              {
+                "id": "bodies-969de6412d554d52b889f2f7f2ed794e"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "This means that the state helps establish whether an AI system meets the requirements of the EU AI Act, data protection principles and general ethical standards.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "Justiits- ja Digiministeerium (JDM) käivitas tehisaru lahendusi arendavatele asutustele ja ettevõtetele mõeldud täisteenuse",
+              "gloss": "The Ministry of Justice and Digital Affairs (JDM) has launched a full service for public bodies and companies developing AI solutions"
+            }
+          ]
+        },
+        {
+          "text": "Järgnevatesse hindamisetappidesse on kaasatud Tarbijakaitse ja Tehnilise Järelevalve Amet, Andmekaitse Inspektsioon, Ravimiamet, Transpordiamet ja Finantsinspektsioon, vastavalt süsteemi kasutusvaldkonnale.",
+          "gloss": "The Consumer Protection and Technical Regulatory Authority, the Data Protection Inspectorate, the State Agency of Medicines, the Transport Administration and the Financial Supervision Authority are involved in the later assessment stages, according to the system's field of use.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "bodies",
+              {
+                "id": "bodies-969de6412d554d52b889f2f7f2ed794e"
+              },
+              "note"
+            ]
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-16T21:06:33Z",
+        "sha256": "e7b782657627ff97b886e22bf78d4acc9b11ae695fa4e8f928fc65929da98170",
+        "text_sha256": "e5970b3fa61f713dd5d923f2fbbf78b1c629e2e82eeb050703af7e80cc8e40e0",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ee-ria-ai-page",
+      "url": "https://www.ria.ee/riigi-infosusteem/tehisaru",
+      "title": "Tehisaru",
+      "title_en": "Artificial intelligence",
+      "publisher": "Riigi Infosüsteemi Amet",
+      "type": "primary",
+      "language": "et",
+      "origin": "EE",
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "Lisaks anname blogis iganädalaselt ülevaate tehisintellektiga seotud küberturbeuudistest ning avaldame aeg-ajalt ka põhjalikumaid ülevaateid tehisaruga seotud küberturbeaspektidest.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-fae83084ef7d46338619bade8d883670"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "We also give a weekly overview on our blog of cybersecurity news related to artificial intelligence, and from time to time publish more detailed overviews of the cybersecurity aspects of AI."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-16T21:06:33Z",
+        "sha256": "ba68bc359991f17b733caa3494fbaab0803be0b4c8326302bdb361a6902e4243",
+        "text_sha256": "7e7f9c9eb204ed4978c1461e5fbd635cad55053fa116dd2c975215549b7a24ca",
         "text_scheme": 1
       }
     }
