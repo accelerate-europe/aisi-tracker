@@ -4627,10 +4627,15 @@ def check_summary_data(html: str, data: dict) -> list[str]:
     expected_date = date.fromisoformat(updated_date(data)).strftime(
         "%-d %b %Y"
     )
+    # A development build names its commit after the version (build.py's data-stamp, agent_files.build_stamp).
+    meta = soup.select_one('meta[name="aisi-page-data"]')
+    stamp = meta.get("data-stamp", "") if meta else ""
+    if stamp and not (dataset["version"].endswith("-dev") and re.fullmatch(r"build [0-9a-f]{7}, \d{1,2} [A-Z][a-z]{2} \d{4}, \d{2}:\d{2} [A-Z]{3,4}", stamp)):
+        errors.append(f"hero metadata: a build stamp {stamp!r} on version {dataset['version']} (only a -dev build names its build)")
     if (
         not updated
         or updated.get_text()
-        != f"Updated {expected_date} v{dataset['version']}"
+        != f"Updated {expected_date} v{dataset['version']}" + (f" {stamp}" if stamp else "")
     ):
         errors.append("hero metadata is not just update date and version")
     if (
