@@ -158130,8 +158130,8 @@
     {
       "id": "lu-cgsd-law-2025",
       "url": "https://wdocs-pub.chd.lu/docs/Dossiers_parlementaires/8395A/20251218_TexteVote.pdf",
-      "title": "Projet de loi 8395A portant création du Commissariat du Gouvernement à la souveraineté des données, texte voté",
-      "title_en": "Bill 8395A creating the Government Commissioner's Office for Data Sovereignty, text as voted",
+      "title": "Loi du 19 décembre 2025 portant création du Commissariat du Gouvernement à la souveraineté des données (texte voté par la Chambre des Députés, projet de loi 8395A)",
+      "title_en": "Law of 19 December 2025 creating the Government Commissioner's Office for Data Sovereignty (text as voted by the Chamber of Deputies, bill 8395A)",
       "publisher": "Chambre des Députés",
       "type": "primary",
       "language": "fr",
@@ -158205,7 +158205,8 @@
         "sha256": "ec552c5ea982e66af91ba454bf8585c1b87f04eabe8bd6ea718d22c821725d1a",
         "text_sha256": "9799473fd8035fd3d319c97072794ba21adac0399e2030945d062bcd1a11a63d",
         "text_scheme": 1
-      }
+      },
+      "published": "2025-12-19"
     },
     {
       "id": "lu-cnpd-sandkescht",
