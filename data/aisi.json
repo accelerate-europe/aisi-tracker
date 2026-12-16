@@ -9022,7 +9022,8 @@
               }
             ],
             "source_ids": [
-              "ee-jdm-ai-assessment-service-2026"
+              "ee-jdm-ai-assessment-service-2026",
+              "ee-jdm-ai-test-environment"
             ]
           },
           {
@@ -157932,6 +157933,28 @@
           ],
           "accessed": "2026-12-16",
           "gloss": "Testing in real conditions will take place within a strictly limited scope, for a defined time and under the supervision of the competent authorities. Under the current plan it is to be possible from the second half of 2026."
+        },
+        {
+          "text": "Testkeskkonnas osalemise tulemusel koostatakse vajaduse korral kirjalik lõpparuanne, mis annab selge ülevaate lahenduse vastavusest nõuetele ning toetab edasist kasutuselevõttu või turulelaskmist.",
+          "gloss": "Where needed, participation in the test environment results in a written final report that gives a clear overview of the solution's conformity with the requirements and supports its further deployment or placing on the market.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "bodies",
+              {
+                "id": "bodies-969de6412d554d52b889f2f7f2ed794e"
+              },
+              "name"
+            ]
+          ]
         }
       ],
       "snapshot": {
