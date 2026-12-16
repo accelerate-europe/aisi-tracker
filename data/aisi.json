@@ -8858,7 +8858,8 @@
         "ee-valitsus-pm-dublin-2026",
         "ee-jdm-ai-test-environment",
         "ee-jdm-ai-assessment-service-2026",
-        "ee-ria-ai-page"
+        "ee-ria-ai-page",
+        "ee-ria-ai-risk-analysis-2024"
       ],
       "region": {
         "id": "150",
@@ -8938,7 +8939,7 @@
           {
             "code": "research",
             "bodies": [],
-            "searched": "The Information System Authority's AI pages, whose AI risk analysis of March 2024 was a one-off commissioned study, which names no body under the tracker's rules, and predates its window (from August 2024); the Academy of Security Sciences' secure-AI initiative, for which no government text assigning the task was found; the AI action plan 2024 to 2026; searches for national AI risk research.",
+            "searched": "The Information System Authority's AI pages, whose AI risk analysis of March 2024 was a one-off commissioned study, which names no body under the tracker's rules; the Academy of Security Sciences' secure-AI initiative, for which no government text assigning the task was found; the AI action plan 2024 to 2026; searches for national AI risk research.",
             "source_ids": []
           },
           {
@@ -8950,10 +8951,18 @@
                 "name": "Tarbijakaitse ja Tehnilise Järelevalve Amet (TTJA)",
                 "name_en": "Consumer Protection and Technical Regulatory Authority (TTJA)",
                 "basis": "activity"
+              },
+              {
+                "id": "bodies-33deb19b69364fa59c0765a5b42df31f",
+                "name": "Riigi Infosüsteemi Amet",
+                "name_en": "Information System Authority",
+                "short": "RIA",
+                "basis": "activity"
               }
             ],
             "source_ids": [
-              "ee-ttja-ai-supervision"
+              "ee-ttja-ai-supervision",
+              "ee-ria-ai-risk-analysis-2024"
             ]
           },
           {
@@ -158293,6 +158302,55 @@
         "retrieved": "2026-12-16T21:23:03Z",
         "sha256": "90f12020cf74e60cb6a26037d99d13ef1b74c6f1bf9ee3e6459c08d8863cc255",
         "text_sha256": "7a12d93e1dbfc8a0bd1bd4416e80648ccd9861a7310c971eed255c9ddf1be8ff",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ee-ria-ai-risk-analysis-2024",
+      "url": "https://www.ria.ee/uudised/ria-ja-cybernetica-aitavad-eesti-ettevotetel-tehisintellekti-turvaliselt-rakendada",
+      "title": "RIA ja Cybernetica aitavad Eesti ettevõtetel tehisintellekti turvaliselt rakendada",
+      "title_en": "RIA and Cybernetica help Estonian companies deploy artificial intelligence securely",
+      "publisher": "Riigi Infosüsteemi Amet",
+      "type": "primary",
+      "published": "2024-03-12",
+      "accessed": "2026-12-16",
+      "language": "et",
+      "origin": "EE",
+      "excerpts": [
+        {
+          "text": "Analüüsi üheks osaks on tehisintellekti süsteemi rakendajale mõeldud kiirjuhis, mis aitab ettevõtetel läbi mõelda, millises süsteemi etapis peaks ühele või teisele riskile mõtlema.",
+          "gloss": "Part of the analysis is a quick guide for deployers of AI systems, which helps companies think through at which stage of the system they should consider one risk or another.",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "RIA ja Cybernetica aitavad Eesti ettevõtetel tehisintellekti turvaliselt rakendada",
+              "gloss": "RIA and Cybernetica help Estonian companies deploy artificial intelligence securely"
+            }
+          ],
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-33deb19b69364fa59c0765a5b42df31f"
+              },
+              "name"
+            ]
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-16T21:39:53Z",
+        "sha256": "683572ba7dc2a5ddaeed9bd10debb030a325236bc1300d27999f24fa9eebbb73",
+        "text_sha256": "ff2d5cbbb41c94de39c3c70c78ebf521296afcc94e8c4238135ca05ad2056865",
         "text_scheme": 1
       }
     }
