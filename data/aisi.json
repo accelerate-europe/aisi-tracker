@@ -2453,7 +2453,25 @@
           }
         ],
         "last_checked_basis": "historical_upper_bound",
-        "log": []
+        "log": [],
+        "passes": [
+          {
+            "date": "2026-12-16",
+            "languages": [
+              "fr",
+              "en"
+            ],
+            "places": [
+              "Légifrance",
+              "the ministries' and agencies' sites",
+              "the Senate's site",
+              "web search"
+            ],
+            "fields": [
+              "functions"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "fr-dge",
@@ -2464,7 +2482,11 @@
         "network-multilingual-2025",
         "eu-ai-act-authorities-2026",
         "fix-output-network-multilingual-arxiv",
-        "r5-sg-multilingual-full-report-page"
+        "r5-sg-multilingual-full-report-page",
+        "fr-cian-missions",
+        "fr-peren-roadmap-2026",
+        "fr-cnil-ai-model-gdpr-status",
+        "fr-anssi-genai-security-guide"
       ],
       "region": {
         "id": "150",
@@ -2675,7 +2697,139 @@
             "fr-inria-annual-2024"
           ]
         }
-      ]
+      ],
+      "function_coverage": {
+        "date": "2026-12-16",
+        "cells": [
+          {
+            "code": "model_testing",
+            "bodies": [],
+            "searched": "The decrees on INESIA's member bodies, AMIAD and the AI council; the government's AI Act governance scheme and the DDADUE bill; searches for national AI model testing outside the institute.",
+            "source_ids": []
+          },
+          {
+            "code": "evaluation_methods",
+            "bodies": [],
+            "note": "PEReN's 2026 roadmap says it will develop shared methods, metrics and tools to measure the fairness, explainability and transparency of the systems it evaluates.",
+            "searched": "PEReN's 2026 roadmap; the decrees on AMIAD and the AI council; searches for national AI test methods and benchmarks outside the institute.",
+            "source_ids": [
+              "fr-peren-roadmap-2026"
+            ]
+          },
+          {
+            "code": "research",
+            "bodies": [
+              {
+                "id": "bodies-383beb3078c34c7eb690f1564d3c83f3",
+                "name": "Pôle d'expertise de la régulation numérique",
+                "name_en": "Digital Regulation Expertise Centre",
+                "short": "PEReN",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "fr-peren-roadmap-2026"
+            ]
+          },
+          {
+            "code": "standards_guidance",
+            "bodies": [
+              {
+                "id": "bodies-56efd0c31a0242168cb877f2bec811b4",
+                "body_id": "related_bodies-f610ed0737415b45919de7073ff161f1",
+                "name": "Commission nationale de l'informatique et des libertés (CNIL)",
+                "name_en": "National Commission for Information Technology and Civil Liberties (CNIL)",
+                "short": "CNIL",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-7cf17d99e4404103a6027b7eb046e34a",
+                "name": "Agence nationale de la sécurité des systèmes d'information",
+                "name_en": "National Cybersecurity Agency of France",
+                "short": "ANSSI",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "fr-cnil-ai-model-gdpr-status",
+              "fr-anssi-genai-security-guide"
+            ]
+          },
+          {
+            "code": "regulatory_enforcement",
+            "bodies": [],
+            "note": "The DGE says the government's scheme for the AI Act's authorities will be put into effect only if Parliament accepts it in a bill.",
+            "searched": "The government's AI Act governance scheme and the DDADUE bill as adopted by the Senate; searches for designated market surveillance authorities.",
+            "source_ids": [
+              "fr-dge-ai-governance-plan-2025"
+            ]
+          },
+          {
+            "code": "regulatory_support",
+            "bodies": [
+              {
+                "id": "bodies-1ef8446fc6794382be315ee3b4b7e377",
+                "body_id": "related_bodies-4220d49ce76f5ffdbf4df1e4d9cc52d9",
+                "name": "Direction générale des entreprises (DGE)",
+                "name_en": "Directorate-General for Enterprise (DGE)",
+                "short": "DGE",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "fr-dge-ai-governance-plan-2025"
+            ]
+          },
+          {
+            "code": "risk_monitoring",
+            "bodies": [],
+            "searched": "PEReN's 2026 roadmap; the decrees on the AI council and AMIAD; searches for national AI risk monitoring outside the institute.",
+            "source_ids": []
+          },
+          {
+            "code": "foresight",
+            "bodies": [],
+            "searched": "The decree on the AI council, which may be given foresight missions; searches for national AI forecasts and scenarios.",
+            "source_ids": []
+          },
+          {
+            "code": "policy_advice",
+            "bodies": [
+              {
+                "id": "bodies-bd114d146f2948ef91532f435bb06166",
+                "name": "Conseil de l'intelligence artificielle et du numérique",
+                "name_en": "Council for Artificial Intelligence and Digital Affairs",
+                "short": "CIAN",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "fr-cian-missions"
+            ]
+          },
+          {
+            "code": "incident_response",
+            "bodies": [],
+            "searched": "The government's AI Act governance scheme and the DDADUE bill, which designate no market surveillance authority in force; searches for national AI incident reporting.",
+            "source_ids": []
+          },
+          {
+            "code": "certification",
+            "bodies": [],
+            "source_ids": [],
+            "searched": "The decree on AMIAD, whose technical authority certifies the projects of the ministry's staffs, directorates and services, without saying that these are AI systems; LNE's voluntary process certification; the DDADUE bill; searches for national AI certification and notified bodies."
+          },
+          {
+            "code": "sandbox",
+            "bodies": [],
+            "note": "The AI Act requires member states to ensure that their competent authorities establish at least one AI regulatory sandbox at national level, operational by 2 August 2027.",
+            "searched": "The government's AI Act governance scheme; the CNIL's 2023 to 2024 support programme, which it says is not a regulatory sandbox; searches for a national AI regulatory sandbox.",
+            "source_ids": [
+              "r5-eu-ai-act-article74"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "DE",
@@ -94840,6 +94994,48 @@
           ],
           "gloss": "DGCCRF: operational coordination, single point of contact and representation of market-surveillance authorities in the AI Board coordination subgroup.",
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "Le schéma retenu par le Gouvernement sera mis en œuvre, sous réserve qu’il soit accepté par le Parlement par le biais d'un projet de loi.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "The scheme the government has chosen will be put into effect, provided that Parliament accepts it through a bill."
+        },
+        {
+          "text": "La DGE continue d’apporter son soutien à la mise en œuvre de ce texte en tant qu’autorité réglementaire en charge du règlement IA et de son rôle au sein du Comité européen de l’IA, où elle représente la France.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-1ef8446fc6794382be315ee3b4b7e377"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "The DGE continues to support the implementation of this text as the regulatory authority in charge of the AI Act and of its role in the European AI Board, where it represents France."
         }
       ],
       "origin": "FR",
@@ -108786,6 +108982,18 @@
               "jurisdictions",
               {
                 "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
               },
               "function_coverage",
               "cells",
@@ -155709,6 +155917,226 @@
         "retrieved": "2026-12-16T12:04:24Z",
         "sha256": "5d891e2f570f19af35bd66b55116f87a807ee03926a2e1707deb1ad7d9c6275b",
         "text_sha256": "5e719ebd739710591083f3a68a2eb87298d093a8b909eea8ee08377f32bfd047",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "fr-cian-missions",
+      "url": "https://www.conseil-ia-numerique.fr/le-conseil",
+      "title": "Le Conseil",
+      "title_en": "The Council",
+      "publisher": "Conseil de l'intelligence artificielle et du numérique",
+      "type": "primary",
+      "language": "fr",
+      "origin": "FR",
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "D’informer et de conseiller les choix du Gouvernement en matière de numérique et d’intelligence artificielle et d’éclairer le débat public",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-bd114d146f2948ef91532f435bb06166"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "to inform and advise the Government's choices on digital technology and artificial intelligence and to inform public debate",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "Le Conseil de l’intelligence artificielle et du numérique a pour mission d’étudier toute question relative au développement du numérique et de l’intelligence artificielle",
+              "gloss": "The Council for Artificial Intelligence and Digital Affairs is tasked with studying any question on the development of digital technology and artificial intelligence"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-16T17:46:10Z",
+        "sha256": "ef43cd16f3cc9322cf89c258009d823f78418f48f7d93584a17dde04c01dffeb",
+        "text_sha256": "ad30cd98c71ed62f7ef0bc4587ace72f8bbb234661ca3ea917951565a4905f0b",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "fr-peren-roadmap-2026",
+      "url": "https://www.peren.gouv.fr/static/rapports/Feuille_de_route_2026_PEReN.pdf",
+      "title": "Feuille de route 2026 du PEReN",
+      "title_en": "PEReN 2026 roadmap",
+      "publisher": "PEReN",
+      "type": "primary",
+      "language": "fr",
+      "origin": "FR",
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "Il développera dans ce cadre des méthodologies, des métriques et des outils mutualisables, permettant notamment d’objectiver les degrés d’équité, d’explicabilité et de transparence du fonctionnement des systèmes évalués.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "In this context it will develop shared methods, metrics and tools, in particular to measure the degrees of fairness, explainability and transparency of how the systems it evaluates work.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "En 2026, le PEReN renforcera et consolidera ses compétences en évaluation des modèles et des systèmes d’intelligence artificielle.",
+              "gloss": "In 2026 PEReN will strengthen and consolidate its skills in evaluating AI models and systems."
+            }
+          ]
+        },
+        {
+          "text": "l’audit de systèmes d’IA, en particulier l’étude des questions de sécurité soulevées par les grands modèles de langage ainsi que par les modèles d’IA agentique",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-383beb3078c34c7eb690f1564d3c83f3"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "the audit of AI systems, in particular the study of the security questions raised by large language models and by agentic AI models",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "la vocation du programme de recherche du PEReN est de",
+              "gloss": "the purpose of PEReN's research programme is to"
+            },
+            {
+              "kind": "definition",
+              "text": "le PEReN a identifié trois axes de travaux de recherche",
+              "gloss": "PEReN has identified three lines of research work"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-16T17:42:17Z",
+        "sha256": "b65a519f52620be29e7ad716d86ecd7144c5ca139751413599fbee5ba77cb86b",
+        "text_sha256": "044e601aa393a9ba6e2387237b02e92331e24f5d14e3de159030a17098657272",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "fr-cnil-ai-model-gdpr-status",
+      "url": "https://cnil.fr/fr/ia-analyser-le-statut-dun-modele-dia-au-regard-du-rgpd",
+      "title": "IA : Analyser le statut d'un modèle d'IA au regard du RGPD",
+      "title_en": "AI: analysing the status of an AI model under the GDPR",
+      "publisher": "CNIL",
+      "type": "primary",
+      "language": "fr",
+      "origin": "FR",
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "La CNIL propose une méthode à destination des fournisseurs pour évaluer si leurs modèles sont soumis au RGPD ou non.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-56efd0c31a0242168cb877f2bec811b4"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "The CNIL offers providers a method for assessing whether their models are subject to the GDPR."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-16T17:42:17Z",
+        "sha256": "1c6d6478ac00dbaf34ecd61481c239a6d25ca89fdf430daeaf28b31d59a00724",
+        "text_sha256": "c132e05dc6198a2f94115b04c405729c01c6f93e949433100262d329720486bc",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "fr-anssi-genai-security-guide",
+      "url": "https://messervices.cyber.gouv.fr/guides/recommandations-de-securite-pour-un-systeme-dia-generative",
+      "title": "Recommandations de sécurité pour un système d'IA générative",
+      "title_en": "Security recommendations for a generative AI system",
+      "publisher": "ANSSI",
+      "type": "primary",
+      "language": "fr",
+      "origin": "FR",
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "ainsi qu’à promouvoir les bonnes pratiques à mettre en œuvre depuis la phase de conception et d’entrainement d’un modèle d’IA jusqu’à la phase de déploiement et d’utilisation en production.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-7cf17d99e4404103a6027b7eb046e34a"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "and to promote the good practices to apply from the design and training of an AI model through to its deployment and use in production.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "Il vise à sensibiliser les administrations et entreprises",
+              "gloss": "It aims to make administrations and companies aware"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-16T17:42:17Z",
+        "sha256": "62fb4dc312340171700cd5e14c6b3ded9520b49304452e0fa1908e7105ff69f1",
+        "text_sha256": "80dbb96ab7c42fbb98129ee5628aa4bc2d8299648d0d301b525638a70bce3166",
         "text_scheme": 1
       }
     }
