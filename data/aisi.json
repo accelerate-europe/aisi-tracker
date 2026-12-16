@@ -12014,7 +12014,7 @@
           "name": "China AI Safety and Development Association (CnAISDA)",
           "kind": "other",
           "counts_as_aisi": false,
-          "role": "Tsinghua describes the association's frontier AI safety evaluation research and representation of China in international dialogue. It is a research network jointly created by Chinese universities, institutes and think tanks, with reported government support. No national government designation act was identified in the reviewed sources.",
+          "role": "Tsinghua describes the association's frontier AI safety evaluation research and representation of China in international dialogue. It is a research network jointly created by Chinese universities, institutes and think tanks, with reported government support. No national government designation act was identified.",
           "source_ids": [
             "cn-ciss-fuying-2025",
             "cn-ciss-frontier-dialogue-2026",
@@ -12312,7 +12312,7 @@
         "cn-cnaisda-home-r5",
         "cn-r6-ndrc-research-commentary"
       ],
-      "notes": "Borderline. Chinese-language primary accounts document government support, a collaborative network and frontier AI safety evaluation research. The network's own rendered site includes testing methods and audits in its research remit. These sources do not establish the government designation required by the tracker; they also do not prove that no designation exists. A standalone organisation, separate staff or budget, and already-published model tests are not status requirements. Older secondary descriptions saying the network has no model-testing function of its own are dated reports and do not exclude it now. Tsinghua dates its public debut to February 2025; this is not necessarily its constitution or designation date.\n\nTsinghua's Chinese account describes frontier-safety evaluation research and representation of China; its English account confirms CnAISDA organised the dialogue. The Zhejiang government-hosted speech reports government support for formation. No national designation act was identified. An essay by Zhao Yifan of the Xi Jinping Economic Thought Research Centre, first published in 科技中国 (2025, no. 7) and reposted on the NDRC website on 3 December 2025, recommends exploring government AI safety institutes. The repost identifies the original journal issue but gives no exact original publication date. This attributed commentary does not identify a commissioned study or review of the option, an appointed advisory inquiry, or an adopted government proposal. Its call for domestic AI safety institutes to join international cooperation does not name or designate such a body. The uncertainty is government designation, not whether a network can qualify or whether it has published evaluations.",
+      "notes": "Borderline. Chinese-language accounts document government support, a collaborative network and frontier AI safety evaluation research. The network's own site includes testing methods and audits in its research remit. These sources do not establish the government designation required for status; they also do not prove that no designation exists. A standalone organisation, separate staff or budget, and already-published model tests are not status requirements. Older descriptions saying the network has no model-testing function of its own are dated reports and do not exclude it now. Tsinghua dates its public debut to February 2025; this is not necessarily its constitution or designation date.\n\nTsinghua's Chinese account describes frontier-safety evaluation research and representation of China; its English account confirms CnAISDA organised the dialogue. The Zhejiang government-hosted speech reports government support for formation. No national designation act was identified. An essay by Zhao Yifan of the Xi Jinping Economic Thought Research Centre, first published in 科技中国 (2025, no. 7) and reposted on the NDRC website on 3 December 2025, recommends exploring government AI safety institutes. The repost identifies the original journal issue but gives no exact original publication date. This attributed commentary does not identify a commissioned study or review of the option, an appointed advisory inquiry, or an adopted government proposal. Its call for domestic AI safety institutes to join international cooperation does not name or designate such a body. The uncertainty is government designation, not whether a network can qualify or whether it has published evaluations.",
       "region": {
         "id": "142",
         "name": "Asia",
@@ -12582,7 +12582,7 @@
         "wikidata-jurisdiction-identifiers",
         "un-m49-taiwan-statistical-code"
       ],
-      "identifier_notes": "UN M49 overview omits Taiwan as a separate area, but the UN M49 FAQ explicitly permits numeric code 158 for strictly statistical purposes. Retrieved Wikidata Q865 independently gives TW/TWN/158.",
+      "identifier_notes": "UN M49 overview omits Taiwan as a separate area, but the UN M49 FAQ explicitly permits numeric code 158 for strictly statistical purposes. Wikidata Q865 independently gives TW/TWN/158.",
       "next_check": {
         "date": "2027-01-15",
         "reason": "Check whether the National AI Development Guidelines or the national AI strategy committee assign AIEC, NICS or a new body evaluation of advanced models for capabilities or behaviour risks."
@@ -12713,7 +12713,7 @@
         "eap-asean-ai-safe-2025",
         "my-bernama-asean-2026"
       ],
-      "notes": "The government release says the institute has been established. In September 2026, AI Malaysia's chair still listed the institute as a priority; the sources found do not name its staff, budget or head. The ASEAN AI Safety Network secretariat is to be based in Kuala Lumpur, as announced in January 2026.",
+      "notes": "The government release says the institute has been established. In September 2026, AI Malaysia's chair still listed the institute as a priority; the sources cited do not name its staff, budget or head. The ASEAN AI Safety Network secretariat is to be based in Kuala Lumpur, as announced in January 2026.",
       "region": {
         "id": "142",
         "name": "Asia",
@@ -13031,7 +13031,7 @@
         "th-mdes-ai-committee-2026",
         "th-lawplus-draft-ai-act-2026"
       ],
-      "notes": "The ETDA notice invited comments on draft principles of an AI law until 24 June 2025; the principles specify an organisation to support the law's operation. The law firm LawPlus reports a public hearing on the full draft Act from 9 July to 14 August 2026. Thai PBS reports that the draft defines its committee as the existing Specialised Committee for Driving the National AI Plan. No source read describes an institute for evaluating advanced models in the draft. At its meeting of 7 September 2026 that committee resolved that restructuring of the draft Act be considered; our searches found no later step.",
+      "notes": "The ETDA notice invited comments on draft principles of an AI law until 24 June 2025; the principles specify an organisation to support the law's operation. The law firm LawPlus reports a public hearing on the full draft Act from 9 July to 14 August 2026. Thai PBS reports that the draft defines its committee as the existing Specialised Committee for Driving the National AI Plan. None of these sources describes an institute for evaluating advanced models in the draft. At its meeting of 7 September 2026 that committee resolved that restructuring of the draft Act be considered; no later step was identified.",
       "region": {
         "id": "142",
         "name": "Asia",
@@ -13620,7 +13620,7 @@
         "bn-mtic-ai-seminar-2025",
         "bn-mtic-digital-brunei-2030"
       ],
-      "notes": "The AITI page does not say whether the guide is voluntary; the ISEAS Perspective (secondary) describes Brunei's guidance as voluntary. In June 2025 the transport and infocommunications ministry said Brunei was preparing a Data and AI Strategy; in June 2026 the Digital Brunei Council released Digital Brunei 2030, which includes a cross-cutting Data and Artificial Intelligence Strategy. The strategy itself was not read for an evaluation body. Searched in English and Malay terms.",
+      "notes": "The AITI page does not say whether the guide is voluntary; the ISEAS Perspective describes Brunei's guidance as voluntary. In June 2025 the transport and infocommunications ministry said Brunei was preparing a Data and AI Strategy; in June 2026 the Digital Brunei Council released Digital Brunei 2030, which includes a cross-cutting Data and Artificial Intelligence Strategy. The strategy itself is not cited for an evaluation body.",
       "region": {
         "id": "142",
         "name": "Asia",
@@ -13724,7 +13724,7 @@
         "kh-r4-ai-research-centre-procurement",
         "kh-mptc-draft-strategy-2025"
       ],
-      "notes": "The latest primary source is the ministry's draft strategy, cover-dated June 2025; later press reports suggest adoption was still pending in mid-2026, but no adoption document was found. Khmer-language and English searches.",
+      "notes": "The latest official document is the ministry's draft strategy, cover-dated June 2025; later press reports suggest adoption was still pending in mid-2026, but no adoption document was found.",
       "region": {
         "id": "142",
         "name": "Asia",
@@ -13831,7 +13831,7 @@
         "la-star-2026-09",
         "eap-iseas-2026"
       ],
-      "notes": "The September 2026 decision rests on press coverage (secondary); the primary source is the state news agency report of January 2026 on the UNESCO readiness assessment. Lao-language and English searches.",
+      "notes": "The September 2026 decision rests on press coverage; the underlying official report is the state news agency report of January 2026 on the UNESCO readiness assessment.",
       "region": {
         "id": "142",
         "name": "Asia",
@@ -13921,7 +13921,7 @@
         "mm-recheck2-ai-metrology-2025",
         "eap-iseas-2026"
       ],
-      "notes": "Opened and read the Burmese Ministry of Information announcement dated 19 February 2025 (https://www.moi.gov.mm/news/67356), which describes strategy/policy drafting; the Ministry of Foreign Affairs account dated 29 August 2025 of AI policy work and AI-powered metrology cooperation (https://www.mofa.gov.mm/en/dr-aung-zeya-deputy-minister-of-science-and-technology-of-myanmar-and-consul-general-of-myanmar-attended-2025-asean-oriented-standardization-cooperation-forum-27-8-2025/); and Myanmar Digital News dated 22 July 2026 (https://mdn.gov.mm/en/pyidaungsu-hluttaw-weighs-ordinance-continuation-waico-signing), saying the ministry \"has established the National Artificial Intelligence Development Department\". The latter is evidence of an existing AI development body, not a precise founding date or evaluation mandate. Its international-cooperation discussion on AI misuse does not assign model evaluation to the department. No qualifying commitment, formal institute proposal or government study of an AISI was identified. A search lead for a version-5 draft strategy on OpenDevelopment Myanmar yielded only metadata; its one attempt to retrieve a text copy failed, so the full draft was not reviewed. The old claim that no national AI strategy work was found is superseded. Official state sources are used for what they announce, without treating general AI development or metrology as evaluation of the safety of advanced models.",
+      "notes": "The sources are the Burmese Ministry of Information announcement dated 19 February 2025 (https://www.moi.gov.mm/news/67356), which describes strategy/policy drafting; the Ministry of Foreign Affairs account dated 29 August 2025 of AI policy work and AI-powered metrology cooperation (https://www.mofa.gov.mm/en/dr-aung-zeya-deputy-minister-of-science-and-technology-of-myanmar-and-consul-general-of-myanmar-attended-2025-asean-oriented-standardization-cooperation-forum-27-8-2025/); and Myanmar Digital News dated 22 July 2026 (https://mdn.gov.mm/en/pyidaungsu-hluttaw-weighs-ordinance-continuation-waico-signing), saying the ministry \"has established the National Artificial Intelligence Development Department\". The latter is evidence of an existing AI development body, not a precise founding date or evaluation mandate. Its international-cooperation discussion on AI misuse does not assign model evaluation to the department. No qualifying commitment, formal institute proposal or government study of an AISI was identified. Official state sources are used for what they announce, without treating general AI development or metrology as evaluation of the safety of advanced models.",
       "kind": "state",
       "status_confidence": "medium",
       "related_bodies": [
@@ -13934,7 +13934,7 @@
         },
         {
           "name": "Ministry of Science and Technology",
-          "role": "It led National AI Strategy and National AI Policy drafting reported in 2025; the retrieved announcements do not propose a named AI safety institute.",
+          "role": "It led National AI Strategy and National AI Policy drafting reported in 2025; the announcements do not propose a named AI safety institute.",
           "counts_as_aisi": false,
           "kind": "other",
           "id": "related_bodies-4283884913a65142964a6d25c9be7d00"
@@ -14059,7 +14059,7 @@
         "eap-iseas-2026",
         "tl-dl-46-2023"
       ],
-      "notes": "Cited foreign sources for the governance context: UNESCO; Catalpa International; ISEAS-Yusof Ishak Institute. The UNESCO AI readiness assessment report is catalogued in UNESDOC (2025, 96 pages); only its catalogue record was read, not the report. The delivery partner's project page is a firsthand account of its participation; the ISEAS paper is secondary analysis. English and Portuguese-term searches.",
+      "notes": "Cited foreign sources for the governance context: UNESCO; Catalpa International; ISEAS-Yusof Ishak Institute. The UNESCO AI readiness assessment report is catalogued in UNESDOC (2025, 96 pages); only its catalogue entry is cited, not the report. The delivery partner's project page is a firsthand account of its participation; the ISEAS paper is secondary analysis.",
       "region": {
         "id": "142",
         "name": "Asia",
@@ -14173,7 +14173,7 @@
         "kp-aljazeera-2025-09",
         "kp-rfa-2026-06"
       ],
-      "notes": "Cited foreign sources for the governance context: Al Jazeera; Radio Free Asia (Korean service). Official information is scarce and the picture rests on state media quotations and outside analysts (Al Jazeera citing 38 North and US intelligence; a South Korean state-linked institute's 2026 assessment as reported by RFA). A negative finding here is weak. 38 North's own page was blocked to automated readers. Searched in English and Korean.",
+      "notes": "Cited foreign sources for the governance context: Al Jazeera; Radio Free Asia (Korean service). Official information is scarce and the picture rests on state media quotations and outside analysts (Al Jazeera citing 38 North and US intelligence; a South Korean state-linked institute's 2026 assessment as reported by RFA). A negative finding here is weak.",
       "region": {
         "id": "142",
         "name": "Asia",
@@ -14276,7 +14276,7 @@
         "recheck-eap-pina-leaders-2026",
         "eap-pina-2026"
       ],
-      "notes": "Searched in English for national AI strategy, AI agency or regulator and AI safety or testing institute (2024 to 2026); none found. Fiji is one of six governments in the Standards Australia responsible-AI project (June 2026 to March 2027).",
+      "notes": "No national AI strategy, AI agency or regulator, or AI safety or testing institute was identified (2024 to 2026). Fiji is one of six governments in the Standards Australia responsible-AI project (June 2026 to March 2027).",
       "region": {
         "id": "009",
         "name": "Oceania",
@@ -14416,7 +14416,7 @@
         "eap-pina-2026",
         "recheck-eap-devpolicy-2025"
       ],
-      "notes": "English national-government searches were supplemented by local-name searches. These state-name probes do not constitute a full Chuukese, Pohnpeian, Kosraean or Yapese review. Read the Department of Finance and Administration Digital FSM archive (https://dofa.gov.fm/project-link/digital-fsm/), which describes \"digital government services\" and the legal and regulatory environment. Its linked project page later timed out. College of Micronesia search results describe educational AI adoption, not national model evaluation; the page timed out on detailed retrieval and is not used as mandate evidence. No qualifying institute, named-institute commitment, formal proposal or government study of that option was found. Earlier regional sources remain context; the negative conclusion is bounded by these searches.",
+      "notes": "The Department of Finance and Administration Digital FSM archive (https://dofa.gov.fm/project-link/digital-fsm/) describes \"digital government services\" and the legal and regulatory environment. No qualifying institute, named-institute commitment, formal proposal or government study of that option was found. Earlier regional sources remain context.",
       "kind": "state",
       "status_confidence": "low",
       "region": {
@@ -14549,7 +14549,7 @@
         "eap-pina-2026",
         "recheck-eap-devpolicy-2025"
       ],
-      "notes": "Earlier local-language probes used an AI phrase observed in indexed Gilbertese text; no official institute result emerged, and local-language coverage remains limited. Opened and read the government National ICT Policy 2019 (https://www.mict.gov.ki/sites/default/files/publications/National%20ICT%20Policy_4.pdf), including the ministerial foreword, cyber-security section and implementation framework. The foreword encourages \"artificial intelligence (AI)\" applications in sectors such as education, health and finance. These are adoption goals rather than an AISI proposal. No qualifying institute, commitment, proposal or government study of creating an institute to evaluate advanced models found. The 2019 policy is historical primary context, not evidence that no later AI policy exists.",
+      "notes": "The government National ICT Policy 2019 (https://www.mict.gov.ki/sites/default/files/publications/National%20ICT%20Policy_4.pdf), including its ministerial foreword, cyber-security section and implementation framework, is the main source. The foreword encourages \"artificial intelligence (AI)\" applications in sectors such as education, health and finance. These are adoption goals rather than an AISI proposal. No qualifying institute, commitment, proposal or government study of creating an institute to evaluate advanced models was found. The 2019 policy is historical context, not evidence that no later AI policy exists.",
       "kind": "state",
       "status_confidence": "low",
       "region": {
@@ -15081,7 +15081,7 @@
         "eap-pina-2026",
         "recheck-eap-devpolicy-2025"
       ],
-      "notes": "Cited foreign sources for the governance context: Standards Australia; Pacific Islands News Association (PINA); Devpolicy Blog, Australian National University. Searched in English for national AI strategy, AI agency or regulator and AI safety or testing institute (2024 to 2026); none found.",
+      "notes": "Cited foreign sources for the governance context: Standards Australia; Pacific Islands News Association (PINA); Devpolicy Blog, Australian National University. No national AI strategy, AI agency or regulator, or AI safety or testing institute was identified (2024 to 2026).",
       "region": {
         "id": "009",
         "name": "Oceania",
@@ -15215,7 +15215,7 @@
         "recheck-eap-pina-leaders-2026",
         "eap-pina-2026"
       ],
-      "notes": "Cited foreign sources for the governance context: UNDP Pacific Office; Standards Australia; Pacific Islands News Association (PINA). Searched in English for national AI strategy, AI agency or regulator and AI safety or testing institute (2024 to 2026); none found.",
+      "notes": "Cited foreign sources for the governance context: UNDP Pacific Office; Standards Australia; Pacific Islands News Association (PINA). No national AI strategy, AI agency or regulator, or AI safety or testing institute was identified (2024 to 2026).",
       "region": {
         "id": "009",
         "name": "Oceania",
@@ -15347,7 +15347,7 @@
         "recheck-eap-pina-leaders-2026",
         "eap-pina-2026"
       ],
-      "notes": "Indexed Tuvaluan text uses the English term artificial intelligence, but no national institute source emerged; this remains limited local-language coverage. Read the Finance Ministry-hosted National ICT Policy 2021 (https://finance.gov.tv/wp-content/uploads/2022/08/National-ICT-Policy-2021.pdf), sections 6.4.4 and 6.5, including \"ESTABLISH A TUVALU COMPUTER EMERGENCY RESPONSE TEAM (CERT)\". This is a cyber-response proposal, not a qualifying AI institute. The newer ICT Department PDF (https://ict.gov.tv/wp-content/uploads/2025/01/Tuvalu-National-ICT-Policy_final-y.pdf), its discovered 2024/11 version and https://ict.gov.tv/policies/ failed direct opening; one attempt to retrieve a text copy for the 2025 PDF and one for the policies page also failed. The older document is not treated as the latest policy. No qualifying institute, commitment, formal proposal or government study of that option identified.",
+      "notes": "The Finance Ministry-hosted National ICT Policy 2021 (https://finance.gov.tv/wp-content/uploads/2022/08/National-ICT-Policy-2021.pdf), sections 6.4.4 and 6.5, includes \"ESTABLISH A TUVALU COMPUTER EMERGENCY RESPONSE TEAM (CERT)\". This is a cyber-response proposal, not a qualifying AI institute. The newer ICT Department PDF (https://ict.gov.tv/wp-content/uploads/2025/01/Tuvalu-National-ICT-Policy_final-y.pdf) is not cited. The older document may not be the latest policy. No qualifying institute, commitment, formal proposal or government study of that option identified.",
       "kind": "state",
       "status_confidence": "low",
       "region": {
@@ -15590,7 +15590,7 @@
         "ws-mcit-ict-policy-2026",
         "ws-mcit-ict-policy-launch-2026"
       ],
-      "notes": "MCIT announced an AI-risk workshop with UNDP in November 2025 covering cyberattacks, fraud and misinformation. UNDP and Standards Australia report the digital-readiness and regional-programme context. No qualifying national evaluation body was identified in the bounded search; workshop activity does not establish one. The earlier search covered English terms for a national AI strategy, AI agency or regulator, and AI safety or testing institute in 2024-2026; other national languages were not comprehensively searched. The earlier ministry-homepage check found no AI policy and the UNDP Samoa AI page was blocked; the later ministry workshop page supplies the additional evidence described here.",
+      "notes": "MCIT announced an AI-risk workshop with UNDP in November 2025 covering cyberattacks, fraud and misinformation. UNDP and Standards Australia report the digital-readiness and regional-programme context. No qualifying national evaluation body was identified; workshop activity does not establish one.",
       "region": {
         "id": "009",
         "name": "Oceania",
@@ -15683,7 +15683,7 @@
         "ad-recheck2-ethics-code",
         "ad-recheck2-action-summit"
       ],
-      "notes": "Read the government ethical-code announcement and AI Action Summit/business-support announcement in Catalan. They describe responsible adoption, human rights, governance and digital cooperation, without a qualifying institute or an institute-specific study. Search results for university institutes were general research or foreign bodies. Previous broad-search source retained for provenance. Absence remains provisional.",
+      "notes": "The government ethical-code announcement and the AI Action Summit/business-support announcement, both in Catalan, describe responsible adoption, human rights, governance and digital cooperation, without a qualifying institute or an institute-specific study. Absence remains provisional.",
       "kind": "state",
       "status_confidence": "medium",
       "related_bodies": [
@@ -16172,7 +16172,7 @@
         "ba-recheck2-blum-proposal",
         "ba-recheck2-convention"
       ],
-      "notes": "Read Federation strategy measure 1.1.4 (PDF page 31), the Sarajevo ministry Blum feasibility-study announcement, the 23 May 2024 cantonal proposal cover decision and the national Council of Ministers ratification announcement. The Federation institute would research AI applications across sectors; Blum focuses on health, energy, education and manufacturing. Neither has a retrieved mandate to evaluate advanced models for their capabilities or behaviour risks, and both initiatives are subnational. The Council of Europe convention process is not an institute commitment. The Sarajevo government duplicate returned 502; the ministry version was readable. The 115-page Blum attachment yielded text only for the cover decision, so its remaining pages were not treated as read. Native-language search results were limited and included foreign institutes; no claim of exhaustive coverage. Previous broad-search source retained.",
+      "notes": "The sources are Federation strategy measure 1.1.4 (PDF page 31), the Sarajevo ministry Blum feasibility-study announcement, the 23 May 2024 cantonal proposal cover decision and the national Council of Ministers ratification announcement. The Federation institute would research AI applications across sectors; Blum focuses on health, energy, education and manufacturing. The cited material states for neither initiative a mandate to evaluate advanced models for their capabilities or behaviour risks, and both initiatives are subnational. The Council of Europe convention process is not an institute commitment. Only the cover decision of the 115-page Blum attachment is cited.",
       "kind": "state",
       "status_confidence": "low",
       "related_bodies": [
@@ -16281,7 +16281,7 @@
         "by-mpt-ai-forum",
         "negative-second-by-2026"
       ],
-      "notes": "UNDP describes support for AI regulation, standards and service quality in Belarus. The UNDP account says Belarus is developing a comprehensive AI regulatory framework. Searches covered indexed public English and Russian sources for a government-designated AI safety institute with a remit to evaluate advanced models.",
+      "notes": "UNDP describes support for AI regulation, standards and service quality in Belarus. The UNDP account says Belarus is developing a comprehensive AI regulatory framework.",
       "region": {
         "id": "150",
         "name": "Europe",
@@ -16383,7 +16383,7 @@
         "ge-imedi-digital-economy-2026",
         "ge-pmcg"
       ],
-      "notes": "The minister's statement was reported by Imedi (secondary) on 18 July 2026, from a meeting on global AI governance in Shanghai; no government release was found. A strategy or research centre would not count without a model-evaluation mandate. The earlier 2021 PMCG study is background only.",
+      "notes": "The minister's statement was reported by Imedi on 18 July 2026, from a meeting on global AI governance in Shanghai; no government release was found. A strategy or research centre would not count without a model-evaluation mandate. The earlier 2021 PMCG study is background only.",
       "region": {
         "id": "142",
         "name": "Asia",
@@ -16532,7 +16532,7 @@
         "kg-24kg-ai-ethics",
         "kg-24kg-ai-risk"
       ],
-      "notes": "Sources are press reports (24.kg) of ministry statements and draft resolutions; the government texts were not opened. The draft rules would require ethics assessment for government bodies and high-risk systems through self-assessment.",
+      "notes": "Sources are press reports (24.kg) of ministry statements and draft resolutions; the government texts are not cited. The draft rules would require ethics assessment for government bodies and high-risk systems through self-assessment.",
       "region": {
         "id": "142",
         "name": "Asia",
@@ -16750,7 +16750,7 @@
         "kz-harvard-hsil-2026",
         "kz-maidd-ai-law-in-force-2026"
       ],
-      "notes": "kaisi.kz uses the name 'Kazakhstan AI Safety Institute' and describes research on the safety of advanced models; no national government designation was found. The AI Law was signed in November 2025, entered into force on 18 January 2026 and provides for audits of AI systems by independent auditors.\n\nThe ministry's briefing of 14 October 2026 distinguishes its own rule-making and coordination from audits carried out by independent specialists and organisations. Searches in Kazakh, Russian and English found no government designation of KAISI, and whether it is a private non-profit could not be confirmed.\n\nThe KazNIC registry record of 21 October 2026 showed KAISI's domain on hold, its registration having expired on 1 October 2026. This does not establish whether KAISI still operates.",
+      "notes": "kaisi.kz uses the name 'Kazakhstan AI Safety Institute' and describes research on the safety of advanced models; no national government designation was found. The AI Law was signed in November 2025, entered into force on 18 January 2026 and provides for audits of AI systems by independent auditors.\n\nThe ministry's briefing of 14 October 2026 distinguishes its own rule-making and coordination from audits carried out by independent specialists and organisations. No government designation of KAISI was found, and whether it is a private non-profit is unconfirmed.\n\nThe KazNIC registry entry of 21 October 2026 showed KAISI's domain on hold, its registration having expired on 1 October 2026. This does not establish whether KAISI still operates.",
       "region": {
         "id": "142",
         "name": "Asia",
@@ -16784,7 +16784,7 @@
         "name": "Kazakhstan AI Safety Institute (KAISI)",
         "stage": "exists",
         "gap": "designation",
-        "note": "The retained website archive presents KAISI as an institute researching advanced-AI capabilities and behaviour and testing risk mitigations. No government assignment was identified. Existence and function are self-described; the live home and about pages could not be reverified. Harvard's Health Systems Innovation Lab lists the Kazakhstan AI Safety Institute as the Astana hub of its 2026 hackathon, scheduled for 10 and 11 April 2026. Whether KAISI still operates after its domain registration expired on 1 October 2026 is unconfirmed.",
+        "note": "The website archive presents KAISI as an institute researching advanced-AI capabilities and behaviour and testing risk mitigations. No government assignment was identified. Existence and function are self-described. Harvard's Health Systems Innovation Lab lists the Kazakhstan AI Safety Institute as the Astana hub of its 2026 hackathon, scheduled for 10 and 11 April 2026. Whether KAISI still operates after its domain registration expired on 1 October 2026 is unconfirmed.",
         "source_ids": [
           "kz-kaisi",
           "kz-harvard-hsil-2026",
@@ -16900,7 +16900,7 @@
         "mc-gouv-numerique",
         "mc-recheck2-data-programme"
       ],
-      "notes": "The official text read is the January 2025 recruitment notice for the head of the government's Data Programme. Searches in French and English found no institute, and no commitment, proposal or study for one.",
+      "notes": "The official text cited is the January 2025 recruitment notice for the head of the government's Data Programme. No institute, and no commitment, proposal or study for one, was identified.",
       "kind": "state",
       "status_confidence": "medium",
       "related_bodies": [
@@ -17037,7 +17037,7 @@
         "un-m49",
         "wikidata-jurisdiction-identifiers"
       ],
-      "notes": "The government began preparing an AI bill in May 2026 covering AI development, use and supervision. The retrieved document concerns draft legislation. Searches covered indexed public English and Romanian sources for a government-designated AI safety institute with a remit to evaluate advanced models."
+      "notes": "The government began preparing an AI bill in May 2026 covering AI development, use and supervision."
     },
     {
       "id": "ME",
@@ -17101,7 +17101,7 @@
         "negative-second-me-2026",
         "me-undp-aila-2025"
       ],
-      "notes": "Only the earlier report's landing page, introduction and summary were read, not its full text.\n\nA government working-group meeting on 27 May 2026 continued work on the national AI strategy for 2026-2030 and domestic AI capacity. Searches covered indexed public English and Montenegrin sources for a government-designated AI safety institute with a remit to evaluate advanced models.",
+      "notes": "Only the earlier report's landing page, introduction and summary are cited, not its full text.\n\nA government working-group meeting on 27 May 2026 continued work on the national AI strategy for 2026-2030 and domestic AI capacity.",
       "region": {
         "id": "150",
         "name": "Europe",
@@ -17192,7 +17192,7 @@
         "mk-dzr-ai-audit",
         "negative-second-mk-2026"
       ],
-      "notes": "The Audit Office's media release was read; the full audit report was not opened.\n\nA 2026 ministry account describes preparation of a national AI strategy. Adoption was not established by that account. Searches covered indexed public English and Macedonian sources for a government-designated AI safety institute with a remit to evaluate advanced models.",
+      "notes": "The Audit Office's media release is cited; the full audit report is not.\n\nA 2026 ministry account describes preparation of a national AI strategy. Adoption was not established by that account.",
       "region": {
         "id": "150",
         "name": "Europe",
@@ -17817,7 +17817,7 @@
         "r4-tm-ai-legal-framework",
         "tm-gov-2026-10-16-ai-code"
       ],
-      "notes": "Read the State Radio Frequency Service March announcement in Turkmen, the Turkmengaz June account of the minister's speech, TurkmenTelecom's March strategy-workshop report, the UNDP May workshop announcement in English, and Russian official accounts of January AI legal-framework proposals and the February digital-economy programme. The ministerial centre announcement concerns research, professional training and sectoral AI pilots. Neither the centre nor the draft-strategy workshop specifies evaluation of advanced general-purpose models for their capabilities or behaviour risks; a general AI strategy study is not exploration of an AISI. The draft strategy itself was not retrieved. Previous broad-search source retained. A domestic transport-enterprise republication repeats workshop reporting; the substantive ministry-role account is UNDP's. An official report of 16 October 2026 says Turkmenistan proposed an international code for the peaceful use of AI in international relations and diplomacy; it is a diplomatic proposal, not a national law, strategy or institute.",
+      "notes": "The sources are the State Radio Frequency Service March announcement in Turkmen, the Turkmengaz June account of the minister's speech, TurkmenTelecom's March strategy-workshop report, the UNDP May workshop announcement in English, and Russian official accounts of January AI legal-framework proposals and the February digital-economy programme. The ministerial centre announcement concerns research, professional training and sectoral AI pilots. Neither the centre nor the draft-strategy workshop specifies evaluation of advanced general-purpose models for their capabilities or behaviour risks; a general AI strategy study is not exploration of an AISI. The draft strategy itself is not cited. A domestic transport-enterprise republication repeats workshop reporting; the substantive ministry-role account is UNDP's. An official report of 16 October 2026 says Turkmenistan proposed an international code for the peaceful use of AI in international relations and diplomacy; it is a diplomatic proposal, not a national law, strategy or institute.",
       "kind": "state",
       "status_confidence": "medium",
       "related_bodies": [
@@ -18073,7 +18073,7 @@
         "tr-r6-yze-en",
         "tr-r6-parliament-inquiry"
       ],
-      "notes": "Actions 4 and 16 were re-read in the ministry plan's Alomaliye-hosted copy, at PDF pages 25 and 35 (printed pages 16 and 26). Action 16 strengthens safety-evaluation capacity within TÜBİTAK BİLGEM AI Institute, covering test methods, tools and guides for security, performance, robustness, bias, explainability, data protection and cyber resistance. It separately requires high-impact systems to be evaluated against these criteria before deployment and major updates, without naming the evaluator in that sentence. Action 4 defines high-impact systems through sensitive uses such as health, education, employment, credit, biometrics and policing. This supports deployment assurance but does not resolve a national remit to evaluate general-purpose or frontier models for capabilities or behaviour risks. The institute's English website describes core technology development and links between research and industry. The March 2026 parliamentary inquiry report recommends a broad AI governance authority (19), independent audits (42) and pre-use tests of models and systems for national-security risks, especially in critical infrastructure (47). Recommendation 47 includes misuse scenarios and cyber vulnerabilities, but names no institute. The final audit reviewed all 100 recommendations, at printed pages 768–783, and found no proposal for a qualifying institute to evaluate advanced models. The formation account at printed pages 24 and 26 attributes creation and member selection to Parliament. The background chapters were not read in full. Turkish and English searches did not identify a later qualifying designation. A fresh request for the ministry-hosted plan returned Request Rejected, and one attempt to retrieve a text copy failed. The previously preserved official PDF remains a separate historical retrieval; the substantive third-party copy was used and did not compare its bytes with the official snapshot. The earlier review of the summit announcement, Gazette circular metadata and CMS explanation remains part of the source history; those records do not resolve the technical remit.",
+      "notes": "Actions 4 and 16 appear in the ministry plan's Alomaliye-hosted copy, at PDF pages 25 and 35 (printed pages 16 and 26). Action 16 strengthens safety-evaluation capacity within TÜBİTAK BİLGEM AI Institute, covering test methods, tools and guides for security, performance, robustness, bias, explainability, data protection and cyber resistance. It separately requires high-impact systems to be evaluated against these criteria before deployment and major updates, without naming the evaluator in that sentence. Action 4 defines high-impact systems through sensitive uses such as health, education, employment, credit, biometrics and policing. This supports deployment assurance but does not resolve a national remit to evaluate general-purpose or frontier models for capabilities or behaviour risks. The institute's English website describes core technology development and links between research and industry. The March 2026 parliamentary inquiry report recommends a broad AI governance authority (19), independent audits (42) and pre-use tests of models and systems for national-security risks, especially in critical infrastructure (47). Recommendation 47 includes misuse scenarios and cyber vulnerabilities, but names no institute. None of the report's 100 recommendations, at printed pages 768–783, proposes a qualifying institute to evaluate advanced models. The formation account at printed pages 24 and 26 attributes creation and member selection to Parliament. No later qualifying designation was identified. The text of the plan is taken from the Alomaliye-hosted copy, not the ministry's own file. The summit announcement, Gazette circular metadata and CMS explanation do not resolve the technical remit.",
       "status_confidence": "medium",
       "region": {
         "id": "142",
@@ -18461,7 +18461,7 @@
           "id": "related_bodies-09c6de52a48b5410bc792b26f877ff70"
         }
       ],
-      "notes": "Thin evidence: only a 2024 local news report was opened (secondary); no government page on AI was found or readable. A secondary summary seen in search results said a legislative framework is being developed; this was not confirmed from a primary source. The CTU report (July 2026, Table 3.3) lists no national AI strategy and a completed UNESCO readiness assessment.",
+      "notes": "Thin evidence: besides the CTU report, the only source is a 2024 local news report; no government page on AI was found. The CTU report (July 2026, Table 3.3) lists no national AI strategy and a completed UNESCO readiness assessment.",
       "next_check": {
         "date": "2027-04-16",
         "reason": "Check whether the UNESCO readiness assessment has produced a policy or draft law."
@@ -18559,7 +18559,7 @@
         "negative-second-ar-2026",
         "ar-cronica-proyecto"
       ],
-      "notes": "The bill text was not read directly; the earlier bill account is secondary.\n\nSIGEN issued an AI controls guide for public-sector internal oversight. Searches covered indexed public English and Spanish sources for a government-designated AI safety institute with a remit to evaluate advanced models.",
+      "notes": "SIGEN issued an AI controls guide for public-sector internal oversight.",
       "region": {
         "id": "019",
         "name": "Americas",
@@ -19032,7 +19032,7 @@
           "id": "related_bodies-0096657a9da1527ba4ad1680d2b21c09"
         }
       ],
-      "notes": "PBIA action 51 was read in Portuguese and in the official English version. Both describe research on risks, safety, transparency and reliability and support for systems audits and evaluation. This is a government centre commitment, but it does not settle the criterion of evaluating advanced models. The full CEBRI and ITS Rio AISO report describes an exploratory design to stimulate debate; no government appointment or adoption was found. The current Chamber record still shows PL 2338/2023 awaiting the special-committee rapporteur. The government's separate PL 6237/2025, submitted on 8 December 2025 and joined to that bill by order of 19 March 2026, was also read: it would provide for regulatory coordination, ANPD and sectoral-authority duties, and advisory committees. Article 8(X) concerns compliance audits, while article 8(XVIII) would let sectoral authorities and ANPD designate marketed general-purpose models and applications as materially relevant. Article 3(I) would permit support for infrastructure to assess model and application safety. These regulatory and enabling powers do not themselves designate a national institute to evaluate advanced models. ANPD's 19 August 2026 sandbox methodology describes testing transparency, explainability and personal-data protection in participant solutions. The reported August implementation of the PBIA centre remains unresolved because the Agência Gov source still returns an election-period unavailability notice, including through the single attempt to retrieve a text copy. The prior August implementation and Paris-summit sources remain cited for evidence history, not as new verification.\n\nOn 4 November 2026 the Chamber of Deputies' news agency reported a committee hearing on a deputy's bill, PL 5960/2025, which would create Insoed, a network of public and private laboratories to test, certify and create technical standards for AI and digital infrastructure. It is a parliamentary bill, not the government's own proposal.",
+      "notes": "PBIA action 51, in Portuguese and in the official English version, describes research on risks, safety, transparency and reliability and support for systems audits and evaluation. This is a government centre commitment, but it does not settle the criterion of evaluating advanced models. The full CEBRI and ITS Rio AISO report describes an exploratory design to stimulate debate; no government appointment or adoption was found. The Chamber's current entry still shows PL 2338/2023 awaiting the special-committee rapporteur. The government's separate PL 6237/2025, submitted on 8 December 2025 and joined to that bill by order of 19 March 2026, would provide for regulatory coordination, ANPD and sectoral-authority duties, and advisory committees. Article 8(X) concerns compliance audits, while article 8(XVIII) would let sectoral authorities and ANPD designate marketed general-purpose models and applications as materially relevant. Article 3(I) would permit support for infrastructure to assess model and application safety. These regulatory and enabling powers do not themselves designate a national institute to evaluate advanced models. ANPD's 19 August 2026 sandbox methodology describes testing transparency, explainability and personal-data protection in participant solutions. The reported August implementation of the PBIA centre is not confirmed.\n\nOn 4 November 2026 the Chamber of Deputies' news agency reported a committee hearing on a deputy's bill, PL 5960/2025, which would create Insoed, a network of public and private laboratories to test, certify and create technical standards for AI and digital infrastructure. It is a parliamentary bill, not the government's own proposal.",
       "next_check": {
         "date": "2027-01-15",
         "reason": "Retrieve an accessible primary act for the reported PBIA centre launch and clarify duties concerning advanced models; check PL 2338/2023 and government bill 6237/2025 for later institutional acts."
@@ -19167,7 +19167,7 @@
           "id": "related_bodies-5b58b0a5f3bd5c0aba3596f1751f361f"
         }
       ],
-      "notes": "Based on the government's Speech from the Throne (primary) and three press reports of statements by ministers and a parliamentary secretary (secondary). The National AI Commission is recorded from the government's Speech from the Throne. An earlier search summary also referred to a planned 'Artificial Intelligence Authority', which no source opened mentioned, so it is not recorded as fact. A press report of 19 June 2025 quotes the parliamentary secretary in the Ministry of Economic Affairs telling the House of Assembly that the government was formulating a white paper on AI policy for the Cabinet's consideration.",
+      "notes": "Based on the government's Speech from the Throne and three press reports of statements by ministers and a parliamentary secretary. The National AI Commission is taken from the government's Speech from the Throne. A press report of 19 June 2025 quotes the parliamentary secretary in the Ministry of Economic Affairs telling the House of Assembly that the government was formulating a white paper on AI policy for the Cabinet's consideration.",
       "next_check": {
         "date": "2027-01-16",
         "reason": "Check whether an AI bill or authority has been published; reassess as exploring or proposed if a draft names a testing or evaluation body."
@@ -19518,7 +19518,7 @@
           "id": "related_bodies-fc81d633d7fd5f7eb6e8ec2a84a6c585"
         }
       ],
-      "notes": "The national AI policy CONPES 4144 was approved on 14 February 2025.\n\nMinTIC published AI information-security and privacy guidelines aligned with CONPES 4144/2025 for public entities. Enactment of the July 2026 AI bill was not verified in the retrieved sources. The guidelines set out technical, organisational and regulatory guidance. Searches covered indexed public English and Spanish sources for a government-designated AI safety institute with a remit to evaluate advanced models.",
+      "notes": "The national AI policy CONPES 4144 was approved on 14 February 2025.\n\nMinTIC published AI information-security and privacy guidelines aligned with CONPES 4144/2025 for public entities. Enactment of the July 2026 AI bill is not confirmed. The guidelines set out technical, organisational and regulatory guidance.",
       "region": {
         "id": "019",
         "name": "Americas",
@@ -19620,7 +19620,7 @@
           "id": "related_bodies-da4acbd2f5035fb6bdc49655341a1016"
         }
       ],
-      "notes": "Neither the full strategy nor the bill text was read directly.\n\nMICITT announced the National AI Strategy 2024-2027, covering responsible adoption, capacity and ethical governance. Searches covered indexed public English and Spanish sources for a government-designated AI safety institute with a remit to evaluate advanced models.",
+      "notes": "Neither the full strategy nor the bill text is cited.\n\nMICITT announced the National AI Strategy 2024-2027, covering responsible adoption, capacity and ethical governance.",
       "region": {
         "id": "019",
         "name": "Americas",
@@ -19715,7 +19715,7 @@
           "id": "related_bodies-fa20496892ce5789921eef0f7d4a91d9"
         }
       ],
-      "notes": "Cited foreign sources for the governance context: OECD.AI Policy Navigator; UNESCO. The Ministry of Communications pages returned HTTP 403, so the strategy text was not read. OECD.AI describes general strategy oversight, including impact evaluation, AI-risk management and implementation supervision. A reported 22-member AI consortium was seen only in search results.\n\nUNESCO's completed AI readiness assessment recommends multisector governance structures and legal updates. The recommended governance structures include international participation. Searches covered indexed public English and Spanish sources for a government-designated AI safety institute with a remit to evaluate advanced models.",
+      "notes": "Cited foreign sources for the governance context: OECD.AI Policy Navigator; UNESCO. The strategy text is not cited. OECD.AI describes general strategy oversight, including impact evaluation, AI-risk management and implementation supervision.\n\nUNESCO's completed AI readiness assessment recommends multisector governance structures and legal updates. The recommended governance structures include international participation.",
       "next_check": {
         "date": "2027-04-16",
         "reason": "Retry the Ministry of Communications pages or the Gaceta Oficial for the strategy text."
@@ -19837,7 +19837,7 @@
         "dm-recheck2-cyber-training",
         "dm-recheck2-aila"
       ],
-      "notes": "Individual recheck conducted 17 October 2026. The earlier limited Creole probe returned irrelevant Haitian/Dominican Republic material; it was not a fluent Dominican Kwéyòl search. Read the government CARDTP homepage, components and strategy catalogue, CARICOM IMPACS training report and Q95FM readiness report individually. The CARICOM programme includes \"the safe, responsible use of AI\"; Q95FM reports readiness rather than an AISI-option review. Avoided conflating Dominica with the Dominican Republic. No direct government/UNDP AILA launch source found; the catalogue is not a reading of the complete digital strategy. Existing regional citations retained as background only. No qualifying start of exploration, because the reported assessment concerns general AI readiness.",
+      "notes": "The sources are the government CARDTP homepage, components and strategy catalogue, the CARICOM IMPACS training report and the Q95FM readiness report. The CARICOM programme includes \"the safe, responsible use of AI\"; Q95FM reports readiness rather than an AISI-option review. No direct government or UNDP AILA launch source was found; the catalogue is not the complete digital strategy. Existing regional citations are background only. No qualifying start of exploration, because the reported assessment concerns general AI readiness.",
       "next_check": {
         "date": "2027-01-31",
         "reason": "Check AILA findings and any national AI policy or evaluation-body proposal."
@@ -19966,7 +19966,7 @@
           "id": "related_bodies-47913df4f2f05f2792deee46d62b1b89"
         }
       ],
-      "notes": "The strategy PDF (primary) was read in text form. Its Objective 1.2.2 envisages a national committee to evaluate and promote regulatory sandboxes and decide the best route to regulate AI; this concerns regulation, not model evaluation. A press report seen in search results (January 2026) said about eight AI bills were pending in Congress; not opened. The Senate reported on 15 Sep 2026 that its Higher Education, Science and Technology Commission agreed to merge two bills (ethical and safe use of AI, from Senator Alexis Victoria Yeb, and public-policy guidelines for AI, from Senator Cristobal Castillo) into one. NVIDIA cooperation on an AI excellence centre and 'AI factory' was reported in search results (a presidency page) but not read.",
+      "notes": "The strategy PDF's Objective 1.2.2 envisages a national committee to evaluate and promote regulatory sandboxes and decide the best route to regulate AI; this concerns regulation, not model evaluation. The Senate reported on 15 Sep 2026 that its Higher Education, Science and Technology Commission agreed to merge two bills (ethical and safe use of AI, from Senator Alexis Victoria Yeb, and public-policy guidelines for AI, from Senator Cristobal Castillo) into one.",
       "next_check": {
         "date": "2027-04-16",
         "reason": "Check progress of the merged Senate AI bill (ethical and safe use of AI, merged with the AI public-policy guidelines bill) and whether it creates an AI authority."
@@ -20072,7 +20072,7 @@
         "ec-mintel-strategy-launch-2026",
         "ec-an-ia-archive-report-2026"
       ],
-      "notes": "The telecommunications ministry issued a national AI strategy by a ministerial agreement dated 22 December 2025, published in the official gazette on 19 January 2026, and presented it on 10 March 2026. The Assembly committee's report on the archived bill describes a governance system of the telecommunications ministry as lead body, a supervisory authority whose function would fall to the data protection superintendency (SPDP), and a national ethics and algorithmic governance council; the bill text was not read directly.\n\nThe National Assembly confirms that the comprehensive AI bill was archived on 15 September 2026. Searches covered indexed public English and Spanish sources for a government-designated AI safety institute with a remit to evaluate advanced models. The Assembly's 30 September report says a resolution directed the Education Committee to begin considering the bill admitted on 28 September and allowed it to combine related proposals.",
+      "notes": "The telecommunications ministry issued a national AI strategy by a ministerial agreement dated 22 December 2025, published in the official gazette on 19 January 2026, and presented it on 10 March 2026. The Assembly committee's report on the archived bill describes a governance system of the telecommunications ministry as lead body, a supervisory authority whose function would fall to the data protection superintendency (SPDP), and a national ethics and algorithmic governance council; the bill text itself is not cited.\n\nThe National Assembly confirms that the comprehensive AI bill was archived on 15 September 2026. The Assembly's 30 September report says a resolution directed the Education Committee to begin considering the bill admitted on 28 September and allowed it to combine related proposals.",
       "region": {
         "id": "019",
         "name": "Americas",
@@ -20295,7 +20295,7 @@
       "related_bodies": [
         {
           "name": "Comision Presidencial de Gobierno Abierto y Electronico (GAE)",
-          "role": "GAE's own account describes a multisector AI-policy dialogue with UNDP support and UNDP's presentation of the AI Landscape Assessment; no mandate to evaluate advanced models was identified in the retrieved material.",
+          "role": "GAE's own account describes a multisector AI-policy dialogue with UNDP support and UNDP's presentation of the AI Landscape Assessment; no mandate to evaluate advanced models was identified in the material.",
           "counts_as_aisi": false,
           "source_ids": [
             "gt-undp-aila-primary-proposal",
@@ -20312,7 +20312,7 @@
           "id": "related_bodies-f9499c734ce859488fc0183a326320e4"
         }
       ],
-      "notes": "The UN page (secondary) says regulation and governance are weak and a national strategy is to be co-created in 2026. A press report seen in search results gave a timetable (executive strategy in late November or December 2026; national policy in the first quarter of 2027, lead institution not decided); this is unverified and was not opened.",
+      "notes": "The UN page says regulation and governance are weak and a national strategy is to be co-created in 2026.",
       "next_check": {
         "date": "2027-02-16",
         "reason": "Check whether the government AI strategy has been published."
@@ -20711,7 +20711,7 @@
           "id": "related_bodies-5050b28552095b0080e2a0499d002e09"
         }
       ],
-      "notes": "Thin evidence. Searches in French and English found a Haitian education-ministry AI policy claim and a 2024-2026 digital roadmap only on LinkedIn and an unofficial report site; neither was relied on. The IDB project page (HA-T1339) returned HTTP 403. The central bank's July 2026 article (BRH) says the summit was organised with the finance ministry, UNDP and Group Croissance. CONATEL's July 2026 news item says Haiti's WSIS delegation promoted AI adoption and that CONATEL will act as regulator of an inclusive digital environment; it does not announce an AI strategy or evaluation body.",
+      "notes": "Thin evidence. A Haitian education-ministry AI policy claim and a 2024-2026 digital roadmap are sourced only to LinkedIn and an unofficial report site; neither is relied on. The central bank's July 2026 article (BRH) says the summit was organised with the finance ministry, UNDP and Group Croissance. CONATEL's July 2026 news item says Haiti's WSIS delegation promoted AI adoption and that CONATEL will act as regulator of an inclusive digital environment; it does not announce an AI strategy or evaluation body.",
       "next_check": {
         "date": "2027-04-16",
         "reason": "Look for a government AI or digital strategy document."
@@ -20837,7 +20837,7 @@
           "id": "related_bodies-db33754f4f9752359987e5af5703a161"
         }
       ],
-      "notes": "Both sources are government (primary). The task force of 23 members, chaired by Christopher Reckord, was convened on 19 February 2026. No regulator or safety institute is named; the Jamaica ICT Authority and the Management Institute for National Development were mentioned only in training and partner roles. The minister said the government would build on the task force's earlier work, including a UNESCO AI readiness assessment completed in 2025.",
+      "notes": "Both sources are government sources. The task force of 23 members, chaired by Christopher Reckord, was convened on 19 February 2026. No regulator or safety institute is named; the Jamaica ICT Authority and the Management Institute for National Development were mentioned only in training and partner roles. The minister said the government would build on the task force's earlier work, including a UNESCO AI readiness assessment completed in 2025.",
       "next_check": {
         "date": "2026-12-15",
         "reason": "Check whether the draft AI policy was published in November and whether it proposes a regulator or testing body."
@@ -20941,7 +20941,7 @@
         "kn-sknis-hanley-2026",
         "recheck-lac-ctu-caitf-2026"
       ],
-      "notes": "Thin evidence. An SKNIS report published on 27 Sep 2026 and datelined United Nations, 25 Sep, says the acting prime minister said that the country is advancing a whole-of-government technology strategy and supports regional cooperation through the Caribbean AI Task Force (SKNIS). The CTU report (July 2026) lists 'None reported' for a national AI strategy. A legal guide (Lex Mundi, updated September 2025) was reported in search results as saying no AI-specific law or regulator exists, but it was not read.",
+      "notes": "Thin evidence. An SKNIS report published on 27 Sep 2026 and datelined United Nations, 25 Sep, says the acting prime minister said that the country is advancing a whole-of-government technology strategy and supports regional cooperation through the Caribbean AI Task Force (SKNIS). The CTU report (July 2026) lists 'None reported' for a national AI strategy.",
       "next_check": {
         "date": "2027-04-16",
         "reason": "Look for a government source on AI or a national digital strategy."
@@ -21286,7 +21286,7 @@
       "related_bodies": [
         {
           "name": "Agencia de Transformación Digital y Telecomunicaciones (ATDT)",
-          "role": "The agency's substantive AI page describes training, public-service AI applications and national supercomputing plans. The reviewed page does not establish a national institute to evaluate advanced models. The saved rendered copy was reread; fresh access failed.",
+          "role": "The agency's substantive AI page describes training, public-service AI applications and national supercomputing plans. The page does not establish a national institute to evaluate advanced models.",
           "counts_as_aisi": false,
           "source_ids": [
             "mx-atdt-plan"
@@ -21307,7 +21307,7 @@
           "id": "related_bodies-c7cf8bc2b99c5ef19f9692035a964986"
         }
       ],
-      "notes": "The parliamentary bill, sponsored by deputies from MORENA and the Green Ecologist Party, was presented on 30 April 2025, as confirmed by the official legislative follow-up and the Gaceta date in the bill copy held by the Legislative Information System (SIL). No executive sponsorship was established; a parliamentary initiative alone is not the government's own formal proposal under this dataset's rule. This record now uses the primary presentation date, 30 April 2025. The July 2026 date in the secondary lead does not establish this bill's presentation date. Articles 21-23 provide for a technical audit platform, including model and system evaluation, rights-focused metrics and tools for detecting systemic risks. This is relevant model evaluation, but the reviewed text does not establish a national remit covering capabilities or behaviour risks of advanced models. The retrieved SIL record lists the bill as pending in committees of origin; it does not show enactment. Spanish and English searches did not find a later qualifying act. The saved substantive ATDT page describes AI training, public-service applications and supercomputing; the fresh page and one attempt to retrieve a text copy failed. Some later government announcements were also inaccessible, so confidence stays low. The plan's full PDF was not read, and other general AI bills were not individually rechecked.",
+      "notes": "The parliamentary bill, sponsored by deputies from MORENA and the Green Ecologist Party, was presented on 30 April 2025, as confirmed by the official legislative follow-up and the Gaceta date in the bill copy held by the Legislative Information System (SIL). No executive sponsorship was established; a parliamentary initiative alone is not the government's own formal proposal under the definition used here. Articles 21-23 provide for a technical audit platform, including model and system evaluation, rights-focused metrics and tools for detecting systemic risks. This is relevant model evaluation, but the text does not establish a national remit covering capabilities or behaviour risks of advanced models. The SIL entry lists the bill as pending in committees of origin; it does not show enactment. No later qualifying act was found. The ATDT page describes AI training, public-service applications and supercomputing. Confidence stays low.",
       "region": {
         "id": "019",
         "name": "Americas",
@@ -35131,7 +35131,7 @@
             "named_as": "Taskforce"
           }
         ],
-        "notes": "Event dates are the model's public release date in Epoch AI's data unless the source dates the access itself; for every event except Gemini 4 Argon the sources state that the access came before release, so the access took place on or before that date. The Epoch AI models cited for the leading-developer test were released at least a month before each such date. Not counted: Kimi K3 (Moonshot, July 2026), as the access route is not stated; the Llama 3.1-405B network pilot (October to November 2024), as its weights are public. The developer agreements are the commitments of Anthropic, Google DeepMind and OpenAI to give the institute's predecessor 'deep model access', announced in 2023. The institute says it has independently evaluated more than 55 models before release, working with industry; the post names no models, so they are not counted as access events. Gemini 4 Argon is dated 13 October 2026, Epoch AI's release date; Google announced it on 30 September 2026, when it was rolling out to a set of trusted cyber defenders through Google's Fairwind Program, with an initial cohort of cyber defenders and trusted testers, and release to developers, enterprises and consumers, starting with paid API customers and Google AI Ultra subscribers, was to follow. The sources do not date the institute's access. A written answer of 2 November 2026 says all the institute's current collaboration agreements are with developers based in the UK and the US; one of 6 November says its evaluations are governed by agreements with the developers and their results are not typically published. A House of Commons committee report of 18 November 2026 says the institute has no guaranteed statutory right of access to models and that access before release is voluntary; it recommends a statutory AI regulator separate from the institute. The institute's Director wrote to a House of Commons committee on 15 September 2026 that Anthropic had made clear, when it released Mythos 5.1, that no organisation outside the US had access to the model. Anthropic's letter of 22 October 2026 to a House of Commons committee says that, while the US government considered a new framework for pre-deployment testing and access, it could not give the institute access to Mythos 5.1 without safeguards before deployment and offered access with safeguards; it says it has since been able to give the institute access without safeguards to its latest models before deployment. Anthropic's witness told the committee on 13 October 2026 that the institute decided not to use the restricted access and has access to the model now. GPT-6.2 Astra is dated 10 November 2026, the first day of the institute's evaluation of a pre-deployment version from 10 to 13 November that its Zero Energy report describes; OpenAI released the model on 17 November 2026. Claude Mythos 5.2 is dated 9 November 2026, the date of Anthropic's announcement, as Epoch AI's data read for this check did not yet list it.",
+        "notes": "Event dates are the model's public release date in Epoch AI's data unless the source dates the access itself; for every event except Gemini 4 Argon the sources state that the access came before release, so the access took place on or before that date. The Epoch AI models cited for the leading-developer test were released at least a month before each such date. Not counted: Kimi K3 (Moonshot, July 2026), as the access route is not stated; the Llama 3.1-405B network pilot (October to November 2024), as its weights are public. The developer agreements are the commitments of Anthropic, Google DeepMind and OpenAI to give the institute's predecessor 'deep model access', announced in 2023. The institute says it has independently evaluated more than 55 models before release, working with industry; the post names no models, so they are not counted as access events. Gemini 4 Argon is dated 13 October 2026, Epoch AI's release date; Google announced it on 30 September 2026, when it was rolling out to a set of trusted cyber defenders through Google's Fairwind Program, with an initial cohort of cyber defenders and trusted testers, and release to developers, enterprises and consumers, starting with paid API customers and Google AI Ultra subscribers, was to follow. The sources do not date the institute's access. A written answer of 2 November 2026 says all the institute's current collaboration agreements are with developers based in the UK and the US; one of 6 November says its evaluations are governed by agreements with the developers and their results are not typically published. A House of Commons committee report of 18 November 2026 says the institute has no guaranteed statutory right of access to models and that access before release is voluntary; it recommends a statutory AI regulator separate from the institute. The institute's Director wrote to a House of Commons committee on 15 September 2026 that Anthropic had made clear, when it released Mythos 5.1, that no organisation outside the US had access to the model. Anthropic's letter of 22 October 2026 to a House of Commons committee says that, while the US government considered a new framework for pre-deployment testing and access, it could not give the institute access to Mythos 5.1 without safeguards before deployment and offered access with safeguards; it says it has since been able to give the institute access without safeguards to its latest models before deployment. Anthropic's witness told the committee on 13 October 2026 that the institute decided not to use the restricted access and has access to the model now. GPT-6.2 Astra is dated 10 November 2026, the first day of the institute's evaluation of a pre-deployment version from 10 to 13 November that its Zero Energy report describes; OpenAI released the model on 17 November 2026. Claude Mythos 5.2 is dated 9 November 2026, the date of Anthropic's announcement, as Epoch AI's data did not yet list it.",
         "source_ids": [
           "depth-us-kimi",
           "sg-pilot-2024",
@@ -41315,7 +41315,7 @@
         ]
       },
       "model_access": {
-        "notes": "No access event, legal power or agreement providing for access to, or evaluation of, the models of a developer that has a model in Epoch AI's frontier set was found. Under the Cohere MOU of June 2025 'Cohere will collaborate with the Canadian AI Safety Institute'; no access term was retrieved, and Cohere has no model in Epoch AI's frontier set. No statute gives the institute access powers.",
+        "notes": "No access event, legal power or agreement providing for access to, or evaluation of, the models of a developer that has a model in Epoch AI's frontier set was found. Under the Cohere MOU of June 2025 'Cohere will collaborate with the Canadian AI Safety Institute'; no access term is cited, and Cohere has no model in Epoch AI's frontier set. No statute gives the institute access powers.",
         "source_ids": [
           "gb-ca-joint-statement-2025",
           "epoch-frontier-models"
@@ -41512,7 +41512,7 @@
           "funding_source": "national_government",
           "annual_amount": 380000000,
           "annual_basis_code": "other",
-          "annual_basis": "Nominal FY2024 supplementary amount. This is one-off supplementary funding attributed to that fiscal year, not a recurring allocation or expenditure in that year; no annual disbursement profile was retrieved.",
+          "annual_basis": "Nominal FY2024 supplementary amount. This is one-off supplementary funding attributed to that fiscal year, not a recurring allocation or expenditure in that year; no annual disbursement profile is cited.",
           "id": "funding-8f4ea7ceaf9d5be69600d6df1c6fa215",
           "coverage": "whole_institute",
           "notes": "The Cabinet Office's comparison of institutes lists this amount as the institute's budget. On 23 January 2025 the governing board of the Cabinet Office's BRIDGE programme allocated it to a METI project on surveying, analysing and disseminating AI safety work, which runs from FY2024 to FY2025. The money passes from the Cabinet Office through METI to IPA, which hosts the institute, as an operating grant.",
@@ -41544,7 +41544,7 @@
           "funding_source": "national_government",
           "annual_amount": 8800000000,
           "annual_basis_code": "other",
-          "annual_basis": "Nominal FY2025 supplementary amount. This is one-off supplementary funding attributed to that fiscal year, not a recurring allocation or expenditure in that year; no annual disbursement profile was retrieved.",
+          "annual_basis": "Nominal FY2025 supplementary amount. This is one-off supplementary funding attributed to that fiscal year, not a recurring allocation or expenditure in that year; no annual disbursement profile is cited.",
           "id": "funding-7d0b36a48cc65315865a6d6ec83ddeb6",
           "coverage": "whole_institute",
           "notes": "The Cabinet Office assigns the whole JPY 8.8bn to strengthening the institute and calls it the institute's activity budget, so it is treated as the institute's own funding. The parts identified are two METI projects to which the governing board of the Cabinet Office's BRIDGE programme allocated money on 22 January 2026: JPY 1.39bn for strengthening the institute, routed through IPA, which hosts it, and JPY 4.12bn for a project whose first part strengthens the institute and runs demonstrations, and whose second is safety research in AI robotics and other fields, including research on collaborative robots, safety standards and benchmark datasets. The robotics plan's funding diagram shows METI paying operating grants both to IPA and, directly, to AIST (the National Institute of Advanced Industrial Science and Technology). Separately from these allocations, the same decision assigns JPY 3.89bn of secretariat costs to two surveys, one on an environment for evaluating the safety and security of frontier, agent and physical AI; a Cabinet Office slide lists that survey among the uses of the JPY 8.8bn, but no source says how much of the JPY 3.89bn belongs to it. No complete breakdown by recipient was found. The projects run in FY2025, and into FY2026 only if carry-over is approved. Stated purposes include AI evaluation methods, dedicated testbeds and compute. It is not recurring annual spending.",
@@ -42553,7 +42553,7 @@
           }
         }
       ],
-      "notes": "Historical staffing figures were checked against the underlying Cabinet Office PDFs. The April comparison table gives 31; the governing-party (LDP) recommendation of 19 December 2025 that the same document reproduces gives 30; their different wording is retained rather than silently reconciled.",
+      "notes": "Historical staffing figures follow the underlying Cabinet Office PDFs. The April comparison table gives 31; the governing-party (LDP) recommendation of 19 December 2025 that the same document reproduces gives 30; their different wording is retained rather than silently reconciled.",
       "head": {
         "state": "stated",
         "person_id": "people-b2221cf0153f51bbb54c609c96e106c6",
@@ -44870,7 +44870,7 @@
           }
         }
       ],
-      "notes": "The 8 October 2026 publication date and AISI commissioning of CSIRO were reverified in the retained rendered copy of the department article. The retained direct article response did not independently yield those passages.",
+      "notes": "The department article was published on 8 October 2026 and reports that the AISI commissioned CSIRO.",
       "head": {
         "state": "stated",
         "person_id": "people-7dbf99b9dc455d868390dd815eecc114",
@@ -45467,7 +45467,7 @@
       },
       "testing_capacity": {
         "state": "planned",
-        "notes": "The institute's overview, marked for reference only, uses the present tense ('MY-AISafe tests systems before release, then manages incidents and tracks emerging threats once they are in use'), but it describes a body launched on 28 July 2026 that was still in preparation in September 2026; this is read as its mandate, not as reported testing. The plan's E12 items sit under its proposed actions, which the overview says the institute delivers. No joint network testing credited to Malaysia was found.",
+        "notes": "The institute's overview, marked for reference only, uses the present tense ('MY-AISafe tests systems before release, then manages incidents and tracks emerging threats once they are in use'), but it describes a body launched on 28 July 2026 that was still in preparation in September 2026; this is taken as its mandate, not as reported testing. The plan's E12 items sit under its proposed actions, which the overview says the institute delivers. No joint network testing credited to Malaysia was found.",
         "source_ids": [
           "my-plan-2026",
           "my-aisafe-overview",
@@ -45537,7 +45537,7 @@
           "my-plan-2026",
           "my-aisafe-overview"
         ],
-        "notes": "The adopted National AI Action Plan 2026-2030 (revision of 18 August 2026) provides under the AI Trust Function (E12) to 'Recruit and train a specialised multidisciplinary team, including AI risk analysts, adversarial machine learning engineers and incident response leads', and AI Malaysia's overview says MY-AISafe delivers that function. No source yet states staff of its own, a host body's staff or posts (searched: the AI Malaysia site and careers page, Ministry of Digital releases, the Budget 2027 speech and Dewan Rakyat answers); the overview says 'The institute draws on expertise from government, industry, academia and research institutions'."
+        "notes": "The adopted National AI Action Plan 2026-2030 (revision of 18 August 2026) provides under the AI Trust Function (E12) to 'Recruit and train a specialised multidisciplinary team, including AI risk analysts, adversarial machine learning engineers and incident response leads', and AI Malaysia's overview says MY-AISafe delivers that function. No source yet states staff of its own, a host body's staff or posts; the overview says 'The institute draws on expertise from government, industry, academia and research institutions'."
       },
       "claims": [
         {

@@ -205,6 +205,29 @@ RESIDUE = re.compile(
     r"|\bthe cited sources?\b|\bthe (?:only )?bodies found (?:are|were|is)\b|\bon its summary page\b",
     re.I,
 )
+# How we checked, told to the reader ("Searches covered indexed public sources", "the saved copy", "(secondary)"): the
+# page states the search and check record itself, from check, so prose says only what the sources say (owner's
+# outside-reader rule, 16 Dec 2026). PROCESS_WORDS holds phrases with no reading but our own checking, so a hit is an
+# error; PROCESS_HINTS holds verbs that also name real acts ("the regulator may retrieve records", "the bill was not
+# read a second time", "access limitations on model weights"), so a hit is listed for the reviewer. A "Routine yearly
+# re-check" (next_check, a scheduled step shown as such) is neither.
+PROCESS_WORDS = re.compile(
+    r"\bopened and read\b|\bwe (?:checked|read|searched|opened|looked|found|could)\b"
+    r"|\bsaved (?:\w+ )?(?:cop(?:y|ies)|response)\b|\b(?:saved|retained|dated|earlier|archived) snapshots?\b"
+    r"|\((?:primary|secondary)\)|\bsearch(?:es)? (?:covered|returned|summary)\b|\bseen in search results?\b"
+    r"|\bindexed (?:public|web)\b|\bweb reader\b|\breader extract\b|\bfresh access\b|\bearlier access limit\b",
+    re.I,
+)
+PROCESS_HINTS = re.compile(
+    r"\bretriev(?:ed|e|ing)\b|\bre-?(?:check(?:ed|ing)?|verified|reviewed)\b|\bre-?read\b|\bchecked against\b"
+    r"|\bnot (?:independently )?(?:verified|opened)\b|\b(?:was|were|been) not read\b|\bread directly\b"
+    r"|\b(?:could|can)(?: ?not| not) be (?:read|opened|accessed|retrieved|verified|reached|checked)\b"
+    r"|\b(?:primary|secondary) (?:sources?|accounts?|leads?|pages?|records?)\b|\bsearched\b|\bsearch(?:es)? found\b"
+    r"|\baccess limitations?\b|\breviewed (?:pages?|sources?|texts?|extracts?)\b"
+    r"|\bsources? (?:found|seen|read|reviewed|examined|checked)\b|\bsearch results?\b|\bretained (?:\w+ )?cop(?:y|ies)\b"
+    r"|\bthis (?:check|pass)\b|\bthis supports (?:the|a|an) (?:claim|finding|status|record|date|reading|entry)\b",
+    re.I,
+)
 # Internal date-and-slug pass ids, with an optional nearby research-pass label, must not reach readers.
 RESEARCH_PASS_ID = re.compile(
     r"(?:\bresearch pass\b(?:\s+\w+){0,3}[\s:]+)?"
@@ -267,6 +290,7 @@ METHOD_VERB = re.compile(r"\b(?:search(?:ed|es)?|read|re-read|opened|could not|b
 
 LINT_CLASSES = {
     "workshop words": "error",
+    "how we checked": "error",
     "research pass id": "error",
     "short month": "error",
     "future wording about a past date": "error",
@@ -279,6 +303,7 @@ LINT_CLASSES = {
     "bare act number": "warning",
     "national, advanced or severe-risk as a bar": "warning",
     "finding in check.log": "warning",
+    "possible check wording": "warning",
 }
 
 
@@ -336,6 +361,10 @@ def lint_reader_text(data: dict, migrated: set[str]) -> list[tuple[str, str, str
         pointer = "/" + "/".join(str(key).replace("~", "~0").replace("/", "~1") for key in path)
         if kind != "log" and (found := RESIDUE.search(text)):
             hits.append(("workshop words", jid, pointer, found.group(0)))
+        if kind != "log" and "next_check" not in path and (found := PROCESS_WORDS.search(text)):
+            hits.append(("how we checked", jid, pointer, found.group(0)))
+        elif kind != "log" and "next_check" not in path and (found := PROCESS_HINTS.search(text)):
+            hits.append(("possible check wording", jid, pointer, found.group(0)))
         if found := RESEARCH_PASS_ID.search(text):
             hits.append(("research pass id", jid, pointer, found.group(0)))
         if found := SHORT_MONTH.search(text):

@@ -63,7 +63,76 @@ def test_timeline_events_are_worded_as_of_their_date():
     "The only bodies found are AI Act authorities.",
 ])
 def test_workshop_words(text):
-    assert classes(data(summary=text)) == ["workshop words"]
+    assert "workshop words" in classes(data(summary=text))
+
+
+@pytest.mark.parametrize("text, found", [
+    ("We checked the ministry's register.", "We checked"),
+    ("The saved rendered copy shows the date.", "saved rendered copy"),
+    ("Searches covered indexed public English sources.", "Searches covered"),
+    ("A government account (primary) says so.", "(primary)"),
+    ("A press report seen in search results gave a date.", "seen in search results"),
+    ("Opened and read the ministry announcement.", "Opened and read"),
+    ("The dated snapshot matters.", "dated snapshot"),
+    ("No institute appears in indexed public sources.", "indexed public"),
+    ("The page was read through a web reader.", "web reader"),
+    ("The reader extract gives the date.", "reader extract"),
+    ("Fresh access failed.", "Fresh access"),
+    ("This supersedes the earlier access limit.", "earlier access limit"),
+])
+def test_how_we_checked(text, found):
+    hits = [hit for hit in lint_reader_text(data(notes=text), set()) if "check" in hit[0]]
+    assert hits == [("how we checked", "XX", "/jurisdictions/0/notes", found)]
+
+
+@pytest.mark.parametrize("text, found", [
+    ("The decree was not retrieved.", "retrieved"),
+    ("The figure was re-checked in March.", "re-checked"),
+    ("Enactment was not verified in the sources.", "not verified"),
+    ("The full text was not read.", "was not read"),
+    ("The full report could not be opened.", "could not be opened"),
+    ("The agreement imposes access limitations on model weights.", "access limitations"),
+    ("The bill was not read a second time in the Senate.", "was not read"),
+    ("No body was found in this check.", "this check"),
+    ("This supports the claim that it exists.", "This supports the claim"),
+    ("The law requires search results to identify advertisements.", "search results"),
+    ("Retained copies must be available to the regulator.", "Retained copies"),
+    ("Applicants undergo an identity check; this check is mandatory.", "this check"),
+    ("This supports a claim for compensation.", "This supports a claim"),
+])
+def test_verbs_that_also_name_real_acts_are_only_listed(text, found):
+    hits = [hit for hit in lint_reader_text(data(notes=text), set()) if "check" in hit[0]]
+    assert hits == [("possible check wording", "XX", "/jurisdictions/0/notes", found)]
+    assert lint_errors(data(notes=text), {"XX"}) == []
+
+
+@pytest.mark.parametrize("text", [
+    "The bill was read a second time in the Senate.",
+    "The bill was read for the first time on 2 May.",
+    "This supports deployment assurance but not model evaluation.",
+    "The institute reviewed all 100 recommendations.",
+    "The regulator checks compliance with approved standards.",
+    "The institute studies retrieval-augmented generation.",
+    "The institute publishes model snapshots.",
+    "The regulator reviewed documents from applicants.",
+    "The committee reviewed provisions on transparency.",
+    "The agreement imposes access limits on model weights.",
+    "The bill was read and passed.",
+    "Outputs are checked against benchmarks.",
+    "The facility was opened in 2025.",
+    "The audit found gaps; this audit covered 2025.",
+])
+def test_how_we_checked_leaves_findings(text):
+    assert "how we checked" not in classes(data(notes=text))
+
+
+def test_how_we_checked_is_an_error_only_in_a_migrated_record_and_spares_next_check():
+    d = data(timeline=[{"description": "Searches covered indexed public sources."}],
+             next_check={"reason": "Routine yearly re-check."},
+             check={"log": [{"date": AS_OF, "text": "Searches covered indexed public sources."}]})
+    assert lint_errors(d, {"XX"}) == ["/jurisdictions/0/timeline/0/description: how we checked: 'Searches covered'"]
+    assert lint_errors(d, set()) == []
+    assert lint_warnings(d, set())[0].startswith("reader text [how we checked]: 1 in 1 records")
 
 
 def test_short_month():
