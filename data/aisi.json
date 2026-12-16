@@ -9651,6 +9651,22 @@
               "status",
               "related_bodies"
             ]
+          },
+          {
+            "date": "2026-12-16",
+            "languages": [
+              "fr",
+              "en",
+              "de"
+            ],
+            "places": [
+              "Legilux and the Chamber's documents",
+              "the government's, CNPD's and LIST's sites",
+              "web search"
+            ],
+            "fields": [
+              "functions"
+            ]
           }
         ]
       },
@@ -9664,7 +9680,11 @@
         "ai-act-tracker",
         "eu-ai-act-authorities-2026",
         "fr-elysee-paris-call-2026",
-        "lu-bill8476-conseil-etat-avis-2026"
+        "lu-bill8476-conseil-etat-avis-2026",
+        "lu-ai-strategy-2025",
+        "lu-cgsd-law-2025",
+        "lu-cnpd-sandkescht",
+        "lu-cnpd-ai-gdpr-dossier"
       ],
       "region": {
         "id": "150",
@@ -9705,7 +9725,127 @@
             "lu-paperjam-ai-factory-primary-proposal"
           ]
         }
-      ]
+      ],
+      "function_coverage": {
+        "date": "2026-12-16",
+        "cells": [
+          {
+            "code": "model_testing",
+            "bodies": [
+              {
+                "id": "bodies-9ec69e51d86b458abcc6039f3f1f083e",
+                "name": "Luxembourg Institute of Science and Technology",
+                "short": "LIST",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "lu-ai-strategy-2025"
+            ]
+          },
+          {
+            "code": "evaluation_methods",
+            "bodies": [
+              {
+                "id": "bodies-129bf8a9c2ff464ba2ddf690c896bb57",
+                "name": "Luxembourg Institute of Science and Technology",
+                "short": "LIST",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "lu-ai-strategy-2025"
+            ]
+          },
+          {
+            "code": "research",
+            "bodies": [],
+            "source_ids": [],
+            "searched": "The national AI strategy, which describes LIST's HANDS unit and its research topics without assigning a task or naming a piece of work; the University of Luxembourg's explainable AI group; searches for national AI risk research programmes."
+          },
+          {
+            "code": "standards_guidance",
+            "bodies": [
+              {
+                "id": "bodies-43f0fe98f08c418c9fa6556eb9dd884e",
+                "body_id": "related_bodies-e961f3b9eef9537db5b2d9854ac44805",
+                "name": "Commission nationale pour la protection des données (CNPD)",
+                "name_en": "National Commission for Data Protection (CNPD)",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "lu-cnpd-ai-gdpr-dossier"
+            ]
+          },
+          {
+            "code": "regulatory_enforcement",
+            "bodies": [],
+            "searched": "Bill 8476 on the AI Act authorities and the Council of State's opinion of 10 July 2026, a bill at the date of this record; the list of article 77 authorities; searches for designated market surveillance authorities, of which none in force was found.",
+            "source_ids": []
+          },
+          {
+            "code": "regulatory_support",
+            "bodies": [],
+            "searched": "Bill 8476, under which the notifying authority would be designated, a bill at the date of this record; the national AI strategy; searches for national support to AI regulators.",
+            "source_ids": []
+          },
+          {
+            "code": "risk_monitoring",
+            "bodies": [],
+            "source_ids": [],
+            "searched": "LIST's AI sandbox pages, which state an aim of making the public aware of LLMs' performance and limitations but describe no continuing series; the CSSF's AI pages; searches for national AI risk monitoring."
+          },
+          {
+            "code": "foresight",
+            "bodies": [],
+            "searched": "The national AI strategy; the government's AI4LUX releases; searches for national AI forecasts or scenarios, of which none was found.",
+            "source_ids": []
+          },
+          {
+            "code": "policy_advice",
+            "bodies": [
+              {
+                "id": "bodies-5cfa66ebe5a249b790911da73042da98",
+                "body_id": "related_bodies-dc3fc564a1f55aaab0380fab1e66419f",
+                "name": "Commissariat du Gouvernement à la souveraineté des données",
+                "name_en": "Office of the Government Commissioner for Data Sovereignty",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "lu-cgsd-law-2025"
+            ]
+          },
+          {
+            "code": "incident_response",
+            "bodies": [],
+            "searched": "Bill 8476 and its commentary, a bill at the date of this record; CIRCL's pages; searches for national AI incident reporting.",
+            "source_ids": []
+          },
+          {
+            "code": "certification",
+            "bodies": [],
+            "searched": "Bill 8476; ILNAS's AI pages; LIST's AI sandbox; searches for national AI certification or conformity assessment.",
+            "source_ids": []
+          },
+          {
+            "code": "sandbox",
+            "bodies": [
+              {
+                "id": "bodies-5bf6f021981f45f7a054ccda4d37752a",
+                "body_id": "related_bodies-e961f3b9eef9537db5b2d9854ac44805",
+                "name": "Commission nationale pour la protection des données (CNPD)",
+                "name_en": "National Commission for Data Protection (CNPD)",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "lu-cnpd-sandkescht"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "GR",
@@ -157903,6 +158043,256 @@
         "retrieved": "2026-12-16T21:06:33Z",
         "sha256": "ba68bc359991f17b733caa3494fbaab0803be0b4c8326302bdb361a6902e4243",
         "text_sha256": "7e7f9c9eb204ed4978c1461e5fbd635cad55053fa116dd2c975215549b7a24ca",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "lu-ai-strategy-2025",
+      "url": "https://gouvernement.lu/dam-assets/images-documents/actualites/2025/05/16-strategies-ai-donnees-quantum/2024115332-ministere-etat-strategy-ai-fr-bat-acc-ua.pdf",
+      "title": "La stratégie du Luxembourg en matière d’intelligence artificielle",
+      "title_en": "Luxembourg's artificial intelligence strategy",
+      "publisher": "Gouvernement du Grand-Duché de Luxembourg",
+      "type": "primary",
+      "published": "2025-05-16",
+      "language": "fr",
+      "origin": "LU",
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "LIST a également rendu public l’Observatoire des LLM, qui évalue les biais sociaux des grands modèles de langage (LLM) les plus populaires. Ces biais comprennent ceux fondés sur l’orientation sexuelle, l’âge, le genre, la politique, la race, la religion et l’ethnicité.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-9ec69e51d86b458abcc6039f3f1f083e"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "LIST has also made public the LLM Observatory, which evaluates the social biases of the most popular large language models (LLMs). These include biases based on sexual orientation, age, gender, politics, race, religion and ethnicity.",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "Action 18 : LIST – Observatoire des LLM et bac à sable technique",
+              "gloss": "Action 18: LIST, LLM Observatory and technical sandbox"
+            }
+          ]
+        },
+        {
+          "text": "Le LIST explore également comment les métriques et les benchmarks traditionnels de l’IA peuvent s’étendre pour inclure des aspects de fiabilité, de résilience et de responsabilité dans le cadre du projet EDF STORE.",
+          "gloss": "LIST is also exploring how traditional AI metrics and benchmarks can be extended to cover reliability, resilience and accountability, in the EDF STORE project.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-129bf8a9c2ff464ba2ddf690c896bb57"
+              },
+              "name"
+            ]
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-16T21:23:01Z",
+        "sha256": "8313a4f6f8fd827316620173065f20c363199b7b07fd988e5a0400c7d1cebb7a",
+        "text_sha256": "d5baa9186f5f9a5de534b5181cf8d4af85327f6dfe041ced70cc803546dd5705",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "lu-cgsd-law-2025",
+      "url": "https://wdocs-pub.chd.lu/docs/Dossiers_parlementaires/8395A/20251218_TexteVote.pdf",
+      "title": "Projet de loi 8395A portant création du Commissariat du Gouvernement à la souveraineté des données, texte voté",
+      "title_en": "Bill 8395A creating the Government Commissioner's Office for Data Sovereignty, text as voted",
+      "publisher": "Chambre des Députés",
+      "type": "primary",
+      "language": "fr",
+      "origin": "LU",
+      "legal_text": true,
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "1° développe la protection des données à caractère personnel et dispense des conseils en matière de gouvernance des données et de l’intelligence artificielle au sein de l’administration étatique ;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-5cfa66ebe5a249b790911da73042da98"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "1° develops the protection of personal data and gives advice on data governance and artificial intelligence within the state administration;",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "Art. 6. Le département Conseil et guidance en gouvernance des données :",
+              "gloss": "Art. 6. The Data Governance Advice and Guidance Department:"
+            }
+          ]
+        },
+        {
+          "text": "4° contribue à une mise en œuvre cohérente des politiques dans les domaines visés au point 1° en conseillant, sur demande, les membres du Gouvernement.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-5cfa66ebe5a249b790911da73042da98"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "4° contributes to the consistent implementation of policies in the areas referred to in point 1° by advising members of the Government on request.",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "Art. 6. Le département Conseil et guidance en gouvernance des données :",
+              "gloss": "Art. 6. The Data Governance Advice and Guidance Department:"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-16T21:23:02Z",
+        "sha256": "ec552c5ea982e66af91ba454bf8585c1b87f04eabe8bd6ea718d22c821725d1a",
+        "text_sha256": "9799473fd8035fd3d319c97072794ba21adac0399e2030945d062bcd1a11a63d",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "lu-cnpd-sandkescht",
+      "url": "https://cnpd.public.lu/fr/professionnels/outils-conformite/sandbox.html",
+      "title": "Sandkëscht – bac à sable règlementaire",
+      "title_en": "Sandkëscht regulatory sandbox",
+      "publisher": "Commission nationale pour la protection des données",
+      "type": "primary",
+      "language": "fr",
+      "origin": "LU",
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "Le programme Sandkëscht offre un environnement dédié à la mise à l’essai et à la compréhension des implications légales des nouvelles technologies et / ou de nouveaux usages de la donnée, notamment dans le domaine de l'intelligence artificielle, en collaboration avec les acteurs luxembourgeois.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-5bf6f021981f45f7a054ccda4d37752a"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "The Sandkëscht programme offers a dedicated environment for testing and understanding the legal implications of new technologies and/or new uses of data, in particular in artificial intelligence, in collaboration with Luxembourg actors.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "Dans le cadre de sa mission de guidance la CNPD propose un « bac à sable règlementaire » ou « regulatory Sandbox ».",
+              "gloss": "As part of its guidance mission, the CNPD offers a regulatory sandbox."
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-16T21:23:01Z",
+        "sha256": "c7cf99ed103c8fb9bc6ec6e309e3f8925ae1d36bb4c594ff4bc2c14ce01781cd",
+        "text_sha256": "11274dd8c5e56ae8475f8f2314bc30db4be9de59046432f1044fb62fe7bc05ac",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "lu-cnpd-ai-gdpr-dossier",
+      "url": "https://cnpd.public.lu/fr/dossiers-thematiques/intelligence-artificielle/intelligence-artificielle-introduction/ia-droits-obligations.html",
+      "title": "L’IA oblige : quelles dispositions du RGPD à respecter",
+      "title_en": "AI obliges: which GDPR provisions to comply with",
+      "publisher": "Commission nationale pour la protection des données",
+      "type": "primary",
+      "language": "fr",
+      "origin": "LU",
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "Adopter le principe « privacy by design » afin d’intégrer la protection des données à caractère personnel dès la conception du traitement supporté par technologies d’IA, notamment sur le plan de la gouvernance, de l’organisation et de la sécurité des données.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-43f0fe98f08c418c9fa6556eb9dd884e"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "Adopt the privacy by design principle in order to build the protection of personal data into processing supported by AI technologies from the design stage, in particular in data governance, organisation and security.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "l’intelligence artificielle pose donc des défis délicats aux responsables de traitement",
+              "gloss": "artificial intelligence therefore poses difficult challenges for controllers"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-16T21:23:03Z",
+        "sha256": "90f12020cf74e60cb6a26037d99d13ef1b74c6f1bf9ee3e6459c08d8863cc255",
+        "text_sha256": "7a12d93e1dbfc8a0bd1bd4416e80648ccd9861a7310c971eed255c9ddf1be8ff",
         "text_scheme": 1
       }
     }
