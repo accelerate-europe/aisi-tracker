@@ -53,11 +53,6 @@ table.eu-compare .eu-role-v, table.eu-compare .eu-role-line { font: var(--type-m
 table.eu-compare .eu-role-line { margin: 0 0 var(--sp-1); }
 table.eu-compare .fn-mark { margin-inline-end: var(--sp-1); vertical-align: baseline; }
 .eu-fn-name { font: var(--type-label); margin: 0 0 var(--sp-1); }
-.state-section details:not(.quote) { margin-top: var(--sp-4); }
-.state-section details:not(.quote)[open]::details-content { margin-top: var(--sp-1); padding-inline-start: var(--sp-3); border-inline-start: var(--rule-strong) solid var(--line); }
-.state-section details:not(.quote) > summary { min-height: 0; margin-bottom: 0; position: relative; }
-.state-section details:not(.quote) > summary::before { content: ""; position: absolute; inset-inline: 0; bottom: 0; min-height: var(--hit); height: 100%; }
-.state-section details:not(.quote)[open] > summary + * { margin-top: 0; }
 .state-page .state-name { margin: 0 0 var(--sp-3); scroll-margin-top: 100vh; } /* "back to top" shows the page from its first line */
 .state-page .state-name > .sw { width: .32em; height: .32em; margin-left: .06em; vertical-align: baseline; } /* the status mark closes the name like a full stop: its bottom on the baseline, a period's gap after the last letter */
 .state-page .state-name > .sw :is(.status-fill, .status-ring, .status-none, .status-level) { stroke-width: .05em; } /* the stroke scales with the heading; radius 42 of 50 keeps the outer edge inside the box at every width */
