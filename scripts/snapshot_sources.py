@@ -334,6 +334,7 @@ def valid_response(fetcher, meta: dict) -> tuple[bytes | None, str | None]:
         fetcher.text(meta),
         meta.get("title", ""),
         meta.get("final_url", meta["url"]),
+        meta.get("content_type", ""),
     )
     # This status follows a successful parse, not a transport or parser failure.
     # Keep complete scan PDFs privately even though literal quote matching is impossible.
@@ -712,7 +713,7 @@ def preserved_original(
                         return row
                 continue
             problem = content_problem(
-                body, text, title, row.get("final_url", row["requested_url"])
+                body, text, title, row.get("final_url", row["requested_url"]), row.get("mime", "")
             )
             if problem and not (
                 problem == "no_extractable_text"

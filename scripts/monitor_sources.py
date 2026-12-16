@@ -484,7 +484,7 @@ def checked_result(source: dict, cited: tuple[dict, Path], meta: dict, path: Pat
     if route != "direct":
         try:
             text, title = extract_text(body, meta.get("content_type", ""))
-            problem = content_problem(body, text, title, meta.get("final_url") or source["url"])
+            problem = content_problem(body, text, title, meta.get("final_url") or source["url"], meta.get("content_type", ""))
         except Exception:  # noqa: BLE001 - comparison retains the verifier's other views
             problem = None
         if problem and problem != "no_extractable_text":

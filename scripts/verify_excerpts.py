@@ -74,6 +74,15 @@ LOADING_LINE = re.compile(
     r"(?:loading|chargement|cargando|caricamento|carregando|wird geladen|laden|please wait)\s*(?:\.\.\.|\u2026)",
     re.IGNORECASE,
 )
+# A short page that asks the reader to turn on JavaScript or cookies: the asking verb and the need in one clause,
+# in either order, so a page that only mentions cookies ("cookies require consent", a banner's "Allow all") passes.
+_WALL_VERB = (
+    r"(?:requires?|enable|activate|turn on|allow|aktivieren|activer|activez|habilitar|habilita|habilite|abilitare|abilita|attiva)"
+)
+WALL = re.compile(
+    rf"\b{_WALL_VERB}\b[^.!?\n]{{0,40}}\b(?:javascript|js|cookies?)\b"
+    r"|\b(?:javascript|js|cookies?)\b[^.!?\n]{0,40}\b(?:is required|are required|must be enabled|enabled|activ[a-z]*|aktiviert)\b"
+)
 BAD_PATH = re.compile(
     r"/(?:login|log-in|signin|sign-in|captcha|signon)(?:[/?#._-]|$)", re.IGNORECASE
 )
@@ -416,9 +425,19 @@ def html_text(body: bytes, visible_only: bool = False) -> tuple[str, str]:
     return soup.get_text(), title
 
 
-def content_problem(body: bytes, text: str, title: str, final_url: str) -> str | None:
+def content_problem(
+    body: bytes, text: str, title: str, final_url: str, content_type: str = ""
+) -> str | None:
     """Reject common error, authentication and challenge responses, including HTTP 200s."""
     body = decoded_response(body)
+    # A PDF address or a PDF content type that answers with anything else is a refusal page, not the document.
+    # A text reader and the archive's viewer legitimately answer a PDF address with text or a wrapper.
+    # Only the address rule exempts them: a declared PDF type still needs the PDF signature.
+    pdf_address = urlsplit(final_url).path.casefold().endswith(".pdf") and (
+        urlsplit(final_url).hostname or ""
+    ) not in {"r.jina.ai", "web.archive.org"}
+    if (pdf_address or "application/pdf" in content_type.casefold()) and not body.startswith(b"%PDF-"):
+        return "not_pdf"
     if urlsplit(final_url).path.endswith("/mp/wappoc_appmsgcaptcha"):
         return "login_or_challenge"
     if BAD_PATH.search(urlsplit(final_url).path):
@@ -556,6 +575,11 @@ def content_problem(body: bytes, text: str, title: str, final_url: str) -> str |
             "включите javascript",
         )
     ):
+        return "javascript_shell"
+    # Walls are worded per site ("This website requires JS enabled and cookies", ministère des Armées,
+    # 16 Dec 2026), so a short page is judged by what it asks for, not by a vendor's phrase.
+    short = normalise(visible).casefold()
+    if len(short) < 300 and WALL.search(short):
         return "javascript_shell"
     return None
 
@@ -707,7 +731,7 @@ class Fetcher:
                     try:
                         text, title = extract_text(body, meta.get("content_type", ""))
                         problem = content_problem(
-                            body, text, title, meta.get("final_url", url)
+                            body, text, title, meta.get("final_url", url), meta.get("content_type", "")
                         )
                     except Exception as exc:  # noqa: BLE001 - parser failures remain source-specific
                         meta.update(
@@ -854,7 +878,7 @@ class Fetcher:
             }
         try:
             text, title = extract_text(body, meta["content_type"])
-            problem = content_problem(body, text, title, meta["final_url"])
+            problem = content_problem(body, text, title, meta["final_url"], meta["content_type"])
         except Exception as exc:  # noqa: BLE001 - parser failures remain source-specific
             return {
                 **meta,
