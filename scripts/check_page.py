@@ -51,6 +51,7 @@ from row_checks import RELATIONS as PARTNER_RELATIONS  # noqa: E402  the order t
 from method_copy import rule_label  # noqa: E402
 from release_checks import today  # noqa: E402
 from versioning import parse_version  # noqa: E402
+from state_pages import STATE_SAMPLE  # noqa: E402
 from wordmark import WORDMARK_HTML  # noqa: E402
 
 def updated_date(data: dict) -> str:
@@ -6587,6 +6588,45 @@ THEME_PARITY_TOLERANCE = 0.1  # contrast-ratio units between the light and dark 
 
 ANCHOR_ALIASES = {"map-h": "map", "test-h": "testing", "setup-h": "set-up", "fund-h": "funding", "developments-h": "developments", "updates": "news", "states-h": "europe",
                   "world-h": "world", "data-h": "data", "method-h": "method", "definition-full": "definition"}
+
+
+# One reading width (owner, 16 Dec 2026, item 15): every line of running text in a state page's sections ends within
+# --text-width of its block's start edge, the width resolved in that block's own type; tables, chip rows and the section
+# row are the exceptions the principle names. Lines are measured from the text itself, so a block wider than the
+# measure fails only where a line actually runs long.
+STATE_READING_WIDTH_JS = """() => {
+  const out = [], probe = document.createElement('span');
+  probe.style.cssText = 'position:absolute;visibility:hidden;width:var(--text-width)';
+  const limitOf = new Map();
+  const block = n => { let e = n.parentElement; while (e && getComputedStyle(e).display.startsWith('inline')) e = e.parentElement; return e; };
+  const walker = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT);
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    if (!n.textContent.trim()) continue;
+    const host = n.parentElement;
+    if (!host.closest('.state-section') || host.closest('table, .partner-chips, nav.state-nav, nav, .vh, [hidden]')) continue;
+    const b = block(n); if (!b) continue;
+    if (!limitOf.has(b)) { b.appendChild(probe); limitOf.set(b, probe.getBoundingClientRect().width); probe.remove(); }
+    const start = b.getBoundingClientRect().left + parseFloat(getComputedStyle(b).paddingLeft), range = document.createRange(); range.selectNodeContents(n);
+    for (const r of range.getClientRects()) {
+      if (r.width && r.right - start > limitOf.get(b) + 2) { out.push(b.tagName + '.' + b.className + ' ' + (b.closest('section')?.id || '?') + ': "' + n.textContent.trim().slice(0, 50) + '" runs ' + Math.round(r.right - start) + 'px, past ' + Math.round(limitOf.get(b))); break; }
+    }
+  }
+  return out;
+}"""
+
+
+def check_state_reading_width(browser, base_url: str, data: dict) -> list[str]:
+    """Principle Width system, on the state pages: running text keeps one reading width at 1440 and 1000px, folds open."""
+    errors: list[str] = []
+    for width in (1440, 1000):
+        page = browser.new_page(viewport={"width": width, "height": 900})
+        for record_id in (*STATE_SAMPLE, "IT", "NL"):
+            page.goto(urljoin(base_url, state_page(record_id)), wait_until="load")
+            page.locator("details").evaluate_all("nodes => nodes.forEach(n => n.open = true)")
+            page.evaluate("async () => { await document.fonts.ready; await new Promise(requestAnimationFrame); }")
+            errors.extend(f"reading width: {state_page(record_id)} at {width}px: {e}" for e in page.evaluate(STATE_READING_WIDTH_JS)[:5])
+        page.close()
+    return errors
 
 
 def check_state_palette(browser, base_url: str, data: dict) -> list[str]:
@@ -14636,6 +14676,7 @@ def browser_jobs(dist: Path, data: dict, screenshots: Path | None) -> list[tuple
         ("interactions", check_map_highlights, (data,)),
         ("interactions", check_anchor_aliases, ()),
         ("interactions", check_state_palette, (data,)),
+        ("interactions", check_state_reading_width, (data,)),
         ("interactions", check_format_edges, (data,)),
         ("interactions", check_card_grid_edges, (data,)),
         ("interactions", check_saved_card_heads, ()),
