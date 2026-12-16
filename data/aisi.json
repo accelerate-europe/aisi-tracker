@@ -12282,7 +12282,25 @@
         ],
         "governance_note": "The current consolidated law and Latvian and English ministry accounts establish national governance, applied risk management and sandbox testing. They do not establish the qualifying remit to evaluate advanced models; confidence is medium following both language searches.",
         "why_none": "We found no Latvian body tasked with testing advanced AI models. What we did find: the Artificial Intelligence Centre Law (passed by Parliament, March 2025), which creates a centre joining government, science and industry, and rules for its regulatory sandbox for AI solutions (approved by the Cabinet, January 2026).",
-        "log": []
+        "log": [],
+        "passes": [
+          {
+            "date": "2026-12-16",
+            "languages": [
+              "lv",
+              "en"
+            ],
+            "places": [
+              "likumi.lv",
+              "the Cabinet's TAP portal",
+              "ministries' and authorities' sites",
+              "web search"
+            ],
+            "fields": [
+              "functions"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "lv-likumi-ai-centre",
@@ -12294,7 +12312,13 @@
         "eu-ai-act-authorities-2026",
         "lv-r6-centre-overview",
         "lv-r6-centre-defence",
-        "fr-elysee-paris-call-2026"
+        "fr-elysee-paris-call-2026",
+        "lv-law-financial-dora-ai-2025",
+        "lv-law-campaign-ai-amendment-2024",
+        "lv-dvi-ai-tools-guidance-2026",
+        "lv-varam-ai-guidelines-2025",
+        "lv-varam-ai-act-page",
+        "lv-knab-campaign-ai-2026"
       ],
       "region": {
         "id": "150",
@@ -12346,7 +12370,262 @@
             "lv-likumi-ai-centre"
           ]
         }
-      ]
+      ],
+      "function_coverage": {
+        "date": "2026-12-16",
+        "cells": [
+          {
+            "code": "model_testing",
+            "bodies": [],
+            "searched": "The AI Centre Law and Cabinet Regulation No. 12 on the Centre's special regulatory environment; searches for national AI model testing, of which none was found.",
+            "source_ids": []
+          },
+          {
+            "code": "evaluation_methods",
+            "bodies": [],
+            "searched": "The AI Centre Law; searches for national AI test methods or benchmarks, of which none assigned to or published by a national body was found.",
+            "source_ids": []
+          },
+          {
+            "code": "research",
+            "bodies": [],
+            "searched": "The AI Centre Law, under which the Centre promotes research and capacity on AI security risks; searches for national AI risk research, of which no report by a national body was found.",
+            "source_ids": []
+          },
+          {
+            "code": "standards_guidance",
+            "bodies": [
+              {
+                "id": "bodies-a01d64cb487f4abab4e2f207a2bfcfbf",
+                "body_id": "related_bodies-dfe423ca3f655331836f4c5ef5c43a20",
+                "name": "Artificial Intelligence Centre (MIC)",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-1007c1d285ed44e4a63b22248744c37a",
+                "body_id": "related_bodies-e300a3e28f9d5b3cab3b7fcb1007b159",
+                "name": "Datu valsts inspekcija",
+                "name_en": "Data State Inspectorate",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-c2292aa9e1214b4aad1a9d85c1410c6b",
+                "name": "Viedās administrācijas un reģionālās attīstības ministrija",
+                "name_en": "Ministry of Smart Administration and Regional Development",
+                "short": "VARAM",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "lv-likumi-ai-centre",
+              "lv-dvi-ai-tools-guidance-2026",
+              "lv-varam-ai-guidelines-2025"
+            ]
+          },
+          {
+            "code": "regulatory_enforcement",
+            "bodies": [
+              {
+                "id": "bodies-f1569d3a027847d18e385e1a6b3197b4",
+                "body_id": "related_bodies-e300a3e28f9d5b3cab3b7fcb1007b159",
+                "name": "Datu valsts inspekcija",
+                "name_en": "Data State Inspectorate",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-398f5cd46bf6432a95d64f689659539d",
+                "name": "Latvijas Banka",
+                "name_en": "Bank of Latvia",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-8f269814a5e54760a1551071156dca7f",
+                "name": "Korupcijas novēršanas un apkarošanas birojs",
+                "name_en": "Corruption Prevention and Combating Bureau",
+                "short": "KNAB",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-f169f560de904c4f8a774a410ebec38e",
+                "body_id": "related_bodies-0ac057d6004e5ebba0c33e2542dab524",
+                "name": "Patērētāju tiesību aizsardzības centrs (PTAC)",
+                "name_en": "Consumer Rights Protection Centre (PTAC)",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-42d66fead1924835970c821724e81761",
+                "name": "Veselības inspekcija",
+                "name_en": "Health Inspectorate",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-ac4a1902e2a14bdaa5bcbfac2bb2ad47",
+                "name": "Civilās aviācijas aģentūra",
+                "name_en": "Civil Aviation Agency",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-863b0b33e44e429094dfdb207d3b043b",
+                "name": "Latvijas Jūras administrācija",
+                "name_en": "Maritime Administration of Latvia",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-784813f751d842a58dc75e7f6292b046",
+                "name": "Valsts dzelzceļa tehniskā inspekcija",
+                "name_en": "State Railway Technical Inspectorate",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-ceb324f369f9486084c3b9bdec8bc224",
+                "name": "Valsts tehniskās uzraudzības aģentūra",
+                "name_en": "State Technical Supervision Agency",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-0acdc4fb564341b8ae1698838599f29d",
+                "name": "Ceļu satiksmes drošības direkcija",
+                "name_en": "Road Traffic Safety Directorate",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-c6c2bf7e311d45e380e6edb8e1dd28f2",
+                "name": "Izglītības kvalitātes valsts dienests",
+                "name_en": "State Service of Education Quality",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-7887071de43944bda32f73728ae228e9",
+                "name": "Valsts drošības dienests",
+                "name_en": "State Security Service",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-cfa39b74d9184758924f2561fe4a8357",
+                "name": "Satversmes aizsardzības birojs",
+                "name_en": "Constitution Protection Bureau",
+                "basis": "mandate"
+              }
+            ],
+            "note": "The Military Intelligence and Security Service, also on the Cabinet's list, no longer performs the function, the ministry reports.",
+            "source_ids": [
+              "lv-cabinet-ai-authorities-2025",
+              "lv-law-financial-dora-ai-2025",
+              "lv-law-campaign-ai-amendment-2024",
+              "lv-varam-ai-act-page"
+            ]
+          },
+          {
+            "code": "regulatory_support",
+            "bodies": [
+              {
+                "id": "bodies-9ec0c46fd8014de4809b58d6e3396766",
+                "body_id": "related_bodies-b6417ce54fe5574a92f19a8f2f110b25",
+                "name": "Ekonomikas ministrija",
+                "name_en": "Ministry of Economics",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-5b126b67182840089b35cabe35f8ec20",
+                "name": "Viedās administrācijas un reģionālās attīstības ministrija",
+                "name_en": "Ministry of Smart Administration and Regional Development",
+                "short": "VARAM",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-33341dfafdf945088176cee776ba21c9",
+                "body_id": "related_bodies-dfe423ca3f655331836f4c5ef5c43a20",
+                "name": "Artificial Intelligence Centre (MIC)",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "lv-likumi-ai-centre",
+              "lv-cabinet-ai-authorities-2025",
+              "lv-varam-ai-act-page",
+              "lv-knab-campaign-ai-2026"
+            ]
+          },
+          {
+            "code": "risk_monitoring",
+            "bodies": [
+              {
+                "id": "bodies-74064b326fd74057a95b3974b4ba7781",
+                "body_id": "related_bodies-dfe423ca3f655331836f4c5ef5c43a20",
+                "name": "Artificial Intelligence Centre (MIC)",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "lv-likumi-ai-centre"
+            ]
+          },
+          {
+            "code": "foresight",
+            "bodies": [],
+            "searched": "The AI Centre Law; searches for national AI forecasts, scenarios or early-warning indicators, of which no task or series by a national body was found.",
+            "source_ids": []
+          },
+          {
+            "code": "policy_advice",
+            "bodies": [
+              {
+                "id": "bodies-0aac7c0801954bebb87db9e614b1ea66",
+                "body_id": "related_bodies-dfe423ca3f655331836f4c5ef5c43a20",
+                "name": "Artificial Intelligence Centre (MIC)",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "lv-likumi-ai-centre"
+            ]
+          },
+          {
+            "code": "incident_response",
+            "bodies": [
+              {
+                "id": "bodies-f02f5686b3ce4ae887336443daef149d",
+                "body_id": "related_bodies-e300a3e28f9d5b3cab3b7fcb1007b159",
+                "name": "Datu valsts inspekcija",
+                "name_en": "Data State Inspectorate",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-2df9fd4aef714824bf871c028a28befe",
+                "name": "Latvijas Banka",
+                "name_en": "Bank of Latvia",
+                "basis": "mandate"
+              }
+            ],
+            "searched": "The Cabinet decision of 25 February 2025, whose further market surveillance authorities, named under enforcement, cover areas set in an information report not quoted here.",
+            "source_ids": [
+              "lv-cabinet-ai-authorities-2025",
+              "lv-law-financial-dora-ai-2025"
+            ]
+          },
+          {
+            "code": "certification",
+            "bodies": [],
+            "searched": "Cabinet Regulation No. 12 on the AI Centre's special regulatory environment; searches for a notified body or national AI certification, of which none was found.",
+            "source_ids": []
+          },
+          {
+            "code": "sandbox",
+            "bodies": [
+              {
+                "id": "bodies-4020021cd96348dbb9a6108cbf12019a",
+                "body_id": "related_bodies-dfe423ca3f655331836f4c5ef5c43a20",
+                "claim_id": "claims-7b25fd5a6fa3419d89caa9b84da9f18a",
+                "name": "Artificial Intelligence Centre (MIC)",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "lv-likumi-ai-centre"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "CY",
@@ -66764,6 +67043,181 @@
             }
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "5) sniegt konsultācijas, tai skaitā izstrādāt vadlīnijas publiskajam un privātajam sektoram mākslīgā intelekta jomā;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-a01d64cb487f4abab4e2f207a2bfcfbf"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "5) to give consultations, including drawing up guidelines for the public and private sectors in the field of artificial intelligence;",
+          "anchors": [
+            {
+              "text": "4. pants. Centra uzdevumi (1) Centram ir šādi uzdevumi:",
+              "kind": "heading",
+              "gloss": "Section 4. Tasks of the centre (1) The centre has the following tasks:"
+            },
+            {
+              "text": "nodibinājuma \"Mākslīgā intelekta centrs\" (turpmāk — centrs)",
+              "kind": "definition",
+              "gloss": "the foundation \"Artificial Intelligence Centre\" (the centre)"
+            }
+          ]
+        },
+        {
+          "text": "2) apzināt ar mākslīgā intelekta risinājumiem saistītos drošības riskus publiskajā un privātajā sektorā un veicināt spēju un pētniecības attīstību šajā jomā;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-74064b326fd74057a95b3974b4ba7781"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "2) to identify security risks linked to artificial intelligence solutions in the public and private sectors and to promote the development of capacity and research in this field;",
+          "anchors": [
+            {
+              "text": "4. pants. Centra uzdevumi (1) Centram ir šādi uzdevumi:",
+              "kind": "heading",
+              "gloss": "Section 4. Tasks of the centre (1) The centre has the following tasks:"
+            },
+            {
+              "text": "nodibinājuma \"Mākslīgā intelekta centrs\" (turpmāk — centrs)",
+              "kind": "definition",
+              "gloss": "the foundation \"Artificial Intelligence Centre\" (the centre)"
+            }
+          ]
+        },
+        {
+          "text": "6) sagatavot priekšlikumus par mākslīgā intelekta jomas attīstību Latvijā, tai skaitā par riskiem, kas būtiski ierobežo cilvēktiesības, demokrātisko valsts iekārtu un sabiedrības drošību;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-0aac7c0801954bebb87db9e614b1ea66"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "6) to prepare proposals on the development of the field of artificial intelligence in Latvia, including on risks that significantly restrict human rights, the democratic order of the state and public security;",
+          "anchors": [
+            {
+              "text": "4. pants. Centra uzdevumi (1) Centram ir šādi uzdevumi:",
+              "kind": "heading",
+              "gloss": "Section 4. Tasks of the centre (1) The centre has the following tasks:"
+            },
+            {
+              "text": "nodibinājuma \"Mākslīgā intelekta centrs\" (turpmāk — centrs)",
+              "kind": "definition",
+              "gloss": "the foundation \"Artificial Intelligence Centre\" (the centre)"
+            }
+          ]
+        },
+        {
+          "text": "3) sniegt atzinumu par mākslīgā intelekta sistēmu vai dziļviltojumu tehnoloģiju izmantošanas gadījumiem priekšvēlēšanu aģitācijas periodā, vēlēšanu dienā vai valsts amatpersonu ievēlēšanas, iecelšanas vai apstiprināšanas procesā Saeimā;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-33341dfafdf945088176cee776ba21c9"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "3) to give an opinion on cases of use of artificial intelligence systems or deepfake technologies in the pre-election campaign period, on election day or in the process of electing, appointing or confirming state officials in the Saeima;",
+          "anchors": [
+            {
+              "text": "4. pants. Centra uzdevumi (1) Centram ir šādi uzdevumi:",
+              "kind": "heading",
+              "gloss": "Section 4. Tasks of the centre (1) The centre has the following tasks:"
+            },
+            {
+              "text": "nodibinājuma \"Mākslīgā intelekta centrs\" (turpmāk — centrs)",
+              "kind": "definition",
+              "gloss": "the foundation \"Artificial Intelligence Centre\" (the centre)"
+            }
+          ]
+        },
+        {
+          "text": "(2) Attiecībā uz deleģēto valsts pārvaldes uzdevumu izpildi centrs atrodas Viedās administrācijas un reģionālās attīstības ministrijas pārraudzībā.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-0aac7c0801954bebb87db9e614b1ea66"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "(2) In carrying out delegated public administration tasks, the centre is under the supervision of the Ministry of Smart Administration and Regional Development.",
+          "anchors": [
+            {
+              "text": "4. pants. Centra uzdevumi (1) Centram ir šādi uzdevumi:",
+              "kind": "heading",
+              "gloss": "Section 4. Tasks of the centre (1) The centre has the following tasks:"
+            },
+            {
+              "text": "nodibinājuma \"Mākslīgā intelekta centrs\" (turpmāk — centrs)",
+              "kind": "definition",
+              "gloss": "the foundation \"Artificial Intelligence Centre\" (the centre)"
+            }
+          ]
         }
       ]
     },
@@ -94302,6 +94756,38 @@
                 "id": "related_bodies-e300a3e28f9d5b3cab3b7fcb1007b159"
               },
               "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-f1569d3a027847d18e385e1a6b3197b4"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-f02f5686b3ce4ae887336443daef149d"
+              },
+              "name"
             ]
           ]
         },
@@ -94354,10 +94840,400 @@
                 "id": "related_bodies-b6417ce54fe5574a92f19a8f2f110b25"
               },
               "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-9ec0c46fd8014de4809b58d6e3396766"
+              },
+              "name"
             ]
           ],
           "gloss": "The Ministry of Economics performs the functions and tasks of the notifying authority laid down in the AI Act.",
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "9. Noteikt visas tirgus uzraudzības iestādes kā kompetentās iestādes MI akta prasību izpildei.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-f169f560de904c4f8a774a410ebec38e"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-42d66fead1924835970c821724e81761"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-ac4a1902e2a14bdaa5bcbfac2bb2ad47"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-863b0b33e44e429094dfdb207d3b043b"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-784813f751d842a58dc75e7f6292b046"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-ceb324f369f9486084c3b9bdec8bc224"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-0acdc4fb564341b8ae1698838599f29d"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-c6c2bf7e311d45e380e6edb8e1dd28f2"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-7887071de43944bda32f73728ae228e9"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-cfa39b74d9184758924f2561fe4a8357"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "9. To designate all market surveillance authorities as competent authorities for enforcing the requirements of the AI Act."
+        },
+        {
+          "text": "Patērētāju tiesību aizsardzības centrs, Veselības inspekcija, valsts aģentūra \"Civilās aviācijas aģentūra\", valsts sabiedrība ar ierobežotu atbildību \"Latvijas Jūras administrācija\", Valsts dzelzceļa tehniskā inspekcija,",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-f169f560de904c4f8a774a410ebec38e"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-42d66fead1924835970c821724e81761"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-ac4a1902e2a14bdaa5bcbfac2bb2ad47"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-863b0b33e44e429094dfdb207d3b043b"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-784813f751d842a58dc75e7f6292b046"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "the Consumer Rights Protection Centre, the Health Inspectorate, the state agency Civil Aviation Agency, the state limited company Maritime Administration of Latvia, the State Railway Technical Inspectorate,",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "5. Pieņemt zināšanai, ka atbildīgās tirgus uzraudzības iestādes –",
+              "gloss": "5. To take note that the responsible market surveillance authorities –"
+            }
+          ]
+        },
+        {
+          "text": "Valsts tehniskās uzraudzības aģentūra, valsts akciju sabiedrība \"Ceļu satiksmes drošības direkcija\",",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-ceb324f369f9486084c3b9bdec8bc224"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-0acdc4fb564341b8ae1698838599f29d"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "the State Technical Supervision Agency, the state joint-stock company Road Traffic Safety Directorate,",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "5. Pieņemt zināšanai, ka atbildīgās tirgus uzraudzības iestādes –",
+              "gloss": "5. To take note that the responsible market surveillance authorities –"
+            }
+          ]
+        },
+        {
+          "text": "Izglītības kvalitātes valsts dienests, Datu valsts inspekcija, Valsts drošības dienests, Militārās izlūkošanas un drošības dienests un Satversmes aizsardzības birojs – saskaņā ar informatīvajā ziņojumā identificētajām MI akta tirgus uzraudzības jomām nodrošinās MI akta tirgus uzraudzību",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-c6c2bf7e311d45e380e6edb8e1dd28f2"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-7887071de43944bda32f73728ae228e9"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-cfa39b74d9184758924f2561fe4a8357"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "the State Service of Education Quality, the Data State Inspectorate, the State Security Service, the Military Intelligence and Security Service and the Constitution Protection Bureau – will carry out AI Act market surveillance in the AI Act market surveillance areas identified in the information report"
         }
       ],
       "origin": "LV",
@@ -159778,6 +160654,276 @@
           "gloss": "The Committee submits and presents to the Prime Minister, at regular intervals that it sets itself, or whenever the Prime Minister asks, proposals, recommendations, reports and analyses"
         }
       ]
+    },
+    {
+      "id": "lv-law-financial-dora-ai-2025",
+      "url": "https://likumi.lv/ta/id/363378",
+      "title": "Finanšu tirgus digitālās darbības noturības un mākslīgā intelekta izmantošanas likums",
+      "title_en": "Law on Digital Operational Resilience and Use of Artificial Intelligence in the Financial Market",
+      "publisher": "Saeima",
+      "type": "primary",
+      "language": "lv",
+      "origin": "LV",
+      "legal_text": true,
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "Latvijas Banka veic mākslīgā intelekta izmantošanas prasību uzraudzību saskaņā ar Regulas Nr. 2024/1689 74. panta 6. punktu.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-398f5cd46bf6432a95d64f689659539d"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-2df9fd4aef714824bf871c028a28befe"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "Latvijas Banka supervises the requirements on the use of artificial intelligence in accordance with Article 74(6) of Regulation No 2024/1689."
+        }
+      ]
+    },
+    {
+      "id": "lv-law-campaign-ai-amendment-2024",
+      "url": "https://likumi.lv/ta/id/356149",
+      "title": "Grozījumi Priekšvēlēšanu aģitācijas likumā",
+      "title_en": "Amendments to the Pre-election Campaign Law",
+      "publisher": "Saeima",
+      "type": "primary",
+      "published": "2024-10-24",
+      "language": "lv",
+      "origin": "LV",
+      "legal_text": true,
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "pieņem lēmumu par aizliegumu mākslīgā intelekta sistēmas radīta attiecīgā priekšvēlēšanu aģitācijas materiāla turpmākai izplatīšanai (izvietošanai).",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-8f269814a5e54760a1551071156dca7f"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "takes a decision prohibiting further distribution (placement) of the campaign material concerned that was created by an artificial intelligence system.",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "(1) Korupcijas novēršanas un apkarošanas biroja priekšnieks gadījumā, kad konstatēts",
+              "gloss": "(1) The head of the Corruption Prevention and Combating Bureau, where it is found"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lv-dvi-ai-tools-guidance-2026",
+      "url": "https://www.dvi.gov.lv/lv/jaunums/dviskaidro-vai-organizacijas-darbinieks-drikst-ievadit-savus-vai-citu-cilveku-datus-maksliga-intelekta-rika",
+      "title": "#DVIskaidro: Vai organizācijas darbinieks drīkst ievadīt savus vai citu cilvēku datus mākslīgā intelekta rīkā?",
+      "title_en": "#DVIexplains: may an organisation's employee enter their own or other people's data into an AI tool?",
+      "publisher": "Datu valsts inspekcija",
+      "type": "primary",
+      "published": "2026-07-17",
+      "language": "lv",
+      "origin": "LV",
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "Lai samazinātu riskus, ka personas dati tiek izpausti ļaunprātīgām trešajām personām un nodrošinātu atbildīgu MI rīku izmantošanu, Inspekcija aicina organizācijas ievērot šādus principus:",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-1007c1d285ed44e4a63b22248744c37a"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "To reduce the risk of personal data being disclosed to malicious third parties and to ensure responsible use of AI tools, the Inspectorate calls on organisations to follow these principles:"
+        }
+      ]
+    },
+    {
+      "id": "lv-varam-ai-guidelines-2025",
+      "url": "https://www.varam.gov.lv/lv/jaunums/izstradatas-praktiskas-vadlinijas-maksliga-intelekta-ieviesanai-valsts-parvalde",
+      "title": "Izstrādātas praktiskas vadlīnijas mākslīgā intelekta ieviešanai valsts pārvaldē",
+      "title_en": "Practical guidelines drawn up for introducing artificial intelligence in public administration",
+      "publisher": "Viedās administrācijas un reģionālās attīstības ministrija",
+      "type": "primary",
+      "published": "2025-11-11",
+      "language": "lv",
+      "origin": "LV",
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "Vadlīniju mērķis ir nodrošināt, lai visas publiskās pārvaldes iestādes MI risinājumus ieviestu un pielietotu vienoti, atbildīgi un droši.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-c2292aa9e1214b4aad1a9d85c1410c6b"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "The aim of the guidelines is to ensure that all public administration bodies introduce and apply AI solutions consistently, responsibly and safely."
+        }
+      ]
+    },
+    {
+      "id": "lv-varam-ai-act-page",
+      "url": "https://www.varam.gov.lv/lv/maksliga-intelekta-mi-akts",
+      "title": "Mākslīgā intelekta (MI) akts",
+      "title_en": "The Artificial Intelligence (AI) Act",
+      "publisher": "Viedās administrācijas un reģionālās attīstības ministrija",
+      "type": "primary",
+      "language": "lv",
+      "origin": "LV",
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "Viedās administrācijas un reģionālās attīstības ministrija (VARAM) kā nacionāli atbildīgā iestāde par regulas ieviešanu",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-5b126b67182840089b35cabe35f8ec20"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "The Ministry of Smart Administration and Regional Development (VARAM), as the institution nationally responsible for implementing the regulation"
+        },
+        {
+          "text": "precizēts, ka MIDD šo funkciju vairs nepilda, nav iesaistāms MI akta piemērošanā un tam nav tiesiska pamata veikt tirgus uzraudzības iestādes pienākumus.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "it was clarified that the MIDD no longer performs this function, is not to be involved in applying the AI Act and has no legal basis to carry out the duties of a market surveillance authority."
+        }
+      ]
+    },
+    {
+      "id": "lv-knab-campaign-ai-2026",
+      "url": "https://www.knab.gov.lv/lv/jaunums/6-junija-sakas-oficialais-prieksvelesanu-agitacijas-periods-pirms-15-saeimas-velesanam",
+      "title": "6. jūnijā sākas oficiālais priekšvēlēšanu aģitācijas periods pirms 15. Saeimas vēlēšanām",
+      "title_en": "The official pre-election campaign period before the 15th Saeima election starts on 6 June",
+      "publisher": "Korupcijas novēršanas un apkarošanas birojs",
+      "type": "primary",
+      "published": "2026-06-05",
+      "language": "lv",
+      "origin": "LV",
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "Saskaņā ar Priekšvēlēšanu aģitācijas likumu KNAB pirms šāda lēmuma pieņemšanas saņems lietpratēja atzinumu par mākslīgā intelekta izmantošanu. Šāda atzinuma izsniegšana ir Mākslīgā intelekta centra kompetencē.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-33341dfafdf945088176cee776ba21c9"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "Under the Pre-election Campaign Law, KNAB will obtain an expert opinion on the use of artificial intelligence before taking such a decision. Issuing such an opinion is within the competence of the Artificial Intelligence Centre."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-16T23:49:11Z",
+        "sha256": "4252c6516b751261a8fc1b948e8258b3c7c246647ae68e399d72616a979414a6",
+        "text_sha256": "0f66a4584662a15be5cdae9eac7e89b6d7ff1857af00f83c34f342dc4cc87b7f",
+        "text_scheme": 1
+      }
     }
   ],
   "changelog": [
