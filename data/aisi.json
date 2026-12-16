@@ -3406,7 +3406,8 @@
             ],
             "note": "Market surveillance authorities receive serious-incident reports (AI Act, art. 73).",
             "source_ids": [
-              "de-ki-mig-2026"
+              "de-ki-mig-2026",
+              "r5-eu-ai-act-article74"
             ]
           },
           {
@@ -5051,7 +5052,8 @@
             "bodies": [],
             "note": "PTS, IMY, Finansinspektionen and Läkemedelsverket receive serious-incident reports as market surveillance authorities (AI Act, art. 73), under a government assignment that runs until 31 December 2026.",
             "source_ids": [
-              "se-government-ai-authorities-decision-2026"
+              "se-government-ai-authorities-decision-2026",
+              "r5-eu-ai-act-article74"
             ],
             "searched": "The government's decision designating the AI Act's authorities; the agencies' AI pages; searches for national AI incident reporting."
           },
@@ -5680,7 +5682,8 @@
             ],
             "source_ids": [
               "it-dlgs179-2026-art16",
-              "it-dlgs179-2026-art5"
+              "it-dlgs179-2026-art5",
+              "r5-eu-ai-act-article74"
             ],
             "note": "Market surveillance authorities receive serious-incident reports (AI Act, art. 73)."
           },
@@ -6217,7 +6220,8 @@
             ],
             "note": "Market surveillance authorities receive serious-incident reports (AI Act, art. 73).",
             "source_ids": [
-              "pl-ai-act1003-2026"
+              "pl-ai-act1003-2026",
+              "r5-eu-ai-act-article74"
             ]
           },
           {
@@ -6944,7 +6948,8 @@
             "note": "Market surveillance authorities receive serious-incident reports (AI Act, art. 73).",
             "source_ids": [
               "ie-si405-2026",
-              "ie-ai-designation-si366-2025"
+              "ie-ai-designation-si366-2025",
+              "r5-eu-ai-act-article74"
             ]
           },
           {
@@ -7252,7 +7257,8 @@
               }
             ],
             "source_ids": [
-              "at-dsb-ai-faq"
+              "at-dsb-ai-faq",
+              "r5-eu-ai-act-article74"
             ],
             "note": "Market surveillance authorities receive serious-incident reports (AI Act, art. 73)."
           },
@@ -7780,7 +7786,8 @@
             ],
             "note": "Market surveillance authorities receive serious-incident reports (AI Act, art. 73).",
             "source_ids": [
-              "fi-ai-supervision-act1377-2025"
+              "fi-ai-supervision-act1377-2025",
+              "r5-eu-ai-act-article74"
             ]
           },
           {
@@ -90992,18 +90999,6 @@
                 "id": "bodies-cb08c31656c24579801bb31d7c3e308a"
               },
               "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "DE"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "note"
             ]
           ],
           "gloss": "The Federal Network Agency is the market surveillance authority responsible for compliance with Regulation (EU) 2024/1689, unless this Act provides otherwise.",
@@ -91900,18 +91895,6 @@
                 "id": "bodies-ad26f70df75e41c089c5b2847b1d63a0"
               },
               "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "AT"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "note"
             ]
           ],
           "accessed": "2026-12-15",
@@ -91978,18 +91961,6 @@
                 "id": "bodies-ad26f70df75e41c089c5b2847b1d63a0"
               },
               "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "AT"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "note"
             ]
           ],
           "gloss": "In Austria, under the current legal position, this responsibility falls to the Data Protection Authority under sections 18 and 31 DSG."
@@ -93870,18 +93841,6 @@
               "function_coverage",
               "cells",
               {
-                "code": "incident_response"
-              },
-              "note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "PL"
-              },
-              "function_coverage",
-              "cells",
-              {
                 "code": "regulatory_enforcement"
               },
               "bodies",
@@ -94264,18 +94223,6 @@
                 "id": "related_bodies-c1f33f9a17125821838ac1bbc2d66a59"
               },
               "designation_basis"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "FI"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "note"
             ]
           ],
           "gloss": "Market surveillance authorities for high-risk AI systems. The market surveillance authority supervising the high-risk AI systems referred to in Article 6(1) of the AI Regulation is:",
@@ -109807,6 +109754,101 @@
               "text": "Article 57 AI regulatory sandboxes",
               "kind": "heading"
             }
+          ]
+        },
+        {
+          "text": "Providers of high-risk AI systems placed on the Union market shall report any serious incident to the market surveillance authorities of the Member States where that incident occurred.",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "Article 73 Reporting of serious incidents"
+            }
+          ],
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FI"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ]
           ]
         }
       ],
@@ -133815,18 +133857,6 @@
                 "id": "bodies-a28a53e63574441baa19347695fd3539"
               },
               "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "IT"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "note"
             ]
           ],
           "accessed": "2026-11-07",
@@ -133879,18 +133909,6 @@
                 "id": "bodies-66d4850e002c4a22aff294f5d211cdb9"
               },
               "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "IT"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "note"
             ]
           ],
           "accessed": "2026-11-07",
@@ -133943,18 +133961,6 @@
                 "id": "bodies-2aa38c48544a469ab547a6f9c2858896"
               },
               "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "IT"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "note"
             ]
           ],
           "accessed": "2026-11-07",
@@ -134018,18 +134024,6 @@
                 "id": "bodies-b809cf069ea9413fa591d1063df1e9d8"
               },
               "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "IT"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "note"
             ]
           ],
           "accessed": "2026-11-07",
@@ -153028,18 +153022,6 @@
                 "id": "bodies-6d6bb641590347bcadcc7e0a9456101e"
               },
               "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "IT"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "note"
             ]
           ],
           "accessed": "2026-12-15",
@@ -154334,18 +154316,6 @@
                 "id": "bodies-e57ac9114724415082c905a6e5bf3062"
               },
               "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "IE"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "note"
             ]
           ],
           "accessed": "2026-12-15",
