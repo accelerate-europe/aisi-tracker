@@ -3699,7 +3699,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (!steps.length) return null;
     var ol = el("ol", "setup-steps"); ol.setAttribute("role", "list");
     steps.forEach(function (e) {
-      // A step that changes the status carries the main page legend's mark for it; any other step a small neutral dot (owner, 16 Dec 2026, item 10).
+      // Each step carries the main page legend's mark of the status in effect after it (display.setup_steps; owner, 16 Dec 2026,
+      // items 10 and 24); the next step a source dates has not happened, so it alone keeps a small neutral dot.
       var li = el("li"), mark = el("span", "step-mark"), body = el("div", "step-body"), text = el("p", "running-text"); li.dataset.event = e.id;
       mark.appendChild(e.status ? statusSwatch(e.status) : el("i", "step-dot")); li.appendChild(mark); li.appendChild(body);
       if (e.actor) { text.appendChild(term(e.actor.word, e.actor.full)); text.appendChild(document.createTextNode(prose(e.text.slice(e.actor.word.length)))); } // the line's collective word carries the full names (display.actor_once)

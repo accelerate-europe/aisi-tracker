@@ -1119,3 +1119,14 @@ def test_a_merged_step_keeps_its_leading_events_actor_or_none():
     state = {"timeline": [event("set", "2026-08-31", "designated", source_ids=["a"]), event("work", "2026-08-31", "launched", source_ids=["a"], by="Minister")]}
     (step,) = display.setup_steps(state, union)
     assert step["id"] == "set" and "by" not in step
+
+
+def test_every_timeline_step_shows_the_status_in_effect_after_it(next_data):
+    """Owner, 16 Dec 2026 (item 24): no neutral dots; each step carries the status after it, so the last one is the record's."""
+    lists = display.state_page_lists(next_data)
+    statuses = set(next_data["dataset"]["status_definitions"])
+    for j in next_data["jurisdictions"]:
+        steps = lists.get(j["id"], {}).get("steps", [])
+        assert all(step["status"] in statuses for step in steps), j["id"]
+        if steps and j["timeline"][-1]["id"] in (steps[-1]["id"], *steps[-1]["also"]):
+            assert steps[-1]["status"] == j["status"], j["id"]

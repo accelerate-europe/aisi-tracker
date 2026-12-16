@@ -1116,19 +1116,15 @@ def setup_steps(jurisdiction, union):
         lead["cited"] = union(lead["cited"], cited)
         lead["sources"] += e["source_ids"]
         lead["also"].append(e["id"])
-    # A step that changes the status carries the status it reached, the main page legend's mark (owner, 16 Dec 2026, item 10):
-    # the status after the timeline up to the event, by the derivation's own rule (status_basis), withdrawals and closures included.
-    events, reached, before = jurisdiction.get("timeline", []), {}, "none_identified"
-    for n, e in enumerate(events):
-        after = status_basis(events[: n + 1])[0]
-        if after != before:
-            reached[e["id"]] = (n, after)
-        before = after
+    # Every step carries the status in effect after it, the main page legend's mark (owner, 16 Dec 2026, items 10 and 24): the
+    # status after the timeline up to the step's latest event, by the derivation's own rule (status_basis), withdrawals and
+    # closures included; a step before any status shows the None identified ring.
+    events = jurisdiction.get("timeline", [])
+    after = {e["id"]: (n, status_basis(events[: n + 1])[0]) for n, e in enumerate(events)}
     for step in steps:
         del step["sources"]
         actor_once(step, union)
-        if changed := [reached[i] for i in (step["id"], *step["also"]) if i in reached]:
-            step["status"] = max(changed)[1]  # the step's latest change in the authored order
+        step["status"] = max(after[i] for i in (step["id"], *step["also"]))[1]  # after the step's latest event in the authored order
     return steps
 
 

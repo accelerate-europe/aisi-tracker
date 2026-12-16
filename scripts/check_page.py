@@ -15738,15 +15738,15 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
             problem(fault)
         for fault in functions_vocabulary_faults(soup, record, data):
             problem(fault)
-        # Timeline marks (owner, 16 Dec 2026, item 10): a step that changes the status shows that status's legend mark, any other step a neutral dot.
-        def step_mark(li):  # the one mark of a step: one wrapper holding one legend mark or one dot
+        # Timeline marks (owner, 16 Dec 2026, items 10 and 24): every step shows the legend mark of the status in effect after it.
+        def step_mark(li):  # the one mark of a step: one wrapper holding one legend mark (or the next step's dot)
             wrappers = li.select(":scope > .step-mark")
             icons = wrappers[0].select(":scope > i.sw, :scope > i.step-dot") if len(wrappers) == 1 else []
             return next((c for c in icons[0].get("class", []) if c.startswith("st-")), "dot") if len(icons) == 1 and len(wrappers[0].find_all(True, recursive=False)) == 1 else None
         shown = [step_mark(li) for li in soup.select("main .setup-steps > li")]
         steps = listed.get(record["id"], {}).get("steps", [])
-        if shown and (None in shown or shown[: len(steps)] != ["st-" + s["status"] if s.get("status") else "dot" for s in steps] or any(m != "dot" for m in shown[len(steps):])):  # a page without the step list gives its acts in News
-            problem(f"timeline marks {shown} differ from the steps' status changes")
+        if shown and (None in shown or shown[: len(steps)] != ["st-" + s["status"] for s in steps] or any(m != "dot" for m in shown[len(steps):])):  # the dated next step, not yet taken, keeps a dot  # a page without the step list gives its acts in News
+            problem(f"timeline marks {shown} differ from the status in effect after each step")
         # Owner, 14 Dec 2026: every state's page lists its developments, with or without an institute record; agreements
         # stand under Partners and networks instead (owner, 15 Dec 2026).
         developments = [" ".join(group["events"]) for group in listed.get(record["id"], {}).get("developments", [])]
