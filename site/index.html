@@ -883,7 +883,8 @@ table.world.empty-inst [data-col="inst"], table.world.empty-since [data-col="sin
 .fn-entry { position: relative; z-index: 1; font: var(--type-body); color: var(--ink); }
 .fn-entry > .meta-item { display: inline; } /* the sentence flows after its date */
 .fn-entry > .meta-item:not(:has(> .claim-text)) { display: inline-block; } /* the source date stays whole */
-.fn-entry .fn-entry-date, .fn-assigned { font: var(--type-meta); color: var(--muted); }
+.fn-entry .fn-entry-date, .fn-kind { font: var(--type-meta); color: var(--muted); }
+.fn-kind { margin: var(--sp-3) 0 var(--sp-1); }
 .fn-entry .claim-text { color: var(--ink); }
 /* Folds and quotations (owner, 16 Dec 2026): opened content on a 2px start rule; one style per quotation role. */
 .quote-excerpt > .quotation { display: block; border-inline-start: var(--rule-strong) solid var(--brand); padding-inline-start: var(--sp-3); }
@@ -3333,11 +3334,16 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     return claimBlock(entry.claim, cite, null, day && (STATE_PAGES ? day : day.slice(0, 7)), { entrySource: source, noQuote: !!preview });
   }
   // A function's entries under its name: every assigned text, the three newest reports of activity, and the earlier ones behind a counted fold.
+  var FN_KIND = { mandate: "Given the task", activity: "Work reported" };
   function fnClaims(detail, row, cite) {
     var ids = row.claim_ids;
     var activities = ids.filter(function (id) { return CLAIM_INDEX[id].claim.basis === "activity"; }), shown = 0, earlier;
+    // Under a function with both kinds, one label above each group says which texts give the task (owner, 16 Dec 2026); with one kind
+    // the heading says it. claim_ids list the assigning texts first, so each group is one run.
+    var mixed = activities.length && activities.length < ids.length, labelled = {};
     ids.forEach(function (id) {
       var claim = CLAIM_INDEX[id].claim, item = fnEntry(id, cite); item.classList.add("fn-claim"); item.dataset.claim = id;
+      if (mixed && !labelled[claim.basis]) { labelled[claim.basis] = true; detail.appendChild(el("p", "fn-kind", FN_KIND[claim.basis])); }
       var target = detail;
       if (claim.basis === "activity" && ++shown > 3) {
         if (!earlier) { earlier = el("details", "more quiet fn-earlier"); earlier.appendChild(el("summary", null, (activities.length - 3) + " earlier")); detail.appendChild(earlier); }

@@ -448,8 +448,10 @@ for(const [value,ids,since,status] of [
   const contexts=detail.children.filter(n=>n.className.split(' ').includes('fn-detail-context'));
   assert.deepEqual(contexts.map(n=>n.textContent),inline?[]:[['UK AISI',...status].join(' ')]);
   if(!inline) assert.deepEqual(contexts[0].children.slice(1).map(n=>n.className),status.flatMap(()=>['sep-gap','fn-context-status']));
-  const evidence=detail.children.filter(n=>!n.className.split(' ').includes('fn-detail-context'));
+  const evidence=detail.children.filter(n=>!n.className.split(' ').includes('fn-detail-context') && n.className!=='fn-kind');
   assert.deepEqual(evidence.map(n=>n.dataset.claim),ids);
+  const kinds=ids.map(id=>CLAIM_INDEX[id].claim.basis), mixed=new Set(kinds).size>1;
+  assert.deepEqual(detail.children.filter(n=>n.className==='fn-kind').map(n=>n.text),mixed?['Given the task','Work reported']:[]); // one label per group, only where both kinds stand
 }
 for(const count of [1,3,4,6]) for(const value of ['activity','both']) for(const inline of [false,true]) {
   // Generated order is authoritative, even when IDs do not sort in date order.
