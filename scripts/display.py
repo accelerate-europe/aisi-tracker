@@ -1732,8 +1732,11 @@ PAGE_DATA_DROPPED = {"check": ("last_checked", "last_checked_basis", "method", "
                                     "timeline": ("by",)}}
 
 
-def state_only_selector(selector: list) -> bool:
-    """Whether an excerpt's supports selector points into a field only the state pages draw (PAGE_DATA_DROPPED["state_only"])."""
+def state_only_selector(selector: list | str) -> bool:
+    """Whether an excerpt's supports selector points into a field only the state pages draw (PAGE_DATA_DROPPED["state_only"]).
+    The selector is authored (a list) or published (a JSON pointer, which is what page_data receives)."""
+    if isinstance(selector, str):
+        selector = [part.replace("~1", "/").replace("~0", "~") for part in selector.split("/")[1:]]
     fields = PAGE_DATA_DROPPED["state_only"]
     if len(selector) < 3 or selector[0] not in ("jurisdictions", "institutes"):
         return False
@@ -1800,6 +1803,10 @@ def page_data(published: dict, build_mark: str | None = None, *, state_render: b
         return kept
 
     page["sources"] = [source(s) for s in published["sources"]]
+    lead_ins = page.get("dataset", {}).get("display", {}).get("lead_ins")
+    if state_only and lead_ins is not None:
+        # keyed by a quote's position in its source, which the drop above shifts
+        page["dataset"] = page["dataset"] | {"display": page["dataset"]["display"] | {"lead_ins": lead_in_anchors(page["sources"])}}
     if build_mark is not None:
         page["build_mark"] = build_mark
     return json.dumps(page, ensure_ascii=False, separators=(",", ":"))
