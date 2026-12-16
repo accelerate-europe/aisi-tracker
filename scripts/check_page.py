@@ -1483,7 +1483,7 @@ def check_origins(browser, base_url: str, dist: Path) -> list[str]:
 
 
 # Structural card field identities, independent of reader-facing labels.
-CARD_TRACKS = {"Institute": "2", "Status": "3", "Form": "4", "Head": "5", "Reports to": "6", "Partners": "7", "Mandate": "8", "Budget": "9", "Staff": "10", "Evaluation work": "11", "Related funding": "12", "Facts": "13"}
+CARD_TRACKS = {"Institute": "2", "Status": "3", "Form": "4", "Head": "5", "Reports to": "6", "Partners": "7", "Mandate": "8", "Budget": "9", "Staff": "10", "Evaluation work": "11", "Related funding": "12"}
 CITED_COLUMNS = ("inst", "since", "op", "budget", "staff", "net")  # Region and status: reference data and derived status
 NOTHING_FOUND = "None found yet"
 
@@ -12372,8 +12372,7 @@ def check_development_edges(browser, base_url: str, data: dict) -> list[str]:
 def card_claims(j: dict, institutes: dict) -> list[dict]:
     """Expected card claims, from the published fields; institute functions belong to Compare."""
     if j["status"] != "none_identified":
-        return [c for r in (j, institutes.get(j.get("institute_id"), {})) for c in r.get("claims", [])
-                if c["kind"] == "fact" and not c.get("expired")]
+        return []  # a status card's facts each have a home in a field, step or function (owner, 16 Dec 2026, item 39)
     from summaries import shown_lead
 
     lead = shown_lead(j)
@@ -12537,13 +12536,12 @@ def check_claim_cards(html: str, data: dict) -> list[str]:
 
 
 def claim_quote_fixture(data: dict) -> tuple[dict, list[str]]:
-    """One status card and a migrated card, even before a data migration reaches this branch.
+    """A migrated card, even before a data migration reaches this branch (status cards carry no claims since item 39).
 
     Synthetic quotes cover two anchors, mixed translations, all development leaves, a retained expired lead,
     a closest body's different display name, authority roles, other bodies and a marked expired role.
     """
     fixture = copy.deepcopy(data)
-    status = min((j for j in fixture["jurisdictions"] if j["status"] != "none_identified"), key=lambda j: j["id"])
     migrated = min((j for j in fixture["jurisdictions"] if j["status"] == "none_identified" and j.get("europe_scope")), key=lambda j: j["id"])
     source_id = "fixture-claim-source"
     state = {"state": "source_gone", "last_found": "2026-09-01", "since": "2026-09-02"}
@@ -12567,7 +12565,6 @@ def claim_quote_fixture(data: dict) -> tuple[dict, list[str]]:
                                        "anchors": [{"kind": "provision", "text": "Artikel 1", "gloss": "Article 1"}]})
         return claim
 
-    add(status, "fact", "A synthetic fact is recorded.")
     migrated["claims"] = []
     lead = add(migrated, "function", 'It says it "tests models".', body_id="fixture-closest", lead=True, expired=True, reread=state)
     add(migrated, "function", "It publishes research.", body_id="fixture-closest")
@@ -12581,7 +12578,7 @@ def claim_quote_fixture(data: dict) -> tuple[dict, list[str]]:
                                  for bid, name, kind in [("fixture-closest", "Different legal name", "research"), ("fixture-authority", "Fixture authority", "ai_act_authority"), ("fixture-other", "Fixture other body", "research")]]
     migrated["summary"] = ('No qualifying institute identified as of November 2026. Closest body: Fixture closest body. '
                             + lead["text"] + ' Source offline since 2 September 2026; last read 1 September 2026.')
-    return fixture, [status["id"], migrated["id"]]
+    return fixture, [migrated["id"]]
 
 
 def multiline_quotes(data: dict) -> list[dict]:

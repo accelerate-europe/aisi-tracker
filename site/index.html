@@ -2456,7 +2456,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     parent.appendChild(sepGap()); parent.appendChild(tail);
     return true;
   }
-  var FACTS_LABEL = "Facts", QUOTE_LABEL = "Quote", TRANSLATED = "translated from {language}";
+  var QUOTE_LABEL = "Quote", TRANSLATED = "translated from {language}";
   // Languages print by their plain name, never a variant or script (principle: Naming): Bokmål and Nynorsk read "Norwegian";
   // exact codes stay in the data and downloads. The same names as scripts/summaries.py LANGUAGE_NAMES (tests/test_language_names.py).
   var QUOTE_LANGUAGES = { am: "Amharic", ar: "Arabic", az: "Azerbaijani", bg: "Bulgarian", bm: "Bambara", bn: "Bengali", bs: "Bosnian", ca: "Catalan", cnr: "Montenegrin", cs: "Czech", da: "Danish", de: "German", dv: "Dhivehi", dz: "Dzongkha", el: "Greek", en: "English", es: "Spanish", et: "Estonian", fa: "Persian", fi: "Finnish", fr: "French", ha: "Hausa", he: "Hebrew", hr: "Croatian", ht: "Haitian Creole", hu: "Hungarian", hy: "Armenian", id: "Indonesian", is: "Icelandic", it: "Italian", ja: "Japanese", ka: "Georgian", kk: "Kazakh", km: "Khmer", ko: "Korean", ky: "Kyrgyz", lo: "Lao", lt: "Lithuanian", lv: "Latvian", mk: "Macedonian", mn: "Mongolian", mos: "Mossi", ms: "Malay", my: "Burmese", nb: "Norwegian", ne: "Nepali", nl: "Dutch", nn: "Norwegian", no: "Norwegian", pl: "Polish", ps: "Pashto", pt: "Portuguese", rn: "Kirundi", ro: "Romanian", ru: "Russian", si: "Sinhala", sk: "Slovak", sl: "Slovenian", sq: "Albanian", sr: "Serbian", sv: "Swedish", sw: "Swahili", ta: "Tamil", tg: "Tajik", th: "Thai", ti: "Tigrinya", tk: "Turkmen", tr: "Turkish", uk: "Ukrainian", ur: "Urdu", uz: "Uzbek", vi: "Vietnamese", zh: "Chinese" };
@@ -2576,14 +2576,6 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // The sources of the body a finding names in place of its entry in the list beneath.
   function namedBodySources(j) { if (closestBodyInSummary(j)) return j.closest_body.display.source_links; var lead = authorityInSummary(j); return lead ? lead.display.source_links : []; }
   function unique(ids) { return ids.filter(function (id, n) { return ids.indexOf(id) === n; }); }
-  function factClaims(j, inst) { return (j.claims || []).concat(inst && inst.claims || []).filter(function (c) { return c.kind === "fact" && !c.expired; }); }
-  // A fact has no date field, so an undated sentence reads as current; its earliest cited source dates it (when it was
-  // first on record), never an access date, and a text that already names that year is not dated twice.
-  function factDate(c, S) {
-    var dates = fieldCitations(c, claimFields(c)).map(function (id) { return S[id] && S[id].published; }).filter(Boolean).sort();
-    var earliest = dates[0]; // ISO dates sort in time order
-    return earliest && !new RegExp("(^|\\D)" + earliest.slice(0, 4) + "(\\D|$)").test(c.text) ? earliest : "";
-  }
   function claimSentence(c, text) {
     var line = el("span", "claim-text running-text"), entry = CLAIM_INDEX[c.id];
     var bound = entry && entry.excerpts.find(function (b) { return (b.excerpt.supports || []).indexOf(entry.pointer + "/text") >= 0; }); // exactly one text binding, checked by the producer
@@ -3147,7 +3139,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     return box;
   }
   // Each card field has a fixed track in the shared row grid, so cards with different shapes stay aligned.
-  var CARD_ROWS = ["Institute", "Status", "Form", "Head", "Reports to", "Partners", "Mandate", "Budget", "Staff", "Evaluation work", "Related funding", "Finding", "Facts"];
+  var CARD_ROWS = ["Institute", "Status", "Form", "Head", "Reports to", "Partners", "Mandate", "Budget", "Staff", "Evaluation work", "Related funding", "Finding"];
   // A state page's order: the status and the key facts first (its head), then its sections. A name that opens with "@" is one of
   // the page's own parts (stateParts), drawn in its place, so source numbers count 1, 2, 3 down the page. Related funding and the
   // latest development are not key facts there: Funding and staff and News give them in full, once (owner, 13 Dec 2026). An established
@@ -3156,14 +3148,13 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // What follows the head (owner, 15 Dec 2026): an established institute's page opens with what it does, then how it was set up; where none is set up yet, the steps so far come first.
   function hasFundingRecords(inst) { return !!(inst.display.funding_ids.length || inst.display.staff_ids.length || inst.staffing_profile); } // the Funding and staff section is drawn
   function stateRowOrder(j, inst) {
-    var does = ["@does"], steps = ["@steps", "Facts"];
+    var does = ["@does"], steps = ["@steps"];
     // Each figure reads once on a page (owner, 15 Dec 2026): where the Funding and staff section draws the records, the head leaves out their Budget and Staff rows.
     var funded = inst && hasFundingRecords(inst);
     var key = STATE_KEY.filter(function (label) { return !(funded && (label === "Budget" || label === "Staff")); });
     return ["Status"].concat(key, j.status === "established" ? does.concat(steps) : steps.concat(does), ["@funding", "Evaluation work", "@publications", "@framework", "@partners", "@coverage", "@developments"]);
   }
   var TRACK = { Institute: 2, Status: 3, Form: 4, Head: 5, "Reports to": 6, Partners: 7, Mandate: 8, Finding: 8, Budget: 9, Staff: 10, "Evaluation work": 11, "Related funding": 12 };
-  TRACK[FACTS_LABEL] = 13;
   // grouped: the card sits under a status group heading (or is the EU entry, whose Status row says it), so the title row keeps the status only in the accessible name.
   // Card-local Sources order (principle: Citations): the sources in order of first citation, as citations() adds them,
   // then the record's remaining sources in catalogue order. Full and mini cards alike (sweep finding 3).
@@ -3199,11 +3190,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     }
     // One step per row, run in the order of the place that shows the record: a card's rows keep their tracks, and a state page
     // opens with the status and the key facts (stateRowOrder). Source numbers follow that order, so each place counts 1, 2, 3 down the page.
-    var steps = {};
-    steps.Facts = function () {
-      var facts = factClaims(j, inst);
-      if (facts.length) { var list = el("div", "facts"); facts.forEach(function (c) { list.appendChild(claimBlock(c, cite, null, factDate(c, S))); }); row(FACTS_LABEL, list); }
-    };
+    var steps = {}; // every quoted fact has a home in a field, a step or a function (owner, 16 Dec 2026, item 39): no catch-all row
     if (inst) {
       var fields = instituteFields(j, inst), field = function (label) { var f = fields[label]; return row(label, f.value(cite), f.ids); };
       var rr = inst.display.rows; // absent until the institute has the fields: then no rows show, so the card does not change
@@ -3616,7 +3603,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // Layout (owner, 13 Dec 2026): one column and one order at every width; a row that does not apply and a section with nothing
   // in it are not drawn (cards keep theirs); a page lists every development and publication, with no fold.
   // Each section has one name: its heading, which its link in the section row repeats (owner, 15 Dec 2026, "links match headings").
-  var STATE_SECTIONS = { why: "Why none is recorded", does: "Functions", setup: "Timeline", steps: "Timeline", funding: "Funding", outputs: "Outputs", framework: "EU framework", national: "National framework", partners: "Partners", news: "News", bodies: "Related bodies", coverage: "Who covers AISI functions", background: "Background", sources: "Sources" };
+  var STATE_SECTIONS = { why: "Why none is recorded", does: "Functions", setup: "Timeline", steps: "Timeline", funding: "Funding", outputs: "Outputs", framework: "EU framework", national: "National framework", partners: "Partners", news: "News", bodies: "Related bodies", coverage: "Who covers AISI functions", sources: "Sources" };
   // Owner copy (13 Dec 2026): what the tracker counts, the line under AI Act authorities, and why a closest body is not an institute, by its recorded gap.
   var STATE_WORDS = { counts: "What the tracker counts", decide: "Full definition", authorities: "Named to enforce the EU AI Act; that role alone does not count as an AI security institute.", access: "Privileged model access", access_none: "Privileged model access: none found", note: "Note on this record", unnamed: "No body named", read: "Read: ", searched: "Searched ", member: "Member", seeOutputs: "see Outputs", next: "Next", actRole: "Role under the AI Act", sits: "Link to AI Act authorities", aiOffice: "Work with the EU AI Office", publication: "Publication: ", notMember: "Not a member of the ",
     none: "We found no body in {state} tasked with testing advanced AI models or named as its AI safety or AI security institute.", done: "What we did find:" };
@@ -3991,13 +3978,9 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       if (!outputs) { outputs = el("div", "state-part"); outputs.dataset.part = "publications"; card.appendChild(outputs); }
       rows.appendChild(activity); outputs.insertBefore(rows, outputs.firstChild);
     }
-    // The sections in page order, as stateRowOrder draws them. The record's quoted facts follow the steps they belong to, or stand alone as the background.
+    // The sections in page order, as stateRowOrder draws them.
     function place(id, name) { var node = partOf(name || id); if (node) { node.dataset.j = j.id; section(id, node); } }
-    function steps() {
-      var node = partOf("steps"), facts = rowOf(FACTS_LABEL), kept = facts && box("card state-rest"); if (kept) kept.appendChild(facts);
-      if (node && kept) node.appendChild(kept);
-      if (node) place(j.status === "established" ? "setup" : "steps", "steps"); else if (kept) section("background", kept);
-    }
+    function steps() { if (partOf("steps")) place(j.status === "established" ? "setup" : "steps", "steps"); }
     if (j.status === "established") { place("does"); steps(); } else { steps(); place("does"); }
     place("funding"); place("outputs", "publications"); place("framework"); place("national"); place("partners");
     // Related bodies: the AI Act authorities say in one line why that role is not an institute's (owner, 13 Dec 2026).

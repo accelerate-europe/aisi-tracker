@@ -67,7 +67,7 @@ def render_cards(data):
     helpers += source[source.index("  function originalNote("):source.index("  // Institute name, linked to its official website")]
     join = next(line for line in source.splitlines() if line.startswith("  function andJoin("))
     join += "\n" + next(line for line in source.splitlines() if line.startswith("  function closestBodyInSummary("))
-    join += "\n" + source[source.index("  function authorityInSummary("):source.index("  function factClaims(")]
+    join += "\n" + source[source.index("  function authorityInSummary("):source.index("  function claimSentence(")]
     bodies = source[source.index("  var ROLE_ORDER ="):source.index("  // Research notes in one muted block.")]
     qualifiers = source.index("  function statusQualifiers(")
     helpers += source[qualifiers:source.index("\n  }\n", qualifiers) + 5]

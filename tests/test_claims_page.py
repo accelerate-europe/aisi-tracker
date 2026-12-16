@@ -37,7 +37,7 @@ def page_call(expression):
 
     page = PAGE.read_text()
     source = page[page.index("  function originalNote("):page.index("  // Institute name, linked to its official website")]
-    source += page[page.index('  var FACTS_LABEL ='):page.index('  function sourceList(')]
+    source += page[page.index('  var QUOTE_LABEL ='):page.index('  function sourceList(')]
     source += currency_helpers(page)
     result = subprocess.run(["node", "-"], input=DOM + source + "\nconsole.log(JSON.stringify(" + expression + "));",
                             text=True, capture_output=True, check=True)
@@ -173,15 +173,12 @@ def test_closest_body_in_summary_needs_a_migrated_summary_that_names_it(named, m
     assert page_call(f"closestBodyInSummary({json.dumps(record)})") is given
 
 
-def test_facts_keep_jurisdiction_then_institute_order_without_functions_or_expired_facts():
-    j = {"claims": [{"id": "j-first", "kind": "fact"}, {"id": "old", "kind": "fact", "expired": True}]}
-    i = {"claims": [{"id": "function", "kind": "function"}, {"id": "i-last", "kind": "fact"}]}
-    assert page_call(f"factClaims({json.dumps(j)}, {json.dumps(i)}).map(c => c.id)") == ["j-first", "i-last"]
-
-
 def saved_claim_page():
+    # A no-institute card's role claim: since item 39 (owner, 16 Dec 2026) status cards carry no quoted claims.
     data = bound_data()
-    data["jurisdictions"][0]["claims"] = data["jurisdictions"][0]["claims"][:1]
+    record = data["jurisdictions"][0]
+    record["claims"] = [{**record["claims"][0], "kind": "function", "body_id": "body"}]
+    record.update(status="none_identified", europe_scope=True, closest_body={"body_id": "body"})
     html = ('<article id="c-xx"><div class="claim" data-claim-id="fact"><span class="claim-text">A fact.'
             '<span class="cites"><a class="cn" data-source-id="s">1</a></span></span>'
             '<details class="quote" data-quote-claim="fact" data-translated="Translated from German"><summary aria-label="Quote, translated from German">Quote</summary></details></div></article>')

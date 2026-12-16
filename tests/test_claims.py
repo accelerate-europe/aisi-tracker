@@ -20,7 +20,6 @@ TESTING = "claims-" + "1" * 32
 MANDATE = "claims-" + "2" * 32
 FACT = "claims-" + "3" * 32
 BODY = "claims-" + "4" * 32
-STATE_FACT = "claims-" + "5" * 32
 VOCABULARY = {
     "model_testing": {"label": "Model testing", "short": "model testing", "definition": "Synthetic test.", "summary": "Explains the function.", "group": "Testing and science"},
     "research": {"label": "Research", "short": "research", "definition": "Synthetic test.", "summary": "Explains the function.", "group": "Testing and science"},
@@ -40,7 +39,7 @@ def excerpt(text, pointer):
 
 @pytest.fixture
 def claimed(dataset):
-    """Two function claims and a fact on the institute, a body role and a fact on the state, each bound once."""
+    """Two function claims on the institute and a body role on the state, each bound once."""
     d = copy.deepcopy(dataset)
     d["dataset"]["vocabularies"]["function"] = copy.deepcopy(VOCABULARY)
     d["dataset"]["provisional"] = ["institutes[].functions", "institutes[].outputs[].functions", "vocabularies.function"]
@@ -50,21 +49,17 @@ def claimed(dataset):
          "text": "It ran a pre-deployment test of a named model.", "source_ids": ["gb-source"]},
         {"id": MANDATE, "kind": "function", "code": "model_testing", "basis": "mandate",
          "text": "Its founding text assigns it testing AI models.", "source_ids": ["gb-source"]},
-        {"id": FACT, "kind": "fact", "text": "Its first phase runs to 2027.", "source_ids": ["gb-source"]},
     ]
     institute["check"]["functions"] = {"date": "2026-10-17", "codes": ["model_testing", "research"]}
     institute["check"]["log"] = [{"date": "2026-10-17", "text": "Searched in English."}]
     state["claims"] = [
         {"id": BODY, "kind": "function", "code": "research", "basis": "activity", "body_id": "test-regulator",
          "text": "It researches the security of foundation models.", "source_ids": ["gb-source"]},
-        {"id": STATE_FACT, "kind": "fact", "text": "Its first team starts by the end of 2026.", "source_ids": ["gb-source"]},
     ]
     d["sources"][0]["excerpts"] += [
         excerpt("The institute ran a pre-deployment test of Synthetic Model 2.", "/institutes/0/claims/0/text"),
         excerpt("The institute shall test AI models.", "/institutes/0/claims/1/text"),
-        excerpt("The first phase runs to 2027.", "/institutes/0/claims/2/text"),
         excerpt("Research on the security of foundation models.", "/jurisdictions/0/claims/0/text"),
-        excerpt("The first team starts by the end of 2026.", "/jurisdictions/0/claims/1/text"),
     ]
     assert schema_errors(d) == []
     assert build.check_consistency(d, require_roster=True, complete=True) == []
@@ -97,9 +92,9 @@ def test_csv_rows(claimed):
         ("gb-test", "policy_advice", "not_coded", ""),
     ]
     rows = {r["id"]: r for r in tables["claims"]}
-    assert list(rows) == [BODY, STATE_FACT, TESTING, MANDATE, FACT]
+    assert list(rows) == [BODY, TESTING, MANDATE]
     assert (rows[BODY]["jurisdiction_id"], rows[BODY]["institute_id"], rows[BODY]["body_id"]) == ("GB", "", "test-regulator")
-    assert (rows[FACT]["jurisdiction_id"], rows[FACT]["institute_id"], rows[FACT]["code"]) == ("GB", "gb-test", "")
+    assert (rows[MANDATE]["jurisdiction_id"], rows[MANDATE]["institute_id"], rows[MANDATE]["code"]) == ("GB", "gb-test", "model_testing")
     assert list(rows[TESTING]) == build.EMPTY_COLUMNS["claims"]
     assert list(tables["functions"][0]) == build.EMPTY_COLUMNS["functions"]
     contract = json.loads((Path(__file__).parent / "fixtures/csv_columns.json").read_text())
@@ -149,7 +144,7 @@ def test_function_dates_use_text_binding_and_refresh_after_expiry(claimed):
     claims.append({**claims[0], "id": later, "source_ids": ["later", "unbound"]})
     # The newer cited source has no text binding, so it must never supply the claim date.
     d["sources"].extend([
-        {**source, "id": "later", "published": "2025-02-03", "excerpts": [excerpt("Later tests.", "/institutes/0/claims/3/text")]},
+        {**source, "id": "later", "published": "2025-02-03", "excerpts": [excerpt("Later tests.", "/institutes/0/claims/2/text")]},
         {**source, "id": "unbound", "published": "2026", "excerpts": []},
     ])
     empty = {"checked_to": None, "runs": [], "sources": {}}
@@ -171,11 +166,11 @@ def test_claim_only_sources_join_the_card_source_list(claimed):
     """Cards display claims, so a source cited only by a claim still needs a numbered entry."""
     d = copy.deepcopy(claimed)
     gb = d["sources"][0]
-    gb["excerpts"] = [e for e in gb["excerpts"] if e["supports"] != ["/institutes/0/claims/2/text"]]
+    gb["excerpts"] = [e for e in gb["excerpts"] if e["supports"] != ["/institutes/0/claims/1/text"]]
     d["sources"].append({**{k: gb[k] for k in ("origin", "publisher", "type", "language", "accessed")},
                          "id": "gb-claim", "url": "https://example.org/gb-claim", "title": "Synthetic claim source",
-                         "excerpts": [excerpt("The first phase runs to 2027.", "/institutes/0/claims/2/text")]})
-    d["institutes"][0]["claims"][2]["source_ids"] = ["gb-claim"]
+                         "excerpts": [excerpt("The institute shall test AI models.", "/institutes/0/claims/1/text")]})
+    d["institutes"][0]["claims"][1]["source_ids"] = ["gb-claim"]
     assert build.check_consistency(d, require_roster=True, complete=True) == []
     institute = build.export_dataset(d)["institutes"][0]
     assert "gb-claim" in record_sources(institute)
@@ -279,7 +274,7 @@ def test_retirement_chain_and_quoted_sentence(claimed):
     vocabulary["research"].update(deprecated=True, replaced_by=["policy_advice"])
     d["institutes"][0]["check"]["functions"]["codes"] = ["model_testing"]
     d["jurisdictions"][0]["claims"][0]["code"] = "policy_advice"
-    d["institutes"][0]["claims"][2]["text"] = "Its plan says: “The first phase runs to 2027.”"
+    d["institutes"][0]["claims"][1]["text"] = "Its founding text says: “The institute shall test AI models.”"
     assert build.check_consistency(d, require_roster=True, complete=True) == []
 
 
@@ -295,15 +290,15 @@ MUTATIONS = {
     "unknown code": (lambda d: d["institutes"][0]["claims"][0].update(code="model_tests"), "unknown function code 'model_tests'"),
     "retired code": (lambda d: d["institutes"][0]["claims"][0].update(code="old_code"), "function code 'old_code' is retired"),
     "body not related": (lambda d: d["jurisdictions"][0]["claims"][0].update(body_id="test-nobody"), "is not a related body of this jurisdiction"),
-    "two sentences": (lambda d: d["institutes"][0]["claims"][2].update(text="Its first phase runs to 2027. It has no budget."), "text is one sentence"),
+    "two sentences": (lambda d: d["institutes"][0]["claims"][1].update(text="Its founding text assigns it testing AI models. It has no budget."), "text is one sentence"),
     "verb first": (lambda d: d["institutes"][0]["claims"][0].update(text="Ran a pre-deployment test of a named model."), "not with its subject"),
-    "no full stop": (lambda d: d["institutes"][0]["claims"][2].update(text="Its first phase runs to 2027"), "text is one sentence"),
+    "no full stop": (lambda d: d["institutes"][0]["claims"][1].update(text="Its founding text assigns it testing AI models"), "text is one sentence"),
     "coded against a retired code": (lambda d: d["institutes"][0]["check"]["functions"]["codes"].append("old_code"), "check.functions code 'old_code' is not a current function code"),
     "functions on a state": (lambda d: d["jurisdictions"][0]["check"].update(functions={"date": "2026-10-17", "codes": ["research"]}), "check.functions is for institutes only"),
     "replaced by itself": (lambda d: d["dataset"]["vocabularies"]["function"]["old_code"].update(replaced_by=["old_code"]), "replaced_by 'old_code' is not another code in the list"),
     "replaced by a missing code": (lambda d: d["dataset"]["vocabularies"]["function"]["old_code"].update(replaced_by=["gone"]), "replaced_by 'gone' is not another code in the list"),
     "provisional path unknown": (lambda d: d["dataset"]["provisional"].append("institutes[].functionz"), "'institutes[].functionz' names no field in the schema"),
-    "claim id reused": (lambda d: d["jurisdictions"][0]["claims"][1].update(id=FACT), "claim id is used twice"),
+    "claim id reused": (lambda d: d["institutes"][0]["claims"][1].update(id=BODY), "claim id is used twice"),
     "source not cited": (lambda d: d["institutes"][0]["claims"][0].update(source_ids=["no-such-source"]), "no-such-source"),
 }
 
@@ -317,23 +312,21 @@ def test_mutation_fails(claimed, name):
     assert any(message in e for e in errors), errors
 
 
-def test_fact_needs_a_status():
-    d = {
-        "dataset": {"vocabularies": {"function": VOCABULARY}},
-        "sources": [],
-        "institutes": [],
-        "jurisdictions": [{"id": "XX", "status": "none_identified", "check": {}, "claims": [
-            {"id": FACT, "kind": "fact", "text": "A quoted fact.", "source_ids": ["x"]}]}],
-    }
-    assert any("a fact claim sits only on an institute" in e for e in claim_checks.check_claims(d))
-    d["jurisdictions"][0]["status"] = "planned"
+@pytest.mark.parametrize("collection", ["institutes", "jurisdictions"])
+def test_a_fact_claim_has_no_home(collection):
+    """No page section shows a bare fact: each becomes a function entry, part of a step, Funding, Staff or a note."""
+    record = {"id": "XX", "status": "planned", "check": {}, "claims": [
+        {"id": FACT, "kind": "fact", "text": "A quoted fact.", "source_ids": ["x"]}]}
+    d = {"dataset": {"vocabularies": {"function": VOCABULARY}}, "sources": [], "institutes": [], "jurisdictions": [], collection: [record]}
+    assert any("a fact claim has no home" in e for e in claim_checks.check_claims(d))
+    record["claims"] = []
     assert claim_checks.check_claims(d) == []
 
 
 SHAPES = {
     "function without basis": (lambda d: d["institutes"][0]["claims"][0].pop("basis")),
     "function without code": (lambda d: d["institutes"][0]["claims"][0].pop("code")),
-    "fact with a code": (lambda d: d["institutes"][0]["claims"][2].update(code="research")),
+    "fact with a code": (lambda d: d["institutes"][0]["claims"].append({"id": FACT, "kind": "fact", "code": "research", "text": "Its first phase runs to 2027.", "source_ids": ["gb-source"]})),
     "body_id on an institute": (lambda d: d["institutes"][0]["claims"][0].update(body_id="test-regulator")),
     "state function without body_id": (lambda d: d["jurisdictions"][0]["claims"][0].pop("body_id")),
     "id not permanent form": (lambda d: d["institutes"][0]["claims"][0].update(id="claims-1")),
