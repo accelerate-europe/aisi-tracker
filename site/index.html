@@ -675,7 +675,10 @@ main section.first { display: flex; flex-direction: column; gap: var(--sp-5); bo
   .eu-role-pair { grid-template-columns: minmax(0, 1fr); gap: var(--sp-1); }
   .eu-role-v { grid-column: 1; font: var(--type-meta); }
   .eu-role-label.vh { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; }
-  .card .row.eu-role-head { display: none; }
+  .card .row.eu-role-head { grid-template-columns: minmax(0, 1fr); } /* stacked, the head is one line that keeps the link to the Office's page */
+  .card .row.eu-role-head > .k { display: none; }
+  .eu-role-head > .v { grid-template-columns: minmax(0, 1fr); }
+  .eu-role-head > .v > .eu-role-k { grid-column: 1; }
 }
 .card .k { font: var(--type-meta); color: var(--muted); }
 .card .v { font-variant-numeric: tabular-nums; min-width: 0; overflow-wrap: break-word; }
@@ -3577,7 +3580,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     cols.groups.forEach(function (group) {
       var codes = drawn.filter(function (code) { return vocab[code].group === group; }); if (!codes.length) return;
       var box = el("div", "card state-rows" + (roles ? " eu-role" : ""));
-      if (roles && !nodes.some(function (n) { return n.classList.contains("eu-role"); })) { // the column's head, once, above the first group's rows
+      if (roles) { // the column's head above each group's rows, so no group's column goes unnamed
         var head = el("div", "row eu-role-head"), say = el("div", "eu-role-k"), cut = EU_ROLE.head.indexOf(":"), link = el("a", null, EU_ROLE.head.slice(0, cut));
         link.href = eu.page_path + "#does"; say.appendChild(link); say.appendChild(document.createTextNode(EU_ROLE.head.slice(cut))); // the Office's name leads to its page, where its role is sourced
         head.appendChild(el("div", "k")); var cellsHead = el("div", "v"); cellsHead.appendChild(say); head.appendChild(cellsHead); box.appendChild(head);

@@ -6,6 +6,7 @@ import html
 import json
 import posixpath
 import re
+import unicodedata
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -13,16 +14,22 @@ from bs4 import BeautifulSoup
 
 if __package__:
     from .agent_files import PUBLIC_URL, STATE_PAGE, api_root, image_alt_text, share_tags, state_index, state_page, state_pages_listed
-    from .display import has_card
+    from .display import has_card, institute_names
     from .method_copy import METHOD_TITLE, page_heading
     from .summaries import long_date
 else:
     from agent_files import PUBLIC_URL, STATE_PAGE, api_root, image_alt_text, share_tags, state_index, state_page, state_pages_listed
-    from display import has_card
+    from display import has_card, institute_names
     from method_copy import METHOD_TITLE, page_heading
     from summaries import long_date
 
 INDEX = state_index()
+EU_LEVEL = "EU level"  # the tracker page's heading for the EU's own row
+
+
+def collation_key(name: str) -> str:
+    """A name as localeCompare orders it, closely enough for state names: accents and case set aside."""
+    return "".join(c for c in unicodedata.normalize("NFKD", name) if not unicodedata.combining(c)).casefold()
 STYLE = posixpath.join(posixpath.dirname(STATE_PAGE), "style.css")
 SCRIPT = posixpath.join(posixpath.dirname(STATE_PAGE), "state.js")
 PALETTE = posixpath.join(posixpath.dirname(STATE_PAGE), "palette.json")  # the palette's states and the tracker page's sections, fetched when it first opens
@@ -210,7 +217,7 @@ def render_state_page(published: dict, record_id: str, rendered: dict, site_sour
     as_of = long_date(dataset["as_of"])
     description = f"{record['name']}: {rendered['status']}"
     if institute:
-        description += f", {institute['name']}"
+        description += f", {institute_names(published)[institute['id']]['display']}"  # the name the page heads with, without the record's status suffix
     description += f". Record from the {site_name}, version {dataset['version']}, data as of {as_of}."
     description = html.escape(description, quote=True)
     # A state with a card goes back to it; any other to its row in the table of all states (the page shows it there).
@@ -290,19 +297,27 @@ def render_state_index(published: dict, rendered: dict[str, dict], site_source: 
     definitions, by name within one, each with the status mark its own page shows."""
     dataset = published["dataset"]
     order = list(dataset["status_definitions"])
-    states = sorted((j for j in published["jurisdictions"] if j["id"] in rendered), key=lambda j: (order.index(j["status"]), j["name"], j["id"]))
+    # By name as the tracker's own lists sort (localeCompare): accents do not move a name ("São Tomé" sorts beside "San Marino").
+    states = sorted((j for j in published["jurisdictions"] if j["id"] in rendered), key=lambda j: (order.index(j["status"]), collation_key(j["name"]), j["id"]))
     site_name = METHOD_TITLE.split(" | ", 1)[1]
     title = f"State pages | {site_name}"
     summary = f"{len(states)} pages, by status. Version {dataset['version']}, data as of {long_date(dataset['as_of'])}."
     folder = posixpath.dirname(INDEX)
     sections = []
+
+    def rows(group: list) -> str:
+        return "".join(f'<li><span class="smark">{rendered[j["id"]]["stop"]}<a href="{html.escape(posixpath.relpath(state_page(j["id"]), folder), quote=True)}">{html.escape(j["name"])}</a></span></li>' for j in group)
+
+    # The EU is not a state: as on the tracker's page, it stands apart under EU level, so the status groups count states only.
+    union = [j for j in states if j["kind"] == "supranational"]
+    if union:
+        sections.append({"id": "eu-level", "nav": EU_LEVEL, "title": EU_LEVEL, "html": f'<ul class="state-list quiet-links">{rows(union)}</ul>'})
     for status in order:
-        group = [j for j in states if j["status"] == status]
+        group = [j for j in states if j["status"] == status and j["kind"] != "supranational"]
         if not group:
             continue
         word = rendered[group[0]["id"]]["status"]
-        rows = "".join(f'<li><span class="smark">{rendered[j["id"]]["stop"]}<a href="{html.escape(posixpath.relpath(state_page(j["id"]), folder), quote=True)}">{html.escape(j["name"])}</a></span></li>' for j in group)
-        sections.append({"id": "status-" + status.replace("_", "-"), "nav": f"{word} ({len(group)})", "title": f"{word} ({len(group)})", "html": f'<ul class="state-list quiet-links">{rows}</ul>'})
+        sections.append({"id": "status-" + status.replace("_", "-"), "nav": f"{word} ({len(group)})", "title": f"{word} ({len(group)})", "html": f'<ul class="state-list quiet-links">{rows(group)}</ul>'})
     return page_frame(
         site_source, title=title, description=html.escape(f"State pages of the {site_name}: {summary}", quote=True),
         share=share_tags(title, INDEX.removesuffix("index.html"), image_alt_text(published, page_heading(site_source) or METHOD_TITLE)),
