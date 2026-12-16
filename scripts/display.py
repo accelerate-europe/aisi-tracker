@@ -1162,24 +1162,12 @@ def lead_in_anchors(sources):
     return found
 
 
-# A step's line that opens on one of these words names its actor collectively; the word carries the full names (owner, 16 Dec 2026, item 11).
-COLLECTIVE_ACTORS = ("Cabinet", "Government", "Ministries")
-
-
 def actor_once(step, union):
-    """Actor once (owner, 16 Dec 2026, item 11): a step's line names who acted, and By: shows only where it cannot. A line that
-    names the actor drops By:; a line that opens on a collective word ("Ministries") carries the full names on that word (actor);
-    a line with no actor keeps By:. The actor's citations join the step's either way."""
-    by = step.get("by")
-    if by is None:
-        return
-    text = step["text"] or ""
-    word = text.split(" ", 1)[0]
-    if by.lower() in text.lower() or word in COLLECTIVE_ACTORS:
+    """Actor once (owner, 16 Dec 2026, items 11 and 30): a step's line names who acted, in short form, so the timeline shows no
+    By:; the full names stay in the record's `by` for its sources and the downloads, and their citations join the line."""
+    if "by" in step:
         step["cited"] = union(step["cited"], step.pop("by_cited"))
         del step["by"]
-        if by.lower() not in text.lower():
-            step["actor"] = {"word": word, "full": by}
 
 
 def dated_lines(lines, union, *, newest_first=False):

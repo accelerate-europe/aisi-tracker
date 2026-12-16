@@ -118,8 +118,8 @@ def test_shape_fails(lined, mutate):
 def test_the_state_page_receives_steps_with_who_took_them_the_next_step_and_dated_lines(lined, in_eu):
     lists = display.state_page_lists(publish(copy.deepcopy(lined), rereads={}))
     fr, gb = lists["FR"], lists["GB"]
-    # The line opens "Government …", a collective word, so it carries the full names and By: goes (actor_once).
-    assert [(s["id"], s.get("by"), s.get("actor")) for s in fr["steps"]] == [("explored", None, {"word": "Government", "full": "Synthetic cabinet"})]
+    # The line names who acted; the timeline shows no By: and no tooltip word (actor_once, items 11 and 30).
+    assert [(s["id"], s.get("by"), s.get("actor")) for s in fr["steps"]] == [("explored", None, None)]
     assert "gb-source" in fr["steps"][0]["cited"]
     assert fr["next"]["text"] == "The cabinet is to report on its exploration in 2027." and fr["next"]["cited"] == ["gb-source"]
     assert [x["date"] for x in gb["framework"]] == ["2026-10", "2026-12"]  # in the order written, which is the date order here
@@ -142,17 +142,9 @@ def test_a_source_cited_only_by_a_line_is_cited_and_an_unknown_one_fails(lined):
     assert any("national_framework[0]: unknown source id 'nowhere'" in e for e in build.check_consistency(lined, require_roster=False, complete=True))
 
 
-@pytest.mark.parametrize(
-    ("text", "by", "expected"),
-    [
-        ("Prime Minister announces plans.", "Prime Minister", (None, None)),  # the line names the actor: no By:
-        ("Ministries establish the institute.", "Ministry A and Ministry B", (None, {"word": "Ministries", "full": "Ministry A and Ministry B"})),
-        ("Taskforce becomes the institute.", "Prime Minister", ("Prime Minister", None)),  # no actor in the line: By: stays
-    ],
-)
-def test_actor_once(text, by, expected):
-    """Item 11 (owner, 16 Dec 2026): the line names who acted; By: only where it cannot; a collective word carries the full names."""
-    step = {"text": text, "cited": ["a"], "by": by, "by_cited": ["b"]}
+def test_actor_once():
+    """Items 11 and 30 (owner, 16 Dec 2026): the line names who acted in short form; the timeline shows no By: and no tooltip word,
+    and the actor's citations join the line."""
+    step = {"text": "Digital and interior ministries establish the institute.", "cited": ["a"], "by": "Ministry A and Ministry B", "by_cited": ["b"]}
     display.actor_once(step, lambda *groups: sorted({x for g in groups for x in g}))
-    assert (step.get("by"), step.get("actor")) == expected
-    assert step["cited"] == (["a"] if expected[0] else ["a", "b"])
+    assert step == {"text": "Digital and interior ministries establish the institute.", "cited": ["a", "b"]}

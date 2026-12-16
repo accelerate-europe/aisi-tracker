@@ -2791,7 +2791,7 @@
             "de-bmds",
             "de-breg"
           ],
-          "short": "Ministries establish AISI Deutschland, initially within BSI and BNetzA.",
+          "short": "Digital and interior ministries establish AISI Deutschland, initially within BSI and BNetzA.",
           "by": "Federal Ministry for Digital Transformation and Government Modernisation and Federal Ministry of the Interior"
         },
         {
@@ -3104,7 +3104,7 @@
             "es-plan",
             "es-moncloa"
           ],
-          "short": "Government AI plan commits to an AI Security Institute within AESIA.",
+          "short": "Prime Minister's IA360 plan commits to an AI Security Institute within AESIA.",
           "news": "Prime Minister Pedro Sánchez presents a government AI plan that commits to setting up an AI security institute within AESIA, the national AI supervisory agency, to evaluate the most advanced AI models before and after deployment.",
           "by": "Prime Minister"
         }
@@ -3656,7 +3656,7 @@
           "source_ids": [
             "nl-ah-2093-2026"
           ],
-          "short": "Cabinet confirms an interdepartmental exploration of an independent AI safety institute.",
+          "short": "Justice minister and economy state secretary confirm an AI safety institute exploration.",
           "by": "Minister of Justice and Security and State Secretary for Economic Affairs and Climate Policy"
         },
         {
@@ -3723,7 +3723,7 @@
             "nl-kamerbrief-2026-12",
             "nl-doetank-2026"
           ],
-          "short": "Cabinet shares two advisory reports and starts a follow-up exploration.",
+          "short": "Economy state secretary shares two advisory reports and starts a follow-up exploration.",
           "news": "The cabinet sends parliament two advisory reports on a Dutch AI safety institute but has not yet decided to set one up: a follow-up exploration of its possible form will report in spring 2027.",
           "by": "State Secretary for Economic Affairs and Climate Policy, also for four other members of the government"
         }

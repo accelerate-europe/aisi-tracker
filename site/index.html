@@ -3601,7 +3601,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // Each section has one name: its heading, which its link in the section row repeats (owner, 15 Dec 2026, "links match headings").
   var STATE_SECTIONS = { why: "Why none is recorded", does: "Functions", setup: "Timeline", steps: "Timeline", funding: "Funding", outputs: "Outputs", framework: "EU framework", national: "National framework", partners: "Partners", news: "News", bodies: "Related bodies", coverage: "Who covers AISI functions", background: "Background", sources: "Sources" };
   // Owner copy (13 Dec 2026): what the tracker counts, the line under AI Act authorities, and why a closest body is not an institute, by its recorded gap.
-  var STATE_WORDS = { counts: "What the tracker counts", decide: "Full definition", authorities: "Named to enforce the EU AI Act; that role alone does not count as an AI security institute.", access: "Privileged model access", access_none: "Privileged model access: none found", note: "Note on this record", unnamed: "No body named", read: "Read: ", searched: "Searched ", member: "Member", by: "By: ", next: "Next", actRole: "Role under the AI Act", sits: "Link to AI Act authorities", aiOffice: "Work with the EU AI Office", publication: "Publication: ", notMember: "Not a member of the ",
+  var STATE_WORDS = { counts: "What the tracker counts", decide: "Full definition", authorities: "Named to enforce the EU AI Act; that role alone does not count as an AI security institute.", access: "Privileged model access", access_none: "Privileged model access: none found", note: "Note on this record", unnamed: "No body named", read: "Read: ", searched: "Searched ", member: "Member", next: "Next", actRole: "Role under the AI Act", sits: "Link to AI Act authorities", aiOffice: "Work with the EU AI Office", publication: "Publication: ", notMember: "Not a member of the ",
     none: "We found no body in {state} tasked with testing advanced AI models or named as its AI safety or AI security institute.", done: "What we did find:" };
   // A state's name after "in": a plural or descriptive name takes "the" ("in the Philippines"), and one that carries its article keeps it in lower case.
   function inState(name) { return /^The /.test(name) ? "the " + name.slice(4) : /(?:Republic|Islands|Emirates|Kingdom|States|Union|Philippines|Maldives|Comoros|Seychelles|Netherlands)\b/.test(name) ? "the " + name : name; }
@@ -3717,10 +3717,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       // items 10 and 24); the next step a source dates has not happened, so it alone keeps a small neutral dot.
       var li = el("li"), mark = el("span", "step-mark"), body = el("div", "step-body"), text = el("p", "running-text"); li.dataset.event = e.id;
       mark.appendChild(e.status ? statusSwatch(e.status) : el("i", "step-dot")); li.appendChild(mark); li.appendChild(body);
-      if (e.actor) { text.appendChild(term(e.actor.word, e.actor.full)); text.appendChild(document.createTextNode(prose(e.text.slice(e.actor.word.length)))); } // the line's collective word carries the full names (display.actor_once)
-      else text.textContent = prose(e.text);
+      text.textContent = prose(e.text); // the line names who acted (display.actor_once)
       text.appendChild(cite(e.cited)); body.appendChild(updateDateline(e.date, e.named ? NAMED_LABEL[e.named] : e.event ? STEP_LABEL[e.event] : STATE_WORDS.next)); body.appendChild(text);
-      if (e.by) { var by = el("p", "small running-text", STATE_WORDS.by + prose(e.by)); by.appendChild(cite(e.by_cited)); body.appendChild(by); }
       ol.appendChild(li);
     });
     return ol;

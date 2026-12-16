@@ -1104,7 +1104,7 @@ def test_same_day_steps_sharing_a_source_are_one_step():
                           event("other", "2026-08-31", "named", source_ids=["z"])]}
     steps = display.setup_steps(state, union)
     assert [(s["id"], s["event"], s["also"]) for s in steps] == [("set", "designated", ["work"]), ("other", "named", [])]
-    assert steps[0]["cited"] == ["a", "c"] and steps[0]["by"] == "Ministries"  # the designation leads, though authored second
+    assert steps[0]["cited"] == ["a", "c"] and "by" not in steps[0]  # the designation leads, though authored second; its line names the actor (items 11, 30)
 
 
 def test_a_source_that_bridges_two_same_day_steps_makes_them_one():
