@@ -155,7 +155,7 @@ def test_gate_entry_holds_slot(monkeypatch):
 def test_prerender_entry_holds_slot(monkeypatch, tmp_path):
     from scripts import prerender
 
-    def render(dist, chrome, record_ids, lists):
+    def render(dist, chrome, record_ids, lists, state_data):
         with browser_lock.browser_slot("contender", wait=0) as held:
             assert held is False
         return prerender.RenderedPages('<html data-prerendered><template id="page-template"></template></html>', 0.0, {}, 0.0, [])

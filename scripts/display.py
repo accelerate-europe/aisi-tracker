@@ -1647,8 +1647,24 @@ def derive_display(published_data):
 
 # "check" lists what a record's check keeps; functions carries the coding date the Functions note prints. "top" lists
 # the top-level keys left out, and "changelog" what each entry of dataset.display.changelog and latest_change loses.
+# "state_only" lists the record fields only the static state pages draw (the build's state render, renderStates, reads
+# them; the main page never does), by record kind, with "timeline" for a jurisdiction's timeline events: the main page's
+# data leaves them out, with the excerpt bindings that point into them, so its first load does not carry them.
 PAGE_DATA_DROPPED = {"check": ("last_checked", "last_checked_basis", "method", "functions", "why_none", "governance_source_ids"), "sources": ("snapshot", "access_note"), "records": (),
-                     "top": ("changelog",), "changelog": ("changes",)}
+                     "top": ("changelog",), "changelog": ("changes",),
+                     "state_only": {"jurisdictions": ("function_coverage", "national_framework", "next_step"),
+                                    "institutes": ("ai_act_role", "ai_office_links", "board", "eu_position", "publication_rule"),
+                                    "timeline": ("by",)}}
+
+
+def state_only_selector(selector: list) -> bool:
+    """Whether an excerpt's supports selector points into a field only the state pages draw (PAGE_DATA_DROPPED["state_only"])."""
+    fields = PAGE_DATA_DROPPED["state_only"]
+    if len(selector) < 3 or selector[0] not in ("jurisdictions", "institutes"):
+        return False
+    if selector[2] in fields[selector[0]]:
+        return True
+    return selector[0] == "jurisdictions" and selector[2] == "timeline" and len(selector) > 4 and selector[4] in fields["timeline"]
 
 
 def has_card(j: dict) -> bool:
@@ -1656,8 +1672,11 @@ def has_card(j: dict) -> bool:
     return j["kind"] == "supranational" or j["europe_scope"] or j["status"] != "none_identified"
 
 
-def page_data(published: dict, build_mark: str | None = None) -> str:
-    """data/page.json, what the page script loads: aisi.json without the fields it never reads (a state's or an
+def page_data(published: dict, build_mark: str | None = None, *, state_render: bool = False) -> str:
+    """data/page.json, what the page script loads: aisi.json without the fields it never reads (the fields only the
+    state pages draw, PAGE_DATA_DROPPED["state_only"], and the excerpt bindings into them, an excerpt left with none
+    going too; state_render keeps them, for the build's state render, which scripts/prerender.py serves this in place
+    of page.json; a state's or an
     institute's research log in check, except last_checked, last_checked_basis, method, functions and why_none with its governance_source_ids; a source's private-copy metadata,
     snapshot and access_note; the top-level changelog, which dataset.display.changelog repeats newest first, and each
     entry's changes there and in latest_change, as Version history shows the version, date and summary only),
@@ -1677,19 +1696,32 @@ def page_data(published: dict, build_mark: str | None = None) -> str:
         display = shown_changes | {"changelog": [entry(c) for c in shown_changes["changelog"]], "latest_change": entry(shown_changes.get("latest_change"))}
         page["dataset"] = published["dataset"] | {"display": display}
 
-    def shown(record: dict) -> dict:
-        kept = {k: v for k, v in record.items() if k not in PAGE_DATA_DROPPED["records"]}
+    state_only = {} if state_render else PAGE_DATA_DROPPED["state_only"]
+
+    def event(e: dict) -> dict:
+        kept = {k: v for k, v in e.items() if k not in state_only["timeline"]}
+        if "citations" in e:
+            kept["citations"] = {k: v for k, v in e["citations"].items() if k not in state_only["timeline"]}
+        return kept
+
+    def shown(record: dict, kind: str) -> dict:
+        kept = {k: v for k, v in record.items() if k not in PAGE_DATA_DROPPED["records"] and k not in state_only.get(kind, ())}
+        if state_only and "timeline" in record:
+            kept["timeline"] = [event(e) for e in record["timeline"]]
         if "check" in record:
             # governance_source_ids only beside why_none, the reason the page cites to them
             kept["check"] = {k: record["check"][k] for k in keep if k in record["check"] and (k != "governance_source_ids" or "why_none" in record["check"])}
         return kept
 
     if "institutes" in published:
-        page["institutes"] = [shown(i) for i in published["institutes"]]
-    page["jurisdictions"] = [shown(j) | {"card": has_card(j), "page_path": state_page(j["id"])} for j in published["jurisdictions"]]
+        page["institutes"] = [shown(i, "institutes") for i in published["institutes"]]
+    page["jurisdictions"] = [shown(j, "jurisdictions") | {"card": has_card(j), "page_path": state_page(j["id"])} for j in published["jurisdictions"]]
     page["state_pages_listed"] = state_pages_listed()  # whether the page links to the state pages; their own palette needs page_path either way
     def source(s: dict) -> dict:
         kept = {k: v for k, v in s.items() if k not in PAGE_DATA_DROPPED["sources"]}
+        if state_only and "excerpts" in s:
+            excerpts = [e | {"supports": [x for x in e["supports"] if not state_only_selector(x)]} for e in s["excerpts"]]
+            kept["excerpts"] = [e for e in excerpts if e["supports"]]
         return kept
 
     page["sources"] = [source(s) for s in published["sources"]]

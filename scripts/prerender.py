@@ -28,7 +28,7 @@ from bs4 import BeautifulSoup
 
 from browser_lock import browser_slot
 from check_page import LOCALE, NOT_RUN, QuietHandler, browser_env, chrome_problem, find_chrome
-from display import state_page_lists
+from display import page_data, state_page_lists
 from state_pages import write_state_pages
 
 WIDTH, HEIGHT = 1440, 900  # desktop; at other widths the page regroups its card rows before the data arrives
@@ -45,9 +45,12 @@ class RenderedPages:
     palette: dict | None = None  # the state pages' palette file (window.paletteData), when state pages are rendered
 
 
-def load_page(browser, url: str, selector: str):
-    """Both render modes report caught render failures before waiting for readiness."""
+def load_page(browser, url: str, selector: str, page_json: str | None = None):
+    """Both render modes report caught render failures before waiting for readiness. page_json, when given, is served
+    in place of data/page.json (the state render's data, display.page_data with state_render)."""
     page = browser.new_page()
+    if page_json is not None:
+        page.route("**/data/page.json*", lambda route: route.fulfill(status=200, content_type="application/json", body=page_json))
     errors = []
     fatal_errors = []
     render_errors = []
@@ -88,9 +91,10 @@ def load_page(browser, url: str, selector: str):
     return page
 
 
-def render_pages(dist: Path, chrome: str, record_ids: tuple[str, ...] = (), lists: dict | None = None) -> RenderedPages:
+def render_pages(dist: Path, chrome: str, record_ids: tuple[str, ...] = (), lists: dict | None = None, state_data: str | None = None) -> RenderedPages:
     """Capture the root before rendering states, using the same unmodified served file. lists: what each state's page
-    lists in full (display.state_page_lists), handed to the page's renderer with the record's id."""
+    lists in full (display.state_page_lists), handed to the page's renderer with the record's id. state_data: the page
+    data with the fields only the state pages draw, served to the state render in place of data/page.json."""
     from playwright.sync_api import sync_playwright
 
     handler = partial(QuietHandler, directory=str(dist))
@@ -112,7 +116,7 @@ def render_pages(dist: Path, chrome: str, record_ids: tuple[str, ...] = (), list
                     state_seconds = 0.0
                     if record_ids:
                         started = time.perf_counter()
-                        page = load_page(browser, base + "?prerender-states", "html[data-states-ready]")
+                        page = load_page(browser, base + "?prerender-states", "html[data-states-ready]", state_data)
                         for record_id in record_ids:
                             before = time.perf_counter()
                             states[record_id] = page.evaluate("([id, lists]) => window.renderState(id, lists)", [record_id, (lists or {}).get(record_id)])
@@ -183,13 +187,16 @@ def main() -> int:
         return NOT_RUN
     page = args.dist / "index.html"
     site_source = page.read_text(encoding="utf-8")
-    record_ids, lists = (), None
+    record_ids, lists, state_data = (), None, None
     if args.state_pages == "all":
         published = json.loads((args.dist / "data/aisi.json").read_text(encoding="utf-8"))
         record_ids = tuple(j["id"] for j in published["jurisdictions"])
         lists = state_page_lists(published)
+        # The same build mark as page.json, so the page takes the data as its own build's.
+        mark = json.loads((args.dist / "data/page.json").read_text(encoding="utf-8"))["build_mark"]
+        state_data = page_data(published, mark, state_render=True)
     with browser_slot("prerender", wait=None):
-        rendered = render_pages(args.dist, chrome, record_ids, lists)
+        rendered = render_pages(args.dist, chrome, record_ids, lists, state_data)
         html = split_map(rendered.html, args.dist)
     if "data-prerendered" not in html or '<template id="page-template">' not in html:
         print("error: the rendered page lacks its pre-rendering markers", file=sys.stderr)

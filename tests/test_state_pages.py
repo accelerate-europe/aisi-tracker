@@ -466,14 +466,19 @@ def test_prerender_defaults_to_every_record(monkeypatch, tmp_path, published_sta
     from scripts import prerender
 
     (tmp_path / "data").mkdir()
+    published_state = {"sources": [], **published_state}  # page_data reads the sources, which this fixture leaves out
     (tmp_path / "data/aisi.json").write_text(json.dumps(published_state))
+    (tmp_path / "data/page.json").write_text(json.dumps({"build_mark": "fixture-mark"}))
     (tmp_path / "index.html").write_text(SITE_SOURCE)
     captured = []
     inherited = []
 
-    def render(dist, chrome, record_ids, lists):
+    def render(dist, chrome, record_ids, lists, state_data):
         # Each state's full lists travel with the record ids (display.state_page_lists); none when no page is built.
         assert lists == (None if mode == "none" else {})
+        # The state render reads the fields only the state pages draw, which page.json leaves out, under page.json's build mark.
+        from display import page_data
+        assert state_data == (None if mode == "none" else page_data(published_state, "fixture-mark", state_render=True))
         captured.append(record_ids)
         return prerender.RenderedPages(rendered_root, 0, {}, 0, [])
 
