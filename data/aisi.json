@@ -5,8 +5,8 @@
     "description": "Which states have an AI Security Institute (AISI), covering all 193 UN member states plus Taiwan and the EU AI Office, with funding, staff and leadership where published. Every record cites its sources.",
     "definition": "We count a body as an AI Security Institute (AISI) if a national government or an international organisation, such as the EU, has tasked it with testing general-purpose or frontier AI models for their capabilities and risks, or has named it its AI safety institute or its AI security institute. Being a regulator, certification body or cyber security agency is not enough on its own.",
     "definition_short": "A body that a government has tasked with testing advanced AI models for their risks, or has named its AI safety or AI security institute.",
-    "version": "1.6.1-dev",
-    "as_of": "2026-12-15",
+    "version": "1.6.1",
+    "as_of": "2026-12-16",
     "license": "CC BY 4.0",
     "license_note": "The licence covers our own compilation, text and data. Quotations from sources remain with their rights holders.",
     "publisher": "Accelerate Europe",
@@ -19,7 +19,7 @@
     ],
     "contact": "contact@accelerate-europe.org",
     "repository": "https://github.com/accelerate-europe/aisi-tracker",
-    "citation": "Accelerate Europe (2026). AI Security Institutes tracker, version 1.6.0, data as of 15 December 2026. Compiled by Jason Hoelscher-Obermaier. https://doi.org/10.5281/zenodo.23600431",
+    "citation": "Accelerate Europe (2026). AI Security Institutes tracker, version 1.6.1, data as of 16 December 2026. Compiled by Jason Hoelscher-Obermaier. https://doi.org/10.5281/zenodo.23600431",
     "doi": "10.5281/zenodo.23600431",
     "scope": "Status is tracked for all 193 UN member states, Taiwan (as a territory) and the EU AI Office. The Europe page counts the 27 EU member states, Iceland, Liechtenstein, Norway, the United Kingdom and Switzerland.",
     "method": [
@@ -147907,6 +147907,39 @@
         "Sources: the unrelated UK blog index is removed from the EU record's sources; \"OpenAI\" is spelt so in the title of the UK memorandum with OpenAI; and publisher fields use one name for NASK (was also \"NASK National Research Institute\"), the European Commission (DG CONNECT) (was also \"European Commission, DG CNECT\"), Innovation, Science and Economic Development Canada (was \"ISED\" or \"ISED Canada\"; Canadian source lists show ISED) and, in five sources, the Croatian and Slovak ministries.",
         "Downloads and API: every change to the data format is an addition: check.why_none, status_note and status_note_source_ids, the timeline event type parliament_step and line_kinds on Developments groups, the output type digest, appropriation on funding records, display.budget_lead, dataset.display.designation_bases and outliers in the counts. No field is removed or renamed.",
         "1,418 sources (38 added, 2 removed) and 165 outputs."
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.6.1",
+      "summary": "Norway is now Planned after parliament adopted KI Norge's 2027 budget on 15 December 2026. Spain's AI Act list drops AEPD and CGPJ after the bill naming them lapsed; AESIA stays as single point of contact.",
+      "changes": [
+        "Norway: on 15 December 2026 parliament adopted the 2027 budget post for KI Norge, NOK 45.1m in total, as the government had proposed it together with an AI safety and model evaluation mandate. Norway's status is Planned from that date (was Proposed, from 7 October 2026), with medium confidence, and a note under the status says that under the government's proposal KI Norge takes on AI safety and model evaluation work in 2027. The two 2027 funding records, NOK 45.1m and the NOK 30m share for AI safety and model evaluation, read adopted (was proposed), and Developments lists the vote.",
+        "Spain: the government's AI governance bill (121/000096) lapsed when parliament was dissolved on 6 October 2026. The Spanish Data Protection Agency (AEPD) and the General Council of the Judiciary (CGPJ) are no longer listed as AI Act authorities, and AESIA is listed only as the single point of contact named on the European Commission's list, its designation not yet identified (was: all three proposed under the bill, AESIA also for market surveillance).",
+        "Downloads and API: with Spain's correction, the related-body IDs related_bodies-1b12ed097c015828a8b266c6506845fc (AEPD) and related_bodies-a4c3a4ec842b528f8f1b134df249879b (CGPJ) are removed, so anything that refers to them finds nothing. AESIA's entry drops designation_state, keeps only single_point_of_contact in authority_roles and gains designation_note.",
+        "Germany: the institute's legal basis reads ministerial act (was cabinet decision). The notes say the digital and interior ministries initiated the founding of its first phase and the transfer of its tasks to BSI and the Federal Network Agency (Bundesnetzagentur), and that no decision on its final legal form has been taken.",
+        "Greece: in the downloads and API, the statement that Law 5321/2026 has been in force since its publication on 20 July 2026 now rests on a quotation of the law's Article 58 and the Gazette issue. Its wording is unchanged.",
+        "Malaysia, Related funding: the line reads \"nearly €3.1m: MYR 15m proposed ...\" (was \"nearly €3.1m: Nearly MYR 15m proposed ...\"): a qualifier such as nearly is written once, before the euro figure, as Method's currency rule says.",
+        "EU AI Office: the model testing example reads \"Commissioned a report, published on 9 December 2026, on 19 evaluations of three AI models for harmful manipulation, run by contractors between 3 October and 5 November 2026.\" (was \"Published a report on 19 evaluations ..., carried out between 3 October and 5 November 2026.\").",
+        "Netherlands: the downloads and API note that no Senate committee decision on the economy ministry's 2027 budget was published before the Christmas recess. The status remains Exploring.",
+        "Albania: the AI Directorate is described as a directorate of the National Agency for Information Society (AKSHI). Its role no longer credits it with public-sector AI or EU alignment work.",
+        "Taiwan: the notes say the AI Basic Act passed its third reading on 23 December 2025 and was promulgated and entered into force on 14 January 2026, and that the Ministry of Digital Affairs and other relevant agencies must provide or recommend evaluation and verification tools or methods to help sector authorities with high-risk applications, which must carry clear notices or warnings.",
+        "United Arab Emirates: the AI and data authority takes the government's English name, Artificial Intelligence and Data Authority (was Federal Authority for Artificial Intelligence and Data), and the closest body's note cites the news agency's own page.",
+        "DR Congo: the Ministry of the Digital Economy's role reads that it presented the digital economy sector policy and the national AI strategy at their government validation ceremony on 4 August 2026 (was \"It leads the draft national AI strategy ...\").",
+        "Luxembourg: the proposed notifying authority carries its new name, Commissariat du Gouvernement à la souveraineté des données (Office of the Government Commissioner for Data Sovereignty).",
+        "Armenia: the ministry is the Ministry of High-Tech Industry and Artificial Intelligence, and the Virtual Institute of AI's role lists high-performance computing and shared data storage (was funding and cloud support).",
+        "Azerbaijan: the special communications and information security service's task of analysing AI's information-security risks in state bodies is attributed to the presidential order approving the 2025-2028 AI strategy (was the strategy).",
+        "Bolivia: the finding, notes and related bodies describe the AI bill the Senate passed on 22 October 2025 from its own text. The bill names the digital government agency AGETIC as supervisor and regulator, has administrative sanctions applied by its highest executive authority, and gives it 180 days from the law's publication to draft technical guidelines and a national AI strategy; the regulator ARIA appears only in its statement of reasons. It also has AGETIC update the benchmarks and indicators used to class general-purpose models as of systemic risk, and gives no body the task of testing models.",
+        "Botswana: the finding cites the communications minister's policy statement to the International Telecommunication Union's plenipotentiary conference (PP-26), that the country is developing an AI policy (was: the policy described as in its final stage in August 2025).",
+        "Uzbekistan: the Centre for the Development of AI and the Digital Economy is described as a state institution (was a state body) under the Ministry of Digital Technologies.",
+        "Bahrain: the finding names the General Policy for the Use of Artificial Intelligence, approved by the ministerial ICT committee on 20 May 2025, and no longer says nothing more was found. The Information & eGovernment Authority's role says government entities must adopt AI in cooperation with it, and that government and private entities worked with it to supply data for UNESCO's readiness report.",
+        "Jamaica: the National AI Task Force's role follows the minister's statement of its mandate, to support the development of a national AI policy and to analyse the legal and regulatory framework. The notes replace an unverified claim that UNESCO found no dedicated AI regulator with the minister's statement that the government would build on the task force's earlier work, including a UNESCO AI readiness assessment completed in 2025.",
+        "Bangladesh: the finding describes Draft V1.1's proposed Independent Oversight Committee as monitoring and evaluating AI developments, and its role now includes bias audits, error-rate analysis and red-teaming results. The notes add the proposed AI Testing and Evaluation Unit at the Bangladesh Computer Council, which would audit all public-sector AI deployments. The policy remains a draft.",
+        "Cameroon: the finding says the telecommunications minister presented a national AI strategy in July 2025 and that in October 2026 the ministry gave its drafting as at the validation stage with the Prime Minister's Office (was: adopted in July 2025). The ministry's role records that a consultancy prepared the first draft after a call for tenders, before the ministry took it over.",
+        "Thailand: the AI Governance Practice Center's role attributes the banking-sector \"Ethical LLM\" tests and the governance guidelines to its parent agency, ETDA, as the agency's page does. The finding adds Singapore as ETDA's partner in the planned Thai-language test prompts for risky chatbot responses. The closest body is unchanged.",
+        "Sources: Australia's 2025-26 mid-year outlook is cited at the budget archive; Germany's Drucksache 21/8470 is cited in its edited version, with no fact changed; access notes are updated for one French, one Chinese, one Albanian and two Kazakh sources. Albania's AKSHI article is marked offline and links its archived copy, and the quotations of the SGDSN's page on evaluating AI are marked as not found since 14 December 2026 and under review.",
+        "Downloads and API: no field definitions are added, removed or renamed. The schema's status_note example now uses the Netherlands' current note.",
+        "1,434 sources (16 added, none removed) and 165 outputs."
       ]
     }
   ]
