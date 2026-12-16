@@ -1335,3 +1335,21 @@ def test_a_component_reads_once_on_a_state_page():
     shown = [tree_text(child).strip() for child in tree["children"] if "funding-caption" in child["className"].split()]
     assert shown == ["Component: proposed for model-evaluation capacity in 2027."] and tree["dataset"]["caption"] == "shown"
     assert not any("source-statement" in child["className"] for child in tree["children"])
+
+
+def test_coverage_count_line_reads_every_case():
+    """The count line above a state's functions block (owner and hub, 16 Dec 2026): plural, singular, one left, all and none."""
+    source = PAGE.read_text()
+    in_state = source[source.index("  function inState(") :]
+    in_state = in_state[: in_state.index("\n")]
+    count = source[source.index("  function coverageCount(") : source.index("  // An EU member's functions block")]
+    cases = [["Italy", 8, 12], ["Netherlands", 1, 12], ["Italy", 11, 12], ["Italy", 12, 12], ["Italy", 0, 12]]
+    script = in_state + "\n" + count + "\nconsole.log(JSON.stringify(" + json.dumps(cases) + ".map(c => coverageCount(...c))));"
+    lines = json.loads(subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True).stdout)
+    assert lines == [
+        "In Italy, 8 of these 12 functions are assigned to national bodies in official texts. For the other 4, we found no such text.",
+        "In the Netherlands, 1 of these 12 functions is assigned to national bodies in official texts. For the other 11, we found no such text.",
+        "In Italy, 11 of these 12 functions are assigned to national bodies in official texts. For the other 1, we found no such text.",
+        "All 12 of these functions are assigned to national bodies in official texts.",
+        "For none of these 12 functions did we find an official text assigning it to a national body.",
+    ]
