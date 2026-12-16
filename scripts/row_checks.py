@@ -189,11 +189,25 @@ def how_clauses(how: str, named: dict[str, int], own: set[str] | None = None) ->
 
 def shared_how_errors(institutes: list[dict]) -> list[str]:
     """Each partner's how says its own part; a fact about several partners lives once, where the record holds it (a
-    claim, the legal form), not restated in each how around the other's name. Identical hows pass: a source naming a
-    group gives each body the same relation, and the page shows such entries as one group line (hub, 6 Dec 2026)."""
+    claim, the legal form), not restated in each how around the other's name. Identical hows pass inside one group (a source
+    naming a group gives each body the same relation, and the group's sentence says it once) or when all are generic (the page
+    shows neither); elsewhere the page would repeat the sentence under each body (owner, 16 Dec 2026)."""
     errors = []
     for institute in institutes:
         entries = (institute.get("national_partners") or {}).get("entries", [])
+        group_of = {eid: g["id"] for g in (institute.get("national_partners") or {}).get("groups", []) for eid in g["entry_ids"]}
+        by_how: dict[str, list[dict]] = {}
+        for entry in entries:
+            by_how.setdefault(entry["how"], []).append(entry)
+        for how, same in by_how.items():
+            if len(same) < 2 or all(e.get("how_generic") for e in same):
+                continue
+            held = {group_of.get(e["id"]) for e in same}
+            if None in held or len(held) > 1:
+                errors.append(
+                    f"{institute['id']}: partners {', '.join(e['id'] for e in same)} share the how {how!r}; "
+                    "put them in one national_partners group, or mark a generic how with how_generic"
+                )
         names = {e["id"]: {n for n in (e.get("name"), e.get("name_en"), e.get("acronym")) if n} for e in entries}
         every = {n: index for index, e in enumerate(entries) for n in names[e["id"]]}
         holders: dict[str, list[dict]] = {}
@@ -212,6 +226,40 @@ def shared_how_errors(institutes: list[dict]) -> list[str]:
     return errors
 
 
+def group_errors(iid: str, partners: dict, seen: set[str]) -> list[str]:
+    """Partners a source names together share one sentence, said once (owner, 16 Dec 2026): each group covers entries of one
+    row (all members or all other partners), an entry sits in at most one group, and a generic entry in none. The group's
+    sentence cites the quotes bound to its entries' how, so the two rest on the same quotes by construction."""
+    errors = []
+    entries = {e["id"]: e for e in partners.get("entries", [])}
+    held: dict[str, str] = {}
+    for group in partners.get("groups", []):
+        where = f"{iid}: partner group {group['id']}"
+        if group["id"] in seen:
+            errors.append(f"{where}: group ids are not unique")
+        seen.add(group["id"])
+        unknown = [eid for eid in group["entry_ids"] if eid not in entries]
+        if unknown:
+            errors.append(f"{where} names unknown entries {unknown}")
+        known = [entries[eid] for eid in group["entry_ids"] if eid in entries]
+        if len({e["relation"] == "member" for e in known}) > 1:
+            errors.append(f"{where} mixes members with other partners; a group stands in one row")
+        for e in known:
+            if e["id"] in held:
+                errors.append(f"{where}: {e['id']} is already in {held[e['id']]}")
+            held[e["id"]] = group["id"]
+            if e.get("how_generic"):
+                errors.append(f"{where}: {e['id']} has a generic how, which the page leaves out; it joins no group")
+        words = len(group["how"].split())
+        if words > MAX_HOW_WORDS:
+            errors.append(f"{where}: how has {words} words; one sentence of at most {MAX_HOW_WORDS}")
+        if SENTENCE_BREAK.search(group["how"].strip()):
+            errors.append(f"{where}: how is one sentence; it has a sentence break inside")
+        if not group["how"][:1].isupper() or any(group["how"].startswith(n) for e in known for n in (e["name"], e.get("name_en"), e.get("acronym")) if n):
+            errors.append(f"{where}: how opens on its verb, capitalised; the page puts the names before it")
+    return errors
+
+
 def check_rows(d: dict) -> list[str]:
     """Cross-field checks JSON Schema cannot express; shape and states are the schema's."""
     errors: list[str] = []
@@ -225,6 +273,7 @@ def check_rows(d: dict) -> list[str]:
                 errors.append(
                     f"{iid}: rows are added to every institute together; missing {', '.join(missing)}"
                 )
+    group_ids: set[str] = set()
     for institute in institutes:
         iid = institute["id"]
         head = institute.get("head")
@@ -294,6 +343,7 @@ def check_rows(d: dict) -> list[str]:
         ids = [e["id"] for e in entries]
         if len(ids) != len(set(ids)):
             errors.append(f"{iid}: national_partners entry ids are not unique")
+        errors.extend(group_errors(iid, partners, group_ids))
         host = institute["host"].casefold().strip()
         reports = institute.get("reports_to", {})
         parents = {
@@ -416,16 +466,24 @@ def row_display(institute: dict, vocabularies: dict) -> dict | None:
                     "text": partner_text(e, vocabularies),
                     "name": partner_name(e),
                     "how": e["how"],
+                    "how_generic": bool(e.get("how_generic")),
                     "cited": ids(e, "name", "how"),
                 }
                 for e in bodies
             ]
+            # A group's sentence stands once, after its bodies' names, in the order its first body takes (row_checks.group_errors).
+            order = [e["id"] for e in bodies]
+            groups = sorted(
+                ({"id": g["id"], "how": g["how"], "item_ids": [eid for eid in order if eid in g["entry_ids"]]} for g in partners.get("groups", []) if set(g["entry_ids"]) <= set(order)),
+                key=lambda g: order.index(g["item_ids"][0]),
+            )
             # One citation group ends each row and covers its shown bodies in card order.
             cited_ids = [sid for e in bodies[:cap] for sid in ids(e, *PARTNER_BOUND_FIELDS)]
             return {
                 "state": partners["state"],
                 "items": items[:cap],
                 "fold_items": items,
+                "groups": groups,
                 "tail": tail,
                 "cited": list(dict.fromkeys(cited_ids)) if partners["state"] == "stated" else [],
             }

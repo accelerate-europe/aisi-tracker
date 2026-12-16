@@ -36891,6 +36891,18 @@
               "fr-roadmap"
             ]
           }
+        ],
+        "groups": [
+          {
+            "id": "npg-fr-members",
+            "how": "Are among the national evaluation and security bodies the institute federates without a new legal structure.",
+            "entry_ids": [
+              "np-fr-anssi",
+              "np-fr-lne",
+              "np-fr-inria",
+              "np-fr-peren"
+            ]
+          }
         ]
       },
       "testing_capacity": {
@@ -38079,6 +38091,19 @@
             "how": "Is to be tied to the institute by agreement and can contribute staff, computing capacity and specialist knowledge.",
             "source_ids": [
               "es-plan"
+            ]
+          }
+        ],
+        "groups": [
+          {
+            "id": "npg-es-agreements",
+            "how": "Are to be tied to the institute by agreement and can contribute staff, computing capacity and specialist knowledge.",
+            "entry_ids": [
+              "np-es-incibe",
+              "np-es-ccn",
+              "np-es-dsn",
+              "np-es-bsc",
+              "np-es-aepd"
             ]
           }
         ]
@@ -40849,6 +40874,31 @@
             "acronym": "OpenMined"
           }
         ],
+        "groups": [
+          {
+            "id": "npg-us-trains",
+            "how": "Have initial representation on the TRAINS Taskforce chaired by the then US AI Safety Institute.",
+            "entry_ids": [
+              "np-us-cisa",
+              "np-us-dod-cdao",
+              "np-us-nsa",
+              "np-us-doe-labs",
+              "np-us-nih"
+            ]
+          },
+          {
+            "id": "npg-us-evaluation-agreements",
+            "how": "Are named among the institute’s partners whose agreements enable evaluations of the latest AI capabilities.",
+            "entry_ids": [
+              "np-us-metr",
+              "np-us-rand",
+              "np-us-securebio",
+              "np-us-cmu",
+              "np-us-illinois",
+              "np-us-csis"
+            ]
+          }
+        ],
         "notes": "Cyber agency searched: CISA and NSA AI Security Center, 2026-10-21 (en). CISA and NSA are represented in TRAINS."
       },
       "testing_capacity": {
@@ -41994,6 +42044,7 @@
             "what": "national AI institute",
             "relation": "works_with",
             "how": "Is listed among the institute's partners.",
+            "how_generic": true,
             "source_ids": [
               "ca-ised",
               "rows-what-ca-mila"
@@ -42019,6 +42070,7 @@
             "what": "national AI institute",
             "relation": "works_with",
             "how": "Is listed among the institute's partners.",
+            "how_generic": true,
             "source_ids": [
               "ca-ised",
               "rows-what-ca-amii"
@@ -43371,6 +43423,18 @@
             "how": "Takes part in the institute as a participating organisation of the AISI Partnership Agreement.",
             "source_ids": [
               "jp-aisi-deck-jp"
+            ]
+          }
+        ],
+        "groups": [
+          {
+            "id": "npg-jp-partnership",
+            "how": "Take part in the institute as participating organisations of the AISI Partnership Agreement.",
+            "entry_ids": [
+              "np-jp-nict",
+              "np-jp-riken",
+              "np-jp-nii",
+              "np-jp-aist"
             ]
           }
         ],
@@ -45639,6 +45703,7 @@
             "relation": "works_with",
             "cyber_agency": true,
             "how": "Is named as a technical partner that the institute works with.",
+            "how_generic": true,
             "source_ids": [
               "au-industry",
               "rows-what-au-asd",
@@ -45728,6 +45793,17 @@
               "au-rapid-review-recs-2026",
               "au-rapid-review-release-2026",
               "rows-what-au-dfat"
+            ]
+          }
+        ],
+        "groups": [
+          {
+            "id": "npg-au-rapid-review",
+            "how": "Collaborated with the institute and other agencies on the Rapid Review of an AI-driven cyber incident.",
+            "entry_ids": [
+              "np-au-ncsc",
+              "np-au-oai",
+              "np-au-sa"
             ]
           }
         ],

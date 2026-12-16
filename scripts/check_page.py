@@ -4110,20 +4110,22 @@ def check_access_layout(page, width: int) -> list[str]:
     return errors
 
 
-GENERIC_PARTNER_HOW = {"Is listed among the institute's partners.", "Is named as a technical partner that the institute works with."}  # owner decision 05.11.2026: the page shows these partners as names only
-FEDERATED_PARTNER_HOW = {  # owner, 14 Dec 2026: members' sentences that say only that the institute federates them
-    "Is first among the national evaluation and security bodies the institute federates without a new legal structure.",
-    "Is one of the national evaluation and security bodies the institute federates without a new legal structure.",
-}
-FEDERATED_SENTENCE = "The institute brings them together without a new legal structure."
-PLURAL_PARTNER_HOW = {
-    "Is to be tied to the institute by agreement and can contribute staff, computing capacity and specialist knowledge.": "Are to be tied to the institute by agreement and can contribute staff, computing capacity and specialist knowledge.",
-    "Is named among the institute’s partners whose agreements enable evaluations of the latest AI capabilities.": "Are named among the institute’s partners whose agreements enable evaluations of the latest AI capabilities.",
-    "Is one of the national evaluation and security bodies the institute federates without a new legal structure.": "Are among the national evaluation and security bodies the institute federates without a new legal structure.",
-    "Takes part in the institute as a participating organisation of the AISI Partnership Agreement.": "Take part in the institute as participating organisations of the AISI Partnership Agreement.",
-    "Has initial representation on the TRAINS Taskforce chaired by the then US AI Safety Institute.": "Have initial representation on the TRAINS Taskforce chaired by the then US AI Safety Institute.",
-    "Collaborated with the institute and other agencies on the Rapid Review of an AI-driven cyber incident.": "Collaborated with the institute and other agencies on the Rapid Review of an AI-driven cyber incident.",
-}  # independent copy oracle, including agreement inside the sentence
+def partner_lines_oracle(partners: dict, bodies: list, sources) -> list[dict]:
+    """The fold's lines, independently of the page (site/index.html partnerLines): bodies a source names together under their
+    group's one sentence (national_partners.groups), bodies with a generic how named together with no sentence, every other
+    body with its own how; first occurrence orders the lines. sources(k) gives a body's name and how sources."""
+    group_of = {eid: g for g in partners.get("groups", []) for eid in g["entry_ids"]}
+    lines: list[dict] = []
+    for k, e in bodies:
+        g = group_of.get(e["id"])
+        key = ("group", g["id"]) if g else ("generic",) if e.get("how_generic") else ("one", e["id"])
+        line = next((x for x in lines if x["key"] == key), None)
+        if line is None:
+            line = {"key": key, "names": [], "ids": [], "sentence": g["how"] if g else "" if e.get("how_generic") else e["how"]}
+            lines.append(line)
+        line["names"].append(e.get("acronym") or e.get("name_en") or e["name"])
+        line["ids"].append(sources(k))
+    return lines
 
 
 def expected_first_output_line(data: dict, jurisdiction_id: str, event: dict) -> str:
@@ -8981,7 +8983,8 @@ def expected_leadership(data: dict) -> dict[str, dict[str, tuple[str, list[str],
                         texts.append(f"and {len(bodies) - len(shown)} more")  # nothing cut without a count
                     if label == "Partners" and not has_cyber:
                         texts.append(vocabularies["partner_cyber_none_published"])  # the tail is worded in the vocabulary only
-                    rows[label] = ("", texts, cites, hows, len(bodies) - len(shown))
+                    lines = partner_lines_oracle(partners, bodies, lambda k: row_sources(data, n, [f"national_partners/entries/{k}/{field}" for field in ("name", "how")]))
+                    rows[label] = ("", texts, cites, hows, len(bodies) - len(shown), lines)
             else:
                 rows["Partners"] = ("NA" if partners["state"] == "not_applicable" else MISSING_TEXT, [], [], [])
         expected[institute["id"]] = rows
@@ -9143,14 +9146,14 @@ def check_euro_amounts(html, data: dict) -> list[str]:
 CARD_MEMBERS_INLINE = 3  # site/index.html CARD_MEMBERS: up to three members stand one per line
 
 
-def inline_member_faults(jid: str, value, items: list, hows: list, data: dict, institute: dict) -> list[str]:
+def inline_member_faults(jid: str, value, items: list, hows: list, data: dict, institute: dict, partner_lines: list[dict]) -> list[str]:
     """Members once (owner, 16 Dec 2026, item 3): up to three members, one line each with what it does in the network, and no
-    names line or fold; a sentence that only says the institute federates them stands once, and a generic one not at all."""
+    names line or fold; a group's sentence stands once after the member lines, and a generic one not at all."""
     errors = []
     if value.name != "ul" or value.select(".member-names, details"):
         errors.append(f"{jid} Members: up to three members stand one per line, with no names line or fold")
     lines = value.select(":scope > li:not(.member-how)")
-    federated = bool(hows) and all(how in FEDERATED_PARTNER_HOW for _, how, _ in hows)
+    quiet = {name for line in partner_lines if line["key"][0] != "one" for name in line["names"]}  # grouped or generic: no own sentence
     n = data["institutes"].index(institute)
     entries = sorted(enumerate(partners_entries(data, institute)), key=lambda pair: (not pair[1].get("cyber_agency"), PARTNER_RELATIONS.index(pair[1]["relation"])))
     members = [(index, entry) for index, entry in entries if entry["relation"] == "member"]
@@ -9161,7 +9164,7 @@ def inline_member_faults(jid: str, value, items: list, hows: list, data: dict, i
         for mark in clone.select(".cites"):
             mark.decompose()
         role = member.get("role") or how  # a member's short role where recorded, always shown (owner, 16 Dec 2026, item 33)
-        want = "" if not member.get("role") and (how in FEDERATED_PARTNER_HOW or how in GENERIC_PARTNER_HOW) else ": " + role[:1].lower() + role[1:]
+        want = "" if not member.get("role") and (member.get("acronym") or member.get("name_en") or member["name"]) in quiet else ": " + role[:1].lower() + role[1:]
         line = " ".join(clone.get_text().split())  # citation glue may pull the last word out of .member-how, so read the line whole
         if line != item + want or bool(li.select(".member-how")) != bool(want):
             errors.append(f"{jid} Members: a line reads {line!r}, expected {item + want!r}")
@@ -9169,9 +9172,18 @@ def inline_member_faults(jid: str, value, items: list, hows: list, data: dict, i
         groups = li.select(".cites")
         if len(groups) != 1 or li.select(".member-how .cn") or sorted({a.get("data-source-id") for a in li.select(".cn")}) != row_sources(data, n, [f"national_partners/entries/{index}/{field}" for field in fields]):
             errors.append(f"{jid} Members: a member's line must end in one citation group for its {', '.join(fields)}")
-    once = [" ".join(node.get_text().split()) for node in value.select(":scope > li.member-how")]
-    if once != ([FEDERATED_SENTENCE] if federated else []):
-        errors.append(f"{jid} Members: the shared federating sentence reads {once}, expected {'once' if federated else 'none'}")
+    once = []
+    for node in value.select(":scope > li.member-how"):
+        clone = copy.copy(node)
+        for mark in clone.select(".cites"):
+            mark.decompose()
+        once.append(" ".join(clone.get_text().split()))
+    def names(xs: list[str]) -> str:
+        return xs[0] if len(xs) < 2 else ", ".join(xs[:-1]) + " and " + xs[-1]
+
+    want_once = [names(line["names"]) + " " + line["sentence"][:1].lower() + line["sentence"][1:] for line in partner_lines if line["key"][0] == "group"]
+    if once != want_once:
+        errors.append(f"{jid} Members: the group sentences read {once}, expected {want_once}")
     return errors
 
 
@@ -9211,6 +9223,7 @@ def check_leadership_rows(html, data: dict) -> list[str]:
             errors.append(f"{jid}: members must be in Form, with no separate Members row")
         for label in (["Members"] if "Members" in rows else []) + want:
             text, items, cites, hows, *cut = rows[label]
+            partner_lines = cut[1] if len(cut) > 1 else []
             row = card.select_one(f':scope > .row[data-track="{CARD_TRACKS["Form" if label == "Members" else label]}"]')
             heading = row.select_one(".k")
             if not heading or not heading.get_text(strip=True):
@@ -9224,7 +9237,7 @@ def check_leadership_rows(html, data: dict) -> list[str]:
                     errors.append(f"{jid}: members must be in Form")
                     continue
                 if len(items) <= CARD_MEMBERS_INLINE:
-                    errors.extend(inline_member_faults(jid, value, items, hows, data, institute))
+                    errors.extend(inline_member_faults(jid, value, items, hows, data, institute, partner_lines))
                     continue
                 names = copy.copy(value.select_one('.member-names'))
                 if names:
@@ -9278,28 +9291,10 @@ def check_leadership_rows(html, data: dict) -> list[str]:
                         names.append(" ".join(name.get_text().split()).removesuffix(","))  # a list comma sits before the citation
                     # A sentence that carries its own citation is split by the citation glue, which keeps its last word with the marker.
                     folded.append((names, " ".join("".join(how.get_text() for how in clone.select(".phow")).split())))
-                grouped = {}
-                for name, how, source_ids in hows:
-                    grouped.setdefault(how, []).append((name, source_ids))
                 want_fold, want_cites = [], []
-                # Members whose sentences say only that the institute federates them: one sentence for all, with their sources.
-                federated = label == "Members" and bool(hows) and all(how in FEDERATED_PARTNER_HOW for _, how, _ in hows)
-                if federated:
-                    want_fold = [([], FEDERATED_SENTENCE)]
-                    got_ids = sorted({a.get("data-source-id") for a in value.select(".partner-how li .cn")})
-                    if got_ids != sorted({sid for _, _, ids in hows for sid in ids}):
-                        errors.append(f"{jid} Members: the one sentence for all members must cite their sources, got {got_ids}")
-                for how, members in ({} if federated else grouped).items():
-                    if how in GENERIC_PARTNER_HOW:
-                        sentence = ""
-                    elif len(members) > 1:
-                        sentence = PLURAL_PARTNER_HOW.get(how, how)
-                        if how not in PLURAL_PARTNER_HOW:
-                            errors.append(f"{jid} {label}: shared explanation needs explicit plural wording: {how!r}")
-                    else:
-                        sentence = how
-                    want_fold.append(([name for name, _ in members], sentence[:1].lower() + sentence[1:]))
-                    want_cites.extend(sorted(set(ids)) for _, ids in members)
+                for line in partner_lines:  # partner_lines_oracle: a group's sentence once, a generic how not at all
+                    want_fold.append((line["names"], line["sentence"][:1].lower() + line["sentence"][1:]))
+                    want_cites.extend(sorted(set(ids)) for ids in line["ids"])
                 if folded != want_fold:
                     errors.append(f"{jid} {label}: fold-out shows {folded}, expected {want_fold}")
                 if fold_cites != want_cites:

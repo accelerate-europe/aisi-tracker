@@ -2354,58 +2354,42 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (p.tail) parts.push(el("span", "partners-none", p.tail)); // the producer words it, from the vocabulary
     var line = el("span", "partners"); line.appendChild(separated(parts)); return line;
   }
-  // Every body's how sentence stays out of the card line and sits one click below its own row.
-  // The how sentences that only say the body is a partner (owner decision 05.11.2026); listed exactly, not matched by pattern.
-  var GENERIC_HOW = ["Is listed among the institute's partners.", "Is named as a technical partner that the institute works with."];
+  // Every body's how sentence stays out of the card line and sits one click below its own row. Bodies a source names together
+  // share the group's one sentence, said once after their names (national_partners.groups, owner, 16 Dec 2026); a generic how
+  // (how_generic: it says only that the body is a partner) is left out, and such bodies are named together.
+  function partnerLines(p) {
+    var groupOf = {}, lines = [], generic = null;
+    (p.groups || []).forEach(function (g) { g.item_ids.forEach(function (id) { groupOf[id] = g; }); });
+    p.fold_items.forEach(function (item) { // first occurrence orders the lines; bodies keep producer order (cyber first, relation, authored)
+      var g = groupOf[item.id], line = g ? lines.filter(function (l) { return l.group === g; })[0] : item.how_generic ? generic : null;
+      if (line) { line.items.push(item); return; }
+      line = { group: g || null, how: g ? g.how : item.how_generic ? "" : item.how, items: [item] };
+      if (!g && item.how_generic) generic = line;
+      lines.push(line);
+    });
+    return lines;
+  }
+  function partnerLine(line, cite, label) {
+    var li = el("li", "running-text");
+    line.items.forEach(function (item, n) {
+      if (n) li.appendChild(document.createTextNode(n === line.items.length - 1 ? " and " : " "));
+      var pname = el("span", "pname", item.name);
+      if (n < line.items.length - 2) pname.appendChild(document.createTextNode(",")); // the citation follows the comma, as it follows a full stop
+      pname.appendChild(cite(item.cited, label)); li.appendChild(pname);
+    });
+    if (line.how) { li.appendChild(document.createTextNode(" ")); li.appendChild(el("span", "phow", line.how.charAt(0).toLowerCase() + line.how.slice(1))); }
+    return li;
+  }
   function partnersFold(p, cite, label, unfolded) {
-    // Explicit agreement for shared sentences, including changes inside them; never guess a verb's plural.
-    var PLURAL_HOW = {
-      "Is to be tied to the institute by agreement and can contribute staff, computing capacity and specialist knowledge.": "Are to be tied to the institute by agreement and can contribute staff, computing capacity and specialist knowledge.",
-      "Is named among the institute’s partners whose agreements enable evaluations of the latest AI capabilities.": "Are named among the institute’s partners whose agreements enable evaluations of the latest AI capabilities.",
-      "Is one of the national evaluation and security bodies the institute federates without a new legal structure.": "Are among the national evaluation and security bodies the institute federates without a new legal structure.",
-      "Takes part in the institute as a participating organisation of the AISI Partnership Agreement.": "Take part in the institute as participating organisations of the AISI Partnership Agreement.",
-      "Has initial representation on the TRAINS Taskforce chaired by the then US AI Safety Institute.": "Have initial representation on the TRAINS Taskforce chaired by the then US AI Safety Institute.",
-      "Collaborated with the institute and other agencies on the Rapid Review of an AI-driven cyber incident.": "Collaborated with the institute and other agencies on the Rapid Review of an AI-driven cyber incident."
-    };
     if (p.state !== "stated" || !(p.fold_items || []).length) return null;
     var det = el(unfolded ? "div" : "details", unfolded ? "partner-how value-aside" : "more quiet partner-how value-aside"), ul = el("ul");
     if (!unfolded) det.appendChild(el("summary", null, foldLabel(p.fold_items, "partners")));
-    // Members whose sentences say only that the institute federates them get that said once, for all of them (owner, 14 Dec 2026).
-    if (unfolded && p.fold_items.every(function (item) { return FEDERATED_HOW.indexOf(item.how) >= 0; })) {
-      var all = el("li", "running-text"), ids = [];
-      p.fold_items.forEach(function (item) { item.cited.forEach(function (id) { if (ids.indexOf(id) < 0) ids.push(id); }); });
-      all.appendChild(el("span", "phow", FEDERATED)); all.appendChild(cite(ids, label));
-      ul.appendChild(all); det.appendChild(ul); return det;
-    } // inside the Members fold the explanations follow the member list under the fold's own label
-    // First occurrence orders groups; members keep producer order (cyber first, relation, authored tie-break).
-    var groups = [];
-    p.fold_items.forEach(function (item) {
-      var group = groups.find(function (g) { return g.how === item.how && (PLURAL_HOW[item.how] || GENERIC_HOW.indexOf(item.how) >= 0); });
-      if (group) group.items.push(item); else groups.push({ how: item.how, items: [item] });
-    });
-    groups.forEach(function (group) {
-      var li = el("li", "running-text");
-      group.items.forEach(function (item, n) {
-        if (n) li.appendChild(document.createTextNode(n === group.items.length - 1 ? " and " : " "));
-        var pname = el("span", "pname", item.name);
-        if (n < group.items.length - 2) pname.appendChild(document.createTextNode(",")); // the citation follows the comma, as it follows a full stop
-        pname.appendChild(cite(item.cited, label)); li.appendChild(pname);
-      });
-      if (GENERIC_HOW.indexOf(group.how) < 0) {
-        li.appendChild(document.createTextNode(" "));
-        var sentence = group.items.length > 1 ? PLURAL_HOW[group.how] : group.how;
-        li.appendChild(el("span", "phow", sentence.charAt(0).toLowerCase() + sentence.slice(1)));
-      }
-      ul.appendChild(li);
-    });
+    partnerLines(p).forEach(function (line) { ul.appendChild(partnerLine(line, cite, label)); }); // inside the Members fold the lines follow the member list
     det.appendChild(ul); return det;
   }
   // One label for the Members and Partners folds: what is inside (owner, 14 Dec 2026: a label that promises how they work together
   // must open on that), counted when it hides a list, and the body's name when it is one (principle: Folds, part 2).
   function foldLabel(items, bodies) { return items.length < 2 ? "About " + items[0].name : "The " + items.length + " " + bodies; }
-  // The members' sentences that say only that the institute federates them, listed exactly, and the one sentence that replaces them.
-  var FEDERATED_HOW = ["Is first among the national evaluation and security bodies the institute federates without a new legal structure.", "Is one of the national evaluation and security bodies the institute federates without a new legal structure."];
-  var FEDERATED = "The institute brings them together without a new legal structure.";
   var CARD_MEMBERS = 3; // up to three members stand one per line; from four, a names line and a fold
   function moreCount(p) { return el("span", "more-count", "and " + ((p.fold_items || p.items).length - p.items.length) + " more"); }
   // A network's members line: the card's Form and its Set-up note show the same names (principle: Groups).
@@ -2413,20 +2397,21 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // Members once (owner, 16 Dec 2026, item 3): up to three, each on its own line with what it does in the network; from four, the
   // names line and one fold. A sentence that says only that the institute federates them, or a generic one, is not repeated per member.
   function membersValue(p, cite, institute) {
-    var all = p.fold_items || p.items;
+    var all = p.fold_items || p.items, grouped = {};
+    (p.groups || []).forEach(function (g) { g.item_ids.forEach(function (id) { grouped[id] = true; }); });
     if (all.length <= CARD_MEMBERS) {
       var lines = el("ul", "members member-list value-aside"); lines.setAttribute("role", "list");
       all.forEach(function (item) {
         var entry = institute.national_partners.entries.find(function (body) { return body.id === item.id; }), li = el("li", "running-text", item.text);
         // A member's short role where recorded ("the safety side", owner, 16 Dec 2026, item 33), always; else its how sentence,
-        // unless that only says the institute federates them or is generic.
-        var said = !!entry.role || FEDERATED_HOW.indexOf(item.how) < 0 && GENERIC_HOW.indexOf(item.how) < 0;
+        // unless its group says it once below or it is generic.
+        var said = !!entry.role || !grouped[item.id] && !item.how_generic;
         var role = entry.role || item.how;
         if (said) li.appendChild(el("span", "member-how", ": " + role.charAt(0).toLowerCase() + role.slice(1)));
         li.appendChild(cite(fieldCitations(entry, said ? ["name", "what", entry.role ? "role" : "how"] : ["name", "what"]), "Members")); // one group ends the line
         lines.appendChild(li);
       });
-      if (all.every(function (item) { return FEDERATED_HOW.indexOf(item.how) >= 0; })) { var fed = el("li", "running-text member-how", FEDERATED); lines.appendChild(fed); }
+      partnerLines(p).filter(function (line) { return line.group; }).forEach(function (line) { var li = partnerLine(line, cite, "Members"); li.classList.add("member-how"); lines.appendChild(li); });
       return lines;
     }
     var box = el("div", "members value-aside"), names = el("span", "member-names");
@@ -3863,18 +3848,25 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // A group of one, or of entries whose one line each is short, shows its lines directly, with no chips (owner, 16 Dec 2026,
   // item 26); a short line follows its name on one line, as a fragment after the colon.
   var SHORT_LINE = 40;
+  // A body whose how is generic has no line of its own; its name carries its qualifier (planned) and its sources (item.mark, item.cited).
+  function partnerName(item, cite, tag) {
+    var p = el(tag || "p", "partner-name"); p.appendChild(item.mark ? qualified(item.full || item.name, [item.mark]) : document.createTextNode(item.full || item.name));
+    if (item.cited) citeTarget(p).appendChild(cite(item.cited)); return p;
+  }
   function partnerGroup(key, items, cite) {
     var nodes = [el("h3", null, PARTNER_GROUPS[key])], chips = el("div", "partner-chips"), lines = el("div", "partner-lines");
     function short(item) { return item.lines.length === 1 && item.lines[0].text.length <= SHORT_LINE; }
     if (items.length === 1 || items.every(short)) {
       lines.classList.add("direct");
       items.forEach(function (item) {
-        var line = el("div", "partner-line"), name = el("span", "partner-name", item.full || item.name);
+        var line = el("div", "partner-line");
         if (short(item)) {
+          var name = partnerName(item, cite, "span"); // the same name, qualifier and sources on every path
+          // A body's own line continues its name in lower case; a group line opens on names and keeps their capitals (row.named).
           var row = item.lines[0], p = el("p", "running-text"); p.appendChild(name); p.appendChild(document.createTextNode(": "));
-          p.appendChild(qualified(prose(row.text.replace(/^[A-Z](?=[a-z])/, function (c) { return c.toLowerCase(); })), [row.mark || null])); citeTarget(p).appendChild(cite(row.cited)); line.appendChild(p);
+          p.appendChild(qualified(prose(row.named ? row.text : row.text.replace(/^[A-Z](?=[a-z])/, function (c) { return c.toLowerCase(); })), [row.mark || null])); citeTarget(p).appendChild(cite(row.cited)); line.appendChild(p);
         } else {
-          line.appendChild(el("p", "partner-name", item.full || item.name));
+          line.appendChild(partnerName(item, cite));
           item.lines.forEach(function (row) { var p = el("p", "running-text"); p.appendChild(qualified(prose(row.text), [row.mark || null])); citeTarget(p).appendChild(cite(row.cited)); line.appendChild(p); });
         }
         lines.appendChild(line);
@@ -3884,7 +3876,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     items.forEach(function (item, n) {
       var line = el("div", "partner-line"), chip = el("button", "btn partner-chip", item.name); line.id = "partner-" + key + "-" + (n + 1);
       chip.type = "button"; chip.setAttribute("aria-expanded", "false"); chip.setAttribute("aria-controls", line.id); chips.appendChild(chip);
-      line.appendChild(el("p", "partner-name", item.full || item.name));
+      line.appendChild(partnerName(item, cite));
       item.lines.forEach(function (row) { var p = el("p", "running-text"); p.appendChild(qualified(prose(row.text), [row.mark || null])); citeTarget(p).appendChild(cite(row.cited)); line.appendChild(p); });
       lines.appendChild(line);
     });
@@ -3895,9 +3887,17 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var nodes = [], rows = inst.display.rows, own = j.status === "established" && rows && rows.partners; // a planned institute's announced partners stand in the head
     var network = (m.vocabularies.membership_body[NETWORK] || "").split(" (")[0], membership = (j.memberships || []).filter(function (x) { return x.body === NETWORK; })[0];
     if (own) {
+      // The page's one grouping of a row's bodies (partnerLines): a grouped body reads its group's line, names first; a generic one its name alone.
+      var lineOf = {}; partnerLines(own).forEach(function (line) { line.items.forEach(function (item) { lineOf[item.id] = line; }); });
+      function entryOf(id) { return inst.national_partners.entries.filter(function (x) { return x.id === id; })[0]; }
       var entries = own.fold_items.map(function (item) {
-        var e = inst.national_partners.entries.filter(function (x) { return x.id === item.id; })[0], full = e.name_en || e.name;
-        return { name: item.name, full: full + (item.name !== full ? " (" + item.name + ")" : "") + ", " + e.what, lines: [{ text: e.how, mark: e.relation === "planned" ? m.vocabularies.partner_relation.planned.label : null, cited: fieldCitations(e, ["name", "what", "relation", "how"]) }] };
+        var e = entryOf(item.id), full = e.name_en || e.name, line = lineOf[item.id], body = { name: item.name, full: full + (item.name !== full ? " (" + item.name + ")" : "") + ", " + e.what, lines: [] };
+        var mark = e.relation === "planned" ? m.vocabularies.partner_relation.planned.label : null, own_ = fieldCitations(e, ["name", "what", "relation"]);
+        if (line.group) body.lines.push({ named: true, text: andJoin(line.items.map(function (x) { return x.name; })) + " " + line.how.charAt(0).toLowerCase() + line.how.slice(1), mark: mark,
+          cited: own_.concat.apply(own_, line.items.map(function (x) { return fieldCitations(entryOf(x.id), ["how"]); })).filter(function (id, k, all) { return all.indexOf(id) === k; }) });
+        else if (line.how) body.lines.push({ text: e.how, mark: mark, cited: fieldCitations(e, ["name", "what", "relation", "how"]) });
+        else { body.cited = fieldCitations(e, ["name", "what", "relation", "how"]); body.mark = mark; }
+        return body;
       });
       // An agreement with a body already under Domestic partners joins that entry, so no partner stands in two groups.
       agreed = Object.assign({}, agreed);

@@ -446,7 +446,7 @@ def test_members_only_without_cyber_keep_a_tail_only_partners_row(rows):
     shown = publish(prune(rows))["institutes"][0]["display"]["rows"]
     assert shown["members"]["tail"] is None
     assert shown["partners"] == {
-        "state": "stated", "items": [], "fold_items": [], "tail": "cyber agency not published", "cited": []
+        "state": "stated", "items": [], "fold_items": [], "groups": [], "tail": "cyber agency not published", "cited": []
     }
 
 
@@ -895,11 +895,10 @@ def test_page_oracle_members_inline_up_to_three(rows):
         assert any(message in e for e in page_errors(rows, broken)), message
 
 
-def test_page_oracle_members_inline_drops_a_federating_how_per_line(rows):
-    """A federating sentence is dropped from its own line even when another member says something specific."""
+def test_page_oracle_members_inline_drops_a_generic_how_per_line(rows):
+    """A generic sentence (how_generic) is dropped from its own line even when another member says something specific."""
     html = members_inline(rows)
-    federating = sorted(check_page.FEDERATED_PARTNER_HOW)[0]
-    next(e for e in partners(rows)["entries"] if e["acronym"] == "SCA")["how"] = federating
+    next(e for e in partners(rows)["entries"] if e["acronym"] == "SCA")["how_generic"] = True
     html = html.replace('<span class="member-how">: ' + HOW_SCA + "</span>", "", 1)
     assert page_errors(rows, html) == []
 
@@ -1075,58 +1074,47 @@ def test_page_oracle_fold_out_follows_card_order(rows):
     assert any("fold-out shows" in e for e in page_errors(rows, html))
 
 
-@pytest.mark.parametrize(
-    ("singular", "plural"),
-    [
-        ("Is to be tied to the institute by agreement and can contribute staff, computing capacity and specialist knowledge.", "are to be tied to the institute by agreement and can contribute staff, computing capacity and specialist knowledge."),
-        ("Is named among the institute’s partners whose agreements enable evaluations of the latest AI capabilities.", "are named among the institute’s partners whose agreements enable evaluations of the latest AI capabilities."),
-        ("Is one of the national evaluation and security bodies the institute federates without a new legal structure.", "are among the national evaluation and security bodies the institute federates without a new legal structure."),
-        ("Takes part in the institute as a participating organisation of the AISI Partnership Agreement.", "take part in the institute as participating organisations of the AISI Partnership Agreement."),
-        ("Is listed among the institute's partners.", ""),
-        ("Is named as a technical partner that the institute works with.", ""),
-    ],
-)
+@pytest.mark.parametrize("generic", [False, True])
 @pytest.mark.parametrize("label", ["Members", "Partners"])
-def test_page_oracle_groups_shared_how_with_cited_names(rows, members_fold, singular, plural, label):
+def test_page_oracle_groups_by_the_data_with_cited_names(rows, members_fold, generic, label):
+    # Bodies a source names together share their group's one sentence; generic ones are named together without one (owner, 16 Dec 2026).
+    singular, plural = "Is one of the bodies the institute brings together.", "Are the bodies the institute brings together, SCA chief among them."
     for partner in partners(rows)["entries"]:
         partner["how"] = singular
+        if generic:
+            partner["how_generic"] = True
+    if not generic:
+        partners(rows)["groups"] = [{"id": "npg-test", "how": plural, "entry_ids": [e["id"] for e in partners(rows)["entries"]]}]
+    said = "" if generic else plural[:1].lower() + plural[1:]
     grouped = (
         '<details class="more quiet partner-how value-aside"><summary>The 2 partners</summary><ul><li>'
         f'<span class="pname">SCA{cite()}</span> and <span class="pname">LAB{cite()}</span>'
-        + (f' <span class="phow">{plural}</span>' if plural else "")
+        + (f' <span class="phow">{said}</span>' if said else "")
         + "</li></ul></details>"
     )
     html = card(good_rows().replace(fold(("SCA", HOW_SCA), ("LAB", HOW_LAB)), grouped))
     if label == "Members":
         html = members_card(rows, html)
-    if label == "Members" and singular in check_page.FEDERATED_PARTNER_HOW:
-        # Members the institute only federates: one sentence for all of them, with their sources (owner, 14 Dec 2026).
-        assert any("fold-out shows" in e for e in page_errors(rows, html))
-        one = BeautifulSoup(html, "html.parser")
-        one.select_one(".partner-how ul").replace_with(BeautifulSoup(f'<ul><li><span class="phow">{check_page.FEDERATED_SENTENCE}</span>{cite()}</li></ul>', "html.parser"))
-        assert page_errors(rows, str(one)) == []
-        one.select_one(".partner-how li .cites").decompose()
-        assert any("must cite their sources" in e for e in page_errors(rows, str(one)))
-        return
     assert page_errors(rows, html) == []
     assert check_page.check_citation_ends(BeautifulSoup(html, "html.parser")) == []
     # A citation for the group cannot substitute for the second name's own citation.
     missing = html.replace(f"LAB{cite()}</span>", "LAB</span>")
     assert any("fold-out citations" in e for e in page_errors(rows, missing))
-    if plural:
-        bad_agreement = html.replace(plural, singular[:1].lower() + singular[1:])
-        assert any("fold-out shows" in e for e in page_errors(rows, bad_agreement))
+    if said:
+        singular_said = html.replace(said, singular[:1].lower() + singular[1:])
+        assert any("fold-out shows" in e for e in page_errors(rows, singular_said))
     repeated = BeautifulSoup(html, "html.parser")
     repeated.select_one(".partner-how ul").replace_with(BeautifulSoup(fold(("SCA", singular), ("LAB", singular)), "html.parser").select_one("ul"))
     assert any("fold-out shows" in e for e in page_errors(rows, str(repeated)))
 
 
-def test_page_oracle_rejects_unreviewed_plural_wording(rows):
+def test_page_oracle_groups_nothing_the_data_does_not_group(rows):
+    # The page matches no text: identical hows outside a group read once per body (row_checks refuses them in the data).
     singular = "Works with the institute on synthetic evaluation tasks."
     for partner in partners(rows)["entries"]:
         partner["how"] = singular
     html = card(good_rows().replace(fold(("SCA", HOW_SCA), ("LAB", HOW_LAB)), fold(("SCA", singular), ("LAB", singular))))
-    assert any("shared explanation needs explicit plural wording" in e for e in page_errors(rows, html))
+    assert page_errors(rows, html) == []
 
 
 def test_page_oracle_card_line_shows_three_then_a_count(rows):
@@ -1349,8 +1337,8 @@ BETA = {"name": "Beta", "name_en": "Beta, Inc."}
     (BETA, ["Forms the virtual nucleus with Beta in a first phase, taking on security.", "Forms the virtual nucleus with Alpha in a first phase, taking on safety."], True),
     # A name holding punctuation, overlapping a shorter one, is masked whole before clauses are split.
     (BETA, ["Forms the virtual nucleus with Beta in a first phase, taking on security.", "Forms the virtual nucleus with Alpha, Inc. in a first phase, taking on safety."], True),
-    # A group-list source: identical hows are one true relation, which the page shows once.
-    (BETA, ["Is listed among the institute's partners.", "Is listed among the institute's partners."], False),
+    # Identical hows outside a group would read once per body (owner, 16 Dec 2026): put them in a group, or mark them generic.
+    (BETA, ["Is listed among the institute's partners.", "Is listed among the institute's partners."], True),
     (BETA, ["Takes on the security side of the division of tasks with Beta.", "Takes on the safety side of the division of tasks with Alpha."], False),
     # The same fact told collectively, each naming both.
     (BETA, ["Alpha and Beta form the institute's virtual nucleus. Handles security.", "Beta and Alpha form the institute's virtual nucleus. Handles safety."], True),
@@ -1370,3 +1358,37 @@ BETA = {"name": "Beta", "name_en": "Beta, Inc."}
 def test_partner_hows_do_not_restate_a_shared_fact(beta, hows, fails):
     entries = [{"id": "np-a", "name": "Alpha", "name_en": "Alpha, Inc.", "how": hows[0]}, {"id": "np-b", **beta, "how": hows[1]}]
     assert bool(row_checks.shared_how_errors([{"id": "x", "national_partners": {"entries": entries}}])) == fails
+
+
+@pytest.mark.parametrize(("change", "fails"), [
+    (lambda p: p.update(groups=[{"id": "npg-x", "how": "Are listed together.", "entry_ids": ["np-a", "np-b"]}]), False),
+    (lambda p: [e.update(how_generic=True) for e in p["entries"]], False),
+    (lambda p: p["entries"][0].update(how_generic=True), True),
+    (lambda p: None, True),
+])
+def test_identical_hows_pass_in_one_group_or_all_generic(change, fails):
+    partners = {"entries": [{"id": "np-a", "name": "Alpha", "how": "Is listed."}, {"id": "np-b", "name": "Beta", "how": "Is listed."}]}
+    change(partners)
+    assert bool(row_checks.shared_how_errors([{"id": "x", "national_partners": partners}])) == fails
+
+
+@pytest.mark.parametrize(("group", "member_b", "generic_b", "message"), [
+    ({"id": "npg-x", "how": "Are listed together.", "entry_ids": ["np-a", "np-b"]}, False, False, None),
+    ({"id": "npg-x", "how": "Are listed together.", "entry_ids": ["np-a", "np-z"]}, False, False, "names unknown entries"),
+    ({"id": "npg-x", "how": "Are listed together.", "entry_ids": ["np-a", "np-b"]}, True, False, "mixes members"),
+    ({"id": "npg-x", "how": "Are listed together.", "entry_ids": ["np-a", "np-b"]}, False, True, "generic how"),
+    ({"id": "npg-x", "how": "Alpha and Beta are listed.", "entry_ids": ["np-a", "np-b"]}, False, False, "opens on its verb"),
+    ({"id": "npg-x", "how": "Are listed. Twice.", "entry_ids": ["np-a", "np-b"]}, False, False, "one sentence"),
+    ({"id": "npg-x", "how": "Are " + " ".join(["listed"] * 25) + ".", "entry_ids": ["np-a", "np-b"]}, False, False, "26 words"),
+])
+def test_partner_groups(group, member_b, generic_b, message):
+    entries = [
+        {"id": "np-a", "name": "Alpha", "relation": "works_with", "how": "Is listed."},
+        {"id": "np-b", "name": "Beta", "relation": "member" if member_b else "works_with", "how": "Is listed.", **({"how_generic": True} if generic_b else {})},
+    ]
+    errors = row_checks.group_errors("x", {"entries": entries, "groups": [group, group] if message is None else [group]}, set())
+    if message is None:  # the same group twice: ids repeat and each entry is in two groups
+        assert any("not unique" in e for e in errors) and any("already in" in e for e in errors)
+        assert row_checks.group_errors("x", {"entries": entries, "groups": [group]}, set()) == []
+    else:
+        assert any(message in e for e in errors), errors

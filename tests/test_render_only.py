@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 from bs4 import BeautifulSoup
 
-from scripts.check_page import FEDERATED_PARTNER_HOW, FEDERATED_SENTENCE, GENERIC_PARTNER_HOW, PLURAL_PARTNER_HOW, expected_activity, page_currency, page_amount
+from scripts.check_page import expected_activity, page_currency, page_amount
 from page_helpers import and_join, currency_helpers, dates_line
 
 PAGE = Path(__file__).resolve().parents[1] / "site/index.html"
@@ -141,12 +141,12 @@ assert.deepEqual(groupsOf(detailsBody('staff',fundingCites,[])).map(g=>g.childre
     subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True)
 
 
-def partner_fold(items, label="Partners", unfolded=False):
+def partner_fold(items, label="Partners", unfolded=False, groups=()):
     source = PAGE.read_text()
     helper = source[
-        source.index("  // The how sentences that only say the body is a partner") : source.index("  function recordSources(")  # GENERIC_HOW stands just before partnersFold
+        source.index("  // Every body's how sentence stays out of the card line") : source.index("  function recordSources(")  # partnerLines and partnerLine stand just before partnersFold
     ]
-    data = {"state": "stated", "items": items if label == "Members" else items[:6], "fold_items": items}
+    data = {"state": "stated", "items": items if label == "Members" else items[:6], "fold_items": items, "groups": list(groups)}
     stub = """
 function el(tag, className, text) {
   return {tag, className, text, children: [], appendChild(child) { this.children.push(child); }};
@@ -197,65 +197,47 @@ def test_partner_fold_renders_every_item_with_its_citations(label, unfolded):
     ]
 
 
-@pytest.mark.parametrize(
-    ("singular", "plural"),
-    [
-        ("Is to be tied to the institute by agreement and can contribute staff, computing capacity and specialist knowledge.", "are to be tied to the institute by agreement and can contribute staff, computing capacity and specialist knowledge."),
-        ("Is named among the institute’s partners whose agreements enable evaluations of the latest AI capabilities.", "are named among the institute’s partners whose agreements enable evaluations of the latest AI capabilities."),
-        ("Is one of the national evaluation and security bodies the institute federates without a new legal structure.", "are among the national evaluation and security bodies the institute federates without a new legal structure."),
-        ("Takes part in the institute as a participating organisation of the AISI Partnership Agreement.", "take part in the institute as participating organisations of the AISI Partnership Agreement."),
-        ("Has initial representation on the TRAINS Taskforce chaired by the then US AI Safety Institute.", "have initial representation on the TRAINS Taskforce chaired by the then US AI Safety Institute."),
-        ("Is listed among the institute's partners.", ""),
-        ("Is named as a technical partner that the institute works with.", ""),
-    ],
-)
 @pytest.mark.parametrize("label", ["Members", "Partners"])
-def test_partner_fold_groups_without_losing_name_citations(singular, plural, label):
+def test_partner_fold_says_a_groups_sentence_once_after_its_names(label):
+    # Bodies a source names together share the group's one sentence from the data (national_partners.groups, owner, 16 Dec 2026).
     items = [
-        {"name": "A", "how": singular, "cited": ["a-name", "a-how"]},
-        {"name": "B", "how": "Does another task.", "cited": ["b"]},
-        {"name": "C", "how": singular, "cited": ["c-name", "c-how"]},
+        {"id": "a", "name": "A", "how": "Is one of the bodies.", "cited": ["a-name", "a-how"]},
+        {"id": "b", "name": "B", "how": "Does another task.", "cited": ["b"]},
+        {"id": "c", "name": "C", "how": "Is one of the bodies.", "cited": ["c-name", "c-how"]},
     ]
-    assert partner_fold(items, label) == [
-        {"names": [{"name": "A", "cited": ["a-name", "a-how"]}, {"name": "C", "cited": ["c-name", "c-how"]}], "how": plural},
+    groups = [{"id": "npg-x", "how": "Are the bodies, A chief among them.", "item_ids": ["a", "c"]}]
+    assert partner_fold(items, label, groups=groups) == [
+        {"names": [{"name": "A", "cited": ["a-name", "a-how"]}, {"name": "C", "cited": ["c-name", "c-how"]}], "how": "are the bodies, A chief among them."},
         {"names": [{"name": "B", "cited": ["b"]}], "how": "does another task."},
     ]
-    # A singleton must retain the singular wording; generic claims remain names only.
-    assert partner_fold(items[:1], label)[0]["how"] == (singular[:1].lower() + singular[1:] if plural else "")
+    # Without a group the page groups nothing, whatever the sentences say: it matches no text.
+    assert [line["how"] for line in partner_fold(items, label)] == ["is one of the bodies.", "does another task.", "is one of the bodies."]
 
 
-def page_partner_maps():
-    """The page's GENERIC_HOW list and PLURAL_HOW keys, read from its source."""
-    source = PAGE.read_text()
-    fold = source[source.index("  // The how sentences that only say the body is a partner") : source.index("  function recordSources(")]  # GENERIC_HOW, shared with membersValue, stands just before partnersFold
-    generic = fold[fold.index("var GENERIC_HOW = [") : fold.index("];", fold.index("var GENERIC_HOW = ["))]
-    plural = fold[fold.index("var PLURAL_HOW = {") : fold.index("};", fold.index("var PLURAL_HOW = {"))]
-    return (
-        set(re.findall(r'"([^"]+)"', generic)),
-        set(re.findall(r'^\s*"([^"]+)":', plural, re.M)),
-    )
+@pytest.mark.parametrize("label", ["Members", "Partners"])
+def test_generic_hows_name_their_bodies_together_without_a_sentence(label):
+    items = [
+        {"id": "a", "name": "A", "how": "Is listed among the partners.", "how_generic": True, "cited": ["a"]},
+        {"id": "b", "name": "B", "how": "Does another task.", "cited": ["b"]},
+        {"id": "c", "name": "C", "how": "Is named as a partner.", "how_generic": True, "cited": ["c"]},
+    ]
+    assert partner_fold(items, label) == [
+        {"names": [{"name": "A", "cited": ["a"]}, {"name": "C", "cited": ["c"]}], "how": ""},
+        {"names": [{"name": "B", "cited": ["b"]}], "how": "does another task."},
+    ]
 
 
-def test_partner_how_maps_match_current_data():
-    # The page keys these maps on exact data sentences (moving them into the producer is planned for 1.1.0);
-    # a mapped sentence that no longer occurs means an edit silently stopped the grouping.
+def test_the_page_holds_no_partner_sentence_from_the_data():
+    # Shared and generic sentences live in the data (groups, how_generic); page code never lists or matches them.
     data = json.loads((PAGE.parents[1] / "data/aisi.json").read_text())
-    shared, used = set(), set()
-    for institute in data["institutes"]:
-        hows = [e["how"] for e in (institute.get("national_partners") or {}).get("entries", [])]
-        used.update(hows)
-        shared.update(h for h in hows if hows.count(h) > 1)
-    generic, plural = page_partner_maps()
-    assert generic and plural
-    assert generic == GENERIC_PARTNER_HOW, "page and gate disagree on the generic sentences"
-    assert plural == set(PLURAL_PARTNER_HOW), "page and gate disagree on the plural sentences"
-    assert sorted(generic - used) == [], "generic sentence matches no partner"
     source = PAGE.read_text()
-    federated = source[source.index("  var FEDERATED_HOW = [") : source.index("];", source.index("  var FEDERATED_HOW = ["))]
-    assert set(re.findall(r'"([^"]+)"', federated)) == FEDERATED_PARTNER_HOW, "page and gate disagree on the federation sentences"
-    assert f'var FEDERATED = "{FEDERATED_SENTENCE}";' in source, "page and gate disagree on the one sentence for federated members"
-    assert sorted(FEDERATED_PARTNER_HOW - used) == [], "federation sentence matches no member"
-    assert sorted(plural - shared) == [], "plural sentence is shared by no two partners of one institute"
+    sentences = {
+        text
+        for institute in data["institutes"]
+        for text in [e["how"] for e in (institute.get("national_partners") or {}).get("entries", [])]
+        + [g["how"] for g in (institute.get("national_partners") or {}).get("groups", [])]
+    }
+    assert sentences and sorted(s for s in sentences if s in source) == []
 
 
 def page_call(expression):

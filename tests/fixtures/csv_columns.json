@@ -200,6 +200,9 @@
   "cyber_agency",
   "how",
     "role",
+  "how_generic",
+  "group_id",
+  "group_how",
   "source_ids",
   "source_urls"
  ],
