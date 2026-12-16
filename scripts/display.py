@@ -1800,6 +1800,10 @@ def page_data(published: dict, build_mark: str | None = None, *, state_render: b
         return kept
 
     page["sources"] = [source(s) for s in published["sources"]]
+    lead_ins = page.get("dataset", {}).get("display", {}).get("lead_ins")
+    if state_only and lead_ins is not None:
+        # keyed by a quote's position in its source, which the drop above shifts
+        page["dataset"] = page["dataset"] | {"display": page["dataset"]["display"] | {"lead_ins": lead_in_anchors(page["sources"])}}
     if build_mark is not None:
         page["build_mark"] = build_mark
     return json.dumps(page, ensure_ascii=False, separators=(",", ":"))
