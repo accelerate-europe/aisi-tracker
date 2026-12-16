@@ -3662,11 +3662,13 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (!steps.length) return null;
     var ol = el("ol", "setup-steps"); ol.setAttribute("role", "list");
     steps.forEach(function (e) {
-      var li = el("li"), text = el("p", "running-text"); li.dataset.event = e.id;
+      // A step that changes the status carries the main page legend's mark for it; any other step a small neutral dot (owner, 16 Dec 2026, item 10).
+      var li = el("li"), mark = el("span", "step-mark"), body = el("div", "step-body"), text = el("p", "running-text"); li.dataset.event = e.id;
+      mark.appendChild(e.status ? statusSwatch(e.status) : el("i", "step-dot")); li.appendChild(mark); li.appendChild(body);
       if (e.actor) { text.appendChild(term(e.actor.word, e.actor.full)); text.appendChild(document.createTextNode(prose(e.text.slice(e.actor.word.length)))); } // the line's collective word carries the full names (display.actor_once)
       else text.textContent = prose(e.text);
-      text.appendChild(cite(e.cited)); li.appendChild(updateDateline(e.date, e.event ? STEP_LABEL[e.event] : STATE_WORDS.next)); li.appendChild(text);
-      if (e.by) { var by = el("p", "small running-text", STATE_WORDS.by + prose(e.by)); by.appendChild(cite(e.by_cited)); li.appendChild(by); }
+      text.appendChild(cite(e.cited)); body.appendChild(updateDateline(e.date, e.event ? STEP_LABEL[e.event] : STATE_WORDS.next)); body.appendChild(text);
+      if (e.by) { var by = el("p", "small running-text", STATE_WORDS.by + prose(e.by)); by.appendChild(cite(e.by_cited)); body.appendChild(by); }
       ol.appendChild(li);
     });
     return ol;
