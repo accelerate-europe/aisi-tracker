@@ -889,7 +889,10 @@ table.world.empty-inst [data-col="inst"], table.world.empty-since [data-col="sin
 .quote-excerpt > .quotation { display: block; border-inline-start: var(--rule-strong) solid var(--brand); padding-inline-start: var(--sp-3); }
 .quote-excerpt > .quotation > .quote-text { display: block; font: var(--type-body); color: var(--ink); }
 .quote-original { font: italic var(--type-meta); color: var(--muted); }
-.quote-original[data-language]::before { content: attr(data-language); display: inline-block; margin-inline-end: var(--sp-2); padding: 0 var(--sp-1); border: 1px solid var(--line); border-radius: var(--r-sm); font: var(--type-meta); font-style: normal; color: var(--muted); }
+.quotation:has(> .quote-lang) { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--sp-2); align-items: first baseline; }
+.quotation:has(> .quote-lang) > .quote-text { grid-column: 1 / -1; }
+.quote-lang { grid-row: 2; grid-column: 1; padding: 0 var(--sp-1); border: 1px solid var(--line); border-radius: var(--r-sm); font: var(--type-meta); color: var(--muted); }
+.quotation > .quote-original { grid-column: 2; }
 .quote-anchor { margin-top: var(--sp-2); }
 .quote-anchor .quotation > .quote-text { font-style: italic; }
 .fn-entry details.quote-inline > summary { padding: 0 var(--sp-2); border: 1px solid var(--line); border-radius: 999px; }
@@ -2407,7 +2410,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       if (/^[\r\n]+$/.test(part)) quote.appendChild(el("br"));
     });
     box.appendChild(quote);
-    if (gloss && lang !== undefined) { var original = originalNote("", lang); original.classList.add("quote-original"); original.dataset.language = languageName(lang); /* drawn as its tag ("German"), outside the verbatim text */ ('"' + text + '"').split(/(\r\n|\r|\n)/).forEach(function (part) { original.appendChild(document.createTextNode(part)); if (/^[\r\n]+$/.test(part)) original.appendChild(el("br")); }); box.appendChild(original); } // breaks kept as in the quote above
+    if (gloss && lang !== undefined) { var original = originalNote("", lang); original.classList.add("quote-original");  ('"' + text + '"').split(/(\r\n|\r|\n)/).forEach(function (part) { original.appendChild(document.createTextNode(part)); if (/^[\r\n]+$/.test(part)) original.appendChild(el("br")); }); box.appendChild(original); box.appendChild(el("span", "quote-lang", languageName(lang))); } // breaks kept as in the quote above; the language tag is text after the verbatim original, drawn before it
     return box;
   }
   window.quoteNode = quoteNode;

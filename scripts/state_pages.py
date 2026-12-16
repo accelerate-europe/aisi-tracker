@@ -41,7 +41,7 @@ STATE_SAMPLE = ("GB", "DE", "PL", "GH")
 
 STATE_STYLE = """
 /* This block is the state pages' only own style. */
-.state-section :is(p, li, h3, blockquote, .original, .small, .development-label, .row > .v) { max-width: var(--text-width); }
+.state-section :is(p, li, h3, blockquote, .original, .small, .development-label, .quote-text, .body-name, .fn-row, .row > .v) { max-width: var(--text-width); }
 .state-section :is(.row > .v, li):has(> .partner-chips) { max-width: none; }
 /* The EU comparison (owner, 16 Dec 2026, item 1): a real two-column table, fixed 60/40, at every width; the Office's role carries
    the main page's function mark before its word. */

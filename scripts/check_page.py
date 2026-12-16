@@ -6592,7 +6592,7 @@ ANCHOR_ALIASES = {"map-h": "map", "test-h": "testing", "setup-h": "set-up", "fun
 
 # One reading width (owner, 16 Dec 2026, item 15): every line of running text in a state page's sections ends within
 # --text-width of its block's start edge, the width resolved in that block's own type; tables, chip rows and the section
-# row are the exceptions the principle names. Lines are measured from the text itself, so a block wider than the
+# row are the exceptions the principle names; the EU comparison table holds running text, so its cells are measured. Lines are measured from the text itself, so a block wider than the
 # measure fails only where a line actually runs long.
 STATE_READING_WIDTH_JS = """() => {
   const out = [], probe = document.createElement('span');
@@ -6603,7 +6603,7 @@ STATE_READING_WIDTH_JS = """() => {
   for (let n = walker.nextNode(); n; n = walker.nextNode()) {
     if (!n.textContent.trim()) continue;
     const host = n.parentElement;
-    if (!host.closest('.state-section') || host.closest('table, .partner-chips, nav.state-nav, nav, .vh, [hidden]')) continue;
+    if (!host.closest('.state-section') || host.closest('table:not(.eu-compare), .partner-chips, nav.state-nav, nav, .vh, [hidden]')) continue;
     const b = block(n); if (!b) continue;
     if (!limitOf.has(b)) { b.appendChild(probe); limitOf.set(b, probe.getBoundingClientRect().width); probe.remove(); }
     const start = b.getBoundingClientRect().left + parseFloat(getComputedStyle(b).paddingLeft), range = document.createRange(); range.selectNodeContents(n);
@@ -12306,7 +12306,7 @@ def check_quote_translations(soup) -> list[str]:
             errors.append('a quote fold translation differs from its accessible name')
         body = fold.select_one(':scope > .quote-body')
         if body is not None:
-            if body.select('.quote-translation') or any(not o.get('data-language') for o in body.select('.quote-original')):
+            if body.select('.quote-translation') or any(not ((tag := o.find_next_sibling()) is not None and 'quote-lang' in tag.get('class', []) and tag.get_text(strip=True)) for o in body.select('.quote-original')):
                 errors.append('an opened quote tags each original with its language, with no separate translation line')
     # Originals by layer (Naming, owner, 4 Dec 2026): a quote never hides its original in a tip; a translated quote in the
     # Quote fold is followed by its original, muted; a quote inside a claim sentence is summary text, English only.
@@ -14120,7 +14120,7 @@ const checkClaims = async (detail, cell, key) => {
     need(fold.open && fold.querySelector('.quote-body')?.getClientRects().length, key + ': Quote does not open to visible evidence');
     const body = fold.querySelector('.quote-body');
     need(body && body.getBoundingClientRect().left > item.getBoundingClientRect().left + 4 && body.getBoundingClientRect().top >= summary.getBoundingClientRect().bottom - 1, key + ': the quote does not open beneath its entry, indented');
-    need(!body?.querySelector('.quote-translation') && [...(body?.querySelectorAll('.quote-original') || [])].every(o => o.dataset.language && getComputedStyle(o, '::before').content === JSON.stringify(o.dataset.language)), key + ': an opened translated quote does not tag each original with its language');
+    need(!body?.querySelector('.quote-translation') && [...(body?.querySelectorAll('.quote-original') || [])].every(o => o.nextElementSibling?.matches('.quote-lang') && o.nextElementSibling.textContent.trim() && o.nextElementSibling.getBoundingClientRect().right <= o.getBoundingClientRect().left + 1), key + ': an opened translated quote does not tag each original with its language');
     const block = item.querySelector('.quote-body > .quote-excerpt');
     need(item.querySelectorAll('.quote-excerpt').length === 1 && block?.dataset.sourceId === q.source.id, key + ': shared quote block differs');
     const shown = block?.querySelector(':scope > .quotation > .quote-text');
