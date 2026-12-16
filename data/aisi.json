@@ -2321,7 +2321,7 @@
             "gb-taskforce-rename",
             "gb-aisi-launch"
           ],
-          "short": "Foundation Model Taskforce announced with £100 million initial funding.",
+          "short": "Prime Minister and Technology Secretary announce £100 million for Foundation Model Taskforce.",
           "by": "Prime Minister and Technology Secretary"
         },
         {
@@ -2357,7 +2357,7 @@
             "gb-aisi-launch",
             "gb-cp960-2023"
           ],
-          "short": "Frontier AI Taskforce becomes the AI Safety Institute.",
+          "short": "Prime Minister launches the AI Safety Institute from the Frontier AI Taskforce.",
           "by": "Prime Minister"
         },
         {
@@ -8894,7 +8894,7 @@
           "lu-gouv-ai-act-2026"
         ],
         "governance_note": "The government describes the proposed AI Act implementation arrangements under bill 8476; the draft remains distinct from enacted authority designation.",
-        "why_none": "We found no body in Luxembourg tasked with testing advanced AI models. What we did find: a regulatory sandbox run by the National Commission for Data Protection, which is due to take on new tasks under the EU AI Act, and draft law 8476 (which proposes the national regulators for the Act).",
+        "why_none": "We found no body in Luxembourg tasked with testing advanced AI models. What we did find: a regulatory sandbox run by the National Commission for Data Protection, which is due to take on new tasks under the EU AI Act, and draft law 8476 (which proposes the national regulators for the AI Act).",
         "log": [],
         "passes": [
           {
@@ -10285,7 +10285,7 @@
           "ro-ancom-ai-implementation-2026"
         ],
         "governance_note": "ANCOM's July update describes proposed market-surveillance responsibility and the need for implementing legislation; final enactment was not verified.",
-        "why_none": "We found no Romanian body tasked with testing advanced AI models. What we did find: ANCOM (proposed by the government as national market surveillance authority and single point of contact for the EU AI Act), and a national law to apply the Act (being drafted by the authorities the government named).",
+        "why_none": "We found no Romanian body tasked with testing advanced AI models. What we did find: ANCOM (proposed by the government as national market surveillance authority and single point of contact for the EU AI Act), and a national law to apply the AI Act (being drafted by the authorities the government named).",
         "log": []
       },
       "source_ids": [
@@ -37749,7 +37749,7 @@
         }
       ],
       "ai_act_role": {
-        "text": "Planned: AESIA is to carry out market surveillance under the Act with the institute's technical support.",
+        "text": "Planned: AESIA is to carry out market surveillance under the AI Act with the institute's technical support.",
         "source_ids": [
           "es-plan"
         ]
@@ -43946,7 +43946,7 @@
           "kind": "function",
           "code": "regulatory_support",
           "basis": "mandate",
-          "text": "It is tasked by the AI Basic Act with support for securing the safety of AI systems under Article 32 of the Act.",
+          "text": "It is tasked by the AI Basic Act with support for securing the safety of AI systems under its Article 32.",
           "source_ids": [
             "kr-aibasic-art12"
           ]
