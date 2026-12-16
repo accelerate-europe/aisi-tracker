@@ -28,10 +28,10 @@ def covered(dataset):
                  timeline=[{**copy.deepcopy(with_institute["timeline"][0]), "id": "explored", "event": "exploration_started", "date": "2024"}])
     d["jurisdictions"].append(state)
     related = state["related_bodies"][0]
-    named = {"id": "bodies-" + "1" * 32, "body_id": "test-regulator", **{k: related[k] for k in ("name", "name_en") if k in related}}
+    named = {"id": "bodies-" + "1" * 32, "body_id": "test-regulator", "basis": "mandate", **{k: related[k] for k in ("name", "name_en") if k in related}}
     state["function_coverage"] = {"date": "2026-10-17", "cells": [
         {"code": "model_testing", "bodies": [], "searched": "The body's founding act.", "source_ids": []},
-        {"code": "policy_advice", "bodies": [named, {"id": "bodies-" + "2" * 32, "name": "Synthetic Council", "short": "SC", "note": "It advises on research funding."}],
+        {"code": "policy_advice", "bodies": [named, {"id": "bodies-" + "2" * 32, "name": "Synthetic Council", "short": "SC", "basis": "activity", "note": "It advises on research funding."}],
          "note": "It advises on digital policy.", "source_ids": ["gb-source"]},
         {"code": "certification", "bodies": [], "searched": "The national AI law.", "source_ids": []},
     ]}
@@ -117,6 +117,8 @@ def test_every_body_and_note_needs_an_excerpt(covered, leaf):
 SHAPES = {
     "no body and nothing read": lambda d: cells(d)[0].pop("searched"),
     "body id not permanent": lambda d: cells(d)[1]["bodies"][0].update(id="bodies-1"),
+    "no basis": lambda d: cells(d)[1]["bodies"][0].pop("basis"),
+    "a basis outside the two": lambda d: cells(d)[1]["bodies"][0].update(basis="planned"),
     "no date": lambda d: d["jurisdictions"][1]["function_coverage"].pop("date"),
 }
 

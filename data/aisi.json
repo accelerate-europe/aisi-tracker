@@ -160,6 +160,10 @@
         "text": "None identified entries: each state was searched in English and in at least one of its national or official languages, English counting for both where it is official, for a body its government has tasked with testing general-purpose or frontier AI models or named its AI safety or security institute; the entry names the languages searched. The bodies it lists never count as institutes: the closest candidate, AI Act authorities grouped by function, and other bodies. English names are our own faithful translations unless the body publishes its own English name, with the original shown too. The European Commission's contact list of 7 September 2026 marks some AI Act authorities as pending final adoption; for those states the national sources cited give the actual designation status."
       },
       {
+        "id": "function-coverage",
+        "text": "AISI functions in a state without an institute: for each function outside the Ecosystem group, the national bodies an official text names for the task, each with the quotation that names it; EU bodies are not national bodies. A body is named on a mandate when a law, decree, designation or government decision gives it the task, or a government body's own text states the task as its remit; it is named on its activity when only its own account of work done shows it, such as an annual report, a team page, its own press release or a guide it published. A body with both is named on a mandate. A strategy's or plan's \"will\", a bill, a draft and a power the text says a body \"may\" use name no body, nor does a one-off task such as a single study, test or report, even when a government assigns it; they can be the function's note. The count line counts the functions with at least one body named on a mandate. A function with no body named says what was read."
+      },
+      {
         "id": "currency-rounding",
         "text": "Currency and rounding: Budgets published in other currencies are converted to euros at the ECB's annual-average rates for 2025, without inflation or purchasing-power adjustment. Every amount in a currency with an ECB reference rate is also shown in euros at these rates, followed by the stated amount, as in ~EUR 52m (JPY 8.8bn), whether or not it is compared; the conversion does not make an amount comparable. Amounts in a currency for which the ECB publishes no reference rate, such as the Kenyan shilling, are shown in that currency only, are not converted to euros and are never compared. Budget and staff figures the source states are rounded to at most three significant figures, and figures we calculated to two; the exact values are in the downloads. ~ marks every budget or staff figure we calculated rather than read from a source (an estimate, a currency conversion, a yearly average or a sum), except the typical ranges in the counts row; a qualifier the source states, such as about, up to or at least, replaces it; about and nearly round to the nearest figure, up to and less than round up, at least and more than round down. A word such as nearly, up to or at least is written once, before the euro figure, and applies to the amount in brackets as well."
       },
@@ -2219,7 +2223,8 @@
       "technical-staff",
       "status-evidence",
       "bills",
-      "compiler"
+      "compiler",
+      "function-coverage"
     ],
     "method_summary_status": "Owner copy approved."
   },
@@ -3786,7 +3791,8 @@
                 "body_id": "related_bodies-37f51ebd899d5c18b8e5f5ae70373124",
                 "name": "Autoriteit Persoonsgegevens (AP)",
                 "name_en": "Dutch Data Protection Authority (AP)",
-                "short": "AP"
+                "short": "AP",
+                "basis": "mandate"
               }
             ],
             "source_ids": [
@@ -3810,7 +3816,8 @@
                 "body_id": "related_bodies-37f51ebd899d5c18b8e5f5ae70373124",
                 "name": "Autoriteit Persoonsgegevens (AP)",
                 "name_en": "Dutch Data Protection Authority (AP)",
-                "short": "AP"
+                "short": "AP",
+                "basis": "mandate"
               }
             ],
             "note": "Under a draft implementing act, the Minister of Economic Affairs and Climate would be the notifying authority for AI systems in Annex III, point 1, of the AI Regulation.",
@@ -3827,14 +3834,16 @@
                 "body_id": "related_bodies-37f51ebd899d5c18b8e5f5ae70373124",
                 "name": "Autoriteit Persoonsgegevens (AP)",
                 "name_en": "Dutch Data Protection Authority (AP)",
-                "short": "AP"
+                "short": "AP",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-ab1f11ca8f154fee975bec904781bbe9",
                 "body_id": "related_bodies-88c94229d9d359b39401c860242deda6",
                 "name": "Rijksinspectie Digitale Infrastructuur (RDI)",
                 "name_en": "Dutch Authority for Digital Infrastructure (RDI)",
-                "short": "RDI"
+                "short": "RDI",
+                "basis": "activity"
               }
             ],
             "source_ids": [
@@ -3877,14 +3886,16 @@
                 "body_id": "related_bodies-37f51ebd899d5c18b8e5f5ae70373124",
                 "name": "Autoriteit Persoonsgegevens (AP)",
                 "name_en": "Dutch Data Protection Authority (AP)",
-                "short": "AP"
+                "short": "AP",
+                "basis": "activity"
               },
               {
                 "id": "bodies-5c8db7aee29740af86f3e34bcfab9a08",
                 "body_id": "related_bodies-88c94229d9d359b39401c860242deda6",
                 "name": "Rijksinspectie Digitale Infrastructuur (RDI)",
                 "name_en": "Dutch Authority for Digital Infrastructure (RDI)",
-                "short": "RDI"
+                "short": "RDI",
+                "basis": "activity"
               }
             ],
             "note": "Under a draft implementing act, the market surveillance authorities would jointly set up an AI regulatory sandbox.",
@@ -4215,7 +4226,7 @@
             "source_ids": [
               "se-gov-genai-guidelines-assignment-2024"
             ],
-            "note": "A government assignment tasked Digg and IMY with drawing up guiding guidelines for the use of generative AI in public administration.",
+            "note": "A government assignment tasked Digg and IMY with drawing up guidelines for the use of generative AI in public administration.",
             "searched": "The government's assignments to agencies on AI; the agencies' own AI guidance pages; searches for national AI guidance addressed to AI developers, providers or deployers."
           },
           {
@@ -4226,26 +4237,30 @@
                 "body_id": "related_bodies-2b7055290e825b10b32885aee6de84cd",
                 "name": "Post- och telestyrelsen (PTS)",
                 "name_en": "Post and Telecom Authority (PTS)",
-                "short": "PTS"
+                "short": "PTS",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-827f934abaf548caa797ab4f93b1bfb8",
                 "body_id": "related_bodies-0c4e1d192eed5889ac6754fb687f2f13",
                 "name": "Integritetsskyddsmyndigheten",
                 "name_en": "Swedish Authority for Privacy Protection",
-                "short": "IMY"
+                "short": "IMY",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-5f528f8610eb4b08bd6144642b427567",
                 "body_id": "related_bodies-be4221270d60586697df38052cd5204e",
                 "name": "Finansinspektionen",
-                "name_en": "Financial Supervisory Authority"
+                "name_en": "Financial Supervisory Authority",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-2efd8f5db1014250af3dd2cab09df219",
                 "body_id": "related_bodies-edce05d619da55c7ad8d443e15e67b2c",
                 "name": "Läkemedelsverket",
-                "name_en": "Medical Products Agency"
+                "name_en": "Medical Products Agency",
+                "basis": "mandate"
               }
             ],
             "note": "The government's assignment of these roles runs until 31 December 2026.",
@@ -4261,16 +4276,17 @@
                 "body_id": "related_bodies-c7f5891b540f58518a65815f90820dc7",
                 "name": "Styrelsen för ackreditering och teknisk kontroll (Swedac)",
                 "name_en": "Board for Accreditation and Technical Control (Swedac)",
-                "short": "Swedac"
+                "short": "Swedac",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-20dd96999ddc47898a505577da4e4c5e",
                 "body_id": "related_bodies-edce05d619da55c7ad8d443e15e67b2c",
                 "name": "Läkemedelsverket",
-                "name_en": "Medical Products Agency"
+                "name_en": "Medical Products Agency",
+                "basis": "mandate"
               }
             ],
-            "note": "The government's assignment of these roles runs until 31 December 2026.",
             "source_ids": [
               "se-government-ai-authorities-decision-2026"
             ]
@@ -4278,7 +4294,7 @@
           {
             "code": "risk_monitoring",
             "bodies": [],
-            "note": "The government tasked FRA, through the National Cyber Security Centre, with coordinating the analysis of risks, vulnerabilities and dependencies linked to the use of advanced AI models in cyber security, reporting orally by 13 November 2026.",
+            "note": "In a one-off assignment, the government tasked the National Defence Radio Establishment (FRA), through the National Cyber Security Centre, with coordinating the analysis of risks, vulnerabilities and dependencies linked to the use of advanced AI models in cyber security, reporting orally by 13 November 2026.",
             "searched": "The government's AI strategy and its assignments to agencies; the agencies' AI pages and reports; searches for national AI risk or capability monitoring.",
             "source_ids": [
               "se-gov-fra-ai-cyber-assignment-2026"
@@ -4297,14 +4313,16 @@
                 "id": "bodies-65f5c7e1a2da44dda03125b08ee970b8",
                 "name": "Myndigheten för digital förvaltning (Digg)",
                 "name_en": "Agency for Digital Government (Digg)",
-                "short": "Digg"
+                "short": "Digg",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-4ecd9f35c34f4fe29700aeb59c578cdc",
                 "body_id": "related_bodies-2b7055290e825b10b32885aee6de84cd",
                 "name": "Post- och telestyrelsen (PTS)",
                 "name_en": "Post and Telecom Authority (PTS)",
-                "short": "PTS"
+                "short": "PTS",
+                "basis": "mandate"
               }
             ],
             "source_ids": [
@@ -4313,12 +4331,42 @@
           },
           {
             "code": "incident_response",
-            "bodies": [],
-            "note": "PTS, IMY, Finansinspektionen and Läkemedelsverket are market surveillance authorities under a government assignment that runs until 31 December 2026.",
+            "bodies": [
+              {
+                "body_id": "related_bodies-2b7055290e825b10b32885aee6de84cd",
+                "name": "Post- och telestyrelsen (PTS)",
+                "name_en": "Post and Telecom Authority (PTS)",
+                "short": "PTS",
+                "basis": "mandate",
+                "id": "bodies-bcb47230ed364ab0a7a95f9981f83bf8"
+              },
+              {
+                "body_id": "related_bodies-0c4e1d192eed5889ac6754fb687f2f13",
+                "name": "Integritetsskyddsmyndigheten",
+                "name_en": "Swedish Authority for Privacy Protection",
+                "short": "IMY",
+                "basis": "mandate",
+                "id": "bodies-260820c394804aff95ca5baa9c5ff1a5"
+              },
+              {
+                "body_id": "related_bodies-be4221270d60586697df38052cd5204e",
+                "name": "Finansinspektionen",
+                "name_en": "Financial Supervisory Authority",
+                "basis": "mandate",
+                "id": "bodies-cf21cbc85f184acf8052c5dcd6fe785f"
+              },
+              {
+                "body_id": "related_bodies-edce05d619da55c7ad8d443e15e67b2c",
+                "name": "Läkemedelsverket",
+                "name_en": "Medical Products Agency",
+                "basis": "mandate",
+                "id": "bodies-50b5954ad0c94d77911f9977f11a58ba"
+              }
+            ],
+            "note": "Market surveillance authorities receive serious-incident reports (AI Act, art. 73).",
             "source_ids": [
               "se-government-ai-authorities-decision-2026"
-            ],
-            "searched": "The government's decision designating the AI Regulation's authorities; the agencies' AI pages; searches for national AI incident reporting."
+            ]
           },
           {
             "code": "certification",
@@ -4334,10 +4382,10 @@
                 "body_id": "related_bodies-2b7055290e825b10b32885aee6de84cd",
                 "name": "Post- och telestyrelsen (PTS)",
                 "name_en": "Post and Telecom Authority (PTS)",
-                "short": "PTS"
+                "short": "PTS",
+                "basis": "mandate"
               }
             ],
-            "note": "The government's assignment of this role runs until 31 December 2026.",
             "source_ids": [
               "se-government-ai-authorities-decision-2026"
             ]
@@ -4773,7 +4821,8 @@
                 "body_id": "related_bodies-86ccb972e5f052fb83f1cd9a4847f890",
                 "name": "Agenzia per l'Italia digitale (AgID)",
                 "name_en": "Agency for Digital Italy (AgID)",
-                "short": "AgID"
+                "short": "AgID",
+                "basis": "mandate"
               }
             ],
             "note": "AgID's guidelines are addressed to the bodies covered by Article 2(2) of the Digital Administration Code.",
@@ -4790,31 +4839,36 @@
                 "body_id": "related_bodies-d0f364f988eb57f3ae4326d78d0df766",
                 "name": "Agenzia per la cybersicurezza nazionale (ACN)",
                 "name_en": "National Cybersecurity Agency (ACN)",
-                "short": "ACN"
+                "short": "ACN",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-a5994f9a00714e2f9b7f5c6d6b84704c",
                 "body_id": "related_bodies-cfb18691f52652f9b1cf8001f6aa073a",
                 "name": "Banca d'Italia",
-                "name_en": "Bank of Italy"
+                "name_en": "Bank of Italy",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-f9c6e4a0688942398a07da3429583edc",
                 "body_id": "related_bodies-51b3a2a2081650b98424fc5125a8ce28",
                 "name": "CONSOB",
-                "short": "CONSOB"
+                "short": "CONSOB",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-a341b98f623844a3be2a41bffa22a93d",
                 "body_id": "related_bodies-4e74849e95025a8a87dd5a67d9253985",
                 "name": "IVASS",
-                "short": "IVASS"
+                "short": "IVASS",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-a0697680148f4fffa788c2de98e3bcc0",
                 "body_id": "related_bodies-9542f4c8ca8d43fba362f5198c45c7e6",
                 "name": "Garante per la protezione dei dati personali",
-                "name_en": "Italian Data Protection Authority"
+                "name_en": "Italian Data Protection Authority",
+                "basis": "mandate"
               }
             ],
             "source_ids": [
@@ -4830,12 +4884,15 @@
                 "body_id": "related_bodies-86ccb972e5f052fb83f1cd9a4847f890",
                 "name": "Agenzia per l'Italia digitale (AgID)",
                 "name_en": "Agency for Digital Italy (AgID)",
-                "short": "AgID"
+                "short": "AgID",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-394e07abccd345fc910073a56c16f849",
-                "name": "Comitato di coordinamento",
-                "name_en": "Coordination Committee"
+                "name": "Comitato di coordinamento presso la Presidenza del Consiglio dei ministri",
+                "name_en": "Coordination Committee at the Presidency of the Council of Ministers",
+                "basis": "mandate",
+                "short": "Comitato di coordinamento"
               }
             ],
             "source_ids": [
@@ -4849,10 +4906,10 @@
               {
                 "id": "bodies-e022be9edcba4d4d8ad6f913aee3e41a",
                 "name": "Osservatorio sull'adozione di sistemi di intelligenza artificiale nel mondo del lavoro",
-                "name_en": "Observatory on the Adoption of AI Systems in the World of Work"
+                "name_en": "Observatory on the Adoption of AI Systems in the World of Work",
+                "basis": "mandate"
               }
             ],
-            "note": "The observatory's remit is the use of AI in the world of work.",
             "source_ids": [
               "it-dm173-2025"
             ]
@@ -4863,7 +4920,8 @@
               {
                 "id": "bodies-d28a12d09c374c408948e27bccecbf5b",
                 "name": "Osservatorio sull'adozione di sistemi di intelligenza artificiale nel mondo del lavoro",
-                "name_en": "Observatory on the Adoption of AI Systems in the World of Work"
+                "name_en": "Observatory on the Adoption of AI Systems in the World of Work",
+                "basis": "mandate"
               }
             ],
             "note": "The decree tasks the observatory with forecasting labour-market trends by analysing the changes that come from adopting AI.",
@@ -4878,7 +4936,8 @@
                 "id": "bodies-7fdad23d61b044e59a8652ce3f7b9134",
                 "name": "Osservatorio sull'adozione di sistemi di intelligenza artificiale nel mondo del lavoro",
                 "name_en": "Observatory on the Adoption of AI Systems in the World of Work",
-                "note": "The observatory's remit is the use of AI in the world of work."
+                "note": "The observatory is tasked with defining a strategy on the use of AI in the world of work.",
+                "basis": "mandate"
               }
             ],
             "source_ids": [
@@ -4895,47 +4954,49 @@
                 "body_id": "related_bodies-d0f364f988eb57f3ae4326d78d0df766",
                 "name": "Agenzia per la cybersicurezza nazionale (ACN)",
                 "name_en": "National Cybersecurity Agency (ACN)",
-                "short": "ACN"
+                "short": "ACN",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-a28a53e63574441baa19347695fd3539",
                 "body_id": "related_bodies-cfb18691f52652f9b1cf8001f6aa073a",
                 "name": "Banca d'Italia",
-                "name_en": "Bank of Italy"
+                "name_en": "Bank of Italy",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-66d4850e002c4a22aff294f5d211cdb9",
                 "body_id": "related_bodies-51b3a2a2081650b98424fc5125a8ce28",
                 "name": "CONSOB",
-                "short": "CONSOB"
+                "short": "CONSOB",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-2aa38c48544a469ab547a6f9c2858896",
                 "body_id": "related_bodies-4e74849e95025a8a87dd5a67d9253985",
                 "name": "IVASS",
-                "short": "IVASS"
+                "short": "IVASS",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-b809cf069ea9413fa591d1063df1e9d8",
                 "body_id": "related_bodies-9542f4c8ca8d43fba362f5198c45c7e6",
                 "name": "Garante per la protezione dei dati personali",
-                "name_en": "Italian Data Protection Authority"
+                "name_en": "Italian Data Protection Authority",
+                "basis": "mandate"
               }
             ],
             "source_ids": [
               "it-dlgs179-2026-art16",
               "it-dlgs179-2026-art5"
             ],
-            "note": "Receives serious-incident reports as market surveillance authority (AI Act, art. 73)."
+            "note": "Market surveillance authorities receive serious-incident reports (AI Act, art. 73)."
           },
           {
             "code": "certification",
             "bodies": [],
-            "note": "AgID, the national notifying authority, is responsible for preparing and carrying out the procedures to assess, designate, notify and monitor conformity assessment bodies.",
-            "searched": "Legislative Decree 179/2026 and Law 132/2025, in full; the statute of the cyber security agency ACN (Decree-Law 82/2021, article 7); searches for national AI certification.",
-            "source_ids": [
-              "it-dlgs179-2026-art4"
-            ]
+            "searched": "Legislative Decree 179/2026 and Law 132/2025, in full; the statute of the cyber security agency ACN (Decree-Law 82/2021, article 7); searches for national AI certification. AgID's role as notifying authority for conformity assessment bodies is under Regulator support.",
+            "source_ids": []
           },
           {
             "code": "sandbox",
@@ -4946,7 +5007,7 @@
                 "name": "Agenzia per l'Italia digitale (AgID)",
                 "name_en": "Agency for Digital Italy (AgID)",
                 "short": "AgID",
-                "note": "Is to set the rules for access to the Italian AI sandbox, its management and its operation by a decree adopted jointly with ACN."
+                "basis": "mandate"
               },
               {
                 "id": "bodies-3dd278c3828043a5bc8b1380f56ac25d",
@@ -4954,28 +5015,31 @@
                 "name": "Agenzia per la cybersicurezza nazionale (ACN)",
                 "name_en": "National Cybersecurity Agency (ACN)",
                 "short": "ACN",
-                "note": "Is to set the rules for access to the Italian AI sandbox, its management and its operation by a decree adopted jointly with AgID."
+                "basis": "mandate"
               },
               {
                 "id": "bodies-28b2853c36404567b2c8d6de7b081b04",
                 "body_id": "related_bodies-cfb18691f52652f9b1cf8001f6aa073a",
                 "name": "Banca d'Italia",
-                "name_en": "Bank of Italy"
+                "name_en": "Bank of Italy",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-98063b9ddcc648a690d88fec6faaa9b3",
                 "body_id": "related_bodies-51b3a2a2081650b98424fc5125a8ce28",
                 "name": "CONSOB",
-                "short": "CONSOB"
+                "short": "CONSOB",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-cdf841c94f274ae7b2ba050cf5283e64",
                 "body_id": "related_bodies-4e74849e95025a8a87dd5a67d9253985",
                 "name": "IVASS",
-                "short": "IVASS"
+                "short": "IVASS",
+                "basis": "mandate"
               }
             ],
-            "note": "The FinTech sandbox keeps its rules and competence for testing AI systems in banking, finance and insurance under Legislative Decree 179/2026, art. 30(5).",
+            "note": "AgID and ACN are to set the rules for access to the Italian AI sandbox, its management and its operation by a joint decree, and the FinTech sandbox keeps its rules and competence for testing AI systems in banking, finance and insurance.",
             "source_ids": [
               "it-gu-law132-2025-art20",
               "it-dlgs179-2026-art30",
@@ -5318,7 +5382,8 @@
               {
                 "id": "bodies-9abea6f73a69415fb221782e7ee63825",
                 "body_id": "related_bodies-8e2bf69316145732aea04a2f9bbd82eb",
-                "name": "NASK AI Safety Research Centre"
+                "name": "NASK AI Safety Research Centre",
+                "basis": "activity"
               }
             ],
             "source_ids": [
@@ -5331,7 +5396,8 @@
               {
                 "id": "bodies-92ffd98793fb4cb5ba8fe2e29fa788c3",
                 "body_id": "related_bodies-8e2bf69316145732aea04a2f9bbd82eb",
-                "name": "NASK AI Safety Research Centre"
+                "name": "NASK AI Safety Research Centre",
+                "basis": "activity"
               }
             ],
             "source_ids": [
@@ -5340,9 +5406,16 @@
           },
           {
             "code": "standards_guidance",
-            "bodies": [],
-            "note": "The minister for digitalisation carries out the AI Regulation's article 95 tasks by issuing recommendations of best practice in using AI systems.",
-            "searched": "The Act on AI Systems of 3 July 2026; the digital ministry's and the Commission's pages; searches for national AI guidance, codes and standards addressed to AI developers, providers or deployers.",
+            "bodies": [
+              {
+                "name": "Minister właściwy do spraw informatyzacji",
+                "name_en": "Minister responsible for digitalisation",
+                "body_id": "related_bodies-de1e7f85821a52ce902ccb245f304536",
+                "id": "bodies-8f8ed150b3354869a571e300bdd7db0b",
+                "basis": "mandate",
+                "note": "The minister carries out the AI Regulation's article 95 tasks by issuing recommendations of best practice in using AI systems."
+              }
+            ],
             "source_ids": [
               "pl-ai-act1003-2026"
             ]
@@ -5355,7 +5428,8 @@
                 "body_id": "related_bodies-9abdac50986a5525bca90d58733feba6",
                 "name": "Komisja Rozwoju i Bezpieczeństwa Sztucznej Inteligencji (KRiBSI)",
                 "name_en": "Commission for the Development and Security of Artificial Intelligence (KRiBSI)",
-                "short": "KRiBSI"
+                "short": "KRiBSI",
+                "basis": "mandate"
               }
             ],
             "source_ids": [
@@ -5369,17 +5443,20 @@
                 "id": "bodies-374968e1451542428e233369abebf4b0",
                 "body_id": "related_bodies-de1e7f85821a52ce902ccb245f304536",
                 "name": "Minister właściwy do spraw informatyzacji",
-                "name_en": "Minister responsible for digitalisation"
+                "name_en": "Minister responsible for digitalisation",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-77c865c42f6c4b049d874dde7656bfc8",
                 "name": "Polskie Centrum Akredytacji",
-                "name_en": "Polish Centre for Accreditation"
+                "name_en": "Polish Centre for Accreditation",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-f2fccce9b84c4941a0c81ccf84198e86",
                 "name": "Społeczna Rada do spraw Sztucznej Inteligencji",
-                "name_en": "Social Council for Artificial Intelligence"
+                "name_en": "Social Council for Artificial Intelligence",
+                "basis": "mandate"
               }
             ],
             "source_ids": [
@@ -5394,7 +5471,8 @@
                 "body_id": "related_bodies-9abdac50986a5525bca90d58733feba6",
                 "name": "Komisja Rozwoju i Bezpieczeństwa Sztucznej Inteligencji (KRiBSI)",
                 "name_en": "Commission for the Development and Security of Artificial Intelligence (KRiBSI)",
-                "short": "KRiBSI"
+                "short": "KRiBSI",
+                "basis": "mandate"
               }
             ],
             "source_ids": [
@@ -5408,7 +5486,8 @@
                 "id": "bodies-7032ad1977e145ec822d1f5d85cf85c4",
                 "body_id": "related_bodies-de1e7f85821a52ce902ccb245f304536",
                 "name": "Minister właściwy do spraw informatyzacji",
-                "name_en": "Minister responsible for digitalisation"
+                "name_en": "Minister responsible for digitalisation",
+                "basis": "mandate"
               }
             ],
             "source_ids": [
@@ -5423,7 +5502,8 @@
                 "body_id": "related_bodies-9abdac50986a5525bca90d58733feba6",
                 "name": "Komisja Rozwoju i Bezpieczeństwa Sztucznej Inteligencji (KRiBSI)",
                 "name_en": "Commission for the Development and Security of Artificial Intelligence (KRiBSI)",
-                "short": "KRiBSI"
+                "short": "KRiBSI",
+                "basis": "mandate"
               }
             ],
             "source_ids": [
@@ -5438,10 +5518,11 @@
                 "body_id": "related_bodies-9abdac50986a5525bca90d58733feba6",
                 "name": "Komisja Rozwoju i Bezpieczeństwa Sztucznej Inteligencji (KRiBSI)",
                 "name_en": "Commission for the Development and Security of Artificial Intelligence (KRiBSI)",
-                "short": "KRiBSI"
+                "short": "KRiBSI",
+                "basis": "mandate"
               }
             ],
-            "note": "Receives serious-incident reports as market surveillance authority (AI Act, art. 73).",
+            "note": "Market surveillance authorities receive serious-incident reports (AI Act, art. 73).",
             "source_ids": [
               "pl-ai-act1003-2026"
             ]
@@ -5460,7 +5541,8 @@
                 "body_id": "related_bodies-9abdac50986a5525bca90d58733feba6",
                 "name": "Komisja Rozwoju i Bezpieczeństwa Sztucznej Inteligencji (KRiBSI)",
                 "name_en": "Commission for the Development and Security of Artificial Intelligence (KRiBSI)",
-                "short": "KRiBSI"
+                "short": "KRiBSI",
+                "basis": "mandate"
               }
             ],
             "source_ids": [
@@ -5651,6 +5733,81 @@
           "designation_basis": "ministerial_act",
           "kind": "ai_act_authority",
           "id": "related_bodies-ad4d9a0811ae5cf9b321e51cc4b69103"
+        },
+        {
+          "name": "Coimisiún na Meán",
+          "source_ids": [
+            "ie-si405-2026",
+            "eu-ai-act-authorities-2026"
+          ],
+          "designation_basis": "ministerial_act",
+          "counts_as_aisi": false,
+          "designation_state": "designated",
+          "authority_roles": [
+            "market_surveillance"
+          ],
+          "kind": "ai_act_authority",
+          "id": "related_bodies-4e4c2b39543b444bb6575a8261da9c93"
+        },
+        {
+          "name": "Commission for Regulation of Utilities",
+          "source_ids": [
+            "ie-si405-2026",
+            "eu-ai-act-authorities-2026"
+          ],
+          "designation_basis": "ministerial_act",
+          "counts_as_aisi": false,
+          "designation_state": "designated",
+          "authority_roles": [
+            "market_surveillance"
+          ],
+          "kind": "ai_act_authority",
+          "id": "related_bodies-fa6521205a20404c8e13c06f4350cfa4"
+        },
+        {
+          "name": "Health Service Executive",
+          "source_ids": [
+            "ie-si405-2026",
+            "eu-ai-act-authorities-2026"
+          ],
+          "designation_basis": "ministerial_act",
+          "counts_as_aisi": false,
+          "designation_state": "designated",
+          "authority_roles": [
+            "market_surveillance"
+          ],
+          "kind": "ai_act_authority",
+          "id": "related_bodies-640cc63f4fa64d438d0059b256e78555"
+        },
+        {
+          "name": "National Transport Authority",
+          "source_ids": [
+            "ie-si405-2026",
+            "eu-ai-act-authorities-2026"
+          ],
+          "designation_basis": "ministerial_act",
+          "counts_as_aisi": false,
+          "designation_state": "designated",
+          "authority_roles": [
+            "market_surveillance"
+          ],
+          "kind": "ai_act_authority",
+          "id": "related_bodies-14fd7690352e43eeb6693983e4d09cc9"
+        },
+        {
+          "name": "Workplace Relations Commission",
+          "source_ids": [
+            "ie-si405-2026",
+            "eu-ai-act-authorities-2026"
+          ],
+          "designation_basis": "ministerial_act",
+          "counts_as_aisi": false,
+          "designation_state": "designated",
+          "authority_roles": [
+            "market_surveillance"
+          ],
+          "kind": "ai_act_authority",
+          "id": "related_bodies-9104d0ab1fcf448b8dec94b322b5f345"
         }
       ],
       "next_check": {
@@ -5802,22 +5959,26 @@
             "bodies": [
               {
                 "id": "bodies-7ac83917067f4604aeb2b57c60f2d6e5",
-                "name": "Department of Public Expenditure, Infrastructure, Public Service Reform and Digitalisation"
+                "name": "Department of Public Expenditure, Infrastructure, Public Service Reform and Digitalisation",
+                "basis": "activity"
               },
               {
                 "id": "bodies-ee70630acc404d8b8ed7db1f644acdd1",
                 "name": "National Cyber Security Centre",
-                "short": "NCSC"
+                "short": "NCSC",
+                "basis": "activity"
               },
               {
                 "id": "bodies-42782d06de6a43338703f4816673bcac",
                 "name": "Health Information and Quality Authority",
-                "short": "HIQA"
+                "short": "HIQA",
+                "basis": "activity"
               },
               {
                 "id": "bodies-c5179cf4be7a44ab8b102637b960d45c",
                 "body_id": "related_bodies-ad4d9a0811ae5cf9b321e51cc4b69103",
-                "name": "Data Protection Commission"
+                "name": "Data Protection Commission",
+                "basis": "activity"
               }
             ],
             "source_ids": [
@@ -5833,71 +5994,90 @@
               {
                 "id": "bodies-81ebf52817314e72b9d85a6fd4ae5d7f",
                 "body_id": "related_bodies-a093d0d1cabc56f5909efe89c0a0fdc7",
-                "name": "AI Office of Ireland"
+                "name": "AI Office of Ireland",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-56dd4a16eacc46bc835b3e463c3b1107",
-                "name": "Coimisiún na Meán"
+                "name": "Coimisiún na Meán",
+                "basis": "mandate",
+                "body_id": "related_bodies-4e4c2b39543b444bb6575a8261da9c93"
               },
               {
                 "id": "bodies-9cf18cdcb933455ba875a4a30ea402aa",
                 "body_id": "related_bodies-d4735b5177315fc088857ac981629879",
-                "name": "Central Bank of Ireland"
+                "name": "Central Bank of Ireland",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-e17eed8751cc43b7b72985e55ea0903f",
                 "body_id": "related_bodies-ad4d9a0811ae5cf9b321e51cc4b69103",
-                "name": "Data Protection Commission"
+                "name": "Data Protection Commission",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-0f99b123a0fc4b82a971bf3ad77989c8",
                 "body_id": "related_bodies-01fa81e941bc5bae8ca9fa7f877e8e91",
                 "name": "Commission for Communications Regulation",
-                "short": "ComReg"
+                "short": "ComReg",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-87e016d688934384b84f52a4f61542d5",
                 "body_id": "related_bodies-250e4a0cc7ea503d8b82dd2b1330124e",
                 "name": "Competition and Consumer Protection Commission",
-                "short": "CCPC"
+                "short": "CCPC",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-471bbc693144465fbc58aaf9d15999f5",
                 "body_id": "related_bodies-75a1658fb5e6592795a2b74ee717ee85",
-                "name": "Health and Safety Authority"
+                "name": "Health and Safety Authority",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-056ebb455a614537a804e25995eb78cf",
                 "body_id": "related_bodies-d6b400feeca05b98b9703755489ccf98",
-                "name": "Marine Survey Office"
+                "name": "Marine Survey Office",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-4441e9d47a6548458b92b8328e15f4c3",
                 "body_id": "related_bodies-36ef31d0268f5dea9a304af6da4d8887",
-                "name": "Commission for Railway Regulation"
+                "name": "Commission for Railway Regulation",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-66d141d1ba02477aa6e030af33257a82",
                 "body_id": "related_bodies-8bb24817e55b56d6ab517c100d63e903",
                 "name": "Health Products Regulatory Authority",
-                "short": "HPRA"
+                "short": "HPRA",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-44d1061f80e04e54a8104434083ccb8c",
-                "name": "Workplace Relations Commission"
+                "name": "Workplace Relations Commission",
+                "basis": "mandate",
+                "body_id": "related_bodies-9104d0ab1fcf448b8dec94b322b5f345"
               },
               {
                 "id": "bodies-acbf0524cf4f4044ab77af2167565858",
                 "name": "Health Service Executive",
-                "short": "HSE"
+                "short": "HSE",
+                "basis": "mandate",
+                "body_id": "related_bodies-640cc63f4fa64d438d0059b256e78555"
               },
               {
                 "id": "bodies-ebc788932bcd4f16afe9aa136162f98d",
-                "name": "National Transport Authority"
+                "name": "National Transport Authority",
+                "basis": "mandate",
+                "body_id": "related_bodies-14fd7690352e43eeb6693983e4d09cc9"
               },
               {
                 "id": "bodies-eb16d0bcc9d34c32b0250f36deec54b3",
-                "name": "Commission for Regulation of Utilities"
+                "name": "Commission for Regulation of Utilities",
+                "basis": "mandate",
+                "body_id": "related_bodies-fa6521205a20404c8e13c06f4350cfa4"
               }
             ],
             "source_ids": [
@@ -5911,34 +6091,40 @@
               {
                 "id": "bodies-2601e464f41b48b489c8ce79ea8bef0b",
                 "body_id": "related_bodies-a093d0d1cabc56f5909efe89c0a0fdc7",
-                "name": "AI Office of Ireland"
+                "name": "AI Office of Ireland",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-d5104b6ba35546eb8ff522d7aea2ac8b",
                 "name": "Irish National Accreditation Board",
-                "short": "INAB"
+                "short": "INAB",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-d3056280eacd468f878bed1072b2e0da",
                 "body_id": "related_bodies-d7bc6145865158ddb5d236ca9dc89aec",
-                "name": "Minister for Enterprise, Tourism and Employment"
+                "name": "Minister for Enterprise, Tourism and Employment",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-2bf2f3410df14ab0a0fa6e7addac7466",
                 "body_id": "related_bodies-2e8d666d7b52507b80c55efa7ce08470",
-                "name": "Minister for Transport"
+                "name": "Minister for Transport",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-8a21381bd6e94b6a8aee3d7d1ff87a11",
                 "body_id": "related_bodies-8bb24817e55b56d6ab517c100d63e903",
                 "name": "Health Products Regulatory Authority",
-                "short": "HPRA"
+                "short": "HPRA",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-14dea4d2a03f45539e4aa8195206be51",
                 "body_id": "related_bodies-01fa81e941bc5bae8ca9fa7f877e8e91",
                 "name": "Commission for Communications Regulation",
-                "short": "ComReg"
+                "short": "ComReg",
+                "basis": "mandate"
               }
             ],
             "source_ids": [
@@ -5949,16 +6135,12 @@
           },
           {
             "code": "risk_monitoring",
-            "bodies": [
-              {
-                "id": "bodies-023cbd2370644daeba733df101837321",
-                "name": "National Cyber Security Centre",
-                "short": "NCSC"
-              }
-            ],
+            "bodies": [],
             "source_ids": [
               "ie-ncsc-secure-ai-2026"
-            ]
+            ],
+            "note": "NCSC-IE says it will continually assess the AI threat and capability landscape and review its AI security guidance.",
+            "searched": "NCSC-IE's guidance on securing AI adoption in the public sector; searches for national AI risk or capability monitoring."
           },
           {
             "code": "foresight",
@@ -5972,7 +6154,8 @@
               {
                 "id": "bodies-668bd18a29a14af784ba9a755ba9f3cb",
                 "body_id": "related_bodies-a093d0d1cabc56f5909efe89c0a0fdc7",
-                "name": "AI Office of Ireland"
+                "name": "AI Office of Ireland",
+                "basis": "mandate"
               }
             ],
             "source_ids": [
@@ -5985,70 +6168,87 @@
               {
                 "id": "bodies-e57ac9114724415082c905a6e5bf3062",
                 "body_id": "related_bodies-a093d0d1cabc56f5909efe89c0a0fdc7",
-                "name": "AI Office of Ireland"
+                "name": "AI Office of Ireland",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-48d7deba883e43f4b8a57dbc6fa4d547",
                 "body_id": "related_bodies-d4735b5177315fc088857ac981629879",
-                "name": "Central Bank of Ireland"
+                "name": "Central Bank of Ireland",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-b459da461bd542b691ce61f99aec083d",
                 "body_id": "related_bodies-ad4d9a0811ae5cf9b321e51cc4b69103",
-                "name": "Data Protection Commission"
+                "name": "Data Protection Commission",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-fe3ac6a946294203ba2966752490c116",
                 "body_id": "related_bodies-01fa81e941bc5bae8ca9fa7f877e8e91",
                 "name": "Commission for Communications Regulation",
-                "short": "ComReg"
+                "short": "ComReg",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-5dbcd1282b274e9c9627d9c83754f10e",
                 "body_id": "related_bodies-250e4a0cc7ea503d8b82dd2b1330124e",
                 "name": "Competition and Consumer Protection Commission",
-                "short": "CCPC"
+                "short": "CCPC",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-ebebe44b02f542de83a2283461df4360",
                 "body_id": "related_bodies-75a1658fb5e6592795a2b74ee717ee85",
-                "name": "Health and Safety Authority"
+                "name": "Health and Safety Authority",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-5ec6e578beda40e7a005b09f6c43a34d",
                 "body_id": "related_bodies-d6b400feeca05b98b9703755489ccf98",
-                "name": "Marine Survey Office"
+                "name": "Marine Survey Office",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-ab328f9424cb444b8f1504bedc8b1e1a",
                 "body_id": "related_bodies-36ef31d0268f5dea9a304af6da4d8887",
-                "name": "Commission for Railway Regulation"
+                "name": "Commission for Railway Regulation",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-d7ae0fb0f8b744f4b99eb99709cbde8f",
                 "body_id": "related_bodies-8bb24817e55b56d6ab517c100d63e903",
                 "name": "Health Products Regulatory Authority",
-                "short": "HPRA"
+                "short": "HPRA",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-7c209cfc6a2a4819821a3a1a3a5dffb8",
-                "name": "Workplace Relations Commission"
+                "name": "Workplace Relations Commission",
+                "basis": "mandate",
+                "body_id": "related_bodies-9104d0ab1fcf448b8dec94b322b5f345"
               },
               {
                 "id": "bodies-12981a820b8a421183af3c348263ec99",
                 "name": "Health Service Executive",
-                "short": "HSE"
+                "short": "HSE",
+                "basis": "mandate",
+                "body_id": "related_bodies-640cc63f4fa64d438d0059b256e78555"
               },
               {
                 "id": "bodies-eee0b290319d454793197fdd6dc59bf4",
-                "name": "National Transport Authority"
+                "name": "National Transport Authority",
+                "basis": "mandate",
+                "body_id": "related_bodies-14fd7690352e43eeb6693983e4d09cc9"
               },
               {
                 "id": "bodies-b7bca49d45214de49640a79b09988c8e",
-                "name": "Commission for Regulation of Utilities"
+                "name": "Commission for Regulation of Utilities",
+                "basis": "mandate",
+                "body_id": "related_bodies-fa6521205a20404c8e13c06f4350cfa4"
               }
             ],
-            "note": "Receives serious-incident reports as market surveillance authority (AI Act, art. 73).",
+            "note": "Market surveillance authorities receive serious-incident reports (AI Act, art. 73).",
             "source_ids": [
               "ie-si405-2026",
               "ie-ai-designation-si366-2025"
@@ -6066,7 +6266,7 @@
             "source_ids": [
               "ie-digital-ireland-2030"
             ],
-            "note": "The national digital and AI strategy says the AI Office will establish an AI regulatory sandbox.",
+            "note": "The national digital and AI strategy says Ireland's AI Office will establish an AI regulatory sandbox.",
             "searched": "The Regulation of Artificial Intelligence Act 2026, under which the AI Office may establish a sandbox; the national digital and AI strategy; searches for a national AI regulatory sandbox."
           }
         ]
@@ -6183,7 +6383,7 @@
           "at-dsb-ai-faq"
         ],
         "governance_note": "The DSB FAQ explains its sectoral AI Act supervisory competence. Its undated statement on unresolved general designation is not treated as a dated absence finding.",
-        "why_none": "We found no Austrian body tasked with testing advanced AI models. What we did find: the Data Protection Authority, supervisor of high-risk AI in areas such as law enforcement under current law, and an AI Service Desk at RTR, contact point and information hub to prepare for the EU AI Act.",
+        "why_none": "We found no Austrian body tasked with testing advanced AI models. What we did find: the Data Protection Authority, which says it supervises high-risk AI in areas such as law enforcement under current law, and an AI Service Desk at RTR, contact point and information hub to prepare for the EU AI Act.",
         "log": [],
         "passes": [
           {
@@ -6270,7 +6470,8 @@
                 "id": "bodies-42ef3c103a8140b0b83d4d2518b0fcfa",
                 "body_id": "related_bodies-18d1df10e92a59df8106f78e76a7b25e",
                 "name": "RTR KI-Servicestelle",
-                "name_en": "RTR AI Service Desk"
+                "name_en": "RTR AI Service Desk",
+                "basis": "mandate"
               }
             ],
             "source_ids": [
@@ -6279,9 +6480,17 @@
           },
           {
             "code": "regulatory_enforcement",
-            "bodies": [],
-            "note": "The data protection authority says that under current law it holds the AI Regulation's market surveillance role for high-risk AI systems in areas including law enforcement.",
-            "searched": "The federal statute database; parliamentary answers on the AI Regulation's implementing act; searches for designated market surveillance authorities.",
+            "bodies": [
+              {
+                "id": "bodies-88b5776c2c2347c5ab8a99b113b039a0",
+                "body_id": "related_bodies-eb4847beae095e15994e517c89757ed3",
+                "name": "Datenschutzbehörde",
+                "name_en": "Data Protection Authority",
+                "short": "DSB",
+                "basis": "mandate",
+                "note": "The authority says that under current law it holds the AI Regulation's market surveillance role for high-risk AI systems in areas including law enforcement."
+              }
+            ],
             "source_ids": [
               "at-dsb-ai-faq"
             ]
@@ -6293,7 +6502,8 @@
                 "id": "bodies-03b5729a8c5e4bb3b821454229c07ce2",
                 "body_id": "related_bodies-18d1df10e92a59df8106f78e76a7b25e",
                 "name": "RTR KI-Servicestelle",
-                "name_en": "RTR AI Service Desk"
+                "name_en": "RTR AI Service Desk",
+                "basis": "mandate"
               }
             ],
             "source_ids": [
@@ -6307,7 +6517,8 @@
                 "id": "bodies-18c1d5713cb9455a80a5ec673e28f79a",
                 "name": "Beirat für Künstliche Intelligenz",
                 "name_en": "Artificial Intelligence Advisory Board",
-                "short": "KI-Beirat"
+                "short": "KI-Beirat",
+                "basis": "mandate"
               }
             ],
             "source_ids": [
@@ -6327,7 +6538,8 @@
                 "id": "bodies-61888eaf9ed34ecb9a35e4ca7be0ddf4",
                 "name": "Beirat für Künstliche Intelligenz",
                 "name_en": "Artificial Intelligence Advisory Board",
-                "short": "KI-Beirat"
+                "short": "KI-Beirat",
+                "basis": "mandate"
               }
             ],
             "source_ids": [
@@ -6336,9 +6548,20 @@
           },
           {
             "code": "incident_response",
-            "bodies": [],
-            "searched": "The federal statute database; parliamentary answers on the AI Regulation's implementing act; searches for national AI incident reporting.",
-            "source_ids": []
+            "bodies": [
+              {
+                "id": "bodies-ad26f70df75e41c089c5b2847b1d63a0",
+                "body_id": "related_bodies-eb4847beae095e15994e517c89757ed3",
+                "name": "Datenschutzbehörde",
+                "name_en": "Data Protection Authority",
+                "short": "DSB",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "at-dsb-ai-faq"
+            ],
+            "note": "Market surveillance authorities receive serious-incident reports (AI Act, art. 73)."
           },
           {
             "code": "certification",
@@ -6665,12 +6888,14 @@
               {
                 "id": "bodies-9c208f28e12c4a10840f3c7a8d3d4863",
                 "body_id": "related_bodies-dc971bc50f795549805c194a52e7fe38",
-                "name": "Traficom"
+                "name": "Traficom",
+                "basis": "activity"
               },
               {
                 "id": "bodies-70bf3795a87b4c0c8dc4ae8da22b00ff",
                 "name": "Huoltovarmuuskeskus",
-                "name_en": "National Emergency Supply Agency"
+                "name_en": "National Emergency Supply Agency",
+                "basis": "activity"
               }
             ],
             "source_ids": [
@@ -6684,48 +6909,56 @@
                 "id": "bodies-5589fdc0a1c94eb28f37b69ee5ed6b6e",
                 "body_id": "related_bodies-eb6cf2c4cb3d5d8cbb4f6fd8030df070",
                 "name": "Turvallisuus- ja kemikaalivirasto (Tukes)",
-                "name_en": "Safety and Chemicals Agency (Tukes)"
+                "name_en": "Safety and Chemicals Agency (Tukes)",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-6117e9252edf4c0ab25197692fe1393a",
                 "body_id": "related_bodies-ceae8a0ee8735d3fbb89bf2956f45b65",
                 "name": "Tulli",
-                "name_en": "Customs"
+                "name_en": "Customs",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-65b311f79e3341d7a0079afcb1e72eb9",
                 "body_id": "related_bodies-dc971bc50f795549805c194a52e7fe38",
-                "name": "Traficom"
+                "name": "Traficom",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-77898b5bebb14db1b10aea7928bda44b",
                 "body_id": "related_bodies-c1f33f9a17125821838ac1bbc2d66a59",
                 "name": "Lupa- ja valvontavirasto",
-                "name_en": "Finnish Supervisory Agency"
+                "name_en": "Finnish Supervisory Agency",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-0a6c6d3ca9cc4a31b306506a565d07fa",
                 "body_id": "related_bodies-b932134d2cda50d9af2101d00a1b6aff",
                 "name": "Lääkealan turvallisuus- ja kehittämiskeskus (Fimea)",
-                "name_en": "Finnish Medicines Agency (Fimea)"
+                "name_en": "Finnish Medicines Agency (Fimea)",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-c0394c1660d94492a9dec1669443a673",
                 "body_id": "related_bodies-b094c15418d859fdb87453a9806e34da",
                 "name": "Energiavirasto",
-                "name_en": "Energy Authority"
+                "name_en": "Energy Authority",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-b5a3e8de70ba4a6f901b9daec1aea2f7",
                 "body_id": "related_bodies-9ec8b098ed3656c5826ed643db278854",
                 "name": "Tietosuojavaltuutettu",
-                "name_en": "Data Protection Ombudsman"
+                "name_en": "Data Protection Ombudsman",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-879346b1813e467d8ecaba678f19a753",
                 "body_id": "related_bodies-26df67295a9b5ae5ba47949989b2d0ef",
                 "name": "Finanssivalvonta",
-                "name_en": "Financial Supervisory Authority"
+                "name_en": "Financial Supervisory Authority",
+                "basis": "mandate"
               }
             ],
             "source_ids": [
@@ -6738,25 +6971,29 @@
               {
                 "id": "bodies-7134c930b34e4ea698010f9cafef2c95",
                 "body_id": "related_bodies-dc971bc50f795549805c194a52e7fe38",
-                "name": "Traficom"
+                "name": "Traficom",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-f41021ae85814101b3bdaf3cf0c513d8",
                 "body_id": "related_bodies-3fd7835331a359eea89eb87b7653f84f",
                 "name": "Työ- ja elinkeinoministeriö",
-                "name_en": "Ministry of Economic Affairs and Employment"
+                "name_en": "Ministry of Economic Affairs and Employment",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-8d550f3085364ff99897420a62c44303",
                 "body_id": "related_bodies-63f5a187e1165867b7fd39d6fc6d8067",
                 "name": "Sosiaali- ja terveysministeriö",
-                "name_en": "Ministry of Social Affairs and Health"
+                "name_en": "Ministry of Social Affairs and Health",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-010eaf8e64f54f808a7e273be52986f3",
                 "body_id": "related_bodies-b932134d2cda50d9af2101d00a1b6aff",
                 "name": "Lääkealan turvallisuus- ja kehittämiskeskus (Fimea)",
-                "name_en": "Finnish Medicines Agency (Fimea)"
+                "name_en": "Finnish Medicines Agency (Fimea)",
+                "basis": "mandate"
               }
             ],
             "source_ids": [
@@ -6775,7 +7012,8 @@
               {
                 "id": "bodies-8cf34e1f36bf45b2859d902592265170",
                 "body_id": "related_bodies-dc971bc50f795549805c194a52e7fe38",
-                "name": "Traficom"
+                "name": "Traficom",
+                "basis": "activity"
               }
             ],
             "source_ids": [
@@ -6795,51 +7033,59 @@
                 "id": "bodies-75928af66bed472b9159b87a69ca10f3",
                 "body_id": "related_bodies-eb6cf2c4cb3d5d8cbb4f6fd8030df070",
                 "name": "Turvallisuus- ja kemikaalivirasto (Tukes)",
-                "name_en": "Safety and Chemicals Agency (Tukes)"
+                "name_en": "Safety and Chemicals Agency (Tukes)",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-ccf3232f4a5048bfbfc339a6abd4e1b0",
                 "body_id": "related_bodies-ceae8a0ee8735d3fbb89bf2956f45b65",
                 "name": "Tulli",
-                "name_en": "Customs"
+                "name_en": "Customs",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-b2ee62a31c0d490b932e0592fadeaee1",
                 "body_id": "related_bodies-dc971bc50f795549805c194a52e7fe38",
-                "name": "Traficom"
+                "name": "Traficom",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-300ef2b1e89a4fb0a9cc7db5d5c51b16",
                 "body_id": "related_bodies-c1f33f9a17125821838ac1bbc2d66a59",
                 "name": "Lupa- ja valvontavirasto",
-                "name_en": "Finnish Supervisory Agency"
+                "name_en": "Finnish Supervisory Agency",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-f8d7445691e84c67a87e751f6f5b568b",
                 "body_id": "related_bodies-b932134d2cda50d9af2101d00a1b6aff",
                 "name": "Lääkealan turvallisuus- ja kehittämiskeskus (Fimea)",
-                "name_en": "Finnish Medicines Agency (Fimea)"
+                "name_en": "Finnish Medicines Agency (Fimea)",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-1b822301b556402685793f16bfbf06fb",
                 "body_id": "related_bodies-b094c15418d859fdb87453a9806e34da",
                 "name": "Energiavirasto",
-                "name_en": "Energy Authority"
+                "name_en": "Energy Authority",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-7afc9822523d485aaee078d855051e9a",
                 "body_id": "related_bodies-9ec8b098ed3656c5826ed643db278854",
                 "name": "Tietosuojavaltuutettu",
-                "name_en": "Data Protection Ombudsman"
+                "name_en": "Data Protection Ombudsman",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-3f6cf5c9d00d4a4497e4e726a07852d2",
                 "body_id": "related_bodies-26df67295a9b5ae5ba47949989b2d0ef",
                 "name": "Finanssivalvonta",
-                "name_en": "Financial Supervisory Authority"
+                "name_en": "Financial Supervisory Authority",
+                "basis": "mandate"
               }
             ],
-            "note": "Receives serious-incident reports as market surveillance authority (AI Act, art. 73).",
+            "note": "Market surveillance authorities receive serious-incident reports (AI Act, art. 73).",
             "source_ids": [
               "fi-ai-supervision-act1377-2025"
             ]
@@ -6851,7 +7097,8 @@
                 "id": "bodies-d0c6831bee6c4ff6a3f894c0a683f3b5",
                 "body_id": "related_bodies-9ec8b098ed3656c5826ed643db278854",
                 "name": "Tietosuojavaltuutettu",
-                "name_en": "Data Protection Ombudsman"
+                "name_en": "Data Protection Ombudsman",
+                "basis": "mandate"
               }
             ],
             "source_ids": [
@@ -7074,13 +7321,15 @@
                 "id": "bodies-ae5156e920184c138469ea3249ce3a63",
                 "body_id": "related_bodies-99d6373d4fdc54dc9979c00bee32e8b6",
                 "name": "Digitaliseringsstyrelsen",
-                "name_en": "Danish Agency for Digital Government"
+                "name_en": "Danish Agency for Digital Government",
+                "basis": "activity"
               },
               {
                 "id": "bodies-0a2c7336a34740dbad9936af7038f9cd",
                 "body_id": "related_bodies-4783fb6b79775f88ba826c816866d991",
                 "name": "Datatilsynet",
-                "name_en": "Danish Data Protection Agency"
+                "name_en": "Danish Data Protection Agency",
+                "basis": "activity"
               }
             ],
             "source_ids": [
@@ -7095,19 +7344,22 @@
                 "id": "bodies-d212f9c670e147e8a6066a175ecb46cc",
                 "body_id": "related_bodies-99d6373d4fdc54dc9979c00bee32e8b6",
                 "name": "Digitaliseringsstyrelsen",
-                "name_en": "Danish Agency for Digital Government"
+                "name_en": "Danish Agency for Digital Government",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-ba87a09a470c48f38ce2d24e45129633",
                 "body_id": "related_bodies-4783fb6b79775f88ba826c816866d991",
                 "name": "Datatilsynet",
-                "name_en": "Danish Data Protection Agency"
+                "name_en": "Danish Data Protection Agency",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-6b55a639dbf14b47b610a7998fc19990",
                 "body_id": "related_bodies-e070cd5a05a05d84a3299044ee9d8314",
                 "name": "Domstolsstyrelsen",
-                "name_en": "Court Administration"
+                "name_en": "Court Administration",
+                "basis": "mandate"
               }
             ],
             "source_ids": [
@@ -7121,7 +7373,8 @@
                 "id": "bodies-3bb26b35c6244c24971a4b320d0e957b",
                 "body_id": "related_bodies-99d6373d4fdc54dc9979c00bee32e8b6",
                 "name": "Digitaliseringsstyrelsen",
-                "name_en": "Danish Agency for Digital Government"
+                "name_en": "Danish Agency for Digital Government",
+                "basis": "mandate"
               }
             ],
             "source_ids": [
@@ -7149,7 +7402,8 @@
               {
                 "id": "bodies-776e4bbbc5694074bd813a365e16d7d1",
                 "name": "Den Digitale Taskforce for kunstig intelligens",
-                "name_en": "Digital Taskforce for Artificial Intelligence"
+                "name_en": "Digital Taskforce for Artificial Intelligence",
+                "basis": "mandate"
               }
             ],
             "note": "The taskforce is set up for now until the end of 2027, with a decision on extending it due by mid-2027.",
@@ -7176,13 +7430,15 @@
                 "id": "bodies-0639a25b563a47a6b0e3f3f5c0f97cb6",
                 "body_id": "related_bodies-99d6373d4fdc54dc9979c00bee32e8b6",
                 "name": "Digitaliseringsstyrelsen",
-                "name_en": "Danish Agency for Digital Government"
+                "name_en": "Danish Agency for Digital Government",
+                "basis": "activity"
               },
               {
                 "id": "bodies-cc466672825040f1bd1323abcc57e74e",
                 "body_id": "related_bodies-4783fb6b79775f88ba826c816866d991",
                 "name": "Datatilsynet",
-                "name_en": "Danish Data Protection Agency"
+                "name_en": "Danish Data Protection Agency",
+                "basis": "activity"
               }
             ],
             "source_ids": [
@@ -7332,6 +7588,22 @@
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
           "id": "related_bodies-6713d36a74925313b05d8bebcda3ffc3"
+        },
+        {
+          "name": "Vlaamse Regulator voor de Media",
+          "name_en": "Flemish Regulator for the Media",
+          "source_ids": [
+            "be-vl-media-decree-2026",
+            "eu-ai-act-authorities-2026"
+          ],
+          "designation_basis": "decree",
+          "counts_as_aisi": false,
+          "designation_state": "designated",
+          "authority_roles": [
+            "market_surveillance"
+          ],
+          "kind": "ai_act_authority",
+          "id": "related_bodies-fd2bb4ba682a41a59f30034e12e41590"
         }
       ],
       "function_coverage": {
@@ -7362,13 +7634,15 @@
                 "id": "bodies-29876fe849804eed8313798a3b6524d7",
                 "name": "Autorité de protection des données",
                 "name_en": "Data Protection Authority",
-                "short": "APD"
+                "short": "APD",
+                "basis": "activity"
               },
               {
                 "id": "bodies-a2c3fb99592a4263bf4dad4166838b07",
                 "name": "SPF Economie, P.M.E., Classes moyennes et Energie",
                 "name_en": "FPS Economy, SMEs, Self-employed and Energy",
-                "short": "FPS Economy"
+                "short": "FPS Economy",
+                "basis": "activity"
               }
             ],
             "source_ids": [
@@ -7383,7 +7657,9 @@
                 "id": "bodies-59f95c266b1a4311aafc3e85a6424b08",
                 "name": "Vlaamse Regulator voor de Media",
                 "name_en": "Flemish Regulator for the Media",
-                "short": "VRM"
+                "short": "VRM",
+                "basis": "mandate",
+                "body_id": "related_bodies-fd2bb4ba682a41a59f30034e12e41590"
               }
             ],
             "note": "The federal government agreement says the supervisory and coordination powers under the AI Regulation will be given to the BIPT.",
@@ -7399,13 +7675,15 @@
                 "id": "bodies-b0d5a8747a60477785580592ef3a1040",
                 "name": "SPF Economie, P.M.E., Classes moyennes et Energie",
                 "name_en": "FPS Economy, SMEs, Self-employed and Energy",
-                "short": "FPS Economy"
+                "short": "FPS Economy",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-a38a8718061c4aa38d3e504fc6f1a9de",
                 "body_id": "related_bodies-6713d36a74925313b05d8bebcda3ffc3",
                 "name": "Institut belge des services postaux et des télécommunications (IBPT/BIPT)",
-                "name_en": "Belgian Institute for Postal Services and Telecommunications (IBPT/BIPT)"
+                "name_en": "Belgian Institute for Postal Services and Telecommunications (IBPT/BIPT)",
+                "basis": "mandate"
               }
             ],
             "source_ids": [
@@ -7431,13 +7709,15 @@
               {
                 "id": "bodies-eb6b92218fc649548de41125f9e2aa37",
                 "name": "Comité d'orientation en matière d'intelligence artificielle",
-                "name_en": "Steering Committee on Artificial Intelligence"
+                "name_en": "Steering Committee on Artificial Intelligence",
+                "basis": "mandate"
               },
               {
                 "id": "bodies-2049dff9092f4e04bf0490ee8fd61844",
                 "name": "SPF Stratégie et Appui",
                 "name_en": "FPS Policy and Support",
-                "short": "FPS BOSA"
+                "short": "FPS BOSA",
+                "basis": "mandate"
               }
             ],
             "source_ids": [
@@ -7448,8 +7728,8 @@
           {
             "code": "incident_response",
             "bodies": [],
-            "note": "A minister told the Chamber's Economy Committee on 6 October 2026 that Belgium had not yet formally designated its notifying authorities and market surveillance authorities under the AI Regulation.",
-            "searched": "The federal and Flemish AI texts; the Chamber's questions and policy notes; searches for national AI incident reporting.",
+            "note": "On 6 October 2026, a minister told the Chamber's Economy Committee that Belgium had not yet formally designated its notifying authorities and market surveillance authorities under the AI Regulation.",
+            "searched": "The federal and Flemish AI texts; the Chamber's questions and policy notes; searches for national AI incident reporting; the Flemish media decree of 16 October 2026, which designates the VRM for article 50(4) of the AI Regulation only.",
             "source_ids": [
               "be-parliament-ai-designation-oct2026"
             ]
@@ -7541,7 +7821,7 @@
           "cz-ctu-ai-department-2026"
         ],
         "governance_note": "The regulator describes its new AI department and supervisory powers dependent on legislation; this supports the regulatory setup rather than an evaluation institute.",
-        "why_none": "We found no Czech body tasked with testing advanced AI models. What we did find: the Czech Telecommunication Office (named as one of the market surveillance authorities under the EU AI Act), and a separate AI supervision department at the Office (opened in September 2026).",
+        "why_none": "We found no Czech body tasked with testing advanced AI models. What we did find: the Czech Telecommunication Office (proposed in a government bill as the main market surveillance authority under the EU AI Act), and a separate AI supervision department at the Office (opened in September 2026).",
         "log": [],
         "passes": [
           {
@@ -7652,12 +7932,14 @@
                 "id": "bodies-e465266b1c0043a191925a5585991e72",
                 "body_id": "related_bodies-37a2089a60165502bdc297538657f264",
                 "name": "Český telekomunikační úřad (ČTÚ)",
-                "name_en": "Czech Telecommunication Office (ČTÚ)"
+                "name_en": "Czech Telecommunication Office (ČTÚ)",
+                "basis": "activity"
               },
               {
                 "id": "bodies-047d2053c2ae41b8b3dccd70dde24abc",
                 "name": "Úřad vlády České republiky",
-                "name_en": "Office of the Government of the Czech Republic"
+                "name_en": "Office of the Government of the Czech Republic",
+                "basis": "activity"
               }
             ],
             "source_ids": [
@@ -7681,7 +7963,8 @@
                 "id": "bodies-4716f0064f7e471fbe8ca9fb60339326",
                 "name": "Ministerstvo průmyslu a obchodu",
                 "name_en": "Ministry of Industry and Trade",
-                "short": "MPO"
+                "short": "MPO",
+                "basis": "mandate"
               }
             ],
             "note": "Under the government's 2025 AI Act implementation plan, ÚNMZ is to be the notifying authority.",
@@ -7703,7 +7986,8 @@
                 "id": "bodies-7a49727bbc4e4dcabb8eccd3f3fbc611",
                 "name": "Národní úřad pro kybernetickou a informační bezpečnost",
                 "name_en": "National Cyber and Information Security Agency",
-                "short": "NÚKIB"
+                "short": "NÚKIB",
+                "basis": "activity"
               }
             ],
             "source_ids": [
@@ -7716,7 +8000,8 @@
               {
                 "id": "bodies-d5e5d41c52d4400f9f0607a9e7f75e67",
                 "name": "Rada vlády pro umělou inteligenci",
-                "name_en": "Government Council for Artificial Intelligence"
+                "name_en": "Government Council for Artificial Intelligence",
+                "basis": "mandate"
               }
             ],
             "source_ids": [
@@ -7726,11 +8011,8 @@
           {
             "code": "incident_response",
             "bodies": [],
-            "note": "Under an implementing bill the government has approved, the Czech Telecommunication Office would be the main supervisory authority and single point of contact for the AI Regulation.",
             "searched": "The 2025 AI Act implementation plan and the 2026 bill; searches for national AI incident reporting.",
-            "source_ids": [
-              "cz-mpo-ai-council-bill-2026"
-            ]
+            "source_ids": []
           },
           {
             "code": "certification",
@@ -90453,6 +90735,54 @@
               {
                 "code": "regulatory_enforcement"
               },
+              "bodies",
+              {
+                "id": "bodies-88b5776c2c2347c5ab8a99b113b039a0"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-88b5776c2c2347c5ab8a99b113b039a0"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-ad26f70df75e41c089c5b2847b1d63a0"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
               "note"
             ]
           ],
@@ -90482,6 +90812,54 @@
               "cells",
               {
                 "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-88b5776c2c2347c5ab8a99b113b039a0"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-88b5776c2c2347c5ab8a99b113b039a0"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-ad26f70df75e41c089c5b2847b1d63a0"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
               },
               "note"
             ]
@@ -91798,6 +92176,22 @@
               {
                 "code": "incident_response"
               },
+              "bodies",
+              {
+                "id": "bodies-bcb47230ed364ab0a7a95f9981f83bf8"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
               "note"
             ]
           ],
@@ -91844,6 +92238,22 @@
               {
                 "code": "incident_response"
               },
+              "bodies",
+              {
+                "id": "bodies-260820c394804aff95ca5baa9c5ff1a5"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
               "note"
             ]
           ],
@@ -91877,6 +92287,22 @@
               "bodies",
               {
                 "id": "bodies-5f528f8610eb4b08bd6144642b427567"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-cf21cbc85f184acf8052c5dcd6fe785f"
               },
               "name"
             ],
@@ -91977,6 +92403,22 @@
               {
                 "code": "incident_response"
               },
+              "bodies",
+              {
+                "id": "bodies-50b5954ad0c94d77911f9977f11a58ba"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
               "note"
             ]
           ],
@@ -91995,42 +92437,6 @@
               "cells",
               {
                 "code": "regulatory_enforcement"
-              },
-              "note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "SE"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_support"
-              },
-              "note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "SE"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "sandbox"
-              },
-              "note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "SE"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
               },
               "note"
             ]
@@ -92260,6 +92666,26 @@
               "cells",
               {
                 "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-8f8ed150b3354869a571e300bdd7db0b"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-8f8ed150b3354869a571e300bdd7db0b"
               },
               "note"
             ]
@@ -131907,18 +132333,6 @@
                 "id": "bodies-ef8bd90ff2de4336afd347b741de857c"
               },
               "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "IT"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "certification"
-              },
-              "note"
             ]
           ],
           "accessed": "2026-12-15"
@@ -137362,18 +137776,6 @@
                 "code": "regulatory_enforcement"
               },
               "note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CZ"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "note"
             ]
           ],
           "accessed": "2026-12-15",
@@ -137455,18 +137857,6 @@
               "cells",
               {
                 "code": "regulatory_enforcement"
-              },
-              "note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "CZ"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
               },
               "note"
             ],
@@ -151575,18 +151965,6 @@
               "function_coverage",
               "cells",
               {
-                "code": "risk_monitoring"
-              },
-              "note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "IT"
-              },
-              "function_coverage",
-              "cells",
-              {
                 "code": "policy_advice"
               },
               "bodies",
@@ -152830,6 +153208,28 @@
                 "id": "bodies-56dd4a16eacc46bc835b3e463c3b1107"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-4e4c2b39543b444bb6575a8261da9c93"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-4e4c2b39543b444bb6575a8261da9c93"
+              },
+              "designation_basis"
             ]
           ],
           "accessed": "2026-12-15",
@@ -153171,6 +153571,28 @@
                 "id": "bodies-7c209cfc6a2a4819821a3a1a3a5dffb8"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-9104d0ab1fcf448b8dec94b322b5f345"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-9104d0ab1fcf448b8dec94b322b5f345"
+              },
+              "designation_basis"
             ]
           ],
           "accessed": "2026-12-15",
@@ -153215,6 +153637,28 @@
                 "id": "bodies-12981a820b8a421183af3c348263ec99"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-640cc63f4fa64d438d0059b256e78555"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-640cc63f4fa64d438d0059b256e78555"
+              },
+              "designation_basis"
             ]
           ],
           "accessed": "2026-12-15",
@@ -153259,6 +153703,28 @@
                 "id": "bodies-eee0b290319d454793197fdd6dc59bf4"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-14fd7690352e43eeb6693983e4d09cc9"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-14fd7690352e43eeb6693983e4d09cc9"
+              },
+              "designation_basis"
             ]
           ],
           "accessed": "2026-12-15",
@@ -153303,6 +153769,28 @@
                 "id": "bodies-b7bca49d45214de49640a79b09988c8e"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-fa6521205a20404c8e13c06f4350cfa4"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-fa6521205a20404c8e13c06f4350cfa4"
+              },
+              "designation_basis"
             ]
           ],
           "accessed": "2026-12-15",
@@ -153619,11 +154107,7 @@
               {
                 "code": "risk_monitoring"
               },
-              "bodies",
-              {
-                "id": "bodies-023cbd2370644daeba733df101837321"
-              },
-              "name"
+              "note"
             ]
           ],
           "accessed": "2026-12-15"
@@ -154360,6 +154844,28 @@
                 "id": "bodies-59f95c266b1a4311aafc3e85a6424b08"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-fd2bb4ba682a41a59f30034e12e41590"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "BE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-fd2bb4ba682a41a59f30034e12e41590"
+              },
+              "designation_basis"
             ]
           ],
           "accessed": "2026-12-15",
@@ -154955,26 +155461,6 @@
               "cells",
               {
                 "code": "sandbox"
-              },
-              "bodies",
-              {
-                "id": "bodies-718b479c641940eca7980fdca7f095a1"
-              },
-              "note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "IT"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "sandbox"
-              },
-              "bodies",
-              {
-                "id": "bodies-3dd278c3828043a5bc8b1380f56ac25d"
               },
               "note"
             ]
