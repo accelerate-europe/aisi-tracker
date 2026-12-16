@@ -51,6 +51,7 @@ table.eu-compare :is(th, td):first-child { width: 60%; }
 table.eu-compare td { padding: var(--sp-3) var(--sp-3) var(--sp-3) 0; vertical-align: top; }
 table.eu-compare .eu-role-v, table.eu-compare .eu-role-line { font: var(--type-meta); color: var(--ink); }
 table.eu-compare .eu-role-line { margin: 0 0 var(--sp-1); }
+.state-page .fn-access { margin: var(--sp-2) 0 0; } /* model access under Model testing, a step below its entries */
 table.eu-compare .fn-mark { margin-inline-end: var(--sp-1); vertical-align: baseline; }
 .eu-fn-name { font: var(--type-label); margin: 0 0 var(--sp-1); }
 .state-page .state-name { margin: 0 0 var(--sp-3); scroll-margin-top: 100vh; } /* "back to top" shows the page from its first line */

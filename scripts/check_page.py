@@ -14067,7 +14067,9 @@ const checkHeading = (detail, cell, country, institute, code, key) => {
   const heading = detail.querySelector('.fn-function-head'), context = detail.querySelector(':scope > .fn-detail-context');
   if (detail.matches('.fn-phone-claims')) {
     const button = detail.parentElement.querySelector('button.fn-function-label');
-    need(!heading && !context && detail.firstElementChild?.matches('.fn-claim'), key + ': inline claims repeat their title or status before the evidence');
+    // A mixed function's first group label (Given the task, Work reported) is no title or status; evidence follows it at once.
+    const first = detail.firstElementChild?.matches('.fn-kind') ? detail.firstElementChild.nextElementSibling : detail.firstElementChild;
+    need(!heading && !context && first?.matches('.fn-claim'), key + ': inline claims repeat their title or status before the evidence');
     need(detail.getAttribute('role') === 'region' && !!button?.id && detail.getAttribute('aria-labelledby') === button.id, key + ': inline claims lost their accessible name');
     return;
   }
@@ -15566,6 +15568,29 @@ STATE_AMOUNT = re.compile(r"(?:US\$|S\$|A\$|C\$|CA\$|€|£|¥|₩|(?:EUR|USD|GB
 DATE_FORMS = {10: re.compile(r"[1-9]\d? [A-Z][a-z]{2} \d{4}"), 7: re.compile(r"[A-Z][a-z]{2} \d{4}"), 4: re.compile(r"\d{4}")}
 
 
+ACCESS_NONE_LINE = "Privileged model access: none found"  # site/index.html STATE_WORDS.access_none (owner, 16 Dec 2026)
+
+
+def functions_vocabulary_faults(soup, record: dict, data: dict) -> list[str]:
+    """One vocabulary in Functions (owner, 16 Dec 2026, item 4): no Testing or Model access head rows; model access is one line
+    under Model testing; whether evaluation work is published reads once, in Outputs."""
+    institute = next((i for i in data.get("institutes", []) if i["id"] == record.get("institute_id")), None)  # the page fixtures carry no institutes
+    faults = []
+    if soup.select("main #does .state-rows"):
+        faults.append("Functions must not open with head rows (Testing, Model access, Evaluation work)")
+    rows = soup.select('main .row[data-row="Evaluation work"]')
+    if len(rows) > 1 or (rows and rows[0].find_parent("section", id="outputs") is None):
+        faults.append("Evaluation work must read once, in Outputs")
+    lines = soup.select("main .fn-access")
+    if institute is None:
+        return faults + (["a model access line on a page without an institute"] if lines else [])
+    if len(lines) != 1 or lines[0].find_parent(attrs={"data-code": "model_testing"}) is None:
+        faults.append(f"model access must read once, under Model testing ({len(lines)} lines)")
+    elif institute["model_access"]["value"] == "none_found" and " ".join(lines[0].get_text().split()) != ACCESS_NONE_LINE:
+        faults.append(f"model access reads {lines[0].get_text()!r}, expected {ACCESS_NONE_LINE!r}")
+    return faults
+
+
 def check_state_pages(dist: Path, data: dict) -> list[str]:
     """Every published jurisdiction has a complete, linked static page, within its byte budget."""
     dist = dist.resolve()
@@ -15620,6 +15645,8 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
             page_errors.append(f"{name}: {message}")
 
         for fault in parliament_step_faults(soup, data):
+            problem(fault)
+        for fault in functions_vocabulary_faults(soup, record, data):
             problem(fault)
         # Owner, 14 Dec 2026: every state's page lists its developments, with or without an institute record; agreements
         # stand under Partners and networks instead (owner, 15 Dec 2026).

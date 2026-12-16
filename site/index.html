@@ -887,11 +887,11 @@ table.world.empty-inst [data-col="inst"], table.world.empty-since [data-col="sin
 .fn-kind { margin: var(--sp-3) 0 var(--sp-1); }
 .fn-entry .claim-text { color: var(--ink); }
 /* Folds and quotations (owner, 16 Dec 2026): opened content on a 2px start rule; one style per quotation role. */
-details:is(.more, .srcs):not(.fund-detail) { margin-top: var(--sp-4); }
-details:is(.more, .srcs):not(.fund-detail)[open]::details-content { margin-top: var(--sp-1); padding-inline-start: var(--sp-3); border-inline-start: var(--rule-strong) solid var(--line); }
-details:is(.more, .srcs):not(.fund-detail) > summary { min-height: 0; margin-bottom: 0; position: relative; }
-details:is(.more, .srcs):not(.fund-detail) > summary::before { content: ""; position: absolute; inset-inline: 0; bottom: 0; min-height: var(--hit); height: 100%; }
-details:is(.more, .srcs):not(.fund-detail)[open] > summary + * { margin-top: 0; }
+details:is(.more, .srcs):not(.fund-detail, .foot > *) { margin-top: var(--sp-2); }
+details:is(.more, .srcs):not(.fund-detail, .foot > *)[open]::details-content { margin-top: var(--sp-1); padding-inline-start: var(--sp-3); border-inline-start: var(--rule-strong) solid var(--line); }
+/* The toggle keeps its full control height, with its one line at the bottom: the room sits above it, and the opened content follows close below. */
+details:is(.more, .srcs):not(.fund-detail, .foot > *) > summary { min-height: var(--control); box-sizing: border-box; padding-top: max(0px, calc(var(--control) - 1lh)); margin-bottom: 0; }
+details:is(.more, .srcs):not(.fund-detail, .foot > *)[open] > summary + * { margin-top: 0; }
 .quote-excerpt > .quotation { display: block; border-inline-start: var(--rule-strong) solid var(--brand); padding-inline-start: var(--sp-3); }
 .quote-excerpt > .quotation > .quote-text { display: block; font: var(--type-body); color: var(--ink); }
 .quote-original { font: italic var(--type-meta); color: var(--muted); }
@@ -3110,11 +3110,11 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // What follows the head (owner, 15 Dec 2026): an established institute's page opens with what it does, then how it was set up; where none is set up yet, the steps so far come first.
   function hasFundingRecords(inst) { return !!(inst.display.funding_ids.length || inst.display.staff_ids.length || inst.staffing_profile); } // the Funding and staff section is drawn
   function stateRowOrder(j, inst) {
-    var does = ["Evaluation work", "@does"], steps = ["@steps", "Facts"];
+    var does = ["@does"], steps = ["@steps", "Facts"];
     // Each figure reads once on a page (owner, 15 Dec 2026): where the Funding and staff section draws the records, the head leaves out their Budget and Staff rows.
     var funded = inst && hasFundingRecords(inst);
     var key = STATE_KEY.filter(function (label) { return !(funded && (label === "Budget" || label === "Staff")); });
-    return ["Status"].concat(key, j.status === "established" ? does.concat(steps) : steps.concat(does), ["@funding", "@publications", "@framework", "@partners", "@coverage", "@developments"]);
+    return ["Status"].concat(key, j.status === "established" ? does.concat(steps) : steps.concat(does), ["@funding", "Evaluation work", "@publications", "@framework", "@partners", "@coverage", "@developments"]);
   }
   var TRACK = { Institute: 2, Status: 3, Form: 4, Head: 5, "Reports to": 6, Partners: 7, Mandate: 8, Finding: 8, Budget: 9, Staff: 10, "Evaluation work": 11, "Related funding": 12 };
   TRACK[FACTS_LABEL] = 13;
@@ -3560,7 +3560,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // Each section has one name: its heading, which its link in the section row repeats (owner, 15 Dec 2026, "links match headings").
   var STATE_SECTIONS = { why: "Why none is recorded", does: "What it does", setup: "How it was set up", steps: "Steps so far", funding: "Funding and staff", outputs: "Outputs", framework: "Place in the EU framework", national: "Place in the national AI framework", partners: "Partners and networks", news: "News", bodies: "Related bodies", coverage: "AISI functions: who covers them", background: "Background", sources: "Sources" };
   // Owner copy (13 Dec 2026): what the tracker counts, the line under AI Act authorities, and why a closest body is not an institute, by its recorded gap.
-  var STATE_WORDS = { counts: "What the tracker counts", decide: "Full definition", authorities: "Named to enforce the EU AI Act; that role alone does not count as an AI security institute.", testing: "Testing", access: "Model access", note: "Note on this record", unnamed: "No body named", read: "Read: ", searched: "Searched ", member: "Member", by: "By: ", next: "Next", actRole: "Institute's role under the Act", sits: "Where it sits", aiOffice: "Work with the EU AI Office", publication: "Publication: ", notMember: "Not a member of the ",
+  var STATE_WORDS = { counts: "What the tracker counts", decide: "Full definition", authorities: "Named to enforce the EU AI Act; that role alone does not count as an AI security institute.", access: "Privileged model access", access_none: "Privileged model access: none found", note: "Note on this record", unnamed: "No body named", read: "Read: ", searched: "Searched ", member: "Member", by: "By: ", next: "Next", actRole: "Institute's role under the Act", sits: "Where it sits", aiOffice: "Work with the EU AI Office", publication: "Publication: ", notMember: "Not a member of the ",
     none: "We found no body in {state} tasked with testing advanced AI models or named as its AI safety or AI security institute.", done: "What we did find:" };
   // A state's name after "in": a plural or descriptive name takes "the" ("in the Philippines"), and one that carries its article keeps it in lower case.
   function inState(name) { return /^The /.test(name) ? "the " + name.slice(4) : /(?:Republic|Islands|Emirates|Kingdom|States|Union|Philippines|Maldives|Comoros|Seychelles|Netherlands)\b/.test(name) ? "the " + name : name; }
@@ -3580,7 +3580,9 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         li.dataset.code = code; label.appendChild(fnMark(row.value, true)); label.appendChild(name);
         fnStatus(row).forEach(function (part) { name.appendChild(sepGap()); name.appendChild(trailingQualifier(part, "fn-function-status")); });
         li.appendChild(label);
-        if (row.claim_ids.length) { var claims = el("div", "fn-phone-claims"); fnClaims(claims, row, cite); li.appendChild(claims); }
+        var claims = el("div", "fn-phone-claims"); if (row.claim_ids.length) fnClaims(claims, row, cite);
+        if (code === "model_testing") claims.appendChild(accessLine(i, m, cite)); // indented with the function's entries
+        if (claims.childNodes.length) li.appendChild(claims);
         if (grid) { li.className = "fn-row"; li.dataset.code = code; grid.add(li, roles[code].value); } else list.appendChild(li);
       });
       box.appendChild(el("h3", null, fnGroupName(group))); box.appendChild(grid ? grid.table : list);
@@ -3744,14 +3746,13 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   }
   function stateRow(box, label, value) { var r = el("div", "row"), v = el("div", "v"); r.dataset.row = label; r.appendChild(el("div", "k", label)); v.appendChild(value); r.appendChild(v); box.appendChild(r); }
   // One institute's testing and model access, in the words of the Testing and access section: its group's heading, then its counterpart.
-  function stateAccess(i, m, cite) {
-    var words = accessWords(m, cite), group = ACCESS_GROUPS.filter(function (g) { return g[1].indexOf(i.model_access.value) >= 0; })[0], box = el("div", "card state-rows");
-    function line(label, value) { stateRow(box, label, value); }
-    line(STATE_WORDS.testing, words.testing(i, true));
-    var access = el("span", null, ACCESS_TITLE[group[0]]);
-    if (group[0] !== "none") { access.appendChild(document.createTextNode(": ")); access.appendChild(words.counterpart(i)); }
-    line(STATE_WORDS.access, access);
-    return box;
+  // Model access reads as a line under Model testing, in the functions' one vocabulary (owner, 16 Dec 2026, item 4).
+  function accessLine(i, m, cite) {
+    var group = ACCESS_GROUPS.filter(function (g) { return g[1].indexOf(i.model_access.value) >= 0; })[0][0], line = el("p", "fn-access running-text");
+    if (group === "none") { line.textContent = STATE_WORDS.access_none; return line; }
+    line.appendChild(document.createTextNode((group === "privileged" ? STATE_WORDS.access : ACCESS_TITLE[group]) + ": "));
+    line.appendChild(accessWords(m, cite).counterpart(i));
+    return line;
   }
   // The page's own parts of an institute's record, each drawn at its turn in stateRowOrder with the record's one citation numbering.
   // lists: every development and publication of the state (display.state_page_lists, handed over by scripts/prerender.py).
@@ -3768,7 +3769,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var framework = function (cite) { return j.eu_member ? part("framework", [stateFramework(j, inst, m, cite, lists.ai_office || [])]) : part("national", [stateNational(lists.framework || [], cite)]); }, steps = function (cite) { return part("steps", [stateSteps(lists.steps || [], j.status === "established" ? null : lists.next, cite)]); };
     if (!inst) return { "@developments": developments, "@steps": steps, "@framework": framework, "@coverage": function (cite) { return part("coverage", stateCoverage(j, R, cite)); } };
     return {
-      "@does": function (cite) { var eu = R.J.EU, office = j.eu_member && eu && eu.institute_id && R.I[eu.institute_id]; return part("does", [stateAccess(inst, m, cite), stateFunctions(inst, m, cite, office && { office: office, record: eu })]); },
+      "@does": function (cite) { var eu = R.J.EU, office = j.eu_member && eu && eu.institute_id && R.I[eu.institute_id]; return part("does", [stateFunctions(inst, m, cite, office && { office: office, record: eu })]); },
       "@funding": function (cite) {
         if (!hasFundingRecords(inst)) return null; // nothing on record: the key facts already say Not published
         var compared = false; // a state's page has no Funding chart, so no record is marked as the chart's figure (owner rule: an amount reads once)
@@ -3886,9 +3887,13 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       decide.href = "#definition"; definition.appendChild(decide); counts.appendChild(el("p", "gl", STATE_WORDS.counts)); counts.appendChild(definition); why.appendChild(counts);
       section("why", why);
     } else if (finding.length) { var answer = box("card mini state-answer"); answer.append.apply(answer, Array.from(finding)); head.appendChild(answer); }
-    // What it does: evaluation work, testing and model access as rows, then the functions.
-    var does = partOf("does"), activity = rowOf("Evaluation work");
-    if (does && activity) does.querySelector(":scope > .state-rows").insertBefore(activity, does.querySelector(":scope > .state-rows").firstChild);
+    // Whether the institute has published evaluation work reads once, first in Outputs (owner, 16 Dec 2026, item 4); without publications it is Outputs.
+    var activity = rowOf("Evaluation work");
+    if (activity) {
+      var outputs = partOf("publications"), rows = el("div", "card state-rows");
+      if (!outputs) { outputs = el("div", "state-part"); outputs.dataset.part = "publications"; card.appendChild(outputs); }
+      rows.appendChild(activity); outputs.insertBefore(rows, outputs.firstChild);
+    }
     // The sections in page order, as stateRowOrder draws them. The record's quoted facts follow the steps they belong to, or stand alone as the background.
     function place(id, name) { var node = partOf(name || id); if (node) { node.dataset.j = j.id; section(id, node); } }
     function steps() {
