@@ -1152,3 +1152,23 @@ def test_a_named_event_states_the_name_it_gives(next_data):
     assert any("must state the name" in e for e in method_checks.check_named_events(data))
     del next(i for i in data["institutes"] if i["id"] == "gb-aisi")["names"][-1]
     assert any("gives no name" in e for e in method_checks.check_named_events(data))
+
+
+def test_output_sources_name_only_the_entry_a_source_belongs_to(next_data):
+    """Owner, 16 Dec 2026 (item 28): News refers back to an Outputs entry through the sources only that entry cites."""
+    lists = display.state_page_lists(next_data)
+    jp = lists["JP"]["output_sources"]
+    assert jp.get("fix-output-jp-entry-29") == "crosswalk-1"
+    assert "catalogue-jp-index" not in jp  # the catalogue page is shared by many entries
+    listed = {row["lineage"] for row in lists["JP"]["publications"]}
+    assert set(jp.values()) <= listed
+    # Two institutes of one state citing one source for different listed entries: the source names neither.
+    data = copy.deepcopy(next_data)
+    first = next(i for i in data["institutes"] if i["id"] == "jp-aisi")
+    second = copy.deepcopy(first)
+    second["id"] = "jp-second"
+    data["institutes"].append(second)
+    rows = display.state_page_lists(data)["JP"]["publications"]
+    second_lineages = {row["lineage"] for row in rows if row["institute_id"] == "jp-second"}
+    assert second_lineages  # the copy's entries are listed too
+    assert "fix-output-jp-entry-29" not in display.state_page_lists(data)["JP"].get("output_sources", {})

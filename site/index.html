@@ -693,7 +693,7 @@ main section.first { display: flex; flex-direction: column; gap: var(--sp-5); bo
 .srcs { font: var(--type-meta); }
 .srcs ol { margin: var(--sp-2) 0 0; display: flex; flex-direction: column; gap: var(--sp-2); color: var(--muted); }
 .srcs li { overflow-wrap: anywhere; max-width: var(--text-width); } /* running text by place, not a class on every entry */
-.srcs .role { font-style: italic; }
+.srcs .role { color: var(--muted); } /* plain muted: italic is for originals only (owner, 16 Dec 2026, items 25 and 28) */
 .srcs .reread { display: block; } /* principle: Re-read line */
 .claim + .claim { margin-top: var(--sp-2); }
 .claim > .claim-text { display: block; } /* the item form only; a mini card's summary keeps its own inline text */
@@ -3261,11 +3261,13 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // Developments supplies retained line indices after cross-row pair deduplication; a record keeps every line.
   var STATUS_UNCHANGED = "status unchanged";
   // own (the map record's Latest): the record's heading already names the state, so a dateline that would name only that state gives the date alone; a paired line keeps every state it concerns.
-  function developmentItem(group, cite, lines, tag, own) {
+  // refer (a state's page, owner, 16 Dec 2026, item 28): its Outputs entries' anchors by the sources only they cite (display.state_page_lists
+  // output_sources); a News line whose works are all among them refers back.
+  function developmentItem(group, cite, lines, tag, own, refer) {
     var texts = [], sourceIds = [], pairIds = [], states = [], names = [];
     (lines || group.texts.map(function (_, n) { return n; })).forEach(function (n) {
       var pair = (group.pairs || [])[n], linked = [];
-      var line = developmentText(group.texts[n], (group.line_links || [])[n] || [], linked);
+      var line = developmentText(group.texts[n], (group.line_links || [])[n] || [], linked, refer);
       // A step in parliament comes before the completed act and never moves the status itself (vocabulary timeline_event, parliament_step; the completed act is its own event), and its line says so (owner, 14 Dec 2026): a muted qualifier ends it.
       if ((group.line_kinds || [])[n] === "parliament_step") { line.appendChild(document.createTextNode(" ")); line.appendChild(el("span", "small qualifiers status-unchanged", STATUS_UNCHANGED)); }
       texts.push(line);
@@ -3285,11 +3287,20 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     text.appendChild(cite(group.line_source_ids ? sourceIds : fieldCitations(group, ["display"]))); row.appendChild(text);
     return row;
   }
-  function developmentText(text, links, linked) {
+  function developmentText(text, links, linked, refer) {
     // Output lines include source titles in quotation marks; only the surrounding prose is ours. A work's quoted title
     // links to its document (display.py line_links, in quotation order) inside the marks, as a Publications title does;
     // each entry is used once, in order, and linked collects the sources linked.
     var fragment = document.createDocumentFragment(), rest = links.slice();
+    // On a state's page a line whose works all stand under Outputs keeps its date and wording and refers to the entry instead
+    // of repeating the titles (owner, 16 Dec 2026, item 28: "Keep, refer back"); its sources keep their numbers.
+    var entries = refer ? links.map(function (l) { return refer[l.source_id]; }) : [];
+    if (entries.length && entries.every(Boolean)) {
+      var parts = quotedParts(text), see = el("a", null, STATE_WORDS.seeOutputs); see.href = "#" + entries[0];
+      fragment.appendChild(document.createTextNode(prose(parts[0].replace(/[\s:]+$/, "")) + " (")); fragment.appendChild(see);
+      fragment.appendChild(document.createTextNode(")" + prose(parts.length % 2 ? parts[parts.length - 1] : "")));
+      return fragment;
+    }
     quotedParts(text).forEach(function (part, index) {
       if (!(index % 2)) { fragment.appendChild(document.createTextNode(prose(part))); return; }
       var title = part.slice(1, -1), k = rest.findIndex(function (l) { return l.title === title; }), link = k < 0 ? null : rest.splice(k, 1)[0], src = link && SOURCE_INDEX[link.source_id];
@@ -3306,6 +3317,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     label.appendChild(name ? separated([date, el("span", "development-name", name)]) : date);
     return label;
   }
+  function outputAnchor(item) { return "output-" + item.lineage; }
   function publicationItem(item, byUrl) {
     var row = el("li", "publication-row"); row.dataset.institute = item.institute_id; row.dataset.lineage = item.lineage;
     row.appendChild(updateDateline(item.date, item.name));
@@ -3601,7 +3613,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // Each section has one name: its heading, which its link in the section row repeats (owner, 15 Dec 2026, "links match headings").
   var STATE_SECTIONS = { why: "Why none is recorded", does: "Functions", setup: "Timeline", steps: "Timeline", funding: "Funding", outputs: "Outputs", framework: "EU framework", national: "National framework", partners: "Partners", news: "News", bodies: "Related bodies", coverage: "Who covers AISI functions", background: "Background", sources: "Sources" };
   // Owner copy (13 Dec 2026): what the tracker counts, the line under AI Act authorities, and why a closest body is not an institute, by its recorded gap.
-  var STATE_WORDS = { counts: "What the tracker counts", decide: "Full definition", authorities: "Named to enforce the EU AI Act; that role alone does not count as an AI security institute.", access: "Privileged model access", access_none: "Privileged model access: none found", note: "Note on this record", unnamed: "No body named", read: "Read: ", searched: "Searched ", member: "Member", next: "Next", actRole: "Role under the AI Act", sits: "Link to AI Act authorities", aiOffice: "Work with the EU AI Office", publication: "Publication: ", notMember: "Not a member of the ",
+  var STATE_WORDS = { counts: "What the tracker counts", decide: "Full definition", authorities: "Named to enforce the EU AI Act; that role alone does not count as an AI security institute.", access: "Privileged model access", access_none: "Privileged model access: none found", note: "Note on this record", unnamed: "No body named", read: "Read: ", searched: "Searched ", member: "Member", seeOutputs: "see Outputs", next: "Next", actRole: "Role under the AI Act", sits: "Link to AI Act authorities", aiOffice: "Work with the EU AI Office", publication: "Publication: ", notMember: "Not a member of the ",
     none: "We found no body in {state} tasked with testing advanced AI models or named as its AI safety or AI security institute.", done: "What we did find:" };
   // A state's name after "in": a plural or descriptive name takes "the" ("in the Philippines"), and one that carries its article keeps it in lower case.
   function inState(name) { return /^The /.test(name) ? "the " + name.slice(4) : /(?:Republic|Islands|Emirates|Kingdom|States|Union|Philippines|Maldives|Comoros|Seychelles|Netherlands)\b/.test(name) ? "the " + name : name; }
@@ -3838,7 +3850,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     function dateOnly(row) { var label = row.querySelector(".development-label"); label.replaceChildren(label.querySelector(".development-date")); return row; } // the page is the state's own: the date alone
     function list(rows) { if (!rows.length) return null; var ol = el("ol", "development-list"); rows.forEach(function (row) { ol.appendChild(row); }); return ol; }
     // Every state's page lists its developments (owner, 14 Dec 2026): a state without an institute record has that part alone.
-    var developments = function (cite) { return part("developments", [list(lists.developments.map(function (group) { return dateOnly(developmentItem(group, cite, null, "li")); }))]); };
+    var refer = {}; Object.keys(lists.output_sources || {}).forEach(function (id) { refer[id] = outputAnchor({ lineage: lists.output_sources[id] }); }); // the Outputs entries News refers back to
+    var developments = function (cite) { return part("developments", [list(lists.developments.map(function (group) { return dateOnly(developmentItem(group, cite, null, "li", false, refer)); }))]); };
     var framework = function (cite) { return j.eu_member ? part("framework", [stateFramework(j, inst, m, cite, lists.ai_office || [])]) : part("national", [stateNational(lists.framework || [], cite)]); }, steps = function (cite) { return part("steps", [stateSteps(lists.steps || [], j.status === "established" ? null : lists.next, cite)]); };
     if (!inst) return { "@developments": developments, "@steps": steps, "@framework": framework, "@coverage": function (cite) { return part("coverage", stateCoverage(j, R, cite)); } };
     return {
@@ -3873,7 +3886,11 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         var own = m.display.institute_names[inst.id].display; // a contribution keeps its publisher's name beside the date
         var rule = inst.publication_rule && el("p", "running-text publication-rule", STATE_WORDS.publication + prose(inst.publication_rule.text));
         if (rule) rule.appendChild(cite(fieldCitations(inst.publication_rule, ["text"])));
-        return part("publications", [rule, list(lists.publications.map(function (item) { var row = publicationItem(item, R.SOURCE_BY_URL); return item.name === own ? dateOnly(row) : row; }))]);
+        var anchored = {};
+        return part("publications", [rule, list(lists.publications.map(function (item) {
+          var row = publicationItem(item, R.SOURCE_BY_URL), id = outputAnchor(item); if (!anchored[id]) { row.id = id; anchored[id] = true; } // News refers back to it
+          return item.name === own ? dateOnly(row) : row;
+        }))]);
       }
     };
   }

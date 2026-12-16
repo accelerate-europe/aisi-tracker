@@ -1240,6 +1240,18 @@ def state_page_lists(published):
             of(group["jurisdiction"])["developments"].append(kept)
     for row in publication_rows(published):
         of(institutes[row["institute_id"]])["publications"].append(row)
+    # Each listed Outputs entry by the sources only it cites, so a News line that names the work can refer back to its entry
+    # (owner, 16 Dec 2026, item 28); a source two entries share names neither.
+    owners = {}  # per state: source id -> the listed entries (institute, lineage) that cite it
+    for institute in published.get("institutes", []):
+        listed = {row["lineage"] for row in lists.get(institute["jurisdiction_id"], {}).get("publications", []) if row["institute_id"] == institute["id"]}
+        for output in institute.get("outputs", []):
+            if output.get("lineage") in listed:
+                for source_id in output.get("source_ids", []):
+                    owners.setdefault(institute["jurisdiction_id"], {}).setdefault(source_id, set()).add((institute["id"], output["lineage"]))
+    for jurisdiction, by_source in owners.items():
+        if sole := {source_id: next(iter(entries))[1] for source_id, entries in by_source.items() if len(entries) == 1}:
+            of(jurisdiction)["output_sources"] = sole
     pairs = {}
     for claim in dataset.get("shared_claims", []):
         if claim["kind"] == "agreement":

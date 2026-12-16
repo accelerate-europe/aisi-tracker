@@ -15086,8 +15086,8 @@ def job_ids(text: str) -> list[str]:
     return wanted
 
 
-# Italic belongs to originals (owner, 16 Dec 2026); a source list's role words keep theirs.
-ITALIC_ALLOW = {".quote-original", ".srcs .role"}
+# Italic belongs to originals only (owner, 16 Dec 2026, items 25 and 28).
+ITALIC_ALLOW = {".quote-original"}
 
 
 def top_level_selectors(selector: str) -> list[str]:
@@ -15751,6 +15751,11 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
             problem(fault)
         for fault in functions_vocabulary_faults(soup, record, data):
             problem(fault)
+        # A News line that refers back to Outputs leads to that entry (owner, 16 Dec 2026, item 28: "Keep, refer back").
+        for link in soup.select("main #news a[href^='#output-']"):
+            target = soup.find(id=link["href"][1:])
+            if target is None or not target.find_parent(id="outputs"):
+                problem(f"News refers to {link['href']}, which is no Outputs entry on the page")
         # A chip group has at least two chips; a single partner shows its line directly (owner, 16 Dec 2026, item 26).
         for chips in soup.select("main .partner-chips"):
             if len(chips.select(".partner-chip")) < 2:
