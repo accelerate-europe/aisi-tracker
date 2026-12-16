@@ -302,6 +302,8 @@ a.ico::before { position: static; transform: none; min-height: 0; }
 .loading { color: var(--muted); }
 .small { font: var(--type-meta); color: var(--muted); }
 .budget-amount, .value-line, .qualifiers, .related-funding-item, .record-notes { display: block; }
+.qualified.one-line > .value-line { display: inline; } /* a short value and its short qualifiers share a line (qualified()) */
+.qualified.one-line > .qualifiers { display: inline-block; } /* one unit: on a narrow line it wraps whole under the value; each item in it is already unbreakable (separated()) */
 .budget-sum .budget-amount { display: inline; } /* a one-off Budget (display.budget_lead): the sum leads the muted lines beneath (owner, 10 Dec 2026) */
 .budget-sum > .meta-item:has(+ .sep-gap) { display: block; } /* the sum and each qualifier take their own line, so no line of this narrow cell ends with a dot; the last keeps its citation beside it */
 .budget-sum > .sep-gap, .budget-sum > .meta-item:has(+ .sep-gap)::after { display: none; }
@@ -2704,12 +2706,16 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // mandate adds one muted mark by rule (owner, 8 Dec 2026), MANDATE_MARK beside the functions display's words. The condition has its
   // one home here.
   function mandateNotEstablished(j, inst) { return !!inst && j.status !== "established"; }
-  // Value first, then its qualifiers on one ink line; citations follow the qualifiers.
-  function qualified(value, qualifiers) {
+  // Value first, then its qualifiers on one ink line; citations follow the qualifiers. A short value with a short qualifier
+  // shares one line, the qualifiers wrapping under it as one unit (owner, 16 Dec 2026, item 27); a status keeps its
+  // announcement beneath (stacked), as that is a second dated step, not a qualifier of the first.
+  var SHORT_VALUE = 40, SHORT_QUALIFIER = 30;
+  function qualified(value, qualifiers, stacked) {
     var box = el("span", "qualified"), line = el("span", "value-line");
     line.appendChild(typeof value === "string" ? document.createTextNode(prose(value)) : value); box.appendChild(line);
     qualifiers = qualifiers.filter(Boolean).map(pageCurrency);
     if (qualifiers.length) { box.appendChild(document.createTextNode(" ")); var q = el("span", "small qualifiers"); q.appendChild(separated(qualifiers)); box.appendChild(q); }
+    if (!stacked && qualifiers.length && line.textContent.length <= SHORT_VALUE && q.textContent.length <= SHORT_QUALIFIER) box.classList.add("one-line");
     return box;
   }
   function activityRows(j, inst) {
@@ -3202,7 +3208,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       };
       steps.Status = function () {
         var gap = j.status_since ? inst.display.intervals.status_since : null; // producer wording, exact intervals only
-        noted(row("Status", qualified(statusSince(j), statusQualifiers(j, inst)), j.status_since ? fieldCitations(j, ["since"]).concat(gap ? fieldCitations(inst, [/, /.test(gap) ? "announced_to_established" : "announced"]) : []) : []));
+        noted(row("Status", qualified(statusSince(j), statusQualifiers(j, inst), true), j.status_since ? fieldCitations(j, ["since"]).concat(gap ? fieldCitations(inst, [/, /.test(gap) ? "announced_to_established" : "announced"]) : []) : []));
       };
       steps.Form = function () {
         var formValue = field("Form");
@@ -3228,7 +3234,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       steps["Related funding"] = function () { if (inst.display.related_funding_ids.length) row("Related funding", relatedFunding(inst, cite)); };
     } else {
       steps.Status = function () {
-        noted(row("Status", qualified(statusSince(j), statusQualifiers(j)), fieldCitations(j, ["since"])));
+        noted(row("Status", qualified(statusSince(j), statusQualifiers(j), true), fieldCitations(j, ["since"])));
       };
       steps.Finding = function () {
         row("Finding", findingText(j), fieldCitations(j, ["finding"]));
@@ -4086,8 +4092,9 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (!op) return MISSING;
     return op.items.length ? op.items.map(operatingClause).join("; ") : "None found yet";
   }
-  // Evaluation work, layout A: text only, no status mark; each kind found, in date order, on its own line with its own citations, and its
-  // muted "since <date of the earliest item of that kind>" beneath. The table sorts by the earliest of these dates.
+  // Evaluation work, layout A: text only, no status mark; each kind found, in date order, on its own line: the kind, its muted
+  // "since <date of the earliest item of that kind>" and the citations for that date (owner, 16 Dec 2026, item 27: one line,
+  // the date wrapping under the kind as one unit). The table sorts by the earliest of these dates.
   // On cards, the first qualifying item adds a muted line with the exact interval from establishment (producer wording).
   function operatingMark(op, cite, interval) {
     if (!op.items.length) { var none = el("span", "smark value"); none.dataset.state = "not_confirmed"; none.appendChild(el("span", null, "None found yet")); return none; }
@@ -4095,9 +4102,9 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (interval) mark.dataset.interval = ""; // the card's Evaluation work label then defines the interval line too
     var kinds = el("span", "activity-kinds");
     op.items.forEach(function (evidence) {
-      var item = el("span", "qualified activity-kind"), kind = el("span", "value-line activity-clause", kindLabel(evidence, 0)); kind.dataset.kind = evidence.kind; // index 0: every kind line is capitalised
-      kind.appendChild(cite(fieldCitations(evidence, ["date"]), "Evaluation work")); item.appendChild(kind); item.appendChild(document.createTextNode(" "));
-      var since = el("span", "small qualifiers activity-since", "since "); since.appendChild(dated(evidence.date)); item.appendChild(since);
+      var item = el("span", "qualified activity-kind one-line"), kind = el("span", "value-line activity-clause", kindLabel(evidence, 0)); kind.dataset.kind = evidence.kind; // index 0: every kind line is capitalised
+      item.appendChild(kind); item.appendChild(document.createTextNode(" "));
+      var since = el("span", "small qualifiers activity-since", "since "); since.appendChild(dated(evidence.date)); since.appendChild(cite(fieldCitations(evidence, ["date"]), "Evaluation work")); item.appendChild(since);
       kinds.appendChild(item);
     });
     // One neutral line after the kinds (owner, 14 Dec 2026): from establishment to the earliest evaluation work of either kind, in the producer's words.

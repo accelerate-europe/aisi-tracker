@@ -83,10 +83,10 @@ def display(status="established", outputs=None, lines=(), institute=True):
 
     caveat = "Absence is not evidence of inactivity. 'Since' gives the date of the earliest known item of that kind."
     if outputs:
-        # Text only, no glyph; each kind line cites its own item; its since line sits beneath, uncited.
+        # Text only, no glyph; each kind line, then its since date, then its own item's citations (item 27).
         kinds = [
-            f'<span class="qualified activity-kind"><span class="value-line activity-clause" data-kind="{o["qualifies_as"]}">{kind}{cites(o)}</span> '
-            f'<span class="small qualifiers activity-since">{since}</span></span>'
+            f'<span class="qualified activity-kind one-line"><span class="value-line activity-clause" data-kind="{o["qualifies_as"]}">{kind}</span> '
+            f'<span class="small qualifiers activity-since">{since}{cites(o)}</span></span>'
             for kind, since, o in zip(lines[0::2], lines[1::2], outputs)
         ]
         mark = (
@@ -337,19 +337,19 @@ def test_actual_page_renderer_attaches_each_clause_citation(shared_source):
     code += "var mark = operatingMark(" + json.dumps({"items": op, "since": "2024", "first_lineage": "exercise"}) + ", cite), kinds = mark.children[0];"
     code += """console.log(JSON.stringify({calls, markClass: mark.className, kindsClass: kinds.className,
       kinds: kinds.children.map(item => { const clause = item.children[0], since = item.children[2];
-        return {kind: clause.dataset.kind, clauseClass: clause.className, text: clause.value, sources: clause.children.filter(c => c.className === "cites").map(c => c.sourceIds),
+        return {kind: clause.dataset.kind, clauseClass: clause.className, text: clause.value, sources: since.children.filter(c => c.className === "cites").map(c => c.sourceIds), clauseCites: clause.children.filter(c => c.className === "cites").length,
                 since: since.textContent, sinceClass: since.className}; }),
       swatches: mark.children.filter(c => c.tag === "i").map(c => c.className), tooltip: mark.title || null, tabIndex: mark.tabIndex ?? null, definition: OPHELP}));"""
     actual = json.loads(subprocess.check_output(["node", "-e", code], text=True))
     assert "activity" in actual["markClass"].split()
-    # Each kind line cites its own item, once; the since lines are uncited qualifier lines.
+    # Each kind line cites its own item, once, after its since date (owner, 16 Dec 2026, item 27).
     assert actual["calls"] == [
         {"ids": ["joint"], "role": "Evaluation work"},
         {"ids": [report_source], "role": "Evaluation work"},
     ]
     assert actual["kinds"] == [
-        {"kind": "joint_testing", "clauseClass": "value-line activity-clause", "text": "Joint testing", "sources": [["joint"]], "since": "since 2024", "sinceClass": "small qualifiers activity-since"},
-        {"kind": "published_work", "clauseClass": "value-line activity-clause", "text": "Technical work", "sources": [[report_source]], "since": "since Mar 2025", "sinceClass": "small qualifiers activity-since"},
+        {"kind": "joint_testing", "clauseClass": "value-line activity-clause", "text": "Joint testing", "sources": [["joint"]], "clauseCites": 0, "since": "since 2024", "sinceClass": "small qualifiers activity-since"},
+        {"kind": "published_work", "clauseClass": "value-line activity-clause", "text": "Technical work", "sources": [[report_source]], "clauseCites": 0, "since": "since Mar 2025", "sinceClass": "small qualifiers activity-since"},
     ]
     assert actual["swatches"] == []  # Evaluation work stays text, without status circles.
     assert actual["tooltip"] is None and actual["tabIndex"] is None  # Tooltip cues (owner, 4 Dec 2026): the value has no tip; the card's label defines it
@@ -375,7 +375,12 @@ def test_oracle_rejects_dropped_date_swapped_kinds_and_missing_citation():
         html.replace('<a class="cn" data-source-id="joint">1</a>', ""),
         html.replace('<a class="cn" data-source-id="report">1</a>', ""),
         html.replace('data-kind="joint_testing"', 'data-kind="published_work"'),
-        html.replace('>since 2024</span>', '>since 2024<span class="cites"><a class="cn" data-source-id="joint">1</a></span></span>'),
+        html.replace('<span class="cites"><a class="cn" data-source-id="joint">1</a></span>', "").replace(
+            ">Joint testing</span>", '>Joint testing<span class="cites"><a class="cn" data-source-id="joint">1</a></span></span>'
+        ),  # the citation between the kind and its date
+        html.replace('<span class="cites"><a class="cn" data-source-id="joint">1</a></span>', "").replace(
+            ">since 2024<", '><span class="cites"><a class="cn" data-source-id="joint">1</a></span>since 2024<'
+        ),  # the citation before the date, inside the since span
     ]
     for n, broken in enumerate(mutations):
         assert check_operating_output(broken, data), n
@@ -388,7 +393,7 @@ def test_oracle_rejects_extra_text_anywhere_in_the_value():
     for broken in (
         html.replace("</div></div><div class=\"row\" data-track=\"9\"><div class=\"k\">Budget", extra + "</div></div><div class=\"row\" data-track=\"9\"><div class=\"k\">Budget"),
         html.replace("</span></span></span></span></td>", "</span></span></span></span>" + extra + "</td>", 1),
-        html.replace("since 2025</span></span></span>", "since 2025</span></span></span>" + extra, 1),
+        re.sub(r'(since 2025<span class="cites">.*?</span></span></span></span>)', lambda m: m.group(1) + extra, html, count=1),
     ):
         assert broken != html
         assert any("Evaluation work differs" in e for e in check_operating_output(broken, data))
@@ -404,7 +409,7 @@ def test_activity_oracle_uses_catalogue_order_without_relaxing_citation_checks()
     assert check_operating_output(html, data) == []
     for ids in (["first", "second"], ["second", "first", "first"], ["second", "unrelated"]):
         soup = BeautifulSoup(html, "html.parser")
-        for group in soup.select(".activity-clause .cites"):
+        for group in soup.select(".activity-since .cites"):
             group.clear()
             for sid in ids:
                 link = soup.new_tag("a", attrs={"class": "cn", "data-source-id": sid})

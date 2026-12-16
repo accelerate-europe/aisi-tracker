@@ -2674,10 +2674,20 @@ def check_operating_output(
     # Structural absence is judged before hidden text is removed: the dash is aria-hidden, "Not applicable" is visually hidden.
     structural = {id(cell) for cell in soup.select("#world-rows td") if is_structural_absence(cell)}
     orders = card_source_orders(soup, data)
+    # A kind's citations end its line, after its since date (owner, 16 Dec 2026, item 27): they belong to the kind as a whole.
     clause_sources = {
-        id(clause): [a.get("data-source-id") for a in clause.select(".cn")]
-        for clause in soup.select(".activity-clause, .activity-since")
+        id(kind.select_one(".activity-clause")): [a.get("data-source-id") for a in kind.select(".cn")]
+        for kind in soup.select(".activity-kind")
+        if kind.select_one(".activity-clause") is not None
     }
+    def cites_end_line(kind):
+        bare = copy.copy(kind)
+        cited = "".join(group.get_text() for group in bare.select(".cites"))
+        for group in bare.select(".cites"):
+            group.decompose()
+        return "".join(kind.get_text().split()) == "".join((bare.get_text() + cited).split())
+
+    kind_order_faults = {id(kind) for kind in soup.select(".activity-kind") if not cites_end_line(kind)}
     for node in soup.select(".cites, .vh"):
         node.decompose()
     full_cards, world_rows = Keyed(soup, "article.card:not(.mini)[data-j]"), Keyed(soup, "#world-rows tr[data-j]")
@@ -2723,9 +2733,9 @@ def check_operating_output(
                 )
             evidence = expected_activity(institute, credit_sources)
             if node and institute is not None:
-                # Each kind line cites its own earliest item; the since lines carry no citations.
-                if any(clause_sources[id(n)] for n in node.select(".activity-since")):
-                    errors.append(f"{j['id']}: {view} Evaluation work since line carries a citation")
+                # Each kind line cites its own earliest item, after its since date, never between the kind and the date.
+                if any(id(kind) in kind_order_faults for kind in node.select(".activity-kind")):
+                    errors.append(f"{j['id']}: {view} Evaluation work citations must end the kind's line, after its date")
                 clauses = node.select(".activity-clause")
                 cited = [in_numeral_order(list(dict.fromkeys(e["source_ids"])), orders.get(j["id"], [])) for e in evidence]
                 if [c.get("data-kind") for c in clauses] != [e["kind"] for e in evidence] or [
