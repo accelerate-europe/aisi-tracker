@@ -2891,7 +2891,7 @@
           ],
           "designation_state": "designated",
           "designation_basis": "law",
-          "designation_note": "The law code records the statutory allocation mechanism in §3(1) KI-MIG, alongside Bundesnetzagentur's explicit identification of this ministry. KI-MIG does not name the ministry individually; the individual Land appointment instrument was not retrieved.",
+          "designation_note": "The implementing law (KI-MIG) leaves it to the Länder to name the notifying authority for AI in cableways and does not name this ministry. The Bundesnetzagentur lists the ministry among the five notifying authorities under section 3 of that law. The Bavarian act that gives it the task was not found.",
           "kind": "ai_act_authority",
           "id": "related_bodies-3bcdf1206feb5293826eab1060d7f1dd"
         },
@@ -3100,7 +3100,7 @@
           ],
           "short": "Government AI plan commits to an AI Security Institute within AESIA.",
           "news": "Prime Minister Pedro Sánchez presents a government AI plan that commits to setting up an AI security institute within AESIA, the national AI supervisory agency, to evaluate the most advanced AI models before and after deployment.",
-          "by": "President of the Government"
+          "by": "Prime Minister"
         }
       ],
       "iso3": "ESP",
@@ -3299,7 +3299,7 @@
         },
         {
           "name": "Minister van Economische Zaken en Klimaat",
-          "name_en": "Ministry of Economic Affairs and Climate Policy",
+          "name_en": "Minister of Economic Affairs and Climate Policy",
           "counts_as_aisi": false,
           "source_ids": [
             "nl-ai-act-consultation-bill-2026",
@@ -3307,6 +3307,7 @@
           ],
           "designation_state": "proposed",
           "authority_roles": [
+            "market_surveillance",
             "notifying",
             "single_point_of_contact"
           ],
@@ -3329,6 +3330,86 @@
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
           "id": "related_bodies-37f51ebd899d5c18b8e5f5ae70373124"
+        },
+        {
+          "name": "Autoriteit Financiële Markten (AFM)",
+          "name_en": "Netherlands Authority for the Financial Markets (AFM)",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "nl-ai-act-consultation-bill-2026",
+            "eu-ai-act-authorities-2026"
+          ],
+          "designation_state": "proposed",
+          "authority_roles": [
+            "market_surveillance"
+          ],
+          "designation_basis": "none_yet",
+          "kind": "ai_act_authority",
+          "id": "related_bodies-ecbdccb37256524f832d4f4211c10fd3"
+        },
+        {
+          "name": "De Nederlandsche Bank (DNB)",
+          "name_en": "Dutch central bank (DNB)",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "nl-ai-act-consultation-bill-2026",
+            "eu-ai-act-authorities-2026"
+          ],
+          "designation_state": "proposed",
+          "authority_roles": [
+            "market_surveillance"
+          ],
+          "designation_basis": "none_yet",
+          "kind": "ai_act_authority",
+          "id": "related_bodies-089a919453315dd5bfcdcc6827e493e0"
+        },
+        {
+          "name": "Minister van Infrastructuur en Waterstaat",
+          "name_en": "Minister of Infrastructure and Water Management",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "nl-ai-act-consultation-bill-2026",
+            "eu-ai-act-authorities-2026"
+          ],
+          "designation_state": "proposed",
+          "authority_roles": [
+            "market_surveillance"
+          ],
+          "designation_basis": "none_yet",
+          "kind": "ai_act_authority",
+          "id": "related_bodies-26e3961ed09359058e50c370b047722a"
+        },
+        {
+          "name": "Procureur-generaal bij de Hoge Raad",
+          "name_en": "Procurator General at the Supreme Court",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "nl-ai-act-consultation-bill-2026",
+            "eu-ai-act-authorities-2026"
+          ],
+          "designation_state": "proposed",
+          "authority_roles": [
+            "market_surveillance"
+          ],
+          "designation_basis": "none_yet",
+          "kind": "ai_act_authority",
+          "id": "related_bodies-7a969e2da108523d9a58b53d5b23df02"
+        },
+        {
+          "name": "Voorzitter van de Afdeling bestuursrechtspraak van de Raad van State",
+          "name_en": "President of the Administrative Jurisdiction Division of the Council of State",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "nl-ai-act-consultation-bill-2026",
+            "eu-ai-act-authorities-2026"
+          ],
+          "designation_state": "proposed",
+          "authority_roles": [
+            "market_surveillance"
+          ],
+          "designation_basis": "none_yet",
+          "kind": "ai_act_authority",
+          "id": "related_bodies-cebac34ce4fb5aa4a4f8cf80b4b71a4d"
         }
       ],
       "next_check": {
@@ -3386,6 +3467,10 @@
           {
             "date": "2026-12-16",
             "scope": "Re-read the Senate's page for the economy ministry's 2027 budget, its committee meeting of 15 December 2026 and that day's plenary agenda: no committee decision is published, and the bill was not listed on the 15 December plenary agenda, the last before the Christmas recess. The next check moves to the Senate's first plenary after the recess, on 12 January 2027. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-16",
+            "scope": "Read article 2.2 of the consultation draft of the AI Act implementation law in the saved copy of 17 October 2026 and added the five market surveillance authorities it names that the record lacked, and the minister's market surveillance role. No new search. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -3712,7 +3797,7 @@
         {
           "id": "claims-5a93f614f17b4af9ab98179414a4b233",
           "kind": "fact",
-          "text": "BNR reports that the opposition parties Pro and Volt agreed with the cabinet that an AI safety institute will be set up and an AI adviser to the cabinet appointed.",
+          "text": "The news broadcaster BNR reports that the opposition parties Pro and Volt agreed with the cabinet that an AI safety institute will be set up and an AI adviser to the cabinet appointed.",
           "source_ids": [
             "nl-bnr-2026-12-10"
           ]
@@ -4638,7 +4723,7 @@
           "it-law132-article20"
         ],
         "governance_note": "Article 20 allocates AI Act notifying and market-surveillance roles to AgID and ACN; these regulatory functions do not establish a qualifying institute.",
-        "why_none": "We found no Italian body tasked with testing advanced AI models. What we did find: the Agency for Digital Italy and the National Cybersecurity Agency (designated national AI authorities by a 2025 law), and a coordinating committee at the Prime Minister's Office (set up by the same law).",
+        "why_none": "We found no Italian body tasked with testing advanced AI models. What we did find: the Agency for Digital Italy and the National Cybersecurity Agency (designated national AI authorities by a 2025 law), four further market surveillance authorities under the EU AI Act (the Bank of Italy, CONSOB, IVASS and the data protection authority), and a coordinating committee at the Prime Minister's Office (set up by the same law).",
         "log": [],
         "passes": [
           {
@@ -15646,7 +15731,10 @@
           "role": "It is a directorate of the National Agency for Information Society (AKSHI). No model-evaluation mandate was stated.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-330c48d8be855d1ab71dcccd58d4348c"
+          "id": "related_bodies-330c48d8be855d1ab71dcccd58d4348c",
+          "source_ids": [
+            "al-akshi-ai-rights"
+          ]
         }
       ],
       "next_check": {
@@ -15708,7 +15796,7 @@
         "al-akshi-ai-rights",
         "al-akshi-ai-search"
       ],
-      "notes": "Albania's AI minister 'Diella' (an AI system in the public procurement role) was not verified here and is not an institute. Evidence is from AKSHI pages only.",
+      "notes": "The evidence comes from AKSHI's own pages only.",
       "region": {
         "id": "150",
         "name": "Europe",
@@ -18126,7 +18214,7 @@
       "name": "Uzbekistan",
       "kind": "state",
       "institute_id": null,
-      "summary": "No qualifying institute identified. The AI centre under the digital ministry promotes and reviews AI projects, with no model-evaluation mandate.",
+      "summary": "No qualifying institute identified. The AI centre under the digital ministry runs the national AI portal and monitors AI projects, with no model-evaluation mandate.",
       "related_bodies": [
         {
           "name": "Centre for the Development of AI and the Digital Economy",
@@ -18612,7 +18700,7 @@
     {
       "id": "BO",
       "name": "Bolivia",
-      "summary": "No qualifying institute identified. The Senate passed a general AI bill on 22 October 2025 and sent it to the Chamber of Deputies for review. Its text names the digital government agency AGETIC as the entity to supervise and regulate the use of AI and gives it 180 days to draft a national AI strategy.",
+      "summary": "No qualifying institute identified. The Senate passed a general AI bill on 22 October 2025 and sent it to the Chamber of Deputies for review. Its text names the digital government agency AGETIC as the entity to supervise and regulate the use of AI and gives it 180 days from the law's publication to draft a national AI strategy.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -18724,7 +18812,7 @@
           "id": "related_bodies-d013d7e9caf45ea2a58041dbdff7f325"
         }
       ],
-      "notes": "The Senate's text of bill 178/2024-2025 names AGETIC as the entity to supervise and regulate the use of AI in Bolivia, and has administrative sanctions applied by AGETIC's highest executive authority; a separate regulator named ARIA appears in the bill's statement of reasons. The bill sets conditions for classing a general-purpose model as of systemic risk under the bill, among them high-impact capabilities evaluated with technical tools and benchmarks, and has AGETIC update those benchmarks and indicators; it gives no body the task of testing models. Two further bills (310/2025-2026 and 288/2025-2026) were identified in a secondary search summary. The AGETIC bulletin of 29 June 2026 (primary) mentions a 'Nacion Digital' vision and an ethics summit, not an evaluation body. The Library of the Chilean Congress review (September 2026) reports that bill 178 was approved by the Senate and sent to the Chamber of Deputies, where bills 288/2025-2026 and 310/2025-2026 are also being processed; it describes bill 178 as strengthening AGETIC and setting prohibitions by severity of use.",
+      "notes": "The Senate's text of bill 178/2024-2025 names AGETIC as the entity to supervise and regulate the use of AI in Bolivia, and has administrative sanctions applied by AGETIC's highest executive authority; a separate regulator named ARIA appears in the bill's statement of reasons. The bill sets conditions for classing a general-purpose model as of systemic risk under the bill, among them high-impact capabilities evaluated with technical tools and benchmarks, and has AGETIC update those benchmarks and indicators; it gives no body the task of testing models. The Library of the Chilean Congress review (September 2026) reports that bill 178 was approved by the Senate and sent to the Chamber of Deputies, where bills 288/2025-2026 and 310/2025-2026 are also being processed; it describes bill 178 as strengthening AGETIC and setting prohibitions by severity of use.",
       "next_check": {
         "date": "2027-01-16",
         "reason": "Check whether the Chamber of Deputies passed the bill and, if so, read the final text for any testing or evaluation function."
@@ -26972,7 +27060,7 @@
     {
       "id": "CD",
       "name": "Democratic Republic of the Congo",
-      "summary": "No qualifying institute identified. The digital economy ministry reported national AI strategy validation in August 2026, with cabinet adoption still to follow. Its steering and implementation-monitoring arrangements do not establish evaluation of advanced models.",
+      "summary": "No qualifying institute identified. The digital economy ministry reported national AI strategy validation in August 2026, with cabinet adoption still to follow. The steering and monitoring arrangements it is to set up are not described as evaluating advanced models.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -27084,7 +27172,7 @@
           "id": "related_bodies-16193816a5e35f80892caaa4555f5222"
         }
       ],
-      "notes": "The newly retrieved ministry account describes August 2026 strategy validation with cabinet adoption still pending. Earlier reporting described a July workshop. A ministry announcement about the planned Congolese AI academy concerns training, innovation and applied research, without a qualifying evaluation designation.",
+      "notes": "The ministry's account describes the strategy's validation in August 2026, with cabinet adoption still to follow. Earlier reporting described a July workshop. A ministry announcement about the planned Congolese AI academy concerns training, innovation and applied research, without a qualifying evaluation designation.",
       "next_check": {
         "date": "2027-03-31",
         "reason": "Check whether the strategy is adopted and whether it creates a governance or evaluation body."
@@ -32556,7 +32644,7 @@
           "technical": 109,
           "technical_qualifier": "exact",
           "as_of": "2026-10-12",
-          "description": "Headcount 243, equal to 227.8 full-time equivalent posts, as at 12 October 2026, with 109 in technical roles and 134 in other roles, in written parliamentary answers UIN 30890 (as corrected on 22 October 2026) and UIN 33991. The answer to UIN 30890 first gave 241, equal to 211.2 full-time equivalent posts. Asked for current and planned staffing, the government gave the current figures and said future staffing is managed in line with the budget allocated in the Spending Review.",
+          "description": "Headcount 243, equal to 227.8 full-time equivalent posts, as at 12 October 2026, with 109 in technical roles and 134 in other roles (written parliamentary answers). Asked for current and planned staffing, the government gave the current figures and said future staffing is managed in line with the budget allocated in the Spending Review.",
           "source_ids": [
             "gb-pq-30890-2026",
             "gb-pq-33991-2026"
@@ -33196,7 +33284,7 @@
           "counterparty": "Singapore Ministry of Digital Development and Information, for Singapore AI Safety Institute",
           "state": "signed",
           "date": "2024-11-06",
-          "scope": "MOC covering AI safety research, international standards and safety testing, naming both AI Safety Institutes among the participating bodies.",
+          "scope": "Memorandum of cooperation covering AI safety research, international standards and safety testing, naming both AI Safety Institutes among the participating bodies.",
           "source_ids": [
             "r3-gb-sg-agreement-release",
             "sg-uk-moc-2024"
@@ -36162,7 +36250,7 @@
           "basis": "activity",
           "text": "It published 'What should evaluators prioritise when resources are limited?'",
           "source_ids": [
-            "r3-gb-network-best-practice-release"
+            "fix-output-fr-inesia-evaluation-prioritisation-guidance"
           ]
         },
         {
@@ -57419,6 +57507,24 @@
           ],
           "gloss": "In 2569 (2026) ETDA laid important groundwork for scaling up by working with a network of more than 140 agencies across 20 ministries, developing an AI Governance Guideline, a Toolkit and an AI EIA Playbook, and working with the banking sector to test Ethical LLM",
           "accessed": "2026-12-15"
+        },
+        {
+          "text": "พร้อมเปิดทิศทางปี 2570 มุ่งเปลี่ยน AI Governance จากหลักการสู่การลงมือปฏิบัติจริง ผ่าน “AI Governance Sandbox”",
+          "gloss": "and sets out its direction for 2027 (B.E. 2570), aiming to move AI governance from principles to practice through the “AI Governance Sandbox”",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TH"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-6e5dda272a7556cb85bc981b9de88d5d"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-10-17"
         }
       ],
       "origin": "TH",
@@ -64987,6 +65093,24 @@
           ],
           "gloss": "The National AI Strategy defines directions for development of the country's AI ecosystem.",
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "Specialist, Drejtoria e Inteligjencës Artificiale",
+          "gloss": "Specialist, Directorate of Artificial Intelligence",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-330c48d8be855d1ab71dcccd58d4348c"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-10-17"
         }
       ],
       "origin": "AL",
@@ -67771,7 +67895,58 @@
         "text_sha256": "5b51544e99b2fccc453124bee6ebd174816da8623de6508391cc63e5d9758d4e",
         "text_scheme": 1
       },
-      "archive_url": "https://web.archive.org/web/20261017023918if_/https://obtienearchivo.bcn.cl/obtienearchivo?id=repositorio%2F10221%2F38861%2F1%2FBCN_Regulacion_IA_en_Sudamerica_sept_2026.pdf"
+      "archive_url": "https://web.archive.org/web/20261017023918if_/https://obtienearchivo.bcn.cl/obtienearchivo?id=repositorio%2F10221%2F38861%2F1%2FBCN_Regulacion_IA_en_Sudamerica_sept_2026.pdf",
+      "excerpts": [
+        {
+          "text": "se aprobó en el Senado y fue remitido a la Cámara de Diputados para su revisión constitucional (Cámara de Senadores, 2025). Propone un marco regulatorio integral que incluye fortalecer la AGETIC y establece prohibiciones para usos de gravedad máxima, media o leve.",
+          "gloss": "was approved in the Senate and sent to the Chamber of Deputies for its constitutional review (Chamber of Senators, 2025). It proposes a comprehensive regulatory framework that includes strengthening AGETIC and sets prohibitions for uses of maximum, medium or slight severity.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BO"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-10-17",
+          "anchors": [
+            {
+              "text": "El Proyecto de Ley N°178/2024-2025",
+              "kind": "provision",
+              "gloss": "Bill No. 178/2024-2025"
+            }
+          ]
+        },
+        {
+          "text": "en la Cámara de Diputados se tramitan dos iniciativas adicionales vinculadas a la materia: Por otro lado, el Proyecto de Ley N°288/2025-2026",
+          "gloss": "two further initiatives on the subject are being processed in the Chamber of Deputies: on the other hand, Bill No. 288/2025-2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BO"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-10-17"
+        },
+        {
+          "text": "Además, se cursa el Proyecto de Ley N°310/2025-2026",
+          "gloss": "In addition, Bill No. 310/2025-2026 is being processed",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "BO"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-10-17"
+        }
+      ]
     },
     {
       "id": "af-mcit-home",
@@ -89745,6 +89920,17 @@
                 "id": "related_bodies-3bcdf1206feb5293826eab1060d7f1dd"
               },
               "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-3bcdf1206feb5293826eab1060d7f1dd"
+              },
+              "designation_note"
             ]
           ],
           "accessed": "2026-10-17",
@@ -89961,6 +90147,17 @@
                 "id": "related_bodies-28b4121e14c756dbb9146baaedddf010"
               },
               "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-3bcdf1206feb5293826eab1060d7f1dd"
+              },
+              "designation_note"
             ]
           ],
           "accessed": "2026-10-17",
@@ -91204,6 +91401,83 @@
                 "code": "regulatory_enforcement"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ecbdccb37256524f832d4f4211c10fd3"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ecbdccb37256524f832d4f4211c10fd3"
+              },
+              "authority_roles"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-ecbdccb37256524f832d4f4211c10fd3"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-089a919453315dd5bfcdcc6827e493e0"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-089a919453315dd5bfcdcc6827e493e0"
+              },
+              "authority_roles"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-089a919453315dd5bfcdcc6827e493e0"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-37f51ebd899d5c18b8e5f5ae70373124"
+              },
+              "authority_roles"
             ]
           ],
           "accessed": "2026-12-15",
@@ -91258,10 +91532,162 @@
               "note"
             ]
           ]
+        },
+        {
+          "text": "2˚. onderdeel 2 van bijlage III: Onze Minister en Onze Minister van Infrastructuur en Waterstaat;",
+          "gloss": "2. point 2 of Annex III: Our Minister and Our Minister of Infrastructure and Water Management;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-26e3961ed09359058e50c370b047722a"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-26e3961ed09359058e50c370b047722a"
+              },
+              "authority_roles"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-26e3961ed09359058e50c370b047722a"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2a1087f4f6895c56bde94140740fbf86"
+              },
+              "authority_roles"
+            ]
+          ],
+          "accessed": "2026-10-17",
+          "anchors": [
+            {
+              "text": "Artikel 2.2 (aanwijzing markttoezichtautoriteiten)",
+              "kind": "provision",
+              "gloss": "Article 2.2 (designation of market surveillance authorities)"
+            }
+          ]
+        },
+        {
+          "text": "ten aanzien van AI-systemen van de rechtbanken, de gerechtshoven, de Hoge Raad, de Centrale Raad van Beroep, het College van Beroep voor het bedrijfsleven en het parket bij de Hoge Raad: de procureur-generaal bij de Hoge Raad;",
+          "gloss": "as regards AI systems of the district courts, the courts of appeal, the Supreme Court, the Central Appeals Tribunal, the Trade and Industry Appeals Tribunal and the Procurator General's Office at the Supreme Court: the Procurator General at the Supreme Court;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-7a969e2da108523d9a58b53d5b23df02"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-7a969e2da108523d9a58b53d5b23df02"
+              },
+              "authority_roles"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-7a969e2da108523d9a58b53d5b23df02"
+              },
+              "designation_state"
+            ]
+          ],
+          "accessed": "2026-10-17",
+          "anchors": [
+            {
+              "text": "Artikel 2.2 (aanwijzing markttoezichtautoriteiten)",
+              "kind": "provision",
+              "gloss": "Article 2.2 (designation of market surveillance authorities)"
+            }
+          ]
+        },
+        {
+          "text": "ten aanzien van AI-systemen van de Afdeling bestuursrechtspraak van de Raad van State: de voorzitter van de Afdeling bestuursrechtspraak;",
+          "gloss": "as regards AI systems of the Administrative Jurisdiction Division of the Council of State: the President of the Administrative Jurisdiction Division;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-cebac34ce4fb5aa4a4f8cf80b4b71a4d"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-cebac34ce4fb5aa4a4f8cf80b4b71a4d"
+              },
+              "authority_roles"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-cebac34ce4fb5aa4a4f8cf80b4b71a4d"
+              },
+              "designation_state"
+            ]
+          ],
+          "accessed": "2026-10-17",
+          "anchors": [
+            {
+              "text": "Artikel 2.2 (aanwijzing markttoezichtautoriteiten)",
+              "kind": "provision",
+              "gloss": "Article 2.2 (designation of market surveillance authorities)"
+            }
+          ]
         }
       ],
       "origin": "NL",
-      "title_en": "Draft AI Regulation Implementation Act",
+      "title_en": "Draft AI Act Implementation Act",
       "snapshot": {
         "retrieved": "2026-10-17T14:26:27Z",
         "sha256": "7e7ac4e646462810a4da1d47bfc2bd64d561b5cebe753ea9b0964e935c8fd16f",
@@ -100698,10 +101124,28 @@
                 "lineage": "evaluation-prioritisation-guidance"
               },
               "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "claims",
+              {
+                "id": "claims-52c093ce32d642879dd28ea647b28d19"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-10-17",
-          "language": "en"
+          "language": "en",
+          "anchors": [
+            {
+              "text": "What should evaluators prioritise when resources are limited?",
+              "kind": "heading",
+              "language": "en"
+            }
+          ]
         },
         {
           "text": "08 juillet 2026",
@@ -103620,17 +104064,6 @@
               },
               "credit",
               "institute_id"
-            ],
-            [
-              "institutes",
-              {
-                "id": "fr-inesia"
-              },
-              "claims",
-              {
-                "id": "claims-52c093ce32d642879dd28ea647b28d19"
-              },
-              "text"
             ]
           ]
         },
