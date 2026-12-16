@@ -37546,14 +37546,14 @@
           "amount": 10000000,
           "period": "2026 adopted budget",
           "commitment": "adopted",
-          "description": "NOK 10.0m adopted for KI Norge (budget post 28) in 2026, before the proposed AI safety mandate.",
+          "description": "NOK 10.0m adopted for KI Norge (budget post 28) in 2026, before the AI safety and model evaluation task the government proposed for 2027.",
           "source_ids": [
             "no-prop1s-2026-27-dfd",
             "r11-no-fiscal-year",
             "no-budget"
           ],
           "annual_amount": 10000000,
-          "annual_basis": "Adopted 2026 appropriation for KI Norge's general work, shown as the 2026 adopted budget in the 2027 budget proposal; funding of the body before its proposed AI safety mandate, not expenditure.",
+          "annual_basis": "Adopted 2026 appropriation for KI Norge's general work, shown as the 2026 adopted budget in the 2027 budget proposal; funding of the body before the AI safety and model evaluation task the government proposed for 2027, not expenditure.",
           "annual_period": {
             "start": "2026-01-01",
             "end": "2026-12-31"
@@ -38061,7 +38061,7 @@
           "kind": "function",
           "code": "model_testing",
           "basis": "mandate",
-          "text": "Under the budget bill, it would be tasked in 2027 with evaluating AI models, including their safety.",
+          "text": "Under the government's 2027 budget proposal, it is to evaluate AI models, including their safety.",
           "source_ids": [
             "no-prop1s-2026-27-dfd"
           ]
@@ -38071,7 +38071,7 @@
           "kind": "function",
           "code": "international_cooperation",
           "basis": "mandate",
-          "text": "Under the budget bill, it would be the contact point for international AI safety communities such as AI Safety Institutes, aiming at cooperation on methods, assessments and test tools.",
+          "text": "Under the government's 2027 budget proposal, it is to be the contact point for international AI safety communities such as AI Safety Institutes, aiming at cooperation on methods, assessments and test tools.",
           "source_ids": [
             "no-prop1s-2026-27-dfd"
           ]
@@ -126251,6 +126251,17 @@
                 "id": "NO"
               },
               "status_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "funding",
+              {
+                "id": "funding-e47a2c9b1d5f4086b3c8a1e6d9f2b705"
+              },
+              "description"
             ]
           ],
           "accessed": "2026-10-24",
