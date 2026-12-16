@@ -32,7 +32,7 @@
  * Functions views (owner, 18 Nov 2026, "grouped default, grid one click away"): at every width the section opens on the grouped view, one row per institute with a strip of marks per group; a row expands to list every function found with its status and latest live activity entry, under its group heading; opening the function hides that preview. Every function not found, from all groups, follows in one closing group: the heading "Not found" with the not-found mark, a small grey dot, and an (i) carrying the legend's caveat, then one wrapped, muted run of names in column order; a group with nothing found has no heading, and an institute with nothing coded shows the one line "Functions not yet coded." (owner, 4 Dec 2026; check_page check_functions_phone). The definition is not repeated per institute; it stays on hover in the grid and in How this is coded. The caption-sized view switch above the table reads "By group · All 18 functions", with the count from the vocabulary and the current view marked; the view is the section's state, not the width's, and a link to a target inside the hidden view brings that view. On wider screens the grouped view fills the content column as the grid does: the first column takes its longest name, so no name wraps where the column has room, and the groups share the rest (hub, 18 Nov 2026). As in the grid, a group line runs where each group starts, through the head and every row, and stops at the block bands: each block heading (Established, Not yet established) is one full-width band between rules, its text left-aligned with no backing, and neither group lines nor a lit column's tint cross it; each label and strip sits left-aligned just after it with the same padding, so a label wraps inside its own column, and the padding reserves a fixed least gap between labels. An expanded row's ground interrupts the lines; the selection bar and the focus ring paint above them. On phones the head, in its px caption size, prints "&" for "and", keeps the first part together and breaks after it, so the labels take two lines alike down to 320; at 360 px and below the head is 1px smaller and the gap and marks a little tighter, as the country names leave no slack (owner, 18 Nov 2026). Without the page script the grid shows and the switch is hidden, as the rows cannot open.
  * Separator dots: no line on the page starts with a separator dot, none ends with one except a value's qualifier line (below), and none between two items on one line is ever hidden. Dot-separated items use separated(), or its saved markup; a trailing qualifier (source caveat, archived copy, source mark, Quote label, function status) follows a sepGap(). The dot is drawn by CSS before each later item, in the room its gap makes, and the line's block clips its start edge just beyond a focus ring, so a dot that lands at a line start is never seen; no script measures lines. The dot is silent to screen readers, except between body names (Partners, Members and the member lists in Institutional set-up), where it is read as a semicolon so two names never run together. A value's qualifier line (.qualifiers) draws each dot after the earlier item instead, so where it wraps the line ends with its dot: qualifiers are short phrases, and without it two of them across a wrap read as one ("adopted / our estimate"). Navigation links follow Navigation below. A function's status reads in its name's line inside the button, so it wraps to the name's start and the selection spans both.
  * Column-head labels: in every table's head, no two labels on one line sit closer than 6 px and none overlaps, at phone and desktop widths, at 110% text and in both themes; the grid's leaning function heads stay apart.
- * Functions table: institute rows in established and not-yet-established blocks, function columns in vocabulary groups, equal widths and rotated short heads. The page prints each group's label from one constant per group (Testing and science, Rules and standards, Informing government, Ecosystem and adoption; owner, 18 Nov 2026), so a word can be changed in one place; the data keeps the recorded group names (Rules, Ecosystem). Active and both use a dot, assigned a ring; not found is blank in the full table, a search result rather than absence, and where a mark stands for it (the grouped strips and their legend) a small grey dot about 0.6 of the dot, so the three read apart in grayscale and print (owner, 9 Dec 2026). The jurisdiction column stays visible during sideways scrolling. Hover and focus tint the row and its column within each block, stopping at the block bands, with a slanted band behind its head. Columns are evenly spaced with no gutter between groups; a slightly stronger vertical line marks where a group starts, quieter than the selection bar in both themes, and within each block row lines and the row and column tint run through unbroken, stopping at the block bands; a group label longer than its own tracks takes a second line (owner, 18 Nov 2026). Each group has a leaning boundary and an underline at its label, meeting the upright body rules at the head rule; the shared head height follows the head type, leaving at least --sp-1 above every head tip. No upright rule crosses the head zone, and labels paint above the hover flag and boundaries. Quotes and sources open on demand below the selected institute. A cell's popover (owner, 16 Dec 2026, item 21) shows on hover and keyboard focus, one at a time, drawn when it opens: the institute and function, the mark and word with the date, and the first entry the state page lists with its source number, or for a blank cell "No entry found" and the function's definition; a pointer passes through it, Escape and leaving close it, and a click or Enter opens the full entry below the row. On touch a tap opens the full entry directly, and a blank cell's tap shows its popover. Blank cells are no tab stops (about 150 of them would bury the marked cells in the tab order); a screen reader hears "not found" in each, and the column head's tip gives the definition. A grid with arrow-key movement would let the keyboard reach them too: after launch.
+ * Functions table: institute rows in established and not-yet-established blocks, function columns in vocabulary groups, equal widths and rotated short heads. The page prints each group's label from one constant per group (Testing and science, Rules and standards, Informing government, Ecosystem and adoption; owner, 18 Nov 2026), so a word can be changed in one place; the data keeps the recorded group names (Rules, Ecosystem). Active and both use a dot, assigned a ring; not found is blank in the full table, a search result rather than absence, and where a mark stands for it (the grouped strips and their legend) a small grey dot about 0.6 of the dot, so the three read apart in grayscale and print (owner, 9 Dec 2026). The jurisdiction column stays visible during sideways scrolling. Hover and focus tint the row and its column within each block, stopping at the block bands, with a slanted band behind its head. Columns are evenly spaced with no gutter between groups; a slightly stronger vertical line marks where a group starts, quieter than the selection bar in both themes, and within each block row lines and the row and column tint run through unbroken, stopping at the block bands; a group label longer than its own tracks takes a second line (owner, 18 Nov 2026). Each group has a leaning boundary and an underline at its label, meeting the upright body rules at the head rule; the shared head height follows the head type, leaving at least --sp-1 above every head tip. No upright rule crosses the head zone, and labels paint above the hover flag and boundaries. Quotes and sources open on demand below the selected institute. A cell's popover (owner, 16 Dec 2026, item 21) shows on hover and keyboard focus, one at a time, drawn when it opens: the institute and function, the mark and word with the date, and the first entry the state page lists with its source number, or for a blank cell "No entry found" and the function's definition; a pointer passes through it, Escape and leaving close it, and a click or Enter opens the full entry below the row. On touch a tap opens the full entry directly, and a blank cell's tap shows its popover. Blank cells are no tab stops (about 150 of them would bury the marked cells in the tab order); a screen reader hears "not found" in each, and the column head's tip gives the definition. A grid with arrow-key movement would let the keyboard reach them too: after launch. A state page's EU comparison uses the same popover on the Office's status word (dotted, a term's cue), saved in a template beside the word, since a state page runs without the data; it names the entry's source by title, as the Office's sources are numbered on its own page.
  * Selection: every open function cell, grouped Functions or Funding row, function within a card, and selected search or palette row has a start-edge bar at least --rule-strong wide in --focus, the page ink, at least 3:1 against its adjacent ground. No selected state draws a full outline. Selection adds --highlight-fill; its open panel shares that ground and meets its row without a gap or dividing outline. Keyboard focus keeps a separate visible ring; a function's ring includes its status, and search/palette focus stays in the input.
  * Tinted rows: while the functions table fits, the lit row's tint extends --sp-2 past both ends through pseudo-elements, keeping its text inside the tint and its row label on the content grid edge. During sideways scrolling the scroll box clips the tint, leaving the label on the clipped edge; this is a known limitation. The panel stays in place with its left edge aligned to the row text's left edge. Every other tinted, hovered or selected row (world rows, States lists, the arrived card, search, palette and download rows) keeps its text at least its inline padding inside the background.
  * Functions legend: marks and their names share one line directly under the desktop table, with equal gaps between visible items and no space reserved for the blank mark. The blank entry says no public text was found and this is not proof of absence. Whole items wrap on phones, retaining their pips; the caveat can wrap within its item. The head holds only the most-common line. How to open evidence belongs in How this is coded, with row order and the provisional list at its end.
@@ -486,7 +486,8 @@ abbr.g.val { text-decoration: none; }
 #tip.quote-tip { white-space: pre-line; }
 #tip.fn-tip { pointer-events: none; } /* a grid cell's popover has no link: the pointer passes through it to the next cell */
 #tip .fn-tip-card > * { margin: 0; }
-.fn-blank { display: block; min-height: var(--hit); } /* a blank cell's whole area shows its popover */
+.fn-unfound { display: block; min-height: var(--hit); } /* a blank cell's whole area shows its popover */
+.eu-role-word { text-decoration: underline dotted var(--muted); text-underline-offset: .2em; cursor: help; } /* a term's cue: the word opens the Office's popover */
 #tip .fn-tip-card > * + * { margin-top: var(--sp-2); }
 #tip .fn-tip-state { display: flex; align-items: center; gap: var(--sp-2); }
 #tip { font: var(--type-meta); position: fixed; z-index: 50; max-width: min(var(--tooltip-width), calc(100vw - var(--sp-7))); max-height: calc(100vh - var(--sp-7)); overflow: auto; background: var(--paper); color: var(--ink); border: var(--rule) solid var(--tip-edge); padding: var(--sp-2) var(--sp-3); border-radius: var(--r-sm); box-shadow: var(--shadow-tip); }
@@ -1777,7 +1778,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (!tip) { tip = document.createElement("div"); tip.id = "tip"; tip.setAttribute("role", "tooltip"); tip.hidden = true; document.body.appendChild(tip);
       tip.addEventListener("mouseenter", function () { clearTimeout(tipTimer); });
       tip.addEventListener("mouseleave", function (e) { if (!(e.relatedTarget && tipFor && tipFor.contains(e.relatedTarget))) hideTipSoon(); }); }
-    if (ab.matches(".fn-cell, .fn-blank") && !fnCellTip) return; // before the grid is drawn a cell has no popover
+    if (ab.matches(".fn-cell, .fn-unfound") && !fnCellTip) return; // before the grid is drawn a cell has no popover
     if (tipFor && tipFor !== ab) hideTip();
     clearTimeout(tipTimer); tipFor = ab; tipFromFocus = !!fromFocus; tipY = window.scrollY;
     // Citations (owner, 9 Dec 2026): one renderer for one source or several, the numbered list of titles with their running lines.
@@ -1786,7 +1787,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     tip.setAttribute("role", linkedTip(ab) ? "dialog" : "tooltip"); tip.removeAttribute("aria-label");
     if (linkedTip(ab)) { tip.setAttribute("aria-label", ab.getAttribute("aria-label") || ab.textContent); ab.setAttribute("aria-expanded", "true"); ab.setAttribute("aria-controls", "tip"); }
     tip.className = ab.matches('.quote-text') ? 'quote-tip' : '';
-    var cellCard = fnCellTip && ab.matches(".fn-cell, .fn-blank") && fnCellTip(ab);
+    var saved = ab.matches(".eu-role-word") && ab.nextElementSibling, cellCard = ab.matches(".fn-cell, .fn-unfound") ? fnCellTip(ab) : saved && saved.content ? saved.content.cloneNode(true) : null;
     if (cellCard) { tip.textContent = ""; tip.className = "fn-tip"; tip.appendChild(cellCard); }
     if (citeSources) {
       var list = el("ol", "tip-sources quiet-links"); list.setAttribute("role", "list");
@@ -1823,7 +1824,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var range = document.createRange(); range.selectNodeContents(box); var b = range.getBoundingClientRect();
     return { left: r.left, width: r.width, top: r.top, bottom: Math.max(r.bottom, b.bottom) };
   }
-  var TIPSEL = "abbr.g, [data-tip], [aria-description], .cite-group, .fn-cell, .fn-blank";
+  var TIPSEL = "abbr.g, [data-tip], [aria-description], .cite-group, .fn-cell, .fn-unfound, .eu-role-word";
   // A tip's text has one home: the description screen readers hear (aria-description), or data-tip where an element has none (an (i), a download, a status swatch, a map dot).
   // A world table status word names its definition in the Status definitions list (aria-describedby) in place of carrying it.
   function tipText(n) { var own = n.dataset.tip || n.getAttribute("aria-description"), ref = !own && /\bstatus-word\b/.test(n.className) && n.getAttribute("aria-describedby"), home = ref && document.getElementById(ref); return own || (home ? home.textContent : ""); }
@@ -3452,6 +3453,19 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     // A state's page gives an entry's date as its source does (owner, 15 Dec 2026); the long page's function detail keeps the month.
     return claimBlock(entry.claim, cite, null, day && (STATE_PAGES ? day : day.slice(0, 7)), { entrySource: source, noQuote: !!preview });
   }
+  // A function cell's popover card (owner, 16 Dec 2026, item 21), for the main page's grid and a state's EU comparison: the body and
+  // function, the mark and status word with its date, then the first entry (cite draws its source mark) or, where nothing was found,
+  // "No entry found" and the function's definition.
+  function fnTipCard(name, fn, row, cite) {
+    var box = el("div", "fn-tip-card"), head = el("p", "fn-tip-head"), state = el("p", "fn-tip-state"), found = fnCoded(row.value);
+    head.appendChild(el("strong", null, name)); head.appendChild(document.createTextNode(" \u00b7 " + fn.label)); box.appendChild(head);
+    state.appendChild(fnMark(row.value, true));
+    state.appendChild(document.createTextNode(found ? fnStatus(row).join(", ").replace(/^./, function (c) { return c.toUpperCase(); }) : FN_TIP_NONE)); box.appendChild(state);
+    if (!found) { box.appendChild(el("p", "fn-tip-definition", fn.definition)); return box; }
+    if (row.claim_ids.length) { var first = fnEntry(row.claim_ids[0], cite, true, true); /* the date stands once, in the line above */ first.classList.add("fn-tip-entry"); box.appendChild(first); }
+    return box;
+  }
+  var FN_TIP_NONE = "No entry found";
   // A function's entries under its name: every assigned text, the three newest reports of activity, and the earlier ones behind a counted fold.
   var FN_KIND = { mandate: "Given the task", activity: "Work reported" };
   function fnClaims(detail, row, cite) {
@@ -3725,7 +3739,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         var claims = el("div", "fn-phone-claims"); if (row.claim_ids.length) fnClaims(claims, row, cite);
         if (code === "model_testing") claims.appendChild(accessLine(i, m, cite)); // indented with the function's entries
         if (claims.childNodes.length) li.appendChild(claims);
-        if (grid) { li.className = "fn-row"; li.dataset.code = code; grid.add(li, roles[code].value); } else list.appendChild(li);
+        if (grid) { li.className = "fn-row"; li.dataset.code = code; grid.add(li, roles[code].value, euRoleCard(roles[code], vocab[code])); } else list.appendChild(li);
       });
       box.appendChild(el("h3", null, fnGroupName(group))); box.appendChild(grid ? grid.table : list);
     });
@@ -3753,13 +3767,23 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   var EU_ROLE = { head: "EU AI Office", both: ACTIVITY_WORDS.active, activity: ACTIVITY_WORDS.active, mandate: ACTIVITY_WORDS.assigned, not_found: "No role found", not_coded: "Not yet coded" };
   // The comparison as a real table (owner, 16 Dec 2026, item 1): the state's or institute's column and the Office's, heads in the
   // header row, the Office's role as the main page's function mark with its word (a mark is never colour alone).
+  // The Office's popover on a state's EU comparison (item 21). A state page is saved and runs without the data, so the card is drawn
+  // at build into a template beside the word, which the shared tip copies. Its entries cite the Office's own page's sources, not this
+  // page's list: the card names the source by title.
+  function euRoleCard(row, fn) {
+    var card = fnTipCard(EU_ROLE.head, fn, row, function () { return document.createTextNode(""); }), box = el("template");
+    if (fnCoded(row.value) && row.claim_ids.length) card.appendChild(el("p", "tip-sub", CLAIM_INDEX[row.claim_ids[0]].excerpts[0].source.title));
+    box.content.appendChild(card); return box;
+  }
   function euTable(nationalHead, eu) {
     var table = el("table", "eu-compare"), head = el("thead", "quiet-links") /* the column names are the table's items; its cells hold sentences (item 28) */, tr = el("tr"), body = el("tbody");
     var th = el("th", null, nationalHead), office = el("th"), link = el("a", null, EU_ROLE.head); // symmetric heads, two names (item 37)
     th.scope = "col"; office.scope = "col"; link.href = eu.page_path + "#does"; office.appendChild(link); // the Office's name leads to its page, where its role is sourced
     tr.appendChild(th); tr.appendChild(office); head.appendChild(tr); table.appendChild(head); table.appendChild(body);
-    return { table: table, add: function (left, value) { var row = el("tr"), cell = el("td"), role = el("td", "eu-role-v"); cell.appendChild(left);
-      if (value !== "not_coded") role.appendChild(fnMark(value, true)); role.appendChild(document.createTextNode(EU_ROLE[value])); row.appendChild(cell); row.appendChild(role); body.appendChild(row); return role; } };
+    return { table: table, add: function (left, value, card) { var row = el("tr"), cell = el("td"), role = el("td", "eu-role-v"); cell.appendChild(left);
+      if (value !== "not_coded") { role.appendChild(fnMark(value, true)); var word = el("span", "eu-role-word", EU_ROLE[value]); word.tabIndex = 0; role.appendChild(word); role.appendChild(card); } // the word opens the Office's popover, its card the template after it (item 21)
+      else role.appendChild(document.createTextNode(EU_ROLE[value]));
+      row.appendChild(cell); row.appendChild(role); body.appendChild(row); return role; } };
   }
   function stateCoverage(j, R, cite) {
     var m = R.m, coverage = j.function_coverage, vocab = m.vocabularies.function || {}, cells = {}; if (!coverage) return [];
@@ -3786,7 +3810,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         if (!cell.bodies.length) value.appendChild(el("div", null, STATE_WORDS.unnamed));
         if (cell.note) { var note = el("p", "small running-text", prose(cell.note)); note.appendChild(cite(fieldCitations(cell, ["note"]))); value.appendChild(note); }
         if (cell.searched) { var read = el("p", "small running-text", STATE_WORDS.read + prose(cell.searched)); read.appendChild(cite(fieldCitations(cell, ["searched"]))); value.appendChild(read); }
-        if (grid) { value.insertBefore(el("p", "eu-fn-name", vocab[code].label), value.firstChild); grid.add(value, roles[code].value); }
+        if (grid) { value.insertBefore(el("p", "eu-fn-name", vocab[code].label), value.firstChild); grid.add(value, roles[code].value, euRoleCard(roles[code], vocab[code])); }
         else stateRow(box, vocab[code].label, value);
       });
       nodes.push(el("h3", null, fnGroupName(group)), grid ? grid.table : box);
@@ -5281,8 +5305,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         provisional: "The list of functions is provisional.",
         view_grid: "All {count} functions", view_grouped: "By group",
         show: "{country}, {institute}: show functions", phone_not_found: FN_WORDS.not_found_help,
-        not_found_group: FN_WORDS.not_found_group, phone_not_coded: FN_WORDS.none_coded,
-        no_entry: "No entry found" // a cell's popover where no public text was found (item 21)
+        not_found_group: FN_WORDS.not_found_group, phone_not_coded: FN_WORDS.none_coded
       };
       var names = FN_NAMES, coded = fnCoded, mark = fnMark, groupName = fnGroupName; // one home with a state's page (fnStatus, fnEntry, fnClaims)
       var box = $("functions-table"), vocab = m.vocabularies.function || {};
@@ -5515,7 +5538,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
                   var button = el("button", "fn-cell"); button.type = "button"; button.appendChild(mark(row.value));
                   button.setAttribute("aria-expanded", "false"); button.setAttribute("aria-controls", "fn-detail-" + i.id);
                   button.setAttribute("aria-label", place + ", " + vocab[code].label + ": " + fnStatus(row).join(", ")); td.appendChild(button);
-                } else if (row.value === "not_found") { var empty = el("span", "fn-blank"); empty.appendChild(el("span", "vh", names[row.value])); td.appendChild(empty); } // blank, with a popover on hover and tap (item 21); the column head defines it for the keyboard
+                } else if (row.value === "not_found") { var empty = el("span", "fn-unfound"); empty.appendChild(el("span", "vh", names[row.value])); td.appendChild(empty); } // blank, with a popover on hover and tap (item 21); the column head defines it for the keyboard
                 else td.appendChild(el("span", "vh", names[row.value])); // only not_coded draws a dash via ::before
                 tr.appendChild(td);
               }); tr.appendChild(pad()); tbody.appendChild(tr);
@@ -5530,15 +5553,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
           // the state page lists with its source number in the card's order, or "No entry found" and the definition. A pointer passes
           // through it to the next cell; a click opens the full detail below the row.
           fnCellTip = function (button) {
-            var td = button.parentNode, i = I[td.parentNode.dataset.institute], code = td.dataset.code, row = rows[i.id][code], box = el("div", "fn-tip-card");
-            var head = el("p", "fn-tip-head"); head.appendChild(el("strong", null, displayName(i))); head.appendChild(document.createTextNode(" \u00b7 " + vocab[code].label)); box.appendChild(head);
-            var state = el("p", "fn-tip-state"); state.appendChild(mark(row.value, true));
-            if (row.value === "not_found") { state.appendChild(document.createTextNode(FN_COPY.no_entry)); box.appendChild(state); box.appendChild(el("p", "fn-tip-definition", vocab[code].definition)); return box; }
-            state.appendChild(document.createTextNode(capital(fnStatus(row).join(", ")))); box.appendChild(state);
-            var order = SOURCE_ORDERS[i.jurisdiction_id] || [];
-            function number(ids) { var n = ids.map(function (id) { return order.indexOf(id) + 1; }).filter(Boolean); return el("sup", "fn-tip-cite", n.join(",")); }
-            if (row.claim_ids.length) { var first = fnEntry(row.claim_ids[0], number, true, true); /* the date stands once, in the line above */ first.classList.add("fn-tip-entry"); box.appendChild(first); }
-            return box;
+            var td = button.parentNode, i = I[td.parentNode.dataset.institute], code = td.dataset.code, order = SOURCE_ORDERS[i.jurisdiction_id] || [];
+            return fnTipCard(displayName(i), vocab[code], rows[i.id][code], function (ids) { return el("sup", "fn-tip-cite", ids.map(function (id) { return order.indexOf(id) + 1; }).filter(Boolean).join(",")); });
           };
         }
         if (!table) return;
