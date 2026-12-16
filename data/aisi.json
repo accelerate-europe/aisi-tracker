@@ -4419,42 +4419,12 @@
           },
           {
             "code": "incident_response",
-            "bodies": [
-              {
-                "body_id": "related_bodies-2b7055290e825b10b32885aee6de84cd",
-                "name": "Post- och telestyrelsen (PTS)",
-                "name_en": "Post and Telecom Authority (PTS)",
-                "short": "PTS",
-                "basis": "mandate",
-                "id": "bodies-bcb47230ed364ab0a7a95f9981f83bf8"
-              },
-              {
-                "body_id": "related_bodies-0c4e1d192eed5889ac6754fb687f2f13",
-                "name": "Integritetsskyddsmyndigheten",
-                "name_en": "Swedish Authority for Privacy Protection",
-                "short": "IMY",
-                "basis": "mandate",
-                "id": "bodies-260820c394804aff95ca5baa9c5ff1a5"
-              },
-              {
-                "body_id": "related_bodies-be4221270d60586697df38052cd5204e",
-                "name": "Finansinspektionen",
-                "name_en": "Financial Supervisory Authority",
-                "basis": "mandate",
-                "id": "bodies-cf21cbc85f184acf8052c5dcd6fe785f"
-              },
-              {
-                "body_id": "related_bodies-edce05d619da55c7ad8d443e15e67b2c",
-                "name": "Läkemedelsverket",
-                "name_en": "Medical Products Agency",
-                "basis": "mandate",
-                "id": "bodies-50b5954ad0c94d77911f9977f11a58ba"
-              }
-            ],
-            "note": "Market surveillance authorities receive serious-incident reports (AI Act, art. 73), and the government's assignment of these roles runs until 31 December 2026.",
+            "bodies": [],
+            "note": "PTS, IMY, Finansinspektionen and Läkemedelsverket receive serious-incident reports as market surveillance authorities (AI Act, art. 73), under a government assignment that runs until 31 December 2026.",
             "source_ids": [
               "se-government-ai-authorities-decision-2026"
-            ]
+            ],
+            "searched": "The government's decision designating the AI Act's authorities; the agencies' AI pages; searches for national AI incident reporting."
           },
           {
             "code": "certification",
@@ -35752,7 +35722,7 @@
         {
           "id": "claims-58fa4048634e4f0ea30cee90e66f4b9b",
           "kind": "function",
-          "code": "model_testing",
+          "code": "evaluation_methods",
           "basis": "activity",
           "text": "Its Red Team tested whether the way synthetic attacks are generated affects monitor evaluations, and found that the same monitor missed 0.2% to 23% of successful attacks depending on the attack policy.",
           "source_ids": [
@@ -35787,16 +35757,6 @@
           "text": "It told the Prime Minister that using AI in AI research will highly likely speed up progress substantially in 2027, with significant uncertainty on the size of the effect.",
           "source_ids": [
             "gb-pm-letter-2026"
-          ]
-        },
-        {
-          "id": "claims-14075f6a73af47d9b7dccd2ff031a38e",
-          "kind": "function",
-          "code": "standards_guidance",
-          "basis": "mandate",
-          "text": "It is to publish details of new international standards for discussion before the next G20 meeting.",
-          "source_ids": [
-            "gb-no10-burnham-2026"
           ]
         },
         {
@@ -39116,7 +39076,7 @@
         {
           "id": "claims-73ee56ac3a9f48dba6b8f261ec59e75d",
           "kind": "function",
-          "code": "regulatory_support",
+          "code": "regulatory_enforcement",
           "basis": "activity",
           "text": "The Commission's answer says the AI Office has held numerous technical meetings with Anthropic to support implementation of the Code.",
           "source_ids": [
@@ -92627,22 +92587,6 @@
               {
                 "code": "incident_response"
               },
-              "bodies",
-              {
-                "id": "bodies-bcb47230ed364ab0a7a95f9981f83bf8"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "SE"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
               "note"
             ]
           ],
@@ -92689,22 +92633,6 @@
               {
                 "code": "incident_response"
               },
-              "bodies",
-              {
-                "id": "bodies-260820c394804aff95ca5baa9c5ff1a5"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "SE"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
               "note"
             ]
           ],
@@ -92738,22 +92666,6 @@
               "bodies",
               {
                 "id": "bodies-5f528f8610eb4b08bd6144642b427567"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "SE"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "bodies",
-              {
-                "id": "bodies-cf21cbc85f184acf8052c5dcd6fe785f"
               },
               "name"
             ],
@@ -92841,22 +92753,6 @@
               "bodies",
               {
                 "id": "bodies-2efd8f5db1014250af3dd2cab09df219"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "SE"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "bodies",
-              {
-                "id": "bodies-50b5954ad0c94d77911f9977f11a58ba"
               },
               "name"
             ],
@@ -143968,23 +143864,6 @@
       "language": "en",
       "origin": "GB",
       "excerpts": [
-        {
-          "text": "Before the next G20 meeting in Miami, the AI Security Institute will publish details on new international standards for discussion.",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "claims",
-              {
-                "id": "claims-14075f6a73af47d9b7dccd2ff031a38e"
-              },
-              "text"
-            ]
-          ],
-          "accessed": "2026-11-30"
-        },
         {
           "text": "The Prime Minister has asked the AI Security Institute to publish a letter this afternoon, which briefed him on the growing risks.",
           "supports": [
