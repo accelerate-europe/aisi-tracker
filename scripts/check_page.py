@@ -6605,25 +6605,28 @@ ANCHOR_ALIASES = {"map-h": "map", "test-h": "testing", "setup-h": "set-up", "fun
                   "world-h": "world", "data-h": "data", "method-h": "method", "definition-full": "definition"}
 
 
-# One reading width (owner, 16 Dec 2026, item 15): every line of running text in a state page's sections ends within
-# --text-width of its block's start edge, the width resolved in that block's own type; tables, chip rows and the section
-# row are the exceptions the principle names; the EU comparison table holds running text, so its cells are measured. Lines are measured from the text itself, so a block wider than the
-# measure fails only where a line actually runs long.
+# One right edge (owner, 16 Dec 2026, items 15 and 15c): every text container in a state page's sections, a block-level box
+# in normal flow that lays out lines of its own (rows, paragraphs, notes, partner lines, list items, headings), ends at the one edge, the
+# section's start plus --text-edge (the measure resolved once in the section's body type); lines inside may end ragged.
+# Flex and grid items are parts of a row and fold toggles are controls, not containers; the section row, tables and chip
+# rows are the exceptions.
 STATE_READING_WIDTH_JS = """() => {
-  const out = [], probe = document.createElement('span');
-  probe.style.cssText = 'position:absolute;visibility:hidden;width:var(--text-width)';
-  const limitOf = new Map();
-  const block = n => { let e = n.parentElement; while (e && getComputedStyle(e).display.startsWith('inline')) e = e.parentElement; return e; };
-  const walker = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT);
-  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-    if (!n.textContent.trim()) continue;
-    const host = n.parentElement;
-    if (!host.closest('.state-section') || host.closest('table:not(.eu-compare), .partner-chips, nav.state-nav, nav, .vh, [hidden]')) continue;
-    const b = block(n); if (!b) continue;
-    if (!limitOf.has(b)) { b.appendChild(probe); limitOf.set(b, probe.getBoundingClientRect().width); probe.remove(); }
-    const start = b.getBoundingClientRect().left + parseFloat(getComputedStyle(b).paddingLeft), range = document.createRange(); range.selectNodeContents(n);
-    for (const r of range.getClientRects()) {
-      if (r.width && r.right - start > limitOf.get(b) + 2) { out.push(b.tagName + '.' + b.className + ' ' + (b.closest('section')?.id || '?') + ': "' + n.textContent.trim().slice(0, 50) + '" runs ' + Math.round(r.right - start) + 'px, past ' + Math.round(limitOf.get(b))); break; }
+  const out = [], flow = new Set(['block', 'list-item', 'flow-root']);
+  for (const section of document.querySelectorAll('main .state-section')) {
+    const cs = getComputedStyle(section), edge = section.getBoundingClientRect().left + parseFloat(cs.paddingLeft) + parseFloat(cs.getPropertyValue('--text-edge'));
+    if (!isFinite(edge)) { out.push((section.id || '?') + ': no resolved --text-edge'); continue; }
+    for (const box of section.querySelectorAll('*')) {
+      if (box.closest('table, .partner-chips, nav, .vh, [hidden]') || box.closest('.state-section > h2')) continue;
+      if (!box.getClientRects().length) continue;
+      if (!box.matches('.row > .v')) {  // a label and value row's value cell is always measured: it holds the row's text, whatever its markup
+        const style = getComputedStyle(box), parent = box.parentElement && getComputedStyle(box.parentElement);
+        if (!['block', 'list-item', 'flex', 'grid', 'flow-root'].includes(style.display) || !parent || !flow.has(parent.display) || ['absolute', 'fixed'].includes(style.position) || style.float !== 'none') continue;
+        if (box.matches('summary')) continue;  // a fold's toggle is a control sized to its label
+        const lines = [...box.childNodes].some(n => n.nodeType === Node.TEXT_NODE ? n.textContent.trim() : n.nodeType === Node.ELEMENT_NODE && getComputedStyle(n).display.startsWith('inline') && n.textContent.trim());
+        if (!lines) continue;  // a wrapper of other blocks, not a box that lays out lines
+      }
+      const right = box.getBoundingClientRect().right;  // the box itself: a right margin that shortens it is a fault
+      if (Math.abs(right - edge) > 2) out.push(box.tagName + '.' + [...box.classList].join('.') + ' ' + (section.id || '?') + ': "' + box.textContent.trim().slice(0, 40) + '" ends at ' + Math.round(right) + 'px, the edge is ' + Math.round(edge) + 'px');
     }
   }
   return out;
@@ -6631,7 +6634,7 @@ STATE_READING_WIDTH_JS = """() => {
 
 
 def check_state_reading_width(browser, base_url: str, data: dict) -> list[str]:
-    """Principle Width system, on the state pages: running text keeps one reading width at 1440 and 1000px, folds open."""
+    """Principle Width system, on the state pages: every text container ends at one right edge at 1440 and 1000px, folds open."""
     errors: list[str] = []
     for width in (1440, 1000):
         page = browser.new_page(viewport={"width": width, "height": 900})

@@ -47,8 +47,13 @@ STATE_SAMPLE = ("GB", "DE", "PL", "GH")
 
 STATE_STYLE = """
 /* This block is the state pages' only own style. */
-.state-section :is(p, li, h3, blockquote, .original, .small, .development-label, .quote-text, .body-name, .fn-row, .row > .v) { max-width: var(--text-width); }
-.state-section :is(.row > .v, li):has(> .partner-chips) { max-width: none; }
+/* One right edge (owner, 16 Dec 2026, item 15c): the reading measure is resolved once, in the section's body type, and caps the
+   section's blocks; everything inside fills them, so a label and value row, a paragraph, a small note, a list and a heading all
+   end at the same edge, with ragged lines inside. The exceptions: the section row, the EU comparison tables and chip rows. */
+@property --text-edge { syntax: "<length>"; inherits: true; initial-value: 0px; }
+.state-section { --text-edge: var(--text-width); }
+.state-section :is(p, li, h3, blockquote, .original, .small, .running-text, .development-label, .quote-text, .body-name, .fn-row, .partner-lines, .publication-rule), .state-section .row > .v { max-width: none; }
+.state-section > :not(h2, .state-part), .state-part > :not(table, .partner-chips, .state-functions:has(table.eu-compare)), .state-functions:has(table.eu-compare) > :not(table) { max-width: var(--text-edge); } /* after the fill rule, which it outranks or ties */
 /* The EU comparison (owner, 16 Dec 2026, item 1): a real two-column table, fixed 60/40, at every width; the Office's role carries
    the main page's function mark before its word. */
 table.eu-compare { table-layout: fixed; margin-bottom: var(--sp-5); }
@@ -93,12 +98,11 @@ table.eu-compare .fn-mark { margin-inline-end: var(--sp-1); vertical-align: base
 .state-page .setup-steps p, .state-page .partner-line p { margin: 0; }
 .state-page .framework-lines { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-3); }
 .state-page .framework-lines p, .state-page .publication-rule { margin: 0; }
-.state-page .publication-rule { max-width: var(--text-width); margin-bottom: var(--sp-4); }
+.state-page .publication-rule { margin-bottom: var(--sp-4); }
 .state-page .framework-bodies { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-2); }
 .state-page .partner-chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
 .state-page .partner-chip { max-width: 100%; height: auto; white-space: normal; text-align: start; font: var(--type-body); }
 .state-page .partner-chip[aria-expanded="true"] { background: var(--selected-fill); box-shadow: inset 0 calc(-1 * var(--rule-strong)) var(--ink); }
-.state-page .partner-lines { max-width: var(--text-width); }
 .state-page .partner-line { display: flex; flex-direction: column; gap: var(--sp-1); }
 .state-page .partner-line + .partner-line { margin-top: var(--sp-3); }
 .state-page .partner-name { font-weight: var(--weight-emphasis); }
@@ -125,7 +129,7 @@ table.eu-compare .fn-mark { margin-inline-end: var(--sp-1); vertical-align: base
 .state-page .state-section { display: block; border-top: var(--rule) solid var(--line); padding-top: var(--sp-5); margin: var(--sp-6) 0 0; scroll-margin-top: calc(var(--secnav-height) + var(--state-nav-h, var(--groupnav-height)) + var(--sp-2)); }
 .state-page .state-nav + .state-section { border-top: 0; margin-top: 0; padding-top: var(--sp-2); }
 .state-page .state-section > h2 { font: var(--type-label); font-size: clamp(1.25rem, 1rem + .8vw, 1.5rem); margin: 0 0 var(--sp-4); }
-.state-page :is(.state-rest, .state-bodies, .state-why, .state-sources, .cite) { max-width: var(--content-width); }
+.state-page :is(.state-rest, .state-bodies, .state-why, .state-sources, .cite) { max-width: var(--text-edge); } /* cards and lists end at the one edge too (item 15c) */
 .state-page .state-sources > ol { margin-top: 0; }
 .state-page .state-sources > details { margin-top: var(--sp-3); }
 .state-page .state-checkline { color: var(--muted); margin: var(--sp-2) 0 0; }
