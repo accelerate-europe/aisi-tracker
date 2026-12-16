@@ -95,7 +95,7 @@ def test_quote_label_names_plain_languages_once():
     data = bound_data()
     data["sources"][0]["language"] = "nb"
     data["sources"].append({"id": "fr", "language": "fr"})
-    data["sources"][0]["excerpts"][0]["anchors"].append({"kind": "membership", "text": "x", "gloss": "y", "source_id": "fr"})
+    data["sources"][0]["excerpts"][0]["anchors"].append({"kind": "heading", "text": "x", "gloss": "y", "source_id": "fr"})
     labels = page_call(f"(CLAIM_INDEX = claimIndex({json.dumps(data)}), [quoteLabel('fact'), quoteLabel('development')])")
     assert labels == ["Quote, translated from Norwegian and French", "Quote"]
 
@@ -237,12 +237,12 @@ def test_other_copy_anchor_shows_its_source_title_language_and_original():
     data = bound_data()
     named = {"id": "unit-source", "title": "Unit <membership>", "language": "fr"}
     data["sources"].append(named)
-    anchor = {"kind": "membership", "text": "Le laboratoire appartient à l'institut.", "gloss": "The lab belongs to the institute.", "source_id": named["id"]}
+    anchor = {"kind": "provision", "text": "Le laboratoire appartient à l'institut.", "gloss": "The lab belongs to the institute.", "source_id": named["id"]}
     data["sources"][0]["excerpts"][0]["anchors"].append(anchor)
     body = page_call(f"(CLAIM_INDEX = claimIndex({json.dumps(data)}), claimQuoteBody('fact'))")
-    line, = [n for n in body["children"][0]["children"] if "quote-anchor" in n.get("className", "").split() and texts(n).startswith("Context in the source:")]
+    line, = [n for n in body["children"][0]["children"] if "quote-anchor" in n.get("className", "").split() and texts(n).startswith("In the provision")]
     # the quote, its muted original (a block), then the copy's title on its own line
-    assert texts(line) == "Context in the source: \u201cThe lab belongs to the institute.\u201d\u201c" + anchor["text"] + "\u201dFrench(Unit <membership>)"
+    assert texts(line) == "In the provision \u201cThe lab belongs to the institute.\u201d\u201c" + anchor["text"] + "\u201dFrench(Unit <membership>)"
     assert line["children"][-1]["className"] == "anchor-copy"
     quote, original, tag = line["children"][1]["children"]
     assert texts(tag) == "French"
@@ -256,10 +256,10 @@ def test_other_copy_anchor_title_shows_english_then_the_original_muted():
     data = bound_data()
     named = {"id": "unit-source", "title": "Unité <membership>", "title_en": "Unit <membership>", "language": "fr"}
     data["sources"].append(named)
-    anchor = {"kind": "membership", "text": "Le laboratoire appartient à l'institut.", "gloss": "The lab belongs to the institute.", "source_id": named["id"]}
+    anchor = {"kind": "provision", "text": "Le laboratoire appartient à l'institut.", "gloss": "The lab belongs to the institute.", "source_id": named["id"]}
     data["sources"][0]["excerpts"][0]["anchors"].append(anchor)
     body = page_call(f"(CLAIM_INDEX = claimIndex({json.dumps(data)}), claimQuoteBody('fact'))")
-    line, = [n for n in body["children"][0]["children"] if "quote-anchor" in n.get("className", "").split() and texts(n).startswith("Context in the source:")]
+    line, = [n for n in body["children"][0]["children"] if "quote-anchor" in n.get("className", "").split() and texts(n).startswith("In the provision")]
     assert texts(line).endswith("(Unit <membership> Unité <membership>)")
     copy = line["children"][-1]  # after the quote's muted original, the copy's title takes its own line
     assert copy["className"] == "anchor-copy" and texts(copy) == "(Unit <membership> Unité <membership>)"
@@ -291,3 +291,16 @@ def test_a_development_without_a_closest_body_is_the_finding():
     shown = texts(card)
     assert "No qualifying institute" not in shown
     assert shown.count("the government adopted the strategy") == 1 and "s1" in shown
+
+
+@pytest.mark.parametrize("kind", ("definition", "membership"))
+def test_context_anchors_stay_out_of_the_reader_view(kind):
+    """Owner, 16 Dec 2026 (item 35): "Context in the source" lines leave the page; the data keeps them for verification."""
+    data = bound_data()
+    data["sources"].append({"id": "fr", "language": "fr"})
+    data["sources"][0]["language"] = "en"
+    data["sources"][0]["excerpts"][0].pop("gloss", None)
+    data["sources"][0]["excerpts"][0]["anchors"] = [{"kind": kind, "text": "x", "gloss": "y", "source_id": "fr"}]
+    body = page_call(f"(CLAIM_INDEX = claimIndex({json.dumps(data)}), claimQuoteBody('fact'))")
+    assert not [n for n in body["children"][0]["children"] if "quote-anchor" in n.get("className", "").split()]
+    assert page_call(f"(CLAIM_INDEX = claimIndex({json.dumps(data)}), quoteLabel('fact'))") == "Quote"

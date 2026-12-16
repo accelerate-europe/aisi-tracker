@@ -1200,9 +1200,12 @@ def test_quote_translation_rejects_sentence_markers_or_an_original_in_summary_te
 def test_quote_label_names_each_plain_language_once():
     data = {"jurisdictions": [{"id": "XX", "claims": [{"id": "c", "kind": "fact", "text": "t"}]}],
             "sources": [{"id": "a", "language": "nn", "excerpts": [{"text": "x", "gloss": "y", "supports": ["/jurisdictions/0/claims/0/text"],
-                                                                   "anchors": [{"text": "z", "gloss": "w"}, {"text": "u", "gloss": "v", "source_id": "b"}]}]},
+                                                                   "anchors": [{"kind": "heading", "text": "z", "gloss": "w"}, {"kind": "provision", "text": "u", "gloss": "v", "source_id": "b"}]}]},
                         {"id": "b", "language": "fr"}]}
     assert check_page.expected_quote_label(data, "c") == "Quote, translated from Norwegian and French"
+    data["sources"][0]["excerpts"][0]["anchors"][1]["kind"] = "membership"  # a context anchor is not shown, so not named (item 35)
+    assert check_page.expected_quote_label(data, "c") == "Quote, translated from Norwegian"
+    data["sources"][0]["excerpts"][0]["anchors"][1]["kind"] = "provision"
     data["sources"][0]["excerpts"][0] = {"text": "x", "supports": ["/jurisdictions/0/claims/0/text"]}
     assert check_page.expected_quote_label(data, "c") == "Quote"
 

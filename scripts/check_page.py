@@ -12402,8 +12402,9 @@ def expected_quote_label(data: dict, claim_id: str) -> str:
     every translated excerpt and anchor it holds (principle: Claims; plain names as in summaries.LANGUAGE_NAMES)."""
     from summaries import LANGUAGE_NAMES
     sources, names = {s["id"]: s for s in data.get("sources", [])}, []
-    for s, _, e in claim_bindings(data, claim_id):
-        for span in [e, *e.get("anchors", [])]:
+    for s, index, e in claim_bindings(data, claim_id):
+        lead = data.get("dataset", {}).get("display", {}).get("lead_ins", {}).get(s["id"], {}).get(str(index))
+        for span in [e, *(a for n, a in enumerate(e.get("anchors", [])) if n == lead or a.get("kind") in SHOWN_ANCHOR_KINDS)]:
             lang = span.get("language") or (sources.get(span.get("source_id"), s).get("language") if span.get("source_id") else s.get("language"))
             name = span.get("gloss") and LANGUAGE_NAMES.get(lang, lang or "an unknown language")
             if name and name not in names:
@@ -12539,7 +12540,7 @@ def check_claim_cards(html: str, data: dict) -> list[str]:
 def claim_quote_fixture(data: dict) -> tuple[dict, list[str]]:
     """A migrated card, even before a data migration reaches this branch (status cards carry no claims since item 39).
 
-    Synthetic quotes cover two anchors, mixed translations, all development leaves, a retained expired lead,
+    Synthetic quotes cover two anchor lines and a hidden context anchor (item 35), mixed translations, all development leaves, a retained expired lead,
     a closest body's different display name, authority roles, other bodies and a marked expired role.
     """
     fixture = copy.deepcopy(data)
@@ -12559,7 +12560,7 @@ def claim_quote_fixture(data: dict) -> tuple[dict, list[str]]:
         pointer = f"/jurisdictions/{ri}/claims/{len(record['claims']) - 1}"
         source["excerpts"].append({"text": "Das Institut prüft Modelle.", "gloss": "The institute tests models.", "supports": [pointer + "/text"], "reread": state,
                                    "anchors": [{"kind": "heading", "text": "Aufgaben", "gloss": "Tasks"}, {"kind": "definition", "text": "The Institute"},
-                                               {"kind": "membership", "text": "Le laboratoire fait partie de l'institut.", "gloss": "The lab is part of the institute.", "source_id": anchor_source["id"]}]})
+                                               {"kind": "provision", "text": "Le laboratoire fait partie de l'institut.", "gloss": "The lab is part of the institute.", "source_id": anchor_source["id"]}]})
         if kind == "development":
             source["excerpts"].append({"text": "The government adopted the instrument on 1 September 2026.",
                                        "supports": [pointer + "/act", pointer + "/date"], "reread": state,
@@ -13810,14 +13811,21 @@ def function_values(institutes: list[dict], codes) -> dict:
     return result
 
 
+# Anchor lines the reader sees: a heading or a provision. Definition and membership anchors ("Context in the source") stay in
+# the data and downloads for verification only (owner, 16 Dec 2026, item 35).
+SHOWN_ANCHOR_KINDS = ("heading", "provision")
+
+
 def quoted_spans(data: dict, source: dict, index: int, excerpt: dict) -> tuple[list[dict], list[dict]]:
     """The spans a bound excerpt's quote block shows, quote first, and its anchor lines: a quote cut from a list reads
-    "lead-in […] item", the original likewise, and its lead-in is no anchor line (display.lead_ins, owner, 16 Dec 2026)."""
+    "lead-in […] item", the original likewise, and its lead-in is no anchor line (display.lead_ins, owner, 16 Dec 2026);
+    only heading and provision anchors are lines (item 35)."""
     anchors = excerpt.get("anchors", [])
     lead = data.get("dataset", {}).get("display", {}).get("lead_ins", {}).get(source["id"], {}).get(str(index))
     if lead is None:
-        return [excerpt, *anchors], anchors
-    head, rest = anchors[lead], [a for n, a in enumerate(anchors) if n != lead]
+        shown = [a for a in anchors if a.get("kind") in SHOWN_ANCHOR_KINDS]
+        return [excerpt, *shown], shown
+    head, rest = anchors[lead], [a for n, a in enumerate(anchors) if n != lead and a.get("kind") in SHOWN_ANCHOR_KINDS]
     joined = {"text": head["text"] + " […] " + excerpt["text"]} | ({"gloss": head["gloss"] + " […] " + excerpt["gloss"]} if head.get("gloss") else {})
     return [joined, *rest], rest
 
@@ -14253,7 +14261,8 @@ const checkClaims = async (detail, cell, key) => {
     const {fold, summary} = checkEntry(item, q, key, false, panelOrder);
     need(!detail.querySelector('.fn-basis, .fn-task'), key + ': replaced assignment/activity labels or task line remain');
     const name = summary?.getAttribute('aria-label') || '';
-    const glossed = [q.excerpt, ...(q.excerpt.anchors || [])].some(span => span.gloss);
+    const joined = ((data.dataset.display || {}).lead_ins?.[q.source.id] || {})[String(q.index)]; // a joined lead-in counts; context anchors do not (item 35)
+    const glossed = [q.excerpt, ...(q.excerpt.anchors || []).filter((a, n) => n === joined || ['heading', 'provision'].includes(a.kind))].some(span => span.gloss);
     need(glossed ? name.startsWith('Quote, translated from ') && !/Bokmål|Nynorsk/.test(name) : name === 'Quote', key + ': the quote control is not named "Quote", with the translation once, in a plain language name');
     if (!fold) continue;
     await new Promise(resolve => { fold.addEventListener('toggle', resolve, {once:true}); fold.querySelector('summary').click(); });
@@ -14272,7 +14281,7 @@ const checkClaims = async (detail, cell, key) => {
     need(said.gloss ? shownOriginal === said.text : shownOriginal === null, key + ': original differs');
     need(!item.querySelector('.translation'), key + ': a translation marker follows a quote');
     const anchors = [...(block?.querySelectorAll('.quote-anchor') || [])];
-    const lines = (q.excerpt.anchors || []).filter((_, n) => n !== lead);
+    const lines = (q.excerpt.anchors || []).filter((a, n) => n !== lead && ['heading', 'provision'].includes(a.kind)); // SHOWN_ANCHOR_KINDS
     need(anchors.length === lines.length, key + ': anchor count differs');
     lines.forEach((anchor, n) => {
       const quote = anchors[n]?.querySelector('.quote-text');
