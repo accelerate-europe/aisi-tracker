@@ -9973,14 +9973,33 @@
         ],
         "governance_note": "The retrieved law allocates AI Act supervision, notification and coordination roles. The separate Kodiko table of contents is not relied upon as substantive legal text.",
         "why_none": "We found no Greek body tasked with testing advanced AI models. What we did find: a 2026 law implementing the EU AI Act, in force since its publication on 20 July 2026, which makes the Data Protection Authority the single point of contact and sets up an AI coordination centre at the telecoms and post regulator.",
-        "log": []
+        "log": [],
+        "passes": [
+          {
+            "date": "2026-12-16",
+            "languages": [
+              "el",
+              "en"
+            ],
+            "places": [
+              "the Government Gazette",
+              "the government's, ministries' and authorities' sites",
+              "web search"
+            ],
+            "fields": [
+              "functions"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "gr-kodiko-law-5321",
         "gr-law5321-2026-authorities",
         "gr-ey-law-5321",
         "ai-act-tracker",
-        "gr-r4-ai-blueprint-2024"
+        "gr-r4-ai-blueprint-2024",
+        "gr-ssaidg-ai-page",
+        "gr-pm-decision-y4-2024-ai-committee"
       ],
       "region": {
         "id": "150",
@@ -10065,7 +10084,177 @@
             "gr-law5321-2026-authorities"
           ]
         }
-      ]
+      ],
+      "function_coverage": {
+        "date": "2026-12-16",
+        "cells": [
+          {
+            "code": "model_testing",
+            "bodies": [],
+            "searched": "Law 5321/2026 on the AI Act, under which market surveillance authorities monitor providers' testing in real-world conditions; the Advisory Committee's Blueprint of November 2024, a proposal; searches for national AI model testing, of which none was found.",
+            "source_ids": []
+          },
+          {
+            "code": "evaluation_methods",
+            "bodies": [],
+            "searched": "Law 5321/2026; the Special Secretariat for AI and Data Governance's remit; searches for national AI test methods or benchmarks, including the IRISE institute announced at NCSR Demokritos in October 2026, of which none assigned to or published by a national body was found.",
+            "source_ids": []
+          },
+          {
+            "code": "research",
+            "bodies": [],
+            "searched": "The Special Secretariat for AI and Data Governance's remit; searches for national AI risk research, including the IRISE institute announced at NCSR Demokritos in October 2026, of which neither a government text assigning the task nor a report of such research by a national body was found.",
+            "source_ids": []
+          },
+          {
+            "code": "standards_guidance",
+            "bodies": [
+              {
+                "id": "bodies-92118cd7f53c41cb99c6136c353d7d52",
+                "body_id": "related_bodies-2a370f5ee5335a2aa31850984ddfa244",
+                "name": "EETT AI Coordination and Expertise Centre",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "gr-law5321-2026-authorities"
+            ]
+          },
+          {
+            "code": "regulatory_enforcement",
+            "bodies": [
+              {
+                "id": "bodies-bbb9ae5b2155411f89b5c92b78ff65eb",
+                "body_id": "related_bodies-851be243ec5957c69be5f448ac4026cb",
+                "claim_id": "claims-849f3e3340a547c4a87e069cf04a1d7a",
+                "name": "Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα (HDPA)",
+                "basis": "mandate",
+                "name_en": "Hellenic Data Protection Authority (HDPA)"
+              }
+            ],
+            "source_ids": [
+              "gr-law5321-2026-authorities"
+            ]
+          },
+          {
+            "code": "regulatory_support",
+            "bodies": [
+              {
+                "id": "bodies-4ea4d50f480d4497b2a4ef1f670a98e7",
+                "body_id": "related_bodies-2a370f5ee5335a2aa31850984ddfa244",
+                "claim_id": "claims-a364e2d5dc35478ba71490ca6f1bf20d",
+                "name": "EETT AI Coordination and Expertise Centre",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-e3eb513b629e4e089523bebed84456ab",
+                "body_id": "related_bodies-80d6cf3c0de758a8929addc5fe775650",
+                "name": "Εθνική Επιτροπή Τηλεπικοινωνιών και Ταχυδρομείων (EETT)",
+                "name_en": "Hellenic Telecommunications and Post Commission",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "gr-law5321-2026-authorities"
+            ]
+          },
+          {
+            "code": "risk_monitoring",
+            "bodies": [
+              {
+                "id": "bodies-434ee9bcd1ab4dbd828cc3fa25f19b5f",
+                "name": "Συμβουλευτική Επιτροπή για την Τεχνητή Νοημοσύνη",
+                "name_en": "Advisory Committee on Artificial Intelligence to the Prime Minister",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "gr-pm-decision-y4-2024-ai-committee"
+            ]
+          },
+          {
+            "code": "foresight",
+            "bodies": [],
+            "searched": "The Advisory Committee's founding decision, which tasks it with exploring the prospects of AI and is named under risk monitoring; searches for national AI forecasts, scenarios or early-warning indicators, of which no task or series by a national body was found.",
+            "source_ids": []
+          },
+          {
+            "code": "policy_advice",
+            "bodies": [
+              {
+                "id": "bodies-a7c5c570d1e1424f848a8dc03180ee2c",
+                "name": "Ειδική Γραμματεία Τεχνητής Νοημοσύνης και Διακυβέρνησης Δεδομένων",
+                "name_en": "Special Secretariat for AI and Data Governance",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-7425504790774aa29bdd3c7c08019b69",
+                "name": "Συμβουλευτική Επιτροπή για την Τεχνητή Νοημοσύνη",
+                "name_en": "Advisory Committee on Artificial Intelligence to the Prime Minister",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "gr-ssaidg-ai-page",
+              "gr-pm-decision-y4-2024-ai-committee"
+            ]
+          },
+          {
+            "code": "incident_response",
+            "bodies": [
+              {
+                "id": "bodies-72f198a98c574e98994cf574435bd02c",
+                "body_id": "related_bodies-851be243ec5957c69be5f448ac4026cb",
+                "name": "Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα (HDPA)",
+                "name_en": "Hellenic Data Protection Authority (HDPA)",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "gr-law5321-2026-authorities"
+            ]
+          },
+          {
+            "code": "certification",
+            "bodies": [
+              {
+                "id": "bodies-f2a8f1c7de1543f38c633134f855d246",
+                "body_id": "related_bodies-851be243ec5957c69be5f448ac4026cb",
+                "name": "Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα (HDPA)",
+                "name_en": "Hellenic Data Protection Authority (HDPA)",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "gr-law5321-2026-authorities"
+            ]
+          },
+          {
+            "code": "sandbox",
+            "bodies": [
+              {
+                "id": "bodies-36cf15be3f5047ed8755baf6d6997be4",
+                "body_id": "related_bodies-80d6cf3c0de758a8929addc5fe775650",
+                "claim_id": "claims-937754dac58c41fd8be1c81a4d10b256",
+                "name": "Εθνική Επιτροπή Τηλεπικοινωνιών και Ταχυδρομείων (EETT)",
+                "basis": "mandate",
+                "name_en": "Hellenic Telecommunications and Post Commission"
+              },
+              {
+                "id": "bodies-c90fcb96ff244af7a4d2a0603b932faf",
+                "body_id": "related_bodies-851be243ec5957c69be5f448ac4026cb",
+                "claim_id": "claims-c335cfa549414f77a520b2b7e86ac20f",
+                "name": "Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα (HDPA)",
+                "basis": "mandate",
+                "name_en": "Hellenic Data Protection Authority (HDPA)"
+              }
+            ],
+            "source_ids": [
+              "gr-law5321-2026-authorities"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "HR",
@@ -93231,6 +93420,22 @@
                 "id": "claims-849f3e3340a547c4a87e069cf04a1d7a"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "GR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-72f198a98c574e98994cf574435bd02c"
+              },
+              "name"
             ]
           ],
           "gloss": "(a) AI systems falling under the prohibited practices of Article 5 of the AI Act, (b) the high-risk AI systems referred to in Annex III of the AI Act and (c) AI systems subject to transparency obligations under Article 50",
@@ -93274,6 +93479,22 @@
                 "id": "related_bodies-80d6cf3c0de758a8929addc5fe775650"
               },
               "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "GR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-e3eb513b629e4e089523bebed84456ab"
+              },
+              "name"
             ]
           ],
           "gloss": "The National Telecommunications and Post Commission (hereinafter: EETT) is designated as notifying authority, in accordance with paragraph 1 of Article 28 of the AI Regulation",
@@ -93315,6 +93536,66 @@
             ]
           ],
           "accessed": "2026-12-15"
+        },
+        {
+          "text": "πληροφόρηση και καθοδήγηση σχετικά με την εφαρμογή του Κανονισμού για την ΤΝ, ιδίως προς τις μικρομεσαίες και τις νεοφυείς επιχειρήσεις.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-92118cd7f53c41cb99c6136c353d7d52"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "information and guidance on applying the AI Act, in particular to small and medium-sized and start-up enterprises.",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "Στην Ε.Ε.Τ.Τ. συστήνεται Κέντρο συντονισμού και τεχνογνωσίας για την ΤΝ (εφεξής: «Κέντρο»), το οποίο ασκεί τις ακόλουθες αρμοδιότητες:",
+              "gloss": "A Coordination and Expertise Centre for AI (the Centre) is set up within EETT, which has the following powers:"
+            }
+          ]
+        },
+        {
+          "text": "ως κοινοποιημένος οργανισμός, αρμόδιος για την αξιολόγηση της συμμόρφωσης, σύμφωνα με το Παράρτημα VII του Κανονισμού για την ΤΝ, των συστημάτων ΤΝ υψηλού κινδύνου που πρόκειται να τεθούν σε λειτουργία από αρχές που είναι αρμόδιες για την επιβολή του νόμου, τη μετανάστευση και το άσυλο.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "bodies",
+              {
+                "id": "bodies-f2a8f1c7de1543f38c633134f855d246"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "as notified body competent for conformity assessment, under Annex VII of the AI Act, of high-risk AI systems to be put into service by authorities competent for law enforcement, migration and asylum.",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "Η Α.Π.Δ.Π.Χ. ορίζεται, σύμφωνα με την παρ. 1 του άρθρου 43 και την παρ. 8 του άρθρου 74 του Κανονι- σμού για την ΤΝ,",
+              "gloss": "The HDPA is designated, under Article 43(1) and Article 74(8) of the AI Act,"
+            }
+          ]
         }
       ],
       "origin": "GR",
@@ -159317,6 +159598,186 @@
         "text_sha256": "db637d435eefe308b69a4eb1961ab651869d2007a11460fb72f38979a79c95d8",
         "text_scheme": 1
       }
+    },
+    {
+      "id": "gr-ssaidg-ai-page",
+      "url": "https://ai.gov.gr/secretariat/",
+      "title": "Η Γραμματεία",
+      "title_en": "The Secretariat",
+      "publisher": "Ειδική Γραμματεία Τεχνητής Νοημοσύνης και Διακυβέρνησης Δεδομένων",
+      "type": "primary",
+      "language": "el",
+      "origin": "GR",
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "Συντάσσει εκθέσεις παρακολούθησης, μελετά νομικά ζητήματα και συμμετέχει στη διαμόρφωση πολιτικών για νέες τεχνολογίες ΤΝ.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-a7c5c570d1e1424f848a8dc03180ee2c"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "It drafts monitoring reports, studies legal questions and takes part in shaping policies on new AI technologies.",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "Τμήμα Κανονιστικής Συμμόρφωσης ΤΝ",
+              "gloss": "AI Regulatory Compliance Unit"
+            }
+          ]
+        },
+        {
+          "text": "Επεξεργάζεται νομοθετικές και κανονιστικές πράξεις, συντονίζει την εναρμόνιση του εθνικού νομικού πλαισίου με το ευρωπαϊκό και διεθνές δίκαιο",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-a7c5c570d1e1424f848a8dc03180ee2c"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "It prepares legislative and regulatory acts and coordinates the alignment of the national legal framework with European and international law",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "Τμήμα Κανονιστικής Συμμόρφωσης ΤΝ",
+              "gloss": "AI Regulatory Compliance Unit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gr-pm-decision-y4-2024-ai-committee",
+      "url": "https://www.dsanet.gr/Epikairothta/Nomothesia/280.PDF",
+      "title": "Απόφαση Υ 4/2024: Σύσταση Συμβουλευτικής Επιτροπής για την Τεχνητή Νοημοσύνη",
+      "title_en": "Decision Y 4/2024 setting up the Advisory Committee on Artificial Intelligence",
+      "publisher": "Πρωθυπουργός",
+      "type": "primary",
+      "published": "2024-01-17",
+      "language": "el",
+      "origin": "GR",
+      "legal_text": true,
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "Συστήνεται Συμβουλευτική Επιτροπή για την Τεχνητή Νοημοσύνη, ως διεπιστημονικό συμβουλευτικό όργανο του Πρωθυπουργού",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-7425504790774aa29bdd3c7c08019b69"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "An Advisory Committee on Artificial Intelligence is set up as an interdisciplinary advisory body of the Prime Minister"
+        },
+        {
+          "text": "α) την καταγραφή των δυναμικών τάσεων, τη διερεύνηση των προοπτικών της τεχνητής νοημοσύνης και την εν γένει χαρτογράφηση και ανάλυση των αναδυόμενων προκλήσεων από την εφαρμογή νέων τεχνολογιών και εργαλείων τεχνητής νοημοσύνης",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-434ee9bcd1ab4dbd828cc3fa25f19b5f"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "(a) recording dynamic trends, exploring the prospects of artificial intelligence and, generally, mapping and analysing the emerging challenges from the application of new artificial intelligence technologies and tools",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "Για την υλοποίηση των στόχων της παρ. 1, η Επιτροπή έχει τις εξής αρμοδιότητες:",
+              "gloss": "To meet the aims of paragraph 1, the Committee has the following tasks:"
+            }
+          ]
+        },
+        {
+          "text": "Η Επιτροπή υποβάλλει και παρουσιάζει στον Πρωθυπουργό, σε τακτά χρονικά διαστήματα που η ίδια καθορίζει, ή οποτεδήποτε ύστερα από σχετικό αίτημα του Πρωθυπουργού, προτάσεις, εισηγήσεις, εκθέσεις και αναλύσεις",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-434ee9bcd1ab4dbd828cc3fa25f19b5f"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "GR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-7425504790774aa29bdd3c7c08019b69"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "The Committee submits and presents to the Prime Minister, at regular intervals that it sets itself, or whenever the Prime Minister asks, proposals, recommendations, reports and analyses"
+        }
+      ]
     }
   ],
   "changelog": [
