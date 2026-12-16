@@ -2901,6 +2901,24 @@
             "query": "Germany AISI \"International Network\" membership November 2026",
             "source_ids": []
           }
+        ],
+        "passes": [
+          {
+            "date": "2026-12-16",
+            "languages": [
+              "de",
+              "en"
+            ],
+            "places": [
+              "gesetze-im-internet.de",
+              "the federal agencies' sites",
+              "the federal ministries' sites",
+              "web search"
+            ],
+            "fields": [
+              "functions"
+            ]
+          }
         ]
       },
       "source_ids": [
@@ -2910,7 +2928,12 @@
         "de-bnetza-notifying-authorities",
         "eu-ai-act-authorities-2026",
         "de-bt-8727-2026",
-        "fr-elysee-paris-call-2026"
+        "fr-elysee-paris-call-2026",
+        "de-bsi-ki-topic",
+        "de-bsi-aicriv-finance-2026",
+        "de-bsi-evasion-checklist-2026",
+        "de-bafin-ai-ict-guidance-2025",
+        "de-bfdi-ki-handreichung-2025"
       ],
       "region": {
         "id": "150",
@@ -3126,7 +3149,233 @@
             "de-bnetza-notifying-authorities"
           ]
         }
-      ]
+      ],
+      "function_coverage": {
+        "date": "2026-12-16",
+        "cells": [
+          {
+            "code": "model_testing",
+            "bodies": [],
+            "searched": "The KI-MIG; the BSI's, the Federal Network Agency's and BaFin's AI pages outside the institute's work; searches for national AI model testing outside the institute.",
+            "source_ids": []
+          },
+          {
+            "code": "evaluation_methods",
+            "bodies": [
+              {
+                "id": "bodies-d4bd4970677c4736b2e879192bb03e4f",
+                "body_id": "related_bodies-3691133321315a2a9958c88783232fab",
+                "name": "Bundesamt für Sicherheit in der Informationstechnik (BSI)",
+                "name_en": "Federal Office for Information Security (BSI)",
+                "short": "BSI",
+                "basis": "both"
+              }
+            ],
+            "source_ids": [
+              "de-bsi-ki-topic",
+              "de-bsi-aicriv-finance-2026"
+            ]
+          },
+          {
+            "code": "research",
+            "bodies": [],
+            "searched": "The KI-MIG; the BSI's AI pages outside the institute's work; searches for national AI risk research outside the institute.",
+            "source_ids": []
+          },
+          {
+            "code": "standards_guidance",
+            "bodies": [
+              {
+                "id": "bodies-83751bd4b9cf430bb6cec02b7ff1f496",
+                "body_id": "related_bodies-e10c0977415056d28b41b2b8038940bd",
+                "name": "Bundesnetzagentur",
+                "name_en": "Federal Network Agency",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-9daf078beeff479ca2bafc978b410c48",
+                "body_id": "related_bodies-3691133321315a2a9958c88783232fab",
+                "name": "Bundesamt für Sicherheit in der Informationstechnik (BSI)",
+                "name_en": "Federal Office for Information Security (BSI)",
+                "short": "BSI",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-d730c1b1b73f4bbb9d695c1471bf0ea0",
+                "body_id": "related_bodies-6d4249d97996520590858ebe894e1f03",
+                "name": "Bundesanstalt für Finanzdienstleistungsaufsicht (BaFin)",
+                "name_en": "Federal Financial Supervisory Authority (BaFin)",
+                "short": "BaFin",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-a1587941e2c64b068a000c51ab6172df",
+                "name": "Die Bundesbeauftragte für den Datenschutz und die Informationsfreiheit",
+                "name_en": "Federal Commissioner for Data Protection and Freedom of Information",
+                "short": "BfDI",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "de-ki-mig-2026",
+              "de-bsi-evasion-checklist-2026",
+              "de-bafin-ai-ict-guidance-2025",
+              "de-bfdi-ki-handreichung-2025"
+            ]
+          },
+          {
+            "code": "regulatory_enforcement",
+            "bodies": [
+              {
+                "id": "bodies-d4387feca67046c0baa3c3996fdd9257",
+                "body_id": "related_bodies-e10c0977415056d28b41b2b8038940bd",
+                "name": "Bundesnetzagentur",
+                "name_en": "Federal Network Agency",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-c18046e7bb304a8790852344f535b754",
+                "body_id": "related_bodies-6d4249d97996520590858ebe894e1f03",
+                "name": "Bundesanstalt für Finanzdienstleistungsaufsicht (BaFin)",
+                "name_en": "Federal Financial Supervisory Authority (BaFin)",
+                "short": "BaFin",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "de-ki-mig-2026"
+            ]
+          },
+          {
+            "code": "regulatory_support",
+            "bodies": [
+              {
+                "id": "bodies-e44efd4a18824ac8b1a54a0f7b5180fd",
+                "body_id": "related_bodies-e10c0977415056d28b41b2b8038940bd",
+                "name": "Bundesnetzagentur",
+                "name_en": "Federal Network Agency",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-f2beba3e9eab4cf2b58c3cfa7f62ac39",
+                "body_id": "related_bodies-3691133321315a2a9958c88783232fab",
+                "claim_id": "claims-152ad39acb034344bd4965bfa7eafb67",
+                "name": "Bundesamt für Sicherheit in der Informationstechnik (BSI)",
+                "basis": "mandate",
+                "name_en": "Federal Office for Information Security (BSI)",
+                "short": "BSI"
+              },
+              {
+                "id": "bodies-0b1550c0d55d4c41af64404d5423e1d8",
+                "body_id": "related_bodies-d1b9be1654f05dd39b51600931e78fc4",
+                "claim_id": "claims-a7a66365aa494dd38f58f9df3c293569",
+                "name": "Zentralstelle der Länder für Gesundheitsschutz bei Arzneimitteln und Medizinprodukten (ZLG)",
+                "basis": "mandate",
+                "name_en": "Central Authority of the Länder for Health Protection regarding Medicinal Products and Medical Devices (ZLG)",
+                "short": "ZLG"
+              },
+              {
+                "id": "bodies-c5f96fc8f198427eb05bc2953226e133",
+                "body_id": "related_bodies-3bcdf1206feb5293826eab1060d7f1dd",
+                "claim_id": "claims-e211d9b3009d4d45af08511da21c6aee",
+                "name": "Bayerisches Staatsministerium für Wohnen, Bau und Verkehr",
+                "basis": "mandate",
+                "name_en": "Bavarian State Ministry for Housing, Construction and Transport"
+              },
+              {
+                "id": "bodies-a25d52a2152a456b8ca8c04550395bcf",
+                "body_id": "related_bodies-28b4121e14c756dbb9146baaedddf010",
+                "claim_id": "claims-e93b60c2385746d293650baed8961f54",
+                "name": "Zentralstelle der Länder für Sicherheitstechnik (ZLS)",
+                "basis": "mandate",
+                "name_en": "Central Authority of the Länder for Safety Technology (ZLS)",
+                "short": "ZLS"
+              },
+              {
+                "id": "bodies-0e05a4da28a045c8ac626acc5c40ec25",
+                "name": "Deutsche Akkreditierungsstelle",
+                "name_en": "German Accreditation Body",
+                "short": "DAkkS",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-31d9794b38f6406f8f4b0827738304c5",
+                "name": "Bundesanstalt für Arbeitsschutz und Arbeitsmedizin",
+                "name_en": "Federal Institute for Occupational Safety and Health",
+                "short": "BAuA",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "de-ki-mig-2026",
+              "de-bnetza-notifying-authorities"
+            ]
+          },
+          {
+            "code": "risk_monitoring",
+            "bodies": [],
+            "searched": "The KI-MIG; the BSI's and the Federal Network Agency's AI pages outside the institute's work; searches for national AI risk monitoring outside the institute.",
+            "source_ids": []
+          },
+          {
+            "code": "foresight",
+            "bodies": [],
+            "searched": "The KI-MIG; the federal ministries' AI pages; searches for national AI forecasts and scenarios outside the institute.",
+            "source_ids": []
+          },
+          {
+            "code": "policy_advice",
+            "bodies": [],
+            "searched": "The federal ministries' AI pages, including the economy ministry's expert commission on competition and AI, which ended its work in April 2026; searches for standing AI policy advice bodies.",
+            "source_ids": []
+          },
+          {
+            "code": "incident_response",
+            "bodies": [
+              {
+                "id": "bodies-cb08c31656c24579801bb31d7c3e308a",
+                "body_id": "related_bodies-e10c0977415056d28b41b2b8038940bd",
+                "name": "Bundesnetzagentur",
+                "name_en": "Federal Network Agency",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-0daacb48958b4c34b0494c206ab15e71",
+                "body_id": "related_bodies-6d4249d97996520590858ebe894e1f03",
+                "name": "Bundesanstalt für Finanzdienstleistungsaufsicht (BaFin)",
+                "name_en": "Federal Financial Supervisory Authority (BaFin)",
+                "short": "BaFin",
+                "basis": "mandate"
+              }
+            ],
+            "note": "Market surveillance authorities receive serious-incident reports (AI Act, art. 73).",
+            "source_ids": [
+              "de-ki-mig-2026"
+            ]
+          },
+          {
+            "code": "certification",
+            "bodies": [],
+            "searched": "The KI-MIG, whose notifying authorities and accreditation body designate and monitor conformity assessment bodies rather than certify; searches for national AI certification and notified bodies.",
+            "source_ids": []
+          },
+          {
+            "code": "sandbox",
+            "bodies": [
+              {
+                "id": "bodies-7bd7291071fd4b55b80dc7dbede45147",
+                "body_id": "related_bodies-e10c0977415056d28b41b2b8038940bd",
+                "name": "Bundesnetzagentur",
+                "name_en": "Federal Network Agency",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "de-ki-mig-2026"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "ES",
@@ -90464,6 +90713,50 @@
               },
               "eu_position",
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-d4387feca67046c0baa3c3996fdd9257"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-cb08c31656c24579801bb31d7c3e308a"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
             ]
           ],
           "gloss": "The Federal Network Agency is the market surveillance authority responsible for compliance with Regulation (EU) 2024/1689, unless this Act provides otherwise.",
@@ -90482,10 +90775,171 @@
                 "id": "related_bodies-6d4249d97996520590858ebe894e1f03"
               },
               "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-c18046e7bb304a8790852344f535b754"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-0daacb48958b4c34b0494c206ab15e71"
+              },
+              "name"
             ]
           ],
           "gloss": "The Federal Financial Supervisory Authority is the competent market surveillance authority for AI systems directly connected with a regulated financial activity",
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "1. allgemeine Informationen und Anleitungen zur Anwendung der Verordnung (EU) 2024/1689 für die durch die Verordnung adressierten Akteure sowie zukünftigen Akteure im Sinne des Artikels 3 Nummer 8 der Verordnung (EU) 2024/1689,",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-83751bd4b9cf430bb6cec02b7ff1f496"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "1. general information and guidance on applying Regulation (EU) 2024/1689 for the actors the Regulation addresses and future actors within the meaning of Article 3(8) of Regulation (EU) 2024/1689,",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "Die Bundesnetzagentur führt innovationsfördernde Maßnahmen gemäß der Verordnung (EU) 2024/1689 durch. Sie hat insbesondere folgende Aufgaben:",
+              "gloss": "The Federal Network Agency carries out innovation-promoting measures under Regulation (EU) 2024/1689. Its tasks include in particular:"
+            }
+          ]
+        },
+        {
+          "text": "Bei der Bundesnetzagentur wird ein zentrales Koordinierungs- und Kompetenzzentrum für die Verordnung (EU) 2024/1689 eingerichtet.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-e44efd4a18824ac8b1a54a0f7b5180fd"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "A central coordination and competence centre for Regulation (EU) 2024/1689 is set up at the Federal Network Agency."
+        },
+        {
+          "text": "Konformitätsbewertungen für die in Anhang III Nummer 1 der Verordnung (EU) 2024/1689 genannten Hochrisiko-KI-Systeme durchführen, obliegt abweichend von Satz 1 der Deutschen Akkreditierungsstelle.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-0e05a4da28a045c8ac626acc5c40ec25"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "[conformity assessment bodies based in Germany that] carry out conformity assessments for the high-risk AI systems listed in Annex III point 1 of Regulation (EU) 2024/1689 [are assessed and monitored], by way of derogation from sentence 1, by the German Accreditation Body.",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "Die Bewertung und Überwachung von Konformitätsbewertungsstellen gemäß Artikel 3 Nummer 21 der Verordnung (EU) 2024/1689, die ihren Sitz in Deutschland haben und",
+              "gloss": "The assessment and monitoring of conformity assessment bodies within the meaning of Article 3(21) of Regulation (EU) 2024/1689 that are based in Germany and"
+            }
+          ]
+        },
+        {
+          "text": "Die Bundesanstalt für Arbeitsschutz und Arbeitsmedizin unterstützt im Rahmen ihrer Aufgaben die Marktüberwachung von KI-Systemen, die in ein Produkt gemäß einer der Rechtsakte der Europäischen Union nach Anhang I Abschnitt A Nummer 4, 5, 7, 9 oder 10 der Verordnung (EU) 2024/1689",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-31d9794b38f6406f8f4b0827738304c5"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "Within its tasks, the Federal Institute for Occupational Safety and Health supports the market surveillance of AI systems integrated into a product under one of the EU acts in Annex I Section A points 4, 5, 7, 9 or 10 of Regulation (EU) 2024/1689"
+        },
+        {
+          "text": "Die Bundesnetzagentur errichtet und betreibt mindestens ein KI-Reallabor nach den Artikeln 57 und 58 der Verordnung (EU) 2024/1689.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-7bd7291071fd4b55b80dc7dbede45147"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "The Federal Network Agency sets up and runs at least one AI regulatory sandbox under Articles 57 and 58 of Regulation (EU) 2024/1689."
         }
       ],
       "origin": "DE",
@@ -156137,6 +156591,220 @@
         "retrieved": "2026-12-16T17:42:17Z",
         "sha256": "62fb4dc312340171700cd5e14c6b3ded9520b49304452e0fa1908e7105ff69f1",
         "text_sha256": "80dbb96ab7c42fbb98129ee5628aa4bc2d8299648d0d301b525638a70bce3166",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "de-bsi-ki-topic",
+      "url": "https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Kuenstliche-Intelligenz/KI.html",
+      "title": "Künstliche Intelligenz",
+      "title_en": "Artificial intelligence",
+      "publisher": "BSI",
+      "type": "primary",
+      "language": "de",
+      "origin": "DE",
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "Das Bundesamt für Sicherheit in der Informationstechnik (BSI) leistet Grundlagenforschung und entwickelt bedarfsorientierte wie praxisnahe Anforderungen, Prüfkriterien und Prüfmethodologien, um den Einsatz von KI zum Wohle der Allgemeinheit sicher zu gestalten.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-d4bd4970677c4736b2e879192bb03e4f"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "The Federal Office for Information Security (BSI) does basic research and develops needs-based and practical requirements, test criteria and test methodologies to make the use of AI secure for the common good."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-16T17:57:34Z",
+        "sha256": "ae1ec1c2561f6d71d7e2e11d566ae3b0d790e1e69e96ce335704c388148b70c0",
+        "text_sha256": "c371e208dae1468c89931e6dd3bbea8f84688a71ef801615bba75fd88dfcfac0",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "de-bsi-aicriv-finance-2026",
+      "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/KI/AI-Finance_Test-Criteria.pdf?__blob=publicationFile&v=8",
+      "title": "Test Criteria Catalogue for AI Systems in Finance",
+      "publisher": "BSI",
+      "type": "primary",
+      "language": "en",
+      "origin": "DE",
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "The catalogue provides practical criteria for testing AI systems and suggests suitable test methods and tools for technical and document-based testing.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-d4bd4970677c4736b2e879192bb03e4f"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "The evaluation criteria and requirements are motivated by specific threat scenarios and attack vectors and cover security-related risks that affect the trustworthy use of AI systems."
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-16T17:57:36Z",
+        "sha256": "9c60d957d7d81c19e63706382090da2afadb9a72e7eeedcdf39581296a4f9aa4",
+        "text_sha256": "2439e53987c0385f99fe2f52bebdd69ecf4e7615db8f5962ea70303fac67851c",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "de-bsi-evasion-checklist-2026",
+      "url": "https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/KI/Evasion-Angriffe_auf_LLMs-Checkliste.html",
+      "title": "Evasion-Angriffe auf LLMs – Checkliste",
+      "title_en": "Evasion attacks on LLMs: checklist",
+      "publisher": "BSI",
+      "type": "primary",
+      "language": "de",
+      "origin": "DE",
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "Diese Veröffentlichung richtet sich an Entwickelnde sowie IT-Sicherheitsbeauftragte in Unternehmen und Behörden, die sich dafür entschieden haben ein vortrainiertes LLM als Basismodell in einer spezifischen Anwendung zu nutzen",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-9daf078beeff479ca2bafc978b410c48"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "This publication is addressed to developers and IT security officers in companies and public authorities that have decided to use a pre-trained LLM as the base model in a specific application"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-16T17:57:35Z",
+        "sha256": "b4692cf9e5c4997f6765552466b3e1084e7add334493d0bade3a0191bf04f15b",
+        "text_sha256": "7df5b3a237dfd182395b195b9cc0beabb01479139c135efc894a0f9310f75462",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "de-bafin-ai-ict-guidance-2025",
+      "url": "https://www.bafin.de/SharedDocs/Veroeffentlichungen/DE/Meldung/2025/meldung_2025_12_18_orientierungshilfe_ikt_risiken.html",
+      "title": "Orientierungshilfe zu IKT-Risiken beim Einsatz von KI",
+      "title_en": "Guidance on ICT risks in the use of AI",
+      "publisher": "BaFin",
+      "type": "primary",
+      "language": "de",
+      "origin": "DE",
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "Die Finanzaufsicht BaFin hat eine Orientierungshilfe zu IKT-Risiken beim Einsatz von Künstlicher Intelligenz in Finanzunternehmen herausgegeben.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-d730c1b1b73f4bbb9d695c1471bf0ea0"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "The financial supervisor BaFin has issued guidance on ICT risks in the use of artificial intelligence in financial firms."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-16T17:57:34Z",
+        "sha256": "fdc3a356cba1bee88aacec8f2e9cc44c7507597b25a259642b07e681c82d6eb7",
+        "text_sha256": "43b8f74bd79d75a918176f84fbf676179d74966c8fb144e23503dd603ef1865f",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "de-bfdi-ki-handreichung-2025",
+      "url": "https://www.bfdi.bund.de/SharedDocs/Downloads/DE/DokumenteBfDI/Dokumente-allg/2025/Handreichung-KI.pdf?__blob=publicationFile&v=3",
+      "title": "KI in Behörden – Datenschutz von Anfang an mitdenken",
+      "title_en": "AI in public authorities: thinking of data protection from the start",
+      "publisher": "BfDI",
+      "type": "primary",
+      "language": "de",
+      "origin": "DE",
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "Diese Handreichung soll öffentlichen Stellen helfen, sich im komplexen Geflecht relevanter Rechtsakte zurechtzufinden.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-a1587941e2c64b068a000c51ab6172df"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "This handout is meant to help public bodies find their way through the complex web of relevant legal acts."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-16T17:57:35Z",
+        "sha256": "d9e6b1077efe228ed71440d063057014ad10de3e42ebe91bda6746ca44386245",
+        "text_sha256": "c33e596c2ca24236db51f592daeea5f208ce0e7a8046ae95cf49869839016ae0",
         "text_scheme": 1
       }
     }
