@@ -4922,6 +4922,12 @@
           "minLength": 1,
           "description": "One sentence of at most 25 words, written from the bound quote alone like a gloss: how the body works with the institute. Shown in the fold-out and the API, not on the card line."
         },
+        "role": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^A-Z.]+$",
+          "description": "Optional, members only: the member's part in the institute in at most six words, lower case, no full stop, written from the same bound quote as how (for example \"the cybersecurity side\"). Shown after the member's name where present, in place of how."
+        },
         "source_ids": {
           "$ref": "#/$defs/source_ids_required"
         },

@@ -226,6 +226,12 @@ def not_published(d, field="head"):
             lambda d: partners(d)["entries"][1].update(how=" ".join(["word"] * 26)),
             "how has 26 words",
         ),
+        # a short role is for members only, at most six words, lower case, no full stop (owner, 16 Dec 2026, item 33)
+        (lambda d: partners(d)["entries"][1].update(role="the cybersecurity side"), "role is for members only"),
+        (lambda d: partners(d)["entries"][1].update(role="one two three four five six seven"), "role is at most 6 words"),
+        (lambda d: partners(d)["entries"][1].update(role="The cybersecurity side"), "does not match '^[^A-Z.]+$'"),
+        (lambda d: partners(d)["entries"][1].update(role="the cybersecurity side."), "does not match '^[^A-Z.]+$'"),
+        (lambda d: partners(d)["entries"][1].update(role="the Safety side"), "does not match '^[^A-Z.]+$'"),
         (
             lambda d: partners(d)["entries"][1].pop("how"),
             "'how' is a required property",

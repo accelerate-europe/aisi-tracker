@@ -681,7 +681,7 @@ main section.first { display: flex; flex-direction: column; gap: var(--sp-5); bo
 .member-names { display: block; }
 .member-details { margin-top: var(--gap-row); }
 .member-list { list-style: none; padding: 0; margin: var(--sp-2) 0; display: grid; gap: var(--sp-2); }
-.member-list li { font: var(--type-meta); color: var(--ink); }
+.member-list li { color: var(--ink); } /* a member's line is a value: the values' type (owner, 16 Dec 2026, item 33) */
 .partner-how ul { list-style: none; margin: 0; padding: 0; display: grid; row-gap: var(--sp-2); } /* one explanation per group of partners */
 .partner-how li { font: var(--type-meta); color: var(--ink); } .partner-how .pname { color: var(--ink); } /* separators between grouped names take the item's type, not the body's */
 .partners-none { color: var(--ink); } /* the cyber search finding qualifies the Partners line */
@@ -1051,6 +1051,7 @@ html[data-prerendered] :is(.scroll, .fn-scroll).fits thead { position: static; }
 .fund-figure abbr.g::before { min-height: var(--fund-hit); }
 .fund-value strong, .fund-value .budget-amount { font: var(--type-body); white-space: nowrap; }
 .fund-context { font: var(--type-meta); color: var(--ink); margin-top: var(--sp-1); }
+.key-missing { color: var(--muted); margin: var(--sp-3) 0 0; } /* Not published under the key facts, as the Funding line (item 32) */
 .fund-other, .fund-missing-line { --link: var(--muted); grid-column: 1 / -1; min-width: 0; font: var(--type-meta); color: var(--muted); }
 .fund-other:empty, #fund-records:empty { display: none; }
 .fund-other-line { margin: 0; }
@@ -2374,9 +2375,12 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var lines = el("ul", "members member-list value-aside"); lines.setAttribute("role", "list");
       all.forEach(function (item) {
         var entry = institute.national_partners.entries.find(function (body) { return body.id === item.id; }), li = el("li", "running-text", item.text);
-        var said = FEDERATED_HOW.indexOf(item.how) < 0 && GENERIC_HOW.indexOf(item.how) < 0;
-        if (said) li.appendChild(el("span", "member-how", ": " + item.how.charAt(0).toLowerCase() + item.how.slice(1)));
-        li.appendChild(cite(fieldCitations(entry, said ? ["name", "what", "how"] : ["name", "what"]), "Members")); // one group ends the line
+        // A member's short role where recorded ("the safety side", owner, 16 Dec 2026, item 33), always; else its how sentence,
+        // unless that only says the institute federates them or is generic.
+        var said = !!entry.role || FEDERATED_HOW.indexOf(item.how) < 0 && GENERIC_HOW.indexOf(item.how) < 0;
+        var role = entry.role || item.how;
+        if (said) li.appendChild(el("span", "member-how", ": " + role.charAt(0).toLowerCase() + role.slice(1)));
+        li.appendChild(cite(fieldCitations(entry, said ? ["name", "what", entry.role ? "role" : "how"] : ["name", "what"]), "Members")); // one group ends the line
         lines.appendChild(li);
       });
       if (all.every(function (item) { return FEDERATED_HOW.indexOf(item.how) >= 0; })) { var fed = el("li", "running-text member-how", FEDERATED); lines.appendChild(fed); }
@@ -3923,12 +3927,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       if (gap && gap.matches(".missing:not(.na)") && v.childNodes.length === 1) { absent.push((SHOWN_LABEL[label] || label).toLowerCase()); r.remove(); return; }
       key.appendChild(r);
     });
-    if (absent.length) {
-      var gapRow = el("div", "row"), words = absent.join(", "); gapRow.dataset.row = "Not published";
-      gapRow.appendChild(el("div", "k", MISSING)); gapRow.appendChild(el("div", "v", words.charAt(0).toUpperCase() + words.slice(1)));
-      key.appendChild(gapRow);
-    }
     if (key.children.length) head.appendChild(key);
+    // The facts not published are named together in one muted line under the key facts, as Funding's Not published line: a label
+    // and value row always reads field, then value (owner, 16 Dec 2026, item 32).
+    if (absent.length) head.appendChild(el("p", "small key-missing", MISSING + ": " + andJoin(absent) + "."));
     // A state without an institute record says in one quiet line when we last looked, and leads to the check line and what follows it.
     if (!j.institute_id) {
       var line = checkLine(el("p", "small state-checkline"), j); line.appendChild(dated(j.check.last_checked));

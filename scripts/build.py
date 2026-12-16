@@ -863,7 +863,7 @@ def tables(d: dict) -> dict[str, list[dict]]:
     } for i in d["institutes"] for a in i.get("agreements", [])]
     partners = [{
         "id": e["id"], "institute_id": i["id"], "name": e["name"], "name_en": e.get("name_en", ""), "acronym": e.get("acronym", ""),
-        "what": e["what"], "relation": e["relation"], "cyber_agency": val(e.get("cyber_agency")), "how": e["how"],
+        "what": e["what"], "relation": e["relation"], "cyber_agency": val(e.get("cyber_agency")), "how": e["how"], "role": e.get("role", ""),
         "source_ids": join(e["source_ids"]), "source_urls": links(e["source_ids"]),
     } for i in d["institutes"] for e in i.get("national_partners", {}).get("entries", [])]
     functions = [{
@@ -1024,6 +1024,7 @@ FIELD_DOCS = {
     "relation": "How the partner relates to the institute: member (a constituent of a federation institute), works_with or planned; card words in dataset.vocabularies.partner_relation.",
     "cyber_agency": "True when the partner is the national cyber security agency or the body containing it; empty otherwise.",
     "how": "One sentence, at most 25 words, written from the bound quote: how the partner works with the institute.",
+    "role": "Members only, optional: the member's part in the institute in at most six words, from the same quote as how; empty otherwise.",
     "host_type": "Where the institute sits: ministry, government_agency, public_research_body, university, supranational, multiple (network of bodies) or unknown.",
     "funding_source": "Who pays: national_government, supranational, foreign_or_multilateral, philanthropic, private, mixed or unknown.",
     "event": "Timeline event code; definitions in dataset.vocabularies.timeline_event.",
@@ -1089,7 +1090,7 @@ EMPTY_COLUMNS = {
     "people": ["id", "institute_id", "name", "role", "since", "until", "background", "confidence", "source_ids", "source_urls"],
     "exchange_rates": ["id", "currency", "units_per_eur", "eur_per_unit", "basis", "period_start", "period_end", "source_ids", "source_urls", "source_accessed"],
     "timeline": ["id", "jurisdiction_id", "event_id", "date", "event", "instrument", "description", "short", "withdraws", "source_ids", "source_urls"],
-    "national_partners": ["id", "institute_id", "name", "name_en", "acronym", "what", "relation", "cyber_agency", "how", "source_ids", "source_urls"],
+    "national_partners": ["id", "institute_id", "name", "name_en", "acronym", "what", "relation", "cyber_agency", "how", "role", "source_ids", "source_urls"],
     "functions": ["id", "institute_id", "code", "value", "claim_ids", "since", "newest"],
     "claims": ["id", "jurisdiction_id", "institute_id", "kind", "code", "basis", "body_id", "lead", "text", "act", "date", "source_ids", "source_urls", "reread_state", "last_found"],
     "agreements": ["id", "institute_id", "counterparty", "counterparty_type", "state", "participation", "date", "scope", "source_ids", "source_urls"],

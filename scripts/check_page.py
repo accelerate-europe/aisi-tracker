@@ -9143,15 +9143,16 @@ def inline_member_faults(jid: str, value, items: list, hows: list, data: dict, i
     members = [(index, entry) for index, entry in entries if entry["relation"] == "member"]
     if len(lines) != len(items) or len(members) != len(items):
         return errors + [f"{jid} Members: {len(lines)} member lines, expected {len(items)}"]
-    for li, item, (_, how, _), (index, _) in zip(lines, items, hows, members):
+    for li, item, (_, how, _), (index, member) in zip(lines, items, hows, members):
         clone = copy.copy(li)
         for mark in clone.select(".cites"):
             mark.decompose()
-        want = "" if how in FEDERATED_PARTNER_HOW or how in GENERIC_PARTNER_HOW else ": " + how[:1].lower() + how[1:]
+        role = member.get("role") or how  # a member's short role where recorded, always shown (owner, 16 Dec 2026, item 33)
+        want = "" if not member.get("role") and (how in FEDERATED_PARTNER_HOW or how in GENERIC_PARTNER_HOW) else ": " + role[:1].lower() + role[1:]
         line = " ".join(clone.get_text().split())  # citation glue may pull the last word out of .member-how, so read the line whole
         if line != item + want or bool(li.select(".member-how")) != bool(want):
             errors.append(f"{jid} Members: a line reads {line!r}, expected {item + want!r}")
-        fields = ("name", "what", "how") if want else ("name", "what")
+        fields = ("name", "what", "role" if member.get("role") else "how") if want else ("name", "what")
         groups = li.select(".cites")
         if len(groups) != 1 or li.select(".member-how .cn") or sorted({a.get("data-source-id") for a in li.select(".cn")}) != row_sources(data, n, [f"national_partners/entries/{index}/{field}" for field in fields]):
             errors.append(f"{jid} Members: a member's line must end in one citation group for its {', '.join(fields)}")

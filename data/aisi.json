@@ -36941,6 +36941,7 @@
             "relation": "member",
             "cyber_agency": true,
             "how": "Takes on the cybersecurity side of the institute's division of tasks with BNetzA.",
+            "role": "the (cyber)security side",
             "source_ids": [
               "de-bmds",
               "de-bsi-aisi",
@@ -36955,6 +36956,7 @@
             "what": "federal network agency",
             "relation": "member",
             "how": "Takes on the safety side of the institute's division of tasks with BSI.",
+            "role": "the safety side",
             "source_ids": [
               "de-bmds",
               "de-bsi-aisi"
@@ -62852,6 +62854,18 @@
               "national_partners",
               "entries",
               {
+                "id": "np-de-bsi"
+              },
+              "role"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "national_partners",
+              "entries",
+              {
                 "id": "np-de-bnetza"
               },
               "name"
@@ -62879,6 +62893,18 @@
                 "id": "np-de-bnetza"
               },
               "how"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "national_partners",
+              "entries",
+              {
+                "id": "np-de-bnetza"
+              },
+              "role"
             ],
             [
               "institutes",

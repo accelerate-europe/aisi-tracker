@@ -14,10 +14,11 @@ import re
 RELATIONS = ("member", "works_with", "planned")
 CARD_PARTNERS = 3  # the card line shows three, then "and N more", when two or more would be hidden (page principle: Folds); the fold, data and downloads keep all
 MAX_HOW_WORDS = 25
+MAX_ROLE_WORDS = 6  # a member's short role (owner, 16 Dec 2026, item 33)
 # Require exact excerpt bindings for every what descriptor and present cyber flag,
 # and at most one flagged entry per institute. False is for legacy fixtures only.
 STRICT_PARTNER_DETAILS = True
-PARTNER_BOUND_FIELDS = ("name", "relation", "how", "cyber_agency", "what")
+PARTNER_BOUND_FIELDS = ("name", "relation", "how", "role", "cyber_agency", "what")
 ROWS = ("head", "reports_to", "national_partners")
 NON_LATIN = re.compile(r"[Ͱ-ϿЀ-ԯ԰-֏֐-ۿऀ-෿฀-໿Ⴀ-ჿἀ-῿぀-ヿ㐀-鿿가-힯]")
 SENTENCE_BREAK = re.compile(
@@ -322,6 +323,12 @@ def check_rows(d: dict) -> list[str]:
                 errors.append(
                     f"{where}: how has {words} words; one sentence of at most {MAX_HOW_WORDS}"
                 )
+            if "role" in entry:
+                role = entry["role"]
+                if entry["relation"] != "member":
+                    errors.append(f"{where}: role is for members only")
+                if len(role.split()) > MAX_ROLE_WORDS or role != role.strip() or role != role.lower() or role.rstrip().endswith("."):
+                    errors.append(f"{where}: role is at most {MAX_ROLE_WORDS} words, lower case, with no full stop")
             if SENTENCE_BREAK.search(entry["how"].strip()):
                 errors.append(
                     f"{where}: how is one sentence; it has a sentence break inside"
