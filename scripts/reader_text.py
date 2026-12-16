@@ -225,7 +225,8 @@ PROCESS_HINTS = re.compile(
     r"|\b(?:primary|secondary) (?:sources?|accounts?|leads?|pages?|records?)\b|\bsearched\b|\bsearch(?:es)? found\b"
     r"|\baccess limitations?\b|\breviewed (?:pages?|sources?|texts?|extracts?)\b"
     r"|\bsources? (?:found|seen|read|reviewed|examined|checked)\b|\bsearch results?\b|\bretained (?:\w+ )?cop(?:y|ies)\b"
-    r"|\bthis (?:check|pass)\b|\bthis supports (?:the|a|an) (?:claim|finding|status|record|date|reading|entry)\b",
+    r"|\bthis (?:check|pass)\b|\bthis supports (?:the|a|an) (?:claim|finding|status|record|date|reading|entry)\b"
+    r"|(?:^|[.;!?]\s+)Read (?:the|a|an)\b|\bHTTP [45]\d\d\b|\bsite-restricted\b|\bfluent (?:full-language )?(?:review|search)\b",
     re.I,
 )
 # Internal date-and-slug pass ids, with an optional nearby research-pass label, must not reach readers.

@@ -99,6 +99,11 @@ def test_how_we_checked(text, found):
     ("Retained copies must be available to the regulator.", "Retained copies"),
     ("Applicants undergo an identity check; this check is mandatory.", "this check"),
     ("This supports a claim for compensation.", "This supports a claim"),
+    ("Read the ministry's strategy and its annex.", "Read the"),
+    ("What followed? Read the ministry's report.", "? Read the"),
+    ("The press release returned HTTP 403.", "HTTP 403"),
+    ("The queries were not a site-restricted search.", "site-restricted"),
+    ("The probes were not a fluent full-language review.", "fluent full-language review"),
 ])
 def test_verbs_that_also_name_real_acts_are_only_listed(text, found):
     hits = [hit for hit in lint_reader_text(data(notes=text), set()) if "check" in hit[0]]

@@ -14683,7 +14683,7 @@
         "eap-pina-2026",
         "recheck-eap-devpolicy-2025"
       ],
-      "notes": "Earlier local-name probes did not yield a substantive official Marshallese AI-institute text; they are not a fluent full-language review. Read the Finance Ministry Digital RMI page (https://mof.gov.mh/dida-digital-rmi/) and its linked 14 June 2021 Environmental and Social Management Plan (https://mof.gov.mh/wp-content/uploads/2024/12/DIGITAL-RMI-ESMP-June-2021_FINAL.pdf), especially components 2 and 3: \"Digital Government Platforms, Cybersecurity and Digital Skills\". This establishes the programme scope, not absence of a later institute. No AI Security Institute, commitment, formal proposal or government study of that option found.",
+      "notes": "The Finance Ministry Digital RMI page (https://mof.gov.mh/dida-digital-rmi/) and its linked 14 June 2021 Environmental and Social Management Plan (https://mof.gov.mh/wp-content/uploads/2024/12/DIGITAL-RMI-ESMP-June-2021_FINAL.pdf) set out the programme, especially components 2 and 3: \"Digital Government Platforms, Cybersecurity and Digital Skills\". This establishes the programme scope, not absence of a later institute. No AI Security Institute, commitment, formal proposal or government study of that option was found.",
       "kind": "state",
       "status_confidence": "low",
       "region": {
@@ -14816,7 +14816,7 @@
         "eap-pina-2026",
         "recheck-eap-devpolicy-2025"
       ],
-      "notes": "Earlier mixed-language searches retained English AI terminology; no official Nauruan-language institute evidence was found, so native-language coverage is limited. Read the government 2025-2030 National Digital Transformation Strategy (https://www.nauru.gov.nr/media/204028/nndts_final_version_2025.pdf) via direct PDF text extraction after browser timeout, including the initiative to \"Develop a National Cybersecurity Framework\", the digital-services task force and implementation responsibilities. These concern digital services and cybersecurity, not frontier-model evaluation. Search hits for artificial intelligence in gazettes concern trademark classes, not institute designations. No qualifying institute, named commitment, formal proposal or government study of an AISI found.",
+      "notes": "The government 2025-2030 National Digital Transformation Strategy (https://www.nauru.gov.nr/media/204028/nndts_final_version_2025.pdf) includes the initiative to \"Develop a National Cybersecurity Framework\", a digital-services task force and implementation responsibilities. These concern digital services and cybersecurity, not frontier-model evaluation. The gazette notices found that mention artificial intelligence concern trademark classes, not institute designations. No qualifying institute, named commitment, formal proposal or government study of an AISI was found.",
       "kind": "state",
       "status_confidence": "low",
       "region": {
@@ -14949,7 +14949,7 @@
         "eap-pina-2026",
         "recheck-eap-devpolicy-2025"
       ],
-      "notes": "No official Palauan-language institute result was found; earlier local-name probes were not a fluent full-language review. Read the government Palau Development Plan 2023-2026 (https://www.palaugov.pw/wp-content/uploads/Palau-Development-Plan-PDP-2023-2026.pdf), ICT section and results framework, and the OEK legislative record (https://palauoek.org/bills/creation-comprehensive-cybersecurity-system-palau/), which reports passage on 21 July 2026 to \"create a comprehensive cybersecurity system\". The linked signed-act PDF returned no extractable text and was not used for detailed mandates. These sources do not designate a body to evaluate advanced models. No qualifying institute, commitment, proposal or official study of establishing one found.",
+      "notes": "The government Palau Development Plan 2023-2026 (https://www.palaugov.pw/wp-content/uploads/Palau-Development-Plan-PDP-2023-2026.pdf), including its ICT section and results framework, and the OEK legislative record (https://palauoek.org/bills/creation-comprehensive-cybersecurity-system-palau/) do not designate a body to evaluate advanced models. The OEK record reports passage on 21 July 2026 of a bill to \"create a comprehensive cybersecurity system\". No qualifying institute, commitment, proposal or official study of establishing one was found.",
       "kind": "state",
       "status_confidence": "low",
       "region": {
@@ -17687,7 +17687,7 @@
         "tj-recheck2-teaching-institute",
         "tj-recheck2-regional-ai-centre"
       ],
-      "notes": "Read the Russian AI strategy institutional provisions (paragraphs 33 and 45-51), the university explanation of the 10 March 2026 creation decree, and the Tajik official publication on the 9 June 2026 IT Hub groundbreaking. The latter describes model training and regional research infrastructure, not evaluation of frontier-model risks. Also read the University of Innovation and Digital Technologies English article on the proposed international day for safe AI; it describes diplomacy and educational priorities, not an AISI. No institute-specific safety study found. The strategy copy includes its January 2025 amendment; it is not evidence that all listed institutional actions have been completed. Previous broad-search source retained.",
+      "notes": "The sources are the Russian AI strategy's institutional provisions (paragraphs 33 and 45-51), the university explanation of the 10 March 2026 creation decree, and the Tajik official publication on the 9 June 2026 IT Hub groundbreaking. The latter describes model training and regional research infrastructure, not evaluation of frontier-model risks. The University of Innovation and Digital Technologies English article on the proposed international day for safe AI describes diplomacy and educational priorities, not an AISI. No institute-specific safety study was found. The strategy text includes its January 2025 amendment; it is not evidence that all listed institutional actions have been completed.",
       "kind": "state",
       "status_confidence": "medium",
       "related_bodies": [
@@ -20429,7 +20429,7 @@
         "gy-dpi-ally-2026",
         "negative-second-gy-2026"
       ],
-      "notes": "The Department of Public Information's 18 February 2026 report describes AI as part of a long-term strategy and discusses data-centre proposals. An unofficial claim of a 2024 national AI and digital strategy was not confirmed. A parliamentary press release on an IPU AI session returned HTTP 403.\n\nThe government describes plans to transform IAST into an innovation and AI-development hub. The proposed IAST hub also has a research remit. English-language searches for a government-designated AI safety institute with a remit to evaluate advanced models included a separate search of gov.gy.",
+      "notes": "The Department of Public Information's 18 February 2026 report describes AI as part of a long-term strategy and discusses data-centre proposals. An unofficial claim of a 2024 national AI and digital strategy is not confirmed.\n\nThe government describes plans to transform IAST into an innovation and AI-development hub. The proposed IAST hub also has a research remit.",
       "next_check": {
         "date": "2027-04-16",
         "reason": "Look for a published AI or digital strategy."
@@ -20567,7 +20567,7 @@
         "recheck-lac-dl-2026",
         "hn-dpl-bid-ia"
       ],
-      "notes": "DIGER's September 2026 release confirms a second government-IDB technical meeting on AI-assisted administrative simplification. The January 2026 absence-of-legislation observation comes from Directorio Legislativo's regional map, read from its colours rather than a legal-text review. No qualifying institute to evaluate advanced models was identified in this bounded search. An earlier direct fetch of the DIGER page returned HTTP 403; the publisher's page was saved on 17 October 2026.",
+      "notes": "DIGER's September 2026 release confirms a second government-IDB technical meeting on AI-assisted administrative simplification. The January 2026 absence-of-legislation observation comes from Directorio Legislativo's colour-coded regional map. No qualifying institute to evaluate advanced models was found.",
       "next_check": {
         "date": "2027-04-16",
         "reason": "Check for a national AI policy or bill."
@@ -22168,7 +22168,7 @@
           "id": "related_bodies-c53c994b95995e5795fded5bace6d7be"
         }
       ],
-      "notes": "Both sources are secondary. The ministry coordinates the UNESCO RAM and UNDP landscape assessment (launched 26 November 2025). The UNDP page on the national AI framework returned HTTP 403. The AI Innovation Centre at the University of the West Indies (launched 2025) is a university centre for research, capacity-building and policy, not a government evaluation body.",
+      "notes": "Both sources are secondary. The ministry coordinates the UNESCO RAM and UNDP landscape assessment (launched 26 November 2025). The AI Innovation Centre at the University of the West Indies (launched 2025) is a university centre for research, capacity-building and policy, not a government evaluation body.",
       "next_check": {
         "date": "2027-01-16",
         "reason": "Check for the readiness report launch and the national AI framework."
@@ -30429,7 +30429,7 @@
           "id": "related_bodies-bf598ff728a75a9fb1c32817030bbf32"
         }
       ],
-      "notes": "Hausa results did not provide usable official AI-institute evidence; coverage is limited. Read the government report of the 29 July 2025 ministerial AI-strategy statement, published 30 July, and the Council of Ministers communiqué of 11 October 2025 approving CNAC creation and statutes. Also read https://www.gouv.ne/index.php/primature/etablissements-sous-tutelle. The strategy announcement and CNAC mandate do not identify a qualifying institute or a study of that option. The HAPDP law PDF opened without extractable text and was not relied upon for new legal claims. Nigerian results were excluded. The previous claim that no AI-specific government document was located is corrected; no qualifying status-setting event is added.",
+      "notes": "The government reported the 29 July 2025 ministerial AI-strategy statement on 30 July, and the Council of Ministers communiqué of 11 October 2025 approves the creation and statutes of CNAC; the government also lists the bodies under the Prime Minister's supervision (https://www.gouv.ne/index.php/primature/etablissements-sous-tutelle). The strategy announcement and CNAC mandate do not identify a qualifying institute or a study of that option.",
       "kind": "state",
       "status_confidence": "medium",
       "region": {
@@ -32071,7 +32071,7 @@
         "un-m49",
         "wikidata-jurisdiction-identifiers"
       ],
-      "notes": "The ministry's 4 June 2026 account of the readiness-validation workshop held on 26 May describes the national AI strategy as still in development. English-language searches for a government-designated AI safety institute with a remit to evaluate advanced models included a query containing go.ug, not a site-restricted search."
+      "notes": "The ministry's 4 June 2026 account of the readiness-validation workshop held on 26 May describes the national AI strategy as still in development."
     },
     {
       "id": "ZA",
