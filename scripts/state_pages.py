@@ -53,6 +53,10 @@ STATE_STYLE = """
    the main page's function mark before its word. */
 table.eu-compare { table-layout: fixed; margin-bottom: var(--sp-5); }
 table.eu-compare th { font: var(--type-meta); color: var(--muted); padding: 0 var(--sp-3) var(--sp-2) 0; vertical-align: bottom; }
+/* Its head row stays under the section row while the table is in view and leaves with the table's end, so a value never
+   loses its column's name (owner, 16 Dec 2026, item 23); a jump or focus inside the table lands below it. */
+table.eu-compare > thead th { position: sticky; top: var(--reading-top); z-index: 2; background: var(--ground); }
+table.eu-compare :is([id], a, button, summary, [tabindex]) { scroll-margin-top: calc(var(--reading-top) + var(--reading-head-height, calc(var(--size-meta) * var(--leading-meta) + var(--sp-2))) + var(--sp-2)); } /* measured by the page; one line on the saved page */
 table.eu-compare :is(th, td):first-child { width: 60%; }
 table.eu-compare td { padding: var(--sp-3) var(--sp-3) var(--sp-3) 0; vertical-align: top; }
 table.eu-compare .eu-role-v, table.eu-compare .eu-role-line { font: var(--type-meta); color: var(--ink); }
@@ -168,13 +172,14 @@ def state_style(site_source: str) -> str:
 def state_script(site_source: str) -> str:
     """The state pages' script: the part of the tracker's own script that needs only a page's markup (theme toggle,
     tips, citation lists, links that leave the site), copied whole between its two marks, so the behaviour has one home.
-    Its last line gives the page's saved links their new tab back, as the tracker's script does when it takes over."""
+    Its last lines give the page's saved links their new tab back, as the tracker's script does when it takes over, and
+    start the palette and the EU tables' head measure."""
     start, end = SHARED_SCRIPT
     if site_source.count(start) != 1 or site_source.count(end) != 1:
         raise ValueError("the site script must mark its shared part once (shared-script:start, shared-script:end)")
     shared = site_source[site_source.index(start) + len(start):site_source.index(end)]
     shared = re.sub(r"^[ \t]*//.*\n", "", shared, flags=re.M)  # whole-line comments only
-    return "(function () {\n" + shared + "  externalLinks(document.body);\n  statePalette();\n})();\n"
+    return "(function () {\n" + shared + "  externalLinks(document.body);\n  statePalette();\n  euTableHeads();\n})();\n"
 
 
 def fix_depth(fragment_html: str, page_ids: frozenset[str] = frozenset()) -> str:

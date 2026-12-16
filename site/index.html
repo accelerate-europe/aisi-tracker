@@ -2231,6 +2231,12 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     window.addEventListener("resize", function () { measure(); shown = -1; later(); }); // a narrower row may have moved the marked link out of view
   })();
   // Display names omit status suffixes and disambiguate shared names with the country. State-first identities use the base name. Tight places use the recorded short form, with the full name on hover.
+  // A state page's EU comparison tables keep their head row in view (owner, 16 Dec 2026, item 23); a jump into a table lands
+  // below the head at its measured height, which grows when a narrow width or a larger text size wraps it.
+  function euTableHeads() {
+    var watch = new ResizeObserver(function (entries) { entries.forEach(function (e) { e.target.parentElement.style.setProperty("--reading-head-height", e.target.getBoundingClientRect().height + "px"); }); });
+    document.querySelectorAll("table.eu-compare > thead").forEach(function (head) { watch.observe(head); });
+  }
   // shared-script:end
   var DISPLAY_NAME = {}, INSTITUTE_NAMES = {};
   function baseInstituteName(i) { return INSTITUTE_NAMES[i.id].base; }
