@@ -2329,7 +2329,7 @@
           "date": "2023-09-07",
           "event": "named",
           "instrument": "publication",
-          "description": "The taskforce's first progress report announces that, from that day, it is renamed the Frontier AI Taskforce.",
+          "description": "The taskforce's first progress report announces that, from that day, it is renamed the Frontier AI Taskforce, and says it now has a growing team of AI researchers.",
           "source_ids": [
             "gb-taskforce-rename"
           ],
@@ -2493,9 +2493,10 @@
           "date": "2025-01-31",
           "event": "designated",
           "instrument": "press_release",
-          "description": "Government announces the creation of INESIA, bringing together ANSSI, Inria, LNE and PEReN under SGDSN and DGE steering, without a new legal structure.",
+          "description": "Government announces the creation of INESIA, bringing together ANSSI, Inria, LNE and PEReN under SGDSN and DGE steering, without a new legal structure. Inria's 2024 annual report records a partnership between Inria and the LNE signed with a view to creating INESIA.",
           "source_ids": [
-            "fr-dge"
+            "fr-dge",
+            "fr-inria-annual-2024"
           ],
           "short": "Government announces INESIA, bringing existing bodies together without a new legal structure."
         },
@@ -2666,16 +2667,7 @@
           "id": "related_bodies-4220d49ce76f5ffdbf4df1e4d9cc52d9"
         }
       ],
-      "claims": [
-        {
-          "id": "claims-0eaa377082c64ceb8750deb5c3b4a738",
-          "kind": "fact",
-          "text": "Inria's 2024 annual report records a partnership between Inria and the LNE signed with a view to creating INESIA.",
-          "source_ids": [
-            "fr-inria-annual-2024"
-          ]
-        }
-      ]
+      "claims": []
     },
     {
       "id": "DE",
@@ -2921,14 +2913,6 @@
       ],
       "claims": [
         {
-          "id": "claims-3471353e22c8451ba08064730b29dd3f",
-          "kind": "fact",
-          "text": "The ministries' announcement says BSI and the Federal Network Agency form the institute's virtual core in a first phase.",
-          "source_ids": [
-            "de-bmds"
-          ]
-        },
-        {
           "id": "claims-152ad39acb034344bd4965bfa7eafb67",
           "kind": "function",
           "code": "regulatory_support",
@@ -3099,7 +3083,7 @@
           "date": "2026-09-21",
           "event": "commitment",
           "instrument": "strategy",
-          "description": "Prime Minister presents the IA360 plan; measure 4: Spain will set up an AI Security Institute inside AESIA to evaluate the most advanced models before and after deployment.",
+          "description": "Prime Minister presents the IA360 plan; measure 4: Spain will set up an AI Security Institute inside AESIA to evaluate the most advanced models before and after deployment. The plan's milestones include setting up the institute's initial technical core before the end of 2026.",
           "source_ids": [
             "es-plan",
             "es-moncloa"
@@ -3678,13 +3662,26 @@
           "date": "2026-07-03",
           "event": "exploration_started",
           "instrument": "strategy",
-          "description": "International AI Strategy reaffirms exploration of the desirability and feasibility of a Dutch AI safety institute, taking account of existing advisory bodies.",
+          "description": "International AI Strategy reaffirms exploration of the desirability and feasibility of a Dutch AI safety institute, taking account of existing advisory bodies. The Netherlands will also seek to join the International Network for Advanced AI Measurement, Evaluation and Science.",
           "source_ids": [
             "nl-intl-ai-strategy-2026",
             "nl-intl-ai-strategy-2026-en",
             "nl-intl-ai-strategy-cover-2026"
           ],
           "short": "International AI Strategy reaffirms exploration of a Dutch AI safety institute."
+        },
+        {
+          "id": "nl-7",
+          "date": "2026-09-17",
+          "event": "parliament_step",
+          "instrument": "decision",
+          "description": "The House of Representatives adopts motion 37020 no. 49, which asks the government to set up an AI safety institute in close cooperation with similar institutes in Germany, France and England.",
+          "source_ids": [
+            "nl-motions-apb-2026-votes",
+            "nl-motion-37020-49"
+          ],
+          "short": "House adopts motion asking government to set up an AI safety institute.",
+          "news": "The House of Representatives adopts a motion asking the government to set up an AI safety institute."
         },
         {
           "id": "nl-2",
@@ -3704,7 +3701,7 @@
           "date": "2026-12-10",
           "event": "parliament_step",
           "instrument": "decision",
-          "description": "The House of Representatives adopts amendment 37020-XIII no. 82 to the economy ministry's 2027 budget. The amendment moves EUR 3m within article 1 to three AI initiatives; its explanatory note gives EUR 1.8m of that, in 2027, to setting up an independent AI safety institute.",
+          "description": "The House of Representatives adopts amendment 37020-XIII no. 82 to the economy ministry's 2027 budget. The amendment moves EUR 3m within article 1 to three AI initiatives (an independent AI safety institute, an AI adviser to the cabinet and recurring funding for AI talent and research); its explanatory note gives EUR 1.8m of that, in 2027, to setting up an independent AI safety institute, then EUR 3.25m a year in 2028 and 2029 and EUR 8m a year from 2030.",
           "source_ids": [
             "nl-amendment-37020-xiii-82",
             "nl-budget-xiii-2027-votes",
@@ -3718,7 +3715,7 @@
           "date": "2026-12-11",
           "event": "exploration_started",
           "instrument": "publication",
-          "description": "Cabinet letter to parliament shares the TNO and Digitale Doetank advisory reports on a possible Dutch AI safety institute (NL-AISI) and announces a follow-up interdepartmental exploration, whose outcome parliament will receive in spring 2027.",
+          "description": "Cabinet letter to parliament shares the TNO and Digitale Doetank advisory reports on a possible Dutch AI safety institute (NL-AISI) and announces a follow-up interdepartmental exploration, whose outcome parliament will receive in spring 2027. The letter says the reports point in particular to the value of building up capacity, in phases and pooled internationally, to evaluate AI models and frontier models for safety risks.",
           "source_ids": [
             "nl-kamerbrief-2026-12",
             "nl-doetank-2026"
@@ -3736,104 +3733,7 @@
         "wikidata-nl-identifier"
       ],
       "identifier_notes": "Q55 is the constituent Netherlands, matching tracker population and European country scope. Q29999 is Kingdom of the Netherlands and holds current Wikidata ISO-code statements. ISO3/M49 are independently verified in the UN table; do not equate both entities.",
-      "claims": [
-        {
-          "id": "claims-d02804da014341809713ab966510e344",
-          "kind": "fact",
-          "text": "Motion 37020 no. 49 asks the government to set up an AI safety institute in close cooperation with similar institutes in Germany, France and England.",
-          "source_ids": [
-            "nl-motion-37020-49"
-          ]
-        },
-        {
-          "id": "claims-ce9ee82903684cbe9436019dc45c920e",
-          "kind": "fact",
-          "text": "The House of Representatives' vote record marks motion 37020 no. 49 as adopted.",
-          "source_ids": [
-            "nl-motions-apb-2026-votes"
-          ]
-        },
-        {
-          "id": "claims-34a078194cc247bfbaa0e5f4c2ef146e",
-          "kind": "fact",
-          "text": "The International AI Strategy says the Netherlands will also seek to join the International Network for Advanced AI Measurement, Evaluation and Science.",
-          "source_ids": [
-            "nl-intl-ai-strategy-2026"
-          ]
-        },
-        {
-          "id": "claims-eee9818ee33240dba6f8b410462fb2a4",
-          "kind": "fact",
-          "text": "The French presidency lists the Netherlands among the heads of state and government who signed the Paris Call declaration on 9 November 2026.",
-          "source_ids": [
-            "fr-elysee-paris-call-2026"
-          ]
-        },
-        {
-          "id": "claims-40ee3efaa6e8461cace15c0b8d5dfdf5",
-          "kind": "fact",
-          "text": "The cabinet's AI vision says it is also investigating the possible establishment of a Dutch AI safety institute that could help recognise and address new risks in time.",
-          "source_ids": [
-            "nl-cabinet-ai-vision-2026"
-          ]
-        },
-        {
-          "id": "claims-696b2a70be8149b5a27889232cfe37c6",
-          "kind": "fact",
-          "text": "Amendment 37020-XIII no. 82 by members Dassen and Klaver concerns setting up an independent AI safety institute, an AI adviser to the cabinet and recurring funding for AI talent and research.",
-          "source_ids": [
-            "nl-amendment-37020-xiii-82"
-          ]
-        },
-        {
-          "id": "claims-914a487d7042429bab18009287110398",
-          "kind": "fact",
-          "text": "The House of Representatives' vote record marks amendment 37020-XIII no. 82 as adopted.",
-          "source_ids": [
-            "nl-budget-xiii-2027-votes"
-          ]
-        },
-        {
-          "id": "claims-89357a3c884045ce8b6626140f5ecd5e",
-          "kind": "fact",
-          "text": "The cabinet's assessment of the earlier version of the amendment, no. 81, says it will probably have to choose among the amendment's proposals to stay within the funds the amendment names.",
-          "source_ids": [
-            "nl-amendment-appraisal-2026-12"
-          ]
-        },
-        {
-          "id": "claims-5a93f614f17b4af9ab98179414a4b233",
-          "kind": "fact",
-          "text": "The news broadcaster BNR reports that the opposition parties Pro and Volt agreed with the cabinet that an AI safety institute will be set up and an AI adviser to the cabinet appointed.",
-          "source_ids": [
-            "nl-bnr-2026-12-10"
-          ]
-        },
-        {
-          "id": "claims-c2c0405b20d64cba902347e9aac9c7f2",
-          "kind": "fact",
-          "text": "The cabinet's assessment says the amendment proposes recurring funds for setting up an independent AI safety institute (EUR 8m), an AI adviser to the cabinet (EUR 1m) and AI talent and research (EUR 1m).",
-          "source_ids": [
-            "nl-amendment-appraisal-2026-12"
-          ]
-        },
-        {
-          "id": "claims-18f0e73bdd014672934cd0f9ac84129f",
-          "kind": "fact",
-          "text": "The cabinet's letter says the reports point in particular to the value of building up capacity, in phases and pooled internationally, to evaluate AI models and frontier models for safety risks.",
-          "source_ids": [
-            "nl-kamerbrief-2026-12"
-          ]
-        },
-        {
-          "id": "claims-7c1f0e52a9d44b6e8f3a2d5b6c9e0a14",
-          "kind": "fact",
-          "text": "The amendment's explanatory note gives the AI safety institute EUR 1.8m in 2027, EUR 3.25m a year in 2028 and 2029 and EUR 8m a year from 2030; these are the amendment's figures, not an adopted budget.",
-          "source_ids": [
-            "nl-amendment-37020-xiii-82"
-          ]
-        }
-      ],
+      "claims": [],
       "status_note": "On 10 December 2026 parliament's lower house adopted a budget amendment with funding for an institute; the Senate has yet to vote and the cabinet still calls the institute possible.",
       "status_note_source_ids": [
         "nl-amendment-37020-xiii-82",
@@ -4234,24 +4134,17 @@
           "date": "2024-11-26",
           "event": "exploration_started",
           "instrument": "advisory_report",
-          "description": "The government-appointed AI Commission publishes an advisory recommendation to establish a Swedish AI safety institute able to host a testing laboratory.",
+          "description": "The government-appointed AI Commission publishes an advisory recommendation to establish a Swedish AI safety institute able to host a testing laboratory. It says an annual grant of SEK 30 million is needed to run the institute and that a SEK 50 million research fund should be linked to it.",
           "short": "Advisory recommendation for a Swedish AI safety institute.",
           "source_ids": [
             "se-r8-report",
-            "se-r8-publication"
+            "se-r8-publication",
+            "se-sou-2025-12"
           ],
           "news": "The AI Commission, an advisory body, recommends creating an AI safety institute able to host an advanced testing laboratory."
         }
       ],
       "claims": [
-        {
-          "id": "claims-ade498f986fc4b46a1ab587d32e61bac",
-          "kind": "fact",
-          "text": "The AI Commission's report says an annual grant of SEK 30 million is needed to run the institute and that a SEK 50 million research fund should be linked to it.",
-          "source_ids": [
-            "se-sou-2025-12"
-          ]
-        },
         {
           "id": "claims-f296277fce99425184fd10933235cbd4",
           "kind": "function",
@@ -11900,7 +11793,7 @@
           "date": "2024-02-14",
           "event": "launched",
           "instrument": "press_release",
-          "description": "IPA announces that AISI has begun with an appointed director and an IPA secretariat to research AI safety evaluation methods.",
+          "description": "IPA announces that AISI has begun with an appointed director and an IPA secretariat to research AI safety evaluation methods; Kenji Hiramoto takes office as its full-time secretary-general.",
           "source_ids": [
             "jp-ipa-2024-02",
             "jp-cao-aisi-20240214"
@@ -35498,14 +35391,6 @@
       },
       "claims": [
         {
-          "id": "claims-524ed29c55f549f39a3f9a0263f9fef7",
-          "kind": "fact",
-          "source_ids": [
-            "gb-taskforce-rename"
-          ],
-          "text": "The then Frontier AI Taskforce said it now has a growing team of AI researchers."
-        },
-        {
           "id": "claims-3e1cd8160012411a89b7e5c3a89d9f4d",
           "kind": "function",
           "code": "model_testing",
@@ -35617,8 +35502,10 @@
         },
         {
           "id": "claims-ee398e53899849d9a3eb3183952b3c63",
-          "kind": "fact",
-          "text": "UK AISI says it is mobilising more than £15 million in grants to accelerate breakthroughs globally.",
+          "kind": "function",
+          "code": "research",
+          "basis": "activity",
+          "text": "It says it researches solutions across risk domains and is mobilising more than £15 million in grants to accelerate breakthroughs globally.",
           "source_ids": [
             "gb-about"
           ]
@@ -35695,8 +35582,10 @@
         },
         {
           "id": "claims-be6f898fa4d84ab1950efd2f440e8ff4",
-          "kind": "fact",
-          "text": "AISI's blog says it funded Epoch AI to explore AI researchers' differing predictions on the automation of AI research and development.",
+          "kind": "function",
+          "code": "research",
+          "basis": "activity",
+          "text": "It funded Epoch AI to explore AI researchers' differing predictions on the automation of AI research and development.",
           "source_ids": [
             "gb-blog-epoch-automation-2024"
           ]
@@ -35710,14 +35599,6 @@
           "source_ids": [
             "gb-cp960-2023"
           ]
-        },
-        {
-          "id": "claims-d4890a26648f1fa5ed8be318c791f809",
-          "kind": "fact",
-          "source_ids": [
-            "gb-pq-42056-2026"
-          ],
-          "text": "The government says it has established the AI Threat Assessment Centre (AITAC), which draws on expertise from bodies including the institute and the National Cyber Security Centre to assess national security threats from AI."
         },
         {
           "id": "claims-58fa4048634e4f0ea30cee90e66f4b9b",
@@ -37673,7 +37554,9 @@
         },
         {
           "id": "claims-fd3fdb842f724856937f29ae38c0d00a",
-          "kind": "fact",
+          "kind": "function",
+          "code": "policy_advice",
+          "basis": "mandate",
           "text": "The government's IA360 plan assigns it technical advice to the General State Administration.",
           "source_ids": [
             "es-plan"
@@ -37685,14 +37568,6 @@
           "code": "international_cooperation",
           "basis": "mandate",
           "text": "It is to cooperate internationally with counterpart institutes in other countries and with the European AI Office.",
-          "source_ids": [
-            "es-plan"
-          ]
-        },
-        {
-          "id": "claims-e2b863a4395843dda8d06717bf1c7371",
-          "kind": "fact",
-          "text": "The IA360 plan sets as a milestone the setting up of the institute's initial technical core before the end of 2026.",
           "source_ids": [
             "es-plan"
           ]
@@ -38304,14 +38179,6 @@
         }
       ],
       "claims": [
-        {
-          "id": "claims-c5714a4546514d44a64c162bb4f13632",
-          "kind": "fact",
-          "source_ids": [
-            "no-digdir-ki-norge-report-2025"
-          ],
-          "text": "To make KI Norge fully operational, Digdir brought technical, legal, innovation and public administration expertise together in an interim organisation from 1 December 2025."
-        },
         {
           "id": "claims-7fd387533a8f45fe918533a749033b3a",
           "kind": "function",
@@ -38935,14 +38802,6 @@
         "notes": "The Commission decision establishing the Office provides that its officials are staff of the Directorate-General for Communication Networks, Content and Technology already assigned to the work or redeployed within it, and that the costs of its external staff are covered from the Digital Europe Programme's administrative budget."
       },
       "claims": [
-        {
-          "id": "claims-e862178394584c1f9013e3776f86525b",
-          "kind": "fact",
-          "source_ids": [
-            "eu-ai-office-jobs-2024"
-          ],
-          "text": "The Commission announced the AI Office's first job opportunities."
-        },
         {
           "id": "claims-3374546e32fa4592968daabf382324ba",
           "kind": "function",
@@ -41698,7 +41557,9 @@
         },
         {
           "id": "claims-0424f35f5f8047f3bc784ca59f9b9eea",
-          "kind": "fact",
+          "kind": "function",
+          "code": "standards_guidance",
+          "basis": "mandate",
           "text": "Its page on the ISED site says it provides guidance to AI developers and users and to the public on the risks of advanced AI systems and how to address them.",
           "source_ids": [
             "ca-ised"
@@ -42985,14 +42846,6 @@
         "notes": "Staff also come on secondment from companies, with IPA paying the seconding company, and some senior posts are held concurrently with IPA posts, such as the head of IPA's Digital Infrastructure Centre."
       },
       "claims": [
-        {
-          "id": "claims-a7f39fe39fbb43228dde8a3b7fa36662",
-          "kind": "fact",
-          "source_ids": [
-            "jp-ipa-2024-02"
-          ],
-          "text": "Kenji Hiramoto took office as the institute's full-time secretary-general on 14 February 2024."
-        },
         {
           "id": "claims-c86a9cf9ca38497084adb323bc3d25e9",
           "kind": "function",
@@ -45454,14 +45307,6 @@
           "source_ids": [
             "au-jsc-ai-2026-09-18"
           ]
-        },
-        {
-          "id": "claims-28b93386d8b4a8920e64dbdd6362f8df",
-          "kind": "fact",
-          "source_ids": [
-            "au-rapid-review-report-2026"
-          ],
-          "text": "The government's Rapid Review says OpenAI held its first technical exchange with ASD, Services Australia, the institute and the National Office of Cyber Security on 22 September 2026."
         }
       ]
     },
@@ -46157,14 +46002,6 @@
         "notes": "The May 2025 partner call assigns technical work to decentralised institute cells; the July 2026 release describes a hub-and-spoke model."
       },
       "claims": [
-        {
-          "id": "claims-05eb0f44ebc64a3c955d10a0eba34ba5",
-          "kind": "fact",
-          "source_ids": [
-            "in-aisi-director-advert-2026"
-          ],
-          "text": "IndiaAI invited applications for one contract post of Director of the IndiaAI Safety Institute."
-        },
         {
           "id": "claims-0c61be81bf5343eca02c81f51c1f5aa1",
           "kind": "function",
@@ -48317,17 +48154,6 @@
               "how"
             ],
             [
-              "jurisdictions",
-              {
-                "id": "DE"
-              },
-              "claims",
-              {
-                "id": "claims-3471353e22c8451ba08064730b29dd3f"
-              },
-              "text"
-            ],
-            [
               "institutes",
               {
                 "id": "de-aisi"
@@ -49354,15 +49180,15 @@
           "text": "constituir al Instituto como interlocutor de referencia ante los institutos de seguridad de la inteligencia artificial de terceros países. Hitos: constitución del núcleo técnico inicial antes de final de 2026",
           "supports": [
             [
-              "institutes",
+              "jurisdictions",
               {
-                "id": "es-isia"
+                "id": "ES"
               },
-              "claims",
+              "timeline",
               {
-                "id": "claims-e2b863a4395843dda8d06717bf1c7371"
+                "id": "es-1"
               },
-              "text"
+              "description"
             ]
           ],
           "gloss": "make the Institute the main point of contact for the artificial intelligence safety institutes of third countries. Milestones: setting up the initial technical core before the end of 2026",
@@ -54029,15 +53855,15 @@
           "text": "we now have a growing team of AI researchers",
           "supports": [
             [
-              "institutes",
+              "jurisdictions",
               {
-                "id": "gb-aisi"
+                "id": "GB"
               },
-              "claims",
+              "timeline",
               {
-                "id": "claims-524ed29c55f549f39a3f9a0263f9fef7"
+                "id": "gb-2023-09-07-named"
               },
-              "text"
+              "description"
             ]
           ],
           "accessed": "2026-11-14"
@@ -73396,15 +73222,15 @@
           "text": "平本健二が事務局長に就任しました。 平本 健二（ひらもと けんじ） 発令日 2024年2月14日 氏名 平本 健二（ひらもと けんじ） 役職 AIセーフティ・インスティテュート事務局長 勤務形態 常勤",
           "supports": [
             [
-              "institutes",
+              "jurisdictions",
               {
-                "id": "jp-aisi"
+                "id": "JP"
               },
-              "claims",
+              "timeline",
               {
-                "id": "claims-a7f39fe39fbb43228dde8a3b7fa36662"
+                "id": "jp-2024-02-14-launched"
               },
-              "text"
+              "description"
             ]
           ],
           "gloss": "Kenji Hiramoto took office as secretary-general. Kenji Hiramoto. Date of appointment: 14 February 2024. Name: Kenji Hiramoto. Post: Secretary-General, AI Safety Institute. Employment: full-time.",
@@ -81248,11 +81074,11 @@
               {
                 "id": "FR"
               },
-              "claims",
+              "timeline",
               {
-                "id": "claims-0eaa377082c64ceb8750deb5c3b4a738"
+                "id": "fr-1"
               },
-              "text"
+              "description"
             ]
           ],
           "accessed": "2026-10-17"
@@ -113701,11 +113527,11 @@
               {
                 "id": "SE"
               },
-              "claims",
+              "timeline",
               {
-                "id": "claims-ade498f986fc4b46a1ab587d32e61bac"
+                "id": "se-advisory-recommendation-2024"
               },
-              "text"
+              "description"
             ]
           ],
           "accessed": "2026-10-19",
@@ -129931,11 +129757,11 @@
               {
                 "id": "NL"
               },
-              "claims",
+              "timeline",
               {
-                "id": "claims-34a078194cc247bfbaa0e5f4c2ef146e"
+                "id": "nl-4"
               },
-              "text"
+              "description"
             ]
           ],
           "accessed": "2026-10-26",
@@ -130109,11 +129935,11 @@
               {
                 "id": "NL"
               },
-              "claims",
+              "timeline",
               {
-                "id": "claims-d02804da014341809713ab966510e344"
+                "id": "nl-7"
               },
-              "text"
+              "description"
             ]
           ],
           "accessed": "2026-10-26",
@@ -130168,11 +129994,40 @@
               {
                 "id": "NL"
               },
-              "claims",
+              "timeline",
               {
-                "id": "claims-ce9ee82903684cbe9436019dc45c920e"
+                "id": "nl-7"
               },
-              "text"
+              "description"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "timeline",
+              {
+                "id": "nl-7"
+              },
+              "news"
+            ]
+          ],
+          "accessed": "2026-12-16"
+        },
+        {
+          "text": "Plenaire vergadering 17 september 2026",
+          "gloss": "Plenary session 17 September 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "timeline",
+              {
+                "id": "nl-7"
+              },
+              "date"
             ]
           ],
           "accessed": "2026-12-16"
@@ -137782,31 +137637,7 @@
       "accessed": "2026-11-10",
       "language": "en",
       "origin": "FR",
-      "excerpts": [
-        {
-          "text": "Heads of States and Governments: Austria, Bahrain, Canada, Croatia, Cyprus, Denmark, Estonia, Finland, France, Germany, Iceland, Ireland, Kenya, Latvia, Liechtenstein, Luxembourg, Netherlands, Norway, Portugal, Spain.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
-              "claims",
-              {
-                "id": "claims-eee9818ee33240dba6f8b410462fb2a4"
-              },
-              "text"
-            ]
-          ],
-          "accessed": "2026-11-30",
-          "anchors": [
-            {
-              "text": "The declaration has been signed on Monday 9 November 2026 by the following Heads of States and Governments and CEOs:",
-              "kind": "heading"
-            }
-          ]
-        }
-      ],
+      "excerpts": [],
       "snapshot": {
         "retrieved": "2026-11-30T16:39:43Z",
         "sha256": "47eb94571b12b42688ada8273f5d8112ddf4ead91b7233daf3a9d33cdd95f909",
@@ -138238,26 +138069,7 @@
       "accessed": "2026-11-11",
       "language": "nl",
       "origin": "NL",
-      "excerpts": [
-        {
-          "text": "Ook onderzoekt het kabinet de mogelijke oprichting van een Nederlands AI-veiligheidsinstituut, dat kan helpen om nieuwe risico’s tijdig te herkennen en aan te pakken.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
-              "claims",
-              {
-                "id": "claims-40ee3efaa6e8461cace15c0b8d5dfdf5"
-              },
-              "text"
-            ]
-          ],
-          "gloss": "The cabinet is also investigating the possible establishment of a Dutch AI safety institute, which could help to recognise and address new risks in time.",
-          "accessed": "2026-11-11"
-        }
-      ],
+      "excerpts": [],
       "snapshot": {
         "retrieved": "2026-11-11T04:52:50Z",
         "sha256": "cb98acc12ceb35fd32f40b6b5e7d83fbe8a09f9a92af02e6514437cf1fbb9381",
@@ -140249,42 +140061,6 @@
       }
     },
     {
-      "id": "eu-ai-office-jobs-2024",
-      "url": "https://digital-strategy.ec.europa.eu/en/news/job-opportunities-european-ai-office",
-      "title": "Job opportunities at the European AI Office",
-      "publisher": "European Commission (DG CONNECT)",
-      "type": "primary",
-      "published": "2024-03-07",
-      "accessed": "2026-11-14",
-      "language": "en",
-      "origin": "EU",
-      "excerpts": [
-        {
-          "text": "The European AI Office launched its first job opportunities.",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "eu-ai-office"
-              },
-              "claims",
-              {
-                "id": "claims-e862178394584c1f9013e3776f86525b"
-              },
-              "text"
-            ]
-          ],
-          "accessed": "2026-11-14"
-        }
-      ],
-      "snapshot": {
-        "retrieved": "2026-11-14T11:32:04Z",
-        "sha256": "34feb71f4892e51c18f3cd0876b2c8d9ee3c815094825465bf87a334a1bf45cc",
-        "text_sha256": "9f1bee63a1e09f29e88389860e1e615230fc3f1065f663350860ffdcba48a770",
-        "text_scheme": 1
-      }
-    },
-    {
       "id": "no-digdir-ki-norge-report-2025",
       "url": "https://www.digdir.no/media/6966/download",
       "title": "Årsrapport 2025",
@@ -140296,24 +140072,6 @@
       "language": "no",
       "origin": "NO",
       "excerpts": [
-        {
-          "text": "KI Norge skal bli et samlende spiss- miljø for utvikling og bruk av innovativ og ansvarlig kunstig intelligens, og skal være fullt operativt fra august 2026. For å nå målet, samlet Digdir teknisk, juridisk, innovasjons- og forvaltningskompetanse i en interimsorganisasjon fra 1. desember 2025.",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "no-ki-norge"
-              },
-              "claims",
-              {
-                "id": "claims-c5714a4546514d44a64c162bb4f13632"
-              },
-              "text"
-            ]
-          ],
-          "gloss": "KI Norge is to become a leading centre that brings expertise together for the development and use of innovative and responsible artificial intelligence, and is to be fully operational from August 2026. To reach that goal, Digdir brought technical, legal, innovation and public administration expertise together in an interim organisation from 1 December 2025.",
-          "accessed": "2026-11-14"
-        },
         {
           "text": "KI Norge skal være en pådriver for  \ninnovativ og ansvarlig utvikling og bruk av kunstig  \nintelligens, og et spissmilijø som samler kompetanse og \ninnsikt fra det offentlige, næringslivet, forskningsmiljøene  \nog sivilsamfunnet.",
           "supports": [
@@ -140387,17 +140145,6 @@
         {
           "text": "India AI is currently inviting applications for the below position purely on Contract/ Consolidated basis. Sr.No Name of the Post No. of Positions 1. Director – IndiaAI Safety Institute 1",
           "supports": [
-            [
-              "institutes",
-              {
-                "id": "in-aisi"
-              },
-              "claims",
-              {
-                "id": "claims-05eb0f44ebc64a3c955d10a0eba34ba5"
-              },
-              "text"
-            ],
             [
               "institutes",
               {
@@ -141252,11 +140999,11 @@
               {
                 "id": "NL"
               },
-              "claims",
+              "timeline",
               {
-                "id": "claims-18f0e73bdd014672934cd0f9ac84129f"
+                "id": "nl-5"
               },
-              "text"
+              "description"
             ]
           ],
           "gloss": "The reports point in particular to the added value of building up in phases and pooling (internationally) capacity to evaluate AI models and frontier models for safety risks.",
@@ -141344,17 +141091,6 @@
         {
           "text": "Het gaat om de oprichting van een onafhankelijk AI-Veiligheidsinstituut, een AI-adviseur voor het kabinet en structurele financiering voor AI-talent en onderzoek.",
           "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
-              "claims",
-              {
-                "id": "claims-696b2a70be8149b5a27889232cfe37c6"
-              },
-              "text"
-            ],
             [
               "jurisdictions",
               {
@@ -141454,17 +141190,6 @@
                 "id": "nl-6"
               },
               "news"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
-              "claims",
-              {
-                "id": "claims-7c1f0e52a9d44b6e8f3a2d5b6c9e0a14"
-              },
-              "text"
             ]
           ],
           "gloss": "AI Safety Institute 1.80 3.25 3.25 8 8 8 (expenditure in EUR million for 2027, 2028, 2029, 2030, 2031 and every year after that).",
@@ -141516,17 +141241,6 @@
           "text": "Amendement van de leden Dassen en Klaver ter vervanging van nr. 81 over over herverdeling van AI middelen Besluit: Aangenomen",
           "gloss": "Amendment by members Dassen and Klaver replacing No. 81, on reallocating AI funds. Decision: adopted",
           "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
-              "claims",
-              {
-                "id": "claims-914a487d7042429bab18009287110398"
-              },
-              "text"
-            ],
             [
               "jurisdictions",
               {
@@ -141589,44 +141303,7 @@
       "accessed": "2026-12-11",
       "language": "nl",
       "origin": "NL",
-      "excerpts": [
-        {
-          "text": "Het kabinet zal dus waarschijnlijk een keuze moeten maken binnen de voorstellen om binnen de in het amendement genoemde middelen te blijven.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
-              "claims",
-              {
-                "id": "claims-89357a3c884045ce8b6626140f5ecd5e"
-              },
-              "text"
-            ]
-          ],
-          "gloss": "The cabinet will therefore probably have to choose among the proposals to stay within the funds named in the amendment.",
-          "accessed": "2026-12-11"
-        },
-        {
-          "text": "Het amendement stelt voor om structureel middelen beschikbaar te stellen voor de oprichting van een onafhankelijk AI-Veiligheidsinstituut (€ 8 mln.), een AI-adviseur kabinet (€ 1 mln.) en voor AI-talent en -onderzoek (€ 1 mln.).",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
-              "claims",
-              {
-                "id": "claims-c2c0405b20d64cba902347e9aac9c7f2"
-              },
-              "text"
-            ]
-          ],
-          "gloss": "The amendment proposes to make recurring funds available for setting up an independent AI Safety Institute (EUR 8m), an AI adviser to the cabinet (EUR 1m) and AI talent and research (EUR 1m).",
-          "accessed": "2026-12-11"
-        }
-      ],
+      "excerpts": [],
       "access_note": "Tweede Kamer open data copy of document 2026D64941 (case 2026Z28023), dated 9 December 2026; the House's page for it is https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28023&did=2026D64941. It assesses amendment no. 81, which no. 82 replaced the same day. The cabinet left the amendment to the House's judgement (oordeel Kamer) and said the funds are not enough to carry out its explanatory note in full.",
       "snapshot": {
         "retrieved": "2026-12-11T16:02:24Z",
@@ -141646,26 +141323,7 @@
       "accessed": "2026-12-11",
       "language": "nl",
       "origin": "NL",
-      "excerpts": [
-        {
-          "text": "Daarvan wordt onder meer een AI-veiligheidsinstituut opgericht en zal een AI-adviseur worden aangesteld die het kabinet adviseert. Dat zijn oppositiepartijen Pro en Volt overeengekomen met het kabinet.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "NL"
-              },
-              "claims",
-              {
-                "id": "claims-5a93f614f17b4af9ab98179414a4b233"
-              },
-              "text"
-            ]
-          ],
-          "gloss": "Among other things, an AI safety institute will be set up with it and an AI adviser appointed to advise the cabinet. Opposition parties Pro and Volt agreed this with the cabinet.",
-          "accessed": "2026-12-11"
-        }
-      ],
+      "excerpts": [],
       "access_note": "The site refuses direct automated requests (HTTP 403); the text was read through the r.jina.ai rendering on 11 December 2026. No cabinet text stating the agreement was found among the government's letters to the House of 4 to 11 December 2026 or on the government's news page up to 10 December; the Prime Minister's press conference of 11 December and the parties' own statement were not checked. The EUR 33m matches the cumulative amount for 2027 to 2031 that the cabinet's amending memorandum 37020-XIII no. 35 added to the economy ministry's budget for digitalisation and AI policy, which amendment no. 82 divides.",
       "snapshot": {
         "retrieved": "2026-12-11T16:01:01Z",
@@ -141702,23 +141360,6 @@
                 "lineage": "rapid-review-ai-driven-cyber-incident"
               },
               "attribution"
-            ]
-          ]
-        },
-        {
-          "text": "On 22 September 2026, OpenAI participated in its first technical exchange with ASD, Services Australia, the AISI, and the NOCS",
-          "accessed": "2026-11-20",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "au-aisi"
-              },
-              "claims",
-              {
-                "id": "claims-28b93386d8b4a8920e64dbdd6362f8df"
-              },
-              "text"
             ]
           ]
         }
@@ -141910,44 +141551,6 @@
         "retrieved": "2026-11-20T07:24:20Z",
         "sha256": "cd3328c609eb8a3f20c2778b0fd6fc26ae472674b090ed052d42ab730e39d694",
         "text_sha256": "cd3328c609eb8a3f20c2778b0fd6fc26ae472674b090ed052d42ab730e39d694",
-        "text_scheme": 1
-      }
-    },
-    {
-      "id": "gb-pq-42056-2026",
-      "url": "https://questions-statements.parliament.uk/written-questions/detail/2026-11-10/42056",
-      "title": "Artificial Intelligence: National Security (UIN 42056)",
-      "publisher": "UK Parliament, House of Commons (answer by the Cabinet Office)",
-      "type": "primary",
-      "published": "2026-11-18",
-      "accessed": "2026-11-20",
-      "language": "en",
-      "origin": "GB",
-      "access_note": "The page returns a browser challenge to automated requests; quotations are checked against the official written questions API record for this answer (excerpt url).",
-      "excerpts": [
-        {
-          "text": "This government has established the AI Threat Assessment Centre (AITAC), drawing together expertise from a range of bodies including AISI and NCSC to produce all source assessments of national security threats from AI.",
-          "accessed": "2026-11-20",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "gb-aisi"
-              },
-              "claims",
-              {
-                "id": "claims-d4890a26648f1fa5ed8be318c791f809"
-              },
-              "text"
-            ]
-          ],
-          "url": "https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1958528?expandMember=true"
-        }
-      ],
-      "snapshot": {
-        "retrieved": "2026-11-20T07:24:21Z",
-        "sha256": "786f7d8764078c0a4d14ea4e061cb2b571fcb834ff12f5e32636345d09c11d38",
-        "text_sha256": "786f7d8764078c0a4d14ea4e061cb2b571fcb834ff12f5e32636345d09c11d38",
         "text_scheme": 1
       }
     },

@@ -394,13 +394,11 @@ def check_claims(d: dict) -> list[str]:
                         errors.append(
                             f"{where}: body_id {claim.get('body_id')!r} is not a related body of this jurisdiction"
                         )
-                if (
-                    claim["kind"] == "fact"
-                    and collection == "jurisdictions"
-                    and record.get("status") == "none_identified"
-                ):
+                if claim["kind"] == "fact":
+                    # No page section shows a bare fact, and a catch-all block confused readers (owner, 16 Dec 2026).
                     errors.append(
-                        f"{where}: a fact claim sits only on an institute or a jurisdiction with a status"
+                        f"{where}: a fact claim has no home: make it a function entry or part of a timeline step, "
+                        "Funding, Staff or a note, or remove it"
                     )
                 leaves = {
                     key: binding.get(f"/{collection}/{n}/claims/{k}/{key}", [])
