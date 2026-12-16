@@ -3175,8 +3175,8 @@
           {
             "code": "model_testing",
             "bodies": [],
-            "searched": "The KI-MIG; the BSI's, the Federal Network Agency's and BaFin's AI pages outside the institute's work; searches for national AI model testing outside the institute.",
-            "source_ids": []
+            "source_ids": [],
+            "searched": "The KI-MIG; the BSI's, the Federal Network Agency's and BaFin's AI pages outside the institute's work, including the BSI's 2026 publication on indirect prompt injection, which builds on red-teaming examinations of several LLM chats without saying who ran them; searches for national AI model testing outside the institute."
           },
           {
             "code": "evaluation_methods",
@@ -3197,9 +3197,19 @@
           },
           {
             "code": "research",
-            "bodies": [],
-            "searched": "The KI-MIG; the BSI's AI pages outside the institute's work; searches for national AI risk research outside the institute.",
-            "source_ids": []
+            "bodies": [
+              {
+                "id": "bodies-658e4660bf3e45beb302a8d72467ba5c",
+                "body_id": "related_bodies-3691133321315a2a9958c88783232fab",
+                "name": "Bundesamt für Sicherheit in der Informationstechnik (BSI)",
+                "name_en": "Federal Office for Information Security (BSI)",
+                "short": "BSI",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "de-bsi-ki-topic"
+            ]
           },
           {
             "code": "standards_guidance",
@@ -3333,7 +3343,7 @@
           {
             "code": "risk_monitoring",
             "bodies": [],
-            "searched": "The KI-MIG; the BSI's and the Federal Network Agency's AI pages outside the institute's work; searches for national AI risk monitoring outside the institute.",
+            "searched": "The KI-MIG; the BSI's and the Federal Network Agency's AI pages outside the institute's work, including the BSI's assessments of AI's effect on the cyber threat landscape (2024, superseded, and June 2026, version 1.0), two editions rather than a series; searches for national AI risk monitoring outside the institute.",
             "source_ids": []
           },
           {
@@ -90816,38 +90826,6 @@
                 "id": "related_bodies-6d4249d97996520590858ebe894e1f03"
               },
               "designation_basis"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "DE"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_enforcement"
-              },
-              "bodies",
-              {
-                "id": "bodies-c18046e7bb304a8790852344f535b754"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "DE"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "bodies",
-              {
-                "id": "bodies-0daacb48958b4c34b0494c206ab15e71"
-              },
-              "name"
             ]
           ],
           "gloss": "The Federal Financial Supervisory Authority is the competent market surveillance authority for AI systems directly connected with a regulated financial activity",
@@ -90937,29 +90915,6 @@
           ]
         },
         {
-          "text": "Die Bundesanstalt für Arbeitsschutz und Arbeitsmedizin unterstützt im Rahmen ihrer Aufgaben die Marktüberwachung von KI-Systemen, die in ein Produkt gemäß einer der Rechtsakte der Europäischen Union nach Anhang I Abschnitt A Nummer 4, 5, 7, 9 oder 10 der Verordnung (EU) 2024/1689",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "DE"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_support"
-              },
-              "bodies",
-              {
-                "id": "bodies-31d9794b38f6406f8f4b0827738304c5"
-              },
-              "name"
-            ]
-          ],
-          "accessed": "2026-12-16",
-          "gloss": "Within its tasks, the Federal Institute for Occupational Safety and Health supports the market surveillance of AI systems integrated into a product under one of the EU acts in Annex I Section A points 4, 5, 7, 9 or 10 of Regulation (EU) 2024/1689"
-        },
-        {
           "text": "Die Bundesnetzagentur errichtet und betreibt mindestens ein KI-Reallabor nach den Artikeln 57 und 58 der Verordnung (EU) 2024/1689.",
           "supports": [
             [
@@ -90981,6 +90936,73 @@
           ],
           "accessed": "2026-12-16",
           "gloss": "The Federal Network Agency sets up and runs at least one AI regulatory sandbox under Articles 57 and 58 of Regulation (EU) 2024/1689."
+        },
+        {
+          "text": "Die Bundesanstalt für Finanzdienstleistungsaufsicht ist die zuständige Marktüberwachungsbehörde für in direktem Zusammenhang mit einer regulierten Finanztätigkeit stehende KI-Systeme, die durch folgende, von der Bundesanstalt für Finanzdienstleistungsaufsicht beaufsichtigte Unternehmen",
+          "gloss": "The Federal Financial Supervisory Authority is the competent market surveillance authority for AI systems directly linked to a regulated financial activity that [are placed on the market, put into service or used] by the following firms it supervises",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-c18046e7bb304a8790852344f535b754"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-0daacb48958b4c34b0494c206ab15e71"
+              },
+              "name"
+            ]
+          ]
+        },
+        {
+          "text": "unterstützt im Rahmen ihrer Aufgaben die Marktüberwachung von KI-Systemen, die in ein Produkt gemäß einer der Rechtsakte der Europäischen Union nach Anhang I Abschnitt A Nummer 4, 5, 7, 9 oder 10 der Verordnung (EU) 2024/1689 oder nach der Verordnung (EU) 2023/1230 integriert sind",
+          "gloss": "[The Federal Institute for Occupational Safety and Health] supports, within its tasks, the market surveillance of AI systems built into a product under one of the EU acts in Annex I Section A points 4, 5, 7, 9 or 10 of Regulation (EU) 2024/1689 or under Regulation (EU) 2023/1230 (machinery)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-31d9794b38f6406f8f4b0827738304c5"
+              },
+              "name"
+            ]
+          ],
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "(3) Die Bundesanstalt für Arbeitsschutz und Arbeitsmedizin",
+              "gloss": "(3) The Federal Institute for Occupational Safety and Health"
+            }
+          ]
         }
       ],
       "origin": "DE",
@@ -156697,6 +156719,28 @@
           ],
           "accessed": "2026-12-16",
           "gloss": "The Federal Office for Information Security (BSI) does basic research and develops needs-based and practical requirements, test criteria and test methodologies to make the use of AI secure for the common good."
+        },
+        {
+          "text": "Im Projekt 464 \"Security of AI-Systems: Fundamentals\" hat das BSI in mehreren Studien den aktuellen Stand der Forschung im Bereich der „Sicherheit von KI-Systemen“ erfasst",
+          "gloss": "In project 464, \"Security of AI-Systems: Fundamentals\", the BSI has surveyed the current state of research on the \"security of AI systems\" in several studies",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-658e4660bf3e45beb302a8d72467ba5c"
+              },
+              "name"
+            ]
+          ]
         }
       ],
       "snapshot": {
@@ -156848,7 +156892,7 @@
       "accessed": "2026-12-16",
       "excerpts": [
         {
-          "text": "Diese Handreichung soll öffentlichen Stellen helfen, sich im komplexen Geflecht relevanter Rechtsakte zurechtzufinden.",
+          "text": "Sie bezieht sich dabei auf die spezifischen datenschutzrechtlichen Fragen, die im Zusammenhang mit LLMs aufgeworfen werden. Die Handreichung soll dabei helfen, zentrale Fragestellungen zu identifizieren und eine strukturierte Herangehensweise an KI-Projekte zu entwickeln.",
           "supports": [
             [
               "jurisdictions",
@@ -156868,7 +156912,19 @@
             ]
           ],
           "accessed": "2026-12-16",
-          "gloss": "This handout is meant to help public bodies find their way through the complex web of relevant legal acts."
+          "gloss": "It addresses the specific data protection questions raised by LLMs. The handout is meant to help identify the central questions and develop a structured approach to AI projects.",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "KI in Behörden – Datenschutz von Anfang an mitdenken",
+              "gloss": "AI in public authorities: data protection from the start"
+            },
+            {
+              "kind": "definition",
+              "text": "Diese Handreichung soll öffentlichen Stellen helfen, sich im komplexen Geflecht relevanter Rechtsakte zurechtzufinden.",
+              "gloss": "This handout is meant to help public bodies find their way through the complex web of relevant legal acts."
+            }
+          ]
         }
       ],
       "snapshot": {
