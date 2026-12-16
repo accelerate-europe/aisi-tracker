@@ -296,6 +296,7 @@ MUTATIONS = {
     "retired code": (lambda d: d["institutes"][0]["claims"][0].update(code="old_code"), "function code 'old_code' is retired"),
     "body not related": (lambda d: d["jurisdictions"][0]["claims"][0].update(body_id="test-nobody"), "is not a related body of this jurisdiction"),
     "two sentences": (lambda d: d["institutes"][0]["claims"][2].update(text="Its first phase runs to 2027. It has no budget."), "text is one sentence"),
+    "verb first": (lambda d: d["institutes"][0]["claims"][0].update(text="Ran a pre-deployment test of a named model."), "not with its subject"),
     "no full stop": (lambda d: d["institutes"][0]["claims"][2].update(text="Its first phase runs to 2027"), "text is one sentence"),
     "coded against a retired code": (lambda d: d["institutes"][0]["check"]["functions"]["codes"].append("old_code"), "check.functions code 'old_code' is not a current function code"),
     "functions on a state": (lambda d: d["jurisdictions"][0]["check"].update(functions={"date": "2026-10-17", "codes": ["research"]}), "check.functions is for institutes only"),

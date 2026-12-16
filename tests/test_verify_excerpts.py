@@ -258,6 +258,21 @@ def test_pdf_extracts_actual_text():
             "https://r.jina.ai/https://www.dekamer.be/doc/CCRI/html/56/ic465x.html",
             "error_or_challenge",
         ),
+        # Imperva Incapsula's refusal (konsultimipublik.gov.al, 16 Dec 2026).
+        (
+            b"<html><body>Request unsuccessful.</body></html>",
+            "Request unsuccessful. Incapsula incident ID: 657000300133930391-29039682680588196",
+            "",
+            "https://www.konsultimipublik.gov.al/Konsultime/Detaje/864",
+            "error_or_challenge",
+        ),
+        # Cloudflare and Akamai refusals without a title, and refusals through a text reader.
+        (b"blocked", "Sorry, you have been blocked. You are unable to access example.org. Cloudflare Ray ID: 8f1", "", "https://example.org/", "error_or_challenge"),
+        (b"denied", 'Access Denied You don\'t have permission to access "http://example.org/" on this server. Reference #18.2', "", "https://example.org/", "error_or_challenge"),
+        (b"denied", "Access Denied You don\u2019t have permission to access this server. Reference #18.2", "", "https://example.org/", "error_or_challenge"),
+        (b"reader", "Title: Just a moment...\nURL Source: https://example.org\nMarkdown Content:\nWaiting", "", "https://r.jina.ai/https://example.org", "error_or_challenge"),
+        (b"reader", "Title: Access denied\nURL Source: https://example.org\nMarkdown Content:\nNo", "", "https://r.jina.ai/https://example.org", "error_or_challenge"),
+        (b"reader", "Title: Attention Required! | Cloudflare\nURL Source: https://example.org\nMarkdown Content:\nNo", "", "https://r.jina.ai/https://example.org", "error_or_challenge"),
         # Render that ends at the application's loading indicator (Eurostat, 19 Oct 2026).
         (
             b"loading",
@@ -272,6 +287,17 @@ def test_pdf_extracts_actual_text():
 )
 def test_rejects_unusable_responses(body, text, title, url, expected):
     assert verify.content_problem(body, text, title, url) == expected
+
+
+@pytest.mark.parametrize("text, title", [
+    ("Notice: the consultation closes on 26 June 2026.", "Consultation"),  # a short page that loads Incapsula's script
+    ("Title: Access denied to public records: the court's ruling\nURL Source: https://example.org\nMarkdown Content:\nThe court ruled.", ""),
+    ('The page quoted the message "Sorry, you have been blocked" to show how sites refuse readers.', "Blocking"),
+    ('Readers saw "Title: Just a moment..." in the article.', "Article"),
+])
+def test_real_pages_are_kept(text, title):
+    body = b'<html><script src="/_Incapsula_Resource?SWJIYLWA=5074"></script><p>x</p></html>'
+    assert verify.content_problem(body, text, title, "https://example.org/") is None
 
 
 def test_offline_missing_cache_and_cached_failures_do_not_request(tmp_path):

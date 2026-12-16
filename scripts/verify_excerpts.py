@@ -495,8 +495,19 @@ def content_problem(body: bytes, text: str, title: str, final_url: str) -> str |
             # F5 web application firewall rejection page.
             "the requested url was rejected. please consult with your administrator.",
             "warning: this page maybe requiring captcha",
+            # Imperva Incapsula's refusal, which has no title.
+            "request unsuccessful. incapsula incident id",
         )
     ):
+        return "error_or_challenge"
+    # Cloudflare's block page and Akamai's refusal where the title was lost: each phrase with the page's reference line.
+    if ("sorry, you have been blocked" in start and "ray id" in start) or (
+        "you don't have permission to access" in start.replace("\u2019", "'") and "reference #" in start
+    ):
+        return "error_or_challenge"
+    # A text reader prints the page title as its first line: the same anchored title rule as an HTML title.
+    first = text.lstrip().partition("\n")[0].strip()
+    if first.casefold().startswith("title:") and BLOCKED_TITLE.match(first[6:].strip()):
         return "error_or_challenge"
     if "r.jina.ai" in urlsplit(final_url).netloc and any(
         marker in start
