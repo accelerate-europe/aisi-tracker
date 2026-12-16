@@ -10,7 +10,7 @@ from bs4 import BeautifulSoup
 from scripts import agent_files, check_page
 from scripts.wordmark import WORDMARK_HTML
 
-SAVED_WORDMARK = WORDMARK_HTML.replace("<a ", '<a aria-describedby="opens-new-tab" ')  # as the saved pages carry it
+SAVED_WORDMARK = WORDMARK_HTML  # as the saved pages carry it: the new-tab description comes back when the script runs
 
 
 # The tracker page's sections, as the palette lists them

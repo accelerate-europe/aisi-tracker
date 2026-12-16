@@ -15559,12 +15559,12 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
             errors.append(f"palette.json must list the tracker page's sections once each: {sorted(wanted)}")
     ids = {(dist / "index.html").resolve(): anchors}  # element ids per built HTML file, for fragment links
     # A state page's wordmarks are the built tracker page's own, part for part, and the tracker's, as saved, are the
-    # template's (scripts/wordmark.py) with the new-tab description the page's script gives every outside link.
+    # template's (scripts/wordmark.py); the new-tab description comes back only when the page's script runs (savedLinks).
     wordmarks = {region: [wordmark_shape(link) for link in index.select(f"body > {region} .wordmark")] for region in ("header", "footer")}
     errors += [f"index.html: expected one AE wordmark in {region}" for region, found_marks in wordmarks.items() if len(found_marks) != 1]
     name, attrs, text, parts = wordmark_shape(BeautifulSoup(WORDMARK_HTML, "html.parser").a)
-    saved = [(name, {**attrs, "aria-describedby": "opens-new-tab"}, text, parts)]
-    errors += [f"index.html: the {region} wordmark is not the template's with the new-tab description" for region, found_marks in wordmarks.items() if len(found_marks) == 1 and found_marks != saved]
+    saved = [(name, attrs, text, parts)]
+    errors += [f"index.html: the {region} wordmark is not the template's" for region, found_marks in wordmarks.items() if len(found_marks) == 1 and found_marks != saved]
     try:
         ElementTree.parse(dist / "sitemap.xml")  # which pages it names: state_page_listing_errors
     except (OSError, ElementTree.ParseError):
