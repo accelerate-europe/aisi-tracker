@@ -421,7 +421,7 @@ def check_dom(html: str, data: dict, dist: Path, base_url: str) -> list[str]:
     soup = BeautifulSoup(html, "html.parser")
     for node in soup.select("script, style, template"):
         node.decompose()
-    errors = check_footer_licence(soup) + check_search_wording(soup)
+    errors = check_footer_licence(soup) + check_search_wording(soup) + link_style_faults(soup)
     bad = sorted(
         set(re.findall(r"\b(?:undefined|NaN)\b", soup.get_text(" ", strip=True)))
     )
@@ -15694,6 +15694,48 @@ def functions_vocabulary_faults(soup, record: dict, data: dict) -> list[str]:
     return faults
 
 
+# One link rule (owner, 16 Dec 2026, item 28, "quiet in lists, underlined in sentences"): a link that is itself an item of a list
+# or table sits in a quiet-links container (plain at rest); a link inside a sentence does not (underlined at rest); every link
+# that leaves the site carries the arrow and no internal link does. Footnotes, glossary terms and controls (navigation, the
+# wordmark, download and menu entries, the palette, the popover) keep their own documented forms.
+LINK_SKIP = ".cn, .cite-group a, a.g, a:has(> abbr.g:only-child), nav a, .secnav a, .group-nav a, .state-nav a, .wordmark, .ico, .btn, .dlist a, #palette a, .linkbtn, .state-dl, .section-dl, .popover a"
+LINK_SENTENCE = "p:not(.publication-title), blockquote, .running-text, .development-text:not(.publication-title), .claim-text, .quote-text, .quote-original, .value-line"
+
+
+def url_origin(url: str) -> tuple:
+    """A URL's origin as the browser compares it (scheme, host, port with the scheme's default filled in)."""
+    parts = urlsplit(url)
+    return parts.scheme.lower(), (parts.hostname or "").lower(), parts.port or {"http": 80, "https": 443}.get(parts.scheme.lower())
+
+
+def link_style_faults(soup) -> list[str]:
+    faults = []
+    home = url_origin(PUBLIC_URL)
+    skip = {id(node) for node in soup.select(LINK_SKIP)}
+    sentences = {id(node) for node in soup.select(LINK_SENTENCE)}
+    quiet_lists = {id(node) for node in soup.select(".quiet-links")}
+    for link in soup.select("main a[href], footer a[href]"):
+        if id(link) in skip or link.find_parent(class_="vh") or link.find_parent(attrs={"hidden": True}):
+            continue
+        href = link["href"]
+        outside = href.startswith(("http://", "https://")) and url_origin(href) != home
+        label = f"{' '.join(link.get('class', [])) or 'a'} {link.get_text(' ', strip=True)[:40]!r}"
+        if outside != (link.select_one(".ext-tail") is not None):
+            faults.append(f"link {label}: {'leaves the site without' if outside else 'stays on the site with'} the arrow")
+        parents = list(link.parents)
+        # Words before the link in its own parent make it part of a sentence, whatever the container ("See <a>Outputs</a>.");
+        # an item's title leads its item, and the details after it (publisher, date, role) are no sentence.
+        beside = "".join(node.get_text() if hasattr(node, "get_text") else str(node) for node in link.previous_siblings)
+        sentence = any(id(parent) in sentences for parent in parents) or re.search(r"[^\W\d_]", beside) is not None
+        item = not sentence and any(parent.name in ("li", "td", "th") or "inline-links" in parent.get("class", []) for parent in parents)
+        quiet = any(id(parent) in quiet_lists for parent in parents)
+        if item and not quiet:
+            faults.append(f"link {label}: a list or table item outside a quiet-links list")
+        elif sentence and quiet:
+            faults.append(f"link {label}: a link in a sentence inside a quiet-links list")
+    return faults
+
+
 def check_state_pages(dist: Path, data: dict) -> list[str]:
     """Every published jurisdiction has a complete, linked static page, within its byte budget."""
     dist = dist.resolve()
@@ -15746,6 +15788,9 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
 
         def problem(message):
             page_errors.append(f"{name}: {message}")
+
+        for fault in link_style_faults(soup):
+            problem(fault)
 
         for fault in parliament_step_faults(soup, data):
             problem(fault)

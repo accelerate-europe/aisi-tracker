@@ -236,6 +236,14 @@ def section_html(section: dict) -> str:
             f'<h2 id="{heading}">{html.escape(section["title"])}</h2>{section["html"]}</section>')
 
 
+def outside_text(text: str) -> str:
+    """A link that leaves the site carries the arrow (owner, 16 Dec 2026, item 28): its last word in the page's ext-tail, as the
+    script's bindArrow cuts it (the last word, at most six characters), so the saved page has it without the script."""
+    match = re.search(r"\S+$", text)
+    cut = max(match.start() if match else len(text), len(text) - 6)
+    return html.escape(text[:cut]) + '<span class="ext-tail">' + html.escape(text[cut:]) + "</span>"
+
+
 def render_state_page(published: dict, record_id: str, rendered: dict, site_source: str, style_url: str, *, topbar: str, footer: str, script_url: str = "state.js", palette_url: str = "") -> str:
     """A state's page: the main page's rendered frame around the parts the tracker's renderer made (statePage in site/index.html)."""
     dataset = published["dataset"]
@@ -262,13 +270,13 @@ def render_state_page(published: dict, record_id: str, rendered: dict, site_sour
     cite = (
         f'<p class="cite running-text" id="cite">{html.escape(dataset["publisher"])} ({dataset["as_of"][:4]}). {name}. In: {html.escape(site_name)}, '
         f'version {html.escape(dataset["version"])}, data as of {html.escape(as_of)}. <a href="{html.escape(page_url, quote=True)}">{html.escape(page_url)}</a>'
-        + (f'. <a href="{html.escape(doi, quote=True)}">{html.escape(doi)}</a>' if doi else "") + '</p>'
+        + (f'. <a href="{html.escape(doi, quote=True)}">{outside_text(doi)}</a>' if doi else "") + '</p>'
         # The citation names the version only; a development build also names its build, on its own line.
         + (f'<p class="small running-text build-line">{html.escape(version_line(dataset))}</p>' if build_stamp(dataset["version"]) else "")
         + '<p class="state-actions">'
         # data-command: the palette's row for the link (PALETTE_COMMANDS in site/index.html)
         f'<a href="{html.escape(api, quote=True)}" download="{record_id}.json" data-command="record-json">Download this record (JSON)</a>'
-        f'<a href="{html.escape(rendered["correctionHref"], quote=True)}" data-command="correction">Suggest a correction</a>'
+        f'<a href="{html.escape(rendered["correctionHref"], quote=True)}" data-command="correction">{outside_text("Suggest a correction")}</a>'
         f'<a href="{html.escape(back, quote=True)}" data-command="back">{back_text}</a>'
         + f'<a href="{DEPTH}method.html" data-command="method">Full method</a></p>'
     )

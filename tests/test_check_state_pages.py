@@ -62,7 +62,7 @@ def built_state(tmp_path):
       <div class="state-head" id="c-gb"><p class="state-status"><abbr class="g status-word" tabindex="0" aria-description="Created.">Established</abbr> 2 Nov 2023</p><div class="state-key"><div class="row">Institute</div></div></div></header>
       <main><div class="measure"><section class="state-section" id="record"><h2>Record</h2><article class="card"><a href="#c-gb">Record</a></article></section>
       <section class="state-section" id="sources"><h2>Sources</h2><div class="state-sources"><div class="how" id="how"><p>How we checked</p><p class="running-text"><abbr class="g" tabindex="0" aria-description="Completed by this date; the exact day was not recorded.">Last full check</abbr>: 16 Oct 2026.</p></div></div></section>
-      <section class="state-section" id="cite-section"><h2>Cite</h2><p class="cite running-text" id="cite">Citation. <a href="https://doi.org/10.5281/zenodo.123456">DOI</a></p>
+      <section class="state-section" id="cite-section"><h2>Cite</h2><p class="cite running-text" id="cite">Citation. <a href="https://doi.org/10.5281/zenodo.123456"><span class="ext-tail">DOI</span></a></p>
       <p class="state-actions"><a href="{api}" download data-command="record-json">Download this record (JSON)</a>
       <a href="mailto:editor@example.org" data-command="correction">Suggest a correction</a>
       <a href="{back}" data-command="back">United Kingdom on the main page</a><a href="{relative("method.html")}" data-command="method">Full method</a></p></section>
@@ -394,3 +394,27 @@ def test_functions_vocabulary_one_access_line_and_evaluation_work_in_outputs():
         (good.replace('<section id="does">', '<section id="does" hidden>').replace('<ul><li data-code="model_testing"><p class="fn-access">Privileged model access: none found</p></li></ul>', ""), "under Model testing"),
     ):
         assert any(message in fault for fault in check_page.functions_vocabulary_faults(BeautifulSoup(broken, "html.parser"), record, data)), message
+
+
+def test_link_style_faults_follow_the_one_link_rule():
+    """Owner, 16 Dec 2026 (item 28): quiet in lists, underlined in sentences; the arrow on outside links only."""
+
+    def faults(body):
+        return check_page.link_style_faults(BeautifulSoup(f"<main>{body}</main>", "html.parser"))
+
+    good = (
+        '<ul class="quiet-links"><li><a href="https://example.org/a">Title <span class="ext-tail">a</span></a></li></ul>'
+        '<p>See <a href="#outputs">Outputs</a> and <a href="https://example.org/b">the <span class="ext-tail">report</span></a>.</p>'
+        '<p class="cn"><a class="cn" href="#s1">1</a></p>'
+    )
+    assert faults(good) == []
+    assert any("without the arrow" in f for f in faults('<p><a href="https://example.org/c">report</a></p>'))
+    assert any("with the arrow" in f for f in faults('<p><a href="#x">here <span class="ext-tail">x</span></a></p>'))
+    assert any("outside a quiet-links list" in f for f in faults('<ul><li><a href="#x">Item</a></li></ul>'))
+    assert any("in a sentence inside a quiet-links" in f for f in faults('<ul class="quiet-links"><li><p>Text <a href="#x">here</a>.</p></li></ul>'))
+    assert any("in a sentence inside a quiet-links" in f for f in faults('<ul class="quiet-links"><li>See <a href="#outputs">Outputs</a>.</li></ul>'))
+    assert any("in a sentence inside a quiet-links" in f for f in faults('<table class="quiet-links"><tr><td>See <a href="#x">this</a>.</td></tr></table>'))
+    assert any("in a sentence inside a quiet-links" in f for f in faults('<ul class="quiet-links"><li>A <a href="#x">report</a> exists.</li></ul>'))
+    host = check_page.PUBLIC_URL.split("//", 1)[1].split("/", 1)[0]
+    assert faults(f'<p><a href="https://{host}:443/state/de.html">page</a></p>') == []  # the tracker's own address, default port spelt out
+    assert any("with the arrow" in f for f in faults(f'<p><a href="https://{host.upper()}/x">page <span class="ext-tail">x</span></a></p>'))
