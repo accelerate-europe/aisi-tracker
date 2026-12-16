@@ -2515,7 +2515,8 @@
       ],
       "related_bodies": [
         {
-          "name": "DGCCRF",
+          "name": "Direction générale de la concurrence, de la consommation et de la répression des fraudes (DGCCRF)",
+          "name_en": "Directorate-General for Competition, Consumer Affairs and Fraud Control (DGCCRF)",
           "counts_as_aisi": false,
           "source_ids": [
             "fr-dgccrf-ai-governance-2025",
@@ -3349,7 +3350,6 @@
         },
         {
           "name": "De Nederlandsche Bank (DNB)",
-          "name_en": "Dutch central bank (DNB)",
           "counts_as_aisi": false,
           "source_ids": [
             "nl-ai-act-consultation-bill-2026",
@@ -3650,7 +3650,7 @@
             "nl-ah-2093-2026"
           ],
           "short": "Cabinet confirms an interdepartmental exploration of an independent AI safety institute.",
-          "by": "Minister of Justice and Security and State Secretary for Economic Affairs and Climate"
+          "by": "Minister of Justice and Security and State Secretary for Economic Affairs and Climate Policy"
         },
         {
           "id": "nl-0",
@@ -3718,7 +3718,7 @@
           ],
           "short": "Cabinet shares two advisory reports and starts a follow-up exploration.",
           "news": "The cabinet sends parliament two advisory reports on a Dutch AI safety institute but has not yet decided to set one up: a follow-up exploration of its possible form will report in spring 2027.",
-          "by": "State Secretary for Economic Affairs and Climate, also for four other members of the government"
+          "by": "State Secretary for Economic Affairs and Climate Policy, also for four other members of the government"
         }
       ],
       "iso3": "NLD",
@@ -15764,6 +15764,10 @@
           {
             "date": "2026-12-15",
             "scope": "Read the related body's role against the saved AKSHI copies after the weekly sweep flagged it: the agency's article of 19 November 2025 attributes the work on alignment with the EU AI Act to the agency, presented by its director for the digital agenda, not to the AI Directorate, so the role no longer credits the directorate with it. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-16",
+            "scope": "Added the Assembly's decision on the virtual Minister of Artificial Intelligence from a fresh copy. The consultation pages for the draft AI law and the draft AI strategy and the President's decree on the Council of Europe convention refused automated access, so they are not used. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -15794,9 +15798,10 @@
       },
       "source_ids": [
         "al-akshi-ai-rights",
-        "al-akshi-ai-search"
+        "al-akshi-ai-search",
+        "al-kuvendi-decision-62-2025"
       ],
-      "notes": "The evidence comes from AKSHI's own pages only.",
+      "notes": "By the Assembly's decision No. 62/2025 of 18 September 2025, the Prime Minister is also responsible for setting up and running 'Diella', the virtual Minister of Artificial Intelligence. Diella is an AI system, not an institute.",
       "region": {
         "id": "150",
         "name": "Europe",
@@ -16623,6 +16628,10 @@
           {
             "date": "2026-11-02",
             "scope": "Rechecked KazNIC RDAP: HTTP 404 states that kaisi.kz does not exist in the registry. DNS for www.kaisi.kz returned NXDOMAIN. Updated the domain notes and follow-up reason, retaining the earlier valid snapshot because the snapshot tool discards HTTP error bodies. Reviewed the supplied English, Russian and Kazakh searches; no new qualifying designation found. Domain removal does not establish organisational closure. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-16",
+            "scope": "Added the date the AI law entered into force from the ministry's release of 18 January 2026 and cut the notes to what a reader needs. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -16738,9 +16747,10 @@
         "kz-r6-maidd-brief-primary",
         "kz-kaisi-rdap-2026",
         "kz-akorda-ai-council-2026-10",
-        "kz-harvard-hsil-2026"
+        "kz-harvard-hsil-2026",
+        "kz-maidd-ai-law-in-force-2026"
       ],
-      "notes": "kaisi.kz uses the name 'Kazakhstan AI Safety Institute' and describes research on the safety of advanced models; no national government designation was found. The AI Law (November 2025) provides for audits of AI systems by independent auditors.\n\nThe ministry's 14 October briefing was retrieved directly in Russian, alongside the English account on memleket.kz and the current Russian AI Law. The ministry distinguishes its rules and coordination functions from audits carried out by independent specialists and organisations. This supports keeping the ministry department as a related body. KAISI's retained archive describes research on the safety of advanced models and risk mitigation, but no national government designation was found in Kazakh, Russian or English searches. Its live and about pages could not be read reliably. The earlier private non-profit description and staff range were not reverified; the retained home-page copy does not itself establish them. These limits leave the KAISI designation question open.\n\nThe KazNIC registry record retrieved on 21 October 2026 showed the status server hold and registration expiry on 1 October 2026. This does not establish whether KAISI still operates or has moved; its government designation remains unverified.",
+      "notes": "kaisi.kz uses the name 'Kazakhstan AI Safety Institute' and describes research on the safety of advanced models; no national government designation was found. The AI Law was signed in November 2025, entered into force on 18 January 2026 and provides for audits of AI systems by independent auditors.\n\nThe ministry's briefing of 14 October 2026 distinguishes its own rule-making and coordination from audits carried out by independent specialists and organisations. Searches in Kazakh, Russian and English found no government designation of KAISI, and whether it is a private non-profit could not be confirmed.\n\nThe KazNIC registry record of 21 October 2026 showed KAISI's domain on hold, its registration having expired on 1 October 2026. This does not establish whether KAISI still operates.",
       "region": {
         "id": "142",
         "name": "Asia",
@@ -18791,7 +18801,7 @@
       "related_bodies": [
         {
           "name": "AGETIC",
-          "role": "The bill the Senate passed names it as the entity to supervise and regulate the use of AI and gives it 180 days from the law's publication to draft technical guidelines and the national AI strategy. It is a digital government agency. The bill also has it update the benchmarks and technical indicators used to class general-purpose models as of systemic risk; it gives no body the task of testing models.",
+          "role": "The bill the Senate passed names it as the entity to supervise and regulate the use of AI and gives it 180 days from the law's publication to draft technical guidelines and the national AI strategy. It is a digital government agency. The bill also has it update the benchmarks and technical indicators used to class general-purpose models as having systemic risk; it gives no body the task of testing models.",
           "counts_as_aisi": false,
           "kind": "other",
           "id": "related_bodies-4ea646a24916584ba8d6f74c543d1225",
@@ -18812,7 +18822,7 @@
           "id": "related_bodies-d013d7e9caf45ea2a58041dbdff7f325"
         }
       ],
-      "notes": "The Senate's text of bill 178/2024-2025 names AGETIC as the entity to supervise and regulate the use of AI in Bolivia, and has administrative sanctions applied by AGETIC's highest executive authority; a separate regulator named ARIA appears in the bill's statement of reasons. The bill sets conditions for classing a general-purpose model as of systemic risk under the bill, among them high-impact capabilities evaluated with technical tools and benchmarks, and has AGETIC update those benchmarks and indicators; it gives no body the task of testing models. The Library of the Chilean Congress review (September 2026) reports that bill 178 was approved by the Senate and sent to the Chamber of Deputies, where bills 288/2025-2026 and 310/2025-2026 are also being processed; it describes bill 178 as strengthening AGETIC and setting prohibitions by severity of use.",
+      "notes": "The Senate's text of bill 178/2024-2025 names AGETIC as the entity to supervise and regulate the use of AI in Bolivia, and has administrative sanctions applied by AGETIC's highest executive authority; a separate regulator named ARIA appears in the bill's statement of reasons. The bill sets conditions for classing a general-purpose model as having systemic risk under the bill, among them high-impact capabilities evaluated with technical tools and benchmarks, and has AGETIC update those benchmarks and indicators; it gives no body the task of testing models. The Library of the Chilean Congress review (September 2026) reports that bill 178 was approved by the Senate and sent to the Chamber of Deputies, where bills 288/2025-2026 and 310/2025-2026 are also pending; it describes bill 178 as strengthening AGETIC and setting prohibitions by severity of use.",
       "next_check": {
         "date": "2027-01-16",
         "reason": "Check whether the Chamber of Deputies passed the bill and, if so, read the final text for any testing or evaluation function."
@@ -19508,7 +19518,7 @@
           "id": "related_bodies-fc81d633d7fd5f7eb6e8ec2a84a6c585"
         }
       ],
-      "notes": "The national AI policy CONPES 4144 was approved on 14 February 2025.\n\nMinTIC published AI information-security and privacy guidelines aligned with CONPES 4144/2025 for public entities. Enactment of the July 2026 AI bill was not verified in the retrieved sources. The guidelines set technical, organisational and regulatory directions. Searches covered indexed public English and Spanish sources for a government-designated AI safety institute with a remit to evaluate advanced models.",
+      "notes": "The national AI policy CONPES 4144 was approved on 14 February 2025.\n\nMinTIC published AI information-security and privacy guidelines aligned with CONPES 4144/2025 for public entities. Enactment of the July 2026 AI bill was not verified in the retrieved sources. The guidelines set out technical, organisational and regulatory guidance. Searches covered indexed public English and Spanish sources for a government-designated AI safety institute with a remit to evaluate advanced models.",
       "region": {
         "id": "019",
         "name": "Americas",
@@ -21286,7 +21296,7 @@
         },
         {
           "name": "Consejo Nacional de Inteligencia Artificial and Plataforma Nacional de Auditoría Algorítmica (PNAA)",
-          "role": "PNAA would evaluate data, models and systems for fairness, explainability, traceability and rights protection as a technical body under the National AI Council. Both bodies are proposed in the bill presented on 30 April 2025. The bill also permits tools for detecting systemic risks. The reviewed provisions do not establish a remit to evaluate advanced models for capabilities or behaviour risks. The retrieved official legislative record lists the bill as pending in committee.",
+          "role": "PNAA would evaluate data, models and systems for fairness, explainability, traceability and rights protection as a technical body under the National AI Council. Both bodies are proposed in the bill presented on 30 April 2025. The bill also permits tools for detecting systemic risks. The bill's provisions on PNAA do not establish a remit to evaluate advanced models for capabilities or behaviour risks. The official legislative record lists the bill as pending in committee.",
           "counts_as_aisi": false,
           "source_ids": [
             "r4-mx-algorithmic-audit-bill-2025",
@@ -23618,7 +23628,7 @@
       "related_bodies": [
         {
           "name": "Egyptian Center for Responsible AI",
-          "role": "The communications ministry's AI page says the centre was set up as the technical and executive arm of the National Council for AI. Its listed duties include managing an AI audit laboratory that gives an environment with governance in place for testing AI systems before they are widely deployed.",
+          "role": "The communications ministry's AI page says the centre was set up as the technical and executive arm of the National Council for AI. Its listed duties include managing an AI audit laboratory that gives a governed environment for testing AI systems before they are widely deployed.",
           "counts_as_aisi": false,
           "source_ids": [
             "eg-mcit-ai-council"
@@ -27060,7 +27070,7 @@
     {
       "id": "CD",
       "name": "Democratic Republic of the Congo",
-      "summary": "No qualifying institute identified. The digital economy ministry reported national AI strategy validation in August 2026, with cabinet adoption still to follow. The steering and monitoring arrangements it is to set up are not described as evaluating advanced models.",
+      "summary": "No qualifying institute identified. The digital economy ministry reported national AI strategy validation in August 2026, with cabinet adoption still to follow. The steering and monitoring arrangements the ministry plans for the strategy are not described as evaluating advanced models.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -35362,7 +35372,7 @@
           "kind": "function",
           "code": "evaluation_methods",
           "basis": "mandate",
-          "text": "With i.AI and Number 10, it is to bring together AI talent to test and develop new open-source AI safety tools.",
+          "text": "With the Incubator for AI (i.AI) and Number 10, it is to bring together AI talent to test and develop new open-source AI safety tools.",
           "source_ids": [
             "depth-gb-inspect"
           ]
@@ -35537,7 +35547,7 @@
       "jurisdiction_id": "FR",
       "host": "Federation steered by SGDSN and DGE",
       "legal_form": "federation_of_existing_bodies",
-      "mandate": "Analyses systemic risks to national security, supports the implementation of AI regulation and evaluates the performance and reliability of AI models; federates existing bodies without a new legal structure.",
+      "mandate": "Analyses systemic risks to national security, supports the implementation of AI regulation and evaluates the performance and reliability of AI models; brings together existing bodies without a new legal structure.",
       "website": "https://www.sgdsn.gouv.fr/nos-missions/anticiper-et-prevenir/evaluer-et-securiser-lia",
       "funding": [
         {
@@ -36045,7 +36055,7 @@
           "fr-roadmap",
           "fr-sgdsn-inesia-press-release-en-2026-12"
         ],
-        "notes": "A press release of 7 December 2026 introduces the institute's new director, who will oversee its expansion under the authority of the General Secretary for Defence and National Security. The same release quotes the Director-General for Enterprise and does not say whether the Directorate-General for Enterprise still steers the institute, so the reporting line shown is the earlier one."
+        "notes": "A press release of 7 December 2026 introduces the institute's new director, who will oversee its expansion under the authority of the General Secretary for Defence and National Security. The same release quotes the Director-General for Enterprise and does not say whether that directorate-general still steers the institute, so the reporting line shown still includes it."
       },
       "national_partners": {
         "state": "stated",
@@ -36592,7 +36602,7 @@
         "de-br-687-2026",
         "de-bsi-digest-2026-11"
       ],
-      "notes": "Intends to take an active part in the international network. The BSI institute page describes AISI Deutschland as still being set up. BSI publishes a digest, 'Aktuelle KI-Sicherheitsthemen', whose imprint calls each issue a product of BSI as part of setting up AISI Deutschland; issues 08 to 11/2026 are listed as institute outputs. The August issue names AISI Deutschland as recommending in-depth investigation of frontier models but not their broad deployment. The government's answer of 19 October 2026 leaves the institute's further design, remit, organisational and legal form, staffing, technical equipment and budget under discussion. It says the digital and interior ministries initiated the founding of the first phase and the transfer of tasks to BSI and the Bundesnetzagentur, and that no decision on the final legal form has been taken. Parliamentary scrutiny runs through the responsible ministries. The federal government's AI taskforce report of 2 November 2026 calls the current stage an initiation phase and plans to expand the institute step by step into an independent national centre of expertise and evaluation (build-up phase II).",
+      "notes": "The institute intends to take an active part in the international network. The BSI institute page describes AISI Deutschland as still being set up. BSI publishes a digest, 'Aktuelle KI-Sicherheitsthemen', whose imprint calls each issue a product of BSI as part of setting up AISI Deutschland; issues 08 to 11/2026 are listed as institute outputs. The August issue names AISI Deutschland as recommending in-depth investigation of frontier models but not their broad deployment. The government's answer of 19 October 2026 leaves the institute's further design, remit, organisational and legal form, staffing, technical equipment and budget under discussion. It says the digital and interior ministries initiated the founding of the first phase and the transfer of tasks to BSI and the Bundesnetzagentur, and that no decision on the final legal form has been taken. Parliamentary scrutiny runs through the responsible ministries. The federal government's AI taskforce report of 2 November 2026 calls the current stage an initiation phase and plans to expand the institute step by step into an independent national institute for expertise and evaluation (build-up phase II).",
       "name_local": "AI Safety and Security Institute Deutschland",
       "short_name": "AISI Deutschland",
       "mandate_short": "Analysing leading AI models, especially their cyber capabilities and risks.",
@@ -36986,7 +36996,7 @@
           "kind": "function",
           "code": "convening",
           "basis": "mandate",
-          "text": "It is to act as the central point for analysing and countering the new security risks that rapid progress in AI brings.",
+          "text": "It is to act as the central hub for analysing and countering the new security risks that rapid progress in AI brings.",
           "source_ids": [
             "de-breg"
           ]
@@ -37039,7 +37049,7 @@
         {
           "id": "ai_office_links-9d93b274cbac5720a82d4da0bc8ccfa5",
           "date": "2026-08-31",
-          "text": "The founding ministry says specialists are already exchanging views with the EU AI Office, among other partners.",
+          "text": "The founding ministry says the authorities involved are already holding expert-level exchanges with the EU AI Office, among other partners.",
           "source_ids": [
             "de-bmds"
           ]
@@ -37533,7 +37543,7 @@
           },
           "coverage": "component",
           "id": "funding-0475119a71cc5e2099e293d3a48356b0",
-          "notes": "The Storting adopted the whole post at NOK 45.1m, as proposed, on 15 December 2026. The Council of State approved the budget proposal on 25 September 2026; it was published on 7 October 2026.",
+          "notes": "The Storting adopted KI Norge's whole budget post (post 28) at NOK 45.1m, which includes this NOK 30m, as proposed, on 15 December 2026. The Council of State approved the budget proposal on 25 September 2026; it was published on 7 October 2026.",
           "news": "The adopted 2027 budget includes the NOK 30m share the government proposed for the institute's AI safety and model evaluation work."
         },
         {
@@ -39015,7 +39025,7 @@
             "r5-us-fy2027-request"
           ],
           "confidence": "high",
-          "notes": "The ceiling is named in the explanatory statement in the Congressional Record, not in the act itself; section 4 of the act gives the statement effect. NIST's FY2027 request describes an existing base of USD 11m.",
+          "notes": "The ceiling is named in the explanatory statement in the Congressional Record, not in the act itself; section 4 of the act gives the statement effect. NIST's FY2027 request describes an existing base of USD 11m for the centre.",
           "funding_source": "national_government",
           "annual_amount": 10000000,
           "annual_basis": "FY2026 ceiling of up to USD 10m in the explanatory statement given effect by section 4 of Public Law 119-74; not a guaranteed allocation or expenditure.",
@@ -39367,7 +39377,7 @@
         "us-uplift-practices-2026",
         "us-senate-cjs-2027-explstmt"
       ],
-      "notes": "The current NIST pages use CAISSI. The start date given for the name is that of the earliest archived use found, NIST's super intelligence page as captured on 30 September 2026. Executive Order 14434 of 29 September 2026, which directs the executive branch to use 'Super Intelligence' in place of 'Artificial Intelligence', is the likely trigger, but it does not name this centre or set a date for its rename. The ministerial act shown is the June 2025 decision on CAISI; the establishment date is that of its predecessor, the US AI Safety Institute. Canada's CAISI, the Canadian AI Safety Institute, is a different body.",
+      "notes": "The current NIST pages use CAISSI. The start date given for the name is that of the earliest archived use found, NIST's super intelligence page as captured on 30 September 2026. Executive Order 14434 of 29 September 2026, which directs the executive branch to use 'Super Intelligence' in place of 'Artificial Intelligence', is the likely trigger, but it does not name this centre or set a date for its rename. The founding decision shown is the Commerce Secretary's of June 2025 on CAISI; the establishment date is that of its predecessor, the US AI Safety Institute. Canada's CAISI, the Canadian AI Safety Institute, is a different body.",
       "mandate_short": "Leading national security evaluations of superintelligence (SI) systems and developing guidelines to measure and improve their security.",
       "legal_basis": {
         "type": "ministerial_act",
@@ -40645,7 +40655,7 @@
             "ca-pm-ai-for-all-2026-06-04",
             "ca-budget-2026-chapter-5"
           ],
-          "notes": "The sources give no funding period and no yearly split. The Question Period Note says the money is also for work on AI transparency and a Canada Trusted AI Certification programme, without saying how much goes to each. Budget 2026 puts the whole AI for All strategy at CAD 2,038m over 2026-27 to 2030-31 and gives the institute no line of its own.",
+          "notes": "This is separate from the CAD 50m five-year allocation of 2024. The sources give no funding period and no yearly split. The Question Period Note says the money is also for work on AI transparency and a Canada Trusted AI Certification programme, without saying how much goes to each. Budget 2026 puts the whole AI for All strategy at CAD 2,038m over 2026-27 to 2030-31 and gives the institute no line of its own.",
           "id": "funding-f9ea264762c8593293364a58539295d9",
           "coverage": "whole_institute",
           "decision_date": "2026-06-04"
@@ -44423,7 +44433,7 @@
           ],
           "confidence": "high",
           "funding_source": "national_government",
-          "notes": "The rounded yearly amounts in MYEFO (p. 266) sum to AUD 29.9m, the total the ministerial announcement gives.",
+          "notes": "MYEFO gives a total of AUD 29.8m; its rounded yearly amounts (p. 266) sum to AUD 29.9m, the total the ministerial announcement gives.",
           "annual_basis_code": "allocation_current_year",
           "annual_profile": [
             {
@@ -47729,7 +47739,7 @@
             ]
           ],
           "accessed": "2026-10-17",
-          "gloss": "(INESIA), the State gives concrete form to its commitment to the well-managed development of AI within a framework of trust and security. This institute has the mission of bringing together, without creating a new legal structure, the national bodies in evaluation and security"
+          "gloss": "(INESIA), the State gives concrete form to its commitment to the controlled development of AI within a framework of trust and security. This institute's mission is to bring together, without creating a new legal structure, the national evaluation and security bodies"
         },
         {
           "text": "à fédérer un écosystème dynamique de chercheurs et d'ingénieurs issus de l'ANSSI, d'Inria, du LNE et du PEReN.",
@@ -48322,7 +48332,7 @@
               "text"
             ]
           ],
-          "gloss": "Specialists are already exchanging views among the authorities involved and with international partner institutions, including France, the United Kingdom and the EU AI Office.",
+          "gloss": "An expert-level exchange is already taking place among the authorities involved and with international partner institutions, including France, the United Kingdom and the EU AI Office.",
           "accessed": "2026-12-15"
         }
       ],
@@ -48386,7 +48396,7 @@
             ]
           ],
           "accessed": "2026-10-17",
-          "gloss": "Rapid progress in artificial intelligence offers many opportunities but also brings new security risks: the newly opened AI security institute AISI Deutschland is in future to act as the central point for analysing and countering these dangers."
+          "gloss": "Rapid progress in artificial intelligence offers many opportunities but also brings new security risks: the newly opened AI security institute AISI Deutschland is in future to act as the central hub for analysing and countering these dangers."
         }
       ]
     },
@@ -48962,7 +48972,7 @@
             {
               "text": "Serán funciones del Instituto",
               "kind": "heading",
-              "gloss": "The functions of the Institute will be"
+              "gloss": "The Institute's functions will be"
             },
             {
               "text": "España se dotará de un Instituto de Seguridad de la Inteligencia Artificial",
@@ -49025,7 +49035,7 @@
             {
               "text": "Serán funciones del Instituto",
               "kind": "heading",
-              "gloss": "The functions of the Institute will be"
+              "gloss": "The Institute's functions will be"
             },
             {
               "text": "España se dotará de un Instituto de Seguridad de la Inteligencia Artificial",
@@ -49055,7 +49065,7 @@
             {
               "text": "Serán funciones del Instituto",
               "kind": "heading",
-              "gloss": "The functions of the Institute will be"
+              "gloss": "The Institute's functions will be"
             },
             {
               "text": "España se dotará de un Instituto de Seguridad de la Inteligencia Artificial",
@@ -49085,7 +49095,7 @@
             {
               "text": "Serán funciones del Instituto",
               "kind": "heading",
-              "gloss": "The functions of the Institute will be"
+              "gloss": "The Institute's functions will be"
             },
             {
               "text": "España se dotará de un Instituto de Seguridad de la Inteligencia Artificial",
@@ -52244,7 +52254,7 @@
             ]
           ],
           "accessed": "2026-10-24",
-          "gloss": "The institute's AI safety evaluation office had only 7 staff. Excluding one person responsible for legislation and standards, the staff who actually evaluate AI models technically are 6."
+          "gloss": "The institute's AI safety evaluation lab had only 7 staff. Excluding one person responsible for legislation and rules, the staff who actually evaluate AI models technically are 6."
         }
       ],
       "origin": "KR",
@@ -58870,7 +58880,7 @@
       "language": "es",
       "archive_url": "https://web.archive.org/web/20261016234213/https://www.senado.cl/comunicaciones/noticias/senadores-conocen-propuesta-del-ejecutivo-para-ley-marco-de-ia",
       "origin": "CL",
-      "title_en": "Senators take up the executive's proposal for an AI framework law",
+      "title_en": "Senators hear the executive's proposal for an AI framework law",
       "snapshot": {
         "retrieved": "2026-10-17T14:20:22Z",
         "sha256": "fd61cc3353b7785f9352c10d6a33487ae971af91ba60bc2381c6c5d904e7ebf1",
@@ -67920,7 +67930,7 @@
         },
         {
           "text": "en la Cámara de Diputados se tramitan dos iniciativas adicionales vinculadas a la materia: Por otro lado, el Proyecto de Ley N°288/2025-2026",
-          "gloss": "two further initiatives on the subject are being processed in the Chamber of Deputies: on the other hand, Bill No. 288/2025-2026",
+          "gloss": "two further initiatives on the subject are before the Chamber of Deputies: on the other hand, Bill No. 288/2025-2026",
           "supports": [
             [
               "jurisdictions",
@@ -67934,7 +67944,7 @@
         },
         {
           "text": "Además, se cursa el Proyecto de Ley N°310/2025-2026",
-          "gloss": "In addition, Bill No. 310/2025-2026 is being processed",
+          "gloss": "In addition, Bill No. 310/2025-2026 is pending",
           "supports": [
             [
               "jurisdictions",
@@ -73575,7 +73585,7 @@
         {
           "text": "① 과학기술정보통신부장관은 인공지능과 관련하여 발생할 수 있는 위험으로부터 국민의 생명ㆍ신체ㆍ재산 등을 보호하고 인공지능사회의 신뢰 기반을 유지하기 위한 상태(이하 “인공지능안전”이라 한다)를 확보하기 위한 업무를 전문적이고 효율적으로 수행하기 위하여 인공지능안전연구소(이하 “안전연구소”라 한다)를 운영할 수 있다.",
           "accessed": "2026-10-17",
-          "gloss": "The Minister of Science and ICT may operate an AI Safety Institute (hereinafter “Safety Institute”) to professionally and efficiently carry out work to secure a state that protects people's lives, physical safety and property from risks that may arise in connection with AI and maintains the basis of trust in an AI society (hereinafter “AI safety”).",
+          "gloss": "The Minister of Science and ICT may operate an AI Safety Institute (hereinafter “Safety Institute”) to professionally and efficiently carry out work to secure a state that protects people's lives, physical safety, property and so on from risks that may arise in connection with AI and maintains the basis of trust in an AI society (hereinafter “AI safety”).",
           "supports": [
             [
               "institutes",
@@ -89397,6 +89407,17 @@
                 "id": "related_bodies-4220d49ce76f5ffdbf4df1e4d9cc52d9"
               },
               "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-22f37dff551052589cba3b6271b1fcd0"
+              },
+              "name"
             ]
           ],
           "accessed": "2026-11-14"
@@ -91332,7 +91353,7 @@
               "authority_roles"
             ]
           ],
-          "gloss": "Our Minister is the single point of contact referred to in Article 70(2) of the Artificial Intelligence Regulation.",
+          "gloss": "The Minister [of Economic Affairs and Climate Policy] is the single point of contact referred to in Article 70(2) of the AI Act.",
           "accessed": "2026-10-17"
         },
         {
@@ -91352,12 +91373,12 @@
             ]
           ],
           "accessed": "2026-12-15",
-          "gloss": "Our Minister is the notifying authority referred to in Article 28(1) of the AI Regulation for the AI systems referred to in Annex III, point 1, of the AI Regulation",
+          "gloss": "The Minister [of Economic Affairs and Climate Policy] is the notifying authority referred to in Article 28(1) of the AI Act for the AI systems referred to in Annex III, point 1, of the AI Act",
           "anchors": [
             {
               "text": "Onze Minister: Onze Minister van Economische Zaken en Klimaat.",
               "kind": "definition",
-              "gloss": "Our Minister: Our Minister of Economic Affairs and Climate."
+              "gloss": "the Minister: the Minister of Economic Affairs and Climate Policy."
             }
           ]
         },
@@ -91492,7 +91513,7 @@
         },
         {
           "text": "c. de hoofdstukken III, afdeling 3, VI, VIII en IX, afdelingen 1 tot en met 4, ten aanzien van AI-systemen met een hoog risico als bedoeld in artikel 6, tweede lid, van de verordening artificiële intelligentie",
-          "gloss": "c. Chapters III (section 3), VI, VIII and IX (sections 1 to 4), as regards high-risk AI systems referred to in Article 6(2) of the AI Regulation",
+          "gloss": "c. Chapters III (section 3), VI, VIII and IX (sections 1 to 4), as regards high-risk AI systems referred to in Article 6(2) of the AI Act",
           "anchors": [
             {
               "text": "Artikel 2.2 (aanwijzing markttoezichtautoriteiten)",
@@ -91535,7 +91556,7 @@
         },
         {
           "text": "2˚. onderdeel 2 van bijlage III: Onze Minister en Onze Minister van Infrastructuur en Waterstaat;",
-          "gloss": "2. point 2 of Annex III: Our Minister and Our Minister of Infrastructure and Water Management;",
+          "gloss": "2. point 2 of Annex III: the Minister [of Economic Affairs and Climate Policy] and the Minister of Infrastructure and Water Management;",
           "supports": [
             [
               "jurisdictions",
@@ -94782,7 +94803,7 @@
               "notes"
             ]
           ],
-          "gloss": "The guidelines define technical, organisational and regulatory directives."
+          "gloss": "The guidelines define technical, organisational and regulatory guidance."
         }
       ],
       "origin": "CO",
@@ -94877,11 +94898,11 @@
               "notes"
             ]
           ],
-          "gloss": "The plenary shelved an AI bill."
+          "gloss": "The plenary archived (rejected) an AI bill."
         }
       ],
       "origin": "EC",
-      "title_en": "Session No. 123: plenary shelved AI bill and approved report on Segura EP",
+      "title_en": "Session No. 123: plenary archived AI bill and approved report on Segura EP",
       "snapshot": {
         "retrieved": "2026-10-17T14:27:17Z",
         "sha256": "b92874b71979d50077acc6c492315a14ba392527c54b83ceeca90fe3ce5bbd93",
@@ -113189,7 +113210,7 @@
             ]
           ],
           "accessed": "2026-10-19",
-          "gloss": "Commissioned by the Ministry of Economic Affairs and Climate, research for the Netherlands examined how policymakers can deal with the so-called evidence dilemma."
+          "gloss": "Commissioned by the Ministry of Economic Affairs and Climate Policy, research for the Netherlands examined how policymakers can deal with the so-called evidence dilemma."
         },
         {
           "text": "Dit heeft geleid tot het advies om de oprichting van NL AISI (AI Security Insitute) verder te verkennen.",
@@ -117127,7 +117148,8 @@
         "sha256": "0dfa07d2d801958f7fd8e2de8394c83e4d9eebb7b8e7ace2383e91885b09f3f5",
         "text_sha256": "df85a8e056847546f8a30abd5c0a18d4ebf08c6fbc4453704a7f833088cab106",
         "text_scheme": 1
-      }
+      },
+      "title_en": "The agency"
     },
     {
       "id": "j8-de-bsi-mission",
@@ -123633,7 +123655,7 @@
         },
         {
           "text": "إدارة معمل تدقيق الذكاء الاصطناعي لتوفير بيئة محوكمة لاختبار أنظمة الذكاء الاصطناعي والتأكد من فاعليتها قبل نشرها على نطاق واسع.",
-          "gloss": "Managing the AI audit laboratory to provide an environment with governance in place for testing AI systems and confirming their effectiveness before they are deployed widely.",
+          "gloss": "Managing the AI audit laboratory to provide a governed environment for testing AI systems and confirming their effectiveness before they are deployed widely.",
           "supports": [
             [
               "jurisdictions",
@@ -124565,7 +124587,7 @@
             ]
           ],
           "accessed": "2026-10-24",
-          "gloss": "The Government is paying close attention and, with the contribution and expertise of the University of San Marino, is carrying out the in-depth analysis needed, also in order to discuss with the responsible Secretaries of State investment in this sector."
+          "gloss": "The Government is paying close attention and, with the contribution and expertise of the University of San Marino, is carrying out the in-depth analysis needed, also in order to discuss investment in this sector with the responsible Secretaries of State."
         },
         {
           "text": "Si tratta di uno studio in corso che ha bisogno di tempo, prima di tutto, per capire a tutti gli effetti se vogliamo utilizzare questo strumento estremamente potente",
@@ -129487,7 +129509,7 @@
               "by"
             ]
           ],
-          "gloss": "Answer from the Minister of Justice and Security and the State Secretary for Economic Affairs and Climate (received 1 June 2026).",
+          "gloss": "Answer from the Minister of Justice and Security and the State Secretary for Economic Affairs and Climate Policy (received 1 June 2026).",
           "accessed": "2026-12-15"
         }
       ],
@@ -129792,7 +129814,7 @@
       "accessed": "2026-10-26",
       "language": "nl",
       "origin": "NL",
-      "title_en": "Adoption of the Ministry of Economic Affairs and Climate budget (XIII) for 2027, No. 2",
+      "title_en": "Adoption of the Ministry of Economic Affairs and Climate Policy budget (XIII) for 2027, No. 2",
       "snapshot": {
         "retrieved": "2026-10-26T08:54:20Z",
         "sha256": "87634270491bd88eb97dbe53fa56a47231b915528258e1c119848a98e7b66f77",
@@ -129846,7 +129868,7 @@
       "accessed": "2026-10-26",
       "language": "nl",
       "origin": "NL",
-      "title_en": "Adoption of the Ministry of Economic Affairs and Climate budget (XIII) for 2027, No. 1",
+      "title_en": "Adoption of the Ministry of Economic Affairs and Climate Policy budget (XIII) for 2027, No. 1",
       "snapshot": {
         "retrieved": "2026-10-26T08:54:28Z",
         "sha256": "5aae2db5b48b9a32a9921b93786d64eb84a41a6579d4a9290a15e8f2ec4f9d9a",
@@ -129939,7 +129961,7 @@
         },
         {
           "text": "sowie weiterer organisatorischer, rechtlicher und haushalterischer Fragen Gegenstand laufender regierungsinterner Abstimmungen.",
-          "gloss": "and further organisational, legal and budget questions are the subject of continuing discussions within government.",
+          "gloss": "and further organisational, legal and budget questions are the subject of ongoing coordination within government.",
           "supports": [
             [
               "institutes",
@@ -132160,7 +132182,7 @@
       "excerpts": [
         {
           "text": "Wir bauen das vom Nationalen Sicherheitsrat am 8. Juni 2026 beschlossene und am 31. August 2026 offiziell gestartete AISI Deutschland (Initiierungsphase) schrittweise zu einem eigenständigen und leistungsfähigen nationalen Kompetenz- und Evaluierungsinstitut aus (Aufbauphase II).",
-          "gloss": "We are expanding AISI Deutschland, decided by the National Security Council on 8 June 2026 and officially launched on 31 August 2026 (initiation phase), step by step into an independent and capable national centre of expertise and evaluation (build-up phase II).",
+          "gloss": "We are expanding AISI Deutschland, decided by the National Security Council on 8 June 2026 and officially launched on 31 August 2026 (initiation phase), step by step into an independent and capable national institute for expertise and evaluation (build-up phase II).",
           "supports": [
             [
               "institutes",
@@ -133610,7 +133632,8 @@
         "sha256": "f9fd532f60630081813a44b8006259761e964f9a643036d1bbe29ef76b46e9bb",
         "text_sha256": "4eb557199dfefebc1bd55a80eb2b9a0eeed3d872f12fa4a921eef423e028bc96",
         "text_scheme": 1
-      }
+      },
+      "title_en": "2026-10640 - AI evaluation engineer / PentestIA"
     },
     {
       "id": "eu-politico-ai-office-hiring-2026",
@@ -140695,7 +140718,7 @@
       "id": "nl-kamerbrief-2026-12",
       "url": "https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2026Z28316&did=2026D65620",
       "title": "Moties en toezeggingen digitalisering EZK Q4 2026",
-      "title_en": "Motions and commitments on digitalisation, Ministry of Economic Affairs and Climate, fourth quarter of 2026",
+      "title_en": "Motions and commitments on digitalisation, Ministry of Economic Affairs and Climate Policy, fourth quarter of 2026",
       "publisher": "Staatssecretaris van Economische Zaken en Klimaat",
       "type": "primary",
       "published": "2026-12-11",
@@ -140929,7 +140952,7 @@
               "by"
             ]
           ],
-          "gloss": "State Secretary for Economic Affairs and Climate",
+          "gloss": "State Secretary for Economic Affairs and Climate Policy",
           "url": "https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Document(b7bb7bbc-eb49-44fd-8177-9e6e5d58ce2e)/resource",
           "accessed": "2026-12-15"
         }
@@ -155251,6 +155274,88 @@
         "retrieved": "2026-12-15T16:18:55Z",
         "sha256": "fc612fbbbd45c4cefb920c3e41b893765c5431c6c1060915002d905a2eeea5ae",
         "text_sha256": "4bb7b8db19b1f81bf9b4925a6290b083c2d2b92e844cfc8806dc9f6a044dce7b",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "al-kuvendi-decision-62-2025",
+      "url": "https://kuvendiwebfiles.blob.core.windows.net/webfiles/202510011029331193Vendim%20nr.%2062%20dt.%2018.9.2025.pdf",
+      "title": "Vendim nr. 62/2025 për miratimin e përbërjes dhe programit politik të Këshillit të Ministrave",
+      "publisher": "Assembly of Albania (Kuvendi)",
+      "type": "primary",
+      "published": "2025-09-18",
+      "accessed": "2026-12-16",
+      "language": "sq",
+      "excerpts": [
+        {
+          "text": "Kryeministri ushtron edhe përgjegjësitë për ngritjen dhe funksionimin e Ministrit virtual të Inteligjencës Artificiale “Diella”.",
+          "gloss": "The Prime Minister also exercises responsibility for setting up and running the virtual Minister of Artificial Intelligence “Diella”.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AL"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-16"
+        },
+        {
+          "text": "asistentja digjitale “Diella” është projektuar për të përfunduar automatikisht procese të tëra shërbimesh publike.",
+          "gloss": "the digital assistant “Diella” is designed to complete entire public service processes automatically.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AL"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-16"
+        }
+      ],
+      "origin": "AL",
+      "title_en": "Decision No. 62/2025 approving the composition and political programme of the Council of Ministers",
+      "snapshot": {
+        "retrieved": "2026-12-16T12:04:23Z",
+        "sha256": "5d39917ceb32df6f3b0f784508ad08d050862913d352d5a913a84e2286eda328",
+        "text_sha256": "1c273f2705f5f432b15f18f66df50e7613b2bf8edab8791939e4631a0064cd12",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "kz-maidd-ai-law-in-force-2026",
+      "url": "https://www.gov.kz/org/maidd/press/news/details/1143060?lang=ru",
+      "title": "В Казахстане вступил в силу Закон об искусственном интеллекте",
+      "publisher": "Ministry of Artificial Intelligence and Digital Development, Kazakhstan",
+      "type": "primary",
+      "published": "2026-01-18",
+      "accessed": "2026-12-16",
+      "language": "ru",
+      "excerpts": [
+        {
+          "text": "В Казахстане вступил в силу новый Закон «Об искусственном интеллекте». С момента его подписания прошло 60 дней, и согласно процедурам, с сегодняшнего дня документ начал действовать в полном объёме.",
+          "gloss": "The new law “On Artificial Intelligence” has entered into force in Kazakhstan. 60 days have passed since it was signed and, under the procedures, the document takes full effect from today.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KZ"
+              },
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-16"
+        }
+      ],
+      "origin": "KZ",
+      "title_en": "The law on artificial intelligence has entered into force in Kazakhstan",
+      "snapshot": {
+        "retrieved": "2026-12-16T12:04:24Z",
+        "sha256": "5d891e2f570f19af35bd66b55116f87a807ee03926a2e1707deb1ad7d9c6275b",
+        "text_sha256": "5e719ebd739710591083f3a68a2eb87298d093a8b909eea8ee08377f32bfd047",
         "text_scheme": 1
       }
     }
