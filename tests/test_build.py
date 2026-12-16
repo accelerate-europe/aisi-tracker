@@ -886,10 +886,11 @@ def test_the_page_data_leaves_out_the_fields_only_the_state_pages_draw():
                                   "citations": {"by": [1], "date": [1]}}],
                     **{field: {"text": "Shown on the state page."} for field in only["jurisdictions"]}}
     institute = {"id": "xx-inst", "jurisdiction_id": "XX", **{field: {"text": "Shown on the state page."} for field in only["institutes"]}}
-    state_selectors = [["jurisdictions", {"id": "XX"}, field, "text"] for field in only["jurisdictions"]]
-    state_selectors += [["institutes", {"id": "xx-inst"}, field, "text"] for field in only["institutes"]]
-    state_selectors += [["jurisdictions", {"id": "XX"}, "timeline", {"id": "xx-1"}, "by"]]
-    shared = ["jurisdictions", {"id": "XX"}, "timeline", {"id": "xx-1"}, "date"]
+    # Published excerpts bind by JSON pointer, as page_data receives them; authored selectors never reach it.
+    state_selectors = [f"/jurisdictions/0/{field}/text" for field in only["jurisdictions"]]
+    state_selectors += [f"/institutes/0/{field}/text" for field in only["institutes"]]
+    state_selectors += ["/jurisdictions/0/timeline/0/by"]
+    shared = "/jurisdictions/0/timeline/0/date"
     published = {"dataset": {"version": "1.2.3"}, "jurisdictions": [jurisdiction], "institutes": [institute],
                  "sources": [{"id": "s", "excerpts": [{"text": "Only the state pages.", "supports": state_selectors},
                                                       {"text": "Both.", "supports": [shared, state_selectors[0]]}]}]}
