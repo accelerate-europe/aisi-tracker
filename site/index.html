@@ -3677,10 +3677,27 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   var CLOSEST_REASON = { designation: "Published sources describe qualifying work, but no government text about it is on record, so it is not counted as an institute.",
     remit: "A government text names it but gives it no qualifying role, so it is not counted as an institute." };
   // One institute's functions as a list by group: each function found with its status and its entries, then the ones not found in one muted run.
+  // The gaps first (owner, 16 Dec 2026, item 38), from the cells, no links: the functions where neither the national side nor the
+  // EU AI Office has a role, then those only the Office holds. national(code) and office(code): true where a role is found, false
+  // where none is, null where not yet coded (it counts in neither). nationalName: the institute; none on a page without one.
+  function gapSentences(codes, vocab, national, office, nationalName) {
+    function none(c) { return national(c) === false; }
+    var neither = codes.filter(function (c) { return none(c) && office(c) === false; }), only = codes.filter(function (c) { return none(c) && office(c) === true; });
+    function count(n) { return n + (n === 1 ? " function" : " functions"); }
+    var out = []; // [lead, labels]: the labels run with separator dots, as the page lists function names (labels hold "and")
+    if (neither.length) out.push([nationalName ? "No role found for " + nationalName + " or the EU AI Office in " + count(neither.length) + ": "
+      : "No national body or EU AI Office role found for " + neither.length + " of these " + codes.length + " functions: ", neither.map(function (c) { return vocab[c].label; })]);
+    if (only.length) out.push(["The EU AI Office has a role in " + count(only.length) + " where " + (nationalName ? nationalName + " has none" : "no national body is named") + ": ", only.map(function (c) { return vocab[c].label; })]);
+    return out;
+  }
+  function gapLine(s) { var p = el("p", "running-text fn-gaps", s[0]); p.appendChild(separated(s[1])); p.appendChild(document.createTextNode(".")); return p; }
+  function roleFound(value) { return value === "not_coded" ? null : value !== "not_found"; }
   function stateFunctions(i, m, cite, eu) { // eu: the EU AI Office's record, on an EU member's page
     var vocab = m.vocabularies.function || {}, cols = fnColumns(vocab), rows = fnRows(i, cols.codes), box = el("div", "state-functions");
-    var roles = eu && fnRows(eu.office, cols.codes), name = i.short || i.name_en || i.name;
+    var roles = eu && fnRows(eu.office, cols.codes), name = i.short_name || i.name_en || i.name; // the name the card and table heads use
     if (cols.columns.every(function (code) { return rows[code].value === "not_coded"; })) return null;
+    if (roles) gapSentences(cols.columns, vocab, function (c) { return roleFound(rows[c].value); }, function (c) { return roleFound(roles[c].value); }, name)
+      .forEach(function (s) { box.appendChild(gapLine(s)); });
     cols.groups.forEach(function (group) {
       var shown = cols.columns.filter(function (code) { return vocab[code].group === group && rows[code].value !== "not_found"; });
       if (!shown.length) return;
@@ -3746,6 +3763,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     // The count counts the cells a text assigns (a body on mandate or both); a cell with only reported work is not assigned (owner, 16 Dec 2026, item 50).
     var assigned = drawn.filter(function (code) { return cells[code].bodies.some(function (b) { return b.basis !== "activity"; }); }).length;
     nodes.push(el("p", "running-text coverage-count", coverageCount(j.name, assigned, drawn.length)));
+    if (roles) gapSentences(drawn, vocab, function (c) { return cells[c].bodies.length > 0; }, function (c) { return roleFound(roles[c].value); })
+      .forEach(function (s) { nodes.push(gapLine(s)); });
     cols.groups.forEach(function (group) {
       var codes = drawn.filter(function (code) { return vocab[code].group === group; }); if (!codes.length) return;
       var box = roles ? null : el("div", "card state-rows"), grid = roles && euTable("In " + inState(j.name), eu);
