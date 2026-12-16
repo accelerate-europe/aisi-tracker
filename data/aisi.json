@@ -2713,7 +2713,7 @@
                 "basis": "activity"
               }
             ],
-            "searched": "The SGDSN's page on INESIA's member bodies; PEReN's 2026 roadmap, whose remit of evaluating AI does not say what it evaluates; the decrees on AMIAD and the AI council; the government's AI Act governance scheme and the DDADUE bill; searches for national AI model testing.",
+            "searched": "The SGDSN's page on INESIA's member bodies; PEReN's 2026 roadmap, whose remit of evaluating AI does not say that it tests AI models or systems; the decrees on AMIAD and the AI council; the government's AI Act governance scheme and the DDADUE bill; searches for national AI model testing.",
             "source_ids": [
               "fr-sgdsn-aisi"
             ]
@@ -2722,7 +2722,7 @@
             "code": "evaluation_methods",
             "bodies": [],
             "note": "PEReN's 2026 roadmap says it will develop shared methods, metrics and tools to measure the fairness, explainability and transparency of the systems it evaluates.",
-            "searched": "PEReN's 2026 roadmap; the decrees on AMIAD and the AI council; searches for national AI test methods and benchmarks outside the institute.",
+            "searched": "PEReN's 2026 roadmap; the SGDSN's page on INESIA's members, which says LNE has developed methods to evaluate AI systems without naming a piece of work; the decrees on AMIAD and the AI council; searches for national AI test methods and benchmarks outside the institute.",
             "source_ids": [
               "fr-peren-roadmap-2026"
             ]
@@ -2797,7 +2797,8 @@
             "source_ids": [
               "fr-dge-ai-governance-plan-2025",
               "fr-peren-roadmap-2026"
-            ]
+            ],
+            "searched": "The DGE's page on the government's AI Act governance scheme, under which the DGCCRF would coordinate the market surveillance authorities and PEReN and ANSSI would pool technical support for them; the DGE says the scheme takes effect only if Parliament passes the bill; searches for national support to AI regulators."
           },
           {
             "code": "risk_monitoring",
