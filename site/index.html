@@ -3416,17 +3416,24 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     codes.forEach(function (code) { if (!rows[code]) rows[code] = { code: code, value: "not_coded", claim_ids: [] }; }); // a code without a row reads as not yet coded
     return rows;
   }
-  function fnSince(row) { return row.since ? " since " + fmtDate(row.since.slice(0, 7)) : ""; }
+  function fnSince(row, day) { return day ? " since " + fmtDate(day) : row.since ? " since " + fmtDate(row.since.slice(0, 7)) : ""; }
+  // A date once (owner, 16 Dec 2026, item 36): on a state's page a function with one entry gives that entry's date in its heading, as
+  // the source dates it ("assigned 2 Nov 2026"), and the entry none; with several, the heading gives the start and each entry its own.
+  function fnOnlyDate(row) {
+    if (!STATE_PAGES || row.claim_ids.length !== 1 || !fnCoded(row.value)) return "";
+    var only = CLAIM_INDEX[row.claim_ids[0]], c = only.claim;
+    return c.basis === "mandate" || c.basis === "activity" && !c.expired ? only.excerpts[0].source.published || "" : ""; // a heading that names its part
+  }
   function fnStatus(row) {
-    var mandates = row.claim_ids.filter(function (id) { return CLAIM_INDEX[id].claim.basis === "mandate"; });
+    var mandates = row.claim_ids.filter(function (id) { return CLAIM_INDEX[id].claim.basis === "mandate"; }), only = fnOnlyDate(row);
     var dates = mandates.map(function (id) { return CLAIM_INDEX[id].excerpts[0].source.published; }).filter(Boolean).sort();
     var parts = [];
-    if (mandates.length) parts.push("assigned" + (dates.length ? " " + fmtDate(dates[0].slice(0, 7)) : "")); // ISO dates sort in time order.
-    if (row.claim_ids.some(function (id) { var c = CLAIM_INDEX[id].claim; return c.basis === "activity" && !c.expired; })) parts.push("active" + fnSince(row));
+    if (mandates.length) parts.push("assigned" + (only ? " " + fmtDate(only) : dates.length ? " " + fmtDate(dates[0].slice(0, 7)) : "")); // ISO dates sort in time order.
+    if (row.claim_ids.some(function (id) { var c = CLAIM_INDEX[id].claim; return c.basis === "activity" && !c.expired; })) parts.push("active" + fnSince(row, only));
     return fnCoded(row.value) ? parts : [FN_NAMES[row.value].toLowerCase()];
   }
-  function fnEntry(id, cite, preview) {
-    var entry = CLAIM_INDEX[id], bound = entry.excerpts[0], day = bound.source.published; // A function claim has exactly one text binding.
+  function fnEntry(id, cite, preview, undated) {
+    var entry = CLAIM_INDEX[id], bound = entry.excerpts[0], day = !undated && bound.source.published; // A function claim has exactly one text binding.
     // A source's other quotations must not change this entry's re-read notice.
     var source = Object.assign({}, bound.source, { excerpts: [bound.excerpt] });
     // A state's page gives an entry's date as its source does (owner, 15 Dec 2026); the long page's function detail keeps the month.
@@ -3441,7 +3448,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     // the heading says it. claim_ids list the assigning texts first, so each group is one run.
     var mixed = activities.length && activities.length < ids.length, labelled = {};
     ids.forEach(function (id) {
-      var claim = CLAIM_INDEX[id].claim, item = fnEntry(id, cite); item.classList.add("fn-claim"); item.dataset.claim = id;
+      var claim = CLAIM_INDEX[id].claim, item = fnEntry(id, cite, false, !!fnOnlyDate(row)); item.classList.add("fn-claim"); item.dataset.claim = id; // its date is in the heading
       if (mixed && !labelled[claim.basis]) { labelled[claim.basis] = true; detail.appendChild(el("p", "fn-kind", FN_KIND[claim.basis])); }
       var target = detail;
       if (claim.basis === "activity" && ++shown > 3) {

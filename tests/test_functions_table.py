@@ -417,6 +417,7 @@ function el(tag,cls='',text='') {
     get textContent(){return this.text+this.children.map(n=>n.textContent).join('');},
     appendChild(n){this.children.push(n);return n;}, querySelectorAll:()=>[],querySelector:()=>null,insertBefore(){}};
 }
+let STATE_PAGES=false; // the long page's function detail; the state-page cases follow
 const document={createTextNode:text=>el('#text','',text)}, S={}, SOURCE_ORDERS={};
 const citations=()=>{}, fieldCitations=()=>[], claimBlock=()=>el('div','fn-claim');
 const quoteOnSourceLine=()=>{}, glueCitations=()=>{}, externalLinks=()=>{}, enhance=()=>{};
@@ -430,7 +431,7 @@ const CLAIM_INDEX={a:{claim:{basis:'activity',text:'It ran tests.'},excerpts:[{s
 COPY
 DATES
 RENDERER
-fnEntry=()=>el('div','fn-claim');
+fnEntry=(id,cite,preview,undated)=>Object.assign(el('div','fn-claim'),{undated:!!undated});
 for(const [value,ids,since,status] of [
   ['mandate',['m'],null,['assigned']],
   ['mandate',['m'],'2024-11',['assigned']],
@@ -471,6 +472,23 @@ for(const count of [1,3,4,6]) for(const value of ['activity','both']) for(const 
     assert.deepEqual(fold.className.split(' '),['more','quiet','fn-earlier']);
   }
   assert.equal(detail.children.filter(n=>n.className==='fn-basis').length,0);
+}
+// A date once (owner, 16 Dec 2026, item 36): on a state's page one entry dates the heading at source precision and
+// carries no date itself; several keep the month in the heading and their own dates; the long page is unchanged above.
+STATE_PAGES=true;
+CLAIM_INDEX.a1={claim:{basis:'activity',text:'It ran tests.'},excerpts:[{source:{published:'2024-11-20'}}]}; // 'a' was reused above
+for(const [value,ids,since,status,undated] of [
+  ['mandate',['m2'],null,['assigned 15 Jun 2022'],true],
+  ['mandate',['m3'],null,['assigned Mar 2024'],true],
+  ['mandate',['m'],null,['assigned'],false],
+  ['activity',['a1'],'2024-11',['active since 20 Nov 2024'],true],
+  ['both',['m2','expired'],null,['assigned Jun 2022'],false],
+  ['mandate',['m','m3','m2'],null,['assigned Jun 2022'],false]
+]) {
+  rows.sample.test={value,claim_ids:ids,since};
+  assert.deepEqual(fnStatus(rows.sample.test),status);
+  const detail=el('div'); fnClaims(detail,rows.sample.test,()=>{});
+  assert.deepEqual(detail.children.filter(n=>n.className==='fn-claim').map(n=>n.undated),ids.map(()=>undated));
 }
 """.replace('COPY', copy).replace('DATES', dates).replace('RENDERER', renderer)
     subprocess.run(['node', '-'], input=script, text=True, capture_output=True, check=True)
