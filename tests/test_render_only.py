@@ -142,7 +142,7 @@ assert.deepEqual(groupsOf(detailsBody('staff',fundingCites,[])).map(g=>g.childre
 def partner_fold(items, label="Partners", unfolded=False):
     source = PAGE.read_text()
     helper = source[
-        source.index("  function partnersFold(") : source.index("  function recordSources(")
+        source.index("  // The how sentences that only say the body is a partner") : source.index("  function recordSources(")  # GENERIC_HOW stands just before partnersFold
     ]
     data = {"state": "stated", "items": items if label == "Members" else items[:6], "fold_items": items}
     stub = """
@@ -225,7 +225,7 @@ def test_partner_fold_groups_without_losing_name_citations(singular, plural, lab
 def page_partner_maps():
     """The page's GENERIC_HOW list and PLURAL_HOW keys, read from its source."""
     source = PAGE.read_text()
-    fold = source[source.index("  function partnersFold(") : source.index("  function recordSources(")]
+    fold = source[source.index("  // The how sentences that only say the body is a partner") : source.index("  function recordSources(")]  # GENERIC_HOW, shared with membersValue, stands just before partnersFold
     generic = fold[fold.index("var GENERIC_HOW = [") : fold.index("];", fold.index("var GENERIC_HOW = ["))]
     plural = fold[fold.index("var PLURAL_HOW = {") : fold.index("};", fold.index("var PLURAL_HOW = {"))]
     return (

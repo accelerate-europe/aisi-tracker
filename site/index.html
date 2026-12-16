@@ -2276,9 +2276,9 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var line = el("span", "partners"); line.appendChild(separated(parts)); return line;
   }
   // Every body's how sentence stays out of the card line and sits one click below its own row.
+  // The how sentences that only say the body is a partner (owner decision 05.11.2026); listed exactly, not matched by pattern.
+  var GENERIC_HOW = ["Is listed among the institute's partners.", "Is named as a technical partner that the institute works with."];
   function partnersFold(p, cite, label, unfolded) {
-    // The how sentences that only say the body is a partner (owner decision 05.11.2026); listed exactly, not matched by pattern.
-    var GENERIC_HOW = ["Is listed among the institute's partners.", "Is named as a technical partner that the institute works with."];
     // Explicit agreement for shared sentences, including changes inside them; never guess a verb's plural.
     var PLURAL_HOW = {
       "Is to be tied to the institute by agreement and can contribute staff, computing capacity and specialist knowledge.": "Are to be tied to the institute by agreement and can contribute staff, computing capacity and specialist knowledge.",
@@ -2327,10 +2327,26 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // The members' sentences that say only that the institute federates them, listed exactly, and the one sentence that replaces them.
   var FEDERATED_HOW = ["Is first among the national evaluation and security bodies the institute federates without a new legal structure.", "Is one of the national evaluation and security bodies the institute federates without a new legal structure."];
   var FEDERATED = "The institute brings them together without a new legal structure.";
+  var CARD_MEMBERS = 3; // up to three members stand one per line; from four, a names line and a fold
   function moreCount(p) { return el("span", "more-count", "and " + ((p.fold_items || p.items).length - p.items.length) + " more"); }
   // A network's members line: the card's Form and its Set-up note show the same names (principle: Groups).
   function memberLine(p) { return separated(p.items.map(function (item) { return item.name; }).concat((p.fold_items || p.items).length > p.items.length ? [moreCount(p)] : [])); }
+  // Members once (owner, 16 Dec 2026, item 3): up to three, each on its own line with what it does in the network; from four, the
+  // names line and one fold. A sentence that says only that the institute federates them, or a generic one, is not repeated per member.
   function membersValue(p, cite, institute) {
+    var all = p.fold_items || p.items;
+    if (all.length <= CARD_MEMBERS) {
+      var lines = el("ul", "members member-list value-aside"); lines.setAttribute("role", "list");
+      all.forEach(function (item) {
+        var entry = institute.national_partners.entries.find(function (body) { return body.id === item.id; }), li = el("li", "running-text", item.text);
+        var said = FEDERATED_HOW.indexOf(item.how) < 0 && GENERIC_HOW.indexOf(item.how) < 0;
+        if (said) li.appendChild(el("span", "member-how", ": " + item.how.charAt(0).toLowerCase() + item.how.slice(1)));
+        li.appendChild(cite(fieldCitations(entry, said ? ["name", "what", "how"] : ["name", "what"]), "Members")); // one group ends the line
+        lines.appendChild(li);
+      });
+      if (all.every(function (item) { return FEDERATED_HOW.indexOf(item.how) >= 0; })) { var fed = el("li", "running-text member-how", FEDERATED); lines.appendChild(fed); }
+      return lines;
+    }
     var box = el("div", "members value-aside"), names = el("span", "member-names");
     names.appendChild(memberLine(p));
     citeTarget(names).appendChild(cite(p.cited, "Members")); box.appendChild(names);

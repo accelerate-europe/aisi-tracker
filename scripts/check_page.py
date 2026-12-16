@@ -9056,6 +9056,40 @@ def check_euro_amounts(html, data: dict) -> list[str]:
     return errors
 
 
+CARD_MEMBERS_INLINE = 3  # site/index.html CARD_MEMBERS: up to three members stand one per line
+
+
+def inline_member_faults(jid: str, value, items: list, hows: list, data: dict, institute: dict) -> list[str]:
+    """Members once (owner, 16 Dec 2026, item 3): up to three members, one line each with what it does in the network, and no
+    names line or fold; a sentence that only says the institute federates them stands once, and a generic one not at all."""
+    errors = []
+    if value.name != "ul" or value.select(".member-names, details"):
+        errors.append(f"{jid} Members: up to three members stand one per line, with no names line or fold")
+    lines = value.select(":scope > li:not(.member-how)")
+    federated = bool(hows) and all(how in FEDERATED_PARTNER_HOW for _, how, _ in hows)
+    n = data["institutes"].index(institute)
+    entries = sorted(enumerate(partners_entries(data, institute)), key=lambda pair: (not pair[1].get("cyber_agency"), PARTNER_RELATIONS.index(pair[1]["relation"])))
+    members = [(index, entry) for index, entry in entries if entry["relation"] == "member"]
+    if len(lines) != len(items) or len(members) != len(items):
+        return errors + [f"{jid} Members: {len(lines)} member lines, expected {len(items)}"]
+    for li, item, (_, how, _), (index, _) in zip(lines, items, hows, members):
+        clone = copy.copy(li)
+        for mark in clone.select(".cites"):
+            mark.decompose()
+        want = "" if how in FEDERATED_PARTNER_HOW or how in GENERIC_PARTNER_HOW else ": " + how[:1].lower() + how[1:]
+        line = " ".join(clone.get_text().split())  # citation glue may pull the last word out of .member-how, so read the line whole
+        if line != item + want or bool(li.select(".member-how")) != bool(want):
+            errors.append(f"{jid} Members: a line reads {line!r}, expected {item + want!r}")
+        fields = ("name", "what", "how") if want else ("name", "what")
+        groups = li.select(".cites")
+        if len(groups) != 1 or li.select(".member-how .cn") or sorted({a.get("data-source-id") for a in li.select(".cn")}) != row_sources(data, n, [f"national_partners/entries/{index}/{field}" for field in fields]):
+            errors.append(f"{jid} Members: a member's line must end in one citation group for its {', '.join(fields)}")
+    once = [" ".join(node.get_text().split()) for node in value.select(":scope > li.member-how")]
+    if once != ([FEDERATED_SENTENCE] if federated else []):
+        errors.append(f"{jid} Members: the shared federating sentence reads {once}, expected {'once' if federated else 'none'}")
+    return errors
+
+
 def check_leadership_rows(html, data: dict) -> list[str]:
     """Members, Head, Reports to and Partners: match the data, in order after Form, with the stated words and citations.
 
@@ -9103,6 +9137,9 @@ def check_leadership_rows(html, data: dict) -> list[str]:
                 value = value.select_one('.members')
                 if value is None:
                     errors.append(f"{jid}: members must be in Form")
+                    continue
+                if len(items) <= CARD_MEMBERS_INLINE:
+                    errors.extend(inline_member_faults(jid, value, items, hows, data, institute))
                     continue
                 names = copy.copy(value.select_one('.member-names'))
                 if names:

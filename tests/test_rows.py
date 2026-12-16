@@ -862,6 +862,42 @@ def members_card(rows, html=None):
     return str(soup)
 
 
+@pytest.fixture
+def members_fold(monkeypatch):
+    """The members fold's rules do not depend on the count: with the inline limit at one, the two-member fixture takes the fold."""
+    monkeypatch.setattr(check_page, "CARD_MEMBERS_INLINE", 1)
+
+
+def members_inline(rows):
+    """Up to three members, one line each with what it does in the network and one citation group (owner, 16 Dec 2026, item 3)."""
+    soup = BeautifulSoup(members_card(rows), "html.parser")
+    lines = "".join(f'<li class="running-text">{name} (synthetic public body)<span class="member-how">: {how}</span>{cite()}</li>' for name, how in (("SCA", HOW_SCA), ("LAB", HOW_LAB)))
+    soup.select_one(".members").replace_with(BeautifulSoup(f'<ul class="members member-list value-aside" role="list">{lines}</ul>', "html.parser"))
+    return str(soup)
+
+
+def test_page_oracle_members_inline_up_to_three(rows):
+    html = members_inline(rows)
+    assert page_errors(rows, html) == []
+    for broken, message in (
+        (html.replace(HOW_SCA, "a different task.", 1), "Members: a line reads"),
+        (html.replace('<span class="member-how">: ' + HOW_SCA + "</span>", "", 1), "Members: a line reads"),
+        (html.replace(cite() + "</li>", "</li>", 1), "one citation group"),
+        (html.replace('(synthetic public body)<span class="member-how">', "(synthetic public body)" + cite() + '<span class="member-how">', 1), "one citation group"),
+        (html.replace('<ul class="members member-list value-aside" role="list">', '<ul class="members member-list value-aside" role="list"><span class="member-names">SCA</span>', 1), "no names line or fold"),
+    ):
+        assert any(message in e for e in page_errors(rows, broken)), message
+
+
+def test_page_oracle_members_inline_drops_a_federating_how_per_line(rows):
+    """A federating sentence is dropped from its own line even when another member says something specific."""
+    html = members_inline(rows)
+    federating = sorted(check_page.FEDERATED_PARTNER_HOW)[0]
+    next(e for e in partners(rows)["entries"] if e["acronym"] == "SCA")["how"] = federating
+    html = html.replace('<span class="member-how">: ' + HOW_SCA + "</span>", "", 1)
+    assert page_errors(rows, html) == []
+
+
 def oracle_data(rows):
     published = publish(rows)
     published["jurisdictions"][0]["id"] = "GB"
@@ -876,7 +912,7 @@ def test_page_oracle_accepts_the_expected_card(rows):
     assert page_errors(rows, card(good_rows())) == []
 
 
-def test_page_oracle_accepts_members_only_and_rejects_an_extra_partners_row(rows):
+def test_page_oracle_accepts_members_only_and_rejects_an_extra_partners_row(rows, members_fold):
     html = members_card(rows)
     assert page_errors(rows, html) == []
     extra = BeautifulSoup(card(good_rows()), "html.parser").select_one('.row[data-track="7"]')
@@ -905,7 +941,7 @@ def test_page_oracle_members_line_shows_three_then_a_count(rows):
     assert any("Members: shows" in e for e in page_errors(rows, str(html)))
 
 
-def test_page_oracle_keeps_each_fold_with_its_own_bodies(rows):
+def test_page_oracle_keeps_each_fold_with_its_own_bodies(rows, members_fold):
     html = BeautifulSoup(members_card(rows), "html.parser")
     partners(rows)["entries"].append(entry("other"))
     rows["sources"][0]["excerpts"][0]["supports"] += [
@@ -932,13 +968,13 @@ def test_page_oracle_keeps_each_fold_with_its_own_bodies(rows):
         (HOW_SCA, "a different task.", "Members: fold-out shows"),
     ],
 )
-def test_page_oracle_members_mutations(rows, old, new, message):
+def test_page_oracle_members_mutations(rows, members_fold, old, new, message):
     html = members_card(rows)
     assert old in html
     assert any(message in e for e in page_errors(rows, html.replace(old, new, 1)))
 
 
-def test_page_oracle_members_require_row_and_fold_citations(rows):
+def test_page_oracle_members_require_row_and_fold_citations(rows, members_fold):
     html = BeautifulSoup(members_card(rows), "html.parser")
     html.select_one(".member-names .cites").decompose()
     assert any("Members: citations []" in e for e in page_errors(rows, str(html)))
@@ -950,7 +986,7 @@ def test_page_oracle_members_require_row_and_fold_citations(rows):
     assert any("Members: gloss citations" in e for e in page_errors(rows, str(html)))
 
 
-def test_page_oracle_members_only_tail_is_on_partners(rows):
+def test_page_oracle_members_only_tail_is_on_partners(rows, members_fold):
     html = BeautifulSoup(members_card(rows), "html.parser")
     partners(rows)["entries"][1].pop("cyber_agency")
     partners(rows)["notes"] = "Cyber agency searched on 20 October 2026 (en)."
@@ -1045,7 +1081,7 @@ def test_page_oracle_fold_out_follows_card_order(rows):
     ],
 )
 @pytest.mark.parametrize("label", ["Members", "Partners"])
-def test_page_oracle_groups_shared_how_with_cited_names(rows, singular, plural, label):
+def test_page_oracle_groups_shared_how_with_cited_names(rows, members_fold, singular, plural, label):
     for partner in partners(rows)["entries"]:
         partner["how"] = singular
     grouped = (
