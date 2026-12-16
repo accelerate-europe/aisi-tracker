@@ -12585,7 +12585,7 @@ def check_claim_quotes(browser, base_url: str, data: dict) -> list[str]:
                             if block.count() != 1:
                                 errors.append(f"{identity}: missing bound excerpt {source['id']}/{ei}")
                                 continue
-                            spans = [excerpt, *excerpt.get("anchors", [])]
+                            spans, anchors = quoted_spans(payload, source, ei, excerpt)
                             shown = block.locator(".quote-text").all_text_contents()
                             if shown != ['"' + (span.get("gloss") or span["text"]) + '"' for span in spans]:
                                 errors.append(f"{identity}: quote or anchor text differs")
@@ -12594,7 +12594,7 @@ def check_claim_quotes(browser, base_url: str, data: dict) -> list[str]:
                                 errors.append(f"{identity}: missing anchors, or a quote's re-read line where it has no failed state (or none where it has)")
                             if not block.locator(".quote-anchor").evaluate_all("nodes => nodes.every(n => n.firstChild.nodeType === Node.TEXT_NODE && n.firstChild.textContent.trim())"):
                                 errors.append(f"{identity}: anchor kind label is missing")
-                            for line, anchor in zip(block.locator(".quote-anchor").all(), excerpt.get("anchors", [])):
+                            for line, anchor in zip(block.locator(".quote-anchor").all(), anchors):
                                 if "source_id" in anchor:
                                     named = next(s for s in payload["sources"] if s["id"] == anchor["source_id"])
                                     # Naming, detail layer: the English title, then the original muted
@@ -13722,13 +13722,25 @@ def function_values(institutes: list[dict], codes) -> dict:
     return result
 
 
+def quoted_spans(data: dict, source: dict, index: int, excerpt: dict) -> tuple[list[dict], list[dict]]:
+    """The spans a bound excerpt's quote block shows, quote first, and its anchor lines: a quote cut from a list reads
+    "lead-in […] item", the original likewise, and its lead-in is no anchor line (display.lead_ins, owner, 16 Dec 2026)."""
+    anchors = excerpt.get("anchors", [])
+    lead = data.get("dataset", {}).get("display", {}).get("lead_ins", {}).get(source["id"], {}).get(str(index))
+    if lead is None:
+        return [excerpt, *anchors], anchors
+    head, rest = anchors[lead], [a for n, a in enumerate(anchors) if n != lead]
+    joined = {"text": head["text"] + " […] " + excerpt["text"]} | ({"gloss": head["gloss"] + " […] " + excerpt["gloss"]} if head.get("gloss") else {})
+    return [joined, *rest], rest
+
+
 def function_quotes(data: dict) -> dict:
     """Bind by the original claim position, independently of the page projection."""
     pointers = defaultdict(list)
     for source in data.get("sources", []):  # a fixture without sources has no function claims to bind
-        for excerpt in source.get("excerpts", []):
+        for index, excerpt in enumerate(source.get("excerpts", [])):
             for pointer in excerpt.get("supports", []):
-                pointers[pointer].append({"excerpt": excerpt, "source": source})
+                pointers[pointer].append({"excerpt": excerpt, "source": source, "index": index})
     result = {}
     for n, institute in enumerate(data["institutes"]):
         for k, claim in enumerate(institute.get("claims", [])):
@@ -14163,14 +14175,18 @@ const checkClaims = async (detail, cell, key) => {
     need(!body?.querySelector('.quote-translation') && [...(body?.querySelectorAll('.quote-original') || [])].every(o => o.nextElementSibling?.matches('.quote-lang') && o.nextElementSibling.textContent.trim() && o.nextElementSibling.getBoundingClientRect().right <= o.getBoundingClientRect().left + 1), key + ': an opened translated quote does not tag each original with its language');
     const block = item.querySelector('.quote-body > .quote-excerpt');
     need(item.querySelectorAll('.quote-excerpt').length === 1 && block?.dataset.sourceId === q.source.id, key + ': shared quote block differs');
+    // A quote cut from a list reads "lead-in […] item" (display.lead_ins); its lead-in is then no anchor line.
+    const lead = ((data.dataset.display || {}).lead_ins?.[q.source.id] || {})[String(q.index)], la = lead === undefined ? null : q.excerpt.anchors[lead];
+    const said = la ? {text: la.text + ' […] ' + q.excerpt.text, gloss: la.gloss ? la.gloss + ' […] ' + q.excerpt.gloss : q.excerpt.gloss} : q.excerpt;
     const shown = block?.querySelector(':scope > .quotation > .quote-text');
-    need(shown?.textContent === '"' + (q.excerpt.gloss || q.excerpt.text) + '"', key + ': quote differs');
+    need(shown?.textContent === '"' + (said.gloss || said.text) + '"', key + ': quote differs');
     const shownOriginal = shown?.nextElementSibling?.matches('.quote-original') ? shown.nextElementSibling.textContent : null;
-    need(q.excerpt.gloss ? shownOriginal === '"' + q.excerpt.text + '"' : shownOriginal === null, key + ': original differs');
+    need(said.gloss ? shownOriginal === '"' + said.text + '"' : shownOriginal === null, key + ': original differs');
     need(!item.querySelector('.translation'), key + ': a translation marker follows a quote');
     const anchors = [...(block?.querySelectorAll('.quote-anchor') || [])];
-    need(anchors.length === (q.excerpt.anchors || []).length, key + ': anchor count differs');
-    (q.excerpt.anchors || []).forEach((anchor, n) => {
+    const lines = (q.excerpt.anchors || []).filter((_, n) => n !== lead);
+    need(anchors.length === lines.length, key + ': anchor count differs');
+    lines.forEach((anchor, n) => {
       const quote = anchors[n]?.querySelector('.quote-text');
       const after = quote?.nextElementSibling?.matches('.quote-original') ? quote.nextElementSibling.textContent : null;
       need(quote?.textContent === '"' + (anchor.gloss || anchor.text) + '"' && after === (anchor.gloss ? '"' + anchor.text + '"' : null), key + ': anchor quote differs');

@@ -1132,6 +1132,25 @@ def setup_steps(jurisdiction, union):
     return steps
 
 
+LEAD_IN_END = re.compile(r"[:\uff1a]\s*$")  # a span that ends in a colon introduces what follows it
+
+
+def lead_in_anchors(sources):
+    """Quotes cut from lists (owner, 16 Dec 2026, item 8): per source and excerpt index, the anchor that is the list's lead-in, so the
+    page quotes "lead-in […] item" as one quote, the original likewise, and keeps "Under the heading" for real headings. A lead-in
+    is a heading or provision anchor (those precede the excerpt in the same copy) from the same copy, ending in a colon, translated
+    exactly when the excerpt is and in its language. Lead-ins that end otherwise stay headings until the data names them."""
+    found = {}
+    for source in sources:
+        for n, excerpt in enumerate(source.get("excerpts", [])):
+            for k, anchor in enumerate(excerpt.get("anchors", [])):
+                if (anchor["kind"] in ("heading", "provision") and "source_id" not in anchor and LEAD_IN_END.search(anchor["text"])
+                        and bool(anchor.get("gloss")) == bool(excerpt.get("gloss"))
+                        and anchor.get("language", source.get("language")) == excerpt.get("language", source.get("language"))):
+                    found.setdefault(source["id"], {})[str(n)] = k
+    return found
+
+
 # A step's line that opens on one of these words names its actor collectively; the word carries the full names (owner, 16 Dec 2026, item 11).
 COLLECTIVE_ACTORS = ("Cabinet", "Government", "Ministries")
 
@@ -1661,6 +1680,7 @@ def derive_display(published_data):
         "rule_labels": {rule["id"]: rule_label(rule) for rule in metadata.get("method", [])},
         "authority_roles": dict(ROLE_WORDS),  # one set of AI Act role words: summary pattern 4 and the page's AI Act lines
         "designation_bases": dict(BASIS_WORDS),  # and one set of words for how an authority was designated
+        "lead_ins": lead_in_anchors(data.get("sources", [])),
         "generic_sources": union(
             [
                 sid

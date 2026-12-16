@@ -2457,14 +2457,17 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     }); });
     return index;
   }
-  var CLAIM_INDEX = {}, SOURCE_INDEX = {};
+  var CLAIM_INDEX = {}, SOURCE_INDEX = {}, LEAD_INS = {};
   function claimQuoteBody(id) {
     var body = el("div", "quote-body"), entry = CLAIM_INDEX[id];
     if (!entry) return body;
     entry.excerpts.forEach(function (bound) {
       var s = bound.source, e = bound.excerpt, block = el("div", "quote-excerpt running-text"); block.dataset.sourceId = s.id; block.dataset.excerptIndex = bound.index;
-      block.appendChild(quoteNode(e.text, e.gloss, e.language || s.language || "")); // a quote may carry its own language
-      (e.anchors || []).forEach(function (a) {
+      // A quote cut from a list reads with its lead-in, "lead-in […] item", the original likewise (owner, 16 Dec 2026; display.lead_ins).
+      var lead = (LEAD_INS[s.id] || {})[bound.index], la = lead === undefined ? null : e.anchors[lead];
+      block.appendChild(la ? quoteNode(la.text + " […] " + e.text, la.gloss ? la.gloss + " […] " + e.gloss : e.gloss, e.language || s.language || "") : quoteNode(e.text, e.gloss, e.language || s.language || "")); // a quote may carry its own language
+      (e.anchors || []).forEach(function (a, n) {
+        if (n === lead) return; // already in the quote
         var named = a.source_id && entry.sources[a.source_id], line = el("span", "quote-anchor running-text", ANCHOR_LABELS[a.kind] + " ");
         line.appendChild(quoteNode(a.text, a.gloss, a.language || (named || s).language || ""));
         if (named) { // the other copy's title, in the quote fold's detail layer: English, then the original muted (Naming)
@@ -3542,7 +3545,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var m = d.dataset;
     useRates(m.exchange_rates); STATUS_DEFS = m.status_definitions || {}; PAGES_LISTED = !!d.state_pages_listed; usePublisherTerms(m.glossary, d.sources.map(function (s) { return s.publisher; }), d.jurisdictions.reduce(function (names, j) { names[j.id] = j.name; return names; }, {}));
     var S = {}, SOURCE_BY_URL = {}; d.sources.forEach(function (s) { S[s.id] = s; SOURCE_BY_URL[s.url] = s; });
-    SOURCE_INDEX = S; CLAIM_INDEX = claimIndex(d);
+    SOURCE_INDEX = S; CLAIM_INDEX = claimIndex(d); LEAD_INS = d.dataset.display.lead_ins;
     var I = {}; d.institutes.forEach(function (i) { I[i.id] = i; });
     var J = {}; d.jurisdictions.forEach(function (j) { J[j.id] = j; });
     nameInstitutes(d.dataset.display.institute_names);

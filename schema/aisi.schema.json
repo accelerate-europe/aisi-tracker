@@ -621,7 +621,8 @@
             "counts",
             "rule_labels",
             "authority_roles",
-            "designation_bases"
+            "designation_bases",
+            "lead_ins"
           ],
           "additionalProperties": false,
           "properties": {
@@ -822,6 +823,17 @@
               "additionalProperties": {
                 "type": "string",
                 "minLength": 1
+              }
+            },
+            "lead_ins": {
+              "type": "object",
+              "description": "Generated: per source ID and excerpt index (as a string), the index of the anchor that is a list's lead-in (a same-copy heading or provision ending in a colon, translated exactly when the excerpt is), which the page quotes with the excerpt as \"lead-in […] item\" (scripts/display.py lead_in_anchors).",
+              "additionalProperties": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "integer",
+                  "minimum": 0
+                }
               }
             }
           }
