@@ -4289,7 +4289,8 @@
             ],
             "source_ids": [
               "se-government-ai-authorities-decision-2026"
-            ]
+            ],
+            "note": "The government's assignment of these roles runs until 31 December 2026."
           },
           {
             "code": "risk_monitoring",
@@ -4363,7 +4364,7 @@
                 "id": "bodies-50b5954ad0c94d77911f9977f11a58ba"
               }
             ],
-            "note": "Market surveillance authorities receive serious-incident reports (AI Act, art. 73).",
+            "note": "Market surveillance authorities receive serious-incident reports (AI Act, art. 73), and the government's assignment of these roles runs until 31 December 2026.",
             "source_ids": [
               "se-government-ai-authorities-decision-2026"
             ]
@@ -4388,7 +4389,8 @@
             ],
             "source_ids": [
               "se-government-ai-authorities-decision-2026"
-            ]
+            ],
+            "note": "The government's assignment of this role runs until 31 December 2026."
           }
         ]
       }
@@ -4822,7 +4824,7 @@
                 "name": "Agenzia per l'Italia digitale (AgID)",
                 "name_en": "Agency for Digital Italy (AgID)",
                 "short": "AgID",
-                "basis": "mandate"
+                "basis": "activity"
               }
             ],
             "note": "AgID's guidelines are addressed to the bodies covered by Article 2(2) of the Digital Administration Code.",
@@ -92437,6 +92439,42 @@
               "cells",
               {
                 "code": "regulatory_enforcement"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
               },
               "note"
             ]
