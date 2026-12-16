@@ -2952,7 +2952,8 @@
         "de-bsi-aicriv-finance-2026",
         "de-bsi-evasion-checklist-2026",
         "de-bafin-ai-ict-guidance-2025",
-        "de-bfdi-ki-handreichung-2025"
+        "de-bfdi-ki-handreichung-2025",
+        "de-ptb-ki-metrology"
       ],
       "region": {
         "id": "150",
@@ -3188,11 +3189,35 @@
                 "name_en": "Federal Office for Information Security (BSI)",
                 "short": "BSI",
                 "basis": "both"
+              },
+              {
+                "id": "bodies-19cb952f72f54b738a047ab211b0e56b",
+                "body_id": "related_bodies-e10c0977415056d28b41b2b8038940bd",
+                "name": "Bundesnetzagentur",
+                "name_en": "Federal Network Agency",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-0009a7dcad2c442099e7a9ef0c81933f",
+                "body_id": "related_bodies-6d4249d97996520590858ebe894e1f03",
+                "name": "Bundesanstalt für Finanzdienstleistungsaufsicht (BaFin)",
+                "name_en": "Federal Financial Supervisory Authority (BaFin)",
+                "short": "BaFin",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-33631e9d96424199a0e35301a803b7c9",
+                "name": "Physikalisch-Technische Bundesanstalt",
+                "name_en": "National Metrology Institute",
+                "short": "PTB",
+                "basis": "activity"
               }
             ],
             "source_ids": [
               "de-bsi-ki-topic",
-              "de-bsi-aicriv-finance-2026"
+              "de-bsi-aicriv-finance-2026",
+              "de-ki-mig-2026",
+              "de-ptb-ki-metrology"
             ]
           },
           {
@@ -3292,7 +3317,8 @@
                 "name": "Bundesamt für Sicherheit in der Informationstechnik (BSI)",
                 "basis": "mandate",
                 "name_en": "Federal Office for Information Security (BSI)",
-                "short": "BSI"
+                "short": "BSI",
+                "note": "The BSI holds this role until the market surveillance authority under the Cyber Resilience Act is designated."
               },
               {
                 "id": "bodies-0b1550c0d55d4c41af64404d5423e1d8",
@@ -91172,6 +91198,79 @@
               "gloss": "(3) The Federal Institute for Occupational Safety and Health"
             }
           ]
+        },
+        {
+          "text": "Die Bundesnetzagentur und die nach Artikel 52 Absatz 2 der Verordnung (EU) 2024/2847 zu benennende Marktüberwachungsbehörde erstellen hierfür gemeinsame Vorgaben für die Prüfung der für Hochrisiko-KI-Systeme gemäß Artikel 6 der Verordnung (EU) 2024/1689 geltenden Anforderungen an die Cybersicherheit",
+          "gloss": "The Federal Network Agency and the market surveillance authority to be designated under Article 52(2) of Regulation (EU) 2024/2847 draw up for this purpose joint specifications for testing the cybersecurity requirements that apply to high-risk AI systems under Article 6 of Regulation (EU) 2024/1689",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-19cb952f72f54b738a047ab211b0e56b"
+              },
+              "name"
+            ]
+          ]
+        },
+        {
+          "text": "erstellt die Bundesanstalt für Finanzdienstleistungsaufsicht im Einvernehmen mit der Bundesnetzagentur und der nach Artikel 52 Absatz 2 der Verordnung (EU) 2024/2847 zu benennenden Marktüberwachungsbehörde eigenständige Vorgaben für die Prüfung der Anforderungen an die Cybersicherheit",
+          "gloss": "[in its market surveillance] the Federal Financial Supervisory Authority, in agreement with the Federal Network Agency and the market surveillance authority to be designated under Article 52(2) of Regulation (EU) 2024/2847, draws up its own specifications for testing the cybersecurity requirements",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-0009a7dcad2c442099e7a9ef0c81933f"
+              },
+              "name"
+            ]
+          ],
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "Im Rahmen der Marktüberwachung nach § 2 Absatz 3",
+              "gloss": "In market surveillance under section 2(3)"
+            }
+          ]
+        },
+        {
+          "text": "Bis zur Benennung der Marktüberwachungsbehörde nach Artikel 52 Absatz 2 der Verordnung (EU) 2024/2847 nimmt das Bundesamt für Sicherheit in der Informationstechnik die in Satz 1 genannte Aufgabe wahr.",
+          "gloss": "Until the market surveillance authority under Article 52(2) of Regulation (EU) 2024/2847 is designated, the Federal Office for Information Security performs the task named in sentence 1.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-f2beba3e9eab4cf2b58c3cfa7f62ac39"
+              },
+              "note"
+            ]
+          ]
         }
       ],
       "origin": "DE",
@@ -157465,6 +157564,47 @@
         "retrieved": "2026-12-16T18:54:35Z",
         "sha256": "a9b939bde05be2f9a4e3b052b531c5a320c0b01d6ba42306b921c5eebacea413",
         "text_sha256": "16f39b33a88945b9a244790193380e6696633ee7548ea2072728f6e31c4edb75",
+        "text_scheme": 1
+      }
+    },
+    {
+      "type": "primary",
+      "language": "de",
+      "origin": "DE",
+      "id": "de-ptb-ki-metrology",
+      "url": "https://www.ptb.de/cms/ptb/kompetenzzentren/ki-und-metrologie/",
+      "title": "Kompetenzzentrum KI und Metrologie",
+      "title_en": "Competence centre for AI and metrology",
+      "publisher": "Physikalisch-Technische Bundesanstalt",
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "Die unter Leitung der Physikalisch-Technische Bundesanstalt, PTB und des Fraunhofer IAIS erarbeitete Vornorm zum Thema “Allgemeine Anforderungen an Testdatensätze” für maschinelles Lernen ist veröffentlicht.",
+          "gloss": "The pre-standard on \"general requirements for test datasets\" for machine learning, drawn up under the lead of the National Metrology Institute (PTB) and Fraunhofer IAIS, has been published.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-33631e9d96424199a0e35301a803b7c9"
+              },
+              "name"
+            ]
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-16T19:32:03Z",
+        "sha256": "01fd9a3a780454fa102e26910296af70e206426170a0c3d6bfc7b5a5cc05a803",
+        "text_sha256": "ce4eb27d1dc6205246e96f257fce0d0e899a303d48a0f1b5d6a3ee583ab346a9",
         "text_scheme": 1
       }
     }
