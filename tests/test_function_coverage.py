@@ -135,3 +135,15 @@ def test_a_source_cited_only_by_a_cell_is_cited(covered):
 def test_a_body_note_carries_its_own_citations(covered):
     body = build.export_dataset(covered)["jurisdictions"][1]["function_coverage"]["cells"][1]["bodies"][1]
     assert body["note"] == "It advises on research funding." and body["citations"]["note"] == ["gb-source"]
+
+
+def test_an_excerpt_inside_a_cell_comes_from_one_of_its_sources(covered):
+    other = copy.deepcopy(covered["sources"][0])
+    other.update(id="gb-second", url="https://example.org/second", excerpts=[{"text": "The council advises on research funding.", "supports": [f"{CELL}/1/bodies/1/note"]}])
+    unbind(covered, f"{CELL}/1/bodies/1/note")
+    covered["sources"].append(other)
+    covered["jurisdictions"][1]["source_ids"].append("gb-second")
+    errors = build.check_consistency(covered, require_roster=False, complete=True)
+    assert any("excerpt from gb-second binds" in e and "the cell does not list that source" in e for e in errors), errors
+    cells(covered)[1]["source_ids"].append("gb-second")
+    assert not any("the cell does not list that source" in e for e in build.check_consistency(covered, require_roster=False, complete=True))

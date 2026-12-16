@@ -24,6 +24,9 @@ else:
     from versioning import check_work_dates
 
 
+COVERAGE_CELL = re.compile(r"^/jurisdictions/(\d+)/function_coverage/cells/(\d+)/")
+
+
 def required_excerpt_pointers(d: dict, *, authored: dict | None = None) -> set[str]:
     """Exact claim leaves, never satisfied by a quote attached only to a parent."""
     authored = d if authored is None else authored
@@ -611,6 +614,20 @@ def check_method_rules(d: dict, *, authored: dict | None = None) -> list[str]:
     }
     for pointer in sorted(required_excerpt_pointers(d, authored=authored) - covered):
         errors.append(f"required claim has no excerpt: {pointer}")
+    # An excerpt bound inside a functions coverage cell (a body's name or note, or the cell's note) comes from one of that
+    # cell's sources, which the cell's citations list; a body's note is the case no other check reaches.
+    for source in sources.values():
+        for e in source.get("excerpts", []):
+            for pointer in e["supports"]:
+                if not (cell_at := COVERAGE_CELL.match(pointer)):
+                    continue
+                try:
+                    record = d["jurisdictions"][int(cell_at[1])]
+                    cell = record["function_coverage"]["cells"][int(cell_at[2])]
+                except (IndexError, KeyError):
+                    continue  # a pointer to nothing is reported by the binding checks
+                if source["id"] not in cell["source_ids"]:
+                    errors.append(f"{record['id']} function_coverage.cells[{cell['code']}]: excerpt from {source['id']} binds {pointer} but the cell does not list that source")
     for source in sources.values():
         if source.get("snapshot") and NO_COPY_NOTE.search(source.get("access_note", "")):
             errors.append(
