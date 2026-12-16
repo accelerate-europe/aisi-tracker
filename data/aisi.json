@@ -3768,13 +3768,13 @@
           {
             "code": "model_testing",
             "bodies": [],
-            "searched": "The draft AI Regulation Implementation Act; the 2022 note setting up the algorithm supervisor; the data protection authority's and the digital infrastructure inspectorate's pages and reports; searches for national AI model testing.",
+            "searched": "The draft AI Act Implementation Act; the 2022 note setting up the algorithm supervisor; the data protection authority's and the digital infrastructure inspectorate's pages and reports; searches for national AI model testing.",
             "source_ids": []
           },
           {
             "code": "evaluation_methods",
             "bodies": [],
-            "searched": "The draft AI Regulation Implementation Act; the digital infrastructure inspectorate's pages and reports; searches for national AI test methods and benchmarks.",
+            "searched": "The draft AI Act Implementation Act; the digital infrastructure inspectorate's pages and reports; searches for national AI test methods and benchmarks.",
             "source_ids": []
           },
           {
@@ -3802,8 +3802,8 @@
           {
             "code": "regulatory_enforcement",
             "bodies": [],
-            "note": "Under a draft implementing act, the AP, the AFM and De Nederlandsche Bank would be market surveillance authorities for Chapter II of the AI Regulation.",
-            "searched": "The draft AI Regulation Implementation Act (consultation 20 April to 1 June 2026) and the cabinet's letters on AI Act supervision; no designating act is in force.",
+            "note": "Under a draft implementing act, the AP, the AFM and De Nederlandsche Bank would be market surveillance authorities for Chapter II of the AI Act.",
+            "searched": "The draft AI Act Implementation Act (consultation 20 April to 1 June 2026) and the cabinet's letters on AI Act supervision; no designating act is in force.",
             "source_ids": [
               "nl-ai-act-consultation-bill-2026"
             ]
@@ -3820,7 +3820,7 @@
                 "basis": "mandate"
               }
             ],
-            "note": "Under a draft implementing act, the Minister of Economic Affairs and Climate would be the notifying authority for AI systems in Annex III, point 1, of the AI Regulation.",
+            "note": "Under a draft implementing act, the Minister of Economic Affairs and Climate Policy would be the notifying authority for AI systems in Annex III, point 1, of the AI Act.",
             "source_ids": [
               "nl-ai-act-consultation-bill-2026",
               "nl-inrichtingsnota-algoritmetoezicht-2022"
@@ -3866,8 +3866,8 @@
           {
             "code": "incident_response",
             "bodies": [],
-            "note": "Under a draft implementing act, the AP would be market surveillance authority for high-risk AI systems in Annex III points 1, 3, 4, 5(a) and (d), 6, 7 and 8(b), including under sections 1 to 4 of Chapter IX of the AI Regulation.",
-            "searched": "The draft AI Regulation Implementation Act and the data protection authority's pages; no designating act is in force.",
+            "note": "Under a draft implementing act, the AP would be market surveillance authority for high-risk AI systems in Annex III points 1, 3, 4, 5(a) and (d), 6, 7 and 8(b), including under sections 1 to 4 of Chapter IX of the AI Act.",
+            "searched": "The draft AI Act Implementation Act and the data protection authority's pages; no designating act is in force.",
             "source_ids": [
               "nl-ai-act-consultation-bill-2026"
             ]
@@ -3875,7 +3875,7 @@
           {
             "code": "certification",
             "bodies": [],
-            "searched": "The draft AI Regulation Implementation Act; searches for national AI certification.",
+            "searched": "The draft AI Act Implementation Act; searches for national AI certification.",
             "source_ids": []
           },
           {
@@ -4946,7 +4946,7 @@
               "it-dm173-2025",
               "it-gu-law132-2025-art19"
             ],
-            "note": "The national AI strategy is prepared and updated by the Prime Minister's Office's structure for technological innovation and digital transition, in agreement with the national AI authorities."
+            "note": "The national AI strategy is prepared and updated by the unit of the Presidency of the Council of Ministers responsible for technological innovation and digital transition, in agreement with the national AI authorities."
           },
           {
             "code": "incident_response",
@@ -92905,7 +92905,7 @@
         },
         {
           "text": "Art. 45. 1. Przy Komisji działa Rada, która jest organem opiniodawczo-doradczym Komisji.",
-          "gloss": "Art. 45. 1. The Council, an opinion-giving and advisory body of the Commission, operates at the Commission.",
+          "gloss": "Art. 45. 1. A Council operates alongside the Commission as its advisory and consultative body.",
           "anchors": [
             {
               "text": "Społeczna Rada do spraw Sztucznej Inteligencji, zwana dalej „Radą”",
@@ -132354,7 +132354,7 @@
         },
         {
           "text": "l'AgID e' l'autorita' nazionale di notifica, responsabile della predisposizione e dell'attuazione delle procedure necessarie per la valutazione, la designazione e la notifica degli organismi di valutazione della conformita' e per il loro monitoraggio",
-          "gloss": "AgID is the national notifying authority, responsible for preparing and carrying out the procedures needed to assess, designate and notify conformity assessment bodies and to monitor them",
+          "gloss": "AgID is the national notifying authority, responsible for setting up and running the procedures needed to assess, designate and notify conformity assessment bodies and to monitor them",
           "supports": [
             [
               "jurisdictions",
@@ -135459,7 +135459,7 @@
         },
         {
           "text": "l'AgID e l'ACN, ciascuna per quanto di rispettiva competenza, assicurano l'istituzione e la gestione congiunta di spazi di sperimentazione finalizzati alla realizzazione di sistemi di intelligenza artificiale conformi alla normativa nazionale e dell'Unione europea",
-          "gloss": "AgID and ACN, each within its own competence, ensure the establishment and joint management of sandboxes for building AI systems that comply with national and EU law",
+          "gloss": "AgID and ACN, each within its remit, ensure the establishment and joint management of sandboxes for building AI systems that comply with national and EU law",
           "supports": [
             [
               "jurisdictions",
@@ -152280,7 +152280,7 @@
       "excerpts": [
         {
           "text": "la Banca d'Italia, la CONSOB e l'IVASS, nell'ambito delle proprie competenze e delle materie seguite, adottano i provvedimenti per l'ammissione alla sperimentazione delle attività di cui al comma 2-bis e ogni altra iniziativa ad essi propedeutica",
-          "gloss": "the Bank of Italy, CONSOB and IVASS, within their own competences and the matters they oversee, adopt the measures for admission to the testing of the activities referred to in paragraph 2-bis and any other preparatory initiative",
+          "gloss": "the Bank of Italy, CONSOB and IVASS, within their remits and the matters they oversee, adopt the measures for admission to the testing of the activities referred to in paragraph 2-bis and any other preparatory initiative",
           "supports": [
             [
               "jurisdictions",
@@ -152791,7 +152791,7 @@
             ]
           ],
           "accessed": "2026-12-15",
-          "gloss": "Every six months the AP publishes an AI & Algorithms Report Netherlands (RAN), to give a picture of recent developments, current risks and the related challenges."
+          "gloss": "Every six months the AP publishes an AI & Algorithms Report Netherlands (RAN), to give an overview of recent developments, current risks and the related challenges."
         }
       ],
       "snapshot": {
@@ -155138,7 +155138,7 @@
       "id": "fi-traficom-cyber-year-2025",
       "url": "https://vuosiraportit.traficom.fi/fi/kyberturvallisuuden-vuosi-2025/kybertilannekuva-2025",
       "title": "Kybertilannekuva 2025",
-      "title_en": "Cyber situation picture 2025",
+      "title_en": "Cyber situation report 2025",
       "publisher": "Traficom",
       "type": "primary",
       "language": "fi",
@@ -155448,7 +155448,7 @@
       "excerpts": [
         {
           "text": "La strategia nazionale per l'intelligenza artificiale e' predisposta e aggiornata dalla struttura della Presidenza del Consiglio dei ministri competente in materia di innovazione tecnologica e transizione digitale, d'intesa con le Autorita' nazionali per l'intelligenza artificiale",
-          "gloss": "The national strategy for artificial intelligence is prepared and updated by the structure of the Presidency of the Council of Ministers competent for technological innovation and digital transition, in agreement with the national AI authorities",
+          "gloss": "The national AI strategy is prepared and updated by the unit of the Presidency of the Council of Ministers responsible for technological innovation and digital transition, in agreement with the national AI authorities",
           "supports": [
             [
               "jurisdictions",
