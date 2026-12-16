@@ -51,6 +51,7 @@ from row_checks import RELATIONS as PARTNER_RELATIONS  # noqa: E402  the order t
 from method_copy import rule_label  # noqa: E402
 from release_checks import today  # noqa: E402
 from versioning import parse_version  # noqa: E402
+from state_pages import STATE_SAMPLE  # noqa: E402
 from wordmark import WORDMARK_HTML  # noqa: E402
 
 def updated_date(data: dict) -> str:
@@ -6589,6 +6590,45 @@ ANCHOR_ALIASES = {"map-h": "map", "test-h": "testing", "setup-h": "set-up", "fun
                   "world-h": "world", "data-h": "data", "method-h": "method", "definition-full": "definition"}
 
 
+# One reading width (owner, 16 Dec 2026, item 15): every line of running text in a state page's sections ends within
+# --text-width of its block's start edge, the width resolved in that block's own type; tables, chip rows and the section
+# row are the exceptions the principle names; the EU comparison table holds running text, so its cells are measured. Lines are measured from the text itself, so a block wider than the
+# measure fails only where a line actually runs long.
+STATE_READING_WIDTH_JS = """() => {
+  const out = [], probe = document.createElement('span');
+  probe.style.cssText = 'position:absolute;visibility:hidden;width:var(--text-width)';
+  const limitOf = new Map();
+  const block = n => { let e = n.parentElement; while (e && getComputedStyle(e).display.startsWith('inline')) e = e.parentElement; return e; };
+  const walker = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT);
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    if (!n.textContent.trim()) continue;
+    const host = n.parentElement;
+    if (!host.closest('.state-section') || host.closest('table:not(.eu-compare), .partner-chips, nav.state-nav, nav, .vh, [hidden]')) continue;
+    const b = block(n); if (!b) continue;
+    if (!limitOf.has(b)) { b.appendChild(probe); limitOf.set(b, probe.getBoundingClientRect().width); probe.remove(); }
+    const start = b.getBoundingClientRect().left + parseFloat(getComputedStyle(b).paddingLeft), range = document.createRange(); range.selectNodeContents(n);
+    for (const r of range.getClientRects()) {
+      if (r.width && r.right - start > limitOf.get(b) + 2) { out.push(b.tagName + '.' + b.className + ' ' + (b.closest('section')?.id || '?') + ': "' + n.textContent.trim().slice(0, 50) + '" runs ' + Math.round(r.right - start) + 'px, past ' + Math.round(limitOf.get(b))); break; }
+    }
+  }
+  return out;
+}"""
+
+
+def check_state_reading_width(browser, base_url: str, data: dict) -> list[str]:
+    """Principle Width system, on the state pages: running text keeps one reading width at 1440 and 1000px, folds open."""
+    errors: list[str] = []
+    for width in (1440, 1000):
+        page = browser.new_page(viewport={"width": width, "height": 900})
+        for record_id in (*STATE_SAMPLE, "IT", "NL"):
+            page.goto(urljoin(base_url, state_page(record_id)), wait_until="load")
+            page.locator("details").evaluate_all("nodes => nodes.forEach(n => n.open = true)")
+            page.evaluate("async () => { await document.fonts.ready; await new Promise(requestAnimationFrame); }")
+            errors.extend(f"reading width: {state_page(record_id)} at {width}px: {e}" for e in page.evaluate(STATE_READING_WIDTH_JS)[:5])
+        page.close()
+    return errors
+
+
 def check_state_palette(browser, base_url: str, data: dict) -> list[str]:
     """Principle Command palette, on a state's page (owner, 14 Dec 2026): the tracker page's keys open the same dialog, its
     list holds the page's sections and links and, once its file is there, every other state; a state's row leads to that state's page."""
@@ -12266,10 +12306,8 @@ def check_quote_translations(soup) -> list[str]:
             errors.append('a quote fold translation differs from its accessible name')
         body = fold.select_one(':scope > .quote-body')
         if body is not None:
-            markers = body.select('.quote-translation')
-            if ([m.get_text(strip=True) for m in markers] != ([translated] if translated else [])
-                    or any(m.parent is not body for m in markers)):
-                errors.append('an opened quote must name its translation once inside the fold')
+            if body.select('.quote-translation') or any(not ((tag := o.find_next_sibling()) is not None and 'quote-lang' in tag.get('class', []) and tag.get_text(strip=True)) for o in body.select('.quote-original')):
+                errors.append('an opened quote tags each original with its language, with no separate translation line')
     # Originals by layer (Naming, owner, 4 Dec 2026): a quote never hides its original in a tip; a translated quote in the
     # Quote fold is followed by its original, muted; a quote inside a claim sentence is summary text, English only.
     if soup.select(".quote-text[aria-description], .quote-text[data-tip]"):
@@ -14014,7 +14052,7 @@ const checkEntry = (item, q, key, preview, panelOrder) => {
   text?.querySelector('.fn-assigned')?.remove(); text?.querySelector('.cites')?.remove();
   const day = item?.querySelector(':scope > .meta-item > .fn-entry-date');
   need(text?.textContent.replace(/\u00a0/g, ' ') === q.claim.text, key + ': claim text differs');
-  need(q.claim.basis === 'mandate' ? assigned?.textContent === 'Assigned: ' && assigned === sentence?.firstChild : !assigned, key + ': assignment marker differs');
+  need(!assigned, key + ': an entry repeats its status label; the function heading says assigned or active (owner, 16 Dec 2026)');
   need(q.source.published ? day?.textContent.replace(/\u00a0/g, ' ') === functionMonth(q.source.published) : !day, key + ': entry date differs from its bound source');
   const parts = [...item?.querySelectorAll(':scope > .meta-item') || []].map(n => n.firstElementChild);
   need(JSON.stringify(parts.map(n => n?.className)) === JSON.stringify([...(q.source.published ? [day?.className] : []), sentence?.className]) &&
@@ -14035,8 +14073,8 @@ const checkEntry = (item, q, key, preview, panelOrder) => {
   const tail = item?.querySelector(':scope > .archive-copy') || item?.querySelector(':scope > .reread-tail') || sentence?.parentElement;
   if (preview) need(!item?.querySelector('details.quote') && tail === item?.lastElementChild, key + ': a preview line carries a Quote control or extra tail');
   else need(fold && !fold.open && !fold.querySelector('.quote-body') && fold.dataset.quoteClaim === q.claim.id && fold === item.lastElementChild &&
-       summary.querySelector('.qualifier-text')?.textContent === 'Quote' && fold.previousElementSibling?.matches('.sep-gap') && fold.previousElementSibling.previousElementSibling === tail,
-       key + ': the quote control is not a closed, lazy Quote fold after the cited entry separator');
+       summary.querySelector('.qualifier-text')?.textContent === 'Quote' && fold.previousElementSibling === tail,
+       key + ': the quote control is not a closed, lazy Quote fold right after the cited entry, with no separator before it');
   if (item && sentence && cites) {
     const probe = document.createElement('span'); probe.style.cssText = 'font:var(--type-meta);color:var(--muted)'; item.appendChild(probe);
     need([assigned, day, summary, item.querySelector(':scope > .reread-tail'), item.querySelector(':scope > .archive-copy')].filter(Boolean).every(n => ['fontSize', 'fontWeight', 'color'].every(k => getComputedStyle(n)[k] === getComputedStyle(probe)[k])), key + ': entry apparatus is not muted meta type');
@@ -14082,7 +14120,7 @@ const checkClaims = async (detail, cell, key) => {
     need(fold.open && fold.querySelector('.quote-body')?.getClientRects().length, key + ': Quote does not open to visible evidence');
     const body = fold.querySelector('.quote-body');
     need(body && body.getBoundingClientRect().left > item.getBoundingClientRect().left + 4 && body.getBoundingClientRect().top >= summary.getBoundingClientRect().bottom - 1, key + ': the quote does not open beneath its entry, indented');
-    need(glossed ? /^Translated from \S/.test(body?.querySelector(':scope > .quote-translation')?.textContent || '') : !body?.querySelector('.quote-translation'), key + ': an opened translated quote does not say what it was translated from');
+    need(!body?.querySelector('.quote-translation') && [...(body?.querySelectorAll('.quote-original') || [])].every(o => o.nextElementSibling?.matches('.quote-lang') && o.nextElementSibling.textContent.trim() && o.nextElementSibling.getBoundingClientRect().right <= o.getBoundingClientRect().left + 1), key + ': an opened translated quote does not tag each original with its language');
     const block = item.querySelector('.quote-body > .quote-excerpt');
     need(item.querySelectorAll('.quote-excerpt').length === 1 && block?.dataset.sourceId === q.source.id, key + ': shared quote block differs');
     const shown = block?.querySelector(':scope > .quotation > .quote-text');
@@ -14636,6 +14674,7 @@ def browser_jobs(dist: Path, data: dict, screenshots: Path | None) -> list[tuple
         ("interactions", check_map_highlights, (data,)),
         ("interactions", check_anchor_aliases, ()),
         ("interactions", check_state_palette, (data,)),
+        ("interactions", check_state_reading_width, (data,)),
         ("interactions", check_format_edges, (data,)),
         ("interactions", check_card_grid_edges, (data,)),
         ("interactions", check_saved_card_heads, ()),
@@ -15520,12 +15559,12 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
             errors.append(f"palette.json must list the tracker page's sections once each: {sorted(wanted)}")
     ids = {(dist / "index.html").resolve(): anchors}  # element ids per built HTML file, for fragment links
     # A state page's wordmarks are the built tracker page's own, part for part, and the tracker's, as saved, are the
-    # template's (scripts/wordmark.py) with the new-tab description the page's script gives every outside link.
+    # template's (scripts/wordmark.py); the new-tab description comes back only when the page's script runs (savedLinks).
     wordmarks = {region: [wordmark_shape(link) for link in index.select(f"body > {region} .wordmark")] for region in ("header", "footer")}
     errors += [f"index.html: expected one AE wordmark in {region}" for region, found_marks in wordmarks.items() if len(found_marks) != 1]
     name, attrs, text, parts = wordmark_shape(BeautifulSoup(WORDMARK_HTML, "html.parser").a)
-    saved = [(name, {**attrs, "aria-describedby": "opens-new-tab"}, text, parts)]
-    errors += [f"index.html: the {region} wordmark is not the template's with the new-tab description" for region, found_marks in wordmarks.items() if len(found_marks) == 1 and found_marks != saved]
+    saved = [(name, attrs, text, parts)]
+    errors += [f"index.html: the {region} wordmark is not the template's" for region, found_marks in wordmarks.items() if len(found_marks) == 1 and found_marks != saved]
     try:
         ElementTree.parse(dist / "sitemap.xml")  # which pages it names: state_page_listing_errors
     except (OSError, ElementTree.ParseError):

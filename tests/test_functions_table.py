@@ -526,13 +526,13 @@ for(const [published,label,state] of [['2024-11-20','Nov 2024',false],['2024-11'
     assert.deepEqual(parts.map(n=>n.className),[...(label?['date-text fn-entry-date']:[]),'claim-text running-text']);
     if(label)assert.equal(parts[0].textContent,label);
     const sentence=parts.at(-1);
-    assert.equal(sentence.textContent,(id==='m'?'Assigned: ':'')+CLAIM_INDEX[id].claim.text+'2,32,3');
+    assert.equal(sentence.textContent,CLAIM_INDEX[id].claim.text+'2,32,3'); // no status label: the heading says it
     const marks=sentence.children.at(-1);
     assert.deepEqual(marks.children.map(n=>[n.className,n.textContent]),[['cite-group','2,3'],['cite-fallback','2,3']]);
     assert.equal(marks.children[0].attrs['aria-label'],'Sources 2 and 3');
-    assert.equal(sentence.children[0].className,id==='m'?'fn-assigned':'');
+    assert.equal(walk(sentence).filter(n=>n.className==='fn-assigned').length,0);
     assert.equal(sentence.children.at(-1).className,'cites');
-    assert.deepEqual(entry.children.map(n=>n.className),[...(label?['meta-item','sep-gap']:[]),'meta-item','sep-gap','reread-tail','sep-gap','archive-copy',...(preview?[]:['sep-gap','quote quote-inline'])]);
+    assert.deepEqual(entry.children.map(n=>n.className),[...(label?['meta-item','sep-gap']:[]),'meta-item','sep-gap','reread-tail','sep-gap','archive-copy',...(preview?[]:['','quote quote-inline'])]); // a control, not a like item: a space, no middle dot
     const links=walk(sentence).filter(n=>n.className==='cn');
     assert.deepEqual(links.map(n=>[n.textContent,n.href,n.attrs['aria-label'],n.dataset.tip]),[
       ['2',S.other.url,'Source 2: Other source','Other source (Other Publisher)'],['3',S.bound.url,'Source 3: Source title','Source title (Bound Publisher)']]);

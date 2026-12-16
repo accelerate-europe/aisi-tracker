@@ -41,8 +41,27 @@ STATE_SAMPLE = ("GB", "DE", "PL", "GH")
 
 STATE_STYLE = """
 /* This block is the state pages' only own style. */
+.state-section :is(p, li, h3, blockquote, .original, .small, .development-label, .quote-text, .body-name, .fn-row, .row > .v) { max-width: var(--text-width); }
+.state-section :is(.row > .v, li):has(> .partner-chips) { max-width: none; }
+/* The EU comparison (owner, 16 Dec 2026, item 1): a real two-column table, fixed 60/40, at every width; the Office's role carries
+   the main page's function mark before its word. */
+table.eu-compare { table-layout: fixed; margin-bottom: var(--sp-5); }
+table.eu-compare th { font: var(--type-meta); color: var(--muted); padding: 0 var(--sp-3) var(--sp-2) 0; vertical-align: bottom; }
+table.eu-compare :is(th, td):first-child { width: 60%; }
+table.eu-compare td { padding: var(--sp-3) var(--sp-3) var(--sp-3) 0; vertical-align: top; }
+table.eu-compare .eu-role-v, table.eu-compare .eu-role-line { font: var(--type-meta); color: var(--ink); }
+table.eu-compare .eu-role-line { margin: 0 0 var(--sp-1); }
+table.eu-compare .fn-mark { margin-inline-end: var(--sp-1); vertical-align: baseline; }
+.eu-fn-name { font: var(--type-label); margin: 0 0 var(--sp-1); }
+.state-section details:not(.quote) { margin-top: var(--sp-4); }
+.state-section details:not(.quote)[open]::details-content { margin-top: var(--sp-1); padding-inline-start: var(--sp-3); border-inline-start: var(--rule-strong) solid var(--line); }
+.state-section details:not(.quote) > summary { min-height: 0; margin-bottom: 0; position: relative; }
+.state-section details:not(.quote) > summary::before { content: ""; position: absolute; inset-inline: 0; bottom: 0; min-height: var(--hit); height: 100%; }
+.state-section details:not(.quote)[open] > summary + * { margin-top: 0; }
 .state-page .state-name { margin: 0 0 var(--sp-3); scroll-margin-top: 100vh; } /* "back to top" shows the page from its first line */
-.state-page .state-name > .sw { width: .26em; height: .26em; margin-left: .06em; vertical-align: baseline; } /* the status mark closes the name like a full stop */
+.state-page .state-name > .sw { width: .32em; height: .32em; margin-left: .06em; vertical-align: baseline; } /* the status mark closes the name like a full stop: its bottom on the baseline, a period's gap after the last letter */
+.state-page .state-name > .sw :is(.status-fill, .status-ring, .status-none, .status-level) { stroke-width: .05em; } /* the stroke scales with the heading; radius 42 of 50 keeps the outer edge inside the box at every width */
+.state-page .state-name > .sw .status-none-ground { stroke-width: .12em; }
 .state-page .state-status { font: var(--type-label); margin: 0; }
 .state-page .state-status .qualifiers { display: block; font: var(--type-meta); font-weight: var(--weight-body, 400); }
 .state-page .state-answer { max-width: var(--content-width); margin: var(--sp-4) 0 0; border-bottom: 0; }

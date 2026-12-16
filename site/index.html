@@ -38,7 +38,7 @@
  * Functions legend: marks and their names share one line directly under the desktop table, with equal gaps between visible items and no space reserved for the blank mark. The blank entry says no public text was found and this is not proof of absence. Whole items wrap on phones, retaining their pips; the caveat can wrap within its item. The head holds only the most-common line. How to open evidence belongs in How this is coded, with row order and the provisional list at its end.
  * Method: explanation folds follow the content they explain, including the Functions table and legend and every Funding row. Funding's reference-year and scope text also follow the rows. Owner-owned reader summaries link to the full editorial rules on a separate page; rule anchors stay stable.
  * Type: title, label, body, meta, figure, plus fn-group for functions group labels on narrow phones and wordmark for AE's wordmark, drawn as on AE's website (orange --brand in both themes, heavy, a slanted stroke at one fifth strength behind it, a smaller lighter star hidden from screen readers) and exempt from the text-contrast checks as a logo. Every page carries the same linked wordmark in its head and footer. Label, body and meta stay fixed up to 1200px and grow to their wide-screen sizes at 1440px, so tables and cards fit at 1100px and wider with default settings; the functions table also fits from 1080px. Figure and title grow from phone width; shared size, weight, family and role-specific line height. The title uses shared tokens: size clamp(1.875rem, 1.25rem + 2.2vw, 2.875rem), weight 600, line height 1.08 and letter spacing -.03em. The headline is the figure role with only its numbers at figure weight, its words at body weight.
- * Width system: --page-width and --content-width are 80rem. Every item heading and body fills the available page measure at every width, with no heading column; tables, both Functions views, Funding charts, grouped lists, bands, foot rows, folds, panel shells and card grids share that content edge. Intrinsic table overflow stays inside its scroller. --pair-width, 49rem, is the one maximum for name–value layouts, which keep each value a small gap after the names (the access and set-up lists, and both Funding charts with their heads and names lines up to 1100px, above which each chart takes its own column; owner, 9 Dec 2026), so a name and its value are never drawn apart across the page; above 1100px the access and set-up groups stand in two columns, the long group on the right. --text-width remains 49rem for explicit running-text paragraphs, narrative list items, claims, quotations and source-entry text inside their shells. Named local geometry covers the map split/stack and region list, card/table/chart tracks, palette, tooltip, panel padding and quotation indentation (check_page check_content_grid).
+ * Width system: --page-width and --content-width are 80rem. Every item heading and body fills the available page measure at every width, with no heading column; tables, both Functions views, Funding charts, grouped lists, bands, foot rows, folds, panel shells and card grids share that content edge. Intrinsic table overflow stays inside its scroller. --pair-width, 49rem, is the one maximum for name–value layouts, which keep each value a small gap after the names (the access and set-up lists, and both Funding charts with their heads and names lines up to 1100px, above which each chart takes its own column; owner, 9 Dec 2026), so a name and its value are never drawn apart across the page; above 1100px the access and set-up groups stand in two columns, the long group on the right. --text-width, 75ch (owner, 16 Dec 2026), is the one line length for running text, measured from each line's own block; on a state's page only tables, chip rows and the section row run wider (check_state_reading_width). Named local geometry covers the map split/stack and region list, card/table/chart tracks, palette, tooltip, panel padding and quotation indentation (check_page check_content_grid).
  * Secondary tone: --muted uses #5A544E in light for source apparatus (citations, sources, re-read lines, translation markers and source dates), method notes and field labels. Facts, body roles and qualifiers needed to read values use --ink; type sizes do not decide their colour. Below each Funding chart, muted Not compared and Not published lines, including their state links, distinguish other published amounts in the records from missing figures (owner, 19 Nov 2026).
  * Function detail: a grid cell is a mark, so its sticky head keeps the full function label in label type and ink below the state and institute. Its muted status line names the institute; the head reads "assigned <month> · active since <month>", each part unbreakable, only where known. Claims directly beneath a named function in the grouped view omit the repeated heading and status. The whole opened block, including quotes and anchors, starts at or after the function name's text edge at every width. The status stays inside the name's button, so its selection bar and focus ring enclose both; the inline region takes its accessible name from that button. Both views list assignment entries, then the three most recent activity entries, then "{n} earlier" folded. Entries read date, sentence with citation marks, Quote; assignments start with "Assigned:": sentence in ink, apparatus muted; the quote opens beneath, indented. Cards and full records keep sentence then Quote, with their sources in the counted Sources. All quote folds follow Claims for their accessible name and translation line. The grid panel stays at its scroll box's left edge and takes its clientWidth in pixels (check_page check_functions_phone).
  * Sticky reading heads: under the top bar, every group after Map has one group row from its top to its end: Compare (Functions, Testing, Set-up, Funding), News (Developments, Publications), States (Europe, The world) and Data (Downloads, Method). Map keeps the bar alone. The reading top is the bars' real bottom, or the wide Map record's inner scrollport edge when lower. Under the row, at most one chart, table, card, fold, detail or record head per column sticks at the reading top until its own container ends. A later head replaces it: hide the leaving head with visibility as soon as the next head enters its full box at the reading top, including while the leaving head releases upwards; restore it when the covering detail ends. Columns follow horizontal container overlap and document reading order, including responsive card grids. CSS heads, overflowing tables and the wide Map record share this replacement rule; script moves the real overflowing head, preserving alignment and semantics. Every table whose column heads give its cells their meaning (the world table, the Functions grid) uses one mechanism and one scroller helper (owner, 9 Dec 2026): a table that fits drops its scroll box and its head sticks at the reading top; one that scrolls sideways keeps its head there with --sticky-shift, above its frozen first column, and shows the same visible hint, edge fade, labelled region and keyboard-only focus ring. No head is hidden without scripting or in the pre-render; print keeps heads static and visible. Focus and anchor clearance includes the active reading head (check_page check_sticky_stack, check_functions_phone, check_wide_layout).
@@ -195,7 +195,7 @@
   --bar-min: 2px;
   --r-sm: .25rem; --rule: 1px; --rule-strong: 2px; --chev-track: calc(var(--sp-2) + 2 * var(--sp-1));
   --motion-short: .15s; --motion-arrival: 1.5s; --motion-focus: 2.5s;
-  --page-width: 80rem; --content-width: var(--page-width); --text-width: 49rem; --pair-width: 49rem;
+  --page-width: 80rem; --content-width: var(--page-width); --text-width: 75ch; --pair-width: 49rem;
   --map-side-min: 16rem; --mini-country-width: 8.5rem; --map-search-basis: 16rem;
   --download-title-width: 14rem; --download-file-width: 13rem; --foot-action-space: calc(3rem + var(--sp-3)); /* a "JSON" or "CSV" button and the gap before it */
   --card-key: 7.5rem; /* fits 'Related funding' */
@@ -667,19 +667,6 @@ main section.first { display: flex; flex-direction: column; gap: var(--sp-5); bo
 .card.mini > .status-note { margin-top: var(--sp-3); }
 .record-status + .status-note { margin-top: var(--sp-1); }
 .card .row { font: var(--type-body); display: grid; align-items: first baseline; grid-template-columns: var(--card-key) minmax(0, 1fr); gap: var(--sp-3); margin-bottom: var(--gap-row); }
-/* An EU member's functions block: the EU AI Office's role is a column beside the national cell, under one head; on a narrow screen it stacks under the cell and carries its own label. */
-.eu-role-pair, .eu-role-head > .v { display: grid; grid-template-columns: minmax(0, 1fr) 9rem; gap: var(--sp-3); align-items: first baseline; }
-.eu-role-head > .v > .eu-role-k, .eu-role-v { grid-column: 2; margin: 0; }
-.eu-role-k { font: var(--type-meta); color: var(--muted); }
-@media (width <= 700px) {
-  .eu-role-pair { grid-template-columns: minmax(0, 1fr); gap: var(--sp-1); }
-  .eu-role-v { grid-column: 1; font: var(--type-meta); }
-  .eu-role-label.vh { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; }
-  .card .row.eu-role-head { grid-template-columns: minmax(0, 1fr); } /* stacked, the head is one line that keeps the link to the Office's page */
-  .card .row.eu-role-head > .k { display: none; }
-  .eu-role-head > .v { grid-template-columns: minmax(0, 1fr); }
-  .eu-role-head > .v > .eu-role-k { grid-column: 1; }
-}
 .card .k { font: var(--type-meta); color: var(--muted); }
 .card .v { font-variant-numeric: tabular-nums; min-width: 0; overflow-wrap: break-word; }
 .missing, .nonmember { font: var(--type-body); color: var(--ink); }
@@ -701,7 +688,7 @@ main section.first { display: flex; flex-direction: column; gap: var(--sp-5); bo
 .meta-tail { white-space: nowrap; }
 .srcs { font: var(--type-meta); }
 .srcs ol { margin: var(--sp-2) 0 0; display: flex; flex-direction: column; gap: var(--sp-2); color: var(--muted); }
-.srcs li { overflow-wrap: anywhere; }
+.srcs li { overflow-wrap: anywhere; max-width: var(--text-width); } /* running text by place, not a class on every entry */
 .srcs .role { font-style: italic; }
 .srcs .reread { display: block; } /* principle: Re-read line */
 .claim + .claim { margin-top: var(--sp-2); }
@@ -898,7 +885,19 @@ table.world.empty-inst [data-col="inst"], table.world.empty-since [data-col="sin
 .fn-entry > .meta-item:not(:has(> .claim-text)) { display: inline-block; } /* the source date stays whole */
 .fn-entry .fn-entry-date, .fn-assigned { font: var(--type-meta); color: var(--muted); }
 .fn-entry .claim-text { color: var(--ink); }
-.quote-translation { display: block; font: var(--type-meta); color: var(--muted); }
+/* Folds and quotations (owner, 16 Dec 2026): opened content on a 2px start rule; one style per quotation role. */
+.quote-excerpt > .quotation { display: block; border-inline-start: var(--rule-strong) solid var(--brand); padding-inline-start: var(--sp-3); }
+.quote-excerpt > .quotation > .quote-text { display: block; font: var(--type-body); color: var(--ink); }
+.quote-original { font: italic var(--type-meta); color: var(--muted); }
+.quotation:has(> .quote-lang) { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--sp-2); align-items: first baseline; }
+.quotation:has(> .quote-lang) > .quote-text { grid-column: 1 / -1; }
+.quote-lang { grid-row: 2; grid-column: 1; padding: 0 var(--sp-1); border: 1px solid var(--line); border-radius: var(--r-sm); font: var(--type-meta); color: var(--muted); }
+.quotation > .quote-original { grid-column: 2; }
+.quote-anchor { margin-top: var(--sp-2); }
+.quote-anchor .quotation > .quote-text { font-style: italic; }
+.fn-entry details.quote-inline > summary { padding: 0 var(--sp-2); border: 1px solid var(--line); border-radius: 999px; }
+.fn-entry details.quote-inline > summary::after { display: none; }
+.fn-entry details.quote-inline[open] > summary { background: var(--surface); color: var(--ink); }
 .fn-entry > :is(.reread-tail, .archive-copy) { font: var(--type-meta); color: var(--muted); }
 .fn-detail .quote-body .reread { display: block; font: var(--type-meta); color: var(--muted); }
 .fn-detail .quote-body .reread.failed { display: none; } /* a source that could not be re-read says so after the entry's citation marks */
@@ -1942,19 +1941,23 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   }
   function hostOf(url) { try { return new URL(url).hostname.replace(/^www\./, ""); } catch (e) { return ""; } }
   // Every link that leaves the page opens in a new tab and says so to screen readers (a citation in its label, any other link by the shared description #opens-new-tab); stand-alone ones show a small arrow.
-  // A page the build saves keeps a link's address, name and description only: citation links lose their tip lines (a group's list
-  // takes its titles from their names) and no link carries the new-tab attributes, which externalLinks() puts back when the script runs.
+  // A page the build saves keeps a link's address, name and arrow only: citation links lose their tip lines (a group's list takes
+  // its titles from their names) and no link carries the new tab or says it opens one, which externalLinks() puts back when the script runs.
   function savedLinks(root) {
     [].forEach.call(root.querySelectorAll("a.cn"), function (a) { ["data-tip", "data-tip-sub", "data-tip-ext"].forEach(function (n) { a.removeAttribute(n); }); });
-    [].forEach.call(root.querySelectorAll("a[data-ext]"), function (a) { ["data-ext", "target", "rel"].forEach(function (n) { a.removeAttribute(n); }); });
+    [].forEach.call(root.querySelectorAll("a[data-ext]"), function (a) {
+      ["data-ext", "target", "rel"].forEach(function (n) { a.removeAttribute(n); });
+      // Without the script a link opens in the same tab, so the saved page does not say otherwise (and stays within the 2 MB).
+      var said = (a.getAttribute("aria-describedby") || "").replace(/\bopens-new-tab\b/, "").trim(); if (said) a.setAttribute("aria-describedby", said); else a.removeAttribute("aria-describedby");
+      if (a.classList.contains("cn")) a.setAttribute("aria-label", a.getAttribute("aria-label").replace(/, opens in a new tab$/, ""));
+    });
   }
   function externalLinks(root) {
     [].forEach.call(root.querySelectorAll('a[href^="http"]'), function (x) {
       if (x.dataset.ext) return; x.dataset.ext = "1"; x.target = "_blank"; x.rel = "noopener";
-      if (/\bopens-new-tab\b/.test(x.getAttribute("aria-describedby") || "") || /, opens in a new tab$/.test(x.getAttribute("aria-label") || "")) return; // a saved link (savedLinks) already says so and has its arrow: only the new tab comes back
       if (x.classList.contains("cn")) { x.setAttribute("aria-label", x.getAttribute("aria-label") + ", opens in a new tab"); return; }
       x.setAttribute("aria-describedby", ((x.getAttribute("aria-describedby") || "") + " opens-new-tab").trim()); // one shared description, not a hidden note in every link: the saved page stays inside the 2 MB search engines read
-      if ((x.classList.contains("standalone") || x.closest(".srcs, .related")) && !x.classList.contains("archive")) {
+      if ((x.classList.contains("standalone") || x.closest(".srcs, .related")) && !x.classList.contains("archive") && !x.querySelector(".ext-tail")) { // a saved link keeps its arrow
         x.classList.add("ext");
         bindArrow(x);
       }
@@ -1972,9 +1975,13 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var kind = status === "established" ? "status-fill" : status === "none_identified" ? "status-none" : "status-ring";
     return svgEl("circle", { cx: x, cy: y, r: status === "none_identified" ? r * .6 : r, "data-layout-r": r, "class": (outerClass ? outerClass + " " : "") + kind }, parent);
   }
-  function statusSwatch(status) {
-    var sw = el("i", "sw st-" + status), svg = svgEl("svg", { viewBox: "0 0 100 100", "aria-hidden": "true", focusable: "false" }, sw);
-    statusDrawing(svg, status, 50, 50, 46); return sw;
+  // stop: the mark that closes a state's name like a full stop (owner, 16 Dec 2026, item 17) takes one size for every status; the
+  // smaller None identified ring only tells ring marks apart where they stand side by side (map, legend, lists, timeline).
+  function statusSwatch(status, stop) {
+    var sw = el("i", "sw st-" + status + (stop ? " sw-stop" : "")), svg = svgEl("svg", { viewBox: "0 0 100 100", "aria-hidden": "true", focusable: "false" }, sw);
+    statusDrawing(svg, status, 50, 50, stop ? 42 : 46);
+    if (stop) [].forEach.call(svg.querySelectorAll("circle"), function (c) { c.setAttribute("r", 42); });
+    return sw;
   }
   // One matcher for the map search and the command palette (principle: Command palette), case and accents ignored: a state's name
   // starting with the text, then a word in it starting so, then an institute's name, short form or former name starting or with a
@@ -2398,7 +2405,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   var QUOTE_LANGUAGES = { am: "Amharic", ar: "Arabic", az: "Azerbaijani", bg: "Bulgarian", bm: "Bambara", bn: "Bengali", bs: "Bosnian", ca: "Catalan", cnr: "Montenegrin", cs: "Czech", da: "Danish", de: "German", dv: "Dhivehi", dz: "Dzongkha", el: "Greek", en: "English", es: "Spanish", et: "Estonian", fa: "Persian", fi: "Finnish", fr: "French", ha: "Hausa", he: "Hebrew", hr: "Croatian", ht: "Haitian Creole", hu: "Hungarian", hy: "Armenian", id: "Indonesian", is: "Icelandic", it: "Italian", ja: "Japanese", ka: "Georgian", kk: "Kazakh", km: "Khmer", ko: "Korean", ky: "Kyrgyz", lo: "Lao", lt: "Lithuanian", lv: "Latvian", mk: "Macedonian", mn: "Mongolian", mos: "Mossi", ms: "Malay", my: "Burmese", nb: "Norwegian", ne: "Nepali", nl: "Dutch", nn: "Norwegian", no: "Norwegian", pl: "Polish", ps: "Pashto", pt: "Portuguese", rn: "Kirundi", ro: "Romanian", ru: "Russian", si: "Sinhala", sk: "Slovak", sl: "Slovenian", sq: "Albanian", sr: "Serbian", sv: "Swedish", sw: "Swahili", ta: "Tamil", tg: "Tajik", th: "Thai", ti: "Tigrinya", tk: "Turkmen", tr: "Turkish", uk: "Ukrainian", ur: "Urdu", uz: "Uzbek", vi: "Vietnamese", zh: "Chinese" };
   function languageName(code) { return QUOTE_LANGUAGES[code] || code || "an unknown language"; }
   // The line under a quote says where its context sits in the source (owner, 18 Nov 2026, "say where it is").
-  var ANCHOR_LABELS = { heading: "Under the heading", definition: "Earlier in the source:", provision: "In the provision", membership: "On what it is part of:" };
+  var ANCHOR_LABELS = { heading: "Under the heading", definition: "Earlier in the source:", provision: "In the provision", membership: "Context in the source:" };
   function quoteNode(text, gloss, lang) { // lang given: the quote fold's detail layer, where a translated quote shows its original muted below
     var box = el("span", "quotation"), quote = el("span", "quote-text");
     // Keep the text itself verbatim for copying and citations; explicit breaks also survive normal inline whitespace rules.
@@ -2407,7 +2414,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       if (/^[\r\n]+$/.test(part)) quote.appendChild(el("br"));
     });
     box.appendChild(quote);
-    if (gloss && lang !== undefined) { var original = originalNote("", lang); original.classList.add("quote-original"); ('"' + text + '"').split(/(\r\n|\r|\n)/).forEach(function (part) { original.appendChild(document.createTextNode(part)); if (/^[\r\n]+$/.test(part)) original.appendChild(el("br")); }); box.appendChild(original); } // breaks kept as in the quote above
+    if (gloss && lang !== undefined) { var original = originalNote("", lang); original.classList.add("quote-original");  ('"' + text + '"').split(/(\r\n|\r|\n)/).forEach(function (part) { original.appendChild(document.createTextNode(part)); if (/^[\r\n]+$/.test(part)) original.appendChild(el("br")); }); box.appendChild(original); box.appendChild(el("span", "quote-lang", languageName(lang))); } // breaks kept as in the quote above; the language tag is text after the verbatim original, drawn before it
     return box;
   }
   window.quoteNode = quoteNode;
@@ -2459,7 +2466,6 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   function loadClaimQuote(fold) {
     if (!fold.open || fold.querySelector(".quote-body") || !CLAIM_INDEX[fold.dataset.quoteClaim]) return;
     var body = claimQuoteBody(fold.dataset.quoteClaim);
-    if (fold.dataset.translated) body.appendChild(el("span", "quote-translation running-text", fold.dataset.translated));
     fold.appendChild(body); enhance(body);
   }
   document.addEventListener("toggle", function (e) { if (e.target.matches("details.quote")) loadClaimQuote(e.target); }, true);
@@ -2479,7 +2485,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   function quoteOnSourceLine(fold, li) {
     var summary = fold.querySelector("summary"), label = summary.textContent; summary.textContent = "";
     summary.appendChild(trailingQualifier(label, "quote-label"));
-    fold.classList.add("quote-inline"); li.appendChild(sepGap()); li.appendChild(fold);
+    fold.classList.add("quote-inline"); li.appendChild(document.createTextNode(" ")); li.appendChild(fold); // a control, not a like item: no middle dot before it (owner, 16 Dec 2026, item 7)
   }
   function quoteDisclosure(c) {
     var fold = el("details", "quote"), summary = el("summary", null, QUOTE_LABEL), langs = quoteLanguages(c.id);
@@ -2530,7 +2536,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       block.classList.add("fn-entry", "running-text");
       var parts = [];
       if (date) { var day = dated(date); day.classList.add("fn-entry-date"); parts.push(day); }
-      if (c.basis === "mandate") line.insertBefore(el("span", "fn-assigned", "Assigned: "), line.firstChild);
+      // no "Assigned:" in the line: the function's heading says assigned or active (owner, 16 Dec 2026, item 6)
       line.appendChild(cite(fieldCitations(c, ["text"])));
       parts.push(line); block.appendChild(separated(parts));
       if (rereadTail(block, options.entrySource)) archiveCopy(block, options.entrySource);
@@ -2585,7 +2591,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       group.forEach(function (line) { line.mark = languages.length > 1 ? "in " + languageName(line.src.language) : hosts.length > 1 ? "on " + hostOf(line.src.url) : ""; });
     });
     lines.forEach(function (line) {
-      var id = line.id, src = line.src, full = line.full, shown = line.shown, publisher = line.publisher, li = el("li", "running-text"); li.dataset.sourceId = id;
+      var id = line.id, src = line.src, full = line.full, shown = line.shown, publisher = line.publisher, li = el("li"); li.dataset.sourceId = id;
       var a = el("a", "standalone source-title", shown); a.href = sourceHref(src); li.appendChild(a);
       if (shown !== full) { a.setAttribute("aria-label", full); a.dataset.tip = full; } // a cut title keeps its full form as name and hover
       if (src.title_en) { li.appendChild(document.createTextNode(" ")); li.appendChild(originalNote(src.title, src.language)); } // a source list is the detail layer: English, then the original muted (Naming)
@@ -3534,29 +3540,40 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   var CLOSEST_REASON = { designation: "Published sources describe qualifying work, but no government text about it is on record, so it is not counted as an institute.",
     remit: "A government text names it but gives it no qualifying role, so it is not counted as an institute." };
   // One institute's functions as a list by group: each function found with its status and its entries, then the ones not found in one muted run.
-  function stateFunctions(i, m, cite) {
+  function stateFunctions(i, m, cite, eu) { // eu: the EU AI Office's record, on an EU member's page
     var vocab = m.vocabularies.function || {}, cols = fnColumns(vocab), rows = fnRows(i, cols.codes), box = el("div", "state-functions");
+    var roles = eu && fnRows(eu.office, cols.codes), name = i.short || i.name_en || i.name;
     if (cols.columns.every(function (code) { return rows[code].value === "not_coded"; })) return null;
     cols.groups.forEach(function (group) {
       var shown = cols.columns.filter(function (code) { return vocab[code].group === group && rows[code].value !== "not_found"; });
       if (!shown.length) return;
-      var list = el("ul", "fn-phone-functions"); list.setAttribute("role", "list");
+      var list = el("ul", "fn-phone-functions"), grid = roles && euTable(name, eu.record); list.setAttribute("role", "list");
       shown.forEach(function (code) {
-        var row = rows[code], li = el("li"), label = el("p", "fn-function-label"), name = el("span", "fn-name", vocab[code].label);
+        var row = rows[code], li = el(grid ? "div" : "li"), label = el("p", "fn-function-label"), name = el("span", "fn-name", vocab[code].label);
         li.dataset.code = code; label.appendChild(fnMark(row.value, true)); label.appendChild(name);
         fnStatus(row).forEach(function (part) { name.appendChild(sepGap()); name.appendChild(trailingQualifier(part, "fn-function-status")); });
         li.appendChild(label);
         if (row.claim_ids.length) { var claims = el("div", "fn-phone-claims"); fnClaims(claims, row, cite); li.appendChild(claims); }
-        list.appendChild(li);
+        if (grid) { li.className = "fn-row"; li.dataset.code = code; grid.add(li, roles[code].value); } else list.appendChild(li);
       });
-      box.appendChild(el("h3", null, fnGroupName(group))); box.appendChild(list);
+      box.appendChild(el("h3", null, fnGroupName(group))); box.appendChild(grid ? grid.table : list);
     });
     var notFound = cols.columns.filter(function (code) { return rows[code].value === "not_found"; });
     if (notFound.length) {
       var closing = el("div", "fn-not-found"), head = el("h3"), run = el("p", "fn-not-found-names running-text");
       head.appendChild(fnMark("not_found", true)); head.appendChild(document.createTextNode(FN_WORDS.not_found_group));
       closing.appendChild(head); infoAfterHeading(head, info(FN_WORDS.not_found_help));
-      run.appendChild(separated(notFound.map(function (code) { return vocab[code].label; }))); closing.appendChild(run); box.appendChild(closing);
+      run.appendChild(separated(notFound.map(function (code) { return vocab[code].label; }))); closing.appendChild(run);
+      if (roles) { // the Office's role for these, by kind, in the run's own order
+        var grid = euTable(name, eu.record), left = el("div"), right = null; left.appendChild(run);
+        ["activity", "mandate", "not_found", "not_coded"].forEach(function (kind) {
+          var codes = notFound.filter(function (code) { return (roles[code].value === "both" ? "activity" : roles[code].value) === kind; }); if (!codes.length) return;
+          var line = el("p", "eu-role-line"); if (kind !== "not_coded") line.appendChild(fnMark(kind, true)); line.appendChild(document.createTextNode(EU_ROLE[kind] + ": " + codes.map(function (code) { return vocab[code].label; }).join(", ")));
+          if (!right) { right = grid.add(left, "not_coded"); right.textContent = ""; } right.appendChild(line);
+        });
+        closing.appendChild(grid.table);
+      }
+      box.appendChild(closing);
     }
     return box;
   }
@@ -3570,7 +3587,17 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   }
   // An EU member's functions block sets the EU AI Office's role beside each national cell (owner, 16 Dec 2026): read from the
   // Office's own function rows, the ones its page draws, so the two pages cannot differ; its sources stay on its page, which the head links.
-  var EU_ROLE = { head: "EU AI Office: its role", cell: "EU AI Office: ", both: ACTIVITY_WORDS.active, activity: ACTIVITY_WORDS.active, mandate: ACTIVITY_WORDS.assigned, not_found: "No role found", not_coded: "Not yet coded" };
+  var EU_ROLE = { head: "EU AI Office: its role", both: ACTIVITY_WORDS.active, activity: ACTIVITY_WORDS.active, mandate: ACTIVITY_WORDS.assigned, not_found: "No role found", not_coded: "Not yet coded" };
+  // The comparison as a real table (owner, 16 Dec 2026, item 1): the state's or institute's column and the Office's, heads in the
+  // header row, the Office's role as the main page's function mark with its word (a mark is never colour alone).
+  function euTable(nationalHead, eu) {
+    var table = el("table", "eu-compare"), head = el("thead"), tr = el("tr"), body = el("tbody");
+    var th = el("th", null, nationalHead), office = el("th"), cut = EU_ROLE.head.indexOf(":"), link = el("a", null, EU_ROLE.head.slice(0, cut));
+    th.scope = "col"; office.scope = "col"; link.href = eu.page_path + "#does"; office.appendChild(link); office.appendChild(document.createTextNode(EU_ROLE.head.slice(cut))); // the Office's name leads to its page, where its role is sourced
+    tr.appendChild(th); tr.appendChild(office); head.appendChild(tr); table.appendChild(head); table.appendChild(body);
+    return { table: table, add: function (left, value) { var row = el("tr"), cell = el("td"), role = el("td", "eu-role-v"); cell.appendChild(left);
+      if (value !== "not_coded") role.appendChild(fnMark(value, true)); role.appendChild(document.createTextNode(EU_ROLE[value])); row.appendChild(cell); row.appendChild(role); body.appendChild(row); return role; } };
+  }
   function stateCoverage(j, R, cite) {
     var m = R.m, coverage = j.function_coverage, vocab = m.vocabularies.function || {}, cells = {}; if (!coverage) return [];
     coverage.cells.forEach(function (cell) { cells[cell.code] = cell; });
@@ -3579,12 +3606,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     nodes.push(el("p", "running-text coverage-count", coverageCount(j.name, drawn.filter(function (code) { return cells[code].bodies.length; }).length, drawn.length)));
     cols.groups.forEach(function (group) {
       var codes = drawn.filter(function (code) { return vocab[code].group === group; }); if (!codes.length) return;
-      var box = el("div", "card state-rows" + (roles ? " eu-role" : ""));
-      if (roles) { // the column's head above each group's rows, so no group's column goes unnamed
-        var head = el("div", "row eu-role-head"), say = el("div", "eu-role-k"), cut = EU_ROLE.head.indexOf(":"), link = el("a", null, EU_ROLE.head.slice(0, cut));
-        link.href = eu.page_path + "#does"; say.appendChild(link); say.appendChild(document.createTextNode(EU_ROLE.head.slice(cut))); // the Office's name leads to its page, where its role is sourced
-        head.appendChild(el("div", "k")); var cellsHead = el("div", "v"); cellsHead.appendChild(say); head.appendChild(cellsHead); box.appendChild(head);
-      }
+      var box = roles ? null : el("div", "card state-rows"), grid = roles && euTable("In " + inState(j.name), eu);
       codes.forEach(function (code) {
         var cell = cells[code], value = el("div");
         cell.bodies.forEach(function (b) {
@@ -3595,14 +3617,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         if (!cell.bodies.length) value.appendChild(el("div", null, STATE_WORDS.unnamed));
         if (cell.note) { var note = el("p", "small running-text", prose(cell.note)); note.appendChild(cite(fieldCitations(cell, ["note"]))); value.appendChild(note); }
         if (cell.searched) { var read = el("p", "small running-text", STATE_WORDS.read + prose(cell.searched)); read.appendChild(cite(fieldCitations(cell, ["searched"]))); value.appendChild(read); }
-        if (roles) { // the national cell and the Office's role side by side; stacked on a narrow screen, where the role carries its own label
-          var pair = el("div", "eu-role-pair"), role = el("p", "eu-role-v"); pair.appendChild(value);
-          role.appendChild(el("span", "vh eu-role-label", EU_ROLE.cell)); role.appendChild(document.createTextNode(EU_ROLE[roles[code].value]));
-          pair.appendChild(role); value = pair;
-        }
-        stateRow(box, vocab[code].label, value);
+        if (grid) { value.insertBefore(el("p", "eu-fn-name", vocab[code].label), value.firstChild); grid.add(value, roles[code].value); }
+        else stateRow(box, vocab[code].label, value);
       });
-      nodes.push(el("h3", null, fnGroupName(group)), box);
+      nodes.push(el("h3", null, fnGroupName(group)), grid ? grid.table : box);
     });
     var day = el("p", "small running-text", STATE_WORDS.searched); day.appendChild(dated(coverage.date)); day.appendChild(document.createTextNode(".")); nodes.push(day);
     return nodes;
@@ -3723,7 +3741,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var framework = function (cite) { return j.eu_member ? part("framework", [stateFramework(j, inst, m, cite, lists.ai_office || [])]) : part("national", [stateNational(lists.framework || [], cite)]); }, steps = function (cite) { return part("steps", [stateSteps(lists.steps || [], j.status === "established" ? null : lists.next, cite)]); };
     if (!inst) return { "@developments": developments, "@steps": steps, "@framework": framework, "@coverage": function (cite) { return part("coverage", stateCoverage(j, R, cite)); } };
     return {
-      "@does": function (cite) { return part("does", [stateAccess(inst, m, cite), stateFunctions(inst, m, cite)]); },
+      "@does": function (cite) { var eu = R.J.EU, office = j.eu_member && eu && eu.institute_id && R.I[eu.institute_id]; return part("does", [stateAccess(inst, m, cite), stateFunctions(inst, m, cite, office && { office: office, record: eu })]); },
       "@funding": function (cite) {
         if (!hasFundingRecords(inst)) return null; // nothing on record: the key facts already say Not published
         var compared = false; // a state's page has no Funding chart, so no record is marked as the chart's figure (owner rule: an amount reads once)
@@ -3873,7 +3891,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       }
     }
     sections.push({ id: "sources", nav: STATE_SECTIONS.sources, title: STATE_SECTIONS.sources, html: srcs.outerHTML });
-    return { head: head.outerHTML, sections: sections, status: LABEL[j.status], stop: statusSwatch(j.status).outerHTML, correctionHref: correctionLink(j, m).href };
+    return { head: head.outerHTML, sections: sections, status: LABEL[j.status], stop: statusSwatch(j.status, true).outerHTML, correctionHref: correctionLink(j, m).href };
   }
   // Where a state is, as the search and the palette say it: its UN region, or for the EU the name of its institute.
   function stateWhere(j) { return j.kind === "supranational" ? (j.institute_id ? DISPLAY_NAME[j.institute_id] : j.name) : j.region ? j.region.name : ""; }

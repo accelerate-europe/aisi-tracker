@@ -57,7 +57,8 @@ def test_quote_rule_translation_alone_in_summary_and_original_muted_in_the_fold(
     assert english["tag"] == "span" and english["attrs"] == {} and "tabIndex" not in english
     folded = page_call(f"window.quoteNode('<b>Modelle</b>', {json.dumps(gloss)}, 'de')")
     if gloss:
-        english, original = folded["children"]
+        english, original, tag = folded["children"]
+        assert tag["className"] == "quote-lang" and texts(tag) == "German"  # the language tag is text after the verbatim original
         assert english["attrs"] == {} and "tabIndex" not in english
         assert original["className"].split() == ["original", "small"] and original["lang"] == "de"
         assert texts(original) == '"<b>Modelle</b>"'  # verbatim text, never parsed into markup
@@ -116,10 +117,10 @@ def test_bindings_use_required_leaves_and_deduplicate_a_shared_act_and_date_exce
     assert [i for _, i, _ in check_page.claim_bindings(data, "development")] == [1, 2]
     body = page_call(f"(CLAIM_INDEX = claimIndex({json.dumps(data)}), claimQuoteBody('fact'))")
     assert len(body["children"]) == 1
-    assert texts(body) == '"A fact""Fakt"Under the heading "Title""Titel"'  # the fold shows each translated quote's original after it; a confirmed or unchecked quote shows no re-read line (source lists only)
+    assert texts(body) == '"A fact""Fakt"GermanUnder the heading "Title""Titel"German'  # the fold shows each translated quote's original after it; a confirmed or unchecked quote shows no re-read line (source lists only)
     data["sources"][0]["excerpts"][0]["reread"] = {"state": "source_gone", "since": "2026-11-10", "last_found": "2026-10-17"}
     failed = page_call(f"(CLAIM_INDEX = claimIndex({json.dumps(data)}), claimQuoteBody('fact'))")
-    assert texts(failed) == '"A fact""Fakt"Under the heading "Title""Titel"R1'  # a failed state shows, the quotation's own (R1), never its source's
+    assert texts(failed) == '"A fact""Fakt"GermanUnder the heading "Title""Titel"GermanR1'  # a failed state shows, the quotation's own (R1), never its source's
     assert body["children"][0]["dataset"] == {"sourceId": "s", "excerptIndex": 0}
 
 
@@ -238,11 +239,12 @@ def test_other_copy_anchor_shows_its_source_title_language_and_original():
     anchor = {"kind": "membership", "text": "Le laboratoire appartient à l'institut.", "gloss": "The lab belongs to the institute.", "source_id": named["id"]}
     data["sources"][0]["excerpts"][0]["anchors"].append(anchor)
     body = page_call(f"(CLAIM_INDEX = claimIndex({json.dumps(data)}), claimQuoteBody('fact'))")
-    line, = [n for n in body["children"][0]["children"] if "quote-anchor" in n.get("className", "").split() and texts(n).startswith("On what it is part of:")]
+    line, = [n for n in body["children"][0]["children"] if "quote-anchor" in n.get("className", "").split() and texts(n).startswith("Context in the source:")]
     # the quote, its muted original (a block), then the copy's title on its own line
-    assert texts(line) == 'On what it is part of: "The lab belongs to the institute."' + '"' + anchor["text"] + '"(Unit <membership>)'
+    assert texts(line) == 'Context in the source: "The lab belongs to the institute."' + '"' + anchor["text"] + '"French(Unit <membership>)'
     assert line["children"][-1]["className"] == "anchor-copy"
-    quote, original = line["children"][1]["children"]
+    quote, original, tag = line["children"][1]["children"]
+    assert texts(tag) == "French"
     assert quote["attrs"] == {} and texts(original) == '"' + anchor["text"] + '"' and original["lang"] == "fr"  # the fold: the original muted, in its language
     copy = line["children"][-1]["children"]
     assert copy[-1] == {"text": ")"} and texts(copy[-2]) == "Unit <membership>"
@@ -256,7 +258,7 @@ def test_other_copy_anchor_title_shows_english_then_the_original_muted():
     anchor = {"kind": "membership", "text": "Le laboratoire appartient à l'institut.", "gloss": "The lab belongs to the institute.", "source_id": named["id"]}
     data["sources"][0]["excerpts"][0]["anchors"].append(anchor)
     body = page_call(f"(CLAIM_INDEX = claimIndex({json.dumps(data)}), claimQuoteBody('fact'))")
-    line, = [n for n in body["children"][0]["children"] if "quote-anchor" in n.get("className", "").split() and texts(n).startswith("On what it is part of:")]
+    line, = [n for n in body["children"][0]["children"] if "quote-anchor" in n.get("className", "").split() and texts(n).startswith("Context in the source:")]
     assert texts(line).endswith("(Unit <membership> Unité <membership>)")
     copy = line["children"][-1]  # after the quote's muted original, the copy's title takes its own line
     assert copy["className"] == "anchor-copy" and texts(copy) == "(Unit <membership> Unité <membership>)"
