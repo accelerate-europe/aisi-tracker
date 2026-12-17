@@ -5378,7 +5378,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
           if (marked.length > limit && counts[marked[limit - 1]] === counts[marked[limit]]) { var tied = counts[marked[limit]]; while (limit && counts[marked[limit - 1]] === tied) limit--; }
           parts = marked.slice(0, limit).map(function (c, n) { return item(n ? FN_COPY.summary_next : FN_COPY.summary_first, vocab[c].short, counts[c]); });
         }
-        var p = el("p", "fn-summary"), lead = FN_COPY.summary.split("{functions}");
+        var p = el("p", "fn-summary running-text"), lead = FN_COPY.summary.split("{functions}"); // a sentence keeps the reading width (item 15)
         function joined(xs) { xs.forEach(function (x, n) { if (n) p.appendChild(document.createTextNode(n === xs.length - 1 ? " and " : ", ")); [].concat(x).forEach(function (y) { p.appendChild(y); }); }); }
         p.appendChild(document.createTextNode(lead[0]));
         if (top.length > 3) { joined(parts[0]); p.appendChild(parts[1]); } else joined(parts);
