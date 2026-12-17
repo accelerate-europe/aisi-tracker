@@ -9840,8 +9840,7 @@
         "lu-bill8476-conseil-etat-avis-2026",
         "lu-ai-strategy-2025",
         "lu-cgsd-law-2025",
-        "lu-cnpd-sandkescht",
-        "lu-cnpd-ai-gdpr-dossier"
+        "lu-cnpd-sandkescht"
       ],
       "region": {
         "id": "150",
@@ -9902,9 +9901,17 @@
           },
           {
             "code": "evaluation_methods",
-            "bodies": [],
-            "source_ids": [],
-            "searched": "LIST's EDF STORE project, which explores how AI metrics and benchmarks can be extended, named under research; the national AI strategy, under which the Luxembourg House of Cybersecurity and the research community are to develop evaluation tools, a plan; searches for national AI test methods."
+            "bodies": [
+              {
+                "id": "bodies-97eb2deff8ac4c7b8efc1a758fabe852",
+                "name": "Luxembourg Institute of Science and Technology",
+                "short": "LIST",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "lu-ai-strategy-2025"
+            ]
           },
           {
             "code": "research",
@@ -9922,18 +9929,9 @@
           },
           {
             "code": "standards_guidance",
-            "bodies": [
-              {
-                "id": "bodies-43f0fe98f08c418c9fa6556eb9dd884e",
-                "body_id": "related_bodies-e961f3b9eef9537db5b2d9854ac44805",
-                "name": "Commission nationale pour la protection des données (CNPD)",
-                "name_en": "National Commission for Data Protection (CNPD)",
-                "basis": "activity"
-              }
-            ],
-            "source_ids": [
-              "lu-cnpd-ai-gdpr-dossier"
-            ]
+            "bodies": [],
+            "source_ids": [],
+            "searched": "The CNPD's AI and GDPR dossier, whose recommendations to controllers it attributes to the ICO and the CNIL; ILNAS's AI pages; searches for national AI guidance."
           },
           {
             "code": "regulatory_enforcement",
@@ -160914,6 +160912,29 @@
               "name"
             ]
           ]
+        },
+        {
+          "text": "En février 2024, le LIST a publié un bac à sable technique de l’IA conçu pour aider les développeurs d’IA à garantir la fiabilité de leurs solutions en préparation de l’AI Act. Le bac à sable propose une évaluation publique des biais sociaux des LLM.",
+          "gloss": "In February 2024, LIST published a technical AI sandbox designed to help AI developers ensure their solutions are reliable in preparation for the AI Act. The sandbox offers a public evaluation of LLMs' social biases.",
+          "accessed": "2026-12-17",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-97eb2deff8ac4c7b8efc1a758fabe852"
+              },
+              "name"
+            ]
+          ]
         }
       ],
       "snapshot": {
@@ -161050,55 +161071,6 @@
         "retrieved": "2026-12-16T21:23:01Z",
         "sha256": "c7cf99ed103c8fb9bc6ec6e309e3f8925ae1d36bb4c594ff4bc2c14ce01781cd",
         "text_sha256": "11274dd8c5e56ae8475f8f2314bc30db4be9de59046432f1044fb62fe7bc05ac",
-        "text_scheme": 1
-      }
-    },
-    {
-      "id": "lu-cnpd-ai-gdpr-dossier",
-      "url": "https://cnpd.public.lu/fr/dossiers-thematiques/intelligence-artificielle/intelligence-artificielle-introduction/ia-droits-obligations.html",
-      "title": "L’IA oblige : quelles dispositions du RGPD à respecter",
-      "title_en": "AI obliges: which GDPR provisions to comply with",
-      "publisher": "Commission nationale pour la protection des données",
-      "type": "primary",
-      "language": "fr",
-      "origin": "LU",
-      "accessed": "2026-12-16",
-      "excerpts": [
-        {
-          "text": "Adopter le principe « privacy by design » afin d’intégrer la protection des données à caractère personnel dès la conception du traitement supporté par technologies d’IA, notamment sur le plan de la gouvernance, de l’organisation et de la sécurité des données.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "LU"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "standards_guidance"
-              },
-              "bodies",
-              {
-                "id": "bodies-43f0fe98f08c418c9fa6556eb9dd884e"
-              },
-              "name"
-            ]
-          ],
-          "accessed": "2026-12-16",
-          "gloss": "Adopt the privacy by design principle in order to build the protection of personal data into processing supported by AI technologies from the design stage, in particular in data governance, organisation and security.",
-          "anchors": [
-            {
-              "kind": "definition",
-              "text": "l’intelligence artificielle pose donc des défis délicats aux responsables de traitement",
-              "gloss": "artificial intelligence therefore poses difficult challenges for controllers"
-            }
-          ]
-        }
-      ],
-      "snapshot": {
-        "retrieved": "2026-12-16T21:23:03Z",
-        "sha256": "90f12020cf74e60cb6a26037d99d13ef1b74c6f1bf9ee3e6459c08d8863cc255",
-        "text_sha256": "7a12d93e1dbfc8a0bd1bd4416e80648ccd9861a7310c971eed255c9ddf1be8ff",
         "text_scheme": 1
       }
     },
