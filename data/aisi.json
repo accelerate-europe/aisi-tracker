@@ -292,7 +292,35 @@
       "BPA": "Press and Information Office of the Federal Government (Germany)",
       "KORIKA": "Collaborative Research and Industrial Innovation in AI (Indonesia)",
       "RK": "Government Offices (Sweden)",
-      "CSE": "Communications Security Establishment Canada"
+      "CSE": "Communications Security Establishment Canada",
+      "BaFin": "Federal Financial Supervisory Authority (Germany)",
+      "BAuA": "Federal Institute for Occupational Safety and Health (Germany)",
+      "BfDI": "Federal Commissioner for Data Protection and Freedom of Information (Germany)",
+      "BIPT": "Belgian Institute for Postal Services and Telecommunications",
+      "BSC": "Barcelona Supercomputing Center (Spain)",
+      "CBRN": "chemical, biological, radiological and nuclear",
+      "CCPC": "Competition and Consumer Protection Commission (Ireland)",
+      "CGPJ": "General Council of the Judiciary (Spain)",
+      "CIAN": "Council for Artificial Intelligence and Digital Affairs (France)",
+      "CISA": "Cybersecurity and Infrastructure Security Agency (US)",
+      "CNIL": "National Commission for Information Technology and Civil Liberties (France)",
+      "ComReg": "Commission for Communications Regulation (Ireland)",
+      "CONSOB": "National Commission for Companies and the Stock Exchange (Italy)",
+      "DAkkS": "German Accreditation Body",
+      "Digg": "Agency for Digital Government (Sweden)",
+      "GPAI": "general-purpose AI",
+      "HIQA": "Health Information and Quality Authority (Ireland)",
+      "HPRA": "Health Products Regulatory Authority (Ireland)",
+      "IMY": "Swedish Authority for Privacy Protection",
+      "INAB": "Irish National Accreditation Board",
+      "IVASS": "Institute for the Supervision of Insurance (Italy)",
+      "METI": "Ministry of Economy, Trade and Industry (Japan)",
+      "MSIT": "Ministry of Science and ICT (South Korea)",
+      "MYEFO": "Mid-Year Economic and Fiscal Outlook (Australia)",
+      "NICT": "National Institute of Information and Communications Technology (Japan)",
+      "PTS": "Post and Telecom Authority (Sweden)",
+      "TRAINS": "Testing Risks of AI for National Security, a US government taskforce",
+      "TTC": "EU-US Trade and Technology Council"
     },
     "status_definitions": {
       "established": "A national government or an international organisation, such as the EU, has created or designated a body to test general-purpose or frontier AI models for their capabilities and risks, or has named a body as its AI safety institute or its AI security institute.",
@@ -3874,7 +3902,7 @@
             "no-prop1s-2026-27-dfd"
           ],
           "short": "Parliament adopts NOK 45.1m for KI Norge in the 2027 budget.",
-          "news": "Parliament adopts NOK 45.1m for the institute for 2027, the amount the government proposed together with AI safety and model evaluation work."
+          "news": "Parliament adopts the institute's 2027 budget as the government proposed it, with the added funding for AI safety and model evaluation."
         }
       ],
       "iso3": "NOR",
@@ -4277,7 +4305,7 @@
           "date": "2026-06-10",
           "event": "exploration_started",
           "instrument": "publication",
-          "description": "Study of the option, commissioned by the economy ministry from TNO, published; exploration under way by this date",
+          "description": "Study by TNO for the economy ministry, advising exploration of a Dutch AI safety institute, published, with the government's exploration under way",
           "source_ids": [
             "nl-tno",
             "nl-tno-cybersecure",
@@ -5511,7 +5539,7 @@
                 "basis": "mandate"
               }
             ],
-            "note": "The decree tasks the observatory with forecasting labour-market trends by analysing the changes that come from adopting AI.",
+            "note": "A ministerial decree of 15 December 2025 tasks the observatory with forecasting labour-market trends by analysing the changes that come from adopting AI.",
             "source_ids": [
               "it-dm173-2025"
             ]
@@ -37782,7 +37810,7 @@
           "kind": "function",
           "code": "foresight",
           "basis": "mandate",
-          "text": "Under the report's vision for 2030, it is to provide current situation reports with early-warning indicators.",
+          "text": "Under the vision for 2030 in the report of the federal government's AI taskforce, it is to provide current situation reports with early-warning indicators.",
           "source_ids": [
             "de-ki-taskforce-2030"
           ]
@@ -38296,9 +38324,12 @@
         ]
       },
       "eu_position": {
-        "text": "The plan places the institute inside AESIA, the AI supervisory authority, which is to direct it.",
+        "text": "Spain's IA360 plan places the institute inside AESIA, which is to direct it, while the bill that would have named AESIA Spain's single point of contact under the AI Act lapsed on 6 October 2026, when parliament was dissolved.",
         "source_ids": [
-          "es-plan"
+          "es-plan",
+          "es-bocg-a-97-1-2026",
+          "es-congreso-121-000096-2026",
+          "es-rd-806-2026"
         ]
       }
     },
@@ -38371,7 +38402,7 @@
           "coverage": "component",
           "id": "funding-0475119a71cc5e2099e293d3a48356b0",
           "notes": "The Storting adopted KI Norge's whole budget post (post 28) at NOK 45.1m, which includes this NOK 30m, as proposed, on 15 December 2026. The Council of State approved the budget proposal on 25 September 2026; it was published on 7 October 2026.",
-          "news": "The 2027 budget post parliament adopted is the amount the government proposed, which included NOK 30m for AI safety and model evaluation work."
+          "news": "Parliament's adopted 2027 budget for the institute includes NOK 30m for AI safety and model evaluation work."
         },
         {
           "currency": "NOK",
@@ -39332,7 +39363,7 @@
           "counterparty": "US AI Safety Institute",
           "state": "announced",
           "date": "2024-04-05",
-          "scope": "TTC commitment to establish a Dialogue between the EU AI Office and US AI Safety Institute for scientific information exchange on benchmarks, potential risks and technological trends.",
+          "scope": "A commitment at the EU-US Trade and Technology Council to establish a Dialogue between the EU AI Office and the US AI Safety Institute for scientific information exchange on benchmarks, potential risks and technological trends.",
           "source_ids": [
             "eu-us-ttc-summary-2024",
             "eu-us-ttc-dialogue-2024"
@@ -40002,7 +40033,7 @@
           "id": "staff-0516799cbe7f55c998315aa678ea154a"
         }
       ],
-      "staffing_profile": "Member of Technical Staff posts pay $121,785-$197,200 and are open to US citizens only.",
+      "staffing_profile": "A Member of Technical Staff post advertised by the institute pays USD 121,785 to 197,200 a year and requires US citizenship.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -40332,7 +40363,7 @@
           "counterparty": "OpenMined",
           "state": "signed",
           "date": "2026-03-27",
-          "scope": "CRADA announced as signed on this date, for research on privacy-preserving AI evaluation with confidential data, models and benchmarks.",
+          "scope": "A collaborative research and development agreement (CRADA) for research on evaluating AI systems when the data, models or benchmarks must remain confidential.",
           "source_ids": [
             "depth-us-openmined"
           ],
@@ -40345,7 +40376,7 @@
           "counterparty": "EU AI Office",
           "state": "announced",
           "date": "2024-04-05",
-          "scope": "TTC commitment to establish a Dialogue between the EU AI Office and US AI Safety Institute for scientific information exchange on benchmarks, potential risks and technological trends.",
+          "scope": "A commitment at the EU-US Trade and Technology Council to establish a Dialogue between the EU AI Office and the US AI Safety Institute for scientific information exchange on benchmarks, potential risks and technological trends.",
           "source_ids": [
             "eu-us-ttc-dialogue-2024",
             "eu-us-ttc-summary-2024"
@@ -40938,7 +40969,7 @@
             "name": "OpenMined",
             "what": "non-profit developing software for secure computation",
             "relation": "works_with",
-            "how": "Has signed a research and development agreement with the institute on privacy-preserving AI evaluations.",
+            "how": "Works with the institute on research into privacy-preserving methods for AI evaluations.",
             "source_ids": [
               "depth-us-openmined"
             ],
@@ -48666,24 +48697,6 @@
           "gloss": "Their work will cover the analysis of systemic risks in the field of national security, support for implementing AI regulation, and the evaluation of the performance and reliability of AI models."
         },
         {
-          "text": "(INESIA), l'État matérialise son engagement en faveur d'un développement maîtrisé de l'IA dans un cadre de confiance et de sécurité. Cet institut a pour mission de fédérer, sans création de nouvelle structure juridique, les acteurs nationaux de l'évaluation et de la sécurité",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "fr-inesia"
-              },
-              "claims",
-              {
-                "id": "claims-dfc050ba4d914cea9513bf82f7938dbc"
-              },
-              "text"
-            ]
-          ],
-          "accessed": "2026-10-17",
-          "gloss": "(INESIA), the State gives concrete form to its commitment to the controlled development of AI within a framework of trust and security. This institute's mission is to bring together, without creating a new legal structure, the national evaluation and security bodies"
-        },
-        {
           "text": "à fédérer un écosystème dynamique de chercheurs et d'ingénieurs issus de l'ANSSI, d'Inria, du LNE et du PEReN.",
           "supports": [
             [
@@ -48736,6 +48749,31 @@
           ],
           "gloss": "Ms Clara Chappaz, Minister Delegate for Artificial Intelligence and Digital Affairs, announces the launch of a national institute devoted to AI evaluation and safety.",
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "Cet institut a pour mission de fédérer, sans création de nouvelle structure juridique, les acteurs nationaux de l'évaluation et de la sécurité",
+          "gloss": "This institute's mission is to bring together, without creating a new legal structure, the national evaluation and security bodies",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "claims",
+              {
+                "id": "claims-dfc050ba4d914cea9513bf82f7938dbc"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "anchors": [
+            {
+              "text": "Institut national pour l'évaluation et la sécurité de l'intelligence artificielle (INESIA)",
+              "kind": "definition",
+              "gloss": "National Institute for AI Evaluation and Security (INESIA)"
+            }
+          ]
         }
       ],
       "origin": "FR",
@@ -52259,6 +52297,45 @@
             ]
           ],
           "accessed": "2026-10-21"
+        },
+        {
+          "text": "Salary $121,785 - $197,200 per year",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "staffing_profile"
+            ]
+          ],
+          "accessed": "2026-12-17"
+        },
+        {
+          "text": "Conditions of employment U.S. citizenship",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "staffing_profile"
+            ]
+          ],
+          "accessed": "2026-12-17"
+        },
+        {
+          "text": "Its Frontier Assessment team is hiring a Member of Technical Staff",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "staffing_profile"
+            ]
+          ],
+          "accessed": "2026-12-17"
         }
       ]
     },
@@ -64036,6 +64113,7 @@
       "id": "fr-inesia-roadmap-2026-2027",
       "url": "https://www.sgdsn.gouv.fr/files/files/Nos_missions/Feuille%20de%20route%20INESIA%202026-2027.pdf",
       "title": "Feuille de route INESIA 2026-2027",
+      "title_en": "INESIA roadmap 2026-2027",
       "publisher": "Secrétariat général de la défense et de la sécurité nationale (SGDSN)",
       "type": "primary",
       "accessed": "2026-12-17",
@@ -64124,6 +64202,7 @@
       "id": "fr-lne-inesia-news-2025-02",
       "url": "https://www.lne.fr/fr/actualites/2025/sein-inesia-lne-acteur-evaluation-securite-ia",
       "title": "Au sein de l’INESIA, le LNE acteur de l’évaluation et de la sécurité de l’IA",
+      "title_en": "Within INESIA, LNE as a player in AI evaluation and security",
       "publisher": "Laboratoire national de métrologie et d’essais (LNE)",
       "type": "primary",
       "published": "2025-02-06",
@@ -68739,7 +68818,7 @@
     {
       "id": "gd-gov-ict",
       "url": "https://www.gov.gd/ict",
-      "title": "Division of ICT | Cabinet Office",
+      "title": "Division of ICT",
       "publisher": "Cabinet Office, Government of Grenada",
       "type": "primary",
       "accessed": "2026-10-16",
@@ -70097,7 +70176,7 @@
     {
       "id": "om-mtcit-policy-page",
       "url": "https://www.mtcit.gov.om/library-3/legislations-policies-8/policies-73/general-policy-for-the-safe-and-ethical-use-of-artificial-intelligence-systems-291",
-      "title": "General Policy for the Safe and Ethical Use of Artificial Intelligence Systems | MTCIT",
+      "title": "General Policy for the Safe and Ethical Use of Artificial Intelligence Systems",
       "publisher": "Ministry of Transport, Communications and Information Technology (Oman)",
       "type": "primary",
       "published": "2025-04",
@@ -70116,7 +70195,8 @@
     {
       "id": "om-mtcit-ai-experts-committee",
       "url": "https://mtcit.gov.om/ar/4/12/91/1499",
-      "title": "AI Experts Committee (لجنة خبراء الذكاء الاصطناعي) | MTCIT",
+      "title": "AI Experts Committee (لجنة خبراء الذكاء الاصطناعي)",
+      "title_en": "AI Experts Committee",
       "publisher": "Ministry of Transport, Communications and Information Technology (Oman)",
       "type": "primary",
       "accessed": "2026-10-16",
@@ -70124,7 +70204,6 @@
       "access_note": "Page gives no publication date.",
       "archive_url": "https://web.archive.org/web/20261017031923/https://mtcit.gov.om/ar/4/12/91/1499",
       "origin": "OM",
-      "title_en": "AI Experts Committee | MTCIT",
       "snapshot": {
         "retrieved": "2026-10-17T14:22:34Z",
         "sha256": "d5b4ec79bed0763c4636579380ff373d1403c590d5ce6e1051a0f806845a6f36",
@@ -88770,19 +88849,18 @@
               {
                 "id": "np-us-openmined"
               },
-              "how"
+              "what"
             ],
             [
               "institutes",
               {
                 "id": "us-caissi"
               },
-              "national_partners",
-              "entries",
+              "agreements",
               {
-                "id": "np-us-openmined"
+                "id": "agreements-6a3be5439dc15bf7aa254cff92a1faaa"
               },
-              "what"
+              "scope"
             ]
           ],
           "accessed": "2026-10-20"
@@ -88804,6 +88882,23 @@
             ]
           ],
           "accessed": "2026-10-20"
+        },
+        {
+          "text": "enabling rigorous measurement of AI systems even when the underlying data, models, or benchmarks must remain confidential",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "agreements",
+              {
+                "id": "agreements-6a3be5439dc15bf7aa254cff92a1faaa"
+              },
+              "scope"
+            ]
+          ],
+          "accessed": "2026-12-17"
         }
       ],
       "origin": "US",
@@ -89625,7 +89720,7 @@
     {
       "id": "depth-uk-extra-22",
       "url": "https://www.aisi.gov.uk/blog/partnering-with-microsoft-to-strengthen-frontier-ai-safety",
-      "title": "Partnering with Microsoft to strengthen frontier AI safety | AISI Work",
+      "title": "Partnering with Microsoft to strengthen frontier AI safety",
       "publisher": "AI Security Institute",
       "type": "primary",
       "language": "en",
@@ -89716,7 +89811,7 @@
     {
       "id": "depth-uk-extra-37",
       "url": "https://www.aisi.gov.uk/blog/advancing-voice-ai-security-with-elevenlabs",
-      "title": "Advancing AI voice security with ElevenLabs | AISI Work",
+      "title": "Advancing AI voice security with ElevenLabs",
       "publisher": "AI Security Institute",
       "type": "primary",
       "language": "en",
@@ -89807,7 +89902,7 @@
     {
       "id": "depth-uk-france-2024",
       "url": "https://www.aisi.gov.uk/blog/announcing-the-uk-and-france-ai-research-institutes-collaboration",
-      "title": "Announcing the UK and France AI Research Institutes’ collaboration | AISI Work",
+      "title": "Announcing the UK and France AI Research Institutes’ collaboration",
       "publisher": "AI Security Institute",
       "type": "primary",
       "language": "en",
@@ -96132,14 +96227,14 @@
     {
       "id": "negative-second-be-2026",
       "url": "https://matz.belgium.be/fr/actualites/agir-sur-lia-plutot-que-la-subir-la-belgique-se-dote-dune-strategie-20",
-      "title": "Agir sur l’IA plutôt que la subir : la Belgique se dote d’une stratégie 2.0 | Vanessa Matz",
+      "title": "Agir sur l’IA plutôt que la subir : la Belgique se dote d’une stratégie 2.0",
+      "title_en": "Act on AI rather than be subjected to it: Belgium puts a 2.0 strategy in place",
       "publisher": "Minister Vanessa Matz, Belgian Federal Government",
       "type": "primary",
       "accessed": "2026-10-17",
       "language": "fr",
       "excerpts": [],
       "origin": "BE",
-      "title_en": "Act on AI rather than be subjected to it: Belgium puts a 2.0 strategy in place | Vanessa Matz",
       "access_note": "Review of excerpts in a text copy on 17 October 2026: The ministerial text calls the proposal a basis for developing a national AI strategy with the federated entities. Its prospective wording is retained. The direct cached response was unavailable (http_error). The quoted passages were checked in the retained text copy; no obvious spoken accessibility expansion was observed. Original displayed typography was not independently verified, so it remains flagged as evidence checked only in a text copy. The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://matz.belgium.be/fr/actualites/agir-sur-lia-plutot-que-la-subir-la-belgique-se-dote-dune-strategie-20.",
       "snapshot": {
         "retrieved": "2026-10-17T14:27:11Z",
@@ -96151,7 +96246,7 @@
     {
       "id": "negative-second-pg-2026",
       "url": "https://www.ict.gov.pg/dict-to-embed-ai-principles-in-existing-digital-laws/",
-      "title": "DICT to embed AI principles in existing digital laws | DICT I PNG",
+      "title": "DICT to embed AI principles in existing digital laws",
       "publisher": "Department of Information and Communications Technology",
       "type": "primary",
       "accessed": "2026-10-17",
@@ -96181,7 +96276,7 @@
     {
       "id": "negative-second-by-2026",
       "url": "https://www.undp.org/belarus/news/how-belarus-improving-quality-ai-services",
-      "title": "How Belarus is improving the quality of AI services | United Nations Development Programme",
+      "title": "How Belarus is improving the quality of AI services",
       "publisher": "United Nations Development Programme",
       "type": "primary",
       "accessed": "2026-10-17",
@@ -96212,7 +96307,8 @@
     {
       "id": "negative-second-md-2026",
       "url": "https://particip.gov.md/ro/document/stages/anunt-privind-initierea-elaborarii-proiectului-de-lege-privind-inteligenta-artificiala/16726",
-      "title": "Anunț privind inițierea elaborării proiectului de lege privind inteligența artificială | Particip.gov.md",
+      "title": "Anunț privind inițierea elaborării proiectului de lege privind inteligența artificială",
+      "title_en": "Notice initiating the drafting of the artificial intelligence bill",
       "publisher": "Government of Moldova consultation portal",
       "type": "primary",
       "accessed": "2026-10-17",
@@ -96233,7 +96329,6 @@
         }
       ],
       "origin": "MD",
-      "title_en": "Notice initiating the drafting of the artificial intelligence bill | Particip.gov.md",
       "access_note": "Review of excerpts in a text copy on 17 October 2026: The consultation entry announces initiation of drafting an AI law and describes its proposed national framework. The excerpt is complete before the listing truncation and does not imply an enacted law. The direct cached response was unavailable (unreachable). The quoted passages were checked in the retained text copy; no obvious spoken accessibility expansion was observed. Original displayed typography was not independently verified, so it remains flagged as evidence checked only in a text copy. The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://particip.gov.md/ro/document/stages/anunt-privind-initierea-elaborarii-proiectului-de-lege-privind-inteligenta-artificiala/16726.",
       "snapshot": {
         "retrieved": "2026-10-17T14:27:39Z",
@@ -96309,7 +96404,8 @@
     {
       "id": "negative-second-ar-2026",
       "url": "https://www.argentina.gob.ar/noticias/la-sigen-desarrollo-una-guia-para-fortalecer-el-control-de-la-inteligencia-artificial-ia-en",
-      "title": "La SIGEN desarrolló una guía para fortalecer el control de la Inteligencia Artificial (IA) en el Estado | Argentina.gob.ar",
+      "title": "La SIGEN desarrolló una guía para fortalecer el control de la Inteligencia Artificial (IA) en el Estado",
+      "title_en": "SIGEN developed a guide to strengthen oversight of artificial intelligence (AI) in government",
       "publisher": "Sindicatura General de la Nación",
       "type": "primary",
       "accessed": "2026-10-17",
@@ -96330,7 +96426,6 @@
         }
       ],
       "origin": "AR",
-      "title_en": "SIGEN developed a guide to strengthen oversight of artificial intelligence (AI) in government | Argentina.gob.ar",
       "snapshot": {
         "retrieved": "2026-10-17T14:27:13Z",
         "sha256": "b3794cbc1b1651985c805bd9d08e472a194d2f602e06dc55f21fd82fc34377ed",
@@ -96890,7 +96985,8 @@
     {
       "id": "negative-second-af-2026",
       "url": "https://www.mcit.gov.af/dr/%D9%88%D8%B2%D8%A7%D8%B1%D8%AA-%D9%85%D8%AE%D8%A7%D8%A8%D8%B1%D8%A7%D8%AA-%D9%88-%D8%AA%DA%A9%D9%86%D8%A7%D9%84%D9%88%DA%98%DB%8C-%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA%DB%8C%D8%8C-%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF-%D8%B7%D8%B1%D8%AD%E2%80%8C%D9%87%D8%A7%DB%8C-%D9%86%D9%88%D8%A2%D9%88%D8%B1%D8%A7%D9%86%D9%87-%D8%B1%D8%A7-%D9%85%D9%88%D8%B1%D8%AF-%D8%A7%D8%B1%D8%B2%DB%8C%D8%A7%D8%A8%DB%8C-%D9%82%D8%B1%D8%A7%D8%B1-%D8%AF%D8%A7%D8%AF",
-      "title": "وزارت مخابرات و تکنالوژی معلوماتی، تعداد طرح‌های نوآورانه را مورد ارزیابی قرار داد | وزارت مخابرات و تکنالوژی معلوماتی",
+      "title": "وزارت مخابرات و تکنالوژی معلوماتی، تعداد طرح‌های نوآورانه را مورد ارزیابی قرار داد",
+      "title_en": "Ministry of Communications and Information Technology evaluated a number of innovative proposals",
       "publisher": "Ministry of Communications and Information Technology, Afghanistan",
       "type": "primary",
       "accessed": "2026-10-17",
@@ -96911,7 +97007,6 @@
         }
       ],
       "origin": "AF",
-      "title_en": "Ministry of Communications and Information Technology evaluated a number of innovative proposals | Ministry of Communications and Information Technology",
       "snapshot": {
         "retrieved": "2026-10-17T14:27:39Z",
         "sha256": "69f6eee7c551f1fe2b1f102e1cac2cb096544f76e383e1efb32773a9f6661ecd",
@@ -97259,7 +97354,7 @@
     {
       "id": "negative-second-ug-2026",
       "url": "https://ict.go.ug/media/news/government-of-uganda-and-unesco-validate-ugandas-ai-readiness-report",
-      "title": "Government of Uganda and UNESCO Validate Uganda’s AI Readine... | Ministry of ICT and National Guidance",
+      "title": "Government of Uganda and UNESCO Validate Uganda’s AI Readine...",
       "publisher": "Ministry of ICT and National Guidance, Uganda",
       "type": "primary",
       "accessed": "2026-10-17",
@@ -97339,7 +97434,7 @@
     {
       "id": "negative-second-fi-2026",
       "url": "https://www.traficom.fi/en/news/more-transparency-now-required-when-ai-used-traficom-published-guidance-new-obligations",
-      "title": "More transparency now required when AI is used – Traficom published guidance on new obligations | Traficom",
+      "title": "More transparency now required when AI is used – Traficom published guidance on new obligations",
       "publisher": "Traficom",
       "type": "primary",
       "accessed": "2026-10-17",
@@ -98735,6 +98830,34 @@
             ]
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "EU-US Trade and Technology Council",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "agreements",
+              {
+                "id": "agreements-788cb204af5659269a13ca50289b4596"
+              },
+              "scope"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "agreements",
+              {
+                "id": "agreements-8ca5744acde3539a888e75c7d1c28dcb"
+              },
+              "scope"
+            ]
+          ],
+          "accessed": "2026-12-17"
         }
       ],
       "origin": "EU",
@@ -116967,7 +117090,7 @@
     {
       "id": "j7-gb-ncsc-about",
       "url": "https://www.ncsc.gov.uk/section/about-ncsc/what-we-do?adhoc_referrer=4194000833096",
-      "title": "What we do at the NCSC | National Cyber Security Centre",
+      "title": "What we do at the NCSC",
       "publisher": "National Cyber Security Centre",
       "type": "primary",
       "accessed": "2026-10-20",
@@ -117015,7 +117138,7 @@
     {
       "id": "j7-gb-dstl-about",
       "url": "https://www.gov.uk/government/organisations/defence-science-and-technology-laboratory/about",
-      "title": "About us - Defence Science and Technology Laboratory - GOV.UK",
+      "title": "About us",
       "publisher": "Defence Science and Technology Laboratory",
       "type": "primary",
       "accessed": "2026-10-20",
@@ -117032,7 +117155,7 @@
     {
       "id": "j7-gb-home-office-about",
       "url": "https://www.gov.uk/government/organisations/home-office/about",
-      "title": "About us - Home Office - GOV.UK",
+      "title": "About us",
       "publisher": "Home Office",
       "type": "primary",
       "accessed": "2026-10-20",
@@ -117068,7 +117191,7 @@
     {
       "id": "j7-gb-lasr-launch",
       "url": "https://www.gov.uk/government/news/uk-and-its-allies-must-stay-one-step-ahead-in-new-ai-arms-race",
-      "title": "UK and its allies must stay one step ahead in new AI arms race - GOV.UK",
+      "title": "UK and its allies must stay one step ahead in new AI arms race",
       "publisher": "Laboratory for AI Security Research",
       "type": "primary",
       "accessed": "2026-10-20",
@@ -117104,7 +117227,7 @@
     {
       "id": "j7-fr-inria-about",
       "url": "https://www.data.gouv.fr/organizations/inria/",
-      "title": "Organisation - Inria | data.gouv.fr",
+      "title": "Organisation",
       "publisher": "Inria",
       "type": "primary",
       "accessed": "2026-10-20",
@@ -117141,7 +117264,7 @@
     {
       "id": "j7-no-datatilsynet-en",
       "url": "https://www.datatilsynet.no/en/",
-      "title": "Frontpage | Datatilsynet",
+      "title": "Frontpage",
       "publisher": "Norwegian Data Protection Authority",
       "type": "primary",
       "accessed": "2026-10-20",
@@ -117201,7 +117324,7 @@
     {
       "id": "rows-what-us-cisa",
       "url": "https://www.cisa.gov/news-events/news/cisa-cybersecurity-strategic-plan-shifting-arc-national-risk-create-safer-future",
-      "title": "CISA Cybersecurity Strategic Plan: Shifting the Arc of National Risk to Create a Safer Future | CISA",
+      "title": "CISA Cybersecurity Strategic Plan: Shifting the Arc of National Risk to Create a Safer Future",
       "publisher": "Cybersecurity and Infrastructure Security Agency",
       "type": "primary",
       "accessed": "2026-10-20",
@@ -117322,7 +117445,7 @@
     {
       "id": "rows-what-ca-mila",
       "url": "https://mila.quebec/en/news/mila-hosts-launch-event-for-the-canadian-artificial-intelligence-safety-institute",
-      "title": "Mila Hosts Launch Event for the Canadian Artificial Intelligence Safety Institute | Mila",
+      "title": "Mila Hosts Launch Event for the Canadian Artificial Intelligence Safety Institute",
       "publisher": "Mila - Quebec Artificial Intelligence Institute",
       "type": "primary",
       "accessed": "2026-10-20",
@@ -117430,7 +117553,7 @@
     {
       "id": "rows-what-jp-riken",
       "url": "https://www.riken.jp/en/about/overview/",
-      "title": "Overview  | RIKEN",
+      "title": "Overview",
       "publisher": "RIKEN",
       "type": "primary",
       "accessed": "2026-10-20",
@@ -117645,7 +117768,7 @@
     {
       "id": "jp-ipa-oct9",
       "url": "https://www.ipa.go.jp/pressrelease/2026/press20261009.html",
-      "title": "プレス発表 AIセーフティ評価の実証および評価環境整備の取組について報告会を開催 | プレスリリース | IPA 独立行政法人 情報処理推進機構",
+      "title": "プレス発表 AIセーフティ評価の実証および評価環境整備の取組について報告会を開催",
       "publisher": "Information-technology Promotion Agency",
       "type": "primary",
       "accessed": "2026-10-20",
@@ -117701,7 +117824,7 @@
     {
       "id": "au-directory-institute",
       "url": "https://www.directory.gov.au/portfolios/industry-science-and-resources/department-industry-science-and-resources/science-technology-group/technology-digital-policy/ai-safety-institute",
-      "title": "AI Safety Institute | Directory",
+      "title": "AI Safety Institute",
       "publisher": "Australian Government Directory",
       "type": "primary",
       "accessed": "2026-10-20",
@@ -117922,7 +118045,8 @@
     {
       "id": "ca-cse-annual-fr",
       "url": "https://www.cse-cst.gc.ca/fr/reddition-comptes/transparence/rapports/rapport-annuel-centre-securite-telecommunications-canada-2024-2025",
-      "title": "Rapport annuel du Centre de la sécurité des télécommunications Canada 2024 à 2025 - Centre de la sécurité des télécommunications Canada",
+      "title": "Rapport annuel du Centre de la sécurité des télécommunications Canada 2024 à 2025",
+      "title_en": "Annual report of the Communications Security Establishment Canada 2024 to 2025",
       "publisher": "Communications Security Establishment Canada (CSE)",
       "type": "primary",
       "accessed": "2026-10-20",
@@ -118581,7 +118705,7 @@
     {
       "id": "us-cmu-about",
       "url": "https://www.cmu.edu/about/",
-      "title": "About Carnegie Mellon | Carnegie Mellon University",
+      "title": "About Carnegie Mellon",
       "publisher": "Carnegie Mellon University",
       "type": "primary",
       "accessed": "2026-10-20",
@@ -118647,7 +118771,7 @@
     {
       "id": "us-illinois-about",
       "url": "https://illinois.edu/about/",
-      "title": "University of Illinois | Top-Ranked Public University",
+      "title": "University of Illinois",
       "publisher": "University of Illinois Urbana-Champaign",
       "type": "primary",
       "accessed": "2026-10-20",
@@ -118695,7 +118819,7 @@
     {
       "id": "us-csis-about",
       "url": "https://www.csis.org/about",
-      "title": "About CSIS | Center for Strategic and International Studies",
+      "title": "About CSIS",
       "publisher": "Center for Strategic and International Studies",
       "type": "primary",
       "accessed": "2026-10-20",
@@ -118886,7 +119010,7 @@
     {
       "id": "j8-es-nis2-commission",
       "url": "https://digital-strategy.ec.europa.eu/en/policies/nis2-directive-spain",
-      "title": "NIS2 Directive implementation in Spain | Shaping Europe’s digital future",
+      "title": "NIS2 Directive implementation in Spain",
       "publisher": "European Commission",
       "type": "primary",
       "accessed": "2026-10-20",
@@ -118922,7 +119046,8 @@
     {
       "id": "j8-es-incibe-role",
       "url": "https://www.incibe.es/incibe/informacion-corporativa/que-hacemos",
-      "title": "Qué hacemos | INCIBE | INCIBE",
+      "title": "Qué hacemos",
+      "title_en": "What we do",
       "publisher": "Instituto Nacional de Ciberseguridad (INCIBE)",
       "type": "primary",
       "accessed": "2026-10-20",
@@ -118959,7 +119084,7 @@
     {
       "id": "j8-au-asd-plan-render",
       "url": "https://www.asd.gov.au/about/accountability-governance/publications/asd-corporate-plan-2026-27",
-      "title": "ASD Corporate Plan 2026-27 | Australian Signals Directorate",
+      "title": "ASD Corporate Plan 2026-27",
       "publisher": "Australian Signals Directorate",
       "type": "primary",
       "accessed": "2026-10-20",
@@ -125398,7 +125523,7 @@
     {
       "id": "sa-sdaia-ai-page",
       "url": "https://sdaia.gov.sa/en/SDAIA/about/Pages/AboutAI.aspx",
-      "title": "Artificial Intelligence | Saudi Data & AI Authority",
+      "title": "Artificial Intelligence",
       "publisher": "Saudi Data and Artificial Intelligence Authority (SDAIA)",
       "type": "primary",
       "accessed": "2026-10-24",
@@ -135742,7 +135867,7 @@
     {
       "id": "sg-ntu-dtc-about",
       "url": "https://www.ntu.edu.sg/dtc/about-us",
-      "title": "About Us | Digital Trust Centre (DTC) | NTU Singapore",
+      "title": "About Us",
       "publisher": "Nanyang Technological University, Digital Trust Centre",
       "type": "primary",
       "accessed": "2026-11-08",
@@ -140742,7 +140867,7 @@
     {
       "id": "gb-dezoete-bio",
       "url": "https://www.gov.uk/government/people/henry-de-zoete",
-      "title": "Henry De Zoete - GOV.UK",
+      "title": "Henry De Zoete",
       "publisher": "GOV.UK",
       "type": "primary",
       "accessed": "2026-11-14",
@@ -140777,7 +140902,7 @@
     {
       "id": "gb-burnikell-bio",
       "url": "https://www.gov.uk/government/people/nate-burnikell",
-      "title": "Nate Burnikell - GOV.UK",
+      "title": "Nate Burnikell",
       "publisher": "GOV.UK",
       "type": "primary",
       "accessed": "2026-12-01",
@@ -140846,7 +140971,7 @@
     {
       "id": "eu-sioli-connect-2020",
       "url": "https://digital-strategy.ec.europa.eu/en/events/artificial-intelligence-meets-health-sector-connect-university",
-      "title": "Artificial Intelligence meets the health sector | CONNECT University",
+      "title": "Artificial Intelligence meets the health sector",
       "publisher": "European Commission (DG CONNECT)",
       "type": "primary",
       "published": "2020-08-20",
@@ -141029,7 +141154,7 @@
     {
       "id": "us-raman-nist-bio",
       "url": "https://www.nist.gov/people/arvind-raman",
-      "title": "Arvind Raman | NIST",
+      "title": "Arvind Raman",
       "publisher": "National Institute of Standards and Technology",
       "type": "primary",
       "accessed": "2026-11-14",
@@ -144268,7 +144393,8 @@
     {
       "id": "ee-aisi-ee",
       "url": "https://aisi.ee/",
-      "title": "T3 – Turvalise Tehisaru Teadmuskeskus | Friendly AI Transformation Hub",
+      "title": "T3 – Turvalise Tehisaru Teadmuskeskus",
+      "title_en": "T3 – Knowledge Centre for Safe Artificial Intelligence",
       "publisher": "Estonian Academy of Security Sciences",
       "type": "primary",
       "accessed": "2026-11-23",
@@ -146679,6 +146805,7 @@
       "id": "co-conpes-4144",
       "url": "https://colaboracion.dnp.gov.co/CDT/Conpes/Econ%C3%B3micos/4144.pdf",
       "title": "Documento CONPES 4144: Política Nacional de Inteligencia Artificial",
+      "title_en": "CONPES Document 4144: National Artificial Intelligence Policy",
       "publisher": "Consejo Nacional de Política Económica y Social, Departamento Nacional de Planeación",
       "type": "primary",
       "published": "2025-02-14",
@@ -146712,6 +146839,7 @@
       "id": "ec-ro-206-mintel-acuerdo-2025-0030",
       "url": "https://www.telecomunicaciones.gob.ec/wp-content/uploads/2026/02/Registro_Oficial_Ano_l_Primer_Suplemento_No_206_del_19_de_enero_de_2026.pdf",
       "title": "Registro Oficial, Primer Suplemento No. 206, 19 de enero de 2026 (Acuerdo MINTEL-MINTEL-2025-0030)",
+      "title_en": "Official Register, First Supplement No. 206, 19 January 2026 (Agreement MINTEL-MINTEL-2025-0030)",
       "publisher": "Registro Oficial del Ecuador, copy hosted by the Ministry of Telecommunications (MINTEL)",
       "type": "primary",
       "published": "2026-01-19",
@@ -146773,6 +146901,7 @@
       "id": "ec-mintel-strategy-launch-2026",
       "url": "https://www.telecomunicaciones.gob.ec/gobierno-de-daniel-noboa-presenta-la-estrategia-para-la-inteligencia-artificial-en-ecuador/",
       "title": "Gobierno de Daniel Noboa presenta la Estrategia para la Inteligencia Artificial en Ecuador",
+      "title_en": "Daniel Noboa's government presents the Strategy for Artificial Intelligence in Ecuador",
       "publisher": "Ministerio de Telecomunicaciones y de la Sociedad de la Información (MINTEL)",
       "type": "primary",
       "published": "2026-03-10",
@@ -146814,6 +146943,7 @@
       "id": "ec-an-ia-archive-report-2026",
       "url": "https://www.asambleanacional.gob.ec/sites/default/files/private/asambleanacional/filesasambleanacionalnameuid-19130/2248.%20Proyecto%20de%20Ley%20para%20el%20Fomento%20y%20Desarrollo%20de%20la%20Inteligencia%20Artificial%20(As.%20Karina%20Subia%20-%20453516)/informe_archivo_ia_31-08-26-signed-signed-signed-signed-signed-signed-signed-signed-signed-1.pdf",
       "title": "Informe para primer debate (archivo): Proyecto de Ley para el Fomento y Desarrollo de la Inteligencia Artificial",
+      "title_en": "Report for first debate (shelving): Bill for the Promotion and Development of Artificial Intelligence",
       "publisher": "Asamblea Nacional del Ecuador",
       "type": "primary",
       "published": "2026-08-31",
@@ -146920,6 +147050,7 @@
       "id": "dz-ecofin-strategy-2026",
       "url": "https://www.agenceecofin.com/actualites-numerique/0106-138889-algerie-une-strategie-nationale-d-ia-pour-accelerer-la-transformation-numerique",
       "title": "Algérie : une stratégie nationale d'IA pour accélérer la transformation numérique",
+      "title_en": "Algeria: a national AI strategy to accelerate digital transformation",
       "publisher": "Agence Ecofin",
       "type": "secondary",
       "published": "2026-06-01",
@@ -146967,6 +147098,7 @@
       "id": "km-technopole-projet",
       "url": "https://technopole.km/projet_technopole",
       "title": "Projet Technopole",
+      "title_en": "Technopole project",
       "publisher": "Technopole des Comores",
       "type": "primary",
       "accessed": "2026-12-02",
@@ -147034,6 +147166,7 @@
       "id": "ca-ised-launch-fr-2024",
       "url": "https://www.canada.ca/fr/innovation-sciences-developpement-economique/nouvelles/2024/11/le-canada-lance-linstitut-canadien-de-la-securite-de-lintelligence-artificielle.html",
       "title": "Le Canada lance l'Institut canadien de la sécurité de l'intelligence artificielle",
+      "title_en": "Canada launches the Canadian Artificial Intelligence Safety Institute",
       "publisher": "Innovation, Sciences et Développement économique Canada",
       "type": "primary",
       "published": "2024-11-12",
@@ -147136,6 +147269,7 @@
       "id": "tl-dl-46-2023",
       "url": "https://timor-leste.gov.tl/wp-content/uploads/2023/07/DL-46-2023-27-julho-organica-IX-Governo1.pdf",
       "title": "Decreto-Lei n.º 46/2023, de 27 de julho: Orgânica do IX Governo Constitucional",
+      "title_en": "Decree-Law No. 46/2023 of 27 July: Organic Law of the IX Constitutional Government",
       "publisher": "Government of Timor-Leste",
       "type": "primary",
       "published": "2023-07-27",
@@ -153010,6 +153144,14 @@
                 "id": "related_bodies-ac6e5fc2826b586cb53ec652868a94d3"
               },
               "designation_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "es-isia"
+              },
+              "eu_position",
+              "text"
             ]
           ],
           "accessed": "2026-12-15",
@@ -153035,6 +153177,14 @@
                 "id": "related_bodies-ac6e5fc2826b586cb53ec652868a94d3"
               },
               "designation_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "es-isia"
+              },
+              "eu_position",
+              "text"
             ]
           ],
           "accessed": "2026-12-15",
@@ -153080,6 +153230,14 @@
                 "id": "related_bodies-ac6e5fc2826b586cb53ec652868a94d3"
               },
               "designation_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "es-isia"
+              },
+              "eu_position",
+              "text"
             ]
           ],
           "accessed": "2026-12-15"
@@ -153120,6 +153278,14 @@
                 "id": "related_bodies-ac6e5fc2826b586cb53ec652868a94d3"
               },
               "designation_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "es-isia"
+              },
+              "eu_position",
+              "text"
             ]
           ],
           "accessed": "2026-12-15"
@@ -153138,6 +153304,14 @@
                 "id": "related_bodies-ac6e5fc2826b586cb53ec652868a94d3"
               },
               "designation_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "es-isia"
+              },
+              "eu_position",
+              "text"
             ]
           ],
           "accessed": "2026-12-15"
@@ -155570,6 +155744,7 @@
       "id": "dk-digst-ai-guides",
       "url": "https://digst.dk/kunstig-intelligens/guides-til-brug-af-kunstig-intelligens/",
       "title": "Guides til brug af kunstig intelligens",
+      "title_en": "Guides to the use of artificial intelligence",
       "publisher": "Digitaliseringsstyrelsen",
       "type": "primary",
       "language": "da",
@@ -155611,6 +155786,7 @@
       "id": "dk-datatilsynet-ai-guidance-2023",
       "url": "https://cdn.datatilsynet.dk/datatilsynet/Media/638321084132236143/Offentlige%20myndigheders%20brug%20af%20kunstig%20intelligens%20-%20Inden%20I%20g%C3%A5r%20i%20gang.pdf",
       "title": "Offentlige myndigheders brug af kunstig intelligens: Inden I går i gang",
+      "title_en": "Public authorities' use of artificial intelligence: Before you begin",
       "publisher": "Datatilsynet",
       "type": "primary",
       "language": "da",
@@ -155659,6 +155835,7 @@
       "id": "dk-digst-ai-sandbox",
       "url": "https://digst.dk/tilsyn/ai-forordningen/regulatorisk-sandkasse-for-ai/",
       "title": "Regulatorisk sandkasse for AI",
+      "title_en": "Regulatory sandbox for AI",
       "publisher": "Digitaliseringsstyrelsen",
       "type": "primary",
       "language": "da",
@@ -155716,6 +155893,7 @@
       "id": "dk-ai-strategy-2024",
       "url": "https://cdn2.gopublic.dk/digmin/Media/638687214351712933/Strategisk%20indsats%20for%20kunstig%20intelligens.pdf",
       "title": "Strategisk indsats for kunstig intelligens",
+      "title_en": "Strategic initiative for artificial intelligence",
       "publisher": "Digitaliseringsministeriet",
       "type": "primary",
       "language": "da",
@@ -155786,6 +155964,7 @@
       "id": "dk-ai-taskforce-tor",
       "url": "https://www.digmin.gopublic.dk/digitalisering/mere-om-digitalisering/digital-taskforce-for-kunstig-intelligens",
       "title": "Digital taskforce for kunstig intelligens",
+      "title_en": "Digital taskforce for artificial intelligence",
       "publisher": "Digitaliseringsministeriet",
       "type": "primary",
       "language": "da",
