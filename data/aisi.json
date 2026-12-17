@@ -9232,13 +9232,6 @@
             "code": "regulatory_support",
             "bodies": [
               {
-                "id": "bodies-ef1d3ed1666a4826876c62d65a141f84",
-                "name": "Instituto Português da Qualidade",
-                "name_en": "Portuguese Institute for Quality",
-                "short": "IPQ",
-                "basis": "mandate"
-              },
-              {
                 "id": "bodies-714422387de045c79438d46f00e840dd",
                 "body_id": "related_bodies-c71bf6e1658557c2a9f81e710f1185ac",
                 "name": "ANACOM",
@@ -9246,9 +9239,12 @@
               }
             ],
             "source_ids": [
+              "pt-anacom-art77-authorities",
               "pt-ipq-ai-standards-consultation-2026",
-              "pt-anacom-art77-authorities"
-            ]
+              "pt-rcm-2-2026-ai-agenda"
+            ],
+            "note": "IPQ's own page says it acts as notifying authority for the AI Act; Council of Ministers Resolution 2/2026 lists the definition of the competent authorities as an action of its AI plan.",
+            "searched": "Council of Ministers Resolution 2/2026 and the government's announcements on ANACOM; searches for an act designating the AI Act's competent authorities, including a notifying authority, of which none was found."
           },
           {
             "code": "risk_monitoring",
@@ -163373,11 +163369,7 @@
               {
                 "code": "regulatory_support"
               },
-              "bodies",
-              {
-                "id": "bodies-ef1d3ed1666a4826876c62d65a141f84"
-              },
-              "name"
+              "note"
             ]
           ],
           "accessed": "2026-12-16",
@@ -164599,6 +164591,53 @@
         "text_sha256": "89b7e3d21c3b1aaef037de7f8fed50a580183034422905b603c10d5290ed35f7",
         "text_scheme": 1
       }
+    },
+    {
+      "id": "pt-rcm-2-2026-ai-agenda",
+      "url": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/2-2026-1000882016",
+      "title": "Resolução do Conselho de Ministros n.º 2/2026, de 8 de janeiro",
+      "title_en": "Council of Ministers Resolution no. 2/2026 of 8 January (National Artificial Intelligence Agenda and its action plan)",
+      "publisher": "Presidência do Conselho de Ministros",
+      "type": "primary",
+      "published": "2026-01-08",
+      "language": "pt",
+      "origin": "PT",
+      "legal_text": true,
+      "excerpts": [
+        {
+          "text": "Definição das autoridades competentes, do modelo de coordenação e do quadro sancionatório.",
+          "gloss": "Definition of the competent authorities, the coordination model and the penalty framework.",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "IV.4 Implementação do Regulamento de IA",
+              "gloss": "IV.4 Implementation of the AI Regulation"
+            }
+          ],
+          "accessed": "2026-12-17",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "note"
+            ]
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-17T07:17:38Z",
+        "sha256": "2798d540586760fd92f3f66d1265b0d2ca235735ebc58dcfcccdd8ad4c76bcc2",
+        "text_sha256": "c8f3ac50e89df2bc684c174c1e8f1c2bc775d45061dcd3b3d3ba2f642a2e043d",
+        "text_scheme": 1
+      },
+      "accessed": "2026-12-17"
     }
   ],
   "changelog": [
