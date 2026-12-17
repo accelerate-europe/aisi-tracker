@@ -1630,7 +1630,8 @@
                 "type": "boolean"
               },
               "source_links": {
-                "$ref": "#/$defs/source_ids"
+                "$ref": "#/$defs/source_ids",
+                "description": "The record's own sources for its source list: every source its fields and nested records cite, except the generic population and region sources (Method names them once), the search log's (check), which back a search rather than a fact about the record, and those of fields the page does not draw on the record (testing capacity, model access, staffing model, GDP and the per-resident and ratio fields), which have their own lists or stay in downloads."
               },
               "latest_development": {
                 "description": "The state's newest dated item: its newest Developments group or, when newer, its newest credited outputs; null when the state has neither. The Developments candidate uses the same selection as dataset.display.developments without its ten-entry limit and wins equal dates. All outputs sharing the newest credit date form one group, ordered by lineage then institute ID. The map record shows it.",
@@ -2389,7 +2390,8 @@
                 }
               },
               "source_links": {
-                "$ref": "#/$defs/source_ids"
+                "$ref": "#/$defs/source_ids",
+                "description": "The record's own sources for its source list: every source its fields and nested records cite, except the generic population and region sources (Method names them once), the search log's (check), which back a search rather than a fact about the record, and those of fields the page does not draw on the record (testing capacity, model access, staffing model, GDP and the per-resident and ratio fields), which have their own lists or stay in downloads."
               },
               "rows": {
                 "type": "object",

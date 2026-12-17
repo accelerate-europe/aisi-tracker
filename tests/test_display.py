@@ -772,6 +772,16 @@ def test_generic_fields_are_skipped_on_the_record_only_not_in_nested_records():
     assert sorted(record_sources(record)) == ["a", "n"]
 
 
+def test_record_sources_leave_out_generic_citations_the_search_log_and_the_display_union():
+    record = {
+        "source_ids": ["own"],
+        "check": {"searches": [{"source_ids": ["overview"]}]},
+        "citations": {"population": ["pop"], "region": ["reg"], "display": ["pop", "own"], "finding": ["cited"]},
+        "timeline": [{"source_ids": ["event"], "citations": {"population": ["nested-pop"], "display": ["event"]}}],
+    }
+    assert sorted(record_sources(record)) == ["cited", "event", "nested-pop", "own"]
+
+
 def test_off_card_fields_exclude_both_catalogue_links_and_field_citations():
     assert set(DOWNLOAD_ONLY_FIELDS) == {
         "testing_capacity", "model_access", "staffing_model", "gdp",

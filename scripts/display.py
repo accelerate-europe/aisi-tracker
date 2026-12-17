@@ -554,10 +554,12 @@ def summary_figures(data):
     }
 
 
-def record_sources(record, skip=GENERIC_FIELDS):
+def record_sources(record, skip=(*GENERIC_FIELDS, "check")):
     """All catalogue links, kept separate from field evidence.
 
-    The generic population and region fields are skipped on the record itself only, never in nested records."""
+    The generic population and region fields are skipped on the record itself only, never in nested records, as are their
+    field citations. So is the search log (check): its sources back a search, not a fact about the record, and the page
+    cites none of them. A record's citations for display are the generated union of the others, so they add nothing."""
     if isinstance(record, list):
         return [sid for item in record for sid in record_sources(item, ())]
     if isinstance(record, dict):
@@ -571,7 +573,7 @@ def record_sources(record, skip=GENERIC_FIELDS):
                 else [
                     sid
                     for field, ids in item.items()
-                    if field not in DOWNLOAD_ONLY_FIELDS
+                    if field not in DOWNLOAD_ONLY_FIELDS and field not in skip and field != "display"
                     for sid in ids
                 ]
                 if key == "citations"
