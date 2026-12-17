@@ -2705,16 +2705,16 @@
                 "basis": "activity"
               }
             ],
-            "searched": "The SGDSN's page on INESIA's member bodies; PEReN's 2026 roadmap, whose remit of evaluating AI does not say that it tests AI models or systems; the decrees on AMIAD and the AI council; the government's AI Act governance scheme and the DDADUE bill; searches for national AI model testing.",
+            "searched": "The SGDSN's page on INESIA's member bodies, as it read until 14 December 2026; PEReN's 2026 roadmap, whose remit of evaluating AI does not say that it tests AI models or systems; the decrees on AMIAD and the AI council; the government's AI Act governance scheme and the DDADUE bill; searches for national AI model testing.",
             "source_ids": [
-              "fr-sgdsn-aisi"
+              "fr-lne-inesia-news-2025-02"
             ]
           },
           {
             "code": "evaluation_methods",
             "bodies": [],
             "note": "PEReN's 2026 roadmap says it will develop shared methods, metrics and tools to measure the fairness, explainability and transparency of the systems it evaluates.",
-            "searched": "PEReN's 2026 roadmap; the SGDSN's page on INESIA's members, which says LNE has developed methods to evaluate AI systems without naming a piece of work; the decrees on AMIAD and the AI council; searches for national AI test methods and benchmarks outside the institute.",
+            "searched": "PEReN's 2026 roadmap; the SGDSN's page on INESIA's members, which until 14 December 2026 said LNE had developed methods to evaluate AI systems without naming a piece of work; the decrees on AMIAD and the AI council; searches for national AI test methods and benchmarks outside the institute.",
             "source_ids": [
               "fr-peren-roadmap-2026"
             ]
@@ -4943,7 +4943,7 @@
           {
             "code": "incident_response",
             "bodies": [],
-            "note": "PTS, IMY, Finansinspektionen and Läkemedelsverket receive serious-incident reports as market surveillance authorities (AI Act, art. 73), under a government assignment that runs until 31 December 2026.",
+            "note": "PTS, IMY, the Financial Supervisory Authority and the Medical Products Agency receive serious-incident reports as market surveillance authorities (AI Act, art. 73), but the government decision that makes them market surveillance authorities runs only until 31 December 2026.",
             "source_ids": [
               "se-government-ai-authorities-decision-2026",
               "r5-eu-ai-act-article74"
@@ -36778,7 +36778,7 @@
       "agreements": [
         {
           "counterparty_type": "government",
-          "counterparty": "Government of Germany, for its planned AI safety institute",
+          "counterparty": "Government of Germany, for its AI safety institute (planned at signing)",
           "state": "announced",
           "date": "2026-07-17",
           "scope": "Governments agree future collaboration between INESIA and its German counterpart, sharing best practices and building capability through exchanges of knowledge and expertise.",
@@ -37006,7 +37006,7 @@
       "staffing_model": {
         "code": "member_bodies",
         "source_ids": [
-          "fr-sgdsn-aisi",
+          "fr-inesia-roadmap-2026-2027",
           "fr-dge",
           "fr-inria-vacancy-2026-10640"
         ],
@@ -37028,9 +37028,9 @@
           "kind": "function",
           "code": "evaluation_methods",
           "basis": "mandate",
-          "text": "It says it is to develop evaluation methods suited to the cybersecurity of systems and products that integrate AI.",
+          "text": "It says it is to develop evaluation methods suited to the cybersecurity of AI systems and of cybersecurity products that integrate AI.",
           "source_ids": [
-            "fr-sgdsn-aisi"
+            "fr-inesia-roadmap-2026-2027"
           ]
         },
         {
@@ -37060,7 +37060,7 @@
           "basis": "mandate",
           "text": "It says it is to conduct research to better understand, characterise and control systemic risks and to inform public decision-making.",
           "source_ids": [
-            "fr-sgdsn-aisi"
+            "fr-inesia-roadmap-2026-2027"
           ]
         },
         {
@@ -37070,7 +37070,7 @@
           "basis": "mandate",
           "text": "It says it is to help implement the AI regulatory framework effectively.",
           "source_ids": [
-            "fr-sgdsn-aisi"
+            "fr-inesia-roadmap-2026-2027"
           ]
         },
         {
@@ -51692,7 +51692,6 @@
       "accessed": "2026-10-17",
       "archive_url": "https://web.archive.org/web/20261015185309/https://www.nist.gov/caissi",
       "language": "en",
-      "published": "2023-10-26",
       "excerpts": [
         {
           "text": "Center for Advancing Innovation and Standards for Super Intelligence (CAISSI)",
@@ -51810,7 +51809,8 @@
         "sha256": "ec1d8364239831b77dd57e31a24832430c4dfb5d38075468e7561a7bd907ab0a",
         "text_sha256": "1eea9bf1be3b3223eadc584a8fb82964a5595056a0cdcfa824bbf7f7630da7ad",
         "text_scheme": 1
-      }
+      },
+      "access_note": "The page's metadata gives 26 October 2023 as its creation date and 30 September 2026 as its last change, while its text describes the institute under its current name; the page itself shows no date, so none is recorded."
     },
     {
       "id": "us-caissi-archive-2026-10-03",
@@ -63852,15 +63852,15 @@
       "title": "Évaluer et sécuriser l'IA",
       "publisher": "Secrétariat général de la défense et de la sécurité nationale (SGDSN)",
       "type": "primary",
-      "accessed": "2026-10-17",
+      "accessed": "2026-12-17",
       "language": "fr",
-      "access_note": "Substantive SGDSN text, including the network-representation sentence, was retrieved through a web research tool on 17 October 2026. Direct retrieval that day returned a cookie or JavaScript validation page instead of the article, despite an HTTP 200 response. That response was rejected as evidence and is not retained as a private source snapshot. A separate snapshot review that day, using cached responses, found error or challenge pages for both the original source and a fallback text copy; the Wayback capture connection was refused. A separate archive.ph newest-capture lookup returned HTTP 404. No usable copy was retained from those attempts. On 18 October 2026, the declared Wayback capture was retrieved and its complete article text was retained. The snapshot checksum identifies that archived copy. Direct retrieval of the original remains blocked by a validation page. On 14 December 2026 a plain request returned the site's navigation without the article, so the weekly re-read reported its quotations as lost; read on 15 December 2026 through a web research tool, the page (dated 5 February 2026) carries every quoted passage, its sentence on the network now continues with a clause on the network's renaming in December 2025, and the archived copy saved on 18 October 2026 remains the copy cited because direct retrieval is still blocked.",
+      "access_note": "From October 2026 a cookie or JavaScript validation page blocked direct retrieval, so the text was first read through a web research tool on 17 October 2026 and the cited copy was a Wayback capture saved on 18 October 2026. The weekly re-read reached the page directly on 14 December 2026: at 04:13 UTC it carried the quoted passages; by 23:35 UTC the SGDSN had rewritten it under the same address and date, and the re-reads of 16 and 17 December 2026 found the same new text. A read on 15 December 2026 through a web research tool still showed the former text, so that tool served an older copy. The live page retrieved on 17 December 2026 replaces the October capture as the cited copy; the former roadmap and member-body passages are now quoted from the roadmap PDF (fr-inesia-roadmap-2026-2027) and the LNE's own page. The page still shows 5 February 2026, a date its rewritten text does not bear out, so no publication date is recorded.",
       "archive_url": "https://web.archive.org/web/20261017005049/https://www.sgdsn.gouv.fr/nos-missions/anticiper-et-prevenir/evaluer-et-securiser-lia",
-      "published": "2026-02-05",
       "origin": "FR",
       "excerpts": [
         {
-          "text": "le SGDSN représente ainsi la France au sein du réseau des AI Safety Institutes",
+          "text": "Il participe aux travaux du réseau international des instituts d’évaluation de l’IA (NAAIMES – the International Network for Advanced AI Measurement, Evaluation and Science).",
+          "gloss": "It takes part in the work of the international network of AI evaluation institutes (NAAIMES – the International Network for Advanced AI Measurement, Evaluation and Science).",
           "supports": [
             [
               "jurisdictions",
@@ -63874,14 +63874,38 @@
               "body"
             ]
           ],
-          "accessed": "2026-10-17",
-          "gloss": "SGDSN represents France within the network of AI Safety Institutes."
-        },
+          "accessed": "2026-12-17",
+          "anchors": [
+            {
+              "text": "l’Institut national pour l’évaluation et la sécurité de l’intelligence artificielle (INESIA)",
+              "kind": "definition",
+              "gloss": "the National Institute for AI Evaluation and Security (INESIA)"
+            }
+          ]
+        }
+      ],
+      "title_en": "Evaluating and securing AI",
+      "snapshot": {
+        "retrieved": "2026-12-17T06:02:06Z",
+        "sha256": "ebdd7103a846d3d250eb4f929a9404feab79585770446c67179f9a7e864fe7bf",
+        "text_sha256": "b038f6aeb69c7c6f9afb0b318edd05f3bbd47fa46f2947070bd76f0092f57b1b",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "fr-inesia-roadmap-2026-2027",
+      "url": "https://www.sgdsn.gouv.fr/files/files/Nos_missions/Feuille%20de%20route%20INESIA%202026-2027.pdf",
+      "title": "Feuille de route INESIA 2026-2027",
+      "publisher": "Secrétariat général de la défense et de la sécurité nationale (SGDSN)",
+      "type": "primary",
+      "accessed": "2026-12-17",
+      "language": "fr",
+      "origin": "FR",
+      "access_note": "The roadmap PDF carries no date; the DGE announced its adoption on 12 February 2026 (source fr-roadmap). It was retrieved in full on 17 December 2026, after a security challenge had blocked it in October.",
+      "excerpts": [
         {
-          "text": "Pôle 1 – Appui à la régulation : pour participer à une mise en œuvre efficace du cadre réglementaire de l’IA, qui protège les citoyens et soutienne l’innovation.",
-          "accessed": "2026-10-18",
-          "url": "https://web.archive.org/web/20261017005049/https://www.sgdsn.gouv.fr/nos-missions/anticiper-et-prevenir/evaluer-et-securiser-lia",
-          "gloss": "Pillar 1, regulatory support: to contribute to effective implementation of the AI regulatory framework, protecting citizens and supporting innovation.",
+          "text": "Contribuer à une mise en œuvre efficace du cadre réglementaire de l’IA, pour une application équilibrée qui protège les citoyens et soutienne l’innovation. L’INESIA a vocation à mettre une expertise technique à disposition des autorités de régulation de l’IA.",
+          "gloss": "To contribute to effective implementation of the AI regulatory framework, for balanced application that protects citizens and supports innovation. INESIA is intended to make technical expertise available to the AI regulatory authorities.",
           "supports": [
             [
               "institutes",
@@ -63895,31 +63919,11 @@
               "text"
             ]
           ],
-          "anchors": [
-            {
-              "text": "L'action de l'INESIA repose sur quatre principes fondamentaux : construire une démarche scientifique et stratégique, structurer une capacité souveraine d'évaluation, coordonner les expertises publiques et mutualiser les moyens, être lisible et actif dans les réseaux internationaux. Ces quatre axes sont déclinés en trois pôles stratégiques et un axe transverse, qui se traduisent par onze projets opérationnels, décrits au sein de sa feuille de route 2026-2027 :",
-              "kind": "heading",
-              "gloss": "INESIA's action rests on four fundamental principles: building a scientific and strategic approach, structuring a sovereign evaluation capacity, coordinating public expertise and pooling resources, being visible and active in international networks. These four lines are set out in three strategic pillars and one cross-cutting line, which translate into eleven operational projects, described in its 2026-2027 roadmap:"
-            }
-          ]
+          "accessed": "2026-12-17"
         },
         {
-          "text": "L’INESIA fédère un écosystème de chercheurs et d’ingénieurs issus de l’Agence nationale de la sécurité des systèmes d’information (ANSSI), de l’Institut national de recherche en sciences et technologies du numérique (Inria), du Laboratoire national de métrologie et d’essais (LNE)",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "fr-inesia"
-              },
-              "staffing_model",
-              "code"
-            ]
-          ],
-          "accessed": "2026-10-21",
-          "gloss": "INESIA brings together an ecosystem of researchers and engineers from the National Agency for the Security of Information Systems (ANSSI), the National Institute for Research in Digital Science and Technology (Inria), the National Laboratory of Metrology and Testing (LNE)"
-        },
-        {
-          "text": "Enfin, des méthodes d'évaluation adaptées à la cybersécurité des systèmes et des produits intégrant de l'IA seront développées (Projet n°4.).",
+          "text": "Enfin, des méthodes d’évaluation adaptées à la cybersécurité des systèmes d’IA et des produits de cybersécurité intégrant de l’IA seront développées (Projet n°4.).",
+          "gloss": "Finally, evaluation methods suited to the cybersecurity of AI systems and of cybersecurity products that integrate AI will be developed (Project no. 4).",
           "supports": [
             [
               "institutes",
@@ -63933,19 +63937,11 @@
               "text"
             ]
           ],
-          "accessed": "2026-10-18",
-          "url": "https://web.archive.org/web/20261017005049/https://www.sgdsn.gouv.fr/nos-missions/anticiper-et-prevenir/evaluer-et-securiser-lia",
-          "gloss": "Finally, evaluation methods suited to the cybersecurity of systems and products that integrate AI will be developed (Project no. 4).",
-          "anchors": [
-            {
-              "text": "L'action de l'INESIA repose sur quatre principes fondamentaux : construire une démarche scientifique et stratégique, structurer une capacité souveraine d'évaluation, coordonner les expertises publiques et mutualiser les moyens, être lisible et actif dans les réseaux internationaux. Ces quatre axes sont déclinés en trois pôles stratégiques et un axe transverse, qui se traduisent par onze projets opérationnels, décrits au sein de sa feuille de route 2026-2027 :",
-              "kind": "heading",
-              "gloss": "INESIA's action rests on four fundamental principles: building a scientific and strategic approach, structuring a sovereign evaluation capacity, coordinating public expertise and pooling resources, being visible and active in international networks. These four lines are set out in three strategic pillars and one cross-cutting line, which translate into eleven operational projects, described in its 2026-2027 roadmap:"
-            }
-          ]
+          "accessed": "2026-12-17"
         },
         {
-          "text": "Des activités de recherches seront conduites afin de mieux comprendre les risques systémiques, les caractériser, les maîtriser, et informer la décision publique (Projet n°5.).",
+          "text": "Des activités de recherches seront conduites afin de mieux comprendre les risques systémiques, les caractériser, les maîtriser et informer la décision publique (Projet n°5.).",
+          "gloss": "Research activities will be conducted to better understand systemic risks, characterise them, control them and inform public decision-making (Project no. 5).",
           "supports": [
             [
               "institutes",
@@ -63959,20 +63955,45 @@
               "text"
             ]
           ],
-          "accessed": "2026-10-18",
-          "url": "https://web.archive.org/web/20261017005049/https://www.sgdsn.gouv.fr/nos-missions/anticiper-et-prevenir/evaluer-et-securiser-lia",
-          "gloss": "Research activities will be conducted to better understand systemic risks, characterise them, control them and inform public decision-making (Project 5).",
-          "anchors": [
-            {
-              "text": "L'action de l'INESIA repose sur quatre principes fondamentaux : construire une démarche scientifique et stratégique, structurer une capacité souveraine d'évaluation, coordonner les expertises publiques et mutualiser les moyens, être lisible et actif dans les réseaux internationaux. Ces quatre axes sont déclinés en trois pôles stratégiques et un axe transverse, qui se traduisent par onze projets opérationnels, décrits au sein de sa feuille de route 2026-2027 :",
-              "kind": "heading",
-              "gloss": "INESIA's action rests on four fundamental principles: building a scientific and strategic approach, structuring a sovereign evaluation capacity, coordinating public expertise and pooling resources, being visible and active in international networks. These four lines are set out in three strategic pillars and one cross-cutting line, which translate into eleven operational projects, described in its 2026-2027 roadmap:"
-            }
-          ]
+          "accessed": "2026-12-17"
         },
         {
-          "text": "Le LNE a ainsi mené, depuis 2008, plus de 1 500 évaluations de modèles d’IA, notamment en traitement du langage, en traitement des images et en robotique.",
-          "gloss": "LNE has thus carried out, since 2008, more than 1,500 evaluations of AI models, notably in language processing, image processing and robotics.",
+          "text": "a été créé l’Institut national pour l’évaluation et la sécurité de l’intelligence artificielle (INESIA). Lancé en 2025, il regroupe l’ANSSI, Inria, le LNE et le PEReN.",
+          "gloss": "the National Institute for AI Evaluation and Security (INESIA) was created. Launched in 2025, it brings together ANSSI, Inria, LNE and PEReN.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "staffing_model",
+              "code"
+            ]
+          ],
+          "accessed": "2026-12-17"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-17T06:02:07Z",
+        "sha256": "dea71b54806f5cf6b4b8dcab3ecbfa30ba55e3774bae3df6e81b36d8f477ad8b",
+        "text_sha256": "c5235dc038714b4fbe948405148f19ad0213c56ff77b930fe250901e1c3aface",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "fr-lne-inesia-news-2025-02",
+      "url": "https://www.lne.fr/fr/actualites/2025/sein-inesia-lne-acteur-evaluation-securite-ia",
+      "title": "Au sein de l’INESIA, le LNE acteur de l’évaluation et de la sécurité de l’IA",
+      "publisher": "Laboratoire national de métrologie et d’essais (LNE)",
+      "type": "primary",
+      "published": "2025-02-06",
+      "accessed": "2026-12-17",
+      "language": "fr",
+      "origin": "FR",
+      "excerpts": [
+        {
+          "text": "Spécialisé dans la métrologie de l’IA depuis plus de 15 et avec plus de 1 500 évaluations réalisées sur différents type de système d’IA en traitement du langage, de l’image ou en robotique, le LNE est l’un des acteurs nationaux de premier plan",
+          "gloss": "Specialised in AI metrology for more than 15 [years] and with more than 1,500 evaluations carried out on different types of AI system in language processing, image processing or robotics, LNE is one of the leading national actors",
           "supports": [
             [
               "jurisdictions",
@@ -63990,14 +64011,14 @@
               },
               "name"
             ]
-          ]
+          ],
+          "accessed": "2026-12-17"
         }
       ],
-      "title_en": "Evaluating and securing AI",
       "snapshot": {
-        "retrieved": "2026-10-18T21:31:10Z",
-        "sha256": "881e434b1b3e012d8a323c6f22ff5ac98e5e599661555f900d43a65f5cc2e498",
-        "text_sha256": "d17f38b0da57ed8f6397846627e8d4acfcb0d3dffe64d884988acc34841f0e5b",
+        "retrieved": "2026-12-17T06:02:06Z",
+        "sha256": "eaa7ee0b3452104ac8098b45054d4abfa78298fa6c2f2972db0236cf016a45a0",
+        "text_sha256": "558880ef5e74d3b015d8598e886e757376c8685561d6e5d32608337213ff16fa",
         "text_scheme": 1
       }
     },
