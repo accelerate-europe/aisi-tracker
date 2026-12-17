@@ -139,7 +139,8 @@
   "notes",
   "amount_basis",
   "appropriation_term",
-  "appropriation_fiscal_year"
+  "appropriation_fiscal_year",
+  "announced_in"
  ],
  "exchange_rates": [
   "id",

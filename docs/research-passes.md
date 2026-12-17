@@ -149,6 +149,15 @@ What a line says:
 - Only abbreviations that are glossary terms or currency codes, or a name spelt out before its abbreviation in parentheses (`check_news_lines`). Write "AI", not "artificial intelligence".
 - The same line on both records of a registered pair (`scripts/shared_claims.py`).
 
+One act, one line (owner, 17 Dec 2026). When one decision both sets a state's status and commits funds, such as a parliament's vote that adopts the budget, the funding record names that timeline event in `announced_in`, and the event's `news` line reports the act, amounts included. The funding records then give no line of their own (`fold_budget_into_status` in `scripts/display.py`). The link must name an event of the institute's own state dated on the record's `decision_date`, a full day (`announced_in_errors`). Nothing folds without the link: a shared source is not a shared act.
+
+Any other two lines of one state on one date whose records share a source are refused (`same_act_errors`), except:
+
+- agreements with different counterparties, which one release may announce together;
+- timeline events with different event codes, such as a designation and a launch on the same day, which are two status facts.
+
+The remedy for a refused pair is `announced_in` when it is one act. Authored `news` on both records does not lift the refusal, since Norway's three authored lines for one vote were the case this rule answers. A pair that is truly two acts and shares a source outside both exemptions goes to the owner as a new exemption, written here with a test.
+
 Examples, with the quotes each rests on:
 
 - United Kingdom and Norway, a text between governments: "The two governments sign a non-binding statement of intent to explore cooperation, including between their institutes on AI security testing and evaluation." Quotes: "This Statement expresses the intentions of the Participants and does not create rights or obligations under international or domestic law."; "Strengthening cooperation between UK AISI and AI Norway through the sharing of best practices on AI security, testing, and evaluation"; "For the Government of the Kingdom of Norway".

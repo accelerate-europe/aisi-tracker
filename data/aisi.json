@@ -595,7 +595,8 @@
       "institutes[].eu_position",
       "institutes[].ai_office_links",
       "vocabularies.function",
-      "vocabularies.development"
+      "vocabularies.development",
+      "institutes[].funding[].announced_in"
     ],
     "network_milestones": [
       {
@@ -3902,7 +3903,7 @@
             "no-prop1s-2026-27-dfd"
           ],
           "short": "Parliament adopts NOK 45.1m for KI Norge in the 2027 budget.",
-          "news": "Parliament adopts the institute's 2027 budget as the government proposed it, with the added funding for AI safety and model evaluation."
+          "news": "Parliament adopts the institute's 2027 budget: NOK 45.1m in total, including NOK 30m added for AI safety and model evaluation."
         }
       ],
       "iso3": "NOR",
@@ -4792,7 +4793,7 @@
           "event": "exploration_started",
           "instrument": "advisory_report",
           "description": "The government-appointed AI Commission publishes an advisory recommendation to establish a Swedish AI safety institute able to host a testing laboratory. It says an annual grant of SEK 30 million is needed to run the institute and that a SEK 50 million research fund should be linked to it.",
-          "short": "Advisory recommendation for a Swedish AI safety institute.",
+          "short": "Government-appointed AI Commission recommends a Swedish AI safety institute.",
           "source_ids": [
             "se-r8-report",
             "se-r8-publication",
@@ -38363,6 +38364,7 @@
           "annual_amount": 45100000,
           "annual_basis": "Adopted 2027 appropriation for KI Norge's budget post as a whole; not expenditure.",
           "decision_date": "2026-12-15",
+          "announced_in": "no-2",
           "annual_basis_code": "other",
           "annual_period": {
             "start": "2027-01-01",
@@ -38370,8 +38372,7 @@
           },
           "coverage": "whole_institute",
           "id": "funding-07dc8b2c007b4b80a356aef8e5afa53c",
-          "notes": "The appropriation covers the development and running of KI Norge as a whole, not only its AI safety work.",
-          "news": "Parliament adopts NOK 45.1m in total funding for the institute for 2027."
+          "notes": "The appropriation covers the development and running of KI Norge as a whole, not only its AI safety work."
         },
         {
           "kind": "annual",
@@ -38394,6 +38395,7 @@
           "annual_amount": 30000000,
           "annual_basis": "Part of the 2027 appropriation adopted for KI Norge's budget post; the share for the added AI safety and model-evaluation remit is set out in the government's proposal; not expenditure.",
           "decision_date": "2026-12-15",
+          "announced_in": "no-2",
           "annual_basis_code": "other",
           "annual_period": {
             "start": "2027-01-01",
@@ -38401,8 +38403,7 @@
           },
           "coverage": "component",
           "id": "funding-0475119a71cc5e2099e293d3a48356b0",
-          "notes": "The Storting adopted KI Norge's whole budget post (post 28) at NOK 45.1m, which includes this NOK 30m, as proposed, on 15 December 2026. The Council of State approved the budget proposal on 25 September 2026; it was published on 7 October 2026.",
-          "news": "Parliament's adopted 2027 budget for the institute includes NOK 30m for AI safety and model evaluation work."
+          "notes": "The Storting adopted KI Norge's whole budget post (post 28) at NOK 45.1m, which includes this NOK 30m, as proposed, on 15 December 2026. The Council of State approved the budget proposal on 25 September 2026; it was published on 7 October 2026."
         },
         {
           "currency": "NOK",
@@ -40231,7 +40232,6 @@
         "r5-us-raman-nist-post",
         "us-nist-march-slides",
         "us-metr-about",
-        "us-metr-donate",
         "us-rand-about-fallback",
         "us-securebio-about",
         "us-cmu-about",
@@ -40889,8 +40889,7 @@
             "how": "Is named among the third parties whose partnerships with the institute enable evaluations of the latest AI capabilities.",
             "source_ids": [
               "us-nist-march-slides",
-              "us-metr-about",
-              "us-metr-donate"
+              "us-metr-about"
             ],
             "acronym": "METR"
           },
@@ -42487,7 +42486,7 @@
           "id": "staff-e6a1c96602e6553b83decec5ffc934ba"
         }
       ],
-      "staffing_profile": "The government plans 13 secondments from ministries at assistant or section-chief level on 1-2 year terms. A governing-party (LDP) recommendation asks that the institute be allowed to pay above civil-service scales.",
+      "staffing_profile": "A Cabinet Office draft envisages about 13 secondments from ministries, at assistant or section-chief level, for around 1-2 years; the number is still being arranged. A governing-party (LDP) recommendation asks that the institute be allowed to pay above civil-service scales.",
       "check": {
         "last_checked": "2026-10-16",
         "method": "individual",
@@ -53040,6 +53039,48 @@
           ],
           "gloss": "About 200 or more people (of whom 90 are specialists)",
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "補佐又は係長級を想定（合計13名（調整中））",
+          "gloss": "assistant or section-chief level is envisaged (13 in total, being arranged)",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "staffing_profile"
+            ]
+          ],
+          "accessed": "2026-12-17"
+        },
+        {
+          "text": "出向期間は１～2年程度を想定する",
+          "gloss": "The secondment period is envisaged at around 1-2 years",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "staffing_profile"
+            ]
+          ],
+          "accessed": "2026-12-17"
+        },
+        {
+          "text": "国家公務員より高額かつ柔軟な年俸支出も可能となるようにすること",
+          "gloss": "allow annual salary payments higher and more flexible than for national civil servants",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "staffing_profile"
+            ]
+          ],
+          "accessed": "2026-12-17"
         }
       ],
       "access_note": "The underlying official PDF was retrieved and visually checked. On printed page 3, 約200名人以上* and うち専門家は90人 appear in the UK staff-and-budget cell; its footnote dates the UK information to September 2025. The unusual printed string 約200名人以上 is preserved. The specialist count breaks between 90 and 人 across consecutive lines. On printed page 5, 早急に現行 ends one line and の30名から陣容を拡充し、60名体制を目指すこと。 begins the next; the quotation preserves their printed adjacency despite extraction mismatch. On printed page 6, 英国並みの ends one line and ２００人体制を目指して begins the next in the same highlighted sentence. On printed page 8, numbered item 2, 各省庁は、早ければ令和８年4月から、遅くとも7月頃までに、 is immediately followed on the next line by 出向者を出すことを調整する。 The complete quotations retain each qualifier or timing clause with its figure or action. These line breaks are documented visual-evidence exceptions, not permission to match fragments separately. Follow-up: printed page 7 places the AIST commission inside the AISI capability package, below the heading sentence on the JPY 8.8bn; AISIが自ら評価ツールを開発。 and the bracketed purposes AI評価手法の構築、専用テストベッド・計算資源の整備等 appear on the same page directly under that sentence. The quotation retains the line break after ガイドライン; both the rendered page and Poppler extraction were checked. On printed page 3, 令和6年補正：3.8億円 is in the Japan AISI column of the 予算 row. The follow-up visual and text checks were completed on 19 October 2026, local Vienna date; snapshot timestamps retain their UTC retrieval times.",
@@ -55990,7 +56031,7 @@
     {
       "id": "us-si-page",
       "url": "https://www.nist.gov/super-intelligence",
-      "title": "Super Intelligence",
+      "title": "Super intelligence",
       "publisher": "NIST",
       "type": "primary",
       "accessed": "2026-10-16",
@@ -56454,7 +56495,7 @@
     {
       "id": "kr-site",
       "url": "https://www.aisi.re.kr/eng/contents/23",
-      "title": "Greetings",
+      "title": "AISI Leadership",
       "publisher": "Korea AI Safety Institute",
       "type": "primary",
       "accessed": "2026-10-20",
@@ -89722,6 +89763,7 @@
       "url": "https://www.aisi.gov.uk/blog/partnering-with-microsoft-to-strengthen-frontier-ai-safety",
       "title": "Partnering with Microsoft to strengthen frontier AI safety",
       "publisher": "AI Security Institute",
+      "published": "2026-05-05",
       "type": "primary",
       "language": "en",
       "accessed": "2026-10-17",
@@ -101783,6 +101825,7 @@
       "url": "https://www.nist.gov/news-events/news/2024/12/pre-deployment-evaluation-openais-o1-model",
       "title": "Pre-Deployment Evaluation of OpenAI's o1 Model",
       "publisher": "NIST",
+      "published": "2024-12-18",
       "type": "primary",
       "accessed": "2026-10-17",
       "language": "en",
@@ -101973,6 +102016,7 @@
       "url": "https://www.nist.gov/news-events/news/2025/09/caisi-evaluation-deepseek-ai-models-finds-shortcomings-and-risks",
       "title": "CAISI Evaluation of DeepSeek AI Models Finds Shortcomings and Risks",
       "publisher": "NIST",
+      "published": "2025-09-30",
       "type": "primary",
       "accessed": "2026-10-17",
       "language": "en",
@@ -103257,6 +103301,7 @@
       "title": "データ品質マネジメントガイドブック Data Quality Management Guidebook",
       "title_en": "Data Quality Management Guidebook",
       "publisher": "Japan AI Safety Institute",
+      "published": "2026-05-14",
       "language": "ja",
       "type": "primary",
       "excerpts": [
@@ -103317,6 +103362,7 @@
       "url": "https://aisi.go.jp/output/output_information/250331_1/",
       "title": "Guide to Red Teaming Methodology on AI Safety and supplementary reports",
       "publisher": "Japan AI Safety Institute",
+      "published": "2025-03-31",
       "language": "en",
       "type": "primary",
       "excerpts": [
@@ -105921,7 +105967,7 @@
       ],
       "origin": "JP",
       "published": "2025-07-18",
-      "title_en": "Evaluation reports for the 2nd and 3rd joint testing exercise has been published.",
+      "title_en": "Evaluation reports for the 2nd and 3rd joint testing exercise has been published",
       "output_role": "context",
       "snapshot": {
         "retrieved": "2026-10-17T14:04:19.677261+00:00",
@@ -106150,7 +106196,7 @@
     {
       "id": "r3-sr-ezoti-ai-readiness",
       "url": "https://gov.sr/het-ministerie-van-economische-zaken-ondernemerschap-en-technologische-innovatie-ezoti-heeft-deelgenomen-aan-de-ai-impact-summit-in-new-delhi/",
-      "title": "Het Ministerie van Economische Zaken, Ondernemerschap en Technologische Innovatie (EZOTI) heeft deelgenomen aan de AI Impact Summit in New Delhi.",
+      "title": "Het Ministerie van Economische Zaken, Ondernemerschap en Technologische Innovatie (EZOTI) heeft deelgenomen aan de AI Impact Summit in New Delhi",
       "publisher": "Government of Suriname",
       "origin": "SR",
       "type": "primary",
@@ -106184,7 +106230,7 @@
         }
       ],
       "published": "2026-02-25",
-      "title_en": "The Ministry of Economic Affairs, Entrepreneurship and Technological Innovation (EZOTI) participated in the AI Impact Summit in New Delhi.",
+      "title_en": "The Ministry of Economic Affairs, Entrepreneurship and Technological Innovation (EZOTI) participated in the AI Impact Summit in New Delhi",
       "snapshot": {
         "retrieved": "2026-10-17T14:18:24.668825+00:00",
         "sha256": "41897070cd6e522c5d1169d65bc8f9038e37a6d1037f72f35b3e25c269f00f2f",
@@ -106896,6 +106942,7 @@
       "url": "https://sgaisi.sg/resources/international-joint-testing-exercise-agentic-testing-evaluation-report/",
       "title": "Evaluation Report on “Advancing Methodologies for Agentic Evaluations Across Domains”",
       "publisher": "Singapore AI Safety Institute",
+      "published": "2025-07-17",
       "origin": "SG",
       "type": "primary",
       "language": "en",
@@ -107959,7 +108006,7 @@
     {
       "id": "r4-cm-minpostel-ai-strategy-tender-2024",
       "url": "https://armp.cm/details?id_publication=50839&type_publication=AO",
-      "title": "AVIS D’APPEL D’OFFRES NATIONAL RESTREINT N°00028/AONR/MPT/CIPM/2024 DU 17 SEPTEMBRE 2024, LANCE EN PROCEDURE D’URGENCE POUR LE RECRUTEMENT D’UN CABINET OU BUREAU D’ETUDES EN VUE DE L’ELABORATION DE LA STRATEGIE NATIONALE DE DÉVELOPPEMENT DE L’INTELLIGENCE ARTIFICIELLE AU CAMEROUN.",
+      "title": "AVIS D’APPEL D’OFFRES NATIONAL RESTREINT N°00028/AONR/MPT/CIPM/2024 DU 17 SEPTEMBRE 2024, LANCE EN PROCEDURE D’URGENCE POUR LE RECRUTEMENT D’UN CABINET OU BUREAU D’ETUDES EN VUE DE L’ELABORATION DE LA STRATEGIE NATIONALE DE DÉVELOPPEMENT DE L’INTELLIGENCE ARTIFICIELLE AU CAMEROUN",
       "publisher": "MINPOSTEL via Agence de Régulation des Marchés Publics",
       "type": "primary",
       "published": "2024-09-19",
@@ -112299,7 +112346,7 @@
     {
       "id": "sd-r6-justice-ai-bill",
       "url": "https://moj.gov.sd/posts/post/1205",
-      "title": "وكيل وزارة العدل : الذكاء الإصطناعي والتحول الرقمى آفاق جديدة لتطوير المنظومة العدلية .",
+      "title": "وكيل وزارة العدل : الذكاء الإصطناعي والتحول الرقمى آفاق جديدة لتطوير المنظومة العدلية",
       "title_en": "Undersecretary of the Ministry of Justice: artificial intelligence and digital transformation offer new prospects for developing the justice system",
       "publisher": "Ministry of Justice, Sudan",
       "type": "primary",
@@ -114029,6 +114076,7 @@
       "url": "https://www.aisi.gov.uk/research/loss-of-oversight-how-ai-systems-may-become-harder-to-audit-monitor-and-investigate",
       "title": "Loss of Oversight: How AI systems may become harder to audit, monitor, and investigate",
       "publisher": "UK AI Security Institute",
+      "published": "2026-05-21",
       "type": "primary",
       "language": "en",
       "origin": "GB",
@@ -117227,8 +117275,8 @@
     {
       "id": "j7-fr-inria-about",
       "url": "https://www.data.gouv.fr/organizations/inria/",
-      "title": "Organisation",
-      "publisher": "Inria",
+      "title": "Inria",
+      "publisher": "data.gouv.fr",
       "type": "primary",
       "accessed": "2026-10-20",
       "language": "fr",
@@ -117371,7 +117419,7 @@
     },
     {
       "id": "rows-what-us-nsa",
-      "url": "https://www.nsa.gov/about/cryptologic_heritage/center_crypt_history/",
+      "url": "https://www.nsa.gov/about/",
       "title": "About NSA Mission",
       "publisher": "National Security Agency",
       "type": "primary",
@@ -117398,7 +117446,7 @@
           "accessed": "2026-10-20"
         }
       ],
-      "access_note": "Saved rendered text after the original response was unavailable; quotations were checked against the rendering.",
+      "access_note": "Saved rendered text after the original response was unavailable; quotations were checked against the rendering. That copy was rendered on 20 October 2026 from https://www.nsa.gov/about/cryptologic_heritage/center_crypt_history/, which then served this mission page. The source gives the mission page's own address: rendered in headless Chromium on 17 December 2026, it returned the page titled About NSA Mission with the quoted sentence; the snapshot tool kept the October copy because no quoted text changed.",
       "snapshot": {
         "retrieved": "2026-10-20T07:01:54.183624+00:00",
         "sha256": "70674b2c618f6055414f86e051b3160403097cd1c68a23c465f8ab134903c459",
@@ -118548,6 +118596,24 @@
             ]
           ],
           "accessed": "2026-11-10"
+        },
+        {
+          "text": "Model Evaluation and Threat Research",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "national_partners",
+              "entries",
+              {
+                "id": "np-us-metr"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17"
         }
       ],
       "snapshot": {
@@ -118771,7 +118837,7 @@
     {
       "id": "us-illinois-about",
       "url": "https://illinois.edu/about/",
-      "title": "University of Illinois",
+      "title": "About Illinois",
       "publisher": "University of Illinois Urbana-Champaign",
       "type": "primary",
       "accessed": "2026-10-20",
@@ -118935,7 +119001,7 @@
     {
       "id": "fr-anssi-agence",
       "url": "https://cyber.gouv.fr/nous-connaitre/lagence/",
-      "title": "L'agence",
+      "title": "L'Agence",
       "publisher": "Agence nationale de la sécurité des systèmes d'information",
       "type": "primary",
       "accessed": "2026-12-09",
@@ -118969,12 +119035,12 @@
         "text_sha256": "df85a8e056847546f8a30abd5c0a18d4ebf08c6fbc4453704a7f833088cab106",
         "text_scheme": 1
       },
-      "title_en": "The agency"
+      "title_en": "The Agency"
     },
     {
       "id": "j8-de-bsi-mission",
       "url": "https://www.bsi.bund.de/EN/Das-BSI/Auftrag/auftrag_node.html",
-      "title": "BSI - The BSI's Mandate",
+      "title": "The BSI's Mandate",
       "publisher": "Bundesamt für Sicherheit in der Informationstechnik (BSI)",
       "type": "primary",
       "accessed": "2026-10-20",
@@ -128216,17 +128282,6 @@
                 "id": "no-2"
               },
               "news"
-            ],
-            [
-              "institutes",
-              {
-                "id": "no-ki-norge"
-              },
-              "funding",
-              {
-                "id": "funding-0475119a71cc5e2099e293d3a48356b0"
-              },
-              "news"
             ]
           ],
           "gloss": "From 2027, an increase of NOK 30 million is proposed to strengthen KI Norge's capacity to evaluate AI models and obtain knowledge about the consequences and risks of advanced artificial intelligence.",
@@ -137301,42 +137356,6 @@
       "instrument_status_checked": "2026-11-20"
     },
     {
-      "id": "us-metr-donate",
-      "url": "https://metr.org/donate",
-      "title": "Donate to METR",
-      "publisher": "Model Evaluation and Threat Research",
-      "type": "primary",
-      "accessed": "2026-11-10",
-      "language": "en",
-      "origin": "US",
-      "excerpts": [
-        {
-          "text": "Legal name: Model Evaluation and Threat Research, Inc.",
-          "accessed": "2026-11-10",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "us-caissi"
-              },
-              "national_partners",
-              "entries",
-              {
-                "id": "np-us-metr"
-              },
-              "name"
-            ]
-          ]
-        }
-      ],
-      "snapshot": {
-        "retrieved": "2026-11-10T05:51:08Z",
-        "sha256": "0b562ee794c490afe7d26cf3742c9dae5db422d6b1afa62ab82538c8daf15af1",
-        "text_sha256": "6b677224e773d26a40a010b45a072ff68be4c13a475aa43d35e95a9f7878ae00",
-        "text_scheme": 1
-      }
-    },
-    {
       "id": "jp-cao-ai-senryaku-7-minutes",
       "url": "https://www8.cao.go.jp/cstp/ai/ai_senryaku/7kai/gijiyoushi7kai.pdf",
       "title": "第7回 AI戦略会議 議事要旨",
@@ -139262,7 +139281,7 @@
     {
       "id": "fr-elysee-paris-call-2026",
       "url": "https://www.elysee.fr/en/emmanuel-macron/2026/11/09/paris-call-for-ai-safety-and-security",
-      "title": "Paris Call for AI safety and security.",
+      "title": "Paris Call for AI safety and security",
       "publisher": "Presidency of France",
       "type": "primary",
       "published": "2026-11-09",
@@ -140020,6 +140039,7 @@
       "url": "https://www.gov.uk/government/news/united-kingdom-norway-joint-statement-of-intent-on-artificial-intelligence",
       "title": "United Kingdom-Norway Joint Statement of intent on Artificial Intelligence",
       "publisher": "Government of the United Kingdom",
+      "published": "2026-11-12",
       "type": "primary",
       "accessed": "2026-11-13",
       "language": "en",
@@ -148462,6 +148482,7 @@
       "title": "Bruk markedet til å dekke KI-behov",
       "title_en": "Use the market to meet AI needs",
       "publisher": "KI Norge",
+      "published": "2026-06-02",
       "type": "primary",
       "accessed": "2026-12-03",
       "language": "no",
@@ -153902,28 +153923,6 @@
                 "id": "NO"
               },
               "status_note"
-            ],
-            [
-              "institutes",
-              {
-                "id": "no-ki-norge"
-              },
-              "funding",
-              {
-                "id": "funding-07dc8b2c007b4b80a356aef8e5afa53c"
-              },
-              "news"
-            ],
-            [
-              "institutes",
-              {
-                "id": "no-ki-norge"
-              },
-              "funding",
-              {
-                "id": "funding-0475119a71cc5e2099e293d3a48356b0"
-              },
-              "news"
             ]
           ],
           "accessed": "2026-12-15"
@@ -154079,31 +154078,9 @@
               },
               "funding",
               {
-                "id": "funding-07dc8b2c007b4b80a356aef8e5afa53c"
-              },
-              "news"
-            ],
-            [
-              "institutes",
-              {
-                "id": "no-ki-norge"
-              },
-              "funding",
-              {
                 "id": "funding-0475119a71cc5e2099e293d3a48356b0"
               },
               "notes"
-            ],
-            [
-              "institutes",
-              {
-                "id": "no-ki-norge"
-              },
-              "funding",
-              {
-                "id": "funding-0475119a71cc5e2099e293d3a48356b0"
-              },
-              "news"
             ]
           ],
           "accessed": "2026-12-15"
@@ -154214,28 +154191,6 @@
                 "id": "funding-0475119a71cc5e2099e293d3a48356b0"
               },
               "decision_date"
-            ],
-            [
-              "institutes",
-              {
-                "id": "no-ki-norge"
-              },
-              "funding",
-              {
-                "id": "funding-07dc8b2c007b4b80a356aef8e5afa53c"
-              },
-              "news"
-            ],
-            [
-              "institutes",
-              {
-                "id": "no-ki-norge"
-              },
-              "funding",
-              {
-                "id": "funding-0475119a71cc5e2099e293d3a48356b0"
-              },
-              "news"
             ]
           ],
           "accessed": "2026-12-15"
@@ -157098,8 +157053,8 @@
     {
       "id": "fr-cian-missions",
       "url": "https://www.conseil-ia-numerique.fr/le-conseil",
-      "title": "Le Conseil",
-      "title_en": "The Council",
+      "title": "Le Conseil de l'intelligence artificielle et du numérique",
+      "title_en": "The Council for Artificial Intelligence and Digital Affairs",
       "publisher": "Conseil de l'intelligence artificielle et du numérique",
       "type": "primary",
       "language": "fr",
