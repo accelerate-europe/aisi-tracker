@@ -304,7 +304,7 @@ def node_text(node):
 
 
 def test_generated_notes_render_three_paragraphs_and_a_closed_fold_without_citations():
-    record = checked_record(passes=[search_pass(f"2026-11-0{n}") for n in (1, 2, 3)])
+    record = checked_record(passes=[search_pass(f"2026-11-0{n}") for n in (1, 2, 3, 4)])
     record["next_check"] = {"date": "2026-11-16"}
     record["notes"] = summaries.notes_text(record)
     record["citations"] = {"notes": ["must-not-be-cited"]}
@@ -316,13 +316,14 @@ def test_generated_notes_render_three_paragraphs_and_a_closed_fold_without_citat
     assert children[0]["children"][0]["tag"] == "abbr" and children[0]["children"][0]["tip"]  # the label is a term with its tip
     assert [node_text(p).replace("\u00a0", " ") for p in children[:3]] == [
         "Last full check: 16 Oct 2026.",
+        "On 4 Nov 2026 we searched NASK's site and the official journals in Polish and English, for information on head and budget.",
         "On 3 Nov 2026 we searched NASK's site and the official journals in Polish and English, for information on head and budget.",
-        "On 2 Nov 2026 we searched NASK's site and the official journals in Polish and English, for information on head and budget.",
     ]
     fold = children[3]
     assert fold["tag"] == "details" and not fold.get("open")
     assert [node_text(c).replace("\u00a0", " ") for c in fold["children"]] == [
-        "1 earlier search",
+        "2 earlier searches",
+        "On 2 Nov 2026 we searched NASK's site and the official journals in Polish and English, for information on head and budget.",
         "On 1 Nov 2026 we searched NASK's site and the official journals in Polish and English, for information on head and budget.",
     ]
     assert "cites" not in json.dumps(tree["how"])
@@ -332,6 +333,15 @@ def test_generated_notes_render_three_paragraphs_and_a_closed_fold_without_citat
     assert "Last full check: 2026-10-16" in node_text(how_checked_tree(record, show_how=False)["foot"])
     record["check"]["last_checked_basis"] = "recorded_full_check"
     assert "Last full check: 2026-10-16" in node_text(how_checked_tree(record, show_how=False)["foot"])
+
+
+def test_one_earlier_search_shows_instead_of_folding():
+    """A fold hides two searches or more, never one (owner, 17 Dec 2026)."""
+    record = checked_record(passes=[search_pass(f"2026-11-0{n}") for n in (1, 2, 3)])
+    record["notes"] = summaries.notes_text(record)
+    heading, *children = how_checked_tree(record)["how"]["children"]
+    assert [c["tag"] for c in children] == ["p", "p", "p", "p"]
+    assert node_text(children[3]).startswith("On 1\u00a0Nov\u00a02026")
 
 
 @pytest.mark.parametrize("notes", ["", "\n \n", "Last full check: 16 Oct 2026."])
@@ -361,11 +371,17 @@ def test_how_checked_gate_rejects_lost_paragraphs_open_folds_citations_and_dupli
     from scripts.check_page import check_how_we_checked
 
     record = checked_record()
-    record["notes"] = "Last full check: 16 Oct 2026.\n\nSecond.\n\nThird.\n\nFourth."
+    record["notes"] = "Last full check: 16 Oct 2026.\n\nSecond.\n\nThird.\n\nFourth.\n\nFifth."
     data = {"jurisdictions": [record]}
-    html = '<details class="card mini" id="c-xx"><div class="how"><p class="gl">How we checked</p><p><abbr class="g" aria-description="Completed by this date.">Last full check</abbr>: 16 Oct 2026.</p><p>Second.</p><p>Third.</p><details><summary>1 earlier searches</summary><p>Fourth.</p></details></div><div class="foot"></div></details>'
+    html = '<details class="card mini" id="c-xx"><div class="how"><p class="gl">How we checked</p><p><abbr class="g" aria-description="Completed by this date.">Last full check</abbr>: 16 Oct 2026.</p><p>Second.</p><p>Third.</p><details><summary>2 earlier searches</summary><p>Fourth.</p><p>Fifth.</p></details></div><div class="foot"></div></details>'
     assert check_how_we_checked(html, data) == []
-    for before, after in [("<p>Third.</p>", ""), ("<details>", "<details open>"), ("1 earlier", "2 earlier"),
+    # One later search shows with the first three: a fold hides two or more (owner, 17 Dec 2026).
+    record["notes"] = "Last full check: 16 Oct 2026.\n\nSecond.\n\nThird.\n\nFourth."
+    four = html.replace("<details><summary>2 earlier searches</summary><p>Fourth.</p><p>Fifth.</p></details>", "<p>Fourth.</p>")
+    assert check_how_we_checked(four, data) == []
+    assert check_how_we_checked(html.replace("2 earlier searches", "1 earlier search").replace("<p>Fifth.</p>", ""), data)
+    record["notes"] += "\n\nFifth."
+    for before, after in [("<p>Third.</p>", ""), ("<details>", "<details open>"), ("2 earlier", "3 earlier"),
                           ("Fourth.", 'Fourth.<sup class="cites">1</sup>'), ('class="foot">', 'class="foot"><p class="source-after">Last full check: 16 October 2026</p>')]:
         assert check_how_we_checked(html.replace(before, after), data)
 

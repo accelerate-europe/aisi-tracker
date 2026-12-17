@@ -38,4 +38,15 @@ def test_a_page_without_an_institute_counts_against_all_its_functions():
 
 def test_no_gap_no_sentence_and_not_yet_coded_counts_in_neither():
     assert sentences({"a": "mandate", "b": "not_coded"}, {"a": "not_found", "b": "not_found"}, "X") == []
-    assert sentences({"a": "not_found"}, {"a": "not_coded"}, "X") == []
+    assert sentences({"a": "mandate"}, {"a": "not_coded"}, "X") == []
+
+
+def test_a_gap_whose_office_role_is_not_yet_coded_gets_its_own_line():
+    """Every function without a national role is accounted for (owner, 17 Dec 2026, Gemini B 3)."""
+    assert sentences({"a": "not_found"}, {"a": "not_coded"}, "X") == [["The EU AI Office's role is not yet coded for 1 function: ", ["A"]]]
+    national = {"a": "not_found", "b": "not_found", "c": "not_found"}
+    office = {"a": "not_coded", "b": "not_coded", "c": "activity"}
+    assert sentences(national, office) == [
+        ["The EU AI Office has a role in 1 function where no national body is named: ", ["C"]],
+        ["The EU AI Office's role is not yet coded for 2 functions: ", ["A", "B"]],
+    ]

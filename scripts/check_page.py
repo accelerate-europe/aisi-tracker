@@ -4567,6 +4567,7 @@ def check_publications(soup, data: dict, *, expanded: bool = False) -> list[str]
     if not development_heading or development_heading.get_text(strip=True) != "Developments" or not tab or tab.get_text(strip=True) != "News":
         errors.append("News tab must target #news and Developments must carry #developments on its h2")
     rows = section.select("#publication-list > li")
+    open_rows = 5 if len(expected) - 5 >= 2 else len(expected)  # a fold hides two records or more, never one (owner, 17 Dec 2026)
     if len(rows) != len(expected):
         errors.append(f"Publications has {len(rows)} rows, expected {len(expected)}")
     for n, (row, want) in enumerate(zip(rows, expected)):
@@ -4583,10 +4584,10 @@ def check_publications(soup, data: dict, *, expanded: bool = False) -> list[str]
                   None if want["title_en"] else want["language"], None, False)
         if actual != wanted or text.get_text() != link.get_text() or label.get_text() != stamp.get_text() + " " + name.get_text():
             errors.append(f"Publications row {n}: identity, dateline, title, first source or language differs")
-        if row.has_attr("hidden") != (n >= 5 and not expanded) or ("earlier" in row.get("class", [])) != (n >= 5):
-            errors.append(f"Publications row {n}: only the first five may be open before expanding")
+        if row.has_attr("hidden") != (n >= open_rows and not expanded) or ("earlier" in row.get("class", [])) != (n >= open_rows):
+            errors.append(f"Publications row {n}: only the first five may be open before expanding (six when one more would fold)")
     control = section.select_one("#publications-more")
-    count = max(0, len(expected) - 5)
+    count = len(expected) - open_rows
     if not control or control.get("aria-controls") != "publication-list" or control.has_attr("hidden") != (count == 0) or control.get("aria-expanded") != str(expanded).lower():
         errors.append("Publications fold control has the wrong target, visibility or state")
     elif count and (control.get_text(strip=True) != f"Show earlier ({count})" or "30 days" not in tip_of(control)):
@@ -6802,7 +6803,9 @@ def check_publications_browser(browser, base_url: str, data: dict) -> list[str]:
         }""")
         if not styled:
             errors.append(f"News {width}: headings must share Europe's item heading style and content width")
-        if page.locator("#publication-list > li:visible").count() != min(5, len(expected_publications(data))):
+        n_pub = len(expected_publications(data))
+        open_pub = 5 if n_pub - 5 >= 2 else n_pub  # a fold hides two records or more, never one (owner, 17 Dec 2026)
+        if page.locator("#publication-list > li:visible").count() != open_pub:
             errors.append(f"Publications {width}: must show exactly the first five items before its control")
         for anchor, tag in (("news", "DIV"), ("developments", "H2"), ("publications", "H2")):
             hydrated(page, f"{base_url}#{anchor}")
@@ -6821,7 +6824,7 @@ def check_publications_browser(browser, base_url: str, data: dict) -> list[str]:
             if not arrived:
                 errors.append(f"News {width}: #{anchor} does not arrive below the sticky rows with News active")
         more = page.locator("#publications-more")
-        if len(expected_publications(data)) > 5:
+        if n_pub > open_pub:
             more.click()
             if page.locator("#publication-list > li:visible").count() != len(expected_publications(data)) or more.get_attribute("aria-expanded") != "true" or more.inner_text() != f"Show earlier ({len(expected_publications(data)) - 5})":
                 errors.append(f"Publications {width}: expanding does not reveal the whole expected list")
@@ -9518,9 +9521,10 @@ def check_how_we_checked(html: str, data: dict) -> list[str]:
             shown = [" ".join(p.get_text().split()) for p in block.select(":scope > p:not(.gl)")]
             folds = block.select("details")
             folded = [" ".join(p.get_text().split()) for fold in folds for p in fold.select("p")]
-            if shown != expected[:3] or folded != expected[3:]:
+            open_n = 3 if len(expected) - 3 >= 2 else len(expected)  # a fold hides two searches or more, never one (owner, 17 Dec 2026)
+            if shown != expected[:open_n] or folded != expected[open_n:]:
                 errors.append(f"{j['id']}: How we checked paragraphs differ from notes or the three-paragraph limit")
-            hidden = max(0, len(expected) - 3)
+            hidden = len(expected) - open_n
             if len(folds) != bool(hidden) or any(fold.has_attr("open") for fold in folds):
                 errors.append(f"{j['id']}: How we checked needs one closed fold only for extra paragraphs")
             elif hidden:
