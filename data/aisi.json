@@ -9239,7 +9239,7 @@
               "pt-anacom-art77-authorities",
               "pt-rcm-2-2026-ai-agenda"
             ],
-            "note": "ANACOM says it also takes on the cross-cutting coordination of the other designated national bodies, and Resolution 2/2026 of the Council of Ministers lists the definition of the competent authorities and of the coordination model as an action of its AI plan.",
+            "note": "ANACOM says it also takes on the cross-cutting coordination of the other national bodies designated under Article 77 of the AI Act, and Resolution 2/2026 of the Council of Ministers lists the definition of the competent authorities and of the coordination model as an action of its AI plan.",
             "searched": "Council of Ministers Resolution 2/2026 and the government's announcements on ANACOM; searches for an act designating the AI Act's competent authorities, including a notifying authority, of which none was found."
           },
           {
@@ -10005,11 +10005,12 @@
                 "body_id": "related_bodies-e961f3b9eef9537db5b2d9854ac44805",
                 "name": "Commission nationale pour la protection des données (CNPD)",
                 "name_en": "National Commission for Data Protection (CNPD)",
-                "basis": "mandate"
+                "basis": "both"
               }
             ],
             "source_ids": [
-              "lu-cnpd-sandkescht"
+              "lu-cnpd-sandkescht",
+              "lu-ai-strategy-2025"
             ]
           }
         ]
@@ -10205,7 +10206,7 @@
           "code": "regulatory_support",
           "basis": "mandate",
           "body_id": "related_bodies-2a370f5ee5335a2aa31850984ddfa244",
-          "text": "Law 5321/2026 tasks it with supporting the data protection authority and the market-surveillance authorities named in Article 3(2) of the law.",
+          "text": "Law 5321/2026 tasks it with supporting the data protection authority and the market-surveillance authorities of Article 3(2) of the law.",
           "source_ids": [
             "gr-law5321-2026-authorities"
           ]
@@ -12404,7 +12405,7 @@
           {
             "code": "standards_guidance",
             "bodies": [],
-            "searched": "ANCOM's page on the government memorandum of 12 March 2026, which lists guidance and support to economic operators among the tasks of the market surveillance authorities, and ANCOM's release of 24 July 2026, which says the national act being drafted will set those authorities' tasks; ASRO, a private standards association whose AI committee drafts standards, with no government task found; the national AI strategy 2024 to 2027; searches for national AI guidance, of which none addressed to AI developers or deployers was found.",
+            "searched": "ANCOM's page on the government memorandum of 12 March 2026, which lists guidance and support to economic operators among the tasks of the market surveillance authorities, and ANCOM's release of 24 July 2026, which says the national act being drafted will set those authorities' tasks; ASRO, a private standards association whose AI committee drafts standards, with no government task found; the national AI strategy 2024 to 2027; searches for national AI guidance, which found none giving guidance content to AI developers or deployers.",
             "source_ids": []
           },
           {
@@ -12453,7 +12454,7 @@
             "source_ids": [
               "ro-memorandum-ai-act-authorities-2026"
             ],
-            "note": "The government memorandum proposes market surveillance authorities and leaves their designation to the national law being drafted."
+            "note": "The government memorandum proposes the communications regulator ANCOM, the Financial Supervisory Authority with the National Bank, the data protection authority and the authorities in its annex as market surveillance authorities and leaves their designation to the national law being drafted."
           },
           {
             "code": "certification",
@@ -13762,13 +13763,6 @@
                 "basis": "mandate"
               },
               {
-                "id": "bodies-5b126b67182840089b35cabe35f8ec20",
-                "name": "Viedās administrācijas un reģionālās attīstības ministrija",
-                "name_en": "Ministry of Smart Administration and Regional Development",
-                "short": "VARAM",
-                "basis": "mandate"
-              },
-              {
                 "id": "bodies-33341dfafdf945088176cee776ba21c9",
                 "body_id": "related_bodies-dfe423ca3f655331836f4c5ef5c43a20",
                 "name": "Artificial Intelligence Centre (MIC)",
@@ -13778,10 +13772,9 @@
             "source_ids": [
               "lv-likumi-ai-centre",
               "lv-cabinet-ai-authorities-2025",
-              "lv-varam-ai-act-page",
               "lv-knab-campaign-ai-2026"
             ],
-            "searched": "The Cabinet decision of 25 February 2025, which makes the Consumer Rights Protection Centre the single point of contact for the AI Act, with no support or coordination task towards other authorities; searches for other support to AI regulators."
+            "searched": "VARAM's page, which calls the ministry the institution nationally responsible for implementing the regulation and reports that it notified the authority protecting fundamental rights, with no support or coordination task towards other regulators; the Cabinet decision of 25 February 2025, which makes the Consumer Rights Protection Centre the single point of contact for the AI Act, with no support or coordination task towards other authorities; searches for other support to AI regulators."
           },
           {
             "code": "risk_monitoring",
@@ -96175,8 +96168,8 @@
           ]
         },
         {
-          "text": "Η Α.Π.Δ.Π.Χ. είναι αρμόδια για την υποβολή εκθέσεων βάσει του Κανονισμού για την ΤΝ, εφόσον οι αρχές εποπτείας της αγοράς της παρ. 2 του άρθρου 3 δεν υποβάλλουν απευθείας εκθέσεις.",
-          "gloss": "The HDPA is responsible for submitting reports under the AI Regulation where the market surveillance authorities of Article 3(2) do not submit reports directly.",
+          "text": "Εφόσον η καταγγελία αφορά σε αρμοδιότητα άλλης αρχής εποπτείας της αγοράς της παρ. 2 του άρθρου 3, η Α.Π.Δ.Π.Χ. διαβιβάζει την καταγγελία στην αρμόδια αρχή και ενημερώνει τον καταγγέλλοντα για τη διαβίβαση αυτή.",
+          "gloss": "Where the complaint concerns the competence of another market surveillance authority of Article 3(2), the HDPA forwards the complaint to the competent authority and informs the complainant of the forwarding.",
           "anchors": [
             {
               "kind": "definition",
@@ -96205,15 +96198,8 @@
           ]
         },
         {
-          "text": "Εφόσον η καταγγελία αφορά σε αρμοδιότητα άλλης αρχής εποπτείας της αγοράς της παρ. 2 του άρθρου 3, η Α.Π.Δ.Π.Χ. διαβιβάζει την καταγγελία στην αρμόδια αρχή και ενημερώνει τον καταγγέλλοντα για τη διαβίβαση αυτή.",
-          "gloss": "Where the complaint concerns the competence of another market surveillance authority of Article 3(2), the HDPA forwards the complaint to the competent authority and informs the complainant of the forwarding.",
-          "anchors": [
-            {
-              "kind": "definition",
-              "text": "Η Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα (εφεξής: Α.Π.Δ.Π.Χ.)",
-              "gloss": "The Hellenic Data Protection Authority (the HDPA)"
-            }
-          ],
+          "text": "β) παρέχει συμβουλευτική και τεχνική υποστήριξη στην Α.Π.Δ.Π.Χ. ως προς τον συντονισμό της συνεργασίας μεταξύ των αρχών εποπτείας της αγοράς της παρ. 2 του άρθρου 3",
+          "gloss": "(b) [the Centre] gives the HDPA advisory and technical support on the coordination of cooperation between the market surveillance authorities of Article 3(2)",
           "accessed": "2026-12-17",
           "supports": [
             [
@@ -96232,6 +96218,13 @@
               },
               "name"
             ]
+          ],
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "Η Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα (εφεξής: Α.Π.Δ.Π.Χ.)",
+              "gloss": "The Hellenic Data Protection Authority (the HDPA)"
+            }
           ]
         }
       ],
@@ -162662,6 +162655,29 @@
               "name"
             ]
           ]
+        },
+        {
+          "text": "En mai 2024, la Commission nationale pour la protection des données (CNPD) du Luxembourg a lancé un bac à sable réglementaire axé sur la protection des données en relation avec l’IA.",
+          "gloss": "In May 2024 Luxembourg's National Commission for Data Protection (CNPD) launched a regulatory sandbox focused on data protection in relation to AI.",
+          "accessed": "2026-12-17",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-5bf6f021981f45f7a054ccda4d37752a"
+              },
+              "name"
+            ]
+          ]
         }
       ],
       "snapshot": {
@@ -163244,29 +163260,6 @@
       "origin": "LV",
       "accessed": "2026-12-16",
       "excerpts": [
-        {
-          "text": "Viedās administrācijas un reģionālās attīstības ministrija (VARAM) kā nacionāli atbildīgā iestāde par regulas ieviešanu",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "LV"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_support"
-              },
-              "bodies",
-              {
-                "id": "bodies-5b126b67182840089b35cabe35f8ec20"
-              },
-              "name"
-            ]
-          ],
-          "accessed": "2026-12-16",
-          "gloss": "The Ministry of Smart Administration and Regional Development (VARAM), as the institution nationally responsible for implementing the regulation"
-        },
         {
           "text": "precizēts, ka MIDD šo funkciju vairs nepilda, nav iesaistāms MI akta piemērošanā un tam nav tiesiska pamata veikt tirgus uzraudzības iestādes pienākumus.",
           "supports": [
@@ -165064,7 +165057,7 @@
             ]
           ],
           "accessed": "2026-12-17",
-          "gloss": "a) the Bank of Lithuania – for the high-risk AI systems listed in point 5(b) and (c) of Annex III of Regulation (EU) 2024/1689 when used by financial market participants",
+          "gloss": "a) the Bank of Lithuania – for the high-risk AI systems listed in point 5(b) and (c) of Annex III of Regulation (EU) 2024/1689 when used by financial market participants,",
           "anchors": [
             {
               "kind": "provision",
@@ -166010,6 +166003,45 @@
               "name"
             ]
           ]
+        },
+        {
+          "text": "kai jos naudojamos finansų rinkos dalyvių, kuriuos Lietuvos bankas prižiūri pagal jo veiklą reglamentuojančiuose teisės aktuose nustatytą kompetenciją, finansinėms ir draudimo paslaugoms teikti",
+          "gloss": "when used by financial market participants that the Bank of Lithuania supervises within the competence set by the laws governing its activity, to provide financial and insurance services",
+          "accessed": "2026-12-17",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-fb0ed015cb194c1d83d5c2a7e92df497"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-500d3ffc3d0d40cb9f01c1ba8d8bb086"
+              },
+              "name"
+            ]
+          ]
         }
       ],
       "snapshot": {
@@ -166650,6 +166682,18 @@
                 "id": "related_bodies-b464dd1e1850581787b25c4dcc15162c"
               },
               "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
             ]
           ],
           "anchors": [
@@ -166675,6 +166719,18 @@
                 "id": "related_bodies-e4aedc56b2195fbaac83fa27f0837454"
               },
               "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
             ]
           ],
           "anchors": [
@@ -166683,6 +166739,44 @@
               "text": "Având în vedere cele prezentate, propunem:",
               "gloss": "In view of the above, we propose:"
             }
+          ]
+        },
+        {
+          "text": "desemnarea Autorității Naționale pentru Administrare și Reglementare în Comunicații ca autoritate de supraveghere a pieței și punct unic de contact pentru Regulamentul privind AI.",
+          "gloss": "the designation of the National Authority for Management and Regulation in Communications as market surveillance authority and single point of contact for the AI Regulation",
+          "accessed": "2026-12-17",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ]
+          ]
+        },
+        {
+          "text": "desemnarea autorităților din Anexa la prezentul Memorandum ca autorități de supraveghere a pieței pentru sistemele de AI cu grad ridicat de risc aflate în legătură cu produsele",
+          "gloss": "the designation of the authorities in the Annex to this Memorandum as market surveillance authorities for high-risk AI systems related to the products",
+          "accessed": "2026-12-17",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ]
           ]
         }
       ]
