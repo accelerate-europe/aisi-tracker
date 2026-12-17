@@ -8979,7 +8979,7 @@
           {
             "code": "regulatory_support",
             "bodies": [],
-            "searched": "The Digital Society Programme 2027 to 2030, a plan under which transposition of the AI Act is to start, published with the 2027 budget bill and assigning no operative role at the date of this record; the ministry's agreement with TTJA, seen only on an unofficial copy; searches for an AI Act notifying authority, of which no designation was found.",
+            "searched": "The Digital Society Programme 2027 to 2030, a plan under which transposition of the AI Act is to start, published with the 2027 budget bill and assigning no operative role at the date of this record; the ministry's agreement with TTJA, seen only on an unofficial copy; the ministry's AI test environment page, whose regulatory support goes to the organisations taking part, with cooperation with the supervisory authorities among its services; searches for an AI Act notifying authority, of which no designation was found.",
             "source_ids": []
           },
           {
@@ -9974,13 +9974,23 @@
                 "name": "Commissariat du Gouvernement à la souveraineté des données",
                 "name_en": "Office of the Government Commissioner for Data Sovereignty",
                 "basis": "mandate"
+              },
+              {
+                "id": "bodies-1dfad97945c242a9b9d9837233b5b7cb",
+                "name": "Commission Nationale d'Éthique",
+                "name_en": "National Ethics Commission",
+                "short": "C.N.E.",
+                "basis": "activity",
+                "note": "Its statute makes it a consultative body of the Government that draws up opinions and recommendations on political and legislative measures."
               }
             ],
             "source_ids": [
               "lu-cgsd-law-2025",
-              "lu-bill8476-conseil-etat-avis-2026"
+              "lu-bill8476-conseil-etat-avis-2026",
+              "lu-cne-ai-opinion-2024",
+              "lu-cne-statute"
             ],
-            "searched": "The Ministry of Finance's release of 16 January 2026 on its Advisory Board on AI in Finance, which says the board will advise the Minister of Finance on AI in financial services; the National Ethics Commission's 2024 opinion on AI, whose recommendations name no addressee in government; searches for other national AI policy advice."
+            "searched": "The Ministry of Finance's release of 16 January 2026 on its Advisory Board on AI in Finance, which says the board will advise the Minister of Finance on AI in financial services; searches for other national AI policy advice."
           },
           {
             "code": "incident_response",
@@ -12424,8 +12434,8 @@
           {
             "code": "regulatory_enforcement",
             "bodies": [],
-            "note": "ANCOM says a government memorandum proposed it as national market surveillance authority and single point of contact for the AI Act, and that the authorities can verify and sanction breaches only once the national implementing law, still being drafted, enters into force.",
-            "searched": "The government memorandum of 12 March 2026 and ANCOM's pages on it, under which the Financial Supervisory Authority, the National Bank and the data protection authority are designated market surveillance authorities for high-risk AI systems in their fields, named under incident response, and which also refer to the authorities designated for sectors regulated by Union acts, such as the consumer protection authority and the Labour Inspectorate, without naming their AI Act tasks; bill B597/2026; searches for an AI Act implementing law, of which no draft was found published.",
+            "note": "ANCOM says the authorities can verify and sanction breaches only once the national implementing law, still being drafted, enters into force.",
+            "searched": "The government memorandum of 12 March 2026, which designates ANCOM, the Financial Supervisory Authority, the National Bank, the data protection authority and the authorities in its Annex as market surveillance authorities, named under incident response; ANCOM's pages on it; bill B597/2026; searches for an AI Act implementing law, of which no draft was found published.",
             "source_ids": [
               "ro-ancom-ai-implementation-2026"
             ]
@@ -12490,11 +12500,48 @@
                 "name": "Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal",
                 "name_en": "National Supervisory Authority for Personal Data Processing",
                 "basis": "mandate"
+              },
+              {
+                "id": "bodies-4fa2e7dc7ef24d3e9b8f6d7e5782c7ed",
+                "body_id": "related_bodies-fd0ceba52edc5398bd88a11e86d08191",
+                "name": "ANCOM",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-42acc3483b8d4f70a0255a4c14cf3d28",
+                "name": "Inspecția Muncii",
+                "name_en": "Labour Inspection",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-d3f956aa1e774c90beeedbe81fcdf309",
+                "name": "Autoritatea Națională pentru Protecția Consumatorilor",
+                "name_en": "National Authority for Consumer Protection",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-0c2c2afdbbc64e128ed5579733caf8c8",
+                "name": "Autoritatea Navală Română",
+                "name_en": "Romanian Naval Authority",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-5fba7c9412034cb0ac0cf545c0abef8c",
+                "name": "Inspecția de Stat pentru Controlul Cazanelor, Recipientelor sub Presiune și Instalațiilor de Ridicat",
+                "name_en": "State Inspection for the Control of Boilers, Pressure Vessels and Lifting Installations",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-d7de67e550f54f289703da635745c9c4",
+                "name": "Agenția Națională a Medicamentului și a Dispozitivelor Medicale din România",
+                "name_en": "National Agency for Medicines and Medical Devices of Romania",
+                "basis": "mandate"
               }
             ],
-            "searched": "ANCOM's pages on the government memorandum of 12 March 2026, under which ANCOM was proposed for the role; bill B597/2026; the national AI strategy 2024 to 2027; searches for national AI incident reporting.",
+            "searched": "The government memorandum of 12 March 2026 and ANCOM's pages on it; bill B597/2026; the national AI strategy 2024 to 2027; searches for national AI incident reporting.",
             "source_ids": [
-              "ro-ancom-ai-implementation-2026"
+              "ro-ancom-ai-implementation-2026",
+              "ro-memorandum-ai-act-authorities-2026"
             ],
             "note": "ANCOM says the authorities can verify and sanction breaches only once the national implementing law, still being drafted, enters into force."
           },
@@ -95583,18 +95630,6 @@
               {
                 "id": "RO"
               },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_enforcement"
-              },
-              "note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "RO"
-              },
               "related_bodies",
               {
                 "id": "related_bodies-e807d1407eee5c629ed36715ef6c83fb"
@@ -167156,6 +167191,403 @@
               "kind": "heading",
               "text": "8.1 Kirjelda oma tehisintellektisüsteem",
               "gloss": "8.1 Describe your AI system"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ro-memorandum-ai-act-authorities-2026",
+      "url": "https://www.ancom.ro/wp-content/uploads/2026/07/MEMO-Ai-Act_2026.03.12.pdf",
+      "title": "Memorandum cu tema: Desemnarea autorităților naționale competente și stabilirea punctului național unic de contact în ceea ce privește aplicarea dispozițiilor Regulamentului (UE) 2024/1689",
+      "title_en": "Memorandum: designation of the national competent authorities and of the national single point of contact for applying Regulation (EU) 2024/1689",
+      "publisher": "Guvernul României",
+      "type": "primary",
+      "language": "ro",
+      "origin": "RO",
+      "access_note": "Saved as the rendered text of the PDF: the site's certificate chain fails this host's TLS check.",
+      "accessed": "2026-12-17",
+      "snapshot": {
+        "retrieved": "2026-12-17T09:16:37Z",
+        "sha256": "ef1df921102f5026baaf7631c232a2c3377c408768cd209ba98d19feae0d17a5",
+        "text_sha256": "e6064b5e86b707723999e856a4ff4a261a4d94a7cc5793214a300568f4a6cad5",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "desemnarea Autorității Naționale pentru Administrare și Reglementare în Comunicații ca autoritate de supraveghere a pieței și punct unic de contact pentru Regulamentul privind AI .",
+          "gloss": "the designation of the National Authority for Management and Regulation in Communications as market surveillance authority and single point of contact for the AI Regulation.",
+          "accessed": "2026-12-17",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-4fa2e7dc7ef24d3e9b8f6d7e5782c7ed"
+              },
+              "name"
+            ]
+          ],
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "Având în vedere cele prezentate, propunem:",
+              "gloss": "In view of the above, we propose:"
+            }
+          ]
+        },
+        {
+          "text": "desemnarea autorităților din Anexa la prezentul Memorandum ca autorități de supraveghere a pieței pentru sistemele de AI cu grad ridicat de risc aflate în legătură cu produsele care fac obiectul de reglementare al actelor normative unionale",
+          "gloss": "the designation of the authorities in the Annex to this Memorandum as market surveillance authorities for high-risk AI systems related to products regulated by the Union acts",
+          "accessed": "2026-12-17",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-42acc3483b8d4f70a0255a4c14cf3d28"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-d3f956aa1e774c90beeedbe81fcdf309"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-0c2c2afdbbc64e128ed5579733caf8c8"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-5fba7c9412034cb0ac0cf545c0abef8c"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-d7de67e550f54f289703da635745c9c4"
+              },
+              "name"
+            ]
+          ],
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "Având în vedere cele prezentate, propunem:",
+              "gloss": "In view of the above, we propose:"
+            }
+          ]
+        },
+        {
+          "text": "Autorități de supraveghere a pieței potrivit secțiunii A din Anexa I la Regulamentul privind AI: - Inspecția Muncii - Autoritatea Națională pentru Protecția Consumatorilor - Autoritatea Navală Română",
+          "gloss": "Market surveillance authorities under Section A of Annex I to the AI Regulation: the Labour Inspection; the National Authority for Consumer Protection; the Romanian Naval Authority",
+          "accessed": "2026-12-17",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-42acc3483b8d4f70a0255a4c14cf3d28"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-d3f956aa1e774c90beeedbe81fcdf309"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-0c2c2afdbbc64e128ed5579733caf8c8"
+              },
+              "name"
+            ]
+          ],
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "Anexă",
+              "gloss": "Annex"
+            }
+          ]
+        },
+        {
+          "text": "- Inspecția de Stat pentru Controlul Cazanelor, Recipientelor sub Presiune și Instalațiilor de Ridicat - Autoritatea Națională pentru Administrare și Reglementare în Comunicații - Agenția Națională a Medicamentului și a Dispozitivelor Medicale din România",
+          "gloss": "the State Inspection for the Control of Boilers, Pressure Vessels and Lifting Installations; the National Authority for Management and Regulation in Communications; the National Agency for Medicines and Medical Devices of Romania",
+          "accessed": "2026-12-17",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-5fba7c9412034cb0ac0cf545c0abef8c"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-d7de67e550f54f289703da635745c9c4"
+              },
+              "name"
+            ]
+          ],
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "Autorități de supraveghere a pieței potrivit secțiunii A din Anexa I la Regulamentul privind AI:",
+              "gloss": "Market surveillance authorities under Section A of Annex I to the AI Regulation:"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lu-cne-ai-opinion-2024",
+      "url": "https://cne.public.lu/dam-assets/fr/publications/avis/avis-ia.pdf",
+      "title": "L'Éthique face à l'intelligence artificielle",
+      "title_en": "Ethics in the face of artificial intelligence",
+      "publisher": "Commission Nationale d'Éthique",
+      "type": "primary",
+      "published": "2024-03",
+      "language": "fr",
+      "origin": "LU",
+      "accessed": "2026-12-17",
+      "snapshot": {
+        "retrieved": "2026-12-17T09:16:25Z",
+        "sha256": "8d0142a06b3cd22510570806b41822e1ed887786b64bbcd7047795f4e77eb3b7",
+        "text_sha256": "abe740d5bf240e9bd82af795f8383202bc231fd77c5a3025841990227f982c94",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "elle préconise néanmoins que des freins éthiques soient intégrés dans les processus de conception des systèmes algorithmiques à la base de l’intelligence artificielle (ethics by design).",
+          "gloss": "it nevertheless recommends that ethical brakes be built into the design processes of the algorithmic systems on which artificial intelligence rests (ethics by design).",
+          "accessed": "2026-12-17",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-1dfad97945c242a9b9d9837233b5b7cb"
+              },
+              "name"
+            ]
+          ],
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "Publié par la Commission Nationale d’Éthique (C.N.E.)",
+              "gloss": "Published by the National Ethics Commission (C.N.E.)"
+            }
+          ]
+        },
+        {
+          "text": "Finalement, la C.N.E. se prononce en faveur d’un développement responsable de l’intelligence artificielle, de donner le temps à la recherche en matière d’intelligence artificielle d’avancer, aux citoyens de se former et à la société de se préparer aux changements à venir.",
+          "gloss": "Finally, the C.N.E. comes out in favour of a responsible development of artificial intelligence, of giving research on artificial intelligence time to advance, citizens time to train and society time to prepare for the changes to come.",
+          "accessed": "2026-12-17",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-1dfad97945c242a9b9d9837233b5b7cb"
+              },
+              "name"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lu-cne-statute",
+      "url": "https://cne.public.lu/fr/commission/statut.html",
+      "title": "Statut",
+      "title_en": "Statute",
+      "publisher": "Commission Nationale d'Éthique",
+      "type": "primary",
+      "language": "fr",
+      "origin": "LU",
+      "accessed": "2026-12-17",
+      "snapshot": {
+        "retrieved": "2026-12-17T09:26:57Z",
+        "sha256": "335a84c448d2ab17be5579a23eb848ae61fada2f5931918c1386ef677e37adcb",
+        "text_sha256": "438f3812c6cb01505944f55d0a9fc4084b57a661d328a6eb7a7b4275a05248a0",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "La Commission nationale d’éthique est un organe consultatif du Gouvernement chargé d'étudier, soit de sa propre initiative, soit à la demande du Gouvernement, les questions éthiques, sociales, scientifiques et médicales",
+          "gloss": "The National Ethics Commission is a consultative body of the Government tasked with studying, on its own initiative or at the Government's request, ethical, social, scientific and medical questions",
+          "accessed": "2026-12-17",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-1dfad97945c242a9b9d9837233b5b7cb"
+              },
+              "note"
+            ]
+          ]
+        },
+        {
+          "text": "Élaboration d’avis et de recommandations sur les mesures politiques et législatives ;",
+          "gloss": "Drawing up opinions and recommendations on political and legislative measures;",
+          "accessed": "2026-12-17",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-1dfad97945c242a9b9d9837233b5b7cb"
+              },
+              "note"
+            ]
+          ],
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "Ses tâches comprennent notamment :",
+              "gloss": "Its tasks include in particular:"
             }
           ]
         }
