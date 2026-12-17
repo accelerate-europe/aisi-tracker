@@ -11682,14 +11682,9 @@
                 "name_en": "AI Market Surveillance Authority (AI Office), Ministry of Science and Technology",
                 "short": "AI Office",
                 "basis": "activity"
-              },
-              {
-                "id": "bodies-2be84c0644374485b594d14dce074b42",
-                "name": "Tudományos és Technológiai Minisztérium, MI Szabályozási Főosztály",
-                "name_en": "AI Regulation Department, Ministry of Science and Technology",
-                "basis": "mandate"
               }
             ],
+            "note": "The ministry's AI Regulation Department contributes to preparing the government's guidance materials on AI regulation for businesses, public institutions, developers and users.",
             "source_ids": [
               "hu-mihivatal-rolunk",
               "hu-ttm-szmsz-2026",
@@ -68780,6 +68775,36 @@
               "kind": "provision",
               "text": "8. § (1) A Magyar Mesterséges Intelligencia Tanács (a továbbiakban: Tanács) testületként működő, ügydöntő jogkörrel nem rendelkező szerv, amely",
               "gloss": "Section 8 (1) The Hungarian Artificial Intelligence Council (the Council) is a collegial body without decision-making powers, which"
+            }
+          ]
+        },
+        {
+          "text": "a Magyar Nemzeti Bankról szóló 2013. évi CXXXIX. törvény 39. §-ában felsorolt jogszabályok hatálya alá tartozó szervezetek által forgalomba hozott, üzembe helyezett vagy használt nagy kockázatú MI-rendszerek felügyeletére,",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "HU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-8d28539a2e2641b7a00cc09082b987a3"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "[does not extend to the supervision of] high-risk AI systems placed on the market, put into service or used by organisations subject to the laws listed in section 39 of Act CXXXIX of 2013 on the Magyar Nemzeti Bank,",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "Az MI piacfelügyeleti hatóság piacfelügyeleti tevékenysége nem terjed ki az (EU) 2024/1689 európai parlamenti és tanácsi rendelet 74. cikk (6) bekezdésében foglaltak szerinti,",
+              "gloss": "The AI market surveillance authority's market surveillance does not extend, under Article 74(6) of Regulation (EU) 2024/1689,"
             }
           ]
         }
@@ -162757,11 +162782,7 @@
               {
                 "code": "standards_guidance"
               },
-              "bodies",
-              {
-                "id": "bodies-2be84c0644374485b594d14dce074b42"
-              },
-              "name"
+              "note"
             ]
           ],
           "accessed": "2026-12-17",
