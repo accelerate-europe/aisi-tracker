@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import json
 import os
@@ -176,7 +177,10 @@ def normalise_method(meta: dict, requested_role: str | None = None) -> dict:
     """Classify the copy URL without losing the cache's first requester role."""
     urls = [meta.get("final_url", ""), meta.get("url", meta.get("requested_url", ""))]
     role = requested_role or meta.get("method", "live")
-    if any(urlsplit(url).hostname == "r.jina.ai" for url in urls):
+    # A browser-saved copy seeded into the cache is still that copy when a later run reads it as live.
+    if meta.get("method") == "browser":
+        role = "browser"
+    elif any(urlsplit(url).hostname == "r.jina.ai" for url in urls):
         role = "render"
     elif any(archive_snapshot(url) for url in urls):
         role = role if role in {"archive_raw", "archive_lookup"} else "archive"
@@ -620,6 +624,8 @@ def save_snapshot(
     }
     if meta.get("cache_method"):
         manifest["cache_method"] = meta["cache_method"]
+    if meta.get("note"):
+        manifest["note"] = meta["note"]
     manifest_path = directory / sid / "manifest.json"
     old = (
         json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -1036,6 +1042,76 @@ def apply_result(source: dict, result: dict) -> None:
         source["archive_url"] = result["proposed_archive_url"]
 
 
+BROWSER_COLUMNS = ("filename", "url", "saved_utc", "final_url", "content_type", "bytes", "sha256")
+
+
+def browser_time(value: str) -> str:
+    """The manifest's save time; a time the browser's download list gave to the minute is stored at its first second."""
+    return re.sub(r"T(\d{2}:\d{2})(Z|[+-]\d{2}:\d{2})$", r"T\1:00\2", value)
+
+
+def import_browser(
+    manifest: Path, sources: list[dict], directory: Path, only: set[str] | None = None
+) -> list[dict]:
+    """Store copies a person saved from a browser, listed in a tab-separated manifest; never fetches.
+
+    Each row is matched to the one source with its URL, and its file must have the recorded size and SHA-256.
+    Other columns are ignored. With `only`, rows of other sources are skipped after matching against all sources.
+    """
+    with manifest.open(encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle, delimiter="\t"))
+    missing = [column for column in BROWSER_COLUMNS if rows and column not in rows[0]]
+    if missing:
+        raise ValueError(f"browser manifest lacks columns: {missing}")
+    folder = manifest.parent.resolve()
+    results = []
+    for row in rows:
+        matched = [s for s in sources if row["url"] in {s["url"], s.get("archive_url")}]
+        result = {"file": row["filename"], "url": row["url"]}
+        if len(matched) != 1:
+            results.append({**result, "status": "failed", "reason": "no_source" if not matched else "several_sources"})
+            continue
+        source = matched[0]
+        if only is not None and source["id"] not in only:
+            continue
+        result["source_id"] = source["id"]
+        path = folder / row["filename"]
+        if Path(row["filename"]).name != row["filename"] or path.is_symlink() or not path.is_file():
+            results.append({**result, "status": "failed", "reason": "missing_file"})
+            continue
+        body = path.read_bytes()
+        mime = row["content_type"]
+        problem = None
+        if hashlib.sha256(body).hexdigest() != row["sha256"] or str(len(body)) != row["bytes"].strip():
+            problem = "checksum_mismatch"
+        elif not body:
+            problem = "empty_response"
+        elif missing_pdf_eof(body):
+            problem = "incomplete_pdf"
+        else:
+            try:
+                text, title = extract_text(body, mime)
+            except ValueError:
+                text, title = "", ""
+            problem = content_problem(body, text, title, row["final_url"] or row["url"], mime)
+            if problem == "no_extractable_text" and body.startswith(b"%PDF-"):
+                problem = None
+        if problem:
+            results.append({**result, "status": "failed", "reason": problem})
+            continue
+        meta = {
+            "url": row["url"],
+            "final_url": row["final_url"] or row["url"],
+            "method": "browser",
+            "retrieved": browser_time(row["saved_utc"]),
+            "content_type": mime,
+            "note": row.get("note", ""),
+        }
+        snapshot, _ = save_snapshot(source, meta, body, directory)
+        results.append({**result, "status": "saved", "snapshot": snapshot, "method": "browser"})
+    return results
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=ROOT / "data/aisi.json")
@@ -1070,6 +1146,13 @@ def main() -> None:
         help="when the live request gives no valid copy, render the page in headless Chromium (shared browser lock) "
         "and prefer a valid render to an archive capture; renders are kept in CACHE/headless",
     )
+    parser.add_argument(
+        "--import-browser",
+        type=Path,
+        metavar="MANIFEST",
+        help="store copies saved from a browser, listed in a tab-separated manifest beside them "
+        "(filename, url, saved_utc, final_url, content_type, bytes, sha256, note); never fetches",
+    )
     parser.add_argument("--headless-timeout", type=float, default=60, help="seconds per headless page or download")
     parser.add_argument("--only", action="append", metavar="SOURCE_ID", help="process only these sources (repeatable)")
     parser.add_argument("--workers", type=int, default=4)
@@ -1101,6 +1184,25 @@ def main() -> None:
                 key = "rehashed_without_text"
             counts[key] = counts.get(key, 0) + 1
         print(json.dumps(counts, sort_keys=True))
+        return
+    if args.import_browser:
+        results = import_browser(
+            args.import_browser, data["sources"], args.directory, set(args.only) if args.only else None
+        )
+        if args.apply:
+            by_id = {source["id"]: source for source in data["sources"]}
+            for result in results:
+                if result.get("snapshot"):
+                    by_id[result["source_id"]]["snapshot"] = result["snapshot"]
+            atomic_json(args.data, data)
+        atomic_json(args.report, {"partial": False, "sources": results})
+        for result in results:
+            print(
+                f"{result['file']}: {result['status']}"
+                + (f" {result['source_id']}" if result.get("source_id") else "")
+                + (f" ({result['reason']})" if result.get("reason") else ""),
+                flush=True,
+            )
         return
     if args.headless and args.offline:
         parser.error("--headless renders pages, so it cannot run --offline")

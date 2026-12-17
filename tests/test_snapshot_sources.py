@@ -1802,3 +1802,83 @@ def test_real_short_page_stays_live(source, tmp_path, identity):
     result = run(source, fetcher, tmp_path)
     assert result["method"] == "live"
     assert result["evidence_url"] == source["url"]
+
+
+def browser_manifest(folder, rows):
+    folder.mkdir(parents=True, exist_ok=True)
+    header = "filename\turl\tsaved_utc\tfinal_url\tstatus\tcontent_type\tbytes\tsha256\tnote\n"
+    lines = []
+    for name, url, saved, body, digest in rows:
+        (folder / name).write_bytes(body)
+        digest = digest or hashlib.sha256(body).hexdigest()
+        lines.append(f"{name}\t{url}\t{saved}\t{url}\t200\ttext/html\t{len(body)}\t{digest}\tSave As copy\n")
+    path = folder / "manifest.tsv"
+    path.write_text(header + "".join(lines), encoding="utf-8")
+    return path
+
+
+BROWSER_PAGE = (
+    "<html><head><title>Institute annual report</title></head><body><p>"
+    "Our institute published its first safety evaluation.</p></body></html>"
+).encode()
+
+
+def test_browser_copy_is_stored_with_its_route_time_and_note(source, tmp_path):
+    manifest = browser_manifest(tmp_path / "inbox", [
+        ("a.html", source["url"], "2026-12-17T07:59Z", BROWSER_PAGE, None),
+        ("b.html", "https://example.gov/unknown", "2026-12-17T08:00:19.492Z", BROWSER_PAGE, None),
+        ("c.html", source["url"], "2026-12-17T08:01:00Z", BROWSER_PAGE + b" ", "0" * 64),
+    ])
+    directory = tmp_path / "private"
+    results = snap.import_browser(manifest, [source], directory)
+    assert [r["status"] for r in results] == ["saved", "failed", "failed"]
+    assert [r.get("reason") for r in results[1:]] == ["no_source", "checksum_mismatch"]
+    snapshot = results[0]["snapshot"]
+    assert snapshot["retrieved"] == "2026-12-17T07:59:00Z"
+    assert snapshot["sha256"] == hashlib.sha256(BROWSER_PAGE).hexdigest()
+    rows = json.loads((directory / source["id"] / "manifest.json").read_text())
+    assert len(rows) == 1
+    assert rows[0]["method"] == "browser"
+    assert rows[0]["requested_url"] == source["url"]
+    assert rows[0]["note"] == "Save As copy"
+    assert (directory / rows[0]["path"]).read_bytes() == BROWSER_PAGE
+    # Read back through the cache as a live response, the copy keeps its route.
+    assert snap.normalise_method({"url": source["url"], "method": "browser"}, "live")["method"] == "browser"
+
+
+def test_browser_rows_refused_without_stopping_the_batch(source, tmp_path):
+    other = {**source, "id": "test-other", "url": "https://example.gov/other"}
+    twin = {**source, "id": "test-twin"}
+    inbox = tmp_path / "inbox"
+    manifest = browser_manifest(inbox, [
+        ("a.html", source["url"], "2026-12-17T08:00:00Z", BROWSER_PAGE, None),
+        ("b.html", other["url"], "2026-12-17T08:00:00Z", BROWSER_PAGE, None),
+        ("c.html", other["url"], "2026-12-17T08:00:00Z", BROWSER_PAGE, None),
+    ])
+    outside = tmp_path / "outside.html"
+    outside.write_bytes(BROWSER_PAGE)
+    (inbox / "b.html").unlink()
+    (inbox / "b.html").symlink_to(outside)
+    text = manifest.read_text().replace(f"\t{len(BROWSER_PAGE)}\t", "\tabout 1 kB\t", 1)
+    manifest.write_text(text)
+    directory = tmp_path / "private"
+    # Two sources share a.html's URL: refused even when only one of them is selected.
+    results = snap.import_browser(manifest, [source, twin, other], directory, {"test-twin", "test-other"})
+    assert [(r["file"], r["status"], r.get("reason")) for r in results] == [
+        ("a.html", "failed", "several_sources"),
+        ("b.html", "failed", "missing_file"),
+        ("c.html", "saved", None),
+    ]
+    results = snap.import_browser(manifest, [source, other], directory, {"test-other"})
+    assert [r["file"] for r in results] == ["b.html", "c.html"]
+    results = snap.import_browser(manifest, [source], directory)
+    assert results[0]["reason"] == "checksum_mismatch"
+    assert not (directory / source["id"]).exists()
+
+
+def test_browser_challenge_page_is_refused(source, tmp_path):
+    page = b"<html><head><title>Access denied</title></head><body>Forbidden</body></html>"
+    manifest = browser_manifest(tmp_path / "inbox", [("a.html", source["url"], "2026-12-17T08:00:00Z", page, None)])
+    results = snap.import_browser(manifest, [source], tmp_path / "private")
+    assert results[0]["status"] == "failed"
+    assert not (tmp_path / "private").exists()
