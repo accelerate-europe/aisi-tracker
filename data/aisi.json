@@ -9913,19 +9913,12 @@
                 "name": "Luxembourg Institute of Science and Technology",
                 "short": "LIST",
                 "basis": "activity"
-              },
-              {
-                "id": "bodies-f00bd41d97c5423e896392b1cb7def6d",
-                "name": "Commission de Surveillance du Secteur Financier",
-                "name_en": "Financial Sector Supervisory Commission",
-                "short": "CSSF",
-                "basis": "activity"
               }
             ],
             "source_ids": [
-              "lu-ai-strategy-2025",
-              "lu-cssf-ai-white-paper-2018"
-            ]
+              "lu-ai-strategy-2025"
+            ],
+            "searched": "The CSSF's 2018 white paper on AI, a research study whose result is non-binding recommendations to financial-sector institutions implementing AI, counted under guidance; searches for other national research on AI risks."
           },
           {
             "code": "standards_guidance",
@@ -166416,28 +166409,6 @@
               "kind": "heading",
               "text": "Key Recommendations"
             }
-          ]
-        },
-        {
-          "text": "the CSSF has performed a research study in order to better understand what Artificial Intelligence is and the related risks.",
-          "accessed": "2026-12-17",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "LU"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "research"
-              },
-              "bodies",
-              {
-                "id": "bodies-f00bd41d97c5423e896392b1cb7def6d"
-              },
-              "name"
-            ]
           ]
         }
       ]
