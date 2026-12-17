@@ -9040,7 +9040,7 @@
             "code": "sandbox",
             "bodies": [],
             "note": "The ministry describes an AI test environment where new AI systems, including high-risk ones, can be tested before wider use or placing on the market; testing in real conditions under the competent authorities' supervision is planned from the second half of 2026.",
-            "searched": "The ministry's AI test environment pages, for which no national text setting up a regulatory sandbox and no supervising regulator were found; the Digital Society Programme 2027 to 2030; the AI action plan 2024 to 2026; searches for a national AI regulatory sandbox.",
+            "searched": "The ministry's AI test environment pages, under which testing in real conditions under the competent authorities' supervision is planned from the second half of 2026, with no supervising regulator found for the environment now; the Digital Society Programme 2027 to 2030; the AI action plan 2024 to 2026; searches for a national AI regulatory sandbox.",
             "source_ids": [
               "ee-jdm-ai-test-environment"
             ]
@@ -9967,7 +9967,8 @@
             "source_ids": [
               "lu-cgsd-law-2025",
               "lu-bill8476-conseil-etat-avis-2026"
-            ]
+            ],
+            "searched": "The Ministry of Finance's release of 16 January 2026 on its Advisory Board on AI in Finance, which says the board will advise the Minister of Finance on AI in financial services; searches for other national AI policy advice."
           },
           {
             "code": "incident_response",
@@ -12872,7 +12873,7 @@
                 "note": "The Ministry of Electronic Governance reported its designation as lead agency for applying the AI Act; a 2026 decree makes this ministry its legal successor."
               }
             ],
-            "searched": "A draft government decision naming the accreditation agency notifying authority, not adopted; bill 52-654-01-151; searches for a notifying authority or support to AI regulators.",
+            "searched": "The Ministry of Innovation and Digital Transformation's rules in force from 1 September 2026, in which no AI Act task was found; a draft government decision naming the accreditation agency notifying authority, not adopted; bill 52-654-01-151; searches for a notifying authority or support to AI regulators.",
             "source_ids": [
               "bg-meu-ai-act-answer-2025",
               "bg-decree-104-2026"
@@ -12902,7 +12903,8 @@
             ],
             "source_ids": [
               "bg-midt-rules-2026"
-            ]
+            ],
+            "searched": "The ministry's 2026 rules, under which the same directorate also develops and conducts the policy for AI, a policymaking task that is not counted as advice; searches for other national AI policy advice."
           },
           {
             "code": "incident_response",
@@ -14328,7 +14330,8 @@
             ],
             "source_ids": [
               "mt-ai-regulations-ln226-2025"
-            ]
+            ],
+            "searched": "L.N. 226 of 2025, which also makes the Malta Digital Innovation Authority the single point of contact, a role that is not support to regulators in itself; searches for other support to AI regulators."
           },
           {
             "code": "risk_monitoring",
@@ -99680,28 +99683,6 @@
           "accessed": "2026-12-17"
         },
         {
-          "text": "The Malta Digital Innovation Authority shall be designated as the single point of contact for the purposes of Regulation (EU) 2024/1689.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "MT"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_support"
-              },
-              "bodies",
-              {
-                "id": "bodies-bc82a033312742eea645c18be39bba33"
-              },
-              "name"
-            ]
-          ],
-          "accessed": "2026-12-17"
-        },
-        {
           "text": "the Malta Digital Innovation Authority shall facilitate coordination between market surveillance authorities and other relevant national authorities or bodies which supervise the application of Union harmonisation legislation listed in Annex I",
           "supports": [
             [
@@ -162852,7 +162833,7 @@
             ]
           ],
           "accessed": "2026-12-16",
-          "gloss": "1° develops the protection of personal data and gives advice on data governance and artificial intelligence within the state administration;",
+          "gloss": "1° develops the protection of personal data and gives advice on the governance of data and of artificial intelligence within the state administration;",
           "anchors": [
             {
               "kind": "provision",
@@ -163115,36 +163096,6 @@
           ],
           "accessed": "2026-12-16",
           "gloss": "7. proposes measures to promote the transition to Industry 4.0 and Industry 5.0 and the development of microelectronics, space technologies, deep and disruptive technologies, quantum technologies and artificial intelligence",
-          "anchors": [
-            {
-              "kind": "provision",
-              "text": "Чл. 23. Дирекция \"Иновационна политика и предприемачество\" подпомага министъра при разработването и провеждането на държавната политика",
-              "gloss": "Art. 23. The Innovation Policy and Entrepreneurship Directorate assists the minister in developing and conducting state policy"
-            }
-          ]
-        },
-        {
-          "text": "12. разработва и провежда политиката за развитие на изкуствения интелект, включително и за насърчаване внедряването му в предприятията;",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "BG"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "policy_advice"
-              },
-              "bodies",
-              {
-                "id": "bodies-d750530d2f8c4400830d316fc9348de9"
-              },
-              "name"
-            ]
-          ],
-          "accessed": "2026-12-16",
-          "gloss": "12. develops and conducts the policy for the development of artificial intelligence, including for promoting its uptake in enterprises;",
           "anchors": [
             {
               "kind": "provision",
@@ -165105,7 +165056,7 @@
       "excerpts": [
         {
           "text": "IKT aizsardzības pasākumiem, kas jāievieš finanšu tirgus dalībniekiem. Prasības IKT riska pārvaldībai MI izmantošanā:",
-          "gloss": "ICT protection measures that financial market participants must put in place. Requirements for ICT risk management in the use of AI:",
+          "gloss": "[DORA and its technical standards set a common set of basic requirements across the financial sector for] ICT protection measures that financial market participants must put in place. Requirements for ICT risk management in the use of AI:",
           "accessed": "2026-12-17",
           "supports": [
             [
@@ -165124,6 +165075,13 @@
               },
               "name"
             ]
+          ],
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "Regula (ES) 2022/2554 par finanšu nozares digitālās darbības noturību",
+              "gloss": "Regulation (EU) 2022/2554 on digital operational resilience for the financial sector"
+            }
           ]
         },
         {
