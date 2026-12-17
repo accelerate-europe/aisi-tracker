@@ -98994,23 +98994,6 @@
       "language": "en",
       "excerpts": [
         {
-          "text": "The Malta Digital Innovation Authority shall be the national authority responsible for the establishment and functioning of a national AI regulatory sandbox",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "MT"
-              },
-              "claims",
-              {
-                "id": "claims-d7029e85995e4469a0c9bfe7c61c7d36"
-              },
-              "text"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        },
-        {
           "text": "Designation of Notifying Authority. 7. (1) The Malta Digital Innovation Authority shall be designated as the Notifying Authority for the purpose of Regulation (EU) 2024/1689",
           "supports": [
             [
@@ -99212,6 +99195,23 @@
             ]
           ],
           "accessed": "2026-12-17"
+        },
+        {
+          "text": "irrespective of the above, for the purposes of regulation 9, the Malta Digital Innovation Authority shall be the sole national competent Authority responsible for the establishment and functioning of a national AI regulatory sandbox;",
+          "accessed": "2026-12-17",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MT"
+              },
+              "claims",
+              {
+                "id": "claims-d7029e85995e4469a0c9bfe7c61c7d36"
+              },
+              "text"
+            ]
+          ]
         }
       ],
       "origin": "MT",
