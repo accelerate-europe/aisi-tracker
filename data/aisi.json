@@ -3612,7 +3612,7 @@
       "next_step": {
         "id": "next_step-7880fb75f4485bedb7558ffafcc351ad",
         "date": "2026",
-        "text": "The plan's milestone is to set up the institute's initial technical core before the end of 2026.",
+        "text": "The IA360 plan's milestone is to set up the institute's initial technical core before the end of 2026.",
         "source_ids": [
           "es-plan"
         ]
@@ -19629,7 +19629,7 @@
         },
         {
           "name": "Autoridad de Regulacion de la Inteligencia Artificial (ARIA, proposed)",
-          "role": "The bill's statement of reasons speaks of creating this authority, with powers to issue regulations and impose sanctions; the articles the Senate passed give supervision and sanctions to AGETIC. It is not an evaluation institute.",
+          "role": "The AI bill's statement of reasons speaks of creating this authority, with powers to issue regulations and impose sanctions; the articles the Senate passed give supervision and sanctions to AGETIC. It is not an evaluation institute.",
           "counts_as_aisi": false,
           "source_ids": [
             "bo-senado-pl-178-motivos",
@@ -25828,7 +25828,7 @@
       "notes": "Cited foreign sources for the governance context: UN ESCWA; We Are Tech Africa. Per a report, Djibouti had no AI-specific legislation at the time of the diagnosis, and a UNESCO-supported readiness assessment rated the country 'emerging'. The strategy text itself is not cited.",
       "next_check": {
         "date": "2027-04-15",
-        "reason": "Whether the strategy's governance pillar creates an AI oversight or testing body."
+        "reason": "Whether the national AI strategy's governance pillar creates an AI oversight or testing body."
       },
       "region": {
         "id": "002",
@@ -25929,7 +25929,7 @@
         },
         {
           "name": "Ministry of Higher Education and Scientific Research",
-          "role": "It chairs the strategy's implementation coordination meetings.",
+          "role": "It chairs the national AI strategy's implementation coordination meetings.",
           "counts_as_aisi": false,
           "kind": "other",
           "id": "related_bodies-1fbfa445e7585bdc9f1f607a020681b3"
@@ -28000,7 +28000,7 @@
           "id": "related_bodies-16193816a5e35f80892caaa4555f5222"
         }
       ],
-      "notes": "The ministry's account describes the strategy's validation in August 2026, with cabinet adoption still to follow. Earlier reporting described a July workshop. A ministry announcement about the planned Congolese AI academy concerns training, innovation and applied research, without a qualifying evaluation designation.",
+      "notes": "The ministry's account describes the national AI strategy's validation in August 2026, with cabinet adoption still to follow. Earlier reporting described a July workshop. A ministry announcement about the planned Congolese AI academy concerns training, innovation and applied research, without a qualifying evaluation designation.",
       "next_check": {
         "date": "2027-03-31",
         "reason": "Check whether the strategy is adopted and whether it creates a governance or evaluation body."
@@ -28477,7 +28477,7 @@
         "un-m49",
         "wikidata-jurisdiction-identifiers"
       ],
-      "notes": "The government's account of 10 September 2026 describes the second national AI conference and economic and social adoption. Implementation of the strategy's proposed agency and SafeAI certification is not confirmed."
+      "notes": "The government's account of 10 September 2026 describes the second national AI conference and economic and social adoption. Implementation of the national AI strategy's proposed agency and SafeAI certification is not confirmed."
     },
     {
       "id": "CM",
@@ -33227,7 +33227,7 @@
       "notes": "The UN account covers the strategy launch. The Business Times report of 16 October 2025 describes planned implementation and regulatory structures; their establishment is not confirmed by an official source.",
       "next_check": {
         "date": "2027-03-31",
-        "reason": "Check the strategy's implementation structure for any evaluation function."
+        "reason": "Check the national AI strategy's implementation structure for any evaluation function."
       },
       "region": {
         "id": "002",
@@ -39812,7 +39812,7 @@
           "funding_source": "supranational",
           "coverage": "whole_institute",
           "id": "funding-7507fd8b7767470bbecb06ab3f94cca2",
-          "notes": "The staff costs come from the programme's administrative support appropriations, the operational costs from its Specific Objective 2, 'Artificial Intelligence'."
+          "notes": "The staff costs come from the Digital Europe Programme's administrative support appropriations, the operational costs from its Specific Objective 2, 'Artificial Intelligence'."
         }
       ]
     },
@@ -46423,7 +46423,7 @@
       },
       "testing_capacity": {
         "state": "planned",
-        "notes": "The institute's overview, marked for reference only, uses the present tense ('MY-AISafe tests systems before release, then manages incidents and tracks emerging threats once they are in use'), but it describes a body launched on 28 July 2026 that was still in preparation in September 2026; this is taken as its mandate, not as reported testing. The plan's E12 items sit under its proposed actions, which the overview says the institute delivers. No joint network testing credited to Malaysia was found.",
+        "notes": "The institute's overview, marked for reference only, uses the present tense ('MY-AISafe tests systems before release, then manages incidents and tracks emerging threats once they are in use'), but it describes a body launched on 28 July 2026 that was still in preparation in September 2026; this is taken as its mandate, not as reported testing. The National AI Action Plan's E12 items sit under its proposed actions, which the overview says the institute delivers. No joint network testing credited to Malaysia was found.",
         "source_ids": [
           "my-plan-2026",
           "my-aisafe-overview",

@@ -137,12 +137,21 @@ def valid_partial_date(s: str) -> bool:
         return False
 
 
+# A quotation the page shows begins where a reader can follow it: not with the tail of a clause ("(INESIA), l'État ...",
+# reader pass B, 17 Dec 2026) or a closing mark. A name the cut leaves out comes back as a definition anchor.
+CLIPPED_START = re.compile(r"\s*(?:\([^()]{1,60}\)\s*[,;:]|[),;:\]])")
+
+
 def check_excerpts(d: dict) -> list[str]:
     errors = []
     sources = {s["id"]: s for s in d["sources"]}
     for source in d["sources"]:
         for excerpt in source.get("excerpts", []):
             where = f"source {source['id']} excerpt {excerpt_identity(excerpt)}"
+            for text in (excerpt["text"], excerpt.get("gloss", "")):
+                if CLIPPED_START.match(text):
+                    errors.append(f"{where}: quotation starts inside a clause ({text[:30]!r}); start it at its sentence or clause, "
+                                  "and give a name the cut leaves out as a definition anchor")
             if not source.get("language"):
                 errors.append(f"{where}: source language is required for an excerpt")
             elif span_language(excerpt, source, sources).split("-")[0] != "en" and not excerpt.get("gloss", "").strip():

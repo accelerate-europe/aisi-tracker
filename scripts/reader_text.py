@@ -285,6 +285,24 @@ BAR_WORD = re.compile(
     re.I,
 )
 BARE_ACT = re.compile(r"(?<![\w(])(?:Resolution|Decree|Ordinance|Bill) (?:No\.? ?)?\d[\w/.-]*")
+# A reader meets each entry on its own, in a row, a popover or a download: a word that points outside the text ("on this
+# date", "the report's vision" with no report named before it) leaves them to guess (reader pass B, 17 Dec 2026). Places
+# on the page ("see above") are POSITIONAL's.
+OUTSIDE_POINTER = re.compile(r"\b(?:on|by|at|from|since|until) this date\b", re.I)
+OUTSIDE_DOCUMENT = re.compile(r"\bthe (report|document|strategy|plan|paper|study|roadmap|decree|bill|statement|release|letter"
+                              r"|publication|programme|survey|declaration|memorandum)['’]s\b", re.I)
+GIVEN_DATE = re.compile(r"\b(?:\d{1,2} )?" + _MONTH + r" \d{4}\b")
+
+
+def outside_reference(text: str) -> str | None:
+    """The words in text that point at something it does not name, or None."""
+    for found in OUTSIDE_POINTER.finditer(text):
+        if not GIVEN_DATE.search(text[: found.start()]):
+            return found.group(0)
+    for found in OUTSIDE_DOCUMENT.finditer(text):
+        if not re.search(rf"\b{found.group(1)}\b", text[: found.start()], re.I):
+            return found.group(0)
+    return None
 # A check.log entry says what we did; one with a verb of the world and none of searching or reading states a finding.
 WORLD_VERB = re.compile(r"\b(?:designates?|assigns?|adopted|announced|established|enacted|signed|approved|took effect|commences?|is the|are the)\b", re.I)
 METHOD_VERB = re.compile(r"\b(?:search(?:ed|es)?|read|re-read|opened|could not|blocked|retriev\w*|checked|looked|quer(?:y|ied|ies)|found no|not found|archived|snapshot|saved)\b", re.I)
@@ -302,6 +320,7 @@ LINT_CLASSES = {
     "verdict repeated in one record": "warning",
     "plan in the past tense": "warning",
     "bare act number": "warning",
+    "reference outside the text": "error",
     "national, advanced or severe-risk as a bar": "warning",
     "finding in check.log": "warning",
     "possible check wording": "warning",
@@ -395,6 +414,8 @@ def lint_reader_text(data: dict, migrated: set[str]) -> list[tuple[str, str, str
                 hits.append(("', not X' tail", jid, pointer, found.group(0).strip(", ")))
             if found := BARE_ACT.search(text):
                 hits.append(("bare act number", jid, pointer, found.group(0)))
+        if kind != "log" and (found := outside_reference(text)):
+            hits.append(("reference outside the text", jid, pointer, found))
         if found := BAR_WORD.search(text):
             hits.append(("national, advanced or severe-risk as a bar", jid, pointer, found.group(0)))
         if kind == "log" and WORLD_VERB.search(text) and not METHOD_VERB.search(text):
