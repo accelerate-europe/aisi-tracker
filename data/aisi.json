@@ -9110,14 +9110,36 @@
         ],
         "governance_note": "The government page sets out the National AI Agenda and its implementation structure. ANACOM's separate proposed market-surveillance role is not an established evaluation mandate.",
         "why_none": "We found no Portuguese body tasked with testing advanced AI models. What we did find: a National AI Agenda (set out in Council of Ministers Resolution 2/2026), with 32 initiatives ranging from strategic computing capacity to responsible AI.",
-        "log": []
+        "log": [],
+        "passes": [
+          {
+            "date": "2026-12-16",
+            "languages": [
+              "pt",
+              "en"
+            ],
+            "places": [
+              "Diário da República",
+              "the government's, agencies' and authorities' sites",
+              "web search"
+            ],
+            "fields": [
+              "functions"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "pt-anacom-planned-ai-authority-2025",
         "negative-second-pt-2026",
         "ai-act-tracker",
         "eu-ai-act-authorities-2026",
-        "fr-elysee-paris-call-2026"
+        "fr-elysee-paris-call-2026",
+        "pt-ipq-ai-standards-consultation-2026",
+        "pt-anacom-art77-authorities",
+        "pt-arte-data-ai-page",
+        "pt-cnpd-opinion-2026-39",
+        "pt-portaria-119-2025-zlt-aveiro"
       ],
       "region": {
         "id": "150",
@@ -9153,7 +9175,129 @@
           "kind": "ai_act_authority",
           "id": "related_bodies-c71bf6e1658557c2a9f81e710f1185ac"
         }
-      ]
+      ],
+      "function_coverage": {
+        "date": "2026-12-16",
+        "cells": [
+          {
+            "code": "model_testing",
+            "bodies": [],
+            "searched": "The National AI Agenda's action plan (Council of Ministers Resolution 2/2026), whose AI centre of excellence is a plan; the 2027 budget report, whose AI risk assessments name no body; searches for national AI model testing, of which none was found.",
+            "source_ids": []
+          },
+          {
+            "code": "evaluation_methods",
+            "bodies": [],
+            "searched": "ARTE's GuIA for public bodies, whose risk-assessment tool analyses AI systems in five dimensions and gives recommendations matched to the user's maturity level; Council of Ministers Resolution 2/2026, whose national risk-assessment tools are a planned initiative; searches for national AI test methods or benchmarks.",
+            "source_ids": []
+          },
+          {
+            "code": "research",
+            "bodies": [],
+            "searched": "Council of Ministers Resolution 2/2026, whose research supplements on responsible AI are a planned initiative; searches for national AI risk research, of which no report by a national body was found.",
+            "source_ids": []
+          },
+          {
+            "code": "standards_guidance",
+            "bodies": [
+              {
+                "id": "bodies-78a08a1fc1914c19be25a1ab0e98ae53",
+                "name": "Agência para a Reforma Tecnológica do Estado",
+                "name_en": "Agency for the Technological Reform of the State",
+                "short": "ARTE",
+                "basis": "activity"
+              }
+            ],
+            "searched": "ANACOM's draft guidelines on AI literacy and on prohibited practices, put to consultation in 2026; IPQ's technical committee CT 223 on AI, which follows European and international AI standards; the practical AI Act compliance guide planned in Council of Ministers Resolution 2/2026.",
+            "source_ids": [
+              "pt-arte-data-ai-page"
+            ]
+          },
+          {
+            "code": "regulatory_enforcement",
+            "bodies": [],
+            "searched": "ANACOM, which the government announced in September 2025 as the AI Act market surveillance authority, with no designation act found published; the fourteen authorities protecting fundamental rights under AI Act art. 77, which may request documentation; searches for other national AI enforcement, of which none was found.",
+            "source_ids": []
+          },
+          {
+            "code": "regulatory_support",
+            "bodies": [
+              {
+                "id": "bodies-ef1d3ed1666a4826876c62d65a141f84",
+                "name": "Instituto Português da Qualidade",
+                "name_en": "Portuguese Institute for Quality",
+                "short": "IPQ",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-714422387de045c79438d46f00e840dd",
+                "body_id": "related_bodies-c71bf6e1658557c2a9f81e710f1185ac",
+                "name": "ANACOM",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "pt-ipq-ai-standards-consultation-2026",
+              "pt-anacom-art77-authorities"
+            ]
+          },
+          {
+            "code": "risk_monitoring",
+            "bodies": [],
+            "searched": "The National Cybersecurity Centre's annual risks and conflicts report, a cyber threat series whose editions include a scenario on generative AI in cybercrime; the monitoring of the National AI Agenda's measures; searches for national AI capability or risk monitoring, of which none was found.",
+            "source_ids": []
+          },
+          {
+            "code": "foresight",
+            "bodies": [],
+            "searched": "The National Cybersecurity Centre's annual risks and conflicts report, whose generative-AI scenario, as the research pass read it, describes current misuse in cybercrime; searches for national AI forecasts, scenarios or early-warning indicators, of which none by a national body was found.",
+            "source_ids": []
+          },
+          {
+            "code": "policy_advice",
+            "bodies": [
+              {
+                "id": "bodies-cd7850ff6bce4f9b987b07b916d173db",
+                "name": "Comissão Nacional de Proteção de Dados",
+                "name_en": "National Data Protection Commission",
+                "short": "CNPD",
+                "basis": "activity"
+              }
+            ],
+            "searched": "ANACOM, called to design the regulatory model in a minister's speech of September 2025; searches for a national body tasked with advising on AI policy, of which none was found.",
+            "source_ids": [
+              "pt-cnpd-opinion-2026-39"
+            ]
+          },
+          {
+            "code": "incident_response",
+            "bodies": [],
+            "searched": "ANACOM's announced market surveillance role, for which no designation act was found; the National Cybersecurity Centre's CERT.PT, which handles cyber incidents; searches for a national AI incident role, of which none was found.",
+            "source_ids": []
+          },
+          {
+            "code": "certification",
+            "bodies": [],
+            "searched": "Council of Ministers Resolution 2/2026, whose AI certification and labelling initiatives are planned; searches for a notified body or national AI certification, of which none was found.",
+            "source_ids": []
+          },
+          {
+            "code": "sandbox",
+            "bodies": [
+              {
+                "id": "bodies-02c9ce8380024dd78ca1aa832e1c3f16",
+                "name": "Universidade de Aveiro",
+                "name_en": "University of Aveiro",
+                "basis": "mandate"
+              }
+            ],
+            "searched": "The AI regulatory sandboxes planned in Council of Ministers Resolution 2/2026; searches for a national AI regulatory sandbox under the AI Act.",
+            "source_ids": [
+              "pt-portaria-119-2025-zlt-aveiro"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "IS",
@@ -160924,6 +161068,297 @@
         "text_sha256": "0f66a4584662a15be5cdae9eac7e89b6d7ff1857af00f83c34f342dc4cc87b7f",
         "text_scheme": 1
       }
+    },
+    {
+      "id": "pt-ipq-ai-standards-consultation-2026",
+      "url": "https://www.ipq.pt/consulta-publica-aos-projetos-de-norma-europeia-pren-18228-pren-18229-1-e-pren-18282/",
+      "title": "Consulta pública aos projetos de norma europeia prEN 18228, prEN 18229-1 e prEN 18282",
+      "title_en": "Public consultation on the draft European standards prEN 18228, prEN 18229-1 and prEN 18282",
+      "publisher": "Instituto Português da Qualidade",
+      "type": "primary",
+      "published": "2026-06-05",
+      "language": "pt",
+      "origin": "PT",
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "O IPQ atua como Autoridade Notificadora, assumindo a responsabilidade nacional de notificar à Comissão Europeia os organismos de avaliação da conformidade que pretendam operar no âmbito do Regulamento de IA.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-ef1d3ed1666a4826876c62d65a141f84"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "IPQ acts as Notifying Authority, taking national responsibility for notifying to the European Commission the conformity assessment bodies that wish to operate under the AI Regulation."
+        }
+      ]
+    },
+    {
+      "id": "pt-anacom-art77-authorities",
+      "url": "https://anacom.pt/render.jsp?contentId=1800891",
+      "title": "Autoridades nacionais de proteção dos direitos fundamentais (artigo 77.º do Regulamento da IA)",
+      "title_en": "National authorities protecting fundamental rights (Article 77 of the AI Act)",
+      "publisher": "ANACOM",
+      "type": "primary",
+      "published": "2025-01-03",
+      "language": "pt",
+      "origin": "PT",
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "A ANACOM assume ainda o papel de articulação transversal das demais entidades nacionais designadas.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-714422387de045c79438d46f00e840dd"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "ANACOM also takes on the role of cross-cutting coordination of the other designated national bodies."
+        }
+      ]
+    },
+    {
+      "id": "pt-arte-data-ai-page",
+      "url": "https://www.arte.gov.pt/dados-e-inteligencia-artificial/",
+      "title": "Dados e Inteligência Artificial",
+      "title_en": "Data and Artificial Intelligence",
+      "publisher": "Agência para a Reforma Tecnológica do Estado",
+      "type": "primary",
+      "language": "pt",
+      "origin": "PT",
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "O GuIA serve como referência prática para apoiar entidades públicas na implementação de soluções de IA de forma ética, transparente e segura.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-78a08a1fc1914c19be25a1ab0e98ae53"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "GuIA serves as a practical reference to support public bodies in implementing AI solutions ethically, transparently and safely."
+        }
+      ]
+    },
+    {
+      "id": "pt-cnpd-opinion-2026-39",
+      "url": "https://www.cnpd.pt/umbraco/surface/cnpdDecision/download/123309",
+      "title": "Parecer/2026/39",
+      "title_en": "Opinion 2026/39 on the draft decree-law amending the Public Contracts Code",
+      "publisher": "Comissão Nacional de Proteção de Dados",
+      "type": "primary",
+      "published": "2026-06-02",
+      "language": "pt",
+      "origin": "PT",
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "O Senhor Secretário de Estado da Presidência do Conselho de Ministros solicitou à Comissão Nacional de Proteção de Dados a emissão de Parecer sobre o Projeto de Decreto-Lei",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-cd7850ff6bce4f9b987b07b916d173db"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "The Secretary of State for the Presidency of the Council of Ministers asked the National Data Protection Commission for an opinion on the draft decree-law"
+        },
+        {
+          "text": "62. A CNPD considera, por isso, indispensável que o regime jurídico assegure: a) Avaliação de conformidade; b) Qualidade dos dados utilizados; c) Explicabilidade adequada dos modelos; d) Rastreabilidade das operações algorítmicas; e) Auditorias independentes;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-cd7850ff6bce4f9b987b07b916d173db"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "62. The CNPD therefore considers it essential that the legal regime ensures: (a) conformity assessment; (b) quality of the data used; (c) adequate explainability of the models; (d) traceability of algorithmic operations; (e) independent audits;"
+        }
+      ]
+    },
+    {
+      "id": "pt-portaria-119-2025-zlt-aveiro",
+      "url": "https://files.diariodarepublica.pt/1s/2025/03/05400/0012100186.pdf",
+      "title": "Portaria n.º 119/2025/1: cria a Zona Livre Tecnológica «ZLT — Aveiro»",
+      "title_en": "Ministerial Order 119/2025/1 creating the Aveiro technology free zone",
+      "publisher": "Diário da República",
+      "type": "primary",
+      "published": "2025-03-18",
+      "language": "pt",
+      "origin": "PT",
+      "legal_text": true,
+      "accessed": "2026-12-16",
+      "excerpts": [
+        {
+          "text": "2 — É designada entidade gestora da Zona Livre Tecnológica «ZLT — Aveiro», na condição de responsável pela gestão, operação e manutenção da ZLT, a Universidade de Aveiro.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-02c9ce8380024dd78ca1aa832e1c3f16"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "2. The University of Aveiro is designated managing entity of the Aveiro technology free zone, as responsible for its management, operation and maintenance."
+        },
+        {
+          "text": "tecnologias prioritárias para a realização dos testes as resultantes das novas gerações das comunicações, como comunicações IoT, veículos autónomos, veículos robóticos, cibersegurança, computação em nuvem, redes softwarizadas e virtuais, Digital Twins e Big Data e Analytics, inteligência artificial,",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-02c9ce8380024dd78ca1aa832e1c3f16"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "priority technologies for carrying out tests are those of the new generations of communications, such as IoT communications, autonomous vehicles, robotic vehicles, cybersecurity, cloud computing, software-defined and virtual networks, digital twins and big data and analytics, artificial intelligence,"
+        },
+        {
+          "text": "procede à comunicação prévia à Autoridade de Testes e às demais entidades competentes em razão da matéria, incluindo elementos como a duração e a localização do teste, os impactos expectáveis, os pedidos de autorização necessários,",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-02c9ce8380024dd78ca1aa832e1c3f16"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "gives prior notice to the Testing Authority and the other authorities competent for the subject matter, including the duration and location of the test, its expected impacts and the necessary requests for authorisation,",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "2 — Antes da realização de cada teste, e na sequência de um pedido efetuado por um promotor, a Universidade de Aveiro, enquanto entidade gestora da ZLT — Aveiro,",
+              "gloss": "2. Before each test, following a request by a promoter, the University of Aveiro, as managing entity of the Aveiro technology free zone,"
+            }
+          ]
+        },
+        {
+          "text": "identificando, ainda, se esses elementos se encontram dentro dos parâmetros previamente aprovados por essas entidades, e se dispensam autorização expressa ou se excedem esses parâmetros e requerem uma intervenção específica.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-02c9ce8380024dd78ca1aa832e1c3f16"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "also identifying whether those elements are within the parameters previously approved by those authorities, and whether they need no express authorisation or exceed those parameters and require a specific intervention.",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "2 — Antes da realização de cada teste, e na sequência de um pedido efetuado por um promotor, a Universidade de Aveiro, enquanto entidade gestora da ZLT — Aveiro,",
+              "gloss": "2. Before each test, following a request by a promoter, the University of Aveiro, as managing entity of the Aveiro technology free zone,"
+            }
+          ]
+        }
+      ]
     }
   ],
   "changelog": [
