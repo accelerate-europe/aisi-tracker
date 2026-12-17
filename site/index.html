@@ -2367,6 +2367,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (!inst.website) return document.createTextNode(label);
     var a = el("a", "standalone", label); a.href = inst.website; a.rel = "noopener"; return a;
   }
+  // On a state's own page the country is the page's, so the name stands alone, followed by the short form the page then uses.
+  function ownInstName(inst) { var node = instName(inst); node.textContent = inst.name + (inst.short_name !== inst.name ? " (" + inst.short_name + ")" : ""); return node; }
   // A head's status word (owner, 17 Dec 2026, "suffix from status, heads only"): names carry no status, so a table or column
   // head that names a body not yet established adds it from the status field; bylines, News and sentences use the plain name.
   function headStatus(inst) { return inst.status && inst.status !== "established" && LABEL[inst.status] ? " (" + LABEL[inst.status].toLowerCase() + ")" : ""; }
@@ -3286,7 +3288,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var fields = instituteFields(j, inst), field = function (label) { var f = fields[label]; return row(label, f.value(cite), f.ids); };
       var rr = inst.display.rows; // absent until the institute has the fields: then no rows show, so the card does not change
       steps.Institute = function () {
-        var nm = qualified(instName(inst), []); // no "supranational" qualifier: the EU level heading and its (i) say it
+        var nm = qualified(STATE_PAGES ? ownInstName(inst) : instName(inst), []); // no "supranational" qualifier: the EU level heading and its (i) say it
         row("Institute", nm, inst && !inst.website ? fieldCitations(inst, ["inst"]) : []);
       };
       steps.Status = function () {
@@ -3600,11 +3602,18 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // funding, proposals and related funding, Staff its staff records and staffing note. compared: the Funding chart compares
   // this institute, so the record its figure comes from carries that figure's mark.
   function fundRecordGroups(i, kind, fundingCites, compared) {
+    // A state's page names the tracker's Funding chart, so the name links to it.
+    function comparedLabel() {
+      var parts = COMPARED_LABEL.split("Funding chart");
+      if (parts.length < 2) return el("span", "compared-label", COMPARED_LABEL + " ");
+      var label = el("span", "compared-label", parts[0]), a = el("a", null, "Funding chart"); a.href = "index.html#funding";
+      label.appendChild(a); label.appendChild(document.createTextNode(parts[1] + " ")); return label;
+    }
     var fu = compared ? comparedBudget(i) : null, latest = selectedRecord(i, "staff", "total_staff"), technical = selectedRecord(i, "staff", "technical_staff");
     // The staff chart compares a published total only: the mark sits inside that record and adds only the compared count, and the technical count when the same record gives it; the record's own line carries its date and confidence, and other records keep their own counts (owner, 9 Dec 2026).
     function staffSummary(fundingCites) {
       var summary = el("div", "fund-staff-summary fund-compared");
-      var count = el("div", "fund-value"); count.appendChild(el("span", "compared-label", COMPARED_LABEL + " ")); count.appendChild(el("strong", null, latest.display.total));
+      var count = el("div", "fund-value"); count.appendChild(comparedLabel()); count.appendChild(el("strong", null, latest.display.total));
       count.appendChild(fundingCites(fieldCitations(latest, ["total", "total_qualifier"]))); summary.appendChild(count);
       if (technical && technical.id === latest.id) {
         var tech = el("p", "fund-context running-text"), techParts = [technical.display.technical + " of them in technical roles"];
@@ -3615,8 +3624,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var body = el("div", "fund-detail-body");
     if (kind === "budget" && fu) {
       var budgetSummary = el("div", "fund-budget-summary fund-compared"); budgetSummary.dataset.sourceFundingId = fu.id;
-      var budgetFigure = el("div", "fund-value"); budgetFigure.appendChild(el("span", "compared-label", COMPARED_LABEL + " ")); budgetFigure.appendChild(el("strong", null, pageCurrency(fu.display.value)));
-      var resident = fu.display.per_person && fu.display.per_person.replace(/per person$/, "per resident (" + fu.ratio_denominators.population.year + ")");
+      var budgetFigure = el("div", "fund-value"); budgetFigure.appendChild(comparedLabel()); budgetFigure.appendChild(el("strong", null, pageCurrency(fu.display.value)));
+      var resident = fu.display.per_person && fu.display.per_person.replace(/per person$/, "per resident (" + fu.ratio_denominators.population.year + " population)"); /* the year is the population's, not the budget's */
       var units = el("span", "small budget-qualifiers qualifiers"); units.appendChild(separated(confTerms(fu.display.qualifiers).map(pageCurrency)));
       budgetFigure.appendChild(units); citeTarget(budgetFigure).appendChild(fundingCites(budgetCitations(fu))); budgetSummary.appendChild(budgetFigure);
       // The per-resident figure describes the compared figure only, so it has its own line under it.
@@ -3662,7 +3671,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       if (pair[2] === "staff" && staffMarked && !staffPlaced) { col.insertBefore(staffMark, col.firstChild.nextSibling); staffPlaced = true; }
       if (!pair[1].length) col.appendChild(missing()); body.appendChild(col);
     });
-    if (kind === "staff" && i.staffing_profile) body.appendChild(el("p", "staffing-note running-text", prose(i.staffing_profile)));
+    if (kind === "staff" && i.staffing_profile) { var profile = el("p", "staffing-note running-text", prose(i.staffing_profile)); profile.appendChild(fundingCites(fieldCitations(i, ["staffing_profile"]))); body.appendChild(profile); }
     if (STATE_PAGES) foldOtherRecords(body, kind, currentRecords(i, kind));
     return body;
   }
@@ -3746,7 +3755,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // Each section has one name: its heading, which its link in the section row repeats (owner, 15 Dec 2026, "links match headings").
   var STATE_SECTIONS = { why: "Why none is recorded", does: "Functions", setup: "Timeline", steps: "Timeline", funding: "Funding", outputs: "Outputs", framework: "EU framework", national: "National framework", partners: "Partners", news: "News", bodies: "Related bodies", coverage: "Who covers AISI functions", sources: "Sources" };
   // Owner copy (13 Dec 2026): what the tracker counts, the line under AI Act authorities, and why a closest body is not an institute, by its recorded gap.
-  var STATE_WORDS = { earlierSteps: "Show earlier steps", earlierOutputs: "Show earlier outputs", otherFunding: "Earlier and other funding records", otherStaff: "Earlier and other staff records", counts: "What the tracker counts", decide: "Full definition", authorities: "Named to enforce the EU AI Act; that role alone does not count as an AI security institute.", access: "Privileged model access", access_none: "Privileged model access: none found", note: "Note on this record", unnamed: "No body named", read: "Read: ", searched: "Searched ", member: "Member", seeOutputs: "see Outputs", next: "Next", actRole: "Role under the AI Act", sits: "Link to AI Act authorities", aiOffice: "Work with the EU AI Office", publication: "Publication: ", notMember: "Not a member of the ",
+  var STATE_WORDS = { earlierSteps: "Show earlier steps", earlierOutputs: "Show earlier outputs", otherFunding: "Earlier and other funding records", otherStaff: "Earlier and other staff records", counts: "What the tracker counts", decide: "Full definition", authorities: "Named to enforce the EU AI Act; that role alone does not count as an AI security institute.", access: "Privileged model access", access_none: "Privileged model access: none found", note: "Note on this record", unnamed: "No body named", read: "Checked: ", searched: "Searched ", member: "Member", seeOutputs: "see Outputs", next: "Next", actRole: "Role under the AI Act", sits: "Link to AI Act authorities", aiOffice: "Work with the EU AI Office", publication: "Publication: ", notMember: "Not a member of the ",
     none: "We found no body in {state} tasked with testing advanced AI models or named as its AI safety or AI security institute.", done: "What we did find:" };
   // A state's name after "in": a plural or descriptive name takes "the" ("in the Philippines"), and one that carries its article keeps it in lower case.
   function inState(name) { return /^The /.test(name) ? "the " + name.slice(4) : /(?:Republic|Islands|Emirates|Kingdom|States|Union|Philippines|Maldives|Comoros|Seychelles|Netherlands)\b/.test(name) ? "the " + name : name; }
@@ -4044,9 +4053,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // Model access reads as a line under Model testing, in the functions' one vocabulary (owner, 16 Dec 2026, item 4).
   function accessLine(i, m, cite) {
     var group = ACCESS_GROUPS.filter(function (g) { return g[1].indexOf(i.model_access.value) >= 0; })[0][0], line = el("p", "fn-access running-text");
-    if (group === "none") { line.textContent = STATE_WORDS.access_none; return line; }
+    if (group === "none") { line.textContent = STATE_WORDS.access_none; line.appendChild(info(PRIVILEGED_HELP)); return line; } /* the term's definition, as on the tracker's Testing and access heading */
     line.appendChild(document.createTextNode((group === "privileged" ? STATE_WORDS.access : ACCESS_TITLE[group]) + ": "));
     line.appendChild(accessWords(m, cite).counterpart(i));
+    if (group === "privileged") line.appendChild(info(PRIVILEGED_HELP));
     return line;
   }
   // The page's own parts of an institute's record, each drawn at its turn in stateRowOrder with the record's one citation numbering.

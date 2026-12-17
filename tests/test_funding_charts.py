@@ -173,7 +173,7 @@ function el(tag,className,text){return {tag,className:className||'',text:text||'
   appendChild(n){this.children.push(n);return n;},get lastElementChild(){return this.children.at(-1);}};}
 const document={createTextNode:text=>el('text','',text)};
 const confTerms=parts=>parts, separated=parts=>el('span','',parts.join(' '));
-const citeTarget=box=>box.lastElementChild, fundingCites=ids=>el('span','cites',ids.join(',')), COMPARED_LABEL='In the chart:', kind='budget';
+const citeTarget=box=>box.lastElementChild, fundingCites=ids=>el('span','cites',ids.join(',')), COMPARED_LABEL='In the chart:', comparedLabel=()=>el('span','compared-label',COMPARED_LABEL+' '), kind='budget';
 const fu={id:'multi-year',amount:120000000,currency:'USD',
   citations:{amount:['amount-source'],currency:['amount-source']},
   display:{value:'~EUR 27m (USD 30m)',qualifiers:['a year','average over period'],budget_citations:['amount-source','rate-source']}};

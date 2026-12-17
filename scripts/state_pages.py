@@ -127,6 +127,8 @@ STATE_STYLE = """
 .state-page .framework-bodies { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-2); }
 .state-page .partner-chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
 .state-page .partner-chip { max-width: 100%; height: auto; white-space: normal; text-align: start; font: var(--type-body); }
+.state-page .partner-chip::after { content: ""; flex: none; align-self: center; width: var(--fold-box); height: var(--fold-box); background: var(--fold-plus); forced-color-adjust: none; print-color-adjust: exact; } /* a chip opens its partner's lines: the fold mark says so */
+.state-page .partner-chip[aria-expanded="true"]::after { background: var(--fold-minus); }
 .state-page .partner-chip[aria-expanded="true"] { background: var(--selected-fill); box-shadow: inset 0 calc(-1 * var(--rule-strong)) var(--ink); }
 .state-page .partner-line { display: flex; flex-direction: column; gap: var(--sp-1); }
 .state-page .partner-line + .partner-line { margin-top: var(--sp-3); }

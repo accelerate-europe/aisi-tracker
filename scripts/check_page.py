@@ -3987,7 +3987,7 @@ def check_per_person(soup, data: dict) -> list[str]:
         node = row.select_one(".qualifiers .per-person") if row else None
         want = expected_budget_ratios(record, jurisdiction, data)[2] if record and jurisdiction["kind"] == "state" and record.get("eur_per_year_est") is not None else None
         if want:
-            want = page_currency(want.removesuffix("per person") + f"per resident ({jurisdiction['population']['year']})")
+            want = page_currency(want.removesuffix("per person") + f"per resident ({jurisdiction['population']['year']} population)")
         if (node.get_text() if node else None) != want:
             errors.append(f"{jurisdiction['id']}: per resident {node.get_text() if node else None!r}, expected {want!r}")
         if node:
@@ -15841,8 +15841,10 @@ def functions_vocabulary_faults(soup, record: dict, data: dict) -> list[str]:
         return faults + (["a model access line on a page without an institute"] if lines else [])
     if len(lines) != 1 or lines[0].find_parent(attrs={"data-code": "model_testing"}) is None:
         faults.append(f"model access must read once, under Model testing ({len(lines)} lines)")
-    elif institute["model_access"]["value"] == "none_found" and " ".join(lines[0].get_text().split()) != ACCESS_NONE_LINE:
-        faults.append(f"model access reads {lines[0].get_text()!r}, expected {ACCESS_NONE_LINE!r}")
+    elif institute["model_access"]["value"] == "none_found":
+        said = " ".join("".join(t for t in lines[0].find_all(string=True) if not t.find_parent("button")).split())  # the term's (i) is not the line's text
+        if said != ACCESS_NONE_LINE:
+            faults.append(f"model access reads {said!r}, expected {ACCESS_NONE_LINE!r}")
     return faults
 
 
