@@ -13012,13 +13012,35 @@
         ],
         "governance_note": "The ministry describes the Innovation Agency and Communications Regulatory Authority's AI Act functions; this is substantive national governance evidence.",
         "why_none": "We found no Lithuanian body tasked with testing advanced AI models. What we did find: amendments making the Communications Regulatory Authority the market surveillance authority under the EU AI Act (adopted by Parliament, January 2025), and a planned AI Competence and Technology Centre.",
-        "log": []
+        "log": [],
+        "passes": [
+          {
+            "date": "2026-12-17",
+            "languages": [
+              "lt",
+              "en"
+            ],
+            "places": [
+              "e-tar.lt",
+              "ministries' and agencies' sites",
+              "web search"
+            ],
+            "fields": [
+              "functions"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "lt-ktu-centre",
         "lt-ai-authorities-ministry",
         "ai-act-tracker",
-        "eu-ai-act-authorities-2026"
+        "eu-ai-act-authorities-2026",
+        "lt-law-ai-act-implementation-2026",
+        "lt-eimin-ai-competent-authorities",
+        "lt-eimin-ai-sandbox",
+        "lt-vssa-ai-methodological-help",
+        "lt-nksc-ai-recommendations-2025"
       ],
       "region": {
         "id": "150",
@@ -13047,7 +13069,344 @@
         "un-m49",
         "wikidata-jurisdiction-identifiers"
       ],
-      "claims": []
+      "claims": [],
+      "function_coverage": {
+        "date": "2026-12-17",
+        "cells": [
+          {
+            "code": "model_testing",
+            "bodies": [],
+            "searched": "Law No. XV-1250 implementing the AI Act, which gives no national body the testing of AI models; the 2026–2035 national AI strategic guidelines; searches for national AI model testing, of which none was found.",
+            "source_ids": []
+          },
+          {
+            "code": "evaluation_methods",
+            "bodies": [],
+            "searched": "Law No. XV-1250; the 2026–2035 national AI strategic guidelines; searches for national AI test methods or benchmarks, of which none published by a national body was found.",
+            "source_ids": []
+          },
+          {
+            "code": "research",
+            "bodies": [],
+            "searched": "Law No. XV-1250; the 2026–2035 national AI strategic guidelines; searches for research on AI risks by a national body, of which none was found.",
+            "source_ids": []
+          },
+          {
+            "code": "standards_guidance",
+            "bodies": [
+              {
+                "id": "bodies-75c94ea6b16146e5bc5ce1b62cd782b2",
+                "name": "Valstybės skaitmeninių sprendimų agentūra",
+                "name_en": "State Digital Solutions Agency",
+                "short": "VSSA",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-84f29184b8914d1682c6048a2d11cddd",
+                "name": "Nacionalinis kibernetinio saugumo centras prie Krašto apsaugos ministerijos",
+                "name_en": "National Cyber Security Centre",
+                "short": "NKSC",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "lt-vssa-ai-methodological-help",
+              "lt-nksc-ai-recommendations-2025"
+            ]
+          },
+          {
+            "code": "regulatory_enforcement",
+            "bodies": [
+              {
+                "id": "bodies-7ab8ca742d5c45048cb2bf1677593e68",
+                "body_id": "related_bodies-8c4595e6d7515664b50c7ddcd5cab3a8",
+                "name": "Communications Regulatory Authority (RRT)",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-81506b21a7724a339f1ddf9668090b32",
+                "name": "Lietuvos transporto saugos administracija",
+                "name_en": "Lithuanian Transport Safety Administration",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-e2e3e320db8a4cd485fb40a25766d0eb",
+                "name": "Valstybinė akreditavimo sveikatos priežiūros veiklai tarnyba prie Sveikatos apsaugos ministerijos",
+                "name_en": "State Accreditation Service for Health Care Activities",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-3735b6c1d3884c1bb2bcbbc52ed51b42",
+                "name": "Valstybinė darbo inspekcija prie Socialinės apsaugos ir darbo ministerijos",
+                "name_en": "State Labour Inspectorate",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-9b3d2132cb644f0d90b11c228abf189b",
+                "name": "Valstybinė vartotojų teisių apsaugos tarnyba",
+                "name_en": "State Consumer Rights Protection Authority",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-fb0ed015cb194c1d83d5c2a7e92df497",
+                "name": "Lietuvos bankas",
+                "name_en": "Bank of Lithuania",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-de19763fe61543199ecc3d8576c41085",
+                "name": "Nacionalinė švietimo agentūra",
+                "name_en": "National Education Agency",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-0a100cae841a437397fc0b417e4abd08",
+                "name": "Socialinių paslaugų priežiūros departamentas prie Socialinės apsaugos ir darbo ministerijos",
+                "name_en": "Social Services Supervision Department",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-c1625976221c432aadaf4099e964810c",
+                "name": "Studijų kokybės vertinimo centras",
+                "name_en": "Centre for Quality Assessment in Higher Education",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-6baa1240b932401ead5e571e94a15663",
+                "name": "Valstybinė duomenų apsaugos inspekcija",
+                "name_en": "State Data Protection Inspectorate",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-e256a30bb5a743d9b6e24f308ad8c92d",
+                "name": "Valstybinė energetikos reguliavimo taryba",
+                "name_en": "National Energy Regulatory Council",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "lt-law-ai-act-implementation-2026"
+            ]
+          },
+          {
+            "code": "regulatory_support",
+            "bodies": [
+              {
+                "id": "bodies-ad98685c3dc24bcb937db45537abd238",
+                "body_id": "related_bodies-871b94a361b75d9a9550525d7841cda6",
+                "name": "Innovation Agency",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-baefcef0b0e448b1b693155dc70a5d3e",
+                "name": "Lietuvos akreditacijos ir standartizacijos agentūra",
+                "name_en": "Lithuanian Accreditation and Standardisation Agency",
+                "short": "LASA",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-96327e7327ef4f4eacaa35ff0638123f",
+                "body_id": "related_bodies-8c4595e6d7515664b50c7ddcd5cab3a8",
+                "name": "Communications Regulatory Authority (RRT)",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-96f81054456f4fce9fbda61f14d42cff",
+                "name": "Valstybinė duomenų apsaugos inspekcija",
+                "name_en": "State Data Protection Inspectorate",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-b84861ce0db44b4c8cf1ec892ea8b0ea",
+                "name": "Valstybės duomenų agentūra",
+                "name_en": "State Data Agency",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-da76cbb3e093492dadad97d9f9d1830e",
+                "name": "Nacionalinis kibernetinio saugumo centras prie Krašto apsaugos ministerijos",
+                "name_en": "National Cyber Security Centre",
+                "short": "NKSC",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-778a3ddbe3144b578b609bc010bd99be",
+                "name": "Lietuvos Respublikos ekonomikos ir inovacijų ministerija",
+                "name_en": "Ministry of the Economy and Innovation",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-4c06ba3e7eda48e091d090fe2e149cb1",
+                "name": "Lietuvos Respublikos akademinės etikos ir procedūrų kontrolieriaus tarnyba",
+                "name_en": "Office of the Ombudsperson for Academic Ethics and Procedures",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-f3ce0cd5cea44a7282f50dc98465b86e",
+                "name": "Lietuvos radijo ir televizijos komisija",
+                "name_en": "Radio and Television Commission of Lithuania",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-bd370d66beb44d4ab0d3189478f6e1b2",
+                "name": "Lietuvos Respublikos lygių galimybių kontrolieriaus tarnyba",
+                "name_en": "Office of the Equal Opportunities Ombudsperson",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-dc1cf9b3ae4542aab0a4d817466b57b4",
+                "name": "Lietuvos Respublikos Seimo kontrolierių įstaiga",
+                "name_en": "Seimas Ombudspersons' Office",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-e57d5a671b3843cab74f247e3af113e0",
+                "name": "Lietuvos Respublikos vaiko teisių apsaugos kontrolieriaus įstaiga",
+                "name_en": "Office of the Ombudsperson for the Protection of the Rights of the Child",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-f8c77bed6fe9484bba3e265d1a5fccf5",
+                "name": "Lietuvos Respublikos vyriausioji rinkimų komisija",
+                "name_en": "Central Electoral Commission",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-1479e8bd31f34f9292c4cbf9b941f7a6",
+                "name": "Žurnalistų etikos inspektoriaus tarnyba",
+                "name_en": "Office of the Inspector of Journalist Ethics",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "lt-law-ai-act-implementation-2026",
+              "lt-eimin-ai-competent-authorities"
+            ]
+          },
+          {
+            "code": "risk_monitoring",
+            "bodies": [],
+            "searched": "Law No. XV-1250; the National Audit Office's record of its AI audit recommendations, whose measure for the defence ministry says the cyber security centre will analyse cyber threats each year and update its AI threat catalogue; the annual national cyber security reports; searches for national monitoring of AI capabilities or risks, of which no assigned series was found.",
+            "source_ids": []
+          },
+          {
+            "code": "foresight",
+            "bodies": [],
+            "searched": "Law No. XV-1250; the 2026–2035 national AI strategic guidelines; the government strategic analysis centre STRATA's general remit; searches for national AI forecasts, scenarios or early-warning indicators, of which none was found.",
+            "source_ids": []
+          },
+          {
+            "code": "policy_advice",
+            "bodies": [],
+            "searched": "Law No. XV-1250, under which the Ministry of the Economy and Innovation itself forms state AI policy and reports yearly to the Seimas; the government strategic analysis centre STRATA's general remit; searches for a body advising the government or the Seimas on AI policy, of which none was found.",
+            "source_ids": []
+          },
+          {
+            "code": "incident_response",
+            "bodies": [
+              {
+                "id": "bodies-43d541d63f044be084909db9f1090e58",
+                "body_id": "related_bodies-8c4595e6d7515664b50c7ddcd5cab3a8",
+                "name": "Communications Regulatory Authority (RRT)",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-154047c490ef42289fbb0e0780c23622",
+                "name": "Lietuvos transporto saugos administracija",
+                "name_en": "Lithuanian Transport Safety Administration",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-cca119ed4d6a497fb4758b5ed131ce5e",
+                "name": "Valstybinė akreditavimo sveikatos priežiūros veiklai tarnyba prie Sveikatos apsaugos ministerijos",
+                "name_en": "State Accreditation Service for Health Care Activities",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-ef14aa9edb7147289612fcda9d8d8221",
+                "name": "Valstybinė darbo inspekcija prie Socialinės apsaugos ir darbo ministerijos",
+                "name_en": "State Labour Inspectorate",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-c5f2b5f753c748058e6055788d06eeb2",
+                "name": "Valstybinė vartotojų teisių apsaugos tarnyba",
+                "name_en": "State Consumer Rights Protection Authority",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-500d3ffc3d0d40cb9f01c1ba8d8bb086",
+                "name": "Lietuvos bankas",
+                "name_en": "Bank of Lithuania",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-808cd686b2a645a1a9b4c5299402f064",
+                "name": "Nacionalinė švietimo agentūra",
+                "name_en": "National Education Agency",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-46f4881a2d9f47c5976948868858acda",
+                "name": "Socialinių paslaugų priežiūros departamentas prie Socialinės apsaugos ir darbo ministerijos",
+                "name_en": "Social Services Supervision Department",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-3453d0932f8243eebbdf9c7ebaeb3de7",
+                "name": "Studijų kokybės vertinimo centras",
+                "name_en": "Centre for Quality Assessment in Higher Education",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-7eed08e81c444eaba0be58068d3e1f04",
+                "name": "Valstybinė duomenų apsaugos inspekcija",
+                "name_en": "State Data Protection Inspectorate",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-643f4849f5ab40fa8504594fb2d62323",
+                "name": "Valstybinė energetikos reguliavimo taryba",
+                "name_en": "National Energy Regulatory Council",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "lt-law-ai-act-implementation-2026"
+            ]
+          },
+          {
+            "code": "certification",
+            "bodies": [
+              {
+                "id": "bodies-f2e24ab09ad5458d80765b9960549dc4",
+                "name": "Valstybinė duomenų apsaugos inspekcija",
+                "name_en": "State Data Protection Inspectorate",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "lt-law-ai-act-implementation-2026"
+            ]
+          },
+          {
+            "code": "sandbox",
+            "bodies": [
+              {
+                "id": "bodies-bac7039b561f45dea942c36df790973c",
+                "body_id": "related_bodies-871b94a361b75d9a9550525d7841cda6",
+                "name": "Innovation Agency",
+                "basis": "mandate"
+              }
+            ],
+            "note": "The law has the sandbox created in cooperation with the State Digital Solutions Agency, as far as the management of state information resources is concerned.",
+            "source_ids": [
+              "lt-eimin-ai-sandbox",
+              "lt-law-ai-act-implementation-2026"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "LV",
@@ -165044,6 +165403,1489 @@
         "retrieved": "2026-12-17T07:23:41Z",
         "sha256": "4869c9110a9472799bec4197fc6d3f9e2e9a8c4c6d4425a6135ddca54c39968d",
         "text_sha256": "b287de2affd0b04ea8fc3edc9f0563bbedbc571d9a5d8357828ce3d75b90fadd",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "lt-law-ai-act-implementation-2026",
+      "url": "https://www.e-tar.lt/rs/legalact/e2429c72e1c111f1ab45d33e859b1b3f/",
+      "title": "Lietuvos Respublikos įstatymas dėl Europos Sąjungos dirbtinio intelekto akto įgyvendinimo Nr. XV-1250",
+      "title_en": "Law No. XV-1250 on the implementation of the European Union Artificial Intelligence Act",
+      "publisher": "Lietuvos Respublikos Seimas",
+      "type": "primary",
+      "published": "2026-11-05",
+      "language": "lt",
+      "origin": "LT",
+      "legal_text": true,
+      "accessed": "2026-12-17",
+      "excerpts": [
+        {
+          "text": "d) Ryšių reguliavimo tarnyba – didelės rizikos dirbtinio intelekto sistemų, nurodytų Reglamento (ES) 2024/1689 III priedo 2 punkte, kai jos naudojamos kaip saugos komponentai ypatingos svarbos skaitmeninės infrastruktūros valdymui ir veikimui užtikrinti;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-7ab8ca742d5c45048cb2bf1677593e68"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-43d541d63f044be084909db9f1090e58"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "d) the Communications Regulatory Authority – for the high-risk AI systems listed in point 2 of Annex III of Regulation (EU) 2024/1689 when used as safety components in the management and operation of critical digital infrastructure;",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "1. Pagal Reglamento (ES) 2024/1689 70 straipsnio 1 dalį, nacionalinės kompetentingos institucijos – rinkos priežiūros institucijos – yra šios:",
+              "gloss": "1. Under Article 70(1) of Regulation (EU) 2024/1689, the national competent authorities – market surveillance authorities – are the following:"
+            }
+          ]
+        },
+        {
+          "text": "b) Lietuvos transporto saugos administracija – didelės rizikos dirbtinio intelekto sistemų, nurodytų Reglamento (ES) 2024/1689 III priedo 2 punkte, kai jos naudojamos kaip saugos komponentai kelių eismo valdymui ir veikimui užtikrinti;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-81506b21a7724a339f1ddf9668090b32"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-154047c490ef42289fbb0e0780c23622"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "b) the Lithuanian Transport Safety Administration – for the high-risk AI systems listed in point 2 of Annex III of Regulation (EU) 2024/1689 when used as safety components in the management and operation of road traffic;",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "1. Pagal Reglamento (ES) 2024/1689 70 straipsnio 1 dalį, nacionalinės kompetentingos institucijos – rinkos priežiūros institucijos – yra šios:",
+              "gloss": "1. Under Article 70(1) of Regulation (EU) 2024/1689, the national competent authorities – market surveillance authorities – are the following:"
+            }
+          ]
+        },
+        {
+          "text": "c) Valstybinė akreditavimo sveikatos priežiūros veiklai tarnyba prie Sveikatos apsaugos ministerijos – kai šios sistemos yra susijusios su gaminiais, kuriems taikomi Reglamento (ES) 2024/1689 I priedo A skirsnio 11 ir 12 punktuose nurodyti Europos Sąjungos derinamieji teisės aktai;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-e2e3e320db8a4cd485fb40a25766d0eb"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-cca119ed4d6a497fb4758b5ed131ce5e"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "c) the State Accreditation Service for Health Care Activities under the Ministry of Health – where these systems relate to products covered by the Union harmonisation legislation listed in points 11 and 12 of Section A of Annex I of Regulation (EU) 2024/1689;",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "1. Pagal Reglamento (ES) 2024/1689 70 straipsnio 1 dalį, nacionalinės kompetentingos institucijos – rinkos priežiūros institucijos – yra šios:",
+              "gloss": "1. Under Article 70(1) of Regulation (EU) 2024/1689, the national competent authorities – market surveillance authorities – are the following:"
+            }
+          ]
+        },
+        {
+          "text": "g) Valstybinė darbo inspekcija prie Socialinės apsaugos ir darbo ministerijos – didelės rizikos dirbtinio intelekto sistemų, nurodytų Reglamento (ES) 2024/1689 III priedo 4 punkte;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-3735b6c1d3884c1bb2bcbbc52ed51b42"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-ef14aa9edb7147289612fcda9d8d8221"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "g) the State Labour Inspectorate under the Ministry of Social Security and Labour – for the high-risk AI systems listed in point 4 of Annex III of Regulation (EU) 2024/1689;",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "1. Pagal Reglamento (ES) 2024/1689 70 straipsnio 1 dalį, nacionalinės kompetentingos institucijos – rinkos priežiūros institucijos – yra šios:",
+              "gloss": "1. Under Article 70(1) of Regulation (EU) 2024/1689, the national competent authorities – market surveillance authorities – are the following:"
+            }
+          ]
+        },
+        {
+          "text": "e) Valstybinė vartotojų teisių apsaugos tarnyba – kai šios sistemos yra susijusios su gaminiais, kuriems taikomi Reglamento (ES) 2024/1689 I priedo A skirsnio 2, 5, 7, 9 ir 10 punktuose nurodyti Europos Sąjungos derinamieji teisės aktai;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-9b3d2132cb644f0d90b11c228abf189b"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-c5f2b5f753c748058e6055788d06eeb2"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "e) the State Consumer Rights Protection Authority – where these systems relate to products covered by the Union harmonisation legislation listed in points 2, 5, 7, 9 and 10 of Section A of Annex I of Regulation (EU) 2024/1689;",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "1. Pagal Reglamento (ES) 2024/1689 70 straipsnio 1 dalį, nacionalinės kompetentingos institucijos – rinkos priežiūros institucijos – yra šios:",
+              "gloss": "1. Under Article 70(1) of Regulation (EU) 2024/1689, the national competent authorities – market surveillance authorities – are the following:"
+            }
+          ]
+        },
+        {
+          "text": "a) Lietuvos bankas – didelės rizikos dirbtinio intelekto sistemų, nurodytų Reglamento (ES) 2024/1689 III priedo 5 punkto b ir c papunkčiuose, kai jos naudojamos finansų rinkos dalyvių,",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-fb0ed015cb194c1d83d5c2a7e92df497"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-500d3ffc3d0d40cb9f01c1ba8d8bb086"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "a) the Bank of Lithuania – for the high-risk AI systems listed in point 5(b) and (c) of Annex III of Regulation (EU) 2024/1689 when used by financial market participants",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "1. Pagal Reglamento (ES) 2024/1689 70 straipsnio 1 dalį, nacionalinės kompetentingos institucijos – rinkos priežiūros institucijos – yra šios:",
+              "gloss": "1. Under Article 70(1) of Regulation (EU) 2024/1689, the national competent authorities – market surveillance authorities – are the following:"
+            }
+          ]
+        },
+        {
+          "text": "c) Nacionalinė švietimo agentūra – didelės rizikos dirbtinio intelekto sistemų, nurodytų Reglamento (ES) 2024/1689 III priedo 3 punkte, kai jos naudojamos visose švietimo įstaigose, išskyrus aukštąsias mokyklas;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-de19763fe61543199ecc3d8576c41085"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-808cd686b2a645a1a9b4c5299402f064"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "c) the National Education Agency – for the high-risk AI systems listed in point 3 of Annex III of Regulation (EU) 2024/1689 when used in all educational institutions except higher education institutions;",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "1. Pagal Reglamento (ES) 2024/1689 70 straipsnio 1 dalį, nacionalinės kompetentingos institucijos – rinkos priežiūros institucijos – yra šios:",
+              "gloss": "1. Under Article 70(1) of Regulation (EU) 2024/1689, the national competent authorities – market surveillance authorities – are the following:"
+            }
+          ]
+        },
+        {
+          "text": "e) Socialinių paslaugų priežiūros departamentas prie Socialinės apsaugos ir darbo ministerijos – didelės rizikos dirbtinio intelekto sistemų, nurodytų Reglamento (ES) 2024/1689 III priedo 5 punkto a papunktyje, kai jos naudojamos socialinių paslaugų ir socialinių išmokų srityse;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-0a100cae841a437397fc0b417e4abd08"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-46f4881a2d9f47c5976948868858acda"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "e) the Social Services Supervision Department under the Ministry of Social Security and Labour – for the high-risk AI systems listed in point 5(a) of Annex III of Regulation (EU) 2024/1689 when used in the fields of social services and social benefits;",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "1. Pagal Reglamento (ES) 2024/1689 70 straipsnio 1 dalį, nacionalinės kompetentingos institucijos – rinkos priežiūros institucijos – yra šios:",
+              "gloss": "1. Under Article 70(1) of Regulation (EU) 2024/1689, the national competent authorities – market surveillance authorities – are the following:"
+            }
+          ]
+        },
+        {
+          "text": "f) Studijų kokybės vertinimo centras – didelės rizikos dirbtinio intelekto sistemų, nurodytų Reglamento (ES) 2024/1689 III priedo 3 punkte, kai jos naudojamos aukštosiose mokyklose;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-c1625976221c432aadaf4099e964810c"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-3453d0932f8243eebbdf9c7ebaeb3de7"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "f) the Centre for Quality Assessment in Higher Education – for the high-risk AI systems listed in point 3 of Annex III of Regulation (EU) 2024/1689 when used in higher education institutions;",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "1. Pagal Reglamento (ES) 2024/1689 70 straipsnio 1 dalį, nacionalinės kompetentingos institucijos – rinkos priežiūros institucijos – yra šios:",
+              "gloss": "1. Under Article 70(1) of Regulation (EU) 2024/1689, the national competent authorities – market surveillance authorities – are the following:"
+            }
+          ]
+        },
+        {
+          "text": "h) Valstybinė duomenų apsaugos inspekcija – didelės rizikos dirbtinio intelekto sistemų, nurodytų Reglamento (ES) 2024/1689 III priedo 1 punkte, 5 punkto d papunktyje ir 6–8 punktuose;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-6baa1240b932401ead5e571e94a15663"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-7eed08e81c444eaba0be58068d3e1f04"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "h) the State Data Protection Inspectorate – for the high-risk AI systems listed in point 1, point 5(d) and points 6 to 8 of Annex III of Regulation (EU) 2024/1689;",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "1. Pagal Reglamento (ES) 2024/1689 70 straipsnio 1 dalį, nacionalinės kompetentingos institucijos – rinkos priežiūros institucijos – yra šios:",
+              "gloss": "1. Under Article 70(1) of Regulation (EU) 2024/1689, the national competent authorities – market surveillance authorities – are the following:"
+            }
+          ]
+        },
+        {
+          "text": "i) Valstybinė energetikos reguliavimo taryba – didelės rizikos dirbtinio intelekto sistemų, nurodytų Reglamento (ES) 2024/1689 III priedo 2 punkte, kai jos naudojamos kaip saugos komponentai vandens, dujų, šilumos ir elektros energijos tiekimo valdymui ir veikimui užtikrinti.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-e256a30bb5a743d9b6e24f308ad8c92d"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-643f4849f5ab40fa8504594fb2d62323"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "i) the National Energy Regulatory Council – for the high-risk AI systems listed in point 2 of Annex III of Regulation (EU) 2024/1689 when used as safety components in the management and operation of water, gas, heating and electricity supply.",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "1. Pagal Reglamento (ES) 2024/1689 70 straipsnio 1 dalį, nacionalinės kompetentingos institucijos – rinkos priežiūros institucijos – yra šios:",
+              "gloss": "1. Under Article 70(1) of Regulation (EU) 2024/1689, the national competent authorities – market surveillance authorities – are the following:"
+            }
+          ]
+        },
+        {
+          "text": "9) taikyti poveikio priemones, kurios apima privalomuosius nurodymus dėl Reglamento (ES) 2024/1689 reikalavimų laikymosi ir sankcijas už padarytus pažeidimus,",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-7ab8ca742d5c45048cb2bf1677593e68"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-81506b21a7724a339f1ddf9668090b32"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-e2e3e320db8a4cd485fb40a25766d0eb"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-3735b6c1d3884c1bb2bcbbc52ed51b42"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-9b3d2132cb644f0d90b11c228abf189b"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-fb0ed015cb194c1d83d5c2a7e92df497"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-de19763fe61543199ecc3d8576c41085"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-0a100cae841a437397fc0b417e4abd08"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-c1625976221c432aadaf4099e964810c"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-6baa1240b932401ead5e571e94a15663"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-e256a30bb5a743d9b6e24f308ad8c92d"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "9) to apply enforcement measures, which include binding orders on compliance with the requirements of Regulation (EU) 2024/1689 and sanctions for infringements committed,",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "3. Šio straipsnio 1 dalyje nurodytos rinkos priežiūros institucijos, atlikdamos joms pavestas funkcijas priskirtose veiklos srityse, turi šias teises:",
+              "gloss": "3. The market surveillance authorities referred to in paragraph 1 of this Article, in performing the functions assigned to them in their areas, have the following rights:"
+            }
+          ]
+        },
+        {
+          "text": "2) prižiūri Reglamento (ES) 2024/1689 50 straipsnyje nustatytų reikalavimų laikymąsi;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-7ab8ca742d5c45048cb2bf1677593e68"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "2) supervises compliance with the requirements laid down in Article 50 of Regulation (EU) 2024/1689;",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "5. Ryšių reguliavimo tarnyba:",
+              "gloss": "5. The Communications Regulatory Authority:"
+            }
+          ]
+        },
+        {
+          "text": "b) koordinuoja kitų šiame įstatyme nurodytų rinkos priežiūros institucijų veiklą, teikia joms konsultacijas ir kitą metodinę pagalbą dėl Reglamente (ES) 2024/1689 ir šiame įstatyme nustatytų rinkos priežiūros funkcijų atlikimo;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-96327e7327ef4f4eacaa35ff0638123f"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "b) coordinates the activities of the other market surveillance authorities referred to in this law and gives them consultations and other methodological help on performing the market surveillance functions laid down in Regulation (EU) 2024/1689 and this law;",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "5. Ryšių reguliavimo tarnyba:",
+              "gloss": "5. The Communications Regulatory Authority:"
+            }
+          ]
+        },
+        {
+          "text": "2) teikia konsultacijas šiame įstatyme nurodytoms Reglamentą (ES) 2024/1689 įgyvendinančioms valstybės institucijoms ir įstaigoms dėl asmens duomenų ir privatumo apsaugos įgyvendinant Reglamento (ES) 2024/1689 nuostatas;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-96f81054456f4fce9fbda61f14d42cff"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "2) advises the state institutions and bodies implementing Regulation (EU) 2024/1689 named in this law on personal data and privacy protection in implementing the provisions of Regulation (EU) 2024/1689;",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "7 straipsnis. Valstybinės duomenų apsaugos inspekcijos kompetencija",
+              "gloss": "Article 7. Competence of the State Data Protection Inspectorate"
+            }
+          ]
+        },
+        {
+          "text": "1) teikia konsultacijas šiame įstatyme nurodytoms Reglamentą (ES) 2024/1689 įgyvendinančioms valstybės institucijoms ir įstaigoms dėl didelės rizikos dirbtinio intelekto sistemose naudojamų duomenų rinkinių valdymo ir kokybės užtikrinimo",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-b84861ce0db44b4c8cf1ec892ea8b0ea"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "1) advises the state institutions and bodies implementing Regulation (EU) 2024/1689 named in this law on the governance and quality assurance of the data sets used in high-risk AI systems",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "8 straipsnis. Valstybės duomenų agentūros kompetencija",
+              "gloss": "Article 8. Competence of the State Data Agency"
+            }
+          ]
+        },
+        {
+          "text": "1) teikia konsultacijas šiame įstatyme nurodytoms Reglamentą (ES) 2024/1689 įgyvendinančioms valstybės institucijoms ir įstaigoms dėl Reglamente (ES) 2024/1689 nustatytų kibernetinio saugumo reikalavimų įgyvendinimo;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-da76cbb3e093492dadad97d9f9d1830e"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "1) advises the state institutions and bodies implementing Regulation (EU) 2024/1689 named in this law on implementing the cyber security requirements of Regulation (EU) 2024/1689;",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "9 straipsnis. Nacionalinio kibernetinio saugumo centro prie Krašto apsaugos ministerijos kompetencija",
+              "gloss": "Article 9. Competence of the National Cyber Security Centre under the Ministry of National Defence"
+            }
+          ]
+        },
+        {
+          "text": "2) koordinuoja Reglamento (ES) 2024/1689 įgyvendinimą;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-778a3ddbe3144b578b609bc010bd99be"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "2) coordinates the implementation of Regulation (EU) 2024/1689;",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "1. Ekonomikos ir inovacijų ministerija:",
+              "gloss": "1. The Ministry of the Economy and Innovation:"
+            }
+          ]
+        },
+        {
+          "text": "3) pagal joms priskirtas veiklos sritis teikia išvadas ir konsultacijas kitoms šiame įstatyme nurodytoms Reglamentą (ES) 2024/1689 įgyvendinančioms valstybės institucijoms ir įstaigoms dėl pagrindinių teisių apsaugos;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-4c06ba3e7eda48e091d090fe2e149cb1"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-f3ce0cd5cea44a7282f50dc98465b86e"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-bd370d66beb44d4ab0d3189478f6e1b2"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-dc1cf9b3ae4542aab0a4d817466b57b4"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-e57d5a671b3843cab74f247e3af113e0"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-f8c77bed6fe9484bba3e265d1a5fccf5"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-1479e8bd31f34f9292c4cbf9b941f7a6"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "3) in their assigned areas, give conclusions and consultations to the other state institutions and bodies implementing Regulation (EU) 2024/1689 named in this law on the protection of fundamental rights;",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "2. Šio straipsnio 1 dalyje nurodytos pagrindines teises ginančios valstybės institucijos ir įstaigos:",
+              "gloss": "2. The state institutions and bodies protecting fundamental rights referred to in paragraph 1 of this Article:"
+            }
+          ]
+        },
+        {
+          "text": "1) Lietuvos Respublikos akademinės etikos ir procedūrų kontrolieriaus tarnyba; 2) Lietuvos radijo ir televizijos komisija; 3) Lietuvos Respublikos lygių galimybių kontrolieriaus tarnyba; 4) Lietuvos Respublikos Seimo kontrolierių įstaiga;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-4c06ba3e7eda48e091d090fe2e149cb1"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-f3ce0cd5cea44a7282f50dc98465b86e"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-bd370d66beb44d4ab0d3189478f6e1b2"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-dc1cf9b3ae4542aab0a4d817466b57b4"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "1) the Office of the Ombudsperson for Academic Ethics and Procedures; 2) the Radio and Television Commission of Lithuania; 3) the Office of the Equal Opportunities Ombudsperson; 4) the Seimas Ombudspersons' Office;",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "11 straipsnis. Pagrindines teises ginančios valstybės institucijos ir įstaigos ir jų kompetencija",
+              "gloss": "Article 11. State institutions and bodies protecting fundamental rights and their competence"
+            }
+          ]
+        },
+        {
+          "text": "5) Lietuvos Respublikos vaiko teisių apsaugos kontrolieriaus įstaiga; 6) Lietuvos Respublikos vyriausioji rinkimų komisija; 7) Žurnalistų etikos inspektoriaus tarnyba.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-e57d5a671b3843cab74f247e3af113e0"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-f8c77bed6fe9484bba3e265d1a5fccf5"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-1479e8bd31f34f9292c4cbf9b941f7a6"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "5) the Office of the Ombudsperson for the Protection of the Rights of the Child; 6) the Central Electoral Commission; 7) the Office of the Inspector of Journalist Ethics.",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "11 straipsnis. Pagrindines teises ginančios valstybės institucijos ir įstaigos ir jų kompetencija",
+              "gloss": "Article 11. State institutions and bodies protecting fundamental rights and their competence"
+            }
+          ]
+        },
+        {
+          "text": "1) atlieka notifikuotosios įstaigos funkcijas pagal Reglamento (ES) 2024/1689 43 straipsnio 1 dalį, kai Reglamento (ES) 2024/1689 III priedo 1 dalyje nurodytą didelės rizikos dirbtinio intelekto sistemą ketinama naudoti teisėsaugos, imigracijos arba prieglobsčio institucijose,",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "certification"
+              },
+              "bodies",
+              {
+                "id": "bodies-f2e24ab09ad5458d80765b9960549dc4"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "1) performs the functions of the notified body under Article 43(1) of Regulation (EU) 2024/1689 where a high-risk AI system listed in point 1 of Annex III of Regulation (EU) 2024/1689 is to be used by law enforcement, immigration or asylum authorities,",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "7 straipsnis. Valstybinės duomenų apsaugos inspekcijos kompetencija",
+              "gloss": "Article 7. Competence of the State Data Protection Inspectorate"
+            }
+          ]
+        },
+        {
+          "text": "1. Apribotą bandomąją dirbtinio intelekto reglamentavimo aplinką sukuria valstybės technologijų ir inovacijų politiką įgyvendinanti institucija, bendradarbiaudama su Valstybės skaitmeninių sprendimų agentūra, kiek tai susiję su valstybės informacinių išteklių valdymu.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "1. The AI regulatory sandbox is created by the institution implementing state technology and innovation policy, in cooperation with the State Digital Solutions Agency as far as the management of state information resources is concerned."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-17T08:00:19.492Z",
+        "sha256": "c23dd12050a0e2322dcabe92f99bd8b2e9f0e67722779709760e63a2db44436c",
+        "text_sha256": "ed0ff76241e446f8529d8ac9dba21d13747cba2a2917043a5401cc02bc7a4bbf",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "lt-eimin-ai-competent-authorities",
+      "url": "https://eimin.lrv.lt/lt/veiklos-sritys/skaitmenine-politika/dirbtinis-intelektas/di-akto-igyvendinimas/nacionalines-kompetentingos-institucijos/",
+      "title": "Nacionalinės kompetentingos institucijos",
+      "title_en": "National competent authorities",
+      "publisher": "Lietuvos Respublikos ekonomikos ir inovacijų ministerija",
+      "type": "primary",
+      "language": "lt",
+      "origin": "LT",
+      "accessed": "2026-12-17",
+      "excerpts": [
+        {
+          "text": "IA vertina šių atitikties vertinimo įstaigų pateiktas notifikavimo paraiškas ir šių įstaigų atitikimą DI akte nustatytiems reikalavimams.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-ad98685c3dc24bcb937db45537abd238"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "The IA assesses the notification applications submitted by these conformity assessment bodies and the bodies' compliance with the requirements of the AI Act.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "Viešoji įstaiga Inovacijų agentūra (IA)",
+              "gloss": "Public institution Innovation Agency (IA)"
+            },
+            {
+              "kind": "heading",
+              "text": "Notifikuojančioji institucija:",
+              "gloss": "Notifying authority:"
+            }
+          ]
+        },
+        {
+          "text": "LASA nėra notifikuojančioji institucija, bet atlieka kai kurias deleguotas notifikuojančiosios institucijos funkcijas: atitikties vertinimo įstaigų akreditavimas ir priežiūra.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-baefcef0b0e448b1b693155dc70a5d3e"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "LASA is not the notifying authority but performs some delegated functions of the notifying authority: accreditation and supervision of conformity assessment bodies.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "Lietuvos akreditacijos ir standartizacijos agentūra (LASA)",
+              "gloss": "Lithuanian Accreditation and Standardisation Agency (LASA)"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-17T07:59:00Z",
+        "sha256": "95e927aec02ef892cdc2e3ca561615189f7e42d0bfefb2503b257e24549c49bd",
+        "text_sha256": "40bfafab002df2934268624f2bf81aed83a9e35ac08f3e0ab8ed739d7bfcb25f",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "lt-eimin-ai-sandbox",
+      "url": "https://eimin.lrv.lt/lt/veiklos-sritys/skaitmenine-politika/dirbtinis-intelektas/di-akto-igyvendinimas/di-smeliadeze/",
+      "title": "Reguliacinė DI smėliadėžė",
+      "title_en": "Regulatory AI sandbox",
+      "publisher": "Lietuvos Respublikos ekonomikos ir inovacijų ministerija",
+      "type": "primary",
+      "language": "lt",
+      "origin": "LT",
+      "accessed": "2026-12-17",
+      "excerpts": [
+        {
+          "text": "Inovacijų agentūrai pavesta iki 2026-01-01 sukurti apribotą bandomąją DI reglamentavimo aplinką („DI smėliadėžę“) ir toliau prižiūrėti šios aplinkos veikimą",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-bac7039b561f45dea942c36df790973c"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "The Innovation Agency was given the task of creating the AI regulatory sandbox by 1 January 2026 and of supervising its operation from then on"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-17T07:59:26.294Z",
+        "sha256": "f373081e19d481115df0a45082b4b1d4c8d17c5bbdb2e5c8c28b5eea89d1d76f",
+        "text_sha256": "9bd3f00ebdd1cfd9e2bad6e39f471099d2dd0d1e2c813435f1e1b1ddb4e12587",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "lt-vssa-ai-methodological-help",
+      "url": "https://vssa.lrv.lt/veiklos-sritys/dirbtinis-intelektas/metodine-pagalba/",
+      "title": "Metodinė pagalba",
+      "title_en": "Methodological help",
+      "publisher": "Valstybės skaitmeninių sprendimų agentūra",
+      "type": "primary",
+      "language": "lt",
+      "origin": "LT",
+      "accessed": "2026-12-17",
+      "excerpts": [
+        {
+          "text": "Valstybės skaitmeninių sprendimų agentūra parengė Dirbtinio intelekto taikymo politikos ir Dirbtinio intelekto taikymo taisyklių dokumentų šablonus.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-75c94ea6b16146e5bc5ce1b62cd782b2"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "The State Digital Solutions Agency has prepared templates for an AI use policy and for AI use rules."
+        },
+        {
+          "text": "Institucijoms rengiantis ir tvirtinantis vidaus tvarkas, reglamentuojančias DI taikymą institucijos veikloje, rekomenduojama vadovautis šiuose dokumentų šablonuose pateiktais pagrindiniais principais bei pritaikyti šablonus pagal institucijos veiklos specifiką.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-75c94ea6b16146e5bc5ce1b62cd782b2"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "When institutions draw up and approve internal rules governing their use of AI, they are recommended to follow the main principles set out in these templates and to adapt the templates to their own work."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-17T07:59:49.937Z",
+        "sha256": "a73c4742ea36fe8d4cdab5ed8b4d3256003e71e168f036e54d81b5c835cd2e0f",
+        "text_sha256": "c00d71edd4c76de0aa4086d7c587f6f11dbaa86f071446e75b7b6cb61fcbf267",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "lt-nksc-ai-recommendations-2025",
+      "url": "https://www.nksc.lt/doc/biuleteniai/R7-leidinys.pdf",
+      "title": "Rekomendacijos saugiam dirbtinio intelekto (DI) sprendimų naudojimui organizacijoje",
+      "title_en": "Recommendations for the safe use of artificial intelligence (AI) solutions in an organisation",
+      "publisher": "Nacionalinis kibernetinio saugumo centras prie Krašto apsaugos ministerijos",
+      "type": "primary",
+      "published": "2025-11",
+      "language": "lt",
+      "origin": "LT",
+      "accessed": "2026-12-17",
+      "excerpts": [
+        {
+          "text": "Šios rekomendacijos yra orientuotos į kibernetinio saugumo subjektus ir kitas organizacijas, savo veikloje naudojančias DI sprendimus.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-84f29184b8914d1682c6048a2d11cddd"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "These recommendations are aimed at cyber security entities and other organisations that use AI solutions in their work.",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "NKSC rekomendacija",
+              "gloss": "NKSC recommendation"
+            }
+          ]
+        },
+        {
+          "text": "organizacijoms rekomenduojame apsvarstyti ir alternatyvias stebėjimo priemones, pavyzdžiui, pasitelkti vidinio tinklo SSL/TLS srauto dešifravimo sprendimus, leidžiančius stebėti ir filtruoti organizacijos naudotojų į DI sistemą įvedamą ir gaunamą informaciją.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-84f29184b8914d1682c6048a2d11cddd"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "we recommend that organisations also consider alternative monitoring measures, for example internal network SSL/TLS traffic decryption solutions that make it possible to monitor and filter the information the organisation's users enter into and receive from the AI system.",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "NKSC rekomendacija",
+              "gloss": "NKSC recommendation"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-17T08:02:00Z",
+        "sha256": "48ee2083f64925e02615f5ce40c5ff330786dae9a59058aed95b53de3ab9ed9b",
+        "text_sha256": "00cccd06752ad1752a002e261a084bab05076ccad9bbd06a074364d3be99b93a",
         "text_scheme": 1
       }
     }
