@@ -12160,8 +12160,8 @@
           "authority_roles": [
             "notifying"
           ],
-          "designation_state": "proposed",
-          "designation_basis": "none_yet",
+          "designation_state": "designated",
+          "designation_basis": "government_decision",
           "kind": "ai_act_authority",
           "id": "related_bodies-03de3ed9fce1599086859988ee0f1375"
         },
@@ -12177,8 +12177,8 @@
           "authority_roles": [
             "market_surveillance"
           ],
-          "designation_state": "proposed",
-          "designation_basis": "none_yet",
+          "designation_state": "designated",
+          "designation_basis": "government_decision",
           "kind": "ai_act_authority",
           "id": "related_bodies-e807d1407eee5c629ed36715ef6c83fb"
         },
@@ -12194,8 +12194,8 @@
           "authority_roles": [
             "market_surveillance"
           ],
-          "designation_state": "proposed",
-          "designation_basis": "none_yet",
+          "designation_state": "designated",
+          "designation_basis": "government_decision",
           "kind": "ai_act_authority",
           "id": "related_bodies-b464dd1e1850581787b25c4dcc15162c"
         },
@@ -12211,8 +12211,8 @@
           "authority_roles": [
             "market_surveillance"
           ],
-          "designation_state": "proposed",
-          "designation_basis": "none_yet",
+          "designation_state": "designated",
+          "designation_basis": "government_decision",
           "kind": "ai_act_authority",
           "id": "related_bodies-e4aedc56b2195fbaac83fa27f0837454"
         }
@@ -12364,16 +12364,26 @@
             "code": "regulatory_enforcement",
             "bodies": [],
             "note": "ANCOM says a government memorandum proposed it as national market surveillance authority and single point of contact for the AI Act, and that the authorities can verify and sanction breaches only once the national implementing law, still being drafted, enters into force.",
-            "searched": "The government memorandum of 12 March 2026 and ANCOM's pages on it; bill B597/2026; searches for an AI Act implementing law, of which no draft was found published.",
+            "searched": "The government memorandum of 12 March 2026 and ANCOM's pages on it, under which the Financial Supervisory Authority, the National Bank and the data protection authority are designated market surveillance authorities for high-risk AI systems in their fields, named under incident response, and which also refer to the authorities designated for sectors regulated by Union acts, such as the consumer protection authority and the Labour Inspectorate, without naming their AI Act tasks; bill B597/2026; searches for an AI Act implementing law, of which no draft was found published.",
             "source_ids": [
               "ro-ancom-ai-implementation-2026"
             ]
           },
           {
             "code": "regulatory_support",
-            "bodies": [],
-            "source_ids": [],
-            "searched": "ANCOM's page on the government memorandum of 12 March 2026, which says the memorandum designated the Authority for the Digitalisation of Romania notifying authority; ANCOM's release of 24 July 2026 on implementing the AI Act, which says the national act being drafted will set the market surveillance authorities and their tasks; bill B597/2026; searches for a notifying authority or support to AI regulators."
+            "bodies": [
+              {
+                "id": "bodies-bfbbd2b8435e402a8c830773834ef6df",
+                "body_id": "related_bodies-03de3ed9fce1599086859988ee0f1375",
+                "name": "Autoritatea pentru Digitalizarea României (ADR)",
+                "name_en": "Authority for the Digitalisation of Romania",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "ro-ancom-ai-governance-memorandum"
+            ],
+            "searched": "ANCOM's release of 24 July 2026 on implementing the AI Act, which says the national act being drafted will set the market surveillance authorities' cooperation; bill B597/2026; searches for a notifying authority or support to AI regulators."
           },
           {
             "code": "risk_monitoring",
@@ -12389,29 +12399,43 @@
           },
           {
             "code": "policy_advice",
-            "bodies": [
-              {
-                "id": "bodies-4057d1516a694af8bc00e35fefbb3bff",
-                "name": "Comitetul Român pentru Inteligență Artificială",
-                "name_en": "Romanian Committee for Artificial Intelligence",
-                "basis": "mandate"
-              },
-              {
-                "id": "bodies-2231c003c296452f802db4da8e152b6d",
-                "name": "Consiliul științific și de etică în inteligența artificială",
-                "name_en": "Scientific and Ethics Council on Artificial Intelligence",
-                "basis": "mandate"
-              }
-            ],
+            "bodies": [],
             "source_ids": [
               "ro-order-20484-2023-ai-committee"
-            ]
+            ],
+            "note": "Order 20,484/2023 gives the Romanian Committee for AI the task of supporting the Ministry of Research, Innovation and Digitalisation with proposals on regulation, and its Scientific and Ethics Council that of advising the government; no later text was found showing that the Order still applies.",
+            "searched": "Order 20,484/2023, whose Council for Education in AI advises on education; the national AI strategy 2024 to 2027; searches for national AI policy advice."
           },
           {
             "code": "incident_response",
-            "bodies": [],
-            "searched": "ANCOM's page on the government memorandum of 12 March 2026, which lists assessing serious incidents among the tasks of the market surveillance authorities it names, a role ANCOM says the memorandum proposed it for; bill B597/2026; the national AI strategy 2024 to 2027; searches for national AI incident reporting.",
-            "source_ids": []
+            "bodies": [
+              {
+                "id": "bodies-fe6b18a5755947f0a75f417008ec2b01",
+                "body_id": "related_bodies-e807d1407eee5c629ed36715ef6c83fb",
+                "name": "Autoritatea de Supraveghere Financiară",
+                "name_en": "Financial Supervisory Authority",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-715d29b40edb4dda90f4699262051afe",
+                "body_id": "related_bodies-b464dd1e1850581787b25c4dcc15162c",
+                "name": "Banca Națională a României",
+                "name_en": "National Bank of Romania",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-552aa761a00d47a5bb4ea0f933f8df7d",
+                "body_id": "related_bodies-e4aedc56b2195fbaac83fa27f0837454",
+                "name": "Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal",
+                "name_en": "National Supervisory Authority for Personal Data Processing",
+                "basis": "mandate"
+              }
+            ],
+            "searched": "ANCOM's page on the government memorandum of 12 March 2026, which lists assessing serious incidents among the tasks of the market surveillance authorities, a role ANCOM says the memorandum proposed it for; bill B597/2026; the national AI strategy 2024 to 2027; searches for national AI incident reporting.",
+            "source_ids": [
+              "ro-ancom-ai-implementation-2026"
+            ],
+            "note": "ANCOM says the authorities can verify and sanction breaches only once the national implementing law, still being drafted, enters into force."
           },
           {
             "code": "certification",
@@ -94896,87 +94920,7 @@
       "language": "ro",
       "excerpts": [
         {
-          "text": "În prezent, autoritățile competente desemnate prin Memorandum lucrează, împreună cu alte autorități sectoriale, la elaborarea cadrului legislativ național necesar punerii în aplicare a Regulamentului",
-          "gloss": "At present, the competent authorities designated by Memorandum are working, together with other sectoral authorities, on drafting the national legal framework needed to implement the Regulation",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "RO"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-e807d1407eee5c629ed36715ef6c83fb"
-              },
-              "designation_state"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "RO"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-b464dd1e1850581787b25c4dcc15162c"
-              },
-              "designation_state"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "RO"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-e4aedc56b2195fbaac83fa27f0837454"
-              },
-              "designation_state"
-            ]
-          ],
-          "accessed": "2026-11-14"
-        },
-        {
-          "text": "act normativ care va stabili, printre altele: autoritățile de supraveghere a pieței și atribuțiile acestora",
-          "gloss": "a legal act that will establish, among other things, the market-surveillance authorities and their tasks",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "RO"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-e807d1407eee5c629ed36715ef6c83fb"
-              },
-              "designation_state"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "RO"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-b464dd1e1850581787b25c4dcc15162c"
-              },
-              "designation_state"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "RO"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-e4aedc56b2195fbaac83fa27f0837454"
-              },
-              "designation_state"
-            ]
-          ],
-          "accessed": "2026-11-14"
-        },
-        {
-          "text": "prin Memorandum al Guvernului României, ANCOM a fost propusă să exercite rolul de autoritate națională de supraveghere a pieței și punct național unic de contact",
+          "text": "prin Memorandum al Guvernului României, ANCOM a fost propusă să exercite rolul de autoritate națională de supraveghere a pieței și punct național unic de contact, alături de alte autorități desemnate drept autorități de supraveghere a pieței, precum:",
           "supports": [
             [
               "jurisdictions",
@@ -94989,10 +94933,43 @@
                 "code": "regulatory_enforcement"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-e807d1407eee5c629ed36715ef6c83fb"
+              },
+              "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-b464dd1e1850581787b25c4dcc15162c"
+              },
+              "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-e4aedc56b2195fbaac83fa27f0837454"
+              },
+              "designation_basis"
             ]
           ],
-          "accessed": "2026-12-16",
-          "gloss": "by a Memorandum of the Romanian Government, ANCOM was proposed to act as national market surveillance authority and single point of contact"
+          "accessed": "2026-12-17",
+          "gloss": "by a Memorandum of the Romanian Government, ANCOM was proposed to act as national market surveillance authority and single point of contact, alongside other authorities designated as market surveillance authorities, such as:"
         },
         {
           "text": "ANCOM sau celelalte autorități competente vor putea verifica și sancționa nerespectarea obligațiilor din Regulament doar ulterior intrării în vigoare a actului normativ național aflat în proces de elaborare.",
@@ -95008,10 +94985,124 @@
                 "code": "regulatory_enforcement"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-16",
           "gloss": "ANCOM or the other competent authorities will be able to verify and sanction breaches of the Regulation's obligations only after the national legal act now being drafted enters into force."
+        },
+        {
+          "text": "alături de alte autorități desemnate drept autorități de supraveghere a pieței, precum: Autoritatea de Supraveghere Financiară și Banca Națională a României – pentru sistemele de inteligență artificială cu grad ridicat de risc în sectorul serviciilor financiare",
+          "gloss": "alongside other authorities designated as market surveillance authorities, such as: the Financial Supervisory Authority and the National Bank of Romania, for high-risk artificial intelligence systems in the financial services sector",
+          "accessed": "2026-12-17",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-e807d1407eee5c629ed36715ef6c83fb"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-b464dd1e1850581787b25c4dcc15162c"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-fe6b18a5755947f0a75f417008ec2b01"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-715d29b40edb4dda90f4699262051afe"
+              },
+              "name"
+            ]
+          ]
+        },
+        {
+          "text": "Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal – pentru sistemele de IA cu grad ridicat de risc din domeniul biometriei utilizate în scopul aplicării legii",
+          "gloss": "the National Supervisory Authority for Personal Data Processing, for high-risk AI systems in the field of biometrics used for law enforcement",
+          "accessed": "2026-12-17",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "alături de alte autorități desemnate drept autorități de supraveghere a pieței, precum:",
+              "gloss": "alongside other authorities designated as market surveillance authorities, such as:"
+            }
+          ],
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-e4aedc56b2195fbaac83fa27f0837454"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-552aa761a00d47a5bb4ea0f933f8df7d"
+              },
+              "name"
+            ]
+          ]
         }
       ],
       "origin": "RO",
@@ -98957,7 +99048,9 @@
       "language": "ro",
       "excerpts": [
         {
-          "text": "Autoritatea pentru Digitalizarea României a fost desemnată prin Memorandum autoritate de notificare",
+          "text": "Autoritatea pentru Digitalizarea României a fost desemnată prin Memorandum autoritate de notificare responsabilă la nivel național cu efectuarea procedurilor necesare pentru evaluarea, desemnarea și notificarea organismelor de evaluare a conformității sistemelor de IA",
+          "gloss": "The Authority for the Digitalisation of Romania was designated by Memorandum as the national notifying authority responsible for the procedures needed to assess, designate and notify conformity assessment bodies for AI systems",
+          "accessed": "2026-12-17",
           "supports": [
             [
               "jurisdictions",
@@ -98969,9 +99062,35 @@
                 "id": "related_bodies-03de3ed9fce1599086859988ee0f1375"
               },
               "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-03de3ed9fce1599086859988ee0f1375"
+              },
+              "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-bfbbd2b8435e402a8c830773834ef6df"
+              },
+              "name"
             ]
-          ],
-          "gloss": "The Authority for the Digitalisation of Romania was designated by memorandum as notifying authority."
+          ]
         }
       ],
       "origin": "RO",
@@ -162475,11 +162594,7 @@
               {
                 "code": "policy_advice"
               },
-              "bodies",
-              {
-                "id": "bodies-4057d1516a694af8bc00e35fefbb3bff"
-              },
-              "name"
+              "note"
             ]
           ],
           "accessed": "2026-12-16",
@@ -162498,11 +162613,7 @@
               {
                 "code": "policy_advice"
               },
-              "bodies",
-              {
-                "id": "bodies-2231c003c296452f802db4da8e152b6d"
-              },
-              "name"
+              "note"
             ]
           ],
           "accessed": "2026-12-16",
