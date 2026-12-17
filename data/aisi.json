@@ -33618,6 +33618,10 @@
           {
             "date": "2026-12-12",
             "scope": "Follow-up of the same day: the speech of the Chief of the Secret Intelligence Service of 5 December 2026 was read; its figure of £80 million a year for the institute's funding is recorded in the notes of the £360m allocation, not as a budget. The three studies the post of 7 December calls the institute's were read; their credit is left for a later round. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-17",
+            "scope": "Post-release news re-check from 12 December 2026: the institute's blog (newest 10 December) and research page (newest 2 December), GOV.UK news naming the institute (releases of 15 and 16 December), written questions answered from 11 December (newest 14 December) and the committee's page on report HC 689. The institute has published nothing new since 12 December. A written answer of 14 December says the institute will develop technical standards, and a release of 15 December from No 10 describes its advice to government; both fall under functions the record already holds. The same release names £500 million for testing frontier AI and AI-powered cyber defences without saying the institute receives it; it is not recorded. The studies that the institute's post of 7 December calls its own are left for review, as the outputs rule on later credit needs a ruling; one of them could not be read. No government response to report HC 689 has been published (due by 18 January 2027). Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -36461,6 +36465,10 @@
           {
             "date": "2026-12-13",
             "scope": "The five documents of 7 December 2026 left for review are recorded as outputs: SGDSN published them among the evaluation reports of INESIA's day, and the institute's overview of that day cites each as a source of the evaluations it reports as INESIA's. Lineage checked: PANAME's arXiv paper of 4 December says only that INESIA supports the work, so credit begins on 7 December; the academic papers behind TrackLLM do not name the institute; no earlier version of the Capture The Flag report was found; the earlier master's report behind the refusal paper could not be read. The overview is a document of its own and is cited as context, not recorded as an output. Model access: no source says how the cyber report's OpenAI model without safeguards was obtained, so no access event; the notes say so. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-17",
+            "scope": "Post-release news re-check from 12 December 2026: the SGDSN's publications (newest 11 December), its press release of 7 December, the DGE's press releases (newest 14 December, none on the institute) and numerique.gouv.fr (newest 8 December). The CBRNE report of 11 December, 'Evaluating AI-enabled CBRNE misuse: evidence from biology and chemistry', is recorded as an output. No signed text of the cooperation with Mistral AI, no act appointing the director and no public release of the EVA tool were found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -36637,6 +36645,28 @@
           "functions": [
             "evaluation_methods",
             "international_cooperation"
+          ]
+        },
+        {
+          "title": "Evaluating AI-enabled CBRNE misuse: evidence from biology and chemistry",
+          "date": "2026-12-11",
+          "type": "evaluation",
+          "source_ids": [
+            "fr-sgdsn-cbrne-evaluation-2026",
+            "fr-sgdsn-cbrne-evaluation-report-2026"
+          ],
+          "lineage": "cbrne-evaluation-2026",
+          "attribution": "institutional_author",
+          "attribution_note": "SGDSN published the report on 11 December 2026 under the INESIA label; the report says its evaluation approach was developed within INESIA and names AIST and Inria as contributors.",
+          "qualifies_as": "published_work",
+          "qualification_note": "Reports tests of AI models for chemical and biological misuse: public knowledge benchmarks on 34 models and about 120 expert-designed questions put to 17 open-weight models in six languages, before and after safeguard removal.",
+          "credit": {
+            "institute_id": "fr-inesia",
+            "date": "2026-12-11"
+          },
+          "functions": [
+            "model_testing",
+            "evaluation_methods"
           ]
         },
         {
@@ -37322,6 +37352,10 @@
           {
             "date": "2026-12-15",
             "scope": "Source re-check after the change monitor's run of 14 December: the Bundestag replaced the preliminary version of Drucksache 21/8470 with the edited one, which words one quoted passage of the answer to question 153 slightly differently and breaks another over two pages; the two quotations were bound to the new copy and no fact changed. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-17",
+            "scope": "Post-release news re-check from 12 December 2026: BSI's short news (newest 15 December, not on the institute), BSI's AISI page (newest publication 27 November; it still names only BSI and the Federal Network Agency as the nucleus), the BSI magazine 2026/02 of 10 December, the digital ministry's news (newest 15 December, unrelated) and the Bundesrat's agenda for 18 December. A guest article of the Federal Network Agency in the BSI magazine describes the institute's founding, its nucleus of BSI and the Federal Network Agency, and its part in the international network; it is left for review. ZITiS's part in the nucleus and a second phase appear only in press. The Bundesrat's result of 18 December was not yet published; the interior ministry's press page could not be read. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -37947,6 +37981,10 @@
           {
             "date": "2026-12-12",
             "scope": "Post-release news re-check from 9 December 2026: AESIA's news (newest 3 December, as on 9 December) and studies listing (one undated study), the BOE summaries of 5 and 8 to 12 December (sections I, II.A and III; the copy of 11 December broke off within the last entries of section III) and the Council of Ministers' summary of 9 December. The digital ministry's press listing on La Moncloa still showed 1 December as its newest item and could not be read on another route. No constitutive act or appointment for the institute was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-17",
+            "scope": "Post-release news re-check from 12 December 2026: the BOE's daily summaries of 12 and 14 to 16 December, the Council of Ministers' reference of 15 December, AESIA's news (newest 3 December), the digital ministry's releases on La Moncloa (newest 1 December) and digital.gob.es (newest 1 December). Nothing new names the institute: the caretaker Council of Ministers of 15 December had no item on it. The BOE summary of 17 December could not be read. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -38476,6 +38514,10 @@
           {
             "date": "2026-12-15",
             "scope": "The Storting adopted KI Norge's 2027 budget post at the proposed NOK 45.1m on 15 December 2026: the two 2027 funding records are now adopted, dated from the vote. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-17",
+            "scope": "Post-release news re-check from 12 December 2026: the action plan 'Kompetanse for digital omstilling i offentlig sektor. Handlingsplan 2027–2029' of the digitalisation ministry and KS (7 December, read in full), the Prime Minister's office news of 14 December, KI Norge's articles (newest 24 September) and the digitalisation ministry's releases (newest 10 December). The action plan gives KI Norge, with Digdir, guidance measures under the standards function, which the record already holds as both a task and an activity; the bodies it names for one measure are left for review under the national partners rule. Nothing from 12 December names KI Norge. Digdir's news page and the ministry's department page could not be read. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -39034,6 +39076,10 @@
           {
             "date": "2026-12-12",
             "scope": "Follow-up of the same day: the report 'Evaluating AI Models for Harmful Manipulation' was opened through the download link on the Commission's library page of 9 December and read. Its cover names the AI Office as commissioner, and its inside cover names the Office's Unit A3, AI Safety, and the tender for technical assistance for AI safety. It is recorded as the Office's output and as model-testing evidence, with the testing done by the contractors. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-17",
+            "scope": "Post-release news re-check from 12 December 2026: the AI Office page (last updated 25 November, still more than 125 staff), Commission digital-strategy news and the library (both newest 16 December), the Official Journal's L series of 14 to 17 December and C series of 11 and 14 to 17 December, and searches of the press corner, whose listing could not be read. No AI Act act was published, and no Commission item from 12 to 16 December concerns the Office. The report of 9 December on harmful manipulation, recorded on 12 December as the Office's output and as testing through other bodies, was read again: besides reporting 19 evaluations of three models run from 3 October to 5 November 2026, it says new evaluations were developed for it, which is recorded as the Office's work on evaluation methods. The Science paper of 19 February 2026 is not recorded as the Office's output: the Commission's page on it calls it a contribution by Office staff that does not represent the views of, nor commit, the Office. No primary text gives the 150 staff quoted by press on 8 December. The copyright requests for information mentioned at the legal affairs committee on 10 December rest only on the recording and press. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -39251,7 +39297,8 @@
             "date": "2026-12-09"
           },
           "functions": [
-            "model_testing"
+            "model_testing",
+            "evaluation_methods"
           ]
         }
       ],
@@ -39478,6 +39525,16 @@
           "text": "It is tasked with developing tools, methodologies and benchmarks for evaluating the capabilities of general-purpose AI models.",
           "source_ids": [
             "eu-decision-oj"
+          ]
+        },
+        {
+          "id": "claims-0de13c33c85e448ab1060baeba8e5fe4",
+          "kind": "function",
+          "code": "evaluation_methods",
+          "basis": "activity",
+          "text": "It commissioned a report, published on 9 December 2026, that developed new evaluations of how AI models behave in situations on mental health, unfair commercial practices, misaligned deployer intentions and politics.",
+          "source_ids": [
+            "eu-manipulation-report-2026"
           ]
         },
         {
@@ -40059,6 +40116,10 @@
           {
             "date": "2026-12-12",
             "scope": "Post-release news re-check from 9 December 2026: the institute's news (newest 24 November) and research blog (newest 23 March), NIST news (newest 9 December) and its security resource centre's news (11 December), Congress's pages on H.R. 1520 and the Congressional Research Service's status table of 11 December. H.R. 1520, a further continuing resolution, would extend stopgap funding to 19 March 2027; the House passed it on 9 December and the Senate on 11 December, and it was presented to the President the same day; its signature and public law number were not shown on the pages read on 12 December. Its Division A holds no special provision for NIST, its research account or the institute; Divisions D to I were not read. No enacted full-year 2027 appropriation was found, so the 2027 funding records stay proposed. A senator's bill of 3 December, S. 5856, would give the institute a technical role for a new assurance office; it is not recorded. Commerce press releases were not read. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-17",
+            "scope": "Post-release news re-check from 12 December 2026: the institute's page and news (newest 24 November), its research blog (newest 23 March) and NIST news (newest 9 December). The further continuing resolution H.R. 1520 was signed on 12 December 2026 as Public Law 119-163 and moves the end of the 2027 continuing appropriations to 19 March 2027; its text names neither NIST nor the institute, so the 2027 funding records stay proposed. The Senate appropriations subcommittee listed a hearing on the institute for 17 December 2026; its only listed witness is listed as NIST Director, so whether the head recorded as acting director still leads the institute is left for review, with the testimony, not yet posted when read. NIST's drafts of 9 and 11 December do not name the institute. Commerce press releases could not be read. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -41671,6 +41732,10 @@
           {
             "date": "2026-12-12",
             "scope": "Function entries with a mandate basis re-read: model testing and risk monitoring rested only on the AI for All strategy's sentence on investing CAD 50m to expand the institute's capabilities, a funding line that does not assign a task, and were removed; the launch release, the question period note, the minister's committee briefing and Budget 2024, read for this, assign neither task. The CIFAR research stream's commitment is recorded as adopted. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-17",
+            "scope": "Post-release news re-check from 12 December 2026: the institute page (newest listed item 20 November, page modified 30 November), the research programme's newsroom (newest 7 December) and ISED news found by search (releases of 14 and 16 December, not naming the institute). Nothing dated from 12 December is on the institute page or in the newsroom. Public Safety Canada's cyber action plan of 15 December names the institute in one general line. The two NRC briefs left on 12 December (25 March and 9 July 2026) were read: each says it was produced for the institute and reports tests of AI models on the CAN-Bench benchmark; whether they show testing through other bodies and are the institute's outputs is left for review. NRC stories and CIFAR news were not read separately. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -42501,6 +42566,10 @@
           {
             "date": "2026-12-12",
             "scope": "Post-release news re-check from 9 December 2026: the institute's activities listing (newest 11 December; from 4 to 12 December it holds only news digests besides two items of 3 December already considered), the Cabinet Office's AI pages (newest 7 December, with the expert panel's materials of that day read only in extracts) and a search of IPA's press (newest item seen 9 October). No new output was found. The institute's page of 16 October reports a first joint technical workshop with the Korean institute on 8 and 9 October 2026; it is not recorded as an agreement or output. The working group's draft on institutional design remains a proposal. The digest of 11 December and IPA's full press list for December were not read. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-17",
+            "scope": "Post-release news re-check from 12 December 2026: the institute's activities listing (newest 15 December, a news digest; the digest of 11 December was also read), its outputs (newest 18 November), the Cabinet Office AI pages (newest 7 December) and IPA's press list (newest 11 December) and news (to 16 December). No new output or agreement was found. The institutional design working group's draft report (dated 27 November and presented on 7 December), the AI-digital reform interim summary adopted on 7 December and the expert panel's draft of the same day propose that the institute carry out technical investigations or evaluations for the state, written into law; all are proposals without a bill, and how to record them is left for review. METI press was not read separately. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -43968,6 +44037,10 @@
           {
             "date": "2026-12-12",
             "scope": "Post-release news re-check from 9 December 2026: the institute's Korean news board, of which no current copy could be read (the newest copy ended at 2 December), and searches of MSIT and korea.kr releases for 9 to 12 December. No new output or act could be confirmed. Press and other secondary reports name a sixth AI safety forecast report of 10 December, a report on deepfakes of 11 December and a parliamentary hearing of 8 and 9 December, said to be co-organised by the institute; none was read on the institute's own pages, and they are left for the next check, as are a seminar announced for 15 December and a public hearing on the AI Basic Act on 18 December. The AI Safety and Trust Master Plan has not been published, and the seminar collection of 25 November is still unread. The English board was not read. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-17",
+            "scope": "Post-release news re-check from 12 December 2026: the institute's Korean news board (newest 17 December), with each item from 10 December opened; the site has no separate English board. The sixth AI Safety Forecast Report of 10 December is recorded as an output. The deepfake report with StealCut has not yet been published: the institute's page of 11 December says its main findings were shared at a seminar and the report will be published later. The parliamentary hearing of 8 and 9 December is not on the institute's pages. No report of the seminar of 15 December has appeared, and the AI Basic Act hearing of 18 December had not been held. The institute announces an AI safety challenge on 20 December and an AI Safety Week on 22 and 23 December 2026. The AI Safety and Trust Master Plan is still unpublished, and no ministry text was found for the AI Basic Act improvement plan that press dates to 17 December. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -44198,6 +44271,26 @@
           "functions": [
             "model_testing",
             "international_cooperation"
+          ]
+        },
+        {
+          "date": "2026-12-10",
+          "type": "report",
+          "title": "AI Safety Forecast Report No. 6",
+          "source_ids": [
+            "kr-forecast-6-2026"
+          ],
+          "lineage": "ai-safety-forecast-report-6",
+          "attribution": "own_publication",
+          "attribution_note": "Announced as the institute’s own publication on its Korean news board.",
+          "qualifies_as": "none",
+          "qualification_note": "The announcement describes a foresight report based on news analysis and scenarios; it names no evaluation, test result or benchmark.",
+          "credit": {
+            "institute_id": "kr-aisi",
+            "date": "2026-12-10"
+          },
+          "functions": [
+            "foresight"
           ]
         },
         {
@@ -44767,6 +44860,10 @@
           {
             "date": "2026-12-12",
             "scope": "Post-release news re-check from 9 December 2026: the institute's resources page (newest 23 July 2026), MDDI's newsroom (newest 2 December) and IMDA's press releases (newest 11 December). Nothing dated 9 to 12 December names the institute. The resources page's items from July 2026 were reviewed: besides a post already recorded, they are documents of the network, of IMDA or of other authors, and the parts read do not credit the institute, so none is added; pages 10 to 18 of IMDA's red teaming challenge report were not read. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-17",
+            "scope": "Post-release news re-check from 12 December 2026: the institute's resources page (newest 23 July 2026) and home page (no dated news), MDDI's newsroom (newest 12 December) and IMDA's press releases (newest 11 December). The MDDI items of 11 and 12 December were opened; none names the institute. No IMDA item from 12 December was found. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -45413,6 +45510,10 @@
           {
             "date": "2026-12-15",
             "scope": "Source re-check after the change monitor's run of 14 December: the 2025-26 mid-year outlook's Appendix A moved to the budget archive, and its old address now serves the 2026-27 outlook's file; the archived file is identical to the saved copy and the source now cites it. Appendix A of the 2026-27 outlook was read for the institute and names no measure for it. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-17",
+            "scope": "Post-release news re-check from 12 December 2026: the department's news (newest 17 December) and publications (newest 14 December), the institute page (newest items from October, read only in a search extract), the ministers' media pages (newest 17 and 9 December) and the Joint Select Committee on AI's inquiry page. Two ministerial transcripts of 17 December name the institute; they add no new fact, as its international work, its start and its work with the Australian Signals Directorate are already recorded. Senate estimates answers due on 17 December were not found published, and no government response to the committee's final report was found. Senator Pocock's dissent was read in the original: it names the institute in recommendations on funding, agreements and approval, and changes no value. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -46170,6 +46271,10 @@
           {
             "date": "2026-12-12",
             "scope": "Post-release news re-check from 9 December 2026: the Ministry of Digital's releases (newest 12 December) and its Strategic Plan 2026-2030, read in full. The plan names the institute under AI Malaysia in its section on implementing agencies, in line with the recorded host; whether to cite it there is left for review. None of the plan's action tables gives the institute or AI Malaysia the coordinating role, and the detailed action plan it refers to is not published. The Dewan Negara Hansard of 8 December could not be read; a broadcaster's report of the minister's statement that day only restates that the institute was set up. No other institute fact was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-17",
+            "scope": "Post-release news re-check from 12 December 2026: the Ministry of Digital's announcements (newest 12 December, not naming the institute) and AI Malaysia's MY-AISafe page (no dated news). The Dewan Negara Hansard of 8 December could not be read (server error), and the detailed action plan of the ministry's Strategic Plan 2026-2030 was not found. Press reports a MY-AISafe AI safety and security tabletop exercise on 17 December with ministries and agencies; no primary text was found, so it is not recorded. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -46559,6 +46664,10 @@
           {
             "date": "2026-12-12",
             "scope": "Post-release news re-check from 9 December 2026: PIB's releases (newest 11 December; MeitY's newest 8 December) and searches for items on the institute. MeitY's page for the draft AI framework and IndiaAI's site could not be read. The consultation paper on a regulatory framework for AI has not been published officially; a press report of 11 December describes a draft, which is not recorded. No official item on the institute was found. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-17",
+            "scope": "Post-release news re-check from 12 December 2026: PIB's releases, read in search extracts (MeitY items of 14 and 16 December, none on the institute) and MeitY's announcements. IndiaAI's news page served only an old copy, so searches were used instead. No official item on the institute was found. MeitY's consultation paper on a regulatory framework for AI was not published by 17 December; press describes a draft that houses the institute in or attaches it to MeitY. None of this is recorded. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -46888,6 +46997,10 @@
           {
             "date": "2026-12-12",
             "scope": "Post-release news re-check from 9 December 2026: the ICT ministry's news (newest 10 December), the Cabinet Office's despatches (newest 9 October, with no AI item), the presidency's Cabinet briefs (newest 30 June) and the National Assembly committee's page, which holds no report of its sitting of 27 November. No Cabinet decision on the national AI policy and no act on the institute was found. The committee's record of 27 November and any despatch after 9 October remain to be read. Partial check, not a full record re-check."
+          },
+          {
+            "date": "2026-12-17",
+            "scope": "Post-release news re-check from 12 December 2026: the ICT ministry's news updates (newest 14 December), with its AI items of 10 and 14 December opened, and the presidency's Cabinet briefs (nothing after 30 June 2026). The Principal Secretary's item of 14 December still describes the national AI and emerging technologies policy as being developed and does not name the institute. No Cabinet decision on the policy and no act on the institute were found; the Cabinet Office's despatches could not be read. A launch in February 2027 rests only on a secondary digest. Partial check, not a full record re-check."
           }
         ],
         "last_checked_basis": "historical_upper_bound",
@@ -64845,6 +64958,229 @@
         "retrieved": "2026-12-12T13:40:18Z",
         "sha256": "0d067046800bbc31ff513fb4b1616fe132a2014633b2251555a437579ec357d4",
         "text_sha256": "2ae37b0b3786575e5bbdf2b15f22cf0d6447d08616c5910690fc5e12b0aa082a",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "fr-sgdsn-cbrne-evaluation-2026",
+      "url": "https://www.sgdsn.gouv.fr/publications/evaluer-detournement-de-lia-des-fins-nrbc-e-premiers-resultats-en-biologie-et-en-0",
+      "title": "Évaluer détournement de l'IA à des fins NRBC-E, premiers résultats en biologie et en chimie",
+      "title_en": "Evaluating the risk of AI misuse for CBRN-E purposes, first results in biology and chemistry",
+      "publisher": "Secrétariat général de la défense et de la sécurité nationale (SGDSN)",
+      "type": "primary",
+      "published": "2026-12-11",
+      "accessed": "2026-12-17",
+      "language": "fr",
+      "origin": "FR",
+      "output_role": "document",
+      "output_lineage": "cbrne-evaluation-2026",
+      "excerpts": [
+        {
+          "text": "11 décembre 2026",
+          "gloss": "11 December 2026",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "cbrne-evaluation-2026"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "cbrne-evaluation-2026"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-17"
+        },
+        {
+          "text": "Cette évaluation combine deux plateformes : EVA, qui exécute des tests de référence sur des connaissances publiques auprès de 34 modèles",
+          "gloss": "This evaluation combines two platforms: EVA, which runs public knowledge benchmarks on 34 models",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "cbrne-evaluation-2026"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "cbrne-evaluation-2026"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-17"
+        },
+        {
+          "text": "RTEP, qui soumet un ensemble confidentiel d’environ 120 questions conçues par des experts à 17 modèles à poids ouverts, dans six langues et sous trois conditions d'attaque.",
+          "gloss": "RTEP, which submits a confidential set of about 120 expert-designed questions to 17 open-weight models, in six languages and under three attack conditions.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "cbrne-evaluation-2026"
+              },
+              "qualification_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "cbrne-evaluation-2026"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-17"
+        },
+        {
+          "text": "Des comparaisons faites avant et après la suppression de leurs garde-fous permettent d'isoler l'effet de cette suppression.",
+          "gloss": "Comparisons made before and after the removal of their safeguards isolate the effect of that removal.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "cbrne-evaluation-2026"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-17"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-17T06:23:29Z",
+        "sha256": "f92335bc0c3037b9254cf8361c75f8f0e18bbec8e49b65f9e8d49d3b23206388",
+        "text_sha256": "0c443dafc294efdff00f8d9630635c57438106ef180ad513f4d54e0cf8f7bd02",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "fr-sgdsn-cbrne-evaluation-report-2026",
+      "url": "https://www.sgdsn.gouv.fr/files/files/Publications/CBRNE%20misuse.pdf",
+      "title": "Evaluating AI-enabled CBRNE misuse: evidence from biology and chemistry",
+      "publisher": "Secrétariat général de la défense et de la sécurité nationale (SGDSN)",
+      "type": "primary",
+      "published": "2026-12-11",
+      "accessed": "2026-12-17",
+      "language": "en",
+      "origin": "FR",
+      "output_role": "document",
+      "output_lineage": "cbrne-evaluation-2026",
+      "excerpts": [
+        {
+          "text": "Evaluating AI-enabled CBRNE misuse: evidence from biology and chemistry",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "cbrne-evaluation-2026"
+              },
+              "title"
+            ]
+          ],
+          "accessed": "2026-12-17"
+        },
+        {
+          "text": "We present an integrated evaluation approach, developed within INESIA, that separates what an AI model knows, what its safeguards let it disclose, and what it adds to information already available on the web.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "cbrne-evaluation-2026"
+              },
+              "credit",
+              "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "cbrne-evaluation-2026"
+              },
+              "attribution_note"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "cbrne-evaluation-2026"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-17"
+        },
+        {
+          "text": "Contributors: AIST, Inria",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "outputs",
+              {
+                "lineage": "cbrne-evaluation-2026"
+              },
+              "attribution_note"
+            ]
+          ],
+          "accessed": "2026-12-17"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-17T06:23:30Z",
+        "sha256": "083e377f54bf4b5d11bc785433a422664ed2d965f115db184d10ebc06a525c92",
+        "text_sha256": "008f9a516a83f55981d0d9a5f15d511e6317baaa4331f42f3059710beb29f616",
         "text_scheme": 1
       }
     },
@@ -129277,6 +129613,117 @@
       }
     },
     {
+      "id": "kr-forecast-6-2026",
+      "url": "https://www.aisi.re.kr/kor/article/ATCL75b4fb0a5/139",
+      "title": "여섯 번째 AI 안전 예측 보고서 발표, 사이버보안 3대 지표 동시 1위 (Release of the Sixth AI Safety Forecast Report)",
+      "title_en": "Sixth AI Safety Forecast Report published; cybersecurity first on all three measures",
+      "publisher": "Korea AI Safety Institute",
+      "type": "primary",
+      "published": "2026-12-10",
+      "accessed": "2026-12-17",
+      "language": "ko",
+      "origin": "KR",
+      "output_role": "document",
+      "output_lineage": "ai-safety-forecast-report-6",
+      "excerpts": [
+        {
+          "text": "'AI 안전 전망 보고서(AI Safety Forecast Report)' 제6호를 발간합니다.",
+          "gloss": "publishes the sixth edition of the 'AI Safety Forecast Report'.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-6"
+              },
+              "title"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-6"
+              },
+              "credit",
+              "institute_id"
+            ]
+          ],
+          "accessed": "2026-12-17"
+        },
+        {
+          "text": "등록일 2026-12-10 14:27:16",
+          "gloss": "Posted 2026-12-10 14:27:16",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-6"
+              },
+              "date"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-6"
+              },
+              "credit",
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-17"
+        },
+        {
+          "text": "세 시나리오는 상호 배타적이지 않으며, 시나리오별로 향후 6~12개월간 점검할 관찰 지표를 함께 제시했습니다.",
+          "gloss": "The three scenarios are not mutually exclusive, and each comes with indicators to watch over the next 6 to 12 months.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-6"
+              },
+              "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "outputs",
+              {
+                "lineage": "ai-safety-forecast-report-6"
+              },
+              "qualification_note"
+            ]
+          ],
+          "accessed": "2026-12-17"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-17T06:23:29Z",
+        "sha256": "270b56eb70ecc1d74691f5241586a4739382d82ec3dea03c698187ab925fc493",
+        "text_sha256": "d09fb47c051e44b9623c54c30c83c71e715a4a9bbd08f14d068e6ca5e4388523",
+        "text_scheme": 1
+      }
+    },
+    {
       "id": "no-altinget-holte-2026",
       "url": "https://www.altinget.no/arbeidsliv/artikkel/takeoff-for-meg-for-ki-norge-og-for-ki-i-norge",
       "title": "Takeoff for meg, for KI Norge og for KI i Norge",
@@ -150091,6 +150538,34 @@
             ]
           ],
           "accessed": "2026-12-12"
+        },
+        {
+          "text": "We also developed new evaluations to test how models behave in a range of situations pertaining to mental health, unfair commercial practices, misaligned deployer intentions, and political matters.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "claims",
+              {
+                "id": "claims-0de13c33c85e448ab1060baeba8e5fe4"
+              },
+              "text"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "outputs",
+              {
+                "lineage": "harmful-manipulation-evaluation-2026"
+              },
+              "functions"
+            ]
+          ],
+          "accessed": "2026-12-17"
         }
       ],
       "snapshot": {
