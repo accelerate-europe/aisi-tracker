@@ -87,6 +87,8 @@ def test_finding_text_strips_the_dated_and_the_legacy_opener():
         ("proposed", "Proposed 2026: budget proposes funds.", "Budget proposes funds."),
         ("planned", "Exploring 1 June 2026: Cabinet confirms an exploration.", "Exploring 1 June 2026: Cabinet confirms an exploration."),
         ("planned", "Planned institutes are listed in the strategy.", "Planned institutes are listed in the strategy."),
+        ("exploring", "Exploring since 26 November 2024.", ""),  # without an institute the status line says it all (answer 75)
+        ("planned", "Exploring since 26 November 2024.", "Exploring since 26 November 2024."),
     ]
     script = source + "; console.log(JSON.stringify(" + json.dumps([[s, t] for s, t, _ in said]) + ".map(function (c) { return findingText({status: c[0], summary: c[1]}); })));"
     result = subprocess.run(["node", "-e", script], capture_output=True, text=True)

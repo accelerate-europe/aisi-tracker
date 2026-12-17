@@ -15871,6 +15871,29 @@ def functions_vocabulary_faults(soup, record: dict, data: dict) -> list[str]:
     return faults
 
 
+def finding_section_repeats(soup) -> list[str]:
+    """A state page's Finding never repeats an entry of a section below it (owner, 17 Dec 2026, answer 75): a Timeline step, a
+    News line or an Outputs title reads in that section only. An entry repeats when one of its sentences is one of the Finding's.
+    The full stops of an abbreviation ("U.K.") end no sentence. Where an abbreviation ends one sentence and a capital starts the
+    next ("... the U.K. Ministers ..."), the text cannot say which it is; the check reads it as one sentence and so may miss that
+    repeat rather than report a false one, as no record's Finding today ends a sentence on an abbreviation."""
+    def sentences(node):
+        node = copy.copy(node)
+        for cites in node.select(".cites"):
+            cites.decompose()
+        text = " ".join(node.get_text(" ").split()).replace(" .", ".")
+        text = re.sub(r"\b(?:[A-Z]\.){2,}", lambda m: m[0].replace(".", "\0"), text)  # abbreviations keep their stops
+        return {part.replace("\0", ".").rstrip(".!?") for part in re.split(r"(?<=[.!?]) +", text) if len(part.split()) >= 4}
+    finding = soup.select_one('.state-key .row[data-row="Finding"] > .v')
+    if finding is None:
+        return []
+    said = sentences(finding)
+    faults = [f"Finding repeats {sorted(said & sentences(entry))[0]!r} from {entry.find_parent('section')['id']}"
+              for entry in soup.select("main .setup-steps .step-body > .running-text, main #news .development-text, main #outputs .publication-title")
+              if said & sentences(entry)]
+    return faults[:3]
+
+
 UNSEARCHED_WORD = "Not searched"
 PUBLICATIONS_LABEL = "Publications"
 SOURCES_LABELS = ("Sources cited", "Sources on record")  # the second where the page cites nothing
@@ -16089,7 +16112,8 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         for fault in parliament_step_faults(soup, data):
             problem(fault)
         for fault in (functions_vocabulary_faults(soup, record, data) + coverage_scope_faults(soup, record) + outputs_label_faults(soup)
-                      + coverage_lead_faults(soup, record, data.get("dataset", {}).get("vocabularies", {}).get("function", {}))):
+                      + coverage_lead_faults(soup, record, data.get("dataset", {}).get("vocabularies", {}).get("function", {}))
+                      + finding_section_repeats(soup)):
             problem(fault)
         # A News line that refers back to Outputs leads to that entry (owner, 16 Dec 2026, item 28: "Keep, refer back").
         for link in soup.select("main #news a[href^='#output-']"):

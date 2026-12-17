@@ -161,7 +161,15 @@ def test_pattern_5_unknown_form_and_missing_basis():
     institute = {"name": "Institute", "short_name": "Inst", "established": "2025", "legal_form": "unknown"}
     assert summaries.pattern_5({"id": "XX", "status": "established"}, institute) == "Inst was set up in 2025."
     with pytest.raises(summaries.GeneratorError):
-        summaries.pattern_5({"id": "XX", "status": "planned", "status_since": "2026-01-01"}, None)
+        summaries.pattern_5({"id": "XX", "status": "planned", "status_since": "2026-01-01"}, institute)
+
+
+@pytest.mark.parametrize("status,since,expected", [("exploring", "2024-11-26", "Exploring since 26 November 2024."),
+                                                   ("planned", "2026-09", "Planned since September 2026.")])
+def test_pattern_5_without_an_institute_gives_the_status_and_its_date(status, since, expected):
+    """The status-setting step reads once, in the Timeline (owner, 17 Dec 2026, answer 75)."""
+    record = {"id": "XX", "status": status, "status_since": since, "status_basis_event": {"short": "Study."}}
+    assert summaries.pattern_5(record, None) == expected == summaries.summary_text(record)
 
 
 def test_pattern_6_absent_without_mandate_short():

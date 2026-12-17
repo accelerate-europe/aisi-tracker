@@ -142,3 +142,31 @@ def test_an_all_lead_must_say_assigned():
     ok = "All 1 of these functions are assigned to national bodies in official texts."
     assert coverage_lead_faults(lead_page(ok, {"a": "mandate"}), cells, VOCAB) == []
     assert coverage_lead_faults(lead_page("All 1 of these functions have no national body named.", {"a": "mandate"}), cells, VOCAB)
+
+
+def finding_page(finding, entry, section="steps"):
+    shape = {"steps": '<ol class="setup-steps"><li><div class="step-body"><p class="running-text">{}</p></div></li></ol>',
+             "news": '<ol><li><p class="development-text">{}</p></li></ol>', "outputs": '<ol><li><p class="publication-title">{}</p></li></ol>'}[section]
+    return BeautifulSoup(f'<div class="state-key"><div class="row" data-row="Finding"><div class="v">{finding}</div></div></div>'
+                         f'<main><section id="{section}">' + shape.format(entry + '<span class="cites"><a class="cn">1</a></span>') + "</section></main>", "html.parser")
+
+
+@pytest.mark.parametrize("section", ["steps", "news", "outputs"])
+def test_the_finding_never_repeats_a_section_entry(section):
+    from scripts.check_page import finding_section_repeats
+    step = "Justice minister and economy state secretary confirm an exploration."
+    assert finding_section_repeats(finding_page(step, step, section))
+    assert finding_section_repeats(finding_page("Earlier work. " + step + " More.", step, section))
+    assert finding_section_repeats(finding_page("Ministers name a body for the work. It has a budget for two years.", step, section)) == []
+
+
+def test_abbreviations_neither_hide_nor_make_a_repeat():
+    from scripts.check_page import finding_section_repeats
+    assert finding_section_repeats(finding_page("The U.K. funds AI research.", "The U.K. funds AI research."))
+    assert finding_section_repeats(finding_page("The U.K. funds a new institute.", "The U.S. funds a new institute.")) == []
+    assert finding_section_repeats(finding_page("The U.K. funds AI research through universities.", "The U.K. funds AI research.")) == []
+    assert finding_section_repeats(finding_page("In the U.K. a new institute is planned.", "A new institute is planned.")) == []
+    assert finding_section_repeats(finding_page("In the U.K. AI research receives government funding.", "AI research receives government funding.")) == []
+    assert finding_section_repeats(finding_page("Institute collaborates with the U.K. on AI research.", "Institute collaborates with the U.K.")) == []
+    # Known limit, chosen over false reports: an abbreviation that ends a sentence before a capital reads as one sentence.
+    assert finding_section_repeats(finding_page("It works with the U.K. Ministers confirm the institute.", "Ministers confirm the institute.")) == []

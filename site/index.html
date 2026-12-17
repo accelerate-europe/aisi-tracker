@@ -2825,8 +2825,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   }
   // A None identified state's finding opens with its status in words; wherever the status shows beside it, the finding starts with what was found (rule: nothing restates its context). A generated finding carries its scope ("identified as of October 2026.").
   var NONE_OPENING = /^(?:No qualifying (?:national )?(?:government )?(?:institute|designation)(?: or commitment)? (?:identified|confirmed)[.;]|No qualifying institute identified as of (?:January|February|March|April|May|June|July|August|September|October|November|December) \d{4}\.)\s*/;
-  var STATUS_OPENING = /^(Planned|Proposed|Exploring) (?:(?:\d{1,2} )?[A-Z][a-z]+ )?\d{4}: /; // the generated summary's "Exploring 1 June 2026: ", which the status line above the finding already says
-  function findingText(j) { var said = STATUS_OPENING.exec(j.summary), t = j.status === "none_identified" ? j.summary.replace(NONE_OPENING, "") : said && said[1].toLowerCase() === j.status ? j.summary.slice(said[0].length) : j.summary; t = t || j.summary; return t.charAt(0).toUpperCase() + t.slice(1); }
+  var STATUS_OPENING = /^(Planned|Proposed|Exploring) (?:since )?(?:(?:\d{1,2} )?[A-Z][a-z]+ )?\d{4}(?:: |\.$)/; // the generated summary's "Exploring 1 June 2026: ", or all of a state without an institute's "Exploring since 1 June 2026." (answer 75, 17 Dec 2026), which the status line above already says: the rest is the finding, possibly nothing
+  function findingText(j) { var said = STATUS_OPENING.exec(j.summary), t = j.status === "none_identified" ? j.summary.replace(NONE_OPENING, "") : said && said[1].toLowerCase() === j.status ? j.summary.slice(said[0].length) : j.summary; if (!t && said) return ""; t = t || j.summary; return t.charAt(0).toUpperCase() + t.slice(1); }
   function asOf(day, lead) {
     // The date a figure holds for, in brackets after its lead phrase, if any; only the phrase's last word stays on the date's line, so a long phrase wraps at narrow widths.
     var words = lead ? lead.split(" ") : [], last = words.pop(), span = el("span", "date-text", (last ? last + " " : "") + "(");

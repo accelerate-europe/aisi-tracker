@@ -314,6 +314,10 @@ def pattern_5(record: dict, institute: dict | None) -> str:
         if form == "unit_in_existing_body" and institute.get("host"):
             line += f" ({institute['host']})"
         return line + "."
+    if institute is None:
+        # Without an institute the status-setting step reads once, in the Timeline; the finding gives the status and its date
+        # (owner, 17 Dec 2026, answer 75).
+        return f"{STATUS_WORDS[status]} since {long_date(record['status_since'])}."
     basis = record.get("status_basis_event")
     if basis is None or not basis.get("short"):
         raise GeneratorError(f"{record['id']}: pattern 5 needs the short line of the event that sets the status")
