@@ -3717,18 +3717,13 @@
                 "name": "Consejo Asesor Internacional en IA",
                 "name_en": "International Advisory Council on AI",
                 "basis": "mandate"
-              },
-              {
-                "id": "bodies-5ea734baf57e41969aa3609891f7ee92",
-                "name": "Dirección General de Inteligencia Artificial",
-                "name_en": "Directorate-General for Artificial Intelligence",
-                "basis": "mandate"
               }
             ],
             "source_ids": [
               "es-orden-tdf-619-2024",
               "es-rd210-2024-ministry-structure"
-            ]
+            ],
+            "searched": "Royal Decree 210/2024, under which the ministry's Directorate-General for AI supports drawing up proposals on strategic planning for AI, a task of the ministry's own unit, not of a body advising the government; searches for other national AI policy advice."
           },
           {
             "code": "incident_response",
@@ -12113,18 +12108,13 @@
                 "claim_id": "claims-3a662597f628487f8ab1aec9d9b4f692",
                 "name": "Hungarian AI Council (Magyar MI Tanács)",
                 "basis": "mandate"
-              },
-              {
-                "id": "bodies-10d0ee9a7ca344b58aa55083037c2d1a",
-                "name": "Tudományos és Technológiai Minisztérium, MI Szabályozási Főosztály",
-                "name_en": "AI Regulation Department, Ministry of Science and Technology",
-                "basis": "mandate"
               }
             ],
             "source_ids": [
               "hu-ttm-szmsz-2026",
               "hu-njt-2025-75"
-            ]
+            ],
+            "searched": "The Ministry of Science and Technology's organisational rules, under which its AI Regulation Department prepares expert proposals to amend national regulation and its AI Strategy Department develops the AI strategy, tasks of the ministry's own units, not of a body advising the government; searches for other national AI policy advice."
           },
           {
             "code": "incident_response",
@@ -12894,18 +12884,11 @@
           },
           {
             "code": "policy_advice",
-            "bodies": [
-              {
-                "id": "bodies-d750530d2f8c4400830d316fc9348de9",
-                "name": "Дирекция „Иновационна политика и предприемачество“",
-                "name_en": "Innovation Policy and Entrepreneurship Directorate, Ministry of Innovation and Digital Transformation",
-                "basis": "mandate"
-              }
-            ],
+            "bodies": [],
             "source_ids": [
               "bg-midt-rules-2026"
             ],
-            "searched": "The ministry's 2026 rules, under which the same directorate also develops and conducts the policy for AI, a policymaking task that is not counted as advice; searches for other national AI policy advice."
+            "searched": "The Ministry of Innovation and Digital Transformation's 2026 rules, under which its Innovation Policy and Entrepreneurship Directorate proposes measures to promote AI and develops and conducts the policy for AI, tasks of the ministry's own unit, not of a body advising the government; searches for other national AI policy advice."
           },
           {
             "code": "incident_response",
@@ -162302,36 +162285,6 @@
               "gloss": "The Directorate-General for Artificial Intelligence has the mission"
             }
           ]
-        },
-        {
-          "text": "g) El apoyo a la elaboración de propuestas relativas a planificación estratégica en materia de inteligencia artificial",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "ES"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "policy_advice"
-              },
-              "bodies",
-              {
-                "id": "bodies-5ea734baf57e41969aa3609891f7ee92"
-              },
-              "name"
-            ]
-          ],
-          "accessed": "2026-12-16",
-          "gloss": "g) support in drawing up proposals on strategic planning for artificial intelligence",
-          "anchors": [
-            {
-              "kind": "provision",
-              "text": "La Dirección General de Inteligencia Artificial tiene como misión",
-              "gloss": "The Directorate-General for Artificial Intelligence has the mission"
-            }
-          ]
         }
       ],
       "snapshot": {
@@ -163136,38 +163089,7 @@
       "origin": "BG",
       "legal_text": true,
       "accessed": "2026-12-16",
-      "excerpts": [
-        {
-          "text": "7. предлага мерки за насърчаване на прехода към Индустрия 4.0 и Индустрия 5.0, развитието на микроелектрониката, космическите технологии, дълбоките и подривните технологии, квантовите технологии и изкуствения интелект",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "BG"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "policy_advice"
-              },
-              "bodies",
-              {
-                "id": "bodies-d750530d2f8c4400830d316fc9348de9"
-              },
-              "name"
-            ]
-          ],
-          "accessed": "2026-12-16",
-          "gloss": "7. proposes measures to promote the transition to Industry 4.0 and Industry 5.0 and the development of microelectronics, space technologies, deep and disruptive technologies, quantum technologies and artificial intelligence",
-          "anchors": [
-            {
-              "kind": "provision",
-              "text": "Чл. 23. Дирекция \"Иновационна политика и предприемачество\" подпомага министъра при разработването и провеждането на държавната политика",
-              "gloss": "Art. 23. The Innovation Policy and Entrepreneurship Directorate assists the minister in developing and conducting state policy"
-            }
-          ]
-        }
-      ],
+      "excerpts": [],
       "snapshot": {
         "retrieved": "2026-12-16T22:35:49Z",
         "sha256": "7377b609151b83d7fde92735071f89ca1a9bb75ca33ef5801cddff6905040082",
@@ -164461,66 +164383,6 @@
               "kind": "heading",
               "text": "2. Az MI Szabályozási Főosztály koordinációs feladatai körében",
               "gloss": "2. Within its coordination tasks, the AI Regulation Department"
-            }
-          ]
-        },
-        {
-          "text": "b) figyelemmel kíséri az MI Rendelethez és a kapcsolódó európai uniós, valamint nemzetközi szabályozási kezdeményezésekhez kapcsolódó végrehajtási aktusokat, iránymutatásokat,",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "HU"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "policy_advice"
-              },
-              "bodies",
-              {
-                "id": "bodies-10d0ee9a7ca344b58aa55083037c2d1a"
-              },
-              "name"
-            ]
-          ],
-          "accessed": "2026-12-17",
-          "gloss": "(b) monitors the implementing acts and guidelines related to the AI Act and the related EU and international regulatory initiatives,",
-          "anchors": [
-            {
-              "kind": "heading",
-              "text": "1.3.3.5. MI Szabályozási Főosztály 1. Az MI Szabályozási Főosztály funkcionális feladatai körében",
-              "gloss": "1.3.3.5. AI Regulation Department 1. Within its functional tasks, the AI Regulation Department"
-            }
-          ]
-        },
-        {
-          "text": "szabványosítási folyamatokat, jó gyakorlatokat és szakpolitikai fejleményeket, és ezek alapján szakmai javaslatot készít a hazai szabályozás módosítására, kiegészítésére vagy pontosítására,",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "HU"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "policy_advice"
-              },
-              "bodies",
-              {
-                "id": "bodies-10d0ee9a7ca344b58aa55083037c2d1a"
-              },
-              "name"
-            ]
-          ],
-          "accessed": "2026-12-17",
-          "gloss": "standardisation processes, good practices and policy developments, and on that basis prepares expert proposals to amend, supplement or clarify national regulation,",
-          "anchors": [
-            {
-              "kind": "heading",
-              "text": "1.3.3.5. MI Szabályozási Főosztály 1. Az MI Szabályozási Főosztály funkcionális feladatai körében",
-              "gloss": "1.3.3.5. AI Regulation Department 1. Within its functional tasks, the AI Regulation Department"
             }
           ]
         },
