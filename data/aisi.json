@@ -11865,18 +11865,9 @@
           },
           {
             "code": "regulatory_support",
-            "bodies": [
-              {
-                "id": "bodies-01955784b27c49ed81aa84a28b66e928",
-                "body_id": "related_bodies-03de3ed9fce1599086859988ee0f1375",
-                "name": "Autoritatea pentru Digitalizarea României (ADR)",
-                "name_en": "Authority for the Digitalisation of Romania",
-                "basis": "mandate"
-              }
-            ],
-            "source_ids": [
-              "ro-ancom-ai-governance-memorandum"
-            ]
+            "bodies": [],
+            "source_ids": [],
+            "searched": "ANCOM's page on the government memorandum of 12 March 2026, which says the memorandum designated the Authority for the Digitalisation of Romania notifying authority; ANCOM's release of 24 July 2026 on implementing the AI Act, which says the national act being drafted will set the market surveillance authorities and their tasks; bill B597/2026; searches for a notifying authority or support to AI regulators."
           },
           {
             "code": "risk_monitoring",
@@ -97970,29 +97961,6 @@
             ]
           ],
           "gloss": "The Authority for the Digitalisation of Romania was designated by memorandum as notifying authority."
-        },
-        {
-          "text": "Autoritatea pentru Digitalizarea României a fost desemnată prin Memorandum autoritate de notificare responsabilă la nivel național cu efectuarea procedurilor necesare pentru evaluarea, desemnarea și notificarea organismelor de evaluare a conformității sistemelor de IA",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "RO"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_support"
-              },
-              "bodies",
-              {
-                "id": "bodies-01955784b27c49ed81aa84a28b66e928"
-              },
-              "name"
-            ]
-          ],
-          "accessed": "2026-12-16",
-          "gloss": "The Authority for the Digitalisation of Romania was designated by Memorandum as the national notifying authority responsible for the procedures needed to assess, designate and notify conformity assessment bodies for AI systems"
         }
       ],
       "origin": "RO",
