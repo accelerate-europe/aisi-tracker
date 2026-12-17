@@ -1,0 +1,144 @@
+"""State page rules from the owner's answers of 17 Dec 2026: the other-bodies column says "Not searched" exactly where the coverage
+search has no cell, the coverage lead's counts match the cells and the table, and Outputs labels its publications."""
+
+import pytest
+from bs4 import BeautifulSoup
+
+from scripts.check_page import coverage_scope_faults
+
+RECORD = {"function_coverage": {"date": "2026-12-01", "cells": [{"code": "research", "bodies": [], "source_ids": []}]}}
+
+
+def page(words):
+    rows = "".join(f'<details class="fn-fold" data-code="{code}"><summary class="fn-fold-line"><span class="fn-fold-cell" data-col="other">'
+                   f'<span class="fn-fold-word">{word}</span></span></summary></details>' for code, word in words.items())
+    return BeautifulSoup(f'<main><div class="fn-fold-table">{rows}</div></main>', "html.parser")
+
+
+def test_a_function_outside_the_search_reads_not_searched():
+    assert coverage_scope_faults(page({"research": "No body named", "talent": "Not searched"}), RECORD) == []
+
+
+def test_the_check_refuses_the_wrong_word_either_way():
+    assert len(coverage_scope_faults(page({"research": "Not searched", "talent": "Not searched"}), RECORD)) == 1
+    assert len(coverage_scope_faults(page({"research": "No body named", "talent": "Not yet coded"}), RECORD)) == 1
+
+
+def test_a_state_without_a_coverage_search_is_not_checked():
+    assert coverage_scope_faults(page({"talent": "Not yet coded"}), {}) == []
+
+
+def lead_page(lead, marks):
+    rows = "".join(f'<details class="fn-fold" data-code="{code}"><summary class="fn-fold-line"><span class="fn-fold-cell" data-col="other">'
+                   f'<span class="fn-mark fn-{mark}"></span></span></summary></details>' for code, mark in marks.items())
+    return BeautifulSoup(f'<main><p class="coverage-count">{lead}</p><div class="fn-fold-table">{rows}</div></main>', "html.parser")
+
+
+CELLS = {"function_coverage": {"date": "2026-12-01", "cells": [
+    {"code": "a", "bodies": [{"basis": "mandate"}], "source_ids": []}, {"code": "b", "bodies": [{"basis": "activity"}], "source_ids": []},
+    {"code": "c", "bodies": [], "source_ids": []}]}}
+VOCAB = {"a": {"label": "Alpha"}, "b": {"label": "Beta"}, "c": {"label": "Gamma"}}
+MARKS = {"a": "mandate", "b": "activity", "c": "not_found"}
+RIGHT = ("In Italy, 1 of these 3 functions is assigned to national bodies in official texts, and 1 more has active national work (Beta). "
+         "For the other 1, no national body is named.")
+
+
+def test_the_lead_matches_the_cells_and_the_table():
+    from scripts.check_page import coverage_lead_faults
+    assert coverage_lead_faults(lead_page(RIGHT, MARKS), CELLS, VOCAB) == []
+
+
+@pytest.mark.parametrize("lead,marks", [
+    (RIGHT.replace("(Beta)", "(Gamma)"), MARKS),  # the wrong function named
+    (RIGHT.replace("1 more has", "2 more have"), MARKS),  # the count beside the right name
+    (RIGHT, {**MARKS, "a": "activity"}),  # the table draws an assigned function as active work
+    ("In Italy, 1 of these 3 functions is assigned to national bodies in official texts. For the other 2, no national body is named.", MARKS),
+    (RIGHT, {**MARKS, "c": "activity"}),  # the table draws no blank
+])
+def test_the_lead_check_refuses_a_count_that_does_not_match(lead, marks):
+    from scripts.check_page import coverage_lead_faults
+    assert coverage_lead_faults(lead_page(lead, marks), CELLS, VOCAB)
+
+
+@pytest.mark.parametrize("between,faults", [("<h3>Publications</h3>", 0), ("", 1), ("<h3>Outputs</h3>", 1)])
+def test_a_list_under_the_evaluation_work_row_follows_its_label(between, faults):
+    from scripts.check_page import outputs_label_faults
+    html = (f'<main><section id="outputs"><div class="state-part"><div class="card state-rows"><div class="row" data-row="Evaluation work"></div></div>'
+            f'{between}<ol class="development-list"></ol></div></section></main>')
+    assert len(outputs_label_faults(BeautifulSoup(html, "html.parser"))) == faults
+
+
+def test_a_row_with_nothing_after_it_needs_no_label():
+    from scripts.check_page import outputs_label_faults
+    html = '<main><section id="outputs"><div class="state-part"><div class="card state-rows"><div class="row" data-row="Evaluation work"></div></div></div></section></main>'
+    assert outputs_label_faults(BeautifulSoup(html, "html.parser")) == []
+
+
+@pytest.mark.parametrize("label,faults", [("<h3>Sources on record</h3>", 0), ("", 1), ("<h3>Sources</h3>", 1)])
+def test_the_source_list_under_the_check_line_is_named(label, faults):
+    from scripts.check_page import outputs_label_faults
+    html = f'<main><div class="srcs state-sources"><div class="how"><p>Last full check</p></div>{label}<ol><li>A</li></ol></div></main>'
+    assert len(outputs_label_faults(BeautifulSoup(html, "html.parser"))) == faults
+
+
+def test_every_commitment_and_proposal_instrument_has_a_status_word():
+    import json
+    from pathlib import Path
+
+    from scripts.display import status_word_errors
+    data = json.loads((Path(__file__).parents[1] / "data/aisi.json").read_text())
+    assert status_word_errors(data) == []
+    data["jurisdictions"][0].setdefault("timeline", []).append({"id": "x", "event": "commitment", "instrument": "unknown"})
+    assert len(status_word_errors(data)) == 1
+
+
+
+def test_functions_outside_the_search_do_not_count_in_the_lead_table():
+    from scripts.check_page import coverage_lead_faults
+    assert coverage_lead_faults(lead_page(RIGHT, {**MARKS, "talent": "not_found"}), CELLS, VOCAB) == []
+
+
+def test_a_lead_with_no_assigned_function_starts_with_the_active_work():
+    from scripts.check_page import coverage_lead_faults
+    cells = {"function_coverage": {"date": "2026-12-01", "cells": [c if c["code"] != "a" else {**c, "bodies": []} for c in CELLS["function_coverage"]["cells"]]}}
+    lead = "In Italy, 1 of these 3 functions has active national work (Beta). For the other 2, no national body is named."
+    assert coverage_lead_faults(lead_page(lead, {**MARKS, "a": "not_found"}), cells, VOCAB) == []
+
+
+@pytest.mark.parametrize("cites,label,faults", [(True, "Sources cited", 0), (False, "Sources on record", 0), (True, "Sources on record", 1), (False, "Sources cited", 1)])
+def test_the_source_label_follows_whether_the_page_cites(cites, label, faults):
+    from scripts.check_page import outputs_label_faults
+    cn = '<p>Fact<a class="cn" href="#s1">1</a></p>' if cites else ""
+    html = f'<main>{cn}<div class="srcs state-sources"><div class="how"></div><h3>{label}</h3><ol><li>A</li></ol></div></main>'
+    assert len(outputs_label_faults(BeautifulSoup(html, "html.parser"))) == faults
+
+
+def test_a_missing_lead_fails_and_the_table_is_still_checked():
+    from scripts.check_page import coverage_lead_faults
+    without = lambda marks: BeautifulSoup(str(lead_page(RIGHT, marks)).replace('<p class="coverage-count">' + RIGHT + "</p>", ""), "html.parser")  # noqa: E731
+    assert coverage_lead_faults(without(MARKS), CELLS, VOCAB) == ["coverage lead missing above the coverage table"]
+    assert coverage_lead_faults(without(MARKS), {**CELLS, "institute_id": "x"}, VOCAB) == []  # an institute's table has no lead
+    assert len(coverage_lead_faults(without({**MARKS, "a": "activity"}), {**CELLS, "institute_id": "x"}, VOCAB)) == 1
+
+
+def test_the_interval_oracle_reads_the_instrument_and_refuses_an_unknown_one():
+    from scripts.check_page import expected_intervals
+    institute = {"id": "i", "outputs": []}
+
+    def state(**event):
+        return {"id": "A", "status": "established", "timeline": [
+            {"id": "c", "date": "2024-01-01", "event": "commitment", **event},
+            {"id": "d", "date": "2024-01-11", "event": "designated", "instrument": "decision"}]}
+    assert expected_intervals(state(instrument="decision"), institute, "2026-01-01")[0].startswith("Decided 1 Jan 2024")
+    assert expected_intervals(state(instrument="speech"), institute, "2026-01-01")[0].startswith("Announced 1 Jan 2024")
+    assert expected_intervals(state(), institute, "2026-01-01")[0].startswith("Announced 1 Jan 2024")  # no instrument: the event's word
+    with pytest.raises(ValueError, match="no Status qualifier word"):
+        expected_intervals(state(instrument="law"), institute, "2026-01-01")
+
+
+def test_an_all_lead_must_say_assigned():
+    from scripts.check_page import coverage_lead_faults
+    cells = {"function_coverage": {"date": "2026-12-01", "cells": [{"code": "a", "bodies": [{"basis": "mandate"}], "source_ids": []}]}}
+    ok = "All 1 of these functions are assigned to national bodies in official texts."
+    assert coverage_lead_faults(lead_page(ok, {"a": "mandate"}), cells, VOCAB) == []
+    assert coverage_lead_faults(lead_page("All 1 of these functions have no national body named.", {"a": "mandate"}), cells, VOCAB)

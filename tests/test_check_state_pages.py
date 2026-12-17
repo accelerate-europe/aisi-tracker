@@ -306,7 +306,7 @@ def test_state_page_entry_points_follow_the_listing_flag(tmp_path, public):
         (root / "state").mkdir(parents=True)
         (root / "data").mkdir()
         (root / "api/v2").mkdir(parents=True)
-        card = '<article class="card" data-j="GB"><div class="top">' + ('<a class="state-open" href="state/gb.html">United Kingdom page</a>' if listed else "") + "</div></article>"
+        card = '<article class="card" data-j="GB"><div class="top">' + ('<h4 class="name"><a href="state/gb.html">United Kingdom</a></h4>' if listed else '<h4 class="name">United Kingdom</h4>') + "</div></article>"
         row = '<table><tbody id="world-rows"><tr data-j="GH"><td>' + ('<a href="state/gh.html">Ghana</a>' if listed else "<strong>Ghana</strong>") + "</td></tr></tbody></table>"
         (root / "index.html").write_text(f"<body>{card}{row}</body>", encoding="utf-8")
         (root / "method.html").write_text("<body></body>", encoding="utf-8")

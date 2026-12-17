@@ -24,12 +24,8 @@ def activity_expectation(j, institute, vocabulary):
     if not codes:
         return case, "", set()
     words = [entry["short"] for code, entry in vocabulary.items() if code in codes]
-    if len(words) > 3:
-        work = ", ".join(words[:3]) + f" and {len(words) - 3} more"
-    elif len(words) > 1:
-        work = ", ".join(words[:-1]) + " and " + words[-1]
-    else:
-        work = words[0]
+    # Function names in running text are joined by semicolons (owner, 17 Dec 2026).
+    work = "; ".join(words[:3]) + (f" and {len(words) - 3} more" if len(words) > 3 else "")
     return case, prefix + work + ".", {sid for c in claims for sid in c["source_ids"]}
 
 

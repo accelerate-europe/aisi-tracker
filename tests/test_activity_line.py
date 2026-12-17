@@ -128,9 +128,9 @@ def test_each_rule_case_renders_and_is_checked(case):
         assert "activity-line" not in html
 
 
-@pytest.mark.parametrize("count, work", [(1, "model testing"), (2, "model testing and evaluation methods"),
-    (3, "model testing, evaluation methods and research"), (4, "model testing, evaluation methods, research and 1 more"),
-    (5, "model testing, evaluation methods, research and 2 more")])
+@pytest.mark.parametrize("count, work", [(1, "model testing"), (2, "model testing; evaluation methods"),
+    (3, "model testing; evaluation methods; research"), (4, "model testing; evaluation methods; research and 1 more"),
+    (5, "model testing; evaluation methods; research and 2 more")])
 def test_lists_use_vocabulary_order_and_cite_all_activity_claims(count, work):
     data = fixture("closest with activity", count)
     data["jurisdictions"][0]["closest_body"]["active_in"].reverse()

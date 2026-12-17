@@ -2501,13 +2501,14 @@ def operating_lines(node) -> list[str]:
 INTERVAL_CAVEAT = "not a measure of speed or quality"  # Evaluation work tooltip
 STATUS_INTERVAL_CAVEAT = "It does not measure speed or quality"  # Status since interval tooltip (owner copy, 23 Oct)
 INTERVAL_MONTH = 30.4375
-# Hand-worked card wording for the real records (Status qualifier "Announced <date>, <interval> earlier", owner 1.0.3; "on" dropped 4 Dec 2026) at as_of 2026-10-20 (day counts worked in
+# Hand-worked card wording for the real records (Status qualifier "<instrument word> <date>, <interval> earlier", owner 1.0.3; "on" dropped
+# 4 Dec 2026; the word from the instrument, 17 Dec 2026: a decision reads "Decided") at as_of 2026-10-20 (day counts worked in
 # tests/test_intervals.py). New dates change these: update them in a separately reviewed CODE change.
 HAND_WORKED_INTERVALS = {
     "GB": ("Announced 26 Oct 2023, 7 days earlier", "about 3 months after it was established"),
     "FR": (None, "about 5 months after it was established"),
-    "DE": ("Announced 8 Jun 2026, about 3 months earlier", None),
-    "EU": ("Announced 24 Jan 2024, 28 days earlier", "about 17 months after it was established"),
+    "DE": ("Decided 8 Jun 2026, about 3 months earlier", None),
+    "EU": ("Decided 24 Jan 2024, 28 days earlier", "about 17 months after it was established"),
     "US": ("Announced 1 Nov 2023, about 3 months earlier", "about 9 months after it was established"),
     "CA": ("Proposed 16 Apr 2024, about 7 months earlier", "about 7 months after it was established"),
     "JP": ("Announced 21 Dec 2023, 55 days earlier", "about 14 months after it was established"),
@@ -2558,7 +2559,7 @@ def oracle_phrase(start, end, word: str) -> str | None:
 
 
 def oracle_announced(start, end, word: str) -> str | None:
-    """Status qualifier: "Announced 24 Jan 2024, 28 days earlier"; the date alone for a range; nothing for an inexact date."""
+    """Status qualifier: "Decided 24 Jan 2024, 28 days earlier" (the word from the instrument); the date alone for a range; nothing for an inexact date."""
     if start is None or start[0] != start[1]:
         return None
     text = f"{word.capitalize()} {start[0].day} {start[0].strftime('%b')} {start[0].year}"
@@ -2581,7 +2582,18 @@ def expected_intervals(jurisdiction: dict, institute: dict | None, as_of: str | 
     established = oracle_first(designations, as_of)
     qualifying = [o["credit"]["date"] for o in institute.get("outputs", []) if o["qualifies_as"] != "none"]
     first = oracle_first(qualifying, as_of)
-    words = {"proposed" if events[n]["event"] == "proposed" else "announced" for n in announcing
+    # The word names the act's instrument (owner, 17 Dec 2026, answer 72): an instrument outside this table is an error here as in
+    # the build; an event without one (hand-made fixtures) keeps the event's own word.
+    instrument_word = {"speech": "announced", "press_release": "announced", "strategy": "announced", "decision": "decided",
+                       "budget_proposal": "proposed", "draft_policy": "proposed"}
+    def word(event):
+        if "instrument" not in event:
+            return "proposed" if event["event"] == "proposed" else "announced"
+        if event["instrument"] not in instrument_word:
+            raise ValueError(f"{jurisdiction['id']}/{event['id']}: no Status qualifier word for instrument {event['instrument']!r}")
+        return instrument_word[event["instrument"]]
+
+    words = {word(events[n]) for n in announcing
              if announced and oracle_day_range(events[n]["date"], as_of)[0] <= announced[1]}
     since = None
     if established and not any(e["event"] == "closed" for e in events):
@@ -2631,7 +2643,7 @@ def check_interval_output(html: str, data: dict, hand_worked: dict | None = None
             for gap in holder.select(".sep-gap"):
                 gap.replace_with(";")
             # Any announcement or proposal wording counts, so a month-only or year-only date ("Announced Mar 2025") cannot slip through.
-            text += re.findall(r"\b(?:Announced|Proposed) [^;]+", " ".join(holder.get_text().split()))
+            text += re.findall(r"\b(?:Announced|Proposed|Decided) [^;]+", " ".join(holder.get_text().split()))
         text = [t.strip() for t in text]
         for node in shown:
             if not node.find_parent(class_="qualifiers") or STATUS_INTERVAL_CAVEAT not in tip_of(node):
@@ -4002,12 +4014,12 @@ def check_per_person(soup, data: dict) -> list[str]:
 
 
 def check_state_download_buttons(html: str, dist: Path, data: dict) -> list[str]:
-    """Every card (a full card in its title row, a mini card in its fold) has a download of its state's API file, a text button that shows "JSON" and is named for the state; the file exists and holds that state."""
+    """Every card (in its foot row: a full card's, and a mini card's in its fold) has a download of its state's API file, a text button that shows "JSON" and is named for the state; the file exists and holds that state."""
     soup, errors = BeautifulSoup(html, "html.parser"), []
     major = data["dataset"]["version"].split(".")[0]
     for card in soup.select(".card[data-j]"):
         jid = card["data-j"]
-        link = card.select_one(":scope > .foot > a.state-dl" if "mini" in card.get("class", []) else ":scope > .top > a.state-dl")
+        link = card.select_one(":scope > .foot > a.state-dl")  # the foot row's right end, full and mini cards alike (owner, 17 Dec 2026)
         path = f"api/v{major}/jurisdictions/{jid}.json"
         if not link or link.get("href") != path or link.get("download") != f"{jid}.json" or [n.strip() for n in link.find_all(string=True) if n.strip() and not n.find_parent(class_="vh")] != ["JSON"] or not tip_of(link).strip() or not (link.select_one(".vh") and link.select_one(".vh").get_text(strip=True)) or "dl-text" not in link.get("class", []):
             errors.append(f"card {jid}: download button missing or not the decided text button, path and name")
@@ -5021,7 +5033,7 @@ WIDTH_GEOMETRY = {
     (".palette", "width", "min(var(--palette-width), calc(100vw - 2 * var(--sp-4)))"): "palette stays within the viewport with its token gutters",
     (".fn-column-group::after", "width", "100%"): "group rule spans its tracks; there is no gutter between groups",
     (".bar-value", "min-width", "min(var(--bar-min), 100%)"): "minimum visible bar never exceeds its track",
-    (":is(.section-foot > details, .section-foot > .foot > details, .card.mini > .foot > details) > summary", "max-width", "calc(100% - var(--foot-action-space))"): "only the fold summary reserves room for its action; opened content keeps the column width",
+    (":is(.section-foot > details, .section-foot > .foot > details, .card > .foot > details) > summary", "max-width", "calc(100% - var(--foot-action-space))"): "only the fold summary reserves room for its action; opened content keeps the column width",
     **{(selector, prop, "100%"): "fill or cap at the containing track, without an independent measure" for selector, prop in (
         ("#changes > summary, #method-details > summary", "width"), (".suggest", "width"), (".worldmap svg", "width"), (".sw svg", "width"),
         (".region-head", "width"), (".source-footer-line", "max-width"), (".meta-item", "max-width"),
@@ -5435,7 +5447,7 @@ def check_source_footers(page) -> list[str]:
         if (!foot || !summary || !list || !count || count.textContent !== `${list.children.length} ${list.children.length === 1 ? 'source' : 'sources'}`) {
           errors.push('source footer lost its count or list'); return;
         }
-        if (!foot.closest('.card').matches('.mini') && [...foot.children].some(n => n !== fold && !isMapReturn(n, fold))) errors.push('collapsed source footer holds more than Sources and its map return');
+        if ([...foot.children].some(n => n !== fold && !isMapReturn(n, fold) && !n.matches('.state-dl'))) errors.push('collapsed source footer holds more than Sources, its map return and the record download');
         if (!visible(summary)) return; // A mini card may itself be closed.
         const r = summary.getBoundingClientRect();
         if (summary.scrollWidth > summary.clientWidth + 1 || r.right > foot.getBoundingClientRect().right + 1) errors.push('source footer overflows');
@@ -15789,7 +15801,7 @@ def state_page_listing_errors(dist: Path, data: dict, public: bool) -> list[str]
         for j in data["jurisdictions"]:
             code = j["id"].lower()
             card, row = index.select_one(f'.card[data-j="{j["id"]}"]'), index.select_one(f'#world-rows tr[data-j="{j["id"]}"]')
-            if card is not None and not [a for a in card.select(":scope > .top > a.state-open, :scope > .card-page > a") if a.get("href") == state_page(j["id"])]:
+            if card is not None and not [a for a in card.select(":scope > .top > .name > a, :scope > .card-page > a") if a.get("href") == state_page(j["id"])]:
                 errors.append(f"{j['id']}: its card has no link to its state page")
             if card is None and row is not None and not row.select_one(f'td a[href="{state_page(j["id"])}"]'):
                 errors.append(f"{j['id']}: its table row (no card) has no link to state/{code}.html")
@@ -15850,6 +15862,99 @@ def functions_vocabulary_faults(soup, record: dict, data: dict) -> list[str]:
         said = " ".join("".join(t for t in lines[0].find_all(string=True) if not t.find_parent("button")).split())  # the term's (i) is not the line's text
         if said != ACCESS_NONE_LINE:
             faults.append(f"model access reads {said!r}, expected {ACCESS_NONE_LINE!r}")
+    return faults
+
+
+UNSEARCHED_WORD = "Not searched"
+PUBLICATIONS_LABEL = "Publications"
+SOURCES_LABELS = ("Sources cited", "Sources on record")  # the second where the page cites nothing
+
+
+def outputs_label_faults(soup) -> list[str]:
+    """A list under a summary line is named (owner, 17 Dec 2026, answers 69 and 72): Outputs' publications after the Evaluation work
+    row, and the source list after the Sources check line."""
+    faults = []
+    for rows in soup.select('main #outputs .state-rows:has(> .row[data-row="Evaluation work"])'):
+        after = rows.find_next_sibling()
+        if after is not None and not (after.name == "h3" and " ".join(after.get_text().split()) == PUBLICATIONS_LABEL):
+            faults.append(f"Outputs: {after.name}.{'.'.join(after.get('class', []))} follows the Evaluation work row without the {PUBLICATIONS_LABEL} label")
+    # Sources (answer 72): the check line is a summary, so the numbered list under it is named; "on record" when the page cites none.
+    for box in soup.select("main .state-sources"):
+        listed = box.select_one(":scope > ol")
+        before = listed and listed.find_previous_sibling()
+        want = SOURCES_LABELS[0] if soup.select_one("main a.cn") else SOURCES_LABELS[1]
+        if listed and not (before is not None and before.name == "h3" and " ".join(before.get_text().split()) == want):
+            faults.append(f"Sources: the numbered list follows {before.name if before is not None else 'nothing'} without the label {want!r}")
+    return faults
+
+
+def coverage_scope_faults(soup, record: dict) -> list[str]:
+    """The other-bodies column reads "Not searched" exactly where the coverage search has no cell, the functions outside its scope,
+    and never "not yet coded" there (owner, 17 Dec 2026): a reader must not take a function the search left out for unfinished work."""
+    if not record.get("function_coverage"):
+        return []
+    searched = {cell["code"] for cell in record["function_coverage"]["cells"]}
+    faults = []
+    for row in soup.select("main .fn-fold-table > .fn-fold[data-code]"):
+        word = row.select_one(':scope > .fn-fold-line > .fn-fold-cell[data-col="other"] > .fn-fold-word')
+        said = " ".join(word.get_text().split()) if word else None
+        code = row["data-code"]
+        if (said == UNSEARCHED_WORD) == (code in searched) or (said or "").casefold() == "not yet coded":
+            faults.append(f"Functions row {code!r}: other national bodies read {said!r}, but the coverage search "
+                          + ("covered it" if code in searched else "left it out"))
+    return faults
+
+
+def coverage_lead_faults(soup, record: dict, vocab: dict) -> list[str]:
+    """The coverage lead's three counts (assigned, active work only, no body named) are the cells' own and add up, and each searched
+    function's mark in the table is its cell's (owner, 17 Dec 2026): read from the record's cells and the drawn marks, independently
+    of the page's wording function."""
+    if not record.get("function_coverage"):
+        return []
+    cells = record["function_coverage"]["cells"]
+    faults = table_mark_faults(soup, cells)
+    lead = soup.select_one("main .coverage-count")
+    if lead is None:  # the lead opens a state's coverage block where it has no institute; an institute's table has the gap lines instead
+        return faults + (["coverage lead missing above the coverage table"] if not record.get("institute_id") else [])
+    want_assigned = sum(any(b["basis"] != "activity" for b in c["bodies"]) for c in cells)
+    want_active = [vocab.get(c["code"], {}).get("label", c["code"]) for c in cells if c["bodies"] and all(b["basis"] == "activity" for b in c["bodies"])]
+    want_none = sum(not c["bodies"] for c in cells)
+    text = " ".join(lead.get_text().split())
+    total = int((re.search(r"(?:these|All) (\d+)", text) or [0, 0])[1])
+    names_said = None
+    if re.fullmatch(r"All \d+ of these functions are assigned to national bodies in official texts\.", text):
+        counts = (total, 0, 0)
+    elif "no national body is named for any" in text:
+        counts = (0, 0, total)
+    else:
+        assigned = re.search(r", (\d+) of these \d+ functions (?:is|are) assigned", text)
+        active = re.search(r"(\d+)(?: more)?(?: of these \d+ functions)? ha(?:s|ve) active national work \((.*)\)\.", text)
+        other = re.search(r"For the other (\d+),", text)
+        counts = (int(assigned[1]) if assigned else 0, int(active[1]) if active else 0, int(other[1]) if other else 0)
+        names_said = active[2] if active else None
+    if (total, *counts) != (len(cells), want_assigned, len(want_active), want_none):
+        faults.append(f"coverage lead reads total {total}, assigned/active/none {counts}; the cells give {len(cells)}, "
+                      f"{(want_assigned, len(want_active), want_none)}")
+    # Names may hold "and" themselves ("Standards and guidelines"), so they are joined by semicolons (owner, 17 Dec 2026).
+    if names_said != ("; ".join(want_active) if want_active else None):
+        faults.append(f"coverage lead names the active-only functions {names_said!r}, the cells {want_active}")
+    if sum(counts) != total:
+        faults.append(f"coverage lead counts do not add up to {total}: {counts}")
+    return faults
+
+
+def table_mark_faults(soup, cells: list[dict]) -> list[str]:
+    """Each searched function's mark in the other-bodies column is its cell's (an active mark for any reported work, as fnMark draws "both")."""
+    faults = []
+    want_mark = {c["code"]: "not_found" if not c["bodies"] else "activity" if any(b["basis"] != "mandate" for b in c["bodies"]) else "mandate"
+                 for c in cells}
+    drawn = {}
+    for row in soup.select("main .fn-fold-table > .fn-fold[data-code]"):
+        mark = row.select_one(':scope > .fn-fold-line > .fn-fold-cell[data-col="other"] > .fn-mark')
+        if row["data-code"] in want_mark:
+            drawn[row["data-code"]] = next((c[3:] for c in (mark.get("class", []) if mark else []) if c.startswith("fn-") and c not in ("fn-mark", "fn-pip")), None)
+    if drawn != want_mark:
+        faults.append(f"coverage table marks {drawn} differ from the cells {want_mark}")
     return faults
 
 
@@ -15977,7 +16082,8 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
 
         for fault in parliament_step_faults(soup, data):
             problem(fault)
-        for fault in functions_vocabulary_faults(soup, record, data):
+        for fault in (functions_vocabulary_faults(soup, record, data) + coverage_scope_faults(soup, record) + outputs_label_faults(soup)
+                      + coverage_lead_faults(soup, record, data.get("dataset", {}).get("vocabularies", {}).get("function", {}))):
             problem(fault)
         # A News line that refers back to Outputs leads to that entry (owner, 16 Dec 2026, item 28: "Keep, refer back").
         for link in soup.select("main #news a[href^='#output-']"):

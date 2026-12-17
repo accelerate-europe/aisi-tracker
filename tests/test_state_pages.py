@@ -400,7 +400,7 @@ def test_card_page_links_and_plain_state_record(published_state, status, sources
     assert long.select_one(".card")["aria-labelledby"] == ("c-gb-name" if status == "none_identified" else "c-gb-name c-gb-status")
     assert long.select_one("h4.name").get_text() == record["name"]
     path = agent_files.state_page("GB")
-    assert len(long.select(f'a[href="{path}"]')) == (1 if status == "none_identified" else 2)
+    assert len(long.select(f'a[href="{path}"]')) == 1  # one page link: the full card's name, or the folded card's line in its fold
     assert not own.select(f'a[href="{path}"], details.card, .fold-close')
     assert own.select_one("article.card")
     assert not own.select("h4.name, .top, .state-record-heading, [aria-labelledby]")
@@ -419,11 +419,8 @@ def test_card_page_links_and_plain_state_record(published_state, status, sources
         assert long.select_one("details.card > summary > h4.name")
     else:
         assert not own.select("a.state-dl")
-        open_link, = open_links
-        assert open_link["href"] == path
-        assert open_link["aria-label"] == record["name"] + " page"
-        assert not open_link.has_attr("title") and not open_link.has_attr("data-tip")
-        assert open_link.find_next_sibling() is long.select_one(".top > a.state-dl")
+        assert not open_links and not long.select(".top a.state-dl")  # the name is the page link; the JSON ends the foot row (owner, 17 Dec 2026)
+        assert long.select_one(".card > .foot > a.state-dl:last-child")
         assert long.select_one("h4.name a").get_text() == record["name"]
         assert long.select_one("h4.name a")["href"] == path
         assert long.select_one("h4.name")["title"] == record["name"]

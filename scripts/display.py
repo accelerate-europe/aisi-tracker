@@ -955,7 +955,17 @@ def check_news_required(data):
     return errors
 
 MONTH_DAYS = Decimal("30.4375")  # average Gregorian month
-ANNOUNCEMENT_WORD = {"commitment": "announced", "proposed": "proposed"}
+# The card's Status qualifier names the act by its instrument (owner, 17 Dec 2026, answer 72): a decision is not an announcement.
+# Every instrument a commitment or proposed step uses must be here; status_word_errors refuses one that is not.
+STATUS_SINCE_WORD = {"speech": "announced", "press_release": "announced", "strategy": "announced", "decision": "decided",
+                     "budget_proposal": "proposed", "draft_policy": "proposed"}
+
+
+def status_word_errors(data):
+    """Commitment and proposed steps whose instrument has no Status qualifier word."""
+    return [f"{j['id']}/{e['id']}: no Status qualifier word for instrument {e['instrument']!r} (display.STATUS_SINCE_WORD)"
+            for j in data.get("jurisdictions", []) for e in j.get("timeline", [])
+            if e["event"] in ("commitment", "proposed") and e.get("instrument") not in STATUS_SINCE_WORD]
 
 
 def interval_amount(span):
@@ -983,7 +993,7 @@ def interval_phrase(span, milestone):
 
 
 def announced_qualifier(day, word, span):
-    """The Status qualifier: "Announced 24 Jan 2024, 28 days earlier"; the interval only when exact, the line only for an exact date."""
+    """The Status qualifier: "Decided 24 Jan 2024, 28 days earlier" (the word from the instrument); the interval only when exact, the line only for an exact date."""
     if not day or len(day) != 10:
         return None
     text = f"{word.capitalize()} {card_date(day)}"
@@ -1536,7 +1546,7 @@ def derive_display(published_data):
         # Under Status only while its date is the establishment: no closure has reset it.
         since = None
         if found["announced"][1] and found["established"][1] and not any(e["event"] == "closed" for e in events):
-            words = {ANNOUNCEMENT_WORD[events[k]["event"]] for k in found["announced"][1]}
+            words = {STATUS_SINCE_WORD[events[k]["instrument"]] for k in found["announced"][1]}
             since = announced_qualifier(
                 institute.get("announced"),
                 words.pop() if len(words) == 1 else "announced",

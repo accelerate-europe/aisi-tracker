@@ -1321,18 +1321,26 @@ def test_a_component_reads_once_on_a_state_page():
 
 
 def test_coverage_count_line_reads_every_case():
-    """The count line above a state's functions block (owner and hub, 16 Dec 2026): plural, singular, one left, all and none."""
+    """The count line above a state's functions block (owner, 17 Dec 2026): assigned, then active only by name, then none; a part
+    with nothing in it is left out; singular and plural."""
     source = PAGE.read_text()
-    in_state = source[source.index("  function inState(") :]
-    in_state = in_state[: in_state.index("\n")]
+    helpers = []
+    for name in ("inState", "fnList"):
+        line = source[source.index(f"  function {name}(") :]
+        helpers.append(line[: line.index("\n")])
     count = source[source.index("  function coverageCount(") : source.index("  // An EU member's functions block")]
-    cases = [["Italy", 8, 12], ["Netherlands", 1, 12], ["Italy", 11, 12], ["Italy", 12, 12], ["Italy", 0, 12]]
-    script = in_state + "\n" + count + "\nconsole.log(JSON.stringify(" + json.dumps(cases) + ".map(c => coverageCount(...c))));"
+    cases = [["Netherlands", 3, ["Regulatory sandbox"], 12], ["Italy", 7, [], 12], ["Italy", 8, ["Research", "Foresight"], 12],
+             ["Italy", 10, ["Research", "Foresight"], 12], ["Italy", 12, [], 12], ["Italy", 0, ["Research"], 12], ["Italy", 0, [], 12],
+             ["Italy", 1, [], 12]]
+    script = "\n".join(helpers) + "\n" + count + "\nconsole.log(JSON.stringify(" + json.dumps(cases) + ".map(c => coverageCount(...c))));"
     lines = json.loads(subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True).stdout)
     assert lines == [
-        "In Italy, 8 of these 12 functions are assigned to national bodies in official texts. For the other 4, we found no such text.",
-        "In the Netherlands, 1 of these 12 functions is assigned to national bodies in official texts. For the other 11, we found no such text.",
-        "In Italy, 11 of these 12 functions are assigned to national bodies in official texts. For the other 1, we found no such text.",
+        "In the Netherlands, 3 of these 12 functions are assigned to national bodies in official texts, and 1 more has active national work (Regulatory sandbox). For the other 8, no national body is named.",
+        "In Italy, 7 of these 12 functions are assigned to national bodies in official texts. For the other 5, no national body is named.",
+        "In Italy, 8 of these 12 functions are assigned to national bodies in official texts, and 2 more have active national work (Research; Foresight). For the other 2, no national body is named.",
+        "In Italy, 10 of these 12 functions are assigned to national bodies in official texts, and 2 more have active national work (Research; Foresight).",
         "All 12 of these functions are assigned to national bodies in official texts.",
-        "For none of these 12 functions did we find an official text assigning it to a national body.",
+        "In Italy, 1 of these 12 functions has active national work (Research). For the other 11, no national body is named.",
+        "In Italy, no national body is named for any of these 12 functions.",
+        "In Italy, 1 of these 12 functions is assigned to national bodies in official texts. For the other 11, no national body is named.",
     ]
