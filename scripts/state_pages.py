@@ -58,22 +58,37 @@ STATE_STYLE = """
 .state-page { --text-edge: var(--text-width); } /* resolved in the page's body type, inherited as a length by the head, main and footer alike */
 .state-page :is(.panel, main, footer) > .measure > :not(.state-nav) { max-width: var(--text-edge); }
 .state-section :is(p, li, h3, blockquote, .original, .small, .running-text, .development-label, .quote-text, .body-name, .fn-row, .partner-lines, .publication-rule), .state-section .row > .v { max-width: none; }
-.state-section > :not(h2, .state-part), .state-part > :not(table, .partner-chips, .state-functions:has(table.eu-compare)), .state-functions:has(table.eu-compare) > :not(table) { max-width: var(--text-edge); } /* after the fill rule, which it outranks or ties */
-/* The EU comparison (owner, 16 Dec 2026, item 1): a real two-column table, fixed 60/40, at every width; the Office's role carries
-   the main page's function mark before its word. */
-table.eu-compare { table-layout: fixed; margin-bottom: var(--sp-5); }
-table.eu-compare th { font: var(--type-meta); color: var(--muted); padding: 0 var(--sp-3) var(--sp-2) 0; vertical-align: bottom; }
-/* Its head row stays under the section row while the table is in view and leaves with the table's end, so a value never
-   loses its column's name (owner, 16 Dec 2026, item 23); a jump or focus inside the table lands below it. */
-table.eu-compare > thead th { position: sticky; top: var(--reading-top); z-index: 2; background: var(--ground); }
-table.eu-compare :is([id], a, button, summary, [tabindex]) { scroll-margin-top: calc(var(--reading-top) + var(--reading-head-height, calc(var(--size-meta) * var(--leading-meta) + var(--sp-2))) + var(--sp-2)); } /* measured by the page; one line on the saved page */
-table.eu-compare :is(th, td):first-child { width: 60%; }
-table.eu-compare td { padding: var(--sp-3) var(--sp-3) var(--sp-3) 0; vertical-align: top; }
-table.eu-compare .eu-role-v, table.eu-compare .eu-role-line { font: var(--type-meta); color: var(--ink); }
-table.eu-compare .eu-role-line { margin: 0 0 var(--sp-1); }
+.state-section > :not(h2, .state-part), .state-part > :not(table, .partner-chips, .state-functions), .state-functions > :not(.fn-fold-table) { max-width: var(--text-edge); } /* after the fill rule, which it outranks or ties */
+/* The Functions fold table (owner, 16 and 17 Dec 2026, item 37): one grid per group, the function's name then one fixed track per
+   column and the fold mark's; a row's evidence opens full width under it. Phones show marks only, with the column key above. */
+.fn-fold-table { --fn-cell: 8rem; margin-bottom: var(--sp-5); }
+.fn-fold-head, .fn-fold-line { display: grid; grid-template-columns: minmax(0, 1fr) repeat(var(--fn-cols), var(--fn-cell)) var(--fold-box); column-gap: var(--sp-3); align-items: first baseline; }
+.fn-fold-head { font: var(--type-meta); color: var(--muted); padding-bottom: var(--sp-2); border-bottom: var(--rule) solid var(--line); }
+/* Its head row stays under the section row while the group is in view and leaves with it, so a mark never loses its column's name
+   (owner, 16 Dec 2026, item 23); a jump or focus inside lands below it. */
+.fn-fold-head { position: sticky; top: var(--reading-top); z-index: 2; background: var(--ground); }
+:root[data-js] .state-page { --reading-top: calc(var(--secnav-height) + var(--state-nav-h, var(--groupnav-height))); } /* under the section row too, which sticks only with the script */
+.fn-fold-table :is([id], a, button, summary, [tabindex]) { scroll-margin-top: calc(var(--reading-top) + var(--reading-head-height, calc(var(--size-meta) * var(--leading-meta) + var(--sp-2))) + var(--sp-2)); } /* measured by the page; one line on the saved page */
+.fn-fold-line { min-height: var(--control); padding-block: var(--sp-2); border-bottom: var(--rule) solid var(--line); }
+.fn-fold > summary::after { content: ""; align-self: center; width: var(--fold-box); height: var(--fold-box); background: var(--fold-plus); forced-color-adjust: none; print-color-adjust: exact; }
+.fn-fold-cell { font: var(--type-meta); color: var(--ink); }
+.fn-fold-cell .fn-mark { margin-inline-end: var(--sp-1); vertical-align: baseline; }
+.fn-fold-body { padding: var(--sp-3) 0 var(--sp-4); border-bottom: var(--rule) solid var(--line); }
+.fn-fold-body > .fn-fold-col { font: var(--type-label); margin: var(--sp-4) 0 var(--sp-2); }
+.fn-fold-body > :first-child { margin-top: 0; }
+.fn-fold-status { font: var(--type-meta); margin: 0 0 var(--sp-2); }
 .state-page .fn-access { margin: var(--sp-2) 0 0; } /* model access under Model testing, a step below its entries */
-table.eu-compare .fn-mark { margin-inline-end: var(--sp-1); vertical-align: baseline; }
-.eu-fn-name { font: var(--type-label); margin: 0 0 var(--sp-1); }
+.fn-col-key, .fn-fold-cell > .fn-uncoded { display: none; }
+.fn-uncoded { display: inline-block; width: var(--sp-3); margin-inline-end: var(--sp-1); color: var(--muted); } /* an uncoded cell's dash, the width of a mark */
+@media (width <= 640px) {
+  .fn-multi { --fn-cell: var(--sp-5); }
+  .fn-multi > .fn-fold-head { display: none; }
+  .fn-multi .fn-fold-cell > .fn-uncoded { display: inline-block; }
+  .fn-multi .fn-fold-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } /* the word stays for screen readers */
+  .fn-col-key { display: block; margin: 0 0 var(--sp-3); }
+  .fn-key-item { white-space: nowrap; margin-inline-end: var(--sp-3); }
+  .fn-key-item .fn-mark { margin-inline-end: var(--sp-1); }
+}
 .state-page .state-name { margin: 0 0 var(--sp-3); scroll-margin-top: 100vh; } /* "back to top" shows the page from its first line */
 .state-page .state-name > .sw { width: .32em; height: .32em; margin-left: .06em; vertical-align: baseline; } /* the status mark closes the name like a full stop: its bottom on the baseline, a period's gap after the last letter */
 .state-page .state-name > .sw :is(.status-fill, .status-ring, .status-none, .status-level) { stroke-width: .05em; } /* the stroke scales with the heading; radius 42 of 50 keeps the outer edge inside the box at every width */
@@ -86,9 +101,8 @@ table.eu-compare .fn-mark { margin-inline-end: var(--sp-1); vertical-align: base
 .state-page .closest-reason, .state-page .authority-note { margin: var(--sp-2) 0 0; }
 .state-page .state-part { max-width: var(--content-width); }
 .state-page .state-part > * + * { margin-top: var(--sp-5); }
-.state-page .state-functions > h3, .state-page .fn-not-found > h3 { font: var(--type-label); margin: var(--sp-5) 0 var(--sp-2); }
+.state-page .state-functions > h3 { font: var(--type-label); margin: var(--sp-5) 0 var(--sp-2); }
 .state-page .state-functions > h3:first-child { margin-top: 0; }
-.state-page .fn-not-found h3 .fn-pip { margin-inline-end: var(--sp-2); }
 .state-page .state-part > h3 { font: var(--type-label); margin: var(--sp-6) 0 var(--sp-3); }
 .state-page .state-part > h3:first-child { margin-top: 0; }
 .state-page .state-part > h3 + * { margin-top: 0; }
@@ -188,13 +202,13 @@ def state_script(site_source: str) -> str:
     """The state pages' script: the part of the tracker's own script that needs only a page's markup (theme toggle,
     tips, citation lists, links that leave the site), copied whole between its two marks, so the behaviour has one home.
     Its last lines give the page's saved links their new tab back, as the tracker's script does when it takes over, and
-    start the palette, the EU tables' head measure and the opening of folds around a link's target."""
+    start the palette, the Functions tables' head measure and their "Show all evidence" control, and the opening of folds around a link's target."""
     start, end = SHARED_SCRIPT
     if site_source.count(start) != 1 or site_source.count(end) != 1:
         raise ValueError("the site script must mark its shared part once (shared-script:start, shared-script:end)")
     shared = site_source[site_source.index(start) + len(start):site_source.index(end)]
     shared = re.sub(r"^[ \t]*//.*\n", "", shared, flags=re.M)  # whole-line comments only
-    return "(function () {\n" + shared + "  externalLinks(document.body);\n  statePalette();\n  euTableHeads();\n  openHashFolds();\n})();\n"
+    return "(function () {\n" + shared + "  externalLinks(document.body);\n  statePalette();\n  euTableHeads();\n  fnShowAll();\n  openHashFolds();\n})();\n"
 
 
 def fix_depth(fragment_html: str, page_ids: frozenset[str] = frozenset()) -> str:

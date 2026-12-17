@@ -15942,16 +15942,30 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
 
         for fault in link_style_faults(soup):
             problem(fault)
-        # The EU comparison's national head names the institute with its derived status; the gap sentences use the plain name.
+        # The Functions table (owner, 16 and 17 Dec 2026, item 37): the institute's column head names it with its derived status, the
+        # gap sentences use the plain name; every row has one cell per head, each naming its column for screen readers, and a
+        # row's line holds nothing interactive.
         institute = next((i for i in data.get("institutes", []) if i["id"] == record.get("institute_id")), None)
         if institute:
             short = institute.get("short_name") or institute["name"]
-            for head in soup.select("table.eu-compare > thead th:first-child"):
+            heads = soup.select(".fn-fold-head > [data-col=institute]")
+            if soup.select_one(".state-functions") and not heads:
+                problem("the Functions table has no institute column")
+            for head in heads:
                 if " ".join(head.get_text().split()) != short + head_status(institute):
-                    problem(f"EU comparison head {' '.join(head.get_text().split())!r} is not {short + head_status(institute)!r}")
+                    problem(f"Functions head {' '.join(head.get_text().split())!r} is not {short + head_status(institute)!r}")
             for gap in soup.select(".fn-gaps"):
                 if (said := " ".join(gap.get_text().split())) and head_status(institute) and short + head_status(institute) in said:
                     problem(f"gap sentence names the institute with its status: {said[:80]!r}")
+        for table in soup.select(".fn-fold-table"):
+            names = [" ".join(h.get_text().split()) for h in table.select(":scope > .fn-fold-head > .fn-fold-colhead")]
+            names = [re.sub(r" \((?:planned|proposed|exploring)\)$", "", n) for n in names]
+            for line in table.select(":scope > .fn-fold > .fn-fold-line"):
+                said = [" ".join(c.select_one(".vh").get_text().split()).rstrip(": ") if c.select_one(".vh") else None for c in line.select(":scope > .fn-fold-cell")]
+                if said != names:
+                    problem(f"Functions row {line.get('data-code') or line.parent.get('id')!r} names its cells {said}, not the heads {names}")
+                if line.select("a, button, [tabindex], summary, details"):
+                    problem(f"Functions row {line.parent.get('id')!r} holds a control in its line")
 
         for fault in parliament_step_faults(soup, data):
             problem(fault)
@@ -16050,7 +16064,7 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
                 problem(fault)
         # One form per pattern (owner, 15 Dec 2026, "consistency generally"): a fold's label comes from STATE_FOLD_LABELS, and a
         # date shows exactly the precision its datetime gives, which is its source's.
-        for summary in soup.select("main summary"):
+        for summary in soup.select("main summary:not(details.fn-fold > summary)"):  # a Functions row's line is its row, not a fold label (Folds)
             if not STATE_FOLD_LABELS.fullmatch(said := " ".join(summary.get_text().split())):
                 problem(f"fold label {said!r} is not one of the page's forms")
             elif re.fullmatch(r"1 \D.*|.*\(1\)", said):

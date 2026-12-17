@@ -337,7 +337,7 @@ def test_write_state_pages_sizes_and_shared_style(tmp_path, published_state, pag
     script = (tmp_path / state_pages.SCRIPT).read_bytes()
     assert report == {"pages": 1, "bytes": {path: len(page)}, "style_bytes": len(style), "script_bytes": len(script)}
     # The script is the tracker script's shared part alone, between its marks.
-    assert script.decode() == "(function () {\n  function $(id) { return document.getElementById(id); } // kept\n  externalLinks(document.body);\n  statePalette();\n  euTableHeads();\n  openHashFolds();\n})();\n"
+    assert script.decode() == "(function () {\n  function $(id) { return document.getElementById(id); } // kept\n  externalLinks(document.body);\n  statePalette();\n  euTableHeads();\n  fnShowAll();\n  openHashFolds();\n})();\n"
     soup = BeautifulSoup(page, "html.parser")
     # The palette: the tracker's own dialog, the way back to the site's root and, once the build hands its content over, the palette file.
     dialog = soup.select_one("body > dialog#palette.palette")

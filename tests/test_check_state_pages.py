@@ -423,3 +423,27 @@ def test_link_style_faults_follow_the_one_link_rule():
     host = check_page.PUBLIC_URL.split("//", 1)[1].split("/", 1)[0]
     assert faults(f'<p><a href="https://{host}:443/state/de.html">page</a></p>') == []  # the tracker's own address, default port spelt out
     assert any("with the arrow" in f for f in faults(f'<p><a href="https://{host.upper()}/x">page <span class="ext-tail">x</span></a></p>'))
+
+
+FUNCTIONS = ('<div class="state-functions"><div class="fn-fold-table"><div class="fn-fold-head"><span></span>'
+             '<span class="fn-fold-colhead" data-col="institute">UK AISI</span><span class="fn-fold-colhead" data-col="office">EU AI Office</span></div>'
+             '<details class="fn-fold" id="fn-research"><summary class="fn-fold-line"><span class="fn-fold-name">Research</span>'
+             '<span class="fn-fold-cell"><span class="vh">UK AISI: </span>Active</span><span class="fn-fold-cell"><span class="vh">EU AI Office: </span>Active</span>'
+             '</summary><div class="fn-fold-body">Entries</div></details></div></div>')
+
+
+@pytest.mark.parametrize("change, problem", [
+    (lambda html: html, None),
+    (lambda html: html.replace('<span class="vh">EU AI Office: </span>', '<span class="vh">Office: </span>'), "names its cells"),
+    (lambda html: html.replace('<span class="fn-fold-name">Research</span>', '<span class="fn-fold-name"><a href="#x">Research</a></span>'), "holds a control in its line"),
+    (lambda html: html.replace('data-col="institute">UK AISI<', 'data-col="institute">AISI<'), "Functions head 'AISI' is not 'UK AISI'"),
+    (lambda html: html.replace('data-col="institute"', 'data-col="other"'), "has no institute column"),
+])
+def test_the_functions_table_names_its_columns_in_every_row(built_state, change, problem):
+    """Item 37 (owner, 16 and 17 Dec 2026): one cell per head, each naming its column; nothing interactive in a row's line."""
+    dist, data, path = built_state
+    data["institutes"] = [{"id": "gb-aisi", "jurisdiction_id": "GB", "name": "AI Security Institute", "short_name": "UK AISI", "status": "established"}]
+    path.write_text(path.read_text(encoding="utf-8").replace('</section>\n      <section class="state-section" id="sources">',
+                                                             change(FUNCTIONS) + '</section>\n      <section class="state-section" id="sources">', 1), encoding="utf-8")
+    errors = [e for e in check_page.check_state_pages(dist, data) if "Functions" in e]
+    assert (not errors) if problem is None else any(problem in e for e in errors), errors
