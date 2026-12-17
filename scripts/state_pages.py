@@ -80,7 +80,10 @@ STATE_STYLE = """
 .state-page .fn-access { margin: var(--sp-2) 0 0; } /* model access under Model testing, a step below its entries */
 .fn-col-key, .fn-fold-cell > .fn-uncoded { display: none; }
 .fn-uncoded { display: inline-block; width: var(--sp-3); margin-inline-end: var(--sp-1); color: var(--muted); } /* an uncoded cell's dash, the width of a mark */
+.fn-body-line { display: grid; grid-template-columns: var(--fn-mark) minmax(0, 1fr); column-gap: var(--sp-1); align-items: first baseline; } /* the mark hangs: a wrapped name lines up past it */
+.fn-body-tail { white-space: nowrap; } /* its space cannot break, so the qualifier and its dot stay with the name's last word and its citations: the dot never starts a line */
 @media (width <= 640px) {
+  .state-page .card .row:has(> .v > ul) { grid-template-columns: minmax(0, 1fr); row-gap: var(--sp-1); } /* a list takes the full width under its label */
   .fn-multi { --fn-cell: var(--sp-5); }
   .fn-multi > .fn-fold-head { display: none; }
   .fn-multi .fn-fold-cell > .fn-uncoded { display: inline-block; }
