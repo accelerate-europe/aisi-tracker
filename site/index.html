@@ -3916,7 +3916,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     return [box];
   }
   // The set-up steps (display.setup_steps: oldest first, each with its line and sources), each under its date and what it was (owner, 15 Dec 2026).
-  var STEP_LABEL = { exploration_started: "Exploring", proposed: "Proposed", commitment: "Announced", designated: "Set up", launched: "Started work", withdrawn: "Withdrawn", closed: "Closed",
+  // A step that sets a status reads the same word as the status it sets, so a reader does not take one change for two different milestones (owner, 17 Dec 2026).
+  var STEP_LABEL = { exploration_started: "Exploring", proposed: "Proposed", commitment: "Planned", designated: "Established", launched: "Started work", withdrawn: "Withdrawn", closed: "Closed",
     mandate_changed: "Mandate changed", named: "Renamed", partner_call: "Call for partners", parliament_step: "Step in parliament" };
   // A `named` step is a rename, a predecessor's announcement or the institute's first name, by the name history (display.named_kinds; owner, 16 Dec 2026, item 29).
   var NAMED_LABEL = { renamed: "Renamed", predecessor: "Predecessor announced", first_name: "Named" };

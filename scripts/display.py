@@ -1108,7 +1108,7 @@ def named_kinds(jurisdiction, institutes):
 
 def setup_steps(jurisdiction, union, institutes=()):
     """A state's set-up steps, oldest first (on one day, SETUP_STEPS order, then authored order), each with its line and the sources bound to it.
-    Steps on the same day that share a source say one thing to a reader ("Set up" and "Started work" from one release), so
+    Steps on the same day that share a source say one thing to a reader ("Established" and "Started work" from one release), so
     they are one step: the step whose event comes first in SETUP_STEPS (a designation before a launch) gives its label, line
     and By:, never another event's actor, and the step cites all of them (owner, 15 Dec 2026). News leaves them all out (state_page_lists)."""
     steps, kinds = [], named_kinds(jurisdiction, institutes)
