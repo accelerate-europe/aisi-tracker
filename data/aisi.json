@@ -12218,7 +12218,6 @@
         "ai-act-tracker",
         "bg-bta-2026-11-04",
         "bg-midt-rules-2026",
-        "bg-cpdp-ai-images-statement-2026",
         "bg-meu-ai-act-answer-2025",
         "bg-decree-104-2026"
       ],
@@ -12268,7 +12267,7 @@
           {
             "code": "model_testing",
             "bodies": [],
-            "searched": "The draft Digital Transformation Strategy 2026 to 2030; the AI Concept 2020; the organisational rules of the Ministry of Innovation and Digital Transformation; bill 52-654-01-151, rejected by the lead committee on 4 November 2026; searches for national AI model testing, of which none was found.",
+            "searched": "The Digital Transformation Strategy 2026 to 2030, as read in its draft; the AI Concept 2020; the organisational rules of the Ministry of Innovation and Digital Transformation; bill 52-654-01-151, rejected by the lead committee on 4 November 2026; searches for national AI model testing, of which none was found.",
             "source_ids": []
           },
           {
@@ -12285,18 +12284,9 @@
           },
           {
             "code": "standards_guidance",
-            "bodies": [
-              {
-                "id": "bodies-8b61aaf7528341229bfed9cb88500532",
-                "name": "Комисия за защита на личните данни",
-                "name_en": "Commission for Personal Data Protection",
-                "basis": "activity"
-              }
-            ],
-            "searched": "The Bulgarian Institute for Standardization, which published ISO/IEC 42001 on AI management systems as a national standard, an adoption of an international text, which counts as facilitating others' text; searches for national AI guidance.",
-            "source_ids": [
-              "bg-cpdp-ai-images-statement-2026"
-            ]
+            "bodies": [],
+            "searched": "The joint statement on AI-generated images of 61 data protection authorities, coordinated by the Global Privacy Assembly's working group, which the Commission for Personal Data Protection joined; the Bulgarian Institute for Standardization, which published ISO/IEC 42001 on AI management systems as a national standard; searches for national AI guidance.",
+            "source_ids": []
           },
           {
             "code": "regulatory_enforcement",
@@ -160820,56 +160810,6 @@
         "retrieved": "2026-12-16T22:35:49Z",
         "sha256": "7377b609151b83d7fde92735071f89ca1a9bb75ca33ef5801cddff6905040082",
         "text_sha256": "4659bd2d39334295053e30f03366e1a315577d3665e447d7a76d5fecd101ddc7",
-        "text_scheme": 1
-      }
-    },
-    {
-      "id": "bg-cpdp-ai-images-statement-2026",
-      "url": "https://cpdp.bg/%D1%88%D0%B5%D1%81%D1%82%D0%B4%D0%B5%D1%81%D0%B5%D1%82-%D0%B8-%D0%B5%D0%B4%D0%B8%D0%BD-%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B0-%D0%B7%D0%B0-%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D0%B0-%D0%BD%D0%B0-%D0%B4%D0%B0/",
-      "title": "Шестдесет и един органа за защита на данните подписаха Съвместно изявление относно изображения, генерирани с изкуствен интелект",
-      "title_en": "Sixty-one data protection authorities signed a Joint Statement on AI-generated images",
-      "publisher": "Комисия за защита на личните данни",
-      "type": "primary",
-      "published": "2026-02-24",
-      "language": "bg",
-      "origin": "BG",
-      "accessed": "2026-12-16",
-      "excerpts": [
-        {
-          "text": "В изявлението се очертават основните очаквания и принципи за всички организации, които разработват и използват системи за генериране на съдържание с ИИ",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "BG"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "standards_guidance"
-              },
-              "bodies",
-              {
-                "id": "bodies-8b61aaf7528341229bfed9cb88500532"
-              },
-              "name"
-            ]
-          ],
-          "accessed": "2026-12-16",
-          "gloss": "The statement sets out the main expectations and principles for all organisations that develop and use AI content-generation systems",
-          "anchors": [
-            {
-              "kind": "definition",
-              "text": "На 23 февруари 2026 г. Комисията за защита на личните данни (КЗЛД) се включи в Съвместното изявление относно генерираните от изкуствен интелект (ИИ) изображения и защитата на неприкосновеността.",
-              "gloss": "On 23 February 2026 the Commission for Personal Data Protection (CPDP) joined the Joint Statement on AI-generated images and privacy protection."
-            }
-          ]
-        }
-      ],
-      "snapshot": {
-        "retrieved": "2026-12-16T22:47:22Z",
-        "sha256": "980aceeb6266a3a2a7721a64afa9d82f3507639dae11d9e5a44d1e079d3957fe",
-        "text_sha256": "45fa95181efe8075ae83e56e2ee2350af074761ad1af232b90ace77f0751a4db",
         "text_scheme": 1
       }
     },
