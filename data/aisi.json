@@ -4549,7 +4549,7 @@
         },
         {
           "name": "Post- och telestyrelsen (PTS)",
-          "name_en": "Post and Telecom Authority (PTS)",
+          "name_en": "Swedish Post and Telecom Authority (PTS)",
           "counts_as_aisi": false,
           "source_ids": [
             "se-government-ai-authorities-decision-2026",
@@ -4845,7 +4845,7 @@
                 "id": "bodies-1010196ad55646de9be69b254ff37057",
                 "body_id": "related_bodies-2b7055290e825b10b32885aee6de84cd",
                 "name": "Post- och telestyrelsen (PTS)",
-                "name_en": "Post and Telecom Authority (PTS)",
+                "name_en": "Swedish Post and Telecom Authority (PTS)",
                 "short": "PTS",
                 "basis": "mandate"
               },
@@ -4931,7 +4931,7 @@
                 "id": "bodies-4ecd9f35c34f4fe29700aeb59c578cdc",
                 "body_id": "related_bodies-2b7055290e825b10b32885aee6de84cd",
                 "name": "Post- och telestyrelsen (PTS)",
-                "name_en": "Post and Telecom Authority (PTS)",
+                "name_en": "Swedish Post and Telecom Authority (PTS)",
                 "short": "PTS",
                 "basis": "mandate"
               }
@@ -4963,7 +4963,7 @@
                 "id": "bodies-8c9829a75dcd4853a144d6ae20484ac4",
                 "body_id": "related_bodies-2b7055290e825b10b32885aee6de84cd",
                 "name": "Post- och telestyrelsen (PTS)",
-                "name_en": "Post and Telecom Authority (PTS)",
+                "name_en": "Swedish Post and Telecom Authority (PTS)",
                 "short": "PTS",
                 "basis": "mandate"
               }
@@ -93682,7 +93682,7 @@
       "excerpts": [
         {
           "text": "Regeringen ger Post- och telestyrelsen (PTS), Integritetsskyddsmyndigheten, Finansinspektionen, Läkemedelsverket och Styrelsen för ackreditering och teknisk kontroll (Swedac) i uppdrag att vara nationella behöriga myndigheter enligt artikel 70.1",
-          "gloss": "The government assigns the Post and Telecom Authority (PTS), the Authority for Privacy Protection, the Financial Supervisory Authority, the Medical Products Agency and the Swedish Board for Accreditation and Conformity Assessment (Swedac) to be national competent authorities under Article 70(1)",
+          "gloss": "The government assigns the Swedish Post and Telecom Authority (PTS), the Authority for Privacy Protection, the Financial Supervisory Authority, the Medical Products Agency and the Swedish Board for Accreditation and Conformity Assessment (Swedac) to be national competent authorities under Article 70(1)",
           "supports": [
             [
               "jurisdictions",
@@ -154371,7 +154371,7 @@
       "id": "se-gov-ai-strategy-assignment-2026",
       "url": "https://www.regeringen.se/contentassets/011455813e314306899974db8f917c68/uppdrag-till-myndigheten-for-digital-forvaltning-och-post--och-telestyrelsen-att-stodja-genomforandet-av-sveriges-ai-strategi.pdf",
       "title": "Regeringsbeslut Fi2026/00398: Uppdrag till Myndigheten för digital förvaltning och Post- och telestyrelsen att stödja genomförandet av Sveriges AI-strategi",
-      "title_en": "Government decision: assignment to the Agency for Digital Government and the Post and Telecom Authority to support the implementation of Sweden's AI strategy",
+      "title_en": "Government decision: assignment to the Agency for Digital Government and the Swedish Post and Telecom Authority to support the implementation of Sweden's AI strategy",
       "publisher": "Regeringen, Finansdepartementet",
       "type": "primary",
       "published": "2026-02-19",
@@ -154421,7 +154421,7 @@
             {
               "text": "Regeringen ger Myndigheten för digital förvaltning (Digg) och Post- och telestyrelsen (PTS) i uppdrag att stödja genomförandet av Sveriges AI",
               "kind": "provision",
-              "gloss": "The government tasks the Agency for Digital Government (Digg) and the Post and Telecom Authority (PTS) with supporting the implementation of Sweden's AI"
+              "gloss": "The government tasks the Agency for Digital Government (Digg) and the Swedish Post and Telecom Authority (PTS) with supporting the implementation of Sweden's AI"
             }
           ]
         }
