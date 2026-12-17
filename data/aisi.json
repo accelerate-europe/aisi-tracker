@@ -11719,21 +11719,15 @@
                 "name": "Rada vlády Slovenskej republiky pre digitálnu transformáciu a umelú inteligenciu",
                 "name_en": "Government Council for Digital Transformation and Artificial Intelligence",
                 "basis": "mandate"
-              },
-              {
-                "id": "bodies-c5dc04f88b1b424dbf6cc790cbcc9569",
-                "name": "Stála komisia pre etiku a reguláciu umelej inteligencie",
-                "name_en": "Standing Commission for Ethics and Regulation of Artificial Intelligence",
-                "short": "CERAI",
-                "basis": "mandate"
               }
             ],
-            "searched": "The national AI strategy in preparation; searches for other national AI policy advice.",
+            "searched": "The national AI strategy in preparation; CERAI's statute, as amended in February 2021, and the opinions and working-group material it has published, in which no text was found showing that the commission still meets; searches for other national AI policy advice.",
             "source_ids": [
               "sk-ai-commissioner-statute-2025",
               "sk-digital-ai-council-statute-2026",
               "sk-cerai-statute"
-            ]
+            ],
+            "note": "The ministry's statute of the Standing Commission for Ethics and Regulation of AI (CERAI) tasks it with recommendations on legislation and sets its members' terms at five years, beginning when the appointment takes effect unless the appointment decree says otherwise."
           },
           {
             "code": "incident_response",
@@ -163689,15 +163683,30 @@
               {
                 "code": "policy_advice"
               },
-              "bodies",
-              {
-                "id": "bodies-c5dc04f88b1b424dbf6cc790cbcc9569"
-              },
-              "name"
+              "note"
             ]
           ],
           "accessed": "2026-12-17",
           "gloss": "(b) prepares background material, analyses and recommendations on legislation, in particular on the ethical aspects arising in the research, development, deployment and use of technologies using elements and systems of artificial intelligence"
+        },
+        {
+          "text": "Funkčné obdobie člena stálej komisie je päťročné a vzniká dňom účinnosti vymenovania, ak nie je v menovacom dekréte uvedené inak.",
+          "gloss": "The term of office of a member of the standing commission is five years and begins on the day the appointment takes effect, unless the appointment decree says otherwise.",
+          "accessed": "2026-12-17",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "note"
+            ]
+          ]
         }
       ]
     },
