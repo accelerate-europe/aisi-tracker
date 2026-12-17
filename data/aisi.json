@@ -10914,7 +10914,8 @@
         "eu-ai-act-authorities-2026",
         "si-mdp-ai-guidelines-2026",
         "si-strategic-council-ai",
-        "si-ursiv-ai-models-notice-2026"
+        "si-ursiv-ai-models-notice-2026",
+        "si-ethics-council-appointed-2026"
       ],
       "region": {
         "id": "150",
@@ -11302,7 +11303,8 @@
             ],
             "source_ids": [
               "si-ai-act-ziudhpui-2025",
-              "si-strategic-council-ai"
+              "si-strategic-council-ai",
+              "si-ethics-council-appointed-2026"
             ]
           },
           {
@@ -164426,9 +164428,29 @@
           ],
           "accessed": "2026-12-17",
           "gloss": "The Government Information Security Office (URSIV) monitors the development of advanced artificial intelligence (AI) models, which have a growing impact on cyber security,"
-        },
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-17T02:20:14Z",
+        "sha256": "fe7e4666c6c8fc5e71f8302b90dcdfd3618757e825c683dc5736db142304c986",
+        "text_sha256": "058e822d4ede667cb7fb18ea92eefe9d6dfba2734a249596fda45e6cdcdc76b0",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "si-ethics-council-appointed-2026",
+      "url": "https://www.gov.si/novice/2026-05-29-ustanovljen-nacionalni-svet-za-etiko-v-umetni-inteligenci/",
+      "title": "Ustanovljen Nacionalni svet za etiko v umetni inteligenci",
+      "title_en": "National Council for Ethics in Artificial Intelligence set up",
+      "publisher": "GOV.SI",
+      "type": "primary",
+      "language": "sl",
+      "origin": "SI",
+      "published": "2026-05-29",
+      "accessed": "2026-12-17",
+      "excerpts": [
         {
-          "text": "URSIV bo še naprej spremljal razvoj umetne inteligence na področju kibernetske varnosti ter po potrebi posodabljal priporočila za zagotavljanje visoke ravni kibernetske odpornosti v Republiki Sloveniji.",
+          "text": "Vlada Republike Slovenije je 21. maja 2026 imenovala članice in člane Nacionalnega sveta za etiko v umetni inteligenci.",
           "supports": [
             [
               "jurisdictions",
@@ -164438,23 +164460,23 @@
               "function_coverage",
               "cells",
               {
-                "code": "risk_monitoring"
+                "code": "policy_advice"
               },
               "bodies",
               {
-                "id": "bodies-5988ef75d5994b49ac46f1595301ef89"
+                "id": "bodies-9b690f2568924e61acaffc5fb98ead7c"
               },
               "name"
             ]
           ],
           "accessed": "2026-12-17",
-          "gloss": "URSIV will continue to monitor the development of artificial intelligence in cyber security and to update, as needed, its recommendations for ensuring a high level of cyber resilience in the Republic of Slovenia."
+          "gloss": "On 21 May 2026 the Government of the Republic of Slovenia appointed the members of the National Council for Ethics in Artificial Intelligence."
         }
       ],
       "snapshot": {
-        "retrieved": "2026-12-17T02:20:14Z",
-        "sha256": "fe7e4666c6c8fc5e71f8302b90dcdfd3618757e825c683dc5736db142304c986",
-        "text_sha256": "058e822d4ede667cb7fb18ea92eefe9d6dfba2734a249596fda45e6cdcdc76b0",
+        "retrieved": "2026-12-17T02:42:04Z",
+        "sha256": "06b8d35ad64e7d52d209b45f717c6e3706d37f5e28720d317bebd0536655a5d0",
+        "text_sha256": "89b7e3d21c3b1aaef037de7f8fed50a580183034422905b603c10d5290ed35f7",
         "text_scheme": 1
       }
     }
