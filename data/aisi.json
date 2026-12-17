@@ -10470,14 +10470,34 @@
         ],
         "governance_note": "The ministry's announcement describes the national AI plan and public consultation; the underlying plan was not opened, so coverage is limited to the announcement.",
         "why_none": "We found no Croatian body tasked with testing advanced AI models. What we did find: a National Plan for AI Development to 2032 (public consultation opened October 2026 by the Ministry of Justice, Public Administration and Digital Transformation), providing for €932.1 million of investment and a Croatian large language model.",
-        "log": []
+        "log": [],
+        "passes": [
+          {
+            "date": "2026-12-17",
+            "languages": [
+              "hr",
+              "en"
+            ],
+            "places": [
+              "Narodne novine",
+              "the government's, ministries' and authorities' sites",
+              "web search"
+            ],
+            "fields": [
+              "functions"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "hr-mpudt-plan-2026-10",
         "hr-mpudt-startai",
         "hr-ai-act-legislative-plan-2026",
         "ai-act-tracker",
-        "fr-elysee-paris-call-2026"
+        "fr-elysee-paris-call-2026",
+        "hr-mpudt-organisation-decree-2024",
+        "hr-ombudsman-ai-report-2025",
+        "hr-azop-ai-guidelines-2026"
       ],
       "region": {
         "id": "150",
@@ -10506,7 +10526,112 @@
         "un-m49",
         "wikidata-jurisdiction-identifiers"
       ],
-      "claims": []
+      "claims": [],
+      "function_coverage": {
+        "date": "2026-12-17",
+        "cells": [
+          {
+            "code": "model_testing",
+            "bodies": [],
+            "searched": "The data protection agency's AI guidelines, which cover the security measures organisations should consider and attacks on AI models and systems; the draft AI action plan; searches for national AI model testing, of which none was found.",
+            "source_ids": []
+          },
+          {
+            "code": "evaluation_methods",
+            "bodies": [],
+            "searched": "The draft National AI Development Plan to 2032, under which methods for assessing AI risks would be developed, with no body named; searches for national AI test methods or benchmarks, of which none assigned to or published by a national body was found.",
+            "source_ids": []
+          },
+          {
+            "code": "research",
+            "bodies": [],
+            "searched": "The draft AI action plan, whose research funding covers AI development, not AI risks; searches for national AI risk research, of which none on a named AI-risk topic was found.",
+            "source_ids": []
+          },
+          {
+            "code": "standards_guidance",
+            "bodies": [
+              {
+                "id": "bodies-620cc45802744bccb33663703dbe6191",
+                "name": "Agencija za zaštitu osobnih podataka",
+                "name_en": "Personal Data Protection Agency",
+                "short": "AZOP",
+                "basis": "activity"
+              }
+            ],
+            "searched": "The draft AI action plan, under which the ministry would issue guidelines for public authorities using AI; the Croatian Standards Institute, which adopts European AI standards.",
+            "source_ids": [
+              "hr-azop-ai-guidelines-2026"
+            ]
+          },
+          {
+            "code": "regulatory_enforcement",
+            "bodies": [],
+            "searched": "The AI Act implementing law, planned in the 2026 legislative plan, of which no published text was found; the authorities protecting fundamental rights under AI Act art. 77, among them the Ombudswoman; searches for a designated market surveillance authority, of which none was found.",
+            "source_ids": []
+          },
+          {
+            "code": "regulatory_support",
+            "bodies": [],
+            "searched": "The AI Act implementing law, planned in the 2026 legislative plan, of which no published text was found; the draft AI action plan's measure on the AI Act's institutional framework; searches for a notifying authority, of which none designated was found.",
+            "source_ids": []
+          },
+          {
+            "code": "risk_monitoring",
+            "bodies": [],
+            "searched": "The Digital Croatia Strategy 2032, which follows good practice in public-sector AI use; the Ombudswoman's annual reports, whose AI chapters review AI regulation and its use in the public sector and make recommendations, named under policy advice; searches for national AI capability or risk monitoring, of which none was found.",
+            "source_ids": []
+          },
+          {
+            "code": "foresight",
+            "bodies": [],
+            "searched": "Searches for national AI forecasts, scenarios or early-warning indicators, of which none by a national body was found.",
+            "source_ids": []
+          },
+          {
+            "code": "policy_advice",
+            "bodies": [
+              {
+                "id": "bodies-6a0762d8147e404e97b69f10efe6c98a",
+                "name": "Uprava za digitalno gospodarstvo, Ministarstvo pravosuđa, uprave i digitalne transformacije",
+                "name_en": "Directorate for Digital Economy, Ministry of Justice, Administration and Digital Transformation",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-af6cd9b2b2804458ae934ad8a52fa7a8",
+                "name": "Pučka pravobraniteljica",
+                "name_en": "Ombudswoman",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "hr-mpudt-organisation-decree-2024",
+              "hr-ombudsman-ai-report-2025"
+            ]
+          },
+          {
+            "code": "incident_response",
+            "bodies": [],
+            "searched": "The draft National AI Development Plan, whose incident reporting system names no body; the AI Act implementing law, planned in the 2026 legislative plan, of which no published text was found; searches for a designated market surveillance authority, of which none was found.",
+            "source_ids": []
+          },
+          {
+            "code": "certification",
+            "bodies": [],
+            "searched": "The AI Act implementing law, planned in the 2026 legislative plan, of which no published text was found; the Croatian Standards Institute, which adopts European AI standards; searches for a notified body or national AI certification, of which none was found.",
+            "source_ids": []
+          },
+          {
+            "code": "sandbox",
+            "bodies": [],
+            "note": "The AI Act requires member states to ensure that their competent authorities establish at least one AI regulatory sandbox at national level, operational by 2 August 2027.",
+            "searched": "The draft AI action plan, under which the ministry would set up a regulatory sandbox; searches for a national AI regulatory sandbox.",
+            "source_ids": [
+              "r5-eu-ai-act-article74"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "SI",
@@ -112079,6 +112204,18 @@
                 "code": "sandbox"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "HR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-15",
@@ -161672,6 +161809,124 @@
           ],
           "accessed": "2026-12-17",
           "gloss": "(b) prepares background material, analyses and recommendations on legislation, in particular on the ethical aspects arising in the research, development, deployment and use of technologies using elements and systems of artificial intelligence"
+        }
+      ]
+    },
+    {
+      "id": "hr-mpudt-organisation-decree-2024",
+      "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/full/2024_06_72_1224.html",
+      "title": "Uredba o unutarnjem ustrojstvu Ministarstva pravosuđa, uprave i digitalne transformacije",
+      "title_en": "Decree on the internal organisation of the Ministry of Justice, Administration and Digital Transformation",
+      "publisher": "Vlada Republike Hrvatske",
+      "type": "primary",
+      "published": "2024-06-17",
+      "language": "hr",
+      "origin": "HR",
+      "legal_text": true,
+      "accessed": "2026-12-17",
+      "excerpts": [
+        {
+          "text": "obavlja stručne poslove vezane uz inovativne tehnologije, priprema strateške dokumente iz te domene, uključujući umjetnu inteligenciju i ostale digitalne disruptivne tehnologije;",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "HR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-6a0762d8147e404e97b69f10efe6c98a"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "carries out expert work on innovative technologies and prepares strategic documents in that field, including on artificial intelligence and other disruptive digital technologies;",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "14. UPRAVA ZA DIGITALNO GOSPODARSTVO Članak 467. Uprava za digitalno gospodarstvo obavlja stručne i administrativne poslove",
+              "gloss": "14. DIRECTORATE FOR DIGITAL ECONOMY Article 467. The Directorate for Digital Economy carries out expert and administrative work"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hr-ombudsman-ai-report-2025",
+      "url": "https://www.ombudsman.hr/hr/umjetna-inteligencija-2025/",
+      "title": "Umjetna inteligencija (Izvješće pučke pravobraniteljice za 2025.)",
+      "title_en": "Artificial intelligence (the Ombudswoman's report for 2025)",
+      "publisher": "Pučka pravobraniteljica",
+      "type": "primary",
+      "language": "hr",
+      "origin": "HR",
+      "accessed": "2026-12-17",
+      "excerpts": [
+        {
+          "text": "Preporuka 136. Vladi Republike Hrvatske, da provede sveobuhvatnu nacionalnu kampanju radi podizanja svijesti javnosti o primjeni UI, regulatornom okviru, prednostima te nedostacima, uključujući rizike za ljudska prava i diskriminaciju",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "HR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-af6cd9b2b2804458ae934ad8a52fa7a8"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "Recommendation 136. To the Government of the Republic of Croatia: to run a comprehensive national campaign to raise public awareness of the use of AI, the regulatory framework and its advantages and drawbacks, including the risks to human rights and of discrimination"
+        }
+      ]
+    },
+    {
+      "id": "hr-azop-ai-guidelines-2026",
+      "url": "https://azop.hr/objavljene-nove-smjernice-za-subjekte-koje-razvijaju-modele-i-sustave-umjetne-inteligencije/",
+      "title": "Objavljene nove smjernice za subjekte koje razvijaju modele i sustave umjetne inteligencije",
+      "title_en": "New guidelines published for entities developing AI models and systems",
+      "publisher": "Agencija za zaštitu osobnih podataka",
+      "type": "primary",
+      "published": "2026-05-07",
+      "language": "hr",
+      "origin": "HR",
+      "accessed": "2026-12-17",
+      "excerpts": [
+        {
+          "text": "Agencija je objavila smjernice „Zaštita osobnih podataka i umjetna inteligencija”, namijenjene organizacijama koje razvijaju, treniraju, testiraju, integriraju ili koriste sustave umjetne inteligencije.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "HR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-620cc45802744bccb33663703dbe6191"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "The Agency has published the guidelines 'Personal data protection and artificial intelligence', intended for organisations that develop, train, test, integrate or use artificial intelligence systems."
         }
       ]
     }
