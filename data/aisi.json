@@ -9138,8 +9138,7 @@
         "pt-ipq-ai-standards-consultation-2026",
         "pt-anacom-art77-authorities",
         "pt-arte-data-ai-page",
-        "pt-cnpd-opinion-2026-39",
-        "pt-portaria-119-2025-zlt-aveiro"
+        "pt-cnpd-opinion-2026-39"
       ],
       "region": {
         "id": "150",
@@ -9283,17 +9282,11 @@
           },
           {
             "code": "sandbox",
-            "bodies": [
-              {
-                "id": "bodies-02c9ce8380024dd78ca1aa832e1c3f16",
-                "name": "Universidade de Aveiro",
-                "name_en": "University of Aveiro",
-                "basis": "mandate"
-              }
-            ],
-            "searched": "The AI regulatory sandboxes planned in Council of Ministers Resolution 2/2026; searches for a national AI regulatory sandbox under the AI Act.",
+            "bodies": [],
+            "note": "The AI Act requires member states to ensure that their competent authorities establish at least one AI regulatory sandbox at national level, operational by 2 August 2027.",
+            "searched": "Portaria 119/2025, which creates the Aveiro technology free zone for testing communication and electronic technologies, AI among its priority technologies, without derogation from the law in force; the AI regulatory sandboxes planned in Council of Ministers Resolution 2/2026; searches for a national AI regulatory sandbox under the AI Act.",
             "source_ids": [
-              "pt-portaria-119-2025-zlt-aveiro"
+              "r5-eu-ai-act-article74"
             ]
           }
         ]
@@ -112334,6 +112327,18 @@
                 "code": "sandbox"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-15",
@@ -161615,7 +161620,14 @@
             ]
           ],
           "accessed": "2026-12-16",
-          "gloss": "ANACOM also takes on the role of cross-cutting coordination of the other designated national bodies."
+          "gloss": "ANACOM also takes on the role of cross-cutting coordination of the other national bodies designated on this list.",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "Nos termos do art. 77.º deste diploma, os Estados-Membros elaboram e tornam pública uma lista da(s) autoridade(s) ou organismo(s) que designem para supervisionar o cumprimento da legislação da União Europeia que protege os direitos fundamentais",
+              "gloss": "Under Article 77 of this regulation, member states draw up and publish a list of the authorities or bodies they designate to supervise compliance with the Union law protecting fundamental rights"
+            }
+          ]
         }
       ]
     },
@@ -161668,7 +161680,7 @@
       "accessed": "2026-12-16",
       "excerpts": [
         {
-          "text": "O Senhor Secretário de Estado da Presidência do Conselho de Ministros solicitou à Comissão Nacional de Proteção de Dados a emissão de Parecer sobre o Projeto de Decreto-Lei",
+          "text": "O Senhor Secretário de Estado da Presidência do Conselho de Ministros solicitou à Comissão Nacional de Proteção de Dados a emissão de Parecer sobre o Projeto de Decreto-Lei (de ora em diante simplesmente designado por Projeto) que altera o Código dos Contratos Públicos",
           "supports": [
             [
               "jurisdictions",
@@ -161688,7 +161700,7 @@
             ]
           ],
           "accessed": "2026-12-16",
-          "gloss": "The Secretary of State for the Presidency of the Council of Ministers asked the National Data Protection Commission for an opinion on the draft decree-law"
+          "gloss": "The Secretary of State for the Presidency of the Council of Ministers asked the National Data Protection Commission for an opinion on the draft decree-law (the draft) amending the Public Contracts Code"
         },
         {
           "text": "62. A CNPD considera, por isso, indispensável que o regime jurídico assegure: a) Avaliação de conformidade; b) Qualidade dos dados utilizados; c) Explicabilidade adequada dos modelos; d) Rastreabilidade das operações algorítmicas; e) Auditorias independentes;",
@@ -161712,127 +161724,6 @@
           ],
           "accessed": "2026-12-16",
           "gloss": "62. The CNPD therefore considers it essential that the legal regime ensures: (a) conformity assessment; (b) quality of the data used; (c) adequate explainability of the models; (d) traceability of algorithmic operations; (e) independent audits;"
-        }
-      ]
-    },
-    {
-      "id": "pt-portaria-119-2025-zlt-aveiro",
-      "url": "https://files.diariodarepublica.pt/1s/2025/03/05400/0012100186.pdf",
-      "title": "Portaria n.º 119/2025/1: cria a Zona Livre Tecnológica «ZLT — Aveiro»",
-      "title_en": "Ministerial Order 119/2025/1 creating the Aveiro technology free zone",
-      "publisher": "Diário da República",
-      "type": "primary",
-      "published": "2025-03-18",
-      "language": "pt",
-      "origin": "PT",
-      "legal_text": true,
-      "accessed": "2026-12-16",
-      "excerpts": [
-        {
-          "text": "2 — É designada entidade gestora da Zona Livre Tecnológica «ZLT — Aveiro», na condição de responsável pela gestão, operação e manutenção da ZLT, a Universidade de Aveiro.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "PT"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "sandbox"
-              },
-              "bodies",
-              {
-                "id": "bodies-02c9ce8380024dd78ca1aa832e1c3f16"
-              },
-              "name"
-            ]
-          ],
-          "accessed": "2026-12-16",
-          "gloss": "2. The University of Aveiro is designated managing entity of the Aveiro technology free zone, as responsible for its management, operation and maintenance."
-        },
-        {
-          "text": "tecnologias prioritárias para a realização dos testes as resultantes das novas gerações das comunicações, como comunicações IoT, veículos autónomos, veículos robóticos, cibersegurança, computação em nuvem, redes softwarizadas e virtuais, Digital Twins e Big Data e Analytics, inteligência artificial,",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "PT"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "sandbox"
-              },
-              "bodies",
-              {
-                "id": "bodies-02c9ce8380024dd78ca1aa832e1c3f16"
-              },
-              "name"
-            ]
-          ],
-          "accessed": "2026-12-16",
-          "gloss": "priority technologies for carrying out tests are those of the new generations of communications, such as IoT communications, autonomous vehicles, robotic vehicles, cybersecurity, cloud computing, software-defined and virtual networks, digital twins and big data and analytics, artificial intelligence,"
-        },
-        {
-          "text": "procede à comunicação prévia à Autoridade de Testes e às demais entidades competentes em razão da matéria, incluindo elementos como a duração e a localização do teste, os impactos expectáveis, os pedidos de autorização necessários,",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "PT"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "sandbox"
-              },
-              "bodies",
-              {
-                "id": "bodies-02c9ce8380024dd78ca1aa832e1c3f16"
-              },
-              "name"
-            ]
-          ],
-          "accessed": "2026-12-16",
-          "gloss": "gives prior notice to the Testing Authority and the other authorities competent for the subject matter, including the duration and location of the test, its expected impacts and the necessary requests for authorisation,",
-          "anchors": [
-            {
-              "kind": "provision",
-              "text": "2 — Antes da realização de cada teste, e na sequência de um pedido efetuado por um promotor, a Universidade de Aveiro, enquanto entidade gestora da ZLT — Aveiro,",
-              "gloss": "2. Before each test, following a request by a promoter, the University of Aveiro, as managing entity of the Aveiro technology free zone,"
-            }
-          ]
-        },
-        {
-          "text": "identificando, ainda, se esses elementos se encontram dentro dos parâmetros previamente aprovados por essas entidades, e se dispensam autorização expressa ou se excedem esses parâmetros e requerem uma intervenção específica.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "PT"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "sandbox"
-              },
-              "bodies",
-              {
-                "id": "bodies-02c9ce8380024dd78ca1aa832e1c3f16"
-              },
-              "name"
-            ]
-          ],
-          "accessed": "2026-12-16",
-          "gloss": "also identifying whether those elements are within the parameters previously approved by those authorities, and whether they need no express authorisation or exceed those parameters and require a specific intervention.",
-          "anchors": [
-            {
-              "kind": "provision",
-              "text": "2 — Antes da realização de cada teste, e na sequência de um pedido efetuado por um promotor, a Universidade de Aveiro, enquanto entidade gestora da ZLT — Aveiro,",
-              "gloss": "2. Before each test, following a request by a promoter, the University of Aveiro, as managing entity of the Aveiro technology free zone,"
-            }
-          ]
         }
       ]
     },
