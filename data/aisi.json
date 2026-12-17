@@ -9232,12 +9232,6 @@
                 "name_en": "Portuguese Institute for Quality",
                 "short": "IPQ",
                 "basis": "mandate"
-              },
-              {
-                "id": "bodies-714422387de045c79438d46f00e840dd",
-                "body_id": "related_bodies-c71bf6e1658557c2a9f81e710f1185ac",
-                "name": "ANACOM",
-                "basis": "mandate"
               }
             ],
             "source_ids": [
@@ -9245,7 +9239,7 @@
               "pt-anacom-art77-authorities",
               "pt-rcm-2-2026-ai-agenda"
             ],
-            "note": "Resolution 2/2026 of the Council of Ministers lists the definition of the competent authorities as an action of its AI plan.",
+            "note": "ANACOM says it also takes on the cross-cutting coordination of the other designated national bodies, and Resolution 2/2026 of the Council of Ministers lists the definition of the competent authorities and of the coordination model as an action of its AI plan.",
             "searched": "Council of Ministers Resolution 2/2026 and the government's announcements on ANACOM; searches for an act designating the AI Act's competent authorities, including a notifying authority, of which none was found."
           },
           {
@@ -9919,10 +9913,18 @@
                 "name": "Luxembourg Institute of Science and Technology",
                 "short": "LIST",
                 "basis": "activity"
+              },
+              {
+                "id": "bodies-f00bd41d97c5423e896392b1cb7def6d",
+                "name": "Commission de Surveillance du Secteur Financier",
+                "name_en": "Financial Sector Supervisory Commission",
+                "short": "CSSF",
+                "basis": "activity"
               }
             ],
             "source_ids": [
-              "lu-ai-strategy-2025"
+              "lu-ai-strategy-2025",
+              "lu-cssf-ai-white-paper-2018"
             ]
           },
           {
@@ -9969,28 +9971,19 @@
             "code": "policy_advice",
             "bodies": [
               {
-                "id": "bodies-5cfa66ebe5a249b790911da73042da98",
-                "body_id": "related_bodies-dc3fc564a1f55aaab0380fab1e66419f",
-                "name": "Commissariat du Gouvernement à la souveraineté des données",
-                "name_en": "Office of the Government Commissioner for Data Sovereignty",
-                "basis": "mandate"
-              },
-              {
                 "id": "bodies-1dfad97945c242a9b9d9837233b5b7cb",
                 "name": "Commission Nationale d'Éthique",
                 "name_en": "National Ethics Commission",
                 "short": "C.N.E.",
                 "basis": "activity",
-                "note": "Its statute makes it a consultative body of the Government that draws up opinions and recommendations on political and legislative measures."
+                "note": "Its statute makes it a consultative body of the Government that draws up recommendations on political and legislative measures and opinions, which the minister communicates to the Government."
               }
             ],
             "source_ids": [
-              "lu-cgsd-law-2025",
-              "lu-bill8476-conseil-etat-avis-2026",
               "lu-cne-ai-opinion-2024",
               "lu-cne-statute"
             ],
-            "searched": "The Ministry of Finance's release of 16 January 2026 on its Advisory Board on AI in Finance, which says the board will advise the Minister of Finance on AI in financial services; searches for other national AI policy advice."
+            "searched": "The law of 19 December 2025 creating the Government Commissioner for Data Sovereignty, an administration placed under the minister for digitalisation whose advice department advises members of the Government on request; the Ministry of Finance's release of 16 January 2026 on its Advisory Board on AI in Finance, which says the board will advise the Minister of Finance on AI in financial services; searches for other national AI policy advice."
           },
           {
             "code": "incident_response",
@@ -10327,36 +10320,6 @@
                 "basis": "mandate"
               },
               {
-                "id": "bodies-157b7431590d4b3a9ea0c30880018c6c",
-                "name": "Επιθεώρηση Εργασίας",
-                "name_en": "Labour Inspectorate",
-                "basis": "mandate"
-              },
-              {
-                "id": "bodies-0907fcab9dd14b598be88ff78d2ad5c1",
-                "name": "Εθνική Αρχή Κυβερνοασφάλειας",
-                "name_en": "National Cybersecurity Authority",
-                "basis": "mandate"
-              },
-              {
-                "id": "bodies-21e9e59fed0547c9a50334a69af03ca2",
-                "name": "Επιτροπή Ανταγωνισμού",
-                "name_en": "Hellenic Competition Commission",
-                "basis": "mandate"
-              },
-              {
-                "id": "bodies-4bf6afb2b48f4c32958f60acd15fab4e",
-                "name": "Επιτροπή Κεφαλαιαγοράς",
-                "name_en": "Hellenic Capital Market Commission",
-                "basis": "mandate"
-              },
-              {
-                "id": "bodies-fd8ae9fd8d694f74a77cb8d9a29175fa",
-                "name": "Τράπεζα της Ελλάδος",
-                "name_en": "Bank of Greece",
-                "basis": "mandate"
-              },
-              {
                 "id": "bodies-ef8bc8006d37482184bf45c8b0868c3c",
                 "name": "Υπουργείο Παιδείας, Θρησκευμάτων και Αθλητισμού",
                 "name_en": "Ministry of Education, Religious Affairs and Sports",
@@ -10390,13 +10353,22 @@
             "source_ids": [
               "gr-law5321-2026-authorities"
             ],
-            "searched": "Art. 9's supervised bodies of the listed ministries, which are not named; searches for other support to AI regulators."
+            "searched": "Art. 8(4), under which the Labour Inspectorate, the National Cybersecurity Authority, the Competition Commission, the Capital Market Commission and the Bank of Greece inform the data protection authority of high-risk AI systems they learn of, a duty to report to it; art. 9's supervised bodies of the listed ministries, which are not named; searches for other support to AI regulators."
           },
           {
             "code": "risk_monitoring",
-            "bodies": [],
-            "searched": "The Advisory Committee's founding decision, which tasks it with recording trends and mapping the emerging challenges of AI in order to highlight policy priorities, and which is named under policy advice; searches for national AI capability or risk monitoring, of which none was found.",
-            "source_ids": []
+            "bodies": [
+              {
+                "id": "bodies-7752425249d845d69ad9bdc1f049be51",
+                "name": "Συμβουλευτική Επιτροπή για την Τεχνητή Νοημοσύνη",
+                "name_en": "Advisory Committee on Artificial Intelligence to the Prime Minister",
+                "basis": "mandate"
+              }
+            ],
+            "searched": "Searches for other national AI capability or risk monitoring, of which none was found.",
+            "source_ids": [
+              "gr-pm-decision-y4-2024-ai-committee"
+            ]
           },
           {
             "code": "foresight",
@@ -12226,13 +12198,14 @@
           "counts_as_aisi": false,
           "source_ids": [
             "ro-ancom-ai-governance-memorandum",
-            "eu-ai-act-authorities-2026"
+            "eu-ai-act-authorities-2026",
+            "ro-memorandum-ai-act-authorities-2026"
           ],
           "authority_roles": [
             "notifying"
           ],
-          "designation_state": "designated",
-          "designation_basis": "government_decision",
+          "designation_state": "proposed",
+          "designation_basis": "none_yet",
           "kind": "ai_act_authority",
           "id": "related_bodies-03de3ed9fce1599086859988ee0f1375"
         },
@@ -12243,13 +12216,14 @@
           "source_ids": [
             "ro-ancom-ai-implementation-2026",
             "ro-ancom-ai-governance-memorandum",
-            "eu-ai-act-authorities-2026"
+            "eu-ai-act-authorities-2026",
+            "ro-memorandum-ai-act-authorities-2026"
           ],
           "authority_roles": [
             "market_surveillance"
           ],
-          "designation_state": "designated",
-          "designation_basis": "government_decision",
+          "designation_state": "proposed",
+          "designation_basis": "none_yet",
           "kind": "ai_act_authority",
           "id": "related_bodies-e807d1407eee5c629ed36715ef6c83fb"
         },
@@ -12260,13 +12234,14 @@
           "source_ids": [
             "ro-ancom-ai-implementation-2026",
             "ro-ancom-ai-governance-memorandum",
-            "eu-ai-act-authorities-2026"
+            "eu-ai-act-authorities-2026",
+            "ro-memorandum-ai-act-authorities-2026"
           ],
           "authority_roles": [
             "market_surveillance"
           ],
-          "designation_state": "designated",
-          "designation_basis": "government_decision",
+          "designation_state": "proposed",
+          "designation_basis": "none_yet",
           "kind": "ai_act_authority",
           "id": "related_bodies-b464dd1e1850581787b25c4dcc15162c"
         },
@@ -12277,13 +12252,14 @@
           "source_ids": [
             "ro-ancom-ai-implementation-2026",
             "ro-ancom-ai-governance-memorandum",
-            "eu-ai-act-authorities-2026"
+            "eu-ai-act-authorities-2026",
+            "ro-memorandum-ai-act-authorities-2026"
           ],
           "authority_roles": [
             "market_surveillance"
           ],
-          "designation_state": "designated",
-          "designation_basis": "government_decision",
+          "designation_state": "proposed",
+          "designation_basis": "none_yet",
           "kind": "ai_act_authority",
           "id": "related_bodies-e4aedc56b2195fbaac83fa27f0837454"
         }
@@ -12435,26 +12411,19 @@
             "code": "regulatory_enforcement",
             "bodies": [],
             "note": "ANCOM says the authorities can verify and sanction breaches only once the national implementing law, still being drafted, enters into force.",
-            "searched": "The government memorandum of 12 March 2026, which designates ANCOM, the Financial Supervisory Authority, the National Bank, the data protection authority and the authorities in its Annex as market surveillance authorities, named under incident response; ANCOM's pages on it; bill B597/2026; searches for an AI Act implementing law, of which no draft was found published.",
+            "searched": "The government memorandum, which proposes ANCOM, the Financial Supervisory Authority, the National Bank, the data protection authority and the authorities in its Annex as market surveillance authorities and leaves their designation to the law; ANCOM's pages on it; bill B597/2026; searches for an AI Act implementing law, of which no draft was found published.",
             "source_ids": [
               "ro-ancom-ai-implementation-2026"
             ]
           },
           {
             "code": "regulatory_support",
-            "bodies": [
-              {
-                "id": "bodies-bfbbd2b8435e402a8c830773834ef6df",
-                "body_id": "related_bodies-03de3ed9fce1599086859988ee0f1375",
-                "name": "Autoritatea pentru Digitalizarea României (ADR)",
-                "name_en": "Authority for the Digitalisation of Romania",
-                "basis": "mandate"
-              }
-            ],
+            "bodies": [],
             "source_ids": [
-              "ro-ancom-ai-governance-memorandum"
+              "ro-memorandum-ai-act-authorities-2026"
             ],
-            "searched": "ANCOM's release of 24 July 2026 on implementing the AI Act, which says the national act being drafted will set the market surveillance authorities' cooperation; bill B597/2026; searches for a notifying authority or support to AI regulators."
+            "searched": "ANCOM's release of 24 July 2026 on implementing the AI Act, which says the national act being drafted will set the market surveillance authorities' cooperation; the memorandum's reasoning, under which the National Cyber Security Directorate is to support the market surveillance authorities on security, not one of its proposals; bill B597/2026; searches for a notifying authority or support to AI regulators.",
+            "note": "The government memorandum proposes the Authority for the Digitalisation of Romania as notifying authority and leaves its designation to the national law being drafted."
           },
           {
             "code": "risk_monitoring",
@@ -12479,71 +12448,12 @@
           },
           {
             "code": "incident_response",
-            "bodies": [
-              {
-                "id": "bodies-fe6b18a5755947f0a75f417008ec2b01",
-                "body_id": "related_bodies-e807d1407eee5c629ed36715ef6c83fb",
-                "name": "Autoritatea de Supraveghere Financiară",
-                "name_en": "Financial Supervisory Authority",
-                "basis": "mandate"
-              },
-              {
-                "id": "bodies-715d29b40edb4dda90f4699262051afe",
-                "body_id": "related_bodies-b464dd1e1850581787b25c4dcc15162c",
-                "name": "Banca Națională a României",
-                "name_en": "National Bank of Romania",
-                "basis": "mandate"
-              },
-              {
-                "id": "bodies-552aa761a00d47a5bb4ea0f933f8df7d",
-                "body_id": "related_bodies-e4aedc56b2195fbaac83fa27f0837454",
-                "name": "Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal",
-                "name_en": "National Supervisory Authority for Personal Data Processing",
-                "basis": "mandate"
-              },
-              {
-                "id": "bodies-4fa2e7dc7ef24d3e9b8f6d7e5782c7ed",
-                "body_id": "related_bodies-fd0ceba52edc5398bd88a11e86d08191",
-                "name": "ANCOM",
-                "basis": "mandate"
-              },
-              {
-                "id": "bodies-42acc3483b8d4f70a0255a4c14cf3d28",
-                "name": "Inspecția Muncii",
-                "name_en": "Labour Inspection",
-                "basis": "mandate"
-              },
-              {
-                "id": "bodies-d3f956aa1e774c90beeedbe81fcdf309",
-                "name": "Autoritatea Națională pentru Protecția Consumatorilor",
-                "name_en": "National Authority for Consumer Protection",
-                "basis": "mandate"
-              },
-              {
-                "id": "bodies-0c2c2afdbbc64e128ed5579733caf8c8",
-                "name": "Autoritatea Navală Română",
-                "name_en": "Romanian Naval Authority",
-                "basis": "mandate"
-              },
-              {
-                "id": "bodies-5fba7c9412034cb0ac0cf545c0abef8c",
-                "name": "Inspecția de Stat pentru Controlul Cazanelor, Recipientelor sub Presiune și Instalațiilor de Ridicat",
-                "name_en": "State Inspection for the Control of Boilers, Pressure Vessels and Lifting Installations",
-                "basis": "mandate"
-              },
-              {
-                "id": "bodies-d7de67e550f54f289703da635745c9c4",
-                "name": "Agenția Națională a Medicamentului și a Dispozitivelor Medicale din România",
-                "name_en": "National Agency for Medicines and Medical Devices of Romania",
-                "basis": "mandate"
-              }
-            ],
-            "searched": "The government memorandum of 12 March 2026 and ANCOM's pages on it; bill B597/2026; the national AI strategy 2024 to 2027; searches for national AI incident reporting.",
+            "bodies": [],
+            "searched": "ANCOM's pages on the memorandum, one of which calls the other authorities designated; bill B597/2026; the national AI strategy 2024 to 2027; searches for national AI incident reporting.",
             "source_ids": [
-              "ro-ancom-ai-implementation-2026",
               "ro-memorandum-ai-act-authorities-2026"
             ],
-            "note": "ANCOM says the authorities can verify and sanction breaches only once the national implementing law, still being drafted, enters into force."
+            "note": "The government memorandum proposes market surveillance authorities and leaves their designation to the national law being drafted."
           },
           {
             "code": "certification",
@@ -13459,7 +13369,7 @@
                 "id": "bodies-bac7039b561f45dea942c36df790973c",
                 "body_id": "related_bodies-871b94a361b75d9a9550525d7841cda6",
                 "name": "Innovation Agency",
-                "basis": "mandate"
+                "basis": "both"
               }
             ],
             "note": "The law has the sandbox created in cooperation with the State Digital Solutions Agency, as far as the management of state information resources is concerned.",
@@ -13792,12 +13702,6 @@
                 "basis": "activity"
               },
               {
-                "id": "bodies-b37955c1c55a4db2bd82c6f33ff2bcb6",
-                "name": "Latvijas Banka",
-                "name_en": "Bank of Latvia",
-                "basis": "activity"
-              },
-              {
                 "id": "bodies-246afe8331f54cdca5a766c70af58ecb",
                 "name": "Korupcijas novēršanas un apkarošanas birojs",
                 "name_en": "Corruption Prevention and Combating Bureau",
@@ -13810,9 +13714,9 @@
               "lv-dvi-ai-tools-guidance-2026",
               "lv-varam-ai-guidelines-2025",
               "lv-certlv-ai-safe-use-2023",
-              "lv-bank-ai-ict-risk-2026",
               "lv-knab-campaign-ai-2026"
-            ]
+            ],
+            "searched": "Latvijas Banka's page of May 2026 on ICT risk in AI use, whose recommendations name no addressee of their own; searches for other national AI guidance."
           },
           {
             "code": "regulatory_enforcement",
@@ -13836,37 +13740,6 @@
                 "name_en": "Corruption Prevention and Combating Bureau",
                 "short": "KNAB",
                 "basis": "mandate"
-              },
-              {
-                "id": "bodies-f169f560de904c4f8a774a410ebec38e",
-                "body_id": "related_bodies-0ac057d6004e5ebba0c33e2542dab524",
-                "name": "Patērētāju tiesību aizsardzības centrs (PTAC)",
-                "name_en": "Consumer Rights Protection Centre (PTAC)",
-                "basis": "mandate"
-              },
-              {
-                "id": "bodies-42d66fead1924835970c821724e81761",
-                "name": "Veselības inspekcija",
-                "name_en": "Health Inspectorate",
-                "basis": "mandate"
-              },
-              {
-                "id": "bodies-c6c2bf7e311d45e380e6edb8e1dd28f2",
-                "name": "Izglītības kvalitātes valsts dienests",
-                "name_en": "State Service of Education Quality",
-                "basis": "mandate"
-              },
-              {
-                "id": "bodies-7887071de43944bda32f73728ae228e9",
-                "name": "Valsts drošības dienests",
-                "name_en": "State Security Service",
-                "basis": "mandate"
-              },
-              {
-                "id": "bodies-cfa39b74d9184758924f2561fe4a8357",
-                "name": "Satversmes aizsardzības birojs",
-                "name_en": "Constitution Protection Bureau",
-                "basis": "mandate"
               }
             ],
             "note": "The Military Intelligence and Security Service, also on the Cabinet's list, no longer performs the function, the ministry reports.",
@@ -13876,7 +13749,7 @@
               "lv-law-campaign-ai-amendment-2024",
               "lv-varam-ai-act-page"
             ],
-            "searched": "The ministry's table of market surveillance authorities under the AI Act, whose other authorities are listed for products under section B of AI Act Annex I (civil aviation, vehicles, rail and marine equipment)."
+            "searched": "The Cabinet's decision naming the Consumer Rights Protection Centre, the Health Inspectorate, the State Service of Education Quality, the State Security Service and the Constitution Protection Bureau as market surveillance authorities, named under incident response, of which the decision only takes note that they will ensure market surveillance under the procedures of the national market surveillance strategy, with no copy giving them present powers under the AI Act; the ministry's table of market surveillance authorities under the AI Act, whose other authorities are listed for products under section B of AI Act Annex I (civil aviation, vehicles, rail and marine equipment)."
           },
           {
             "code": "regulatory_support",
@@ -95623,46 +95496,6 @@
       "language": "ro",
       "excerpts": [
         {
-          "text": "prin Memorandum al Guvernului României, ANCOM a fost propusă să exercite rolul de autoritate națională de supraveghere a pieței și punct național unic de contact, alături de alte autorități desemnate drept autorități de supraveghere a pieței, precum:",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "RO"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-e807d1407eee5c629ed36715ef6c83fb"
-              },
-              "designation_basis"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "RO"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-b464dd1e1850581787b25c4dcc15162c"
-              },
-              "designation_basis"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "RO"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-e4aedc56b2195fbaac83fa27f0837454"
-              },
-              "designation_basis"
-            ]
-          ],
-          "accessed": "2026-12-17",
-          "gloss": "by a Memorandum of the Romanian Government, ANCOM was proposed to act as national market surveillance authority and single point of contact, alongside other authorities designated as market surveillance authorities, such as:"
-        },
-        {
           "text": "ANCOM sau celelalte autorități competente vor putea verifica și sancționa nerespectarea obligațiilor din Regulament doar ulterior intrării în vigoare a actului normativ național aflat în proces de elaborare.",
           "supports": [
             [
@@ -95674,18 +95507,6 @@
               "cells",
               {
                 "code": "regulatory_enforcement"
-              },
-              "note"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "RO"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
               },
               "note"
             ]
@@ -95719,38 +95540,6 @@
                 "id": "related_bodies-b464dd1e1850581787b25c4dcc15162c"
               },
               "designation_state"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "RO"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "bodies",
-              {
-                "id": "bodies-fe6b18a5755947f0a75f417008ec2b01"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "RO"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "bodies",
-              {
-                "id": "bodies-715d29b40edb4dda90f4699262051afe"
-              },
-              "name"
             ]
           ]
         },
@@ -95776,22 +95565,6 @@
                 "id": "related_bodies-e4aedc56b2195fbaac83fa27f0837454"
               },
               "designation_state"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "RO"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "bodies",
-              {
-                "id": "bodies-552aa761a00d47a5bb4ea0f933f8df7d"
-              },
-              "name"
             ]
           ]
         }
@@ -96211,208 +95984,6 @@
               "text": "Η Α.Π.Δ.Π.Χ. ορίζεται, σύμφωνα με την παρ. 1 του άρθρου 43 και την παρ. 8 του άρθρου 74 του Κανονι- σμού για την ΤΝ,",
               "gloss": "The HDPA is designated, under Article 43(1) and Article 74(8) of the AI Act,"
             }
-          ]
-        },
-        {
-          "text": "και ιδίως η Επιθε- ώρηση Εργασίας, η Εθνική Αρχή Κυβερνοασφάλειας, η Επιτροπή Ανταγωνισμού και η Επιτροπή Κεφαλαιαγοράς,",
-          "gloss": "and in particular the Labour Inspectorate, the National Cybersecurity Authority, the Competition Commission and the Capital Market Commission,",
-          "anchors": [
-            {
-              "kind": "provision",
-              "text": "4. Φορείς του δημοσίου τομέα κατά την έννοια της περ. α) της παρ. 1 του άρθρου 14 του ν. 4270/2014",
-              "gloss": "4. Public-sector bodies within the meaning of art. 14(1)(a) of Law 4270/2014"
-            }
-          ],
-          "accessed": "2026-12-17",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "GR"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_support"
-              },
-              "bodies",
-              {
-                "id": "bodies-157b7431590d4b3a9ea0c30880018c6c"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "GR"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_support"
-              },
-              "bodies",
-              {
-                "id": "bodies-0907fcab9dd14b598be88ff78d2ad5c1"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "GR"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_support"
-              },
-              "bodies",
-              {
-                "id": "bodies-21e9e59fed0547c9a50334a69af03ca2"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "GR"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_support"
-              },
-              "bodies",
-              {
-                "id": "bodies-4bf6afb2b48f4c32958f60acd15fab4e"
-              },
-              "name"
-            ]
-          ]
-        },
-        {
-          "text": "λαμβάνουν γνώση με οποιονδήποτε τρόπο, για την ύπαρξη συστημάτων ΤΝ υψηλού κινδύνου που εντάσσονται στο Παράρτημα ΙΙΙ του Κανονισμού για την ΤΝ, ενημερώνουν αμελλητί την Α.Π.Δ.Π.Χ.,",
-          "gloss": "[which, in exercising their powers,] learn in any way of the existence of high-risk AI systems falling under Annex III of the AI Regulation, inform the data protection authority without delay,",
-          "anchors": [
-            {
-              "kind": "provision",
-              "text": "4. Φορείς του δημοσίου τομέα κατά την έννοια της περ. α) της παρ. 1 του άρθρου 14 του ν. 4270/2014",
-              "gloss": "4. Public-sector bodies within the meaning of art. 14(1)(a) of Law 4270/2014"
-            }
-          ],
-          "accessed": "2026-12-17",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "GR"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_support"
-              },
-              "bodies",
-              {
-                "id": "bodies-157b7431590d4b3a9ea0c30880018c6c"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "GR"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_support"
-              },
-              "bodies",
-              {
-                "id": "bodies-0907fcab9dd14b598be88ff78d2ad5c1"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "GR"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_support"
-              },
-              "bodies",
-              {
-                "id": "bodies-21e9e59fed0547c9a50334a69af03ca2"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "GR"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_support"
-              },
-              "bodies",
-              {
-                "id": "bodies-4bf6afb2b48f4c32958f60acd15fab4e"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "GR"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_support"
-              },
-              "bodies",
-              {
-                "id": "bodies-fd8ae9fd8d694f74a77cb8d9a29175fa"
-              },
-              "name"
-            ]
-          ]
-        },
-        {
-          "text": "Το πρώτο εδάφιο ισχύει και για την Τράπεζα της Ελλάδος, στο πλαίσιο άσκησης των αρμοδιοτήτων της.",
-          "gloss": "The first subparagraph also applies to the Bank of Greece, in exercising its powers.",
-          "anchors": [
-            {
-              "kind": "provision",
-              "text": "4. Φορείς του δημοσίου τομέα κατά την έννοια της περ. α) της παρ. 1 του άρθρου 14 του ν. 4270/2014",
-              "gloss": "4. Public-sector bodies within the meaning of art. 14(1)(a) of Law 4270/2014"
-            }
-          ],
-          "accessed": "2026-12-17",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "GR"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_support"
-              },
-              "bodies",
-              {
-                "id": "bodies-fd8ae9fd8d694f74a77cb8d9a29175fa"
-              },
-              "name"
-            ]
           ]
         },
         {
@@ -97484,86 +97055,6 @@
               "function_coverage",
               "cells",
               {
-                "code": "regulatory_enforcement"
-              },
-              "bodies",
-              {
-                "id": "bodies-f169f560de904c4f8a774a410ebec38e"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "LV"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_enforcement"
-              },
-              "bodies",
-              {
-                "id": "bodies-42d66fead1924835970c821724e81761"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "LV"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_enforcement"
-              },
-              "bodies",
-              {
-                "id": "bodies-c6c2bf7e311d45e380e6edb8e1dd28f2"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "LV"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_enforcement"
-              },
-              "bodies",
-              {
-                "id": "bodies-7887071de43944bda32f73728ae228e9"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "LV"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_enforcement"
-              },
-              "bodies",
-              {
-                "id": "bodies-cfa39b74d9184758924f2561fe4a8357"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "LV"
-              },
-              "function_coverage",
-              "cells",
-              {
                 "code": "incident_response"
               },
               "bodies",
@@ -97641,102 +97132,8 @@
           "gloss": "9. To designate all market surveillance authorities as competent authorities for implementing the requirements of the AI Act."
         },
         {
-          "text": "Patērētāju tiesību aizsardzības centrs, Veselības inspekcija, valsts aģentūra \"Civilās aviācijas aģentūra\", valsts sabiedrība ar ierobežotu atbildību \"Latvijas Jūras administrācija\", Valsts dzelzceļa tehniskā inspekcija,",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "LV"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_enforcement"
-              },
-              "bodies",
-              {
-                "id": "bodies-f169f560de904c4f8a774a410ebec38e"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "LV"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_enforcement"
-              },
-              "bodies",
-              {
-                "id": "bodies-42d66fead1924835970c821724e81761"
-              },
-              "name"
-            ]
-          ],
-          "accessed": "2026-12-16",
-          "gloss": "the Consumer Rights Protection Centre, the Health Inspectorate, the state agency Civil Aviation Agency, the state limited company Maritime Administration of Latvia, the State Railway Technical Inspectorate,",
-          "anchors": [
-            {
-              "kind": "provision",
-              "text": "5. Pieņemt zināšanai, ka atbildīgās tirgus uzraudzības iestādes –",
-              "gloss": "5. To take note that the responsible market surveillance authorities –"
-            }
-          ]
-        },
-        {
           "text": "Izglītības kvalitātes valsts dienests, Datu valsts inspekcija, Valsts drošības dienests, Militārās izlūkošanas un drošības dienests un Satversmes aizsardzības birojs – saskaņā ar informatīvajā ziņojumā identificētajām MI akta tirgus uzraudzības jomām nodrošinās MI akta tirgus uzraudzību",
           "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "LV"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_enforcement"
-              },
-              "bodies",
-              {
-                "id": "bodies-c6c2bf7e311d45e380e6edb8e1dd28f2"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "LV"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_enforcement"
-              },
-              "bodies",
-              {
-                "id": "bodies-7887071de43944bda32f73728ae228e9"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "LV"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_enforcement"
-              },
-              "bodies",
-              {
-                "id": "bodies-cfa39b74d9184758924f2561fe4a8357"
-              },
-              "name"
-            ],
             [
               "jurisdictions",
               {
@@ -100029,33 +99426,6 @@
                 "id": "related_bodies-03de3ed9fce1599086859988ee0f1375"
               },
               "designation_state"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "RO"
-              },
-              "related_bodies",
-              {
-                "id": "related_bodies-03de3ed9fce1599086859988ee0f1375"
-              },
-              "designation_basis"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "RO"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_support"
-              },
-              "bodies",
-              {
-                "id": "bodies-bfbbd2b8435e402a8c830773834ef6df"
-              },
-              "name"
             ]
           ]
         }
@@ -100381,22 +99751,6 @@
               "related_bodies",
               {
                 "id": "related_bodies-dc3fc564a1f55aaab0380fab1e66419f"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "LU"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "policy_advice"
-              },
-              "bodies",
-              {
-                "id": "bodies-5cfa66ebe5a249b790911da73042da98"
               },
               "name"
             ]
@@ -163264,28 +162618,6 @@
           ]
         },
         {
-          "text": "Le LIST explore également comment les métriques et les benchmarks traditionnels de l’IA peuvent s’étendre pour inclure des aspects de fiabilité, de résilience et de responsabilité dans le cadre du projet EDF STORE.",
-          "gloss": "LIST is also exploring how traditional AI metrics and benchmarks can be extended to cover reliability, resilience and accountability, in the EDF STORE project.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "LU"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "research"
-              },
-              "bodies",
-              {
-                "id": "bodies-129bf8a9c2ff464ba2ddf690c896bb57"
-              },
-              "name"
-            ]
-          ]
-        },
-        {
           "text": "En février 2024, le LIST a publié un bac à sable technique de l’IA conçu pour aider les développeurs d’IA à garantir la fiabilité de leurs solutions en préparation de l’AI Act. Le bac à sable propose une évaluation publique des biais sociaux des LLM.",
           "gloss": "In February 2024, LIST published a technical AI sandbox designed to help AI developers ensure their solutions are reliable in preparation for the AI Act. The sandbox offers a public evaluation of LLMs' social biases.",
           "accessed": "2026-12-17",
@@ -163303,6 +162635,29 @@
               "bodies",
               {
                 "id": "bodies-97eb2deff8ac4c7b8efc1a758fabe852"
+              },
+              "name"
+            ]
+          ]
+        },
+        {
+          "text": "L’unité HANDS (Human Centered AI, Data, and Software) du LIST est composée de plus de 100 chercheurs et ingénieurs travaillant sur l’évaluation éthique de l’IA, la fiabilité de l’IA, l’IA explicable, l’acceptation de l’IA par les utilisateurs et la conformité de l’IA, entre autres sujets.",
+          "gloss": "LIST's HANDS unit (Human Centered AI, Data, and Software) has more than 100 researchers and engineers working on the ethical evaluation of AI, AI reliability, explainable AI, user acceptance of AI and AI compliance, among other subjects.",
+          "accessed": "2026-12-17",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-129bf8a9c2ff464ba2ddf690c896bb57"
               },
               "name"
             ]
@@ -163327,68 +162682,7 @@
       "origin": "LU",
       "legal_text": true,
       "accessed": "2026-12-16",
-      "excerpts": [
-        {
-          "text": "1° développe la protection des données à caractère personnel et dispense des conseils en matière de gouvernance des données et de l’intelligence artificielle au sein de l’administration étatique ;",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "LU"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "policy_advice"
-              },
-              "bodies",
-              {
-                "id": "bodies-5cfa66ebe5a249b790911da73042da98"
-              },
-              "name"
-            ]
-          ],
-          "accessed": "2026-12-16",
-          "gloss": "1° develops the protection of personal data and gives advice on the governance of data and of artificial intelligence within the state administration;",
-          "anchors": [
-            {
-              "kind": "provision",
-              "text": "Art. 6. Le département Conseil et guidance en gouvernance des données :",
-              "gloss": "Art. 6. The Data Governance Advice and Guidance Department:"
-            }
-          ]
-        },
-        {
-          "text": "4° contribue à une mise en œuvre cohérente des politiques dans les domaines visés au point 1° en conseillant, sur demande, les membres du Gouvernement.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "LU"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "policy_advice"
-              },
-              "bodies",
-              {
-                "id": "bodies-5cfa66ebe5a249b790911da73042da98"
-              },
-              "name"
-            ]
-          ],
-          "accessed": "2026-12-16",
-          "gloss": "4° contributes to the consistent implementation of policies in the areas referred to in point 1° by advising members of the Government on request.",
-          "anchors": [
-            {
-              "kind": "provision",
-              "text": "Art. 6. Le département Conseil et guidance en gouvernance des données :",
-              "gloss": "Art. 6. The Data Governance Advice and Guidance Department:"
-            }
-          ]
-        }
-      ],
+      "excerpts": [],
       "snapshot": {
         "retrieved": "2026-12-16T21:23:02Z",
         "sha256": "ec552c5ea982e66af91ba454bf8585c1b87f04eabe8bd6ea718d22c821725d1a",
@@ -163714,10 +163008,56 @@
                 "id": "bodies-7425504790774aa29bdd3c7c08019b69"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "GR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-7752425249d845d69ad9bdc1f049be51"
+              },
+              "name"
             ]
           ],
           "accessed": "2026-12-16",
           "gloss": "The Committee submits and presents to the Prime Minister, at regular intervals that it sets itself, or whenever the Prime Minister asks, proposals, recommendations, reports and analyses, on the matters it has dealt with"
+        },
+        {
+          "text": "α) την καταγραφή των δυναμικών τάσεων, τη διερεύνηση των προοπτικών της τεχνητής νοημοσύνης και την εν γένει χαρτογράφηση και ανάλυση των αναδυόμενων προκλήσεων από την εφαρμογή νέων τεχνολογιών και εργαλείων τεχνητής νοημοσύνης",
+          "gloss": "(a) recording dynamic trends, exploring the prospects of artificial intelligence and, in general, mapping and analysing the emerging challenges from the application of new artificial intelligence technologies and tools",
+          "accessed": "2026-12-17",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "risk_monitoring"
+              },
+              "bodies",
+              {
+                "id": "bodies-7752425249d845d69ad9bdc1f049be51"
+              },
+              "name"
+            ]
+          ],
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "2. Για την υλοποίηση των στόχων της παρ. 1, η Επιτροπή έχει τις εξής αρμοδιότητες:",
+              "gloss": "2. To achieve the aims of para. 1, the Committee has the following powers:"
+            }
+          ]
         }
       ]
     },
@@ -164221,11 +163561,7 @@
               {
                 "code": "regulatory_support"
               },
-              "bodies",
-              {
-                "id": "bodies-714422387de045c79438d46f00e840dd"
-              },
-              "name"
+              "note"
             ]
           ],
           "accessed": "2026-12-16",
@@ -165449,86 +164785,6 @@
       }
     },
     {
-      "id": "lv-bank-ai-ict-risk-2026",
-      "url": "https://www.bank.lv/darbibas-jomas/uzraudziba/ikt-drosiba-un-kiberriski/ikt-riska-parvaldiba-maksliga-intelekta-risinajumu-izmantosana",
-      "title": "IKT riska pārvaldība mākslīgā intelekta risinājumu izmantošanā",
-      "title_en": "ICT risk management in the use of artificial intelligence solutions",
-      "publisher": "Latvijas Banka",
-      "type": "primary",
-      "published": "2026-05-20",
-      "language": "lv",
-      "origin": "LV",
-      "accessed": "2026-12-17",
-      "excerpts": [
-        {
-          "text": "IKT aizsardzības pasākumiem, kas jāievieš finanšu tirgus dalībniekiem. Prasības IKT riska pārvaldībai MI izmantošanā:",
-          "gloss": "[DORA and its technical standards set a common set of basic requirements across the financial sector for] ICT protection measures that financial market participants must put in place. Requirements for ICT risk management in the use of AI:",
-          "accessed": "2026-12-17",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "LV"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "standards_guidance"
-              },
-              "bodies",
-              {
-                "id": "bodies-b37955c1c55a4db2bd82c6f33ff2bcb6"
-              },
-              "name"
-            ]
-          ],
-          "anchors": [
-            {
-              "kind": "heading",
-              "text": "Regula (ES) 2022/2554 par finanšu nozares digitālās darbības noturību",
-              "gloss": "Regulation (EU) 2022/2554 on digital operational resilience for the financial sector"
-            }
-          ]
-        },
-        {
-          "text": "Noteikt atļautos MI rīkus un to izmantošanas nosacījumus.",
-          "gloss": "Set which AI tools are allowed and the conditions for using them.",
-          "anchors": [
-            {
-              "kind": "heading",
-              "text": "Rekomendācijas IKT riska pārvaldībai mākslīgā intelekta izmantošanā",
-              "gloss": "Recommendations for ICT risk management in the use of artificial intelligence"
-            }
-          ],
-          "accessed": "2026-12-17",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "LV"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "standards_guidance"
-              },
-              "bodies",
-              {
-                "id": "bodies-b37955c1c55a4db2bd82c6f33ff2bcb6"
-              },
-              "name"
-            ]
-          ]
-        }
-      ],
-      "snapshot": {
-        "retrieved": "2026-12-17T07:23:41Z",
-        "sha256": "4869c9110a9472799bec4197fc6d3f9e2e9a8c4c6d4425a6135ddca54c39968d",
-        "text_sha256": "b287de2affd0b04ea8fc3edc9f0563bbedbc571d9a5d8357828ce3d75b90fadd",
-        "text_scheme": 1
-      }
-    },
-    {
       "id": "lt-law-ai-act-implementation-2026",
       "url": "https://www.e-tar.lt/rs/legalact/e2429c72e1c111f1ab45d33e859b1b3f/",
       "title": "Lietuvos Respublikos įstatymas dėl Europos Sąjungos dirbtinio intelekto akto įgyvendinimo Nr. XV-1250",
@@ -165674,8 +164930,8 @@
           "anchors": [
             {
               "kind": "provision",
-              "text": "1. Pagal Reglamento (ES) 2024/1689 70 straipsnio 1 dalį, nacionalinės kompetentingos institucijos – rinkos priežiūros institucijos – yra šios:",
-              "gloss": "1. Under Article 70(1) of Regulation (EU) 2024/1689, the national competent authorities – market surveillance authorities – are the following:"
+              "text": "1) didelės rizikos dirbtinio intelekto sistemų, susijusių su gaminiais, kuriems taikomi Reglamento (ES) 2024/1689 I priedo A skirsnyje nurodyti Europos Sąjungos derinamieji teisės aktai, rinkos priežiūros institucijos:",
+              "gloss": "1) market surveillance authorities for high-risk AI systems related to products covered by the Union harmonisation legislation listed in Section A of Annex I of Regulation (EU) 2024/1689:"
             }
           ]
         },
@@ -165766,8 +165022,8 @@
           "anchors": [
             {
               "kind": "provision",
-              "text": "1. Pagal Reglamento (ES) 2024/1689 70 straipsnio 1 dalį, nacionalinės kompetentingos institucijos – rinkos priežiūros institucijos – yra šios:",
-              "gloss": "1. Under Article 70(1) of Regulation (EU) 2024/1689, the national competent authorities – market surveillance authorities – are the following:"
+              "text": "1) didelės rizikos dirbtinio intelekto sistemų, susijusių su gaminiais, kuriems taikomi Reglamento (ES) 2024/1689 I priedo A skirsnyje nurodyti Europos Sąjungos derinamieji teisės aktai, rinkos priežiūros institucijos:",
+              "gloss": "1) market surveillance authorities for high-risk AI systems related to products covered by the Union harmonisation legislation listed in Section A of Annex I of Regulation (EU) 2024/1689:"
             }
           ]
         },
@@ -166731,6 +165987,29 @@
           ],
           "accessed": "2026-12-17",
           "gloss": "1. The AI regulatory sandbox is created by the institution implementing state technology and innovation policy, in cooperation with the State Digital Solutions Agency as far as the management of state information resources is concerned."
+        },
+        {
+          "text": "2. Reglamento (ES) 2024/1689 57 straipsnyje nustatytas kompetentingos institucijos funkcijas atlieka valstybės technologijų ir inovacijų politiką įgyvendinanti institucija.",
+          "gloss": "2. The functions of the competent authority set out in Article 57 of Regulation (EU) 2024/1689 are carried out by the institution implementing state technology and innovation policy.",
+          "accessed": "2026-12-17",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-bac7039b561f45dea942c36df790973c"
+              },
+              "name"
+            ]
+          ]
         }
       ],
       "snapshot": {
@@ -166857,6 +166136,29 @@
           ],
           "accessed": "2026-12-17",
           "gloss": "The Innovation Agency was given the task of creating the AI regulatory sandbox by 1 January 2026 and of supervising its operation from then on"
+        },
+        {
+          "text": "Inovacijų agentūra smėliadėžės veiklas pradėjo vykdyti 2025 m. spalio mėnesį, pirmaisiais metais į programą pakviečiant dalyvauti 10 įmonių",
+          "gloss": "the Innovation Agency began running the sandbox's activities in October 2025, inviting 10 companies to take part in the programme in its first year",
+          "accessed": "2026-12-17",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-bac7039b561f45dea942c36df790973c"
+              },
+              "name"
+            ]
+          ]
         }
       ],
       "snapshot": {
@@ -167083,6 +166385,28 @@
               "text": "Key Recommendations"
             }
           ]
+        },
+        {
+          "text": "the CSSF has performed a research study in order to better understand what Artificial Intelligence is and the related risks.",
+          "accessed": "2026-12-17",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-f00bd41d97c5423e896392b1cb7def6d"
+              },
+              "name"
+            ]
+          ]
         }
       ]
     },
@@ -167205,18 +166529,17 @@
       "type": "primary",
       "language": "ro",
       "origin": "RO",
-      "access_note": "Saved as the rendered text of the PDF: the site's certificate chain fails this host's TLS check.",
       "accessed": "2026-12-17",
       "snapshot": {
-        "retrieved": "2026-12-17T09:16:37Z",
-        "sha256": "ef1df921102f5026baaf7631c232a2c3377c408768cd209ba98d19feae0d17a5",
-        "text_sha256": "e6064b5e86b707723999e856a4ff4a261a4d94a7cc5793214a300568f4a6cad5",
+        "retrieved": "2026-12-17T10:41:46Z",
+        "sha256": "e0cd5464fe4542aefc926725642113058916b77404c41157b8e2c4cb5aff7d49",
+        "text_sha256": "6176ae9fb927c111871fea0f0e7ac6b3614c2507c3cd8ccb687e82af8b4edb7f",
         "text_scheme": 1
       },
       "excerpts": [
         {
-          "text": "desemnarea Autorității Naționale pentru Administrare și Reglementare în Comunicații ca autoritate de supraveghere a pieței și punct unic de contact pentru Regulamentul privind AI .",
-          "gloss": "the designation of the National Authority for Management and Regulation in Communications as market surveillance authority and single point of contact for the AI Regulation.",
+          "text": "Având în vedere cele prezentate, propunem:",
+          "gloss": "In view of the above, we propose:",
           "accessed": "2026-12-17",
           "supports": [
             [
@@ -167229,11 +166552,68 @@
               {
                 "code": "incident_response"
               },
-              "bodies",
+              "note"
+            ]
+          ]
+        },
+        {
+          "text": "Proiectul de act normativ va avea în vedere inclusiv desemnarea autorităților și instituțiilor la care am făcut referire în paragrafele anterioare în calitate de autorități de supraveghere a pieței, respectiv autoritate de notificare.",
+          "gloss": "The draft act will also cover the designation of the authorities and institutions referred to in the previous paragraphs as market surveillance authorities and as notifying authority respectively.",
+          "accessed": "2026-12-17",
+          "supports": [
+            [
+              "jurisdictions",
               {
-                "id": "bodies-4fa2e7dc7ef24d3e9b8f6d7e5782c7ed"
+                "id": "RO"
               },
-              "name"
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "note"
+            ]
+          ]
+        },
+        {
+          "text": "desemnarea Autorității pentru Digitalizarea României ca autoritate de notificare responsabilă la nivel național",
+          "gloss": "the designation of the Authority for the Digitalisation of Romania as national notifying authority",
+          "accessed": "2026-12-17",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-03de3ed9fce1599086859988ee0f1375"
+              },
+              "designation_state"
             ]
           ],
           "anchors": [
@@ -167245,8 +166625,8 @@
           ]
         },
         {
-          "text": "desemnarea autorităților din Anexa la prezentul Memorandum ca autorități de supraveghere a pieței pentru sistemele de AI cu grad ridicat de risc aflate în legătură cu produsele care fac obiectul de reglementare al actelor normative unionale",
-          "gloss": "the designation of the authorities in the Annex to this Memorandum as market surveillance authorities for high-risk AI systems related to products regulated by the Union acts",
+          "text": "desemnarea Autorității de Supraveghere Financiară și a Băncii Naționale a României ca autorități de supraveghere a pieței în cazul sistemelor de AI cu grad ridicat de risc",
+          "gloss": "the designation of the Financial Supervisory Authority and the National Bank of Romania as market surveillance authorities for high-risk AI systems",
           "accessed": "2026-12-17",
           "supports": [
             [
@@ -167254,80 +166634,22 @@
               {
                 "id": "RO"
               },
-              "function_coverage",
-              "cells",
+              "related_bodies",
               {
-                "code": "incident_response"
+                "id": "related_bodies-e807d1407eee5c629ed36715ef6c83fb"
               },
-              "bodies",
-              {
-                "id": "bodies-42acc3483b8d4f70a0255a4c14cf3d28"
-              },
-              "name"
+              "designation_state"
             ],
             [
               "jurisdictions",
               {
                 "id": "RO"
               },
-              "function_coverage",
-              "cells",
+              "related_bodies",
               {
-                "code": "incident_response"
+                "id": "related_bodies-b464dd1e1850581787b25c4dcc15162c"
               },
-              "bodies",
-              {
-                "id": "bodies-d3f956aa1e774c90beeedbe81fcdf309"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "RO"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "bodies",
-              {
-                "id": "bodies-0c2c2afdbbc64e128ed5579733caf8c8"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "RO"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "bodies",
-              {
-                "id": "bodies-5fba7c9412034cb0ac0cf545c0abef8c"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "RO"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "bodies",
-              {
-                "id": "bodies-d7de67e550f54f289703da635745c9c4"
-              },
-              "name"
+              "designation_state"
             ]
           ],
           "anchors": [
@@ -167339,8 +166661,8 @@
           ]
         },
         {
-          "text": "Autorități de supraveghere a pieței potrivit secțiunii A din Anexa I la Regulamentul privind AI: - Inspecția Muncii - Autoritatea Națională pentru Protecția Consumatorilor - Autoritatea Navală Română",
-          "gloss": "Market surveillance authorities under Section A of Annex I to the AI Regulation: the Labour Inspection; the National Authority for Consumer Protection; the Romanian Naval Authority",
+          "text": "desemnarea Autorității Naționale pentru Supravegherea Prelucrării Datelor cu Caracter Personal ca autoritate de supraveghere a pieței",
+          "gloss": "the designation of the National Supervisory Authority for Personal Data Processing as market surveillance authority",
           "accessed": "2026-12-17",
           "supports": [
             [
@@ -167348,101 +166670,18 @@
               {
                 "id": "RO"
               },
-              "function_coverage",
-              "cells",
+              "related_bodies",
               {
-                "code": "incident_response"
+                "id": "related_bodies-e4aedc56b2195fbaac83fa27f0837454"
               },
-              "bodies",
-              {
-                "id": "bodies-42acc3483b8d4f70a0255a4c14cf3d28"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "RO"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "bodies",
-              {
-                "id": "bodies-d3f956aa1e774c90beeedbe81fcdf309"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "RO"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "bodies",
-              {
-                "id": "bodies-0c2c2afdbbc64e128ed5579733caf8c8"
-              },
-              "name"
-            ]
-          ],
-          "anchors": [
-            {
-              "kind": "heading",
-              "text": "Anexă",
-              "gloss": "Annex"
-            }
-          ]
-        },
-        {
-          "text": "- Inspecția de Stat pentru Controlul Cazanelor, Recipientelor sub Presiune și Instalațiilor de Ridicat - Autoritatea Națională pentru Administrare și Reglementare în Comunicații - Agenția Națională a Medicamentului și a Dispozitivelor Medicale din România",
-          "gloss": "the State Inspection for the Control of Boilers, Pressure Vessels and Lifting Installations; the National Authority for Management and Regulation in Communications; the National Agency for Medicines and Medical Devices of Romania",
-          "accessed": "2026-12-17",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "RO"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "bodies",
-              {
-                "id": "bodies-5fba7c9412034cb0ac0cf545c0abef8c"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "RO"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "bodies",
-              {
-                "id": "bodies-d7de67e550f54f289703da635745c9c4"
-              },
-              "name"
+              "designation_state"
             ]
           ],
           "anchors": [
             {
               "kind": "provision",
-              "text": "Autorități de supraveghere a pieței potrivit secțiunii A din Anexa I la Regulamentul privind AI:",
-              "gloss": "Market surveillance authorities under Section A of Annex I to the AI Regulation:"
+              "text": "Având în vedere cele prezentate, propunem:",
+              "gloss": "In view of the above, we propose:"
             }
           ]
         }
@@ -167467,8 +166706,31 @@
       },
       "excerpts": [
         {
-          "text": "elle préconise néanmoins que des freins éthiques soient intégrés dans les processus de conception des systèmes algorithmiques à la base de l’intelligence artificielle (ethics by design).",
-          "gloss": "it nevertheless recommends that ethical brakes be built into the design processes of the algorithmic systems on which artificial intelligence rests (ethics by design).",
+          "text": "Finalement, la C.N.E. se prononce en faveur d’un développement responsable de l’intelligence artificielle, de donner le temps à la recherche en matière d’intelligence artificielle d’avancer, aux citoyens de se former et à la société de se préparer aux changements à venir.",
+          "gloss": "Finally, the C.N.E. comes out in favour of a responsible development of artificial intelligence, of giving research on artificial intelligence time to advance, citizens time to train and society time to prepare for the changes to come.",
+          "accessed": "2026-12-17",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-1dfad97945c242a9b9d9837233b5b7cb"
+              },
+              "name"
+            ]
+          ]
+        },
+        {
+          "text": "des instances de contrôle et de réclamation indépendantes – disposant de l’expertise technique, éthique et réglementaire requise contre les abus – ainsi que et des mécanismes évitant une monopolisation des systèmes sur le marché devraient être élaborés au niveau mondial sinon européen.",
+          "gloss": "independent supervisory and complaints bodies, with the technical, ethical and regulatory expertise needed against abuse, and mechanisms preventing a monopolisation of the systems on the market should be set up at global if not European level.",
           "accessed": "2026-12-17",
           "supports": [
             [
@@ -167494,29 +166756,6 @@
               "text": "Publié par la Commission Nationale d’Éthique (C.N.E.)",
               "gloss": "Published by the National Ethics Commission (C.N.E.)"
             }
-          ]
-        },
-        {
-          "text": "Finalement, la C.N.E. se prononce en faveur d’un développement responsable de l’intelligence artificielle, de donner le temps à la recherche en matière d’intelligence artificielle d’avancer, aux citoyens de se former et à la société de se préparer aux changements à venir.",
-          "gloss": "Finally, the C.N.E. comes out in favour of a responsible development of artificial intelligence, of giving research on artificial intelligence time to advance, citizens time to train and society time to prepare for the changes to come.",
-          "accessed": "2026-12-17",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "LU"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "policy_advice"
-              },
-              "bodies",
-              {
-                "id": "bodies-1dfad97945c242a9b9d9837233b5b7cb"
-              },
-              "name"
-            ]
           ]
         }
       ]
@@ -167588,6 +166827,36 @@
               "kind": "provision",
               "text": "Ses tâches comprennent notamment :",
               "gloss": "Its tasks include in particular:"
+            }
+          ]
+        },
+        {
+          "text": "La Commission nationale d’éthique élabore des avis qui sont communiqués au Gouvernement par le ministre",
+          "gloss": "The National Ethics Commission draws up opinions which the minister communicates to the Government",
+          "accessed": "2026-12-17",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-1dfad97945c242a9b9d9837233b5b7cb"
+              },
+              "note"
+            ]
+          ],
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "Art. 7.",
+              "gloss": "Art. 7."
             }
           ]
         }
