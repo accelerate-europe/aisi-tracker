@@ -3676,6 +3676,11 @@
           "$ref": "#/$defs/date_or_partial",
           "description": "Date the funding decision or announcement was made, never inferred from its fiscal period. Partial dates do not imply a day; comparison excludes only decisions dated wholly after the dataset date."
         },
+        "announced_in": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Provisional (dataset.provisional): the id of the institute's state's timeline event that reports this funding as part of the same act, such as the vote that adopts the budget and sets the status, dated on decision_date, a full day. News, the feed and news.csv then give that event's line only, and events.csv's news_kind is empty for this record. Absent when the funding is its own act."
+        },
         "annual_amount": {
           "type": "number",
           "minimum": 0,
@@ -4678,7 +4683,7 @@
         "news_kind": {
           "type": "string",
           "enum": ["", "status", "mandate_or_name", "budget", "agreement", "parliament_step"],
-          "description": "Developments selection: status for a status milestone, mandate_or_name for mandate_changed or named, budget for dated announced or adopted whole-institute or component funding, agreement for a dated agreement, parliament_step for a text adopted by a chamber of parliament that names the body; empty otherwise. Marks every eligible row, including those outside the newest ten page entries."
+          "description": "Developments selection: status for a status milestone, mandate_or_name for mandate_changed or named, budget for dated announced or adopted whole-institute or component funding, agreement for a dated agreement, parliament_step for a text adopted by a chamber of parliament that names the body; empty otherwise. Marks every eligible row, including those outside the newest ten page entries. A budget row whose funding record names a timeline event in announced_in is empty: that event's row reports the act, once."
         },
         "news": {
           "type": "string",

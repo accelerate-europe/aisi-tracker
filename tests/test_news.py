@@ -303,6 +303,7 @@ def test_events_news_kind_column(next_data, tmp_path):
     columns, rows = events_csv(next_data, tmp_path)
     assert "news_kind" in columns
     expected = {}
+    selected_items = display.news_selection(next_data)
     for row in rows:
         record = next_data
         for component in row["source_pointer"].strip("/").split("/"):
@@ -313,7 +314,7 @@ def test_events_news_kind_column(next_data, tmp_path):
         elif row["origin_kind"] == "agreements":
             kind = "agreement"
         elif row["origin_kind"] == "funding" and record["commitment"] in {"announced", "adopted"} and record["coverage"] in {"whole_institute", "component"}:
-            kind = "budget"
+            kind = "budget" if row["id"] in selected_items else ""  # a budget folded into its act's status line
         expected[row["id"]] = kind
         assert row["news_kind"] == kind
     selected = {identity for identity, kind in expected.items() if kind}
@@ -1175,3 +1176,67 @@ def test_output_sources_name_only_the_entry_a_source_belongs_to(next_data):
     second_lineages = {row["lineage"] for row in rows if row["institute_id"] == "jp-second"}
     assert second_lineages  # the copy's entries are listed too
     assert "fix-output-jp-entry-29" not in display.state_page_lists(data)["JP"].get("output_sources", {})
+
+
+def test_a_linked_budget_folds_into_its_event_line():
+    # One vote adopts the budget and sets the status: the funding record names the event, so one line (owner, 17 Dec 2026).
+    data = sample()
+    data["jurisdictions"][0]["timeline"] = [event(kind="commitment", source_ids=["vote"])]
+    data["institutes"][0]["funding"] = [budget(commitment="adopted", source_ids=["vote", "bill"], announced_in="status")]
+    (group,) = collect(data)
+    assert group["items"] == ["timeline:GB:status"] and group["line_kinds"] == ["status"]
+    assert display.check_news_lines(data) == []
+
+
+def test_an_unlinked_budget_sharing_a_source_stays_a_line_and_is_refused():
+    # A shared source is not a shared act: without announced_in nothing folds, and the check names the pair.
+    data = sample()
+    data["jurisdictions"][0]["timeline"] = [event(kind="commitment", source_ids=["vote"])]
+    data["institutes"][0]["funding"] = [budget(commitment="adopted", source_ids=["vote"])]
+    assert collect(data)[0]["line_kinds"] == ["status", "budget"]
+    assert display.check_news_lines(data) == [
+        "timeline:GB:status and funding:gb-test:budget: two News lines for GB on 2026-10-01 cite the same source; "
+        f"one act is said once ({display.NEWS_RULE})"]
+    # No shared source: two acts on one day, two lines, no error.
+    data["institutes"][0]["funding"][0]["source_ids"] = ["bill"]
+    assert collect(data)[0]["line_kinds"] == ["status", "budget"] and display.check_news_lines(data) == []
+
+
+def test_a_dangling_or_misdated_announced_in_is_refused():
+    data = sample()
+    data["jurisdictions"][0]["timeline"] = [event(kind="commitment", source_ids=["vote"])]
+    data["institutes"][0]["funding"] = [budget(commitment="adopted", source_ids=["vote"], announced_in="missing")]
+    assert f"funding:gb-test:budget: announced_in 'missing' names no timeline event of GB ({display.NEWS_RULE})" in display.check_news_lines(data)
+    data["institutes"][0]["funding"][0].update(announced_in="status", decision_date="2026-09-30")
+    assert any("announced_in 'status' is dated 2026-10-01, the decision_date 2026-09-30" in error
+               for error in display.check_news_lines(data))
+    # A partial date keeps its own News line, so a link there could never fold: refused even when both dates match.
+    data["jurisdictions"][0]["timeline"][0]["date"] = "2026-10"
+    data["institutes"][0]["funding"][0]["decision_date"] = "2026-10"
+    assert any("announced_in needs a full decision_date" in error for error in display.check_news_lines(data))
+
+
+def test_two_lines_of_one_act_are_refused():
+    data = sample()
+    data["institutes"][0]["funding"] = [budget("a", source_ids=["vote"]), budget("b", amount=30_000_000, source_ids=["vote"])]
+    assert display.check_news_lines(data) == [
+        "funding:gb-test:a and funding:gb-test:b: two News lines for GB on 2026-10-01 cite the same source; one act is said "
+        f"once ({display.NEWS_RULE})"]
+
+
+def test_agreements_with_different_counterparties_are_separate_acts():
+    data = sample()
+    data["institutes"][0]["agreements"] = [agreement("a", counterparty="Lab A", source_ids=["release"]),
+                                           agreement("b", counterparty="Lab B", source_ids=["release"])]
+    assert display.check_news_lines(data) == []
+    data["institutes"][0]["agreements"][1]["counterparty"] = "Lab A"
+    assert any("one act is said once" in error for error in display.check_news_lines(data))
+
+
+def test_timeline_events_with_different_codes_are_separate_acts():
+    data = sample()
+    data["jurisdictions"][0]["timeline"] = [event("d", kind="designated", source_ids=["launch"]),
+                                            event("l", kind="launched", source_ids=["launch"])]
+    assert display.check_news_lines(data) == []
+    data["jurisdictions"][0]["timeline"][1]["event"] = "designated"
+    assert any("one act is said once" in error for error in display.check_news_lines(data))

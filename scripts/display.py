@@ -645,8 +645,33 @@ NEWS_KINDS = (
 )
 
 
+LINE_FIELDS = ("items", "texts", "pairs", "line_source_ids", "line_links", "line_kinds")
+
+
+def fold_budget_into_status(group, union, announced_in):
+    """One act, one line (NEWS_RULE, "One act, one line"): a funding record whose announced_in names a timeline event
+    reports the act that event's line reports, so the event's line carries it and the budget line goes. Only the
+    authored link folds, never a shared source or wording, so nothing drops by inference; announced_in_errors keeps
+    the link to an event of the same state and date, and so in the same group."""
+    keep = [announced_in.get(item) not in group["items"] for item in group["items"]]
+    if all(keep):
+        return
+    for field in LINE_FIELDS:
+        group[field] = [value for value, kept in zip(group[field], keep) if kept]
+    group["source_ids"] = union(*group["line_source_ids"])
+
+
 def news_matches(rule, record):
     return bool(record.get(rule["date"])) and all(record.get(field) in values for field, values in rule["where"].items())
+
+
+def news_selection(data):
+    """The record identities ("origin:owner:record") that have a News line, every date included; an eligible budget
+    record folded into its act's status line has none."""
+    union = lambda *lists: list(dict.fromkeys(sid for line in lists for sid in line))  # noqa: E731
+    return {item for group in recent_developments(data.get("jurisdictions", []), union, data.get("institutes", []),
+                                                   data.get("dataset", {}).get("shared_claims", []), limit=None)
+            for item in group["items"]}
 
 
 def news_kind(origin, record):
@@ -665,7 +690,7 @@ def recent_developments(jurisdictions, union, institutes=(), shared_claims=(), *
     limit=None exposes the full selection for audits. The feed keeps both sides.
     line_links: per line, the quoted work titles it links (published.output_work_links); the page cites the rest.
     """
-    groups = {}
+    groups, announced_in = {}, {}
 
     def add(jurisdiction, record, day, item_id, text, source_ids, pair, links, kind, *, timeline=False):
         # Partial dates identify individual records, never an inferred shared day.
@@ -738,10 +763,14 @@ def recent_developments(jurisdictions, union, institutes=(), shared_claims=(), *
                     continue
                 pair = pairs.get((owner["id"], record["id"])) if origin == "agreements" else None
                 source_ids = cited(record, "news") if "news" in record else union(cited(record, *rule["fields"]), cited(owner, *rule["owner_fields"]))
+                if origin == "funding" and record.get("announced_in"):
+                    announced_in[f"funding:{owner['id']}:{record['id']}"] = f"timeline:{jurisdiction['id']}:{record['announced_in']}"
                 text = record["news"] if "news" in record else rule["text"](record, owner, pair)
                 links = first_output_links(jurisdiction, record, source_ids) if origin == "timeline" else []
                 add(jurisdiction, record, record[rule["date"]], f"{origin}:{owner['id']}:{record['id']}",
                     text, source_ids, pair, links, rule["kind"], timeline=origin == "timeline")
+    for group in groups.values():
+        fold_budget_into_status(group, union, announced_in)
     # The first line follows kind, owner and record order above. Keep its bare
     # record ID as the tie-break even when the partial-date feed ID is scoped.
     ordered = sorted(groups.values(), key=lambda g: (g["jurisdiction"], g["items"][0].split(":", 2)[2], g["items"]))
@@ -858,6 +887,59 @@ def news_abbreviation_errors(text, glossary, currencies, jurisdiction):
     return errors
 
 
+def announced_in_errors(institutes, jurisdictions):
+    """A funding record's announced_in names an event of its own state's timeline dated on its full-day decision_date: the link
+    says one act, so a dangling or mismatched one is refused rather than left to fold nothing or the wrong line."""
+    timelines = {j["id"]: {e["id"]: e for e in j.get("timeline", [])} for j in jurisdictions}
+    errors = []
+    for institute in institutes:
+        for record in institute.get("funding", []):
+            if not (event_id := record.get("announced_in")):
+                continue
+            where = f"funding:{institute['id']}:{record['id']}"
+            event = timelines.get(institute["jurisdiction_id"], {}).get(event_id)
+            if event is None:
+                errors.append(f"{where}: announced_in {event_id!r} names no timeline event of {institute['jurisdiction_id']} ({NEWS_RULE})")
+            elif not re.fullmatch(r"\d{4}-\d{2}-\d{2}", record.get("decision_date") or ""):
+                errors.append(f"{where}: announced_in needs a full decision_date: a partial date keeps its own News line, "
+                              f"so the link could not fold it ({NEWS_RULE})")
+            elif event.get("date") != record.get("decision_date"):
+                errors.append(f"{where}: announced_in {event_id!r} is dated {event.get('date')}, the decision_date "
+                              f"{record.get('decision_date')}; the link says one act on one date ({NEWS_RULE})")
+    return errors
+
+
+def same_act_errors(groups, records):
+    """One act, one line (NEWS_RULE, "One act, one line"): two lines of one state on one date whose records share a
+    source say the same act twice, unless:
+    - they are agreements with different counterparties (one release announcing several agreements);
+    - they are timeline events with different event codes (a designation and a launch on the same day are two status facts);
+    - a funding record links the other line's event through announced_in (the fold has already merged them).
+    The remedy for one act is announced_in, never a silent drop. Authored news does not exempt a pair: Norway's three
+    authored lines for one vote were the case this answers; two true acts outside the exemptions need a new one."""
+    def linked(funding, event):
+        return (funding.startswith("funding:") and event.startswith("timeline:")
+                and records.get(funding, {}).get("announced_in") == event.split(":", 2)[2])
+    errors = []
+    for group in groups:
+        items = group["items"]
+        for n, first in enumerate(items):
+            for second in items[n + 1:]:
+                a, b = records.get(first, {}), records.get(second, {})
+                if not set(a.get("source_ids", [])) & set(b.get("source_ids", [])):
+                    continue
+                origins = {first.split(":", 1)[0], second.split(":", 1)[0]}
+                if origins == {"agreements"} and a.get("counterparty") != b.get("counterparty"):
+                    continue
+                if origins == {"timeline"} and a.get("event") != b.get("event"):
+                    continue
+                if linked(first, second) or linked(second, first):
+                    continue
+                errors.append(f"{first} and {second}: two News lines for {group['jurisdiction']} on {group['date']} cite the "
+                              f"same source; one act is said once ({NEWS_RULE})")
+    return errors
+
+
 def check_news_lines(data):
     """Check every eligible line, including those outside the current page/feed window."""
     jurisdictions, institutes = data.get("jurisdictions", []), data.get("institutes", [])
@@ -888,6 +970,8 @@ def check_news_lines(data):
             if not isinstance(text, str) or not text.strip() or text != text.strip() or len(text.splitlines()) != 1 or first_sentence(text) != text:
                 errors.append(f"{identity}: news must be one nonblank sentence on one line")
     groups = recent_developments(jurisdictions, lambda *groups: [], institutes, data.get("dataset", {}).get("shared_claims", []), limit=None)
+    errors.extend(same_act_errors(groups, records))
+    errors.extend(announced_in_errors(institutes, jurisdictions))
     for group in groups:
         for identity, text, pair in zip(group["items"], group["texts"], group["pairs"], strict=True):
             if not isinstance(text, str):

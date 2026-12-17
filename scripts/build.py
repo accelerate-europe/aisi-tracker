@@ -29,7 +29,7 @@ sys.dont_write_bytecode = True
 from jsonschema import Draft202012Validator  # noqa: E402
 
 if __package__:
-    from .display import PAGE_DATA_DROPPED as PAGE_DATA_DROPPED, check_news_lines, check_news_required, check_output_titles, news_kind, page_data as page_data
+    from .display import PAGE_DATA_DROPPED as PAGE_DATA_DROPPED, check_news_lines, check_news_required, check_output_titles, news_kind, news_selection, page_data as page_data
     from . import published as fact_pipeline
     from .references import authored_schema, excerpt_identity, materialise_references, pointer_ancestors, span_language
     from .published import INTERVAL_KEYS, NO_ECB_RATE, budget_ratios, comparable_funding, annual_eur_estimate as annual_eur_estimate, known_activity as known_activity, output_activity_kind as output_activity_kind, publish, prepared_facts, timeline_status as timeline_status, eur_per_unit as eur_per_unit, significant as significant
@@ -46,7 +46,7 @@ if __package__:
     from .agent_files import LICENSES, build_stamp, doi_url, api_files, api_landing_html, api_root, citation_cff, zenodo_json, head_links, share_tags, image_alt_text, json_ld_script, llms_txt, robots_txt, sitemap_xml, feed_xml, FEED_PATH, orientation_html, definition_markdown, public_url_errors
     from .release_checks import check_metadata, check_readme_licence, check_readme_doi, check_markdown, generated_block, generated_citation, generated_counts, check_launch_wording, write_citation, check_instrument_status_dates, instrument_status_warnings, dates_after_as_of, check_changelog_entry, write_release_citation
 else:  # Direct script execution.
-    from display import PAGE_DATA_DROPPED as PAGE_DATA_DROPPED, check_news_lines, check_news_required, check_output_titles, news_kind, page_data as page_data
+    from display import PAGE_DATA_DROPPED as PAGE_DATA_DROPPED, check_news_lines, check_news_required, check_output_titles, news_kind, news_selection, page_data as page_data
     import published as fact_pipeline
     from references import authored_schema, excerpt_identity, materialise_references, pointer_ancestors, span_language
     from published import INTERVAL_KEYS, NO_ECB_RATE, budget_ratios, comparable_funding, annual_eur_estimate as annual_eur_estimate, known_activity as known_activity, output_activity_kind as output_activity_kind, publish, prepared_facts, timeline_status as timeline_status, eur_per_unit as eur_per_unit, significant as significant
@@ -706,6 +706,7 @@ def event_rows(d: dict) -> list[dict]:
     jurisdictions = {j["id"]: j for j in d["jurisdictions"]}
     institutes = {i["id"]: i for i in d["institutes"]}
     urls = {s["id"]: s["url"] for s in d["sources"]}
+    selected = news_selection(d)
     rows = []
 
     def add(record, date, kind, description, origin, pointer, jid="", iid=""):
@@ -721,7 +722,7 @@ def event_rows(d: dict) -> list[dict]:
         rows.append({
             "id": f"{origin}:{identity}", "jurisdiction_id": jid, "jurisdiction": jurisdictions.get(jid, {}).get("name", ""),
             "institute_id": iid, "institute": institutes.get(iid, {}).get("name", ""),
-            "type": kind, "news_kind": news_kind(origin, record), "date": date, "description": description, "short": record.get("short", "") if origin in ("timeline", "network_milestones") else "",
+            "type": kind, "news_kind": news_kind(origin, record) if f"{origin}:{identity}" in selected else "", "date": date, "description": description, "short": record.get("short", "") if origin in ("timeline", "network_milestones") else "",
             "news": record.get("news", ""),
             "origin_kind": origin, "origin_id": identity, "source_pointer": pointer,
             "withdraws": f"{jid}:{record['withdraws']}" if origin == "timeline" and record.get("withdraws") else "",
@@ -845,6 +846,7 @@ def tables(d: dict) -> dict[str, list[dict]]:
         "source_ids": join(f["source_ids"]), "source_urls": links(f["source_ids"]), "notes": f.get("notes", ""),
         "amount_basis": f.get("amount_basis", ""),  # new columns go last: they move no other (tests/fixtures/csv_columns.json)
         "appropriation_term": f.get("appropriation", {}).get("term", ""), "appropriation_fiscal_year": f.get("appropriation", {}).get("fiscal_year", ""),
+        "announced_in": f.get("announced_in", ""),
     } for i in d["institutes"] for f in i.get("funding", [])]
     staff = [{
         "id": s.get("id", ""), "institute_id": i["id"], "as_of": s["as_of"], "total": val(s.get("total")), "total_qualifier": s.get("total_qualifier", ""),
@@ -957,6 +959,7 @@ FIELD_DOCS = {
     "sum_of": "Permanent funding component IDs within this institute, separated by '; '.",
     "id": "Stable row identity, scoped by institute_id, jurisdiction_id or source_id where present. Natural-key aliases: outputs use lineage; evaluation work uses kind; functions use code; exchange rates use currency; closest candidates use jurisdiction_id. Source excerpts use SHA-256 of exact quotation text; duplicate quotations share this quote identity and binding or URL edits retain it. Quotation edits change its content identity. Event IDs combine origin_kind and origin_id.",
     "annual_period_start": "Inclusive start of the annual comparison period; full span for a period mean or repeated identical annual allocations.",
+    "announced_in": "Provisional: the timeline event (timeline.csv id, same jurisdiction and date) that reports this funding as part of the same act; that event's News line carries it. Empty when the funding is its own act.",
     "appropriation_term": "On a one_off record whose source names the fiscal year of its appropriation: the kind of allocation as the source names it (supplementary_budget); empty otherwise.",
     "appropriation_fiscal_year": "On a one_off record whose source names the fiscal year of its appropriation: that year as the source writes it, such as FY2025; empty otherwise.",
     "annual_period_end": "Inclusive end of the annual comparison period; full span for a period mean or repeated identical annual allocations.",
@@ -1099,7 +1102,7 @@ TABLE_NODES = {
 
 # New optional catalogues retain a downloadable header and dictionary before research fills them.
 EMPTY_COLUMNS = {
-    "funding": ["id", "institute_id", "kind", "commitment", "amount", "amount_qualifier", "currency", "years", "period", "coverage", "derived_total", "sum_of", "annual_period_start", "annual_period_end", "decision_date", "annual_amount", "annual_basis", "annual_basis_code", "eur_per_year_est", "units_per_eur", "eur_per_person_est", "population_year", "population_source_ids", "share_of_gdp_est", "gdp_year", "gdp_source_ids", "funding_source", "description", "confidence", "figure_source", "source_ids", "source_urls", "notes", "amount_basis", "appropriation_term", "appropriation_fiscal_year"],
+    "funding": ["id", "institute_id", "kind", "commitment", "amount", "amount_qualifier", "currency", "years", "period", "coverage", "derived_total", "sum_of", "annual_period_start", "annual_period_end", "decision_date", "annual_amount", "annual_basis", "annual_basis_code", "eur_per_year_est", "units_per_eur", "eur_per_person_est", "population_year", "population_source_ids", "share_of_gdp_est", "gdp_year", "gdp_source_ids", "funding_source", "description", "confidence", "figure_source", "source_ids", "source_urls", "notes", "amount_basis", "appropriation_term", "appropriation_fiscal_year", "announced_in"],
     "staff": ["id", "institute_id", "as_of", "total", "total_qualifier", "technical", "technical_qualifier", "target", "description", "confidence", "figure_source", "source_ids", "source_urls"],
     "people": ["id", "institute_id", "name", "role", "since", "until", "background", "confidence", "source_ids", "source_urls"],
     "exchange_rates": ["id", "currency", "units_per_eur", "eur_per_unit", "basis", "period_start", "period_end", "source_ids", "source_urls", "source_accessed"],
