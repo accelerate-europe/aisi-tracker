@@ -12404,7 +12404,7 @@
           {
             "code": "standards_guidance",
             "bodies": [],
-            "searched": "ANCOM's page on the government memorandum of 12 March 2026, which lists guidance to economic operators among the tasks of the market surveillance authorities it names, a role ANCOM says the memorandum proposed it for; ASRO, a private standards association whose AI committee drafts standards, with no government task found; the national AI strategy 2024 to 2027; searches for national AI guidance, of which none addressed to AI developers or deployers was found.",
+            "searched": "ANCOM's page on the government memorandum of 12 March 2026, which lists guidance and support to economic operators among the tasks of the market surveillance authorities, and ANCOM's release of 24 July 2026, which says the national act being drafted will set those authorities' tasks; ASRO, a private standards association whose AI committee drafts standards, with no government task found; the national AI strategy 2024 to 2027; searches for national AI guidance, of which none addressed to AI developers or deployers was found.",
             "source_ids": []
           },
           {
@@ -12450,8 +12450,8 @@
             "source_ids": [
               "ro-order-20484-2023-ai-committee"
             ],
-            "note": "Order 20,484/2023 gives the Romanian Committee for AI the task of supporting the Ministry of Research, Innovation and Digitalisation with proposals on regulation, and its Scientific and Ethics Council that of advising the government; no later text was found showing that the Order still applies.",
-            "searched": "Order 20,484/2023, whose Council for Education in AI advises on education; the national AI strategy 2024 to 2027; searches for national AI policy advice."
+            "note": "Order 20,484/2023 gives the Romanian Committee for AI the task of supporting the Ministry of Research, Innovation and Digitalisation with proposals on regulation, and its Scientific and Ethics Council that of advising the government.",
+            "searched": "Order 20,484/2023, whose Council for Education in AI advises on education, and searches for later texts on the Committee and the ministry, of which none was found showing that the Order still applies; the national AI strategy 2024 to 2027; searches for national AI policy advice."
           },
           {
             "code": "incident_response",
@@ -12478,9 +12478,10 @@
                 "basis": "mandate"
               }
             ],
-            "searched": "ANCOM's page on the government memorandum of 12 March 2026, which lists assessing serious incidents among the tasks of the market surveillance authorities, a role ANCOM says the memorandum proposed it for; bill B597/2026; the national AI strategy 2024 to 2027; searches for national AI incident reporting.",
+            "searched": "ANCOM's pages on the government memorandum of 12 March 2026, under which ANCOM was proposed for the role; bill B597/2026; the national AI strategy 2024 to 2027; searches for national AI incident reporting.",
             "source_ids": [
-              "ro-ancom-ai-implementation-2026"
+              "ro-ancom-ai-implementation-2026",
+              "ro-ancom-ai-governance-memorandum"
             ],
             "note": "ANCOM says the authorities can verify and sanction breaches only once the national implementing law, still being drafted, enters into force."
           },
@@ -95127,8 +95128,8 @@
           ]
         },
         {
-          "text": "Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal – pentru sistemele de IA cu grad ridicat de risc din domeniul biometriei utilizate în scopul aplicării legii",
-          "gloss": "the National Supervisory Authority for Personal Data Processing, for high-risk AI systems in the field of biometrics used for law enforcement",
+          "text": "Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal – pentru sistemele de IA cu grad ridicat de risc din domeniul biometriei utilizate în scopul aplicării legii, gestionării frontierelor și respectării justiției și democrației",
+          "gloss": "the National Supervisory Authority for Personal Data Processing, for high-risk AI systems in the field of biometrics used for law enforcement, border management and justice and democracy",
           "accessed": "2026-12-17",
           "anchors": [
             {
@@ -99540,6 +99541,68 @@
               "bodies",
               {
                 "id": "bodies-bfbbd2b8435e402a8c830773834ef6df"
+              },
+              "name"
+            ]
+          ]
+        },
+        {
+          "text": "monitorizarea pieței și evaluarea incidentelor grave generate de sistemele de IA cu grad ridicat de risc, putând impune măsurile corective necesare",
+          "gloss": "monitoring the market and assessing serious incidents caused by high-risk AI systems, with the power to impose the necessary corrective measures",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "Autoritățile de supraveghere pentru aplicarea Regulamentului privind inteligența artificială sunt responsabile pentru:",
+              "gloss": "The supervisory authorities for applying the Regulation on artificial intelligence are responsible for:"
+            }
+          ],
+          "accessed": "2026-12-17",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-fe6b18a5755947f0a75f417008ec2b01"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-715d29b40edb4dda90f4699262051afe"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "RO"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-552aa761a00d47a5bb4ea0f933f8df7d"
               },
               "name"
             ]
