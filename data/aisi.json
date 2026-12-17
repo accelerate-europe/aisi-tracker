@@ -11114,7 +11114,24 @@
           "sk-r6-cyberlab-project-approval"
         ],
         "governance_note": "The ministry proposal, official call and project approval establish a national public-administration cybersecurity project. Its platform and model testing serves cyber protection and safe deployment; no separate qualifying capability or behaviour-risk assignment was identified. Delivery remains unverified.",
-        "log": []
+        "log": [],
+        "passes": [
+          {
+            "date": "2026-12-17",
+            "languages": [
+              "sk",
+              "en"
+            ],
+            "places": [
+              "the National Council's documents",
+              "the government's and ministries' sites",
+              "web search"
+            ],
+            "fields": [
+              "functions"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "sk-ai-cyberlab-zamer",
@@ -11125,7 +11142,10 @@
         "sk-infosk-ai-bill-2026",
         "sk-r6-cyberlab-call",
         "sk-r6-simulab-call",
-        "sk-r6-cyberlab-project-approval"
+        "sk-r6-cyberlab-project-approval",
+        "sk-ai-commissioner-statute-2025",
+        "sk-digital-ai-council-statute-2026",
+        "sk-cerai-statute"
       ],
       "region": {
         "id": "150",
@@ -11188,7 +11208,120 @@
             "sk-r6-cyberlab-project-approval"
           ]
         }
-      ]
+      ],
+      "function_coverage": {
+        "date": "2026-12-17",
+        "cells": [
+          {
+            "code": "model_testing",
+            "bodies": [],
+            "searched": "The Act on state administration in AI (adopted on 8 December 2026; not yet in force, it takes effect on 1 January 2027), under which the ministry carries out testing or technical assessment of AI systems for the Public Defender of Rights; the AI CyberLab national project, planned for 2027 to 2029; searches for national AI model testing.",
+            "source_ids": []
+          },
+          {
+            "code": "evaluation_methods",
+            "bodies": [],
+            "searched": "The AI CyberLab national project, planned for 2027 to 2029, whose aims include tools for testing AI robustness; searches for national AI test methods or benchmarks, of which none assigned to or published by a national body was found.",
+            "source_ids": []
+          },
+          {
+            "code": "research",
+            "bodies": [],
+            "searched": "The Ministry of Education's SIMULAB national project on AI applications for public security; searches for national AI risk research, of which none on a named AI-risk topic was found.",
+            "source_ids": []
+          },
+          {
+            "code": "standards_guidance",
+            "bodies": [],
+            "searched": "The Act on state administration in AI (not yet in force; it takes effect on 1 January 2027), under which the ministry gives businesses expert help and advice on applying it; the Vision AI for Slovakia proposal; searches for national AI guidance, of which none addressed to AI providers, developers or deployers was found.",
+            "source_ids": []
+          },
+          {
+            "code": "regulatory_enforcement",
+            "bodies": [],
+            "searched": "The Act on state administration in AI (adopted on 8 December 2026; not yet in force, it takes effect on 1 January 2027), which makes the Ministry of Investments, Regional Development and Informatisation the general market surveillance authority and the Ministry of Justice, the Inspection Service Office, the data protection office and the National Security Authority sectoral ones.",
+            "source_ids": []
+          },
+          {
+            "code": "regulatory_support",
+            "bodies": [
+              {
+                "id": "bodies-0b8069f37784480b9a743e7704c5274d",
+                "name": "Splnomocnenec vlády Slovenskej republiky pre umelú inteligenciu",
+                "name_en": "Government Commissioner for Artificial Intelligence",
+                "basis": "mandate"
+              }
+            ],
+            "searched": "The Act on state administration in AI (not yet in force; it takes effect on 1 January 2027), which names the Slovak Office of Standards, Metrology and Testing as notifying authority.",
+            "source_ids": [
+              "sk-ai-commissioner-statute-2025"
+            ]
+          },
+          {
+            "code": "risk_monitoring",
+            "bodies": [],
+            "searched": "The Government Commissioner's statute, under which the Commissioner collects and evaluates information on the use of AI; the Act on state administration in AI (not yet in force; it takes effect on 1 January 2027), under which the ministry reports on AI use; searches for national AI capability or risk monitoring, of which none was found.",
+            "source_ids": []
+          },
+          {
+            "code": "foresight",
+            "bodies": [],
+            "searched": "Searches for national AI forecasts, scenarios or early-warning indicators, of which none by a national body was found.",
+            "source_ids": []
+          },
+          {
+            "code": "policy_advice",
+            "bodies": [
+              {
+                "id": "bodies-291cffabdd15420f901683f2e0d709ec",
+                "name": "Splnomocnenec vlády Slovenskej republiky pre umelú inteligenciu",
+                "name_en": "Government Commissioner for Artificial Intelligence",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-13b0ca4ee9264f83b76bdaf5ec13edac",
+                "name": "Rada vlády Slovenskej republiky pre digitálnu transformáciu a umelú inteligenciu",
+                "name_en": "Government Council for Digital Transformation and Artificial Intelligence",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-c5dc04f88b1b424dbf6cc790cbcc9569",
+                "name": "Stála komisia pre etiku a reguláciu umelej inteligencie",
+                "name_en": "Standing Commission for Ethics and Regulation of Artificial Intelligence",
+                "short": "CERAI",
+                "basis": "mandate"
+              }
+            ],
+            "searched": "The national AI strategy in preparation; searches for other national AI policy advice.",
+            "source_ids": [
+              "sk-ai-commissioner-statute-2025",
+              "sk-digital-ai-council-statute-2026",
+              "sk-cerai-statute"
+            ]
+          },
+          {
+            "code": "incident_response",
+            "bodies": [],
+            "searched": "The Act on state administration in AI (adopted on 8 December 2026; not yet in force, it takes effect on 1 January 2027), under which the sectoral market surveillance authorities receive serious-incident reports.",
+            "source_ids": []
+          },
+          {
+            "code": "certification",
+            "bodies": [],
+            "searched": "The AI CyberLab national project, planned for 2027 to 2029; searches for a notified body or national AI certification, of which none was found.",
+            "source_ids": []
+          },
+          {
+            "code": "sandbox",
+            "bodies": [],
+            "note": "The AI Act requires member states to ensure that their competent authorities establish at least one AI regulatory sandbox at national level, operational by 2 August 2027.",
+            "searched": "The Act on state administration in AI (adopted on 8 December 2026; not yet in force, it takes effect on 1 January 2027), under which the ministry sets up and runs the AI regulatory sandbox.",
+            "source_ids": [
+              "r5-eu-ai-act-article74"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "HU",
@@ -111934,6 +112067,18 @@
                 "code": "sandbox"
               },
               "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-15",
@@ -161357,6 +161502,176 @@
               "gloss": "2. Before each test, following a request by a promoter, the University of Aveiro, as managing entity of the Aveiro technology free zone,"
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "sk-ai-commissioner-statute-2025",
+      "url": "https://mirri.gov.sk/wp-content/uploads/2025/07/Statut-splnomocnenca-vlady-SR-pre-umelu-inteligenciu.pdf",
+      "title": "Štatút splnomocnenca vlády Slovenskej republiky pre umelú inteligenciu",
+      "title_en": "Statute of the Government Commissioner of the Slovak Republic for Artificial Intelligence",
+      "publisher": "Vláda Slovenskej republiky",
+      "type": "primary",
+      "published": "2025-07-04",
+      "language": "sk",
+      "origin": "SK",
+      "accessed": "2026-12-17",
+      "excerpts": [
+        {
+          "text": "a) spolupracuje pri tvorbe, aktualizácii, implementácii a vyhodnocovaní národných politík, koncepčných a strategických plánov v oblasti umelej inteligencie, ak si to charakter takýchto materiálov vyžaduje, najmä pri prierezových dopadoch na kompetencie viacerých ministerstiev,",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-291cffabdd15420f901683f2e0d709ec"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "(a) cooperates in drawing up, updating, implementing and evaluating national policies and conceptual and strategic plans in the field of artificial intelligence, where the nature of such material requires it, in particular where it cuts across the remits of several ministries,",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "V rozsahu svojej pôsobnosti splnomocnenec plní najmä tieto úlohy:",
+              "gloss": "Within its remit, the Commissioner carries out in particular these tasks:"
+            }
+          ]
+        },
+        {
+          "text": "Splnomocnenec má postavenie poradného orgánu vlády Slovenskej republiky",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-291cffabdd15420f901683f2e0d709ec"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "The Commissioner has the status of an advisory body of the Government of the Slovak Republic"
+        },
+        {
+          "text": "e) poskytuje podporu a súčinnosť pri zriaďovaní a rozvoji prierezových, národných podporných a dozorných orgánov pre oblasť umelej inteligencie,",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-0b8069f37784480b9a743e7704c5274d"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "(e) provides support and cooperation in setting up and developing cross-cutting national support and supervisory bodies for artificial intelligence,",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "V rozsahu svojej pôsobnosti splnomocnenec plní najmä tieto úlohy:",
+              "gloss": "Within its remit, the Commissioner carries out in particular these tasks:"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sk-digital-ai-council-statute-2026",
+      "url": "https://mirri.gov.sk/wp-content/uploads/2026/04/Statut_Rada-vlady-SR-pre-digitalnu-transformaciu-a-umelu-inteligenciu.pdf",
+      "title": "Štatút Rady vlády Slovenskej republiky pre digitálnu transformáciu a umelú inteligenciu",
+      "title_en": "Statute of the Government Council of the Slovak Republic for Digital Transformation and Artificial Intelligence",
+      "publisher": "Vláda Slovenskej republiky",
+      "type": "primary",
+      "published": "2026-04-08",
+      "language": "sk",
+      "origin": "SK",
+      "accessed": "2026-12-17",
+      "excerpts": [
+        {
+          "text": "Rada je poradným, koordinačným a iniciatívnym orgánom vlády Slovenskej republiky (ďalej len „vláda“) pre otázky týkajúce sa informatizácie, digitálnych politík a umelej inteligencie.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-13b0ca4ee9264f83b76bdaf5ec13edac"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "The Council is an advisory, coordinating and initiating body of the Government of the Slovak Republic (the government) on questions of informatisation, digital policies and artificial intelligence."
+        }
+      ]
+    },
+    {
+      "id": "sk-cerai-statute",
+      "url": "https://mirri.gov.sk/wp-content/uploads/2021/06/%C5%A0tat%C3%BAt-St%C3%A1lej-komisie-pre-etiku-a-regul%C3%A1ciu-umelej-inteligencie-v-zneni-dodatku.pdf",
+      "title": "Štatút Stálej komisie pre etiku a reguláciu umelej inteligencie v znení dodatku",
+      "title_en": "Statute of the Standing Commission for Ethics and Regulation of Artificial Intelligence, as amended",
+      "publisher": "Ministerstvo investícií, regionálneho rozvoja a informatizácie Slovenskej republiky",
+      "type": "primary",
+      "language": "sk",
+      "origin": "SK",
+      "accessed": "2026-12-17",
+      "excerpts": [
+        {
+          "text": "b) pripravuje podklady, analýzy a odporúčania k právnym predpisom, najmä vo vzťahu k etickým aspektom vznikajúcim pri výskume, vývoji, nasadzovaní a využívaní technológií využívajúcich prvky a systémy umelej inteligencie",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SK"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-c5dc04f88b1b424dbf6cc790cbcc9569"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "(b) prepares background material, analyses and recommendations on legislation, in particular on the ethical aspects arising in the research, development, deployment and use of technologies using elements and systems of artificial intelligence"
         }
       ]
     }
