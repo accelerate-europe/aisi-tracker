@@ -10513,7 +10513,6 @@
         "hr-ai-act-legislative-plan-2026",
         "ai-act-tracker",
         "fr-elysee-paris-call-2026",
-        "hr-mpudt-organisation-decree-2024",
         "hr-ombudsman-ai-report-2025",
         "hr-azop-ai-guidelines-2026"
       ],
@@ -10610,12 +10609,6 @@
             "code": "policy_advice",
             "bodies": [
               {
-                "id": "bodies-6a0762d8147e404e97b69f10efe6c98a",
-                "name": "Uprava za digitalno gospodarstvo, Ministarstvo pravosuđa, uprave i digitalne transformacije",
-                "name_en": "Directorate for Digital Economy, Ministry of Justice, Administration and Digital Transformation",
-                "basis": "mandate"
-              },
-              {
                 "id": "bodies-af6cd9b2b2804458ae934ad8a52fa7a8",
                 "name": "Pučka pravobraniteljica",
                 "name_en": "Ombudswoman",
@@ -10623,7 +10616,6 @@
               }
             ],
             "source_ids": [
-              "hr-mpudt-organisation-decree-2024",
               "hr-ombudsman-ai-report-2025"
             ]
           },
@@ -114060,18 +114052,6 @@
             [
               "jurisdictions",
               {
-                "id": "HR"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "sandbox"
-              },
-              "note"
-            ],
-            [
-              "jurisdictions",
-              {
                 "id": "PT"
               },
               "function_coverage",
@@ -114085,6 +114065,18 @@
               "jurisdictions",
               {
                 "id": "CY"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "HR"
               },
               "function_coverage",
               "cells",
@@ -163593,51 +163585,6 @@
           ],
           "accessed": "2026-12-17",
           "gloss": "(b) prepares background material, analyses and recommendations on legislation, in particular on the ethical aspects arising in the research, development, deployment and use of technologies using elements and systems of artificial intelligence"
-        }
-      ]
-    },
-    {
-      "id": "hr-mpudt-organisation-decree-2024",
-      "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/full/2024_06_72_1224.html",
-      "title": "Uredba o unutarnjem ustrojstvu Ministarstva pravosuđa, uprave i digitalne transformacije",
-      "title_en": "Decree on the internal organisation of the Ministry of Justice, Administration and Digital Transformation",
-      "publisher": "Vlada Republike Hrvatske",
-      "type": "primary",
-      "published": "2024-06-17",
-      "language": "hr",
-      "origin": "HR",
-      "legal_text": true,
-      "accessed": "2026-12-17",
-      "excerpts": [
-        {
-          "text": "obavlja stručne poslove vezane uz inovativne tehnologije, priprema strateške dokumente iz te domene, uključujući umjetnu inteligenciju i ostale digitalne disruptivne tehnologije;",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "HR"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "policy_advice"
-              },
-              "bodies",
-              {
-                "id": "bodies-6a0762d8147e404e97b69f10efe6c98a"
-              },
-              "name"
-            ]
-          ],
-          "accessed": "2026-12-17",
-          "gloss": "carries out expert work on innovative technologies and prepares strategic documents in that field, including on artificial intelligence and other disruptive digital technologies;",
-          "anchors": [
-            {
-              "kind": "heading",
-              "text": "14. UPRAVA ZA DIGITALNO GOSPODARSTVO Članak 467. Uprava za digitalno gospodarstvo obavlja stručne i administrativne poslove",
-              "gloss": "14. DIRECTORATE FOR DIGITAL ECONOMY Article 467. The Directorate for Digital Economy carries out expert and administrative work"
-            }
-          ]
         }
       ]
     },
