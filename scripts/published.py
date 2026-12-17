@@ -105,6 +105,22 @@ def first_output_works(institute: dict) -> list[dict]:
                   key=lambda work: (credit_date(work), work["lineage"]))
 
 
+def name_on(institute: dict, day: str) -> str:
+    """The body's name on a date, so a 2023 work reads the name it was published under (owner, 17 Dec 2026).
+
+    Reads names[].from, which validation derives from each name's act; a name given on the work's own day applies. A
+    date known only to the month or year compares as its first day, so it reads the name before a rename later that month;
+    a work before the first recorded name reads that first name. The name in force now reads the short form the page uses elsewhere.
+    """
+    dated = sorted((entry for entry in institute.get("names", []) if entry.get("from")), key=lambda entry: entry["from"])
+    first_day = day + {4: "-01-01", 7: "-01"}.get(len(day), "")
+    held = [entry for entry in dated if entry["from"] <= first_day]
+    entry = held[-1] if held else dated[0] if dated else None
+    if entry is None or entry is dated[-1]:
+        return institute.get("short_name") or institute["name"]
+    return entry["name"]
+
+
 def output_work_text(institute: dict, works: list[dict], sources: dict, lead: str) -> tuple[str, str]:
     """Short and full wording for a nonempty, lineage-ordered set of credited works.
 
@@ -112,7 +128,7 @@ def output_work_text(institute: dict, works: list[dict], sources: dict, lead: st
     only the lead words differ. English-title conflicts are checked before publication.
     """
     titles = [work_title(work, sources) for work in works]
-    name = institute.get("short_name") or institute["name"]
+    name = name_on(institute, credit_date(works[0]))
     relation = f"with {name} as a contributor" if all(work["attribution"] == "named_contributor" for work in works) else f"of {name}"
     short = f'{lead} {"work" if len(works) == 1 else "works"} {relation}.'
     line = f'{short[:-1]}: "{titles[0]}"'

@@ -8,7 +8,7 @@ import pytest
 
 from scripts.migrate_facts import migrate
 from scripts.migrate_references import migrate as migrate_references
-from scripts.published import materialise_facts, output_work_text, timeline_status
+from scripts.published import materialise_facts, name_on, output_work_text, timeline_status
 from scripts.references import materialise_references
 from scripts.shared_claims import resolve
 
@@ -382,6 +382,35 @@ def test_output_wording_shares_lead_attribution_english_title_and_punctuation(le
     assert short == f"{lead} work {relation}."
     ending = "" if title.endswith((".", "?", "!")) else "."
     assert text == f'{lead} work {relation}: "{title}"{ending}'
+
+
+HISTORY = {"name": "Now Institute", "short_name": "NI", "names": [
+    {"name": "First Taskforce", "from": "2023-04-24"}, {"name": "Second Taskforce", "from": "2023-09-07"}, {"name": "Now Institute", "from": "2023-11-02"}]}
+
+
+@pytest.mark.parametrize("day,name", [
+    ("2023-09-07", "Second Taskforce"),  # a name given on the work's own day applies
+    ("2023-09-06", "First Taskforce"),
+    ("2023-09", "First Taskforce"),  # month only: its first day, before a rename that month
+    ("2023-01-01", "First Taskforce"),  # before the first recorded name
+    ("2023-11-02", "NI"), ("2026", "NI"),  # the name in force now reads its short form
+])
+def test_name_on_reads_the_name_held_on_the_day(day, name):
+    assert name_on(HISTORY, day) == name
+
+
+def test_name_on_without_a_history_reads_the_short_form():
+    assert name_on({"name": "Now Institute", "short_name": "NI"}, "2020") == "NI"
+    assert name_on({"name": "Now Institute"}, "2020") == "Now Institute"
+
+
+@pytest.mark.parametrize("jurisdiction,name", [("GB", "Frontier AI Taskforce"), ("US", "US AI Safety Institute")])
+def test_first_known_work_names_the_body_as_it_was_then(jurisdiction, name):
+    """Owner, 17 Dec 2026: GB's 2023 work is the Frontier AI Taskforce's, US's 2024 work the US AI Safety Institute's."""
+    data = json.loads((Path(__file__).parents[1] / "data/aisi.json").read_text())
+    state = next(j for j in materialise_facts(data)["jurisdictions"] if j["id"] == jurisdiction)
+    event = next(e for e in state["timeline"] if e["event"] == "first_output")
+    assert event["short"] in (f"First known work of {name}.", f"First known works of {name}.")
 
 
 def test_first_output_conflicting_english_titles_fail():
@@ -864,3 +893,26 @@ def test_registry_drops_computed_copies_without_rebinding_their_evidence(
     ]
     with pytest.raises(ValueError, match="EUR annual conversion evidence needs review"):
         migrate(data)
+
+
+def test_the_gate_derives_the_same_first_known_line_from_the_name_history():
+    from scripts.check_page import expected_first_output_line
+    data = materialise_facts(json.loads((Path(__file__).parents[1] / "data/aisi.json").read_text()))
+    for state in data["jurisdictions"]:
+        for event in state.get("timeline", []):
+            if event["event"] == "first_output":
+                assert expected_first_output_line(data, state["id"], event) == event["description"], state["id"]
+
+
+@pytest.mark.parametrize("day,renamed,name", [
+    ("2023-09", "2023-09-01", "Renamed"), ("2023", "2023-01-01", "Renamed"),  # a rename on the first day applies
+    ("2023-09", "2023-09-02", "Old name"), ("2023", "2023-01-02", "Old name"),
+])
+def test_both_derivations_read_a_partial_date_as_its_first_day(day, renamed, name):
+    from scripts.check_page import expected_first_output_line
+    institute = {"jurisdiction_id": "A", "name": "Now", "short_name": "Now", "names": [
+        {"name": "Old name", "from": "2020-01-01"}, {"name": "Renamed", "from": renamed}, {"name": "Now", "from": "2025-01-01"}],
+        "outputs": [{"lineage": "a", "date": day, "credit": {"date": day}, "title": "Report", "source_ids": [], "attribution": "own_publication"}]}
+    assert name_on(institute, day) == name
+    data = {"institutes": [institute], "sources": []}
+    assert expected_first_output_line(data, "A", {"date": day, "output_lineage": "a"}) == f'First known work of {name}: "Report".'

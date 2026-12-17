@@ -4150,7 +4150,12 @@ def expected_first_output_line(data: dict, jurisdiction_id: str, event: dict) ->
         if len(english) > 1:
             return ""  # conflicting translations: no line is right
         titles.append(english.pop() if english else work["title"])
-    name = institute.get("short_name") or institute["name"]
+    # The name the body held on the work's day (owner, 17 Dec 2026): the last names[] entry dated on or before it, the
+    # earliest before any; the name held now reads the short form.
+    history = sorted((n for n in institute.get("names", []) if n.get("from")), key=lambda n: n["from"])
+    day = dated[0][0] + {4: "-01-01", 7: "-01"}.get(len(dated[0][0]), "")
+    held = [n for n in history if n["from"] <= day] or history[:1]
+    name = held[-1]["name"] if held and held[-1] is not history[-1] else institute.get("short_name") or institute["name"]
     relation = f"of {name}"
     if all(work["attribution"] == "named_contributor" for work in works):
         relation = f"with {name} as a contributor"
