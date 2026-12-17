@@ -8864,7 +8864,7 @@ def check_institute_names(html, data: dict) -> list[str]:
             errors.append(f"{jid} region list row or its short form {shorts[iid]!r} is missing")
         else:
             mark = short.select_one("abbr.g")
-            if short.get_text(strip=True) != shorts[iid] or (mark is None) != (hover is None) or (mark is not None and (tip_of(mark) != hover or mark.get("tabindex") != "0")):
+            if " ".join(short.get_text().split()) != shorts[iid] or (mark is None) != (hover is None) or (mark is not None and (tip_of(mark) != hover or mark.get("tabindex") != "0")):
                 errors.append(f"{jid} region list short form {shorts[iid]!r} does not give {hover!r} on hover and focus")
     # Compact Funding rows keep the short institute name on their opener's accessible name, with no tip (Tooltip cues,
     # owner, 4 Dec 2026: the list names them); records retain the full name.
