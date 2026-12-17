@@ -10143,7 +10143,8 @@
         "ai-act-tracker",
         "gr-r4-ai-blueprint-2024",
         "gr-ssaidg-ai-page",
-        "gr-pm-decision-y4-2024-ai-committee"
+        "gr-pm-decision-y4-2024-ai-committee",
+        "gr-foresight-genai-greece-2030"
       ],
       "region": {
         "id": "150",
@@ -10304,23 +10305,32 @@
           },
           {
             "code": "risk_monitoring",
-            "bodies": [
-              {
-                "id": "bodies-434ee9bcd1ab4dbd828cc3fa25f19b5f",
-                "name": "Συμβουλευτική Επιτροπή για την Τεχνητή Νοημοσύνη",
-                "name_en": "Advisory Committee on Artificial Intelligence to the Prime Minister",
-                "basis": "mandate"
-              }
-            ],
-            "source_ids": [
-              "gr-pm-decision-y4-2024-ai-committee"
-            ]
+            "bodies": [],
+            "searched": "The Advisory Committee's founding decision, which tasks it with recording trends and mapping the emerging challenges of AI in order to highlight policy priorities, and which is named under policy advice; searches for national AI capability or risk monitoring, of which none was found.",
+            "source_ids": []
           },
           {
             "code": "foresight",
-            "bodies": [],
-            "searched": "The Advisory Committee's founding decision, which tasks it with exploring the prospects of AI and is named under risk monitoring; searches for national AI forecasts, scenarios or early-warning indicators, of which no task or series by a national body was found.",
-            "source_ids": []
+            "bodies": [
+              {
+                "id": "bodies-4d66bb3f939c4595ae683b1d023efeff",
+                "name": "Εθνικό Κέντρο Κοινωνικών Ερευνών (ΕΚΚΕ)",
+                "name_en": "National Centre for Social Research (EKKE)",
+                "short": "EKKE",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-784d1b9512ca41519617ca2bc1b4c7eb",
+                "name": "Εθνικό Κέντρο Έρευνας Φυσικών Επιστημών «Δημόκριτος»",
+                "name_en": "National Centre for Scientific Research “Demokritos”",
+                "short": "NCSR Demokritos",
+                "basis": "activity"
+              }
+            ],
+            "searched": "The Advisory Committee's founding decision, which tasks it with exploring the prospects of AI in order to highlight policy priorities; searches for national AI forecasts, scenarios or early-warning indicators.",
+            "source_ids": [
+              "gr-foresight-genai-greece-2030"
+            ]
           },
           {
             "code": "policy_advice",
@@ -161119,54 +161129,8 @@
           "gloss": "An Advisory Committee on Artificial Intelligence is set up as an interdisciplinary advisory body of the Prime Minister"
         },
         {
-          "text": "α) την καταγραφή των δυναμικών τάσεων, τη διερεύνηση των προοπτικών της τεχνητής νοημοσύνης και την εν γένει χαρτογράφηση και ανάλυση των αναδυόμενων προκλήσεων από την εφαρμογή νέων τεχνολογιών και εργαλείων τεχνητής νοημοσύνης",
+          "text": "Η Επιτροπή υποβάλλει και παρουσιάζει στον Πρωθυπουργό, σε τακτά χρονικά διαστήματα που η ίδια καθορίζει, ή οποτεδήποτε ύστερα από σχετικό αίτημα του Πρωθυπουργού, προτάσεις, εισηγήσεις, εκθέσεις και αναλύσεις, σχετικά με τα ζητήματα που έχει πραγματευτεί",
           "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "GR"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "risk_monitoring"
-              },
-              "bodies",
-              {
-                "id": "bodies-434ee9bcd1ab4dbd828cc3fa25f19b5f"
-              },
-              "name"
-            ]
-          ],
-          "accessed": "2026-12-16",
-          "gloss": "(a) recording dynamic trends, exploring the prospects of artificial intelligence and, generally, mapping and analysing the emerging challenges from the application of new artificial intelligence technologies and tools",
-          "anchors": [
-            {
-              "kind": "heading",
-              "text": "Για την υλοποίηση των στόχων της παρ. 1, η Επιτροπή έχει τις εξής αρμοδιότητες:",
-              "gloss": "To meet the aims of paragraph 1, the Committee has the following tasks:"
-            }
-          ]
-        },
-        {
-          "text": "Η Επιτροπή υποβάλλει και παρουσιάζει στον Πρωθυπουργό, σε τακτά χρονικά διαστήματα που η ίδια καθορίζει, ή οποτεδήποτε ύστερα από σχετικό αίτημα του Πρωθυπουργού, προτάσεις, εισηγήσεις, εκθέσεις και αναλύσεις",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "GR"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "risk_monitoring"
-              },
-              "bodies",
-              {
-                "id": "bodies-434ee9bcd1ab4dbd828cc3fa25f19b5f"
-              },
-              "name"
-            ],
             [
               "jurisdictions",
               {
@@ -161185,7 +161149,7 @@
             ]
           ],
           "accessed": "2026-12-16",
-          "gloss": "The Committee submits and presents to the Prime Minister, at regular intervals that it sets itself, or whenever the Prime Minister asks, proposals, recommendations, reports and analyses"
+          "gloss": "The Committee submits and presents to the Prime Minister, at regular intervals that it sets itself, or whenever the Prime Minister asks, proposals, recommendations, reports and analyses, on the matters it has dealt with"
         }
       ]
     },
@@ -162159,6 +162123,100 @@
           "gloss": "The Agency has published the guidelines 'Personal data protection and artificial intelligence', intended for organisations that develop, train, test, integrate or use artificial intelligence systems."
         }
       ]
+    },
+    {
+      "id": "gr-foresight-genai-greece-2030",
+      "url": "https://foresight.gov.gr/wp-content/uploads/2024/01/GenAI_Greece-2030-%CE%95%CE%9D.pdf",
+      "title": "Generative AI Greece 2030: Futures of Generative AI in Greece",
+      "publisher": "Special Secretariat of Foresight, Presidency of the Greek Government",
+      "type": "primary",
+      "language": "en",
+      "origin": "GR",
+      "accessed": "2026-12-17",
+      "excerpts": [
+        {
+          "text": "The study, conducted by the National Centre for Social Research (EKKE) and the NCSR “Demokritos”, with the support of the Special Secretariat of Foresight, presents trends, opportunities, challenges, uncertainties and possible options that will shape the future of the Gen AI ecosystem in Greece.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-4d66bb3f939c4595ae683b1d023efeff"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "GR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-784d1b9512ca41519617ca2bc1b4c7eb"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16"
+        },
+        {
+          "text": "This research presents four scenarios of possible alternative future images of Gen AI in Greece by 2030.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-4d66bb3f939c4595ae683b1d023efeff"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "GR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-784d1b9512ca41519617ca2bc1b4c7eb"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-17T01:05:13Z",
+        "sha256": "06904687d6695cc5d294e56dc08359410af0d2015abac1ce9c089dfeb5c0e9eb",
+        "text_sha256": "aef4e99570956e1b7c630a35a3e6a859b0eab721ac5a8545a12118ce79ab83a8",
+        "text_scheme": 1
+      }
     }
   ],
   "changelog": [
