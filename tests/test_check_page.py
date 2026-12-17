@@ -1043,16 +1043,16 @@ def test_ai_act_authorities_in_pattern_4_order_and_folded_after_three():
             "Bravo": "market-surveillance authority", "Charlie": "notifying authority"}
     lis = [_authority(n, line[n] + ", designated by law") for n in order]
     page = ('<details class="card mini" id="c-bg" data-j="BG"><summary>Bulgaria</summary><div class="body-group"><p class="gl">AI Act authorities</p>'
-            f'<ul>{"".join(lis[:3])}</ul><details class="more"><summary>2 more AI Act bodies</summary><ul>{"".join(lis[3:])}</ul></details></div></details>')
+            f'<ul>{"".join(lis[:3])}</ul><details class="more"><summary>Other AI Act bodies (2)</summary><ul>{"".join(lis[3:])}</ul></details></div></details>')
     assert check_page.check_nonidentified_folds(page, data) == []
-    unfolded = page.replace('</ul><details class="more"><summary>2 more AI Act bodies</summary><ul>', "")
+    unfolded = page.replace('</ul><details class="more"><summary>Other AI Act bodies (2)</summary><ul>', "")
     assert any("folded" in e for e in check_page.check_nonidentified_folds(unfolded, data))
     swapped = page.replace(lis[0], "@").replace(lis[1], lis[0]).replace("@", lis[1])
     assert any("fold-out groups" in e for e in check_page.check_nonidentified_folds(swapped, data))
     four = page.replace(lis[4], "")
     data["jurisdictions"][0]["related_bodies"] = [b for b in bodies if b["name"] != "Charlie"]
     assert any("folded" in e for e in check_page.check_nonidentified_folds(four, data))  # one hidden body is not worth a fold
-    assert check_page.check_nonidentified_folds(four.replace('</ul><details class="more"><summary>2 more AI Act bodies</summary><ul>', "").replace("</ul></details></div>", "</ul></div>"), data) == []
+    assert check_page.check_nonidentified_folds(four.replace('</ul><details class="more"><summary>Other AI Act bodies (2)</summary><ul>', "").replace("</ul></details></div>", "</ul></div>"), data) == []
 
 
 @pytest.mark.parametrize("stage, note, dets, ok", [
@@ -2882,10 +2882,10 @@ def test_fold_count_and_members_are_exact():
     def page(shown, hidden, summary):
         return ('<details class="card mini" id="c-bg" data-j="BG"><summary>Bulgaria</summary><div class="body-group"><p class="gl">AI Act authorities</p>'
                 f'{shown}<details class="more"><summary>{summary}</summary><ul>{hidden}</ul></details></div></details>')
-    assert check_page.check_nonidentified_folds(page("<ul>" + "".join(lis[:3]) + "</ul>", "".join(lis[3:]), "2 more AI Act bodies"), data) == []
-    assert any("folded" in e for e in check_page.check_nonidentified_folds(page("<ul>" + "".join(lis[:3]) + "</ul>", "".join(lis[3:]), "12 more AI Act bodies"), data))
+    assert check_page.check_nonidentified_folds(page("<ul>" + "".join(lis[:3]) + "</ul>", "".join(lis[3:]), "Other AI Act bodies (2)"), data) == []
+    assert any("folded" in e for e in check_page.check_nonidentified_folds(page("<ul>" + "".join(lis[:3]) + "</ul>", "".join(lis[3:]), "Other AI Act bodies (12)"), data))
     wrong = ('<details class="card mini" id="c-bg" data-j="BG"><summary>Bulgaria</summary><div class="body-group"><p class="gl">AI Act authorities</p>'
-             f'<details class="more"><summary>2 more AI Act bodies</summary><ul>{"".join(lis[:2])}</ul></details><ul>{"".join(lis[2:])}</ul></div></details>')
+             f'<details class="more"><summary>Other AI Act bodies (2)</summary><ul>{"".join(lis[:2])}</ul></details><ul>{"".join(lis[2:])}</ul></div></details>')
     assert any("folded" in e for e in check_page.check_nonidentified_folds(wrong, data))
 
 

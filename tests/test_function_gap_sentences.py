@@ -23,7 +23,7 @@ def test_institute_page_names_the_double_gap_first_then_the_office_only_function
     office = {"a": "not_found", "b": "both", "c": "not_found", "d": "not_found", "e": "not_found", "f": "mandate"}
     assert sentences(national, office, "AISI Deutschland") == [
         ["No role found for AISI Deutschland or the EU AI Office in 2 functions: ", ["A", "D"]],
-        ["The EU AI Office has a role in 1 function where AISI Deutschland has none: ", ["B"]],
+        ["The EU AI Office has a role in 1 function where no role was found for AISI Deutschland: ", ["B"]],
     ]
 
 
