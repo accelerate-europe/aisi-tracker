@@ -10981,7 +10981,7 @@
           "code": "regulatory_enforcement",
           "basis": "mandate",
           "body_id": "related_bodies-05a7e29f690e539bb5948550af3fa839",
-          "text": "ZIUDHPUI makes AKOS responsible for supervising the compliance of high-risk AI systems governed by the Union legislation in Annex I Section A of the AI Act.",
+          "text": "ZIUDHPUI makes AKOS responsible for supervising the compliance of high-risk AI systems governed by the Union legislation in Annex I Section A of the AI Act and of those in Annex III points 2, 4, 5(a) and 5(d), and for supervising Article 50 of the AI Act.",
           "source_ids": [
             "si-ai-act-ziudhpui-2025"
           ]
@@ -10992,7 +10992,7 @@
           "code": "regulatory_enforcement",
           "basis": "mandate",
           "body_id": "related_bodies-04d58032332f5836b26369b84f13d58d",
-          "text": "ZIUDHPUI makes it responsible for supervising the provisions of Article 5 of the AI Act.",
+          "text": "ZIUDHPUI makes it responsible for supervising Article 5 of the AI Act and the compliance of high-risk AI systems in Annex III points 1, 3 and 6 to 8.",
           "source_ids": [
             "si-ai-act-ziudhpui-2025"
           ]
@@ -11258,7 +11258,8 @@
             "source_ids": [
               "si-ai-act-ziudhpui-2025",
               "si-ai-authorities-government"
-            ]
+            ],
+            "searched": "ZIUDHPUI Art. 21, under which the ministry responsible for managing information and communication systems keeps a single information point where public-sector bodies publish data on their AI systems, and advises those bodies on publishing it, with no support or coordination task towards AI regulators; AKOS's role as single point of contact, which is not support in itself."
           },
           {
             "code": "risk_monitoring",
@@ -102875,22 +102876,6 @@
                 "id": "related_bodies-05a7e29f690e539bb5948550af3fa839"
               },
               "authority_roles"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "SI"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_support"
-              },
-              "bodies",
-              {
-                "id": "bodies-f723cbbcaa6344279c78fdf1ce8f32c6"
-              },
-              "name"
             ]
           ],
           "gloss": "The agency is the single point of contact under Article 70(2) of Regulation (EU) 2024/1689.",
@@ -102973,17 +102958,6 @@
               {
                 "id": "SI"
               },
-              "claims",
-              {
-                "id": "claims-eeaee010f4d94825b45e3ae458699504"
-              },
-              "text"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "SI"
-              },
               "function_coverage",
               "cells",
               {
@@ -103050,7 +103024,7 @@
           "gloss": "This Act enters into force on the fifteenth day after publication in the Official Gazette of the Republic of Slovenia."
         },
         {
-          "text": "Informacijski pooblaščenec je pristojen za nadzor nad določbami 5. člena Uredbe 2024/1689/EU",
+          "text": "Informacijski pooblaščenec je pristojen za nadzor nad določbami 5. člena Uredbe 2024/1689/EU in nad skladnostjo visokotveganih sistemov UI iz 1. in 3. ter 6. do 8. točke Priloge III Uredbe 2024/1689/EU z zahtevami Uredbe 2024/1689/EU.",
           "supports": [
             [
               "jurisdictions",
@@ -103086,8 +103060,8 @@
               "text"
             ]
           ],
-          "accessed": "2026-10-17",
-          "gloss": "The Information Commissioner is responsible for supervision of Article 5 of Regulation (EU) 2024/1689."
+          "accessed": "2026-12-17",
+          "gloss": "The Information Commissioner is responsible for supervising the provisions of Article 5 of Regulation (EU) 2024/1689 and the compliance of high-risk AI systems in points 1 and 3 and 6 to 8 of Annex III to Regulation 2024/1689/EU with the requirements of Regulation 2024/1689/EU."
         },
         {
           "text": "Agencija za zavarovalni nadzor je pristojna za nadzor nad skladnostjo visokotveganih sistemov UI pod (c) 5. točke Priloge III Uredbe 2024/1689/EU z zahtevami Uredbe 2024/1689/EU.",
@@ -103953,6 +103927,36 @@
           ],
           "accessed": "2026-12-17",
           "gloss": "18. does not report a widespread infringement or serious incident to the market surveillance authorities immediately, and at the latest two days after becoming aware of it (Article 73(3) of Regulation (EU) 2024/1689);"
+        },
+        {
+          "text": "nad skladnostjo visokotveganih sistemov UI iz 2. in 4. točke ter pod (a) in (d) 5. točke Priloge III Uredbe 2024/1689/EU z zahtevami Uredbe 2024/1689/EU in nad 50. členom Uredbe 2024/1689/EU",
+          "gloss": "[and] over the compliance of high-risk AI systems in points 2 and 4 and under (a) and (d) of point 5 of Annex III to Regulation 2024/1689/EU with the requirements of Regulation 2024/1689/EU, and over Article 50 of Regulation 2024/1689/EU",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "(5) Agencija je pristojna za nadzor nad skladnostjo visokotveganih sistemov UI, urejenih z zakonodajo Unije iz oddelka A Priloge I Uredbe 2024/1689/EU, z zahtevami Uredbe 2024/1689/EU,",
+              "gloss": "(5) The agency is responsible for supervising the compliance of high-risk AI systems governed by the Union legislation in Section A of Annex I to Regulation 2024/1689/EU with the requirements of Regulation 2024/1689/EU,"
+            },
+            {
+              "text": "Agencija za komunikacijska omrežja in storitve Republike Slovenije (v nadaljnjem besedilu: agencija)",
+              "kind": "definition",
+              "gloss": "Agency for Communication Networks and Services of the Republic of Slovenia (hereinafter: the agency)"
+            }
+          ],
+          "accessed": "2026-12-17",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SI"
+              },
+              "claims",
+              {
+                "id": "claims-eeaee010f4d94825b45e3ae458699504"
+              },
+              "text"
+            ]
+          ]
         }
       ],
       "access_note": "Statutory locators: Article 7 supplies the AKOS single-point-of-contact clause; Article 6 defines agencija as AKOS. Snapshot review on 17 October 2026, using cached responses: Original-source attempts: HTTP 503; Fallback text copy: an error or challenge page; Separate archive.ph newest-capture lookup returned HTTP 429; the capture content was not checked. That review retained no usable source copy. On 19 October 2026 the linked Wayback capture of 21 April 2026 was checked against this URL and every bound quotation; the recorded title, a citation label, was compared with the document by hand. On 21 October 2026 the complete response of the linked Wayback capture of 21 April 2026 was retained as the private source copy, and every bound quotation was found in it by the automated verifier. The sandbox quotation (Article 57 of Regulation 2024/1689) was previously bound to the long-form gazette address of the same act, which returned HTTP 503 on 21 October 2026; it is verbatim in the retained capture and is now bound to this source URL.",
