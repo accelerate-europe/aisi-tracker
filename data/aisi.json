@@ -162604,29 +162604,6 @@
           ]
         },
         {
-          "text": "En février 2024, le LIST a publié un bac à sable technique de l’IA conçu pour aider les développeurs d’IA à garantir la fiabilité de leurs solutions en préparation de l’AI Act. Le bac à sable propose une évaluation publique des biais sociaux des LLM.",
-          "gloss": "In February 2024, LIST published a technical AI sandbox designed to help AI developers ensure their solutions are reliable in preparation for the AI Act. The sandbox offers a public evaluation of LLMs' social biases.",
-          "accessed": "2026-12-17",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "LU"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "evaluation_methods"
-              },
-              "bodies",
-              {
-                "id": "bodies-97eb2deff8ac4c7b8efc1a758fabe852"
-              },
-              "name"
-            ]
-          ]
-        },
-        {
           "text": "L’unité HANDS (Human Centered AI, Data, and Software) du LIST est composée de plus de 100 chercheurs et ingénieurs travaillant sur l’évaluation éthique de l’IA, la fiabilité de l’IA, l’IA explicable, l’acceptation de l’IA par les utilisateurs et la conformité de l’IA, entre autres sujets.",
           "gloss": "LIST's HANDS unit (Human Centered AI, Data, and Software) has more than 100 researchers and engineers working on the ethical evaluation of AI, AI reliability, explainable AI, user acceptance of AI and AI compliance, among other subjects.",
           "accessed": "2026-12-17",
@@ -162670,6 +162647,36 @@
               },
               "name"
             ]
+          ]
+        },
+        {
+          "text": "En février 2024, le LIST a introduit un bac à sable d’IA pour les entreprises, les développeurs d’IA et les régulateurs afin de réaliser des évaluations indépendantes des algorithmes d’IA à la lumière des nouvelles exigences de l’AI Act",
+          "gloss": "In February 2024 LIST introduced an AI sandbox for companies, AI developers and regulators to carry out independent evaluations of AI algorithms in the light of the new requirements of the AI Act",
+          "accessed": "2026-12-17",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-97eb2deff8ac4c7b8efc1a758fabe852"
+              },
+              "name"
+            ]
+          ],
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "Action 18 : LIST – Observatoire des LLM et bac à sable technique",
+              "gloss": "Action 18: LIST – LLM Observatory and technical sandbox"
+            }
           ]
         }
       ],
@@ -163137,7 +163144,7 @@
       "accessed": "2026-12-16",
       "excerpts": [
         {
-          "text": "pieņem lēmumu par aizliegumu mākslīgā intelekta sistēmas radīta attiecīgā priekšvēlēšanu aģitācijas materiāla turpmākai izplatīšanai (izvietošanai).",
+          "text": "šā likuma 3.1 pantā minētais mākslīgā intelekta sistēmas izmantošanas kārtības pārkāpums, pieņem lēmumu par aizliegumu mākslīgā intelekta sistēmas radīta attiecīgā priekšvēlēšanu aģitācijas materiāla turpmākai izplatīšanai (izvietošanai)",
           "supports": [
             [
               "jurisdictions",
@@ -163156,8 +163163,8 @@
               "name"
             ]
           ],
-          "accessed": "2026-12-16",
-          "gloss": "takes a decision prohibiting further distribution (placement) of the campaign material concerned that was created by an artificial intelligence system.",
+          "accessed": "2026-12-17",
+          "gloss": "a breach of the procedure for using artificial intelligence systems referred to in Article 3.1 of this law, takes a decision prohibiting further distribution (placement) of the campaign material concerned that was created by an artificial intelligence system",
           "anchors": [
             {
               "kind": "provision",
@@ -166770,29 +166777,6 @@
         "text_scheme": 1
       },
       "excerpts": [
-        {
-          "text": "Finalement, la C.N.E. se prononce en faveur d’un développement responsable de l’intelligence artificielle, de donner le temps à la recherche en matière d’intelligence artificielle d’avancer, aux citoyens de se former et à la société de se préparer aux changements à venir.",
-          "gloss": "Finally, the C.N.E. comes out in favour of a responsible development of artificial intelligence, of giving research on artificial intelligence time to advance, citizens time to train and society time to prepare for the changes to come.",
-          "accessed": "2026-12-17",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "LU"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "policy_advice"
-              },
-              "bodies",
-              {
-                "id": "bodies-1dfad97945c242a9b9d9837233b5b7cb"
-              },
-              "name"
-            ]
-          ]
-        },
         {
           "text": "des instances de contrôle et de réclamation indépendantes – disposant de l’expertise technique, éthique et réglementaire requise contre les abus – ainsi que et des mécanismes évitant une monopolisation des systèmes sur le marché devraient être élaborés au niveau mondial sinon européen.",
           "gloss": "independent supervisory and complaints bodies, with the technical, ethical and regulatory expertise needed against abuse, and mechanisms preventing a monopolisation of the systems on the market should be set up at global if not European level.",
