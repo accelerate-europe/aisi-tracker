@@ -11577,7 +11577,22 @@
         ],
         "governance_note": "The AI Act implementation law sets supervisory arrangements and an advisory AI Council without decision-making powers. Later decree amendments were not fully read.",
         "why_none": "We found no Hungarian body tasked with testing advanced AI models. What we did find: a law implementing the EU AI Act (passed by Parliament, October 2025), which provides for an AI Council advising the government on AI strategy and an AI regulatory sandbox run by the market surveillance authority.",
-        "log": []
+        "log": [],
+        "passes": [
+          {
+            "date": "2026-12-17",
+            "languages": [
+              "hu",
+              "en"
+            ],
+            "places": [
+              "HU"
+            ],
+            "fields": [
+              "functions"
+            ]
+          }
+        ]
       },
       "source_ids": [
         "hu-njt-344-2025",
@@ -11588,7 +11603,10 @@
         "hu-mihivatal-rolunk",
         "hu-njt-90-2026",
         "hu-agenceeurope-eufast-2026",
-        "hu-mlex-eufast-2026"
+        "hu-mlex-eufast-2026",
+        "hu-mnb-act-2013-139",
+        "hu-ttm-szmsz-2026",
+        "hu-mihivatal-developers"
       ],
       "region": {
         "id": "150",
@@ -11629,7 +11647,193 @@
             "hu-njt-2025-75"
           ]
         }
-      ]
+      ],
+      "function_coverage": {
+        "date": "2026-12-17",
+        "cells": [
+          {
+            "code": "model_testing",
+            "bodies": [],
+            "searched": "Act LXXV of 2025 and its implementing decree; a government answer to a parliamentary question of 7 August 2026, which says the AI Office will carry out the tasks of an AI safety institute; the government's October 2026 proposal for an EU frontier AI team; the data protection authority's AI lab announced in its 2024 report; searches for national AI model testing, of which none was found.",
+            "source_ids": []
+          },
+          {
+            "code": "evaluation_methods",
+            "bodies": [],
+            "searched": "The National AI Strategy 2025 to 2030, whose action plan calls for standardised test protocols and benchmarks without assigning them in definite terms; searches for national AI test methods or benchmarks, of which none was found.",
+            "source_ids": []
+          },
+          {
+            "code": "research",
+            "bodies": [],
+            "searched": "Act LXXV of 2025, under which the AI Council coordinates AI research and development without a named AI-risk topic; the National AI Strategy 2025 to 2030, whose research programme on transformative AI and its risks is a goal; searches for national AI risk research, of which none was found.",
+            "source_ids": []
+          },
+          {
+            "code": "standards_guidance",
+            "bodies": [
+              {
+                "id": "bodies-773e9f5fd2794de3b0c2c133173bf8e3",
+                "name": "MI Piacfelügyeleti Hatóság (Mesterséges Intelligencia Hivatal)",
+                "name_en": "AI Market Surveillance Authority (AI Office), Ministry of Science and Technology",
+                "short": "AI Office",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-2be84c0644374485b594d14dce074b42",
+                "name": "Tudományos és Technológiai Minisztérium, MI Szabályozási Főosztály",
+                "name_en": "AI Regulation Department, Ministry of Science and Technology",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "hu-mihivatal-rolunk",
+              "hu-ttm-szmsz-2026",
+              "hu-mihivatal-developers"
+            ]
+          },
+          {
+            "code": "regulatory_enforcement",
+            "bodies": [
+              {
+                "id": "bodies-805b445871d945809c801d95efe60592",
+                "name": "MI Piacfelügyeleti Hatóság (Mesterséges Intelligencia Hivatal)",
+                "name_en": "AI Market Surveillance Authority (AI Office), Ministry of Science and Technology",
+                "short": "AI Office",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-0b32421271c547a28a459b0ee0a435c7",
+                "name": "Magyar Nemzeti Bank",
+                "name_en": "Central Bank of Hungary",
+                "short": "MNB",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "hu-njt-2025-75",
+              "hu-njt-344-2025",
+              "hu-mihivatal-rolunk",
+              "hu-mnb-act-2013-139"
+            ]
+          },
+          {
+            "code": "regulatory_support",
+            "bodies": [
+              {
+                "id": "bodies-a5f7c3f869a646e090af2d980345c2cc",
+                "body_id": "related_bodies-465a88301b9f5fde85c9eac8d8f4c129",
+                "name": "Nemzeti Akkreditáló Hatóság",
+                "name_en": "National Accreditation Authority",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-4e21ad65c1374300b3712a90e3a99414",
+                "name": "MI Piacfelügyeleti Hatóság (Mesterséges Intelligencia Hivatal)",
+                "name_en": "AI Market Surveillance Authority (AI Office), Ministry of Science and Technology",
+                "short": "AI Office",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-c325f19d80e34a57b6a8a5e83d4f288b",
+                "body_id": "related_bodies-6df3d97198f454c39d08cf5d0d3b48b4",
+                "name": "Hungarian AI Council (Magyar MI Tanács)",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-d2999f466f454bde87999a14300eb63f",
+                "name": "Tudományos és Technológiai Minisztérium, MI Szabályozási Főosztály",
+                "name_en": "AI Regulation Department, Ministry of Science and Technology",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "hu-njt-344-2025",
+              "hu-njt-2025-75",
+              "hu-ttm-szmsz-2026"
+            ]
+          },
+          {
+            "code": "risk_monitoring",
+            "bodies": [],
+            "searched": "The ministry's organisational rules, under which a deputy state secretary coordinates the strategic assessment of AI risks with no monitoring or reporting series; Act LXXV of 2025, under which the AI Council follows AI's social and economic impact for the national strategy; Decree 344/2025, under which the authorities report each year on implementation; searches for national AI capability or risk monitoring, of which none was found.",
+            "source_ids": []
+          },
+          {
+            "code": "foresight",
+            "bodies": [],
+            "searched": "The National AI Strategy 2025 to 2030, whose action plan aims at preparedness for transformative AI without assigning forecasts or scenarios; searches for national AI forecasts, scenarios or early-warning indicators, of which none was found.",
+            "source_ids": []
+          },
+          {
+            "code": "policy_advice",
+            "bodies": [
+              {
+                "id": "bodies-4508db08ab60481a9205b12e84b9025f",
+                "body_id": "related_bodies-6df3d97198f454c39d08cf5d0d3b48b4",
+                "claim_id": "claims-3a662597f628487f8ab1aec9d9b4f692",
+                "name": "Hungarian AI Council (Magyar MI Tanács)",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-10d0ee9a7ca344b58aa55083037c2d1a",
+                "name": "Tudományos és Technológiai Minisztérium, MI Szabályozási Főosztály",
+                "name_en": "AI Regulation Department, Ministry of Science and Technology",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "hu-ttm-szmsz-2026",
+              "hu-njt-2025-75"
+            ]
+          },
+          {
+            "code": "incident_response",
+            "bodies": [
+              {
+                "id": "bodies-ada2614a1caf45aea065d3f3ca8e1201",
+                "name": "MI Piacfelügyeleti Hatóság (Mesterséges Intelligencia Hivatal)",
+                "name_en": "AI Market Surveillance Authority (AI Office), Ministry of Science and Technology",
+                "short": "AI Office",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-8d28539a2e2641b7a00cc09082b987a3",
+                "name": "Magyar Nemzeti Bank",
+                "name_en": "Central Bank of Hungary",
+                "short": "MNB",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "hu-njt-2025-75",
+              "hu-mnb-act-2013-139"
+            ]
+          },
+          {
+            "code": "certification",
+            "bodies": [],
+            "searched": "Decree 44/2025 of the Minister for National Economy, under which the National Accreditation Authority designates the bodies that assess high-risk AI systems' conformity, named under regulator support; searches for a Hungarian AI notified body, of which none was found.",
+            "source_ids": []
+          },
+          {
+            "code": "sandbox",
+            "bodies": [
+              {
+                "id": "bodies-f3fa349fb15d46f39867d262d673744a",
+                "name": "MI Piacfelügyeleti Hatóság (Mesterséges Intelligencia Hivatal)",
+                "name_en": "AI Market Surveillance Authority (AI Office), Ministry of Science and Technology",
+                "short": "AI Office",
+                "basis": "mandate"
+              }
+            ],
+            "note": "The Hungarian Artificial Intelligence Council contributes to setting up and operating the sandbox.",
+            "source_ids": [
+              "hu-njt-2025-75"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "RO",
@@ -67235,6 +67439,22 @@
                 "id": "related_bodies-561ab77228a354879fd8de3926340be1"
               },
               "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "HU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-805b445871d945809c801d95efe60592"
+              },
+              "name"
             ]
           ],
           "gloss": "b) to perform the tasks of the market surveillance authority under Article 70 (hereinafter: AI market surveillance authority), the minister responsible for enterprise development (hereinafter: the minister)",
@@ -67253,6 +67473,22 @@
                 "id": "related_bodies-465a88301b9f5fde85c9eac8d8f4c129"
               },
               "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "HU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-a5f7c3f869a646e090af2d980345c2cc"
+              },
+              "name"
             ]
           ],
           "gloss": "a) to perform the tasks of the notifying authority under Article 28 (hereinafter: AI notifying authority), the National Accreditation Authority",
@@ -68358,6 +68594,184 @@
             }
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "5. § (1) Az MI piacfelügyeleti hatóság általános hatáskörű piacfelügyeleti hatóságként hivatalból eljár az (EU) 2024/1689 európai parlamenti és tanácsi rendelet szerinti piacfelügyeleti ügyekben.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "HU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-805b445871d945809c801d95efe60592"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "HU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-ada2614a1caf45aea065d3f3ca8e1201"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "Section 5 (1) The AI market surveillance authority acts of its own motion, as market surveillance authority of general competence, in market surveillance matters under Regulation (EU) 2024/1689."
+        },
+        {
+          "text": "az ágazati piacfelügyeleti hatóság az érdemi döntés meghozatalát megelőzően köteles beszerezni az MI piacfelügyeleti hatóság szakhatósági állásfoglalását.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "HU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-4e21ad65c1374300b3712a90e3a99414"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "the sectoral market surveillance authority must, before taking its decision on the merits, obtain the expert-authority opinion of the AI market surveillance authority.",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "(5) Ha az ágazati piacfelügyeleti hatóság nem az (EU) 2024/1689 európai parlamenti és tanácsi rendelet alapján indult piacfelügyeleti eljárása során annak vizsgálata szükséges, hogy a termékben alkalmazott MI-rendszer megfelel-e",
+              "gloss": "(5) Where, in market surveillance proceedings of a sectoral market surveillance authority not opened under Regulation (EU) 2024/1689, it must be examined whether the AI system used in the product complies"
+            }
+          ]
+        },
+        {
+          "text": "e) a működésében közreműködő szervek feladat- és hatáskörének önálló gyakorlását nem érintve nyomon követi és összehangolja az (EU) 2024/1689 európai parlamenti és tanácsi rendelet végrehajtása érdekében végzett tevékenységeket,",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "HU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-c325f19d80e34a57b6a8a5e83d4f288b"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "(e) without affecting the independent exercise of the tasks and powers of the bodies taking part in its work, follows and coordinates the activities carried out to implement Regulation (EU) 2024/1689,",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "8. § (1) A Magyar Mesterséges Intelligencia Tanács (a továbbiakban: Tanács) testületként működő, ügydöntő jogkörrel nem rendelkező szerv, amely",
+              "gloss": "Section 8 (1) The Hungarian Artificial Intelligence Council (the Council) is a collegial body without decision-making powers, which"
+            }
+          ]
+        },
+        {
+          "text": "n) kidolgozza az (EU) 2024/1689 európai parlamenti és tanácsi rendelet 74. cikk (10) bekezdése szerinti, a nemzeti piacfelügyeleti hatóságok MI-feladatainak koordinációját elősegítő módszertant és megteremti az ehhez szükséges platformot,",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "HU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-c325f19d80e34a57b6a8a5e83d4f288b"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "(n) develops the methodology, under Article 74(10) of Regulation (EU) 2024/1689, that helps coordinate the national market surveillance authorities' AI tasks, and creates the platform needed for it,",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "8. § (1) A Magyar Mesterséges Intelligencia Tanács (a továbbiakban: Tanács) testületként működő, ügydöntő jogkörrel nem rendelkező szerv, amely",
+              "gloss": "Section 8 (1) The Hungarian Artificial Intelligence Council (the Council) is a collegial body without decision-making powers, which"
+            }
+          ]
+        },
+        {
+          "text": "10. § (1) Az MI piacfelügyeleti hatóság az (EU) 2024/1689 európai parlamenti és tanácsi rendelet 3. cikk 55. pontjában meghatározott, az 57. cikk szerinti MI szabályozói tesztkörnyezetet alakít ki és működtet.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "HU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "bodies",
+              {
+                "id": "bodies-f3fa349fb15d46f39867d262d673744a"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "Section 10 (1) The AI market surveillance authority sets up and operates the AI regulatory sandbox under Article 57, as defined in Article 3(55) of Regulation (EU) 2024/1689."
+        },
+        {
+          "text": "m) közreműködik az MI szabályozói tesztkörnyezet kialakításában és működtetésében,",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "HU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "(m) contributes to setting up and operating the AI regulatory sandbox,",
+          "anchors": [
+            {
+              "kind": "provision",
+              "text": "8. § (1) A Magyar Mesterséges Intelligencia Tanács (a továbbiakban: Tanács) testületként működő, ügydöntő jogkörrel nem rendelkező szerv, amely",
+              "gloss": "Section 8 (1) The Hungarian Artificial Intelligence Council (the Council) is a collegial body without decision-making powers, which"
+            }
+          ]
         }
       ],
       "origin": "HU",
@@ -136664,7 +137078,47 @@
       "type": "primary",
       "language": "hu",
       "origin": "HU",
-      "excerpts": [],
+      "excerpts": [
+        {
+          "text": "A Hatóság a Tudományos és Technológiai Minisztérium szervezeti egységeként működik.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "HU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-805b445871d945809c801d95efe60592"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "HU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-773e9f5fd2794de3b0c2c133173bf8e3"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "The Authority operates as an organisational unit of the Ministry of Science and Technology."
+        }
+      ],
       "accessed": "2026-11-07",
       "snapshot": {
         "retrieved": "2026-11-08T00:08:48Z",
@@ -162016,6 +162470,287 @@
         "retrieved": "2026-12-17T01:05:13Z",
         "sha256": "06904687d6695cc5d294e56dc08359410af0d2015abac1ce9c089dfeb5c0e9eb",
         "text_sha256": "aef4e99570956e1b7c630a35a3e6a859b0eab721ac5a8545a12118ce79ab83a8",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "hu-mnb-act-2013-139",
+      "url": "https://njt.jog.gov.hu/jogszabaly/2013-139-00-00",
+      "title": "2013. évi CXXXIX. törvény a Magyar Nemzeti Bankról",
+      "title_en": "Act CXXXIX of 2013 on the Magyar Nemzeti Bank",
+      "publisher": "Nemzeti Jogszabálytár",
+      "type": "primary",
+      "language": "hu",
+      "origin": "HU",
+      "legal_text": true,
+      "accessed": "2026-12-17",
+      "excerpts": [
+        {
+          "text": "Az MNB a 39. §-ban meghatározott feladatai során ellátja a mesterséges intelligenciára vonatkozó harmonizált szabályok megállapításáról,",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "HU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-0b32421271c547a28a459b0ee0a435c7"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "HU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-8d28539a2e2641b7a00cc09082b987a3"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "In carrying out its tasks set out in section 39, the MNB performs, under the regulation laying down harmonised rules on artificial intelligence,"
+        },
+        {
+          "text": "2024. június 13-i (EU) 2024/1689 európai parlamenti és tanácsi rendelet 74. cikk (6) bekezdése szerinti piacfelügyeleti tevékenység végrehajtását.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "HU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-0b32421271c547a28a459b0ee0a435c7"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "HU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-8d28539a2e2641b7a00cc09082b987a3"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "Regulation (EU) 2024/1689 of 13 June 2024, the market surveillance activity under its Article 74(6)."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-17T01:32:20Z",
+        "sha256": "dfcf7710f53aaac1aa4bb0f8b0110d3c676059e56b8333cb51ac8c6a59d1d9ff",
+        "text_sha256": "8f4944ec469e6ff2b0eb877a056ae3c0fdea6160140f88c65e637903c213241a",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "hu-ttm-szmsz-2026",
+      "url": "https://njt.jog.gov.hu/jogszabaly/2026-2-B0-9N",
+      "title": "2/2026. (IX. 21.) TTM utasítás a Tudományos és Technológiai Minisztérium Szervezeti és Működési Szabályzatáról",
+      "title_en": "Instruction 2/2026 of the Ministry of Science and Technology on its organisational and operational rules",
+      "publisher": "Nemzeti Jogszabálytár",
+      "type": "primary",
+      "language": "hu",
+      "origin": "HU",
+      "legal_text": true,
+      "published": "2026-09-21",
+      "accessed": "2026-12-17",
+      "excerpts": [
+        {
+          "text": "a) megszervezi az MI Rendelet végrehajtásához szükséges koordinációs feladatok ellátását, és közreműködik a mesterséges intelligenciával összefüggő magyarországi szabályozási tevékenység összehangolásában,",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "HU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-d2999f466f454bde87999a14300eb63f"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "(a) organises the coordination tasks needed to implement the AI Act, and contributes to coordinating Hungarian regulatory activity related to artificial intelligence,",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "2. Az MI Szabályozási Főosztály koordinációs feladatai körében",
+              "gloss": "2. Within its coordination tasks, the AI Regulation Department"
+            }
+          ]
+        },
+        {
+          "text": "b) figyelemmel kíséri az MI Rendelethez és a kapcsolódó európai uniós, valamint nemzetközi szabályozási kezdeményezésekhez kapcsolódó végrehajtási aktusokat, iránymutatásokat,",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "HU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-10d0ee9a7ca344b58aa55083037c2d1a"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "(b) monitors the implementing acts and guidelines related to the AI Act and the related EU and international regulatory initiatives,",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "1.3.3.5. MI Szabályozási Főosztály 1. Az MI Szabályozási Főosztály funkcionális feladatai körében",
+              "gloss": "1.3.3.5. AI Regulation Department 1. Within its functional tasks, the AI Regulation Department"
+            }
+          ]
+        },
+        {
+          "text": "szabványosítási folyamatokat, jó gyakorlatokat és szakpolitikai fejleményeket, és ezek alapján szakmai javaslatot készít a hazai szabályozás módosítására, kiegészítésére vagy pontosítására,",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "HU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-10d0ee9a7ca344b58aa55083037c2d1a"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "standardisation processes, good practices and policy developments, and on that basis prepares expert proposals to amend, supplement or clarify national regulation,",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "1.3.3.5. MI Szabályozási Főosztály 1. Az MI Szabályozási Főosztály funkcionális feladatai körében",
+              "gloss": "1.3.3.5. AI Regulation Department 1. Within its functional tasks, the AI Regulation Department"
+            }
+          ]
+        },
+        {
+          "text": "d) közreműködik a mesterséges intelligencia szabályozásával kapcsolatos kormányzati tájékoztatási, edukációs és iránymutatási anyagok előkészítésében, különösen a vállalkozások, közintézmények, fejlesztők és felhasználók jogkövető magatartásának támogatása érdekében,",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "HU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-2be84c0644374485b594d14dce074b42"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "(d) contributes to preparing government information, education and guidance materials on AI regulation, in particular to support compliance by businesses, public institutions, developers and users,",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "1.3.3.5. MI Szabályozási Főosztály 1. Az MI Szabályozási Főosztály funkcionális feladatai körében",
+              "gloss": "1.3.3.5. AI Regulation Department 1. Within its functional tasks, the AI Regulation Department"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-17T01:32:21Z",
+        "sha256": "618f08a20f4db909d7fd661c9a9882d7f38322dc6d45a9ef2e3969c85f6f9a4b",
+        "text_sha256": "b864077e29a2651646bf1edf15c158039f9a20757d623be227b392e6c5decb50",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "hu-mihivatal-developers",
+      "url": "https://mihivatal.gov.hu/fejlesztoknek-es-forgalmazoknak",
+      "title": "MI-rendszer fejlesztők és forgalmazók – milyen kötelezettségeim vannak?",
+      "title_en": "AI system developers and distributors: what are my obligations?",
+      "publisher": "Mesterséges Intelligencia Hivatal",
+      "type": "primary",
+      "language": "hu",
+      "origin": "HU",
+      "accessed": "2026-12-17",
+      "excerpts": [
+        {
+          "text": "A következőkben azt mutatjuk be, hogy az MI-rendszereket gyártó, fejlesztő, forgalomba hozó vagy üzembe helyező vállalkozásoknak mire kell figyelniük ilyen esetekben, illetve milyen kötelezettségeket kell teljesíteniük.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "HU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-773e9f5fd2794de3b0c2c133173bf8e3"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "gloss": "Below we set out what businesses that manufacture, develop, place on the market or put into service AI systems must watch out for in such cases, and which obligations they must meet."
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-17T01:32:20Z",
+        "sha256": "24d95d5d331251ba18095b1371cd61ebd9ae2be3ac060b76ad66feab5ea40749",
+        "text_sha256": "43cf0b1590b6e3dcdbc0f9db6ff2e19ef2d28adf14f9b2c856245572c7b90caf",
         "text_scheme": 1
       }
     }
