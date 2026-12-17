@@ -1698,7 +1698,8 @@
             "pattern": "^[a-z0-9-]+$"
           },
           "name": {
-            "type": "string"
+            "type": "string",
+            "description": "The institute's English name as its sources give it. It carries no status: a planned or proposed body's name has no \"(planned)\"; the page derives the status word from status, in table and column heads only."
           },
           "name_local": {
             "type": "string"
@@ -1709,7 +1710,7 @@
           "short_name": {
             "type": "string",
             "minLength": 1,
-            "description": "Recorded short form of the display name for tight places such as table cells. It is unique among institutes and never a bare generic acronym such as AISI; the page gives the full name on hover."
+            "description": "Recorded short form of the display name for tight places such as table cells. It is unique among institutes and never a bare generic acronym such as AISI; the page gives the full name on hover. Like name, it carries no status."
           },
           "jurisdiction_id": {
             "type": "string"

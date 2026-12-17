@@ -37874,9 +37874,9 @@
     },
     {
       "id": "es-isia",
-      "name": "AI Security Institute (planned)",
+      "name": "AI Security Institute",
       "name_local": "Instituto de Seguridad de la Inteligencia Artificial",
-      "short_name": "AI Security Institute (planned)",
+      "short_name": "AI Security Institute",
       "jurisdiction_id": "ES",
       "host": "Spanish Agency for the Supervision of Artificial Intelligence (AESIA)",
       "legal_form": "unit_in_existing_body",
@@ -46914,7 +46914,7 @@
     },
     {
       "id": "ke-ai-safety-institute",
-      "name": "Kenya AI Safety Institute (planned)",
+      "name": "Kenya AI Safety Institute",
       "jurisdiction_id": "KE",
       "host": "Not yet designated; the Ministry of Information, Communications and the Digital Economy leads the policy",
       "legal_form": "unknown",
@@ -47056,7 +47056,7 @@
         ]
       },
       "name_local": "Kenya AI Safety Institute",
-      "short_name": "Kenya AI Safety Institute (planned)",
+      "short_name": "Kenya AI Safety Institute",
       "wikidata": null,
       "identifier_notes": "No matching Wikidata institute item verified in label and official-name searches on 17 October 2026; null does not establish that no item exists.",
       "outputs": [

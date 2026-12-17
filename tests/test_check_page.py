@@ -885,6 +885,10 @@ def test_institute_names_pass_and_fail_on_each_rule():
     data["institutes"][0]["short_name"] = "UK AISI"
     # The table shows the full name instead of the recorded short form.
     assert any("does not show the short form" in e for e in check_page.check_institute_names(_names_html(fr_short="National Institute"), data))
+    # A body not yet established: the table head adds its status word, derived from status (owner, 17 Dec 2026).
+    data["institutes"][0]["status"] = "planned"
+    assert any("with its head status 'UK AISI (planned)'" in e for e in check_page.check_institute_names(_names_html(), data))
+    data["institutes"][0]["status"] = "established"
     # A short form that does not give the full name on hover.
     html = _names_html().replace('data-exp="AI Security Institute (Spain)"', 'data-exp="Spain"')
     assert any("on hover" in e for e in check_page.check_institute_names(html, data))

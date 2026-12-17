@@ -105,13 +105,18 @@ def test_short_names_are_unique_and_never_a_bare_generic_acronym(dataset):
     assert any("is also used by" in e for e in check_method_rules(d))
 
 
-def test_a_body_not_yet_named_has_its_recorded_name_as_its_short_form(dataset):
+def test_names_carry_no_status(dataset):
+    """The page derives the status from the status field, in heads only (owner, 17 Dec 2026)."""
     d = strict_dataset(dataset)
     d["institutes"][0]["name"] = "Synthetic AI Institute (planned)"
+    assert any("name 'Synthetic AI Institute (planned)' carries a status" in e for e in check_method_rules(d))
+    d["institutes"][0]["name"] = "Synthetic AI Institute"
+    d["institutes"][0]["short_name"] = "Synthetic AISI (proposed)"
+    assert any("short_name 'Synthetic AISI (proposed)' carries a status" in e for e in check_method_rules(d))
+    d["institutes"][0]["short_name"] = "Synthetic AISI(planned) "
+    assert any("carries a status" in e for e in check_method_rules(d))
     d["institutes"][0]["short_name"] = "Synthetic AISI"
-    assert any("should be the recorded name" in e for e in check_method_rules(d))
-    d["institutes"][0]["short_name"] = "Synthetic AI Institute (planned)"
-    assert not [e for e in check_method_rules(d) if "short_name" in e]
+    assert not [e for e in check_method_rules(d) if "carries a status" in e]
 
 
 def test_non_latin_body_names_need_an_english_name(dataset):

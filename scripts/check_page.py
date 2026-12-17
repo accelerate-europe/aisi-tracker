@@ -8867,6 +8867,16 @@ def check_card_names(html, data: dict) -> list[str]:
     return errors
 
 
+STATUS_WORDS = {"planned": "planned", "proposed": "proposed", "exploring": "exploring"}
+
+
+def head_status(institute: dict) -> str:
+    """A head's status word (owner, 17 Dec 2026, "suffix from status, heads only"): names carry no status, so a table or
+    column head naming a body not yet established adds " (planned)" and the like from the status field. Written out here."""
+    word = STATUS_WORDS.get(institute.get("status") or "")
+    return f" ({word})" if word else ""
+
+
 def check_institute_names(html, data: dict) -> list[str]:
     """One display name per body, one recorded short form for tight places, never a bare generic acronym.
 
@@ -8914,8 +8924,9 @@ def check_institute_names(html, data: dict) -> list[str]:
         hover = names[iid] if names[iid] != shorts[iid] else local if local and local != shorts[iid] else None
         mark = cell.select_one("abbr") if cell else None
         shown = " ".join("".join(t for t in cell.find_all(string=True) if not t.find_parent(class_=("vh", "cites"))).split()) if cell else ""
-        if shown != shorts[iid] or (mark is None) != (hover is None):
-            errors.append(f"{jid} table cell does not show the short form {shorts[iid]!r} (marked for hover only when it has a name to give)")
+        headed = shorts[iid] + head_status(next(i for i in data["institutes"] if i["id"] == iid))
+        if shown != headed or (mark is None) != (hover is None):
+            errors.append(f"{jid} table cell does not show the short form with its head status {headed!r} (marked for hover only when it has a name to give)")
         elif mark is not None and tip_of(mark) != hover:
             errors.append(f"{jid} short form {shorts[iid]!r} does not give {hover!r} on hover")
         # The region list is a tight place too: its short form, cut off where long, gives the same name on hover or focus.
@@ -15931,6 +15942,16 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
 
         for fault in link_style_faults(soup):
             problem(fault)
+        # The EU comparison's national head names the institute with its derived status; the gap sentences use the plain name.
+        institute = next((i for i in data.get("institutes", []) if i["id"] == record.get("institute_id")), None)
+        if institute:
+            short = institute.get("short_name") or institute["name"]
+            for head in soup.select("table.eu-compare > thead th:first-child"):
+                if " ".join(head.get_text().split()) != short + head_status(institute):
+                    problem(f"EU comparison head {' '.join(head.get_text().split())!r} is not {short + head_status(institute)!r}")
+            for gap in soup.select(".fn-gaps"):
+                if (said := " ".join(gap.get_text().split())) and head_status(institute) and short + head_status(institute) in said:
+                    problem(f"gap sentence names the institute with its status: {said[:80]!r}")
 
         for fault in parliament_step_faults(soup, data):
             problem(fault)
