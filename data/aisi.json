@@ -10327,6 +10327,12 @@
                 "name_en": "National Centre for Scientific Research “Demokritos”",
                 "short": "NCSR Demokritos",
                 "basis": "activity"
+              },
+              {
+                "id": "bodies-cf75671f34da440499a54eac3a721219",
+                "name": "Ειδική Γραμματεία Μακροπρόθεσμου Σχεδιασμού",
+                "name_en": "Special Secretariat of Foresight",
+                "basis": "activity"
               }
             ],
             "searched": "The Advisory Committee's founding decision, which tasks it with exploring the prospects of AI in order to highlight policy priorities; searches for national AI forecasts, scenarios or early-warning indicators.",
@@ -162485,6 +162491,44 @@
               "bodies",
               {
                 "id": "bodies-784d1b9512ca41519617ca2bc1b4c7eb"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "GR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-cf75671f34da440499a54eac3a721219"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16"
+        },
+        {
+          "text": "Suggested citation for this report: Tsekeris, C., & Karkaletsis, V. (2024). Generative AI Greece 2030: Greece's possible GenAI futures. Athens: Special Secretariat of Foresight, Hellenic Republic.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "foresight"
+              },
+              "bodies",
+              {
+                "id": "bodies-cf75671f34da440499a54eac3a721219"
               },
               "name"
             ]
