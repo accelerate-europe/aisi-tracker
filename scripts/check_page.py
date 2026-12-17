@@ -6624,7 +6624,7 @@ STATE_READING_WIDTH_JS = """() => {
       if (!box.matches('.row > .v')) {  // a label and value row's value cell is always measured: it holds the row's text, whatever its markup
         const style = getComputedStyle(box), parent = box.parentElement && getComputedStyle(box.parentElement);
         if (!['block', 'list-item', 'flex', 'grid', 'flow-root'].includes(style.display) || !parent || !flow.has(parent.display) || ['absolute', 'fixed'].includes(style.position) || style.float !== 'none') continue;
-        if (box.matches('summary')) continue;  // a fold's toggle is a control sized to its label
+        if (box.matches('summary, button')) continue;  // a fold's toggle or a button is a control sized to its label
         const lines = [...box.childNodes].some(n => n.nodeType === Node.TEXT_NODE ? n.textContent.trim() : n.nodeType === Node.ELEMENT_NODE && getComputedStyle(n).display.startsWith('inline') && n.textContent.trim());
         if (!lines) continue;  // a wrapper of other blocks, not a box that lays out lines
       }
@@ -6661,6 +6661,7 @@ COLUMN_EDGE_JS = """() => {
     if (scrolled) continue;
     const cs = getComputedStyle(el), r = el.getBoundingClientRect();
     if (cs.position === 'fixed' || cs.position === 'sticky') continue;
+    if (cs.position === 'absolute' && cs.clip === 'rect(0px, 0px, 0px, 0px)') continue;  // visually hidden by a width's rule, as .vh is by its class: read aloud, never seen
     const text = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
     const draws = text || el.matches('table, img, svg, canvas, hr') || ['Top', 'Bottom', 'Right', 'Left'].some(s => parseFloat(cs['border' + s + 'Width']) > 0 && cs['border' + s + 'Style'] !== 'none') || cs.backgroundColor !== 'rgba(0, 0, 0, 0)';
     if (!draws) continue;
