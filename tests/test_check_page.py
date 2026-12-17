@@ -3068,3 +3068,14 @@ def test_toggle_and_quote_styles_allow_one_plain_toggle_and_italic_originals_onl
         assert check_page.check_toggle_and_quote_styles(page.replace("</style>", rule + "</style>")), rule
     slanted = page.replace("</style>", ".quote-anchor .quote-text { font-style: italic; }</style>")
     assert check_page.check_toggle_and_quote_styles(slanted)[0].startswith("quotation styles: .quote-anchor .quote-text")
+
+
+def test_a_spelt_out_name_may_hold_a_marked_term():
+    # "Ministry of Science and <abbr>ICT</abbr> (MSIT)" spells MSIT out; the marked ICT is shown text, not a break.
+    data = {"dataset": {"glossary": {"ICT": "Information and communications technology",
+                                     "MSIT": "Ministry of Science and ICT (South Korea)"}}}
+    spelt = ('<article class="card" id="c-kr" data-j="KR"><div class="v">Ministry of Science and '
+             '<abbr class="g">ICT</abbr> <span class="cite-glue">(MSIT)</span></div></article>')
+    assert check_page.check_terms_once(spelt, data) == []
+    bare = '<article class="card" id="c-kr" data-j="KR"><div class="v">Reports to the <abbr class="g">ICT</abbr> desk (MSIT)</div></article>'
+    assert check_page.check_terms_once(bare, data) == ["terms once: c-kr leaves the first use of 'MSIT' unmarked"]

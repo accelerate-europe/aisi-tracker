@@ -567,6 +567,15 @@ def test_excerpt_gloss(dataset):
     assert any("English gloss" in e for e in build.check_excerpts(dataset))
 
 
+@pytest.mark.parametrize("text", ["(INESIA), l'État matérialise son engagement", "), and the State", ", which it chairs", "; the rest"])
+def test_a_quotation_starting_inside_a_clause(dataset, text):
+    excerpt = dataset["sources"][0]["excerpts"][0]
+    excerpt["text"] = text
+    assert any("starts inside a clause" in e for e in build.check_excerpts(dataset))
+    excerpt["text"] = "The National Institute (INESIA), the State says, gives concrete form to its commitment"
+    assert not any("starts inside a clause" in e for e in build.check_excerpts(dataset))
+
+
 def test_excerpt_length_and_missing_nested_citation(dataset):
     from jsonschema import Draft202012Validator
 

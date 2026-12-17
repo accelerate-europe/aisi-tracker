@@ -7727,7 +7727,7 @@ def spelt_out(glossary: dict, label: str, state: str | None) -> str | None:
 # breaks the run, and text inside anything but these and plain blocks never supplies it.
 INLINE_TEXT = {"span", "a", "abbr", "b", "i", "em", "strong", "small", "sup", "sub", "time", "q", "cite", "code", "mark",
                "bdi", "bdo", "dfn", "s", "u", "data", "var", "kbd", "samp"}
-TEXT_BLOCKS = INLINE_TEXT | {"div", "p", "li", "ul", "ol", "dl", "dt", "dd", "section", "article", "aside", "header",
+TERM_TEXT_TAGS = INLINE_TEXT | {"div", "p", "li", "ul", "ol", "dl", "dt", "dd", "section", "article", "aside", "header",
                              "footer", "nav", "main", "details", "summary", "h1", "h2", "h3", "h4", "h5", "h6",
                              "blockquote", "figure", "figcaption", "table", "thead", "tbody", "tr", "th", "td", "caption"}
 
@@ -7755,7 +7755,7 @@ def check_terms_once(html, data: dict) -> list[str]:
                 # Only this scope's plainly shown text (plain strings: no comment, processing instruction or CDATA) joins the run; any other text breaks it, so it can neither supply
                 # a spelling nor be skipped over.
                 parents = list(itertools.takewhile(lambda parent: parent is not box, node.parents))
-                shown = (type(node) is NavigableString and not hidden_scope and term_scope(node) is box and all(parent.name in TEXT_BLOCKS for parent in parents)
+                shown = (type(node) is NavigableString and not hidden_scope and term_scope(node) is box and all(parent.name in TERM_TEXT_TAGS for parent in parents)
                          and not any(parent.has_attr("hidden") or parent.get("aria-hidden") == "true" for parent in parents))
                 block = next((parent for parent in node.parents if parent.name not in INLINE_TEXT), None)
                 if block is not last_block:  # leaving or entering a block breaks the run as well

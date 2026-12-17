@@ -316,3 +316,32 @@ def test_a_past_plan_in_a_migrated_claim_is_not_an_error():
     d = data(claims=[claim])
     assert lint_errors(d, {"XX"}) == []
     assert classes(d, {"XX"}) == ["plan in the past tense"]
+
+
+@pytest.mark.parametrize("text, found", [
+    ("Under the report's vision for 2030, it is to provide situation reports.", "the report's"),
+    ("Under the report’s vision for 2030, it is to provide situation reports.", "the report’s"),
+    ("CRADA announced as signed on this date, for research on evaluation.", "on this date"),
+    ("Study published; exploration under way by this date", "by this date"),
+])
+def test_a_reference_outside_the_text(text, found):
+    d = data(timeline=[{"description": text}])
+    assert [(h[0], h[3]) for h in lint_reader_text(d, set())] == [("reference outside the text", found)]
+    assert lint_errors(d, {"XX"}) == [f"/jurisdictions/0/timeline/0/description: reference outside the text: {found!r}"]
+
+
+@pytest.mark.parametrize("text", [
+    "The 2026 report of the AI taskforce sets out the report's vision for 2030.",  # the report is named first
+    "The IA360 plan's milestone is the end of 2026.",
+    "The 2026 report of the AI taskforce sets out the report’s vision for 2030.",
+    "The agreement was signed on 17 December 2026; research began on this date.",  # the text gives the date
+    "The government's report sets out a vision.",
+    "It was set up on that date in the act.",
+])
+def test_a_text_that_names_what_it_refers_to(text):
+    assert "reference outside the text" not in classes(data(summary=text))
+
+
+def test_check_log_may_refer_to_its_own_date():
+    d = data(check={"log": [{"date": AS_OF, "text": "Read the page as it stood on this date."}]})
+    assert "reference outside the text" not in classes(d)
