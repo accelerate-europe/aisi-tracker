@@ -8938,9 +8938,19 @@
           },
           {
             "code": "research",
-            "bodies": [],
-            "searched": "The Information System Authority's AI pages, whose AI risk analysis of March 2024 was a one-off commissioned study, which names no body under the tracker's rules; the Academy of Security Sciences' secure-AI initiative, for which no government text assigning the task was found; the AI action plan 2024 to 2026; searches for national AI risk research.",
-            "source_ids": []
+            "bodies": [
+              {
+                "id": "bodies-8be146a5782748bbb6163aea350cc22f",
+                "name": "Riigi Infosüsteemi Amet",
+                "name_en": "Information System Authority",
+                "short": "RIA",
+                "basis": "activity"
+              }
+            ],
+            "searched": "The Academy of Security Sciences' secure-AI initiative, for which no government text assigning the task was found; the AI action plan 2024 to 2026; searches for national AI risk research.",
+            "source_ids": [
+              "ee-ria-ai-risk-analysis-2024"
+            ]
           },
           {
             "code": "standards_guidance",
@@ -9030,7 +9040,7 @@
             "code": "sandbox",
             "bodies": [],
             "note": "The ministry describes an AI test environment where new AI systems, including high-risk ones, can be tested before wider use or placing on the market; testing in real conditions under the competent authorities' supervision is planned from the second half of 2026.",
-            "searched": "The ministry's AI test environment pages; the Digital Society Programme 2027 to 2030; the AI action plan 2024 to 2026; searches for a national AI regulatory sandbox.",
+            "searched": "The ministry's AI test environment pages, for which no national text setting up a regulatory sandbox and no supervising regulator were found; the Digital Society Programme 2027 to 2030; the AI action plan 2024 to 2026; searches for a national AI regulatory sandbox.",
             "source_ids": [
               "ee-jdm-ai-test-environment"
             ]
@@ -160620,6 +160630,29 @@
               "bodies",
               {
                 "id": "bodies-33deb19b69364fa59c0765a5b42df31f"
+              },
+              "name"
+            ]
+          ]
+        },
+        {
+          "text": "Et toetada Eesti ettevõtete ja asutuste arenguplaane, pani Cybernetica AS RIA tellimusel kokku analüüsi AI tehnoloogia riskidest ja nende leevendamise võimalustest,",
+          "gloss": "To support the development plans of Estonian companies and institutions, Cybernetica AS compiled, commissioned by RIA, an analysis of the risks of AI technology and the options for mitigating them,",
+          "accessed": "2026-12-17",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-8be146a5782748bbb6163aea350cc22f"
               },
               "name"
             ]
