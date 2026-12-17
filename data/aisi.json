@@ -36836,7 +36836,7 @@
             "what": "national information systems security agency",
             "relation": "member",
             "cyber_agency": true,
-            "how": "Is first among the national evaluation and security bodies the institute federates without a new legal structure.",
+            "how": "Is among the foremost national evaluation and security bodies the institute federates without a new legal structure.",
             "source_ids": [
               "fr-dge",
               "fr-anssi-agence"
@@ -36849,7 +36849,7 @@
             "acronym": "LNE",
             "what": "national metrology and testing laboratory",
             "relation": "member",
-            "how": "Is one of the national evaluation and security bodies the institute federates without a new legal structure.",
+            "how": "Is among the foremost national evaluation and security bodies the institute federates without a new legal structure.",
             "source_ids": [
               "fr-dge"
             ]
@@ -36861,7 +36861,7 @@
             "acronym": "Inria",
             "what": "public digital science research institute",
             "relation": "member",
-            "how": "Is one of the national evaluation and security bodies the institute federates without a new legal structure.",
+            "how": "Is among the foremost national evaluation and security bodies the institute federates without a new legal structure.",
             "source_ids": [
               "fr-dge",
               "j7-fr-inria-about"
@@ -36874,7 +36874,7 @@
             "acronym": "PEReN",
             "what": "digital regulation expertise centre",
             "relation": "member",
-            "how": "Is one of the national evaluation and security bodies the institute federates without a new legal structure.",
+            "how": "Is among the foremost national evaluation and security bodies the institute federates without a new legal structure.",
             "source_ids": [
               "fr-dge"
             ]
@@ -38690,6 +38690,16 @@
               "no-ki-about",
               "no-prop1s-2026-27-dfd",
               "j7-no-datatilsynet-en"
+            ]
+          }
+        ],
+        "groups": [
+          {
+            "id": "npg-no-sandbox",
+            "how": "Are jointly tasked with KI Norge to establish and run Norway's regulatory AI sandbox.",
+            "entry_ids": [
+              "np-no-nkom",
+              "np-no-datatilsynet"
             ]
           }
         ],
@@ -40784,7 +40794,7 @@
             "name": "Model Evaluation and Threat Research",
             "what": "non-profit AI risk research organisation",
             "relation": "works_with",
-            "how": "Is named among the institute’s partners whose agreements enable evaluations of the latest AI capabilities.",
+            "how": "Is named among the third parties whose partnerships with the institute enable evaluations of the latest AI capabilities.",
             "source_ids": [
               "us-nist-march-slides",
               "us-metr-about",
@@ -40797,7 +40807,7 @@
             "name": "RAND",
             "what": "non-profit policy research organisation",
             "relation": "works_with",
-            "how": "Is named among the institute’s partners whose agreements enable evaluations of the latest AI capabilities.",
+            "how": "Is named among the third parties whose partnerships with the institute enable evaluations of the latest AI capabilities.",
             "source_ids": [
               "us-nist-march-slides",
               "us-rand-about-fallback"
@@ -40809,7 +40819,7 @@
             "name": "SecureBio",
             "what": "biosecurity research organisation",
             "relation": "works_with",
-            "how": "Is named among the institute’s partners whose agreements enable evaluations of the latest AI capabilities.",
+            "how": "Is named among the third parties whose partnerships with the institute enable evaluations of the latest AI capabilities.",
             "source_ids": [
               "us-nist-march-slides",
               "us-securebio-about"
@@ -40821,7 +40831,7 @@
             "name": "Carnegie Mellon University",
             "what": "university conducting research",
             "relation": "works_with",
-            "how": "Is named among the institute’s partners whose agreements enable evaluations of the latest AI capabilities.",
+            "how": "Is named among the third parties whose partnerships with the institute enable evaluations of the latest AI capabilities.",
             "source_ids": [
               "us-nist-march-slides",
               "us-cmu-about"
@@ -40833,7 +40843,7 @@
             "name": "University of Illinois",
             "what": "public research university",
             "relation": "works_with",
-            "how": "Is named among the institute’s partners whose agreements enable evaluations of the latest AI capabilities.",
+            "how": "Is named among the third parties whose partnerships with the institute enable evaluations of the latest AI capabilities.",
             "source_ids": [
               "us-nist-march-slides",
               "us-illinois-about"
@@ -40844,7 +40854,7 @@
             "name": "Center for Strategic and International Studies",
             "what": "non-profit policy research organisation",
             "relation": "works_with",
-            "how": "Is named among the institute’s partners whose agreements enable evaluations of the latest AI capabilities.",
+            "how": "Is named among the third parties whose partnerships with the institute enable evaluations of the latest AI capabilities.",
             "source_ids": [
               "us-nist-march-slides",
               "us-csis-about"
@@ -40888,7 +40898,7 @@
           },
           {
             "id": "npg-us-evaluation-agreements",
-            "how": "Are named among the institute’s partners whose agreements enable evaluations of the latest AI capabilities.",
+            "how": "Are named among the third parties whose partnerships with the institute enable evaluations of the latest AI capabilities.",
             "entry_ids": [
               "np-us-metr",
               "np-us-rand",
@@ -48191,6 +48201,30 @@
               "national_partners",
               "entries",
               {
+                "id": "np-fr-anssi"
+              },
+              "relation"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "national_partners",
+              "entries",
+              {
+                "id": "np-fr-anssi"
+              },
+              "how"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "national_partners",
+              "entries",
+              {
                 "id": "np-fr-lne"
               },
               "relation"
@@ -48290,7 +48324,7 @@
           "accessed": "2026-10-19"
         },
         {
-          "text": "Cet institut a pour mission de fédérer, sans création de nouvelle structure juridique, les acteurs nationaux de l’évaluation et de la sécurité, au premier rang desquels l’Agence nationale de la sécurité des systèmes d'information (ANSSI)",
+          "text": "au premier rang desquels l’Agence nationale de la sécurité des systèmes d'information (ANSSI), l’Institut national de recherche en sciences et technologies du numérique (Inria), le Laboratoire National de Métrologie et d’Essais (LNE) et le Pôle d’expertise de la régulation numérique (PEReN).",
           "supports": [
             [
               "institutes",
@@ -48327,14 +48361,7 @@
                 "id": "np-fr-anssi"
               },
               "how"
-            ]
-          ],
-          "gloss": "This institute's mission is to bring together, without creating a new legal structure, the national evaluation and security bodies, foremost among them the National Cybersecurity Agency of France (ANSSI)",
-          "accessed": "2026-10-19"
-        },
-        {
-          "text": "l’Institut national de recherche en sciences et technologies du numérique (Inria), le Laboratoire National de Métrologie et d’Essais (LNE) et le Pôle d’expertise de la régulation numérique (PEReN).",
-          "supports": [
+            ],
             [
               "institutes",
               {
@@ -48444,7 +48471,7 @@
               "how"
             ]
           ],
-          "gloss": "the National Institute for Research in Digital Science and Technology (Inria), the National Metrology and Testing Laboratory (LNE) and the Digital Regulation Expertise Centre (PEReN).",
+          "gloss": "foremost among them the National Cybersecurity Agency of France (ANSSI), the National Institute for Research in Digital Science and Technology (Inria), the National Metrology and Testing Laboratory (LNE) and the Digital Regulation Expertise Centre (PEReN).",
           "accessed": "2026-10-19"
         },
         {
