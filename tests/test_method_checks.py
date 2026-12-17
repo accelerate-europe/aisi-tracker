@@ -105,6 +105,15 @@ def test_short_names_are_unique_and_never_a_bare_generic_acronym(dataset):
     assert any("is also used by" in e for e in check_method_rules(d))
 
 
+def test_a_body_not_yet_named_has_its_recorded_name_as_its_short_form(dataset):
+    d = strict_dataset(dataset)
+    d["institutes"][0]["name"] = "Synthetic AI Institute (planned)"
+    d["institutes"][0]["short_name"] = "Synthetic AISI"
+    assert any("should be the recorded name" in e for e in check_method_rules(d))
+    d["institutes"][0]["short_name"] = "Synthetic AI Institute (planned)"
+    assert not [e for e in check_method_rules(d) if "short_name" in e]
+
+
 def test_non_latin_body_names_need_an_english_name(dataset):
     d = strict_dataset(dataset)
     body = d["jurisdictions"][0]["related_bodies"][0]

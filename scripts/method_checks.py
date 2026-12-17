@@ -186,10 +186,12 @@ NO_COPY_NOTE = re.compile(
 
 
 GENERIC_SHORT_FORMS = {"AISI", "AISIS", "ASI"}
+# A recorded name that ends in its status is a body not yet named (Naming principle, owner, 17 Dec 2026).
+UNNAMED = re.compile(r"\s\((?:planned|proposed|exploring|announced)\)$", re.IGNORECASE)
 
 
 def check_naming(d: dict) -> list[str]:
-    """One recorded short form per institute: unique, and never a bare generic acronym."""
+    """One recorded short form per institute: unique, never a bare generic acronym, and the recorded name itself while the body is not yet named."""
     errors, seen = [], {}
     for institute in d["institutes"]:
         short = institute.get("short_name", "").strip()
@@ -200,6 +202,11 @@ def check_naming(d: dict) -> list[str]:
             errors.append(
                 f"{institute['id']}: short_name {short!r} is a bare generic acronym; "
                 "add the country or use the body's own acronym"
+            )
+        if UNNAMED.search(institute["name"]) and short != institute["name"]:
+            errors.append(
+                f"{institute['id']}: short_name {short!r} should be the recorded name {institute['name']!r}, "
+                "as the body is not yet named"
             )
         if short.casefold() in seen:
             errors.append(
