@@ -47,7 +47,7 @@ def build_stamp(version: str) -> str:
 STATE_PAGE = "state/{code}.html"
 # Whether the state pages have a public entry point (owner, 14 Dec 2026: unlisted in 1.6.0). False: they are built and
 # live at their addresses, each marked noindex, but the main page, the sitemap, the downloads and the API do not name them.
-STATE_PAGES_LISTED = False
+STATE_PAGES_LISTED = True
 
 
 def state_pages_listed() -> bool:
