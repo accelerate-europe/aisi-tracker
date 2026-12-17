@@ -12950,22 +12950,14 @@
           },
           {
             "code": "risk_monitoring",
-            "bodies": [
-              {
-                "id": "bodies-74064b326fd74057a95b3974b4ba7781",
-                "body_id": "related_bodies-dfe423ca3f655331836f4c5ef5c43a20",
-                "name": "Artificial Intelligence Centre (MIC)",
-                "basis": "mandate"
-              }
-            ],
-            "source_ids": [
-              "lv-likumi-ai-centre"
-            ]
+            "bodies": [],
+            "searched": "The AI Centre Law, which tasks the AI Centre with identifying security risks of AI solutions in the public and private sectors but sets no monitoring or reporting series; searches for national AI capability or risk monitoring, of which none was found.",
+            "source_ids": []
           },
           {
             "code": "foresight",
             "bodies": [],
-            "searched": "The AI Centre Law; searches for national AI forecasts, scenarios or early-warning indicators, of which no task or series by a national body was found.",
+            "searched": "The AI Centre Law; searches for national AI forecasts, scenarios or early-warning indicators, of which none was found.",
             "source_ids": []
           },
           {
@@ -12997,12 +12989,44 @@
                 "name": "Latvijas Banka",
                 "name_en": "Bank of Latvia",
                 "basis": "mandate"
+              },
+              {
+                "id": "bodies-dd9396c6ff4240958594a80f3b1f015b",
+                "body_id": "related_bodies-0ac057d6004e5ebba0c33e2542dab524",
+                "name": "Patērētāju tiesību aizsardzības centrs (PTAC)",
+                "name_en": "Consumer Rights Protection Centre (PTAC)",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-86d7df86564e4559a52b69e1b78174e7",
+                "name": "Veselības inspekcija",
+                "name_en": "Health Inspectorate",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-6be9782664e1401f948da2dfc58363e2",
+                "name": "Izglītības kvalitātes valsts dienests",
+                "name_en": "State Service of Education Quality",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-725a882475444d0b9abbd59f035ac6ed",
+                "name": "Valsts drošības dienests",
+                "name_en": "State Security Service",
+                "basis": "mandate"
+              },
+              {
+                "id": "bodies-734e8b0c36ff472e944b562dc559c8e7",
+                "name": "Satversmes aizsardzības birojs",
+                "name_en": "Constitution Protection Bureau",
+                "basis": "mandate"
               }
             ],
-            "searched": "The Cabinet decision of 25 February 2025, whose further market surveillance authorities, named under enforcement, cover areas set in an information report not quoted here.",
+            "searched": "The ministry's table of market surveillance authorities under the AI Act, whose other authorities are listed for products under section B of AI Act Annex I (civil aviation, vehicles, rail and marine equipment); the Corruption Prevention and Combating Bureau, whose role is set by the election campaign law.",
             "source_ids": [
               "lv-cabinet-ai-authorities-2025",
-              "lv-law-financial-dora-ai-2025"
+              "lv-law-financial-dora-ai-2025",
+              "lv-varam-ai-act-page"
             ]
           },
           {
@@ -67482,41 +67506,6 @@
           ]
         },
         {
-          "text": "2) apzināt ar mākslīgā intelekta risinājumiem saistītos drošības riskus publiskajā un privātajā sektorā un veicināt spēju un pētniecības attīstību šajā jomā;",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "LV"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "risk_monitoring"
-              },
-              "bodies",
-              {
-                "id": "bodies-74064b326fd74057a95b3974b4ba7781"
-              },
-              "name"
-            ]
-          ],
-          "accessed": "2026-12-16",
-          "gloss": "2) to identify security risks linked to artificial intelligence solutions in the public and private sectors and to promote the development of capacity and research in this field;",
-          "anchors": [
-            {
-              "text": "4. pants. Centra uzdevumi (1) Centram ir šādi uzdevumi:",
-              "kind": "heading",
-              "gloss": "Section 4. Tasks of the centre (1) The centre has the following tasks:"
-            },
-            {
-              "text": "nodibinājuma \"Mākslīgā intelekta centrs\" (turpmāk — centrs)",
-              "kind": "definition",
-              "gloss": "the foundation \"Artificial Intelligence Centre\" (the centre)"
-            }
-          ]
-        },
-        {
           "text": "6) sagatavot priekšlikumus par mākslīgā intelekta jomas attīstību Latvijā, tai skaitā par riskiem, kas būtiski ierobežo cilvēktiesības, demokrātisko valsts iekārtu un sabiedrības drošību;",
           "supports": [
             [
@@ -95425,6 +95414,86 @@
                 "id": "bodies-cfa39b74d9184758924f2561fe4a8357"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-dd9396c6ff4240958594a80f3b1f015b"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-86d7df86564e4559a52b69e1b78174e7"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-6be9782664e1401f948da2dfc58363e2"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-725a882475444d0b9abbd59f035ac6ed"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-734e8b0c36ff472e944b562dc559c8e7"
+              },
+              "name"
             ]
           ],
           "accessed": "2026-12-16",
@@ -95636,6 +95705,45 @@
           ],
           "accessed": "2026-12-16",
           "gloss": "the State Service of Education Quality, the Data State Inspectorate, the State Security Service, the Military Intelligence and Security Service and the Constitution Protection Bureau – will carry out AI Act market surveillance in the AI Act market surveillance areas identified in the information report"
+        },
+        {
+          "text": "ciktāl šīs sistēmas izmanto tiesībaizsardzības nolūkos, robežpārvaldības, tiesiskuma, demokrātijas nolūkos, un augsta riska mākslīgā intelekta sistēmām, kas uzskaitītas MI akta III pielikuma 6., 7. un 8. punktā,",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_enforcement"
+              },
+              "bodies",
+              {
+                "id": "bodies-f1569d3a027847d18e385e1a6b3197b4"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-f02f5686b3ce4ae887336443daef149d"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "in so far as these systems are used for law enforcement, border management, justice or democratic purposes, and for the high-risk AI systems listed in points 6, 7 and 8 of Annex III of the AI Act,"
         }
       ],
       "origin": "LV",
@@ -161305,6 +161413,128 @@
           ],
           "accessed": "2026-12-16",
           "gloss": "it was clarified that the MIDD no longer performs this function, is not to be involved in applying the AI Act and has no legal basis to carry out the duties of a market surveillance authority."
+        },
+        {
+          "text": "2. Kritiskā infrastruktūra SAB, VDD Satversmes aizsardzība birojs(SAB),un Valsts drošības dienests(VDD) 3. Izglītība un arodmācības IZM (Izglītības kvalitātes valsts dienests) Izglītības kvalitātes valsts dienests",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-734e8b0c36ff472e944b562dc559c8e7"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-725a882475444d0b9abbd59f035ac6ed"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-6be9782664e1401f948da2dfc58363e2"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "2. Critical infrastructure | SAB, VDD | Constitution Protection Bureau (SAB) and State Security Service (VDD). 3. Education and vocational training | Ministry of Education (State Service of Education Quality) | State Service of Education Quality",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "Atbilstība MI akta III pielikumam Nr. Sfēra Šobrīd iesaistītās nozares vai jomas tirgus uzraudzības iestādes, vai iestāde, kura ir iesaistīta nozares regulēšanā vai uzraudzībā Noteiktā tirgus uzraudzības iestāde MI akta tvērumā",
+              "gloss": "Correspondence with Annex III of the AI Act. No. | Area | Market surveillance authorities of the sector or field currently involved, or the authority involved in regulating or supervising the sector | Designated market surveillance authority within the scope of the AI Act"
+            }
+          ]
+        },
+        {
+          "text": "Daļēji komplektētu mašīnu tirgus uzraudzību veic PTAC Patērētāju tiesību aizsardzības centrs (PTAC)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-dd9396c6ff4240958594a80f3b1f015b"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "Market surveillance of partly completed machinery is carried out by PTAC | Consumer Rights Protection Centre (PTAC)",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "Tirgus uzraudzības iestāžu atbildību sadalījums atbilstoši MI aktam Nr. Sfēra Iesaistītās nozares vai jomas tirgus uzraudzības iestādes (atbilstoši MK noteikumiem, kuros transponētas attiecīgās Eiropas Parlamenta un Padomes direktīvas vai regulas prasības) Noteiktā tirgus uzraudzības iestāde Atbilstība MI akta I pielikuma A iedaļai “Jaunajā tiesiskajā regulējumā balstīto ES saskaņošanas tiesību aktu saraksts”",
+              "gloss": "Allocation of market surveillance authorities' responsibilities under the AI Act. No. | Area | Market surveillance authorities of the sector or field concerned (under the Cabinet regulations transposing the relevant EU directives or regulations) | Designated market surveillance authority. Correspondence with section A of Annex I of the AI Act, 'List of Union harmonisation legislation based on the New Legislative Framework'"
+            }
+          ]
+        },
+        {
+          "text": "VI šajos noteikumos norādītajā kārtībā kā tirgus uzraudzības iestāde veic medicīnisko ierīču tirgus uzraudzību",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "bodies",
+              {
+                "id": "bodies-86d7df86564e4559a52b69e1b78174e7"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-16",
+          "gloss": "the Health Inspectorate, in the manner set out in these regulations, carries out market surveillance of medical devices as the market surveillance authority",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "Tirgus uzraudzības iestāžu atbildību sadalījums atbilstoši MI aktam Nr. Sfēra Iesaistītās nozares vai jomas tirgus uzraudzības iestādes (atbilstoši MK noteikumiem, kuros transponētas attiecīgās Eiropas Parlamenta un Padomes direktīvas vai regulas prasības) Noteiktā tirgus uzraudzības iestāde Atbilstība MI akta I pielikuma A iedaļai “Jaunajā tiesiskajā regulējumā balstīto ES saskaņošanas tiesību aktu saraksts”",
+              "gloss": "Allocation of market surveillance authorities' responsibilities under the AI Act. No. | Area | Market surveillance authorities of the sector or field concerned (under the Cabinet regulations transposing the relevant EU directives or regulations) | Designated market surveillance authority. Correspondence with section A of Annex I of the AI Act, 'List of Union harmonisation legislation based on the New Legislative Framework'"
+            }
+          ]
         }
       ]
     },
