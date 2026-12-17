@@ -9892,6 +9892,12 @@
           },
           {
             "code": "evaluation_methods",
+            "bodies": [],
+            "source_ids": [],
+            "searched": "LIST's EDF STORE project, which explores how AI metrics and benchmarks can be extended, named under research; the national AI strategy, under which the Luxembourg House of Cybersecurity and the research community are to develop evaluation tools, a plan; searches for national AI test methods."
+          },
+          {
+            "code": "research",
             "bodies": [
               {
                 "id": "bodies-129bf8a9c2ff464ba2ddf690c896bb57",
@@ -9903,12 +9909,6 @@
             "source_ids": [
               "lu-ai-strategy-2025"
             ]
-          },
-          {
-            "code": "research",
-            "bodies": [],
-            "source_ids": [],
-            "searched": "The national AI strategy, which describes LIST's HANDS unit and its research topics without assigning a task or naming a piece of work; the University of Luxembourg's explainable AI group; searches for national AI risk research programmes."
           },
           {
             "code": "standards_guidance",
@@ -9961,7 +9961,8 @@
               }
             ],
             "source_ids": [
-              "lu-cgsd-law-2025"
+              "lu-cgsd-law-2025",
+              "lu-bill8476-conseil-etat-avis-2026"
             ]
           },
           {
@@ -9973,7 +9974,7 @@
           {
             "code": "certification",
             "bodies": [],
-            "searched": "Bill 8476; ILNAS's AI pages; LIST's AI sandbox; searches for national AI certification or conformity assessment.",
+            "searched": "Bill 8476; ILNAS's AI pages; LIST's AI sandbox, introduced in February 2024 for companies, AI developers and regulators to carry out independent evaluations of AI algorithms against the AI Act's requirements; searches for national AI certification or conformity assessment.",
             "source_ids": []
           },
           {
@@ -98163,6 +98164,22 @@
                 "id": "related_bodies-dc3fc564a1f55aaab0380fab1e66419f"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-5cfa66ebe5a249b790911da73042da98"
+              },
+              "name"
             ]
           ],
           "gloss": "since the law of 19 December 2025 creating the Commissariat du Gouvernement à la souveraineté des données, the Commissariat du gouvernement à la protection des données auprès de l’État has been renamed Commissariat du Gouvernement à la souveraineté des données",
@@ -160412,7 +160429,7 @@
               "function_coverage",
               "cells",
               {
-                "code": "evaluation_methods"
+                "code": "research"
               },
               "bodies",
               {
