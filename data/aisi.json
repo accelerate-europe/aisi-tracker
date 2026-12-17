@@ -36866,7 +36866,7 @@
             "what": "national information systems security agency",
             "relation": "member",
             "cyber_agency": true,
-            "how": "Is among the foremost national evaluation and security bodies the institute federates without a new legal structure.",
+            "how": "Is among the foremost national evaluation and security bodies the institute brings together without a new legal structure.",
             "source_ids": [
               "fr-dge",
               "fr-anssi-agence"
@@ -36879,7 +36879,7 @@
             "acronym": "LNE",
             "what": "national metrology and testing laboratory",
             "relation": "member",
-            "how": "Is among the foremost national evaluation and security bodies the institute federates without a new legal structure.",
+            "how": "Is among the foremost national evaluation and security bodies the institute brings together without a new legal structure.",
             "source_ids": [
               "fr-dge"
             ]
@@ -36891,7 +36891,7 @@
             "acronym": "Inria",
             "what": "public digital science research institute",
             "relation": "member",
-            "how": "Is among the foremost national evaluation and security bodies the institute federates without a new legal structure.",
+            "how": "Is among the foremost national evaluation and security bodies the institute brings together without a new legal structure.",
             "source_ids": [
               "fr-dge",
               "j7-fr-inria-about"
@@ -36904,7 +36904,7 @@
             "acronym": "PEReN",
             "what": "digital regulation expertise centre",
             "relation": "member",
-            "how": "Is among the foremost national evaluation and security bodies the institute federates without a new legal structure.",
+            "how": "Is among the foremost national evaluation and security bodies the institute brings together without a new legal structure.",
             "source_ids": [
               "fr-dge"
             ]
@@ -36925,7 +36925,7 @@
         "groups": [
           {
             "id": "npg-fr-members",
-            "how": "Are foremost among the national evaluation and security bodies the institute federates without a new legal structure.",
+            "how": "Are foremost among the national evaluation and security bodies the institute brings together without a new legal structure.",
             "entry_ids": [
               "np-fr-anssi",
               "np-fr-lne",
@@ -37876,7 +37876,7 @@
       "id": "es-isia",
       "name": "AI Security Institute (planned)",
       "name_local": "Instituto de Seguridad de la Inteligencia Artificial",
-      "short_name": "Spain AISI",
+      "short_name": "AI Security Institute (planned)",
       "jurisdiction_id": "ES",
       "host": "Spanish Agency for the Supervision of Artificial Intelligence (AESIA)",
       "legal_form": "unit_in_existing_body",
