@@ -407,7 +407,7 @@ def test_function_claims_keep_status_parts_and_generated_order():
 
     source = (Path(__file__).resolve().parents[1] / 'site/index.html').read_text()
     copy = next(line for line in source.splitlines() if line.startswith('  var FN_WORDS = ')) + "\n" + source[source.index('      var FN_COPY ='):source.index('      var names =', source.index('      var FN_COPY ='))]
-    renderer = source[source.index('  function fnSince('):source.index('  // Testing and access, one home')]
+    renderer = source[source.index('  var FOLD_MIN ='):source.index('  function shownAndHidden(')] + source[source.index('  function fnSince('):source.index('  // Testing and access, one home')]
     renderer += source[source.index('      function appendClaims('):source.index('      function build()', source.index('      function appendClaims('))]
     dates = source[source.index('  var MON ='):source.index('  // A date inside running text')]
     script = """

@@ -354,12 +354,15 @@ def test_a_section_link_reads_as_its_heading(built_state):
 
 
 @pytest.mark.parametrize("extra, fault", [('<details><summary>Quote</summary></details>', None), ('<details><summary>Quotation</summary></details>', "fold label 'Quotation'"),
+                                          ('<details><summary>2 more sources on record</summary></details>', None),
+                                          ('<details><summary>1 more source on record</summary></details>', "hides one record"),
+                                          ('<details><summary>Earlier and other funding records (1)</summary></details>', "hides one record"),
                                           ('<time datetime="2026-08-31">31 Aug 2026</time>', None), ('<time datetime="2026-08-31">Aug 2026</time>', "date 'Aug 2026'"),
                                           ('<time datetime="2026-08">Aug 2026</time>', None), ('<time datetime="2026">31 Aug 2026</time>', "date '31 Aug 2026'")])
 def test_folds_and_dates_keep_one_form(built_state, extra, fault):
     dist, data, path = built_state
     path.write_text(path.read_text(encoding="utf-8").replace("</main>", extra + "</main>", 1), encoding="utf-8")
-    found = [e for e in check_page.check_state_pages(dist, data) if "fold label" in e or "does not give its datetime" in e]
+    found = [e for e in check_page.check_state_pages(dist, data) if "fold label" in e or "hides one record" in e or "does not give its datetime" in e]
     assert (found == []) if fault is None else any(fault in e for e in found)
 
 

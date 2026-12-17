@@ -130,7 +130,7 @@ def test_first_five_survive_a_gap_and_empty_and_unknown_language():
 
 def test_shared_fold_counts_expands_focuses_and_collapses():
     source = (ROOT / "site/index.html").read_text()
-    helper = source[source.index("  function updateFold("):source.index("  function instituteFields(")]
+    helper = source[source.index("  var FOLD_MIN ="):source.index("  function shownAndHidden(")] + source[source.index("  function updateFold("):source.index("  function instituteFields(")]
     script = r'''
 const assert=require('node:assert/strict');
 let focused=null, click=null, scrolled=false;

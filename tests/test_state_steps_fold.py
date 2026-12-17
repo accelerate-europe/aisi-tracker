@@ -16,7 +16,8 @@ const STEP_LABEL = {}, NAMED_LABEL = {}, STATE_WORDS = { next: "Next", earlierSt
 
 def render(count: int, next_step: bool = False):
     page = PAGE.read_text()
-    source = page[page.index("  var STEPS_OPEN ="):page.index("  // Place in the EU framework")]
+    source = page[page.index("  var FOLD_MIN ="):page.index("  function shownAndHidden(")]
+    source += page[page.index("  var STEPS_OPEN ="):page.index("  // Place in the EU framework")]
     steps = [{"id": f"s{n}", "date": f"20{10 + n}", "text": f"Step {n}.", "cited": []} for n in range(count)]
     nxt = {"id": "next", "date": "2030", "text": "Next.", "cited": []} if next_step else None
     script = STUBS + source + f"""
@@ -37,5 +38,10 @@ def test_above_eight_the_latest_eight_open_and_the_earlier_fold_above():
 
 
 def test_the_dated_next_step_counts_and_stays_open_last():
-    got = render(8, next_step=True)
-    assert got["fold"] == "Show earlier steps (1)" and got["open"][-1] == "next" and len(got["open"]) == 8
+    got = render(9, next_step=True)
+    assert got["fold"] == "Show earlier steps (2)" and got["open"][-1] == "next" and len(got["open"]) == 8
+
+
+def test_one_step_over_the_limit_shows_instead_of_folding():
+    """A fold hides two records or more, never one (owner, 17 Dec 2026)."""
+    assert render(8, next_step=True) == {"open": [f"s{n}" for n in range(8)] + ["next"]}

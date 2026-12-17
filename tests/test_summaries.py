@@ -279,7 +279,7 @@ def how_checked_tree(record, *, show_how=True):
     from page_helpers import currency_helpers
 
     source = (ROOT / "site/index.html").read_text()
-    helpers = source[source.index("  var HOW_WORDS ="):source.index("  // Status definitions, short:")]
+    helpers = source[source.index("  var HOW_WORDS ="):source.index("  // Status definitions, short:")] + source[source.index("  var FOLD_MIN ="):source.index("  function shownAndHidden(")]
     helpers += source[source.index("  var SEARCHED ="):source.index("  // Each card field has a fixed track")]
     helpers += source[source.index("  function sourceFooter("):source.index("  // The repository's correction issue form")]
     helpers += currency_helpers(source)

@@ -6689,6 +6689,67 @@ def check_column_edges(browser, base_url: str, data: dict) -> list[str]:
     return errors
 
 
+FOLD_GAPS_JS = """() => {
+  // Two fold toggles one after the other in one column, with no text between them, are --fold-in or --fold-group apart (principle: Rhythm).
+  const probe = document.createElement('div'); document.body.appendChild(probe);
+  const token = name => { probe.style.marginTop = `var(${name})`; return parseFloat(getComputedStyle(probe).marginTop); };
+  const allowed = [token('--fold-in'), token('--fold-group')]; probe.remove();
+  const shown = n => { const r = n.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(n).visibility !== 'hidden'; };
+  const home = n => n.closest('.card, section');
+  const lines = [], walk = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT);
+  for (let n; (n = walk.nextNode());) {
+    if (!n.textContent.trim() || n.parentElement.closest('summary') || n.parentElement.closest('details:not([open])')) continue; /* a closed fold's content can keep boxes it does not show */
+    const range = document.createRange(); range.selectNodeContents(n);
+    for (const r of range.getClientRects()) if (r.height > 0 && r.width > 0) lines.push([home(n.parentElement), r]);
+  }
+  // A toggle's column: the box of the block that holds its fold, so text in another column of the same card is not its business.
+  const column = s => { const box = s.parentElement.parentElement.getBoundingClientRect(); return [box.left, box.right]; };
+  const inColumn = (h, [l, r], box) => box[0] === h && box[1].right > l + 1 && box[1].left < r - 1;
+  const toggles = [...document.querySelectorAll('main details:is(.more, .srcs, .quote) > summary')]
+    .filter(s => shown(s) && !s.parentElement.parentElement.closest('details:not([open])'))
+    .map(s => ({ s, home: home(s), col: column(s), r: s.getBoundingClientRect() }))
+    .filter(t => !lines.some(box => inColumn(t.home, t.col, box) && box[1].top < t.r.bottom - 1 && box[1].bottom > t.r.top + 1)) /* a toggle that ends a line of text follows that line's spacing */
+    .sort((a, b) => a.r.top - b.r.top);
+  // Toggles side by side (a toggle row) are one line: its left is its first toggle's, its bottom its lowest.
+  const sameCol = (a, b) => Math.abs(a[0] - b[0]) <= 1 && Math.abs(a[1] - b[1]) <= 1;
+  const rows = [];
+  for (const t of toggles) {
+    const row = rows.find(x => x.home === t.home && sameCol(x.col, t.col) && Math.abs(x.top - t.r.top) <= 2);
+    if (!row) rows.push({ home: t.home, col: t.col, top: t.r.top, bottom: t.r.bottom, left: t.r.left, s: t.s });
+    else { row.bottom = Math.max(row.bottom, t.r.bottom); if (t.r.left < row.left) Object.assign(row, { left: t.r.left, s: t.s }); }
+  }
+  const out = [];
+  for (const [k, b] of rows.entries()) {
+    const a = rows.slice(0, k).reverse().find(x => x.home === b.home && sameCol(x.col, b.col)); /* the row above it in its own column */
+    if (a && Math.abs(a.left - b.left) > 2) continue; /* an indented toggle belongs to the line above it, not to the fold row */
+    if (!a || b.top <= a.bottom) continue;
+    if (lines.some(box => inColumn(b.home, b.col, box) && box[1].top >= a.bottom - 1 && box[1].bottom <= b.top + 1)) continue;
+    const gap = b.top - a.bottom;
+    if (!allowed.some(v => Math.abs(gap - v) <= 1.5))
+      out.push(`#${b.home?.id || '?'}: ${JSON.stringify(a.s.textContent.trim().slice(0, 40))} to ${JSON.stringify(b.s.textContent.trim().slice(0, 40))}: ${Math.round(gap)}px, not --fold-in ${allowed[0]}px or --fold-group ${allowed[1]}px`);
+  }
+  return out;
+}"""
+
+
+def check_fold_gaps(browser, base_url: str, data: dict) -> list[str]:
+    """Principle Rhythm (owner, 17 Dec 2026): consecutive fold toggles sit --fold-in apart inside a group and --fold-group
+    apart across groups, on the main page and state pages, at 390 and 1440px, folds closed and open; a component's own
+    margin that adds to a container's gap shows here as a sum of the two."""
+    errors: list[str] = []
+    for width in (390, 1440):
+        page = browser.new_page(viewport={"width": width, "height": 900})
+        for path in ("index.html", *(state_page(record_id) for record_id in (*STATE_SAMPLE, "FR", "IT", "NL", "US"))):
+            page.goto(urljoin(base_url, path), wait_until="load")
+            for state in ("closed", "open"):
+                if state == "open":
+                    page.locator("main details").evaluate_all("nodes => nodes.forEach(n => n.open = true)")
+                page.evaluate("async () => { await document.fonts.ready; await new Promise(requestAnimationFrame); }")
+                errors.extend(f"fold gaps: {path} at {width}px, folds {state}: {e}" for e in page.evaluate(FOLD_GAPS_JS)[:5])
+        page.close()
+    return errors
+
+
 def check_state_reading_width(browser, base_url: str, data: dict) -> list[str]:
     """Principle Width system, on the state pages: every text container ends at one right edge at 1440 and 1000px, folds open."""
     errors: list[str] = []
@@ -14845,6 +14906,7 @@ def browser_jobs(dist: Path, data: dict, screenshots: Path | None) -> list[tuple
         ("interactions", check_anchor_aliases, ()),
         ("interactions", check_state_palette, (data,)),
         ("interactions", check_state_reading_width, (data,)),
+        ("interactions", check_fold_gaps, (data,)),
         ("interactions", check_column_edges, (data,)),
         ("interactions", check_format_edges, (data,)),
         ("interactions", check_card_grid_edges, (data,)),
@@ -15970,6 +16032,8 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         for summary in soup.select("main summary"):
             if not STATE_FOLD_LABELS.fullmatch(said := " ".join(summary.get_text().split())):
                 problem(f"fold label {said!r} is not one of the page's forms")
+            elif re.fullmatch(r"1 \D.*|.*\(1\)", said):
+                problem(f"fold {said!r} hides one record; a counted fold hides two or more (owner, 17 Dec 2026)")
         for stamp_node in soup.select("main time[datetime]"):
             stamp, said = stamp_node["datetime"], " ".join(stamp_node.get_text().split())
             if not DATE_FORMS.get(len(stamp), re.compile("(?!)")).fullmatch(said):
