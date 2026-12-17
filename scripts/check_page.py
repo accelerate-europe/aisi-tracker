@@ -5267,11 +5267,12 @@ def check_card_grid(page) -> list[str]:
     """Cards retain their reading order, fields and non-overlapping rows."""
     return page.evaluate(
         """() => {
-      // Three card shapes; structurally absent fields are omitted. Each field owns a fixed track so shapes stay aligned.
+      // Four card shapes; structurally absent fields are omitted. Each field owns a fixed track so shapes stay aligned.
       const SHAPES = {
         established: ['2', '3', '4', '8', '9', '10', '11'],  // Head, Reports to and Partners are optional here: check_leadership_rows holds them to the data
         record: ['2', '3', '4', '8', '9', '10'],
         none: ['3', '8'],
+        status: ['3'],  // a state with a status but no institute: its summary is the status line, so no Finding (answer 75)
       };
       const OPTIONAL = ['5', '6', '7', '12', '13'];
       const errors = [];
@@ -5289,7 +5290,8 @@ def check_card_grid(page) -> list[str]:
             const tracks = fieldRows.map(n => n.dataset.track);
             if (fieldRows.some(n => !n.querySelector('.k')?.textContent.trim())) errors.push(`card field label missing or empty: ${card.id}`);
             if (fieldRows.some(n => n.querySelector('.k')?.textContent.trim() && !n.querySelector('.v')?.textContent.trim())) errors.push(`card label without a value: ${card.id}`);
-            const shape = tracks[0] !== '2' ? 'none' : (card.querySelector('.top .sw.st-established') || card.closest('.statusgroup[data-status="established"]') || (card.closest('.eu-level') && card.querySelector(':scope > .top > .vh')?.textContent === ', Established')) ? 'established' : 'record';  // the EU entry says its status in its accessible name only
+            const statusOnly = /^(Exploring|Planned|Proposed) /.test(card.querySelector(':scope > .row[data-track="3"] > .v')?.textContent.trim() || '');
+            const shape = tracks[0] !== '2' ? (statusOnly ? 'status' : 'none') : (card.querySelector('.top .sw.st-established') || card.closest('.statusgroup[data-status="established"]') || (card.closest('.eu-level') && card.querySelector(':scope > .top > .vh')?.textContent === ', Established')) ? 'established' : 'record';  // the EU entry says its status in its accessible name only
             if (JSON.stringify(tracks.filter(track => !OPTIONAL.includes(track))) !== JSON.stringify(SHAPES[shape])) errors.push(`missing or misplaced card fields: ${card.id} (${tracks.join(', ')})`);
             if (shape === 'none') {
               const finding = fieldRows[1]?.querySelector('.v');
@@ -6268,7 +6270,9 @@ PIN_NTH_JS = r"""async ([head, n]) => {
   const box = document.querySelectorAll(head)[n].parentElement;
   scrollBy(0, box.getBoundingClientRect().top); await settle();
   const row = document.querySelector('.group-nav.stuck'); if (!row) return;
-  scrollBy(0, box.getBoundingClientRect().top - row.getBoundingClientRect().bottom + 120); await settle();
+  // 120px into the card, or half its room below the head where the card is shorter (a status-only card), so the head stays pinned.
+  const into = Math.min(120, (box.getBoundingClientRect().height - document.querySelectorAll(head)[n].getBoundingClientRect().height) / 2);
+  scrollBy(0, box.getBoundingClientRect().top - row.getBoundingClientRect().bottom + into); await settle();
 }"""
 
 
