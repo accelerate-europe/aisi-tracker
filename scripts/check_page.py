@@ -10722,8 +10722,10 @@ def check_fold_forms(page) -> list[str]:
         if (!v.getClientRects().length || !shown({ ...Object.fromEntries(['display', 'visibility', 'opacity', 'width', 'height', 'backgroundImage'].map(k => [k, vs[k]])), content: '""' })) err(`region ${h.dataset.region}: no fold mark`);
         else if (look(vs) !== (open ? openLook : closed) || !still(vs)) err(`region ${h.dataset.region}: its mark differs from the fold mark`);
       }
-      // Counts never in parentheses in a fold's label.
+      // Counts never in parentheses in a fold's label, except a fold of records, "Show earlier ... (n)" (owner, 16 Dec 2026, item 60).
       for (const n of document.querySelectorAll('summary, .list-more, .region-head')) {
+        const records = n.matches('#developments-more, #publications-more, :is(.fn-earlier, .steps-earlier, .outputs-earlier) > summary');
+        if (records && /^Show earlier(?: [a-z]+)? \\(\\d+\\)$/.test(n.textContent.trim())) continue;
         if (/\\(\\d+\\)/.test(n.textContent)) err(`fold label ${JSON.stringify(n.textContent.trim().slice(0, 60))} has a count in parentheses`);
       }
       const all = document.querySelector('#world-count .linkbtn');
