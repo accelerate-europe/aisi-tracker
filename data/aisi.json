@@ -13289,8 +13289,7 @@
         "cy-r6-presidency-strategy-consultation",
         "cy-r6-ai-act-bill-consultation",
         "fr-elysee-paris-call-2026",
-        "cy-strategy-adopted-2026",
-        "cy-commissioner-msa-page"
+        "cy-strategy-adopted-2026"
       ],
       "region": {
         "id": "142",
@@ -13472,17 +13471,11 @@
                 "body_id": "related_bodies-1c98c0ca4a4a5b12838d9260989c588b",
                 "name": "Commissioner for Personal Data Protection",
                 "basis": "mandate"
-              },
-              {
-                "id": "bodies-4598df07c3f046a3b0689e4f71ae0c37",
-                "body_id": "related_bodies-44979f109a605db6a0580c59b50e66e1",
-                "name": "Commissioner of Electronic Communications",
-                "basis": "mandate"
               }
             ],
+            "searched": "The Commissioner of Communications, whose designation as market surveillance authority gives no high-risk scope and whose own page says only that it will oversee the AI Act especially for high-risk systems; the 2026 bill implementing the AI Act, not adopted.",
             "source_ids": [
-              "cy-dmrid-authority-designation-2025",
-              "cy-commissioner-msa-page"
+              "cy-dmrid-authority-designation-2025"
             ]
           },
           {
@@ -112295,18 +112288,6 @@
             [
               "jurisdictions",
               {
-                "id": "CY"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "sandbox"
-              },
-              "note"
-            ],
-            [
-              "jurisdictions",
-              {
                 "id": "SK"
               },
               "function_coverage",
@@ -112332,6 +112313,18 @@
               "jurisdictions",
               {
                 "id": "PT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "sandbox"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CY"
               },
               "function_coverage",
               "cells",
@@ -160980,47 +160973,6 @@
         "retrieved": "2026-12-16T22:47:15Z",
         "sha256": "0d1eac7a582baae0c21c32116fc751d6bae7d81d03abb5a7cf6da2f019ff8678",
         "text_sha256": "1196a8a415172a5410d73651c35f195185be412d54ff8d2597a18b529894ae51",
-        "text_scheme": 1
-      }
-    },
-    {
-      "id": "cy-commissioner-msa-page",
-      "url": "https://ai.cy/market-surveillance-authority",
-      "title": "Market Surveillance Authority",
-      "title_en": "Market Surveillance Authority",
-      "publisher": "Commissioner of Communications",
-      "type": "primary",
-      "language": "en",
-      "origin": "CY",
-      "accessed": "2026-12-16",
-      "excerpts": [
-        {
-          "text": "Receive and register notifications from various actors (providers, importers, deployers, etc.) concerning risks, non-compliance, incidents, or derogations.",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "CY"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "bodies",
-              {
-                "id": "bodies-4598df07c3f046a3b0689e4f71ae0c37"
-              },
-              "name"
-            ]
-          ],
-          "accessed": "2026-12-16"
-        }
-      ],
-      "snapshot": {
-        "retrieved": "2026-12-16T23:02:59Z",
-        "sha256": "ab7b70ef421a25a6a626212fa016fc296dae4f68267c959d5d23615910104c6f",
-        "text_sha256": "db637d435eefe308b69a4eb1961ab651869d2007a11460fb72f38979a79c95d8",
         "text_scheme": 1
       }
     },
