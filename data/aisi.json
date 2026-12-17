@@ -13321,12 +13321,25 @@
                 "name_en": "Ministry of Smart Administration and Regional Development",
                 "short": "VARAM",
                 "basis": "activity"
+              },
+              {
+                "id": "bodies-23a544c7eca8465aa6f08ec6176474a4",
+                "name": "CERT.LV",
+                "basis": "activity"
+              },
+              {
+                "id": "bodies-b37955c1c55a4db2bd82c6f33ff2bcb6",
+                "name": "Latvijas Banka",
+                "name_en": "Bank of Latvia",
+                "basis": "activity"
               }
             ],
             "source_ids": [
               "lv-likumi-ai-centre",
               "lv-dvi-ai-tools-guidance-2026",
-              "lv-varam-ai-guidelines-2025"
+              "lv-varam-ai-guidelines-2025",
+              "lv-certlv-ai-safe-use-2023",
+              "lv-bank-ai-ict-risk-2026"
             ]
           },
           {
@@ -13451,12 +13464,13 @@
               "lv-cabinet-ai-authorities-2025",
               "lv-varam-ai-act-page",
               "lv-knab-campaign-ai-2026"
-            ]
+            ],
+            "searched": "The Cabinet decision of 25 February 2025, which makes the Consumer Rights Protection Centre the single point of contact for the AI Act, with no support or coordination task towards other authorities; searches for other support to AI regulators."
           },
           {
             "code": "risk_monitoring",
             "bodies": [],
-            "searched": "The AI Centre Law, which tasks the AI Centre with identifying security risks of AI solutions in the public and private sectors but sets no monitoring or reporting series; searches for national AI capability or risk monitoring, of which none was found.",
+            "searched": "The AI Centre Law, which tasks the AI Centre with identifying security risks of AI solutions in the public and private sectors but sets no monitoring or reporting series; Latvijas Banka's page of May 2026 on ICT risk in AI use, under which it follows, with EU bodies, the development of the use of AI models in cybersecurity, with no monitoring of AI capabilities or risks found; searches for national AI capability or risk monitoring, of which none was found.",
             "source_ids": []
           },
           {
@@ -164638,6 +164652,129 @@
         "text_scheme": 1
       },
       "accessed": "2026-12-17"
+    },
+    {
+      "id": "lv-certlv-ai-safe-use-2023",
+      "url": "https://cert.lv/lv/2023/05/maksligais-intelekts-izmanto-to-drosi",
+      "title": "Mākslīgais intelekts – izmanto to droši",
+      "title_en": "Artificial intelligence: use it safely",
+      "publisher": "CERT.LV",
+      "type": "primary",
+      "published": "2023-05-31",
+      "language": "lv",
+      "origin": "LV",
+      "accessed": "2026-12-17",
+      "excerpts": [
+        {
+          "text": "Uzņēmumos un organizācijās jāizstrādā iekšējie noteikumi MI izmantošanai darba vajadzībām. Tā vietā, lai aizliegtu MI izmantošanu, jāveic darbinieku izglītošana, skaidrojot ko, kā un kāpēc darīt vai nedarīt.",
+          "gloss": "Companies and organisations should draw up internal rules for using AI for work. Instead of banning the use of AI, they should train employees, explaining what to do or not do, how and why.",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "Rekomendējamie piesardzības pasākumi:",
+              "gloss": "Recommended precautions:"
+            }
+          ],
+          "accessed": "2026-12-17",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-23a544c7eca8465aa6f08ec6176474a4"
+              },
+              "name"
+            ]
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-17T07:23:17Z",
+        "sha256": "0eab078b81769db15117c09648d57a4fd863d067891182adeb18925102f63d78",
+        "text_sha256": "c87ab0031fd1b5d516596152c63e7ba223bd24faf5d1c7e2a7dabaad81ebb6ee",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "lv-bank-ai-ict-risk-2026",
+      "url": "https://www.bank.lv/darbibas-jomas/uzraudziba/ikt-drosiba-un-kiberriski/ikt-riska-parvaldiba-maksliga-intelekta-risinajumu-izmantosana",
+      "title": "IKT riska pārvaldība mākslīgā intelekta risinājumu izmantošanā",
+      "title_en": "ICT risk management in the use of artificial intelligence solutions",
+      "publisher": "Latvijas Banka",
+      "type": "primary",
+      "published": "2026-05-20",
+      "language": "lv",
+      "origin": "LV",
+      "accessed": "2026-12-17",
+      "excerpts": [
+        {
+          "text": "IKT aizsardzības pasākumiem, kas jāievieš finanšu tirgus dalībniekiem. Prasības IKT riska pārvaldībai MI izmantošanā:",
+          "gloss": "ICT protection measures that financial market participants must put in place. Requirements for ICT risk management in the use of AI:",
+          "accessed": "2026-12-17",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-b37955c1c55a4db2bd82c6f33ff2bcb6"
+              },
+              "name"
+            ]
+          ]
+        },
+        {
+          "text": "Noteikt atļautos MI rīkus un to izmantošanas nosacījumus.",
+          "gloss": "Set which AI tools are allowed and the conditions for using them.",
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "Rekomendācijas IKT riska pārvaldībai mākslīgā intelekta izmantošanā",
+              "gloss": "Recommendations for ICT risk management in the use of artificial intelligence"
+            }
+          ],
+          "accessed": "2026-12-17",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-b37955c1c55a4db2bd82c6f33ff2bcb6"
+              },
+              "name"
+            ]
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-17T07:23:41Z",
+        "sha256": "4869c9110a9472799bec4197fc6d3f9e2e9a8c4c6d4425a6135ddca54c39968d",
+        "text_sha256": "b287de2affd0b04ea8fc3edc9f0563bbedbc571d9a5d8357828ce3d75b90fadd",
+        "text_scheme": 1
+      }
     }
   ],
   "changelog": [
