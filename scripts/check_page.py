@@ -15737,7 +15737,7 @@ def state_page_listing_errors(dist: Path, data: dict, public: bool) -> list[str]
 
 
 # The fold labels a state's page may use, each in one form; a new one is added here, never by a variant spelling.
-STATE_FOLD_LABELS = re.compile(r"Quote|Source statement|Note on this record|\d+ more sources? on record|\d+ more (?:AI Act|other) bod(?:y|ies)"
+STATE_FOLD_LABELS = re.compile(r"Quote|Source statement|Note on this record|\d+ more sources? on record|Other (?:AI Act )?bodies \(\d+\)"
                                r"|\d+ earlier search(?:es)?|Show earlier (?:entries|outputs) \(\d+\)|Earlier and other (?:funding|staff) records \(\d+\)|Show earlier steps \(\d+\)")
 # An amount as the pages write it: a currency sign or code, a number and its unit.
 STATE_AMOUNT = re.compile(r"(?:US\$|S\$|A\$|C\$|CA\$|€|£|¥|₩|(?:EUR|USD|GBP|NOK|SEK|DKK|CHF|JPY|KRW|SGD|CAD|AUD|INR|MYR|KES|PLN|CZK|HUF) ?)\d[\d.,]*(?: ?(?:m|bn|k|million|billion))?")

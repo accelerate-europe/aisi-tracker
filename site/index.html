@@ -2778,7 +2778,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     line.appendChild(typeof value === "string" ? document.createTextNode(prose(value)) : value); box.appendChild(line);
     qualifiers = qualifiers.filter(Boolean).map(pageCurrency);
     if (qualifiers.length) { box.appendChild(document.createTextNode(" ")); var q = el("span", "small qualifiers"); q.appendChild(separated(qualifiers)); box.appendChild(q); }
-    if (qualifiers.length && /[.!?]$/.test(line.textContent.trim())) box.classList.add("after-stop"); /* a value that is a whole sentence ends on its stop, so its qualifiers start a new one */
+    if (qualifiers.length && /[.!?]$/.test(String((typeof value === "string" ? value : value.textContent) || "").trim())) box.classList.add("after-stop"); /* a value that is a whole sentence ends on its stop, so its qualifiers start a new one */
     if (!stacked && qualifiers.length && line.textContent.length <= SHORT_VALUE && q.textContent.length <= SHORT_QUALIFIER) box.classList.add("one-line");
     return box;
   }
