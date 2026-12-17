@@ -4239,6 +4239,9 @@ def expected_news_groups(data: dict) -> list[dict]:
                     break
             sources = citation_fields(event, ["news"]) if "news" in event else expected_event_sources(data, jurisdiction, event)
             clauses.append((jid, event["date"], event["id"], f"timeline:{jid}:{event['id']}", text, event, sources, None))
+    event_lines = {}
+    for clause in clauses:
+        event_lines.setdefault(clause[0], set()).add((clause[2], clause[1]))
     registered = {}
     for claim in data["dataset"].get("shared_claims", []):
         if claim["kind"] != "agreement":
@@ -4256,6 +4259,9 @@ def expected_news_groups(data: dict) -> list[dict]:
             continue
         for budget in sorted(institute.get("funding", []), key=lambda b: b["id"]):
             if not budget.get("decision_date") or budget.get("commitment") not in ("announced", "adopted") or budget.get("coverage") not in ("whole_institute", "component"):
+                continue
+            # One act, one line: a budget whose announced_in names a same-day event that has its own line is that line's act.
+            if (budget.get("announced_in"), budget["decision_date"]) in event_lines.get(jid, set()):
                 continue
             text = budget["news"] if "news" in budget else f"Budget {budget['commitment']}: {budget['display']['native_value']}."
             sources = citation_fields(budget, ["news"] if "news" in budget else ["amount", "currency", "amount_qualifier", "commitment", "coverage", "decision_date"])
