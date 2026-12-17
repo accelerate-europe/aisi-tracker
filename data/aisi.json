@@ -8967,7 +8967,7 @@
             ],
             "source_ids": [
               "ee-ttja-ai-supervision",
-              "ee-ria-ai-risk-analysis-2024"
+              "ee-ria-ai-risk-study-2024"
             ]
           },
           {
@@ -9227,6 +9227,13 @@
             "code": "regulatory_support",
             "bodies": [
               {
+                "id": "bodies-ef1d3ed1666a4826876c62d65a141f84",
+                "name": "Instituto Português da Qualidade",
+                "name_en": "Portuguese Institute for Quality",
+                "short": "IPQ",
+                "basis": "mandate"
+              },
+              {
                 "id": "bodies-714422387de045c79438d46f00e840dd",
                 "body_id": "related_bodies-c71bf6e1658557c2a9f81e710f1185ac",
                 "name": "ANACOM",
@@ -9234,11 +9241,11 @@
               }
             ],
             "source_ids": [
-              "pt-anacom-art77-authorities",
               "pt-ipq-ai-standards-consultation-2026",
+              "pt-anacom-art77-authorities",
               "pt-rcm-2-2026-ai-agenda"
             ],
-            "note": "IPQ's own page says it acts as notifying authority for the AI Act; Council of Ministers Resolution 2/2026 lists the definition of the competent authorities as an action of its AI plan.",
+            "note": "Resolution 2/2026 of the Council of Ministers lists the definition of the competent authorities as an action of its AI plan.",
             "searched": "Council of Ministers Resolution 2/2026 and the government's announcements on ANACOM; searches for an act designating the AI Act's competent authorities, including a notifying authority, of which none was found."
           },
           {
@@ -9920,9 +9927,19 @@
           },
           {
             "code": "standards_guidance",
-            "bodies": [],
-            "source_ids": [],
-            "searched": "The CNPD's AI and GDPR dossier, whose recommendations to controllers it attributes to the ICO and the CNIL; ILNAS's AI pages; searches for national AI guidance."
+            "bodies": [
+              {
+                "id": "bodies-032b865c4f794aa38822a5d279efe3c4",
+                "name": "Commission de Surveillance du Secteur Financier",
+                "name_en": "Financial Sector Supervisory Commission",
+                "short": "CSSF",
+                "basis": "activity"
+              }
+            ],
+            "source_ids": [
+              "lu-cssf-ai-white-paper-2018"
+            ],
+            "searched": "The CNPD's AI and GDPR dossier, whose recommendations to controllers it attributes to the ICO and the CNIL; ILNAS's AI pages; the CSSF's AI pages; searches for national AI guidance."
           },
           {
             "code": "regulatory_enforcement",
@@ -9963,7 +9980,7 @@
               "lu-cgsd-law-2025",
               "lu-bill8476-conseil-etat-avis-2026"
             ],
-            "searched": "The Ministry of Finance's release of 16 January 2026 on its Advisory Board on AI in Finance, which says the board will advise the Minister of Finance on AI in financial services; searches for other national AI policy advice."
+            "searched": "The Ministry of Finance's release of 16 January 2026 on its Advisory Board on AI in Finance, which says the board will advise the Minister of Finance on AI in financial services; the National Ethics Commission's 2024 opinion on AI, whose recommendations name no addressee in government; searches for other national AI policy advice."
           },
           {
             "code": "incident_response",
@@ -10286,6 +10303,13 @@
                 "basis": "mandate"
               },
               {
+                "id": "bodies-f7b5d10c57b441f289529ee747a80596",
+                "body_id": "related_bodies-851be243ec5957c69be5f448ac4026cb",
+                "name": "Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα (HDPA)",
+                "name_en": "Hellenic Data Protection Authority (HDPA)",
+                "basis": "mandate"
+              },
+              {
                 "id": "bodies-e3eb513b629e4e089523bebed84456ab",
                 "body_id": "related_bodies-80d6cf3c0de758a8929addc5fe775650",
                 "name": "Εθνική Επιτροπή Τηλεπικοινωνιών και Ταχυδρομείων (EETT)",
@@ -10356,7 +10380,7 @@
             "source_ids": [
               "gr-law5321-2026-authorities"
             ],
-            "searched": "Law 5321/2026 art. 4, which makes the data protection authority the single point of contact and has the market surveillance authorities give it their contact details; art. 9's supervised bodies of the listed ministries, which are not named; searches for other support to AI regulators."
+            "searched": "Art. 9's supervised bodies of the listed ministries, which are not named; searches for other support to AI regulators."
           },
           {
             "code": "risk_monitoring",
@@ -12470,8 +12494,7 @@
             ],
             "searched": "ANCOM's pages on the government memorandum of 12 March 2026, under which ANCOM was proposed for the role; bill B597/2026; the national AI strategy 2024 to 2027; searches for national AI incident reporting.",
             "source_ids": [
-              "ro-ancom-ai-implementation-2026",
-              "ro-ancom-ai-governance-memorandum"
+              "ro-ancom-ai-implementation-2026"
             ],
             "note": "ANCOM says the authorities can verify and sanction breaches only once the national implementing law, still being drafted, enters into force."
           },
@@ -12855,20 +12878,13 @@
           },
           {
             "code": "regulatory_support",
-            "bodies": [
-              {
-                "id": "bodies-0e4ffef023a14baa8758890f95c31ff4",
-                "name": "Министерство на иновациите и дигиталната трансформация",
-                "name_en": "Ministry of Innovation and Digital Transformation",
-                "basis": "mandate",
-                "note": "The Ministry of Electronic Governance reported its designation as lead agency for applying the AI Act; a 2026 decree makes this ministry its legal successor."
-              }
-            ],
+            "bodies": [],
             "searched": "The Ministry of Innovation and Digital Transformation's rules in force from 1 September 2026, in which no AI Act task was found; a draft government decision naming the accreditation agency notifying authority, not adopted; bill 52-654-01-151; searches for a notifying authority or support to AI regulators.",
             "source_ids": [
               "bg-meu-ai-act-answer-2025",
               "bg-decree-104-2026"
-            ]
+            ],
+            "note": "The Ministry of Electronic Governance reported its designation as lead agency for applying the AI Act; a 2026 decree makes the Ministry of Innovation and Digital Transformation its legal successor."
           },
           {
             "code": "risk_monitoring",
@@ -13733,6 +13749,13 @@
                 "name": "Latvijas Banka",
                 "name_en": "Bank of Latvia",
                 "basis": "activity"
+              },
+              {
+                "id": "bodies-246afe8331f54cdca5a766c70af58ecb",
+                "name": "Korupcijas novēršanas un apkarošanas birojs",
+                "name_en": "Corruption Prevention and Combating Bureau",
+                "short": "KNAB",
+                "basis": "activity"
               }
             ],
             "source_ids": [
@@ -13740,7 +13763,8 @@
               "lv-dvi-ai-tools-guidance-2026",
               "lv-varam-ai-guidelines-2025",
               "lv-certlv-ai-safe-use-2023",
-              "lv-bank-ai-ict-risk-2026"
+              "lv-bank-ai-ict-risk-2026",
+              "lv-knab-campaign-ai-2026"
             ]
           },
           {
@@ -13780,36 +13804,6 @@
                 "basis": "mandate"
               },
               {
-                "id": "bodies-ac4a1902e2a14bdaa5bcbfac2bb2ad47",
-                "name": "Civilās aviācijas aģentūra",
-                "name_en": "Civil Aviation Agency",
-                "basis": "mandate"
-              },
-              {
-                "id": "bodies-863b0b33e44e429094dfdb207d3b043b",
-                "name": "Latvijas Jūras administrācija",
-                "name_en": "Maritime Administration of Latvia",
-                "basis": "mandate"
-              },
-              {
-                "id": "bodies-784813f751d842a58dc75e7f6292b046",
-                "name": "Valsts dzelzceļa tehniskā inspekcija",
-                "name_en": "State Railway Technical Inspectorate",
-                "basis": "mandate"
-              },
-              {
-                "id": "bodies-ceb324f369f9486084c3b9bdec8bc224",
-                "name": "Valsts tehniskās uzraudzības aģentūra",
-                "name_en": "State Technical Supervision Agency",
-                "basis": "mandate"
-              },
-              {
-                "id": "bodies-0acdc4fb564341b8ae1698838599f29d",
-                "name": "Ceļu satiksmes drošības direkcija",
-                "name_en": "Road Traffic Safety Directorate",
-                "basis": "mandate"
-              },
-              {
                 "id": "bodies-c6c2bf7e311d45e380e6edb8e1dd28f2",
                 "name": "Izglītības kvalitātes valsts dienests",
                 "name_en": "State Service of Education Quality",
@@ -13834,7 +13828,8 @@
               "lv-law-financial-dora-ai-2025",
               "lv-law-campaign-ai-amendment-2024",
               "lv-varam-ai-act-page"
-            ]
+            ],
+            "searched": "The ministry's table of market surveillance authorities under the AI Act, whose other authorities are listed for products under section B of AI Act Annex I (civil aviation, vehicles, rail and marine equipment)."
           },
           {
             "code": "regulatory_support",
@@ -14253,7 +14248,7 @@
           "code": "regulatory_enforcement",
           "basis": "mandate",
           "body_id": "related_bodies-1c98c0ca4a4a5b12838d9260989c588b",
-          "text": "The deputy ministry says it has been designated market-surveillance authority for high-risk AI systems in points 1, 6, 7 and 8 of Annex III of the AI Act.",
+          "text": "The deputy ministry says the Commissioner for Personal Data Protection has been designated market-surveillance authority for high-risk AI systems in points 1, 6, 7 and 8 of Annex III of the AI Act.",
           "source_ids": [
             "cy-dmrid-authority-designation-2025"
           ]
@@ -53336,7 +53331,8 @@
         "sha256": "4fefc1ba7633b79118da01df72ffdf1b03e1c2bc32b3afabd91d401b52a2c25f",
         "text_sha256": "4f8ff86a9989874585a1ecb3aeaf017edfed7ffdb3dd728236a5a5ca12395349",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "nl-tno",
@@ -53411,7 +53407,8 @@
         "sha256": "224c79bf93450a09e663ff68e2692b01663a7c8ee198f353207008fb9908b8fd",
         "text_sha256": "9f018ce4db9e1924ecfa22f656f73d36032a0aab29b7df175af0efee358617da",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "se-gov",
@@ -53474,7 +53471,8 @@
         "sha256": "051f226d16d36d96e9018e5f2116bc5b17ef498c25a151a84b41b49b355a48e1",
         "text_sha256": "1a57aa2ecb552056f2948d653aae9998b8d0ca70ec3c2b9f6409e521d41f2b96",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "pl-nask",
@@ -53572,7 +53570,8 @@
         "sha256": "fde428bece2eec3d32fc2e19c80dfa7e9a7b3df27d26429d9e5662f40d9e8ebe",
         "text_sha256": "2bc039a0936f1eb077a6fa24ebddfff9c404a0824ecb04bcc57a078737d16b7a",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "eu-aioffice",
@@ -56550,7 +56549,8 @@
         "sha256": "84869cfb75e72955cdfe7c3c59af4c2c54332497e528feb86621d6795700ed40",
         "text_sha256": "c98ace0b06320fbbba83f48e6c2fdc9e65d62eaff60a99ded95e91069c771a85",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "ca-launch",
@@ -58563,7 +58563,8 @@
         "sha256": "bfd6954f47b05f1cb18aadac4b8f5f44a019883c750822b2ea54e843e305be92",
         "text_sha256": "7a17624dde3b6623ca2ee7979934faebff412498530a048a9fd1566398b0444a",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "us-eo-14434",
@@ -58583,7 +58584,8 @@
         "sha256": "316f5e3a37fb60330ef5e811cda4eed6c0333a725195c27903f7fc78eba94e4e",
         "text_sha256": "513e6c02899807e8073a423c3b0d14389afaea65f21addce7e688e7c36785f5d",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "se-ai-commission",
@@ -58602,7 +58604,8 @@
         "sha256": "75de2166bb18748f56bfd47f5b0468c37c047ad0736e4398f05507bb6c0ede77",
         "text_sha256": "186bced903c21540f69571c5ea7a1511e510c19f4acc2b7624d31c8f0fbbe82d",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "eu-decision",
@@ -59377,7 +59380,8 @@
         "sha256": "31397b4597f5ead7b4fcd64000d62f281e4a3fc35997eb129793b9fd39da41cf",
         "text_sha256": "ef3bf49eb066cca37119d1c78e9c622c04b9fc81ebc0ef1bfcafa3690a1929c4",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "wb-gdp-lcu-2025",
@@ -59559,7 +59563,8 @@
         "sha256": "64ac2b8b006b2740f8c1d3351f11def39d2f1e7150ffd66798bf37e946a99778",
         "text_sha256": "f70335bfe1b0517ac3dfeb2052f452a9ee85419c02d1ddac7361e2af677dc914",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "cn-digichina-2025",
@@ -59737,7 +59742,8 @@
         "sha256": "158bc32780bbac643b3e4cc50e0b38ffe7439a7e525e5df4a5994553669d2903",
         "text_sha256": "59ad2bfe86dd137bb9a20d83ed18a172d750a54494eb83795fa5635738418e13",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "tw-moda-aiec-2023",
@@ -59960,7 +59966,8 @@
         "text_sha256": "133fec5df3bfce70ec545689b3aed56ce1a8857092d15f56d4c555474eed19cc",
         "text_scheme": 1
       },
-      "access_note": "Archive target review on 17 October 2026: The query parameters have the same names and values in a different order. The captured ITRI release is dated 29 October 2024 and describes Taiwan's first AI testing laboratory and language-model evaluation services. The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://www.itri.org.tw/ListStyle.aspx?DisplayStyle=01_content&MGID=113103018085866398&MmmID=1036276263153520257&SiteID=1."
+      "access_note": "Archive target review on 17 October 2026: The query parameters have the same names and values in a different order. The captured ITRI release is dated 29 October 2024 and describes Taiwan's first AI testing laboratory and language-model evaluation services. The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://www.itri.org.tw/ListStyle.aspx?DisplayStyle=01_content&MGID=113103018085866398&MmmID=1036276263153520257&SiteID=1.",
+      "excerpts": []
     },
     {
       "id": "tw-nstc-ai-act-2025",
@@ -60096,7 +60103,8 @@
         "sha256": "2126937ad0c92ac7ee5eca7877a14f5a87df62aef196f89e04b49102b2426e2e",
         "text_sha256": "87ea71fb6975c92819e90522f744152e8e0599b4e09936ede6a55a581e9983a2",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "my-digital-2026-07",
@@ -60905,7 +60913,8 @@
         "sha256": "89b5048a8bb1c1ad49f3d42cff8b0a2c2620bf0bf5a67f1ab81f18411b2290a5",
         "text_sha256": "9b9b96320f74bca4e5e9c8aa1bc0ffb4340b89064944811203b69a28afea2b15",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "th-etda-aigpc-2027",
@@ -61212,7 +61221,8 @@
         "sha256": "5a19b1adf1ff6fd63372b0e76a7c0832e5fc095f9b39db9116bd7edc62bc0bfa",
         "text_sha256": "e43761681911c063af552b25eb47d237fccea0c3d2437b5807df17950bc23dde",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "vn-mst-portal-2026",
@@ -61379,7 +61389,8 @@
         "text_sha256": "a3b82d5ced5cb36457e42cfe9a6577d9ec0362d62606f106f32316115ab293be",
         "text_scheme": 1
       },
-      "archive_url": "https://web.archive.org/web/20250324154158if_/https://www.mbie.govt.nz/dmsdocument/28919-approach-to-work-on-artificial-intelligence-minute-of-decision-proactiverelease-pdf"
+      "archive_url": "https://web.archive.org/web/20250324154158if_/https://www.mbie.govt.nz/dmsdocument/28919-approach-to-work-on-artificial-intelligence-minute-of-decision-proactiverelease-pdf",
+      "excerpts": []
     },
     {
       "id": "mn-ai-strategy-2026",
@@ -61397,7 +61408,8 @@
         "text_sha256": "0b9c728cc482f0dc345a190ac62918644e06f27be463d05a8b94ad689f489ba0",
         "text_scheme": 1
       },
-      "archive_url": "https://web.archive.org/web/20260608210105if_/https://mddic.gov.mn/wp-content/uploads/2026/02/AI_Strategy-20260202.pdf"
+      "archive_url": "https://web.archive.org/web/20260608210105if_/https://mddic.gov.mn/wp-content/uploads/2026/02/AI_Strategy-20260202.pdf",
+      "excerpts": []
     },
     {
       "id": "mn-montsame-2025",
@@ -61448,7 +61460,8 @@
         "text_sha256": "27a33235bd27a2dd1dc2ed7803950d4f6ba7ce3f61c18d385ce3247bd7a4c773",
         "text_scheme": 1
       },
-      "archive_url": "https://web.archive.org/web/20260519012049if_/https://www.ict.gov.pg/wp-content/uploads/2026/03/National-Sovereign-AI-Strategy-v15.pdf"
+      "archive_url": "https://web.archive.org/web/20260519012049if_/https://www.ict.gov.pg/wp-content/uploads/2026/03/National-Sovereign-AI-Strategy-v15.pdf",
+      "excerpts": []
     },
     {
       "id": "fj-un-statement-2026",
@@ -61466,7 +61479,8 @@
         "text_sha256": "715fef78618ba0a0fdc53eed5195bef6c846c4dbcad08176f6db3be7a139deaa",
         "text_scheme": 1
       },
-      "archive_url": "https://web.archive.org/web/20261016204240if_/https://www.un.org/global-dialogue-ai-governance/sites/default/files/2026-07/104._fiji.pdf"
+      "archive_url": "https://web.archive.org/web/20261016204240if_/https://www.un.org/global-dialogue-ai-governance/sites/default/files/2026-07/104._fiji.pdf",
+      "excerpts": []
     },
     {
       "id": "eap-asean-ai-safe-2025",
@@ -61484,7 +61498,8 @@
         "sha256": "35a5626f3a328be85415322e0c24336a8f85669e489d492cf192eef27ccf289d",
         "text_sha256": "c14d31835581445a78d79bc99095cffdc116372fc16749de71afcb13b18e96b7",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "eap-iseas-2026",
@@ -61502,7 +61517,8 @@
         "sha256": "13b953bda9a705ca3f02c8230affe49c6f7ae46117e8eb387035c5a338edcf84",
         "text_sha256": "2c37106554c30f38f7288b693ea80c0312a3db7e4aa45c14c91ec47c61d52653",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "eap-pina-2026",
@@ -61520,7 +61536,8 @@
         "sha256": "2a0d852d26adbd09650c6e832d386b80d33d0d749005263895d4cfcd2b996d71",
         "text_sha256": "73be9af0839ac7c6ad0c226e5383285e0383c5f22f2c51a2371d40dd06aa6131",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "my-bernama-asean-2026",
@@ -61572,7 +61589,8 @@
         "sha256": "9705473c80111446d2041c0cd2ed9d66ccd1f7f660ba54ef7eba103a7dd4d7d9",
         "text_sha256": "3a0972659625132da5d488859c28ef7627f03acdb266ca4e70ca48e031bc4f90",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "vn-ai-law-134",
@@ -61622,7 +61640,8 @@
       "accessed": "2026-10-16",
       "archive_url": "https://web.archive.org/web/20260418095312/https://mp.weixin.qq.com/s/sysShusPIw8O8j3wWvX8CQ",
       "origin": "CN",
-      "access_note": "The cached direct response redirected to a WeChat verification interstitial, not the CAICT notice. It states 环境异常 and 当前环境异常，完成验证后即可继续访问。 and offers 去验证. The response is rejected as challenge content and is not a source snapshot. The single fallback text copy attempt also returned challenge content; the declared Wayback attempt failed, and the separate archive lookup was rate-limited with HTTP 429, so archive contents remain unchecked. On 24 October 2026 the direct response was again a WeChat verification page, and the Wayback capture could not be matched to the notice, so no copy was saved."
+      "access_note": "The cached direct response redirected to a WeChat verification interstitial, not the CAICT notice. It states 环境异常 and 当前环境异常，完成验证后即可继续访问。 and offers 去验证. The response is rejected as challenge content and is not a source snapshot. The single fallback text copy attempt also returned challenge content; the declared Wayback attempt failed, and the separate archive lookup was rate-limited with HTTP 429, so archive contents remain unchecked. On 24 October 2026 the direct response was again a WeChat verification page, and the Wayback capture could not be matched to the notice, so no copy was saved.",
+      "excerpts": []
     },
     {
       "id": "tr-action-plan",
@@ -61641,7 +61660,8 @@
         "sha256": "e74d321e73492285d11df2bff7aa802921c58f6b8936d1956d6161f39099a829",
         "text_sha256": "af32447648a1bc30e7a2b51bdfa027e05e4ee67155552fba6590fd4ab1854aaf",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "tr-cms",
@@ -62054,7 +62074,8 @@
         "text_sha256": "bbc08963657a6d110443c6ef8e4bcfa215c632ae76c60843be41bb750047cd02",
         "text_scheme": 1
       },
-      "access_note": "The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://lex.uz/en/docs/7158606."
+      "access_note": "The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://lex.uz/en/docs/7158606.",
+      "excerpts": []
     },
     {
       "id": "uz-up189",
@@ -62164,7 +62185,8 @@
         "sha256": "1cbcdf75085d58e2dc5b39f6cde62f3cdfd6e11a3633419fa2d2ddba27d6f279",
         "text_sha256": "ae2ff2f819f53036fdd65c01312111040301cbe0a34039c53585e77f6aa61064",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "az-techaz",
@@ -62219,7 +62241,8 @@
         "sha256": "f474d80abfac36d585eac9833d6f03f8cafb1fc59a29a15273564cfb52a4b940",
         "text_sha256": "1170aee2cac9d34794a3e0516e5d32a54f409e0efff5314fe16d32ab28c7fb11",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "ge-pmcg",
@@ -62238,7 +62261,8 @@
         "sha256": "072b0e5cae5eac9a181ade78916d3c46ec3f9d9bc174df319bcae40e2dcfccc5",
         "text_sha256": "ab50b4ccf6dc226ae07618885190a6ae87823d326650f0b7af11cce4c1fca51c",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "tr-gazette-2026",
@@ -62257,7 +62281,8 @@
         "text_sha256": "4e5cdb4582af2bacb422aa52f15f193b642f8ceff4a5668b0fec0ecde638e203",
         "text_scheme": 1
       },
-      "archive_url": "https://web.archive.org/web/20261016210249if_/https://www.resmigazete.gov.tr/eskiler/2026/08/20260818-8.pdf"
+      "archive_url": "https://web.archive.org/web/20261016210249if_/https://www.resmigazete.gov.tr/eskiler/2026/08/20260818-8.pdf",
+      "excerpts": []
     },
     {
       "id": "kz-ai-law-2025",
@@ -62277,7 +62302,8 @@
         "text_sha256": "6679fc894bf75ebe26abc0607738fd8b0bbd033dd6dbf18189989d2d010aa0b9",
         "text_scheme": 1
       },
-      "access_note": "The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://adilet.zan.kz/rus/docs/Z2500000230. The original response contained only an instruction to enable JavaScript and was quarantined. The declared Wayback link was removed after inspection of its raw capture confirmed an application shell with no law text; the retained rendering contains the law's substantive provisions. Direct access again returned an application shell; the single text-only fallback returned substantive current Russian law, including the amended Article 20 on audits. The existing snapshot metadata was not replaced."
+      "access_note": "The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://adilet.zan.kz/rus/docs/Z2500000230. The original response contained only an instruction to enable JavaScript and was quarantined. The declared Wayback link was removed after inspection of its raw capture confirmed an application shell with no law text; the retained rendering contains the law's substantive provisions. Direct access again returned an application shell; the single text-only fallback returned substantive current Russian law, including the amended Article 20 on audits. The existing snapshot metadata was not replaced.",
+      "excerpts": []
     },
     {
       "id": "ru-law-243fz",
@@ -62298,7 +62324,8 @@
         "text_sha256": "da8303e776aa2067eea8f502feca343f879a68dfa6425580ca409a6b1ee2d09f",
         "text_scheme": 1
       },
-      "instrument_status_checked": "2026-11-30"
+      "instrument_status_checked": "2026-11-30",
+      "excerpts": []
     },
     {
       "id": "br-camara-pl2338",
@@ -62316,7 +62343,8 @@
         "sha256": "263729b3bb7d4c5322453d431d11df58acec93d77d728fe60b2a45747ccff534",
         "text_sha256": "1593e2ed99bdf74ae8a5d92688916619b36d66b96e3cfae30c9b46f413dc36da",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "br-pbia",
@@ -62455,7 +62483,8 @@
         "sha256": "fd61cc3353b7785f9352c10d6a33487ae971af91ba60bc2381c6c5d904e7ebf1",
         "text_sha256": "e7c86a4f625c128adc5f5e7c764c7ab1784cf2e5a52a9bb5545045997f12b685",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "cl-latercera-ministerio",
@@ -62474,7 +62503,8 @@
         "sha256": "54e9820b29285f11e94e056900837a700b197ebe9df5ffb4e9a7ab6ee9468e70",
         "text_sha256": "e0b06788641c0de32da63b7f565623fe71f76f00c322f214049bce28a28e93f2",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "mx-atdt-plan",
@@ -62530,7 +62560,8 @@
         "text_sha256": "58cc5c8326bdf85f029351079a9d3c8b867e3060c61a685ac205b7505fcfabbb",
         "text_scheme": 1
       },
-      "access_note": "Retained as a historical lead; the related-body description now follows the primary ATDT page."
+      "access_note": "Retained as a historical lead; the related-body description now follows the primary ATDT page.",
+      "excerpts": []
     },
     {
       "id": "co-camara-pl025",
@@ -62549,7 +62580,8 @@
         "sha256": "f2ca246c51b9c72b021c3bcbc7fc641b63b509d643b912bd360c80fb452f62aa",
         "text_sha256": "daf990b962e1ab4f57cbdba62965217ba22864500bcd1715f0265de62f3e20ba",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "pe-catalogo-ia",
@@ -62606,7 +62638,8 @@
         "sha256": "a0ca761f2d7559b0967fa510662c0ab4feefcafadd5f0413e73b3b98bd36b188",
         "text_sha256": "ce4918aab414dcd15ff0078ff888287d35d249ef3217c3ad711f77e6c49630a2",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "ar-cronica-proyecto",
@@ -62625,7 +62658,8 @@
         "sha256": "3e951022c1ddb3a84d9295d9d61228b6a7f15ef6e788a0fa2d825964f1ccd600",
         "text_sha256": "4cf33bbbde5b0e90d22e90b25bc3c2b8f9dd40eb6f28828a9b538bc028986438",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "cr-regulations-ai",
@@ -62643,7 +62677,8 @@
         "sha256": "5a07c4cf3ce4be462148d5d1037f581f495a3ed85b29bf4976ba377da02b1dec",
         "text_sha256": "4b92996f40ed56f6df2581f108ecb6cde79ce6178a0fe98ab6981352fd1b3f64",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "ec-eldiario-leyes",
@@ -62697,7 +62732,8 @@
         "sha256": "549eb1f4a879cf4c75bd26ce594136198413982f76169cd7a06edd8f6c6982ea",
         "text_sha256": "355f79f29d7d3c2df917ad07f7441e3ce4b0ac48892b778076dbdca401851712",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "br-mobiletime-2026-08",
@@ -62716,7 +62752,8 @@
         "sha256": "d5a48633924e3f6fffea9acb676909bd51e104db04abfdc405c6d48020785e8e",
         "text_sha256": "c4201e8aefb173e7f43cb90fe686cf65f05c7013f547f8885e576f8493979818",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "br-mre-paris-2025",
@@ -62811,7 +62848,8 @@
         "text_sha256": "0638c5cbd7c59133b8e6759205a89ab66ed6e34379b151652a33e409a73992bb",
         "text_scheme": 1
       },
-      "access_note": "The published snapshot hash identifies the retained archive capture at https://web.archive.org/web/20261016235501/https://www.cuatrecasas.com/es/latam/tecnologia-medios-digitales/art/que-establece-el-reglamento-de-la-ley-de-inteligencia-artificial."
+      "access_note": "The published snapshot hash identifies the retained archive capture at https://web.archive.org/web/20261016235501/https://www.cuatrecasas.com/es/latam/tecnologia-medios-digitales/art/que-establece-el-reglamento-de-la-ley-de-inteligencia-artificial.",
+      "excerpts": []
     },
     {
       "id": "mx-mobiletime-2026-09",
@@ -62830,7 +62868,8 @@
         "sha256": "c94aeea70fe9e5670d62bd87870255fc6a5bd97ac1dfee32314092225bda2748",
         "text_sha256": "c6f62d5b050875ad3a269e86010465a9a562479c5503aa4259d4a86d30b892f6",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "in-indiaai-2025",
@@ -63219,7 +63258,8 @@
         "sha256": "f33c41e34a1fd95adf1b73e7adaee4a6085a5870e974d6a7da0b6da9e79f0c79",
         "text_sha256": "aefa25b8ee9593f360086f212544f9821fbefbbf9ecc1a9fe13829cf5d59cb8e",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "sas-mena-arcadia-2026",
@@ -63237,7 +63277,8 @@
         "sha256": "5bf02777bc069d765a91592f0bda44dbb65d8a1aaae94b07a06d7f5491d3b706",
         "text_sha256": "2ab8e599498c9e6a480e389d652ed2db732a0eec07d918a4ba4ee5f505fe8683",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "ae-wam-2026",
@@ -63248,7 +63289,8 @@
       "published": "2026-05-04",
       "accessed": "2026-10-16",
       "access_note": "Direct inspection on 17 October 2026 found only the WAM site title and JavaScript application shell, with no article body. That response was quarantined rather than published as a source snapshot. The single fallback text copy also returned only a cookie-policy banner; the article metadata and content remain unverified from these copies. Earlier search notes point to the Arabic WAM version and the press release as companion accounts; this English short-URL copy remains unverified. On 24 October 2026 the direct response was again a JavaScript shell and the text copy again only the cookie banner; no copy was saved.",
-      "origin": "AE"
+      "origin": "AE",
+      "excerpts": []
     },
     {
       "id": "sa-gowling-2026",
@@ -63402,7 +63444,8 @@
         "sha256": "c92ce7735c52b4523500c449b0fa373cd6d6f6b55e068a5fef5029feae73162f",
         "text_sha256": "9bff7dfdd2412dea275fc0258ac1c6f2c936ae1d16c0097cb01253d690d40877",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "tn-lapresse-2026",
@@ -63421,7 +63464,8 @@
         "sha256": "c281ef3bab3880769e8a18f8e1c900e77ba23f6c4e46cde4fb5bce9ed682022a",
         "text_sha256": "59e2aec68c3ff60c9d2bfc800e3b452cdf23db20d132875fd847b8d1d135af1c",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "jo-jordannews-2026",
@@ -63439,7 +63483,8 @@
         "sha256": "39ea2e0087bce726b87ab5cde8ea06be7c6fcf537694f72161126303a9ba96a3",
         "text_sha256": "c327266a75fafd3edf121e24706ef9cdda7587e3c86e2ff51cb68cc7243a80a6",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "pk-regulations-ai",
@@ -63458,7 +63503,8 @@
         "sha256": "1359eae2e2589ce35f84df91158385a3d91051d12817e2631f452d6aa750bd1f",
         "text_sha256": "b94dc83558447431da6d7dfcc148ef8969a6ddab7bfa061f428b8f14d6d98431",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "bd-dailystar-2026",
@@ -63513,7 +63559,8 @@
         "sha256": "25738da2edb6179229ac5248025a2b0fea21d06ac9ae20d7c535454cad41295c",
         "text_sha256": "79db83e4c6bba099b03eabf8bcf2c60711a7a82711a145111f2b7da1491427de",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "lk-strategy-2024",
@@ -63526,7 +63573,8 @@
       "access_note": "Provisional archive replacement. Wayback availability API reports HTTP 200; snapshot contents could not be retrieved in this environment. Snapshot review on 17 October 2026: the declared Wayback capture returned a connection refusal and the fallback text copy returned HTTP 403. One corrected archive.ph lookup of the embedded original ministry PDF URL returned HTTP 404. An earlier lookup incorrectly nested the Wayback URL and does not establish archive availability for the original. No usable source copy was retained. The ministry domain mot.gov.lk does not resolve as of 23 October 2026. On 24 October 2026 mot.gov.lk still did not resolve, the Wayback capture returned only its viewer wrapper and the text copy service returned HTTP 422; no copy was saved.",
       "archive_url": "https://web.archive.org/web/20260208102715/https://mot.gov.lk/assets/files/National_AI_strategy_for_Sri_Lanka-08a88c78d541a0746aeb8c71ed312231.pdf",
       "language": "en",
-      "origin": "LK"
+      "origin": "LK",
+      "excerpts": []
     },
     {
       "id": "bh-iga-2025",
@@ -63896,7 +63944,8 @@
         "sha256": "93fb94fc86544fd2bf5adb15a92f7c358c577c855ae59cb642ab7fd5d4ee513c",
         "text_sha256": "2a3fbc41ffa9ca565dc4b936a75b058e1954a435e5aeabf779c331ddddadab68",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "ae-zawya-2026",
@@ -64082,7 +64131,8 @@
         "sha256": "f8b2da9dc316facb9732df7e46ccf2de71739bcdbcd1b6eacf78ab30f08337eb",
         "text_sha256": "0d4223138111d9225f9902a828c7ca85bfc61b72e9a8346c0dfa1df529392500",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "ma-fnh-2026",
@@ -64726,7 +64776,8 @@
         "sha256": "458c828c0158dab0f7a4304be85023dc3c0bbe8992734635aa24814c22f19c44",
         "text_sha256": "1b56c85b556b7f59f2e3d92253e32f2a644aa5ca525b440e94480088869280df",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "mz-enia-draft-2026",
@@ -64930,7 +64981,8 @@
         "text_scheme": 1
       },
       "archive_url": "https://web.archive.org/web/20260827231721if_/https://aim.govmu.org/aim/wp-content/uploads/2026/04/aistrategy.pdf",
-      "access_note": "The former URL https://aim.govmu.org/aim/wp-content/uploads/2026/04/aistrategy.pdf returned HTTP 404 on 24 October 2026. On 26 October 2026 it redirected to the current URL, which returned the complete PDF. Its SHA-256 matches the retained private copy and the declared Wayback capture."
+      "access_note": "The former URL https://aim.govmu.org/aim/wp-content/uploads/2026/04/aistrategy.pdf returned HTTP 404 on 24 October 2026. On 26 October 2026 it redirected to the current URL, which returned the complete PDF. Its SHA-256 matches the retained private copy and the declared Wayback capture.",
+      "excerpts": []
     },
     {
       "id": "mu-ai-launch-2026",
@@ -65322,7 +65374,8 @@
         "text_sha256": "950b268eedf46a7d41818b4c406ca6b3daafa043e0d902c2bc71bc0ba40f360f",
         "text_scheme": 1
       },
-      "archive_url": "https://web.archive.org/web/20260621184340/https://www.gov.za/sites/default/files/Fact%2013%20Statement%20Wednesday%2C%2013%20May%202026.pdf"
+      "archive_url": "https://web.archive.org/web/20260621184340/https://www.gov.za/sites/default/files/Fact%2013%20Statement%20Wednesday%2C%2013%20May%202026.pdf",
+      "excerpts": []
     },
     {
       "id": "ci-snia-2025",
@@ -65582,7 +65635,8 @@
         "sha256": "16d355ab618c1b8abb234102c24cf82530a805b9a43a3e439edf85fb0c0afddb",
         "text_sha256": "2823ecb83583ad646c690f3c310d079c1a51c0788e687b04b567a72e464b4cb1",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "rw-ai-policy-2023",
@@ -65600,7 +65654,8 @@
         "text_sha256": "95448f07a4ee709fcdae6b1c8bf3f0e655c85dd18717b9fdf9fe38c69c08e26f",
         "text_scheme": 1
       },
-      "archive_url": "https://web.archive.org/web/20250906020540if_/https://extranet.who.int/countryplanningcycles/sites/default/files/public_file_rep/RWA_Rwanda_Artificial_Intelligence_Policy_2023.pdf"
+      "archive_url": "https://web.archive.org/web/20250906020540if_/https://extranet.who.int/countryplanningcycles/sites/default/files/public_file_rep/RWA_Rwanda_Artificial_Intelligence_Policy_2023.pdf",
+      "excerpts": []
     },
     {
       "id": "tz-ai-strategy-draft-2025",
@@ -65619,7 +65674,8 @@
         "text_sha256": "b651635587fb97f3182097e1c30ebdf6f3af576733f1ca079838ac0cca239957",
         "text_scheme": 1
       },
-      "access_note": "Archive target review on 17 October 2026: The capture uses the bare mawasiliano.go.tz host instead of www; the strategies path is unchanged. The captured ministry strategies listing includes the named draft AI strategy and 15 June 2025 listing date; it is a listing, not the strategy PDF."
+      "access_note": "Archive target review on 17 October 2026: The capture uses the bare mawasiliano.go.tz host instead of www; the strategies path is unchanged. The captured ministry strategies listing includes the named draft AI strategy and 15 June 2025 listing date; it is a listing, not the strategy PDF.",
+      "excerpts": []
     },
     {
       "id": "ug-strategy-consultation-2026",
@@ -65637,7 +65693,8 @@
         "sha256": "e5cb8482d7179a366185227e23d9339f468ad88830dd4bc0d06189ddd9eee3ed",
         "text_sha256": "d66108d8bd276f139d2bfe9548c027efd080daa408c205ed6fe9682c48295c7f",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "zm-ai-strategy-2025",
@@ -65656,7 +65713,8 @@
         "text_scheme": 1
       },
       "archive_url": "https://web.archive.org/web/20261003022448if_/https://www.mots.gov.zm/wp-content/uploads/2025/02/Zambia-Ai-Strategy-Book-option-2.pdf",
-      "access_note": "The ministry domain www.mots.gov.zm does not resolve as of 23 October 2026, so the linked Wayback capture of 3 October 2026 is retained."
+      "access_note": "The ministry domain www.mots.gov.zm does not resolve as of 23 October 2026, so the linked Wayback capture of 3 October 2026 is retained.",
+      "excerpts": []
     },
     {
       "id": "ke-launch-2025",
@@ -67671,7 +67729,8 @@
         "sha256": "9fd47fd1df6cd223860a73f959ed6290ece79070e4542977bd3ea8a0877361b2",
         "text_sha256": "293cb5c3eb061bd01a8f32dc60b096398df49fb171dc571248e3f08132c859fa",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "la-kpl-2026-01",
@@ -67728,7 +67787,8 @@
         "sha256": "200fd4fc0fe8b8f9f31df03276cdfead58bdbd2ba35e7a9bd4f6abb89b4768bb",
         "text_sha256": "034ccc2df3abbbcee30ae721e7b3b9acf32556bb428898f5215ad7e0eb04a19e",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "tl-catalpa-2026",
@@ -67829,7 +67889,8 @@
         "text_sha256": "b2fe02e4e9e05346e180b27a0963ae04b5dfdfe8782a303b700f865de01b44c8",
         "text_scheme": 1
       },
-      "access_note": "Archive target review on 17 October 2026: The capture omits the explicit HTTPS default port :443; host and article path are unchanged. The captured Korean RFA article dated 19 June 2026 reports Kim Min-jeong's comparison of North Korean AI development with nuclear development."
+      "access_note": "Archive target review on 17 October 2026: The capture omits the explicit HTTPS default port :443; host and article path are unchanged. The captured Korean RFA article dated 19 June 2026 reports Kim Min-jeong's comparison of North Korean AI development with nuclear development.",
+      "excerpts": []
     },
     {
       "id": "recheck-eap-undp-pacific-2026",
@@ -68065,7 +68126,8 @@
         "sha256": "cf252a94bca2565e70c2bc6cc042a492a7845b1c9ced3f2cbb321b42bf99f8fa",
         "text_sha256": "c1474eac8a9aad743030b9e7b1889920d7be2ca2d6e543aa27098412c7c45e31",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "vu-dailypost-2026-08",
@@ -68083,7 +68145,8 @@
         "sha256": "3cbf769f960a271b78014e3e256cd19985df14ebb610b2cb4b95779fea9ab7a3",
         "text_sha256": "cb7d1bf0bd9cece82ec4d5a519a48d9554051fe05b50f4ee6eff33034898686f",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "tl-unesco-ai-readiness-2025",
@@ -68101,7 +68164,8 @@
         "sha256": "69af8d5459e2cfcb32a8512858983a3b8f54be88987784ada6e918aeff14fd95",
         "text_sha256": "bdb116e758fa79f6a488198802e49808410e3376d6f6b2227f5f0e05010c9de8",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "is-stjornarradid-ai-plan",
@@ -68119,7 +68183,8 @@
         "sha256": "f5de8297bd865d2043a98d4889b949c9df9b7c3c082fe1b5866977b6493255d4",
         "text_sha256": "20144235bf8644611bbc29d5907fd190cf03c5cc3db8db26f8b2296803a6e80d",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "li-business-ai-strategy",
@@ -68157,7 +68222,8 @@
         "text_sha256": "6c96d71a772021f1ac6f6e3ebac936bb48bd5d416c4d8b5f0382f306dd9863a8",
         "text_scheme": 1
       },
-      "access_note": "Archive target review on 17 October 2026: The capture spells the path separators as + instead of percent-encoded %2B. The captured government communiqué is the 20 January 2026 AI Act conference account and includes its national-governance discussion."
+      "access_note": "Archive target review on 17 October 2026: The capture spells the path separators as + instead of percent-encoded %2B. The captured government communiqué is the 20 January 2026 AI Act conference account and includes its national-governance discussion.",
+      "excerpts": []
     },
     {
       "id": "lu-paperjam-ai-factory",
@@ -68175,7 +68241,8 @@
         "sha256": "2680657ee733903b6694ceea3548ed403516e701ed88650529e8df4128266fa3",
         "text_sha256": "d9483bfe5c02a37cfe0e9f82f32836154e6df5ca2429d17f84f0963589ea4f58",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "gr-ey-law-5321",
@@ -68194,7 +68261,8 @@
         "sha256": "bd797fd75870ce0c5c4a26bfa4e3d2706b31457463de4796c577ed34e94ec17b",
         "text_sha256": "62e753e9d3c1036801755662151f6fd2793694f48396765cf39b25761f1964fa",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "hr-mpudt-startai",
@@ -68212,7 +68280,8 @@
         "sha256": "d85ba1fda5ed1331b2830961c431368bb60c107cd79c8eec1766249ddb546ac8",
         "text_sha256": "5cb54b673016d35bce884e3d8f77df7e2d529b30fbb786a4f18e022c54584239",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "si-nsai2030",
@@ -68434,7 +68503,8 @@
         "sha256": "f86a0c19ae6f2282377830eb943f1741ce5f354f2a1c9b8d2c160a1aaba2e2ca",
         "text_sha256": "82d2efc84ec153333a5020c837caea547deaa7f09506585380fa60e4883896e5",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "bg-regulations-ai",
@@ -68765,7 +68835,8 @@
         "sha256": "0712eb93142f004a81faafb05091813559866b6d4018cac55c0c77ed0573d964",
         "text_sha256": "38d206f2e285753cffdff080dbc529c4c0ce28860c61b942da7de9c390b65b63",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "cy-ccci-circular",
@@ -68784,7 +68855,8 @@
         "text_sha256": "49755bd2c80d0f4b6ea27a9b9f9ba42c9b64c9015b0be67e0e0312ba0053df30",
         "text_scheme": 1
       },
-      "archive_url": "https://web.archive.org/web/20261017012609if_/https://ccci.org.cy/wp-content/uploads/2026/07/circular-27-7-26.pdf"
+      "archive_url": "https://web.archive.org/web/20261017012609if_/https://ccci.org.cy/wp-content/uploads/2026/07/circular-27-7-26.pdf",
+      "excerpts": []
     },
     {
       "id": "cy-mail-strategy",
@@ -68802,7 +68874,8 @@
         "sha256": "05d329dc9f1a9ad195ca24a9aa2696ae2fb5a188ce6151b28e2f9e733f856aea",
         "text_sha256": "f689720fad42e3e3f79ae6049cea60bac2263519b672b6b0b04fbb228553179a",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "cy-mail-prosandcons",
@@ -68840,7 +68913,8 @@
         "sha256": "8961d70c6c31153f6c608dfc4b794e0ac11edd3fa8a16556d4a57cfe7c30c7cf",
         "text_sha256": "bb58462a93e5aa35cc9ad7e7cbff219b6776bc6c9347c91c4669876af26a8c38",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "al-akshi-ai-rights",
@@ -68913,7 +68987,8 @@
         "sha256": "e70abf0cb6805a2196f5fffbc10de7cc54c27f58bd6f216a53ab07b29c14d539",
         "text_sha256": "eb265c4d5238bf35eb746cca87748639f312234f15d7412b646f5269fa27d7db",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "by-mpt-ai-forum",
@@ -68930,7 +69005,8 @@
         "sha256": "dc17adc09551f29dee79ccb5544454928005e7fe49903330b5625a6934035742",
         "text_sha256": "aaaeddec2c746e8bfdd9241c7518b05a29f0d45139c0dc954961062e9fd7ab0d",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "kg-24kg-ai-centre",
@@ -69099,7 +69175,8 @@
         "sha256": "1a868b4902b594fb8f8e1bcc6694799ca6ca7e0fdf2bf65ad373c8944fa274bd",
         "text_sha256": "170428765008a13c279c2d7fb37a3400acaac2f323f69873385d0528662108d6",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "ad-govern-digital",
@@ -69117,7 +69194,8 @@
         "sha256": "b19a0de91fcd079bda5d7b3d9eba6f14986e8417aae3344425b4cdbcec12e0cc",
         "text_sha256": "16d43cc43e8cf996e054607039dd05736cf616feefc48f3971f00589636242f9",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "mc-gouv-numerique",
@@ -69135,7 +69213,8 @@
         "sha256": "a1fda92b05ea8f60fc116cf466ba01aad031ec696fae7529da9ade59d70cb458",
         "text_sha256": "72def4bf8152ff178b4b110449feb1de178bca704484642774f78cb4da64995f",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "sm-gov-home",
@@ -69153,7 +69232,8 @@
         "sha256": "e6b69e06ea13bf6bbe37ce32ea9c889631dab45d85d951355aa50939f6584537",
         "text_sha256": "d38c368c5cde9a6636d3b2dedaf4f9b7e58b46254d96692c4eb83793a02ad8e3",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "tj-president-home",
@@ -69171,7 +69251,8 @@
         "text_sha256": "84f11e5c2d057f69475ca622327891c476860677e3d04f572ba5897ff7bf29ba",
         "text_scheme": 1
       },
-      "archive_url": "https://web.archive.org/web/20261001151838/https://www.president.tj/"
+      "archive_url": "https://web.archive.org/web/20261001151838/https://www.president.tj/",
+      "excerpts": []
     },
     {
       "id": "ge-imedi-digital-economy-2026",
@@ -69224,7 +69305,8 @@
         "sha256": "24a93c91e914c55db13fc243cfbd4a3c156bbc4122739a251418bb77bbcee981",
         "text_sha256": "23608db4942ed38c32a5b7ec81cc07380be87467f3ceb4b2bc8d4e64b4ae4917",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "me-undp-aila-2025",
@@ -69243,7 +69325,8 @@
         "sha256": "c1e8e27039338299b6d524e9de34b1e0cc68a746939bbfae52d73d70cc51bbab",
         "text_sha256": "8b019c22b47970de308e1d0a87891ce9b73354d883cabe9df9e721f06777be4f",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "sk-infosk-ai-bill-2026",
@@ -69262,7 +69345,8 @@
         "sha256": "a2d2f701aa3c67b7c001c46f43233485976c9876471f8d2891709638f674f130",
         "text_sha256": "da065a53d720d1fc3bc33a8da3478a4ed200a1f9998374f502747fdea70c444c",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "sk-nrsr-ai-overview-2026",
@@ -69282,7 +69366,8 @@
         "sha256": "29495deb9343cef413fad8c452e46beb62e1d7cb25ae0b0eee1d434323d1556c",
         "text_sha256": "428d367f62a8495bafc8332108e819b54dd9fa35fead506cd1be672a53ba7a9c",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "si-gov-session-2026-03-05",
@@ -69300,7 +69385,8 @@
         "sha256": "cfaedcb3a88a1ddb4d8222346da9846f5296b613ac8db9da6b99359a1f7764b6",
         "text_sha256": "3cd0b84a96a1b1a108d462f1410dc9ea70dcae2f9e0aa40a5e4e02cb94577bc1",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "si-gov-novice-2026-03-05",
@@ -69410,7 +69496,8 @@
         "text_sha256": "71a8866e872aa5536913a6f39249ae16e5ca501a50d5fa74e5b4d5d2c03d20f6",
         "text_scheme": 1
       },
-      "archive_url": "https://web.archive.org/web/20261017015451/https://www.parliament.bg/bg/bills/ID/167569"
+      "archive_url": "https://web.archive.org/web/20261017015451/https://www.parliament.bg/bg/bills/ID/167569",
+      "excerpts": []
     },
     {
       "id": "ro-capital-ai-act",
@@ -69429,7 +69516,8 @@
         "sha256": "58654870460f380cd7a9e56f77b32547736c1464f146c15d35aba340ea9e53f5",
         "text_sha256": "4693b6539e579011810b089a99ace1fc09c6ceb05a9500cfdf6550a92287f119",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "ro-digi24-ai-act",
@@ -69448,7 +69536,8 @@
         "sha256": "2c0d55ce50b88c37191763510a50f7a7843760f99d06b4419246826b5bbd101c",
         "text_sha256": "0fde33102547e38791993c890489c35347ea22b9671d7951344148f9ded94185",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "gr-kodiko-law-5321",
@@ -69468,7 +69557,8 @@
         "sha256": "6c3e73527e1cd78a6b9460062cb4ee34790fa981d7a06ab042e7e8de3ec3bff4",
         "text_sha256": "38aad1cea83281e8935a6513dd478a4ed64be58f0e59aedbd2f0306a6405cdb9",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "hu-njt-2025-75",
@@ -69776,7 +69866,8 @@
       "accessed": "2026-10-16",
       "language": "en",
       "access_note": "Direct fetch returned HTTP 403; read through a text copy. Snapshot review on 17 October 2026, using cached responses: Original source: an HTTP error (HTTP 403); Fallback text copy: an error or challenge page; Separate archive.ph newest-capture lookup: an HTTP error (HTTP 404). No usable source copy was retained. On 24 October 2026 the page again returned HTTP 403 and the text copy a challenge page; the Wayback Machine holds no capture. No copy was saved.",
-      "origin": "MT"
+      "origin": "MT",
+      "excerpts": []
     },
     {
       "id": "li-asit-visit-2025",
@@ -69816,7 +69907,8 @@
         "sha256": "b717a9ef2d4296e271120943fd5992a602ba20006d90152a971f54f0399aa7a0",
         "text_sha256": "ed3d2770c15298f35c3f6067e2ff14d103c936fac3a6f7d6437573004b0f533e",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "ag-abs-ethical-ai",
@@ -69894,7 +69986,8 @@
         "text_sha256": "d4ff235447cd736a8431bd1d85ea522906b2215aa44d465b4a2bd040fdc475bb",
         "text_scheme": 1
       },
-      "access_note": "Archive target review on 17 October 2026: The capture omits the explicit HTTPS default port :443; host and article path are unchanged. The captured Central Bank article has the recorded title and substantive discussion of AI policy in Barbados."
+      "access_note": "Archive target review on 17 October 2026: The capture omits the explicit HTTPS default port :443; host and article path are unchanged. The captured Central Bank article has the recorded title and substantive discussion of AI policy in Barbados.",
+      "excerpts": []
     },
     {
       "id": "bo-agetic-boletin-2026-06",
@@ -69913,7 +70006,8 @@
         "sha256": "f0eac243884dae77ca8a50ef7c71b90e0d7ef3350323728637ed71fd1af50ae9",
         "text_sha256": "4ac8b2be5de2c6fabff1022ffcabbbc6f34af6fe8c27bdd0f1f68b8dace410d1",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "bo-correodelsur-senado",
@@ -69971,7 +70065,8 @@
         "sha256": "7d91504a1b49422dff7726f2b177f59120b8efd856e46b68ac1f59f348f6e3a1",
         "text_sha256": "68e8e00c7a0fa2773b055a0a9e887f615f4fbbfb0ae8ca4198114ce115d2232d",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "bo-senado-pl-178-texto-2025",
@@ -70336,7 +70431,8 @@
         "sha256": "8753a8af790fdb4ea195d0e646f8719f747d9789f7661c99c427571682bc6f55",
         "text_sha256": "c44d577dfbdf6b81be0333e01235c35f6dce7690ef7f312e517053bba7c2a2e5",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "bz-pr172-cabei",
@@ -70403,7 +70499,8 @@
         "sha256": "e0024fde8574a13c7a96c6a3ba7d8d9dc63a5cb1f2805c4a20c958c5fbba4ee6",
         "text_sha256": "5f31a7f488a8a771dfe8df6af690ba6419e0cb39efcaa45cd2e238d549285e8b",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "do-enia-pdf",
@@ -70423,7 +70520,8 @@
         "text_sha256": "ccedb5a91fac601d7ba51498a460852f27aaa5c1eaf37e0ee121567a9f76335b",
         "text_scheme": 1
       },
-      "archive_url": "https://web.archive.org/web/20261010094822if_/https://agendadigital.gob.do/wp-content/uploads/2023/10/Final_ENIA-Estrategia-Nacional-de-Inteligencia-Artificial-de-la-Republica-Dominicana-.pdf"
+      "archive_url": "https://web.archive.org/web/20261010094822if_/https://agendadigital.gob.do/wp-content/uploads/2023/10/Final_ENIA-Estrategia-Nacional-de-Inteligencia-Artificial-de-la-Republica-Dominicana-.pdf",
+      "excerpts": []
     },
     {
       "id": "gt-undp-aila",
@@ -70713,7 +70811,8 @@
         "sha256": "a4119274f01d1e4a827dfb29497712e895f5caefbe690d171c719022e1929f5b",
         "text_sha256": "aae99084fcedbe1054355aeda0669924e759cbf2106a15704683b971d99f2831",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "pa-panamaamerica-agenda",
@@ -70732,7 +70831,8 @@
         "sha256": "9fcc8dbf11e7f42077d02bedfe8eac20bb6646bc925c5c60a3e6c27244973080",
         "text_sha256": "49d60c3074c41bdde5bed453f3608e4578b1c46f5e96628e6c8f56cb39aa3d88",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "pa-mobiletime-ley",
@@ -70751,7 +70851,8 @@
         "sha256": "ea5e67c3c6a071ff9185c7f4c81afd000b6a68a0974caf2b18d33d717aa23fa3",
         "text_sha256": "1eab29fd786f4f7c1674c9ddaa4cb9cabbfe3a53fbf8b4eb789c97a64444e34e",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "py-ip-mitic-cumbre",
@@ -70811,7 +70912,8 @@
         "sha256": "0b3aff83c4ec16c17f59790f6c73d8d5df6deafb1459d0dbbb165bda6cbd5a26",
         "text_sha256": "5fb8ef745388e324a855139e1c706f7ca0f767a7db1c82eacfc4d257b56ea8b8",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "sr-devdiscourse-ram",
@@ -70829,7 +70931,8 @@
         "sha256": "49ce657fddf4ee16d75806a6f20c46a5e1a86ef313f14faea3a841395a401175",
         "text_sha256": "987d0e9a0d8d1e55d096693ef7734a90c463c4845566d4bcff3764655200e87e",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "sv-ania-resolucion-2025",
@@ -70890,7 +70993,8 @@
         "sha256": "dbf371c4dbb78b5602f83337a26198d9fc086f10c2fc77f13383516bdec3ba6d",
         "text_sha256": "80bf1be49be903f9a4bb7a87162dac4b66ac7fe7009be44424020ee32db67ce1",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "tt-guardian-ram",
@@ -70909,7 +71013,8 @@
         "text_sha256": "7abff309b1109ae155867f12f76cc84c73cb03c44ca55bebffc71355609ffab9",
         "text_scheme": 1
       },
-      "access_note": "Archive target review on 17 October 2026: The capture adds www to guardian.co.tt; the article path and identifier are unchanged. The captured Guardian article describes the RAM stakeholder survey and the ministry's collaboration with UNESCO and UNDP. Visible article text includes soft hyphens; the heading and substantive account match the recorded source."
+      "access_note": "Archive target review on 17 October 2026: The capture adds www to guardian.co.tt; the article path and identifier are unchanged. The captured Guardian article describes the RAM stakeholder survey and the ministry's collaboration with UNESCO and UNDP. Visible article text includes soft hyphens; the heading and substantive account match the recorded source.",
+      "excerpts": []
     },
     {
       "id": "tt-uwi-validation",
@@ -70997,7 +71102,8 @@
         "sha256": "fcd57d615a691fd88347f3126b5a6917fca325df0f9d89774870c54847854aa0",
         "text_sha256": "bf929eb321b40543112f3a3869e9c650b9a6fc7f68198ca936bd632eab9b5448",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "ve-dpl-delcy-leyes",
@@ -71016,7 +71122,8 @@
         "sha256": "48e1da080cc2752bed1d0af9792039807131329fae68e26abb70e84008581c49",
         "text_sha256": "1bbb40998936ccee4d0ba36194b7b5ab79f219958016eaaa0a3627e0e930edac",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "ve-dpl-plan-ia",
@@ -71035,7 +71142,8 @@
         "sha256": "abd4a6550fb856c5bfe3fb860564ea12977f6a3baafef9bfabc4b30715b498c9",
         "text_sha256": "d1bb4f22362e402efbb66dbab92ba600009da11268357f66eb63de416af81529",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "ve-kpmg-etica",
@@ -71054,7 +71162,8 @@
         "text_sha256": "d9bbe1b49e61c6515694b4ab0b9d3ae18819ebc7fbc4438062f1b3c61aafd0b4",
         "text_scheme": 1
       },
-      "archive_url": "https://web.archive.org/web/20260516075143if_/https://assets.kpmg.com/content/dam/kpmgsites/ve/pdf/2026/5/Venezuela%20y%20la%20%C3%89tica%20de%20la%20Inteligencia%20Artificial.pdf"
+      "archive_url": "https://web.archive.org/web/20260516075143if_/https://assets.kpmg.com/content/dam/kpmgsites/ve/pdf/2026/5/Venezuela%20y%20la%20%C3%89tica%20de%20la%20Inteligencia%20Artificial.pdf",
+      "excerpts": []
     },
     {
       "id": "recheck-lac-ctu-caitf-2026",
@@ -71407,7 +71516,8 @@
         "text_sha256": "d34a24d9e547281d4272c65b86503877d0cc3e2a75acb7c86504ac78ed7c819e",
         "text_scheme": 1
       },
-      "archive_url": "https://web.archive.org/web/20261017022408if_/https://www.observatorioia.com.pa/wp-content/uploads/2026/07/iapanama_2026-2036_download.pdf"
+      "archive_url": "https://web.archive.org/web/20261017022408if_/https://www.observatorioia.com.pa/wp-content/uploads/2026/07/iapanama_2026-2036_download.pdf",
+      "excerpts": []
     },
     {
       "id": "ve-lega-anteproyecto-ia",
@@ -71466,7 +71576,8 @@
         "text_sha256": "8cbccf6c179ea54d6eecf469bad41a893548423a386a2ef4e92ae4e09cb920f9",
         "text_scheme": 1
       },
-      "access_note": "Fresh retrieval on 17 October 2026 shows both the source header and dateline as 7 May 2026, correcting the former 8 May metadata."
+      "access_note": "Fresh retrieval on 17 October 2026 shows both the source header and dateline as 7 May 2026, correcting the former 8 May metadata.",
+      "excerpts": []
     },
     {
       "id": "dm-cardtp-home",
@@ -71484,7 +71595,8 @@
         "sha256": "fc0d8011c64adcb9e5abd648825c95ec9dce4fa3e54fa3fbc8bc58d8dde88762",
         "text_sha256": "fbdb3b9fd1a1e38c3b3fb3242080cbf1ed94872bf125bf36df98884324426673",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "gd-gov-ict",
@@ -71503,7 +71615,8 @@
         "sha256": "ba988e8a4f61a2f3fe2b239aac21590aa8cfc9a80f4d2d6fef44017b0269bd63",
         "text_sha256": "8df8a44bc38ab94581188845ef092ef1f5243cec2a254c6fba74d380ef45713b",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "gd-nowgrenada-redhead",
@@ -71691,7 +71804,8 @@
         "sha256": "13fb2069bd609a1a705bc618b22ff746186b4b57266187928f079947f1571b7e",
         "text_sha256": "d94fcdfb5efebff98f8c5c1fe92fdf7eb4149646ebdc433ca5e3f7d74792376e",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "bb-barbadostoday-digital-2030",
@@ -71945,7 +72059,8 @@
         "sha256": "1bacd1a80c451f5262547c16e79838ffc550ba1a2ac3405ca0f84933c9a1d0d3",
         "text_sha256": "cf41451651d284de79eef66b13cd9fa92e60483d0fb47b9922ed0b6d04c721c0",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "bt-govtech-ais-2025",
@@ -71964,7 +72079,8 @@
         "text_sha256": "25b883346aaec772df981d66695200236eec3937e4b6adac68ebec6ef2cbf50c",
         "text_scheme": 1
       },
-      "archive_url": "https://web.archive.org/web/20261017024011if_/https://tech.gov.bt/wp-content/uploads/2025/10/National-AI-Strategy-2025.pdf"
+      "archive_url": "https://web.archive.org/web/20261017024011if_/https://tech.gov.bt/wp-content/uploads/2025/10/National-AI-Strategy-2025.pdf",
+      "excerpts": []
     },
     {
       "id": "dj-escwa-2026",
@@ -72032,7 +72148,8 @@
         "sha256": "24fecacfd10d8c6ec7299777d2a11616652cdeeb32f5f353ae0480fff2aa5929",
         "text_sha256": "9db23f82fd84a780294107c515e8b1e4a1e9a36937d6e87d3dd767a6a731522e",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "dz-radioalgerie-2024",
@@ -72090,7 +72207,8 @@
         "sha256": "65e7c0db766f31ce35cb571799bb0f493ace0ad6cd46d9867f7d24c2a00791fa",
         "text_sha256": "f20601cd9ba31500c2d7891302165068b0f743de38f461f5c7df6f9c65d6573f",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "dz-elbilad-2026",
@@ -72109,7 +72227,8 @@
         "sha256": "d30c35ad8ac3ca1f2262d317e181c1e1205810ccab79df77ec93e36c25f43a84",
         "text_sha256": "2cf2b170315d34509a93256a92358939b83aaad63f6f4ec6031c5faba5dd7bd8",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "iq-cmc-draft-2026",
@@ -72239,7 +72358,8 @@
         "sha256": "f00fdb63423698e1616cac17d062508eccec0f17bebe736db8da7a75334911f0",
         "text_sha256": "81c26af63b925b58240bf1f72078e2795c49ce37f9e5a6fdd35fb0fe75e7c0a1",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "kw-undp-aila-2026",
@@ -72296,7 +72416,8 @@
         "sha256": "cafcbc75844214d059d4ee28d4585df1b8b459862387392348d7a9ea2172041c",
         "text_sha256": "a47861f43a18f2ccd0900f2f34d66d7b06d860d45ccab54fdf3e1b6a98a9ddba",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "lb-regulations-ai-2026",
@@ -72315,7 +72436,8 @@
         "sha256": "f6df2d6e7ee63c1a1ab43c8b263ff0dccb2f9ae4bce1443a29cb53a2315b57ca",
         "text_sha256": "5378bc64e6a57e78c5ce5fd64afca4a6615fd33f9d83744a269cc1544ab348d1",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "ly-escwa-2025",
@@ -72406,7 +72528,8 @@
         "sha256": "b7ae4b9ac0eae8417e230d3718f92ba3352172acede19555d43085f417896472",
         "text_sha256": "12d0f8d2788f28b80289e3bce1ae9bfa2e5607ba12c0eb0710c9fc5e8b49fe80",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "mv-presidency-2024",
@@ -72500,7 +72623,8 @@
         "sha256": "06c2ba2394b0039f1ac19939c620d3fd826f98927da3faaf559c4545b91a938d",
         "text_sha256": "7004667c6b6dc256c1b7590e9af41a991df68b37a29c078d61f726e4fa0755fc",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "np-mocit-ai-policy-2025",
@@ -72556,7 +72680,8 @@
         "sha256": "9c570a6473251406d69c0bd49ab73d8defb73bec41e217358dc355fc4b3454b9",
         "text_sha256": "1949563941ce641677589466cc8cc5fede95d4ec41b27115b1fec81fcf9fa012",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "np-ekantipur-2025-11",
@@ -72574,7 +72699,8 @@
         "sha256": "fb95c3e8877eb56c9bd1cf0b0dcb626364e7a38b145c83332c2204930e0c2288",
         "text_sha256": "8be1ee9e64a534dbf31f3875ba16d5233ee314cec62f57f9f924d57978feb0c2",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "om-mtcit-policy-2025",
@@ -72706,7 +72832,8 @@
         "sha256": "2e19dcf952c048f14938a2d01ed5f6b2a1fa195adf0a857b8adfcaf5565e2343",
         "text_sha256": "5c660b483907ae37089002f7fc4dab8633f3a673c62d437f7a34b06815e85796",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "ye-ust-2025",
@@ -72725,7 +72852,8 @@
         "sha256": "978bba5500113f5bc7a13d8df8e74d0a4f2170a726280ffb7604c9173b3935ee",
         "text_sha256": "971a0b52b0d84961807593ee5122893aac1dfd85c6fe97278fe44ea0f5699c3b",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "lb-mitai-strategy-2032",
@@ -72811,7 +72939,8 @@
         "sha256": "5d015c2c413f123855c76cf0c831cd7896aedc75c3043642af14d85604bbd674",
         "text_sha256": "b68c9c25b83641e67cdb165b3cda4b30a3f90350fb1792643ab68150ce0d42d9",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "np-techpana-2025-11",
@@ -72823,7 +72952,8 @@
       "accessed": "2026-10-16",
       "language": "ne",
       "access_note": "Title not verified (page blocked automated readers); title taken from the URL. Snapshot review on 17 October 2026, using cached responses: Original source: an HTTP error (HTTP 403); Fallback text copy: an error or challenge page; Separate archive.ph newest-capture lookup: an HTTP error (HTTP 404). No usable source copy was retained. On 24 October 2026 the page again returned HTTP 403 and the text copy a challenge page; the Wayback Machine holds no capture. No copy was saved.",
-      "origin": "NP"
+      "origin": "NP",
+      "excerpts": []
     },
     {
       "id": "np-lawcommission-ai-policy",
@@ -72842,7 +72972,8 @@
         "sha256": "50d2986af94133345785fbf69708526b73a12353cf1e93f6b0814b95cb314a58",
         "text_sha256": "7b60704d60bf4599c5c4547e85fb506e414a03d5e983403c32674f0a3fa987db",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "om-mtcit-policy-page",
@@ -72861,7 +72992,8 @@
         "sha256": "bd4a5be482af5cef9e1040b35359dc3a181ba56eaa481c38381874cbedcb4c95",
         "text_sha256": "c69fdaf3909107df0608ce18985f29f52ead475cc98594f1a8a5234687a16654",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "om-mtcit-ai-experts-committee",
@@ -72880,7 +73012,8 @@
         "sha256": "d5b4ec79bed0763c4636579380ff373d1403c590d5ce6e1051a0f806845a6f36",
         "text_sha256": "89a420bc668caa45a12c29fa51a777c6bed04f82d53af11505b0dab44743faa4",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "ao-aipolicy-2026",
@@ -72899,7 +73032,8 @@
         "sha256": "d0032c45dd4ee71426fae796c1cdc3e1f1042737dd9ccfdaee53e759f352ed3f",
         "text_sha256": "e8028be415b50e105a7bc1cbd2024e2e9c03bd33e3c7e6046cc6257a4e0490a6",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "bf-aipolicy-2026",
@@ -72918,7 +73052,8 @@
         "sha256": "7aabc741c134fb70c3350ec8d06852c6f01aaea92991c7582d0b081410666178",
         "text_sha256": "f22446f0700ad3ae44f5f012650cc5af085d42f934fc9e1f5ed098696867eb27",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "bi-aipolicy-2026",
@@ -72937,7 +73072,8 @@
         "sha256": "40b240e07f1c8a69f96e89f5b68a4a03332a8eec6fcdf182b1fadc3893d58041",
         "text_sha256": "84bf6c3acdf710a6bdd7fc3e0705cfa8b3232fe69b8da5b014e1922e8b56e9d0",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "bj-aipolicy-2026",
@@ -73032,7 +73168,8 @@
         "sha256": "2c27666d5202ec7f0a7cc519434fd2dc5abd81f6710cae52c721e6e0e912a3e4",
         "text_sha256": "d550389e99a89dbd24feecef2811bdb24b0757022fa01d7bc29b58a3c5093ef7",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "cf-aipolicy-2026",
@@ -73127,7 +73264,8 @@
         "sha256": "87d1cd3102dcfec7f46c02ca745624bf32d0c37a45e4fcc441036248f753e095",
         "text_sha256": "c63651f892e20d401269f79482ef3519b343e004ef89bd050cb8beb6532ff4f0",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "cv-aipolicy-2026",
@@ -73146,7 +73284,8 @@
         "sha256": "9d335c1f0029e62bc67b017024c3fdf579da63671beb6deeda7a1a4c05326fe9",
         "text_sha256": "768f1274f626a23474582e93c8b1dc0a7393c431bff18a22ded73ea0333f369a",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "er-aipolicy-2026",
@@ -73199,7 +73338,8 @@
         "sha256": "85b0d1954dc67d0abc8cf7bd5969e8719be232e16f2dda8351b642c33d5a32d4",
         "text_sha256": "56bbd95e552ade6cd84ff8d2cdc67491b67a76922b731fbe7b9dfaa5991ec88d",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "gm-aipolicy-2026",
@@ -73252,7 +73392,8 @@
         "sha256": "d50fbbf6be2f17ab1f3a624c41be3cc18ddf480840dbc81cf24a2ef738c737d7",
         "text_sha256": "d83f2abaf536508ba5998b6ce8406423f88bd7f2f2c71c8cc7535c2556a3d7a6",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "gq-aipolicy-2026",
@@ -73271,7 +73412,8 @@
         "sha256": "7f80184ab3a15da690e3308b53226dcbdd7a37a168169c9e0cffdbae34a41478",
         "text_sha256": "89950956aa16dc55908416557d4397727ab2498f4cbf4df3f91908344361c664",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "gw-aipolicy-2026",
@@ -73290,7 +73432,8 @@
         "sha256": "8a64260c5b7585eaa4c724c4db9bee012e006f9c3afddbe70b0bcf3bc510ca7c",
         "text_sha256": "87153288990e12524e7322c4e95e7ba57bfef6fb3ab32620fdeaf3d2107d4b76",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "km-aipolicy-2026",
@@ -73309,7 +73452,8 @@
         "sha256": "9992995d69964a200d3ba1fa6020e3b3fc9b627ab1db5d2f2c8b4a01fe87caad",
         "text_sha256": "6cdd02acefe96ef912299fa8631fd0831d493874c8891fb6ac1c93436d2e6232",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "lr-aipolicy-2026",
@@ -73442,7 +73586,8 @@
         "sha256": "ea8e6529ca961b02312a87444be45609545bf2827080957cfd266ef86f24bac1",
         "text_sha256": "7334e837525a81688515a19b732a3a6907cbcaedc43c7f6635fde8f168dc3422",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "bw-dailynews-ai-policy-2025",
@@ -73497,7 +73642,8 @@
         "sha256": "61f056f20dd9dab371617ead7fea26a7f9560c61c57018d8a11b705a8ff4cd98",
         "text_sha256": "2e513e31a56911446b38f9f79b9f042d282d4561a303bb5327dcec568d04ed41",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "bw-itu-pp26-statement-2026",
@@ -73600,7 +73746,8 @@
         "sha256": "785b2b23b901fceed6de683b1c7bfeece7e92032f6e7046d2d4a8787f0423c05",
         "text_sha256": "29d6c6bf1f25af0ab42ecc9cb2cecd5ae2d518ac3cf6f16fd9e7c4c618a272ab",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "cg-allafrica-2026",
@@ -73619,7 +73766,8 @@
         "sha256": "9d46728fcade31a720448a9e822ece723442588d5e361c4c75018c0cbd4acb8e",
         "text_sha256": "c9e0ace2ae702a997b30278eb71c2d3c164055cd47cadf37c15f6e1d6713a4b6",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "cv-governo-economiadigital-2026",
@@ -74036,7 +74184,8 @@
         "sha256": "0a6001663243ac83b71548726c8173c7cbdcc003c623b00fdd3d2f50a309c314",
         "text_sha256": "ebf7403458ca84db0170238fa7f62333c8c9fef96422c080e17bdf2ef99c355d",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "mg-osiris-institut-2024",
@@ -74055,7 +74204,8 @@
         "sha256": "28995077f900ab6c15a35828aedb376d6ea3ef6ed5cec37dcb3615e9b99c766b",
         "text_sha256": "a2c3c4e350072d180848bec17bf44d96efa4ac2c2fbf8db2c3fb3e6bdff05b8d",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "ml-osiris-ciar-2026",
@@ -74074,7 +74224,8 @@
         "sha256": "e13c94d8e2b31a1f20d8d487a9f725f7627653fd588f4db9b94ed372b4c20375",
         "text_sha256": "e5c30638877bbf83e2f319b742c841114bf457493b3ed9cab3011c5f12b90771",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "mr-ai-strategy-draft-2024",
@@ -74093,7 +74244,8 @@
         "sha256": "697024ce85c922b87f6066ea01de6feff1ae548a20d0e6e9e065691ec053e864",
         "text_sha256": "b910751968602b9579494d58fb89f3db2625ac4e9e465b9345524e10b0477cc7",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "mw-dmap-ai-2026",
@@ -74190,7 +74342,8 @@
         "text_sha256": "ff311608730b43f5e26ea837b4231be899023c8b9acd0a580549d8db42b7e63f",
         "text_scheme": 1
       },
-      "access_note": "The published snapshot hash identifies the retained archive capture at https://web.archive.org/web/20250906173031/https://thebrief.com.na/2025/08/policy-and-infrastructure-gaps-found-in-namibias-ai-readiness/."
+      "access_note": "The published snapshot hash identifies the retained archive capture at https://web.archive.org/web/20250906173031/https://thebrief.com.na/2025/08/policy-and-infrastructure-gaps-found-in-namibias-ai-readiness/.",
+      "excerpts": []
     },
     {
       "id": "na-namibian-ai-institute-2026",
@@ -74228,7 +74381,8 @@
         "sha256": "a7119f9e712fd82d74556f5c9964ea30e2a88e72a9d2a329e801f9f5e2498a0c",
         "text_sha256": "272dfeafd8075bc1e65eb1abfe8aaca539ef1f5ead87f87462047c35547fbbab",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "sc-nation-ai-education-2026",
@@ -74247,7 +74401,8 @@
         "sha256": "04d6e1841e18f93c45956e87565d24f8c379ebcf219f35984ecfa17af29feffd",
         "text_sha256": "fcce40c715fabdcbe235e0da436450f8d065fce79cc3e95ebddca992aa1eaeb7",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "sd-ecofin-bodies-2025",
@@ -74333,7 +74488,8 @@
         "sha256": "ecaccb473eec38ca1dc224fa8b6aa84174350a580dbc028667f635ef38708b7d",
         "text_sha256": "0b5e4f57d20f84352d1a067bd7d6b8844ff16fe65852965ae468c8186af22272",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "ss-eyeradio-ai-2025",
@@ -74452,7 +74608,8 @@
         "sha256": "c0594edb7b2b7019ff3ae74329e5c530a9398b4ec6a452a7759b4b4ff83fa60d",
         "text_sha256": "8aa6f19b4dd8858b0a2264f45c516f95e6f0e6b8caea35d8ef9a8312a4bc7b95",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "td-osiris-ia-2026",
@@ -74471,7 +74628,8 @@
         "sha256": "e63c0eb2937103ae9f0947ecf8de1a320fe0489a7adec0ac032492df82449277",
         "text_sha256": "54ef864e2db6adfee59c40372b9af63421321fdf7986c91bd3542f7287f4c6f6",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "td-tchadinfos-dgia-2025",
@@ -74536,7 +74694,8 @@
         "sha256": "fd08a06a020980734552f8b8dfabf3c32cdb5882bb706e80a523e2b93db62a2a",
         "text_sha256": "59117213c8b61a79c764e2d5644b5f3cc3f61cced9e70f87edc29ffcbd7c49b8",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "zw-un-ai-strategy-2026",
@@ -74554,7 +74713,8 @@
         "sha256": "5fcb7d230b3074e40638272c07c762c5c29dcd29de1027ae0583dc7aeb406c1c",
         "text_sha256": "3b9d806020a784862fe5c62c2c8ed55238d6b1a58b2fbdfe782ad9fcaab4c48c",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "so-ecofin-snaic-2026",
@@ -74610,7 +74770,8 @@
         "sha256": "28041c1bde4859978359f08a4422ff87c8cdef5ef5e72d228c712e7b74a8aaa8",
         "text_sha256": "caf2ca7e4c83188c7d6f0ce9f7571f2eb5ae7ee4b09e4667088208ae39e0ed0b",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "sd-suna-allafrica-2025",
@@ -75206,7 +75367,8 @@
         "sha256": "b9048114f6e7f2abda83bf03d4263c9d7cd1bd7230e3d0461025ee7839a7a1fb",
         "text_sha256": "bd700a281e86da7352ef26746841a5facf5cb7d17497793c04d234eb47e3306b",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "ov-wikipedia",
@@ -75224,7 +75386,8 @@
         "sha256": "7f9ea4083ad7d8d16b5eeb88121ec2fcaf979c7b2c79bf2994bcc931a086d090",
         "text_sha256": "f75e40a25c38d271fc90d6c2503d39851b6b05cea4c3cae71d807ae02b26c752",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "ov-casrai",
@@ -75242,7 +75405,8 @@
         "sha256": "e1eaf68813ae6f94c18e05cc760785e5faabe9cc637b3d5930d6a10bcf0e03ba",
         "text_sha256": "52bce4361378c9f3fdde45cb4ca08abc3634c1f0c31b21c51c42f84fc8ac477a",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "us-glm53",
@@ -76843,7 +77007,8 @@
         "sha256": "36c936bebd2ed5a400c3696ce5eb3be8c58484ddc192ab89c3c8b1007c83a290",
         "text_sha256": "31526a4211c31b7e3bf7a16a0f2f8bb8114154c7bcc3acd24d4dfadf83200a7d",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "jp-ipa-2024-02",
@@ -79977,7 +80142,8 @@
         "text_sha256": "5ca3551b03680f451d4c51bd0d4594dd4f285b2172f8caf3fe85b292c236a8c6",
         "text_scheme": 1
       },
-      "access_note": "On 16 November 2026 the live page returned HTTP 404; the archived copy is cited."
+      "access_note": "On 16 November 2026 the live page returned HTTP 404; the archived copy is cited.",
+      "excerpts": []
     },
     {
       "id": "ne-government-cnac-2025",
@@ -80035,7 +80201,8 @@
         "sha256": "cbe0450f4d16f087c2c9dd9549432d2515d141962034071b61450143935ad226",
         "text_sha256": "cc302a9678f2d194890bb57688b074c1c8e3fc0e5b9f0cf9cccc0813f6c99a99",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "tg-cega-ai-lab-2026",
@@ -80088,7 +80255,8 @@
         "sha256": "e5e18ec116a830e5d52059691c526f69e1447d0231368bc414e2e5d9ed5a34d2",
         "text_sha256": "314871cf9698977c087d737b1c3dcab6224a602779e4b3cc2e52201705017478",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "ad-recheck2-ethics-code",
@@ -80141,7 +80309,8 @@
         "text_sha256": "7b65ea9b64949fea95370cc8d8a41d0dadd4b1d1ae93324d89cb78b95e63f495",
         "text_scheme": 1
       },
-      "access_note": "The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://www.govern.ad/ca/w/programa-de-digitalitzacio-d-empreses-incloura-una-linia-d-ajuts-per-a-la-implantacio-de-la-intel-ligencia-artificial."
+      "access_note": "The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://www.govern.ad/ca/w/programa-de-digitalitzacio-d-empreses-incloura-una-linia-d-ajuts-per-a-la-implantacio-de-la-intel-ligencia-artificial.",
+      "excerpts": []
     },
     {
       "id": "ba-recheck2-federation-strategy",
@@ -80198,7 +80367,8 @@
         "sha256": "bcd2884d8cd2fc80fb38c1fdc640815ab6478b890e4534eab0b37d626484048b",
         "text_sha256": "87e1dbc89aaa78a67ab5f9ffd4dc5f9123560ad08cbac937452350a4ef2eb04a",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "ba-recheck2-convention",
@@ -80214,7 +80384,8 @@
         "sha256": "8b7ee032a780c9aeaf55273f1894a21bdfe73a66bc85cdb74292dbc95a1d69f1",
         "text_sha256": "bd3307921e7c6e1f85d9e58f23a8693050cccf38d689d116be741886fd9988fe",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "mc-recheck2-data-programme",
@@ -80307,7 +80478,8 @@
         "sha256": "73e22ec11df3ccab5e133144c628a5e42194419e305d797c45ded2eeb7966b6f",
         "text_sha256": "6b8bccd8d25eb4ab6fb5e50586a8bf1aa4821c5c2f73cb2e8929df63c055dc50",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "tj-recheck2-strategy-2040",
@@ -80328,7 +80500,8 @@
         "text_scheme": 1
       },
       "archive_url": "https://web.archive.org/web/20260509071434if_/https://egov.tj/uploads/2025/9/25/db29ff250e97ee01de3339e6bf2423e6_original.144805.pdf",
-      "instrument_status_checked": "2026-11-09"
+      "instrument_status_checked": "2026-11-09",
+      "excerpts": []
     },
     {
       "id": "tj-recheck2-teaching-institute",
@@ -80383,7 +80556,8 @@
         "sha256": "4e637b0005893b6fa5fdb876ed91d2a9ff11e4b17a33b137f916c3b652fe017b",
         "text_sha256": "a8a3168f26a106b266b504b2dba8c5752420999f7d138c44d9640b7bfbccc3d1",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "tm-recheck2-ai-centre-plan",
@@ -80402,7 +80576,8 @@
         "text_sha256": "36a2dd14488d0bb83cdf0dabea03bed761a646c7776b7387636c0f237f7d079e",
         "text_scheme": 1
       },
-      "access_note": "Archive target review on 17 October 2026: The capture uses drg.gov.tm instead of www.drg.gov.tm; the article path is unchanged. The captured Turkmen-language article dated 20 March 2026 describes the national AI strategy, data centre and specialised AI development centre plans."
+      "access_note": "Archive target review on 17 October 2026: The capture uses drg.gov.tm instead of www.drg.gov.tm; the article path is unchanged. The captured Turkmen-language article dated 20 March 2026 describes the national AI strategy, data centre and specialised AI development centre plans.",
+      "excerpts": []
     },
     {
       "id": "tm-recheck2-ai-centre-purpose",
@@ -80419,7 +80594,8 @@
         "sha256": "cea08f2712406921c42d3936a908c1da5b707fb4a75306d21138d00bdebaa798",
         "text_sha256": "18592254050b9d273eaa9ebd88e52c91a6693dc8f5ed7df4025d548e2ac0b410",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "tm-recheck2-ai-strategy-workshop",
@@ -80619,7 +80795,8 @@
         "sha256": "e0c7a2801ba28cda8d605a290deb38a1eb58434708328d4d92db0a07e8ea01c8",
         "text_sha256": "37de4048d43834c8096ff13af91c3818395b627ad1716e7eb3b300616a72bb49",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "mz-recheck2-sectorial",
@@ -80637,7 +80814,8 @@
         "sha256": "aad562d961f2ad032cedfd98b965771e0116bb93a4b27c1fdf00e1da3b41bafa",
         "text_sha256": "b042665bfd1ec38c93eed3db4b99a5ef49cd5b6c066d5b8e6bed42eea166c84c",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "mz-recheck2-october",
@@ -80656,7 +80834,8 @@
         "sha256": "59d4e4154d04ebbb68921d92818c6036dbb7479092ca9567b2bd7b90e66ffecf",
         "text_sha256": "f4c9ab51908ac0275b0e31733e22e0032cf5ae895fd3d290b4182289b9d7b81c",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "dm-recheck2-cyber-training",
@@ -80674,7 +80853,8 @@
         "sha256": "606f7d259b44e624769227f451bcc6d8dba2c0800c6f2b1a448bc5422dfe7719",
         "text_sha256": "1772294700271ec400e9ae8915fc524575f1b42a9ac6def11b45912fd2894b88",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "dm-recheck2-aila",
@@ -80762,7 +80942,8 @@
         "sha256": "a3226b5c7baee661c76a12d1262eec529d681a2f74c9e6f55aabacdecddf982b",
         "text_sha256": "84641d78056d4fd6cb6ad9cc7fc4a976f55f2b778135847bde6fcd4f22690e00",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "fm-recheck2-digital-fsm",
@@ -80937,7 +81118,8 @@
         "sha256": "241b90e5beb66d314a5ec692a3d7a3f9af682dd915fa43160d1845f23893250d",
         "text_sha256": "0483f0e0f5ae166f663e11fb8fac921d67607bd9453c0cace54c7661455b9e68",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "pw-recheck2-cybersecurity-act-2026",
@@ -81043,7 +81225,8 @@
         "sha256": "902a4761c0a96f0e5f7b9eaf561d52541d3f8664fc4dc46f29c85fe3b62a2884",
         "text_sha256": "2e0a8b3a0e9706eed499a278b059747eb7a1d08fb7cb1776d691a2179ea1c8e2",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "mm-recheck2-ai-development-department-2026",
@@ -81096,7 +81279,8 @@
         "sha256": "d7f2ad1f08465440a8baeb252920d5392ff8b6e6eef851004285f82322e45015",
         "text_sha256": "45aa494d60b97b97593316a2f6c44bc3f2b55f750028eefa89c0bad79d3fa058",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "au-myefo-2025-26",
@@ -81296,7 +81480,8 @@
         "sha256": "e2e6006dd1c7d98673860d386f55faf545be2a0695010835783bb1fc891b9b61",
         "text_sha256": "48bd58d46262a1604a1d1a57d9974ba9ab08c0c1056f18aa9a820bfd54e56b76",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "my-digital-asean-secretariat-2026",
@@ -81346,7 +81531,8 @@
         "sha256": "8a9f9e2e5ad0f582575d675bc1b20273c44b28d33849d63e1d247802c47db5aa",
         "text_sha256": "7fca77e0c03027a5af656390b0a344256c8cd9d2f88b99b62455385bf84f56b6",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "rs-tanjug-primary-proposal",
@@ -81364,7 +81550,8 @@
         "sha256": "e53e38fa79dc971c11ad819f46fb3860e08c33a35f3ebcbdd6952bd0dd40e884",
         "text_sha256": "9cd04a28c0434d8191a56078d93305dfc3faf2e8a1784fd19b3b6215fa15095c",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "am-eu4digital-primary-proposal",
@@ -81465,7 +81652,8 @@
         "sha256": "9e4db002009defc0389df0f806da9e42e5fcf715d1c8acaf7c3c3f6ca2fbe466",
         "text_sha256": "e0ff0792d3927f65778322bfe9cb483bffc3217a7c09454723a2824bb78f6407",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "bd-ictd-ai-policy-draft-v1-1-2026",
@@ -81696,7 +81884,8 @@
         "sha256": "580469037fcea4e8e3241ccbc6d0337cf0190af04b37373c918482cade5a733d",
         "text_sha256": "78d2e846e5af2fb5edca1f31de0ca34bb1ff4ed5b3159ab1e4cc29293a369e04",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "pa-panamaamerica-agenda-primary-proposal",
@@ -81756,7 +81945,8 @@
         "text_sha256": "19f32336bf1aa9129c98603a183620988fe96019504b7df70a64d060fd3f8cf1",
         "text_scheme": 1
       },
-      "access_note": "The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://asamblea.gob.pa/Noticias/Actualidad/REGLAS-DE-GOBERNANZA-EN-APLICACION-DE-LA-IA-."
+      "access_note": "The published snapshot hash identifies the retained text copy at https://r.jina.ai/https://asamblea.gob.pa/Noticias/Actualidad/REGLAS-DE-GOBERNANZA-EN-APLICACION-DE-LA-IA-.",
+      "excerpts": []
     },
     {
       "id": "sr-devdiscourse-ram-primary-proposal",
@@ -81810,7 +82000,8 @@
         "sha256": "9e0efacc88b40d126d0905c9ebb6349ef0987e022a51342995129dff6198e9e5",
         "text_sha256": "79d97844933516da64f4629813ae72ca8fbcaee67f0677b7bca0543e238e89c3",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "ml-osiris-ciar-2026-primary-proposal",
@@ -81901,7 +82092,8 @@
         "sha256": "52e04007601bc29a98e24c82738b9ff015722a2bf58a47c94e08b822cbcc0830",
         "text_sha256": "1eeb451cd085520e4237673bc50ec9fd97870294497b78f8b4ca4dc86f3fc55e",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "ae-zawya-2026-primary-proposal",
@@ -81996,7 +82188,8 @@
         "sha256": "614172a37086aedf33e4df083da4afd7e1733fb2990f9ecb1d84418bffbd0a7e",
         "text_sha256": "616cc6e1f8f3eb3f02c84b4e3cd1ad4eb009f31a84bf01325c46bcaa0cc1236d",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "sc-nation-ai-education-2026-primary-proposal",
@@ -82072,7 +82265,8 @@
         "sha256": "8386a080c0cde683bfce2491cbbc978c0957d81d40210df81cd3a450540c6917",
         "text_sha256": "0099fee0421456d28673fb705ce0e157309e8491b06aba334d78bbe306cddc1f",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "gt-undp-aila-primary-proposal",
@@ -82510,7 +82704,8 @@
         "sha256": "08597f5a03885de56d15b0a4af8d3a310865c4a85fe3f39f7904dfdf11d8a7a9",
         "text_sha256": "3ffd851cd093a06d64fa9893bb22dd483706f6046dd5506520c8990e9ba85e21",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "wikidata-jurisdiction-identifiers",
@@ -82526,7 +82721,8 @@
         "sha256": "021499a29e51add6243ba28402fb77789e03c72ba47e038bce6a2286304cfa53",
         "text_sha256": "89afa2a6934e85e31fc5af83ae843fd57b8afeb4c3596ae0225405b7c0a86e5d",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "wikidata-nl-identifier",
@@ -82542,7 +82738,8 @@
         "sha256": "d0f3b2b450740272bd6309819dbaf8979f95161966d168fd1bb263a6834df917",
         "text_sha256": "bcaf33fa6fa19f53b1834f73e60e1f7315936c50697c96c4b3eb439efb604f9a",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "wikidata-eu-identifier",
@@ -82558,7 +82755,8 @@
         "sha256": "7a792b6382486a768e7a416074863792ff95c7b1ff1d01a96f54efc52f87130b",
         "text_sha256": "a2dc2faf2dc07c790971e8b5315ede8acd6a23b793b829f27bbe0eb7ef5afd4f",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "un-m49-taiwan-statistical-code",
@@ -82574,7 +82772,8 @@
         "sha256": "4d5cabcb10ad9ef184553b5e64c0a34ba8deeb20dab2e02cd0be3599b93bb01d",
         "text_sha256": "05e0d535976945215132a2a64cbcc7458672f3a201ee6774973f34a8283ff904",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "wikidata-gb-aisi-identifier",
@@ -82590,7 +82789,8 @@
         "sha256": "81670af4237b2bab52bf8b9c6684751ee9c888009d27a3602f9a45a80d3b9cd6",
         "text_sha256": "a2a551ba1d8dba695bfab7a9b1a37984b9bd5ac4cdf71ab06768be3e688a9eea",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "wikidata-fr-inesia-identifier",
@@ -82607,7 +82807,8 @@
         "sha256": "4e7d4606b04c1c57ad2d2360783f112a41897f1cfe91b286e13f54e9beb0d228",
         "text_sha256": "70f35c46f497253ffaa59094ae70ec198209528b3a3de6072ffc6cff8736190a",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "wikidata-eu-ai-office-identifier",
@@ -82623,7 +82824,8 @@
         "sha256": "e3365a06dfe5c6bd076785552ec8adf806a6acea03b7895d7b54ef48c499412e",
         "text_sha256": "dbaab92249f1bbf687592e4bff753748703f7d146b648b545fad48cd9e9b5d72",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "wikidata-us-caissi-identifier",
@@ -82639,7 +82841,8 @@
         "sha256": "515d070bf456f9b77d2d867525e7ca42809e71ca552bf69f199a2f1213504835",
         "text_sha256": "47c6e08a4032bf6771144fed654cc98390340d83966115efac8f2bf977f99c23",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "wikidata-ca-caisi-identifier",
@@ -82655,7 +82858,8 @@
         "sha256": "451a49c72ab5d24656b74d6f252d5c64051a18040e48d375e4555d0a47846234",
         "text_sha256": "8350fbbbcac27495526ba9bffdd3db1a2875fe2e0bc04b6ade70423c7b8acbb1",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "wikidata-jp-aisi-identifier",
@@ -82671,7 +82875,8 @@
         "sha256": "ad2a51a33f97ad5c084fa44bdb8a2d52ba302e7717f58bc5911f1d7ff440233d",
         "text_sha256": "889e374d8d0d5cdd9715e6175eb7c9a4d0ce9fde46f6431eb2f2c572dfa61a49",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "wikidata-kr-aisi-identifier",
@@ -82687,7 +82892,8 @@
         "sha256": "11dd3f0c76e4e57d57376161122bdc7d119263870ba8b57a2af3369352130bf5",
         "text_sha256": "89241801a91aa3137e38f75dacb346861d034474b12d79fbc45bd9454bba73f6",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "wikidata-sg-aisi-identifier",
@@ -82703,7 +82909,8 @@
         "sha256": "60a790db544929c77561ad25a704242d4391a2c878594d17b47372ee2ebc9ef0",
         "text_sha256": "be0d1b966a192697662cef2dc969a0ae956abbe58c38abc3217ce6bad6597a2c",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "wikidata-au-aisi-identifier",
@@ -82719,7 +82926,8 @@
         "sha256": "72cb18f3c4b901ae1a05125dd31a0b11f142b8b9652528d19eeeaad34de5105a",
         "text_sha256": "01c84cfdf00cc0522e2834448f88d5717c74ebb83a0d3c208ea8ad3b43d0b5e8",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "depth-my-site",
@@ -85116,7 +85324,8 @@
         "sha256": "bc469f5927c11a088853cc354aae88a17eaf54f49d5d4ea8f4119e1fa11c1ae2",
         "text_sha256": "bbdbae75e344d7fd6caeab46a2ebbf58d44594cf14f0c15bbc3f598a229e9995",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "catalogue-gb-10",
@@ -85133,7 +85342,8 @@
         "sha256": "c41ba3523317b7d7df2c9ff0055a2dfeb0bebfa08730388beb94a6d8f116d82c",
         "text_sha256": "aa066f478ae53a1f3fdca34d8a5c1c570bdac5db51e9ec9e7f44877f6c7add1f",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "catalogue-gb-12",
@@ -85150,7 +85360,8 @@
         "sha256": "669010adf224cd2570fe98d47e81e179d18fc238139c2b2ce997d71d9ef07de3",
         "text_sha256": "4720c3e1c4288fc4e8656afc6536a4917bcd314e441a3be48e5d5c9728965092",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "catalogue-gb-14",
@@ -85167,7 +85378,8 @@
         "sha256": "6a6d401197b70e00999c5678ef3ed8f9b9809275cf7e1fd41cb9e5dc785e1a20",
         "text_sha256": "e8c599d3a4c9b1f98f9b7c2476f9eec9d30d05bd5030a16417aeb01a6d06f00b",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "catalogue-gb-15",
@@ -85184,7 +85396,8 @@
         "sha256": "782acf7684bba2a1fa26080efd9efbc417e3204360f53614b90a429a9401ab99",
         "text_sha256": "3433c17356309e586bcc698f0cffe955b2af9c9b9035cdf2d11ed53d73b6ca4b",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "catalogue-gb-16",
@@ -85239,7 +85452,8 @@
         "sha256": "769432262613f321fe48d0580942e0cfd557db78152ee02c7203fcb20a31b388",
         "text_sha256": "9f888370822e631cd0397e562c1506b045be52ec74658ef7258fc38dcc7e50ad",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "catalogue-gb-19",
@@ -85316,7 +85530,8 @@
         "sha256": "bb7a822749ebeb730e97837f88e35d32f8852bd3291db8ed08bf5f84a9ecea2b",
         "text_sha256": "4131b80440452ef5069d8ee8c9f6c78abfb3c5df843ea6774560df9b2c66677b",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "catalogue-gb-22",
@@ -85333,7 +85548,8 @@
         "sha256": "55f90997ee4d0e73751f667751d622731ac5c1eb9b5e2cb9f8ec8fb49c2c5041",
         "text_sha256": "8a2e9a1f8022bb6f016e60fb760c76aa2df47ac937c3a6be6d674820dc3c16cc",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "catalogue-gb-23",
@@ -85481,7 +85697,8 @@
         "sha256": "0fdc1f4b16e0f57201712b0b9038adf4eef11d7a660daa3f40dc425939edde5c",
         "text_sha256": "4663962fc40eba5a4ca60eea877f62f25ce63deee1607e48510e6becd9877fdd",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "catalogue-gb-27",
@@ -85688,7 +85905,8 @@
         "sha256": "6765e3f6c3e98595451f87dcbcb3cf341cb73d96b7f663505553c3862c940b7e",
         "text_sha256": "831b8e1f116744456da3110fb91e023d40feff390d160a96c19651795df490e4",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "catalogue-gb-37",
@@ -85759,7 +85977,8 @@
         "sha256": "1733192ccaccaea94a3facb8bf41a9374355c607b268d70eebc1be27a1dcfa75",
         "text_sha256": "3d21432c123b0363cc7eb9b1294072e825b81ec8863de8844d17c28cacd8155a",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "catalogue-gb-40",
@@ -85814,7 +86033,8 @@
         "sha256": "95a14fd53960245b441ebbf27ba560edde0684e2490b8f75cf1faf220d5ef467",
         "text_sha256": "c9eeb21baf215be8cd2bd7b8d5b274c4a2f9b752a2249d8f390f19957d5de5e1",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "catalogue-gb-42",
@@ -85898,7 +86118,8 @@
         "sha256": "148b645f5943466ca0d7b68d8e6d872a294d7cee6dad2bd3db95f0225a5a4fc2",
         "text_sha256": "dc24f1b171b1a034d0acec52792a6e4b67a90690d53b654870231b2711502136",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "catalogue-gb-45",
@@ -85990,7 +86211,8 @@
         "sha256": "fdd0ab5fe7e695d88e6a229586410ed6dbb63f95d8b1fbb7d05e62fa46ac31dd",
         "text_sha256": "987f7d2c5f33d255e1d54335d870971e346e5936d61d8376bb686b568e0dc034",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "catalogue-gb-49",
@@ -86045,7 +86267,8 @@
         "sha256": "0e33405540c2d75ac25ae69a1eba89a24e1e8a8578ec770f7b14cfb3082608e6",
         "text_sha256": "8630a8d3d2f6d089e474b62a25488459cf3c32af355e0a7106be6fd41b7d7aaf",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "catalogue-gb-51",
@@ -86062,7 +86285,8 @@
         "sha256": "cd8b003d0fe474a63047e6f59fcbc105a43a8fbfcc161b99b9ee5f858210914d",
         "text_sha256": "fd8b6e9c14a5e915aad47594bcce6085bbe57533bd3770f996129eabd903667b",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "catalogue-gb-52",
@@ -86079,7 +86303,8 @@
         "sha256": "795ea864674eac810739d1916e4ba361bc18da4c16baf7bba0940d6b7247f3b6",
         "text_sha256": "c4e24ab37c4ec5777942ca9c2edc3ccaf28c7306ecbaa182718bbcd869472a4d",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "catalogue-gb-53",
@@ -86096,7 +86321,8 @@
         "sha256": "4f6b1e8d1b92e78f86a0fcbe2d9ccce3e97537874a66cc0c96cae14b529f27c2",
         "text_sha256": "41fe843f8a190c3513182d2fa81373a8f8b2f9bd42bd972c441f7fcce81ae0f6",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "catalogue-gb-54",
@@ -86151,7 +86377,8 @@
         "sha256": "6263678813cba3e1860157191b3f57cedcb7adadb2ff3adf0843d1d9d5127eb8",
         "text_sha256": "f576035c2e0b97984588cac56b79ca97e0d7857488eaf74037ab6c7110413cfa",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "catalogue-gb-56",
@@ -86168,7 +86395,8 @@
         "sha256": "2403f9af8aa4cd3537bbd1e32d72ac51372f0a10e5248dd037ab16149e98b7b2",
         "text_sha256": "d5f89de3ad531e4a6b8d472562a25877cd710e24ae8c59dc9d4cc11870628986",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "catalogue-gb-58",
@@ -86223,7 +86451,8 @@
         "sha256": "2dd8308784f2b4c364c597bfd60f8ff3311c93e4ed88d1ab355c08914d643b0c",
         "text_sha256": "59af99c2d2d29ddd0a67d30a27af7a0b2e2361bfb7add8de8c66179bdf506e87",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "catalogue-gb-60",
@@ -86240,7 +86469,8 @@
         "sha256": "6717b289c7e6828aca02b099cb94688e46cf1f9d1f4886d614e3cc836821ca1c",
         "text_sha256": "2605895ed05865304a7b8efe58b758f2cdb34729a3b2415344e6469e727ba3f3",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "catalogue-gb-61",
@@ -86295,7 +86525,8 @@
         "sha256": "b88bf48d87fb49c2c08f9331ece0579b8d97354b118974165fcf9858281ec712",
         "text_sha256": "9d7795c6a259f899f1e6d1a8b6eaf03777209c4cbcd734b12bb0ad5b49af4ea7",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "catalogue-gb-64",
@@ -86387,7 +86618,8 @@
         "sha256": "1cc89e755ca9e69eba4803d22381ce0e173143f7d4affb6f36e4087d2b61de3b",
         "text_sha256": "95afb96bb68008139b9f589e36a83c5ac93f2108c33d112cab342d65c78df6de",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "catalogue-gb-67",
@@ -86404,7 +86636,8 @@
         "sha256": "e337a39b011a4e0d957727619f9ef9c64cf043346c579168fecafce4b2aa7d4b",
         "text_sha256": "00225677e76cffb8fc80163500f4969f5fc5013c79ca8dd6d1ee34ab53a25d6c",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "catalogue-gb-68",
@@ -86421,7 +86654,8 @@
         "sha256": "f33b3da017147c518e3deaf7a9af1a68b10808618e259b1681ffdbfe61bbf880",
         "text_sha256": "17b38dd40980b451e3acf941832246efe305f7bac2379b540fc43841981a20c1",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "catalogue-gb-69",
@@ -86439,7 +86673,8 @@
         "text_sha256": "f78408f3bb661dbbe6f7c4c7b4aa655934bd0dc7fa369d0ecb37b85ce7385eb5",
         "text_scheme": 1
       },
-      "archive_url": "https://archive.ph/20260918031638/https://csrc.nist.gov/pubs/ai/100/2/e2025/final"
+      "archive_url": "https://archive.ph/20260918031638/https://csrc.nist.gov/pubs/ai/100/2/e2025/final",
+      "excerpts": []
     },
     {
       "id": "catalogue-gb-70",
@@ -86456,7 +86691,8 @@
         "sha256": "7797f00393b2fdd2de008b671f079ea87a3b4ec5d387b9575a94f80248154e4c",
         "text_sha256": "51b3cf9a07b527ebd7b1c093ac54834d6cba9f0ba3fb1746a79f0e2eff297688",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "catalogue-gb-71",
@@ -86473,7 +86709,8 @@
         "sha256": "dc5a34566d526518126a3366ead2d54a29a95491a1e7816cf9d7439b12ded0da",
         "text_sha256": "1d892975974c960ff10b264addf00917472a14bf035d52ca81944251d7bd82bd",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "catalogue-gb-72",
@@ -86544,7 +86781,8 @@
         "sha256": "3436fbfc5aba51f12f1ac21141deb127d72912c273f9b35d81c6b7962cf2335f",
         "text_sha256": "311195288620bf29aaf615501beba5f25fdb54c868a0c29309a2f15429962be9",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "catalogue-gb-74",
@@ -86561,7 +86799,8 @@
         "sha256": "d1503b0d32922c11aa81049867a900a772fdd9d1670d2880cfd6ef8daa7aa383",
         "text_sha256": "c8a02b9447ea578782e6ba3ab1b9f912ce2f63f52a4a286733376e8947f45de7",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "catalogue-gb-75",
@@ -86668,7 +86907,8 @@
         "sha256": "d4a4cfbbbbdb071710d4877b18b0eaab1a37c6e26cc80719d6a1e520798c9b94",
         "text_sha256": "2f6d15da78dd653f72eea44a7a6a5f30eb4fe957361772b2204507d1c7651758",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "catalogue-gb-77",
@@ -86752,7 +86992,8 @@
         "sha256": "41ddac1c6779405777b2268858a9d1b1e0de210ffccc224797a4d52c3a08e89f",
         "text_sha256": "b04ef499fb6cb2c3127ea5c6d29cdcb26d47357f3c7bb47b389faf7128ba1958",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "catalogue-jp-index",
@@ -88834,7 +89075,8 @@
         "sha256": "4f02f2f5016de9e89f5daa545bf2ff5dfcbbd712eadd77daf1271bb1b5f19ff8",
         "text_sha256": "73ad9411c138c6d354883f1d17f30cba7ea3163f2299f9002898b0b22aaa9ad5",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "catalogue-jp-16-5",
@@ -88854,7 +89096,8 @@
         "sha256": "fb3129a8114a8b3bcd0562cfcb3fb4ec812edfe3ca514adfbaf7c835d941ed9e",
         "text_sha256": "ee67f3c50f2482c6718da10b15e12336f9f5e9306b28744bf29477ba761ea9dc",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "catalogue-jp-19-0",
@@ -89174,7 +89417,8 @@
         "sha256": "6a3cdaad6f7df77ed318f91852854072b8df6573fe404a1b2d266745a32adcad",
         "text_sha256": "4e488951e551d8b4262d3a5a0fa8ae124ec1dce439859736871194115b9ab3c9",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "catalogue-jp-27-0",
@@ -89228,7 +89472,8 @@
         "sha256": "cbc33643f4beac177c9f0e2037273c3a757b49b96d6021afab1a95e9fcf8ef63",
         "text_sha256": "cd6661504dc8a5d9fa622a6c0429ed159d60b68beff322e7ae51fe1055680b26",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "catalogue-jp-28-1",
@@ -89246,7 +89491,8 @@
         "sha256": "9338b42fe1f89091e903c8dff347a684b40d20951b687e03f4f0392383f660aa",
         "text_sha256": "eda80c4368b5eab116e4d538d65e12cec716848f9a967c239794962f0cf6cd69",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "catalogue-jp-29-1",
@@ -90443,7 +90689,8 @@
         "text_sha256": "6e6f0675d9da7cdfec7e4dd70ddb5fcfb3ff4ddda6be88b32e4422e4d956d4d6",
         "text_scheme": 1
       },
-      "access_note": "Final offline snapshot review on 17 October 2026 retained the complete PDF reached by the publisher's report URL. Its first page names CAISI Research Program at CIFAR and 2025 Year in Review: Building Safe AI for Canadians, followed by substantive report sections. The automatic redirect-identity check did not accept the catalogue title's punctuation and formatting; the retained report identity was manually checked. No fallback text copy was cached, and the separate archive lookup returned HTTP 429, leaving archive contents unchecked. The previous snapshot is the report PDF, not an error page."
+      "access_note": "Final offline snapshot review on 17 October 2026 retained the complete PDF reached by the publisher's report URL. Its first page names CAISI Research Program at CIFAR and 2025 Year in Review: Building Safe AI for Canadians, followed by substantive report sections. The automatic redirect-identity check did not accept the catalogue title's punctuation and formatting; the retained report identity was manually checked. No fallback text copy was cached, and the separate archive lookup returned HTTP 429, leaving archive contents unchecked. The previous snapshot is the report PDF, not an error page.",
+      "excerpts": []
     },
     {
       "id": "catalogue-ca-agenda",
@@ -90990,7 +91237,8 @@
         "sha256": "298bf8677884b333fae6d5f84aac947f45a59dff6027ca038ba08615092fd82f",
         "text_sha256": "d998ea38a5291391c859c93a68d9a37c7c39c73d3665568d208fceddfee45cd5",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "catalogue-eu-artifact-gpai",
@@ -91027,7 +91275,8 @@
         "sha256": "be6cdf10131c3fd9eb9265e592b23609fd7df2d2c9692517017f739188d408be",
         "text_sha256": "a2e65ebdea04b24255a58ffddb70812e7c091f1ac0d51f2929722c9e797f2997",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "catalogue-eu-transparency-pdf",
@@ -91045,7 +91294,8 @@
         "sha256": "30861fc5de31205846f023068069c92fabc7271ebeac6af7bef68b97f0a33f66",
         "text_sha256": "6f8a102a85619191623db5d00261d6f7bc89975fd86cb096de76f2520c980e5d",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "catalogue-sg-redteam",
@@ -96317,6 +96567,66 @@
               "name"
             ]
           ]
+        },
+        {
+          "text": "Η Α.Π.Δ.Π.Χ. είναι αρμόδια για την υποβολή εκθέσεων βάσει του Κανονισμού για την ΤΝ, εφόσον οι αρχές εποπτείας της αγοράς της παρ. 2 του άρθρου 3 δεν υποβάλλουν απευθείας εκθέσεις.",
+          "gloss": "The HDPA is responsible for submitting reports under the AI Regulation where the market surveillance authorities of Article 3(2) do not submit reports directly.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "Η Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα (εφεξής: Α.Π.Δ.Π.Χ.)",
+              "gloss": "The Hellenic Data Protection Authority (the HDPA)"
+            }
+          ],
+          "accessed": "2026-12-17",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-f7b5d10c57b441f289529ee747a80596"
+              },
+              "name"
+            ]
+          ]
+        },
+        {
+          "text": "Εφόσον η καταγγελία αφορά σε αρμοδιότητα άλλης αρχής εποπτείας της αγοράς της παρ. 2 του άρθρου 3, η Α.Π.Δ.Π.Χ. διαβιβάζει την καταγγελία στην αρμόδια αρχή και ενημερώνει τον καταγγέλλοντα για τη διαβίβαση αυτή.",
+          "gloss": "Where the complaint concerns the competence of another market surveillance authority of Article 3(2), the HDPA forwards the complaint to the competent authority and informs the complainant of the forwarding.",
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "Η Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα (εφεξής: Α.Π.Δ.Π.Χ.)",
+              "gloss": "The Hellenic Data Protection Authority (the HDPA)"
+            }
+          ],
+          "accessed": "2026-12-17",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "GR"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-f7b5d10c57b441f289529ee747a80596"
+              },
+              "name"
+            ]
+          ]
         }
       ],
       "origin": "GR",
@@ -97175,86 +97485,6 @@
               },
               "bodies",
               {
-                "id": "bodies-ac4a1902e2a14bdaa5bcbfac2bb2ad47"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "LV"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_enforcement"
-              },
-              "bodies",
-              {
-                "id": "bodies-863b0b33e44e429094dfdb207d3b043b"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "LV"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_enforcement"
-              },
-              "bodies",
-              {
-                "id": "bodies-784813f751d842a58dc75e7f6292b046"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "LV"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_enforcement"
-              },
-              "bodies",
-              {
-                "id": "bodies-ceb324f369f9486084c3b9bdec8bc224"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "LV"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_enforcement"
-              },
-              "bodies",
-              {
-                "id": "bodies-0acdc4fb564341b8ae1698838599f29d"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "LV"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_enforcement"
-              },
-              "bodies",
-              {
                 "id": "bodies-c6c2bf7e311d45e380e6edb8e1dd28f2"
               },
               "name"
@@ -97409,104 +97639,10 @@
                 "id": "bodies-42d66fead1924835970c821724e81761"
               },
               "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "LV"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_enforcement"
-              },
-              "bodies",
-              {
-                "id": "bodies-ac4a1902e2a14bdaa5bcbfac2bb2ad47"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "LV"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_enforcement"
-              },
-              "bodies",
-              {
-                "id": "bodies-863b0b33e44e429094dfdb207d3b043b"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "LV"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_enforcement"
-              },
-              "bodies",
-              {
-                "id": "bodies-784813f751d842a58dc75e7f6292b046"
-              },
-              "name"
             ]
           ],
           "accessed": "2026-12-16",
           "gloss": "the Consumer Rights Protection Centre, the Health Inspectorate, the state agency Civil Aviation Agency, the state limited company Maritime Administration of Latvia, the State Railway Technical Inspectorate,",
-          "anchors": [
-            {
-              "kind": "provision",
-              "text": "5. Pieņemt zināšanai, ka atbildīgās tirgus uzraudzības iestādes –",
-              "gloss": "5. To take note that the responsible market surveillance authorities –"
-            }
-          ]
-        },
-        {
-          "text": "Valsts tehniskās uzraudzības aģentūra, valsts akciju sabiedrība \"Ceļu satiksmes drošības direkcija\",",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "LV"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_enforcement"
-              },
-              "bodies",
-              {
-                "id": "bodies-ceb324f369f9486084c3b9bdec8bc224"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "LV"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_enforcement"
-              },
-              "bodies",
-              {
-                "id": "bodies-0acdc4fb564341b8ae1698838599f29d"
-              },
-              "name"
-            ]
-          ],
-          "accessed": "2026-12-16",
-          "gloss": "the State Technical Supervision Agency, the state joint-stock company Road Traffic Safety Directorate,",
           "anchors": [
             {
               "kind": "provision",
@@ -99883,68 +100019,6 @@
               "bodies",
               {
                 "id": "bodies-bfbbd2b8435e402a8c830773834ef6df"
-              },
-              "name"
-            ]
-          ]
-        },
-        {
-          "text": "monitorizarea pieței și evaluarea incidentelor grave generate de sistemele de IA cu grad ridicat de risc, putând impune măsurile corective necesare",
-          "gloss": "monitoring the market and assessing serious incidents caused by high-risk AI systems, with the power to impose the necessary corrective measures",
-          "anchors": [
-            {
-              "kind": "provision",
-              "text": "Autoritățile de supraveghere pentru aplicarea Regulamentului privind inteligența artificială sunt responsabile pentru:",
-              "gloss": "The supervisory authorities for applying the Regulation on artificial intelligence are responsible for:"
-            }
-          ],
-          "accessed": "2026-12-17",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "RO"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "bodies",
-              {
-                "id": "bodies-fe6b18a5755947f0a75f417008ec2b01"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "RO"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "bodies",
-              {
-                "id": "bodies-715d29b40edb4dda90f4699262051afe"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "RO"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "incident_response"
-              },
-              "bodies",
-              {
-                "id": "bodies-552aa761a00d47a5bb4ea0f933f8df7d"
               },
               "name"
             ]
@@ -106286,7 +106360,8 @@
         "sha256": "fd56765d4a405abced5a9f58e435b5638c6ee3330a1b35e168e0202fcc2750dd",
         "text_sha256": "37d871bfdf117b77fb8d50f02131427c122a3b0ceaaf9b87dfff878b663c334e",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "fix-output-network-agentic-arxiv",
@@ -110400,7 +110475,8 @@
         "sha256": "3cc743c7aad855e4ceb64f63c01deb4b557872113dd6d542a589febbae30896a",
         "text_sha256": "16c74d8ed7bd2e0f4714c2f75840af5dfb944da1efe1e43cc00b69529a73aa75",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "r3-nist8004-publication",
@@ -112135,7 +112211,8 @@
         "sha256": "fda38ded4003971a2cd7ef304ed05381444213a41e5431cb38c118b25248efb3",
         "text_sha256": "d35c20ea18234f124eb7bb8b3fb4c88c5791def255963124ced72291ad9973a0",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "se-r4-ai-commission-roadmap-en",
@@ -112152,7 +112229,8 @@
         "sha256": "a29c76eb6ff0ca53849583aa2d3ced80fa9e8b0bec391657d53d24dbb8503ebd",
         "text_sha256": "4f766142ec1d23e3ec7573ac2648a38f2825a1b08dc2fb3334cf72221fde4cc0",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "pl-r4-nask-eval-fm",
@@ -112169,7 +112247,8 @@
         "sha256": "36f455ffbe384bc19d3a4dae73e9aba3bd82993cdd25b4e55c4d81a9af907773",
         "text_sha256": "c9a139a19e2a5ab0b316531f3e89e4274845bb50ab0537c8acaa8910a0258552",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "gr-r4-ai-blueprint-2024",
@@ -112186,7 +112265,8 @@
         "sha256": "b14ad702816ded20bda12a628d4d1a18b58374b81e8a9b997731546be3dc376d",
         "text_sha256": "96fef11ead6b46cdf4401536f738ede6b0fcae1c4737a5a6e1e6b048a027f736",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "cy-r4-draft-ai-strategy-2032",
@@ -112313,7 +112393,8 @@
         "sha256": "d16e2e4dcfb76ab862ef89728678da4527cd68748a55e9eee31ffa6cf8aa7f18",
         "text_sha256": "7d01e66a62f96ba6199863789310d084cedb90a29e8d994b472a2ef19e71610b",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "am-r4-ai-institute-homepage",
@@ -112452,7 +112533,8 @@
         "sha256": "a9199b47bd0cf5502e11cad9c861e1da669274f9b289345a0969a7280717fa67",
         "text_sha256": "c3e8a82b54eacd5d89a82efcb0953e9bfc32f57941bf166b8121442ce061d235",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "r4-tm-ai-legal-framework",
@@ -112469,7 +112551,8 @@
         "sha256": "23c7ba613e9465b6ce252500ca4750fa588f8b2ffc5f4672bd41afa6c8363465",
         "text_sha256": "fb60152d2ea58fa91d3502ac9e31e15aa7e9bbfd29724526d41cbac2262a9290",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "r4-pa-data-safety",
@@ -112486,7 +112569,8 @@
         "sha256": "b11ad5d7e3ff377f1b695fa30f5f0db3f5e6677c6108a7af1d5e10ea4ce20e83",
         "text_sha256": "111ce53652e5a51f6227368f8c494379366b18f51228f44d38b7397fbcb46e0f",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "r4-ae-mbrsg-aisi-brief",
@@ -112504,7 +112588,8 @@
         "sha256": "4523d81195e6f05b6eae2ab84621e327c88a0098219c5ad403f7df56c58f024d",
         "text_sha256": "a8de59a03035c2feeb9b8617009c4750250d6cb8cfea7cb18751f0dcdfbfd876",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "r4-il-ai-index-2026",
@@ -112521,7 +112606,8 @@
         "sha256": "8c30b385c6342ca8aa3a249d4f6b2ef37a5409fb11ff932ad59625903891b180",
         "text_sha256": "8f7091e4cd3c347da2419cb8b505f5efdc2107fbb896684cbb8970ad9a7bb9d6",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "r4-ma-ai-conference-report",
@@ -112538,7 +112624,8 @@
         "sha256": "3ca2cd3319f94fc0c117e106999e58aaf84412acc54a01d76bdb0e044639c768",
         "text_sha256": "0c3b72e5050dc875417df94ca7d602e342b539ccff1574be5a0a95f923f3fe05",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "r4-dj-cabinet-2026-09",
@@ -112556,7 +112643,8 @@
         "sha256": "62fc091cee5a7649e9e49a04a3fd580b4bb918a72e5e10e1aaf28b00fb1017ef",
         "text_sha256": "611cdcdeed98cadd2c5fe499b0e95486cca13474d796bde448df7a0448cc31c0",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "r4-ao-minttics-ai-draft-2025",
@@ -112980,7 +113068,8 @@
         "sha256": "7b4105455b5fc8eee470eb32d840e9c5d6eac0a7956a312a9a9ded78e2d87ff2",
         "text_sha256": "c03901453ad5541562356c8fdde28bb0876ad1acb4941c0f21f146e0aa68c900",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "r4-bi-primature-country-profile",
@@ -112999,7 +113088,8 @@
         "sha256": "44aea44cbf076ff792598bdaf42a8970fd24edf5c5c1f270abeff477f7793062",
         "text_sha256": "7299f67616ff4ac5f81e7574e41f9fe179405461c3e26e0899916df331ca54e0",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "r4-gb-dsit-rd-allocations-2025",
@@ -115731,7 +115821,8 @@
         "sha256": "5aba2f22891f7ee0a189590d3f4f061aeffcc13889784be1d00157662cd214f2",
         "text_sha256": "0ef54ab3c71bc77eaed1b5938df2bf8e6d4fb99df3379ff2e634ff66b9bb4c1a",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "cn-r6-ndrc-research-commentary",
@@ -115897,7 +115988,8 @@
         "sha256": "557309ad61e87bf18a22c1c5509b46b0a3aa16953e95a400bb27d18d7b9d9a94",
         "text_sha256": "982c51d43da6adddf2375e3d9a9c418f3f57922242212802b0601aaebad8436c",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "il-r6-atih-catalogue",
@@ -116049,7 +116141,8 @@
         "sha256": "c6da827446ed8ae13ddc41c34401841dc2d8fd7ec1c4d17be0d6fda562953428",
         "text_sha256": "81bdb4d7ca0b9c02716529cae6202e5e0c5b56d92af42df6f823ca16a443ae02",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "tw-r6-aiec-ministerial-transcript",
@@ -116705,7 +116798,8 @@
         "sha256": "d9f453c9916c987ac817936d55f4842e93186e5e4f84197eff3416bf85c3af95",
         "text_sha256": "5cbf9bebc1e1371cdadfa711633f34351fe94ac1f6df763267f6fddfd7bf70a5",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "mz-r6-cnia-decree",
@@ -117105,7 +117199,8 @@
         "sha256": "c972b36457821800f3da7aa8f8343718586704189eb82f9343ee220fad1c8bdb",
         "text_sha256": "6012a2c8c21b45bbaf290f6f70d00d93d19589f170b508150875e901fe9de024",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "sd-r6-nic-authorities",
@@ -127927,7 +128022,8 @@
         "sha256": "7311c9c6bbb16d012f1c12c7418b05949fcf7ae3e30d2c40f22050074b2a7378",
         "text_sha256": "0e712a84f8b8b0b58b764d8c251cfcc14ebc43541eef8583071b2440a1d571be",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "eu-tender-op-0032-specifications",
@@ -128602,7 +128698,8 @@
         "text_sha256": "a54929ca999f56bd36b9a7ead60014468606b22b38d9806bc3a69dc1006da777",
         "text_scheme": 1
       },
-      "instrument_status_checked": "2026-11-08"
+      "instrument_status_checked": "2026-11-08",
+      "excerpts": []
     },
     {
       "id": "kr-kakao-mou-2026",
@@ -128808,7 +128905,8 @@
         "sha256": "3f7b939448a49d49760cd5c75f6cd4808fde84c5ed0b8e22071087879f9093db",
         "text_sha256": "3498c58061681e89d3df16cf5f5e7b633be2ecddcf41e8a3127156dce09bf11b",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "kr-ai-basic-act-decree",
@@ -128942,7 +129040,8 @@
         "sha256": "622693d04183f7cf6440fced5ef7b3ff50a20e8e6ca5cc99ef6d5371f20a1482",
         "text_sha256": "c0d59cbdb9eb7fe4964f0f1157d16836d3ebb08c0a0c6647db59bbb8e3e31c29",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "no-ki-norge-ki-loven",
@@ -128960,7 +129059,8 @@
         "sha256": "f67550b4f9c1960349e568a567636f4534a224d94f99dbb3053aa52d1fb99b4a",
         "text_sha256": "7fc655307f5dbedc7909d5489690a21ec01248ce9b21dbe454b7fe2dc11f9576",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "de-uk-statement-full-2026",
@@ -136521,7 +136621,8 @@
         "sha256": "87634270491bd88eb97dbe53fa56a47231b915528258e1c119848a98e7b66f77",
         "text_sha256": "0f037443d6d739b13e605e0c12e9ba4d74effea7dc2f4e83c2b6d80aa11db9ec",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "nl-budget-vii-2027",
@@ -136539,7 +136640,8 @@
         "sha256": "3ab7c18325d019fd9d2deaaf1c2192b43df2f433402f7ec7d4cab7395a89d008",
         "text_sha256": "abd197f1898ac36ba6253f7c3c32659a73392b8bd33e6f8d40b1fd4635711a41",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "nl-miljoenennota-2027",
@@ -136557,7 +136659,8 @@
         "sha256": "562b74e7ef7bd4d08ee836ab43b8b2ae742b50877ade43ee4d2a82502e4b81d2",
         "text_sha256": "33b7dc8c04e8a391fd2af1e885ac578ecffa533b83371139b94d9e7393a37708",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "nl-budget-xiii-bill-2027",
@@ -136575,7 +136678,8 @@
         "sha256": "5aae2db5b48b9a32a9921b93786d64eb84a41a6579d4a9290a15e8f2ec4f9d9a",
         "text_sha256": "5bcf364e5aba3abeb4a3b32d7aefad24e934817a347403ca7862b4f071f468a7",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "de-bt-8727-2026",
@@ -143215,7 +143319,8 @@
         "sha256": "e5c6390fb9a65e2fd8b4d7e77dfaa0f2de1ca04041a326e51d461939b357b316",
         "text_sha256": "9b9dab586dbc5d13283f31abb02a7f604f134477d48389c82823c961b404bd01",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "pl-nask-korea-aisi-2026",
@@ -147575,7 +147680,8 @@
         "sha256": "df92215ef94662e3042de8353743820eab8aaa26f83741d0c08bf46ea26773ca",
         "text_sha256": "a746308938f8bae6f228d5b39f5950eeb6fc21fe24fd0bceadfc17834d678ed2",
         "text_scheme": 1
-      }
+      },
+      "excerpts": []
     },
     {
       "id": "nl-amendment-37020-xiii-82",
@@ -163318,35 +163424,6 @@
       "origin": "EE",
       "excerpts": [
         {
-          "text": "Analüüsi üheks osaks on tehisintellekti süsteemi rakendajale mõeldud kiirjuhis, mis aitab ettevõtetel läbi mõelda, millises süsteemi etapis peaks ühele või teisele riskile mõtlema.",
-          "gloss": "Part of the analysis is a quick guide for deployers of AI systems, which helps companies think through at which stage of the system they should consider one risk or another.",
-          "anchors": [
-            {
-              "kind": "heading",
-              "text": "RIA ja Cybernetica aitavad Eesti ettevõtetel tehisintellekti turvaliselt rakendada",
-              "gloss": "RIA and Cybernetica help Estonian companies deploy artificial intelligence securely"
-            }
-          ],
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "EE"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "standards_guidance"
-              },
-              "bodies",
-              {
-                "id": "bodies-33deb19b69364fa59c0765a5b42df31f"
-              },
-              "name"
-            ]
-          ]
-        },
-        {
           "text": "Et toetada Eesti ettevõtete ja asutuste arenguplaane, pani Cybernetica AS RIA tellimusel kokku analüüsi AI tehnoloogia riskidest ja nende leevendamise võimalustest,",
           "gloss": "To support the development plans of Estonian companies and institutions, Cybernetica AS compiled, commissioned by RIA, an analysis of the risks of AI technology and the options for mitigating them,",
           "accessed": "2026-12-17",
@@ -163481,26 +163558,6 @@
               {
                 "code": "regulatory_support"
               },
-              "bodies",
-              {
-                "id": "bodies-0e4ffef023a14baa8758890f95c31ff4"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "BG"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_support"
-              },
-              "bodies",
-              {
-                "id": "bodies-0e4ffef023a14baa8758890f95c31ff4"
-              },
               "note"
             ]
           ],
@@ -163541,26 +163598,6 @@
               "cells",
               {
                 "code": "regulatory_support"
-              },
-              "bodies",
-              {
-                "id": "bodies-0e4ffef023a14baa8758890f95c31ff4"
-              },
-              "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "BG"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "regulatory_support"
-              },
-              "bodies",
-              {
-                "id": "bodies-0e4ffef023a14baa8758890f95c31ff4"
               },
               "note"
             ]
@@ -164032,6 +164069,52 @@
           ],
           "accessed": "2026-12-16",
           "gloss": "Under the Pre-election Campaign Law, KNAB will obtain an expert opinion on the use of artificial intelligence before taking such a decision. Issuing such an opinion is within the competence of the Artificial Intelligence Centre."
+        },
+        {
+          "text": "KNAB atgādina, ka līdz ar priekšvēlēšanu aģitācijas perioda sākumu politiskajām organizācijām, deputātu kandidātiem un ikvienam citam aģitācijas veicējam jāinformē sabiedrība, ja priekšvēlēšanu aģitācijā tiek izmantots mākslīgais intelekts.",
+          "gloss": "KNAB reminds that from the start of the pre-election campaign period political organisations, candidates and every other campaigner must inform the public if artificial intelligence is used in campaigning.",
+          "accessed": "2026-12-17",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-246afe8331f54cdca5a766c70af58ecb"
+              },
+              "name"
+            ]
+          ]
+        },
+        {
+          "text": "Tas nozīmē, ka internetā publicētiem video reklāmas klipiem un visiem citiem priekšvēlēšanu aģitācijas materiāliem, kuru vizuālā noformējuma sagatavošanā izmantoti mākslīgā intelekta rīki, ir jāsatur skaidra un nepārprotama norāde, ka attiecīgais materiāls veidots ar mākslīgā intelekta palīdzību.",
+          "gloss": "This means that video adverts published online and all other campaign materials whose visual design was prepared with artificial intelligence tools must carry a clear and unambiguous statement that the material was made with the help of artificial intelligence.",
+          "accessed": "2026-12-17",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LV"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-246afe8331f54cdca5a766c70af58ecb"
+              },
+              "name"
+            ]
+          ]
         }
       ],
       "snapshot": {
@@ -164066,7 +164149,11 @@
               {
                 "code": "regulatory_support"
               },
-              "note"
+              "bodies",
+              {
+                "id": "bodies-ef1d3ed1666a4826876c62d65a141f84"
+              },
+              "name"
             ]
           ],
           "accessed": "2026-12-16",
@@ -164107,7 +164194,7 @@
             ]
           ],
           "accessed": "2026-12-16",
-          "gloss": "ANACOM also takes on the role of cross-cutting coordination of the other national bodies designated on this list.",
+          "gloss": "ANACOM also takes on the role of cross-cutting coordination of the other designated national bodies.",
           "anchors": [
             {
               "kind": "provision",
@@ -164575,7 +164662,7 @@
           "accessed": "2026-12-16"
         },
         {
-          "text": "Suggested citation for this report: Tsekeris, C., & Karkaletsis, V. (2024). Generative AI Greece 2030: Greece's possible GenAI futures. Athens: Special Secretariat of Foresight, Hellenic Republic.",
+          "text": "Tsekeris, C., & Karkaletsis, V. (2024). Generative AI Greece 2030: Greece's possible GenAI futures. Athens: Special Secretariat of Foresight, Hellenic Republic.",
           "supports": [
             [
               "jurisdictions",
@@ -166888,6 +166975,191 @@
         "text_sha256": "00cccd06752ad1752a002e261a084bab05076ccad9bbd06a074364d3be99b93a",
         "text_scheme": 1
       }
+    },
+    {
+      "id": "lu-cssf-ai-white-paper-2018",
+      "url": "https://www.cssf.lu/wp-content/uploads/CSSF_White_Paper_Artificial_Intelligence_201218.pdf",
+      "title": "Artificial Intelligence: opportunities, risks and recommendations for the financial sector",
+      "publisher": "Commission de Surveillance du Secteur Financier",
+      "type": "primary",
+      "published": "2018-12",
+      "language": "en",
+      "origin": "LU",
+      "accessed": "2026-12-17",
+      "snapshot": {
+        "retrieved": "2026-12-17T09:16:25Z",
+        "sha256": "6755bde82358b1eadf968142dc25c764d2dc85a41e019915aa1014e5754e4434",
+        "text_sha256": "78c2fec392e2e598048138bc9a1c3d1aa3d85af08160719fbeb43bf637b5959f",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Furthermore, this study covers the analysis of the main risks associated with AI technology and provides some key recommendations to take into account when implementing AI inside a business process.",
+          "accessed": "2026-12-17",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-032b865c4f794aa38822a5d279efe3c4"
+              },
+              "name"
+            ]
+          ],
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "the CSSF has performed a research study in order to better understand what Artificial Intelligence is and the related risks."
+            }
+          ]
+        },
+        {
+          "text": "Institutions should implement measures to ensure explainability of their AI/ML systems from the design phase.",
+          "accessed": "2026-12-17",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LU"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-032b865c4f794aa38822a5d279efe3c4"
+              },
+              "name"
+            ]
+          ],
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "Key Recommendations"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ee-ria-ai-risk-study-2024",
+      "url": "https://www.ria.ee/sites/default/files/documents/2024-03/Tehisintellekti-masinoppe-tehnoloogia-riskide-uuring-2024.pdf",
+      "title": "Tehisintellekti ja masinõppe tehnoloogia riskide ja nende leevendamise võimaluste uuring",
+      "title_en": "Study of the risks of artificial intelligence and machine learning technology and the options for mitigating them",
+      "publisher": "Riigi Infosüsteemi Amet",
+      "type": "primary",
+      "published": "2024-02-27",
+      "language": "et",
+      "origin": "EE",
+      "accessed": "2026-12-17",
+      "snapshot": {
+        "retrieved": "2026-12-17T09:16:25Z",
+        "sha256": "32c7c2a11ed6c0c4e5dc774a08a32e87df9e034d28233321d8c3aebd88b9687a",
+        "text_sha256": "8604a8551e1f4927b540f6f877050dd0fb8266fce6af38b2d8cb20994a46cb38",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Selle aruande eesmärk on toetada tehnoloogia rakendamist, andes ette juhised, kuidas tagada küberturvalisus, seaduse nõuete täitmine ning ohutus ühiskonnale.",
+          "gloss": "The aim of this report is to support the use of the technology by giving guidance on how to ensure cyber security, compliance with the law and safety for society.",
+          "accessed": "2026-12-17",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-33deb19b69364fa59c0765a5b42df31f"
+              },
+              "name"
+            ]
+          ],
+          "anchors": [
+            {
+              "kind": "definition",
+              "text": "© Riigi Infosüsteemi Amet, 2024",
+              "gloss": "© Information System Authority, 2024"
+            }
+          ]
+        },
+        {
+          "text": "Kasuta joonisel 21 näidatud töölehte ja täida selle neli osa järgmiste juhiste põhjal.",
+          "gloss": "Use the worksheet shown in figure 21 and fill in its four parts following the instructions below.",
+          "accessed": "2026-12-17",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-33deb19b69364fa59c0765a5b42df31f"
+              },
+              "name"
+            ]
+          ],
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "8 Rakendaja kiirjuhis",
+              "gloss": "8 Deployer's quick guide"
+            }
+          ]
+        },
+        {
+          "text": "Selgita, kas tehisintellektimudeli käivitamist ostetakse sisse teenusena või tehakse seda enda taristul.",
+          "gloss": "Explain whether running the AI model is bought in as a service or done on your own infrastructure.",
+          "accessed": "2026-12-17",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-33deb19b69364fa59c0765a5b42df31f"
+              },
+              "name"
+            ]
+          ],
+          "anchors": [
+            {
+              "kind": "heading",
+              "text": "8.1 Kirjelda oma tehisintellektisüsteem",
+              "gloss": "8.1 Describe your AI system"
+            }
+          ]
+        }
+      ]
     }
   ],
   "changelog": [
