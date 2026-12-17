@@ -24,6 +24,7 @@ else:
     from summaries import long_date
 
 INDEX = state_index()
+ALL_STATES = "All states"  # the foot link to the index of the state pages
 EU_LEVEL = "EU level"  # the tracker page's heading for the EU's own row
 
 
@@ -288,6 +289,8 @@ def render_state_page(published: dict, record_id: str, rendered: dict, site_sour
         f'<a href="{html.escape(api, quote=True)}" download="{record_id}.json" data-command="record-json">Download this record (JSON)</a>'
         f'<a href="{html.escape(rendered["correctionHref"], quote=True)}" data-command="correction">{outside_text("Suggest a correction")}</a>'
         f'<a href="{html.escape(back, quote=True)}" data-command="back">{back_text}</a>'
+        # Listed, the pages' index is one step away from each page (hub, 17 Dec 2026); unlisted, nothing links to it.
+        + (f'<a href="{posixpath.basename(INDEX)}">{ALL_STATES}</a>' if state_pages_listed() else "")
         + f'<a href="{DEPTH}method.html" data-command="method">Full method</a></p>'
     )
     # A link from one part of the record to another (the check line to "How we checked") stays on the page.

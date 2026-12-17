@@ -207,7 +207,10 @@ def test_state_page_metadata_and_links(published_state, page_parts, with_institu
     assert soup.find("a", string=back_text)["href"] == back
     assert soup.find("a", string="Full method")["href"] == "../method.html"
     links = soup.select("main #cite-section > .state-actions > a")
-    assert [a.get_text() for a in links] == ["Download this record (JSON)", "Suggest a correction", back_text, "Full method"]
+    listed = ["All states"] if agent_files.state_pages_listed() else []  # listed, the foot links to the pages' index
+    assert [a.get_text() for a in links] == ["Download this record (JSON)", "Suggest a correction", back_text, *listed, "Full method"]
+    if listed:
+        assert links[3]["href"] == "index.html"
     assert links[1]["href"] == rendered["correctionHref"]
     heading, *sections = soup.select("h1, h2, h3, h4, h5, h6")
     assert heading.get_text() == f'{record["name"]}: {status}' and next(heading.stripped_strings) == record["name"]

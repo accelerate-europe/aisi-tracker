@@ -41,6 +41,8 @@ def built_state(tmp_path):
     def relative(asset):
         return posixpath.relpath(asset, Path(name).parent.as_posix())
 
+    if listed:  # the pages' index, which each page's foot links to while listed
+        (tmp_path / agent_files.state_index()).write_text("fixture", encoding="utf-8")
     (path.parent / "palette.json").write_text(json.dumps({"labels": {}, "sections": [["Section", anchor, ""] for anchor in SECTIONS], "states": [
         {"id": "GB", "name": "United Kingdom", "status": "established", "where": "Europe", "path": name, "others": []}]}), encoding="utf-8")
 
@@ -65,7 +67,7 @@ def built_state(tmp_path):
       <section class="state-section" id="cite-section"><h2>Cite</h2><p class="cite running-text" id="cite">Citation. <a href="https://doi.org/10.5281/zenodo.123456"><span class="ext-tail">DOI</span></a></p>
       <p class="state-actions"><a href="{api}" download data-command="record-json">Download this record (JSON)</a>
       <a href="mailto:editor@example.org" data-command="correction">Suggest a correction</a>
-      <a href="{back}" data-command="back">United Kingdom on the main page</a><a href="{relative("method.html")}" data-command="method">Full method</a></p></section>
+      <a href="{back}" data-command="back">United Kingdom on the main page</a>{'<a href="index.html">All states</a>' if listed else ''}<a href="{relative("method.html")}" data-command="method">Full method</a></p></section>
       </div></main><footer><div class="foot-id">{SAVED_WORDMARK}<div id="foot"><p>Code: MIT</p></div></div></footer>
       <dialog class="palette" id="palette" data-root="{relative("index.html")[:-len("index.html")]}" data-states="palette.json?v=1"><input id="palette-q"><div id="palette-list"></div></dialog></body></html>''', encoding="utf-8")
     return tmp_path, data, path

@@ -16038,14 +16038,17 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         # A state with a card goes back to it; any other to its row in the table of all states, and the link says which.
         carded = has_card(record)
         back_text, back_anchor = (f"{record['name']} on the main page", f"c-{code}") if carded else (f"{record['name']} in the table of all states", f"w-{code}")
-        if [a.get_text(strip=True) for a in links] != ["Download this record (JSON)", "Suggest a correction", back_text, "Full method"]:
-            problem(f"link line must contain download, Suggest a correction, {back_text}, Full method in order")
+        listed_index = ["All states"] if state_pages_listed() else []  # listed, each page links to the pages' index (hub, 17 Dec 2026)
+        if [a.get_text(strip=True) for a in links] != ["Download this record (JSON)", "Suggest a correction", back_text, *listed_index, "Full method"]:
+            problem(f"link line must contain download, Suggest a correction, {back_text}, {'All states, ' if listed_index else ''}Full method in order")
+        elif listed_index and target(links[3].get("href")) != dist / state_index():
+            problem("the All states link must lead to the index of the state pages")
         else:
-            if not links[0].has_attr("download") or target(links[3].get("href")) != dist / "method.html":
+            if not links[0].has_attr("download") or target(links[-1].get("href")) != dist / "method.html":
                 problem("link line must download the record and link to the full method")
         # The palette (owner, 14 Dec 2026): the tracker page's dialog, pointed at the site's root and at the palette file.
         dialog = soup.select_one("body > dialog#palette")
-        if [link.get("data-command") for link in soup.select(".state-actions > a")] != ["record-json", "correction", "back", "method"]:
+        if [link.get("data-command") for link in soup.select(".state-actions > a[data-command]")] != ["record-json", "correction", "back", "method"]:
             problem("the link line's four links must name their palette commands")
         if dialog is None or not dialog.select_one("#palette-q") or not dialog.select_one("#palette-list") or target(dialog.get("data-root", "") + "index.html") != dist / "index.html" or target(dialog.get("data-states", "")) != palette_path:
             problem("the page needs the palette dialog, with the site's root and the palette file")
