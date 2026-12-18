@@ -130,6 +130,7 @@ STATE_STYLE = """
 .state-page #outputs .publication-row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; column-gap: inherit; align-items: baseline; } /* the title beside its date, wrapping under itself; the list's gap, not the row's own */
 .state-page #outputs .development-date { white-space: nowrap; }
 .state-page #outputs .publication-credit { grid-column: 2; margin: 0; color: var(--muted); } /* a co-publisher, under its title */
+.state-page #outputs .publication-shared { margin: 0 0 var(--sp-3); color: var(--muted); } /* or once above the list, where every entry has the same */
 .state-page .framework-bodies { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-2); }
 .state-page .partner-chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
 .state-page .partner-chip { max-width: 100%; height: auto; white-space: normal; text-align: start; font: var(--type-body); }

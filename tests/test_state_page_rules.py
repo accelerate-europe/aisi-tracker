@@ -6,7 +6,7 @@ import copy
 import pytest
 from bs4 import BeautifulSoup
 
-from scripts.check_page import coverage_scope_faults, key_gap_faults
+from scripts.check_page import coverage_scope_faults, key_gap_faults, shared_credit_faults
 
 RECORD = {"function_coverage": {"date": "2026-12-01", "cells": [{"code": "research", "bodies": [], "source_ids": []}]}}
 
@@ -291,3 +291,31 @@ def test_the_heads_last_row_names_what_the_card_reads_as_not_published(rows, fin
 def test_a_state_without_gaps_has_no_not_published_row():
     page = facts('<div class="state-head"><div class="card state-key">{}</div></div>', [("Finding", "None")])
     assert key_gap_faults(page, None) == []
+
+
+BSI = "Bundesamt für Sicherheit in der Informationstechnik (BSI), with AISI Deutschland"
+
+
+def outputs_page(credits, shared=None, folded=0):
+    rows = [f'<li class="publication-row" data-lineage="o{n}"><p class="publication-title">T</p>' + (f'<p class="publication-credit">{c}</p>' if c else "") + "</li>" for n, c in enumerate(credits)]
+    line = f'<p class="publication-shared">{shared}</p>' if shared else ""
+    earlier = f'<details><ol>{"".join(rows[len(rows) - folded:])}</ol></details>' if folded else ""
+    return BeautifulSoup(f'<section id="outputs">{line}<ol class="development-list">{"".join(rows[:len(rows) - folded])}</ol>{earlier}</section>', "html.parser")
+
+
+@pytest.mark.parametrize(("names", "credits", "shared", "fault"), [
+    ([BSI] * 3, [None] * 3, "All by the <abbr>BSI</abbr>, with AISI\xa0Deutschland", None),
+    ([BSI] * 3, [None] * 3, f"All by {BSI}", None),  # a publisher without a short form reads in full
+    ([BSI] * 3, [None] * 3, "All by AISI Deutschland", "the shared credit reads"),  # never the institute alone
+    ([BSI] * 3, [BSI] * 3, None, "0 shared credit lines"),
+    ([BSI] * 3, [None, None, BSI], "All by the BSI, with AISI Deutschland", "o2: the credit reads"),
+    ([BSI, BSI, "AISI Deutschland"], [BSI, BSI, None], None, None),  # one of its own in the fold: each keeps its credit
+    ([BSI, BSI, "AISI Deutschland"], [None] * 3, "All by the BSI, with AISI Deutschland", "1 shared credit lines"),
+    ([BSI, BSI, "NIST, with AISI Deutschland"], [BSI, BSI, None], None, "o2: the credit reads None"),
+    ([BSI], [BSI], None, None),  # one entry is no list
+    (["AISI Deutschland"] * 2, [None] * 2, None, None),
+])
+def test_one_credit_for_a_whole_list_reads_once(names, credits, shared, fault):
+    listed = [{"lineage": f"o{n}", "name": name} for n, name in enumerate(names)]
+    faults = shared_credit_faults(outputs_page(credits, shared, folded=1 if len(names) > 2 else 0), listed, "AISI Deutschland")
+    assert faults == [] if fault is None else len(faults) == 1 and fault in faults[0]

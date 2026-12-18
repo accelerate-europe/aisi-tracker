@@ -16373,6 +16373,36 @@ def key_gap_faults(soup, card) -> list[str]:
     return faults
 
 
+def shared_credit_faults(soup, listed: list[dict], own: str) -> list[str]:
+    """State pages (owner, 18 Dec 2026): where every recorded output of the whole list, folded ones too, has the same publisher's credit,
+    Outputs states it once, as the first thing above the list, and no entry repeats it; otherwise each entry not the institute's own
+    has its credit and there is no shared line. listed: expected_publications' rows; own: the institute's name."""
+    def said(node):
+        return " ".join(node.get_text().replace("\xa0", " ").split())
+
+    rows, shared = soup.select("#outputs .publication-row"), soup.select("#outputs .publication-shared")
+    want = {row["lineage"]: row["name"] for row in listed}
+    credits = set(want.values())
+    once = len(want) > 1 and len(credits) == 1 and credits != {own}
+    if len(shared) != once:
+        return [f"Outputs has {len(shared)} shared credit lines, the records call for {int(once)}"]
+    faults = []
+    if once:
+        publisher, _, institute = credits.pop().rpartition(", with ")
+        short = re.search(r"\(([^()\s]+)\)$", publisher)
+        if said(shared[0]) not in {f"All by {publisher}, with {institute}", *([f"All by the {short[1]}, with {institute}"] if short else [])}:
+            faults.append(f"the shared credit reads {said(shared[0])!r}, not {publisher!r} with {institute!r}")
+        after = shared[0].find_next_sibling()
+        if after is None or "development-list" not in after.get("class", []):
+            faults.append("the shared credit does not stand directly above its list")
+    for row in rows:
+        credit, name = row.select_one(".publication-credit"), want.get(row["data-lineage"])
+        expected = None if once or name == own else name
+        if (said(credit) if credit else None) != expected:
+            faults.append(f"{row['data-lineage']}: the credit reads {said(credit) if credit else None!r}, not {expected!r}")
+    return faults
+
+
 UNSEARCHED_WORD = "Not searched"
 PUBLICATIONS_LABEL = "Publications"
 SOURCES_LABELS = ("Sources cited", "Sources on record")  # the second where the page cites nothing
@@ -16515,6 +16545,8 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         return node.name, dict(node.attrs), node.get_text(), [(c.name, dict(c.attrs), c.get_text()) for c in node.find_all(True)]
     expected = {state_page(j["id"]): j for j in data["jurisdictions"]}
     listed = state_page_lists(data)
+    outputs = any(institute.get("outputs") for institute in data.get("institutes", []))
+    publications, display_names = (expected_publications(data, window=False), expected_display_names(data)) if outputs else ([], {})
     folder = Path(state_page("*")).parent
     # The pages' palette file: every state with its page, and the tracker page's sections by their anchors.
     palette_path = dist / folder / "palette.json"
@@ -16630,6 +16662,9 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
             problem(fault)
         for fault in key_gap_faults(soup, index.select_one(f'article.card[data-j="{record["id"]}"]')):
             problem(fault)
+        if institute := next((i for i in data.get("institutes", []) if i.get("jurisdiction_id") == record["id"] and i["id"] in display_names), None):
+            for fault in shared_credit_faults(soup, [row for row in publications if row["institute_id"] == institute["id"]], display_names[institute["id"]]):
+                problem(fault)
         if fault := status_note_fault(soup.select_one("header .state-head"), record, "the page's head"):
             problem(fault)
         elif len(soup.select(".status-note")) != bool(record.get("status_note")):
