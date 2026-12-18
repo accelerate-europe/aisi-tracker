@@ -16403,6 +16403,32 @@ def shared_credit_faults(soup, listed: list[dict], own: str) -> list[str]:
     return faults
 
 
+FRAMEWORK_ORDER = ("Work with the EU AI Office", "Role under the AI Act", "Link to AI Act authorities", "AI Act authorities")
+
+
+def framework_order_faults(soup, record: dict, institute: dict | None) -> list[str]:
+    """State pages (owner, 18 Dec 2026): EU framework gives the institute's relations first, then every recorded AI Act authority, three
+    in view and the rest folded where at least two remain; EU status is a row only where it is the only one."""
+    section = soup.select_one("main #framework")
+    if section is None:
+        return []
+    rows = {row["data-row"]: row for row in section.select(".row[data-row]")}
+    if list(rows) == ["EU status"]:
+        return []
+    faults = [] if list(rows) == [label for label in FRAMEWORK_ORDER if label in rows] else [f"EU framework's rows read {list(rows)}, not in the order {FRAMEWORK_ORDER}"]
+    for label, field in (("Role under the AI Act", "ai_act_role"), ("Link to AI Act authorities", "eu_position")):
+        if (label in rows) != bool((institute or {}).get(field)):
+            faults.append(f"EU framework's row {label!r} does not follow the record's {field}")
+    named = [body.get("name_en") or body["name"] for body in record.get("related_bodies") or [] if body.get("kind") == "ai_act_authority"]
+    items = rows["AI Act authorities"].select("li") if "AI Act authorities" in rows else []
+    if len(items) != len(named) or any(not any(" ".join(item.get_text().split()).startswith(" ".join(name.split())) for item in items) for name in named):
+        faults.append(f"AI Act authorities lists {len(items)} bodies, the record {len(named)}")
+    folded = sum(item.find_parent("details") is not None for item in items)
+    if folded != (len(items) - 3 if len(items) >= 5 else 0):
+        faults.append(f"AI Act authorities folds {folded} of {len(items)} bodies")
+    return faults
+
+
 UNSEARCHED_WORD = "Not searched"
 PUBLICATIONS_LABEL = "Publications"
 SOURCES_LABELS = ("Sources cited", "Sources on record")  # the second where the page cites nothing
@@ -16726,6 +16752,8 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         if institute := next((i for i in data.get("institutes", []) if i.get("jurisdiction_id") == record["id"] and i["id"] in display_names), None):
             for fault in shared_credit_faults(soup, [row for row in publications if row["institute_id"] == institute["id"]], display_names[institute["id"]]):
                 problem(fault)
+        for fault in framework_order_faults(soup, record, institute):
+            problem(fault)
         if fault := status_note_fault(soup.select_one("header .state-head"), record, "the page's head"):
             problem(fault)
         elif len(soup.select(".status-note")) != bool(record.get("status_note")):

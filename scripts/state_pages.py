@@ -132,6 +132,7 @@ STATE_STYLE = """
 .state-page #outputs .publication-credit { grid-column: 2; margin: 0; color: var(--muted); } /* a co-publisher, under its title */
 .state-page #outputs .publication-shared { margin: 0 0 var(--sp-3); color: var(--muted); } /* or once above the list, where every entry has the same */
 .state-page .framework-bodies { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-2); }
+.state-page .framework-bodies + details.more { margin-top: var(--sp-2); } /* the fold continues the list, at its gap */
 .state-page .partner-chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
 .state-page .partner-chip { max-width: 100%; height: auto; white-space: normal; text-align: start; font: var(--type-body); }
 .state-page .partner-chip::after { content: ""; flex: none; align-self: center; width: var(--fold-box); height: var(--fold-box); background: var(--fold-plus); forced-color-adjust: none; print-color-adjust: exact; } /* a chip opens its partner's lines: the fold mark says so */
