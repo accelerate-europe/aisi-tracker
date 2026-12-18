@@ -220,3 +220,19 @@ def test_evidence_status_faults():
     fold.name = "div"
     fold.select_one(".ev-tray").decompose()
     assert evidence_status_faults(page, institute, quotes)  # a coded row drawn without its fold
+
+
+def test_a_function_quote_names_its_source():
+    from scripts.check_page import evidence_status_faults, quote_source_text
+    assert quote_source_text({"title": "Titel", "title_en": "Title", "publisher": "Pub"}) == "Title Pub"
+    assert quote_source_text({"title": "Pub", "publisher": "Pub"}) == "Pub"  # a publisher that is its own title stands once
+    assert quote_source_text({"title": "T"}) == "T"
+    quotes = {"work": {"claim": {"basis": "activity"}, "source": {"id": "s", "title": "T", "publisher": "P", "published": "2024"}}}
+
+    def page(line):
+        return BeautifulSoup('<div class="state-functions"><div class="claim fn-claim" data-claim="work"><details class="quote"><div class="quote-body">'
+                             f'<div class="quote-excerpt" data-source-id="s">{line}</div></div></details></div></div>', "html.parser")
+    shown = '<p class="quote-source"><span class="meta-item">T</span><span class="sep-gap"> </span><span class="meta-item">P</span></p>'
+    assert evidence_status_faults(page(shown), {"functions": []}, quotes) == []
+    assert evidence_status_faults(page(""), {"functions": []}, quotes)  # no source line
+    assert evidence_status_faults(page('<p class="quote-source">T</p>'), {"functions": []}, quotes)  # the publisher left out

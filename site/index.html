@@ -494,6 +494,7 @@ abbr.g.val { text-decoration: none; }
 #tip .fn-tip-state { display: flex; align-items: center; gap: var(--sp-2); }
 #tip.fn-tip { padding: var(--sp-3) var(--sp-4); } /* the hover card: the readiness tracker's room */
 .ev-tip-head { display: flex; flex-direction: column; }
+.quote-source { margin: var(--sp-1) 0 0; font: var(--type-meta); color: var(--muted); }
 .ev-tip-fns { list-style: none; padding: 0; margin: var(--sp-2) 0 0; }
 .ev-tip-fns > li { display: flex; align-items: baseline; gap: var(--sp-2); }
 .ev-tip-fns .ev-tip-word { margin-inline-start: auto; padding-inline-start: var(--sp-3); color: var(--muted); text-align: end; }
@@ -2645,9 +2646,18 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     return index;
   }
   var CLAIM_INDEX = {}, SOURCE_INDEX = {}, LEAD_INS = {};
-  function claimQuoteBody(id) {
+  // A function entry's quote names its source beneath it (owner, 17 Dec 2026, answers 70 to 73): the title in English and the
+  // publisher; the date only for a quote from another source than the entry's own, whose date the entry's line already gives.
+  function quoteSourceLine(s, dated) {
+    var title = s.title_en || s.title, parts = [title];
+    if (s.publisher && s.publisher !== title) parts.push(s.publisher);
+    if (dated && s.published) parts.push(fmtDate(s.published));
+    var line = el("p", "quote-source"); line.appendChild(separated(parts)); return line;
+  }
+  function claimQuoteBody(id, sourced) {
     var body = el("div", "quote-body"), entry = CLAIM_INDEX[id];
     if (!entry) return body;
+    var own = sourced && entry.excerpts.find(function (b) { return (b.excerpt.supports || []).indexOf(entry.pointer + "/text") >= 0; });
     entry.excerpts.forEach(function (bound) {
       var s = bound.source, e = bound.excerpt, block = el("div", "quote-excerpt running-text"); block.dataset.sourceId = s.id; block.dataset.excerptIndex = bound.index;
       // A quote cut from a list reads with its lead-in, "lead-in […] item", the original likewise (owner, 16 Dec 2026; display.lead_ins).
@@ -2668,6 +2678,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         }
         block.appendChild(line);
       });
+      if (sourced) block.appendChild(quoteSourceLine(s, !own || own.source.id !== s.id));
       // Only a failed state shows under a quote, the quotation's own, never its source's; a confirmed re-read is said in the record's source list (principle: Re-read line).
       var reread = rereadLine({ excerpts: [e] });
       if (reread && /\bfailed\b/.test(reread.className)) { archiveCopy(reread, s); block.appendChild(reread); }
@@ -2677,7 +2688,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   }
   function loadClaimQuote(fold) {
     if (!fold.open || fold.querySelector(".quote-body") || !CLAIM_INDEX[fold.dataset.quoteClaim]) return;
-    var body = claimQuoteBody(fold.dataset.quoteClaim);
+    var body = claimQuoteBody(fold.dataset.quoteClaim, "sourced" in fold.dataset);
     fold.appendChild(body); enhance(body);
   }
   document.addEventListener("toggle", function (e) { if (e.target.matches("details.quote")) loadClaimQuote(e.target); }, true);
@@ -2745,7 +2756,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       line.appendChild(cite(fieldCitations(c, ["text"])));
       parts.push(line); block.appendChild(separated(parts));
       if (rereadTail(block, options.entrySource)) archiveCopy(block, options.entrySource);
-      if (!options.noQuote) quoteOnSourceLine(quoteDisclosure(c), block); // a preview line points to its source; the opened list holds the quote
+      if (!options.noQuote) { var fold = quoteDisclosure(c); fold.dataset.sourced = ""; quoteOnSourceLine(fold, block); } // a preview line points to its source; the opened list holds the quote, which names its source
       return block;
     }
     var citeHost = line;
@@ -6430,7 +6441,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     $("foot").textContent = "";
     var methodLink = el("a", null, "Full method"); methodLink.href = "method.html";
     var feed = el("a", "foot-feed ico i-feed", "Follow news"); feed.href = "feed.xml"; feed.dataset.tip = "Atom feed of developments, publications and releases, for a feed reader"; // the feed symbol carries its word (principle: Symbols)
-    var line = el("p", "running-text"); var statesLink = PAGES_LISTED ? el("a", null, "All state pages") : null; if (statesLink) statesLink.href = "state/index.html"; /* the state pages' index, while they are listed (owner, 17 Dec 2026) */
+    var line = el("p", "running-text"); var statesLink = PAGES_LISTED ? el("a", null, "All states") : null; if (statesLink) statesLink.href = "state/index.html"; /* the state pages' index, while they are listed (owner, 17 Dec 2026) */
     line.appendChild(separated(["Compiled by " + andJoin(maintainers), "Code: MIT; data, page text and documentation: " + m.license, methodLink, statesLink, feed].filter(Boolean))); $("foot").appendChild(line);
     // The licence note: each sentence on its own line after the licences (owner, 1 Dec 2026; method.html's footer splits it the same way).
     m.license_note.split(/(?<=\.) +(?=[A-Z])/).forEach(function (sentence) { $("foot").appendChild(el("p", "running-text", sentence)); });

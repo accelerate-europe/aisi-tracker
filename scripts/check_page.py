@@ -14465,6 +14465,8 @@ const checkClaims = async (detail, cell, key) => {
     need(!body?.querySelector('.quote-translation') && [...(body?.querySelectorAll('.quote-original') || [])].every(o => o.nextElementSibling?.matches('.quote-lang') && o.nextElementSibling.textContent.trim() && o.nextElementSibling.getBoundingClientRect().bottom <= o.getBoundingClientRect().top + 1), key + ': an opened translated quote does not tag each original with its language'); // the label on its own line above the original (owner, 16 Dec 2026)
     const block = item.querySelector('.quote-body > .quote-excerpt');
     need(item.querySelectorAll('.quote-excerpt').length === 1 && block?.dataset.sourceId === q.source.id, key + ': shared quote block differs');
+    const sourceTitle = q.source.title_en || q.source.title, sourceLine = [sourceTitle, ...(q.source.publisher && q.source.publisher !== sourceTitle ? [q.source.publisher] : [])].join(' ');
+    need(block?.querySelector(':scope > .quote-source')?.textContent.replace(/\s+/g, ' ').trim() === sourceLine, key + ': the quote does not name its source (title, publisher) beneath it');
     // A quote cut from a list reads "lead-in […] item" (display.lead_ins); its lead-in is then no anchor line.
     const lead = ((data.dataset.display || {}).lead_ins?.[q.source.id] || {})[String(q.index)], la = lead === undefined ? null : q.excerpt.anchors[lead];
     const said = la ? {text: la.text + ' […] ' + q.excerpt.text, gloss: la.gloss ? la.gloss + ' […] ' + q.excerpt.gloss : q.excerpt.gloss} : q.excerpt;
@@ -16000,7 +16002,20 @@ def evidence_status_faults(soup, institute: dict | None, quotes: dict) -> list[s
                 faults.append(f"{code}: the {col} block's word is not its row's word")
             if col == "institute" and code in rows and said != (want := expected_evidence_status(rows[code], quotes)):
                 faults.append(f"{code}: the institute's status line reads {said!r}, expected {want!r}")
+    for claim in soup.select(".state-functions .fn-claim[data-claim]"):
+        if (q := quotes.get(claim["data-claim"])) is None:
+            continue
+        line, want = claim.select_one(f'.quote-excerpt[data-source-id="{q["source"]["id"]}"] > .quote-source'), quote_source_text(q["source"])
+        if line is None or " ".join(line.get_text().split()) != want:
+            faults.append(f"{claim['data-claim']}: the quote's source line reads {line and line.get_text()!r}, expected {want!r}")
     return faults[:5]
+
+
+def quote_source_text(source: dict) -> str:
+    """A function entry's quote names its own source beneath it (owner, 17 Dec 2026, answers 70 to 73): the title, in English where
+    the record gives one, and the publisher where it differs; the entry's line already gives the date."""
+    title = source.get("title_en") or source["title"]
+    return " ".join([title] + ([source["publisher"]] if source.get("publisher") and source["publisher"] != title else []))
 
 
 def finding_section_repeats(soup) -> list[str]:
