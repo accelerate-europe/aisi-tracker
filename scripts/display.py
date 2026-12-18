@@ -1901,8 +1901,12 @@ def page_data(published: dict, build_mark: str | None = None, *, state_render: b
         if basis is None or not (event := j["timeline"][basis]).get("short"):
             return {}
         cited = event.get("citations", {})
-        return {"status_step": {"text": event["short"], **({"by": event["by"]} if event.get("by") else {}), "citations": {"text": cited.get("short") or cited.get("description", [])}}}
-    page["jurisdictions"] = [shown(j, "jurisdictions") | {"card": has_card(j), "page_path": state_page(j["id"])} | status_step(j)
+        return {"status_step": {"text": event["short"], "citations": {"text": cited.get("short") or cited.get("description", [])}}}
+    def advised_by(j: dict) -> dict:
+        """Who gave the advice a status rests on, where the event names them (a title or body without its article, as `by` is written)."""
+        by = [e["by"] for e in j.get("timeline", []) if e["date"] == j.get("status_since") and e.get("instrument") == "advisory_report" and e.get("by")]
+        return {"advised_by": by[0]} if by else {}
+    page["jurisdictions"] = [shown(j, "jurisdictions") | {"card": has_card(j), "page_path": state_page(j["id"])} | status_step(j) | advised_by(j)
                              for j in published["jurisdictions"]]
     page["state_pages_listed"] = state_pages_listed()  # whether the page links to the state pages; their own palette needs page_path either way
     def source(s: dict) -> dict:

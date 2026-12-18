@@ -207,7 +207,7 @@ Source titles retain their recorded wording in `title`; optional `title_en` hold
 
 ## Advisory reports
 
-Timeline `instrument` gains `advisory_report` for a government-appointed advisory commission's report. The page labels a status set by such a report as an advisory recommendation.
+Timeline `instrument` gains `advisory_report` for a government-appointed advisory commission's report. Under a status set by such a report the page says "Recommended by the …", with the event's `by`, or "On an advisory recommendation" where the event names no one.
 
 ## Closest candidate
 

@@ -3220,7 +3220,7 @@ def check_status_qualifiers(soup, data: dict) -> list[str]:
     errors = []
     for j in data["jurisdictions"]:
         by = next((e["by"] for e in j.get("timeline", []) if e["date"] == j.get("status_since") and e.get("instrument") == "advisory_report" and e.get("by")), None)
-        want = ([f"Recommended by {by}" if by else "On an advisory recommendation"] if j["display"].get("advisory") else []) + (
+        want = ([f"Recommended by the {by}" if by else "On an advisory recommendation"] if j["display"].get("advisory") else []) + (
             [f'{j["status_confidence"]} confidence'] if j["status"] != "none_identified" and j.get("status_confidence") not in (None, "high") else [])
         row = soup.select_one(f'#world-rows tr[data-j="{j["id"]}"]')
         if row is None:

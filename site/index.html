@@ -4430,11 +4430,9 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     };
     ROOT.setAttribute("data-states-ready", "");
   }
-  // A status set by an advisory commission's report is labelled as such wherever its date is shown.
   function statusConfidence(j) { var c = STATUS_CONF[j.status_confidence]; return c ? confidence(c[0], c[1]) : null; }
-  function advisory(j) { return j.display.advisory; }
   // The act behind a status that rests on advice, as a clause naming who took it where the record says (owner, 18 Dec 2026); never a code.
-  function statusAct(j) { var by = j.status_step && j.status_step.by; return !advisory(j) ? null : by ? "Recommended by " + by : "On an advisory recommendation"; }
+  function statusAct(j) { return !j.display.advisory ? null : j.advised_by ? "Recommended by the " + j.advised_by : "On an advisory recommendation"; }
   // A status's qualifiers, one list wherever the status shows (card, map record, World table; sweep finding 7): the advice
   // it rests on (statusAct), a confidence below high (never on None identified, whose finding says how far the search went) and, on an
   // institute's card, the interval from announcement, which belongs to the dated status.

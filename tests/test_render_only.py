@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 from bs4 import BeautifulSoup
 
-from scripts.check_page import expected_activity, page_currency, page_amount
+from scripts.check_page import check_status_qualifiers, expected_activity, page_currency, page_amount
 from scripts import display
 from page_helpers import and_join, currency_helpers, dates_line
 
@@ -274,7 +274,7 @@ def test_renderer_has_no_editorial_selection_or_source_fallback():
         assert token not in source, f"renderer contains editorial selection: {token}"
     assert raw_array_reads(source) == []
     assert "m.display.developments.forEach" in source
-    assert "return j.display.advisory" in source
+    assert "return !j.display.advisory ? null" in source
     assert "Number.isFinite(fu.eur_per_year_est)" not in source
 
 
@@ -323,6 +323,23 @@ def test_a_code_reaches_the_reader_only_through_its_words():
         assert rendered_codes(fine) == [], fine
     words = json.loads(re.search(r"var COMMITMENT_WORDS = (\{.*?\});", script)[1].replace("adopted:", '"adopted":').replace("announced:", '"announced":').replace("proposed:", '"proposed":'))
     assert words == display.COMMITMENT_WORDS
+
+
+@pytest.mark.parametrize("by, clause", [("AI Commission", "Recommended by the AI Commission"), (None, "On an advisory recommendation")])
+@pytest.mark.parametrize("institute", [{}, {"institute_id": "se-institute"}])
+def test_an_advised_status_names_who_advised(by, clause, institute):
+    """From the authored event to the page's words, and the gate's own reading of the same record."""
+    event = {"id": "e", "event": "exploration_started", "date": "2024-11-26", "instrument": "advisory_report", "short": "An institute is recommended."}
+    record = {"id": "SE", "name": "Sweden", "kind": "country", "europe_scope": True, "status": "exploring", "status_since": "2024-11-26", "timeline": [{**event, **({"by": by} if by else {})}], **institute}
+    page, = json.loads(display.page_data({"jurisdictions": [copy.deepcopy(record)], "sources": []}))["jurisdictions"]
+    assert ("status_step" in page) is not bool(institute)  # the adviser does not depend on it
+    page["display"] = {"advisory": True}
+    source = PAGE.read_text()
+    act = source[source.index("  function statusAct("):].split("\n", 1)[0]
+    script = f"const assert=require('node:assert/strict');\n{act}\nassert.equal(statusAct({json.dumps(page)}),{json.dumps(clause)});"
+    subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True)
+    html = f'<table><tbody id="world-rows"><tr data-j="SE"><td></td><td></td><td><div class="qualifiers"><span class="meta-item">{clause}</span></div></td></tr></tbody></table>'
+    assert check_status_qualifiers(BeautifulSoup(html, "html.parser"), {"jurisdictions": [{**record, "display": {"advisory": True}}]}) == []
 
 
 def raw_array_reads(source):
@@ -709,7 +726,7 @@ def card_table_citation_gaps(data):
     ]
     card_start = source.index("  function instituteCard(")
     # Form, Evaluation work, Budget and Staff: one derivation shared with the map record.
-    fields = source[source.index("  var RECORD_ORDER =") : source.index("  // A status set by an advisory commission's report")]
+    fields = source[source.index("  var RECORD_ORDER =") : source.index("  function statusConfidence(")]
     card_rows = source[
         source.index("    function bodiesRow(", card_start) : source.index(
             "    appendUncited(order, roles,", card_start
