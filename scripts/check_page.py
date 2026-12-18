@@ -1513,7 +1513,7 @@ def uncited_values(soup) -> list[str]:
         if bare(item):
             found.append(f"related funding {item.get('data-funding-id')}")
     for row in soup.select(".fund-item, .fund-detail"):
-        for value in row.select(":scope > .fund-measure .fund-value, .fund-staff-summary .fund-value, .fund-budget-summary .fund-value"):
+        for value in row.select(".fund-measure .fund-value, .fund-staff-summary .fund-value, .fund-budget-summary .fund-value"):
             if bare(value):
                 found.append(f"funding {row.get('data-institute')}: uncited Budget or Staff figure")
     for tr in soup.select("#world-rows > tr, #world-rest > tr"):
@@ -2171,7 +2171,7 @@ def check_source_alignment(html: str, data: dict) -> list[str]:
         # Its own list: exactly the sources its records and its chart's row cite, each once (principle: Folds, part 1).
         ids = [li.get("data-source-id") for li in host.select(".srcs li[data-source-id]")]
         cited = {a.get("data-source-id") for a in host.select(".cn")}
-        cited.update(a.get("data-source-id") for row in soup.select(f'.fund-list[data-kind="{chart}"] .fund-item[data-institute="{institute["id"]}"]') for a in row.select(":scope > .fund-measure .cn"))
+        cited.update(a.get("data-source-id") for row in soup.select(f'.fund-list[data-kind="{chart}"] .fund-item[data-institute="{institute["id"]}"]') for a in row.select(".fund-measure .cn"))
         if len(ids) != len(set(ids)) or set(ids) != cited:
             errors.append(f"{jid}: {chart} records source list is not exactly the sources its records and its chart row cite")
         fund_order = ids
@@ -3968,7 +3968,7 @@ def check_funding_key(page) -> list[str]:
     # Separate charts replace the former paired labelled cells; each head labels its one measure.
     ragged = page.evaluate("""() => [...document.querySelectorAll('#fund-rows .fund-item')].filter(row => {
       const chart=row.closest('.fund-list'),kind=chart?.dataset.kind;
-      return !['budget','staff'].includes(kind) || row.querySelectorAll(':scope > .fund-measure').length!==1 || !row.querySelector(':scope > .fund-'+kind) || chart.querySelector('h3')?.textContent.trim()!==kind[0].toUpperCase()+kind.slice(1);
+      return !['budget','staff'].includes(kind) || row.querySelectorAll('.fund-measure').length!==1 || !row.querySelector('.fund-measure.fund-'+kind) || chart.querySelector('h3')?.textContent.trim()!==kind[0].toUpperCase()+kind.slice(1);
     }).map(row => row.dataset.j)""")
     if ragged:
         errors.append(f"funding chart rows lack their own labelled measure: {ragged}")
@@ -4883,7 +4883,7 @@ def check_baselines_and_rhythm(page) -> list[str]:
         ['.legend-entry', ':scope > .legend-copy'],
         ['.development-label', '.development-date, .development-name'],
       ];
-      rowTypes.push(['.fund-item', ':scope > .fund-identity, :scope > .fund-measure .fund-value']);
+      rowTypes.push(['.fund-item > .row-head', ':scope > .fund-identity, :scope > .fund-measure .fund-value']);
       for (const [selector, items] of rowTypes) {
         document.querySelectorAll(selector).forEach(row => {
           if (!visible(row)) return;
@@ -6047,8 +6047,9 @@ FOCUS_CLEARANCE_JS = r"""n => {
   const nav=document.querySelector('.secnav').getBoundingClientRect();
   const group=n.closest('.group')?.querySelector('.group-nav')?.getBoundingClientRect();
   let edge=group && group.top<=nav.bottom+1 ? group.bottom : nav.bottom;
-  const panel=n.closest('.fn-detail, .fund-detail'), owner=panel || n.closest('.fn-phone, .fn-scroll, .scroll, .fund-list');
-  const head=owner?.querySelector(panel ? ':scope > .fn-detail-top, :scope > summary' : '.fn-phone-head, thead, .fund-axis');
+  // An opened row is the head of its panel; only a grid panel, and a record opened under a names line, has its own.
+  const panel=[...document.querySelectorAll('.fn-phone-block li, .fund-item')].find(li=>li.contains(n) && li.querySelector(':scope > .row-head > [aria-expanded="true"]')) || n.closest('.fn-scroll .fn-detail, .fund-detail'), owner=panel || n.closest('.fn-phone, .fn-scroll, .scroll, .fund-list');
+  const head=owner?.querySelector(panel ? ':scope > .row-head, :scope > .fn-detail-top, :scope > summary' : '.fn-phone-head, thead, .fund-axis');
   if(head && !head.contains(n) && getComputedStyle(head).visibility==='visible') {
     const h=head.getBoundingClientRect(); edge=Math.max(edge,Math.min(h.bottom,edge+h.height));
   }
@@ -6101,7 +6102,7 @@ def exercise_table_head(page, owner: str, head: str) -> list[str]:
             m['unstuckGap'] = gap
             errors.extend(reading_head_errors(m))
         # Native keyboard focus must reveal a row below the same head, including in a sideways scroll box.
-        control = page.locator(owner).locator('tbody tr:not([data-sticky-probe]) a, tbody tr:not([data-sticky-probe]) button, li:not([data-sticky-probe]) > .fn-phone-row, li:not([data-sticky-probe]) > .fund-row').first
+        control = page.locator(owner).locator('tbody tr:not([data-sticky-probe]) a, tbody tr:not([data-sticky-probe]) button, li:not([data-sticky-probe]) > .row-head > .fn-phone-row, li:not([data-sticky-probe]) > .row-head > .fund-row').first
         page.keyboard.press('Shift')
         # Closing the earlier detail may have left this same opener focused. A no-op focus() after our
         # deliberate scroll does not exercise keyboard arrival. Start a fresh transition, then Tab both ways.
@@ -6135,7 +6136,6 @@ STICKY_FRAME_ERRORS_JS = r"""({bar, groups, heads}) => {
   }
   for (const [i,h] of heads.entries()) {
     const column=`column ${h.left.toFixed(1)}..${h.right.toFixed(1)}`, band=h.edge+h.height;
-    if(!h.visible && h.closeVisible) errors.push(`${column}: ${h.name} is hidden but its close still paints in the reading band`);
     const following=heads.slice(i+1).filter(n=>overlaps(h,n) && n.top<band && n.bottom>h.edge); // a later head with pixels in the band, also while it releases
     // The full pinned band catches a departing strip even when a gap separates the actual head boxes.
     if(h.top<=h.edge+1 && h.bottom>h.edge && h.visible) {
@@ -6164,18 +6164,16 @@ STICKY_SCAN_JS = r"""async ({selector}) => {
     for(const g of rows) if(g.row && g.row.top<=bar+1 && g.row.bottom>bar) edge=Math.max(edge,g.row.bottom);
     const heads=[];
     // Independent inventory: a missing page selector must not remove that kind of head from the gate.
-    for(const h of document.querySelectorAll('.fn-phone-head, .fn-table > thead, table.world > thead, .fund-axis, .cards .card > .top, .card.mini[open] > summary, .fund-detail[open] > summary, .fn-detail-top, .record-top')) {
+    for(const h of document.querySelectorAll('.row-head:has(> [aria-expanded="true"]), .fn-phone-head, .fn-table > thead, table.world > thead, .fund-axis, .cards .card > .top, .card.mini[open] > summary, .fund-detail[open] > summary, .fn-detail-top, .record-top')) {
       // A sticky head releases when its bottom margin meets its container's content edge (CSS position: sticky).
       const owner=h.parentElement,b=rect(owner),r=rect(h),oc=getComputedStyle(owner);
       const contentEnd=b.bottom-parseFloat(oc.paddingBottom)-parseFloat(oc.borderBottomWidth)-Math.max(0,parseFloat(getComputedStyle(h).marginBottom)||0);
       if(!r.height || !r.width || b.bottom<=edge || b.top>=innerHeight)continue;
       const scrollport=owner.matches('.record') && getComputedStyle(owner).overflowY!=='visible';
-      const title=h.querySelector('.name, .panel-identity, .fund-bar-head')?.textContent || h.textContent;
-      const close=h.matches('summary') && owner.querySelector(':scope > .fold-close'), c=close && rect(close);
+      const title=h.querySelector('.name, .panel-identity, .fund-bar-head, .fn-phone-country, h4')?.textContent || h.textContent;
       heads.push({name:(owner.id || owner.dataset.kind || owner.className)+' / '+title.trim().replace(/\s+/g,' ').slice(0,100),
         left:b.left,right:b.right,start:b.top,end:contentEnd,top:r.top,bottom:r.bottom,height:r.height,
-        edge:scrollport?Math.max(edge,b.top+owner.clientTop):edge,visible:shown(h),
-        closeVisible:!!c && shown(close) && c.top<edge+r.height && c.bottom>edge});
+        edge:scrollport?Math.max(edge,b.top+owner.clientTop):edge,visible:shown(h)});
     }
     for(const error of check({bar,groups:rows,heads})) if(!errors.has(error))errors.set(error,Math.round(scrollY));
     for(const g of rows) if(g.top<=bar && g.bottom>bar)samples[g.name]=(samples[g.name]||0)+1;
@@ -6381,6 +6379,128 @@ def check_arrival_tint_width(browser, base_url: str) -> list[str]:
     return errors
 
 
+# One opened row and its panel (Disclosure): the faults a reader would see, from the painted boxes and the document.
+DISCLOSURE_JS = r"""([toggle, head, panel, name]) => {
+  const bad = [], need = (ok, words) => { if (!ok) bad.push(words); }, s = (n, part) => getComputedStyle(n, part);
+  const root = s(document.documentElement), probe = document.body.appendChild(document.createElement('i')), colour = v => { probe.style.color = `var(${v})`; return s(probe).color; };
+  const bar = colour('--focus'), brand = colour('--edge'); probe.remove();
+  const a = head.getBoundingClientRect(), b = panel.getBoundingClientRect(), shown = n => n.checkVisibility();
+  need(Math.abs(a.bottom - b.top) <= 1, `a gap of ${(b.top - a.bottom).toFixed(1)}px between the row and its panel`);
+  need(Math.abs(a.left - b.left) <= 1 && Math.abs(a.right - b.right) <= 1, 'the row and its panel have different edges');
+  need(s(head).backgroundColor === s(panel).backgroundColor && s(head).backgroundColor !== 'rgba(0, 0, 0, 0)', `two grounds, ${s(head).backgroundColor} and ${s(panel).backgroundColor}`);
+  need(parseFloat(s(panel).borderTopWidth) === 0 && ['0px', 'rgba(0, 0, 0, 0)'].some(v => [s(toggle).borderBottomWidth, s(toggle).borderBottomColor].includes(v)), 'a rule between the row and its panel');
+  const mark = s(toggle, '::after'), rowBar = s(head).boxShadow.includes(bar) || mark.position === 'absolute' && mark.backgroundColor === bar;
+  need(rowBar && s(panel).boxShadow.includes(bar), `the neutral bar (${bar}) does not run down the row (${mark.backgroundColor}) and its panel (${s(panel).boxShadow})`);
+  need(![...panel.querySelectorAll('*'), panel].some(n => s(n).borderInlineStartColor === brand && parseFloat(s(n).borderInlineStartWidth) > 0 && !n.closest('.quotation, .quote-excerpt, .fn-mark')), 'an accent-coloured edge inside the panel');
+  need(![...panel.querySelectorAll('.close-control')].some(shown), 'a second toggle inside the panel');
+  const words = n => n.textContent.trim().replace(/\s+/g, ' ');
+  need(![...panel.querySelectorAll('h2, h3, h4, h5, .panel-identity')].some(n => shown(n) && (words(n) === name || words(n).startsWith(name + ','))), 'a heading repeats the row');
+  need(!toggle.matches(':focus-visible'), 'a pointer click draws the keyboard ring');
+  return bad;
+}"""
+DISCLOSURE_STUCK_JS = """([, head, panel]) => { const a = head.getBoundingClientRect(), b = panel.getBoundingClientRect(), x = a.left + a.width / 2, y = a.top + a.height / 2;
+  return b.top < a.top - 40 && b.bottom > a.bottom + 40 && a.top >= 0 && head.contains(document.elementFromPoint(x, y)); }"""
+
+
+def row_place_errors(page, toggles: str) -> list[str]:
+    """With one panel open above it, the row a reader then opens stays where it is on the screen as the first closes."""
+    top = "n => n.closest('li, td').getBoundingClientRect().top"
+    openers = page.locator(f"{toggles}[aria-controls]")
+    first, last = openers.first, openers.last
+    first.evaluate(OPEN_IN_VIEW_JS)
+    layout_settled(page)
+    last.evaluate("n => n.scrollIntoView({block: 'center', behavior: 'instant'})")
+    before = last.evaluate(top)
+    last.evaluate("n => n.click()")
+    layout_settled(page)
+    moved = last.evaluate(top) - before
+    faults = [] if last.get_attribute("aria-expanded") == "true" and first.get_attribute("aria-expanded") == "false" else [f"{toggles}: opening one row does not close the other"]
+    if abs(moved) > 1:
+        faults.append(f"{toggles}: the chosen row moves {moved:.0f}px as the panel above it closes")
+    last.evaluate("n => n.click()")
+    return faults
+
+
+def pointer_ring_errors(page) -> list[str]:
+    """A mouse click beside a Funding row's button, or on the link to the other chart's records, focuses the opened head without the
+    keyboard's ring; the same link by keyboard draws it."""
+    ring = "() => document.activeElement.matches('.fund-row[aria-expanded=true], .fund-detail[open] > summary') ? document.activeElement.matches(':focus-visible') : null"
+    faults = []
+    row = page.locator(".fund-row").first
+    row.scroll_into_view_if_needed()
+    box = row.locator("..").locator(".fund-measure").bounding_box()
+    page.mouse.click(box["x"] + 3, box["y"] + box["height"] / 2)
+    if page.evaluate(ring) is not False:
+        faults.append("a click beside a row's button does not focus the row, or draws the keyboard ring")
+    link = page.locator(".fund-detail[open] .fund-sibling")
+    link.click()
+    if page.evaluate(ring) is not False:
+        faults.append("a click on the other chart's link does not focus its opened row, or draws the keyboard ring")
+    link.focus()
+    page.keyboard.press("Enter")
+    if page.evaluate(ring) is not True:
+        faults.append("the other chart's link, pressed by keyboard, does not focus its opened row with the ring")
+    page.keyboard.press("Escape")
+    return faults
+
+
+def check_disclosure(browser, base_url: str) -> list[str]:
+    """Disclosure (owner, 18 Dec 2026): on both page kinds an opened row is its panel's head and one toggle, shares its ground
+    and neutral bar without a gap, rule or repeated heading, and stays in view while the panel is read."""
+    errors: list[str] = []
+    surfaces = [("", ".fn-phone .fn-phone-row", "li"), ("", ".fund-row", "li")] + [(path, "details.fn-fold > summary", "details") for path in (state_page("GB"), state_page("DE"))]  # one column, three columns
+    for width in (1440, 390):
+        for path, toggles, unit in surfaces:
+            page = browser.new_page(viewport={"width": width, "height": 700})
+            try:
+                if path:
+                    page.goto(urljoin(base_url, path), wait_until="load")
+                    layout_settled(page)
+                else:
+                    hydrated(page, base_url, fn_view="default")
+                    page.evaluate("document.querySelector('.fn').fnView('grouped')")
+                openers, stuck, opened = page.locator(toggles), False, 0
+                for n in range(min(openers.count(), 4)):
+                    toggle = openers.nth(n)
+                    toggle.evaluate("n => n.scrollIntoView({block: 'center'})")
+                    toggle.click(position={"x": 4, "y": 8})
+                    page.mouse.move(0, 0)
+                    layout_settled(page)
+                    parts = toggle.evaluate_handle("""(n, unit) => { const box = n.closest(unit), head = unit === 'li' ? n.parentElement : n;
+                      const name = (head.querySelector('.fn-phone-country, h4, .fn-fold-name') || head).textContent.trim();
+                      return [n, head, unit === 'li' ? box.querySelector(':scope > .fn-detail, :scope > .fund-detail') : box.querySelector(':scope > .fn-fold-body'), name]; }""", unit)
+                    where = f"disclosure {width} {path or 'main'} {toggles} {n + 1}"
+                    if not parts.evaluate("p => !!p[2]"):
+                        errors.append(f"{where}: the row opens no panel")
+                        continue
+                    opened += 1
+                    errors += [f"{where}: {fault}" for fault in parts.evaluate(DISCLOSURE_JS)]
+                    if parts.evaluate("p => p[2].getBoundingClientRect().height > 320"):
+                        parts.evaluate("p => window.scrollBy({top: p[2].getBoundingClientRect().top + 40, behavior: 'instant'})")
+                        layout_settled(page)
+                        stuck = True
+                        if not parts.evaluate(DISCLOSURE_STUCK_JS):
+                            errors.append(f"{where}: the row does not stay in view while its panel is read")
+                    toggle.evaluate("n => n.click()")
+                    if not parts.evaluate("p => !p[2].isConnected || !p[2].checkVisibility()"):
+                        errors.append(f"{where}: the row does not close its panel")
+                if not path:
+                    errors += [f"disclosure {width} {fault}" for fault in row_place_errors(page, toggles)]
+                if not opened:
+                    errors.append(f"disclosure {width} {path or 'main'}: no row to open ({toggles})")
+                elif not stuck and not path:
+                    errors.append(f"disclosure {width} {toggles}: no panel long enough to scroll")
+            finally:
+                page.close()
+        page = browser.new_page(viewport={"width": width, "height": 700})
+        hydrated(page, base_url, fn_view="default")
+        errors += [f"disclosure {width} {fault}" for fault in pointer_ring_errors(page)]
+        page.evaluate("document.querySelector('.fn').fnView('grid')")
+        errors += [f"disclosure {width} {fault}" for fault in row_place_errors(page, ".fn-scroll .fn-cell")]
+        page.close()
+    return errors
+
+
 def check_panel_tips(browser, base_url: str) -> list[str]:
     """Sweep findings 4 and 5: a panel drawn on demand gets the same finishing as the page (its titles become the page's own
     tips), and an open tip in a panel takes the first Escape, the panel the second."""
@@ -6474,7 +6594,7 @@ def check_highlight_tint(browser, base_url: str) -> list[str]:
     try:
         hydrated(page, base_url)
         page.evaluate("document.querySelector('.fn').fnView('grouped')")
-        cases = [(".fund-row", ".fund-row{}"), (".fn-phone-row", ".fn-phone-block > ul > li:has(> .fn-phone-row{})"), (".dlist a", ".dlist a{}"), ("#theme-toggle", "#theme-toggle{}")]
+        cases = [(".fund-row", ".fund-row{}"), (".fn-phone-row", ".fn-phone-block > ul > li:has(> .row-head > .fn-phone-row{})"), (".dlist a", ".dlist a{}"), ("#theme-toggle", "#theme-toggle{}")]
         for target, painted in cases:
             if not point_at(target):
                 continue
@@ -6501,7 +6621,7 @@ def check_highlight_tint(browser, base_url: str) -> list[str]:
               return [b.matches(':hover'), b.matches(':focus-visible'), c.backgroundColor === 'rgba(0, 0, 0, 0)']; }""")
             if open_row != [True, True, True]:
                 errors.append(f"highlight: an open Functions row, hovered and focused, fills its button over its cells (hover, focus, transparent): {open_row}")
-            if tinted(".fn-phone-block > ul > li:has(> .fn-phone-row[aria-expanded='true'])") is not True:
+            if tinted(".fn-phone-block > ul > li:has(> .row-head > .fn-phone-row[aria-expanded='true'])") is not True:
                 errors.append("highlight: an open Functions row's list item does not take the --highlight-fill ground")
         if point_at("button.fn-function-label") and tinted("button.fn-function-label:hover") is not True:
             errors.append("highlight: hovering a function button does not give it the --highlight-fill tint")
@@ -6524,8 +6644,8 @@ def check_sticky_edge_line(browser, base_url: str) -> list[str]:
             hydrated(page, base_url, fn_view="default")
             page.evaluate("document.fonts.ready")
             cases = [(".cards:not(.minis) .card > .top", None)]
-            cases.append((".fund-detail[open] > summary", ".fund-row"))
-            cases.append((".fn-detail-top", ".fn-phone-row"))
+            cases.append((".fund-item > .row-head:has(> [aria-expanded='true'])", ".fund-row"))
+            cases.append((".fn-phone .row-head:has(> [aria-expanded='true'])", ".fn-phone-row"))
             for head, opener in cases:
                 if opener:
                     page.locator(opener).first.evaluate("b => { b.scrollIntoView({block: 'center'}); b.click(); }")
@@ -6569,7 +6689,7 @@ def check_sticky_stack(browser, base_url: str) -> list[str]:
                 page.locator(button).first.click()
                 result = page.evaluate(STICKY_SCAN_JS, {"selector": owner})
                 errors.extend(f"sticky {width} {owner}: {e}" for e in result["errors"])
-                page.locator(owner).locator(".close-control").first.evaluate("b=>b.click()")
+                page.locator(button).first.click()  # the row is its panel's one toggle
             page.locator('.card.mini').first.evaluate("n=>n.open=true")
             result = page.evaluate(STICKY_SCAN_JS, {"selector": ".cards:has(.card.mini[open])"})
             errors.extend(f"sticky {width} mini: {e}" for e in result["errors"])
@@ -6656,7 +6776,8 @@ STATE_READING_WIDTH_JS = """() => {
         const lines = [...box.childNodes].some(n => n.nodeType === Node.TEXT_NODE ? n.textContent.trim() : n.nodeType === Node.ELEMENT_NODE && getComputedStyle(n).display.startsWith('inline') && n.textContent.trim());
         if (!lines) continue;  // a wrapper of other blocks, not a box that lays out lines
       }
-      const right = box.getBoundingClientRect().right;  // the box itself: a right margin that shortens it is a fault
+      const step = box.matches('.fn-fold[open] > *') ? parseFloat(getComputedStyle(box).paddingRight) : 0;  // an opened row's ground reaches a step past the edge; its lines end at it (Disclosure)
+      const right = box.getBoundingClientRect().right - step;  // the box itself: a right margin that shortens it is a fault
       if (Math.abs(right - end) > 2) out.push(box.tagName + '.' + [...box.classList].join('.') + ' ' + (section.id || '?') + ': "' + box.textContent.trim().slice(0, 40) + '" ends at ' + Math.round(right) + 'px, the ' + (card ? "card's inner edge" : 'edge') + ' is ' + Math.round(end) + 'px');
     }
   }
@@ -6693,7 +6814,8 @@ COLUMN_EDGE_JS = """() => {
     const text = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
     const draws = text || el.matches('table, img, svg, canvas, hr') || ['Top', 'Bottom', 'Right', 'Left'].some(s => parseFloat(cs['border' + s + 'Width']) > 0 && cs['border' + s + 'Style'] !== 'none') || cs.backgroundColor !== 'rgba(0, 0, 0, 0)';
     if (!draws) continue;
-    let rr = r.right, ll = r.left;
+    const step = el.matches('.fn-fold[open] > *');  // an opened row's ground reaches a step past the column on both sides, within the gutter; its lines stay in it (Disclosure)
+    let rr = r.right - (step ? parseFloat(cs.paddingRight) : 0), ll = r.left + (step ? parseFloat(cs.paddingLeft) : 0);
     if (text && !el.matches('table, img, svg') && cs.backgroundColor === 'rgba(0, 0, 0, 0)' && !['Top','Bottom','Right','Left'].some(s => parseFloat(cs['border' + s + 'Width']) > 0)) {
       rr = 0; ll = Infinity;  // its own text only: a child, a visually hidden one included, is measured as itself
       for (const n of el.childNodes) { if (n.nodeType !== 3 || !n.textContent.trim()) continue; const rg = document.createRange(); rg.selectNodeContents(n); for (const q of rg.getClientRects()) { if (q.width) { rr = Math.max(rr, q.right); ll = Math.min(ll, q.left); } } }
@@ -6813,7 +6935,7 @@ def grouped_card_faults(page, cases: list, words: dict, vocab: dict) -> list[str
     page.locator('[data-view="grouped"]').first.click()
     for institute, function in cases:
         group = vocab[function["code"]]["group"]
-        pips = page.locator(f'.fn-phone li[data-institute="{institute["id"]}"] > .fn-pips[data-group="{group}"]').first
+        pips = page.locator(f'.fn-phone li[data-institute="{institute["id"]}"] .fn-pips[data-group="{group}"]').first
         if not pips.count():
             errors.append(f"grouped card: no {group} marks for {institute['id']}")
             continue
@@ -11745,7 +11867,7 @@ def check_funding_outside(html, data: dict, *, saved: bool = False) -> list[str]
                 continue
             if row.name != "li" or row.get("data-j") != by_id[iid]["jurisdiction_id"]:
                 errors.append(f"{iid}: funding row has the wrong identity or is not a list item")
-            if len(row.select(f":scope > .fund-{kind} .bar-value")) != 1 or len(row.select(f":scope > .fund-{kind} .fund-value strong")) != 1:
+            if len(row.select(f".fund-measure.fund-{kind} .bar-value")) != 1 or len(row.select(f".fund-measure.fund-{kind} .fund-value strong")) != 1:
                 errors.append(f"{iid}: every printed {kind} figure must have exactly one bar")
             figure = row.select_one(".fund-figure > strong > abbr.g.val")
             if figure is None or figure.get("tabindex") != "0" or not figure.get("aria-description") or tip_of(figure) != figure.get("aria-description"):
@@ -11844,7 +11966,7 @@ def label_ladder_selectors(data: dict) -> list[str]:
             selectors.add(chart + ' h3:visible')
             if institute["id"] in ranked:
                 row = chart + f' .fund-item[data-institute="{institute["id"]}"]'
-                selectors.update((row + ' .fund-identity h4', row + ' > .fund-row[aria-label]'))
+                selectors.update((row + ' .fund-identity h4', row + ' .fund-row[aria-label]'))
             else:
                 inline = chart + f' .fund-name[data-institute="{institute["id"]}"] > a[href]'
                 selectors.add(inline)
@@ -11894,9 +12016,9 @@ def check_funding_weights(page) -> list[str]:
       if(parseFloat(getComputedStyle(figure).fontSize)>bodySize+.5) errors.push('funding: amount is larger than body type');
       const widths=[],heights=[];
       for(const row of rows) {
-        for(const n of row.querySelectorAll(':scope > .fund-measure .fund-value strong'))
+        for(const n of row.querySelectorAll('.fund-measure .fund-value strong'))
           if(type(n)!==type(figure)) errors.push(row.dataset.institute+': Budget and Staff amounts do not share compact type');
-        for(const measure of row.querySelectorAll(':scope > .fund-measure')) {
+        for(const measure of row.querySelectorAll('.fund-measure')) {
           const bar=measure.querySelector('.fund-bar'),value=measure.querySelector('.fund-value');
           if(!bar || !value || !bar.firstElementChild) {errors.push(row.dataset.institute+': printed figure lacks its bar');continue;}
           const b=bar.getBoundingClientRect(),v=value.getBoundingClientRect();widths.push(b.width);heights.push(b.height);
@@ -12071,6 +12193,8 @@ def refresh_fixture_selections(fixture):
     fixture.update(refreshed)
 
 
+# In view first, as for a reader: a row opened from above the viewport would be measured stuck over its panel.
+OPEN_IN_VIEW_JS = "n=>{n.scrollIntoView({block:'center',behavior:'instant'});n.click();}"
 FUNDING_RECORD_PLACEMENT_JS = """button => {
   const detail=document.getElementById(button.getAttribute('aria-controls'));
   const row=button.closest('.fund-item');
@@ -12272,7 +12396,7 @@ def check_funding_layout_states(page) -> list[str]:
     saved = page.evaluate("() => ({y:scrollY,open:[...document.querySelectorAll('.fund-row[aria-expanded=true]')].map(n=>({kind:n.closest('.fund-list').dataset.kind,id:n.dataset.institute}))})")
     settle = "() => new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))"
     try:
-        page.locator('.fund-detail[open] .close-control').evaluate_all("nodes=>nodes.forEach(n=>n.click())")
+        page.locator('.fund-row[aria-expanded=true], .fund-detail[open]:not(.fund-item > *) > summary').evaluate_all("nodes=>nodes.forEach(n=>n.click())")
         page.mouse.move(0, 0)
         opener = page.locator('#fund-rows .fund-row').first
         opener.scroll_into_view_if_needed()
@@ -12320,7 +12444,7 @@ def check_funding_layout_states(page) -> list[str]:
             button = page.locator(selector).first
             if not button.count():
                 continue
-            button.evaluate("n=>n.click()")
+            button.evaluate(OPEN_IN_VIEW_JS)
             page.mouse.move(0, 0)
             page.evaluate(settle)
             errors += ["open: " + e for e in funding_layout_errors(page.evaluate(FUNDING_LAYOUT_JS), closed)]
@@ -12330,14 +12454,14 @@ def check_funding_layout_states(page) -> list[str]:
                 errors.append("funding: records must open directly beneath their bar")
             for close in ("button", "escape"):
                 if close == "button":
-                    page.locator('.fund-detail[open] .close-control').evaluate_all("nodes=>nodes.forEach(n=>n.click())")
+                    page.locator('.fund-row[aria-expanded=true], .fund-detail[open]:not(.fund-item > *) > summary').evaluate_all("nodes=>nodes.forEach(n=>n.click())")
                 else:
                     page.keyboard.press("Escape")
                 if page.locator('.fund-detail[open]').count() or not button.evaluate("n=>document.activeElement===n&&n.getAttribute('aria-expanded')==='false'"):
                     errors.append(f"funding: {close} must close records and restore focus to their exact opener")
                 button.evaluate("n=>n.click()")  # leave one open for the next opener to replace
     finally:
-        page.evaluate("state=>{document.querySelectorAll('.fund-detail[open] .close-control').forEach(n=>n.click());for(const o of state.open)document.querySelector('.fund-list[data-kind='+o.kind+'] button[data-institute='+o.id+']')?.click();scrollTo(0,state.y);}", saved)
+        page.evaluate("state=>{document.querySelectorAll('.fund-row[aria-expanded=true], .fund-detail[open]:not(.fund-item > *) > summary').forEach(n=>n.click());for(const o of state.open)document.querySelector('.fund-list[data-kind='+o.kind+'] button[data-institute='+o.id+']')?.click();scrollTo(0,state.y);}", saved)
     return errors
 
 
@@ -13344,10 +13468,10 @@ def interaction_pass(browser, base_url: str, dist: Path, data: dict, screenshots
     fund_openers = page.locator('.fund-list[data-kind="budget"] button[data-institute]').all()
     require(bool(fund_openers), 'no Funding record controls to exercise')
     for opener in fund_openers:
-        opener.evaluate('n=>n.click()')
+        opener.evaluate(OPEN_IN_VIEW_JS)
         require(opener.evaluate(FUNDING_RECORD_PLACEMENT_JS),
                 'funding records must open immediately beneath their whole-row control')
-        page.locator('.fund-detail[open] .close-control').evaluate('n=>n.click()')
+        page.locator('.fund-row[aria-expanded=true], .fund-detail[open]:not(.fund-item > *) > summary').first.evaluate('n=>n.click()')
 
     lap("expanded sources")
     # Production bindings: filters, column preference, CSV, glossary, downloads.
@@ -14292,7 +14416,7 @@ const textRects = (root, exclude = '') => {
 # These controls deliberately span more than their text. Keep the exceptions narrow and explained.
 CLICK_WIDTH_ALLOW = {
     '.card.mini > summary': 'Europe mini cards use the whole finding row as their disclosure control.',
-    '.fund-detail[open] > summary': 'The open funding fold uses its summary as a full-width sticky identity beside its close.',
+    '.fund-detail[open] > summary': 'A record opened under a names line uses its summary as a full-width sticky identity and toggle.',
     'th[data-k] > button': 'Sortable table headers use the full cell as their target.',
     '#changes > summary': 'Version history fills the row so its label and latest version can truncate.',
     '#method-details > summary': 'The Method fold is an accordion row like Version history (Fold forms, owner, 4 Dec 2026).',
@@ -14571,7 +14695,11 @@ def functions_phone_structure(html: str, data: dict) -> list[str]:
     controls = []
     for row, expected in zip(rows, expected_rows):
         key = expected["id"]
-        button = row.select_one(':scope > button.fn-phone-row')
+        head = row.select_one(':scope > .row-head')
+        need(head is not None and row.find_all(recursive=False) == [head], key + ': a closed phone row holds only its head')
+        if head is None:
+            continue
+        button = head.select_one(':scope > button.fn-phone-row')
         need(button is not None and row.select('button') == [button], key + ': phone row must be one button')
         if button is None:
             continue
@@ -14580,14 +14708,14 @@ def functions_phone_structure(html: str, data: dict) -> list[str]:
         controls.append(button.get("aria-controls"))
         need(not button.find() and not button.get_text(), key + ': phone row button must be empty')
         need(row.select('button, [tabindex], a[href], input, select, textarea, [contenteditable="true"]') == [button], key + ': phone row has other focus targets')
-        country = row.select_one(':scope > span.fn-phone-country')
+        country = head.select_one(':scope > span.fn-phone-country')
         need(country and country.get_text() == expected["country"], key + ': phone country label differs')
         need(country and country.get("aria-hidden") == "true", key + ': decorative phone country is exposed')
         need(not row.select('abbr, .g, [data-tip], [aria-description], [title]'), key + ': phone country has a tooltip')
         need(row.get_text(strip=True) == expected["country"] and not FN_STATUS_WORD.search(button.get("aria-label", "")), key + ': phone row has counts or status words')
-        pip_groups = row.select(':scope > .fn-pips')
+        pip_groups = head.select(':scope > .fn-pips')
         need(len(pip_groups) == len(groups), key + ': phone pip groups/order differ')
-        need(row.find_all(recursive=False) == [button, country, *pip_groups], key + ': phone row children/order differ')
+        need(head.find_all(recursive=False) == [button, country, *pip_groups], key + ': phone row children/order differ')
         # The published model fixes block/row order, group order and column order within each group.
         # Decorative pips carry only their shape class; values come from that ordered model.
         for pips, group in zip(pip_groups, groups):
@@ -14720,7 +14848,7 @@ def check_functions_phone(browser, base_url: str, data: dict, widths=PHONE_WIDTH
                     }
                     for (const row of phone.querySelectorAll('.fn-phone-block > ul > li')) {
                       const name = key + ': ' + row.dataset.institute;
-                      const groups = [...row.querySelectorAll(':scope > .fn-pips')];
+                      const groups = [...row.querySelectorAll(':scope > .row-head > .fn-pips')];
                       for (const [g, pips] of groups.entries()) {
                         const head = phoneBounds(heads[g]), run = phoneBounds(pips);
                         need(head && run && Math.abs(head.left - run.left) <= 1,  // both start just after the group line (owner, 18 Nov 2026)
@@ -14786,12 +14914,12 @@ def check_functions_phone(browser, base_url: str, data: dict, widths=PHONE_WIDTH
                     button.focus({preventScroll: true}); button.click();
                     const detail = phone.querySelector('.fn-phone-detail');
                     if (!detail) { errors.push(key + ': no phone detail'); continue; }
-                    need(phone.querySelectorAll('.fn-phone-detail').length === 1 && button.parentElement.lastElementChild === detail &&
+                    need(phone.querySelectorAll('.fn-phone-detail').length === 1 && button.closest('li').lastElementChild === detail &&
                          getComputedStyle(detail).gridRowStart === '2' &&
                          detail.id === button.getAttribute('aria-controls') && button.getAttribute('aria-expanded') === 'true' &&
-                         detail.getAttribute('role') === 'region' && detail.getAttribute('aria-labelledby') === detail.querySelector('.fn-detail-head')?.id,
+                         detail.getAttribute('role') === 'region' && detail.getAttribute('aria-label') === expected.head_name,
                          key + ': phone detail placement/state differs');
-                    need(detail.querySelector('.fn-detail-head')?.textContent === expected.head_name, key + ': phone detail state and institute name differ');
+                    need(!detail.querySelector('.fn-detail-head, .close-control') && expected.head_name === expected.country + ', ' + detail.querySelector(':scope > .panel-institute')?.textContent, key + ': the opened row is the head and the one toggle; its panel adds only the institute');
                     // Found functions under their group headings; every function not found in one closing group after them; a group with
                     // nothing found has no heading; nothing coded: one line (owner, 4 Dec 2026).
                     const uncoded = expected.functions.every(f => f.value === 'not_coded');
@@ -14860,8 +14988,8 @@ def check_functions_phone(browser, base_url: str, data: dict, widths=PHONE_WIDTH
                       need(!item.querySelector('.fn-phone-claims') && label.getAttribute('aria-expanded') === 'false', labelKey + ': same function does not close claims');
                       need(!preview || preview.parentElement === lines && !preview.hidden && preview.getClientRects().length, labelKey + ': closing the function must restore its preview');
                     }
-                    need(!/\b(planned|proposed|exploring|announced)\b/i.test([...detail.querySelectorAll('.fn-detail-head, h4, .fn-function-label')].map(n => n.textContent).join(' ')), key + ': status word in phone detail labels');
-                    const escapeTarget = detail.querySelector('button.fn-function-label') || detail.querySelector('.close-control');
+                    need(!/\b(planned|proposed|exploring|announced)\b/i.test([...detail.querySelectorAll('h4, .fn-function-label')].map(n => n.textContent).join(' ')), key + ': status word in phone detail labels');
+                    const escapeTarget = detail.querySelector('button.fn-function-label') || button;
                     escapeTarget.focus({preventScroll: true});
                     escapeTarget.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true}));
                     need(!phone.querySelector('.fn-phone-detail') && button.getAttribute('aria-expanded') === 'false' && document.activeElement === button, key + ': phone Escape/focus differs');
@@ -14869,8 +14997,6 @@ def check_functions_phone(browser, base_url: str, data: dict, widths=PHONE_WIDTH
                   const [first, second] = buttons; // explicit interaction samples; every row/function is checked above
                   if (first) {
                     first.click(); first.click(); need(!phone.querySelector('.fn-phone-detail') && document.activeElement === first, 'same phone row does not close/return focus');
-                    first.click(); phone.querySelector('.fn-phone-detail .close-control').click();
-                    need(!phone.querySelector('.fn-phone-detail') && document.activeElement === first, 'phone Close does not return focus');
                     first.click();
                     const handled = new KeyboardEvent('keydown', {key: 'Escape', bubbles: true, cancelable: true}); handled.preventDefault(); first.dispatchEvent(handled);
                     need(!!phone.querySelector('.fn-phone-detail'), 'handled Escape closes the phone detail');
@@ -14969,12 +15095,12 @@ def check_functions_phone(browser, base_url: str, data: dict, widths=PHONE_WIDTH
                 function.tap()
                 if function.get_attribute('aria-expanded') != 'true' or touch.locator('.fn-phone-claims').count() != 1:
                     errors.append('Functions phone: touch function does not open claims')
-            touch.locator('.fn-phone-detail .close-control').tap()
+            row.tap()
             if touch.locator('.fn-phone-detail').count() or not row.evaluate('n => document.activeElement === n'):
-                errors.append('Functions phone: touch Close does not close/return focus')
+                errors.append('Functions phone: a second tap on the row does not close/return focus')
     for item in touch.locator('.fn-phone-block > ul > li').all():
-        button = item.locator(':scope > button.fn-phone-row')
-        for visual in item.locator(':scope > .fn-phone-country, :scope > .fn-pips').all():
+        button = item.locator(':scope > .row-head > button.fn-phone-row')
+        for visual in item.locator('.fn-phone-country, .row-head > .fn-pips').all():
             button.evaluate("n => n.scrollIntoView({block: 'center', behavior: 'instant'})")
             point = visual.evaluate("""node => {
               /* PHONE_BOUNDS */
@@ -15036,6 +15162,7 @@ def browser_jobs(dist: Path, data: dict, screenshots: Path | None) -> list[tuple
         ("interactions", check_sticky_stack, ()),
         ("interactions", check_sticky_edge_line, ()),
         ("interactions", check_panel_tips, ()),
+        ("interactions", check_disclosure, ()),
         ("interactions", check_highlight_tint, ()),
         ("interactions", check_arrival_tint_width, ()),
         ("interactions", check_content_grid, ()),

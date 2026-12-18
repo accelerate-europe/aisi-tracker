@@ -355,11 +355,11 @@ def functions_phone(functions):
     data, _ = functions
     html = '''<section aria-labelledby="functions"><h2 id="functions">Functions</h2><div id="functions-table">
     <div class="fn-phone"><div class="fn-phone-head"><span></span><span><span class="fn-group-label fn-label-full">Science</span><span class="fn-group-label fn-label-short">Science</span></span><span><span class="fn-group-label fn-label-full">Policy</span><span class="fn-group-label fn-label-short">Policy</span></span></div>
-    <div class="fn-phone-block"><h3>Established</h3><ul role="list"><li data-institute="z">
-    <button type="button" class="fn-phone-row" aria-label="Zulu, Zulu Institute: show functions" aria-expanded="false" aria-controls="fn-phone-detail-z"></button><span class="fn-phone-country" aria-hidden="true">Zulu</span><span class="fn-pips" aria-hidden="true"><span class="fn-mark fn-activity fn-pip" aria-hidden="true"></span><span class="fn-mark fn-not_found fn-pip" aria-hidden="true"></span></span><span class="fn-pips" aria-hidden="true"><span class="fn-mark fn-mandate fn-pip" aria-hidden="true"></span><span class="fn-mark fn-not_found fn-pip" aria-hidden="true"></span><span class="fn-mark fn-not_found fn-pip" aria-hidden="true"></span></span>
+    <div class="fn-phone-block"><h3>Established</h3><ul role="list"><li data-institute="z"><div class="row-head">
+    <button type="button" class="fn-phone-row" aria-label="Zulu, Zulu Institute: show functions" aria-expanded="false" aria-controls="fn-phone-detail-z"></button><span class="fn-phone-country" aria-hidden="true">Zulu</span><span class="fn-pips" aria-hidden="true"><span class="fn-mark fn-activity fn-pip" aria-hidden="true"></span><span class="fn-mark fn-not_found fn-pip" aria-hidden="true"></span></span><span class="fn-pips" aria-hidden="true"><span class="fn-mark fn-mandate fn-pip" aria-hidden="true"></span><span class="fn-mark fn-not_found fn-pip" aria-hidden="true"></span><span class="fn-mark fn-not_found fn-pip" aria-hidden="true"></span></span></div>
     </li></ul></div>
-    <div class="fn-phone-block"><h3>Not yet established</h3><ul role="list"><li data-institute="a">
-    <button type="button" class="fn-phone-row" aria-label="Alpha, Alpha Institute: show functions" aria-expanded="false" aria-controls="fn-phone-detail-a"></button><span class="fn-phone-country" aria-hidden="true">Alpha</span><span class="fn-pips" aria-hidden="true"><span class="fn-mark fn-activity fn-pip" aria-hidden="true"></span><span class="fn-mark fn-activity fn-pip" aria-hidden="true"></span></span><span class="fn-pips" aria-hidden="true"><span class="fn-mark fn-not_coded fn-pip" aria-hidden="true"></span><span class="fn-mark fn-not_found fn-pip" aria-hidden="true"></span><span class="fn-mark fn-not_found fn-pip" aria-hidden="true"></span></span>
+    <div class="fn-phone-block"><h3>Not yet established</h3><ul role="list"><li data-institute="a"><div class="row-head">
+    <button type="button" class="fn-phone-row" aria-label="Alpha, Alpha Institute: show functions" aria-expanded="false" aria-controls="fn-phone-detail-a"></button><span class="fn-phone-country" aria-hidden="true">Alpha</span><span class="fn-pips" aria-hidden="true"><span class="fn-mark fn-activity fn-pip" aria-hidden="true"></span><span class="fn-mark fn-activity fn-pip" aria-hidden="true"></span></span><span class="fn-pips" aria-hidden="true"><span class="fn-mark fn-not_coded fn-pip" aria-hidden="true"></span><span class="fn-mark fn-not_found fn-pip" aria-hidden="true"></span><span class="fn-mark fn-not_found fn-pip" aria-hidden="true"></span></span></div>
     </li></ul></div></div>
     <ul class="fn-legend fn-phone-only" role="list"><li data-value="activity"><span class="fn-mark fn-activity fn-pip" aria-hidden="true"></span>Active</li><li data-value="mandate"><span class="fn-mark fn-mandate fn-pip" aria-hidden="true"></span>Assigned</li><li data-value="not_found"><span class="fn-mark fn-not_found fn-pip" aria-hidden="true"></span>Not found in public texts, which may not cover all of an institute's work</li><li data-value="not_coded"><span class="fn-mark fn-not_coded fn-pip" aria-hidden="true"></span>not yet coded</li></ul>
     </div></section>'''
@@ -605,12 +605,12 @@ def test_functions_phone_structure_rejects_mutations(functions_phone, old, new, 
 
 
 @pytest.mark.parametrize(("selector", "change", "finding"), [
-    (':scope > .fn-pips', "reverse", "pip count/order"),
-    (':scope > .fn-pips', "remove", "pip groups/order"),
-    (':scope > .fn-pips', "duplicate", "pip groups/order"),
-    (':scope > .fn-pips > .fn-pip', "reverse", "pip mark differs"),
-    (':scope > .fn-pips > .fn-pip', "remove", "pip count/order"),
-    (':scope > .fn-pips > .fn-pip', "duplicate", "pip count/order"),
+    (':scope > .row-head > .fn-pips', "reverse", "pip count/order"),
+    (':scope > .row-head > .fn-pips', "remove", "pip groups/order"),
+    (':scope > .row-head > .fn-pips', "duplicate", "pip groups/order"),
+    (':scope > .row-head > .fn-pips > .fn-pip', "reverse", "pip mark differs"),
+    (':scope > .row-head > .fn-pips > .fn-pip', "remove", "pip count/order"),
+    (':scope > .row-head > .fn-pips > .fn-pip', "duplicate", "pip count/order"),
 ])
 def test_functions_phone_structure_checks_pip_positions_and_counts(functions_phone, selector, change, finding):
     from bs4 import BeautifulSoup
@@ -694,5 +694,5 @@ def test_functions_phone_structure_rejects_a_missing_not_found_pip(functions_pho
     soup = BeautifulSoup(html, "html.parser")
     # The third Policy pip represents incidents, even though every institute is not-found for it.
     for row in soup.select('.fn-phone li[data-institute]'):
-        row.select(':scope > .fn-pips')[1].select(':scope > .fn-pip')[2].decompose()
+        row.select(':scope > .row-head > .fn-pips')[1].select(':scope > .fn-pip')[2].decompose()
     assert any("phone pip count/order differs" in error for error in check_page.functions_phone_structure(str(soup), data))

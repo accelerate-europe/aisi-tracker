@@ -13,7 +13,7 @@ def node(script):
 
 def test_shared_replacement_uses_pinned_box_columns_and_pending_moves():
     source = (ROOT / "site/index.html").read_text()
-    helper = source[source.index("  var READING_HEADS ="):source.index("  function installReadingHeads()")]
+    helper = source[source.index("  var OPEN_ROW ="):source.index("  function installReadingHeads()")]
     node(r"""
 const assert=require('node:assert/strict');
 let PRERENDERING=false, heads=[];
@@ -73,7 +73,6 @@ const staff={name:'Staff',left:0,right:600,start:173,end:800,top:173,bottom:226,
 function errors(heads,groups=[group]) { return check({bar:60,groups,heads}); }
 assert(errors([budget,staff]).some(e=>e.includes('column 0.0..600.0: Budget leaves visible pixels above Staff')));
 assert.deepEqual(errors([{...budget,visible:false},staff]),[]);
-assert(errors([{...budget,visible:false,closeVisible:true},staff]).some(e=>e.includes('close still paints')));
 assert(errors([],[{...group,row:null}]).some(e=>e.includes('News: missing group row')));
 assert(errors([],[{...group,row:{...group.row,top:62,bottom:98}}]).length);
 assert.deepEqual(errors([],[{...group,bottom:80,row:{...group.row,top:44,bottom:80}}]),[]); // final release tail
@@ -88,7 +87,7 @@ assert.deepEqual(errors([{...budget,visible:true}]),[]); // a sole releasing hea
 
 def test_queued_move_uses_only_the_transform_still_applied_after_resize():
     source = (ROOT / "site/index.html").read_text()
-    shift = source[source.index("  function stickyShift("):source.index("  var READING_HEADS =")]
+    shift = source[source.index("  function stickyShift("):source.index("  var OPEN_ROW =")]
     move = source[source.index("      function move(head,"):source.index('      document.querySelectorAll(".fn-scroll, .table-scroll > .scroll")')]
     node(r"""
 const assert=require('node:assert/strict');

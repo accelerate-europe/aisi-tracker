@@ -96,7 +96,6 @@ const statePage=(j,card,m)=>({head:'<div class="state-head" id="'+card.id+'"><p 
 const findingText=j=>j.summary, firstSentence=s=>s.split('. ')[0]+'.', nonbreakingDates=s=>s;
 const recordSources=r=>r?r.source_ids || []:[], citations=()=>()=>el('span'), fieldCitations=()=>[], citeTarget=n=>n;
 const nonIdentifiedBodies=()=>[], howWeChecked=()=>null, statusNote=()=>null, pageLink=(j,cls)=>{const a=el('a',cls,j.name+' page');a.href=j.page_path;a.setAttribute('aria-label',j.name+' page');return a;};
-const foldClose=card=>card.appendChild(el('button','fold-close','Close'));
 const stateDownload=()=>el('a','state-dl','JSON'), sourceList=()=>el('ol',null,'Source');
 const separated=parts=>{const n=el('span');n.append(...parts);return n;};
 const qualified=value=>value, statusQualifiers=()=>[], SHOWN_LABEL={}, prose=s=>s;
@@ -401,7 +400,7 @@ def test_card_page_links_and_plain_state_record(published_state, status, sources
     assert long.select_one("h4.name").get_text() == record["name"]
     path = agent_files.state_page("GB")
     assert len(long.select(f'a[href="{path}"]')) == 1  # one page link: the full card's name, or the folded card's line in its fold
-    assert not own.select(f'a[href="{path}"], details.card, .fold-close')
+    assert not own.select(f'a[href="{path}"], details.card, .close-control')
     assert own.select_one("article.card")
     assert not own.select("h4.name, .top, .state-record-heading, [aria-labelledby]")
     assert not own.select("#c-gb-name, #c-gb-status")

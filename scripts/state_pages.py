@@ -66,14 +66,20 @@ STATE_STYLE = """
 .fn-fold-head { font: var(--type-meta); color: var(--muted); padding-bottom: var(--sp-2); border-bottom: var(--rule) solid var(--line); }
 /* Its head row stays under the section row while the group is in view and leaves with it, so a mark never loses its column's name
    (owner, 16 Dec 2026, item 23); a jump or focus inside lands below it. */
-.fn-fold-head { position: sticky; top: var(--reading-top); z-index: 2; background: var(--ground); }
+.fn-fold-head { position: sticky; top: var(--reading-top); z-index: 3; background: var(--ground); box-shadow: calc(-1 * var(--sp-2)) 0 var(--ground), var(--sp-2) 0 var(--ground); } /* as wide as an opened row, which passes under it */
 :root[data-js] .state-page { --reading-top: calc(var(--secnav-height) + var(--state-nav-h, var(--groupnav-height))); } /* under the section row too, which sticks only with the script */
-.fn-fold-table :is([id], a, button, summary, [tabindex]) { scroll-margin-top: calc(var(--reading-top) + var(--reading-head-height, calc(var(--size-meta) * var(--leading-meta) + var(--sp-2))) + var(--sp-2)); } /* measured by the page; one line on the saved page */
+.fn-fold-table { --fn-heads: var(--reading-head-height, calc(var(--size-meta) * var(--leading-meta) + var(--sp-2))); }
+.fn-fold-body :is([id], a, button, summary, [tabindex]) { scroll-margin-top: calc(var(--reading-top) + var(--fn-heads) + var(--reading-head-height, var(--control)) + var(--sp-2)); }
+.fn-fold-table :is(.fn-fold, .fn-fold > summary, .fn-fold-head a) { scroll-margin-top: calc(var(--reading-top) + var(--fn-heads) + var(--sp-2)); } /* measured by the page; one line on the saved page */
 .fn-fold-line { min-height: var(--control); padding-block: var(--sp-2); border-bottom: var(--rule) solid var(--line); }
 .fn-fold > summary::after { content: ""; align-self: center; width: var(--fold-box); height: var(--fold-box); background: var(--fold-plus); forced-color-adjust: none; print-color-adjust: exact; }
 .fn-fold-cell { font: var(--type-meta); color: var(--ink); }
 .fn-fold-cell .fn-mark { margin-inline-end: var(--sp-1); vertical-align: baseline; }
-.fn-fold-body { margin: var(--sp-3) 0 var(--sp-4); } /* the evidence card (.ev-tray) under its row */
+/* An opened row is its panel's head (Disclosure): one ground and one bar, reaching a step past the text on both sides so the row's
+   words keep their place; it sticks under the column heads until its panel ends. */
+.fn-fold[open] > * { margin-inline: calc(-1 * var(--sp-2)); padding-inline: var(--sp-2); }
+.fn-fold[open] > summary { position: sticky; top: calc(var(--reading-top) + var(--fn-heads, 0px)); z-index: 2; border-bottom: 0; padding-bottom: calc(var(--sp-2) + var(--rule)); }
+.fn-fold-body { padding-bottom: var(--sp-2); }
 .fn-col-key, .fn-fold-cell > .fn-uncoded { display: none; }
 .fn-uncoded { display: inline-block; width: var(--sp-3); margin-inline-end: var(--sp-1); color: var(--muted); } /* an uncoded cell's dash, the width of a mark */
 .fn-body-line { display: grid; grid-template-columns: var(--fn-mark) minmax(0, 1fr); column-gap: var(--sp-1); align-items: first baseline; } /* the mark hangs: a wrapped name lines up past it */

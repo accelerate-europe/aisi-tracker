@@ -138,7 +138,7 @@ for (const [kind,maximum,expected] of [
 def test_funding_headers_render_full_names_before_any_disclosure_opens():
     source = PAGE.read_text()
     names = source[source.index("  var DISPLAY_NAME ="):source.index("  // Originals by layer (Naming")]
-    header = source[source.index('        var det = el("details", "more quiet fund-detail"'):source.index('        var close = closeButton(function () { closeFund(true); }, identity, true)')]
+    header = source[source.index('        var det = el("details", "more quiet fund-detail"'):source.index('        det.appendChild(el("p", "panel-institute"')]
     authored = json.loads((PAGE.parents[1] / "data/aisi.json").read_text())
     data = {
         "institutes": [{key: i[key] for key in ("id", "name", "jurisdiction_id")} for i in authored["institutes"]],
