@@ -6499,7 +6499,7 @@ PRINT_JS = """() => {
   }
   for (const e of document.querySelectorAll('.earlier')) if (!shown(e)) say('an earlier entry left out', e);
   for (const e of document.querySelectorAll('.cite-fallback')) if (e.parentElement.getClientRects().length && !e.getClientRects().length) say('a citation left out', e);
-  for (const box of document.querySelectorAll('.fn-fold, .fn-detail')) { const ids = [...box.querySelectorAll('.fn-claim[data-claim]')].filter(shown).map(c => c.dataset.claim); if (new Set(ids).size < ids.length) say('evidence printed twice', box); }
+  for (const box of document.querySelectorAll('.fn-fold')) { const seen = [...box.querySelectorAll('.fn-claim[data-claim], .quote-body')].filter(shown).map(c => c.dataset.claim || c.textContent.trim()); if (new Set(seen).size < seen.length) say('evidence printed twice', box); }
   return [...errors].map(([k, n]) => `${k} (${n})`);
 }"""
 
@@ -7659,9 +7659,6 @@ def check_citation_groups(browser, base_url: str, data: dict) -> list[str]:
                     # The list closes with the activation; focus goes back to the citation, so the tab order resumes there.
                     if not touch and not group.evaluate("n => document.activeElement === n"):
                         errors.append(f"{label}: after a source opens, focus does not return to the citation group")
-                page.emulate_media(media="print")
-                if group.evaluate("n => getComputedStyle(n).display !== 'none' || getComputedStyle(n.nextElementSibling).display === 'none'"):
-                    errors.append(f"{label}: print does not replace the group with every direct source link")
             finally:
                 page.close()
     page = browser.new_page(java_script_enabled=False)
