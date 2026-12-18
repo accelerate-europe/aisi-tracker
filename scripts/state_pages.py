@@ -199,13 +199,13 @@ def state_script(site_source: str) -> str:
     """The state pages' script: the part of the tracker's own script that needs only a page's markup (theme toggle,
     tips, citation lists, links that leave the site), copied whole between its two marks, so the behaviour has one home.
     Its last lines give the page's saved links their new tab back, as the tracker's script does when it takes over, and
-    start the palette, the Functions tables' head measure and their "Show all evidence" control, and the opening of folds around a link's target."""
+    start the palette, the Functions tables' head measure, and the opening of folds for print and around a link's target."""
     start, end = SHARED_SCRIPT
     if site_source.count(start) != 1 or site_source.count(end) != 1:
         raise ValueError("the site script must mark its shared part once (shared-script:start, shared-script:end)")
     shared = site_source[site_source.index(start) + len(start):site_source.index(end)]
     shared = re.sub(r"^[ \t]*//.*\n", "", shared, flags=re.M)  # whole-line comments only
-    return "(function () {\n" + shared + "  externalLinks(document.body);\n  statePalette();\n  euTableHeads();\n  fnShowAll();\n  printFolds();\n  openHashFolds();\n})();\n"
+    return "(function () {\n" + shared + "  externalLinks(document.body);\n  statePalette();\n  euTableHeads();\n  printFolds();\n  openHashFolds();\n})();\n"
 
 
 def fix_depth(fragment_html: str, page_ids: frozenset[str] = frozenset()) -> str:

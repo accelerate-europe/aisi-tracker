@@ -16468,6 +16468,21 @@ def shared_credit_faults(soup, listed: list[dict], own: str) -> list[str]:
 FRAMEWORK_ORDER = ("Work with the EU AI Office", "Role under the AI Act", "Link to AI Act authorities", "AI Act authorities")
 
 
+def evidence_fold_faults(soup) -> list[str]:
+    """Disclosure: a state's function rows open one by one, by native disclosures whose text is in the saved page. That is what lets
+    the browser's find, a direct link and print reach evidence two folds deep; text hidden any other way would not be found."""
+    faults = []
+    for table in soup.select(".state-functions"):
+        faults += [f"a control over the evidence rows: {button.get_text(' ', strip=True)!r}" for button in table.select("button:not(.info), [role=button]")]
+        for row in table.select(".fn-fold"):
+            if row.name == "details" and not (row.select_one(".fn-fold-body") and row.select_one(".fn-fold-body").get_text(strip=True)):
+                faults.append(f"{row.get('id')} opens on no text")
+            if row.name != "details" and row.select_one(".fn-fold-body"):
+                faults.append(f"{row.get('id')} holds evidence and is no native disclosure")
+            faults += [f"{row.get('id')} hides evidence from find-in-page: {tag.name}.{'.'.join(tag.get('class') or [])}" for tag in row.select(".fn-fold-body [hidden]:not([hidden=until-found]), .fn-fold-body [inert]") if tag.get_text(strip=True)]
+    return faults
+
+
 def framework_order_faults(soup, record: dict, institute: dict | None) -> list[str]:
     """State pages (owner, 18 Dec 2026): EU framework gives the institute's relations first, then every recorded AI Act authority, three
     in view and the rest folded where at least two remain; EU status is a row only where it is the only one."""
@@ -16771,7 +16786,7 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         for fault in parliament_step_faults(soup, data):
             problem(fault)
         for fault in (functions_vocabulary_faults(soup, record, data) + coverage_scope_faults(soup, record) + outputs_label_faults(soup)
-                      + gap_partition_faults(soup, record, data.get("dataset", {}).get("vocabularies", {}).get("function", {}))
+                      + evidence_fold_faults(soup) + gap_partition_faults(soup, record, data.get("dataset", {}).get("vocabularies", {}).get("function", {}))
                       + coverage_lead_faults(soup, record, data.get("dataset", {}).get("vocabularies", {}).get("function", {}))
                       + finding_section_repeats(soup)
                       + evidence_status_faults(soup, institute, function_quotes(data) if institute else {})):

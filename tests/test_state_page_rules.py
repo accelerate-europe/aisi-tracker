@@ -6,7 +6,7 @@ import copy
 import pytest
 from bs4 import BeautifulSoup
 
-from scripts.check_page import coverage_scope_faults, framework_order_faults, key_gap_faults, shared_credit_faults
+from scripts.check_page import coverage_scope_faults, evidence_fold_faults, framework_order_faults, key_gap_faults, shared_credit_faults
 
 RECORD = {"function_coverage": {"date": "2026-12-01", "cells": [{"code": "research", "bodies": [], "source_ids": []}]}}
 
@@ -347,3 +347,19 @@ def test_the_eu_framework_opens_with_the_institute(page, bodies, institute, faul
     record = {"related_bodies": [{"kind": "ai_act_authority", "name": f"Authority {k}"} for k in range(bodies)]}
     faults = framework_order_faults(framework_page(*page), record, institute)
     assert faults == [] if fault is None else len(faults) == 1 and fault in faults[0]
+
+
+ROW = '<div class="state-functions">{before}<details class="fn-fold" id="fn-x"><summary>Model testing</summary><div class="fn-fold-body">{body}</div></details></div>'
+
+
+@pytest.mark.parametrize("html, fault", [
+    (ROW.format(before='<button class="info">i</button>', body='<details class="quote"><summary>Quote</summary><p>Text</p></details>'), None),
+    (ROW.format(before="", body='<p hidden="until-found">Text</p>'), None),
+    (ROW.format(before="<button>Show all evidence</button>", body="<p>Text</p>"), "a control over the evidence rows"),
+    (ROW.format(before="", body=""), "opens on no text"),
+    (ROW.format(before="", body="<p>Text</p><p hidden>More</p>"), "hides evidence from find-in-page"),
+    ('<div class="state-functions"><div class="fn-fold" id="fn-x"><div class="fn-fold-body">Text</div></div></div>', "no native disclosure"),
+])
+def test_evidence_rows_stay_findable(html, fault):
+    faults = evidence_fold_faults(BeautifulSoup(html, "html.parser"))
+    assert (faults == []) if fault is None else (len(faults) == 1 and fault in faults[0])
