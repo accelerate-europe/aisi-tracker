@@ -3024,9 +3024,9 @@ def test_funding_focus_rejects_a_record_in_the_wrong_group_and_a_fold_without_a_
 def test_status_qualifiers_are_one_list_everywhere():
     data = {"jurisdictions": [{"id": "SE", "status": "exploring", "status_confidence": "medium", "display": {"advisory": True}}]}
     mark = '<td>x</td><td>r</td><td><span class="smark">Exploring</span>{}</td>'
-    one = '<div class="small qualifiers"><span class="meta-item">advisory recommendation</span><span class="meta-item">medium confidence</span></div>'
-    stacked = '<div class="small qualifiers">advisory recommendation</div><div class="small qualifiers">medium confidence</div>'
-    card = '<div id="c-se"><span class="qualified"><span class="value-line">Exploring 26 Nov 2024</span> <span class="small qualifiers">advisory recommendation · {}</span></span></div>'
+    one = '<div class="small qualifiers"><span class="meta-item">On an advisory recommendation</span><span class="meta-item">medium confidence</span></div>'
+    stacked = '<div class="small qualifiers">On an advisory recommendation</div><div class="small qualifiers">medium confidence</div>'
+    card = '<div id="c-se"><span class="qualified"><span class="value-line">Exploring 26 Nov 2024</span> <span class="small qualifiers">On an advisory recommendation · {}</span></span></div>'
 
     def page(cell, conf):
         return BeautifulSoup(f'<table><tbody id="world-rows"><tr data-j="SE">{mark.format(cell)}</tr></tbody></table>' + card.format(conf), "html.parser")
@@ -3037,6 +3037,9 @@ def test_status_qualifiers_are_one_list_everywhere():
     termed = '<div class="small qualifiers"><abbr class="g" tabindex="0" aria-description="Covered by a search">multi-state search only</abbr></div>'
     assert check_page.check_status_qualifiers(page(one + plain, "medium confidence"), data)
     assert check_page.check_status_qualifiers(page(one + termed, "medium confidence"), data) == []
+    named = {"jurisdictions": [{**data["jurisdictions"][0], "status_since": "2024-11-26", "timeline": [
+        {"date": "2024-11-26", "instrument": "advisory_report", "by": "the AI Commission"}]}]}
+    assert check_page.check_status_qualifiers(page(one, "medium confidence"), named)  # the record names who recommended it
     none = {"jurisdictions": [{"id": "SE", "status": "none_identified", "status_confidence": "low", "display": {}}]}
     assert check_page.check_status_qualifiers(page("", ""), none) == []  # None identified shows no confidence
 

@@ -3214,12 +3214,13 @@ WORLD_LEGEND = 'A dash means no institute yet. Under Evaluation work, "since" is
 
 def check_status_qualifiers(soup, data: dict) -> list[str]:
     """Sweep finding 7 (principle: Values and qualifiers): a status's qualifiers are one list wherever it shows. From the data,
-    independently of the page's helper: an advisory recommendation and a confidence below high (never on None identified).
+    independently of the page's helper: the advice a status rests on (naming who gave it, where the record does) and a confidence below high (never on None identified).
     The World row puts them on one qualifier line, and the state's card status value carries each; a multi-state search
     note is a term reachable by keyboard."""
     errors = []
     for j in data["jurisdictions"]:
-        want = (["advisory recommendation"] if j["display"].get("advisory") else []) + (
+        by = next((e["by"] for e in j.get("timeline", []) if e["date"] == j.get("status_since") and e.get("instrument") == "advisory_report" and e.get("by")), None)
+        want = ([f"Recommended by {by}" if by else "On an advisory recommendation"] if j["display"].get("advisory") else []) + (
             [f'{j["status_confidence"]} confidence'] if j["status"] != "none_identified" and j.get("status_confidence") not in (None, "high") else [])
         row = soup.select_one(f'#world-rows tr[data-j="{j["id"]}"]')
         if row is None:

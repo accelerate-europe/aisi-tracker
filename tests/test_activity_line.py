@@ -50,7 +50,7 @@ function separated(parts){const n=el('span');parts.forEach(p=>n.appendChild(type
 function statusSince(j){return j.status+' '+j.status_since;}
 function statusConfidence(){return 'Medium confidence';}
 function intervalQualifier(t){return {text:t};}
-function advisory(j){return (j.display||{}).advisory;}
+function statusAct(j){return (j.display||{}).advisory?'On an advisory recommendation':null;}
 function fieldCitations(j, fields){return fields[0]==='text'?(j.citations||{}).text||[]:j.status_sources||[];}
 const STATE_PAGES=false; // the cards as the main page draws them
 function noted(){} // the status note under the Status row has its own checks

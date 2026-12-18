@@ -224,6 +224,7 @@ def staff_figure(value, qualifier=None):
     return number + "+" if qualifier == "at_least" else AMOUNT_PREFIX.get(qualifier, "") + number
 
 
+COMMITMENT_WORDS = {"adopted": "adopted", "announced": "announced", "proposed": "proposed"}  # a code reaches the reader only through its words
 # Period-label wording that already states a commitment, so the qualifier line does not repeat it.
 COMMITMENT_STATED = {
     "adopted": r"\b(?:adopted|enacted|as passed by)\b",  # a budget "as passed by the Bundestag" is the adopted one
@@ -392,7 +393,7 @@ def funding_parts(record, annual=None, context=True, *, rates=None):
     if record.get("commitment") in COMMITMENT_STATED and not re.search(
         COMMITMENT_STATED[record["commitment"]], period, re.I
     ):
-        qualifiers.append(("proposal" if record["commitment"] == "proposed" else "commitment", record["commitment"]))
+        qualifiers.append(("proposal" if record["commitment"] == "proposed" else "commitment", COMMITMENT_WORDS[record["commitment"]]))
     # Figure source type, in plain words, only when the figure is not from a primary source.
     if context:
         qualifiers.append(("source", figure_source(record)))
@@ -634,7 +635,7 @@ NEWS_KINDS = (
      "text": news_timeline_text, "fields": ("description", "short", "date", "event"), "owner_fields": ()},
     {"kind": "budget", "owners": "institutes", "origin": "funding", "date": "decision_date",
      "where": {"commitment": {"announced", "adopted"}, "coverage": {"whole_institute", "component"}},
-     "text": lambda r, i, p: f"Budget {r['commitment']}: {funding_label(r, annual=False, context=False)[0]}.",  # owner, 1 Dec 2026
+     "text": lambda r, i, p: f"Budget {COMMITMENT_WORDS[r['commitment']]}: {funding_label(r, annual=False, context=False)[0]}.",  # owner, 1 Dec 2026
      "fields": ("amount", "currency", "amount_qualifier", "commitment", "coverage", "decision_date"), "owner_fields": ()},
     {"kind": "agreement", "owners": "institutes", "origin": "agreements", "date": "date", "where": {},
      "text": news_agreement_text,
@@ -1899,7 +1900,7 @@ def page_data(published: dict, build_mark: str | None = None, *, state_render: b
         if basis is None or not (event := j["timeline"][basis]).get("short"):
             return {}
         cited = event.get("citations", {})
-        return {"status_step": {"text": event["short"], "citations": {"text": cited.get("short") or cited.get("description", [])}}}
+        return {"status_step": {"text": event["short"], **({"by": event["by"]} if event.get("by") else {}), "citations": {"text": cited.get("short") or cited.get("description", [])}}}
     page["jurisdictions"] = [shown(j, "jurisdictions") | {"card": has_card(j), "page_path": state_page(j["id"])} | status_step(j)
                              for j in published["jurisdictions"]]
     page["state_pages_listed"] = state_pages_listed()  # whether the page links to the state pages; their own palette needs page_path either way

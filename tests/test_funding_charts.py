@@ -228,6 +228,7 @@ def test_budget_figure_keeps_bounds_and_full_period_in_accessible_tooltip(commit
     helper = source[source.index("  function annualPeriod("):source.index("  function withPeriod(")]
     helper += source[source.index("  function term("):source.index("\n", source.index("  function term("))] + "\n"
     helper += source[source.index("    function fundPeriod("):source.index("    var fundItems =")]
+    helper += "\n" + source[source.index("  var COMMITMENT_WORDS ="):].split("\n", 1)[0]
     record = {"period": "2026-27 to 2029-30", "annual_basis_code": "period_mean",
               "amount_qualifier": bound, "commitment": commitment,
               "display": {"value": value, "qualifiers": ["a year", "average over period", "2026-27 to 2029-30", commitment]}}

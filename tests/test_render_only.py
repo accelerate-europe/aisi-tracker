@@ -10,6 +10,7 @@ import pytest
 from bs4 import BeautifulSoup
 
 from scripts.check_page import expected_activity, page_currency, page_amount
+from scripts import display
 from page_helpers import and_join, currency_helpers, dates_line
 
 PAGE = Path(__file__).resolve().parents[1] / "site/index.html"
@@ -275,6 +276,53 @@ def test_renderer_has_no_editorial_selection_or_source_fallback():
     assert "m.display.developments.forEach" in source
     assert "return j.display.advisory" in source
     assert "Number.isFinite(fu.eur_per_year_est)" not in source
+
+
+CODE_FIELDS = ("commitment", "confidence", "status_confidence", "designation_basis", "designation_state", "legal_form", "host_type", "figure_source", "amount_qualifier",
+               "total_qualifier", "annual_basis_code", "last_checked_basis", "instrument", "gap", "participation", "row_state", "news_kind")
+
+
+CODE_READS_ALLOWED = {  # read as a key or an argument, never shown
+    'CONF[r.confidence === "medium" ? "indirect" : r.confidence === "low" ? r.figure_source : ""]': "the key of CONF, which holds the words",
+    "eur_per_unit, fu.amount_qualifier)": "eurRounded rounds by the bound",
+    "n.x, n.y, n.r, j.status)": "the map dot's shape",
+    "HL_SCALE[mode], j.status)": "the map dot's size",
+    "status: x.j.status, where:": "a search row's data, drawn by statusSwatch",
+    "status: j.status, label:": "a search row's data, drawn by statusSwatch",
+    "r.region, j.status, r.x.since": "the table's CSV keeps the codes",
+    'var f = LEGAL_FORM[i.legal_form] ? i.legal_form : "unknown";': "the key the Set-up lists group by; LEGAL_FORM holds their words",
+}
+
+
+def rendered_codes(script):
+    """Reads of a coded field that are neither compared, tested nor looked up in a table of words."""
+    script, found = re.sub(r"(?m)(?:^|\s)//.*$|/\*.*?\*/", "", script), []
+    for read in CODE_READS_ALLOWED:
+        script = script.replace(read, "")
+    script = re.sub(r"""(?:\?\.)?\[["']([a-z_]+)["']\]|\?\.(?=[a-z_])""", lambda m: "." + (m[1] or ""), script)  # r?.x and r["x"] read as r.x
+    # A state's status: the marks and words helpers take the code and draw its name; indexOf orders by it.
+    script = re.sub(r"\b(?:statusSwatch|statusMark|statusWord|statusWordRef|indexOf)\((?:\w+\.)?j\.status\b", "", script)
+    for m in re.finditer(r"[\w$.()\[\]]*[\w\])]\.(?:" + "|".join(CODE_FIELDS) + r")\b|\bj\.status\b", script):
+        after = script[m.end():m.end() + 8]
+        looked_up = after.startswith("]") and re.search(r"[\w\])}]\[[^\[\],]*$", script[max(0, m.start() - 2):m.end()])
+        if not looked_up and not re.match(r"\s*(?:[!=]==?|&&|\?(?!\?))", after):
+            found.append(" ".join(script[max(0, m.start() - 20):m.end() + 20].split()))
+    return found
+
+
+def test_a_code_reaches_the_reader_only_through_its_words():
+    """Owner, 18 Dec 2026 (R2): no raw data code in the page's text."""
+    script = PAGE.read_text().split("<script>", 1)[1].split("</script>", 1)[0]
+    assert rendered_codes(script) == []
+    assert all(read in script for read in CODE_READS_ALLOWED)  # an entry goes when its code does
+    for fault in ('el("p", null, record.commitment);', '[bound, record.commitment].join()', '[record.commitment].join()', 'j.status_confidence + " confidence"',
+                  'el("p", null, j.status);', 'el("p", null, record["amount_qualifier"]);', 'el("p", null, record?.amount_qualifier);',
+                  'el("p", null, r.confidence);', 'el("p", null, record?.["commitment"]);', 'el("p", null, i ? i.legal_form : "unknown");', 'el("p", null, record.commitment ?? "");', 'el("p", null, [level === "low" ? r.figure_source : ""].join());'):
+        assert rendered_codes(fault), fault
+    for fine in ('WORDS[record.commitment]', 'WORDS[inst.placement.host_type]', 'r.commitment === "proposed"', 'b.gap ? 1 : 2'):
+        assert rendered_codes(fine) == [], fine
+    words = json.loads(re.search(r"var COMMITMENT_WORDS = (\{.*?\});", script)[1].replace("adopted:", '"adopted":').replace("announced:", '"announced":').replace("proposed:", '"proposed":'))
+    assert words == display.COMMITMENT_WORDS
 
 
 def raw_array_reads(source):
@@ -695,7 +743,7 @@ function confTag(r){var c=r&&r.confidence;return c&&c!=='high'?document.createTe
 function confTerms(qualifiers){return qualifiers;}
 function statusConfidence(j){return j.status_confidence&&j.status_confidence!=='high'?document.createTextNode(j.status_confidence):null;}
 function separated(parts){return document.createTextNode(parts.join(' '));}
-function advisory(j){return j.display.advisory;}
+function statusAct(j){return j.display.advisory?'On an advisory recommendation':null;}
 function noted(){} // the status note under the Status row has its own checks
 function operatingMark(){return missing();} // Evaluation work has its own independent oracle.
 function operatingText(){return '';}
