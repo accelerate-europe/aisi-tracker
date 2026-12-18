@@ -355,6 +355,7 @@ ROW = '<div class="state-functions">{before}<details class="fn-fold" id="fn-x"><
 @pytest.mark.parametrize("html, fault", [
     (ROW.format(before='<button class="info">i</button>', body='<details class="quote"><summary>Quote</summary><p>Text</p></details>'), None),
     (ROW.format(before="", body='<p hidden="until-found">Text</p>'), None),
+    (ROW.format(before='<button class="cite-group">2,3</button>', body='<p>Text<button class="cite-group">13,14</button></p>'), None),
     (ROW.format(before="<button>Show all evidence</button>", body="<p>Text</p>"), "a control over the evidence rows"),
     (ROW.format(before="", body=""), "opens on no text"),
     (ROW.format(before="", body="<p>Text</p><p hidden>More</p>"), "hides evidence from find-in-page"),

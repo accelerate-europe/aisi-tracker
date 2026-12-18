@@ -16473,7 +16473,7 @@ def evidence_fold_faults(soup) -> list[str]:
     the browser's find, a direct link and print reach evidence two folds deep; text hidden any other way would not be found."""
     faults = []
     for table in soup.select(".state-functions"):
-        faults += [f"a control over the evidence rows: {button.get_text(' ', strip=True)!r}" for button in table.select("button:not(.info), [role=button]")]
+        faults += [f"a control over the evidence rows: {button.get_text(' ', strip=True)!r}" for button in table.select("button:not(.info, .cite-group), [role=button]")]
         for row in table.select(".fn-fold"):
             if row.name == "details" and not (row.select_one(".fn-fold-body") and row.select_one(".fn-fold-body").get_text(strip=True)):
                 faults.append(f"{row.get('id')} opens on no text")
