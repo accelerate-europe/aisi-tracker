@@ -114,7 +114,7 @@ STATE_STYLE = """
 .state-page .setup-steps { list-style: none; margin: 0; padding: 0; }
 .state-page .setup-steps > li { position: relative; display: grid; grid-template-columns: var(--sp-5) minmax(0, 1fr); padding: 0 0 var(--sp-4); } /* the mark has its own column, so no mark reaches the date */
 .state-page .setup-steps > li:last-child { padding-bottom: 0; }
-.state-page .fn-gaps { margin: 0 0 var(--sp-4); } /* the gap sentences above the functions, one spacing on every page type */
+.state-page :is(.coverage-count, .fn-gaps) { margin: 0 0 var(--sp-4); } /* the sentences above the functions, one spacing on every page type */
 .state-page .steps-earlier { margin-bottom: var(--gap-row); } /* the earlier steps fold above the latest ones */
 .state-page .steps-earlier > .setup-steps { margin-top: var(--sp-3); }
 .state-page .setup-steps .step-mark { display: flex; align-items: center; height: calc(var(--size-meta) * var(--leading-meta)); } /* on the date line: the legend's status mark, or a neutral dot */
