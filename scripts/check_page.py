@@ -14809,7 +14809,9 @@ def check_functions_phone(browser, base_url: str, data: dict, widths=PHONE_WIDTH
                       // The closed block shows the entry its hover shows: the assigning text, else the newest live work, else the newest.
                       const leadId = marked ? f.claim_ids.find(id => quotes[id].claim.basis === 'mandate') || f.claim_ids.find(id => !quotes[id].claim.expired) || f.claim_ids[0] : null;
                       const lines = item.querySelector(':scope > .ev-actor > .ev-lines'), preview = lines?.querySelector(':scope > .ev-entry.fn-preview');
-                      need(!!preview === !!leadId && lines?.children.length === Number(!!leadId) && !item.querySelector('.fn-task, .fn-basis'), labelKey + ': lead entry presence, extra lines or obsolete task/basis label');
+                      const access = lines?.querySelector(':scope > .ev-access'); // Model testing's access line, as in its hover and on a state's page
+                      need(!!preview === !!leadId && lines?.children.length === Number(!!leadId) + Number(!!access) && !item.querySelector('.fn-task, .fn-basis'), labelKey + ': lead entry presence, extra lines or obsolete task/basis label');
+                      need(!!access === (f.code === 'model_testing') && (!access || access.querySelector(':scope > .ev-key')?.textContent === 'Model access' && access === lines.lastElementChild), labelKey + ': the access line belongs last in Model testing\'s block, and only there');
                       if (preview && leadId) checkEntry(preview.querySelector(':scope > .ev-val'), quotes[leadId], labelKey + ': lead', true, undefined, onlyEntry(f));
                       need(!preview || !preview.hidden && preview.getClientRects().length, labelKey + ': preview must be visible before opening');
                       if (f.value === 'not_coded') need(!!status?.querySelector(':scope > .fn-uncoded'), labelKey + ': uncoded status has no dash');

@@ -1321,7 +1321,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
 .ev-actor { padding: var(--sp-3) var(--sp-4); }
 .ev-actor + .ev-actor { border-top: var(--rule) solid var(--line); }
 .ev-name { font: var(--type-label); margin: 0; } /* glueTerms leaves it alone: in the rail a long name wraps between its words */
-.ev-status { margin: 0; }
+.ev-status { --ev-hang: calc(8px + var(--sp-2)); margin: 0; padding-inline-start: var(--ev-hang); text-indent: calc(-1 * var(--ev-hang)); } /* a wrapped line starts under the word, not the mark (.fn-pip is 8px) */
+.ev-status > * { text-indent: 0; } /* inherited, it would pull every inline block back over its neighbour */
 .ev-status > .fn-mark, .ev-status > .fn-uncoded { margin-inline-end: var(--sp-2); }
 .ev-word { font-weight: 600; }
 .ev-status > .meta-item, .ev-key { color: var(--muted); }
@@ -5580,9 +5581,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       // A function's evidence through the one renderer: the grid's panel holds the institute's ledger block; the grouped view's
       // opened function adds its entries to the block that already carries its name and status line.
       function appendClaims(detail, i, code, inline) {
-        var row = rows[i.id][code], lines = evEntries(row, citations(S, (SOURCE_ORDERS[i.jurisdiction_id] || []).slice(), {}));
-        if (inline) lines.forEach(function (line) { detail.appendChild(line.node); });
-        else { var tray = el("div", "ev-tray"); tray.appendChild(evActor(i.short_name, evStatus(row), lines)); detail.appendChild(tray); }
+        var row = rows[i.id][code], cite = citations(S, (SOURCE_ORDERS[i.jurisdiction_id] || []).slice(), {}), lines = evEntries(row, cite);
+        if (inline) { lines.forEach(function (line) { detail.appendChild(line.node); }); enhance(detail); return; }
+        if (code === "model_testing") lines.push({ key: EV_KEY.access, node: accessLine(i, m, cite), cls: "ev-access" }); /* as on a state's page and in the hover */
+        var tray = el("div", "ev-tray"); tray.appendChild(evActor(i.short_name, evStatus(row), lines)); detail.appendChild(tray);
         enhance(detail);
       }
       function build() {
@@ -5706,7 +5708,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
               var claims = el("div", "fn-phone-claims ev-lines"); claims.id = button.getAttribute("aria-controls");
               claims.setAttribute("role", "region"); claims.setAttribute("aria-labelledby", button.id);
               appendClaims(claims, I[button.closest("li[data-institute]").dataset.institute], fn.dataset.code, true);
-              lines.appendChild(claims); button.setAttribute("aria-expanded", "true"); return;
+              lines.insertBefore(claims, lines.querySelector(":scope > .ev-access")); button.setAttribute("aria-expanded", "true"); return; /* the entries, then the access line */
             }
             if (button === opened) { closeDetail(true); return; }
             closeDetail(false);
@@ -5731,7 +5733,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
                   li.dataset.code = code; label.type = "button"; label.id = detail.id + "-" + code + "-label"; label.setAttribute("aria-expanded", "false"); label.setAttribute("aria-controls", detail.id + "-" + code);
                   status.id = label.id + "-status"; label.setAttribute("aria-describedby", status.id);
                 }
-                var lead = row.lead && fnCoded(row.value) ? [{ raw: true, node: evEntryLine(row, row.lead, citations(S, (SOURCE_ORDERS[i.jurisdiction_id] || []).slice(), {}), true) }] : [];
+                var cite = citations(S, (SOURCE_ORDERS[i.jurisdiction_id] || []).slice(), {}), lead = row.lead && fnCoded(row.value) ? [{ raw: true, node: evEntryLine(row, row.lead, cite, true) }] : [];
+                if (code === "model_testing") lead.push({ key: EV_KEY.access, node: accessLine(i, m, cite), cls: "ev-access" }); /* as in its hover */
                 li.appendChild(evActor(name, status, lead)); functions.appendChild(li);
               }); detail.appendChild(heading); detail.appendChild(functions);
             });
