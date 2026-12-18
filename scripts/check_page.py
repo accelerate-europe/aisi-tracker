@@ -6809,9 +6809,42 @@ def evidence_views(page, root: str, selectors: list[str]) -> tuple:
     return tuple(page.evaluate(f"(sels) => {{ const r = document.querySelector({root!r}); return sels.map(sel => ({EVIDENCE_TEXT_JS})([r, sel])); }}", selectors))
 
 
+def grouped_card_faults(page, cases: list, words: dict, vocab: dict) -> list[str]:
+    """The grouped view's card, read where a mouse rests on an institute's group: the group's functions in vocabulary order."""
+    errors: list[str] = []
+    page.locator('[data-view="grouped"]').first.click()
+    for institute, function in cases:
+        group = vocab[function["code"]]["group"]
+        pips = page.locator(f'.fn-phone li[data-institute="{institute["id"]}"] > .fn-pips[data-group="{group}"]').first
+        if not pips.count():
+            errors.append(f"grouped card: no {group} marks for {institute['id']}")
+            continue
+        page.mouse.move(0, 0)
+        pips.scroll_into_view_if_needed()
+        box = pips.bounding_box()
+        page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+        page.wait_for_selector("#tip.fn-tip:not([hidden]) .ev-tip-fns")
+        rows = page.evaluate("() => [...document.querySelectorAll('#tip .ev-tip-fns > li')].map(n => [n.querySelector('.ev-tip-fn').textContent, n.querySelector('.ev-tip-word').textContent])")
+        expected = [vocab[code]["label"] for code in vocab if vocab[code]["group"] == group]
+        if [name for name, _ in rows] != expected:
+            errors.append(f"grouped card: {institute['id']} {group} lists {[name for name, _ in rows]}, not {expected}")
+        word = dict(rows).get(vocab[function["code"]]["label"])
+        if word != words.get((institute["id"], function["code"])):
+            errors.append(f"grouped card: {institute['id']} {function['code']} reads {word!r}, the grid {words.get((institute['id'], function['code']))!r}")
+        lit = page.evaluate("""(group) => {
+          const all = [...document.querySelectorAll('.fn-phone [data-group]')], want = all.filter(n => n.dataset.group === group);
+          return [want.length, want.every(n => n.classList.contains('fn-col-lit')), all.filter(n => n.classList.contains('fn-col-lit')).length];
+        }""", group)
+        if lit[0] < 2 or not lit[1] or lit[2] != lit[0]:
+            errors.append(f"grouped card: {institute['id']} {group} does not tint its column alone")
+    return errors
+
+
 def check_evidence_views(browser, base_url: str, data: dict) -> list[str]:
     """Each institute's Model testing and its first coded other functions: the grid hover, the state page's hover and its row
-    read one status line and one item (its date and sentence); a coded row has exactly one item, and it is not empty."""
+    read one status line and one item (its date and sentence); a coded row has exactly one item, and it is not empty. The
+    grouped view's card for that function's group lists the group's functions in order, each with the grid's word, and tints
+    the group's column."""
     errors: list[str] = []
     states = {j["id"]: j for j in data["jurisdictions"]}
     coded = ("mandate", "activity", "both")
@@ -6825,7 +6858,7 @@ def check_evidence_views(browser, base_url: str, data: dict) -> list[str]:
         hydrated(main, base_url)
         if main.locator('[data-view="grid"][aria-pressed="false"]').count():
             main.locator('[data-view="grid"]').first.click()
-        shown = None
+        shown, words = None, {}
         for institute, function in cases:
             code = function["code"]
             cell = main.locator(f'tr[data-institute="{institute["id"]}"] td[data-code="{code}"] :is(.fn-cell, .fn-unfound)').first
@@ -6837,6 +6870,7 @@ def check_evidence_views(browser, base_url: str, data: dict) -> list[str]:
             cell.hover()
             main.wait_for_selector("#tip.fn-tip:not([hidden])")
             grid = evidence_views(main, "#tip", [".ev-status", ".ev-tip-entry .fn-entry-date", ".ev-tip-entry .claim-text"])
+            words[institute["id"], code] = main.locator("#tip .ev-word").first.text_content()
             path = state_page(institute["jurisdiction_id"])
             if shown != path:
                 state.goto(urljoin(base_url, path), wait_until="load")
@@ -6855,6 +6889,7 @@ def check_evidence_views(browser, base_url: str, data: dict) -> list[str]:
                 errors.append(f"evidence views: {institute['id']} {code} has {leads} items, status {fold[0]!r}, item {fold[2]!r}")
             if not grid == hover == fold:
                 errors.append(f"evidence views: {institute['id']} {code} reads grid {grid}, state hover {hover}, row {fold}")
+        errors.extend(grouped_card_faults(main, cases, words, data["dataset"]["vocabularies"]["function"]))
     finally:
         main.close()
         state.close()
