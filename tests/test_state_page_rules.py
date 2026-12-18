@@ -6,7 +6,7 @@ import copy
 import pytest
 from bs4 import BeautifulSoup
 
-from scripts.check_page import coverage_scope_faults
+from scripts.check_page import coverage_scope_faults, key_gap_faults
 
 RECORD = {"function_coverage": {"date": "2026-12-01", "cells": [{"code": "research", "bodies": [], "source_ids": []}]}}
 
@@ -263,3 +263,31 @@ def test_a_card_without_an_institute_names_the_step_that_set_its_status():
     assert status_step_fault(card("Another act that day."), record)
     assert status_step_fault(BeautifulSoup("<div></div>", "html.parser"), record)  # no Finding at all
     assert status_step_fault(BeautifulSoup("<div></div>", "html.parser"), {**record, "institute_id": "x"}) is None
+
+
+def facts(outer, rows):
+    drawn = "".join(f'<div class="row"><div class="k">{label}</div><div class="v">{value}</div></div>' for label, value in rows)
+    return BeautifulSoup(outer.format(drawn), "html.parser")
+
+
+GAP = '<span class="missing">Not published</span>'
+CARD = facts('<article class="card">{}</article>', [("Institute", "Example"), ("Head", GAP), ("Partners", '<span class="missing na">\u2013</span>'),
+                                                    ("Annual budget", "No yearly figure"), ("Staff", GAP)]).article
+
+
+@pytest.mark.parametrize(("rows", "finding"), [
+    ([("Institute", "Example"), ("Not published", "Head; Staff")], None),
+    ([("Institute", "Example")], "names []"),
+    ([("Institute", "Example"), ("Not published", "Staff; Head")], "names ['Staff', 'Head']"),
+    ([("Institute", "Example"), ("Not published", "Head; Annual budget; Staff")], "Annual budget"),
+    ([("Not published", "Head; Staff"), ("Institute", "Example")], "not the key facts' last"),
+    ([("Head", GAP), ("Not published", "Head; Staff")], "row of their own"),
+])
+def test_the_heads_last_row_names_what_the_card_reads_as_not_published(rows, finding):
+    faults = key_gap_faults(facts('<div class="state-head"><div class="card state-key">{}</div></div>', rows), CARD)
+    assert faults == [] if finding is None else any(finding in fault for fault in faults)
+
+
+def test_a_state_without_gaps_has_no_not_published_row():
+    page = facts('<div class="state-head"><div class="card state-key">{}</div></div>', [("Finding", "None")])
+    assert key_gap_faults(page, None) == []

@@ -16208,6 +16208,30 @@ def finding_section_repeats(soup) -> list[str]:
     return faults[:3]
 
 
+def card_gaps(card) -> list[str]:
+    """The labels of a card's rows that read Not published and nothing else, in the card's order."""
+    gaps = []
+    for row in card.select(":scope > .row:has(> .k):has(> .v)") if card else []:
+        value = row.select_one(":scope > .v")
+        if [node for node in value.children if str(node).strip()] == value.select(":scope > .missing:not(.na)") != []:
+            gaps.append(row.select_one(":scope > .k").get_text())
+    return gaps
+
+
+def key_gap_faults(soup, card) -> list[str]:
+    """State pages (owner, 18 Dec 2026): the facts the state's card reads as Not published share the key facts' last row, in the
+    card's order and labels; there is no such row without one, and no key fact reads Not published in a row of its own."""
+    want, rows = card_gaps(card), soup.select(".state-head .state-key > .row:has(> .k):has(> .v)")
+    named = [row for row in rows if row.select_one(":scope > .k").get_text() == "Not published"]
+    got = named[0].select_one(":scope > .v").get_text().split("; ") if named else []
+    faults = [] if got == want and len(named) <= 1 else [f"the head's Not published row names {got}, the state's card {want}"]
+    if named and rows[-1] is not named[0]:
+        faults.append("the Not published row is not the key facts' last")
+    if alone := [row.select_one(":scope > .k").get_text() for row in rows if row.select_one(":scope > .v").get_text().strip() == "Not published"]:
+        faults.append(f"key facts with a Not published row of their own: {alone}")
+    return faults
+
+
 UNSEARCHED_WORD = "Not searched"
 PUBLICATIONS_LABEL = "Publications"
 SOURCES_LABELS = ("Sources cited", "Sources on record")  # the second where the page cites nothing
@@ -16461,6 +16485,8 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
             key, value = (" ".join(row.select_one(f":scope > .{part}").get_text().split()) for part in "kv")
             if key and value.lower().startswith(key.lower() + " "):
                 problem(f"the {key} row's value opens with its label again: {value[:60]!r}")
+        for fault in key_gap_faults(soup, index.select_one(f'article.card[data-j="{record["id"]}"]')):
+            problem(fault)
         if fault := status_note_fault(soup.select_one("header .state-head"), record, "the page's head"):
             problem(fault)
         elif len(soup.select(".status-note")) != bool(record.get("status_note")):
