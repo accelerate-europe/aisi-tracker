@@ -38,7 +38,7 @@
  * Functions legend: marks and their names share one line directly under the desktop table, with equal gaps between visible items and no space reserved for the blank mark. The blank entry says no public text was found and this is not proof of absence. Whole items wrap on phones, retaining their pips; the caveat can wrap within its item. The head holds only the most-common line. How to open evidence belongs in How this is coded, with row order and the provisional list at its end.
  * Method: explanation folds follow the content they explain, including the Functions table and legend and every Funding row. Funding's reference-year and scope text also follow the rows. Owner-owned reader summaries link to the full editorial rules on a separate page; rule anchors stay stable.
  * Type: title, label, body, meta, figure, plus fn-group for functions group labels on narrow phones and wordmark for AE's wordmark, drawn as on AE's website (orange --brand in both themes, heavy, a slanted stroke at one fifth strength behind it, a smaller lighter star hidden from screen readers) and exempt from the text-contrast checks as a logo. Every page carries the same linked wordmark in its head and footer. Label, body and meta stay fixed up to 1200px and grow to their wide-screen sizes at 1440px, so tables and cards fit at 1100px and wider with default settings; the functions table also fits from 1080px. Figure and title grow from phone width; shared size, weight, family and role-specific line height. The title uses shared tokens: size clamp(1.875rem, 1.25rem + 2.2vw, 2.875rem), weight 600, line height 1.08 and letter spacing -.03em. The headline is the figure role with only its numbers at figure weight, its words at body weight.
- * Width system: --page-width and --content-width are 80rem. Every item heading and body fills the available page measure at every width, with no heading column; tables, both Functions views, Funding charts, grouped lists, bands, foot rows, panel shells and card grids share that content edge; an opened fold's content sits on a 2px start rule just inside it (owner, 16 Dec 2026). Intrinsic table overflow stays inside its scroller. --pair-width, 49rem, is the one maximum for name–value layouts, which keep each value a small gap after the names (the access and set-up lists, and both Funding charts with their heads and names lines up to 1100px, above which each chart takes its own column; owner, 9 Dec 2026), so a name and its value are never drawn apart across the page; above 1100px the access and set-up groups stand in two columns, the long group on the right. --text-width, 75ch (owner, 16 Dec 2026), is the one measure for running text. On a state's page it is one right edge (owner, 16 Dec 2026, item 15c): resolved once in the section's body type, it caps the section's blocks, and every text container inside (label and value rows, whose value column is the measure less the label column, paragraphs, notes, partner lines, lists, headings) fills to that edge, its lines ragged within it (check_state_reading_width). One content column (owner, 16 Dec 2026, item 31): every part of a page that draws, text, rules, fills and tables, stays inside its column, left-aligned: the main page's 80rem content column, a state page's one text edge (head, section dividers, tables and footer included); only the site bar, the section rows and the bands' window-wide shells run wider, and a section is either in the column or deliberately full width (check_column_edges). Named local geometry covers the map split/stack and region list, card/table/chart tracks, palette, tooltip, panel padding and quotation indentation (check_page check_content_grid).
+ * Width system: --page-width and --content-width are 80rem. Every item heading and body fills the available page measure at every width, with no heading column; tables, both Functions views, Funding charts, grouped lists, bands, foot rows, panel shells and card grids share that content edge; an opened fold's content sits on a 2px start rule just inside it (owner, 16 Dec 2026); a function's evidence card (the ledger, owner, 17 Dec 2026) ends at that edge as a frame, and its lines end at the card's own inner edge. Intrinsic table overflow stays inside its scroller. --pair-width, 49rem, is the one maximum for name–value layouts, which keep each value a small gap after the names (the access and set-up lists, and both Funding charts with their heads and names lines up to 1100px, above which each chart takes its own column; owner, 9 Dec 2026), so a name and its value are never drawn apart across the page; above 1100px the access and set-up groups stand in two columns, the long group on the right. --text-width, 75ch (owner, 16 Dec 2026), is the one measure for running text. On a state's page it is one right edge (owner, 16 Dec 2026, item 15c): resolved once in the section's body type, it caps the section's blocks, and every text container inside (label and value rows, whose value column is the measure less the label column, paragraphs, notes, partner lines, lists, headings) fills to that edge, its lines ragged within it (check_state_reading_width). One content column (owner, 16 Dec 2026, item 31): every part of a page that draws, text, rules, fills and tables, stays inside its column, left-aligned: the main page's 80rem content column, a state page's one text edge (head, section dividers, tables and footer included); only the site bar, the section rows and the bands' window-wide shells run wider, and a section is either in the column or deliberately full width (check_column_edges). Named local geometry covers the map split/stack and region list, card/table/chart tracks, palette, tooltip, panel padding and quotation indentation (check_page check_content_grid).
  * Secondary tone: --muted uses #5A544E in light for source apparatus (citations, sources, re-read lines, translation markers and source dates), method notes and field labels. Facts, body roles and qualifiers needed to read values use --ink; type sizes do not decide their colour. Below each Funding chart, muted Not compared and Not published lines, including their state links, distinguish other published amounts in the records from missing figures (owner, 19 Nov 2026).
  * Function detail: a grid cell is a mark, so its sticky head keeps the full function label in label type and ink below the state and institute. Its muted status line names the institute; the head reads "assigned <month> · active since <month>", each part unbreakable, only where known. Claims directly beneath a named function in the grouped view omit the repeated heading and status. The whole opened block, including quotes and anchors, starts at or after the function name's text edge at every width. The status stays inside the name's button, so its selection bar and focus ring enclose both; the inline region takes its accessible name from that button. Both views list assignment entries, then the three most recent activity entries, then "{n} earlier" folded. Entries read date, sentence with citation marks, Quote; assignments start with "Assigned:": sentence in ink, apparatus muted; the quote opens beneath, indented. Cards and full records keep sentence then Quote, with their sources in the counted Sources. All quote folds follow Claims for their accessible name and translation line. The grid panel stays at its scroll box's left edge and takes its clientWidth in pixels (check_page check_functions_phone).
  * Sticky reading heads: under the top bar, every group after Map has one group row from its top to its end: Compare (Functions, Testing, Set-up, Funding), News (Developments, Publications), States (Europe, The world) and Data (Downloads, Method). Map keeps the bar alone. The reading top is the bars' real bottom, or the wide Map record's inner scrollport edge when lower. Under the row, at most one chart, table, card, fold, detail or record head per column sticks at the reading top until its own container ends. A later head replaces it: hide the leaving head with visibility as soon as the next head enters its full box at the reading top, including while the leaving head releases upwards; restore it when the covering detail ends. Columns follow horizontal container overlap and document reading order, including responsive card grids. CSS heads, overflowing tables and the wide Map record share this replacement rule; script moves the real overflowing head, preserving alignment and semantics. Every table whose column heads give its cells their meaning (the world table, the Functions grid) uses one mechanism and one scroller helper (owner, 9 Dec 2026): a table that fits drops its scroll box and its head sticks at the reading top; one that scrolls sideways keeps its head there with --sticky-shift, above its frozen first column, and shows the same visible hint, edge fade, labelled region and keyboard-only focus ring. No head is hidden without scripting or in the pre-render; print keeps heads static and visible. Focus and anchor clearance includes the active reading head (check_page check_sticky_stack, check_functions_phone, check_wide_layout).
@@ -1302,6 +1302,30 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
 /* Forced colours drop the tint and the shadow: a system outline instead, on a jumped-to heading too; !important beats the more specific text-control rule above. */
 @media (forced-colors: active) { [data-prerendered] .card:target, .card.arrived { outline: var(--rule-strong) solid CanvasText !important; } } /* forced colours drop the tint: the arrived card keeps a system outline */
 @media (forced-colors: active) { :is(a, summary, abbr.g, button, [tabindex="0"]):focus-visible, :is(h2, h3, p)[tabindex="-1"]:focus { outline: var(--rule-strong) solid CanvasText !important; } }
+/* Function evidence, one look in every view (owner, 17 Dec 2026, answers 70 to 74, the ledger): a framed card with an accent edge;
+   each actor (a body with evidence) under a hairline, its name and every line's key in a rail, the status line and values beside it.
+   A narrow screen folds the rail: each key sits above its value. */
+.ev-tray { --ev-rail: 8rem; background: var(--paper); border: var(--rule) solid var(--line); border-inline-start: 3px solid var(--edge); }
+.ev-actor { padding: var(--sp-3) var(--sp-4); }
+.ev-actor + .ev-actor { border-top: var(--rule) solid var(--line); }
+.ev-name { font: var(--type-label); margin: 0; } /* glueTerms leaves it alone: in the rail a long name wraps between its words */
+.ev-status { margin: 0; }
+.ev-status > .fn-mark, .ev-status > .fn-uncoded { margin-inline-end: var(--sp-2); }
+.ev-word { font-weight: 600; }
+.ev-dates, .ev-key { color: var(--muted); }
+.ev-key { font: var(--type-meta); }
+.ev-key:empty { display: none; }
+.ev-lines { margin-top: var(--sp-2); }
+.ev-lines > * + *, details.fn-earlier > .ev-line { margin-top: var(--sp-3); }
+.ev-line > .ev-val { margin: 0; }
+.ev-lines > .fn-kind { font: var(--type-meta); color: var(--muted); margin-bottom: calc(-1 * var(--sp-2)); }
+@media (width > 640px) {
+  .ev-head, .ev-line { display: grid; grid-template-columns: var(--ev-rail) minmax(0, 1fr); column-gap: var(--sp-4); align-items: first baseline; }
+  .ev-key:empty { display: block; }
+  .ev-lines > :is(.fn-kind, details.fn-earlier) { margin-inline-start: calc(var(--ev-rail) + var(--sp-4)); }
+  details.fn-earlier > .ev-line { margin-inline-start: calc(-1 * (var(--ev-rail) + var(--sp-4))); }
+}
+@media (width <= 640px) { .ev-key { display: block; } .ev-status { margin-top: var(--sp-1); } }
 </style>
 <noscript><style>#worldmap svg { display: none; }</style></noscript>
 </head>
@@ -1915,7 +1939,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     "(?:[€£$¥₩]|\\b(?:EUR|GBP|USD|CHF|JPY|KRW|SGD|CAD|AUD|INR|NOK|SEK|DKK|PLN|CZK|HUF|RON|BGN|ISK)\\s?)\\d[\\d,.]*(?:[-\u2013]\\d[\\d,.]*)?(?:\\s?(?:bn|m|k|million|billion|thousand)\\b)?",
     "(?<![\\d\u2013-])\\b\\d[\\d,.]*(?:[-\u2013]\\d[\\d,.]*)?\\s(?:million|billion|thousand|staff|people|posts|employees|FTE)\\b"].join("|"), "g");
   function glueTerms(root) {
-    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { return /\s/.test(n.nodeValue) && !n.parentNode.closest("script, style, option, textarea, svg, .cites, .digit-run, .date-text, .nobr-run, input, select") ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; } });
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { return /\s/.test(n.nodeValue) && !n.parentNode.closest("script, style, option, textarea, svg, .cites, .digit-run, .date-text, .nobr-run, .ev-name, input, select") ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; } });
     var nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
     nodes.forEach(function (n) {
       var t = n.nodeValue, last = 0, m, frag = null; GLUE.lastIndex = 0;
@@ -3783,7 +3807,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   function stateFunctions(i, m, cite, eu, j) { /* eu: the EU AI Office's record, on an EU member's page; j: the state, for its other national bodies */
     var vocab = m.vocabularies.function || {}, cols = fnColumns(vocab), rows = fnRows(i, cols.codes), name = i.short_name || i.name_en || i.name; /* the name the gap sentences use; the column head adds its status (headStatus) */
     var roles = eu && fnRows(eu.office, cols.codes), cells = coverageCells(j), columns = [{ key: "institute", name: name, head: name + headStatus(i),
-      value: function (code) { return rows[code].value; }, fold: function (code) { return instituteFold(i, m, cite, rows[code]); } }];
+      value: function (code) { return rows[code].value; }, status: function (code) { return evStatus(rows[code]); }, fold: function (code) { return instituteFold(i, m, cite, rows[code]); } }];
     if (cells) columns.push(coverageColumn(cells, cite, FN_TABLE.other));
     if (roles) columns.push(officeColumn(roles, eu.record));
     if (columns.every(function (c) { return cols.columns.every(function (code) { return c.value(code) === "not_coded"; }); })) return null; /* nothing coded in any column */
@@ -3795,6 +3819,57 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var box = fnTable(columns, vocab, cols.columns, cols.groups, lead);
     if (cells) box.appendChild(searchedLine(j.function_coverage));
     return box;
+  }
+  // One evidence renderer (owner, 17 Dec 2026, answers 70 to 73): every view of a function's evidence draws its status line and
+  // entries here, and views differ only in how much they show. A status line is the mark, the word in bold, then its dates muted,
+  // each as its source dates it; an actor's block is its name and status line, then its lines, each a key (an entry's date,
+  // "Model access", "Checked") and its value. The ledger's layout (a rail for names and keys) is CSS.
+  var EV_KEY = { access: "Model access", checked: STATE_WORDS.read.replace(/: $/, "") };
+  function evWordLine(value, none) {
+    var line = el("p", "ev-status");
+    line.appendChild(value === "not_coded" ? el("span", "fn-uncoded", "\u2013") : fnMark(value, true));
+    line.appendChild(el("strong", "ev-word", value === "not_found" && none || EU_ROLE[value]));
+    return line;
+  }
+  // An institute's dates come from its generated row (since, assigned); with one entry, that entry's date stands here and the
+  // entry has none (item 36).
+  function evStatus(row) {
+    var line = evWordLine(row.value); if (!fnCoded(row.value)) return line;
+    var only = fnOnlyDate(row), basis = function (id) { return CLAIM_INDEX[id].claim; };
+    var live = row.claim_ids.some(function (id) { return basis(id).basis === "activity" && !basis(id).expired; }), given = row.claim_ids.some(function (id) { return basis(id).basis === "mandate"; });
+    var since = live && (only || row.since), assigned = given && (only || row.assigned), parts = [];
+    if (live && since) parts.push("since " + fmtDate(since));
+    if (assigned) parts.push(live ? "assigned " + fmtDate(assigned) : fmtDate(assigned));
+    if (!parts.length) return line;
+    var dates = el("span", "ev-dates"); if (live && !since) dates.appendChild(sepGap()); else dates.appendChild(document.createTextNode(" ")); dates.appendChild(separated(parts)); line.appendChild(dates);
+    return line;
+  }
+  function evLine(key, node, cls) {
+    var line = el("div", "ev-line" + (cls ? " " + cls : "")); line.appendChild(el("span", "ev-key", key || "")); node.classList.add("ev-val"); line.appendChild(node); return line;
+  }
+  function evActor(name, status, lines, key) {
+    var box = el("div", "ev-actor"), head = el("div", "ev-head"), body = el("div", "ev-lines"); if (key) box.dataset.col = key;
+    head.appendChild(el("p", "ev-name", name)); head.appendChild(status); box.appendChild(head);
+    lines.forEach(function (l) { body.appendChild(l.raw ? l.node : evLine(l.key, l.node, l.cls)); }); box.appendChild(body);
+    return box;
+  }
+  // An institute's entries as lines: every assigning text, the three newest reports of work, the earlier ones behind a counted fold;
+  // under a function with both kinds a label above each group (owner, 16 Dec 2026). Each entry's date is its key.
+  function evEntries(row, cite) {
+    var ids = row.claim_ids, out = [], earlier = null, shown = 0, only = !!fnOnlyDate(row);
+    var activities = ids.filter(function (id) { return CLAIM_INDEX[id].claim.basis === "activity"; }), open = foldOpen(activities.length, 3);
+    var mixed = activities.length && activities.length < ids.length, labelled = {};
+    ids.forEach(function (id) {
+      var claim = CLAIM_INDEX[id].claim, day = !only && CLAIM_INDEX[id].excerpts[0].source.published, item = fnEntry(id, cite, false, true);
+      item.classList.add("fn-claim"); item.dataset.claim = id;
+      if (mixed && !labelled[claim.basis]) { labelled[claim.basis] = true; out.push({ raw: true, node: el("p", "fn-kind", FN_KIND[claim.basis]) }); }
+      var line = evLine(day ? fmtDate(day) : "", item, "ev-entry");
+      if (claim.basis === "activity" && ++shown > open) {
+        if (!earlier) { earlier = el("details", "more quiet fn-earlier"); earlier.appendChild(el("summary", null, FN_EARLIER + " (" + (activities.length - open) + ")")); out.push({ raw: true, node: earlier }); }
+        earlier.appendChild(line);
+      } else out.push({ raw: true, node: line });
+    });
+    return out;
   }
   // A state's Functions (owner, 16 and 17 Dec 2026, items 37 and 38): one fold table on every state page. Its columns come from the data:
   // the institute; the other national bodies where function_coverage exists ("In <state>" where there is no institute); the EU AI Office
@@ -3831,8 +3906,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         });
         row.appendChild(line);
         if (open) {
-          folds++; var body = el("div", "fn-fold-body");
-          parts.forEach(function (p, k) { if (!p.length) return; if (multi) body.appendChild(el("p", "fn-fold-col", columns[k].name)); p.forEach(function (n) { body.appendChild(n); }); });
+          folds++; var body = el("div", "fn-fold-body ev-tray");
+          parts.forEach(function (p, k) { if (p.length) body.appendChild(evActor(columns[k].name, columns[k].status(code), p, columns[k].key)); }); /* an actor with nothing to show gets no block */
           row.appendChild(body);
         }
         table.appendChild(row);
@@ -3842,11 +3917,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (folds < FOLD_MIN) all.remove(); /* one row to open needs no control for all */
     return box;
   }
-  // The institute's fold: its status with dates, its entries, and model access under Model testing.
+  // The institute's lines in a row's fold: its entries, and model access under Model testing; its status heads the block (evActor).
   function instituteFold(i, m, cite, row) {
-    var out = [];
-    if (fnCoded(row.value)) { out.push(el("p", "fn-fold-status", fnStatus(row).join(", ").replace(/^./, function (c) { return c.toUpperCase(); }))); var claims = el("div", "fn-phone-claims"); fnClaims(claims, row, cite); if (claims.childNodes.length) out.push(claims); }
-    if (row.code === "model_testing") out.push(accessLine(i, m, cite));
+    var out = fnCoded(row.value) ? evEntries(row, cite) : [];
+    if (row.code === "model_testing") out.push({ key: EV_KEY.access, node: accessLine(i, m, cite), cls: "ev-access" });
     return out;
   }
   function coverageCells(j) { if (!j || !j.function_coverage) return null; var cells = {}; j.function_coverage.cells.forEach(function (cell) { cells[cell.code] = cell; }); return cells; }
@@ -3858,13 +3932,15 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   }
   function coverageColumn(cells, cite, name) {
     /* A code with no cell lies outside the search (one cell for each function outside Ecosystem, per the schema): not searched, which is not the same as not yet coded (owner, 17 Dec 2026). */
-    return { key: "other", name: name, head: name, none: STATE_WORDS.unnamed, uncoded: STATE_WORDS.unsearched, value: function (code) { return coverageValue(cells[code]); }, fold: function (code) { return cells[code] ? [coverageCell(cells[code], cite)] : []; } };
+    var column = { key: "other", name: name, head: name, none: STATE_WORDS.unnamed, uncoded: STATE_WORDS.unsearched, value: function (code) { return coverageValue(cells[code]); }, fold: function (code) { return cells[code] ? coverageCell(cells[code], cite) : []; } };
+    column.status = function (code) { return evWordLine(column.value(code), column.none); }; /* "No body named" stands once, here (owner, 17 Dec 2026) */
+    return column;
   }
   // The EU AI Office's column: its role from its own function rows, the ones its page draws, so the two pages cannot differ; the fold
   // links to the function's row there, where its entries are sourced.
   function officeColumn(roles, eu) {
-    return { key: "office", name: EU_ROLE.head, head: EU_ROLE.head, link: eu.page_path + "#does", value: function (code) { return roles[code].value; },
-      fold: function (code) { if (!fnCoded(roles[code].value)) return []; var p = el("p", "running-text fn-office-line"), a = el("a", null, FN_TABLE.office); a.href = eu.page_path + "#fn-" + code; p.appendChild(a); return [p]; } };
+    return { key: "office", name: EU_ROLE.head, head: EU_ROLE.head, link: eu.page_path + "#does", value: function (code) { return roles[code].value; }, status: function (code) { return evWordLine(roles[code].value); },
+      fold: function (code) { if (!fnCoded(roles[code].value)) return []; var p = el("p", "running-text fn-office-line"), a = el("a", null, FN_TABLE.office); a.href = eu.page_path + "#fn-" + code; p.appendChild(a); return [{ node: p }]; } };
   }
   function searchedLine(coverage) { var day = el("p", "small running-text", STATE_WORDS.searched); day.appendChild(dated(coverage.date)); day.appendChild(document.createTextNode(".")); return day; }
   // Who covers each function in a state without an institute (function_coverage): the functions by group, each with the bodies a
@@ -3888,19 +3964,19 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // A body's lines in a coverage cell: its name, mark and word, then its part; the cell's note and what was read. Nothing when the
   // cell names no body and says nothing more, since its row's word says it.
   function coverageCell(cell, cite) {
-    var value = el("div");
-    if (!cell.bodies.length && !cell.note && !cell.searched) return null;
+    var lines = [];
     cell.bodies.forEach(function (b) {
+      var value = el("div");
       var name = b.name_en || b.name, line = el("div", "body-name fn-body-line"), text = el("span", "fn-body-text"), tail = el("span", "fn-body-tail"), named = el("span", null, name + (b.short && b.short !== name && name.indexOf("(" + b.short + ")") < 0 ? " (" + b.short + ")" : "")); /* a name that already ends in its short form keeps it once */
       // Each body's mark and word, as in an institute's functions: hollow Assigned, filled Active (a mark is never shape alone).
       line.appendChild(fnMark(b.basis, true)); text.appendChild(named); text.appendChild(cite(fieldCitations(b, ["name"])));
       tail.appendChild(sepGap()); tail.appendChild(trailingQualifier(BODY_BASIS[b.basis], "fn-function-status")); text.appendChild(tail); line.appendChild(text); value.appendChild(line);
       if (b.note) { var told = el("p", "small running-text", prose(b.note)); told.appendChild(cite(fieldCitations(b, ["note"]))); value.appendChild(told); } /* the body's part, right after its name */
+      lines.push({ node: value });
     });
-    if (!cell.bodies.length) value.appendChild(el("div", null, STATE_WORDS.unnamed));
-    if (cell.note) { var note = el("p", "small running-text", prose(cell.note)); note.appendChild(cite(fieldCitations(cell, ["note"]))); value.appendChild(note); }
-    if (cell.searched) { var read = el("p", "small running-text", STATE_WORDS.read + prose(cell.searched)); read.appendChild(cite(fieldCitations(cell, ["searched"]))); value.appendChild(read); }
-    return value;
+    if (cell.note) { var note = el("p", "small running-text", prose(cell.note)); note.appendChild(cite(fieldCitations(cell, ["note"]))); lines.push({ node: note }); }
+    if (cell.searched) { var read = el("p", "small running-text", prose(cell.searched)); read.appendChild(cite(fieldCitations(cell, ["searched"]))); lines.push({ key: EV_KEY.checked, node: read, cls: "ev-checked" }); }
+    return lines;
   }
   function stateCoverage(j, R, cite) {
     var m = R.m, cells = coverageCells(j), vocab = m.vocabularies.function || {}; if (!cells) return [];

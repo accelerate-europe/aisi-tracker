@@ -73,11 +73,7 @@ STATE_STYLE = """
 .fn-fold > summary::after { content: ""; align-self: center; width: var(--fold-box); height: var(--fold-box); background: var(--fold-plus); forced-color-adjust: none; print-color-adjust: exact; }
 .fn-fold-cell { font: var(--type-meta); color: var(--ink); }
 .fn-fold-cell .fn-mark { margin-inline-end: var(--sp-1); vertical-align: baseline; }
-.fn-fold-body { padding: var(--sp-3) 0 var(--sp-4); border-bottom: var(--rule) solid var(--line); }
-.fn-fold-body > .fn-fold-col { font: var(--type-label); margin: var(--sp-4) 0 var(--sp-2); }
-.fn-fold-body > :first-child { margin-top: 0; }
-.fn-fold-status { font: var(--type-meta); margin: 0 0 var(--sp-2); }
-.state-page .fn-access { margin: var(--sp-2) 0 0; } /* model access under Model testing, a step below its entries */
+.fn-fold-body { margin: var(--sp-3) 0 var(--sp-4); } /* the evidence card (.ev-tray) under its row */
 .fn-col-key, .fn-fold-cell > .fn-uncoded { display: none; }
 .fn-uncoded { display: inline-block; width: var(--sp-3); margin-inline-end: var(--sp-1); color: var(--muted); } /* an uncoded cell's dash, the width of a mark */
 .fn-body-line { display: grid; grid-template-columns: var(--fn-mark) minmax(0, 1fr); column-gap: var(--sp-1); align-items: first baseline; } /* the mark hangs: a wrapped name lines up past it */

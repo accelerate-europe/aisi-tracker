@@ -1,6 +1,8 @@
 """State page rules from the owner's answers of 17 Dec 2026: the other-bodies column says "Not searched" exactly where the coverage
 search has no cell, the coverage lead's counts match the cells and the table, and Outputs labels its publications."""
 
+import copy
+
 import pytest
 from bs4 import BeautifulSoup
 
@@ -170,3 +172,51 @@ def test_abbreviations_neither_hide_nor_make_a_repeat():
     assert finding_section_repeats(finding_page("Institute collaborates with the U.K. on AI research.", "Institute collaborates with the U.K.")) == []
     # Known limit, chosen over false reports: an abbreviation that ends a sentence before a capital reads as one sentence.
     assert finding_section_repeats(finding_page("It works with the U.K. Ministers confirm the institute.", "Ministers confirm the institute.")) == []
+
+
+def evidence_quotes(*claims):
+    return {cid: {"claim": {"basis": basis, **({"expired": True} if expired else {})}, "source": {"published": day}} for cid, basis, day, expired in claims}
+
+
+def test_the_status_line_is_worked_from_the_claims():
+    from scripts.check_page import expected_evidence_status
+    quotes = evidence_quotes(("text", "mandate", "2023-11-02", False), ("later-text", "mandate", "2025", False), ("work", "activity", "2024-02-09", False))
+    row = {"value": "both", "claim_ids": ["text", "later-text", "work"], "since": "2024-02-09"}
+    assert expected_evidence_status(row, quotes) == "Active since 9 Feb 2024 assigned 2 Nov 2023"
+    assert expected_evidence_status({"value": "mandate", "claim_ids": ["text"]}, quotes) == "Assigned 2 Nov 2023"  # one entry: its date
+    assert expected_evidence_status({"value": "activity", "claim_ids": ["work"], "since": None}, quotes) == "Active since 9 Feb 2024"
+    assert expected_evidence_status({"value": "activity", "claim_ids": ["work", "text"], "since": None}, quotes) == "Active assigned 2 Nov 2023"
+    assert expected_evidence_status({"value": "not_found", "claim_ids": []}, quotes) == "No role found"
+
+
+def evidence_page(status, word="Active", cell="Active"):
+    return BeautifulSoup('<main><div class="state-functions"></div><details class="fn-fold" data-code="research"><summary class="fn-fold-line">'
+                         f'<span class="fn-fold-cell" data-col="institute"><span class="fn-fold-word">{cell}</span></span></summary>'
+                         '<div class="fn-fold-body ev-tray"><div class="ev-actor" data-col="institute"><div class="ev-head">'
+                         f'<p class="ev-status"><span class="fn-mark"></span><strong class="ev-word">{word}</strong>{status}</p></div></div></div></details></main>', "html.parser")
+
+
+def test_evidence_status_faults():
+    from scripts.check_page import evidence_status_faults
+    quotes = evidence_quotes(("work", "activity", "2024-02-09", False))
+    institute = {"functions": [{"code": "research", "value": "activity", "claim_ids": ["work"], "since": "2024-02-09"}]}
+    assert evidence_status_faults(evidence_page(' <span class="ev-dates">since 9 Feb 2024</span>'), institute, quotes) == []
+    assert evidence_status_faults(evidence_page(' <span class="ev-dates">since Feb 2024</span>'), institute, quotes)  # month, not the source's day
+    assert evidence_status_faults(evidence_page(' <span class="ev-dates">since 9 Feb 2024</span>', cell="Assigned"), institute, quotes)
+    wrong = {"functions": [{**institute["functions"][0], "since": "2025-01-01"}]}  # a wrong generated date: the line follows the claims
+    assert evidence_status_faults(evidence_page(' <span class="ev-dates">since 1 Jan 2025</span>'), wrong, quotes)
+    page = evidence_page(' <span class="ev-dates">since 9 Feb 2024</span>')
+    page.select_one(".ev-actor").decompose()
+    assert evidence_status_faults(page, institute, quotes)  # a missing block
+    page = evidence_page(' <span class="ev-dates">since 9 Feb 2024</span>')
+    page.select_one(".ev-head").append(copy.copy(page.select_one(".ev-status")))
+    assert evidence_status_faults(page, institute, quotes)  # two status lines
+    blank = {"functions": [{"code": "research", "value": "not_found", "claim_ids": []}]}
+    page = evidence_page("")
+    page.select_one(".ev-actor").decompose()
+    assert evidence_status_faults(page, blank, quotes) == []  # no entries, not Model testing: no block, rightly
+    page = evidence_page(' <span class="ev-dates">since 9 Feb 2024</span>')
+    fold = page.select_one("details.fn-fold")
+    fold.name = "div"
+    fold.select_one(".ev-tray").decompose()
+    assert evidence_status_faults(page, institute, quotes)  # a coded row drawn without its fold

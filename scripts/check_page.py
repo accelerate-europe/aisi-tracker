@@ -6639,7 +6639,8 @@ ANCHOR_ALIASES = {"map-h": "map", "test-h": "testing", "setup-h": "set-up", "fun
 # in normal flow that lays out lines of its own (rows, paragraphs, notes, partner lines, list items, headings), ends at the one edge, the
 # section's start plus --text-edge (the measure resolved once in the section's body type); lines inside may end ragged.
 # Flex and grid items are parts of a row and fold toggles are controls, not containers; the section row, tables and chip
-# rows are the exceptions.
+# rows are the exceptions. A function's evidence card (.ev-tray) is a frame: the card ends at the edge, and its own text
+# containers end at the card's inner edge, inside its actor blocks' padding (owner, 17 Dec 2026, the ledger).
 STATE_READING_WIDTH_JS = """() => {
   const out = [], flow = new Set(['block', 'list-item', 'flow-root']);
   for (const section of document.querySelectorAll('main .state-section')) {
@@ -6648,7 +6649,9 @@ STATE_READING_WIDTH_JS = """() => {
     for (const box of section.querySelectorAll('*')) {
       if (box.closest('table, .partner-chips, nav, .vh, [hidden]') || box.closest('.state-section > h2')) continue;
       if (!box.getClientRects().length) continue;
-      if (!box.matches('.row > .v')) {  // a label and value row's value cell is always measured: it holds the row's text, whatever its markup
+      const card = box.parentElement && box.parentElement.closest('.ev-actor'), cardStyle = card && getComputedStyle(card);  // an actor's block holds the card's padding
+      const end = card ? card.getBoundingClientRect().right - parseFloat(cardStyle.borderRightWidth) - parseFloat(cardStyle.paddingRight) : edge;
+      if (!box.matches('.row > .v, .ev-tray, .ev-head > .ev-status, .ev-line > .ev-val')) {  // the card's status lines and values are grid items with text of their own  // a label and value row's value cell is always measured: it holds the row's text, whatever its markup
         const style = getComputedStyle(box), parent = box.parentElement && getComputedStyle(box.parentElement);
         if (!['block', 'list-item', 'flex', 'grid', 'flow-root'].includes(style.display) || !parent || !flow.has(parent.display) || ['absolute', 'fixed'].includes(style.position) || style.float !== 'none') continue;
         if (box.matches('summary, button')) continue;  // a fold's toggle or a button is a control sized to its label
@@ -6656,7 +6659,7 @@ STATE_READING_WIDTH_JS = """() => {
         if (!lines) continue;  // a wrapper of other blocks, not a box that lays out lines
       }
       const right = box.getBoundingClientRect().right;  // the box itself: a right margin that shortens it is a fault
-      if (Math.abs(right - edge) > 2) out.push(box.tagName + '.' + [...box.classList].join('.') + ' ' + (section.id || '?') + ': "' + box.textContent.trim().slice(0, 40) + '" ends at ' + Math.round(right) + 'px, the edge is ' + Math.round(edge) + 'px');
+      if (Math.abs(right - end) > 2) out.push(box.tagName + '.' + [...box.classList].join('.') + ' ' + (section.id || '?') + ': "' + box.textContent.trim().slice(0, 40) + '" ends at ' + Math.round(right) + 'px, the ' + (card ? "card's inner edge" : 'edge') + ' is ' + Math.round(end) + 'px');
     }
   }
   return out;
@@ -15875,6 +15878,60 @@ def functions_vocabulary_faults(soup, record: dict, data: dict) -> list[str]:
     return faults
 
 
+EV_WORDS = {"activity": "Active", "both": "Active", "mandate": "Assigned"}  # site/index.html EU_ROLE, the status line's word
+
+
+def expected_evidence_status(row: dict, quotes: dict) -> str:
+    """An institute's status line in a function's evidence (owner, 17 Dec 2026, answers 70 to 73), worked from its claims: the
+    word, then "since" the earliest dated live work and "assigned" the earliest dated assigning text, each as its source dates
+    it; with one entry, that entry's date (item 36)."""
+    if row["value"] not in EV_WORDS:
+        return {"not_found": "No role found", "not_coded": "\u2013 Not yet coded"}[row["value"]]  # a dash where the mark would be
+    word = EV_WORDS[row["value"]]
+    claims = {cid: quotes[cid]["claim"] for cid in row["claim_ids"]}
+    day = {cid: quotes[cid]["source"].get("published") for cid in row["claim_ids"]}
+    live = [cid for cid, c in claims.items() if c["basis"] == "activity" and not c.get("expired")]
+    given = [cid for cid, c in claims.items() if c["basis"] == "mandate"]
+    only = day[row["claim_ids"][0]] if len(row["claim_ids"]) == 1 and (live or given) else None
+    # The earliest dated live work, worked here; only the generator's choice to give none (older credited work that has no entry
+    # yet, scripts/claim_checks.py held_work_dates) is taken from the row.
+    earliest = min((day[cid] for cid in live if day[cid]), key=lambda d: d.ljust(10), default=None)
+    since = (only or (earliest if row.get("since") is not None else None)) if live else None
+    dated = sorted((day[cid] for cid in given if day[cid]), key=lambda d: d.ljust(10))
+    assigned = (only or (dated[0] if dated else None)) if given else None
+    parts = ([f"since {expected_date(since)}"] if since else []) + ([("assigned " if live else "") + expected_date(assigned)] if assigned else [])
+    return " ".join([word] + parts)
+
+
+def evidence_status_faults(soup, institute: dict | None, quotes: dict) -> list[str]:
+    """One status line per function and body in every view (round 6): the institute's block in an opened row reads the worked
+    status line, and every block's word is its row's word for that column."""
+    faults = []
+    rows = {row["code"]: row for row in (institute or {}).get("functions", [])}
+    # The institute has a block where it has entries, and under Model testing for its access line; nowhere else. Worked from
+    # the rows, so a row drawn without its fold fails too.
+    if soup.select_one("main .state-functions"):
+        for code, row in rows.items():
+            blocks = soup.select(f'main details.fn-fold[data-code="{code}"] > .ev-tray > .ev-actor[data-col="institute"]')
+            if len(blocks) != int(row["value"] in EV_WORDS or code == "model_testing"):
+                faults.append(f"{code}: the institute's block is missing, repeated or out of place")
+    for fold in soup.select("main details.fn-fold"):
+        code = fold.get("data-code")
+        for actor in fold.select(".ev-actor"):
+            col, lines = actor.get("data-col"), actor.select(":scope > .ev-head > .ev-status")
+            if len(lines) != 1:
+                faults.append(f"{code}: the {col} block has {len(lines)} status lines")
+                continue
+            said = " ".join(lines[0].get_text(" ").split())
+            cell = fold.select_one(f':scope > summary > .fn-fold-cell[data-col="{col}"] > .fn-fold-word')
+            word = actor.select_one(".ev-word")
+            if cell is None or word is None or cell.get_text(strip=True) != word.get_text(strip=True):
+                faults.append(f"{code}: the {col} block's word is not its row's word")
+            if col == "institute" and code in rows and said != (want := expected_evidence_status(rows[code], quotes)):
+                faults.append(f"{code}: the institute's status line reads {said!r}, expected {want!r}")
+    return faults[:5]
+
+
 def finding_section_repeats(soup) -> list[str]:
     """A state page's Finding never repeats an entry of a section below it (owner, 17 Dec 2026, answer 75): a Timeline step, a
     News line or an Outputs title reads in that section only. An entry repeats when one of its sentences is one of the Finding's.
@@ -16117,7 +16174,8 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
             problem(fault)
         for fault in (functions_vocabulary_faults(soup, record, data) + coverage_scope_faults(soup, record) + outputs_label_faults(soup)
                       + coverage_lead_faults(soup, record, data.get("dataset", {}).get("vocabularies", {}).get("function", {}))
-                      + finding_section_repeats(soup)):
+                      + finding_section_repeats(soup)
+                      + evidence_status_faults(soup, institute, function_quotes(data) if institute else {})):
             problem(fault)
         # A News line that refers back to Outputs leads to that entry (owner, 16 Dec 2026, item 28: "Keep, refer back").
         for link in soup.select("main #news a[href^='#output-']"):
