@@ -14356,7 +14356,8 @@ const sourceHref = s => {
   const worst = top ? states.filter(r => REREAD_RANK[r.state] === top).sort((a, b) => a.since.localeCompare(b.since) || REREAD_TIE[a.state] - REREAD_TIE[b.state] || a.last_found.localeCompare(b.last_found))[0] : null;
   return s.archive_url && worst?.state === 'source_gone' ? s.archive_url : s.url;
 };
-const functionMonth = day => day.length > 4 ? ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+day.slice(5, 7) - 1] + ' ' + day.slice(0, 4) : day; // the page's fmtDate at month precision
+// An entry's date as its source gives it, on every view (round 6, one date form): the page's fmtDate.
+const entryDate = day => day.length > 4 ? (day.length > 7 ? +day.slice(8, 10) + ' ' : '') + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+day.slice(5, 7) - 1] + ' ' + day.slice(0, 4) : day;
 const checkHeading = (detail, cell, country, institute, code, key) => {
   const heading = detail.querySelector('.fn-function-head'), context = detail.querySelector(':scope > .fn-detail-context');
   if (detail.matches('.fn-phone-claims')) {
@@ -14387,7 +14388,7 @@ const checkEntry = (item, q, key, preview, panelOrder) => {
   const day = item?.querySelector(':scope > .meta-item > .fn-entry-date');
   need(text?.textContent.replace(/\u00a0/g, ' ') === q.claim.text, key + ': claim text differs');
   need(!assigned, key + ': an entry repeats its status label; the function heading says assigned or active (owner, 16 Dec 2026)');
-  need(q.source.published ? day?.textContent.replace(/\u00a0/g, ' ') === functionMonth(q.source.published) : !day, key + ': entry date differs from its bound source');
+  need(q.source.published ? day?.textContent.replace(/\u00a0/g, ' ') === entryDate(q.source.published) : !day, key + ': entry date differs from its bound source');
   const parts = [...item?.querySelectorAll(':scope > .meta-item') || []].map(n => n.firstElementChild);
   need(JSON.stringify(parts.map(n => n?.className)) === JSON.stringify([...(q.source.published ? [day?.className] : []), sentence?.className]) &&
        parts.every((n, index) => !index || n.parentElement.previousElementSibling?.matches('.sep-gap')), key + ': entry must read date then cited sentence with separators');
