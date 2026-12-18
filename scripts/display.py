@@ -78,6 +78,7 @@ NON_DISPLAY_FIELDS = {
     "institutes[].agreements[].domestic_interagency": "Consistency-check flag, always false in published records.",
     "institutes[].agreements[].peer_institute_id": "Cross-reference for the consistency checks.",
     "institutes[].identifier_notes": "Search log of identifier lookups, downloads only.",
+    "institutes[].functions[].newest": "The newest live work, downloads only; every view of a function shows its lead entry instead.",
     "jurisdictions[].identifier_notes": "Search log of identifier lookups, downloads only.",
     "institutes[].outputs[].attribution": "Credit coding behind Evaluation work; the page draws the derived credit.",
     "institutes[].outputs[].attribution_note": "Audit note on the credit coding, downloads only.",

@@ -912,8 +912,6 @@ table.world.empty-inst [data-col="inst"], table.world.empty-since [data-col="sin
 }
 .fn-detail-row { position: relative; z-index: 3; } /* above the table head, below the navigation */
 .fn-scroll:not(.fits) .fn-detail-top { position: relative; top: auto; transform: translateY(var(--sticky-shift, 0px)); }
-.fn-detail-context { font: var(--type-label); color: var(--muted); margin: 0 0 var(--sp-3); }
-.fn-claim + .fn-claim, .fn-claim + details.fn-earlier.more { margin-top: var(--fold-in); } /* every entry ends on its Quote toggle, so the next toggle keeps the in-group gap */
 .fn-entry details.quote-inline { display: inline; margin: 0; }
 .fn-entry details.quote-inline > summary { display: inline-flex; width: auto; min-height: 0; vertical-align: baseline; } /* the Quote level's own type and ink */
 .fn-entry details.quote-inline > .quote-body { display: block; margin: var(--sp-2) 0 0 var(--sp-4); font: var(--type-body); color: var(--ink); }
@@ -991,7 +989,9 @@ details:is(.more, .srcs):not(.fund-detail, .foot > *)[open] > summary + * { marg
 .fn-pip.fn-not_coded { height: 2px; align-self: center; }
 .fn-phone-detail { grid-column: 1 / -1; grid-row: 2; position: static; min-width: 0; width: 100%; max-width: 100%; contain: inline-size; } /* its long definitions never widen the strips' tracks */
 .fn-phone-functions { list-style: none; padding: 0; margin: 0; }
-.fn-phone-functions > li { --fn-pip-width: 8px; --fn-text-inset: calc(var(--sp-1) + var(--sp-2) + var(--fn-pip-width)); display: flex; flex-wrap: wrap; align-items: baseline; padding-block: var(--sp-2); font: var(--type-body); }
+.fn-phone-functions.ev-tray { --ev-rail: 14rem; } /* a function's name in the rail: room for the longest two-word names on one or two lines */
+.fn-phone-functions > li { --fn-pip-width: 8px; font: var(--type-body); }
+.fn-phone-functions > li + li { border-top: var(--rule) solid var(--line); } /* the ledger's hairline between blocks */
 .fn-phone-detail h4 { margin-top: var(--sp-4); }
 .fn-not-found { margin-top: var(--sp-4); }
 .fn-not-found h4 .fn-pip { margin-inline-end: var(--sp-2); }
@@ -1004,8 +1004,8 @@ button.fn-function-label:focus-visible::before { inset: 0; transform: none; outl
 button.fn-function-label:focus-visible { outline: none; background: var(--highlight-fill); }
 .fn-function-status { font: inherit; color: var(--muted); }
 .fn-function-status .qualifier-text { font-size: var(--size-meta); } /* the outer body's line box keeps the name's baseline rhythm */
-.fn-preview { flex-basis: 100%; margin: 0; margin-inline-end: max(0px, calc(100% - var(--text-width))); margin-inline-start: var(--fn-text-inset); } /* reserve the space beyond the text measure: the flex line otherwise clamps this item to its max-width and can place it beside a short name and status */
-.fn-phone-claims { flex-basis: 100%; min-width: 0; margin-block: var(--sp-2) var(--sp-4); margin-inline-start: var(--fn-text-inset); }
+.ev-line.fn-preview[hidden] { display: none; } /* the ledger's grid would otherwise keep a hidden preview */
+.fn-phone-claims { min-width: 0; }
 /* Without the page script the rows cannot open, so the readable grid shows. */
 .fn[data-view="grouped"] :is(.fn-scroll, .fn-desktop-only) { display: none; }
 .fn[data-view="grouped"] .fn-phone { display: grid; }
@@ -1323,7 +1323,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
 .ev-status { margin: 0; }
 .ev-status > .fn-mark, .ev-status > .fn-uncoded { margin-inline-end: var(--sp-2); }
 .ev-word { font-weight: 600; }
-.ev-dates, .ev-key { color: var(--muted); }
+.ev-status > .meta-item, .ev-key { color: var(--muted); }
 .ev-key { font: var(--type-meta); }
 .ev-key:empty { display: none; }
 .ev-lines { margin-top: var(--sp-2); }
@@ -3540,22 +3540,12 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     codes.forEach(function (code) { if (!rows[code]) rows[code] = { code: code, value: "not_coded", claim_ids: [] }; }); // a code without a row reads as not yet coded
     return rows;
   }
-  function fnSince(row, day) { return day ? " since " + fmtDate(day) : row.since ? " since " + fmtDate(row.since.slice(0, 7)) : ""; }
-  // A date once (owner, 16 Dec 2026, item 36): on a state's page a function with one entry gives that entry's date in its heading, as
-  // the source dates it ("assigned 2 Nov 2026"), and the entry none; with several, the heading gives the start and each entry its own.
-  function fnOnlyDate(row) { return STATE_PAGES ? evOnlyDate(row) : ""; }
-  function evOnlyDate(row) { /* every view's status line follows item 36 (round 6) */
+  // A date once (owner, 16 Dec 2026, item 36; every view since 18 Dec): a function with one entry gives that entry's date in its status
+  // line, as the source dates it ("Assigned 2 Nov 2026"), and the entry none; with several, the line gives the start and each entry its own.
+  function evOnlyDate(row) {
     if (row.claim_ids.length !== 1 || !fnCoded(row.value)) return "";
     var only = CLAIM_INDEX[row.claim_ids[0]], c = only.claim;
     return c.basis === "mandate" || c.basis === "activity" && !c.expired ? only.excerpts[0].source.published || "" : ""; // a heading that names its part
-  }
-  function fnStatus(row) {
-    var mandates = row.claim_ids.filter(function (id) { return CLAIM_INDEX[id].claim.basis === "mandate"; }), only = fnOnlyDate(row);
-    var dates = mandates.map(function (id) { return CLAIM_INDEX[id].excerpts[0].source.published; }).filter(Boolean).sort();
-    var parts = [];
-    if (mandates.length) parts.push("assigned" + (only ? " " + fmtDate(only) : dates.length ? " " + fmtDate(dates[0].slice(0, 7)) : "")); // ISO dates sort in time order.
-    if (row.claim_ids.some(function (id) { var c = CLAIM_INDEX[id].claim; return c.basis === "activity" && !c.expired; })) parts.push("active" + fnSince(row, only));
-    return fnCoded(row.value) ? parts : [FN_NAMES[row.value].toLowerCase()];
   }
   function fnEntry(id, cite, preview, undated) {
     var entry = CLAIM_INDEX[id], bound = entry.excerpts[0], day = !undated && bound.source.published; // A function claim has exactly one text binding.
@@ -3573,26 +3563,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   }
   var FN_TIP_NONE = "No entry found", FN_GROUP_FOOT = "Click for the evidence and its sources";
   var FN_ON_PAGE = "Open on the state page"; // item 21 (owner, 16 Dec 2026)
-  // A function's entries under its name: every assigned text, the three newest reports of activity, and the earlier ones behind a counted fold.
   var FN_KIND = { mandate: "Given the task", activity: "Work reported" }, FN_EARLIER = "Show earlier entries"; // the folds' one form (item 60)
-  function fnClaims(detail, row, cite) {
-    var ids = row.claim_ids;
-    var activities = ids.filter(function (id) { return CLAIM_INDEX[id].claim.basis === "activity"; }), shown = 0, earlier;
-    var open = foldOpen(activities.length, 3);
-    // Under a function with both kinds, one label above each group says which texts give the task (owner, 16 Dec 2026); with one kind
-    // the heading says it. claim_ids list the assigning texts first, so each group is one run.
-    var mixed = activities.length && activities.length < ids.length, labelled = {};
-    ids.forEach(function (id) {
-      var claim = CLAIM_INDEX[id].claim, item = fnEntry(id, cite, false, !!fnOnlyDate(row)); item.classList.add("fn-claim"); item.dataset.claim = id; // its date is in the heading
-      if (mixed && !labelled[claim.basis]) { labelled[claim.basis] = true; detail.appendChild(el("p", "fn-kind", FN_KIND[claim.basis])); }
-      var target = detail;
-      if (claim.basis === "activity" && ++shown > open) {
-        if (!earlier) { earlier = el("details", "more quiet fn-earlier"); earlier.appendChild(el("summary", null, FN_EARLIER + " (" + (activities.length - open) + ")")); detail.appendChild(earlier); }
-        target = earlier;
-      }
-      target.appendChild(item);
-    });
-  }
   // Testing and access, one home for the section and a state's page (principle: Record): the four groups from the published
   // model access value, each group's heading, and an institute's counterpart and testing words.
   var ACCESS_GROUPS = [["privileged", ["recent_access", "earlier_access"]], ["law", ["by_law"]], ["agreed", ["access_agreed"]], ["none", ["none_found"]]];
@@ -3880,29 +3851,39 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (live && since) parts.push("since " + fmtDate(since));
     if (assigned) parts.push(live ? "assigned " + fmtDate(assigned) : fmtDate(assigned));
     if (!parts.length) return line;
-    var dates = el("span", "ev-dates"); if (live && !since) dates.appendChild(sepGap()); else dates.appendChild(document.createTextNode(" ")); dates.appendChild(separated(parts)); line.appendChild(dates);
+    /* the dates sit in the line itself: an inline parent of separated items clips their wrapped lines to its first line's box */
+    line.appendChild(live && !since ? sepGap() : document.createTextNode(" ")); line.appendChild(separated(parts));
     return line;
+  }
+  function evStatusText(row) {
+    var line = evStatus(row); line.querySelectorAll(".sep-gap").forEach(function (n) { n.textContent = ", "; });
+    return line.textContent.replace(/\s+,/g, ",").replace(/\s+/g, " ").trim();
   }
   function evLine(key, node, cls) {
     var line = el("div", "ev-line" + (cls ? " " + cls : "")); line.appendChild(el("span", "ev-key", key || "")); node.classList.add("ev-val"); line.appendChild(node); return line;
   }
   function evActor(name, status, lines, key) {
     var box = el("div", "ev-actor"), head = el("div", "ev-head"), body = el("div", "ev-lines"); if (key) box.dataset.col = key;
-    head.appendChild(el("p", "ev-name", name)); head.appendChild(status); box.appendChild(head);
+    head.appendChild(typeof name === "string" ? el("p", "ev-name", name) : name); head.appendChild(status); box.appendChild(head);
     lines.forEach(function (l) { body.appendChild(l.raw ? l.node : evLine(l.key, l.node, l.cls)); }); box.appendChild(body);
     return box;
   }
   // An institute's entries as lines: every assigning text, the three newest reports of work, the earlier ones behind a counted fold;
   // under a function with both kinds a label above each group (owner, 16 Dec 2026). Each entry's date is its key.
+  // One entry as a line, its date the key; a preview (the grouped view's closed row) has no Quote control.
+  function evEntryLine(row, id, cite, preview) {
+    var day = !evOnlyDate(row) && CLAIM_INDEX[id].excerpts[0].source.published, item = fnEntry(id, cite, preview, true);
+    if (!preview) { item.classList.add("fn-claim"); item.dataset.claim = id; }
+    return evLine(day ? fmtDate(day) : "", item, "ev-entry" + (id === row.lead ? " ev-lead" : "") + (preview ? " fn-preview" : "")); /* the lead is the one a hover shows */
+  }
   function evEntries(row, cite) {
-    var ids = row.claim_ids, out = [], earlier = null, shown = 0, only = !!fnOnlyDate(row);
+    var ids = row.claim_ids, out = [], earlier = null, shown = 0;
     var activities = ids.filter(function (id) { return CLAIM_INDEX[id].claim.basis === "activity"; }), open = foldOpen(activities.length, 3);
     var mixed = activities.length && activities.length < ids.length, labelled = {};
     ids.forEach(function (id) {
-      var claim = CLAIM_INDEX[id].claim, day = !only && CLAIM_INDEX[id].excerpts[0].source.published, item = fnEntry(id, cite, false, true);
-      item.classList.add("fn-claim"); item.dataset.claim = id;
+      var claim = CLAIM_INDEX[id].claim;
       if (mixed && !labelled[claim.basis]) { labelled[claim.basis] = true; out.push({ raw: true, node: el("p", "fn-kind", FN_KIND[claim.basis]) }); }
-      var line = evLine(day ? fmtDate(day) : "", item, "ev-entry" + (id === row.lead ? " ev-lead" : "")); /* the lead is the one a hover shows */
+      var line = evEntryLine(row, id, cite, false);
       if (claim.basis === "activity" && ++shown > open) {
         if (!earlier) { earlier = el("details", "more quiet fn-earlier"); earlier.appendChild(el("summary", null, FN_EARLIER + " (" + (activities.length - open) + ")")); out.push({ raw: true, node: earlier }); }
         earlier.appendChild(line);
@@ -5530,7 +5511,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         show: "{country}, {institute}: show functions", phone_not_found: FN_WORDS.not_found_help,
         not_found_group: FN_WORDS.not_found_group, phone_not_coded: FN_WORDS.none_coded
       };
-      var names = FN_NAMES, coded = fnCoded, mark = fnMark, groupName = fnGroupName; // one home with a state's page (fnStatus, fnEntry, fnClaims)
+      var names = FN_NAMES, coded = fnCoded, mark = fnMark, groupName = fnGroupName; // one home with a state's page (evStatus, evEntries)
       var box = $("functions-table"), vocab = m.vocabularies.function || {};
       var cols = fnColumns(vocab), codes = cols.codes, groups = cols.groups;
       function pending(i) { return mandateNotEstablished(J[i.jurisdiction_id], i); } // one condition with the mandate mark
@@ -5585,15 +5566,12 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         p.appendChild(document.createTextNode(lead[1]));
         return p;
       }
+      // A function's evidence through the one renderer: the grid's panel holds the institute's ledger block; the grouped view's
+      // opened function adds its entries to the block that already carries its name and status line.
       function appendClaims(detail, i, code, inline) {
-        var row = rows[i.id][code], cite = citations(S, (SOURCE_ORDERS[i.jurisdiction_id] || []).slice(), {});
-        if (!inline) {
-          var context = el("p", "fn-detail-context running-text");
-          context.appendChild(instShort(i));
-          fnStatus(row).forEach(function (part) { context.appendChild(sepGap()); context.appendChild(trailingQualifier(part, "fn-context-status")); });
-          detail.appendChild(context);
-        }
-        fnClaims(detail, row, cite);
+        var row = rows[i.id][code], lines = evEntries(row, citations(S, (SOURCE_ORDERS[i.jurisdiction_id] || []).slice(), {}));
+        if (inline) lines.forEach(function (line) { detail.appendChild(line.node); });
+        else { var tray = el("div", "ev-tray"); tray.appendChild(evActor(i.short_name, evStatus(row), lines)); detail.appendChild(tray); }
         enhance(detail);
       }
       function build() {
@@ -5711,13 +5689,13 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
             if (tipFor && tipFor.matches(".fn-pips")) hideTip(); /* the opened row takes the card's place */
             var button = event.target.closest(".fn-phone-row, button.fn-function-label"); if (!button) return;
             if (button.classList.contains("fn-function-label")) {
-              var existing = button.parentNode.querySelector(":scope > .fn-phone-claims"), isOpen = button.getAttribute("aria-expanded") === "true";
-              button.parentNode.querySelectorAll(":scope > .fn-preview").forEach(function (line) { line.hidden = !isOpen; });
+              var fn = button.closest("li[data-code]"), lines = fn.querySelector(".ev-lines"), existing = lines.querySelector(":scope > .fn-phone-claims"), isOpen = button.getAttribute("aria-expanded") === "true";
+              lines.querySelectorAll(":scope > .fn-preview").forEach(function (line) { line.hidden = !isOpen; });
               if (isOpen) { existing.remove(); button.setAttribute("aria-expanded", "false"); return; }
-              var claims = el("div", "fn-phone-claims"); claims.id = button.getAttribute("aria-controls");
+              var claims = el("div", "fn-phone-claims ev-lines"); claims.id = button.getAttribute("aria-controls");
               claims.setAttribute("role", "region"); claims.setAttribute("aria-labelledby", button.id);
-              appendClaims(claims, I[button.closest("li[data-institute]").dataset.institute], button.parentNode.dataset.code, true);
-              button.parentNode.appendChild(claims); button.setAttribute("aria-expanded", "true"); return;
+              appendClaims(claims, I[button.closest("li[data-institute]").dataset.institute], fn.dataset.code, true);
+              lines.appendChild(claims); button.setAttribute("aria-expanded", "true"); return;
             }
             if (button === opened) { closeDetail(true); return; }
             closeDetail(false);
@@ -5732,17 +5710,18 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
             else groups.forEach(function (group) {
               var shown = columns.filter(function (code) { return vocab[code].group === group && rows[i.id][code].value !== "not_found"; });
               if (!shown.length) return;
-              var heading = el("h4", null, groupName(group)), functions = el("ul", "fn-phone-functions");
+              // Each function is a ledger block (owner, 17 Dec 2026, answers 70 to 73): its name in the rail, its status line, and the
+              // entry its hover shows; the name opens every entry in place of that one.
+              var heading = el("h4", null, groupName(group)), functions = el("ul", "fn-phone-functions ev-tray");
               shown.forEach(function (code) {
-                var row = rows[i.id][code], li = el("li"), label = el(coded(row.value) ? "button" : "span", "fn-function-label");
-                var pip = mark(row.value, true); // decorative: the status after the name announces the value once
-                var name = el("span", "fn-name", vocab[code].label); label.appendChild(pip); label.appendChild(name);
-                if (coded(row.value)) { li.dataset.code = code; label.type = "button"; label.id = detail.id + "-" + code + "-label"; label.setAttribute("aria-expanded", "false"); label.setAttribute("aria-controls", detail.id + "-" + code); }
-                // The status reads in the name's line, so it wraps to the name's start and the selection spans both.
-                fnStatus(row).forEach(function (part) { name.appendChild(sepGap()); name.appendChild(trailingQualifier(part, "fn-function-status")); });
-                li.appendChild(label);
-                if (row.newest) { var latest = fnEntry(row.newest, citations(S, (SOURCE_ORDERS[i.jurisdiction_id] || []).slice(), {}), true); latest.classList.add("fn-preview", "fn-latest"); li.appendChild(latest); }
-                functions.appendChild(li);
+                var row = rows[i.id][code], li = el("li"), label = el(coded(row.value) ? "button" : "span", "fn-function-label"), name = el("p", "ev-name"), status = evStatus(row);
+                label.appendChild(el("span", "fn-name", vocab[code].label)); name.appendChild(label); /* the mark leads the status line, as on a state's page */
+                if (coded(row.value)) {
+                  li.dataset.code = code; label.type = "button"; label.id = detail.id + "-" + code + "-label"; label.setAttribute("aria-expanded", "false"); label.setAttribute("aria-controls", detail.id + "-" + code);
+                  status.id = label.id + "-status"; label.setAttribute("aria-describedby", status.id);
+                }
+                var lead = row.lead && fnCoded(row.value) ? [{ raw: true, node: evEntryLine(row, row.lead, citations(S, (SOURCE_ORDERS[i.jurisdiction_id] || []).slice(), {}), true) }] : [];
+                li.appendChild(evActor(name, status, lead)); functions.appendChild(li);
               }); detail.appendChild(heading); detail.appendChild(functions);
             });
             if (notFound.length) {
@@ -5790,7 +5769,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
                 if (coded(row.value)) {
                   var button = el("button", "fn-cell"); button.type = "button"; button.appendChild(mark(row.value));
                   button.setAttribute("aria-expanded", "false"); button.setAttribute("aria-controls", "fn-detail-" + i.id);
-                  button.setAttribute("aria-label", place + ", " + vocab[code].label + ": " + fnStatus(row).join(", ")); td.appendChild(button);
+                  button.setAttribute("aria-label", place + ", " + vocab[code].label + ": " + evStatusText(row)); td.appendChild(button);
                 } else if (row.value === "not_found") { var empty = el("span", "fn-unfound"); empty.appendChild(el("span", "vh", names[row.value])); td.appendChild(empty); } // blank, with a popover on hover and tap (item 21); the column head defines it for the keyboard
                 else td.appendChild(el("span", "vh", names[row.value])); // only not_coded draws a dash via ::before
                 tr.appendChild(td);

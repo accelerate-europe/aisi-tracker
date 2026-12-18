@@ -2522,7 +2522,6 @@ HAND_WORKED_INTERVALS = {
 
 def oracle_day_range(day: str, as_of: str | None) -> tuple[date, date]:
     """Every day a recorded date can mean; month-only and year-only dates end by as_of."""
-    import calendar
     parts = [int(p) for p in day.split("-")]
     if len(parts) == 3:
         return date(*parts), date(*parts)
@@ -13959,10 +13958,6 @@ def function_display_name(institute: dict) -> str:
     return re.sub(r"\s*\((?:planned|proposed|exploring|announced)\)$", "", institute["name"], flags=re.I)
 
 
-def function_month(day: str) -> str:
-    return f"{calendar.month_abbr[int(day[5:7])]} {day[:4]}" if len(day) > 4 else day
-
-
 def function_summary_parts(vocab: dict, counts: dict, total: int) -> tuple[list[str], list[str]]:
     """Independent count buckets: vocabulary order within each tie, never split the third-place tie. Returns the named
     functions and their count texts (one shared count when more than three lead)."""
@@ -14069,17 +14064,6 @@ def function_quotes(data: dict) -> dict:
     return result
 
 
-def function_status_parts(row: dict, quotes: dict) -> list[str]:
-    """Assignment date comes from the oldest dated bound mandate, not another cited source."""
-    claims = [quotes[cid] for cid in row["claim_ids"]]
-    mandates = [q for q in claims if q["claim"]["basis"] == "mandate"]
-    dates = [q["source"]["published"] for q in mandates if q["source"].get("published")]
-    parts = ["assigned" + (" " + function_month(min(dates)) if dates else "")] if mandates else []
-    if any(q["claim"]["basis"] == "activity" and not q["claim"].get("expired") for q in claims):
-        parts.append("active" + (" since " + function_month(row["since"]) if row.get("since") else ""))
-    return parts if row["value"] in ("mandate", "activity", "both") else [FN_NAMES[row["value"]].lower()]
-
-
 def functions_structure(html: str, data: dict) -> list[str]:
     """Saved and hydrated table: order, values, accessible controls and absence of pre-rendered evidence."""
     from reader_text import functions_copy_errors, status_parentheses
@@ -14159,8 +14143,8 @@ def functions_structure(html: str, data: dict) -> list[str]:
             need(("fn-group-start" in td.get("class", [])) == (n > 0 and vocab[code]["group"] != vocab[columns[n - 1]]["group"]), key + ": body group gap differs")
             button = td.select_one("button.fn-cell")
             if value in ("mandate", "activity", "both"):
-                status = ", ".join(function_status_parts(expected, quotes))
-                need(button and button.get("type") == "button" and button.get("aria-label") == f"{place}, {vocab[code]['label']}: {status}"
+                status = expected_evidence_status(expected, quotes)  # spoken with commas between its parts; compared without them
+                need(button and button.get("type") == "button" and (button.get("aria-label") or "").replace(",", "") == f"{place} {vocab[code]['label']}: {status}".replace(",", "")
                      and button.get("aria-expanded") == "false" and bool(button.get("aria-controls")), key + ": coded control/name differs")
             else:
                 need(not td.select("button") and td.get_text() == FN_NAMES[value] and td.select_one('.vh'), key + ": absent value must be unbuttoned and named")
@@ -14367,12 +14351,12 @@ def check_clickable_widths(browser, base_url: str) -> list[str]:
 
 FN_CLAIM_INDENT_JS = r"""detail => {
   if (detail.matches('.fn-detail-row')) detail = detail.querySelector('.fn-detail');
+  // The ledger (round 6): an opened function's entries keep to its block, their dates in the rail under its name.
   const inline = detail.matches('.fn-phone-claims'), errors = [];
-  const name = inline ? detail.parentElement.querySelector('.fn-function-label > .fn-name') : detail.querySelector('.fn-function-head');
+  const name = (inline ? detail.closest('.ev-actor') : detail)?.querySelector('.ev-name');
   if (!name) return ['claim block has no parent function name'];
-  const range = document.createRange(); range.selectNodeContents(name);
-  const edge = range.getBoundingClientRect().left;
-  const roots = inline ? [detail] : [...detail.querySelectorAll(':scope > .fn-claim, :scope > .fn-earlier')];
+  const edge = name.getBoundingClientRect().left;
+  const roots = inline ? [detail] : [...detail.querySelectorAll('.ev-lines')];
   for (const root of roots) for (const node of [root, ...root.querySelectorAll('*')]) {
     if (node.closest('.vh') || getComputedStyle(node).visibility !== 'visible') continue;
     const rects = [...node.getClientRects()].filter(r=>r.width>0 && r.height>0);
@@ -14394,39 +14378,22 @@ const sourceHref = s => {
 // An entry's date as its source gives it, on every view (round 6, one date form): the page's fmtDate.
 const entryDate = day => day.length > 4 ? (day.length > 7 ? +day.slice(8, 10) + ' ' : '') + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+day.slice(5, 7) - 1] + ' ' + day.slice(0, 4) : day;
 const checkHeading = (detail, cell, country, institute, code, key) => {
-  const heading = detail.querySelector('.fn-function-head'), context = detail.querySelector(':scope > .fn-detail-context');
-  if (detail.matches('.fn-phone-claims')) {
-    const button = detail.parentElement.querySelector('button.fn-function-label');
-    // A mixed function's first group label (Given the task, Work reported) is no title or status; evidence follows it at once.
-    const first = detail.firstElementChild?.matches('.fn-kind') ? detail.firstElementChild.nextElementSibling : detail.firstElementChild;
-    need(!heading && !context && first?.matches('.fn-claim'), key + ': inline claims repeat their title or status before the evidence');
-    need(detail.getAttribute('role') === 'region' && !!button?.id && detail.getAttribute('aria-labelledby') === button.id, key + ': inline claims lost their accessible name');
-    return;
-  }
-  need(heading?.matches('h4') && heading.textContent === data.dataset.vocabularies.function[code].label, key + ': grid panel must head the claims with the function label');
-  const identity=detail.querySelector('.fn-detail-head');
-  need(!!identity?.id && detail.getAttribute('aria-labelledby') === identity.id, key + ': grid region lost its state and institute name');
-  const parts = [...context?.querySelectorAll(':scope > .fn-context-status') || []];
-  need(context?.textContent === [institute, ...cell.status_parts].join(' '), key + ': grid status must name the institute short form and only the known status parts');
-  need(JSON.stringify(parts.map(n => n.textContent)) === JSON.stringify(cell.status_parts) && parts.every(n => n.matches('.trailing-qualifier') &&
-       n.previousElementSibling?.matches('.sep-gap') && getComputedStyle(n).whiteSpace === 'nowrap'), key + ': grid status parts/dates/separators differ');
-  need(context && (heading?.closest('.fn-detail-top') || heading)?.nextElementSibling === context &&
-       context.nextElementSibling?.matches('.fn-claim'), key + ': heading/context/claim order differs');
-  const probe = document.createElement('span'); probe.style.cssText = 'font:var(--type-label);color:var(--muted)'; detail.appendChild(probe);
-  if (context) need(['fontFamily', 'fontSize', 'fontWeight', 'lineHeight', 'color'].every(k => getComputedStyle(context)[k] === getComputedStyle(probe)[k]), key + ': context is not muted list-level type');
-  probe.remove();
+  // An opened function adds its entries under the name and status line it already shows: no title or status repeats.
+  const button = detail.closest('li[data-code]')?.querySelector('button.fn-function-label');
+  const first = detail.firstElementChild?.matches('.fn-kind') ? detail.firstElementChild.nextElementSibling : detail.firstElementChild;
+  need(!detail.querySelector('.fn-function-head, .ev-status') && first?.matches('.ev-entry') && !!first.querySelector(':scope > .fn-claim'), key + ': inline claims repeat their title or status before the evidence');
+  need(detail.getAttribute('role') === 'region' && !!button?.id && detail.getAttribute('aria-labelledby') === button.id, key + ': inline claims lost their accessible name');
 };
-const checkEntry = (item, q, key, preview, panelOrder) => {
+const checkEntry = (item, q, key, preview, panelOrder, only) => {
   const sentence = item?.querySelector(':scope > .meta-item > .claim-text'), cites = sentence?.querySelector('.cites');
   const assigned = sentence?.querySelector(':scope > .fn-assigned'), text = sentence?.cloneNode(true);
   text?.querySelector('.fn-assigned')?.remove(); text?.querySelector('.cites')?.remove();
-  const day = item?.querySelector(':scope > .meta-item > .fn-entry-date');
+  const lineKey = item?.closest('.ev-line')?.querySelector(':scope > .ev-key'), day = lineKey?.textContent ? lineKey : null;
   need(text?.textContent.replace(/\u00a0/g, ' ') === q.claim.text, key + ': claim text differs');
   need(!assigned, key + ': an entry repeats its status label; the function heading says assigned or active (owner, 16 Dec 2026)');
-  need(q.source.published ? day?.textContent.replace(/\u00a0/g, ' ') === entryDate(q.source.published) : !day, key + ': entry date differs from its bound source');
+  need(q.source.published && !only ? day?.textContent.replace(/\u00a0/g, ' ') === entryDate(q.source.published) : !day, key + ': entry date differs from its bound source, or repeats the status line\'s');
   const parts = [...item?.querySelectorAll(':scope > .meta-item') || []].map(n => n.firstElementChild);
-  need(JSON.stringify(parts.map(n => n?.className)) === JSON.stringify([...(q.source.published ? [day?.className] : []), sentence?.className]) &&
-       parts.every((n, index) => !index || n.parentElement.previousElementSibling?.matches('.sep-gap')), key + ': entry must read date then cited sentence with separators');
+  need(JSON.stringify(parts.map(n => n?.className)) === JSON.stringify([sentence?.className]) && !item?.querySelector('.fn-entry-date'), key + ': entry must read its cited sentence, with its date as the line\'s key');
   const links = [...cites?.querySelectorAll('a.cn') || []], institute = item?.closest('[data-institute]')?.dataset.institute;
   // The card's Sources order; a source the card does not cite takes the next number within this opened function,
   // as citations() numbers it (panelOrder carries those additions from one entry to the next).
@@ -14453,6 +14420,10 @@ const checkEntry = (item, q, key, preview, panelOrder) => {
   }
   return {sentence, cites, fold, summary};
 };
+// One entry gives its date in the status line, not as its own key (item 36): an assigning text, or live work.
+const onlyEntry = cell => cell.claim_ids.length === 1 && ['mandate', 'activity', 'both'].includes(cell.value) &&
+  (quotes[cell.claim_ids[0]]?.claim.basis === 'mandate' || !quotes[cell.claim_ids[0]]?.claim.expired);
+const statusText = node => { const copy = node?.cloneNode(true); copy?.querySelector('.fn-uncoded')?.remove(); return copy ? copy.textContent.replace(/\s+/g, ' ').trim() : null; };
 const checkClaims = async (detail, cell, key) => {
   const items = [...detail.querySelectorAll('.fn-claim')];
   const order = cell.claim_ids;
@@ -14468,8 +14439,8 @@ const checkClaims = async (detail, cell, key) => {
     probe.remove();
   }
   for (const item of items) {
-    const folded = earlierIds.includes(item.dataset.claim);
-    need(folded ? item.parentElement === earlier : item.parentElement === detail && !!item.getClientRects().length, key + ': assignments and first three activities must be visible, earlier activities folded');
+    const folded = earlierIds.includes(item.dataset.claim), line = item.parentElement;
+    need(line?.matches('.ev-line.ev-entry') && (folded ? line.parentElement === earlier : line.parentElement === detail && !!item.getClientRects().length), key + ': assignments and first three activities must be visible, earlier activities folded');
   }
   if (earlier && summary) {
     await new Promise(resolve => { earlier.addEventListener('toggle', resolve, {once:true}); summary.click(); });
@@ -14480,7 +14451,7 @@ const checkClaims = async (detail, cell, key) => {
   for (const id of cell.claim_ids) {
     const item = items.find(n => n.dataset.claim === id), q = quotes[id];
     if (!item || !q) { errors.push(key + ': claim missing ' + id); continue; }
-    const {fold, summary} = checkEntry(item, q, key, false, panelOrder);
+    const {fold, summary} = checkEntry(item, q, key, false, panelOrder, onlyEntry(cell));
     need(!detail.querySelector('.fn-basis, .fn-task'), key + ': replaced assignment/activity labels or task line remain');
     const name = summary?.getAttribute('aria-label') || '';
     const joined = ((data.dataset.display || {}).lead_ins?.[q.source.id] || {})[String(q.index)]; // a joined lead-in counts; context anchors do not (item 35)
@@ -14536,7 +14507,7 @@ def function_phone_model(data: dict) -> dict:
          "head_name": states[i["jurisdiction_id"]]["name"] + ', ' + base_names[i['id']],
          "block": "Established" if states[i["jurisdiction_id"]]["status"] == "established" else "Not yet established",
          "functions": [{"code": code, "label": vocab[code]["label"], "group": vocab[code]["group"], **lookup[i["id"]][code],
-                        "status_parts": function_status_parts(lookup[i["id"]][code], quotes)} for code in columns]}
+                        "status_line": expected_evidence_status(lookup[i["id"]][code], quotes).replace("\u2013 ", "")} for code in columns]}
         for i in institutes]}
 
 
@@ -14827,41 +14798,38 @@ def check_functions_phone(browser, base_url: str, data: dict, widths=PHONE_WIDTH
                     overflow(key + ': open detail');
                     for (const [k, item] of functions.entries()) {
                       const f = found[k]; if (!f) continue;
-                      const label = item.querySelector(':scope > .fn-function-label');
-                      const name = label?.querySelector(':scope > .fn-name');
+                      const label = item.querySelector(':scope > .ev-actor > .ev-head > .ev-name > .fn-function-label');
+                      const name = label?.querySelector(':scope > .fn-name'), status = item.querySelector(':scope > .ev-actor > .ev-head > .ev-status');
                       const marked = ['activity', 'mandate', 'both'].includes(f.value), labelKey = key + '/' + f.code;
-                      need(label && name && label.textContent === [f.label, ...f.status_parts].join(' ') && (label.tagName === 'BUTTON') === marked, labelKey + ': function label/control differs');
-                      const statuses = [...name?.querySelectorAll(':scope > .fn-function-status') || []], status = statuses.at(-1);
-                      need(same(statuses.map(n => n.textContent), f.status_parts) && statuses.every(n => n.matches('.trailing-qualifier') &&
-                           n.previousElementSibling?.matches('.sep-gap') && getComputedStyle(n).whiteSpace === 'nowrap'), labelKey + ': function status parts/dates/separators differ');
-                      const newest = item.querySelector(':scope > .fn-latest'), latest = f.newest && quotes[f.newest];
-                      need(!!newest === !!latest && !item.querySelector('.fn-task, .fn-basis'), labelKey + ': latest entry presence or obsolete task/basis label differs');
-                      need(item.children.length === 1 + Number(!!latest), labelKey + ': function has extra preview lines');
-                      if (latest) {
-                        need(latest.claim.id === f.claim_ids.find(id => quotes[id].claim.basis === 'activity' && !quotes[id].claim.expired) && label?.nextElementSibling === newest, labelKey + ': latest preview is not the first live activity');
-                        checkEntry(newest, latest, labelKey + ': latest', true);
-                      }
-                      need(!newest || !newest.hidden && newest.getClientRects().length, labelKey + ': preview must be visible before opening');
-                      need(!marked || (statuses.every(n => !n.id) && !label.hasAttribute('aria-describedby')), labelKey + ': function button must include its status');
-                      pip(label?.querySelector('.fn-pip'), f.value, labelKey, true);
+                      need(label && name && label.textContent === f.label && (label.tagName === 'BUTTON') === marked && !label.querySelector('.fn-mark'), labelKey + ': function label/control differs');
+                      need(statusText(status) === f.status_line, labelKey + ': status line reads ' + JSON.stringify(statusText(status)) + ', not ' + JSON.stringify(f.status_line));
+                      need(!marked || (!!status?.id && label.getAttribute('aria-describedby') === status.id), labelKey + ': function button is not described by its status line');
+                      // The closed block shows the entry its hover shows: the assigning text, else the newest live work, else the newest.
+                      const leadId = marked ? f.claim_ids.find(id => quotes[id].claim.basis === 'mandate') || f.claim_ids.find(id => !quotes[id].claim.expired) || f.claim_ids[0] : null;
+                      const lines = item.querySelector(':scope > .ev-actor > .ev-lines'), preview = lines?.querySelector(':scope > .ev-entry.fn-preview');
+                      need(!!preview === !!leadId && lines?.children.length === Number(!!leadId) && !item.querySelector('.fn-task, .fn-basis'), labelKey + ': lead entry presence, extra lines or obsolete task/basis label');
+                      if (preview && leadId) checkEntry(preview.querySelector(':scope > .ev-val'), quotes[leadId], labelKey + ': lead', true, undefined, onlyEntry(f));
+                      need(!preview || !preview.hidden && preview.getClientRects().length, labelKey + ': preview must be visible before opening');
+                      if (f.value === 'not_coded') need(!!status?.querySelector(':scope > .fn-uncoded'), labelKey + ': uncoded status has no dash');
+                      else pip(status?.querySelector(':scope > .fn-pip'), f.value, labelKey, true);
                       if (!marked || !label) continue;
                       need(label.getAttribute('aria-expanded') === 'false' && label.getAttribute('type') === 'button', labelKey + ': unopened function control differs');
                       label.click();
-                      const claims = item.querySelector(':scope > .fn-phone-claims');
-                      need(claims && (newest || label)?.nextElementSibling === claims && claims.id === label.getAttribute('aria-controls') && label.getAttribute('aria-expanded') === 'true', labelKey + ': function claims placement/state differs');
-                      need(!newest || newest.parentElement === item && newest.hidden && !newest.getClientRects().length, labelKey + ': preview must stay present but hidden while opened');
+                      const claims = lines?.querySelector(':scope > .fn-phone-claims');
+                      need(claims && (!preview || preview.nextElementSibling === claims) && claims.id === label.getAttribute('aria-controls') && label.getAttribute('aria-expanded') === 'true', labelKey + ': function claims placement/state differs');
+                      need(!preview || preview.parentElement === lines && preview.hidden && !preview.getClientRects().length, labelKey + ': preview must stay present but hidden while opened');
                       if (claims) {
                         checkHeading(claims, f, expected.country, null, f.code, labelKey);
-                        const a = label.getBoundingClientRect(), s = (status || name).getBoundingClientRect(), bar = getComputedStyle(label, '::after');
+                        const a = label.getBoundingClientRect(), s = name.getBoundingClientRect(), bar = getComputedStyle(label, '::after');
                         const strong = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--rule-strong'));
                         need(!['none', 'normal'].includes(bar.content) && parseFloat(bar.width) >= strong &&
-                             a.top + parseFloat(bar.height) >= s.bottom - 1, labelKey + ': selection bar does not span the name and status');
+                             a.top + parseFloat(bar.height) >= s.bottom - 1, labelKey + ': selection bar does not span the name');
                         await checkClaims(claims, f, labelKey);
                       }
                       overflow(labelKey);
                       label.click();
                       need(!item.querySelector('.fn-phone-claims') && label.getAttribute('aria-expanded') === 'false', labelKey + ': same function does not close claims');
-                      need(!newest || newest.parentElement === item && !newest.hidden && newest.getClientRects().length, labelKey + ': closing the function must restore its preview');
+                      need(!preview || preview.parentElement === lines && !preview.hidden && preview.getClientRects().length, labelKey + ': closing the function must restore its preview');
                     }
                     need(!/\b(planned|proposed|exploring|announced)\b/i.test([...detail.querySelectorAll('.fn-detail-head, h4, .fn-function-label')].map(n => n.textContent).join(' ')), key + ': status word in phone detail labels');
                     const escapeTarget = detail.querySelector('button.fn-function-label') || detail.querySelector('.close-control');

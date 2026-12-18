@@ -67,15 +67,15 @@ def functions():
     </tr></thead>
     <tbody><tr class="fn-group"><th scope="rowgroup">Established</th><td class="fn-column fn-group-first" data-code="testing" aria-hidden="true"></td><td class="fn-column" data-code="research" aria-hidden="true"></td><td class="fn-column fn-group-start" data-code="advice" aria-hidden="true"></td><td class="fn-column" data-code="foresight" aria-hidden="true"></td><td class="fn-column" data-code="incidents" aria-hidden="true"></td><td class="fn-pad" aria-hidden="true"></td></tr>
     <tr data-institute="z"><th scope="row"><abbr class="g" tabindex="0" aria-description="Zulu Institute">Zulu</abbr></th>
-    <td data-code="testing" data-value="activity"><button type="button" class="fn-cell" aria-label="Zulu, Testing: active" aria-expanded="false" aria-controls="detail-z"><span class="fn-mark fn-activity" aria-hidden="true"></span></button></td>
+    <td data-code="testing" data-value="activity"><button type="button" class="fn-cell" aria-label="Zulu, Testing: Active" aria-expanded="false" aria-controls="detail-z"><span class="fn-mark fn-activity" aria-hidden="true"></span></button></td>
     <td data-code="research" data-value="not_found"><span class="vh">not found</span></td>
-    <td data-code="advice" data-value="mandate" class="fn-group-start"><button type="button" class="fn-cell" aria-label="Zulu, Advice: assigned" aria-expanded="false" aria-controls="detail-z"><span class="fn-mark fn-mandate" aria-hidden="true"></span></button></td>
+    <td data-code="advice" data-value="mandate" class="fn-group-start"><button type="button" class="fn-cell" aria-label="Zulu, Advice: Assigned" aria-expanded="false" aria-controls="detail-z"><span class="fn-mark fn-mandate" aria-hidden="true"></span></button></td>
     <td data-code="foresight" data-value="not_found"><span class="vh">not found</span></td>
     <td data-code="incidents" data-value="not_found"><span class="vh">not found</span></td><td class="fn-pad" aria-hidden="true"></td></tr>
     </tbody><tbody><tr class="fn-group"><th scope="rowgroup">Not yet established</th><td class="fn-column fn-group-first" data-code="testing" aria-hidden="true"></td><td class="fn-column" data-code="research" aria-hidden="true"></td><td class="fn-column fn-group-start" data-code="advice" aria-hidden="true"></td><td class="fn-column" data-code="foresight" aria-hidden="true"></td><td class="fn-column" data-code="incidents" aria-hidden="true"></td><td class="fn-pad" aria-hidden="true"></td></tr>
     <tr data-institute="a"><th scope="row"><abbr class="g" tabindex="0" aria-description="Alpha Institute">Alpha</abbr></th>
-    <td data-code="testing" data-value="both"><button type="button" class="fn-cell" aria-label="Alpha, Testing: assigned, active" aria-expanded="false" aria-controls="detail-a"><span class="fn-mark fn-activity" aria-hidden="true"></span></button></td>
-    <td data-code="research" data-value="activity"><button type="button" class="fn-cell" aria-label="Alpha, Research: active" aria-expanded="false" aria-controls="detail-a"><span class="fn-mark fn-activity" aria-hidden="true"></span></button></td>
+    <td data-code="testing" data-value="both"><button type="button" class="fn-cell" aria-label="Alpha, Testing: Active" aria-expanded="false" aria-controls="detail-a"><span class="fn-mark fn-activity" aria-hidden="true"></span></button></td>
+    <td data-code="research" data-value="activity"><button type="button" class="fn-cell" aria-label="Alpha, Research: Active" aria-expanded="false" aria-controls="detail-a"><span class="fn-mark fn-activity" aria-hidden="true"></span></button></td>
     <td data-code="advice" data-value="not_coded" class="fn-group-start"><span class="vh">not yet coded</span></td>
     <td data-code="foresight" data-value="not_found"><span class="vh">not found</span></td>
     <td data-code="incidents" data-value="not_found"><span class="vh">not found</span></td><td class="fn-pad" aria-hidden="true"></td></tr>
@@ -97,42 +97,42 @@ def test_functions_structure_keeps_unanimous_not_found_columns(functions):
     assert [i["id"] for i in check_page.function_rows(data)] == ["z", "a"]
 
 
-@pytest.mark.parametrize("day, label", [("2024", "2024"), ("2024-11", "Nov 2024"), ("2024-11-20", "Nov 2024")])
-def test_grid_control_names_since_at_month_precision(functions, day, label):
+@pytest.mark.parametrize("day, label", [("2024", "2024"), ("2024-11", "Nov 2024"), ("2024-11-20", "20 Nov 2024")])
+def test_grid_control_names_since_as_the_source_dates_it(functions, day, label):
     data, html = functions
     data = copy.deepcopy(data)
-    institute = next(i for i in data["institutes"] if i["id"] == "z")
-    next(row for row in institute["functions"] if row["code"] == "testing")["since"] = day
-    assert check_page.function_month(day) == label
+    data["sources"][0]["published"] = day
+    next(row for row in next(i for i in data["institutes"] if i["id"] == "z")["functions"] if row["code"] == "testing")["since"] = day
     assert any("coded control/name differs" in e for e in check_page.functions_structure(html, data))
-    html = html.replace('aria-label="Zulu, Testing: active"', 'aria-label="Zulu, Testing: active since ' + label + '"')
+    for old, new in (("Zulu, Testing: Active", "Zulu, Testing: Active since " + label), ("Zulu, Advice: Assigned", "Zulu, Advice: Assigned " + label),
+                     ("Alpha, Research: Active", "Alpha, Research: Active since " + label)):
+        html = html.replace(f'aria-label="{old}"', f'aria-label="{new}"')
+    html = html.replace('aria-label="Alpha, Testing: Active"', 'aria-label="Alpha, Testing: Active since ' + label + ', assigned ' + label + '"')
+    for row in next(i for i in data["institutes"] if i["id"] == "a")["functions"]:
+        if row["value"] in ("activity", "both"):
+            row["since"] = day
     assert check_page.functions_structure(html, data) == []
 
 
-@pytest.mark.parametrize("day, label", [(None, "assigned"), ("2022", "assigned 2022"), ("2022-06", "assigned Jun 2022"), ("2022-06-14", "assigned Jun 2022")])
-def test_grid_control_names_assignment_before_activity_from_bound_source(functions, day, label):
+@pytest.mark.parametrize("day, label", [(None, "Active since 1999"), ("2022", "Active since 1999, assigned 2022"),
+                                        ("2022-06", "Active since 1999, assigned Jun 2022"), ("2022-06-14", "Active since 1999, assigned 14 Jun 2022")])
+def test_grid_control_names_its_status_line_from_bound_sources(functions, day, label):
+    """A grid cell's name is its status line (round 6): the earliest dated live work, then the earliest dated assigning text, each as
+    its own bound source dates it; one entry gives its own date."""
     data, html = functions
     data = copy.deepcopy(data)
     data["sources"].append({"id": "mandate", "published": day, "excerpts": [data["sources"][0]["excerpts"].pop(1)]})
     institute = next(i for i in data["institutes"] if i["id"] == "a")
-    mandate = next(c for c in institute["claims"] if c["id"] == "am")
-    mandate["source_ids"] = ["s", "mandate"]
+    next(c for c in institute["claims"] if c["id"] == "am")["source_ids"] = ["s", "mandate"]
     data["sources"][0]["published"] = "1999"
     row = next(row for row in institute["functions"] if row["code"] == "testing")
-    row["since"] = "2026-07-16"
-    parts = [label, "active since Jul 2026"]
-    assert check_page.function_status_parts(row, check_page.function_quotes(data)) == parts
-    html = html.replace('aria-label="Alpha, Testing: assigned, active"', 'aria-label="Alpha, Testing: ' + ", ".join(parts) + '"')
-    html = html.replace('aria-label="Zulu, Advice: assigned"', 'aria-label="Zulu, Advice: assigned 1999"')
+    row["since"] = "1999"
+    assert check_page.expected_evidence_status(row, check_page.function_quotes(data)) == label.replace(",", "")
+    for old, new in (("Alpha, Testing: Active", "Alpha, Testing: " + label), ("Alpha, Research: Active", "Alpha, Research: Active since 1999"),
+                     ("Zulu, Testing: Active", "Zulu, Testing: Active since 1999"), ("Zulu, Advice: Assigned", "Zulu, Advice: Assigned 1999")):
+        html = html.replace(f'aria-label="{old}"', f'aria-label="{new}"')
     assert check_page.functions_structure(html, data) == []
-    assert any("coded control/name differs" in e for e in check_page.functions_structure(html.replace(", active since", " active since"), data))
-    mandate["id"] = "am-later"
-    row["claim_ids"] = ["am-later", "am", "aa"]
-    institute["claims"].append({"id": "am", "kind": "function", "basis": "mandate"})
-    data["sources"].append({"id": "earliest", "published": "2001-02", "excerpts": [{"supports": ["/institutes/0/claims/3/text"]}]})
-    assert check_page.function_status_parts(row, check_page.function_quotes(data))[0] == "assigned Feb 2001"
-    next(c for c in institute["claims"] if c["id"] == "aa")["expired"] = True
-    assert check_page.function_status_parts(row, check_page.function_quotes(data)) == ["assigned Feb 2001"]
+    assert any("coded control/name differs" in e for e in check_page.functions_structure(html.replace("Testing: Active since 1999", "Testing: Active since 2000"), data))
 
 
 def test_functions_structure_rejects_an_unmarked_summary(functions):
@@ -187,8 +187,8 @@ def test_function_rows_order_by_year_then_name_then_id(functions):
 @pytest.mark.parametrize(("old", "new", "finding"), [
     ('data-value="activity"', 'data-value="mandate"', "value counts"),
     ('<colgroup span="2"></colgroup>', '<colgroup span="3"></colgroup>', "column groups"),
-    ('aria-label="Zulu, Testing: active"', 'aria-label="ZI, Testing: active"', "coded control/name"),
-    ('aria-label="Alpha, Testing: assigned, active"', 'aria-label="Alpha, Testing: active"', "coded control/name"),
+    ('aria-label="Zulu, Testing: Active"', 'aria-label="ZI, Testing: Active"', "coded control/name"),
+    ('aria-label="Alpha, Testing: Active"', 'aria-label="Alpha, Testing: active"', "coded control/name"),
     ('aria-description="Testing: Tests models."', 'aria-description="Wrong test."', "function label/test"),
     ('aria-description="Zulu Institute"', 'aria-description="Wrong institute"', "row name/institute tip"),
     ('aria-description="Zulu Institute"', 'aria-description="Zulu Institute (planned)"', "status word in row tip"),
@@ -269,7 +269,7 @@ def test_functions_structure_keeps_a_group_coded_nowhere(functions):
     data, html = functions
     data = copy.deepcopy(data)
     next(r for r in data["institutes"][1]["functions"] if r["code"] == "advice")["value"] = "not_coded"
-    mandate = '<td data-code="advice" data-value="mandate" class="fn-group-start"><button type="button" class="fn-cell" aria-label="Zulu, Advice: assigned" aria-expanded="false" aria-controls="detail-z"><span class="fn-mark fn-mandate" aria-hidden="true"></span></button></td>'
+    mandate = '<td data-code="advice" data-value="mandate" class="fn-group-start"><button type="button" class="fn-cell" aria-label="Zulu, Advice: Assigned" aria-expanded="false" aria-controls="detail-z"><span class="fn-mark fn-mandate" aria-hidden="true"></span></button></td>'
     assert mandate in html
     html = (html.replace(mandate, '<td data-code="advice" data-value="not_coded" class="fn-group-start"><span class="vh">not yet coded</span></td>')
             .replace('<td data-code="advice">1</td>', '<td data-code="advice">0</td>')
@@ -401,98 +401,97 @@ def test_function_group_labels_in_desktop_and_phone_heads(functions, functions_p
         assert any("groups/order" in error or "group heads/order" in error for error in check(html.replace(">" + first_label + "<", ">Wrong group<"), data))
 
 
-def test_function_claims_keep_status_parts_and_generated_order():
-    """Exercise the real claim renderer with single/mixed bases, inline and in grid panels."""
+def test_evidence_renderer_status_lines_and_entries():
+    """The one evidence renderer (round 6): a status line's word and dates (one entry dates the line and carries no date itself,
+    item 36); entries in generated order, a kind label above each group where both stand, three recent reports of work and the
+    earlier ones behind one counted fold, each entry's date its line's key, and the lead marked for the hover."""
     import subprocess
 
     source = (Path(__file__).resolve().parents[1] / 'site/index.html').read_text()
-    copy = next(line for line in source.splitlines() if line.startswith('  var FN_WORDS = ')) + "\n" + source[source.index('      var FN_COPY ='):source.index('      var names =', source.index('      var FN_COPY ='))]
-    renderer = source[source.index('  var FOLD_MIN ='):source.index('  function shownAndHidden(')] + source[source.index('  function fnSince('):source.index('  // Testing and access, one home')]
-    renderer += source[source.index('      function appendClaims('):source.index('      function build()', source.index('      function appendClaims('))]
+    renderer = source[source.index('  // One evidence renderer (owner, 17 Dec 2026'):source.index("  // A state's Functions (owner, 16 and 17 Dec")]
+    renderer += source[source.index('  // A date once (owner, 16 Dec 2026, item 36'):source.index('  function fnEntry(')]
+    renderer += source[source.index('  var FN_KIND'):source.index('  // Testing and access, one home')]
+    renderer += source[source.index('  function separated('):source.index('\n  }\n', source.index('  function separated(')) + 4]
     dates = source[source.index('  var MON ='):source.index('  // A date inside running text')]
     script = """
 const assert=require('node:assert/strict');
 function el(tag,cls='',text='') {
-  return {tag,className:cls,text,children:[],dataset:{},open:false,classList:{add(){}},
+  const node={tag,className:cls||'',children:[],dataset:{},attrs:{},open:false,text:text||'',
+    setAttribute(k,v){this.attrs[k]=v;},
+    appendChild(n){if(n.tag==='#fragment')this.children.push(...n.children);else this.children.push(n);return n;},
     get textContent(){return this.text+this.children.map(n=>n.textContent).join('');},
-    appendChild(n){this.children.push(n);return n;}, querySelectorAll:()=>[],querySelector:()=>null,insertBefore(){}};
+    set textContent(t){this.children=[];this.text=t;},
+    querySelectorAll(sel){return walk(this).filter(n=>n.className.split(' ').includes(sel.slice(1)));}};
+  node.classList={add(...xs){node.className=[node.className,...xs].filter(Boolean).join(' ');},contains(x){return node.className.split(' ').includes(x);}};
+  return node;
 }
-let STATE_PAGES=false; // the long page's function detail; the state-page cases follow
-const document={createTextNode:text=>el('#text','',text)}, S={}, SOURCE_ORDERS={};
-const citations=()=>{}, fieldCitations=()=>[], claimBlock=()=>el('div','fn-claim');
-const quoteOnSourceLine=()=>{}, glueCitations=()=>{}, externalLinks=()=>{}, enhance=()=>{};
-const sepGap=()=>el('span','sep-gap',' '), trailingQualifier=(text,cls)=>el('span',cls,text);
-const fnCoded=value=>['mandate','activity','both'].includes(value);
-const instShort=i=>el('span','',i.short_name), FN_NAMES={mandate:'Assigned',activity:'Active',both:'Active',not_found:'not found',not_coded:'not yet coded'};
-const i={id:'sample',jurisdiction_id:'XX',short_name:'UK AISI'}, rows={sample:{test:{}}};
-const CLAIM_INDEX={a:{claim:{basis:'activity',text:'It ran tests.'},excerpts:[{source:{published:'2024-11-20'}}]},
-  m:{claim:{basis:'mandate'},excerpts:[{source:{}}]},m2:{claim:{basis:'mandate'},excerpts:[{source:{published:'2022-06-15'}}]},
-  m3:{claim:{basis:'mandate'},excerpts:[{source:{published:'2024-03'}}]},expired:{claim:{basis:'activity',expired:true},excerpts:[]}};
-COPY
+function walk(node){return node.children.flatMap(n=>[n,...walk(n)]);}
+const document={createTextNode:t=>el('#text','',t),createDocumentFragment:()=>el('#fragment')};
+const sepGap=()=>el('span','sep-gap',' '), STATE_WORDS={read:'Checked: '}, EU_ROLE={both:'Active',activity:'Active',mandate:'Assigned',not_found:'No role found',not_coded:'Not yet coded'};
+const fnCoded=value=>['mandate','activity','both'].includes(value), fnMark=value=>el('span','fn-mark fn-pip fn-'+value);
+const fnEntry=(id,cite,preview,undated)=>el('div','entry','['+id+']'), FOLD_MIN=2, foldOpen=(total,open)=>total-open>=FOLD_MIN?open:total;
+const CLAIM_INDEX={a:{claim:{basis:'activity'},excerpts:[{source:{published:'2024-11-20'}}]},m:{claim:{basis:'mandate'},excerpts:[{source:{}}]},
+  m2:{claim:{basis:'mandate'},excerpts:[{source:{published:'2022-06-15'}}]},m3:{claim:{basis:'mandate'},excerpts:[{source:{published:'2024-03'}}]},
+  expired:{claim:{basis:'activity',expired:true},excerpts:[{source:{published:'2020'}}]}};
 DATES
 RENDERER
-fnEntry=(id,cite,preview,undated)=>Object.assign(el('div','fn-claim'),{undated:!!undated});
-for(const [value,ids,since,status] of [
-  ['mandate',['m'],null,['assigned']],
-  ['mandate',['m'],'2024-11',['assigned']],
-  ['mandate',['m','m3','m2'],null,['assigned Jun 2022']],
-  ['activity',['a'],null,['active']],
-  ['both',['m','a'],null,['assigned','active']],
-  ['activity',['a'],'2024-11-20',['active since Nov 2024']],
-  ['both',['m','m3','m2','a'],'2024-11',['assigned Jun 2022','active since Nov 2024']],
-  ['activity',['a'],'2024',['active since 2024']],
-  ['both',['m2','expired'],null,['assigned Jun 2022']]
-]) for(const inline of [false,true]) {
-  rows.sample.test={value,claim_ids:ids,since};
-  assert.deepEqual(fnStatus(rows.sample.test),status);
-  const detail=el('div'); appendClaims(detail,i,'test',inline);
-  const contexts=detail.children.filter(n=>n.className.split(' ').includes('fn-detail-context'));
-  assert.deepEqual(contexts.map(n=>n.textContent),inline?[]:[['UK AISI',...status].join(' ')]);
-  if(!inline) assert.deepEqual(contexts[0].children.slice(1).map(n=>n.className),status.flatMap(()=>['sep-gap','fn-context-status']));
-  const evidence=detail.children.filter(n=>!n.className.split(' ').includes('fn-detail-context') && n.className!=='fn-kind');
-  assert.deepEqual(evidence.map(n=>n.dataset.claim),ids);
-  const kinds=ids.map(id=>CLAIM_INDEX[id].claim.basis), mixed=new Set(kinds).size>1;
-  assert.deepEqual(detail.children.filter(n=>n.className==='fn-kind').map(n=>n.text),mixed?['Given the task','Work reported']:[]); // one label per group, only where both kinds stand
+const said=node=>node.textContent.replace(/\\s+/g,' ').trim();
+for(const [row,status] of [
+  [{value:'mandate',claim_ids:['m2']},'Assigned 15 Jun 2022'],
+  [{value:'mandate',claim_ids:['m3']},'Assigned Mar 2024'],
+  [{value:'mandate',claim_ids:['m']},'Assigned'],
+  [{value:'activity',claim_ids:['a'],since:'2024-11-20'},'Active since 20 Nov 2024'],
+  [{value:'both',claim_ids:['m2','m3','a'],since:'2024-11-20',assigned:'2022-06-15'},'Active since 20 Nov 2024 assigned 15 Jun 2022'],
+  [{value:'both',claim_ids:['m2','a'],since:null,assigned:'2022-06-15'},'Active assigned 15 Jun 2022'],
+  [{value:'both',claim_ids:['m2','expired'],assigned:'2022-06-15'},'Active 15 Jun 2022'],
+  [{value:'not_found',claim_ids:[]},'No role found']
+]) {
+  assert.equal(said(evStatus(row)),status);
+  const lines=evEntries(row,null).filter(l=>l.node.className.includes('ev-entry')).map(l=>l.node);
+  const only=!!evOnlyDate(row);
+  lines.forEach((line,n)=>{const day=CLAIM_INDEX[row.claim_ids[n]].excerpts[0].source.published; assert.equal(line.children[0].textContent,only||!day?'':fmtDate(day));});
 }
-for(const count of [1,3,4,6]) for(const value of ['activity','both']) for(const inline of [false,true]) {
-  // Generated order is authoritative, even when IDs do not sort in date order.
-  const activityIds=['z','a','q','b','expired-z','expired-a'].slice(0,count);
-  activityIds.forEach(id=>CLAIM_INDEX[id]={claim:{basis:'activity',expired:id.startsWith('expired')},excerpts:[]});
-  const assignments=value==='both'?['m','m2']:[], ids=[...assignments,...activityIds];
-  rows.sample.test={value,claim_ids:ids,since:null};
-  const detail=el('div'); appendClaims(detail,i,'test',inline);
+assert.equal(evStatusText({value:'both',claim_ids:['m2','a'],since:'2024-11-20',assigned:'2022-06-15'}),'Active since 20 Nov 2024, assigned 15 Jun 2022');
+for(const count of [1,3,4,6]) for(const value of ['activity','both']) {
+  const activityIds=['z','b','q','c','expired-z','expired-b'].slice(0,count);
+  activityIds.forEach(id=>CLAIM_INDEX[id]={claim:{basis:'activity',expired:id.startsWith('expired')},excerpts:[{source:{published:'2025'}}]});
+  const assignments=value==='both'?['m','m2']:[], ids=[...assignments,...activityIds], lead=ids[0];
+  const out=evEntries({value,claim_ids:ids,since:'2025',lead},null).map(l=>l.node);
   const folding=count-3>=2; // a fold hides two entries or more, never one
-  assert.deepEqual(detail.children.filter(n=>n.className==='fn-claim').map(n=>n.dataset.claim),[...assignments,...activityIds.slice(0,folding?3:count)]);
-  const folds=detail.children.filter(n=>n.className.split(' ').includes('fn-earlier'));
+  const kinds=out.filter(n=>n.className==='fn-kind').map(n=>n.textContent);
+  assert.deepEqual(kinds,value==='both'?['Given the task','Work reported']:[]);
+  const shown=out.filter(n=>n.className.includes('ev-entry'));
+  assert.deepEqual(shown.map(n=>n.children[1].dataset.claim),[...assignments,...activityIds.slice(0,folding?3:count)]);
+  assert.deepEqual(walk({children:out}).filter(n=>n.className.includes('ev-lead')).map(n=>n.children[1].dataset.claim),[lead]);
+  const folds=out.filter(n=>n.className.includes('fn-earlier'));
   assert.equal(folds.length,folding?1:0);
   if(folding) {
-    const fold=folds[0]; assert.equal(fold.tag,'details'); assert.equal(fold.open,false);
-    assert.equal(fold.children[0].tag,'summary'); assert.equal(fold.children[0].textContent,'Show earlier entries ('+(count-3)+')');
-    assert.deepEqual(fold.children.slice(1).map(n=>n.dataset.claim),activityIds.slice(3));
-    assert.equal(detail.children.at(-1),fold);
-    assert.deepEqual(fold.className.split(' '),['more','quiet','fn-earlier']);
+    const fold=folds[0]; assert.equal(fold.tag,'details'); assert.equal(fold.open,false); assert.equal(out.at(-1),fold);
+    assert.equal(fold.children[0].textContent,'Show earlier entries ('+(count-3)+')');
+    assert.deepEqual(fold.children.slice(1).map(n=>n.children[1].dataset.claim),activityIds.slice(3));
   }
-  assert.equal(detail.children.filter(n=>n.className==='fn-basis').length,0);
 }
-// A date once (owner, 16 Dec 2026, item 36): on a state's page one entry dates the heading at source precision and
-// carries no date itself; several keep the month in the heading and their own dates; the long page is unchanged above.
-STATE_PAGES=true;
-CLAIM_INDEX.a1={claim:{basis:'activity',text:'It ran tests.'},excerpts:[{source:{published:'2024-11-20'}}]}; // 'a' was reused above
-for(const [value,ids,since,status,undated] of [
-  ['mandate',['m2'],null,['assigned 15 Jun 2022'],true],
-  ['mandate',['m3'],null,['assigned Mar 2024'],true],
-  ['mandate',['m'],null,['assigned'],false],
-  ['activity',['a1'],'2024-11',['active since 20 Nov 2024'],true],
-  ['both',['m2','expired'],null,['assigned Jun 2022'],false],
-  ['mandate',['m','m3','m2'],null,['assigned Jun 2022'],false]
-]) {
-  rows.sample.test={value,claim_ids:ids,since};
-  assert.deepEqual(fnStatus(rows.sample.test),status);
-  const detail=el('div'); fnClaims(detail,rows.sample.test,()=>{});
-  assert.deepEqual(detail.children.filter(n=>n.className==='fn-claim').map(n=>n.undated),ids.map(()=>undated));
-}
-""".replace('COPY', copy).replace('DATES', dates).replace('RENDERER', renderer)
-    subprocess.run(['node', '-'], input=script, text=True, capture_output=True, check=True)
+""".replace('DATES', dates).replace('RENDERER', renderer)
+    result = subprocess.run(['node', '-'], input=script, text=True, capture_output=True)
+    assert result.returncode == 0, result.stderr[-2000:]
+
+
+def test_only_the_renderer_makes_evidence_markup():
+    """One renderer for every view (owner, 17 Dec 2026, answers 70 to 73): the elements that carry a function's evidence (status
+    lines, blocks, lines, entries, kind labels, the earlier fold) are made only inside it. A state page's hover card for a cell with
+    no block writes that cell's own word as its status line; everything else it shows is cloned from the saved rows."""
+    import re
+
+    source = (Path(__file__).resolve().parents[1] / "site/index.html").read_text()
+    renderer = (source.index("  // One evidence renderer (owner, 17 Dec 2026"), source.index("  // A state's Functions (owner, 16 and 17 Dec"))
+    card = (source.index("  function stateCellCard("), source.index("  function bindArrow("))
+    evidence = {"ev-status", "ev-word", "ev-actor", "ev-head", "ev-line", "ev-entry", "fn-claim", "fn-kind", "fn-earlier"}  # not the layout boxes (ev-tray, ev-lines)
+    made = [(m.start(), set(" ".join(re.findall(r'"([^"]*)"', m.group(2))).split() if m.group(2) else m.group(1).split()) & evidence)
+            for m in re.finditer(r'el\("[a-z0-9]+", "([^"]*)"|classList\.add\(("[^)]*)\)', source)]
+    outside = [(source.count("\n", 0, at) + 1, sorted(classes)) for at, classes in made
+               if classes and not renderer[0] <= at < renderer[1] and not (card[0] <= at < card[1] and classes <= {"ev-status", "ev-word"})]
+    assert outside == []
+    assert {"ev-line", "fn-claim", "ev-status"} <= set().union(*(classes for at, classes in made if renderer[0] <= at < renderer[1]))
 
 
 def test_function_entries_use_bound_dates_card_citations_and_assignment_marker():
@@ -503,7 +502,7 @@ def test_function_entries_use_bound_dates_card_citations_and_assignment_marker()
     helpers = source[source.index('  function sepGap('):source.index('  // One footer for full records')]
     helpers += source[source.index('  function quoteOnSourceLine('):source.index('  function shownLead(')]
     helpers += source[source.index('  function claimBlock('):source.index('  // Keep the generated finding')]
-    helpers += source[source.index('  function fnSince('):source.index("  // A function's entries under its name")]
+    helpers += source[source.index('  // A date once (owner, 16 Dec 2026, item 36'):source.index('  // The main grid\'s cell card (evCard)')]
     helpers += source[source.index('  var MON ='):source.index('  // A date inside running text')]
     helpers += source[source.index('  function dated('):source.index('  function nonbreakingDates(')]
     helpers += source[source.index('  function citations('):source.index('  // None-identified entries')] + and_join(source)
