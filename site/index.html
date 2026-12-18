@@ -492,6 +492,13 @@ abbr.g.val { text-decoration: none; }
 .fn-unfound { display: block; min-height: var(--hit); } /* a blank cell's whole area shows its popover */
 #tip .fn-tip-card > * + * { margin-top: var(--sp-2); }
 #tip .fn-tip-state { display: flex; align-items: center; gap: var(--sp-2); }
+#tip.fn-tip { padding: var(--sp-3) var(--sp-4); } /* the hover card: the readiness tracker's room */
+.ev-tip-head { display: flex; flex-direction: column; }
+.ev-tip-country { font: var(--type-label); }
+.ev-tip-item, .ev-tip-foot, .ev-tip-definition { color: var(--muted); }
+#tip .ev-card > .ev-status, #tip .ev-card > .ev-tip-entry { font: var(--type-body); }
+#tip .ev-card > hr.ev-tip-rule { border: 0; border-top: var(--rule) solid var(--line); margin-top: var(--sp-3); }
+#tip .fn-fold-cell { cursor: default; }
 #tip { font: var(--type-meta); position: fixed; z-index: 50; max-width: min(var(--tooltip-width), calc(100vw - var(--sp-7))); max-height: calc(100vh - var(--sp-7)); overflow: auto; background: var(--paper); color: var(--ink); border: var(--rule) solid var(--tip-edge); padding: var(--sp-2) var(--sp-3); border-radius: var(--r-sm); box-shadow: var(--shadow-tip); }
 @media (forced-colors: active) { #tip { border-color: CanvasText; } }
 @media (forced-colors: active) { :root { --fold-ink: CanvasText; } }
@@ -1802,6 +1809,35 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   var tip = null, tipFor = null, tipFromFocus = false, restoringTipFocus = false;
   // A Functions grid cell's popover (owner, 16 Dec 2026, item 21): drawn by the grid (fnCellTip) when its cell is hovered or focused, never saved.
   var fnCellTip = null;
+  // A function cell's hover card, one form for the main page's grid and a state page's rows (owner, 17 Dec 2026, answers 70 to 73,
+  // in the readiness tracker's order): the country in bold; the body and function muted; the status line; one entry, the text
+  // that assigns the function where there is one (it says what the function is), else the latest work; under Model testing the
+  // access line; a hairline, then what a click opens. The main page draws its parts from the data, a state page from its own row.
+  function evCard(o) {
+    var box = el("div", "fn-tip-card ev-card"), head = el("p", "ev-tip-head");
+    head.appendChild(el("strong", "ev-tip-country", o.country)); head.appendChild(el("span", "ev-tip-item", o.body + " \u00b7 " + o.fn)); box.appendChild(head);
+    box.appendChild(o.status);
+    if (o.entry) { o.entry.classList.add("ev-tip-entry"); box.appendChild(o.entry); } else if (o.definition) box.appendChild(el("p", "ev-tip-definition", o.definition));
+    if (o.access) box.appendChild(o.access);
+    if (o.count !== null) { box.appendChild(el("hr", "ev-tip-rule")); box.appendChild(el("p", "ev-tip-foot", o.count > 1 ? "Click for all " + o.count + " entries and their quotes" : o.count === 1 ? "Click for the entry and its quote" : "Click for the evidence")); }
+    return box;
+  }
+  // A state page's card reads the row's own opened evidence (the saved markup), so the two cannot differ.
+  function stateCellCard(cell) {
+    var fold = cell.closest(".fn-fold"), col = cell.dataset.col, actor = fold && fold.querySelector('.ev-actor[data-col="' + col + '"]'), table = cell.closest(".state-functions");
+    var status = actor ? actor.querySelector(".ev-status").cloneNode(true) : el("p", "ev-status");
+    if (!actor) [].slice.call(cell.children).forEach(function (n) { if (n.classList.contains("fn-fold-word")) status.appendChild(el("strong", "ev-word", n.textContent)); else if (!n.classList.contains("vh")) status.appendChild(n.cloneNode(true)); });
+    var lead = actor && actor.querySelector(".ev-lead"), entry = null;
+    if (lead) {
+      var key = lead.querySelector(":scope > .ev-key").textContent, text = lead.querySelector(":scope > .ev-val .claim-text");
+      if (text) { entry = el("p", "ev-tip-line"); entry.appendChild(separated(key ? [el("span", "date-text", key), text.cloneNode(true)] : [text.cloneNode(true)])); } /* an entry's date and text; its quote and re-read notes stay in the row */
+      else entry = lead.querySelector(":scope > .ev-val").cloneNode(true); /* a named body's line, or the EU AI Office's link line */
+    }
+    var access = col === "institute" && fold.dataset.code === "model_testing" && actor && actor.querySelector(".ev-access > .ev-val");
+    var body = actor ? actor.querySelector(".ev-name").textContent : cell.querySelector(".vh").textContent.replace(/:\s*$/, "");
+    return evCard({ country: table.dataset.state, body: body, fn: fold.querySelector(".fn-fold-name").textContent, status: status, entry: entry,
+      access: access ? access.cloneNode(true) : null, count: actor ? actor.querySelectorAll(".ev-entry").length : null });
+  }
   // The external marker is one drawn arrow everywhere (links and the tooltip line naming a source's host), bound to the end of the last word (at most its last six characters) in a no-wrap span, so it never starts a line on its own and a long word can still break.
   function bindArrow(x) {
     var walker = document.createTreeWalker(x, NodeFilter.SHOW_TEXT), last = null;
@@ -1830,7 +1866,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     tip.setAttribute("role", linkedTip(ab) ? "dialog" : "tooltip"); tip.removeAttribute("aria-label");
     if (linkedTip(ab)) { tip.setAttribute("aria-label", ab.getAttribute("aria-label") || ab.textContent); ab.setAttribute("aria-expanded", "true"); ab.setAttribute("aria-controls", "tip"); }
     tip.className = ab.matches('.quote-text') ? 'quote-tip' : '';
-    var cellCard = ab.matches(".fn-cell, .fn-unfound") ? fnCellTip(ab) : null;
+    var cellCard = ab.matches(".fn-cell, .fn-unfound") ? fnCellTip(ab) : ab.matches(".fn-fold-cell") ? stateCellCard(ab) : null;
     if (cellCard) { tip.textContent = ""; tip.className = "fn-tip"; tip.appendChild(cellCard); }
     if (citeSources) {
       var list = el("ol", "tip-sources quiet-links"); list.setAttribute("role", "list");
@@ -1867,7 +1903,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var range = document.createRange(); range.selectNodeContents(box); var b = range.getBoundingClientRect();
     return { left: r.left, width: r.width, top: r.top, bottom: Math.max(r.bottom, b.bottom) };
   }
-  var TIPSEL = "abbr.g, [data-tip], [aria-description], .cite-group, .fn-cell, .fn-unfound";
+  var TIPSEL = "abbr.g, [data-tip], [aria-description], .cite-group, .fn-cell, .fn-unfound, .fn-fold-cell";
   // A tip's text has one home: the description screen readers hear (aria-description), or data-tip where an element has none (an (i), a download, a status swatch, a map dot).
   // A world table status word names its definition in the Status definitions list (aria-describedby) in place of carrying it.
   function tipText(n) { var own = n.dataset.tip || n.getAttribute("aria-description"), ref = !own && /\bstatus-word\b/.test(n.className) && n.getAttribute("aria-describedby"), home = ref && document.getElementById(ref); return own || (home ? home.textContent : ""); }
@@ -1905,7 +1941,9 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       e.preventDefault(); if (touchInput && tipFor === linked && !tip.hidden) hideTip(); else showTip(linked, !touchInput && e.detail === 0); return;
     }
     if ((e.detail || e.target.closest && e.target.closest(".fn-cell")) && e.target.closest && e.target.closest("button[aria-expanded]")) { hideTip(); return; } // a grid cell's popover goes before its detail opens, whatever opened it // a pointer click that opens or closes a row's panel: the row's hover tip would cover the panel's heading (it hid the top of "Korea" in "South Korea")
+    if (e.target.closest && e.target.closest(".fn-fold > summary")) { hideTip(); return; } /* a state row's card goes as its row opens; a tap opens the row, with no card */
     var ab = e.target.closest && e.target.closest(TIPSEL); if (!ab) return;
+    if (touchInput && ab.matches(".fn-fold-cell")) return; /* a state row's card is for a mouse only, an open row or not */
     if (touchInput && ab.matches("a.cn, a[data-tip-link][href]")) { e.preventDefault(); showTip(ab); }
     else if (touchInput ? !ab.closest(CONTROL) || ab.matches(".info") : !ab.closest("a")) showTip(ab, !touchInput && e.detail === 0 && ab === document.activeElement); // keyboard activation keeps the focus tip; on touch a tap on an (i) opens its note; other controls keep their own action
   });
@@ -3500,8 +3538,9 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   function fnSince(row, day) { return day ? " since " + fmtDate(day) : row.since ? " since " + fmtDate(row.since.slice(0, 7)) : ""; }
   // A date once (owner, 16 Dec 2026, item 36): on a state's page a function with one entry gives that entry's date in its heading, as
   // the source dates it ("assigned 2 Nov 2026"), and the entry none; with several, the heading gives the start and each entry its own.
-  function fnOnlyDate(row) {
-    if (!STATE_PAGES || row.claim_ids.length !== 1 || !fnCoded(row.value)) return "";
+  function fnOnlyDate(row) { return STATE_PAGES ? evOnlyDate(row) : ""; }
+  function evOnlyDate(row) { /* every view's status line follows item 36 (round 6) */
+    if (row.claim_ids.length !== 1 || !fnCoded(row.value)) return "";
     var only = CLAIM_INDEX[row.claim_ids[0]], c = only.claim;
     return c.basis === "mandate" || c.basis === "activity" && !c.expired ? only.excerpts[0].source.published || "" : ""; // a heading that names its part
   }
@@ -3517,20 +3556,15 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var entry = CLAIM_INDEX[id], bound = entry.excerpts[0], day = !undated && bound.source.published; // A function claim has exactly one text binding.
     // A source's other quotations must not change this entry's re-read notice.
     var source = Object.assign({}, bound.source, { excerpts: [bound.excerpt] });
-    // A state's page gives an entry's date as its source does (owner, 15 Dec 2026); the long page's function detail keeps the month.
-    return claimBlock(entry.claim, cite, null, day && (STATE_PAGES ? day : day.slice(0, 7)), { entrySource: source, noQuote: !!preview });
+    // An entry's date as its source gives it, on every view (owner, 15 Dec 2026, state pages; round 6, one date form).
+    return claimBlock(entry.claim, cite, null, day, { entrySource: source, noQuote: !!preview });
   }
-  // A function cell's popover card (owner, 16 Dec 2026, item 21), for the main page's grid and a state's EU comparison: the body and
-  // function, the mark and status word with its date, then the first entry (cite draws its source mark) or, where nothing was found,
-  // "No entry found" and the function's definition.
-  function fnTipCard(name, fn, row, cite) {
-    var box = el("div", "fn-tip-card"), head = el("p", "fn-tip-head"), state = el("p", "fn-tip-state"), found = fnCoded(row.value);
-    head.appendChild(el("strong", null, name)); head.appendChild(document.createTextNode(" \u00b7 " + fn.label)); box.appendChild(head);
-    state.appendChild(fnMark(row.value, true));
-    state.appendChild(document.createTextNode(found ? fnStatus(row).join(", ").replace(/^./, function (c) { return c.toUpperCase(); }) : FN_TIP_NONE)); box.appendChild(state);
-    if (!found) { box.appendChild(el("p", "fn-tip-definition", fn.definition)); return box; }
-    if (row.claim_ids.length) { var first = fnEntry(row.claim_ids[0], cite, true, true); /* the date stands once, in the line above */ first.classList.add("fn-tip-entry"); box.appendChild(first); }
-    return box;
+  // The main grid's cell card (evCard): its parts from the data, in the same renderer as a state page's rows.
+  function fnTipCard(country, i, fn, row, cite, access) {
+    var found = fnCoded(row.value), lead = found && row.lead;
+    var entry = lead ? fnEntry(lead, cite, true, row.claim_ids.length === 1) : null; /* one entry: its date stands in the status line (item 36) */
+    return evCard({ country: country, body: i.short_name || i.name_en || i.name, fn: fn.label, status: evStatus(row), entry: entry, definition: found ? null : fn.definition,
+      access: fn.code === "model_testing" || row.code === "model_testing" ? access() : null, count: found ? row.claim_ids.length : null });
   }
   var FN_TIP_NONE = "No entry found";
   var FN_ON_PAGE = "Open on the state page"; // item 21 (owner, 16 Dec 2026)
@@ -3816,7 +3850,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       : missing.length ? [gapLine(["No role found for " + name + " in " + missing.length + " of these " + cols.columns.length + " functions: ", missing.map(function (c) { return vocab[c].label; })])] : []; /* item 38's sentence without the Office: the rows it sums stay plain */
 
     if (missing.length) { if (lead.length) lead[0].appendChild(info(FN_WORDS.not_found_help)); else lead.push(el("p", "small running-text fn-caveat", FN_WORDS.not_found_help + ".")); } /* the caveat on what "No role found" can miss */
-    var box = fnTable(columns, vocab, cols.columns, cols.groups, lead);
+    var box = fnTable(columns, vocab, cols.columns, cols.groups, lead, j && j.name);
     if (cells) box.appendChild(searchedLine(j.function_coverage));
     return box;
   }
@@ -3835,7 +3869,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // entry has none (item 36).
   function evStatus(row) {
     var line = evWordLine(row.value); if (!fnCoded(row.value)) return line;
-    var only = fnOnlyDate(row), basis = function (id) { return CLAIM_INDEX[id].claim; };
+    var only = evOnlyDate(row), basis = function (id) { return CLAIM_INDEX[id].claim; };
     var live = row.claim_ids.some(function (id) { return basis(id).basis === "activity" && !basis(id).expired; }), given = row.claim_ids.some(function (id) { return basis(id).basis === "mandate"; });
     var since = live && (only || row.since), assigned = given && (only || row.assigned), parts = [];
     if (live && since) parts.push("since " + fmtDate(since));
@@ -3863,7 +3897,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var claim = CLAIM_INDEX[id].claim, day = !only && CLAIM_INDEX[id].excerpts[0].source.published, item = fnEntry(id, cite, false, true);
       item.classList.add("fn-claim"); item.dataset.claim = id;
       if (mixed && !labelled[claim.basis]) { labelled[claim.basis] = true; out.push({ raw: true, node: el("p", "fn-kind", FN_KIND[claim.basis]) }); }
-      var line = evLine(day ? fmtDate(day) : "", item, "ev-entry");
+      var line = evLine(day ? fmtDate(day) : "", item, "ev-entry" + (id === row.lead ? " ev-lead" : "")); /* the lead is the one a hover shows */
       if (claim.basis === "activity" && ++shown > open) {
         if (!earlier) { earlier = el("details", "more quiet fn-earlier"); earlier.appendChild(el("summary", null, FN_EARLIER + " (" + (activities.length - open) + ")")); out.push({ raw: true, node: earlier }); }
         earlier.appendChild(line);
@@ -3876,8 +3910,9 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // on an EU member's page. Each row is a function with a mark and a word per column. A row with evidence is a native disclosure whose
   // fold holds it full width; a row with none is a plain row. A row's line holds text only: nothing interactive sits in a summary.
   var FN_TABLE = { other: "Other national bodies", showAll: "Show all evidence", hideAll: "Hide all evidence", key: "Columns, left to right: ", office: "The EU AI Office's entries for this function" };
-  function fnTable(columns, vocab, codes, groups, lead) {
-    var box = el("div", "state-functions"), multi = columns.length > 1, folds = 0, all = el("button", "list-more fn-show-all", FN_TABLE.showAll);
+  function fnTable(columns, vocab, codes, groups, lead, state) {
+    var box = el("div", "state-functions"); if (state) box.dataset.state = state; /* the hover card's first line */
+    var multi = columns.length > 1, folds = 0, all = el("button", "list-more fn-show-all", FN_TABLE.showAll);
     lead.forEach(function (n) { box.appendChild(n); });
     all.type = "button"; all.hidden = true; all.setAttribute("aria-expanded", "false"); all.dataset.show = FN_TABLE.showAll; all.dataset.hide = FN_TABLE.hideAll; /* shown by the saved page's script (shared part) */
     box.appendChild(all);
@@ -3940,7 +3975,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // links to the function's row there, where its entries are sourced.
   function officeColumn(roles, eu) {
     return { key: "office", name: EU_ROLE.head, head: EU_ROLE.head, link: eu.page_path + "#does", value: function (code) { return roles[code].value; }, status: function (code) { return evWordLine(roles[code].value); },
-      fold: function (code) { if (!fnCoded(roles[code].value)) return []; var p = el("p", "running-text fn-office-line"), a = el("a", null, FN_TABLE.office); a.href = eu.page_path + "#fn-" + code; p.appendChild(a); return [{ node: p }]; } };
+      fold: function (code) { if (!fnCoded(roles[code].value)) return []; var p = el("p", "running-text fn-office-line"), a = el("a", null, FN_TABLE.office); a.href = eu.page_path + "#fn-" + code; p.appendChild(a); return [{ node: p, cls: "ev-lead" }]; } };
   }
   function searchedLine(coverage) { var day = el("p", "small running-text", STATE_WORDS.searched); day.appendChild(dated(coverage.date)); day.appendChild(document.createTextNode(".")); return day; }
   // Who covers each function in a state without an institute (function_coverage): the functions by group, each with the bodies a
@@ -3972,7 +4007,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       line.appendChild(fnMark(b.basis, true)); text.appendChild(named); text.appendChild(cite(fieldCitations(b, ["name"])));
       tail.appendChild(sepGap()); tail.appendChild(trailingQualifier(BODY_BASIS[b.basis], "fn-function-status")); text.appendChild(tail); line.appendChild(text); value.appendChild(line);
       if (b.note) { var told = el("p", "small running-text", prose(b.note)); told.appendChild(cite(fieldCitations(b, ["note"]))); value.appendChild(told); } /* the body's part, right after its name */
-      lines.push({ node: value });
+      lines.push({ node: value, cls: lines.length ? "" : "ev-lead" }); /* the first named body is the one a hover shows */
     });
     if (cell.note) { var note = el("p", "small running-text", prose(cell.note)); note.appendChild(cite(fieldCitations(cell, ["note"]))); lines.push({ node: note }); }
     if (cell.searched) { var read = el("p", "small running-text", prose(cell.searched)); read.appendChild(cite(fieldCitations(cell, ["searched"]))); lines.push({ key: EV_KEY.checked, node: read, cls: "ev-checked" }); }
@@ -3988,7 +4023,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var lead = [el("p", "running-text coverage-count", coverageCount(j.name, assigned, active, drawn.length))];
     if (roles) gapSentences(drawn, vocab, function (c) { return cells[c].bodies.length > 0; }, function (c) { return roleFound(roles[c].value); }).forEach(function (s) { lead.push(gapLine(s)); });
     var columns = [coverageColumn(cells, cite, "In " + inState(j.name))]; if (roles) columns.push(officeColumn(roles, eu));
-    var box = fnTable(columns, vocab, drawn, cols.groups, lead);
+    var box = fnTable(columns, vocab, drawn, cols.groups, lead, j.name);
     // One legend line under the block (owner, 16 Dec 2026, item 50), its words the owner's, with the full definitions in the Method.
     var legend = el("p", "small running-text coverage-legend", "The " + drawn.length + " functions a national body could hold for an AI security institute (AISI). " + ACTIVITY_WORDS.active + ": a public text reports the work. " + ACTIVITY_WORDS.assigned + ": a government text gives the job. Full definitions in the "), method = el("a", null, "Method");
     method.href = "method.html#function-coverage"; legend.appendChild(method); legend.appendChild(document.createTextNode(".")); box.appendChild(legend);
@@ -5737,7 +5772,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
           // through it to the next cell; a click opens the full detail below the row.
           fnCellTip = function (button) {
             var td = button.parentNode, i = I[td.parentNode.dataset.institute], code = td.dataset.code, order = SOURCE_ORDERS[i.jurisdiction_id] || [];
-            return fnTipCard(displayName(i), vocab[code], rows[i.id][code], function (ids) { return el("sup", "fn-tip-cite", ids.map(function (id) { return order.indexOf(id) + 1; }).filter(Boolean).join(",")); });
+            var cite = function (ids) { return el("sup", "fn-tip-cite", ids.map(function (id) { return order.indexOf(id) + 1; }).filter(Boolean).join(",")); };
+            return fnTipCard(J[i.jurisdiction_id].name, i, vocab[code], rows[i.id][code], cite, function () { return accessLine(i, m, function () { return el("span"); }); }); /* the card's numbers follow its entry's sources; the access sources are listed in Testing and access */
           };
         }
         if (!table) return;

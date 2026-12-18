@@ -539,8 +539,8 @@ const CLAIM_INDEX={a:{claim:{id:'a',basis:'activity',text:'It ran tests.',source
   m2:{claim:{id:'m2',basis:'mandate'},excerpts:[{source:S.later,excerpt:{text:'Later task'}}]}};
 HELPERS
 const order=['later','other','bound'], cite=citations(S,order.slice(),{});
-// The long page gives an entry's month; a state's page gives the date as the source does.
-for(const [published,label,state] of [['2024-11-20','Nov 2024',false],['2024-11','Nov 2024',false],['2024','2024',false],[null,null,false],['2024-11-20','20 Nov 2024',true],['2024-11','Nov 2024',true]]) {
+// Every view gives an entry's date as its source does (round 6, one date form).
+for(const [published,label,state] of [['2024-11-20','20 Nov 2024',false],['2024-11','Nov 2024',false],['2024','2024',false],[null,null,false],['2024-11-20','20 Nov 2024',true],['2024-11','Nov 2024',true]]) {
   S.bound.published=published; STATE_PAGES=state;
   for(const id of ['a','m']) for(const preview of [false,true]) {
     const entry=fnEntry(id,cite,preview), parts=entry.children.filter(n=>n.className==='meta-item').map(n=>n.children[0]);

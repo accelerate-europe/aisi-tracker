@@ -6795,6 +6795,72 @@ def check_state_reading_width(browser, base_url: str, data: dict) -> list[str]:
     return errors
 
 
+# One status line and one item per function and body in every view (owner, 17 Dec 2026, answers 70 to 73): the main grid's
+# hover card, a state page's hover card and that page's opened row read the same words, citation numbers aside (each view
+# numbers its own sources).
+EVIDENCE_TEXT_JS = """([root, selector]) => {
+  const node = root && root.querySelector(selector); if (!node) return '';
+  const copy = node.cloneNode(true); copy.querySelectorAll('sup, .cites').forEach(n => n.remove());
+  return copy.textContent.replace(/\\s+/g, ' ').trim();
+}"""
+
+
+def evidence_views(page, root: str, selectors: list[str]) -> tuple:
+    return tuple(page.evaluate(f"(sels) => {{ const r = document.querySelector({root!r}); return sels.map(sel => ({EVIDENCE_TEXT_JS})([r, sel])); }}", selectors))
+
+
+def check_evidence_views(browser, base_url: str, data: dict) -> list[str]:
+    """Each institute's Model testing and its first coded other functions: the grid hover, the state page's hover and its row
+    read one status line and one item (its date and sentence); a coded row has exactly one item, and it is not empty."""
+    errors: list[str] = []
+    states = {j["id"]: j for j in data["jurisdictions"]}
+    coded = ("mandate", "activity", "both")
+    cases = [(i, row) for i in data["institutes"] if i["jurisdiction_id"] in states
+             for row in [r for r in i.get("functions", []) if r["code"] == "model_testing"] + [r for r in i.get("functions", []) if r["value"] in coded and r["code"] != "model_testing"][:2]]
+    if not cases:
+        return ["evidence views: no institute to compare"]
+    main = browser.new_page(viewport={"width": 1440, "height": 1000})
+    state = browser.new_page(viewport={"width": 1440, "height": 900})
+    try:
+        hydrated(main, base_url)
+        if main.locator('[data-view="grid"][aria-pressed="false"]').count():
+            main.locator('[data-view="grid"]').first.click()
+        shown = None
+        for institute, function in cases:
+            code = function["code"]
+            cell = main.locator(f'tr[data-institute="{institute["id"]}"] td[data-code="{code}"] :is(.fn-cell, .fn-unfound)').first
+            if not cell.count():
+                errors.append(f"evidence views: no grid cell for {institute['id']} {code}")
+                continue
+            main.mouse.move(0, 0)
+            cell.scroll_into_view_if_needed()
+            cell.hover()
+            main.wait_for_selector("#tip.fn-tip:not([hidden])")
+            grid = evidence_views(main, "#tip", [".ev-status", ".ev-tip-entry .fn-entry-date", ".ev-tip-entry .claim-text"])
+            path = state_page(institute["jurisdiction_id"])
+            if shown != path:
+                state.goto(urljoin(base_url, path), wait_until="load")
+                shown = path
+            row = f"#fn-{code}"
+            actor = f'{row} .ev-actor[data-col="institute"]'
+            fold = evidence_views(state, actor, [".ev-status", ".ev-lead > .ev-key", ".ev-lead .claim-text"])
+            target = state.locator(f'{row} .fn-fold-cell[data-col="institute"]')
+            state.mouse.move(0, 0)
+            target.scroll_into_view_if_needed()
+            target.hover()
+            state.wait_for_selector("#tip.fn-tip:not([hidden])")
+            hover = evidence_views(state, "#tip", [".ev-status", ".ev-tip-line .date-text", ".ev-tip-line .claim-text"])
+            leads = state.locator(f"{actor} .ev-lead").count()
+            if function["value"] in coded and (leads != 1 or not fold[0] or not fold[2]):
+                errors.append(f"evidence views: {institute['id']} {code} has {leads} items, status {fold[0]!r}, item {fold[2]!r}")
+            if not grid == hover == fold:
+                errors.append(f"evidence views: {institute['id']} {code} reads grid {grid}, state hover {hover}, row {fold}")
+    finally:
+        main.close()
+        state.close()
+    return errors[:8]
+
+
 def check_state_palette(browser, base_url: str, data: dict) -> list[str]:
     """Principle Command palette, on a state's page (owner, 14 Dec 2026): the tracker page's keys open the same dialog, its
     list holds the page's sections and links and, once its file is there, every other state; a state's row leads to that state's page."""
@@ -14948,6 +15014,7 @@ def browser_jobs(dist: Path, data: dict, screenshots: Path | None) -> list[tuple
         ("interactions", check_anchor_aliases, ()),
         ("interactions", check_state_palette, (data,)),
         ("interactions", check_state_reading_width, (data,)),
+        ("interactions", check_evidence_views, (data,)),
         ("interactions", check_fold_gaps, (data,)),
         ("interactions", check_column_edges, (data,)),
         ("interactions", check_format_edges, (data,)),
