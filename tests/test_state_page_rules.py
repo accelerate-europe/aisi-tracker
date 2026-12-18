@@ -236,3 +236,30 @@ def test_a_function_quote_names_its_source():
     assert evidence_status_faults(page(shown), {"functions": []}, quotes) == []
     assert evidence_status_faults(page(""), {"functions": []}, quotes)  # no source line
     assert evidence_status_faults(page('<p class="quote-source">T</p>'), {"functions": []}, quotes)  # the publisher left out
+
+
+def test_a_short_view_gives_a_date_once():
+    from scripts.check_page import expected_short_date
+    quotes = evidence_quotes(("text", "mandate", "2023-11-02", False), ("later", "mandate", "2025", False), ("work", "activity", "2024-02-09", False), ("undated", "mandate", None, False))
+    row = {"value": "both", "claim_ids": ["text", "later", "work"], "since": "2024-02-09"}
+    assert expected_short_date(row, quotes) == ""  # the status line says "assigned 2 Nov 2023"
+    assert expected_short_date({**row, "claim_ids": ["later", "text", "work"]}, quotes) == "2025"
+    assert expected_short_date({"value": "mandate", "claim_ids": ["text"]}, quotes) == ""  # one entry
+    assert expected_short_date({"value": "mandate", "claim_ids": ["undated"]}, quotes) == ""
+    assert expected_short_date({"value": "not_found", "claim_ids": []}, quotes) == ""
+
+
+def test_a_card_without_an_institute_names_the_step_that_set_its_status():
+    from scripts.check_page import status_step_fault
+    record = {"status": "exploring", "status_since": "2024-11-26", "timeline": [
+        {"event": "parliament_step", "date": "2024-11-26", "short": "Another act that day."},
+        {"event": "exploration_started", "date": "2024-11-26", "short": "Commission recommends an institute."},
+        {"event": "exploration_started", "date": "2025-01-01", "short": "A later step."}]}
+
+    def card(finding):
+        return BeautifulSoup(f'<div><div class="row"><div class="k">Finding</div><div class="v">{finding}<span class="cites">1</span></div></div></div>', "html.parser")
+    assert status_step_fault(card("Commission recommends an institute."), record) is None
+    assert status_step_fault(card("A later step."), record)
+    assert status_step_fault(card("Another act that day."), record)
+    assert status_step_fault(BeautifulSoup("<div></div>", "html.parser"), record)  # no Finding at all
+    assert status_step_fault(BeautifulSoup("<div></div>", "html.parser"), {**record, "institute_id": "x"}) is None

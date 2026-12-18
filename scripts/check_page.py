@@ -5266,12 +5266,11 @@ def check_card_grid(page) -> list[str]:
     """Cards retain their reading order, fields and non-overlapping rows."""
     return page.evaluate(
         """() => {
-      // Four card shapes; structurally absent fields are omitted. Each field owns a fixed track so shapes stay aligned.
+      // Three card shapes; structurally absent fields are omitted. Each field owns a fixed track so shapes stay aligned.
       const SHAPES = {
         established: ['2', '3', '4', '8', '9', '10', '11'],  // Head, Reports to and Partners are optional here: check_leadership_rows holds them to the data
         record: ['2', '3', '4', '8', '9', '10'],
         none: ['3', '8'],
-        status: ['3'],  // a state with a status but no institute: its summary is the status line, so no Finding (answer 75)
       };
       const OPTIONAL = ['5', '6', '7', '12', '13'];
       const errors = [];
@@ -5289,8 +5288,7 @@ def check_card_grid(page) -> list[str]:
             const tracks = fieldRows.map(n => n.dataset.track);
             if (fieldRows.some(n => !n.querySelector('.k')?.textContent.trim())) errors.push(`card field label missing or empty: ${card.id}`);
             if (fieldRows.some(n => n.querySelector('.k')?.textContent.trim() && !n.querySelector('.v')?.textContent.trim())) errors.push(`card label without a value: ${card.id}`);
-            const statusOnly = /^(Exploring|Planned|Proposed) /.test(card.querySelector(':scope > .row[data-track="3"] > .v')?.textContent.trim() || '');
-            const shape = tracks[0] !== '2' ? (statusOnly ? 'status' : 'none') : (card.querySelector('.top .sw.st-established') || card.closest('.statusgroup[data-status="established"]') || (card.closest('.eu-level') && card.querySelector(':scope > .top > .vh')?.textContent === ', Established')) ? 'established' : 'record';  // the EU entry says its status in its accessible name only
+            const shape = tracks[0] !== '2' ? 'none' : (card.querySelector('.top .sw.st-established') || card.closest('.statusgroup[data-status="established"]') || (card.closest('.eu-level') && card.querySelector(':scope > .top > .vh')?.textContent === ', Established')) ? 'established' : 'record';  // the EU entry says its status in its accessible name only
             if (JSON.stringify(tracks.filter(track => !OPTIONAL.includes(track))) !== JSON.stringify(SHAPES[shape])) errors.push(`missing or misplaced card fields: ${card.id} (${tracks.join(', ')})`);
             if (shape === 'none') {
               const finding = fieldRows[1]?.querySelector('.v');
@@ -6269,7 +6267,7 @@ PIN_NTH_JS = r"""async ([head, n]) => {
   const box = document.querySelectorAll(head)[n].parentElement;
   scrollBy(0, box.getBoundingClientRect().top); await settle();
   const row = document.querySelector('.group-nav.stuck'); if (!row) return;
-  // 120px into the card, or half its room below the head where the card is shorter (a status-only card), so the head stays pinned.
+  // 120px into the card, or half its room below the head where the card is shorter, so the head stays pinned.
   const into = Math.min(120, (box.getBoundingClientRect().height - document.querySelectorAll(head)[n].getBoundingClientRect().height) / 2);
   scrollBy(0, box.getBoundingClientRect().top - row.getBoundingClientRect().bottom + into); await settle();
 }"""
@@ -6841,11 +6839,12 @@ def grouped_card_faults(page, cases: list, words: dict, vocab: dict) -> list[str
 
 def check_evidence_views(browser, base_url: str, data: dict) -> list[str]:
     """Each institute's Model testing and its first coded other functions: the grid hover, the state page's hover and its row
-    read one status line and one item (its date and sentence); a coded row has exactly one item, and it is not empty. The
+    read one status line and one item, the hovers with its date only where the status line does not give it; a coded row has exactly one item, and it is not empty. The
     grouped view's card for that function's group lists the group's functions in order, each with the grid's word, and tints
     the group's column."""
     errors: list[str] = []
     states = {j["id"]: j for j in data["jurisdictions"]}
+    quotes = function_quotes(data)
     coded = ("mandate", "activity", "both")
     cases = [(i, row) for i in data["institutes"] if i["jurisdiction_id"] in states
              for row in [r for r in i.get("functions", []) if r["code"] == "model_testing"] + [r for r in i.get("functions", []) if r["value"] in coded and r["code"] != "model_testing"][:2]]
@@ -6886,8 +6885,9 @@ def check_evidence_views(browser, base_url: str, data: dict) -> list[str]:
             leads = state.locator(f"{actor} .ev-lead").count()
             if function["value"] in coded and (leads != 1 or not fold[0] or not fold[2]):
                 errors.append(f"evidence views: {institute['id']} {code} has {leads} items, status {fold[0]!r}, item {fold[2]!r}")
-            if not grid == hover == fold:
-                errors.append(f"evidence views: {institute['id']} {code} reads grid {grid}, state hover {hover}, row {fold}")
+            date = expected_short_date(function, quotes)
+            if not grid == hover == (fold[0], date, fold[2]):
+                errors.append(f"evidence views: {institute['id']} {code} reads grid {grid}, state hover {hover}, row {fold}; expected date {date!r}")
         errors.extend(grouped_card_faults(main, cases, words, data["dataset"]["vocabularies"]["function"]))
     finally:
         main.close()
@@ -9610,7 +9610,25 @@ def finding_rows(scope) -> list:
 def check_finding_repeats(html: str, data: dict) -> list[str]:
     soup = BeautifulSoup(html, "html.parser")
     cards = ((j, soup.find(id=f"c-{j['id'].lower()}")) for j in data["jurisdictions"])
-    return [f"{j['id']}: {fault}" for j, card in cards if card is not None for row in finding_rows(card) if (fault := finding_repeat_fault(row, j))]
+    return [f"{j['id']}: {fault}" for j, card in cards if card is not None
+            for fault in [finding_repeat_fault(row, j) for row in finding_rows(card)] + [status_step_fault(card, j)] if fault]
+
+
+def status_step_fault(card, record: dict) -> str | None:
+    """Owner, 18 Dec 2026, answer 76: the card of a state with a status but no institute names the step that set the status, in
+    that event's own short line (a card has no Timeline; the state's page has, so its Finding leaves the step out)."""
+    if record["status"] == "none_identified" or record.get("institute_id"):
+        return None
+    kind = {"exploring": "exploration_started", "proposed": "proposed", "planned": "commitment"}.get(record["status"])
+    wanted = [" ".join(e["short"].split()) for e in record.get("timeline", [])
+              if e["event"] == kind and e["date"] == record.get("status_since") and e.get("short")][:1]  # authored order: the first sets it
+    said = []
+    for row in finding_rows(card):
+        value = copy.copy(row.select_one(".v"))
+        for cites in value.select(".cites"):
+            cites.decompose()
+        said.append(" ".join(value.get_text().split()))
+    return None if len(said) == 1 and said[0] in wanted else f"the card's Finding reads {said}, not the line of the step that set the status {wanted}"
 
 
 def parliament_step_faults(soup, data: dict) -> list[str]:
@@ -14509,7 +14527,8 @@ def function_phone_model(data: dict) -> dict:
          "head_name": states[i["jurisdiction_id"]]["name"] + ', ' + base_names[i['id']],
          "block": "Established" if states[i["jurisdiction_id"]]["status"] == "established" else "Not yet established",
          "functions": [{"code": code, "label": vocab[code]["label"], "group": vocab[code]["group"], **lookup[i["id"]][code],
-                        "status_line": expected_evidence_status(lookup[i["id"]][code], quotes).replace("\u2013 ", "")} for code in columns]}
+                        "status_line": expected_evidence_status(lookup[i["id"]][code], quotes).replace("\u2013 ", ""),
+                        "short_date": expected_short_date(lookup[i["id"]][code], quotes)} for code in columns]}
         for i in institutes]}
 
 
@@ -14812,7 +14831,7 @@ def check_functions_phone(browser, base_url: str, data: dict, widths=PHONE_WIDTH
                       const access = lines?.querySelector(':scope > .ev-access'); // Model testing's access line, as in its hover and on a state's page
                       need(!!preview === !!leadId && lines?.children.length === Number(!!leadId) + Number(!!access) && !item.querySelector('.fn-task, .fn-basis'), labelKey + ': lead entry presence, extra lines or obsolete task/basis label');
                       need(!!access === (f.code === 'model_testing') && (!access || access.querySelector(':scope > .ev-key')?.textContent === 'Model access' && access === lines.lastElementChild), labelKey + ': the access line belongs last in Model testing\'s block, and only there');
-                      if (preview && leadId) checkEntry(preview.querySelector(':scope > .ev-val'), quotes[leadId], labelKey + ': lead', true, undefined, onlyEntry(f));
+                      if (preview && leadId) checkEntry(preview.querySelector(':scope > .ev-val'), quotes[leadId], labelKey + ': lead', true, undefined, !f.short_date);
                       need(!preview || !preview.hidden && preview.getClientRects().length, labelKey + ': preview must be visible before opening');
                       if (f.value === 'not_coded') need(!!status?.querySelector(':scope > .fn-uncoded'), labelKey + ': uncoded status has no dash');
                       else pip(status?.querySelector(':scope > .fn-pip'), f.value, labelKey, true);
@@ -15976,6 +15995,19 @@ def expected_evidence_status(row: dict, quotes: dict) -> str:
     assigned = (only or (dated[0] if dated else None)) if given else None
     parts = ([f"since {expected_date(since)}"] if since else []) + ([("assigned " if live else "") + expected_date(assigned)] if assigned else [])
     return " ".join([word] + parts)
+
+
+def expected_short_date(row: dict, quotes: dict) -> str:
+    """The date beside a function's one entry in a short view (a hover card, the grouped view's closed block): the lead entry's,
+    unless the status line already gives that date (a date once: owner, 16 Dec 2026, item 36)."""
+    if row["value"] not in EV_WORDS:
+        return ""
+    ids = row["claim_ids"]  # the lead, worked here: the assigning text, else the newest live work, else the newest
+    lead = next((c for c in ids if quotes[c]["claim"]["basis"] == "mandate"), next((c for c in ids if not quotes[c]["claim"].get("expired")), ids[0]))
+    day = quotes[lead]["source"].get("published")
+    date = expected_date(day) if day else ""
+    said = re.split(r" ?(?:since|assigned|Assigned|Active) ", expected_evidence_status(row, quotes))
+    return "" if date in said else date
 
 
 def evidence_status_faults(soup, institute: dict | None, quotes: dict) -> list[str]:

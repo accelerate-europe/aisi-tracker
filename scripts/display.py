@@ -1890,7 +1890,18 @@ def page_data(published: dict, build_mark: str | None = None, *, state_render: b
 
     if "institutes" in published:
         page["institutes"] = [shown(i, "institutes") for i in published["institutes"]]
-    page["jurisdictions"] = [shown(j, "jurisdictions") | {"card": has_card(j), "page_path": state_page(j["id"])} for j in published["jurisdictions"]]
+    def status_step(j: dict) -> dict:
+        """The act that set the status of a state without an institute, whose summary is the status alone (owner, 18 Dec 2026,
+        answer 76): its card reads that act's own short line, taken from the timeline here, so one record gives both."""
+        if j["status"] == "none_identified" or j.get("institute_id"):
+            return {}
+        _, _, basis = status_basis(j.get("timeline", []))
+        if basis is None or not (event := j["timeline"][basis]).get("short"):
+            return {}
+        cited = event.get("citations", {})
+        return {"status_step": {"text": event["short"], "citations": {"text": cited.get("short") or cited.get("description", [])}}}
+    page["jurisdictions"] = [shown(j, "jurisdictions") | {"card": has_card(j), "page_path": state_page(j["id"])} | status_step(j)
+                             for j in published["jurisdictions"]]
     page["state_pages_listed"] = state_pages_listed()  # whether the page links to the state pages; their own palette needs page_path either way
     def source(s: dict) -> dict:
         kept = {k: v for k, v in s.items() if k not in PAGE_DATA_DROPPED["sources"]}

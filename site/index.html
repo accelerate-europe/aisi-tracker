@@ -1337,6 +1337,14 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   .ev-key:empty { display: block; }
   .ev-lines > :is(.fn-kind, details.fn-earlier) { margin-inline-start: calc(var(--ev-rail) + var(--sp-4)); }
   details.fn-earlier > .ev-line { margin-inline-start: calc(-1 * (var(--ev-rail) + var(--sp-4))); }
+  /* With nothing in the rail below the name, a name on two lines would hold the lines a line down: the name keeps the rail
+     for the whole block and its status and lines stack beside it. */
+  .ev-actor:not(:has(.ev-key:not(:empty))) { display: grid; grid-template-columns: var(--ev-rail) minmax(0, 1fr); column-gap: var(--sp-4); align-items: first baseline; }
+  .ev-actor:not(:has(.ev-key:not(:empty))) > .ev-head { display: contents; }
+  .ev-actor:not(:has(.ev-key:not(:empty))) > .ev-head > .ev-name { grid-row: 1 / span 2; }
+  .ev-actor:not(:has(.ev-key:not(:empty))) > .ev-lines { grid-column: 2; align-self: start; }
+  .ev-actor:not(:has(.ev-key:not(:empty))) .ev-line { display: block; }
+  .ev-actor:not(:has(.ev-key:not(:empty))) :is(.ev-lines > .fn-kind, .ev-lines > details.fn-earlier, details.fn-earlier > .ev-line) { margin-inline-start: 0; }
 }
 @media (width <= 640px) { .ev-key { display: block; } .ev-status { margin-top: var(--sp-1); } }
 </style>
@@ -1829,6 +1837,12 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (foot) { box.appendChild(el("hr", "ev-tip-rule")); box.appendChild(el("p", "ev-tip-foot", foot)); }
     return box;
   }
+  // A short view (a hover card, the grouped view's one entry) leaves out an entry's date where the status line above it already gives
+  // that date (a date once: owner, 16 Dec 2026, item 36; hub, 18 Dec). A full list of several keeps every entry's date, as its order is by date; a single entry has none there either (evOnlyDate).
+  function evShortDate(status, date) {
+    var plain = function (text) { return text.replace(/\s+/g, " ").trim(); };
+    return [].some.call(status.querySelectorAll(".meta-item"), function (n) { return plain(n.textContent).replace(/^(?:since|assigned) /, "") === plain(date); }) ? "" : date;
+  }
   // A state page's card reads the row's own opened evidence (the saved markup), so the two cannot differ.
   function stateCellCard(cell) {
     var fold = cell.closest(".fn-fold"), col = cell.dataset.col, actor = fold && fold.querySelector('.ev-actor[data-col="' + col + '"]'), table = cell.closest(".state-functions");
@@ -1836,7 +1850,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (!actor) [].slice.call(cell.children).forEach(function (n) { if (n.classList.contains("fn-fold-word")) status.appendChild(el("strong", "ev-word", n.textContent)); else if (!n.classList.contains("vh")) status.appendChild(n.cloneNode(true)); });
     var lead = actor && actor.querySelector(".ev-lead"), entry = null;
     if (lead) {
-      var key = lead.querySelector(":scope > .ev-key").textContent, text = lead.querySelector(":scope > .ev-val .claim-text");
+      var key = evShortDate(status, lead.querySelector(":scope > .ev-key").textContent), text = lead.querySelector(":scope > .ev-val .claim-text");
       if (text) { entry = el("p", "ev-tip-line"); entry.appendChild(separated(key ? [el("span", "date-text", key), text.cloneNode(true)] : [text.cloneNode(true)])); } /* an entry's date and text; its quote and re-read notes stay in the row */
       else entry = lead.querySelector(":scope > .ev-val").cloneNode(true); /* a named body's line, or the EU AI Office's link line */
     }
@@ -3397,7 +3411,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         noted(row("Status", qualified(statusSince(j), statusQualifiers(j), true), fieldCitations(j, ["since"])));
       };
       steps.Finding = function () {
-        row("Finding", findingText(j), fieldCitations(j, ["finding"]));
+        /* A card has no Timeline, so a state whose summary is its status alone reads the step that set it (owner, 18 Dec 2026, answer 76); its own page has one. */
+        var finding = findingText(j), step = !STATE_PAGES && !finding && j.status_step;
+        if (step) row("Finding", step.text, step.citations.text);
+        else row("Finding", finding, fieldCitations(j, ["finding"]));
       };
     }
     (STATE_PAGES ? stateRowOrder(j, inst) : CARD_ROWS).forEach(function (label) {
@@ -3569,8 +3586,9 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // The main grid's cell card (evCard): its parts from the data, in the same renderer as a state page's rows.
   function fnTipCard(country, i, fn, row, cite, access) {
     var found = fnCoded(row.value), lead = found && row.lead;
-    var entry = lead ? fnEntry(lead, cite, true, row.claim_ids.length === 1) : null; /* one entry: its date stands in the status line (item 36) */
-    return evCard({ country: country, body: i.short_name || i.name_en || i.name, fn: fn.label, status: evStatus(row), entry: entry, definition: found ? null : fn.definition,
+    var status = evStatus(row), day = lead && CLAIM_INDEX[lead].excerpts[0].source.published;
+    var entry = lead ? fnEntry(lead, cite, true, !day || row.claim_ids.length === 1 || !evShortDate(status, fmtDate(day))) : null;
+    return evCard({ country: country, body: i.short_name || i.name_en || i.name, fn: fn.label, status: status, entry: entry, definition: found ? null : fn.definition,
       access: fn.code === "model_testing" || row.code === "model_testing" ? access() : null, count: found ? row.claim_ids.length : null });
   }
   var FN_TIP_NONE = "No entry found", FN_GROUP_FOOT = "Click for the evidence and its sources";
@@ -3884,9 +3902,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // under a function with both kinds a label above each group (owner, 16 Dec 2026). Each entry's date is its key.
   // One entry as a line, its date the key; a preview (the grouped view's closed row) has no Quote control.
   function evEntryLine(row, id, cite, preview) {
-    var day = !evOnlyDate(row) && CLAIM_INDEX[id].excerpts[0].source.published, item = fnEntry(id, cite, preview, true);
+    var day = !evOnlyDate(row) && CLAIM_INDEX[id].excerpts[0].source.published, item = fnEntry(id, cite, preview, true), date = day ? fmtDate(day) : "";
+    if (preview) date = evShortDate(evStatus(row), date);
     if (!preview) { item.classList.add("fn-claim"); item.dataset.claim = id; }
-    return evLine(day ? fmtDate(day) : "", item, "ev-entry" + (id === row.lead ? " ev-lead" : "") + (preview ? " fn-preview" : "")); /* the lead is the one a hover shows */
+    return evLine(date, item, "ev-entry" + (id === row.lead ? " ev-lead" : "") + (preview ? " fn-preview" : "")); /* the lead is the one a hover shows */
   }
   function evEntries(row, cite) {
     var ids = row.claim_ids, out = [], earlier = null, shown = 0;

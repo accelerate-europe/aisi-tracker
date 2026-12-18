@@ -410,6 +410,7 @@ def test_evidence_renderer_status_lines_and_entries():
     source = (Path(__file__).resolve().parents[1] / 'site/index.html').read_text()
     renderer = source[source.index('  // One evidence renderer (owner, 17 Dec 2026'):source.index("  // A state's Functions (owner, 16 and 17 Dec")]
     renderer += source[source.index('  // A date once (owner, 16 Dec 2026, item 36'):source.index('  function fnEntry(')]
+    renderer += source[source.index('  // A short view (a hover card'):source.index("  // A state page's card reads the row's own opened evidence")]
     renderer += source[source.index('  var FN_KIND'):source.index('  // Testing and access, one home')]
     renderer += source[source.index('  function separated('):source.index('\n  }\n', source.index('  function separated(')) + 4]
     dates = source[source.index('  var MON ='):source.index('  // A date inside running text')]
@@ -450,6 +451,12 @@ for(const [row,status] of [
   const lines=evEntries(row,null).filter(l=>l.node.className.includes('ev-entry')).map(l=>l.node);
   const only=!!evOnlyDate(row);
   lines.forEach((line,n)=>{const day=CLAIM_INDEX[row.claim_ids[n]].excerpts[0].source.published; assert.equal(line.children[0].textContent,only||!day?'':fmtDate(day));});
+}
+// A short view leaves out the date its status line gives, and only that date.
+for(const [lead,assigned,shown] of [['m2','2022-06-15',''],['m3','2022-06-15','Mar 2024'],['a','2022-06-15',''],['expired','2022-06-15','2020']]) {
+  const row={value:'both',claim_ids:['m2','m3','a','expired'],since:'2024-11-20',assigned,lead};
+  assert.equal(evEntryLine(row,lead,null,true).children[0].textContent,shown);
+  assert.equal(evEntryLine(row,lead,null,false).children[0].textContent,fmtDate(CLAIM_INDEX[lead].excerpts[0].source.published));
 }
 assert.equal(evStatusText({value:'both',claim_ids:['m2','a'],since:'2024-11-20',assigned:'2022-06-15'}),'Active since 20 Nov 2024, assigned 15 Jun 2022');
 for(const count of [1,3,4,6]) for(const value of ['activity','both']) {
