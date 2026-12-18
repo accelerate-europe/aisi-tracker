@@ -177,25 +177,12 @@ STATE_STYLE = """
 .state-page .state-list .smark { white-space: normal; }
 .state-page .secnav .navtitle { display: inline-flex; border-right: 0; }
 :root[data-js] .state-page .secnav .btn.theme-toggle { display: inline-flex; }
-@media print {
-  .state-page .secnav, .state-page .theme-toggle, .state-page .state-nav, .state-page .state-actions { display: none !important; }
-  .state-page .partner-chips { display: none; }
+@media print { /* what only these pages have; the policy is the tracker page's print section */
+  .state-page .state-nav, .state-page .state-actions, .state-page .partner-chips { display: none !important; }
   :root[data-js] .state-page .partner-lines:not(.direct) > .partner-line:not(.open) { display: flex; }
   .state-page details::details-content { content-visibility: visible; display: contents; }
-  .state-page .card .row { break-inside: avoid; }
 }
 """
-
-PRINT_SCRIPT = """<script>(function () {
-  var opened = [];
-  window.addEventListener("beforeprint", function () {
-    document.querySelectorAll("details:not([open])").forEach(function (fold) { opened.push(fold); fold.open = true; });
-  });
-  window.addEventListener("afterprint", function () {
-    opened.forEach(function (fold) { fold.open = false; }); opened = [];
-  });
-})();</script>"""
-
 
 def state_style(site_source: str) -> str:
     """Keep the site's CSS and font paths usable from the shared stylesheet."""
@@ -218,7 +205,7 @@ def state_script(site_source: str) -> str:
         raise ValueError("the site script must mark its shared part once (shared-script:start, shared-script:end)")
     shared = site_source[site_source.index(start) + len(start):site_source.index(end)]
     shared = re.sub(r"^[ \t]*//.*\n", "", shared, flags=re.M)  # whole-line comments only
-    return "(function () {\n" + shared + "  externalLinks(document.body);\n  statePalette();\n  euTableHeads();\n  fnShowAll();\n  openHashFolds();\n})();\n"
+    return "(function () {\n" + shared + "  externalLinks(document.body);\n  statePalette();\n  euTableHeads();\n  fnShowAll();\n  printFolds();\n  openHashFolds();\n})();\n"
 
 
 def fix_depth(fragment_html: str, page_ids: frozenset[str] = frozenset()) -> str:
@@ -366,7 +353,6 @@ def page_frame(site_source: str, *, title: str, description: str, share: str, pa
         + '<span id="opens-new-tab" hidden>opens in a new tab</span>'
         + palette_dialog(site_source, palette_url)
         + f'<script src="{html.escape(script_url, quote=True)}" defer></script>'
-        + PRINT_SCRIPT
         + '</body></html>\n'
     )
 

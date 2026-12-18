@@ -94,6 +94,7 @@
  * Funding names lines: start at the inset of the row names and keep a gap under the last row (owner, 9 Dec 2026); use the shared inline-links style so links keep their text hit boxes; wrapped and consecutive names lines keep the same normal meta leading (Rhythm; Funding charts; check_page check_funding_large_text).
  * Periods: annual units appear once; retain fiscal/date context without repeating the unit.
  * Check lines (owner, 14 Dec 2026, replacing the ruling of 13 Dec): one wording wherever a record's check date shows (How we checked, a state page's head, a card footer): "Last full check: {date}", and "Multi-state search: {date}" for a record covered by a search across many states. The date carries its relation (Dates): the day alone where a full check is recorded on it, otherwise "by {date}". The next check is never said to the reader. Every date in the block follows Dates below, with the search languages and full stops retained (check_page check_how_we_checked).
+ * Print (owner, 18 Dec 2026): one policy for this page and the state pages, in one section at the end of the styles, whatever theme, folds or background setting the reader has. White paper, ink text, no decorative fill. A mark that carries meaning (status and function marks, bars with their lengths and hatching, the map) keeps its form and its label, so it reads in grey and without background printing. Controls, and marks that only say what a click does, are gone; what they explain or hold back is there: every fold open, on this page too, though it then runs to more than 100 sheets, as a citation's number needs its source on paper (PRINT_FOLDS); an (i) as its text, earlier entries, each source of a citation. Heads do not stick, and nothing prints twice. check_page check_print.
  * State pages (owner, 13 Dec 2026): unlisted in 1.6.0 (owner, 14 Dec 2026): while agent_files.STATE_PAGES_LISTED is off, this page links to no state page (no page link on a card, in the map record or from a table row; a state without a card is plain text in the table), and what other principles say of those links holds once the flag is on. One column and one order at every width. The head holds the status, whose word is a defined term, and the key facts; the facts that apply but are not published share its last row, labelled Not published, under the names and in the order the cards give them (owner, 18 Dec 2026; check_page key_gap_faults). No yearly figure is a value, and a fact that does not apply is not named. A row that does not apply and a section with nothing in it are not drawn (cards keep theirs). Sections give every function, funding record, development and publication in full, the earlier entries of a long list under a counted fold (Folds), and the key facts repeat no entry a section gives. The lead lines above a state's functions sum up its table, from covered to uncovered: each function without a role of the institute, or of a national body where there is no institute, stands in exactly one line, and one not searched or not yet coded is never told as a finding (owner, 18 Dec 2026; check_page gap_partition_faults). Section order (owner, 15 Dec 2026): an established institute's page runs What it does, How it was set up, Funding and staff, Outputs, Place in the EU framework, Partners and networks, News, Sources, Cite; where no institute is set up yet, Steps so far comes first and the announced partners are a key fact; a state with none identified runs Why none is recorded, Related bodies, AISI functions (who covers them), News. The set-up steps are one dated list joined by a vertical line, each step's date above its text at every width, with its sources. A list with a date column (Outputs) gives the column its widest date plus --gap-date, so no date touches a title or breaks (owner, 18 Dec 2026; check_page check_date_columns). An agreement stands under Partners and networks and not in News. On a phone a row whose value is a list puts its label above the list. A body's line in a function's evidence hangs its mark, so a wrapped name lines up past it, and its last word, citations, dot and qualifier wrap together, so the dot never starts a line. Partners are name chips by group, each with the fold mark; a chip opens its one line under the group, one at a time; without the script and in print every line shows and no chip does. Place in the EU framework is on EU member states' pages only. It explains how the institute relates to the EU framework, so the institute comes first: its dated work with the AI Office, its role under the AI Act, its link to the state's authorities, each only where a source gives it, then those authorities, a long list folded (Folds; owner, 18 Dec 2026; check_page framework_order_faults). EU membership is a row only where no other row shows it. Dated lists, evidence and sources keep their own order; outside the EU the same place holds Place in the national AI framework where held. A board stands in the head, a publication rule as one line above Outputs, who took a step as By: under it. Where every publication in a list has the same credit, it is given once above them ("All by the BSI, with AISI Deutschland"), never shortened to the institute alone; otherwise each has its own, as it does in News, feeds and downloads (owner, 18 Dec 2026; check_page shared_credit_faults); and the next dated step last under Steps so far. A record's note on how its source was read opens on request. A state without an institute says why none is recorded: its written reason, or its closest body with why it is not counted, or else one generated sentence that runs on into the finding in one form ("We found no … . What we did find: …"; owner, 14 Dec 2026); then what the tracker counts, with a link to the full definition. Sources opens with the check line, without a heading. A state without a card leads back to its row in the table of all states. The index of the state pages (in their folder, listed and unlisted with them) names every state under its status, in the order of the status definitions and by name within one, each with its status mark; no state page and no other page links to it while the pages are unlisted; listed, each state page's link line names it, "All states", after the way back (hub, 17 Dec 2026). Section row (owner, 15 Dec 2026): each link reads as its section's heading; with the script the row is one line at every width, its links scrolling sideways under a fade at each edge, the section being read marked and kept in view, and on a phone the h1 alone names the state; its measured height sets where a heading lands after a jump; without the script it is a wrapped list at the top that does not stick. Same-day set-up steps from one source are one step (display.setup_steps); a related amount reads once, its figure with the source's sentence as caption; a fold's label and a date's form each have one form, checked by check_page (STATE_FOLD_LABELS, DATE_FORMS).
  * One-off Budget cells: the sum, its term and its year each take a line of their own under "No yearly figure", so no line ends in a separator.
  * Dates: day Mon year, Mon year or year, preserving source precision, with its relation in words where the record has one ("by 16 Oct 2026" for an upper bound, "since", a range); no tooltip explains a date's precision (owner, 18 Dec 2026; check_page check_label_fault); tabular numerals for dates and figures; a date never breaks across lines.
@@ -477,7 +478,6 @@ details[open] > summary::after, .list-more[aria-expanded="true"]::after { backgr
 :where(:not(.cn, .cites, .cite-group, .cite-fallback)) { --cite-line: 1lh; } /* each element's own line height, computed there and inherited by citations */
 .cite-group::before, .cn::before { min-height: 0; height: max(1.2em, calc(var(--cite-line) * .8)); top: calc(50% + .4em); } /* four fifths of the surrounding line, so it never reaches adjacent lines; .cites raises the numeral by .4em, so undo that; 1.2em where @property is unsupported */ /* inline target: one surrounding line high (WCAG 2.5.8 inline exception), never covering adjacent lines */
 .cite-group:focus-visible, .cn:focus-visible { outline: none; }
-@media print { .cite-group, #tip { display: none !important; } .cite-group + .cite-fallback { display: inline; } }
 abbr.g, a.g { display: inline; text-decoration: underline dotted var(--muted); text-underline-offset: .2em; cursor: help; } /* a term's cue */
 abbr.g.val { text-decoration: none; }
 
@@ -516,7 +516,6 @@ abbr.g.val { text-decoration: none; }
 .status-ring { fill: none; stroke: var(--edge); stroke-width: 1.5; }
 .status-none { fill: none; stroke: var(--st-none-edge); stroke-width: 1; }
 .status-fill, .status-ring, .status-none { vector-effect: non-scaling-stroke; }
-@media print { .sw, .worldmap, .fn-mark, .fn-table td[data-value="not_coded"]::before { print-color-adjust: exact; } } /* marks drawn by a background survive printing without backgrounds (sweep finding 20) */
 @media (forced-colors: active) {
   .sw, .worldmap { --st-est: CanvasText; --st-est-edge: CanvasText; --edge: CanvasText; --st-none-edge: CanvasText; --ground: Canvas; }
   .sw svg, .worldmap :is(.status-fill, .status-level, .status-ring, .status-none, .dot-ground) { forced-color-adjust: none; }
@@ -692,7 +691,6 @@ main section.first { display: flex; flex-direction: column; gap: var(--sp-5); bo
   .card-row > .card > * { grid-column: 1; }
   .card-row > .card > .top { align-self: start; grid-row: 1 / -1; } /* a single-track grid area would stop the sticky head at the end of track 1 */
 }
-@media print { .cards .card > .top { position: relative; top: auto; grid-row: 1; } } /* not sticky, but still the box its opening rule sits on */
 .card .name { font: var(--type-label); margin: 0; } /* h4 below the status group h3 */
 .card .name a { color: inherit; }
 .status-note { color: var(--muted); margin: 0; }
@@ -1103,7 +1101,6 @@ html[data-prerendered] :is(.scroll, .fn-scroll).fits thead { position: static; }
 .fund-bar[data-value="0"] > .bar-value { min-width: 0; }
 /* Full ink gives announced amounts the solid bars' weight. A 16px square tile keeps each diagonal repeat on whole pixels at 1x and 2x, avoiding drift along long bars; its 2px horizontal gaps stay visible. */
 .bar-value.pending, .key-swatch.pending { background: repeating-linear-gradient(135deg, var(--ink) 0% 43.75%, var(--ground) 43.75% 50%) 0 0 / 16px 16px; }
-@media print { .fund-bar, .bar-value, .key-swatch { print-color-adjust: exact; } }
 @media (forced-colors: active) { .fund-bar, .key-swatch { --ink: CanvasText; --ground: Canvas; --line: GrayText; forced-color-adjust: none; } }
 .fund-item > .fund-detail.more > summary { display: none; } /* its row is the head; the summary serves a record opened under a names line, and the saved page without the script, where no record stands in a row */
 .fund-detail { --panel-pad-block: var(--sp-4); --panel-pad-inline: var(--sp-4); grid-column: 1 / -1; grid-row: 2; min-width: 0; width: 100%; contain: inline-size; font: var(--type-body); color: var(--ink); margin-top: 0; padding: var(--panel-pad-block) var(--panel-pad-inline); background: var(--paper); } /* opened prose cannot size the shared columns */
@@ -1118,7 +1115,6 @@ html[data-prerendered] :is(.scroll, .fn-scroll).fits thead { position: static; }
 .card.mini[open] > summary .name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 :is(.card.mini, .fund-detail)[open] > summary::after { margin-left: auto; }
 [data-head-covered] { visibility: hidden; }
-@media print { [data-head-covered] { visibility: visible; } }
 .fund-detail.more[open] > summary { font: var(--type-label); color: var(--ink); }
 .fund-detail[open] > summary .fund-head-name { display: block; min-height: var(--close-size); align-content: center; white-space: normal; }
 .fund-detail:not([open]) > summary .fund-head-name, .fund-detail[open] > summary .fund-fold-label { display: none; }
@@ -1128,7 +1124,6 @@ html[data-prerendered] :is(.scroll, .fn-scroll).fits thead { position: static; }
 :is(.card.mini, .fund-detail)[open] > summary { min-height: calc(var(--close-size) + var(--reading-pad)); }
 :where(.fn-phone, .fn-scroll, .table-scroll, .fund-list, .fn-detail, .card.mini, .fund-detail, .record) :is(a, button, summary, [tabindex], .fn-phone-functions > li, .fn-phone-claims, .fn-claim, .claim-text) { scroll-margin-top: calc(var(--reading-top) + var(--reading-head-height, var(--close-size)) + var(--sp-2)); }
 .row-head > button, :is(.fn-detail-top, .record-top) :is(button, [tabindex]), :is(.card.mini, .fund-detail) > summary { scroll-margin-top: calc(var(--reading-top) + var(--sp-2)); }
-@media print { .row-head, .fn-phone-head, .fund-axis, .fn-detail-top, .record-top, .fits:is(.scroll, .fn-scroll) thead, :is(.card.mini, .fund-detail)[open] > summary { position: static !important; transform: none !important; visibility: visible !important; box-shadow: none; } .scroll thead, .fn-scroll thead { transform: none !important; visibility: visible !important; } }
 /* One selected state for all openers. The grid colours the row behind its cell; the marker still identifies the selected cell. */
 .fn-phone-block > ul > li:has(> .row-head > .fn-phone-row[aria-expanded="true"]), button.fn-function-label[aria-expanded="true"], .fund-row[aria-expanded="true"], .suggest li[aria-selected="true"], .palette-option[aria-selected="true"] { background-color: var(--selection-ground); }
 .fn-table tr:has(.fn-cell[aria-expanded="true"]) > :is(th, td) { --underline-colour: currentColor; background-color: var(--highlight-fill); border-bottom-color: transparent; }
@@ -1353,6 +1348,37 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   .ev-actor:not(:has(.ev-key:not(:empty))) :is(.ev-lines > .fn-kind, .ev-lines > details.fn-earlier, details.fn-earlier > .ev-line) { margin-inline-start: 0; }
 }
 @media (width <= 640px) { .ev-key { display: block; } .ev-status { margin-top: var(--sp-1); } }
+/* Print (principle: Print): one section for this page and the state pages, last, so it wins by order. Colours change through the tokens. */
+@media print {
+  :root, :root[data-theme] { color-scheme: light;
+    --ground: #FFFFFF; --surface: #FFFFFF; --paper: #FFFFFF; --ink: #1A1A1A; --muted: #4A4A4A; --link-line: #8F8880; --line: #C9C4BD;
+    --field-fill: transparent; --selected-fill: transparent; --highlight-fill: transparent; --selection-ground: transparent; --selection-detail-ground: transparent;
+    --brand: var(--ink); --brand-stroke: transparent; --shadow-ink: transparent; --edge: #8A4519; --st-est: #DE9358; --st-est-edge: #8A4519; --st-none-edge: #6E6356; --map-land: #E5DCD0; --map-border: #A89C8E; }
+  /* A mark that carries meaning prints with or without background printing; every other fill is white or gone. */
+  .sw, .worldmap, .fn-mark, .fn-table td[data-value="not_coded"]::before, .fund-bar, .bar-value, .key-swatch, .step-dot, .setup-steps > li::after, .fn-column, .fn-column-group::before, .fn-column-group::after, .fn-pad::before { print-color-adjust: exact; } /* the Timeline's line and the grid's column rules among them */
+  /* Controls, and the marks and icons that only say what a click does. */
+  .secnav, .group-nav, .theme-toggle, .skip, .map-search, .region-chips, .tbar, .view-switch, .list-more, .linkbtn, .scroll-hint, .section-dl, .state-dl, .feed-link, .foot-feed, .download-menu, .palette, #tip, .region-head .chev { display: none !important; }
+  summary::after, :is(.fn-phone-row, .fund-row)::before, .ext-tail::after, .ico::before, .table-scroll::after { content: none !important; }
+  abbr.g, a.g { text-decoration: none; }
+  .region, .region-head, .pick, .row-head, .row-head > *, .fn-detail, .fund-detail, .fn-fold, .fn-fold > *, .card, .card > summary { box-shadow: none !important; } /* the bar of an opened row */
+  /* What a control explains or holds back is text here: an (i)'s words, the earlier entries, every source of a citation group, all folds (printFolds). */
+  .info { display: block; width: auto; height: auto; margin: var(--sp-1) 0 0; font-size: 0; text-align: left; white-space: normal; }
+  .info::before { content: none; }
+  :root:root .info::after { content: attr(data-tip); position: static; transform: none; width: auto; height: auto; font: var(--type-meta); letter-spacing: normal; color: var(--muted); }
+  .info-letter { display: none; }
+  :is(.head-line, .eu-head, .info-glue, .meta-tail:has(> .info)) { white-space: normal; }
+  .earlier[hidden] { display: flex !important; }
+  .cite-group { display: none !important; } .cite-group + .cite-fallback { display: inline; }
+  /* Nothing sticks, scrolls or waits to be drawn. */
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .topbar, .row-head, .fn-phone-head, .fund-axis, .fn-detail-top, .record-top, .fn-fold-head, .fn-fold-line, .scroll thead, .fn-scroll thead, :is(thead, tr) > th, :is(.card.mini, .fund-detail)[open] > summary { position: static !important; transform: none !important; visibility: visible !important; box-shadow: none; }
+  .cards .card > .top { position: relative; top: auto; grid-row: 1; } /* not sticky, but still the box its opening rule sits on */
+  [data-head-covered] { visibility: visible; }
+  main section.offscreen, main section.offscreen .card-row { content-visibility: visible !important; }
+  .scroll, .fn-scroll { overflow: visible; }
+  h2, h3, h4, .head-line, .fn-fold-head, summary { break-after: avoid; } .publication-row, .development-row, .row-head { break-inside: avoid; }
+  .fn-legend { margin-top: var(--sp-3); } /* clear of the last rule when the table breaks across pages */
+}
 </style>
 <noscript><style>#worldmap svg { display: none; }</style></noscript>
 </head>
@@ -1850,6 +1876,14 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       }
       if (frag) { frag.appendChild(document.createTextNode(t.slice(last))); replaceText(n, frag); }
     });
+  }
+  // Print (principle: Print): a printed page has no control to open a fold, so every one opens for the print and closes again after it.
+  // PRINT_FOLDS is the one place that says which.
+  var PRINT_FOLDS = "details:not([open], .cols, .download-menu)";
+  function printFolds() {
+    var opened = [];
+    window.addEventListener("beforeprint", function () { document.querySelectorAll(PRINT_FOLDS).forEach(function (fold) { opened.push(fold); fold.open = true; }); });
+    window.addEventListener("afterprint", function () { opened.forEach(function (fold) { fold.open = false; }); opened = []; });
   }
   // Folds, part 4, on a state page (the tracker's own script has openFoldsTo): a link opens every fold around its target, so a
   // News line reaches an output in the Outputs fold.
@@ -6614,6 +6648,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       document.fonts.addEventListener("loadingdone", function () { if (!fontWait) redraw(true); }); // also while settling, unless the run is still waiting for the fonts
     }
     instantTips(document.body); W.forEach(function (r) { instantTips(r.tr); });
+    printFolds();
     externalLinks(document.body); W.forEach(function (r) { externalLinks(r.tr); });
     // Save once the download lists, fonts and the layout updates queued for the next frames are in place.
     if (!PRERENDERING && primePalette) downloads.then(primePalette, function () {}); // its Actions read the download links

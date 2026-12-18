@@ -6473,6 +6473,67 @@ DATE_COLUMN_JS = """() => {
 }"""
 
 
+# The page as it prints, after beforeprint: what is seen, with what fill and ink.
+PRINT_JS = """() => {
+  const errors = new Map(), name = e => e.tagName.toLowerCase() + [...e.classList].slice(0, 3).map(c => '.' + c).join('');
+  const say = (kind, e) => { const k = kind + ': ' + name(e); errors.set(k, (errors.get(k) || 0) + 1); };
+  const rgba = c => { const x = document.createElement('canvas').getContext('2d', {willReadFrequently: true}); x.fillStyle = c; x.fillRect(0, 0, 1, 1); return [...x.getImageData(0, 0, 1, 1).data]; };
+  const seen = new Map(), read = c => { if (!seen.has(c)) seen.set(c, rgba(c)); return seen.get(c); };
+  const light = c => { const [r, g, b] = c.map(v => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+  const shown = e => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden' && !e.closest('.vh');
+  for (const e of document.querySelectorAll('body, body *')) {
+    if (!shown(e) || e.closest('svg')) continue;
+    for (const part of [null, '::before', '::after']) {
+      const s = getComputedStyle(e, part); if (part && (s.content === 'none' || s.content === 'normal' || s.display === 'none')) continue;
+      const fill = read(s.backgroundColor), white = fill[3] === 0 || Math.min(...fill.slice(0, 3)) > 250;
+      if ((!white || s.backgroundImage !== 'none') && s.printColorAdjust !== 'exact') say('a fill that depends on background printing' + (part || ''), e);
+      else if (!part && !white && e.textContent.trim()) say('text on a fill', e);
+      if (/ (?:[2-9]|\\d{2,})px [^,]*inset/.test(s.boxShadow)) say('the bar of an opened row', e);
+    }
+    const s = getComputedStyle(e);
+    if (/sticky|fixed/.test(s.position)) say('a head that sticks', e);
+    if ([...e.childNodes].some(n => n.nodeType === 3 && n.data.trim())) { const l = light(read(s.color).slice(0, 3)); if (1.05 / (l + .05) < 4.5) say('text too pale on white', e); }
+    if (e.matches('input, select, textarea, nav, .btn, .cite-group, .list-more, [aria-pressed], .section-dl, .state-dl')) say('a control', e);
+    if (e.matches('.info') && !getComputedStyle(e, '::after').content.includes((e.dataset.tip || '?').slice(0, 20))) say('an (i) without its text', e);
+    if (e.matches('details:not([open])')) say('a closed fold', e);
+  }
+  for (const e of document.querySelectorAll('.earlier')) if (!shown(e)) say('an earlier entry left out', e);
+  for (const e of document.querySelectorAll('.cite-fallback')) if (e.parentElement.getClientRects().length && !e.getClientRects().length) say('a citation left out', e);
+  for (const box of document.querySelectorAll('.fn-fold, .fn-detail')) { const ids = [...box.querySelectorAll('.fn-claim[data-claim]')].filter(shown).map(c => c.dataset.claim); if (new Set(ids).size < ids.length) say('evidence printed twice', box); }
+  return [...errors].map(([k, n]) => `${k} (${n})`);
+}"""
+
+
+def check_print(browser, base_url: str) -> list[str]:
+    """Principle Print: one policy on both page kinds, from closed folds and from either theme. A fill left in print is a mark that
+    prints whether or not the reader prints backgrounds, so both settings give the same page."""
+    errors: list[str] = []
+    for theme in ("light", "dark"):
+        for path in ("", state_page("DE"), state_page("NL")):
+            page = browser.new_page(viewport={"width": 703, "height": 1000})  # A4 with 12 mm margins
+            try:
+                if path:
+                    page.goto(urljoin(base_url, path), wait_until="load")
+                else:
+                    hydrated(page, base_url)
+                page.evaluate("theme => document.documentElement.setAttribute('data-theme', theme)", theme)
+                closed = "() => [...document.querySelectorAll('details')].map(d => d.open).join()"
+                before = page.evaluate(closed)
+                page.evaluate("() => window.dispatchEvent(new Event('beforeprint'))")
+                page.emulate_media(media="print")
+                layout_settled(page)
+                where = f"print {theme} {path or 'main'}"
+                errors += [f"{where}: {fault}" for fault in page.evaluate(PRINT_JS)[:8]]
+                page.emulate_media(media="screen")
+                page.evaluate("() => window.dispatchEvent(new Event('afterprint'))")
+                layout_settled(page)
+                if page.evaluate(closed) != before:
+                    errors.append(f"{where}: printing leaves folds open that the reader had closed")
+            finally:
+                page.close()
+    return errors
+
+
 def check_date_columns(browser, base_url: str) -> list[str]:
     """State pages (owner, 18 Dec 2026): a date column is as wide as its widest date plus --gap-date. Also with a full, a partial and
     a qualified date put in, as no list holds all three, and with enlarged text."""
@@ -15304,6 +15365,7 @@ def browser_jobs(dist: Path, data: dict, screenshots: Path | None) -> list[tuple
         ("interactions", check_panel_tips, ()),
         ("interactions", check_disclosure, ()),
         ("interactions", check_date_columns, ()),
+        ("interactions", check_print, ()),
         ("interactions", check_highlight_tint, ()),
         ("interactions", check_arrival_tint_width, ()),
         ("interactions", check_content_grid, ()),
