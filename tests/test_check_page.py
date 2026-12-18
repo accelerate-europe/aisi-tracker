@@ -3073,12 +3073,86 @@ def test_toggle_and_quote_styles_allow_one_plain_toggle_and_italic_originals_onl
     assert check_page.check_toggle_and_quote_styles(slanted)[0].startswith("quotation styles: .quote-anchor .quote-text")
 
 
-def test_a_spelt_out_name_may_hold_a_marked_term():
-    # "Ministry of Science and <abbr>ICT</abbr> (MSIT)" spells MSIT out; the marked ICT is shown text, not a break.
-    data = {"dataset": {"glossary": {"ICT": "Information and communications technology",
-                                     "MSIT": "Ministry of Science and ICT (South Korea)"}}}
-    spelt = ('<article class="card" id="c-kr" data-j="KR"><div class="v">Ministry of Science and '
-             '<abbr class="g">ICT</abbr> <span class="cite-glue">(MSIT)</span></div></article>')
-    assert check_page.check_terms_once(spelt, data) == []
-    bare = '<article class="card" id="c-kr" data-j="KR"><div class="v">Reports to the <abbr class="g">ICT</abbr> desk (MSIT)</div></article>'
-    assert check_page.check_terms_once(bare, data) == ["terms once: c-kr leaves the first use of 'MSIT' unmarked"]
+def marked(html, scopes=check_page.TERM_SCOPES):
+    terms = {"ICT": "Information and communications technology", "MSIT": "Ministry of Science and ICT (South Korea)", "AISI": "AI Security Institute",
+             "BMI": "Federal Ministry of the Interior and Community", "BSI": "Federal Office for Information Security (Germany)"}
+    data = {"dataset": {"glossary": terms}, "jurisdictions": [{"name": "Australia"}]}
+    return check_page.terms_marked_once(BeautifulSoup(html, "html.parser"), data, scopes)
+
+
+def use(term):
+    return f'<abbr class="g" data-gl="" aria-description="x">{term}</abbr>'
+
+
+@pytest.mark.parametrize(("text", "finding"), [
+    ('Ministry of Science and ICT <span class="cite-glue">(MSIT)</span>', None),  # a name with its short form: neither is marked
+    (f'Ministry of Science and {use("ICT")} <span class="cite-glue">(MSIT)</span>', "splits the name"),
+    ("the desk of (MSIT)", "leaves the first use of 'MSIT' unmarked"),
+    ("Federal Ministry of the Interior (BMI)", None),  # named beside it, if not in the glossary's words
+    (f"Federal Ministry of the Interior ({use('BMI')})", "where the text explains it"),
+    ("BSI (federal information security agency): the cyber side", None),
+    ("BSI (now part of it)", "leaves the first use of 'BSI' unmarked"),
+    ("AISI Deutschland, UK AISI and Australia AISI", None),
+    ("Since AISI began testing models", "leaves the first use of 'AISI' unmarked"),
+    ("BSI (in Germany)", "leaves the first use of 'BSI' unmarked"),
+    ("BSI (see the ministry's report)", "leaves the first use of 'BSI' unmarked"),
+    ("BSI (under the ministry)", "leaves the first use of 'BSI' unmarked"),
+    ("<b>BSI</b> (national technical authority for cyber security)", None),
+    ("BSI<!-- (federal information security agency) -->", "leaves the first use of 'BSI' unmarked"),
+    ("BSI <p>Germany</p>", "leaves the first use of 'BSI' unmarked"),
+    ("BSI (for example)", "leaves the first use of 'BSI' unmarked"),
+    (f"{use('AISI')} Deutschland", "splits the name"),
+    (f"{use('BSI')} and BSI", None),
+    (f"{use('BSI')} and {use('BSI')}", "again after its first use"),
+    (f"<details><summary>More</summary><p>{use('BSI')}</p></details><p>{use('BSI')}</p>", None),  # unseen until opened
+    ("<details><summary>More</summary><p>BSI (federal information security agency)</p></details><p>BSI</p>", "leaves the first use of 'BSI' unmarked"),
+    (f"<p>{use('BSI')}</p><details><summary>More</summary><p>BSI</p></details>", None),
+    ("<h3>BSI</h3>", None),
+    ("The AISI tests models", "leaves the first use of 'AISI' unmarked"),  # a sentence's opening is no name
+    ("<p>BSI<span hidden> (federal information security agency)</span></p>", "leaves the first use of 'BSI' unmarked"),  # unseen, so it explains nothing
+    ("<p>BSI<span><span hidden> (federal information security agency)</span></span></p>", "leaves the first use of 'BSI' unmarked"),
+    ('<div class="vh">BSI</div><p>BSI tests models.</p>', "leaves the first use of 'BSI' unmarked"),  # a text only screen readers get is no visible use
+    (f'<div class="vh">BSI</div><p>{use("BSI")} tests models.</p>', None),
+    (f'<span class="vh">{use("BSI")}</span><p>BSI</p>', "leaves the first use of 'BSI' unmarked"),
+    ('BSI and <abbr class="g" aria-description="x">BSI</abbr>', "leaves the first use of 'BSI' unmarked"),
+    (f'{use("BSI")} and <abbr class="g" aria-description="x">BSI</abbr>', "again after its first use"),  # a mark set by hand counts too
+    ('<abbr class="g" aria-description="x">UK <span>AISI</span></abbr>', None),  # a whole name may carry its own tip
+])
+def test_a_term_is_marked_once_where_a_reader_first_meets_it(text, finding):
+    faults = marked(f'<article class="card" id="c-kr" data-j="KR"><div class="v">{text}</div></article>')
+    assert faults == [] if finding is None else faults and finding in faults[0]
+
+
+def test_each_section_explains_its_own_terms():
+    page = '<section class="state-section" id="{}"><p>{}</p></section>'
+    assert marked(page.format("a", use("BSI")) + page.format("b", use("BSI")), check_page.STATE_TERM_SCOPES) == []
+    assert "b leaves" in marked(page.format("a", use("BSI")) + page.format("b", "BSI"), check_page.STATE_TERM_SCOPES)[0]
+
+
+NAMED = {"dataset": {"glossary": {"ICT": "Information and communications technology", "NIST": "x", "OECD": "y"}}, "institutes": [],
+         "jurisdictions": [{"name": "Uganda", "related_bodies": [{"name": "AI Strategy Office (Ministry of ICT)", "note": "Minister for ICT"}]}],
+         "sources": [{"publisher": "Ministry of Science and ICT (via Korea Policy Briefing)"}, {"publisher": "NIST, NSA and CISA"}, {"publisher": "OECD.AI"}, {"publisher": "Agency (research by NIST)"}]}
+
+
+def test_recorded_names_come_from_the_records():
+    assert check_page.recorded_names(NAMED) == {"Ministry of ICT", "Ministry of Science and ICT", "OECD.AI"}  # no remark, list or note
+
+
+@pytest.mark.parametrize(("html", "split"), [
+    (f"<p>Ministry of Science and {use('ICT')} (via Korea Policy Briefing)</p>", "Ministry of Science and ICT"),
+    (f"<p>Ministry of <span>{use('ICT')}</span></p>", "Ministry of ICT"),
+    (f"<p>{use('OECD')}.AI</p>", "OECD.AI"),
+    (f"<p>Ministry of {use('ICT')}<span>It has a desk</span></p>", "Ministry of ICT"),
+    (f"<p>{use('Ministry of ICT')}</p>", None),  # around the whole name
+    (f"<p>Ministry of</p><p>{use('ICT')}</p>", None),
+    (f"<p>{use('NIST')}, NSA and CISA; {use('ICT')} policy</p>", None),
+])
+def test_no_mark_falls_inside_a_recorded_name(html, split):
+    faults = check_page.names_kept_whole(BeautifulSoup(html, "html.parser"), NAMED)
+    assert faults == ([f"terms once: a mark splits the recorded name {split!r}"] if split else [])
+
+
+def test_a_term_in_a_recorded_name_needs_no_mark():
+    card = '<article class="card" id="c-ug" data-j="UG"><p>Ministry of ICT</p><p>{}</p></article>'
+    assert check_page.terms_marked_once(BeautifulSoup(card.format(use("ICT") + " policy"), "html.parser"), NAMED, check_page.TERM_SCOPES) == []
+    assert check_page.terms_marked_once(BeautifulSoup(card.format("ICT policy"), "html.parser"), NAMED, check_page.TERM_SCOPES)

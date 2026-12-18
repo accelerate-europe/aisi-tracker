@@ -40,7 +40,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 from urllib.parse import quote as url_quote, unquote, urljoin, urlsplit
 
-from bs4 import BeautifulSoup, Comment, NavigableString
+from bs4 import BeautifulSoup, Comment, NavigableString, Tag
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from agent_files import AI_CRAWLERS, PUBLIC_URL, SOCIAL_IMAGE, api_root, is_state_page, state_index, state_page, state_pages_listed  # noqa: E402
@@ -7955,17 +7955,18 @@ def row_cover_errors(tint_shadow: str, rows: list) -> list[str]:
     return errors
 
 
-TERM_SCOPES = "details.card > summary, .card, #record"  # a folded card's summary row is its own view
-
-
-def term_scope(node):
-    """The nearest card summary row, card or record panel holding node (the page script's SCOPE)."""
-    for parent in node.parents:
-        if parent.name == "summary" and parent.parent is not None and parent.parent.name == "details" and "card" in parent.parent.get("class", []):
-            return parent
-        if "card" in (parent.get("class") or []) or parent.get("id") == "record":
-            return parent
-    return None
+# Where a term is marked once: a section, or a record a reader can enter by itself. A folded card's summary row is its own view.
+TERM_SCOPES = "details.card > summary, .card, #record, .fn-detail, .fund-detail, #world-rows > tr, main section"
+STATE_TERM_SCOPES = ".state-head, .state-section"
+TERM_SKIP = ["abbr", "a", "button", "option", "select", "script", "style", "h1", "h2", "h3", "h4", "h5", "h6"]
+TERM_SKIP_CLASSES = ("conf", "original", "quotation", "source-title", "panel-identity", "vh")
+# An abbreviation inside a longer proper name: a capital after it ("AISI Deutschland"), or its own short form in brackets
+# ("Ministry of Science and ICT (MSIT)"), or, for AISI, a state's name before it ("UK AISI").
+NAME_AFTER = re.compile(r"[ \xa0](?:[A-Z\u00c0-\u00de]|\([A-Z]{3,}\))")
+BODY_KINDS = ("agency authority institute centre center department ministry office organisation organization laboratory council commission committee regulator foundation company network association university administration board service").split()
+DESCRIBED_AFTER = re.compile(r"[ \xa0]\((?:the )?(?:(?!(?:see|in|under|by|at|to|from|with|for|of|as|the)\b)[\w-]+ ){0,6}?(?:" + "|".join(BODY_KINDS)
+                             + r")(?:[,;)]| (?:for|of|on)\b)", re.I)  # the kind of body is the description's main noun
+CAPITALISED_BEFORE = re.compile(r"(?:^|[\s\0(])[A-Z\u00c0-\u00de][^\W\d_-]*(?:-[^\W\d_]+)*[ \xa0]\($")
 
 
 def spelt_out(glossary: dict, label: str, state: str | None) -> str | None:
@@ -7977,71 +7978,146 @@ def spelt_out(glossary: dict, label: str, state: str | None) -> str | None:
     return re.split(r"[;(]|\.(?=\s|$)", expansion)[0].strip().lower() + " (" if expansion else None
 
 
-# A spelling may run across these inline text elements ("Enterprise <span class="cite-glue">(DGE)"); any other element
-# breaks the run, and text inside anything but these and plain blocks never supplies it.
+# A spelling may run across these inline text elements ("Enterprise <span class="cite-glue">(DGE)"); any other element breaks the run.
 INLINE_TEXT = {"span", "a", "abbr", "b", "i", "em", "strong", "small", "sup", "sub", "time", "q", "cite", "code", "mark",
                "bdi", "bdo", "dfn", "s", "u", "data", "var", "kbd", "samp"}
-TERM_TEXT_TAGS = INLINE_TEXT | {"div", "p", "li", "ul", "ol", "dl", "dt", "dd", "section", "article", "aside", "header",
-                             "footer", "nav", "main", "details", "summary", "h1", "h2", "h3", "h4", "h5", "h6",
-                             "blockquote", "figure", "figcaption", "table", "thead", "tbody", "tr", "th", "td", "caption"}
 
 
-def check_terms_once(html, data: dict) -> list[str]:
-    """Principle Tooltip cues, on the saved page: in each card (its summary row and its body each) and the record
-    panel, a glossary term's first use is marked unless it spells the term out ("... Institute (AISI)"), and no later
-    use is. Expansions per state come from the card's data-j, as the page script reads them."""
-    soup = html if isinstance(html, BeautifulSoup) else BeautifulSoup(html, "html.parser")
+def terms_marked_once(soup, data: dict, scopes: str) -> list[str]:
+    """Tooltip cues (owner, 18 Dec 2026): in each scope a glossary term's first visible use is marked, unless the text beside it
+    explains it, and no later use is; a use inside a closed fold counts only for that fold; a proper name holds no mark.
+    Expansions per state come from the nearest data-j, as the page script reads them."""
     glossary = data["dataset"].get("glossary") or {}
     if not glossary:
         return []
-    keys = sorted(glossary, key=len, reverse=True)
-    term = re.compile(r"(^|[^A-Za-z0-9-])(" + "|".join(map(re.escape, keys)) + r")(?![A-Za-z0-9-])")
-    errors = []
-    for box in soup.select(TERM_SCOPES):
+    places = {j["name"] for j in data["jurisdictions"]} | {"UK", "US", "Korea"}
+    named_aisi = re.compile(r"(?:^|\W)(?:" + "|".join(map(re.escape, sorted(places, key=len, reverse=True))) + r")[ \xa0]$")
+    whole = name_pattern(recorded_names(data))
+    term = re.compile(r"(^|[^A-Za-z0-9-])(" + "|".join(map(re.escape, sorted(glossary, key=len, reverse=True))) + r")(?![A-Za-z0-9-])")
+    def unseen(node, block):  # text a reader does not see explains nothing
+        return any(parent.has_attr("hidden") or "vh" in parent.get("class", []) for parent in itertools.takewhile(lambda parent: parent is not block, node.parents))
+
+    boxes = {id(box): box for box in soup.select(scopes)}
+    errors: list[str] = []
+    for box in boxes.values():
+        owned = [node for node in box.descendants if isinstance(node, NavigableString) and type(node) is NavigableString
+                 and next((parent for parent in node.parents if id(parent) in boxes), None) is box]
         host = box if box.has_attr("data-j") else box.find_parent(attrs={"data-j": True})
-        state = host["data-j"] if host else None
-        seen: set[str] = set()
-        name = box.get("id") or (box.find_parent(class_="card") or box).get("id") or "record"
-        hidden_scope = any(p.has_attr("hidden") or p.get("aria-hidden") == "true" for p in [box, *box.parents] if getattr(p, "name", None))
-        before, last_block = "", None  # the scope's text so far: a spelt-out name may end in another node ("Enterprise <span>(DGE)")
-        for node in box.descendants:
-            if isinstance(node, NavigableString):
-                # Only this scope's plainly shown text (plain strings: no comment, processing instruction or CDATA) joins the run; any other text breaks it, so it can neither supply
-                # a spelling nor be skipped over.
-                parents = list(itertools.takewhile(lambda parent: parent is not box, node.parents))
-                shown = (type(node) is NavigableString and not hidden_scope and term_scope(node) is box and all(parent.name in TERM_TEXT_TAGS for parent in parents)
-                         and not any(parent.has_attr("hidden") or parent.get("aria-hidden") == "true" for parent in parents))
-                block = next((parent for parent in node.parents if parent.name not in INLINE_TEXT), None)
-                if block is not last_block:  # leaving or entering a block breaks the run as well
-                    before, last_block = before + "\0", block
-                # a string outside the run reads only its own text, as before this check ran across nodes
-                preceding, before = (before if shown else "\0"), (before + (str(node) if shown else "\0"))[-400:]
-            elif getattr(node, "name", None) and node.name not in INLINE_TEXT:
-                before += "\0"
-            if term_scope(node) is not box:
+        name = box.get("id") or (box.find_parent(class_="card") or box).get("id") or box.get("aria-labelledby") or ".".join(box.get("class", [])) or "record"
+        uses: list[tuple[str, list]] = []
+        before, last_block = "", None  # the running prose so far: a spelt-out name may end in another inline element
+        for index, node in enumerate(owned):
+            block = next(parent for parent in node.parents if parent.name not in INLINE_TEXT)
+            if block is not last_block:
+                before, last_block = "\0", block
+            text, lead = str(node), before
+            if not unseen(node, block):
+                before = (before + text)[-400:]
+            mark = node.find_parent("abbr", class_="g")
+            if node.find_parent(class_="vh") is not None or mark is None and (node.find_parent(TERM_SKIP) is not None or node.find_parent(class_=TERM_SKIP_CLASSES) is not None):
                 continue
-            if getattr(node, "name", None) == "abbr" and "g" in node.get("class", []) and "val" not in node.get("class", []):
-                label = node.get_text().strip()
-                if label in glossary and label in seen:
-                    errors.append(f"terms once: {name} marks {label!r} again after its first use")
-                elif label in glossary and isinstance(node.previous_sibling, NavigableString) and (spelt := spelt_out(glossary, label, state)) and str(node.previous_sibling).lower().endswith(spelt):
-                    errors.append(f"terms once: {name} marks {label!r} where the text spells it out")
-                seen.add(label)
-                continue
-            if not isinstance(node, NavigableString) or isinstance(node, Comment) or node.find_parent(["abbr", "a", "button", "option", "select", "script", "style"]) is not None or node.find_parent(class_=("conf", "original")) is not None:
-                continue
-            text = str(node)
-            for match in term.finditer(text):
-                label, start = match.group(2), match.start(2)
-                expansion = glossary[label]
-                if isinstance(expansion, dict):
-                    expansion = expansion.get(state)
-                if not expansion or label in seen:
+            if mark is not None and ("val" in mark.get("class", []) or node is not next(mark.strings)):
+                continue  # a mark is read once, as a whole: "UK AISI" is one name
+            folds = []
+            for child, parent in zip([node, *node.parents], node.parents):
+                if parent is box:
+                    break
+                if parent.has_attr("hidden") or parent.name == "details" and getattr(child, "name", None) != "summary":
+                    folds.append(parent)
+            following = ""  # the rest of the same line of prose
+            for later in itertools.islice(owned, index + 1, index + 8):
+                if next(parent for parent in later.parents if parent.name not in INLINE_TEXT) is not block:
+                    break
+                following += "" if unseen(later, block) else str(later)
+            found = [(mark.get_text().strip(), 0, following)] if mark is not None else [(m[2], m.start(2), text[m.end(2):] + following) for m in term.finditer(text)]
+            for label, start, after in found:
+                if label not in glossary:
                     continue
-                seen.add(label)
-                if not (preceding + text[:start]).lower().endswith(spelt_out(glossary, label, state)):
-                    errors.append(f"terms once: {name} leaves the first use of {label!r} unmarked")
+                state_host = node.find_parent(attrs={"data-j": True}) or host
+                spelt = spelt_out(glossary, label, state_host["data-j"] if state_host else None)
+                if not spelt and mark is None:
+                    continue
+                said = lead + text[:start]
+                in_name = bool(re.search("[A-Z].*[A-Z]", label) and NAME_AFTER.match(after) or label == "AISI" and named_aisi.search(said)
+                               or whole and any(found.start() < len(said) + len(label) and len(said) < found.end() and found[0] != label for found in whole.finditer(said + label + after)))
+                told = any(label == other and all(any(fold is at for at in folds) for fold in held) for other, held in uses)
+                explained = bool(spelt and said.lower().endswith(spelt) or DESCRIBED_AFTER.match(after)
+                                 or after.startswith(")") and CAPITALISED_BEFORE.search(said))
+                if in_name:
+                    if mark is not None:
+                        errors.append(f"terms once: {name} splits the name {(said[-20:] + label + after[:20]).strip(chr(0))!r}")
+                    continue
+                if mark is not None and (told or explained):
+                    errors.append(f"terms once: {name} marks {label!r} " + ("again after its first use" if told else "where the text explains it"))
+                elif mark is None and not told and not explained:
+                    context = (said[-30:] + label + after[:20]).replace(chr(0), "")
+                    errors.append(f"terms once: {name} leaves the first use of {label!r} unmarked: {context!r}")
+                if not told:
+                    uses.append((label, folds))
     return errors
+
+
+NAME_FIELDS = {"name", "name_en", "short_name", "publisher", "named_as"}
+
+
+def recorded_names(data: dict) -> set[str]:
+    """Every name the records give a body, institute, partner, ministry or publisher that holds a glossary term and more, split at
+    semicolons and spaced slashes, with its bracketed parts apart ("Ministry of Science and ICT (via Korea Policy Briefing)"). A
+    part in lower case is a remark ("research by CSIRO") and one that opens with a whole term and goes on a list ("NIST, NSA and CISA")."""
+    glossary = data["dataset"].get("glossary") or {}
+    names: set[str] = set()
+
+    def collect(value, field=None):
+        if isinstance(value, dict):
+            for key, part in value.items():
+                collect(part, key)
+        elif isinstance(value, list):
+            for part in value:
+                collect(part, field)
+        elif isinstance(value, str) and field in NAME_FIELDS:
+            names.update(part.strip() for part in re.split(r"[;()]| / ", value))
+
+    for records in ("jurisdictions", "institutes", "sources"):
+        collect(data.get(records) or [])
+    term = re.compile(r"(?<![A-Za-z0-9-])(?:" + "|".join(map(re.escape, glossary)) + r")(?![A-Za-z0-9-])")
+    return {name for name in names if glossary and name[:1].isupper() and term.search(name) and not term.fullmatch(re.split(", | and ", name)[0])}
+
+
+def name_pattern(names: set[str]) -> re.Pattern | None:
+    spelt = (re.escape(name).replace(r"\ ", r"[ \xa0]") for name in sorted(names, key=len, reverse=True))
+    return re.compile(r"(?<![A-Z\d])(?:" + "|".join(spelt) + r")(?![a-z\d])") if names else None  # inline elements may meet without a space
+
+
+def names_kept_whole(soup, data: dict) -> list[str]:
+    """Tooltip cues: no mark falls inside a recorded name; one around the whole name is fine. Read from the records, not from
+    terms_marked_once's rules, which the page script shares and so cannot vouch for."""
+    name = name_pattern(recorded_names(data))
+    if name is None:
+        return []
+    errors, read = [], set()
+    for mark in soup.select("abbr.g"):
+        block = next((parent for parent in mark.parents if parent.name not in INLINE_TEXT), None)
+        if block is None or id(block) in read:
+            continue
+        read.add(id(block))
+        text, marks = "", []
+        for node in block.descendants:
+            if isinstance(node, Tag):
+                if node.name == "abbr" and "g" in node.get("class", []):
+                    marks.append((len(text), len(text) + len(node.get_text())))
+                elif node.name not in INLINE_TEXT:
+                    text += "\0"
+            elif type(node) is NavigableString:
+                text += str(node)
+        errors += [f"terms once: a mark splits the recorded name {found[0]!r}" for found in name.finditer(text) for start, end in marks
+                   if found.start() <= start and end <= found.end() and (start, end) != found.span()]
+    return errors
+
+
+def check_terms_once(html, data: dict) -> list[str]:
+    """Principle Tooltip cues, on the saved page."""
+    soup = html if isinstance(html, BeautifulSoup) else BeautifulSoup(html, "html.parser")
+    return terms_marked_once(soup, data, TERM_SCOPES) + names_kept_whole(soup, data)
 
 
 TEXT_CONTRAST = 4.5  # WCAG 1.4.3 AA: body and meta text
@@ -9787,15 +9863,24 @@ def check_status_notes(html: str, data: dict) -> list[str]:
 SINCE_STATUSES = {"exploring", "planned"}  # a status still under way reads "since" its date (owner, 14 Dec 2026)
 
 
+STATUS_HEAD = "the status line under the h1"
+
+
 def status_line_fault(line, record: dict, definitions: dict, where: str, *, dated: bool = True) -> str | None:
     """A status shown as a value: its word is a defined term whose tip is that status's definition, and its date
     follows as "since <date>" for Exploring and Planned and alone for Proposed and Established."""
     status, label = record["status"], STATUS_LABELS[record["status"]]
-    word = line.select_one("abbr.g.status-word") if line is not None else None
+    if status == "established":  # its everyday meaning: no tooltip; a state page's head links it to its definition (owner, 18 Dec 2026)
+        word = line.select_one(".status-word") if line is not None else None
+        linked = word is not None and word.name == "a" and word.get("href", "").endswith("#status-def-established")
+        if word is None or word.get_text() != label or tip_of(word) or (linked is not (where == STATUS_HEAD)):
+            return f"{where} must give {label!r} without a tooltip" + (", linked to its definition" if where == STATUS_HEAD else "")
+    else:
+        word = line.select_one("abbr.g.status-word") if line is not None else None
     # The definition is the word's own description, or the entry of the page's Status definitions list it names.
     home = line.find_parent("html").find(id=word["aria-describedby"]) if word is not None and word.get("aria-describedby") and line.find_parent("html") else None
     described = word.get("aria-description") or (home.get_text() if home is not None else None) if word is not None else None
-    if word is None or " ".join(word.get_text().split()) != label or described != definitions.get(status):
+    if status != "established" and (word is None or " ".join(word.get_text().split()) != label or described != definitions.get(status)):
         return f"{where} must give the status word {label!r} as a defined term with its status definition"
     since = record.get("status_since") if dated and status != "none_identified" else None
     opening = label + (f" {'since ' if status in SINCE_STATUSES else ''}{expected_date(since)}" if since else "")
@@ -16485,6 +16570,8 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
             key, value = (" ".join(row.select_one(f":scope > .{part}").get_text().split()) for part in "kv")
             if key and value.lower().startswith(key.lower() + " "):
                 problem(f"the {key} row's value opens with its label again: {value[:60]!r}")
+        for fault in terms_marked_once(soup, data, STATE_TERM_SCOPES) + names_kept_whole(soup, data)[:5]:
+            problem(fault)
         for fault in key_gap_faults(soup, index.select_one(f'article.card[data-j="{record["id"]}"]')):
             problem(fault)
         if fault := status_note_fault(soup.select_one("header .state-head"), record, "the page's head"):
@@ -16545,7 +16632,7 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
             lines = soup.select("header .state-head > .state-status")
             if len(lines) != 1 or not lines[0].get_text(strip=True).startswith(label):
                 problem(f"expected one status line under the h1 that opens with {label!r}")
-            elif fault := status_line_fault(lines[0], record, data["dataset"]["status_definitions"], "the status line under the h1"):
+            elif fault := status_line_fault(lines[0], record, data["dataset"]["status_definitions"], STATUS_HEAD):
                 problem(fault)
         # One form per pattern (owner, 15 Dec 2026, "consistency generally"): a fold's label comes from STATE_FOLD_LABELS, and a
         # date shows exactly the precision its datetime gives, which is its source's.

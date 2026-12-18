@@ -32,7 +32,7 @@ def built_state(tmp_path):
         target.write_text("fixture", encoding="utf-8")
     headings = "".join(f'<h2 id="{anchor}">Section</h2>' for anchor in SECTIONS)
     (tmp_path / "index.html").write_text(
-        f'<body><header>{SAVED_WORDMARK}</header>{headings}<article id="c-gb"></article><footer>{SAVED_WORDMARK}</footer></body>', encoding="utf-8")
+        f'<body><header>{SAVED_WORDMARK}</header>{headings}<article id="c-gb"></article><span id="status-def-established"></span><footer>{SAVED_WORDMARK}</footer></body>', encoding="utf-8")
     address = agent_files.PUBLIC_URL + name
     listed = check_page.state_pages_listed()  # the fixture is a site as the build makes it under the flag as committed
     (tmp_path / "sitemap.xml").write_text(
@@ -61,7 +61,7 @@ def built_state(tmp_path):
       <link rel="stylesheet" href="{relative("assets/style.css")}?v=123#style">
       </head><body><header><div class="topbar">{SAVED_WORDMARK}</div><a class="navtitle" href="{back}">Back to the tracker</a>
       <h1 id="state-name">United Kingdom<span class="vh">: Established</span><i class="sw st-established"><svg><circle class="status-fill"></circle></svg></i></h1>
-      <div class="state-head" id="c-gb"><p class="state-status"><abbr class="g status-word" tabindex="0" aria-description="Created.">Established</abbr> 2 Nov 2023</p><div class="state-key"><div class="row">Institute</div></div></div></header>
+      <div class="state-head" id="c-gb"><p class="state-status"><a class="status-word" href="{relative("index.html")}#status-def-established">Established</a> 2 Nov 2023</p><div class="state-key"><div class="row">Institute</div></div></div></header>
       <main><div class="measure"><section class="state-section" id="record"><h2>Record</h2><article class="card"><a href="#c-gb">Record</a></article></section>
       <section class="state-section" id="sources"><h2>Sources</h2><div class="state-sources"><div class="how" id="how"><p>How we checked</p><p class="running-text">Last full check: by 16 Oct 2026.</p></div></div></section>
       <section class="state-section" id="cite-section"><h2>Cite</h2><p class="cite running-text" id="cite">Citation. <a href="https://doi.org/10.5281/zenodo.123456"><span class="ext-tail">DOI</span></a></p>
@@ -156,15 +156,21 @@ def test_the_status_line_defines_its_word_and_says_since_where_the_status_is_und
     line = str(page.select_one(".state-status"))
 
     def fault(html, **changes):
-        return check_page.status_line_fault(check_page.BeautifulSoup(html, "html.parser").p, {**record, **changes}, definitions, "the line")
+        return check_page.status_line_fault(check_page.BeautifulSoup(html, "html.parser").p, {**record, **changes}, definitions, where)
 
+    where = check_page.STATUS_HEAD
     assert fault(line) is None
-    assert "defined term" in fault(line.replace(' aria-description="Created."', ""))
-    assert "defined term" in fault('<p class="state-status">Established 2 Nov 2023</p>')
-    exploring = line.replace("Created.", "Studied.").replace("Established", "Exploring")
+    assert "linked to its definition" in fault('<p class="state-status">Established 2 Nov 2023</p>')
+    assert "without a tooltip" in fault(line.replace('<a ', '<a aria-description="Created." '))
+    where = "the line"  # on the tracker's own page the word is plain: the definitions are there
+    assert "without a tooltip" in fault(line)
+    line = line.replace(line[line.index("<a "):line.index(">Established")], '<span class="status-word"').replace("</a>", "</span>")
+    assert fault(line) is None
+    exploring = line.replace('<span class="status-word"', '<abbr class="g status-word" aria-description="Studied."').replace("</span>", "</abbr>").replace("Established", "Exploring")
+    assert "defined term" in fault(exploring.replace(' aria-description="Studied."', ""), status="exploring")
     assert fault(exploring, status="exploring") == "the line must open with 'Exploring since 2 Nov 2023'"
     assert fault(exploring.replace("</abbr> ", "</abbr> since "), status="exploring") is None
-    assert fault(line.replace("</abbr> ", "</abbr> since ")) == "the line must open with 'Established 2 Nov 2023'"
+    assert fault(line.replace("</span> ", "</span> since ")) == "the line must open with 'Established 2 Nov 2023'"
     undated = {k: v for k, v in record.items() if k != "status_since"}
     assert check_page.status_line_fault(check_page.BeautifulSoup(line, "html.parser").p, undated, definitions, "the line") == "the line must open with 'Established'"
 
