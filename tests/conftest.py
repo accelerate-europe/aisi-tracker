@@ -201,7 +201,7 @@ def dataset(build_env):
                        "confidence": "high", "source_ids": ["gb-source"]}],
             "people": [{"id": "test-lead", "name": "Synthetic lead", "role": "Director", "title_status": "published", "since": "2024-02", "source_ids": ["gb-source"]}],
             "names": [{"id": "test-old-name", "name": "Synthetic predecessor", "event": "plan", "from": "2023", "source_ids": ["gb-source"]}, {"id": "test-name", "name": "Synthetic institute", "event": "act", "from": "2024", "source_ids": ["gb-source"]}],
-            "outputs": [{"lineage": "evaluation-report", "attribution": "institutional_author", "qualifies_as": "published_work", "qualification_note": "Synthetic evaluation result credited to the institute.", "date": "2024-10", "type": "report", "title": "Synthetic evaluation report", "source_ids": ["gb-source"]}],
+            "outputs": [{"lineage": "evaluation-report", "attribution": "institutional_author", "qualifies_as": "published_work", "qualification_note": "Synthetic evaluation result credited to the institute.", "date": "2024-10", "type": "report", "title": "Synthetic evaluation report", "functions": [], "functions_note": "Synthetic: judged to show no function.", "source_ids": ["gb-source"]}],
             "agreements": [{"id": "test-agreement", "participation": "institute_party", "domestic_interagency": False, "counterparty": "Synthetic developer", "counterparty_type": "developer", "date": "2024-09", "state": "signed", "news": "The institute signs an agreement with a developer.", "source_ids": ["gb-source"]}],
             "testing_capacity": {"state": "not_published", "searches": [FLAG_SEARCH]},
             "model_access": {"searches": [FLAG_SEARCH], "value": "none_found"},

@@ -199,14 +199,22 @@ def test_validation_rejects_unknown_and_retired_output_codes(fragment, code):
 
 
 @pytest.mark.parametrize("judgement, valid", [
-    ({}, True), ({"functions": ["research"]}, True), ({"functions": [], "functions_note": "Not function evidence: a plan."}, True),
-    ({"functions": []}, False), ({"functions": ["research"], "functions_note": "A reason."}, False), ({"functions_note": "A reason."}, False),
+    ({"functions": ["research"]}, True), ({"functions": [], "functions_note": "Not function evidence: a plan."}, True),
+    ({"functions": []}, False), ({"functions": ["research"], "functions_note": "A reason."}, False), 
 ])
 def test_an_output_that_shows_no_function_gives_the_reason(fragment, judgement, valid):
     institute, = fragment["institutes"]
     institute["outputs"] = [output(**judgement)]
     errors = [e for e in claim_checks.check_claims(materialise_references(fragment)) if "functions_note" in e]
     assert errors == ([] if valid else ["test output research-report: functions_note gives the reason exactly when functions is empty"])
+
+
+@pytest.mark.parametrize("judgement", [{}, {"functions_note": "A reason."}])
+def test_every_output_is_judged(fragment, judgement):
+    institute, = fragment["institutes"]
+    institute["outputs"] = [output(**judgement)]
+    error, = claim_checks.check_claims(materialise_references(fragment))
+    assert error.startswith("test output research-report: not judged against the function tests")
 
 
 @pytest.mark.parametrize("published, expected", [
@@ -256,6 +264,7 @@ def test_provisional_path_and_published_judgement(dataset):
     assert claim_checks.schema_node("institutes[].outputs[].functions")
     institute, = dataset["institutes"]
     institute["outputs"][0]["functions"] = ["research"]
+    del institute["outputs"][0]["functions_note"]
     dataset["dataset"]["vocabularies"]["function"] = copy.deepcopy(VOCABULARY)
     assert claim_checks.check_claims(dataset) == []
     published = build.export_dataset(dataset)

@@ -2187,7 +2187,7 @@
                   "items": {
                     "type": "string"
                   },
-                  "description": "Authored: the functions this output shows, judged on its bound text against the function tests (docs/design/claims-1.1.md section 2). Absent means not yet judged; the gap report then uses its type. An empty list means it shows none, with the reason in functions_note."
+                  "description": "Authored: the functions this output shows, judged on its bound text against the function tests (docs/design/claims-1.1.md section 2). Validation refuses an output without it. An empty list means it shows none, with the reason in functions_note."
                 },
                 "functions_note": {
                   "type": "string",

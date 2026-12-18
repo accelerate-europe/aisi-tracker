@@ -93,6 +93,7 @@ The whole dataset is audited once a week, on its own schedule and not tied to a 
 
 - Quotation verification of all sources (`uv run --locked scripts/verify_excerpts.py --all-excerpts --all-sources`) and a refresh of the private copies ([source snapshots](source-snapshots.md)).
 - Stale full-check dates (`check.last_checked`) and the recorded evidence limits.
+- The function gap report (`uv run --locked scripts/function_gaps.py`): read each line, since a gap can be the right result. It never blocks a build.
 - The blind sample below.
 - Fresh-eyes audit: auditors never see recent diffs; each takes two or three records sampled by risk (changed institutes, high-visibility records, random controls), checks the bound quotations against the private copies, searches for anything new since the last check and reads the rendered card, table row and API file in the site CI built for the `next` commit the audit covers (`uv run --locked scripts/ci_run.py site <sha> --out <folder>`).
 
