@@ -71,6 +71,7 @@ def test_unreviewed_type_fallback(fragment, kind, expected):
     assert report["counts"] == {
         "credited_outputs": 1, "reviewed": 0, "unreviewed": 1,
         "shown_without_entry": len(expected), "entry_not_shown": 0, "agreement_without_entry": 0,
+        "entry_later_than_work": 0,
     }
     assert all(detail["review"] == "unreviewed" for row in report["shown_without_entry"] for detail in row["outputs"])
 
@@ -195,6 +196,47 @@ def test_validation_rejects_unknown_and_retired_output_codes(fragment, code):
     assert claim_checks.check_claims(materialise_references(fragment)) == [
         f"test output research-report: functions lists '{code}', which is not a current function code"
     ]
+
+
+@pytest.mark.parametrize("judgement, valid", [
+    ({}, True), ({"functions": ["research"]}, True), ({"functions": [], "functions_note": "Not function evidence: a plan."}, True),
+    ({"functions": []}, False), ({"functions": ["research"], "functions_note": "A reason."}, False), ({"functions_note": "A reason."}, False),
+])
+def test_an_output_that_shows_no_function_gives_the_reason(fragment, judgement, valid):
+    institute, = fragment["institutes"]
+    institute["outputs"] = [output(**judgement)]
+    errors = [e for e in claim_checks.check_claims(materialise_references(fragment)) if "functions_note" in e]
+    assert errors == ([] if valid else ["test output research-report: functions_note gives the reason exactly when functions is empty"])
+
+
+@pytest.mark.parametrize("published, expected", [
+    ("2024-02", None), ("2024-02-20", None), ("2024-01-05", None),  # no later than the credited work, at shared precision
+    ("2024-03", {"work": "2024-02", "entry": "2024-03"}), (None, {"work": "2024-02", "entry": None}),
+])
+def test_work_older_than_the_first_dated_entry_is_reported(fragment, published, expected):
+    institute, = fragment["institutes"]
+    institute["outputs"] = [output(functions=["research"])]
+    if published:
+        fragment["sources"][0]["published"] = published
+    report = gaps.function_gaps(fragment)
+    assert report["entry_later_than_work"] == ([{"institute_id": "test", "code": "research", **expected}] if expected else [])
+    # The report names a cell exactly when the published row shows no start date.
+    rows = claim_checks.function_rows(institute, fragment["dataset"]["vocabularies"], {CLAIM: {"published": published}})
+    assert (next(row for row in rows if row["code"] == "research")["since"] is None) is bool(expected)
+
+
+def test_a_year_only_work_does_not_hide_an_older_dated_one(fragment):
+    institute, = fragment["institutes"]
+    works = [output(functions=["research"]), output(functions=["research"])]
+    for work, day in zip(works, ("2024", "2024-02"), strict=True):
+        work["date"] = work["credit"]["date"] = day
+    works[1]["lineage"] = "second-report"
+    institute["outputs"] = works
+    fragment["sources"][0]["published"] = "2024-03"
+    assert gaps.function_gaps(fragment)["entry_later_than_work"] == [
+        {"institute_id": "test", "code": "research", "work": "2024-02", "entry": "2024-03"}]
+    rows = claim_checks.function_rows(institute, fragment["dataset"]["vocabularies"], {CLAIM: {"published": "2024-03"}})
+    assert next(row for row in rows if row["code"] == "research")["since"] is None
 
 
 @pytest.mark.parametrize("judgement, valid", [({}, True), ({"functions": []}, True), ({"functions": ["research"]}, True),

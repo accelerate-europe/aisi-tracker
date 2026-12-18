@@ -8,11 +8,11 @@ import json
 from pathlib import Path
 
 if __package__:
-    from .claim_checks import OUTPUT_FUNCTIONS
+    from .claim_checks import OUTPUT_FUNCTIONS, earlier, held_work_dates
     from .published import publish
     from .references import support_pointer
 else:
-    from claim_checks import OUTPUT_FUNCTIONS
+    from claim_checks import OUTPUT_FUNCTIONS, earlier, held_work_dates
     from published import publish
     from references import support_pointer
 
@@ -51,6 +51,8 @@ def function_gaps(published_or_authored_data: dict) -> dict:
     shown_without_entry = []
     entry_not_shown = []
     agreement_without_entry = []
+    entry_later_than_work = []
+    published = {source["id"]: source.get("published") for source in data.get("sources", [])}
     counts = {"credited_outputs": 0, "reviewed": 0, "unreviewed": 0}
     for institute in sorted(data.get("institutes", []), key=lambda i: i["id"]):
         outputs = sorted(
@@ -85,12 +87,15 @@ def function_gaps(published_or_authored_data: dict) -> dict:
                 "agreements": [{"id": a["id"], "date": a.get("date", "undated"), "counterparty": a["counterparty"]} for a in signed],
             })
 
+        entry_dates: dict[str, list[str]] = {}
         for claim in live:
             pointer = support_pointer(data, ["institutes", {"id": institute["id"]}, "claims", {"id": claim["id"]}, "text"])
             sources = bindings.get(pointer, set())
             if len(sources) != 1:
                 continue  # Missing or ambiguous text bindings are handled by validation.
             source_id = next(iter(sources))
+            if published[source_id]:
+                entry_dates.setdefault(claim["code"], []).append(published[source_id])
             # A source such as a briefing note may back several outputs: flag only when every output it backs
             # has been judged and none shows the entry's function.
             citing = [output for output in outputs if source_id in output["source_ids"]]
@@ -102,10 +107,20 @@ def function_gaps(published_or_authored_data: dict) -> dict:
                     "institute_id": institute["id"], "code": claim["code"], "claim_id": claim["id"],
                     "source_id": source_id, "outputs": disagreeing,
                 })
+        # The same comparison withholds `since` (claim_checks.function_rows): the cell then shows no start date.
+        for code, days in sorted(held_work_dates(institute).items()):
+            if code not in live_codes:
+                continue
+            entry = min(entry_dates.get(code, []), key=lambda day: day.ljust(10), default=None)
+            older = [day for day in days if entry is None or earlier(day, entry)]
+            if older:
+                entry_later_than_work.append({
+                    "institute_id": institute["id"], "code": code, "work": min(older, key=lambda day: day.ljust(10)), "entry": entry,
+                })
     counts.update(shown_without_entry=len(shown_without_entry), entry_not_shown=len(entry_not_shown),
-                  agreement_without_entry=len(agreement_without_entry))
+                  agreement_without_entry=len(agreement_without_entry), entry_later_than_work=len(entry_later_than_work))
     return {"counts": counts, "shown_without_entry": shown_without_entry, "entry_not_shown": entry_not_shown,
-            "agreement_without_entry": agreement_without_entry}
+            "agreement_without_entry": agreement_without_entry, "entry_later_than_work": entry_later_than_work}
 
 
 def report_lines(report: dict) -> list[str]:
@@ -120,6 +135,7 @@ def report_lines(report: dict) -> list[str]:
         f"function gaps: {counts['credited_outputs']} credited outputs; {counts['reviewed']} reviewed, "
         f"{counts['unreviewed']} unreviewed; {counts['shown_without_entry']} shown without an entry; "
         f"{counts['entry_not_shown']} entries not shown by their output; "
+        f"{counts['entry_later_than_work']} functions with work older than their first entry; "
         f"{counts['agreement_without_entry']} institutes with a signed agreement but no cooperation entry"
     ]
     for direction, description in (
@@ -130,6 +146,9 @@ def report_lines(report: dict) -> list[str]:
             entry = f" (claim {row['claim_id']}, source {row['source_id']})" if "claim_id" in row else ""
             outputs = "; ".join(f"{o['date']} {o['title']} ({o['review']})" for o in row["outputs"])
             lines.append(f"function gaps: {row['institute_id']} {row['code']}: {description}{entry}; {outputs}")
+    for row in report["entry_later_than_work"]:
+        lines.append(f"function gaps: {row['institute_id']} {row['code']}: work of {row['work']} is older than the first dated entry "
+                     f"({row['entry'] or 'none is dated'}), so no start date is shown")
     for row in report["agreement_without_entry"]:
         agreements = "; ".join(f"{a['date']} {a['counterparty']} ({a['id']})" for a in row["agreements"])
         lines.append(f"function gaps: {row['institute_id']} {row['code']}: signed agreement without an activity entry; {agreements}")

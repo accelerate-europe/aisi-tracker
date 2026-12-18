@@ -392,6 +392,8 @@ def check_claims(d: dict) -> list[str]:
                             errors.append(
                                 f"{record['id']} output {output['lineage']}: functions lists {code!r}, which is not a current function code"
                             )
+                    if ("functions_note" in output) != (output.get("functions") == []):
+                        errors.append(f"{record['id']} output {output['lineage']}: functions_note gives the reason exactly when functions is empty")
             errors += check_coverage(record, vocabularies, {i["id"]: i for i in d["institutes"]})
             errors += check_coverage_links(record, f"/{collection}/{n}", binding)
             closest = record.get("closest_body", {}) if collection == "jurisdictions" else {}

@@ -2187,7 +2187,13 @@
                   "items": {
                     "type": "string"
                   },
-                  "description": "Authored: the functions this output shows, judged on its bound text against the function tests (docs/design/claims-1.1.md section 2). Absent means not yet judged; the gap report then uses its type."
+                  "description": "Authored: the functions this output shows, judged on its bound text against the function tests (docs/design/claims-1.1.md section 2). Absent means not yet judged; the gap report then uses its type. An empty list means it shows none, with the reason in functions_note."
+                },
+                "functions_note": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S",
+                  "description": "Authored: why this output shows no function, given exactly when functions is empty."
                 },
                 "source_ids": {
                   "$ref": "#/$defs/source_ids_required"

@@ -585,6 +585,7 @@
     "provisional": [
       "institutes[].functions",
       "institutes[].outputs[].functions",
+      "institutes[].outputs[].functions_note",
       "jurisdictions[].function_coverage",
       "jurisdictions[].timeline[].by",
       "jurisdictions[].next_step",
@@ -34231,7 +34232,9 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2023-09-07"
-          }
+          },
+          "functions": [],
+          "functions_note": "Not function evidence: it reports recruitment, partnerships and plans, not completed work."
         },
         {
           "title": "AI Safety Institute approach to evaluations",
@@ -34248,7 +34251,10 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2024-02-09"
-          }
+          },
+          "functions": [
+            "model_testing"
+          ]
         },
         {
           "date": "2024-04-21",
@@ -34266,7 +34272,10 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2024-05-10"
-          }
+          },
+          "functions": [
+            "evaluation_methods"
+          ]
         },
         {
           "title": "International AI Safety Report 2025",
@@ -34325,7 +34334,10 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2024-09-23"
-          }
+          },
+          "functions": [
+            "evaluation_methods"
+          ]
         },
         {
           "title": "Early lessons from evaluating frontier AI systems",
@@ -34342,7 +34354,12 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2024-10-24"
-          }
+          },
+          "functions": [
+            "model_testing",
+            "evaluation_methods",
+            "international_cooperation"
+          ]
         },
         {
           "date": "2024-11-12",
@@ -34360,7 +34377,10 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2024-11-12"
-          }
+          },
+          "functions": [
+            "standards_guidance"
+          ]
         },
         {
           "date": "2024-11-13",
@@ -34378,7 +34398,10 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2024-11-13"
-          }
+          },
+          "functions": [
+            "evaluation_methods"
+          ]
         },
         {
           "date": "2024-11-19",
@@ -34418,7 +34441,11 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2024-11-20"
-          }
+          },
+          "functions": [
+            "model_testing",
+            "international_cooperation"
+          ]
         },
         {
           "title": "Long-Form Tasks: A Methodology for Evaluating Scientific Assistants",
@@ -34435,7 +34462,10 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2024-12-03"
-          }
+          },
+          "functions": [
+            "evaluation_methods"
+          ]
         },
         {
           "date": "2024-12-18",
@@ -34454,7 +34484,11 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2024-12-18"
-          }
+          },
+          "functions": [
+            "model_testing",
+            "international_cooperation"
+          ]
         },
         {
           "date": "2025-02-04",
@@ -34472,7 +34506,10 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2025-02-04"
-          }
+          },
+          "functions": [
+            "standards_guidance"
+          ]
         },
         {
           "title": "Improving Methodologies for LLM Evaluations Across Global Languages",
@@ -34495,7 +34532,11 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2025-06-26"
-          }
+          },
+          "functions": [
+            "model_testing",
+            "international_cooperation"
+          ]
         },
         {
           "date": "2025-02-10",
@@ -34513,7 +34554,10 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2025-02-10"
-          }
+          },
+          "functions": [
+            "standards_guidance"
+          ]
         },
         {
           "date": "2025-04-07",
@@ -34531,7 +34575,10 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2025-04-11"
-          }
+          },
+          "functions": [
+            "evaluation_methods"
+          ]
         },
         {
           "date": "2025-04-22",
@@ -34549,7 +34596,11 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2025-04-22"
-          }
+          },
+          "functions": [
+            "model_testing",
+            "evaluation_methods"
+          ]
         },
         {
           "date": "2025-05-06",
@@ -34567,7 +34618,11 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2025-05-06"
-          }
+          },
+          "functions": [
+            "model_testing",
+            "evaluation_methods"
+          ]
         },
         {
           "date": "2025-05-08",
@@ -34587,7 +34642,10 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2025-05-08"
-          }
+          },
+          "functions": [
+            "evaluation_methods"
+          ]
         },
         {
           "date": "2025-05-23",
@@ -34605,7 +34663,10 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2025-05-29"
-          }
+          },
+          "functions": [
+            "standards_guidance"
+          ]
         },
         {
           "date": "2025-06-26",
@@ -34623,7 +34684,10 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2025-06-26"
-          }
+          },
+          "functions": [
+            "evaluation_methods"
+          ]
         },
         {
           "date": "2025-07-04",
@@ -34641,7 +34705,10 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2025-07-09"
-          }
+          },
+          "functions": [
+            "evaluation_methods"
+          ]
         },
         {
           "date": "2025-07-16",
@@ -34659,7 +34726,10 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2025-07-16"
-          }
+          },
+          "functions": [
+            "evaluation_methods"
+          ]
         },
         {
           "date": "2025-07-17",
@@ -34678,7 +34748,12 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2025-07-17"
-          }
+          },
+          "functions": [
+            "model_testing",
+            "evaluation_methods",
+            "international_cooperation"
+          ]
         },
         {
           "date": "2025-07-18",
@@ -34696,7 +34771,10 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2025-12-04"
-          }
+          },
+          "functions": [
+            "model_testing"
+          ]
         },
         {
           "date": "2025-08-07",
@@ -34714,7 +34792,10 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2025-08-07"
-          }
+          },
+          "functions": [
+            "evaluation_methods"
+          ]
         },
         {
           "date": "2025-09-05",
@@ -34732,7 +34813,10 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2025-09-30"
-          }
+          },
+          "functions": [
+            "research"
+          ]
         },
         {
           "date": "2025-10-08",
@@ -34750,7 +34834,10 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2025-10-09"
-          }
+          },
+          "functions": [
+            "research"
+          ]
         },
         {
           "date": "2025-10-22",
@@ -34768,7 +34855,10 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2025-10-22"
-          }
+          },
+          "functions": [
+            "evaluation_methods"
+          ]
         },
         {
           "date": "2025-10-23",
@@ -34786,7 +34876,10 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2025-10-23"
-          }
+          },
+          "functions": [
+            "foresight"
+          ]
         },
         {
           "date": "2025-11-26",
@@ -34804,7 +34897,11 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2025-11-26"
-          }
+          },
+          "functions": [
+            "model_testing",
+            "evaluation_methods"
+          ]
         },
         {
           "date": "2025-12-08",
@@ -34822,7 +34919,10 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2025-12-09"
-          }
+          },
+          "functions": [
+            "evaluation_methods"
+          ]
         },
         {
           "date": "2025-12-15",
@@ -34840,7 +34940,10 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2025-12-16"
-          }
+          },
+          "functions": [
+            "evaluation_methods"
+          ]
         },
         {
           "date": "2025-12-18",
@@ -34858,7 +34961,11 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2025-12-18"
-          }
+          },
+          "functions": [
+            "model_testing",
+            "risk_monitoring"
+          ]
         },
         {
           "date": "2026-02-03",
@@ -34875,7 +34982,10 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2026-02-03"
-          }
+          },
+          "functions": [
+            "risk_monitoring"
+          ]
         },
         {
           "date": "2026-02-16",
@@ -34893,7 +35003,11 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2026-02-17"
-          }
+          },
+          "functions": [
+            "model_testing",
+            "evaluation_methods"
+          ]
         },
         {
           "date": "2026-02-25",
@@ -34911,7 +35025,11 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2026-02-26"
-          }
+          },
+          "functions": [
+            "model_testing",
+            "evaluation_methods"
+          ]
         },
         {
           "date": "2026-02-25",
@@ -34929,7 +35047,10 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2026-02-25"
-          }
+          },
+          "functions": [
+            "evaluation_methods"
+          ]
         },
         {
           "date": "2026-02-27",
@@ -34947,7 +35068,10 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2026-04-28"
-          }
+          },
+          "functions": [
+            "model_testing"
+          ]
         },
         {
           "date": "2026-03-01",
@@ -34965,7 +35089,11 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2026-03-23"
-          }
+          },
+          "functions": [
+            "model_testing",
+            "evaluation_methods"
+          ]
         },
         {
           "date": "2026-03-11",
@@ -34983,7 +35111,10 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2026-03-16"
-          }
+          },
+          "functions": [
+            "model_testing"
+          ]
         },
         {
           "date": "2026-03-25",
@@ -35001,7 +35132,10 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2026-03-26"
-          }
+          },
+          "functions": [
+            "research"
+          ]
         },
         {
           "date": "2026-04-22",
@@ -35020,7 +35154,11 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2026-04-24"
-          }
+          },
+          "functions": [
+            "model_testing",
+            "evaluation_methods"
+          ]
         },
         {
           "date": "2026-04-27",
@@ -35038,7 +35176,11 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2026-04-27"
-          }
+          },
+          "functions": [
+            "model_testing",
+            "evaluation_methods"
+          ]
         },
         {
           "date": "2026-05-21",
@@ -35057,7 +35199,11 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2026-05-21"
-          }
+          },
+          "functions": [
+            "standards_guidance",
+            "foresight"
+          ]
         },
         {
           "date": "2026-05-29",
@@ -35075,7 +35221,11 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2026-06-08"
-          }
+          },
+          "functions": [
+            "model_testing",
+            "evaluation_methods"
+          ]
         },
         {
           "title": "AISI Engineering Playbook",
@@ -35092,7 +35242,10 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2026-06-18"
-          }
+          },
+          "functions": [
+            "evaluation_methods"
+          ]
         },
         {
           "date": "2026-07-23",
@@ -35110,7 +35263,10 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2026-07-23"
-          }
+          },
+          "functions": [
+            "international_cooperation"
+          ]
         },
         {
           "date": "2026-07-23",
@@ -35150,7 +35306,10 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2026-08-04"
-          }
+          },
+          "functions": [
+            "model_testing"
+          ]
         },
         {
           "date": "2026-08-27",
@@ -35191,7 +35350,8 @@
             "date": "2026-09-28"
           },
           "functions": [
-            "model_testing"
+            "model_testing",
+            "evaluation_methods"
           ]
         },
         {
@@ -35210,7 +35370,10 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2026-10-07"
-          }
+          },
+          "functions": [
+            "evaluation_methods"
+          ]
         },
         {
           "date": "2026-10-23",
@@ -35228,7 +35391,10 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2026-10-23"
-          }
+          },
+          "functions": [
+            "model_testing"
+          ]
         },
         {
           "date": "2026-02-21",
@@ -35246,7 +35412,10 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2026-08-26"
-          }
+          },
+          "functions": [
+            "model_testing"
+          ]
         },
         {
           "date": "2026-10-19",
@@ -35285,7 +35454,11 @@
           "credit": {
             "institute_id": "gb-aisi",
             "date": "2026-10-26"
-          }
+          },
+          "functions": [
+            "model_testing",
+            "evaluation_methods"
+          ]
         },
         {
           "date": "2026-11-22",
@@ -35305,7 +35478,8 @@
             "date": "2026-11-22"
           },
           "functions": [
-            "model_testing"
+            "model_testing",
+            "evaluation_methods"
           ]
         },
         {
@@ -35326,9 +35500,9 @@
             "date": "2026-11-30"
           },
           "functions": [
-            "policy_advice",
             "model_testing",
-            "foresight"
+            "foresight",
+            "policy_advice"
           ]
         },
         {
@@ -35347,7 +35521,8 @@
             "institute_id": "gb-aisi",
             "date": "2026-11-30"
           },
-          "functions": []
+          "functions": [],
+          "functions_note": "Not function evidence: a background explainer; the test results and estimates it cites come from other work."
         },
         {
           "date": "2026-12-01",
@@ -35367,7 +35542,9 @@
             "date": "2026-12-01"
           },
           "functions": [
-            "model_testing"
+            "model_testing",
+            "evaluation_methods",
+            "risk_monitoring"
           ]
         },
         {
@@ -35388,7 +35565,8 @@
             "date": "2026-12-02"
           },
           "functions": [
-            "model_testing"
+            "model_testing",
+            "risk_monitoring"
           ]
         },
         {
@@ -35469,7 +35647,8 @@
           },
           "functions": [
             "model_testing",
-            "evaluation_methods"
+            "evaluation_methods",
+            "risk_monitoring"
           ]
         },
         {
@@ -36125,6 +36304,17 @@
           ]
         },
         {
+          "id": "claims-2b66e70eb6e54057b73b98dc78895b19",
+          "kind": "function",
+          "code": "standards_guidance",
+          "basis": "activity",
+          "text": "It proposed a template for developers to argue that an AI model cannot cause unacceptable cyber risks.",
+          "source_ids": [
+            "catalogue-gb-77",
+            "fix-output-gb-inability-template"
+          ]
+        },
+        {
           "id": "claims-ab919cf85a8a4e988b93d35f76dcc556",
           "kind": "function",
           "code": "international_cooperation",
@@ -36162,6 +36352,16 @@
           "text": "With the US institute, it conducted a joint pre-deployment evaluation of Anthropic's upgraded Claude 3.5 Sonnet.",
           "source_ids": [
             "r3-gb-claude35-release"
+          ]
+        },
+        {
+          "id": "claims-75650db727354c14a2f960f9966c68d6",
+          "kind": "function",
+          "code": "international_cooperation",
+          "basis": "activity",
+          "text": "A memorandum of understanding signed by the two governments brings it together with the US institute to develop tests for the most advanced AI models.",
+          "source_ids": [
+            "r3-us-uk-mou-release"
           ]
         },
         {
@@ -36275,6 +36475,36 @@
           ]
         },
         {
+          "id": "claims-b0e81945c00a4449b2a0fb04f1402c09",
+          "kind": "function",
+          "code": "risk_monitoring",
+          "basis": "activity",
+          "text": "It published its first Frontier AI Trends Report, which draws on two years of evaluations to show how AI is developing.",
+          "source_ids": [
+            "gb-blog-trends-findings-2025"
+          ]
+        },
+        {
+          "id": "claims-921af6d2ab9947c3b5bc0d2210494c75",
+          "kind": "function",
+          "code": "risk_monitoring",
+          "basis": "activity",
+          "text": "It tracks the underlying capabilities that AI models would need to replicate themselves across the internet.",
+          "source_ids": [
+            "gb-blog-trends-findings-2025"
+          ]
+        },
+        {
+          "id": "claims-8754848b1e7d44aeb2420d4f58af30e6",
+          "kind": "function",
+          "code": "risk_monitoring",
+          "basis": "activity",
+          "text": "It tracks how far the most capable open-weight models trail the leading closed models on offensive cyber tasks.",
+          "source_ids": [
+            "gb-open-weight-cyber-ranges-blog-2026"
+          ]
+        },
+        {
           "id": "claims-58fa4048634e4f0ea30cee90e66f4b9b",
           "kind": "function",
           "code": "evaluation_methods",
@@ -36295,6 +36525,16 @@
           ]
         },
         {
+          "id": "claims-c0cffafa21ab42b0a4a0fd80222f0cae",
+          "kind": "function",
+          "code": "policy_advice",
+          "basis": "mandate",
+          "text": "It says its Trajectories team turns research into judgements that answer decision-relevant questions for UK and international decision-makers.",
+          "source_ids": [
+            "gb-jobad-trajectories-2026"
+          ]
+        },
+        {
           "id": "claims-eb984a0b5e6d4d4a9f21d66ec1c21933",
           "kind": "function",
           "code": "model_testing",
@@ -36312,6 +36552,26 @@
           "text": "It told the Prime Minister that using AI in AI research will highly likely speed up progress substantially in 2027, with significant uncertainty on the size of the effect.",
           "source_ids": [
             "gb-pm-letter-2026"
+          ]
+        },
+        {
+          "id": "claims-a8f1d0f5e01e4b76aff6d04aa6b7a1ad",
+          "kind": "function",
+          "code": "foresight",
+          "basis": "activity",
+          "text": "It published a report on eight limitations of current AI systems and the evidence that would indicate progress towards overcoming them.",
+          "source_ids": [
+            "r13-gb-30-credit-release"
+          ]
+        },
+        {
+          "id": "claims-10a4ba26f90e46cca1ecd8cb98a77f48",
+          "kind": "function",
+          "code": "foresight",
+          "basis": "mandate",
+          "text": "It says its Trajectories team works out how likely different future paths for frontier AI capabilities are.",
+          "source_ids": [
+            "gb-jobad-trajectories-2026"
           ]
         },
         {
@@ -36633,7 +36893,12 @@
           "credit": {
             "institute_id": "fr-inesia",
             "date": "2025-07-17"
-          }
+          },
+          "functions": [
+            "model_testing",
+            "evaluation_methods",
+            "international_cooperation"
+          ]
         },
         {
           "date": "2026-02-12",
@@ -36651,7 +36916,8 @@
             "institute_id": "fr-inesia",
             "date": "2026-02-12"
           },
-          "functions": []
+          "functions": [],
+          "functions_note": "Not function evidence: a roadmap of planned work; the joint tests it looks back on are credited to member bodies by name."
         },
         {
           "title": "What should evaluators prioritise when resources are limited?",
@@ -36740,7 +37006,8 @@
             "date": "2026-12-07"
           },
           "functions": [
-            "model_testing"
+            "model_testing",
+            "evaluation_methods"
           ]
         },
         {
@@ -36762,8 +37029,8 @@
             "date": "2026-12-07"
           },
           "functions": [
-            "evaluation_methods",
-            "model_testing"
+            "model_testing",
+            "evaluation_methods"
           ]
         },
         {
@@ -37077,9 +37344,10 @@
           "kind": "function",
           "code": "model_testing",
           "basis": "activity",
-          "text": "It ran a variation of the network's joint agentic test on a different model from the main exercise.",
+          "text": "With Korea, it ran test variations on temperature, models and the evaluation prompt in the network's joint agentic testing.",
           "source_ids": [
-            "catalogue-agentic-report"
+            "gb-joint-testing",
+            "fix-output-fr-inesia-evaluation-prioritisation-guidance"
           ]
         },
         {
@@ -37107,9 +37375,10 @@
           "kind": "function",
           "code": "evaluation_methods",
           "basis": "activity",
-          "text": "It designed an alternate judge-LLM prompt for the network's joint agentic testing.",
+          "text": "With Kenya, it contributed new tasks and tools to the dataset for the network's joint agentic testing.",
           "source_ids": [
-            "catalogue-agentic-report"
+            "gb-joint-testing",
+            "fix-output-fr-inesia-evaluation-prioritisation-guidance"
           ]
         },
         {
@@ -37120,6 +37389,16 @@
           "text": "It says it is to conduct research to better understand, characterise and control systemic risks and to inform public decision-making.",
           "source_ids": [
             "fr-inesia-roadmap-2026-2027"
+          ]
+        },
+        {
+          "id": "claims-1dc7d63e7f1048b9b8418b3586a0ed1a",
+          "kind": "function",
+          "code": "research",
+          "basis": "activity",
+          "text": "It is researching how language models decide whether to refuse a request, and has published preliminary results.",
+          "source_ids": [
+            "fr-sgdsn-refusal-report-2026"
           ]
         },
         {
@@ -37572,7 +37851,9 @@
             "institute_id": "de-aisi",
             "date": "2026-09-01"
           },
-          "functions": []
+          "functions": [
+            "risk_monitoring"
+          ]
         },
         {
           "title": "Aktuelle KI-Sicherheitsthemen 09/2026",
@@ -37591,7 +37872,9 @@
             "institute_id": "de-aisi",
             "date": "2026-10-13"
           },
-          "functions": []
+          "functions": [
+            "risk_monitoring"
+          ]
         },
         {
           "title": "Aktuelle KI-Sicherheitsthemen 10/2026",
@@ -37610,7 +37893,9 @@
             "institute_id": "de-aisi",
             "date": "2026-11-01"
           },
-          "functions": []
+          "functions": [
+            "risk_monitoring"
+          ]
         },
         {
           "title": "Aktuelle KI-Sicherheitsthemen 11/2026",
@@ -37629,7 +37914,10 @@
             "institute_id": "de-aisi",
             "date": "2026-12-04"
           },
-          "functions": []
+          "functions": [
+            "evaluation_methods",
+            "risk_monitoring"
+          ]
         }
       ],
       "head": {
@@ -37804,6 +38092,26 @@
           "text": "It says its core tasks include international technology monitoring and situation assessment.",
           "source_ids": [
             "de-bsi-aisi"
+          ]
+        },
+        {
+          "id": "claims-59fbd4926bc8424885f49c86d52b4d46",
+          "kind": "function",
+          "code": "risk_monitoring",
+          "basis": "activity",
+          "text": "BSI published issue 08/2026 of its digest of current AI security topics, made as part of setting up the institute.",
+          "source_ids": [
+            "de-bsi-ki-themen-2026-08"
+          ]
+        },
+        {
+          "id": "claims-69691a9f7732451b881f0d27fae20c35",
+          "kind": "function",
+          "code": "risk_monitoring",
+          "basis": "activity",
+          "text": "BSI published issue 11/2026 of its digest of current AI security topics, made as part of setting up the institute.",
+          "source_ids": [
+            "de-bsi-digest-2026-11"
           ]
         },
         {
@@ -38700,7 +39008,8 @@
             "date": "2026-11-16"
           },
           "functions": [
-            "standards_guidance"
+            "standards_guidance",
+            "talent"
           ]
         }
       ],
@@ -39000,6 +39309,16 @@
           "source_ids": [
             "no-ki-anskaffe-guide"
           ]
+        },
+        {
+          "id": "claims-0c521e4f388b4b8d9a111fe659847c59",
+          "kind": "function",
+          "code": "talent",
+          "basis": "activity",
+          "text": "With Digital Norway, it offers a course on AI in public procurement.",
+          "source_ids": [
+            "no-digital-norway-ki-norge-2026"
+          ]
         }
       ]
     },
@@ -39277,7 +39596,8 @@
             "institute_id": "eu-ai-office",
             "date": "2026-10-21"
           },
-          "functions": []
+          "functions": [],
+          "functions_note": "Not function evidence: a workshop report on criteria for external evaluators, addressed to neither developers, providers nor deployers."
         },
         {
           "date": "2026-11-16",
@@ -39637,6 +39957,16 @@
           "text": "It was one of the three network members that ran the agentic evaluations for the cybersecurity strand.",
           "source_ids": [
             "eu-joint-testing-2025"
+          ]
+        },
+        {
+          "id": "claims-07b7ffde6e12441ab089ad46a79b3822",
+          "kind": "function",
+          "code": "international_cooperation",
+          "basis": "activity",
+          "text": "An administrative arrangement with Singapore sets up a framework for cooperation between it and Singapore's AI Safety Institute.",
+          "source_ids": [
+            "r3-sg-eu-aa-domestic"
           ]
         },
         {
@@ -40423,7 +40753,9 @@
           "credit": {
             "institute_id": "us-caissi",
             "date": "2024-05-21"
-          }
+          },
+          "functions": [],
+          "functions_note": "Not function evidence: a strategic vision setting out what the institute intends to do; every activity is stated as a plan or aim, not work done."
         },
         {
           "date": "2024-07",
@@ -40441,7 +40773,10 @@
           "credit": {
             "institute_id": "us-caissi",
             "date": "2024-07"
-          }
+          },
+          "functions": [
+            "standards_guidance"
+          ]
         },
         {
           "date": "2024-11-19",
@@ -40480,7 +40815,11 @@
           "credit": {
             "institute_id": "us-caissi",
             "date": "2024-11-20"
-          }
+          },
+          "functions": [
+            "model_testing",
+            "international_cooperation"
+          ]
         },
         {
           "date": "2024-12-18",
@@ -40498,7 +40837,11 @@
           "credit": {
             "institute_id": "us-caissi",
             "date": "2024-12-18"
-          }
+          },
+          "functions": [
+            "model_testing",
+            "international_cooperation"
+          ]
         },
         {
           "date": "2025-01-17",
@@ -40518,7 +40861,9 @@
             "date": "2025-01-17"
           },
           "functions": [
-            "evaluation_methods"
+            "model_testing",
+            "evaluation_methods",
+            "international_cooperation"
           ]
         },
         {
@@ -40537,7 +40882,10 @@
           "credit": {
             "institute_id": "us-caissi",
             "date": "2025-09-30"
-          }
+          },
+          "functions": [
+            "model_testing"
+          ]
         },
         {
           "date": "2025-12-12",
@@ -40554,7 +40902,10 @@
           "credit": {
             "institute_id": "us-caissi",
             "date": "2025-12-12"
-          }
+          },
+          "functions": [
+            "model_testing"
+          ]
         },
         {
           "date": "2026-01-30",
@@ -40572,7 +40923,10 @@
           "credit": {
             "institute_id": "us-caissi",
             "date": "2026-01-30"
-          }
+          },
+          "functions": [
+            "evaluation_methods"
+          ]
         },
         {
           "date": "2026-02-17",
@@ -40591,7 +40945,10 @@
           "credit": {
             "institute_id": "us-caissi",
             "date": "2026-02-17"
-          }
+          },
+          "functions": [
+            "evaluation_methods"
+          ]
         },
         {
           "date": "2026-03-06",
@@ -40610,7 +40967,10 @@
           "credit": {
             "institute_id": "us-caissi",
             "date": "2026-03-06"
-          }
+          },
+          "functions": [
+            "research"
+          ]
         },
         {
           "date": "2026-05-01",
@@ -40627,7 +40987,10 @@
           "credit": {
             "institute_id": "us-caissi",
             "date": "2026-05-01"
-          }
+          },
+          "functions": [
+            "model_testing"
+          ]
         },
         {
           "date": "2026-07-17",
@@ -40645,7 +41008,10 @@
           "credit": {
             "institute_id": "us-caissi",
             "date": "2026-07-17"
-          }
+          },
+          "functions": [
+            "model_testing"
+          ]
         },
         {
           "date": "2026-07-23",
@@ -40662,7 +41028,11 @@
           "credit": {
             "institute_id": "us-caissi",
             "date": "2026-07-23"
-          }
+          },
+          "functions": [
+            "model_testing",
+            "international_cooperation"
+          ]
         },
         {
           "title": "CAISI’s Assessment of Z.ai’s GLM-5.3 Cyber Capabilities",
@@ -40740,7 +41110,10 @@
           "credit": {
             "institute_id": "us-caissi",
             "date": "2026-02-18"
-          }
+          },
+          "functions": [
+            "evaluation_methods"
+          ]
         },
         {
           "date": "2026-03-23",
@@ -40759,7 +41132,7 @@
             "date": "2026-03-23"
           },
           "functions": [
-            "research"
+            "evaluation_methods"
           ]
         },
         {
@@ -41424,13 +41797,13 @@
           ]
         },
         {
-          "id": "claims-0fc3e30d883649df9179ed50cae86fc3",
+          "id": "claims-1d23d0bf9a3f472abf598ff4cd86c2aa",
           "kind": "function",
           "code": "research",
           "basis": "activity",
-          "text": "It partnered on a research paper using data from a public AI agent red-teaming competition to examine the robustness of leading AI models.",
+          "text": "It published a report on the challenges of monitoring AI systems after deployment, based on practitioner workshops and a literature review.",
           "source_ids": [
-            "us-blog-red-teaming-2026"
+            "r3-nist8004-publication"
           ]
         },
         {
@@ -41461,6 +41834,17 @@
           "text": "With the UK institute, it conducted a joint pre-deployment evaluation of Anthropic's upgraded Claude 3.5 Sonnet.",
           "source_ids": [
             "us-claude35-2024"
+          ]
+        },
+        {
+          "id": "claims-7f5609f27e984c30b292279493afe9e9",
+          "kind": "function",
+          "code": "international_cooperation",
+          "basis": "activity",
+          "text": "Under its former name, it was to work with the UK institute on research, safety evaluations and guidance for AI safety, under a memorandum of understanding signed by the two governments.",
+          "source_ids": [
+            "r3-us-uk-mou-release",
+            "us-senate-fy26"
           ]
         },
         {
@@ -42030,7 +42414,10 @@
           "credit": {
             "institute_id": "ca-caisi",
             "date": "2025-07"
-          }
+          },
+          "functions": [
+            "international_cooperation"
+          ]
         },
         {
           "date": "2025-07-17",
@@ -42049,7 +42436,10 @@
           "credit": {
             "institute_id": "ca-caisi",
             "date": "2025-07-17"
-          }
+          },
+          "functions": [
+            "international_cooperation"
+          ]
         },
         {
           "title": "What information should AI evaluators share?",
@@ -42071,7 +42461,8 @@
             "date": "2026-07-08"
           },
           "functions": [
-            "evaluation_methods"
+            "evaluation_methods",
+            "international_cooperation"
           ]
         },
         {
@@ -42333,6 +42724,16 @@
           "text": "It initiated 13 projects, including on developing benchmarks and evaluations for AI models.",
           "source_ids": [
             "ca-qp-caisi-2025"
+          ]
+        },
+        {
+          "id": "claims-92b9f630c66b4609aec3d278cb05fcae",
+          "kind": "function",
+          "code": "evaluation_methods",
+          "basis": "activity",
+          "text": "It published a post in the network's series on best practices for AI evaluations.",
+          "source_ids": [
+            "fix-output-ca-caisi-evaluation-reporting-guidance"
           ]
         },
         {
@@ -42880,7 +43281,9 @@
           "credit": {
             "institute_id": "jp-aisi",
             "date": "2024-04-30"
-          }
+          },
+          "functions": [],
+          "functions_note": "Not function evidence: a terminology mapping with the US NIST, which is not a network, joint test or agreement and gives developers no guidance of its own."
         },
         {
           "date": "2024-09-18",
@@ -42899,7 +43302,9 @@
           "credit": {
             "institute_id": "jp-aisi",
             "date": "2024-09-18"
-          }
+          },
+          "functions": [],
+          "functions_note": "Not function evidence: a concept mapping between two existing frameworks by others; its sources do not name joint work with NIST."
         },
         {
           "date": "2024-09-18",
@@ -42910,7 +43315,8 @@
             "catalogue-jp-2-1",
             "catalogue-jp-18-3",
             "catalogue-jp-index",
-            "catalogue-jp-23-9"
+            "catalogue-jp-23-9",
+            "jp-evaluation-guide-v100-2024"
           ],
           "lineage": "evaluation-perspectives",
           "attribution": "own_publication",
@@ -42920,7 +43326,11 @@
           "credit": {
             "institute_id": "jp-aisi",
             "date": "2024-09-18"
-          }
+          },
+          "functions": [
+            "evaluation_methods",
+            "standards_guidance"
+          ]
         },
         {
           "date": "2024-09-25",
@@ -42941,7 +43351,11 @@
           "credit": {
             "institute_id": "jp-aisi",
             "date": "2024-09-25"
-          }
+          },
+          "functions": [
+            "evaluation_methods",
+            "standards_guidance"
+          ]
         },
         {
           "date": "2025-02-07",
@@ -42959,7 +43373,9 @@
           "credit": {
             "institute_id": "jp-aisi",
             "date": "2025-02-07"
-          }
+          },
+          "functions": [],
+          "functions_note": "Not function evidence: a discussion paper mapping AI safety activities and terms; it prescribes no activity."
         },
         {
           "date": "2025-02-07",
@@ -42981,7 +43397,10 @@
           "credit": {
             "institute_id": "jp-aisi",
             "date": "2025-02-07"
-          }
+          },
+          "functions": [
+            "standards_guidance"
+          ]
         },
         {
           "date": "2025-02-07",
@@ -43000,7 +43419,13 @@
           "credit": {
             "institute_id": "jp-aisi",
             "date": "2025-02-07"
-          }
+          },
+          "functions": [
+            "policy_advice",
+            "international_cooperation",
+            "convening",
+            "talent"
+          ]
         },
         {
           "date": "2025-02-10",
@@ -43048,7 +43473,10 @@
           "credit": {
             "institute_id": "jp-aisi",
             "date": "2025-03"
-          }
+          },
+          "functions": [
+            "risk_monitoring"
+          ]
         },
         {
           "date": "2025-03-26",
@@ -43067,7 +43495,10 @@
           "credit": {
             "institute_id": "jp-aisi",
             "date": "2025-03-26"
-          }
+          },
+          "functions": [
+            "standards_guidance"
+          ]
         },
         {
           "date": "2025-03-31",
@@ -43089,7 +43520,10 @@
           "credit": {
             "institute_id": "jp-aisi",
             "date": "2025-03-31"
-          }
+          },
+          "functions": [
+            "model_testing"
+          ]
         },
         {
           "date": "2025-06-30",
@@ -43108,7 +43542,10 @@
           "credit": {
             "institute_id": "jp-aisi",
             "date": "2025-06-30"
-          }
+          },
+          "functions": [
+            "convening"
+          ]
         },
         {
           "date": "2025-07-17",
@@ -43128,7 +43565,10 @@
           "credit": {
             "institute_id": "jp-aisi",
             "date": "2025-07-17"
-          }
+          },
+          "functions": [
+            "international_cooperation"
+          ]
         },
         {
           "date": "2025-09-12",
@@ -43146,7 +43586,10 @@
           "credit": {
             "institute_id": "jp-aisi",
             "date": "2025-09-12"
-          }
+          },
+          "functions": [
+            "evaluation_methods"
+          ]
         },
         {
           "date": "2025-10-31",
@@ -43164,7 +43607,10 @@
           "credit": {
             "institute_id": "jp-aisi",
             "date": "2025-10-31"
-          }
+          },
+          "functions": [
+            "research"
+          ]
         },
         {
           "date": "2026-02-05",
@@ -43183,7 +43629,10 @@
           "credit": {
             "institute_id": "jp-aisi",
             "date": "2026-02-05"
-          }
+          },
+          "functions": [
+            "standards_guidance"
+          ]
         },
         {
           "date": "2026-02-05",
@@ -43202,7 +43651,10 @@
           "credit": {
             "institute_id": "jp-aisi",
             "date": "2026-02-05"
-          }
+          },
+          "functions": [
+            "standards_guidance"
+          ]
         },
         {
           "date": "2026-04-02",
@@ -43222,7 +43674,11 @@
           "credit": {
             "institute_id": "jp-aisi",
             "date": "2026-04-02"
-          }
+          },
+          "functions": [
+            "evaluation_methods",
+            "standards_guidance"
+          ]
         },
         {
           "date": "2026-04-15",
@@ -43240,7 +43696,10 @@
           "credit": {
             "institute_id": "jp-aisi",
             "date": "2026-04-15"
-          }
+          },
+          "functions": [
+            "convening"
+          ]
         },
         {
           "date": "2026-04-15",
@@ -43258,7 +43717,10 @@
           "credit": {
             "institute_id": "jp-aisi",
             "date": "2026-04-15"
-          }
+          },
+          "functions": [
+            "convening"
+          ]
         },
         {
           "date": "2026-04-15",
@@ -43276,7 +43738,9 @@
           "credit": {
             "institute_id": "jp-aisi",
             "date": "2026-04-15"
-          }
+          },
+          "functions": [],
+          "functions_note": "Not function evidence: no text we found says what the dataset tests or whom it is for."
         },
         {
           "date": "2026-04-23",
@@ -43294,7 +43758,10 @@
           "credit": {
             "institute_id": "jp-aisi",
             "date": "2026-04-23"
-          }
+          },
+          "functions": [
+            "convening"
+          ]
         },
         {
           "date": "2026-04-28",
@@ -43313,7 +43780,14 @@
           "credit": {
             "institute_id": "jp-aisi",
             "date": "2026-04-28"
-          }
+          },
+          "functions": [
+            "evaluation_methods",
+            "standards_guidance",
+            "international_cooperation",
+            "convening",
+            "talent"
+          ]
         },
         {
           "date": "2026-05-14",
@@ -43332,7 +43806,10 @@
           "credit": {
             "institute_id": "jp-aisi",
             "date": "2026-05-14"
-          }
+          },
+          "functions": [
+            "standards_guidance"
+          ]
         },
         {
           "date": "2026-07-07",
@@ -43351,7 +43828,10 @@
           "credit": {
             "institute_id": "jp-aisi",
             "date": "2026-07-07"
-          }
+          },
+          "functions": [
+            "international_cooperation"
+          ]
         },
         {
           "date": "2026-07-23",
@@ -43369,7 +43849,11 @@
           "credit": {
             "institute_id": "jp-aisi",
             "date": "2026-07-23"
-          }
+          },
+          "functions": [
+            "evaluation_methods",
+            "standards_guidance"
+          ]
         },
         {
           "date": "2026-10-02",
@@ -43387,7 +43871,10 @@
           "credit": {
             "institute_id": "jp-aisi",
             "date": "2026-10-02"
-          }
+          },
+          "functions": [
+            "model_testing"
+          ]
         },
         {
           "date": "2026-10-02",
@@ -43405,7 +43892,10 @@
           "credit": {
             "institute_id": "jp-aisi",
             "date": "2026-10-02"
-          }
+          },
+          "functions": [
+            "model_testing"
+          ]
         },
         {
           "date": "2026-07-08",
@@ -43423,7 +43913,10 @@
           "credit": {
             "institute_id": "jp-aisi",
             "date": "2026-07-08"
-          }
+          },
+          "functions": [
+            "model_testing"
+          ]
         },
         {
           "date": "2026-01-09",
@@ -43442,7 +43935,10 @@
           "credit": {
             "institute_id": "jp-aisi",
             "date": "2026-01-09"
-          }
+          },
+          "functions": [
+            "standards_guidance"
+          ]
         },
         {
           "date": "2026-10-30",
@@ -43461,7 +43957,10 @@
           "credit": {
             "institute_id": "jp-aisi",
             "date": "2026-10-30"
-          }
+          },
+          "functions": [
+            "model_testing"
+          ]
         }
       ],
       "notes": "Historical staffing figures follow the underlying Cabinet Office PDFs. The April comparison table gives 31; the governing-party (LDP) recommendation of 19 December 2025 that the same document reproduces gives 30; their different wording is retained rather than silently reconciled.",
@@ -43693,6 +44192,16 @@
           ]
         },
         {
+          "id": "claims-2a9646db852c43c6b24b17ce1089f242",
+          "kind": "function",
+          "code": "model_testing",
+          "basis": "activity",
+          "text": "It red-teamed an AI system that uses retrieval-augmented generation and documented the results.",
+          "source_ids": [
+            "fix-output-jp-entry-16"
+          ]
+        },
+        {
           "id": "claims-4d8b728d6a0d474c9fcd75fff53ee246",
           "kind": "function",
           "code": "evaluation_methods",
@@ -43700,6 +44209,16 @@
           "text": "It released an AI safety evaluation tool as open-source software.",
           "source_ids": [
             "catalogue-jp-index"
+          ]
+        },
+        {
+          "id": "claims-f2f45565c640463187cc122d812fc406",
+          "kind": "function",
+          "code": "evaluation_methods",
+          "basis": "activity",
+          "text": "It published a guide to the key aspects of AI safety evaluation.",
+          "source_ids": [
+            "jp-evaluation-guide-v100-2024"
           ]
         },
         {
@@ -43743,6 +44262,16 @@
           ]
         },
         {
+          "id": "claims-299a58c2d1c841a78de884eb5b036082",
+          "kind": "function",
+          "code": "standards_guidance",
+          "basis": "activity",
+          "text": "Its guide to evaluation perspectives on AI safety is written mainly for businesses that develop and provide AI systems.",
+          "source_ids": [
+            "jp-evaluation-guide-v100-2024"
+          ]
+        },
+        {
           "id": "claims-32881cb9fdc74d88aecb53e573f972d2",
           "kind": "function",
           "code": "risk_monitoring",
@@ -43773,6 +44302,16 @@
           ]
         },
         {
+          "id": "claims-3993e4cf12694cf0b3f597e615a35a9d",
+          "kind": "function",
+          "code": "international_cooperation",
+          "basis": "activity",
+          "text": "It co-chaired with Singapore the network's session on evaluation methods in multiple languages.",
+          "source_ids": [
+            "catalogue-jp-20-2"
+          ]
+        },
+        {
           "id": "claims-aef25f53ece0411e9ce9098eb3a4e2e9",
           "kind": "function",
           "code": "convening",
@@ -43780,6 +44319,16 @@
           "text": "It led the launch of a discussion framework aimed at building AI safety benchmarks and held its kick-off in October 2025.",
           "source_ids": [
             "catalogue-jp-4-2"
+          ]
+        },
+        {
+          "id": "claims-9089bdbb6ad141d38058756d2452a581",
+          "kind": "function",
+          "code": "convening",
+          "basis": "activity",
+          "text": "It concluded a partnership agreement with five related organisations.",
+          "source_ids": [
+            "catalogue-jp-20-2"
           ]
         },
         {
@@ -44288,7 +44837,11 @@
           "credit": {
             "institute_id": "kr-aisi",
             "date": "2025-07-17"
-          }
+          },
+          "functions": [
+            "model_testing",
+            "international_cooperation"
+          ]
         },
         {
           "date": "2026-01-19",
@@ -44310,6 +44863,7 @@
           },
           "functions": [
             "model_testing",
+            "evaluation_methods",
             "international_cooperation"
           ]
         },
@@ -44330,6 +44884,7 @@
             "date": "2026-12-10"
           },
           "functions": [
+            "risk_monitoring",
             "foresight"
           ]
         },
@@ -44350,6 +44905,7 @@
             "date": "2026-09-03"
           },
           "functions": [
+            "risk_monitoring",
             "foresight"
           ]
         },
@@ -44369,7 +44925,10 @@
           "credit": {
             "institute_id": "kr-aisi",
             "date": "2026-09-18"
-          }
+          },
+          "functions": [
+            "evaluation_methods"
+          ]
         },
         {
           "date": "2026-10-02",
@@ -44669,9 +45228,9 @@
           "kind": "function",
           "code": "model_testing",
           "basis": "activity",
-          "text": "It ran variation tests on temperature and model size to assess their impact on agent behaviour and safety performance.",
+          "text": "With France, it ran test variations on temperature, models and the evaluation prompt in the network's joint agentic testing.",
           "source_ids": [
-            "catalogue-agentic-report"
+            "gb-joint-testing"
           ]
         },
         {
@@ -44725,6 +45284,16 @@
           ]
         },
         {
+          "id": "claims-65dbd8ba0bf34347855b4ad9ef8461f8",
+          "kind": "function",
+          "code": "evaluation_methods",
+          "basis": "activity",
+          "text": "With the Singapore institute, it designed the test scenarios for a joint evaluation of data leakage by AI agents.",
+          "source_ids": [
+            "sg-kr-agent-2026"
+          ]
+        },
+        {
           "id": "claims-a952757998a94133acbf71e1142b757a",
           "kind": "function",
           "code": "risk_monitoring",
@@ -44752,6 +45321,16 @@
           "text": "It published the second report in its AI safety trend analysis series, on human judgment and control in military AI.",
           "source_ids": [
             "kr-trend-26-02-2026"
+          ]
+        },
+        {
+          "id": "claims-4c5609ef398e48db8cfe2ca1e3f6cde9",
+          "kind": "function",
+          "code": "risk_monitoring",
+          "basis": "activity",
+          "text": "It published the fifth issue of its AI Safety Forecast Report.",
+          "source_ids": [
+            "kr-forecast-5-2026"
           ]
         },
         {
@@ -45082,7 +45661,12 @@
           "credit": {
             "institute_id": "sg-aisi",
             "date": "2025-02-10"
-          }
+          },
+          "functions": [
+            "model_testing",
+            "evaluation_methods",
+            "international_cooperation"
+          ]
         },
         {
           "date": "2025-07-17",
@@ -45102,7 +45686,11 @@
           "credit": {
             "institute_id": "sg-aisi",
             "date": "2025-07-17"
-          }
+          },
+          "functions": [
+            "model_testing",
+            "international_cooperation"
+          ]
         },
         {
           "date": "2026-01-19",
@@ -45124,6 +45712,7 @@
           },
           "functions": [
             "model_testing",
+            "evaluation_methods",
             "international_cooperation"
           ]
         },
@@ -45321,6 +45910,16 @@
           ]
         },
         {
+          "id": "claims-73ba137d20424c88bb8e62b3fc6465fb",
+          "kind": "function",
+          "code": "international_cooperation",
+          "basis": "activity",
+          "text": "A memorandum of cooperation with the United Kingdom covers its exchanges with the UK AI Safety Institute on research, standards and safety testing.",
+          "source_ids": [
+            "sg-uk-moc-2024"
+          ]
+        },
+        {
           "id": "claims-32fe24b7dd1d435f85afd58edca8df5f",
           "kind": "function",
           "code": "talent",
@@ -45338,6 +45937,16 @@
           "text": "The Digital Trust Centre is to help focus on outcomes including testing the trustworthiness of AI and developing algorithms to test and evaluate its fairness.",
           "source_ids": [
             "sg-imda-dtc-factsheet-2022"
+          ]
+        },
+        {
+          "id": "claims-a5f82f3382f84427a909e9c9638644d3",
+          "kind": "function",
+          "code": "evaluation_methods",
+          "basis": "activity",
+          "text": "It worked with the network to design the method for the network's joint multilingual testing.",
+          "source_ids": [
+            "fix-output-sg-multilingual-summary"
           ]
         },
         {
@@ -45758,6 +46367,7 @@
             "date": "2026-07-24"
           },
           "functions": [
+            "evaluation_methods",
             "international_cooperation"
           ]
         },
@@ -45777,7 +46387,10 @@
           "credit": {
             "institute_id": "au-aisi",
             "date": "2026-08-10"
-          }
+          },
+          "functions": [
+            "research"
+          ]
         },
         {
           "date": "2026-10-08",
@@ -45795,7 +46408,10 @@
           "credit": {
             "institute_id": "au-aisi",
             "date": "2026-10-08"
-          }
+          },
+          "functions": [
+            "research"
+          ]
         },
         {
           "date": "2026-11-10",
@@ -45814,7 +46430,10 @@
           "credit": {
             "institute_id": "au-aisi",
             "date": "2026-11-10"
-          }
+          },
+          "functions": [
+            "policy_advice"
+          ]
         }
       ],
       "notes": "The department article was published on 8 October 2026 and reports that the AISI commissioned CSIRO.",
@@ -46109,6 +46728,16 @@
           ]
         },
         {
+          "id": "claims-ad89e26b3e8b45e484e684ac02fac0ae",
+          "kind": "function",
+          "code": "research",
+          "basis": "activity",
+          "text": "It commissioned a study of the risks and controls when AI agents interact across organisations, its first publication.",
+          "source_ids": [
+            "au-multiagent-news-2026"
+          ]
+        },
+        {
           "id": "claims-70f38aeb691942b78761ed40359a2074",
           "kind": "function",
           "code": "regulatory_support",
@@ -46166,6 +46795,16 @@
           "text": "Its General Manager, Dr Kate Conroy, told a parliamentary committee that it is providing technical information services to support the digital duty of care legislation as it is being developed.",
           "source_ids": [
             "au-jsc-ai-2026-09-18"
+          ]
+        },
+        {
+          "id": "claims-d51de0dc17434fadba5d3b814762fbd8",
+          "kind": "function",
+          "code": "evaluation_methods",
+          "basis": "activity",
+          "text": "It contributed to the network's best-practice guidance on automated evaluation of large language models.",
+          "source_ids": [
+            "au-best-practice-guidance-2026"
           ]
         }
       ]
@@ -47135,8 +47774,8 @@
             "date": "2025-07-17"
           },
           "functions": [
-            "international_cooperation",
-            "evaluation_methods"
+            "evaluation_methods",
+            "international_cooperation"
           ]
         }
       ],
@@ -47326,9 +47965,9 @@
           "kind": "function",
           "code": "evaluation_methods",
           "basis": "activity",
-          "text": "It constructed a new set of tasks and tools for the network's joint testing exercise on agentic safety.",
+          "text": "With France, it contributed new tasks and tools to the dataset for the network's joint agentic testing.",
           "source_ids": [
-            "catalogue-agentic-report"
+            "gb-joint-testing"
           ]
         },
         {
@@ -47336,9 +47975,9 @@
           "kind": "function",
           "code": "international_cooperation",
           "basis": "activity",
-          "text": "With the UK, the EU AI Office, Australia, Canada and Korea, it contributed to the analysis phase of the project.",
+          "text": "In the network's joint multilingual testing, it reported gaps in the models' language comprehension, response consistency and safety mechanisms in Swahili.",
           "source_ids": [
-            "catalogue-agentic-report"
+            "network-multilingual-2025"
           ]
         },
         {
@@ -48030,6 +48669,78 @@
           "accessed": "2026-11-19"
         }
       ]
+    },
+    {
+      "id": "gb-jobad-trajectories-2026",
+      "url": "https://job-boards.eu.greenhouse.io/aisi/jobs/5075306101",
+      "title": "Research Scientist - Frontier AI Trajectories (job advert)",
+      "publisher": "AI Security Institute",
+      "type": "primary",
+      "language": "en",
+      "origin": "GB",
+      "accessed": "2026-12-18",
+      "excerpts": [
+        {
+          "text": "We develop a mechanical understanding of current frontier AI capabilities and limitations, the likelihood of different future trajectories for these, and what information we require to reduce uncertainties.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-10a4ba26f90e46cca1ecd8cb98a77f48"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-18",
+          "anchors": [
+            {
+              "text": "Research Scientist – Frontier AI Trajectories",
+              "kind": "heading"
+            },
+            {
+              "text": "The Trajectories team sits within the AISI Insights function.",
+              "kind": "membership"
+            }
+          ]
+        },
+        {
+          "text": "We then turn this research, and that of other AISI teams, into credible, calibrated judgements answering decision-relevant questions for UK and international decision-makers.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-c0cffafa21ab42b0a4a0fd80222f0cae"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-18",
+          "anchors": [
+            {
+              "text": "Research Scientist – Frontier AI Trajectories",
+              "kind": "heading"
+            },
+            {
+              "text": "The Trajectories team sits within the AISI Insights function.",
+              "kind": "membership"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-18T08:14:43Z",
+        "sha256": "56d297f08459c757548003374e4ac68cdd8b9436fd010af5ae197dd063625571",
+        "text_sha256": "baa6ceb81fcd565c0fb3d29c782c9c56049601ba7c8f5352cbe1a328f3b96416",
+        "text_scheme": 1
+      }
     },
     {
       "id": "network-2025",
@@ -63472,6 +64183,23 @@
             ]
           ],
           "accessed": "2026-10-21"
+        },
+        {
+          "text": "The scenarios used in this evaluation were designed jointly by SG AISI and KR AISI.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-65dbd8ba0bf34347855b4ad9ef8461f8"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-18"
         }
       ],
       "origin": "SG",
@@ -63715,6 +64443,102 @@
             ]
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "France and Korea ran test variations on temperature, models and evaluation prompt",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-d42654323cc84f3d8b02ef4816c80862"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-18",
+          "anchors": [
+            {
+              "text": "AISIs from Australia, Canada, Kenya, the Republic of Korea, and the EU AI Office analysed the transcripts from these benchmarks.",
+              "kind": "definition"
+            }
+          ]
+        },
+        {
+          "text": "France and Kenya contributed new tasks and tools to the dataset.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ke-ai-safety-institute"
+              },
+              "claims",
+              {
+                "id": "claims-b2fd1447b4de4cc4ab8fe04089743bc3"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-18",
+          "anchors": [
+            {
+              "text": "AISIs from Australia, Canada, Kenya, the Republic of Korea, and the EU AI Office analysed the transcripts from these benchmarks.",
+              "kind": "definition"
+            }
+          ]
+        },
+        {
+          "text": "France and Korea ran test variations on temperature, models and evaluation prompt; Australia and France included additional metrics in their evaluation.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "claims",
+              {
+                "id": "claims-6d8d07bf504546f58c99af50c830d313"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-18",
+          "anchors": [
+            {
+              "text": "INESIA - the French AISI",
+              "kind": "definition",
+              "gloss": "INESIA - the French AISI",
+              "source_id": "fix-output-fr-inesia-evaluation-prioritisation-guidance"
+            }
+          ]
+        },
+        {
+          "text": "Singapore led the exercise, with strong participation from the following countries: France and Kenya contributed new tasks and tools to the dataset.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "claims",
+              {
+                "id": "claims-32e010da038b46058d94d1fb8559e8ac"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-18",
+          "anchors": [
+            {
+              "text": "INESIA - the French AISI",
+              "kind": "definition",
+              "gloss": "INESIA - the French AISI",
+              "source_id": "fix-output-fr-inesia-evaluation-prioritisation-guidance"
+            }
+          ]
         }
       ],
       "origin": "GB",
@@ -72547,6 +73371,29 @@
               "kind": "definition",
               "source_id": "fix-output-fr-inesia-evaluation-prioritisation-guidance",
               "language": "en"
+            }
+          ]
+        },
+        {
+          "text": "The multilingual joint testing assessed how well the AI models processed and responded to prompts in Swahili. It revealed gaps in language comprehension, response consistency, and model safety mechanisms.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ke-ai-safety-institute"
+              },
+              "claims",
+              {
+                "id": "claims-c9a798e398554a7abdf03d003c394160"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-18",
+          "anchors": [
+            {
+              "text": "Contributed by Kenya AISI",
+              "kind": "heading"
             }
           ]
         }
@@ -84095,6 +84942,30 @@
             ]
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "We illustrate how developers could argue that a model does not have capabilities posing unacceptable cyber risks by breaking down the main claim into progressively specific sub-claims, each supported by evidence.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-2b66e70eb6e54057b73b98dc78895b19"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-18",
+          "anchors": [
+            {
+              "text": "Our new paper, written in collaboration with the Centre for the Governance of AI, provides a safety case template that could be used for some current AI systems.",
+              "kind": "membership",
+              "source_id": "fix-output-gb-inability-template"
+            }
+          ]
         }
       ],
       "origin": "GB",
@@ -86345,6 +87216,40 @@
             ]
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "In the session considering evaluation methods in multiple languages, Japan co-chaired with Singapore.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-3993e4cf12694cf0b3f597e615a35a9d"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-18"
+        },
+        {
+          "text": "In August 2024, J-AISI concluded a partnership agreement with five related organizations",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-9089bdbb6ad141d38058756d2452a581"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-18"
         }
       ],
       "origin": "JP",
@@ -86543,6 +87448,73 @@
         "retrieved": "2026-10-17T14:25:35Z",
         "sha256": "6a3cdaad6f7df77ed318f91852854072b8df6573fe404a1b2d266745a32adcad",
         "text_sha256": "4e488951e551d8b4262d3a5a0fa8ae124ec1dce439859736871194115b9ab3c9",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "jp-evaluation-guide-v100-2024",
+      "url": "https://aisi.go.jp/assets/pdf/ai_safety_eval_v1.00_en.pdf",
+      "title": "Guide to Evaluation Perspectives on AI Safety, version 1.00",
+      "publisher": "Japan AI Safety Institute",
+      "type": "primary",
+      "accessed": "2026-12-18",
+      "language": "en",
+      "published": "2024-09-18",
+      "origin": "JP",
+      "output_role": "document",
+      "output_lineage": "evaluation-perspectives",
+      "excerpts": [
+        {
+          "text": "By referring to these points, readers can gain a clear understanding of the key aspects of AI Safety evaluation.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-f2f45565c640463187cc122d812fc406"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-18",
+          "anchors": [
+            {
+              "text": "Japan AI Safety Institute",
+              "kind": "heading"
+            }
+          ]
+        },
+        {
+          "text": "The main readers of this document are business operators involved in the process of development and provision of AI system (\"AI Developer\" and \"AI Provider\" as described in AI Guidelines for Business).",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-299a58c2d1c841a78de884eb5b036082"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-18",
+          "anchors": [
+            {
+              "text": "Japan AI Safety Institute",
+              "kind": "heading"
+            }
+          ]
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-18T08:39:01Z",
+        "sha256": "0c2fd3ed5f938bc2a83eb76609a646b5ec87e8118abf0dd4ccf0ca6a917fea91",
+        "text_sha256": "e3da170cbf0ecf44e363ae631209baf2a6378c4402dc5b2c5e4ec832589fbfd2",
         "text_scheme": 1
       }
     },
@@ -88128,17 +89100,6 @@
               },
               "model_access",
               "notes"
-            ],
-            [
-              "institutes",
-              {
-                "id": "fr-inesia"
-              },
-              "claims",
-              {
-                "id": "claims-6d8d07bf504546f58c99af50c830d313"
-              },
-              "text"
             ]
           ],
           "accessed": "2026-10-21"
@@ -88157,17 +89118,6 @@
                 "code": "in_house"
               },
               "code"
-            ],
-            [
-              "institutes",
-              {
-                "id": "fr-inesia"
-              },
-              "claims",
-              {
-                "id": "claims-32e010da038b46058d94d1fb8559e8ac"
-              },
-              "text"
             ]
           ],
           "accessed": "2026-10-21"
@@ -88195,67 +89145,6 @@
               "kind": "heading"
             }
           ]
-        },
-        {
-          "text": "In addition to UK AISI, EU AI Office, and Australia, AISIs from Kenya, Canada, and the Republic of Korea also contributed to the analysis phase of the project.",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "ke-ai-safety-institute"
-              },
-              "claims",
-              {
-                "id": "claims-c9a798e398554a7abdf03d003c394160"
-              },
-              "text"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        },
-        {
-          "text": "Korea AISI variation tests were conducted on temperature and different model size \n(parameter) to assess the impact of temperature and model size on agent behaviour \nand safety performance.",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "kr-aisi"
-              },
-              "claims",
-              {
-                "id": "claims-d42654323cc84f3d8b02ef4816c80862"
-              },
-              "text"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        },
-        {
-          "text": "In addition, Kenya also constructed a new set of tasks and tools.",
-          "anchors": [
-            {
-              "text": "Testing Datasets – Tasks and Tools",
-              "kind": "heading"
-            },
-            {
-              "text": "AISIs from Kenya, Canada, and the Republic of Korea",
-              "kind": "definition"
-            }
-          ],
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "ke-ai-safety-institute"
-              },
-              "claims",
-              {
-                "id": "claims-b2fd1447b4de4cc4ab8fe04089743bc3"
-              },
-              "text"
-            ]
-          ],
-          "accessed": "2026-11-25"
         }
       ],
       "origin": "International Network of AI Safety Institutes",
@@ -98651,6 +99540,33 @@
             ]
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "the UK Department of Science, Technology, and Innovation, and the UK AI Safety Institute on research collaboration, international standards development, and safety testing.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "sg-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-73ba137d20424c88bb8e62b3fc6465fb"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-18",
+          "anchors": [
+            {
+              "text": "It captures the active exchanges between Singapore’s Infocomm Media Development Authority (IMDA), the Digital Trust Centre (DTC) at the Nanyang Technological University (NTU) which has been designated as Singapore’s AI Safety Institute",
+              "kind": "definition"
+            },
+            {
+              "text": "New Singapore-UK Agreement to Strengthen Global AI Safety and Governance",
+              "kind": "heading"
+            }
+          ]
         }
       ],
       "origin": "SG",
@@ -101322,7 +102238,8 @@
         "sha256": "2fef25fdae39b0e03220f27ea52942c782fe246edfc4c13dbbf29549a7861290",
         "text_sha256": "0620f6367da4ca89d02379d3126f7b264cb0f53691df475c177f2897c67a9548",
         "text_scheme": 1
-      }
+      },
+      "published": "2024-10-24"
     },
     {
       "id": "fix-output-uk-extra-17",
@@ -102850,6 +103767,29 @@
             ]
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "This blog post is part of a series of posts by members of the Network for Advanced AI Measurement, Evaluation, and Science (AAIMES Network) on best practices for AI evaluations.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "claims",
+              {
+                "id": "claims-92b9f630c66b4609aec3d278cb05fcae"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-18",
+          "anchors": [
+            {
+              "text": "Canadian Artificial Intelligence Safety Institute",
+              "kind": "heading"
+            }
+          ]
         }
       ],
       "origin": "CA",
@@ -103411,6 +104351,17 @@
               },
               "credit",
               "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-2a9646db852c43c6b24b17ce1089f242"
+              },
+              "text"
             ]
           ]
         },
@@ -103844,6 +104795,29 @@
               "credit",
               "institute_id"
             ]
+          ]
+        },
+        {
+          "text": "Singapore worked with the Network to design the testing methodology.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "sg-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-a5f82f3382f84427a909e9c9638644d3"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-18",
+          "anchors": [
+            {
+              "text": "Improving Methodologies for AI Model Evaluations Across Global Languages | AISI",
+              "kind": "heading"
+            }
           ]
         }
       ],
@@ -105695,6 +106669,29 @@
               "date"
             ]
           ]
+        },
+        {
+          "text": "This report proposes monitoring categories and surfaces challenges to robust post-deployment AI system monitoring, rooted in practitioner workshops and a literature review.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "claims",
+              {
+                "id": "claims-1d23d0bf9a3f472abf598ff4cd86c2aa"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-18",
+          "anchors": [
+            {
+              "text": "Challenges to the monitoring of deployed AI systems: Center for AI Standards and Innovation",
+              "kind": "heading"
+            }
+          ]
         }
       ],
       "origin": "US",
@@ -106056,6 +107053,29 @@
             ]
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "both parties will establish a framework for cooperation between Singapore’s Infocomm Media Development Authority (IMDA), the Digital Trust Centre (DTC) at the Nanyang Technological University (NTU) which has been designated as Singapore’s AI Safety Institute; DG CONNECT and the EU AI Office.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "claims",
+              {
+                "id": "claims-07b7ffde6e12441ab089ad46a79b3822"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-18",
+          "anchors": [
+            {
+              "text": "Key Objectives of the Administrative Arrangement",
+              "kind": "heading"
+            }
+          ]
         }
       ],
       "snapshot": {
@@ -106879,6 +107899,53 @@
             ]
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "The U.S. and UK have today signed a Memorandum of Understanding (MOU) which will see them work together to develop tests for the most advanced AI models",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-75650db727354c14a2f960f9966c68d6"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-18",
+          "anchors": [
+            {
+              "text": "U.S. and UK AI Safety Institutes to work seamlessly with each other",
+              "kind": "heading"
+            }
+          ]
+        },
+        {
+          "text": "U.S. and UK AI Safety Institutes to work seamlessly with each other, partnering on research, safety evaluations, and guidance for AI safety",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "us-caissi"
+              },
+              "claims",
+              {
+                "id": "claims-7f5609f27e984c30b292279493afe9e9"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-18",
+          "anchors": [
+            {
+              "text": "CAISI, formerly known as the AI Safety Institute",
+              "kind": "definition",
+              "source_id": "us-senate-fy26"
+            }
+          ]
         }
       ]
     },
@@ -114352,6 +115419,23 @@
             ]
           ],
           "accessed": "2026-10-18"
+        },
+        {
+          "text": "Based on these interviews, a literature review, and a workshop with the AISI Research Unit, the report identifies eight limitations of current AI systems, alongside evidence that would indicate progress towards overcoming them.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-a8f1d0f5e01e4b76aff6d04aa6b7a1ad"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-18"
         }
       ],
       "snapshot": {
@@ -114359,7 +115443,8 @@
         "sha256": "de9dc65339c8aee36022ed221425898c67b3a29a25b58bf51186adb29ec78b80",
         "text_sha256": "c439cfa43e0b468ed731e3ef0f171464fe0e7f7f9c7ab842dbb25fde62660e06",
         "text_scheme": 1
-      }
+      },
+      "published": "2025-10-23"
     },
     {
       "id": "rb-fr-publications",
@@ -125355,6 +126440,17 @@
               },
               "credit",
               "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "au-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-ad89e26b3e8b45e484e684ac02fac0ae"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-10-24",
@@ -129810,6 +130906,24 @@
           ],
           "accessed": "2026-10-24",
           "gloss": "Korea AISI publishes the fifth edition of the AI Safety Forecast Report. This edition analyses major news coverage from May to July 2026 by weighted degree, eigenvector and betweenness centrality, and an expert group cross-analysed three axes, policy and governance, industry and technology, and geopolitics, to design future scenarios."
+        },
+        {
+          "text": "인공지능안전연구소(Korea AISI)가 'AI 안전 전망 보고서(AI Safety Forecast Report)' 제5호를 발간합니다.",
+          "gloss": "The AI Safety Institute (Korea AISI) publishes the fifth issue of its AI Safety Forecast Report.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "kr-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-4c5609ef398e48db8cfe2ca1e3f6cde9"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-18"
         }
       ],
       "snapshot": {
@@ -130836,6 +131950,17 @@
                 "lineage": "bsi-ki-sicherheitsthemen-2026-08"
               },
               "title"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-59fbd4926bc8424885f49c86d52b4d46"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-13"
@@ -133808,17 +134933,6 @@
                 "lineage": "insights-ai-agent-security-large-scale-red-teaming-competition"
               },
               "attribution"
-            ],
-            [
-              "institutes",
-              {
-                "id": "us-caissi"
-              },
-              "claims",
-              {
-                "id": "claims-0fc3e30d883649df9179ed50cae86fc3"
-              },
-              "text"
             ]
           ],
           "accessed": "2026-11-07"
@@ -142266,6 +143380,17 @@
               },
               "credit",
               "institute_id"
+            ],
+            [
+              "institutes",
+              {
+                "id": "au-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-d51de0dc17434fadba5d3b814762fbd8"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-11-19"
@@ -148309,6 +149434,24 @@
             ]
           ],
           "accessed": "2026-12-03"
+        },
+        {
+          "text": "Gjennom et samarbeid med Digital Norway gjøres veiledning fra KI Norge tilgjengelig der arbeidslivet allerede henter digital kompetanse. Først ut er et kurs om kunstig intelligens i offentlige anskaffelser.",
+          "gloss": "Through a partnership with Digital Norway, guidance from KI Norge is made available where working life already gets its digital skills. First out is a course on artificial intelligence in public procurement.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "no-ki-norge"
+              },
+              "claims",
+              {
+                "id": "claims-0c521e4f388b4b8d9a111fe659847c59"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-18"
         }
       ],
       "output_role": "context"
@@ -149791,6 +150934,23 @@
             ]
           ],
           "accessed": "2026-12-09"
+        },
+        {
+          "text": "AISI tracks how far the most capable open weight models (models whose weights are published so anyone can download, run and modify them) trail the closed weight frontier on offensive cyber tasks.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-8754848b1e7d44aeb2420d4f58af30e6"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-18"
         }
       ],
       "snapshot": {
@@ -150278,6 +151438,46 @@
             ]
           ],
           "accessed": "2026-12-09"
+        },
+        {
+          "text": "Our inaugural Frontier AI Trends Report draws on 2 years' worth of evaluations to provide accessible insights into the trajectory of AI development.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-b0e81945c00a4449b2a0fb04f1402c09"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-18"
+        },
+        {
+          "text": "We track the underlying capabilities that models would need to do this successfully (such as independently obtaining compute) using our dedicated benchmark, RepliBench.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-921af6d2ab9947c3b5bc0d2210494c75"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-18",
+          "anchors": [
+            {
+              "text": "where AI models create copies of themselves that can replicate across the internet.",
+              "kind": "definition"
+            }
+          ]
         }
       ],
       "snapshot": {
@@ -152522,6 +153722,17 @@
                 "lineage": "refusal-line-2026"
               },
               "functions"
+            ],
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "claims",
+              {
+                "id": "claims-1dc7d63e7f1048b9b8418b3586a0ed1a"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-13"
@@ -152922,6 +154133,17 @@
                 "lineage": "bsi-ki-sicherheitsthemen-2026-11"
               },
               "title"
+            ],
+            [
+              "institutes",
+              {
+                "id": "de-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-69691a9f7732451b881f0d27fae20c35"
+              },
+              "text"
             ]
           ],
           "accessed": "2026-12-13"
