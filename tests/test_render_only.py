@@ -1396,7 +1396,7 @@ def test_coverage_count_line_reads_every_case():
     count = source[source.index("  function coverageCount(") : source.index("  // An EU member's functions block")]
     cases = [["Netherlands", 3, ["Regulatory sandbox"], 12], ["Italy", 7, [], 12], ["Italy", 8, ["Research", "Foresight"], 12],
              ["Italy", 10, ["Research", "Foresight"], 12], ["Italy", 12, [], 12], ["Italy", 0, ["Research"], 12], ["Italy", 0, [], 12],
-             ["Italy", 1, [], 12]]
+             ["Italy", 1, [], 12], ["Italy", 7, [], 12, 4], ["Italy", 1, [], 12, 1], ["Italy", 12, [], 12, 12]]
     script = "\n".join(helpers) + "\n" + count + "\nconsole.log(JSON.stringify(" + json.dumps(cases) + ".map(c => coverageCount(...c))));"
     lines = json.loads(subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True).stdout)
     assert lines == [
@@ -1408,4 +1408,7 @@ def test_coverage_count_line_reads_every_case():
         "In Italy, 1 of these 12 functions has active national work (Research). For the other 11, no national body is named.",
         "In Italy, no national body is named for any of these 12 functions.",
         "In Italy, 1 of these 12 functions is assigned to national bodies in official texts. For the other 11, no national body is named.",
+        "In Italy, 7 of these 12 functions are assigned to national bodies in official texts. The EU AI Office also has a role in 4 of these 7. For the other 5, no national body is named.",
+        "In Italy, 1 of these 12 functions is assigned to national bodies in official texts. The EU AI Office also has a role in it. For the other 11, no national body is named.",
+        "All 12 of these functions are assigned to national bodies in official texts. The EU AI Office also has a role in all 12.",
     ]

@@ -16481,6 +16481,66 @@ def coverage_lead_faults(soup, record: dict, vocab: dict) -> list[str]:
     return faults
 
 
+def gap_partition_faults(soup, record: dict, vocab: dict) -> list[str]:
+    """State pages (owner, 18 Dec 2026): the lead lines put every function without a role of the institute (of a national body, on a page
+    without one) in exactly one line, by the words the table's own cells show: another national body's role, else the EU AI Office's,
+    else none found, else not searched or not yet coded. Each line's count and labels are its functions'. The table's word for a body with
+    both a text and reported work is Active, so whether a text assigns the function is read from the record's cell."""
+    given = {cell["code"] for cell in (record.get("function_coverage") or {}).get("cells", []) if any(body["basis"] != "activity" for body in cell["bodies"])}
+    table, lines, want = soup.select("main .fn-fold-table > .fn-fold[data-code]"), soup.select("main .fn-gaps"), defaultdict(list)
+    if not table:
+        return []
+    drawn = {cell["data-col"] for row in table for cell in row.select(":scope > .fn-fold-line > .fn-fold-cell[data-col]")}
+    office_codes = set()
+    for row in table:
+        words = {cell["data-col"]: " ".join(cell.select_one(".fn-fold-word").get_text().split()).casefold() for cell in row.select(":scope > .fn-fold-line > .fn-fold-cell[data-col]")}
+        own, other, office = words.get("institute"), words.get("other"), words.get("office")
+        if office in ("active", "assigned"):
+            office_codes.add(row["data-code"])
+        if own == "not yet coded":
+            want["own-uncoded"].append(row["data-code"])
+        if own not in (None, "no role found") or own is None and (other != "no body named" or office is None):
+            continue
+        kind = ("assigned" if other in ("assigned", "active") and row["data-code"] in given else "active" if other in ("assigned", "active") else "office" if office in ("active", "assigned")
+                else "uncoded" if office == "not yet coded" else "unsearched" if other == "not searched" else "none")
+        want[kind].append(row["data-code"])
+    faults = []
+    got = [(line.get("data-lead"), (line.get("data-codes") or "").split()) for line in lines]
+    order = ["assigned", "active", "office", "none", "unsearched", "uncoded", "own-uncoded"]
+    if got != [(kind, want[kind]) for kind in order if want[kind]]:
+        faults.append(f"the function lead lines give {got}, the table's cells {dict(want)}")
+    for line, (kind, codes) in zip(lines, got):
+        text = " ".join(line.get_text(" ").split())
+        lead, labels = text.split(": ", 1)
+        counted = re.search(r"(?:In(?: all| the other)? |in )(\d+|both|one)(?: of them| more| functions?)?(?:,|$)", lead)
+        number = {"both": 2, "one": 1}.get(counted[1]) or int(counted[1]) if counted and not lead.endswith("functions") else len(codes) if "There," in lead else None
+        if lead.endswith("functions"):  # one line for all: its opening count is its own
+            number = int(re.search(r" in (\d+) of these ", lead)[1])
+        if number != len(codes):
+            faults.append(f"the {kind} line counts {number}, it holds {len(codes)}: {lead!r}")
+        missing = [code for code in codes if vocab.get(code, {}).get("label", code) not in labels]
+        if missing:
+            faults.append(f"the {kind} line does not name {missing}")
+        if kind in ("assigned", "active") and "office" in drawn:
+            too = sum(code in office_codes for code in codes)
+            said = re.search(r"\(the EU AI Office has a role (?:in (\d+|both|all \d+) of these|there) too\)", lead)
+            held = 0 if not said else len(codes) if not (said[1] or "").isdigit() else int(said[1])
+            if held != too:
+                faults.append(f"the {kind} line says the EU AI Office covers {held} of its functions too, the table {too}")
+    if opener := next((m for line in lines if (m := re.search(r"No role found for .+? in (\d+) of these (\d+) functions", line.get_text()))), None):
+        total = sum(len(codes) for kind, codes in want.items() if kind != "own-uncoded")
+        if (int(opener[1]), int(opener[2])) != (total, len(table)):
+            faults.append(f"the opening count reads {opener[1]} of {opener[2]}, the table gives {total} of {len(table)}")
+    if (count := soup.select_one("main .coverage-count")) and "office" in drawn:
+        covered = [row["data-code"] for row in table if row["data-code"] not in {code for codes in want.values() for code in codes}]
+        too = sum(code in office_codes for code in covered)
+        said = re.search(r"The EU AI Office also has a role in (it|all \d+|\d+)", count.get_text())
+        held = 0 if not said else int(said[1]) if said[1].isdigit() else len(covered)
+        if held != too:
+            faults.append(f"the count line says the EU AI Office also covers {held}, the table {too}")
+    return faults
+
+
 def table_mark_faults(soup, cells: list[dict]) -> list[str]:
     """Each searched function's mark in the other-bodies column is its cell's (an active mark for any reported work, as fnMark draws "both")."""
     faults = []
@@ -16623,6 +16683,7 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         for fault in parliament_step_faults(soup, data):
             problem(fault)
         for fault in (functions_vocabulary_faults(soup, record, data) + coverage_scope_faults(soup, record) + outputs_label_faults(soup)
+                      + gap_partition_faults(soup, record, data.get("dataset", {}).get("vocabularies", {}).get("function", {}))
                       + coverage_lead_faults(soup, record, data.get("dataset", {}).get("vocabularies", {}).get("function", {}))
                       + finding_section_repeats(soup)
                       + evidence_status_faults(soup, institute, function_quotes(data) if institute else {})):
