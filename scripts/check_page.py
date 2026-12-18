@@ -9698,16 +9698,21 @@ def check_status_lines(html: str, data: dict) -> list[str]:
     return errors
 
 
+def expected_check(check: dict) -> str:
+    """A record's check date after its one label, with its relation (owner, 18 Dec 2026): only a recorded full check of the record
+    itself is dated on its day; any other date is the day by which the check was completed."""
+    broad = check.get("method") == "broad_search"
+    exact = check.get("last_checked_basis") == "recorded_full_check" and not broad
+    return ("Multi-state search: " if broad else "Last full check: ") + ("" if exact else "by ") + expected_date(check["last_checked"])
+
+
 def check_label_fault(node, check: dict) -> str | None:
-    """A check line's label is a term whose tip is true to how the date is recorded: only a recorded full check
-    of the record itself is said to be completed on the day; any other date is the day by which it was completed."""
-    label = node.select_one("abbr.g[aria-description]") if node is not None else None
-    want = "Multi-state search" if check.get("method") == "broad_search" else "Last full check"
-    if label is None or " ".join(label.get_text().split()) != want:
-        return f"the check date's label must be the term {want!r} with its tip"
-    exact = check.get("last_checked_basis") == "recorded_full_check" and check.get("method") != "broad_search"
-    if ("by this date" in label["aria-description"]) == exact:
-        return "the check label's tip must say " + ("the day the check was completed" if exact else "the check was completed by this date, not on it")
+    """A check line reads its date and relation in words; no tooltip explains them."""
+    said = " ".join(node.get_text().split()) if node is not None else ""
+    if not re.match(re.escape(expected_check(check)) + r"(?!\d)", said):
+        return f"the check line must open with {expected_check(check)!r}, not {said[:60]!r}"
+    if any(n.name == "abbr" or {"aria-description", "data-tip", "title"} & set(n.attrs) for n in [node, *node.find_all(True)]):
+        return "no tooltip explains a check date"
     return None
 
 
@@ -9728,7 +9733,7 @@ def check_how_we_checked(html: str, data: dict) -> list[str]:
         expected = [" ".join(page_currency(p).split()) for p in re.split(r"\n\s*\n", j.get("notes", "")) if p.strip()]
         check = j.get("check", {})
         if check.get("method") in ("individual", "broad_search"):
-            prefix = ("Last full check: " if check["method"] == "individual" else "Multi-state search: ") + expected_date(check["last_checked"])
+            prefix = expected_check(check)
             if not expected or not re.fullmatch(re.escape(prefix) + r"(?:, searching in .+)?\.", expected[0]):
                 errors.append(f"{j['id']}: full-check line must start with {prefix!r} and end with a full stop")
         if due_lines := [p for p in expected if p.startswith("Next check")]:
@@ -16450,14 +16455,11 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         # The owner's wording rule of 14 Dec 2026: the head line and the note's first line give the record's check date
         # after one label, and no drawn page says when the next check is.
         check = record["check"]
-        opening = "Multi-state search: " if check.get("method") == "broad_search" else "Last full check: "
-        day = expected_date(check["last_checked"])
         lines = [node for selector in ("header .state-head > .state-checkline", "main #how > p.running-text") for node in soup.select(selector)[:1]]
-        said = [" ".join(node.get_text().split()) for node in lines]
         for fault in filter(None, (check_label_fault(node, check) for node in lines)):
             problem(fault)
-        if any(re.match(re.escape(opening + day) + r"(?!\d)", text) is None for text in said) or len(said) < (1 if record.get("institute_id") else 2):
-            problem(f"the head's check line and the first line of How we checked must each open with the check date, {day!r}")
+        if len(lines) < (1 if record.get("institute_id") else 2):
+            problem("the check date must stand first in How we checked and, without an institute record, in the head")
         if "Next check" in " ".join(soup.get_text(" ").split()):
             problem("a state page never says when the next check is")
         code = record["id"].lower()

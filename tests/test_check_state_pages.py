@@ -63,7 +63,7 @@ def built_state(tmp_path):
       <h1 id="state-name">United Kingdom<span class="vh">: Established</span><i class="sw st-established"><svg><circle class="status-fill"></circle></svg></i></h1>
       <div class="state-head" id="c-gb"><p class="state-status"><abbr class="g status-word" tabindex="0" aria-description="Created.">Established</abbr> 2 Nov 2023</p><div class="state-key"><div class="row">Institute</div></div></div></header>
       <main><div class="measure"><section class="state-section" id="record"><h2>Record</h2><article class="card"><a href="#c-gb">Record</a></article></section>
-      <section class="state-section" id="sources"><h2>Sources</h2><div class="state-sources"><div class="how" id="how"><p>How we checked</p><p class="running-text"><abbr class="g" tabindex="0" aria-description="Completed by this date; the exact day was not recorded.">Last full check</abbr>: 16 Oct 2026.</p></div></div></section>
+      <section class="state-section" id="sources"><h2>Sources</h2><div class="state-sources"><div class="how" id="how"><p>How we checked</p><p class="running-text">Last full check: by 16 Oct 2026.</p></div></div></section>
       <section class="state-section" id="cite-section"><h2>Cite</h2><p class="cite running-text" id="cite">Citation. <a href="https://doi.org/10.5281/zenodo.123456"><span class="ext-tail">DOI</span></a></p>
       <p class="state-actions"><a href="{api}" download data-command="record-json">Download this record (JSON)</a>
       <a href="mailto:editor@example.org" data-command="correction">Suggest a correction</a>
@@ -116,19 +116,20 @@ def test_state_pages_pass(built_state):
 
 
 @pytest.mark.parametrize("before, after", [
-    ("</abbr>: 16 Oct 2026.", "</abbr> on or before 16 Oct 2026."),  # the earlier wording
-    ("</abbr>: 16 Oct 2026.", "</abbr>: 1 Oct 2026."),  # not the record's date
-    ("</abbr>: 16 Oct 2026.", "</abbr>: 16 Oct 2026.</p><p>Next\u00a0check by 16 Jan 2027."),
-    ("Completed by this date; the exact day was not recorded.", "The date on which the check was completed."),  # an upper bound said as the day
-    (' aria-description="Completed by this date; the exact day was not recorded."', ""),  # no tip
+    ("check: by 16 Oct 2026.", "check on or before 16 Oct 2026."),  # the earlier wording
+    ("check: by 16 Oct 2026.", "check: by 1 Oct 2026."),  # not the record's date
+    ("check: by 16 Oct 2026.", "check: by 16 Oct 2026.</p><p>Next\u00a0check by 16 Jan 2027."),
+    ("check: by 16 Oct 2026.", "check: 16 Oct 2026."),  # an upper bound said as the day
+    ("Last full check:", '<abbr class="g" aria-description="Completed by this date.">Last full check</abbr>:'),  # a tooltip
+    ('<p class="running-text">Last full check:', '<p class="running-text" title="The exact day was not recorded.">Last full check:'),
 ])
 def test_state_page_check_date_wording(built_state, before, after):
     dist, data, path = built_state
     path.write_text(path.read_text(encoding="utf-8").replace(before, after), encoding="utf-8")
     assert check_page.check_state_pages(dist, data)
-    # One wording, whichever way the date is recorded; only the tip of a recorded full check says the day itself.
+    # A recorded full check is dated on its day, so there the bare date is right.
     data["jurisdictions"][0]["check"]["last_checked_basis"] = "recorded_full_check"
-    assert bool(check_page.check_state_pages(dist, data)) == ("The date on which" not in after)
+    assert bool(check_page.check_state_pages(dist, data)) == (after != "check: 16 Oct 2026.")
 
 
 @pytest.mark.parametrize("answer, passes", [
@@ -240,7 +241,7 @@ def test_state_page_broad_search_has_its_own_label(built_state):
     dist, data, path = built_state
     data["jurisdictions"][0]["check"].update(method="broad_search", last_checked_basis="recorded_full_check")
     assert check_page.check_state_pages(dist, data)
-    path.write_text(path.read_text(encoding="utf-8").replace("Last full check</abbr>:", "Multi-state search</abbr>:"), encoding="utf-8")
+    path.write_text(path.read_text(encoding="utf-8").replace("Last full check:", "Multi-state search:"), encoding="utf-8")
     assert check_page.check_state_pages(dist, data) == []
 
 
