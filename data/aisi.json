@@ -2551,7 +2551,8 @@
             "fr-dge",
             "fr-inria-annual-2024"
           ],
-          "short": "Government announces INESIA, bringing existing bodies together without a new legal structure."
+          "short": "Government announces INESIA, bringing existing bodies together without a new legal structure.",
+          "by": "Government"
         },
         {
           "id": "fr-2",
@@ -3889,7 +3890,8 @@
             "no-storting-budget-2027"
           ],
           "short": "Budget proposes NOK 45.1m and an AI safety mandate for KI Norge.",
-          "news": "The government proposes extending the institute's mandate to AI safety and giving it NOK 45.1m in total for 2027, including a NOK 30m increase for evaluating AI models and studying the risks of advanced AI."
+          "news": "The government proposes extending the institute's mandate to AI safety and giving it NOK 45.1m in total for 2027, including a NOK 30m increase for evaluating AI models and studying the risks of advanced AI.",
+          "by": "Government"
         },
         {
           "id": "no-2",
@@ -3904,7 +3906,8 @@
             "no-prop1s-2026-27-dfd"
           ],
           "short": "Parliament adopts NOK 45.1m for KI Norge in the 2027 budget.",
-          "news": "Parliament adopts the institute's 2027 budget: NOK 45.1m in total, including NOK 30m added for AI safety and model evaluation."
+          "news": "Parliament adopts the institute's 2027 budget: NOK 45.1m in total, including NOK 30m added for AI safety and model evaluation.",
+          "by": "Storting"
         }
       ],
       "iso3": "NOR",
@@ -4800,7 +4803,8 @@
             "se-r8-publication",
             "se-sou-2025-12"
           ],
-          "news": "The AI Commission, an advisory body, recommends creating an AI safety institute able to host an advanced testing laboratory."
+          "news": "The AI Commission, an advisory body, recommends creating an AI safety institute able to host an advanced testing laboratory.",
+          "by": "government's AI Commission"
         }
       ],
       "claims": [
@@ -12058,7 +12062,8 @@
             "eu-decision-oj",
             "eu-decision"
           ],
-          "short": "Commission adopts decision to establish the European AI Office."
+          "short": "Commission adopts decision to establish the European AI Office.",
+          "by": "European Commission"
         },
         {
           "id": "eu-1",
@@ -12070,7 +12075,8 @@
             "eu-decision-oj",
             "eu-decision"
           ],
-          "short": "Decision establishing the European AI Office enters into force."
+          "short": "Decision establishing the European AI Office enters into force.",
+          "by": "European Commission"
         },
         {
           "id": "eu-2024-06-16-launched",
@@ -12348,7 +12354,8 @@
             "ca-launch",
             "ca-qp-caisi-2025"
           ],
-          "short": "Minister launches Canadian AI Safety Institute within the industry department."
+          "short": "Minister launches Canadian AI Safety Institute within the industry department.",
+          "by": "Minister of Innovation, Science and Industry"
         },
         {
           "id": "ca-2024-launched",
@@ -12445,7 +12452,8 @@
           "source_ids": [
             "jp-cao-ai-senryaku-7-minutes"
           ],
-          "short": "Prime Minister announces AI Safety Institute plans, aiming for January 2024."
+          "short": "Prime Minister announces AI Safety Institute plans, aiming for January 2024.",
+          "by": "Prime Minister"
         },
         {
           "id": "jp-2024-02-14-designated",
@@ -12457,7 +12465,8 @@
             "jp-ipa-2024-02",
             "jp-cao-aisi-20240214"
           ],
-          "short": "Cabinet Office announces institute established within IPA, with a director."
+          "short": "Cabinet Office announces institute established within IPA, with a director.",
+          "by": "Information-technology Promotion Agency"
         },
         {
           "id": "jp-2024-02-14-launched",
@@ -12565,7 +12574,8 @@
           "source_ids": [
             "kr-inews24-2024"
           ],
-          "short": "Minister commits to an AI Safety Institute inside ETRI within the year."
+          "short": "Minister commits to an AI Safety Institute inside ETRI within the year.",
+          "by": "Minister of Science and ICT"
         },
         {
           "id": "kr-2024-11-27-designated",
@@ -12577,7 +12587,8 @@
             "kr-msit-2024-11",
             "kr-nst-launch-2024"
           ],
-          "short": "Science ministry opens AI Safety Institute inside ETRI."
+          "short": "Science ministry opens AI Safety Institute inside ETRI.",
+          "by": "Ministry of Science and ICT"
         },
         {
           "id": "kr-2024-11-27-launched",
@@ -12778,7 +12789,8 @@
           "source_ids": [
             "au-minister"
           ],
-          "short": "Minister announces government is establishing an institute to evaluate emerging AI capabilities."
+          "short": "Minister announces government is establishing an institute to evaluate emerging AI capabilities.",
+          "by": "Government"
         },
         {
           "id": "au-2025-12-02-commitment",
@@ -13564,7 +13576,8 @@
             "my-bernama-2026-07"
           ],
           "short": "Ministry confirms Malaysia AI Safety Institute established.",
-          "news": "The Ministry of Digital announces the institute's establishment."
+          "news": "The Ministry of Digital announces the institute's establishment.",
+          "by": "Ministry of Digital"
         }
       ],
       "iso3": "MYS",
@@ -23571,7 +23584,8 @@
             "in-pib-guidelines-date-2025",
             "in-indiaai-partners-2025"
           ],
-          "short": "Guidelines describe institute as recently established; exact founding date remains unverified."
+          "short": "Guidelines describe institute as recently established; exact founding date remains unverified.",
+          "by": "IndiaAI Mission"
         },
         {
           "id": "in-2025-01-commitment",
@@ -33005,7 +33019,8 @@
             "za-draft-policy-2026"
           ],
           "short": "Draft national AI policy proposes a National AI Safety Institute.",
-          "news": "The government publishes a draft national AI policy for comment; it says a national AI safety institute will be established."
+          "news": "The government publishes a draft national AI policy for comment; it says a national AI safety institute will be established.",
+          "by": "Department of Communications and Digital Technologies"
         },
         {
           "id": "za-2026-withdrawal",
@@ -33019,7 +33034,8 @@
             "za-sanews-2026"
           ],
           "short": "Minister withdraws the draft national AI policy.",
-          "news": "The communications minister withdraws the draft national AI policy, and with it the proposed AI safety institute."
+          "news": "The communications minister withdraws the draft national AI policy, and with it the proposed AI safety institute.",
+          "by": "Minister of Communications and Digital Technologies"
         }
       ],
       "iso3": "ZAF",
@@ -49008,6 +49024,17 @@
               },
               "legal_basis",
               "state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "timeline",
+              {
+                "id": "fr-1"
+              },
+              "by"
             ]
           ]
         },
@@ -51219,6 +51246,17 @@
                 "id": "no-1"
               },
               "news"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "timeline",
+              {
+                "id": "no-1"
+              },
+              "by"
             ]
           ],
           "accessed": "2026-10-17"
@@ -54859,6 +54897,17 @@
               },
               "legal_basis",
               "state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CA"
+              },
+              "timeline",
+              {
+                "id": "ca-2024-designated"
+              },
+              "by"
             ]
           ]
         },
@@ -55165,6 +55214,23 @@
               "kind": "definition"
             }
           ]
+        },
+        {
+          "text": "The Albanese Labor Government is establishing the AI Safety Institute to provide the capability to assess the risks of this technology dynamically over time.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AU"
+              },
+              "timeline",
+              {
+                "id": "au-2025-11-25-commitment"
+              },
+              "by"
+            ]
+          ],
+          "accessed": "2026-12-18"
         }
       ],
       "origin": "AU",
@@ -56847,6 +56913,23 @@
             ]
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "Commission Decision Establishing the European AI Office",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "timeline",
+              {
+                "id": "eu-2024-01-24-commitment"
+              },
+              "by"
+            ]
+          ],
+          "accessed": "2026-12-18"
         }
       ],
       "origin": "EU",
@@ -58887,6 +58970,17 @@
                 "id": "my-2026-07-28-designated"
               },
               "news"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "MY"
+              },
+              "timeline",
+              {
+                "id": "my-2026-07-28-designated"
+              },
+              "by"
             ]
           ],
           "accessed": "2026-10-17"
@@ -61180,6 +61274,17 @@
                 "id": "claims-48510410ae62492887c2d7f97e44c9df"
               },
               "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "timeline",
+              {
+                "id": "in-2025-designated"
+              },
+              "by"
             ]
           ],
           "accessed": "2026-10-17"
@@ -61999,6 +62104,17 @@
                 "id": "funding-c93e1a7d5b2f4e80a6d4b9c1e7f3a512"
               },
               "annual_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IN"
+              },
+              "timeline",
+              {
+                "id": "in-2025-designated"
+              },
+              "by"
             ]
           ],
           "accessed": "2026-10-17"
@@ -63293,6 +63409,23 @@
             ]
           ],
           "accessed": "2026-12-14"
+        },
+        {
+          "text": "DEPARTMENT OF COMMUNICATIONS AND DIGITAL TECHNOLOGIES NOTICE 3880 OF 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "timeline",
+              {
+                "id": "za-2026-draft-policy"
+              },
+              "by"
+            ]
+          ],
+          "accessed": "2026-12-18"
         }
       ]
     },
@@ -63381,6 +63514,17 @@
                 "id": "za-2026-withdrawal"
               },
               "news"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "timeline",
+              {
+                "id": "za-2026-withdrawal"
+              },
+              "by"
             ]
           ],
           "accessed": "2026-10-17"
@@ -75195,6 +75339,17 @@
                 "id": "jp-2024-02-14-designated"
               },
               "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "timeline",
+              {
+                "id": "jp-2024-02-14-designated"
+              },
+              "by"
             ]
           ]
         },
@@ -75571,6 +75726,24 @@
           ],
           "gloss": "will establish the AI Safety Institute quickly within the Electronics and Telecommunications Research Institute with the minimum necessary personnel",
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "과학기술정보통신부 장관은 \"AI안전연구소는 영국에 이어 최근 미국에서도 만들어졌다. 저희도 올해 안에 만들려고 한다\"며 이같이 밝혔다.",
+          "gloss": "The Minister of Science and ICT said: \"AI safety institutes have been created in the United Kingdom and, recently, in the United States too. We also intend to create one within this year.\"",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "timeline",
+              {
+                "id": "kr-2024-05-22-commitment"
+              },
+              "by"
+            ]
+          ],
+          "accessed": "2026-12-18"
         }
       ],
       "origin": "KR",
@@ -75651,6 +75824,17 @@
                 "id": "kr-2024-11-27-designated"
               },
               "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "KR"
+              },
+              "timeline",
+              {
+                "id": "kr-2024-11-27-designated"
+              },
+              "by"
             ]
           ],
           "gloss": "The Ministry of Science and ICT announced that it held the opening ceremony for the AI Safety Institute on Wednesday 27 November.",
@@ -77722,6 +77906,23 @@
             ]
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "COMMISSION DECISION of 24 January 2024 establishing the European Artificial Intelligence Office",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "EU"
+              },
+              "timeline",
+              {
+                "id": "eu-1"
+              },
+              "by"
+            ]
+          ],
+          "accessed": "2026-12-18"
         }
       ],
       "origin": "EU",
@@ -113699,6 +113900,17 @@
                 "id": "se-advisory-recommendation-2024"
               },
               "news"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "timeline",
+              {
+                "id": "se-advisory-recommendation-2024"
+              },
+              "by"
             ]
           ],
           "accessed": "2026-10-18",
@@ -113802,10 +114014,39 @@
                 "id": "se-advisory-recommendation-2024"
               },
               "description"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "timeline",
+              {
+                "id": "se-advisory-recommendation-2024"
+              },
+              "by"
             ]
           ],
           "accessed": "2026-10-18",
           "gloss": "The government decided on 7 December 2023 to appoint a committee."
+        },
+        {
+          "text": "Kommittén, som har antagit namnet AI-kommissionen, överlämnar nu sin rapport AI-kommissionens Färdplan för Sverige.",
+          "gloss": "The committee, which has taken the name the AI Commission, now submits its report, the AI Commission's Roadmap for Sweden.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "timeline",
+              {
+                "id": "se-advisory-recommendation-2024"
+              },
+              "by"
+            ]
+          ],
+          "accessed": "2026-12-18"
         }
       ],
       "snapshot": {
@@ -138542,6 +138783,17 @@
                 "id": "jp-2023-12-21-commitment"
               },
               "description"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "timeline",
+              {
+                "id": "jp-2023-12-21-commitment"
+              },
+              "by"
             ]
           ],
           "gloss": "Finally, Prime Minister Kishida made the following remarks.",
@@ -155145,6 +155397,17 @@
                 "id": "NO"
               },
               "status_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NO"
+              },
+              "timeline",
+              {
+                "id": "no-2"
+              },
+              "by"
             ]
           ],
           "accessed": "2026-12-15"
