@@ -225,8 +225,13 @@ def function_rows(institute: dict, vocabularies: dict, text_sources: dict | None
         since = min(dated_live, key=lambda day: day.ljust(10)) if dated_live else None
         if since and any(earlier(day, since) for day in held.get(code, [])):
             since = None  # older held work of this kind has no entry yet
-        rows.append({"code": code, "value": value, "claim_ids": [c["id"] for c in mandates + live + expired],
-                     "since": since, "newest": live[0]["id"] if live else None})
+        given = [dates[c["id"]] for c in mandates if dates[c["id"]]]
+        ids = [c["id"] for c in mandates + live + expired]
+        # The status line's two dates and the one entry a short view shows (a hover): the text that assigns the function says
+        # what it is, so it leads; else the newest live work; else the first entry (owner and hub, 17 Dec 2026, round 6).
+        rows.append({"code": code, "value": value, "claim_ids": ids, "since": since, "newest": live[0]["id"] if live else None,
+                     "assigned": min(given, key=lambda day: day.ljust(10)) if given else None,
+                     "lead": (mandates[0]["id"] if mandates else live[0]["id"] if live else ids[0]) if ids else None})
     return rows
 
 

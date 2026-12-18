@@ -69,9 +69,9 @@ def claimed(dataset):
 def test_functions_rows_follow_claims_and_check(claimed):
     rows = build.export_dataset(claimed)["institutes"][0]["functions"]
     assert rows == [
-        {"code": "model_testing", "value": "both", "claim_ids": [MANDATE, TESTING], "since": None, "newest": TESTING},
-        {"code": "research", "value": "not_found", "claim_ids": [], "since": None, "newest": None},
-        {"code": "policy_advice", "value": "not_coded", "claim_ids": [], "since": None, "newest": None},
+        {"code": "model_testing", "value": "both", "claim_ids": [MANDATE, TESTING], "since": None, "newest": TESTING, "assigned": None, "lead": MANDATE},
+        {"code": "research", "value": "not_found", "claim_ids": [], "since": None, "newest": None, "assigned": None, "lead": None},
+        {"code": "policy_advice", "value": "not_coded", "claim_ids": [], "since": None, "newest": None, "assigned": None, "lead": None},
     ]  # vocabulary order; the retired code gets no row; a jurisdiction's body claim never counts
 
 
@@ -80,7 +80,8 @@ def test_functions_rows_follow_claims_and_check(claimed):
 def test_one_basis(basis, day):
     institute = {"claims": [{"id": TESTING, "kind": "function", "code": "research", "basis": basis}]}
     rows = claim_checks.function_rows(institute, {"function": VOCABULARY}, {TESTING: {"published": day}})
-    assert rows[1] == {"code": "research", "value": basis, "claim_ids": [TESTING], "since": day if basis == "activity" else None, "newest": TESTING if basis == "activity" else None}
+    assert rows[1] == {"code": "research", "value": basis, "claim_ids": [TESTING], "since": day if basis == "activity" else None, "newest": TESTING if basis == "activity" else None,
+                       "assigned": day if basis == "mandate" else None, "lead": TESTING}
     assert rows[0]["value"] == "not_coded"
 
 
@@ -120,7 +121,7 @@ def test_function_rows_order_live_evidence_and_preserve_partial_dates(undated):
     row = next(r for r in rows if r["code"] == "research")
     assert row == {"code": "research", "value": "both",
                    "claim_ids": ["mandate", "mandate-second", "full", "tied", "month", "older", "year"] + (["undated"] if undated else []) + ["expired-first", "expired-second"],
-                   "since": "2024", "newest": "full"}
+                   "since": "2024", "newest": "full", "assigned": "2020", "lead": "mandate"}
 
 
 def test_function_rows_only_undated_and_expired_activity():
@@ -133,6 +134,20 @@ def test_function_rows_only_undated_and_expired_activity():
         c["expired"] = True
     row = claim_checks.function_rows({"claims": claims}, {"function": VOCABULARY}, sources)[1]
     assert (row["claim_ids"], row["since"], row["newest"]) == (["expired", "first", "second"], None, None)
+    assert (row["assigned"], row["lead"]) == (None, "expired")  # only expired work: the first entry leads
+
+
+def test_the_lead_is_the_assigning_text_else_the_newest_work():
+    """The hover's one item (round 6): the assigning text says what the function is, so it leads; the earliest assigning date
+    is the status line's "assigned", whatever the authored order."""
+    claims = [{"id": "work", "kind": "function", "code": "research", "basis": "activity"},
+              {"id": "later-text", "kind": "function", "code": "research", "basis": "mandate"},
+              {"id": "earlier-text", "kind": "function", "code": "research", "basis": "mandate"}]
+    sources = {"work": {"published": "2025-03"}, "later-text": {"published": "2024-06-01"}, "earlier-text": {"published": "2023"}}
+    row = claim_checks.function_rows({"claims": claims}, {"function": VOCABULARY}, sources)[1]
+    assert (row["value"], row["assigned"], row["lead"], row["newest"]) == ("both", "2023", "later-text", "work")
+    row = claim_checks.function_rows({"claims": claims[:1]}, {"function": VOCABULARY}, sources)[1]
+    assert (row["assigned"], row["lead"]) == (None, "work")
 
 
 def test_function_dates_use_text_binding_and_refresh_after_expiry(claimed):

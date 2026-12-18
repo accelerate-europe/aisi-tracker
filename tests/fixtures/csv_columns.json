@@ -214,7 +214,9 @@
   "value",
   "claim_ids",
   "since",
-  "newest"
+  "newest",
+  "assigned",
+  "lead"
  ],
  "claims": [
   "id",

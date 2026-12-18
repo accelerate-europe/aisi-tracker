@@ -5289,6 +5289,21 @@
         "newest": {
           "type": ["string", "null"],
           "description": "Generated for activity or both: the ID of the first live activity claim in claim_ids, preferring dated claims; null when there is none."
+        },
+        "assigned": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$",
+          "description": "Generated for mandate or both: the earliest published date of the source bound to an assigning (mandate) claim's text, at its recorded precision. The page reads it as \"assigned\". Null when no assigning claim is dated."
+        },
+        "lead": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Generated: the one claim a short view (a hover) shows for this function: the first assigning claim, which says what the function is, else newest, else the first claim in claim_ids; null when claim_ids is empty."
         }
       }
     }
