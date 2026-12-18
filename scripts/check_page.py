@@ -6444,6 +6444,61 @@ def pointer_ring_errors(page) -> list[str]:
     return faults
 
 
+# Every row that lays a date out as a grid cell beside its text, in whatever list: the date's text on one line, --gap-date clear of
+# the next cell, and the column no wider than the list's widest date needs.
+DATE_COLUMN_JS = """() => {
+  const probe = document.body.appendChild(document.createElement('div')); probe.style.cssText = 'position:absolute;width:var(--gap-date)';
+  const least = probe.getBoundingClientRect().width, lists = new Map(), errors = []; probe.remove();
+  if (!least) return {errors: ['--gap-date has no width'], rows: 0};
+  for (const date of document.querySelectorAll('main :is(time, .development-date)')) {
+    let row = date; while (row && row.tagName !== 'MAIN' && getComputedStyle(row).display !== 'grid') row = row.parentElement;
+    if (!row || row.tagName === 'MAIN' || !date.getClientRects().length) continue;
+    let cell = date; while (cell.parentElement !== row) cell = cell.parentElement;
+    const next = cell.nextElementSibling, range = document.createRange(); range.selectNodeContents(date);
+    if (!next || !next.getClientRects().length || cell.textContent.trim() !== date.textContent.trim()) continue;
+    const box = range.getBoundingClientRect(), beside = next.getBoundingClientRect();
+    if (beside.top >= box.bottom - 2) continue; // the date stands above its text
+    const lines = new Set([...range.getClientRects()].filter(r => r.width).map(r => Math.round(r.top))).size, gap = beside.left - box.right;
+    if (lines > 1) errors.push(`the date '${date.textContent}' breaks over ${lines} lines`);
+    if (gap < least - 0.5) errors.push(`'${date.textContent}' ends ${gap.toFixed(1)}px before its text, not ${least}px`);
+    const list = row.parentElement; lists.set(list, (lists.get(list) || []).concat([[gap, beside.left]]));
+  }
+  let rows = 0;
+  for (const found of lists.values()) {
+    rows += found.length; const spare = Math.min(...found.map(f => f[0])), lefts = found.map(f => f[1]);
+    if (spare > least + 1) errors.push(`a date column is ${(spare - least).toFixed(1)}px wider than its widest date needs`);
+    if (Math.max(...lefts) - Math.min(...lefts) > 1) errors.push('the texts beside a date column do not line up');
+  }
+  return {errors, rows};
+}"""
+
+
+def check_date_columns(browser, base_url: str) -> list[str]:
+    """State pages (owner, 18 Dec 2026): a date column is as wide as its widest date plus --gap-date. Also with a full, a partial and
+    a qualified date put in, as no list holds all three, and with enlarged text."""
+    errors: list[str] = []
+    for width, scale in ((1440, 100), (390, 100), (390, 150)):
+        page = browser.new_page(viewport={"width": width, "height": 800})
+        try:
+            for path in ("", state_page("DE"), state_page("GB")):
+                if path:
+                    page.goto(urljoin(base_url, path), wait_until="load")
+                else:
+                    hydrated(page, base_url)
+                page.evaluate("scale => { document.documentElement.style.fontSize = scale + '%'; document.querySelectorAll('details').forEach(d => { d.open = true; }); }", scale)
+                for dates in ([], ["28 September 2026", "Sep 2026", "by 30 Sep 2026"]):
+                    page.evaluate("dates => document.querySelectorAll('#outputs .publication-row .development-date').forEach((d, i) => { if (dates[i]) d.textContent = dates[i]; })", dates)
+                    layout_settled(page)
+                    found = page.evaluate(DATE_COLUMN_JS)
+                    where = f"date column {width}px {scale}% {path or 'main'}" + (" with longer dates" if dates else "")
+                    errors += [f"{where}: {fault}" for fault in found["errors"][:4]]
+                    if path and not found["rows"]:
+                        errors.append(f"{where}: no date column found")
+        finally:
+            page.close()
+    return errors
+
+
 def check_disclosure(browser, base_url: str) -> list[str]:
     """Disclosure (owner, 18 Dec 2026): on both page kinds an opened row is its panel's head and one toggle, shares its ground
     and neutral bar without a gap, rule or repeated heading, and stays in view while the panel is read."""
@@ -15248,6 +15303,7 @@ def browser_jobs(dist: Path, data: dict, screenshots: Path | None) -> list[tuple
         ("interactions", check_sticky_edge_line, ()),
         ("interactions", check_panel_tips, ()),
         ("interactions", check_disclosure, ()),
+        ("interactions", check_date_columns, ()),
         ("interactions", check_highlight_tint, ()),
         ("interactions", check_arrival_tint_width, ()),
         ("interactions", check_content_grid, ()),

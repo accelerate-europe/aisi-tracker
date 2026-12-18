@@ -126,8 +126,9 @@ STATE_STYLE = """
 .state-page .framework-lines { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-3); }
 .state-page .framework-lines p, .state-page .publication-rule { margin: 0; }
 .state-page .publication-rule { margin-bottom: var(--sp-4); }
-.state-page #outputs .development-list { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: var(--sp-4); } /* compact rows (owner, 16 Dec 2026): the date in its own narrow column, as wide as the longest date */
-.state-page #outputs .publication-row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; } /* the title beside its date, wrapping under itself */
+.state-page #outputs .development-list { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: var(--gap-date); } /* compact rows (owner, 16 Dec 2026): the date in its own narrow column, as wide as the longest date */
+.state-page #outputs .publication-row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; column-gap: inherit; align-items: baseline; } /* the title beside its date, wrapping under itself; the list's gap, not the row's own */
+.state-page #outputs .development-date { white-space: nowrap; }
 .state-page #outputs .publication-credit { grid-column: 2; margin: 0; color: var(--muted); } /* a co-publisher, under its title */
 .state-page .framework-bodies { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-2); }
 .state-page .partner-chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
