@@ -26,6 +26,7 @@ PROSE_FIELDS = {
     "basis",
     "attribution_note",
     "qualification_note",
+    "functions_note",
     "staffing_profile",
     "identifier_notes",
     "language_note",
@@ -86,7 +87,7 @@ def page_facing(path: tuple, data: dict) -> bool:
         or (len(path) == 4 and path[0] == "institutes" and path[2] in {"head", "reports_to", "national_partners"} and path[3] == "notes"
             and not (path[2] == "head" and data["institutes"][path[1]]["head"].get("state") == "stated"))
         or path[:2] == ("dataset", "exchange_rates")
-        or path[-1] in {"attribution_note", "qualification_note"}
+        or path[-1] in {"attribution_note", "qualification_note", "functions_note"}
         or path[:2] in {("dataset", "vocabularies"), ("dataset", "shared_claims")}
         or (
             path[0] == "changelog"
@@ -111,7 +112,7 @@ def positional_field(path: tuple) -> bool:
     """Reader-facing for the positional check: everything but the research audit (check), verbatim excerpts and the
     access, attribution and qualification audit notes."""
     return not ("check" in path or "excerpts" in path
-                or path[-1] in {"access_note", "attribution_note", "qualification_note"})
+                or path[-1] in {"access_note", "attribution_note", "qualification_note", "functions_note"})
 
 
 FIELD_PATH = re.compile(

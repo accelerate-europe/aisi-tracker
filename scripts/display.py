@@ -83,6 +83,7 @@ NON_DISPLAY_FIELDS = {
     "institutes[].outputs[].attribution": "Credit coding behind Evaluation work; the page draws the derived credit.",
     "institutes[].outputs[].attribution_note": "Audit note on the credit coding, downloads only.",
     "institutes[].outputs[].qualification_note": "Audit note on the Evaluation work qualification, downloads only.",
+    "institutes[].outputs[].functions_note": "Audit note on an output that shows no function, downloads only.",
     "jurisdictions[].region.subregion_id": "M49 code for downloads; the page groups by its own regions.",
     "jurisdictions[].related_bodies[].counts_as_aisi": "Classification flag for the checks and downloads.",
     "sources[].instrument_status_checked": "Verification date for the release checks.",
