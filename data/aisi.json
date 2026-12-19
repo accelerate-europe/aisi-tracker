@@ -2345,7 +2345,7 @@
           "date": "2023-04-24",
           "event": "named",
           "instrument": "press_release",
-          "description": "Government announces £100 million in initial funding for an expert Foundation Model Taskforce, the institute's documented predecessor.",
+          "description": "The Prime Minister and the Technology Secretary announce £100 million in initial funding for an expert Foundation Model Taskforce, the institute's documented predecessor.",
           "source_ids": [
             "gb-taskforce-2023",
             "gb-taskforce-rename",
@@ -4469,10 +4469,11 @@
                 "basis": "mandate"
               }
             ],
-            "note": "Under a draft implementing act, the Minister of Economic Affairs and Climate Policy would be the notifying authority for AI systems in Annex III, point 1, of the AI Act.",
+            "note": "Under a draft implementing act, the Minister of Economic Affairs and Climate Policy would be the notifying authority for high-risk AI systems used for biometrics (AI Act, Annex III, point 1), except systems meant for use by law enforcement, immigration or asylum authorities.",
             "source_ids": [
               "nl-ai-act-consultation-bill-2026",
-              "nl-inrichtingsnota-algoritmetoezicht-2022"
+              "nl-inrichtingsnota-algoritmetoezicht-2022",
+              "r5-eu-ai-act-article74"
             ]
           },
           {
@@ -4515,10 +4516,11 @@
           {
             "code": "incident_response",
             "bodies": [],
-            "note": "Under a draft implementing act, the AP would be market surveillance authority for high-risk AI systems in Annex III points 1, 3, 4, 5(a) and (d), 6, 7 and 8(b), including under sections 1 to 4 of Chapter IX of the AI Act.",
+            "note": "Under a draft implementing act, the AP would be the market surveillance authority for high-risk AI systems used in biometrics, education, employment, public benefits, emergency calls, law enforcement, migration and border control, and elections (AI Act, Annex III, points 1, 3, 4, 5(a) and (d), 6, 7 and 8(b)). Its tasks would include the rules on sharing information about serious incidents (Chapter IX, section 2).",
             "searched": "The draft AI Act Implementation Act and the data protection authority's pages; no designating act is in force.",
             "source_ids": [
-              "nl-ai-act-consultation-bill-2026"
+              "nl-ai-act-consultation-bill-2026",
+              "r5-eu-ai-act-article74"
             ]
           },
           {
@@ -12460,12 +12462,12 @@
           "date": "2024-02-14",
           "event": "designated",
           "instrument": "administrative",
-          "description": "The Cabinet Office announces that the AI Safety Institute has been established within IPA as a body to study AI safety evaluation methods, with a director in office.",
+          "description": "The Information-technology Promotion Agency (IPA) establishes the AI Safety Institute within the agency as a body to study AI safety evaluation methods, with a director in office. The Cabinet Office announces it the same day.",
           "source_ids": [
             "jp-ipa-2024-02",
             "jp-cao-aisi-20240214"
           ],
-          "short": "Cabinet Office announces institute established within IPA, with a director.",
+          "short": "IPA establishes the AI Safety Institute, with a director in office.",
           "by": "Information-technology Promotion Agency"
         },
         {
@@ -12785,11 +12787,11 @@
           "date": "2025-11-25",
           "event": "commitment",
           "instrument": "press_release",
-          "description": "The industry minister announces the government is establishing an Australian AI Safety Institute to evaluate emerging AI capabilities.",
+          "description": "The government announces that it is establishing an Australian AI Safety Institute to evaluate emerging AI capabilities.",
           "source_ids": [
             "au-minister"
           ],
-          "short": "Minister announces government is establishing an institute to evaluate emerging AI capabilities.",
+          "short": "Government announces it is establishing an institute to evaluate emerging AI capabilities.",
           "by": "Government"
         },
         {
@@ -23577,14 +23579,14 @@
           "date": "2025",
           "event": "designated",
           "instrument": "administrative",
-          "description": "The January announcement describes an institute being set up; the November India AI Governance Guidelines call it recently established. These sources bound establishment to 2025; the exact founding date is not confirmed.",
+          "description": "The November India AI Governance Guidelines say the IndiaAI Mission has set up the institute and call it recently established; the January announcement describes an institute being set up. These sources bound establishment to 2025; the exact founding date is not confirmed.",
           "source_ids": [
             "in-guidelines-2025",
             "in-pib-2025-01-30",
             "in-pib-guidelines-date-2025",
             "in-indiaai-partners-2025"
           ],
-          "short": "Guidelines describe institute as recently established; exact founding date remains unverified.",
+          "short": "IndiaAI Mission has set up the institute; exact founding date unverified.",
           "by": "IndiaAI Mission"
         },
         {
@@ -33020,7 +33022,7 @@
           ],
           "short": "Draft national AI policy proposes a National AI Safety Institute.",
           "news": "The government publishes a draft national AI policy for comment; it says a national AI safety institute will be established.",
-          "by": "Department of Communications and Digital Technologies"
+          "by": "Minister of Communications and Digital Technologies"
         },
         {
           "id": "za-2026-withdrawal",
@@ -63411,7 +63413,7 @@
           "accessed": "2026-12-14"
         },
         {
-          "text": "DEPARTMENT OF COMMUNICATIONS AND DIGITAL TECHNOLOGIES NOTICE 3880 OF 2026",
+          "text": "The Minister of Communications and Digital Technologies, hereby publishes",
           "supports": [
             [
               "jurisdictions",
@@ -63423,9 +63425,20 @@
                 "id": "za-2026-draft-policy"
               },
               "by"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZA"
+              },
+              "timeline",
+              {
+                "id": "za-2026-draft-policy"
+              },
+              "description"
             ]
           ],
-          "accessed": "2026-12-18"
+          "accessed": "2026-12-19"
         }
       ]
     },
@@ -75350,6 +75363,17 @@
                 "id": "jp-2024-02-14-designated"
               },
               "by"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "JP"
+              },
+              "timeline",
+              {
+                "id": "jp-2024-02-14-designated"
+              },
+              "description"
             ]
           ]
         },
@@ -94503,6 +94527,25 @@
               "gloss": "Article 2.2 (designation of market surveillance authorities)"
             }
           ]
+        },
+        {
+          "text": "met uitzondering van de AI-systemen die zijn bedoeld om door rechtshandhavingsinstanties, immigratie- of asielautoriteiten als bedoeld in artikel 43, eerste lid, tweede alinea, tweede volzin, van de verordening artificiële intelligentie in gebruik te worden gesteld.",
+          "gloss": "except for the AI systems intended to be put into service by law enforcement authorities, immigration authorities or asylum authorities as referred to in Article 43(1), second subparagraph, second sentence, of the AI Act.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-19"
         }
       ],
       "origin": "NL",
@@ -111600,6 +111643,180 @@
               "note"
             ]
           ]
+        },
+        {
+          "text": "High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas: 1. Biometrics, in so far as their use is permitted under relevant Union or national law:",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-19"
+        },
+        {
+          "text": "3. Education and vocational training:",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-19"
+        },
+        {
+          "text": "4. Employment, workers’ management and access to self-employment:",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-19"
+        },
+        {
+          "text": "AI systems intended to be used by public authorities or on behalf of public authorities to evaluate the eligibility of natural persons for essential public assistance benefits and services, including healthcare services",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-19"
+        },
+        {
+          "text": "AI systems intended to evaluate and classify emergency calls by natural persons",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-19"
+        },
+        {
+          "text": "6. Law enforcement, in so far as their use is permitted under relevant Union or national law:",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-19"
+        },
+        {
+          "text": "7. Migration, asylum and border control management, in so far as their use is permitted under relevant Union or national law:",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-19"
+        },
+        {
+          "text": "AI systems intended to be used for influencing the outcome of an election or referendum or the voting behaviour of natural persons in the exercise of their vote in elections or referenda.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-19"
+        },
+        {
+          "text": "Sharing of information on serious incidents",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "incident_response"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-19"
         }
       ],
       "legal_text": true,
