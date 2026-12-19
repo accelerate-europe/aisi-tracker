@@ -5024,6 +5024,7 @@ VIEWPORT_BOUNDARIES = {
 }
 CONTAINER_BOUNDARIES = {"funding": "40rem"}  # inline identity, bounded bars and equal flexible figures
 WIDTH_GEOMETRY = {
+    ('.fn[data-view="grouped"] .fn-phone, .fund-list, .fn-fold-table', "width", "100%"): "a grid list printed as a table fills the sheet, as every table does",
     (".vh", "width", "1px"): "clipped accessible text must retain a nonzero box",
     (".sw", "width", "13px"): "status circles gain one pixel over the former square swatches for legibility",
     (".close-glyph", "width", ".8em"): "square close glyph scales with the header label, paired with its height",
