@@ -68,7 +68,7 @@ UNDISCLOSED_FUNDING = {
 # The re-read states under which an expired lead claim is kept, marked, in the page's freshness wording (section 4).
 # A quote no longer found in a readable source is not kept: the fact may have changed (hub default, for the owner).
 KEPT_STATES = {"source_gone": "Source offline since {since}; last read {last_found}.",
-               "blocked_or_failed": "Source could not be re-read since {since}; last read {last_found}."}
+               "blocked_or_failed": "Source could not be read since {since}; last read {last_found}."}
 
 
 class GeneratorError(ValueError):

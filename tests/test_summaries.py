@@ -465,7 +465,7 @@ def expired_lead(state):
 
 @pytest.mark.parametrize("state, mark", [
     ("source_gone", "Source offline since 2 November 2026; last read 14 October 2026."),
-    ("blocked_or_failed", "Source could not be re-read since 2 November 2026; last read 14 October 2026.")])
+    ("blocked_or_failed", "Source could not be read since 2 November 2026; last read 14 October 2026.")])
 def test_offline_lead_is_kept_marked(state, mark):
     """Owner, 15 November, "Keep last quote, marked": the expired lead stays in the line and the note, its state after it."""
     record, lead = expired_lead(state)

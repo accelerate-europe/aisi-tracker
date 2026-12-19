@@ -743,7 +743,7 @@ def card_table_citation_gaps(data):
     label = source[source.index("  var LABEL = {") : source.index("\n", source.index("  var LABEL = {"))]
     # The table ranks a budget only when it is the Funding chart's compared record (one rule): the page's own helper.
     compared = source[source.index("  function comparedBudget(") : source.index("\n", source.index("  function comparedBudget("))]
-    # The mandate mark's words are the functions display's (one home each): the page's own lines.
+    # The functions display's words and the mandate mark: the page's own lines.
     words = source[source.index("  var ACTIVITY_WORDS = {") : source.index("\n", source.index("  var MANDATE_MARK ="))]
     # The status's qualifiers: the page's own helper (one list for card, record and table).
     qualifiers_at = source.index("  function statusQualifiers(")
@@ -1216,9 +1216,9 @@ for (const state of ['confirmed', 'not_attempted', 'source_gone', 'blocked_or_fa
   const line = rereadLine({excerpts: [{reread: {state, last_found: '2026-11-30', since: '2026-12-01'}}]});
   const failed = !['confirmed', 'not_attempted'].includes(state);
   const expected = {
-    confirmed: 'Last re-read 30 Nov 2026.', not_attempted: 'Last re-read 30 Nov 2026.',
+    confirmed: 'Last read 30 Nov 2026.', not_attempted: 'Last read 30 Nov 2026.',
     source_gone: 'Source offline since 1 Dec 2026; last read 30 Nov 2026.',
-    blocked_or_failed: 'Source could not be re-read since 1 Dec 2026; last read 30 Nov 2026.',
+    blocked_or_failed: 'Source could not be read since 1 Dec 2026; last read 30 Nov 2026.',
     quote_gone: 'Not found in the source on 1 Dec 2026; last found 30 Nov 2026; under review.'
   };
   assert.equal(text(line), expected[state]);
@@ -1257,7 +1257,7 @@ function rereadLine() { return el('span', 'reread', 'Last re-read 15 Nov 2026.')
 function archiveCopy(li, src) { if (src.archive_url) { li.appendChild(el('span', 'sep-gap', ' ')); li.appendChild(el('span', 'archive-copy trailing-qualifier', 'archived copy')); } }
 function rereadTail() { return false; }
 function sourceHref(src) { return src.url; }
-function hostOf(url) { return new URL(url).hostname; }
+function linkedHost(src) { return new URL(sourceHref(src)).hostname; }
 """
     bodies = [
         {"name": "Agence <nationale> (AN)", "name_en": "National Agency (AN)"},

@@ -1245,7 +1245,7 @@ def _archive_data():
 
 ARCHIVE_TAIL = ('<span class="sep-gap"> </span><span class="reread-tail trailing-qualifier">'
                 '<span aria-hidden="true"><span class="qualifier-text">last read <span class="date-text">17 Oct 2026</span></span></span>'
-                '<span class="vh"> Source could not be re-read since 10 Nov 2026; last read 17 Oct 2026.</span></span>')
+                '<span class="vh"> Source could not be read since 10 Nov 2026; last read 17 Oct 2026.</span></span>')
 
 
 def _archive_html(kept_archive=True, live_archive=False, claim_archive=False, gone_archive=True):
@@ -1272,9 +1272,9 @@ def _reread(state, last_found="2026-11-10", since=None):
 def test_reread_line_follows_the_worst_quotation():
     line = lambda *excerpts: check_page.expected_reread_line({"excerpts": list(excerpts)})  # noqa: E731
     assert line() is None
-    assert line(_reread("confirmed", "2026-11-03"), _reread("not_attempted", "2026-11-10")) == "Last re-read 10 Nov 2026."
+    assert line(_reread("confirmed", "2026-11-03"), _reread("not_attempted", "2026-11-10")) == "Last read 10 Nov 2026."
     assert line(_reread("confirmed"), _reread("blocked_or_failed", "2026-10-17", "2026-11-10")) == \
-        "Source could not be re-read since 10 Nov 2026; last read 17 Oct 2026."
+        "Source could not be read since 10 Nov 2026; last read 17 Oct 2026."
     assert line(_reread("source_gone", "2026-10-17", "2026-11-10")) == "Source offline since 10 Nov 2026; last read 17 Oct 2026."
     assert line(_reread("quote_gone", "2026-10-17", "2026-11-10")) == \
         "Not found in the source on 10 Nov 2026; last found 17 Oct 2026; under review."
@@ -1289,17 +1289,17 @@ def test_reread_line_follows_the_worst_quotation():
         assert line(*excerpts) == "Source offline since 10 Nov 2026; last read 20 Oct 2026."
     pair = [_reread("blocked_or_failed", "2026-10-17", "2026-11-10"), _reread("blocked_or_failed", "2026-10-03", "2026-11-10")]
     for excerpts in (pair, pair[::-1]):
-        assert line(*excerpts) == "Source could not be re-read since 10 Nov 2026; last read 3 Oct 2026."
+        assert line(*excerpts) == "Source could not be read since 10 Nov 2026; last read 3 Oct 2026."
 
 
 def test_reread_lines_match_the_data():
     data = {"jurisdictions": [], "sources": [{"id": "a", "excerpts": [_reread("confirmed")]}, {"id": "b", "excerpts": []}]}
     item = '<li data-source-id="a"><a href="https://a.example/">A</a>, P{}</li><li data-source-id="b"><a href="https://b.example/">B</a>, P</li>'
-    good = '<span class="reread">Last re-read <span class="date-text">10 Nov 2026</span>.</span>'
+    good = '<span class="reread">Last read <span class="date-text">10 Nov 2026</span>.</span>'
     assert check_page.check_reread_lines(item.format(good), data) == []
-    for broken in (good.replace("Last re-read", "Source last re-read"), good.replace(".</span>", "</span>")):
+    for broken in (good.replace("Last read", "Last re-read"), good.replace(".</span>", "</span>")):
         assert any("re-read line" in e for e in check_page.check_reread_lines(item.format(broken), data))
-    assert "source a: re-read line missing, expected Last re-read 10 Nov 2026." in check_page.check_reread_lines(item.format(""), data)
+    assert "source a: re-read line missing, expected Last read 10 Nov 2026." in check_page.check_reread_lines(item.format(""), data)
     assert any("not the item's last part" in e for e in check_page.check_reread_lines(item.format(good + "<span>x</span>"), data))
     assert any("not the item's last part" in e for e in check_page.check_reread_lines(item.format(good + " trailing text"), data))
     # A page whose sources have no states shows no line, and that is valid.
@@ -1375,17 +1375,13 @@ def test_offline_source_links_to_its_archived_copy():
     assert not [e for e in check_page.check_archive_links(fixed, data) if e.startswith("offline source")]
 
 
-def test_reread_caveat_ends_the_source_line():
+def test_a_source_list_gives_a_failed_reading_as_its_own_line():
     data = _archive_data()
-    assert check_page.check_reread_lines(_archive_html(), data) == []
-    as_line = _archive_html().replace(ARCHIVE_TAIL, '<span class="reread">Source could not be re-read since 10 Nov 2026; last read 17 Oct 2026.</span>', 1)
-    assert any("re-read caveat" in e for e in check_page.check_reread_lines(as_line, data))
-    no_reader = _archive_html().replace('<span class="vh"> Source could not', '<span> Source could not', 1)
-    assert any("re-read caveat" in e or "screen reader" in e for e in check_page.check_reread_lines(no_reader, data))
-    tipped = _archive_html().replace('class="reread-tail trailing-qualifier"', 'class="reread-tail trailing-qualifier" data-tip="Source could not be re-read since 10 Nov 2026; last read 17 Oct 2026."', 1)
-    assert any("has a tip" in e for e in check_page.check_reread_lines(tipped, data))  # Tooltip cues: the line says it
-    found = _archive_html().replace('class="qualifier-text">last read', 'class="qualifier-text">last found', 1)
-    assert any("re-read caveat" in e for e in check_page.check_reread_lines(found, data))
+    as_line = _archive_html().replace(ARCHIVE_TAIL, "").replace(
+        "</li></ol></div>", '<span class="reread failed">Source could not be read since 10 Nov 2026; last read 17 Oct 2026.</span></li></ol></div>', 1)
+    assert check_page.check_reread_lines(as_line, data) == []
+    assert any("source gone: re-read line missing" in e for e in check_page.check_reread_lines(_archive_html(), data))  # a caveat in the line
+    assert any("re-read line" in e for e in check_page.check_reread_lines(as_line.replace("be read since", "be re-read since"), data))
 
 
 def test_former_names_are_marked_as_former():

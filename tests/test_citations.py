@@ -28,7 +28,7 @@ function el(tag, cls, text) {
   return node;
 }
 const document={createTextNode:text=>({text})};
-const sourceHref=s=>s.archive_url || s.url, hostOf=url=>new URL(url).hostname;
+const sourceHref=s=>s.archive_url || s.url, hostOf=url=>new URL(url).hostname, linkedHost=s=>hostOf(sourceHref(s));
 """
 
 

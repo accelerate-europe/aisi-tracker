@@ -388,7 +388,7 @@ const list=el('ul');list.setAttribute('id','development-list');
 function $(id){if(id!=='development-list')throw new Error(id);return list;}
 function recordSources(){return [];}
 function sourceHref(s){return s.url;}
-function hostOf(url){return new URL(url).host;}
+function linkedHost(s){return new URL(sourceHref(s)).host;}
 ''' + helpers + rendering + "\nconsole.log(html(list));"
     result = subprocess.run(["node", "-e", script], input=json.dumps(payload), text=True, capture_output=True, check=True)
     return result.stdout + '<a id="news-download" download="news.csv" href="data/news.csv"></a>'

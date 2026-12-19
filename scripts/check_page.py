@@ -5434,7 +5434,7 @@ def check_source_footers(page) -> list[str]:
       const isMeta = n => props.every(p => getComputedStyle(n)[p] === expected[p]);
       probe.remove();
       document.querySelectorAll('.card .foot > .source-footer-line').forEach(line => {
-        if (line.tagName !== 'DIV' || line.querySelector('.source-count')?.textContent !== '0 sources' || !isMeta(line) || line.parentElement.querySelector('details')) errors.push('invalid empty-source footer');
+        if (line.tagName !== 'DIV' || line.querySelector('.source-count')?.textContent !== '0 sources on this card' || !isMeta(line) || line.parentElement.querySelector('details')) errors.push('invalid empty-source footer');
         const after = line.nextElementSibling;
         if (!after || !after.matches('.source-after') || !after.querySelector('.correction') || (visible(line) && !visible(after))) errors.push('empty-source footer lost its check date or correction');
       });
@@ -5451,7 +5451,7 @@ def check_source_footers(page) -> list[str]:
       folds.forEach(fold => {
         const summary = fold.querySelector(':scope > summary'), foot = fold.closest('.foot');
         const count = summary?.querySelector('.source-count'), list = fold.querySelector(':scope > ol');
-        if (!foot || !summary || !list || !count || count.textContent !== `${list.children.length} ${list.children.length === 1 ? 'source' : 'sources'}`) {
+        if (!foot || !summary || !list || !count || count.textContent !== `${list.children.length} ${list.children.length === 1 ? 'source' : 'sources'} on this card`) {
           errors.push('source footer lost its count or list'); return;
         }
         if ([...foot.children].some(n => n !== fold && !isMapReturn(n, fold) && !n.matches('.state-dl'))) errors.push('collapsed source footer holds more than Sources, its map return and the record download');
@@ -10376,8 +10376,8 @@ def source_href(source: dict) -> str:
 
 
 def check_archive_links(html, data: dict) -> list[str]:
-    """Archived copies (principle): " · archived copy" ends a source's line where the source could not be re-read,
-    after its caveat; a record's source list also gives every other archived copy; a claim's own sources and Method's
+    """Archived copies (principle): " · archived copy" ends the line of every source with a copy in a source list, and
+    elsewhere only after the caveat of a source that could not be read; a claim's own sources and Method's
     inline links give none otherwise. A source without an archive_url shows none. An offline source with an
     archived copy links to the copy (source_href) in its citation marks and source-list titles.
 
@@ -10476,7 +10476,7 @@ def expected_reread_line(source: dict) -> str | None:
         return None
     worst = reread_worst(source)
     if not worst:
-        return f"Last re-read {expected_date(max(r['last_found'] for r in states))}."
+        return f"Last read {expected_date(max(r['last_found'] for r in states))}."
     since, found = expected_date(worst["since"]), expected_date(worst["last_found"])
     if worst["state"] == "quote_gone":
         gone = sum(r["state"] == "quote_gone" for r in states)
@@ -10484,49 +10484,22 @@ def expected_reread_line(source: dict) -> str | None:
         return f"Not found in the source on {since}{count}; last found {found}; under review."
     if worst["state"] == "source_gone":
         return f"Source offline since {since}; last read {found}."
-    return f"Source could not be re-read since {since}; last read {found}."
-
-
-def expected_reread_tail(source: dict) -> str | None:
-    """The short caveat that ends the source line of a source that could not be re-read: " · last read {date}"."""
-    if not reread_failed(source):
-        return None
-    states = [e["reread"] for e in source.get("excerpts", []) if e.get("reread")]
-    rank = {"blocked_or_failed": 1, "source_gone": 2, "quote_gone": 2}
-    tie = {"source_gone": 0, "quote_gone": 1, "blocked_or_failed": 2}
-    top = max(rank.get(r["state"], 0) for r in states)
-    worst = min((r for r in states if rank.get(r["state"], 0) == top), key=lambda r: (r["since"], tie[r["state"]], r["last_found"]))
-    word = "quote last found" if worst["state"] == "quote_gone" else "last read"
-    return f"{word} {expected_date(worst['last_found'])}"
+    return f"Source could not be read since {since}; last read {found}."
 
 
 def check_reread_lines(html, data: dict) -> list[str]:
-    """Each source list item carries its re-read state once: a source that could not be re-read ends its line with
-    " · last read {date}" (the full sentence as its tip and for screen readers), any other source with a re-read
-    state ends with its own re-read line; none says verified."""
+    """Each source list item says once, on a line of its own that ends it, when its source was last read or that it could not
+    be; none says verified."""
     soup = BeautifulSoup(html, "html.parser")
     sources = {s["id"]: s for s in served_page_data(data)["sources"]}  # the main page states only the quotes its own data carries
-    errors, items = [], soup.select("li[data-source-id]")
-    for li in items:
+    errors = []
+    for li in soup.select("li[data-source-id]"):
         sid = str(li["data-source-id"])
         if sid not in sources:
             continue
-        src = sources[sid]
-        lines, tails = li.select(".reread"), li.select(".reread-tail")
-        expected, tail = expected_reread_line(src), expected_reread_tail(src)
-        if tail:
-            shown = "".join(t for t in tails[0].find_all(string=True) if not t.find_parent(class_="vh")) if len(tails) == 1 else None
-            full = tails[0].select_one(".vh") if len(tails) == 1 else None
-            gap = tails[0].find_previous_sibling() if len(tails) == 1 else None
-            if lines or shown != tail or gap is None or "sep-gap" not in gap.get("class", []):
-                errors.append(f"source {sid}: re-read caveat {shown!r}, expected {tail!r} and no separate line")
-            elif tails[0].parent is not li or tails[0].has_attr("data-tip") or tails[0].has_attr("aria-description") or tails[0].has_attr("title") or full is None or " ".join(full.get_text().split()) != expected:
-                errors.append(f"source {sid}: the caveat has a tip (the line says it) or its screen reader sentence differs from {expected!r}")
-            continue
+        lines, expected = li.select(".reread"), expected_reread_line(sources[sid])
         text = [" ".join(line.get_text().split()) for line in lines]
-        if "fn-sources" in (li.parent.get("class") or []):
-            expected = None  # "Last re-read" belongs to a record's source list only
-        if tails or text != ([expected] if expected else []):
+        if li.select(".reread-tail") or text != ([expected] if expected else []):
             errors.append(f"source {sid}: re-read line {text or 'missing'}, expected {expected or 'none'}")
         elif lines and (lines[0].parent is not li or any(
                 not isinstance(after, str) or after.strip() for after in lines[0].next_siblings)):
