@@ -301,7 +301,7 @@ def rendered_codes(script):
         script = script.replace(read, "")
     script = re.sub(r"""(?:\?\.)?\[["']([a-z_]+)["']\]|\?\.(?=[a-z_])""", lambda m: "." + (m[1] or ""), script)  # r?.x and r["x"] read as r.x
     # A state's status: the marks and words helpers take the code and draw its name; indexOf orders by it.
-    script = re.sub(r"\b(?:statusSwatch|statusMark|statusWord|statusWordRef|indexOf)\((?:\w+\.)?j\.status\b", "", script)
+    script = re.sub(r"\b(?:statusSwatch|statusMark|statusWord|statusWordRef|pendingWord|indexOf)\((?:\w+\.)?j\.status\b", "", script)
     for m in re.finditer(r"[\w$.()\[\]]*[\w\])]\.(?:" + "|".join(CODE_FIELDS) + r")\b|\bj\.status\b", script):
         after = script[m.end():m.end() + 8]
         looked_up = after.startswith("]") and re.search(r"[\w\])}]\[[^\[\],]*$", script[max(0, m.start() - 2):m.end()])
@@ -743,8 +743,8 @@ def card_table_citation_gaps(data):
     label = source[source.index("  var LABEL = {") : source.index("\n", source.index("  var LABEL = {"))]
     # The table ranks a budget only when it is the Funding chart's compared record (one rule): the page's own helper.
     compared = source[source.index("  function comparedBudget(") : source.index("\n", source.index("  function comparedBudget("))]
-    # The functions display's words and the mandate mark: the page's own lines.
-    words = source[source.index("  var ACTIVITY_WORDS = {") : source.index("\n", source.index("  var MANDATE_MARK ="))]
+    words = source[source.index("  var ACTIVITY_WORDS = {") : source.index("  var HOW_WORDS =")]
+    words += source[source.index("  function pendingWord(") : source.index("\n", source.index("  function pendingWord("))]
     # The status's qualifiers: the page's own helper (one list for card, record and table).
     qualifiers_at = source.index("  function statusQualifiers(")
     qualifiers = source[qualifiers_at : source.index("\n  }\n", qualifiers_at) + 5]

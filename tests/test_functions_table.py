@@ -72,7 +72,7 @@ def functions():
     <td data-code="advice" data-value="mandate" class="fn-group-start"><button type="button" class="fn-cell" aria-label="Zulu, Advice: Assigned" aria-expanded="false" aria-controls="detail-z"><span class="fn-mark fn-mandate" aria-hidden="true"></span></button></td>
     <td data-code="foresight" data-value="not_found"><span class="vh">not found</span></td>
     <td data-code="incidents" data-value="not_found"><span class="vh">not found</span></td><td class="fn-pad" aria-hidden="true"></td></tr>
-    </tbody><tbody><tr class="fn-group"><th scope="rowgroup">Not yet established</th><td class="fn-column fn-group-first" data-code="testing" aria-hidden="true"></td><td class="fn-column" data-code="research" aria-hidden="true"></td><td class="fn-column fn-group-start" data-code="advice" aria-hidden="true"></td><td class="fn-column" data-code="foresight" aria-hidden="true"></td><td class="fn-column" data-code="incidents" aria-hidden="true"></td><td class="fn-pad" aria-hidden="true"></td></tr>
+    </tbody><tbody><tr class="fn-group"><th scope="rowgroup">Proposed</th><td class="fn-column fn-group-first" data-code="testing" aria-hidden="true"></td><td class="fn-column" data-code="research" aria-hidden="true"></td><td class="fn-column fn-group-start" data-code="advice" aria-hidden="true"></td><td class="fn-column" data-code="foresight" aria-hidden="true"></td><td class="fn-column" data-code="incidents" aria-hidden="true"></td><td class="fn-pad" aria-hidden="true"></td></tr>
     <tr data-institute="a"><th scope="row"><abbr class="g" tabindex="0" aria-description="Alpha Institute">Alpha</abbr></th>
     <td data-code="testing" data-value="both"><button type="button" class="fn-cell" aria-label="Alpha, Testing: Active" aria-expanded="false" aria-controls="detail-a"><span class="fn-mark fn-activity" aria-hidden="true"></span></button></td>
     <td data-code="research" data-value="activity"><button type="button" class="fn-cell" aria-label="Alpha, Research: Active" aria-expanded="false" aria-controls="detail-a"><span class="fn-mark fn-activity" aria-hidden="true"></span></button></td>
@@ -195,8 +195,10 @@ def test_function_rows_order_by_year_then_name_then_id(functions):
     ('<th scope="rowgroup">', '<th scope="rowgroup" colspan="5">', "group scope/span"),
     ('<td class="fn-column" data-code="research" aria-hidden="true"></td>', '', "block band columns/order"),
     ('>Zulu</abbr>', '>Zulu (2 of 5)</abbr>', "row name/institute tip"),
-    ('Not yet established</th>', 'Pending</th>', "not-yet-established"),
-    ('Not yet established</th>', 'proposed</th>', "status word"),
+    ('Proposed</th>', 'Pending</th>', "status blocks"),
+    ('Proposed</th>', 'Planned</th>', "status blocks"),
+    ('<table class="fn-table">', '<h3>Proposed</h3><table class="fn-table">', "labels contain a status word"),
+    ('<table class="fn-table">', '<div class="fn-phone-block"><h3>Proposed</h3></div><table class="fn-table">', "labels contain a status word"),
     ('<li data-value="not_coded">not yet coded</li>', '', "legend differs"),
     ('<tr data-institute="z">', '<tr data-institute="a">', "rows/order"),
     ('fn-mark fn-activity', 'fn-mark fn-both', "mark differs"),
@@ -358,7 +360,7 @@ def functions_phone(functions):
     <div class="fn-phone-block"><h3>Established</h3><ul role="list"><li data-institute="z"><div class="row-head">
     <button type="button" class="fn-phone-row" aria-label="Zulu, Zulu Institute: show functions" aria-expanded="false" aria-controls="fn-phone-detail-z"></button><span class="fn-phone-country" aria-hidden="true">Zulu</span><span class="fn-pips" aria-hidden="true"><span class="fn-mark fn-activity fn-pip" aria-hidden="true"></span><span class="fn-mark fn-not_found fn-pip" aria-hidden="true"></span></span><span class="fn-pips" aria-hidden="true"><span class="fn-mark fn-mandate fn-pip" aria-hidden="true"></span><span class="fn-mark fn-not_found fn-pip" aria-hidden="true"></span><span class="fn-mark fn-not_found fn-pip" aria-hidden="true"></span></span></div>
     </li></ul></div>
-    <div class="fn-phone-block"><h3>Not yet established</h3><ul role="list"><li data-institute="a"><div class="row-head">
+    <div class="fn-phone-block"><h3>Proposed</h3><ul role="list"><li data-institute="a"><div class="row-head">
     <button type="button" class="fn-phone-row" aria-label="Alpha, Alpha Institute: show functions" aria-expanded="false" aria-controls="fn-phone-detail-a"></button><span class="fn-phone-country" aria-hidden="true">Alpha</span><span class="fn-pips" aria-hidden="true"><span class="fn-mark fn-activity fn-pip" aria-hidden="true"></span><span class="fn-mark fn-activity fn-pip" aria-hidden="true"></span></span><span class="fn-pips" aria-hidden="true"><span class="fn-mark fn-not_coded fn-pip" aria-hidden="true"></span><span class="fn-mark fn-not_found fn-pip" aria-hidden="true"></span><span class="fn-mark fn-not_found fn-pip" aria-hidden="true"></span></span></div>
     </li></ul></div></div>
     <ul class="fn-legend fn-phone-only" role="list"><li data-value="activity"><span class="fn-mark fn-activity fn-pip" aria-hidden="true"></span>Active</li><li data-value="mandate"><span class="fn-mark fn-mandate fn-pip" aria-hidden="true"></span>Assigned</li><li data-value="not_found"><span class="fn-mark fn-not_found fn-pip" aria-hidden="true"></span>Not found in public texts, which may not cover all of an institute's work</li><li data-value="not_coded"><span class="fn-mark fn-not_coded fn-pip" aria-hidden="true"></span>not yet coded</li></ul>
@@ -586,7 +588,7 @@ assert.equal(normal.children[1].className,'quote');
 
 @pytest.mark.parametrize(("old", "new", "finding"), [
     ('fn-label-full">Science<', 'fn-label-full">Policy<', "group heads/order"),
-    ('<h3>Not yet established</h3>', '<h3>proposed</h3>', "blocks/order"),
+    ('<h3>Proposed</h3>', '<h3>Planned</h3>', "blocks/order"),
     ('data-institute="z"', 'data-institute="a"', "rows/order"),
     ('Zulu, Zulu Institute: show functions', 'Zulu: 2 functions with a public text', "row control/name"),
     ('Zulu, Zulu Institute: show functions', 'Zulu, Zulu Institute: proposed', "status words"),

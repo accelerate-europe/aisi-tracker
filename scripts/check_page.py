@@ -14270,6 +14270,7 @@ def chrome_session(chrome: str, dist: Path):
 # Functions table (Compare): independent oracles use the complete published data, never page claims' indices.
 FN_NAMES = {"activity": "Active", "mandate": "Assigned", "both": "Active",
             "not_found": "not found", "not_coded": "not yet coded"}
+FN_BLOCKS = {"established": "Established", "planned": "Planned", "proposed": "Proposed", "exploring": "Exploring", "none_identified": "None identified"}  # the status ladder
 FN_STATUS_WORD = re.compile(r"\b(?:planned|proposed|exploring|announced)\b", re.I)
 
 
@@ -14313,7 +14314,7 @@ def function_summary(vocab: dict, counts: dict, total: int) -> str:
 
 def function_rows(data: dict) -> list[dict]:
     states = {j["id"]: j for j in data["jurisdictions"]}
-    return sorted(data["institutes"], key=lambda i: (states[i["jurisdiction_id"]]["status"] != "established",
+    return sorted(data["institutes"], key=lambda i: (list(FN_BLOCKS).index(states[i["jurisdiction_id"]]["status"]),
                                                    int((states[i["jurisdiction_id"]].get("status_since") or "9999")[:4]),  # no date: last in its block
                                                    states[i["jurisdiction_id"]]["name"], i["id"]))
 
@@ -14423,8 +14424,9 @@ def functions_structure(html: str, data: dict) -> list[str]:
     for header, group_name in zip(group_heads, groups):
         need(header.get("colspan") == str(sum(vocab[c]["group"] == group_name for c in columns)), f"{group_name}: column group span differs")
     group_rows = section.select('.fn-group th')
-    need([h.get_text() for h in group_rows] == ["Established", "Not yet established"], "Functions not-yet-established blocks/order differ")
-    need(len(section.select('.fn-table > tbody')) == 2, "Functions needs two row blocks")
+    blocks = [word for status, word in FN_BLOCKS.items() if any(states[i["jurisdiction_id"]]["status"] == status for i in institutes)]
+    need([h.get_text() for h in group_rows] == blocks, "Functions status blocks/order differ")
+    need(len(section.select('.fn-table > tbody')) == len(blocks), "Functions needs one row block per status")
     need(all(h.get("scope") == "rowgroup" and h.find_parent("tbody") and h.get("colspan", "1") == "1" for h in group_rows), "Functions group scope/span differs")
     for header in group_rows:
         cells = header.parent.select(':scope > td[data-code]')
@@ -14451,7 +14453,7 @@ def functions_structure(html: str, data: dict) -> list[str]:
         need(header and header.get_text() == place and heading and tip_of(heading) == function_display_name(institute), f"{institute['id']}: row name/institute tip or count differs")
         need(not heading or not FN_STATUS_WORD.search(tip_of(heading)), f"{institute['id']}: status word in row tip")
         preceding = row.find_previous_sibling("tr", class_="fn-group")
-        block_name = "Established" if states[institute["jurisdiction_id"]]["status"] == "established" else "Not yet established"
+        block_name = FN_BLOCKS[states[institute["jurisdiction_id"]]["status"]]
         need(preceding and preceding.get_text() == block_name, f"{institute['id']}: wrong row block")
         cells = row.select(":scope > td:not(.fn-pad)")
         need([td.get("data-code") for td in cells] == columns, f"{institute['id']}: wrong cell count/order")
@@ -14511,7 +14513,8 @@ def functions_structure(html: str, data: dict) -> list[str]:
          "Functions row order and provisional lines must end the coding fold")
     need(section.get_text().lower().count("provisional") == 1, "Functions provisional caveat repeated")
     need(not status_parentheses(section.get_text(" ")), "Functions status word alone in parentheses")
-    need(not FN_STATUS_WORD.search(section.get_text(" ")), "Functions labels contain a status word")
+    heads = section.select(".fn-table > tbody > .fn-group > th, .fn-phone > .fn-phone-block > h3:first-child")  # checked word for word above and in the grouped view's check
+    need(not FN_STATUS_WORD.search(" ".join(t for t in section.find_all(string=True) if not any(parent is head for parent in t.parents for head in heads))), "Functions labels contain a status word")
     need(not section.select('.fn-detail-row, .fn-claim, .quote-body, blockquote'), "Functions detail was saved before a click")
     need(not any(text in section.get_text() for q in function_quotes(data).values() for text in (q["excerpt"]["text"], q["excerpt"].get("gloss")) if text), "Functions quote was pre-rendered")
     scroll = section.select_one('.fn-scroll[role="region"][tabindex="0"][aria-labelledby="functions"]')
@@ -14827,7 +14830,7 @@ def function_phone_model(data: dict) -> dict:
     return {"groups": groups, "rows": [
         {"id": i["id"], "country": states[i["jurisdiction_id"]]["name"], "name": function_display_name(i),
          "head_name": states[i["jurisdiction_id"]]["name"] + ', ' + base_names[i['id']],
-         "block": "Established" if states[i["jurisdiction_id"]]["status"] == "established" else "Not yet established",
+         "block": FN_BLOCKS[states[i["jurisdiction_id"]]["status"]],
          "functions": [{"code": code, "label": vocab[code]["label"], "group": vocab[code]["group"], **lookup[i["id"]][code],
                         "status_line": expected_evidence_status(lookup[i["id"]][code], quotes).replace("\u2013 ", ""),
                         "short_date": expected_short_date(lookup[i["id"]][code], quotes)} for code in columns]}
@@ -14858,10 +14861,10 @@ def functions_phone_structure(html: str, data: dict) -> list[str]:
     need([(h.select_one('.fn-label-short').get_text() if h.select_one('.fn-label-short') else None) for h in heads[1:]] == [fn_group_short_name(g["name"]) for g in groups],
          "Functions phone head short labels differ ('&' for 'and', no other change)")
     blocks = phone.select(':scope > .fn-phone-block')
-    need([block.select_one(':scope > h3').get_text() if block.select_one(':scope > h3') else None for block in blocks] == ["Established", "Not yet established"], "Functions phone blocks/order differ")
+    need([block.select_one(':scope > h3').get_text() if block.select_one(':scope > h3') else None for block in blocks] == list(dict.fromkeys(row["block"] for row in expected_rows)), "Functions phone blocks/order differ")
     rows = phone.select('.fn-phone-block > ul > li')
     need([row.get("data-institute") for row in rows] == [row["id"] for row in expected_rows], "Functions phone rows/order differ")
-    for block, label in zip(blocks, ("Established", "Not yet established")):
+    for block, label in zip(blocks, dict.fromkeys(row["block"] for row in expected_rows)):
         need(block.select_one(':scope > ul[role="list"]'), "Functions phone block list semantics differ")
         need([row.get("data-institute") for row in block.select(':scope > ul > li')] == [row["id"] for row in expected_rows if row["block"] == label], "Functions phone block membership differs")
     controls = []

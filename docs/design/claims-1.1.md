@@ -57,7 +57,7 @@ All new fields are additive; every existing field keeps its name, type and CSV c
 
 **Not found and not coded.** For an institute and a current code: a claim gives `mandate`, `activity` or `both`; no claim and the code in `check.functions.codes` gives `not_found`; the code not in that list gives `not_coded` (for example every institute, the day a code is added). Related bodies are not coded against the whole list, so for them only claims are published and an absent code means nothing. A cell the two readers dispute is decided by a third read from the full passage (section 5; owner, 15 November, R2: "Adjudicate from the full passage", replacing the decision of 14 November that such a cell gets no claim): it gets a claim or `not_found` on that decision. Only a cell the third reader marks unresolvable gets no claim (`not_found`) and a question in that institute's confirmation request.
 
-**Not yet established.** The functions display marks an institute whose status is not `established` as "not yet established", never with the status word, so the 2.0.0 merge of `proposed` and `planned` changes no functions wording (item 13).
+**Status blocks.** The functions display groups institutes by status, each block headed by the status word from the one mapping the page uses (owner, 19 December, in place of "not yet established", item 13).
 
 **Provisional and retired codes.** `dataset.provisional` lists `institutes[].functions`, `institutes[].outputs[].functions` with `functions_note`, `vocabularies.function` (which holds the role codes too) and `vocabularies.development`; the `claims[]` shape itself is not provisional. While listed, their codes may be added, split, renamed or removed in a minor, with a changelog line and `replaced_by`. A retired code stays in the vocabulary with `deprecated: true` and `replaced_by`, is never reused, may not be used by a claim or in an output's `functions`, and gets no `functions[]` row. README.md:48, docs/release.md:7, AGENTS.md:40 and `scripts/agent_files.py:173` each gain "except fields and vocabularies listed in `dataset.provisional`" (item 12). The list leaves provisional when the owner signs it off.
 
@@ -342,7 +342,7 @@ Each step is one branch, merged to `next` on its own with CI green and review, a
 | B. Generator | the six patterns, notes from `check.log`, role and closest note from claims, migrated-record rule, "How we checked" from `check`, finding regex | A2 | unchanged (nothing migrated) |
 | C. Freshness | `--rereads` export, `data/rereads.json`, states, expiry, alerts | A1 | "Last read {date}." and the state labels in every source list |
 | D. Functions data | the 15 institutes coded with quotes against the provisional list, cross-model review, disputed cells to a third read (section 5), only unresolvable ones to the confirmation list (owner, 15 November, R2) | A1 | downloads and API only |
-| E. Functions table | presentation A on Compare | D, the AE team's reply on presentation | the table, with the "not yet established" mark |
+| E. Functions table | presentation A on Compare | D, the AE team's reply on presentation | the table, in one block per status |
 | F. Europe migration | the 32 records and the six European institutes (49 fields, 121 sentences): R deleted, L to `check.log`, Q to claims, N researched or dropped, unsourced bodies deleted, closest-body ids and gap quotes, at most one development each (SI, GR, IS), `fact` claims for status records and their list on the card; each claim's quote shown with its anchors | B, C; the 1.0.10 data fixes (BG, CY, LT) first | 32 generated lines, claims lists, labels |
 
 A1 started first, on the owner's Go of 14 November, before items 4, 5 and 7 were answered; it is built so that A2 only adds. A2, C and D follow from A1; then B; E and F follow. C and D need only A1, so they can run beside A2 and B; E and F follow. If the owner adds evaluator accreditation or changes the list after the AE team's replies (asked by 20 November), it is a provisional-list change: one code added or renamed with `replaced_by`, and every institute reads `not_coded` for a new code until coded. 1.1.0 ships after F. Then 1.2.0: the other 10 status records and 153 states, the authored schema refuses `summary`, and the unquoted-claims check becomes an error everywhere.
@@ -354,7 +354,7 @@ A1 started first, on the owner's Go of 14 November, before items 4, 5 and 7 were
 | Item | Where |
 | --- | --- |
 | 12 functions shipped so the list can change | §1 published, provisional and retired codes; §2 |
-| 13 no status word in the functions display | §1 not yet established; §6 E |
+| 13 no status word in the functions display (replaced on 19 December) | §1 status blocks; §6 E |
 | 14 one home per fact, one shared structure | model; §1 authored |
 | 15 generated summaries, negatives from `check`, `check.log` | §1 migrated record; §3 patterns; §5 review of absences |
 | 16 one rule, level 2 | §3 the rule |
