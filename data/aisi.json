@@ -33016,13 +33016,13 @@
           "date": "2026-04-10",
           "event": "proposed",
           "instrument": "draft_policy",
-          "description": "The Department of Communications and Digital Technologies publishes the draft South Africa National Artificial Intelligence Policy in the Government Gazette for public comment; it says a National AI Safety Institute will be established to advance risk science and develop safety standards.",
+          "description": "The communications minister publishes the draft South Africa National Artificial Intelligence Policy in the Government Gazette for public comment; it says a National AI Safety Institute will be established to advance risk science and develop safety standards.",
           "source_ids": [
             "za-draft-policy-2026"
           ],
           "short": "Draft national AI policy proposes a National AI Safety Institute.",
           "news": "The government publishes a draft national AI policy for comment; it says a national AI safety institute will be established.",
-          "by": "Department of Communications and Digital Technologies"
+          "by": "Minister of Communications and Digital Technologies"
         },
         {
           "id": "za-2026-withdrawal",
@@ -63413,7 +63413,7 @@
           "accessed": "2026-12-14"
         },
         {
-          "text": "DEPARTMENT OF COMMUNICATIONS AND DIGITAL TECHNOLOGIES NOTICE 3880 OF 2026",
+          "text": "The Minister of Communications and Digital Technologies, hereby publishes",
           "supports": [
             [
               "jurisdictions",
@@ -63438,7 +63438,7 @@
               "description"
             ]
           ],
-          "accessed": "2026-12-18"
+          "accessed": "2026-12-19"
         }
       ]
     },
