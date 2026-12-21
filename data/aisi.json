@@ -2427,7 +2427,7 @@
         {
           "id": "national_framework-f1bc483e43a4501aa8269aaed03416a8",
           "date": "2023-11",
-          "text": "The government's 2023 overview says the institute is not a regulator and does not decide government regulation.",
+          "text": "The institute is not a regulator. It will not decide government regulation, the government's 2023 overview says.",
           "source_ids": [
             "gb-cp960-2023"
           ]
@@ -2443,7 +2443,7 @@
         {
           "id": "national_framework-ce019fc906b75f6aa0d2fd61ffb41bd4",
           "date": "2026-12-11",
-          "text": "The government does not intend to align with the EU AI Act, which the UK and the EU agreed will apply in Northern Ireland only in a limited form, mainly to physical products.",
+          "text": "The government does not intend to align with the EU AI Act. The UK and the EU agreed that the Act will apply in Northern Ireland in a limited form, mainly to physical products.",
           "source_ids": [
             "gb-pq-48060-2026"
           ]
@@ -3138,7 +3138,7 @@
           ],
           "designation_state": "designated",
           "designation_basis": "law",
-          "designation_note": "The implementing law (KI-MIG) leaves it to the Länder to name the notifying authority for AI in cableways and does not name this ministry. The Bundesnetzagentur lists the ministry among the five notifying authorities under section 3 of that law. The Bavarian act that gives it the task was not found.",
+          "designation_note": "The Federal Network Agency lists the Bavarian State Ministry for Housing, Construction and Transport as one of Germany's five notifying authorities. The implementing law (KI-MIG) leaves it to the Länder to name the notifying authority for AI in cableways. The Bavarian act that gives the ministry this task was not found.",
           "kind": "ai_act_authority",
           "id": "related_bodies-3bcdf1206feb5293826eab1060d7f1dd"
         },
@@ -3508,7 +3508,7 @@
             "single_point_of_contact"
           ],
           "designation_basis": "none_yet",
-          "designation_note": "The European Commission's list names AESIA as Spain's single point of contact and marks the national designation as still pending final adoption. The government's AI governance bill (121/000096), whose Article 6.1 named AESIA as the single point of contact, is recorded by the Congress as lapsed (Caducado) from 6 October 2026, the day parliament was dissolved. No act in force designating AESIA was found.",
+          "designation_note": "AESIA's designation as Spain's single point of contact is not final. The European Commission's list names AESIA in this role and marks the national decision as still pending. The government's AI governance bill (121/000096, Article 6.1) would have designated it. The bill lapsed on 6 October 2026, when parliament was dissolved. No act in force that designates AESIA was found.",
           "kind": "ai_act_authority",
           "id": "related_bodies-ac6e5fc2826b586cb53ec652868a94d3"
         }
@@ -3644,7 +3644,7 @@
       "next_step": {
         "id": "next_step-7880fb75f4485bedb7558ffafcc351ad",
         "date": "2026",
-        "text": "The IA360 plan's milestone is to set up the institute's initial technical core before the end of 2026.",
+        "text": "The institute's initial technical core is to be set up before the end of 2026. This is a milestone of the government's IA360 plan.",
         "source_ids": [
           "es-plan"
         ]
@@ -5190,7 +5190,7 @@
           "designation_basis": "law",
           "kind": "ai_act_authority",
           "id": "related_bodies-d0f364f988eb57f3ae4326d78d0df766",
-          "designation_note": "Article 20(2), Law 132/2025, designated ACN in these roles, effective 10 October 2025. The legislative decree of October 2026 lists it again as a national market-surveillance authority."
+          "designation_note": "ACN is a market surveillance authority and Italy's single point of contact under the AI Act. Law 132/2025, Article 20(2), gave it both roles. A legislative decree of October 2026 names it again as a market surveillance authority."
         },
         {
           "name": "Agenzia per l'Italia digitale (AgID)",
@@ -5211,7 +5211,7 @@
           "designation_basis": "law",
           "kind": "ai_act_authority",
           "id": "related_bodies-86ccb972e5f052fb83f1cd9a4847f890",
-          "designation_note": "Article 20(2), Law 132/2025, designated AgID in this role. Article 4 of the legislative decree of October 2026 names it the national notifying authority again."
+          "designation_note": "AgID is Italy's notifying authority under the AI Act. Law 132/2025, Article 20(2), gave it this role. Article 4 of a legislative decree of October 2026 names it again."
         },
         {
           "name": "Banca d'Italia",
@@ -5232,7 +5232,7 @@
           "designation_basis": "decree",
           "kind": "ai_act_authority",
           "id": "related_bodies-cfb18691f52652f9b1cf8001f6aa073a",
-          "designation_note": "Article 20, Law 132/2025, kept the market surveillance role of the Banca d'Italia, CONSOB and IVASS under Article 74(6) of the AI Act."
+          "designation_note": "The Bank of Italy is a market surveillance authority under Article 74(6) of the AI Act. Law 132/2025, Article 20, left this role with it, CONSOB and IVASS."
         },
         {
           "name": "CONSOB",
@@ -5252,7 +5252,7 @@
           "designation_basis": "decree",
           "kind": "ai_act_authority",
           "id": "related_bodies-51b3a2a2081650b98424fc5125a8ce28",
-          "designation_note": "Article 20, Law 132/2025, kept the market surveillance role of the Banca d'Italia, CONSOB and IVASS under Article 74(6) of the AI Act."
+          "designation_note": "CONSOB is a market surveillance authority under Article 74(6) of the AI Act. Law 132/2025, Article 20, left this role with it, the Bank of Italy and IVASS."
         },
         {
           "name": "IVASS",
@@ -5272,7 +5272,7 @@
           "designation_basis": "decree",
           "kind": "ai_act_authority",
           "id": "related_bodies-4e74849e95025a8a87dd5a67d9253985",
-          "designation_note": "Article 20, Law 132/2025, kept the market surveillance role of the Banca d'Italia, CONSOB and IVASS under Article 74(6) of the AI Act."
+          "designation_note": "IVASS is a market surveillance authority under Article 74(6) of the AI Act. Law 132/2025, Article 20, left this role with it, the Bank of Italy and CONSOB."
         },
         {
           "name": "Garante per la protezione dei dati personali",
@@ -7010,7 +7010,7 @@
           ],
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
-          "designation_note": "The data protection authority's guidance says that Article 74(8) of the AI Act gives the supervisory authorities for data protection the market-surveillance role for high-risk AI in areas such as law enforcement, border management, justice and democracy, and that under current law this responsibility falls to it under sections 18 and 31 of the Data Protection Act.",
+          "designation_note": "The data protection authority says it is the market surveillance authority for high-risk AI in areas such as law enforcement, border management, justice and democracy. It bases this on Article 74(8) of the AI Act and, under current law, on sections 18 and 31 of the Data Protection Act.",
           "id": "related_bodies-eb4847beae095e15994e517c89757ed3"
         }
       ],
@@ -11722,7 +11722,7 @@
             "single_point_of_contact"
           ],
           "designation_basis": "cabinet_decision",
-          "designation_note": "The ministry's designation notice names the Commissioner of Electronic Communications; the Commission list uses the shorter Commissioner of Communications. The cabinet decision is the national designation basis; the Commission asterisk records pending final adoption in its own list.",
+          "designation_note": "The Cypriot cabinet designated the Commissioner of Electronic Communications. The European Commission's list calls the office the Commissioner of Communications and marks the national decision as pending final adoption.",
           "kind": "ai_act_authority",
           "id": "related_bodies-44979f109a605db6a0580c59b50e66e1"
         },
@@ -37090,13 +37090,13 @@
       ],
       "board": {
         "name": "External Advisory Board",
-        "text": "The government's 2023 overview says the taskforce's advisory board advises the institute.",
+        "text": "The External Advisory Board of the former Frontier AI Taskforce advises the institute. The government announced this in its 2023 overview.",
         "source_ids": [
           "gb-cp960-2023"
         ]
       },
       "publication_rule": {
-        "text": "Its evaluations are governed by its agreements with AI developers, and it does not usually publish each evaluation's results.",
+        "text": "The institute does not usually publish the results of each evaluation. Its agreements with AI developers govern the evaluations.",
         "source_ids": [
           "gb-pq-38559-2026"
         ]
@@ -38696,13 +38696,13 @@
         }
       ],
       "ai_act_role": {
-        "text": "The government says the institute takes on no supervisory tasks under the AI Act.",
+        "text": "AISI Deutschland will take on no supervisory tasks under the AI Act.",
         "source_ids": [
           "de-bt-8727-2026"
         ]
       },
       "eu_position": {
-        "text": "The ministries entrusted its first phase to the BSI and the Federal Network Agency, the market surveillance authority under the AI Act unless the implementing law provides otherwise.",
+        "text": "In its first phase, AISI Deutschland is run by the BSI and the Federal Network Agency. The Federal Network Agency is also Germany's market surveillance authority under the AI Act, unless the implementing law (KI-MIG) provides otherwise.",
         "source_ids": [
           "de-bmds",
           "de-ki-mig-2026"
@@ -38712,7 +38712,7 @@
         {
           "id": "ai_office_links-9d93b274cbac5720a82d4da0bc8ccfa5",
           "date": "2026-08-31",
-          "text": "The founding ministry says the authorities involved are already holding expert-level exchanges with the EU AI Office, among other partners.",
+          "text": "The authorities involved in AISI Deutschland are already in expert-level exchange with the EU AI Office.",
           "source_ids": [
             "de-bmds"
           ]
@@ -39148,7 +39148,7 @@
         ]
       },
       "eu_position": {
-        "text": "Spain's IA360 plan places the institute inside AESIA, which is to direct it, while the bill that would have named AESIA Spain's single point of contact under the AI Act lapsed on 6 October 2026, when parliament was dissolved.",
+        "text": "The institute is to be set up inside AESIA, Spain's AI supervision agency. The bill that would have made AESIA Spain's single point of contact under the AI Act lapsed when parliament was dissolved on 6 October 2026.",
         "source_ids": [
           "es-plan",
           "es-bocg-a-97-1-2026",
@@ -94130,6 +94130,17 @@
                 "id": "related_bodies-ac6e5fc2826b586cb53ec652868a94d3"
               },
               "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CY"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-44979f109a605db6a0580c59b50e66e1"
+              },
+              "designation_note"
             ]
           ],
           "accessed": "2026-11-10"
@@ -95629,6 +95640,17 @@
                 "id": "related_bodies-3bcdf1206feb5293826eab1060d7f1dd"
               },
               "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "DE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-3bcdf1206feb5293826eab1060d7f1dd"
+              },
+              "designation_note"
             ]
           ],
           "accessed": "2026-10-17",
@@ -96187,6 +96209,24 @@
           ],
           "gloss": "In preparation for implementing the AI Act there is an AI service desk, set up in RTR GmbH, which serves as a contact point and information hub on AI.",
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "die Funktion der Marktüberwachungsbehörde für KI-Systeme mit hohem Risiko u.a. im Bereich der Strafverfolgung, der Grenzverwaltung, der Justiz und der Demokratie zukommt",
+          "gloss": "has the role of market surveillance authority for high-risk AI systems, among other things in law enforcement, border management, justice and democracy",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "AT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-eb4847beae095e15994e517c89757ed3"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-21"
         }
       ],
       "access_note": "The FAQ is undated. Its sectoral competence statement was read with RIS §§18 and 31 DSG. Earlier EUR-Lex access attempts failed; a later review retrieved the original Article 74 and a rendered consolidated text, registered separately. The undated statement about the general market-surveillance authority is not treated as a dated absence finding.",
@@ -104177,6 +104217,17 @@
                 "id": "related_bodies-1c98c0ca4a4a5b12838d9260989c588b"
               },
               "designation_basis"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CY"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-44979f109a605db6a0580c59b50e66e1"
+              },
+              "designation_note"
             ]
           ],
           "accessed": "2026-10-17"
@@ -104205,6 +104256,17 @@
                 "id": "related_bodies-44979f109a605db6a0580c59b50e66e1"
               },
               "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "CY"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-44979f109a605db6a0580c59b50e66e1"
+              },
+              "designation_note"
             ]
           ],
           "accessed": "2026-10-17"
@@ -141851,6 +141913,46 @@
             ]
           ],
           "accessed": "2026-12-15"
+        },
+        {
+          "text": "ai sensi e secondo quanto previsto dall'articolo 74, paragrafo 6, del regolamento (UE) 2024/1689",
+          "gloss": "under and as provided by Article 74(6) of Regulation (EU) 2024/1689",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-cfb18691f52652f9b1cf8001f6aa073a"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-51b3a2a2081650b98424fc5125a8ce28"
+              },
+              "designation_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-4e74849e95025a8a87dd5a67d9253985"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-21"
         }
       ],
       "snapshot": {
@@ -146232,6 +146334,20 @@
             ]
           ],
           "accessed": "2026-12-15"
+        },
+        {
+          "text": "The Institute is an evolution of the UK’s Frontier AI Taskforce.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "gb-aisi"
+              },
+              "board",
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-21"
         }
       ],
       "snapshot": {
