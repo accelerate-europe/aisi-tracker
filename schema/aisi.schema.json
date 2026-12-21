@@ -1032,6 +1032,11 @@
                   "minLength": 1,
                   "description": "Faithful English translation of a name that is not in English; the original stays in name. Omitted when the name is already English or only an acronym. Not necessarily an official English name."
                 },
+                "website": {
+                  "type": "string",
+                  "format": "uri",
+                  "description": "The body's own official homepage, or its own page on its parent's site, matched to the body's name. The link is the evidence, as for an institute's website. Omitted when none was confirmed."
+                },
                 "role": {
                   "type": "string"
                 },
@@ -1247,6 +1252,7 @@
                           "name_en": {"type": "string", "pattern": "\\S", "description": "English translation of a name that is not in English, as in related_bodies."},
                           "short": {"type": "string", "pattern": "\\S", "description": "Short name or acronym the page shows ('AgID')."},
                           "body_id": {"type": "string", "minLength": 1, "description": "The related_bodies id of the same body, where the state's record lists it."},
+                          "website": {"type": "string", "format": "uri", "description": "The body's own official homepage, as in related_bodies. Authored only where body_id is not set; elsewhere generated from the related body."},
                           "claim_id": {"type": "string", "pattern": "^claims-[0-9a-f]{32}$", "description": "The state's function claim on the same related body and function, required where the body would rest on that claim's quotation: the claim's quoted text gives the body the task in place of an excerpt on the name, so the quotation has one home. Its code, body_id and basis equal the cell's and the body's, and the cell lists its sources."},
                           "note": {"type": "string", "pattern": "\\S", "description": "One sentence in the source's terms on this body's part in the task; an excerpt binds it, and its source is among the cell's source_ids. A fact about the whole cell goes in the cell's note."},
                           "citations": {"$ref": "#/$defs/citations"}
@@ -2672,6 +2678,11 @@
                 "minLength": 1,
                 "description": "Faithful English translation of name; required when name is in a non-Latin script."
               },
+              "website": {
+                "type": "string",
+                "format": "uri",
+                "description": "The body's own official homepage, as in related_bodies; only where name is one body."
+              },
               "source_ids": {
                 "$ref": "#/$defs/source_ids_required"
               },
@@ -2705,6 +2716,7 @@
                 "else": {
                   "properties": {
                     "name": false,
+                    "website": false,
                     "name_en": false,
                     "source_ids": false
                   }
@@ -3266,6 +3278,10 @@
       "properties": {
         "last_checked": {
           "$ref": "#/$defs/date"
+        },
+        "last_searched": {
+          "$ref": "#/$defs/date",
+          "description": "Generated, on jurisdictions only: the day of the state's latest search, the later of last_checked and the dates in passes. Where it equals last_checked, last_checked_basis applies to it too. The day the monitor last found a quotation is that excerpt's own (sources[].excerpts[].reread)."
         },
         "method": {
           "enum": [
@@ -4952,6 +4968,11 @@
           "minLength": 1,
           "description": "Faithful English translation of name; required when name is in a non-Latin script."
         },
+        "website": {
+          "type": "string",
+          "format": "uri",
+          "description": "The body's own official homepage, as in related_bodies."
+        },
         "acronym": {
           "type": "string",
           "minLength": 1
@@ -5150,7 +5171,7 @@
         "text": {
           "type": "string",
           "minLength": 1,
-          "description": "One sentence saying no more than its quote; it states no absence. Exactly one excerpt binds it. For a development, the clause that completes the sentence 'On {date} {act}, which {text}.': lower-case start, no date, no full stop."
+          "description": "One sentence saying no more than its quote; it states no absence. Exactly one excerpt binds it; a state's function claim whose quote cites a clause of the AI Act by number may also bind the AI Act's own words on that clause. For a development, the clause that completes the sentence 'On {date} {act}, which {text}.': lower-case start, no date, no full stop."
         },
         "act": {
           "type": "string",

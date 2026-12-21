@@ -251,6 +251,7 @@ def authored_schema(download_schema, *, strict=False):
         (schema["$defs"]["model_access"], ("value", "latest_event")),
         (schema["properties"]["sources"]["items"]["properties"]["excerpts"]["items"], ("reread",)),
         (schema["$defs"]["claim"], ("reread", "expired")),
+        (schema["$defs"]["check"], ("last_searched",)),
     ]
     for record, keys in derived:
         record["required"] = [key for key in record.get("required", []) if key not in keys]

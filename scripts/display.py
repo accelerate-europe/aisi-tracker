@@ -1824,7 +1824,7 @@ def derive_display(published_data):
 # "state_only" lists the record fields only the static state pages draw (the build's state render, renderStates, reads
 # them; the main page never does), by record kind, with "timeline" for a jurisdiction's timeline events: the main page's
 # data leaves them out, with the excerpt bindings that point into them, so its first load does not carry them.
-PAGE_DATA_DROPPED = {"check": ("last_checked", "last_checked_basis", "method", "functions", "why_none", "governance_source_ids"), "sources": ("snapshot", "access_note"), "records": (),
+PAGE_DATA_DROPPED = {"check": ("last_checked", "last_searched", "last_checked_basis", "method", "functions", "why_none", "governance_source_ids"), "sources": ("snapshot", "access_note"), "records": (),
                      "top": ("changelog",), "changelog": ("changes",),
                      "state_only": {"jurisdictions": ("function_coverage", "national_framework", "next_step"),
                                     "institutes": ("ai_act_role", "ai_office_links", "board", "eu_position", "publication_rule"),
@@ -1854,7 +1854,7 @@ def page_data(published: dict, build_mark: str | None = None, *, state_render: b
     state pages draw, PAGE_DATA_DROPPED["state_only"], and the excerpt bindings into them, an excerpt left with none
     going too; state_render keeps them, for the build's state render, which scripts/prerender.py serves this in place
     of page.json; a state's or an
-    institute's research log in check, except last_checked, last_checked_basis, method, functions and why_none with its governance_source_ids; a source's private-copy metadata,
+    institute's research log in check, except last_checked, last_searched, last_checked_basis, method, functions and why_none with its governance_source_ids; a source's private-copy metadata,
     snapshot and access_note; the top-level changelog, which dataset.display.changelog repeats newest first, and each
     entry's changes there and in latest_change, as Version history shows the version, date and summary only),
     minified. Functions, closest-body activity, claims and excerpt anchors stay for

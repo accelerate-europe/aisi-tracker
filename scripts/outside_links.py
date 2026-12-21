@@ -2,7 +2,7 @@
 
 The weekly source monitor checks each for reachability only (docs/source-snapshots.md#outside-links). A saved
 source is re-read by the monitor itself; the site's own address is not an outside link. The list follows what the
-page's script links (site/index.html): each source's archived copy, each institute's website, the correction form
+page's script links (site/index.html): each source's archived copy, each institute's website and each named body's, the correction form
 (once: the page prefills it per record), the dataset file in the repository and the DOI, plus every address the
 page's markup links directly.
 
@@ -15,6 +15,11 @@ import html
 import json
 import re
 from pathlib import Path
+
+if __package__:
+    from .row_checks import named_bodies
+else:
+    from row_checks import named_bodies  # type: ignore[import-not-found, no-redef]
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = ROOT / "site/index.html"
@@ -35,6 +40,8 @@ def outside_links(data: dict, page: str) -> list[dict]:
         add(source.get("archive_url"), "archive", source["id"])
     for institute in data.get("institutes", []):
         add(institute.get("website"), "website", institute["id"])
+    for of, body in named_bodies(data):
+        add(body.get("website"), "website", of)
     meta = data.get("dataset", {})
     if meta.get("repository"):
         add(meta["repository"] + "/issues/new?template=correction.yml", "page", "page")

@@ -129,6 +129,33 @@ def check_lines(d: dict) -> list[str]:
     return errors
 
 
+def named_bodies(d: dict) -> list[tuple[str, dict]]:
+    """Every body a state's page names beside its institute, with the record that holds it: related bodies, the bodies in
+    function cells, and the institute's partners and reporting line."""
+    found = [(j["id"], body) for j in d.get("jurisdictions", []) for body in
+             [*j.get("related_bodies", []), *(b for cell in j.get("function_coverage", {}).get("cells", []) for b in cell["bodies"])]]
+    for institute in d.get("institutes", []):
+        found += [(institute["id"], entry) for entry in institute.get("national_partners", {}).get("entries", [])]
+        found += [(institute["id"], institute["reports_to"])] if "name" in institute.get("reports_to", {}) else []
+    return found
+
+
+def check_websites(d: dict) -> list[str]:
+    """One body, one homepage: a body named in several places of a state's record carries the same website in each, and a
+    line that joins several bodies ("; ") carries none."""
+    errors: list[str] = []
+    state_of = {i["id"]: i["jurisdiction_id"] for i in d["institutes"]}
+    seen: dict[tuple[str, str], tuple[str, str | None]] = {}
+    for of, body in named_bodies(d):
+        if "; " in body["name"] and "website" in body:
+            errors.append(f"{of}: {body['name']!r} names several bodies, so it has no website of its own")
+        key = (state_of.get(of, of), re.sub(r"\s*\([^)]*\)", "", body["name"]).replace("’", "'").casefold())
+        first = seen.setdefault(key, (of, body.get("website")))
+        if first[1] != body.get("website"):
+            errors.append(f"{of}: {body['name']!r} has the website {body.get('website')}, but {first[1]} elsewhere in the same state's record ({first[0]})")
+    return errors
+
+
 def one_sentence(text: str) -> bool:
     """The sentence rule claims use (SENTENCE_BREAK), so a line and a claim pass and fail alike."""
     return text.rstrip("\"'’”)]").endswith((".", "!", "?")) and not SENTENCE_BREAK.search(text)

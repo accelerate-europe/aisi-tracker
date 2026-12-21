@@ -2755,6 +2755,11 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var ids = new Set((e.supports || []).map(function (p) { return leaves[p]; }).filter(Boolean));
       ids.forEach(function (id) { index[id].excerpts.push({ source: s, excerpt: e, index: ei }); });
     }); });
+    // A claim's own quote comes first: its source leads source_ids, and the AI Act's words on a clause it cites follow (docs/design/claims-1.1.md, Checks).
+    Object.keys(index).forEach(function (id) {
+      var order = index[id].claim.source_ids || [], at = function (b) { return order.indexOf(b.source.id); };
+      index[id].excerpts.sort(function (a, b) { return at(a) - at(b); });
+    });
     return index;
   }
   var CLAIM_INDEX = {}, SOURCE_INDEX = {}, LEAD_INS = {};
@@ -2790,7 +2795,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         }
         block.appendChild(line);
       });
-      if (sourced) block.appendChild(quoteSourceLine(s, !own || own.source.id !== s.id));
+      if (sourced || s.id !== entry.excerpts[0].source.id) block.appendChild(quoteSourceLine(s, !own || own.source.id !== s.id)); // a second source's quote always names it
       // Only a failed state shows under a quote, the quotation's own, never its source's; a confirmed re-read is said in the record's source list (principle: Re-read line).
       var reread = rereadLine({ excerpts: [e] });
       if (reread && /\bfailed\b/.test(reread.className)) { archiveCopy(reread, s); block.appendChild(reread); }

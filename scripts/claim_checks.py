@@ -53,6 +53,11 @@ SUBJECT_OPENERS = frozenset(
 NAMED_ACT = re.compile(r"(?:Act|Amendment|Bill|Decree|Directive|Law|Motion|Order|Regulation|Resolution) (?:[Nn]os?\.? )?(?:\d|[IVXLC]+\b)"
                        r"|(?:Executive|Legal|Legislative|Royal) [A-Z]|Scale AI ")
 OPENING_WORD = re.compile(r"[\w-]+")
+# The AI Act's text, original or consolidated, by its CELEX number in the source's address.
+AI_ACT_TEXT = re.compile(r"CELEX(?::|%3A)[03]2024R1689\b", re.IGNORECASE)
+AI_ACT_CLAUSE = re.compile(r"\b(?:Annex [IVX]+|Article \d+)\b")
+# A search note names what was read; these words start a statement about it, which would stand without a citation.
+SEARCH_NOTE_FACT = re.compile(r"\b(?:which|whose|who|but|without|is|are|was|were|has|had|have|would)\b")
 
 
 def current_codes(vocabularies: dict) -> list[str]:
@@ -90,6 +95,9 @@ def check_coverage(record: dict, vocabularies: dict, institutes: dict[str, dict]
     codes, expected = [cell["code"] for cell in coverage["cells"]], coverage_codes(vocabularies)
     if codes != expected:
         errors.append(f"{where}: cells are one per current function code outside {UNCOVERED_GROUP}, in vocabulary order: {expected}, not {codes}")
+    searched = max((p["date"] for p in record.get("check", {}).get("passes", []) if "functions" in p["fields"]), default=None)
+    if coverage["date"] != searched:
+        errors.append(f"{where}: date {coverage['date']} differs from the latest check.passes entry for functions ({searched}); a state gives one date for one search")
     related = {b["id"]: b for b in record.get("related_bodies", []) if "id" in b}
     # A note opens with its subject, not a verb ("It is to ...", not "Is to ..."), as a claim's text does (owner, 16 Dec 2026).
     subjects = [*NOTE_SUBJECTS, *(body.get(key, "") for cell in coverage["cells"] for body in cell["bodies"] for key in ("name", "name_en", "short")),
@@ -114,6 +122,9 @@ def check_coverage(record: dict, vocabularies: dict, institutes: dict[str, dict]
                 errors.append(f"{at}: body_id {body['body_id']!r} is not a related body of this jurisdiction")
             elif any(body.get(key) != related[body["body_id"]].get(key) for key in ("name", "name_en")):
                 errors.append(f"{at}: {body['name']!r} differs from the name or name_en of related body {body['body_id']!r}")
+        stated = SEARCH_NOTE_FACT.search(cell.get("searched", ""))
+        if stated:
+            errors.append(f"{at}: searched names what was read and searched for; {stated.group(0)!r} starts a statement, which needs a quote and belongs in the note")
         note = cell.get("note", "").strip()
         if note and (not note.rstrip(CLOSERS).endswith(SENTENCE_END) or SENTENCE_BREAK.search(note)):
             errors.append(f"{at}: note is one sentence, ending with its full stop")
@@ -336,6 +347,17 @@ def check_lead(where: str, claim: dict, leaves: dict) -> list[str]:
     return [f"{where}: the lead claim's text quotes, in quotation marks, a span of its excerpt's gloss, or of the excerpt when it has none"]
 
 
+def check_clause_quotes(where: str, claim: dict, own: list) -> list[str]:
+    """The AI Act's own words beside a claim's quote: only to say what a clause covers that the quote itself cites by
+    number, and after the quote's source, so the claim's first quote and its date stay those of its own source."""
+    errors = []
+    if not any(AI_ACT_CLAUSE.search(excerpt.get("gloss") or excerpt["text"]) for _, excerpt in own):
+        errors.append(f"{where}: the AI Act is quoted beside the claim's quote, which cites no article or annex of it")
+    if own and claim["source_ids"][0] != own[0][0]["id"]:
+        errors.append(f"{where}: source_ids lists the quote's own source first, then the AI Act")
+    return errors
+
+
 def schema_node(path: str) -> bool:
     """Whether a dataset.provisional path ('institutes[].functions', 'vocabularies.function') names a schema field."""
     schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
@@ -463,8 +485,16 @@ def check_claims(d: dict) -> list[str]:
                         errors.append(f"{where}: lead marks a role claim of the closest body (closest_body.body_id)")
                     errors += check_lead(where, claim, leaves)
                 for key, excerpts in leaves.items():
+                    clauses = []
+                    if collection == "jurisdictions" and claim["kind"] == "function" and key == "text":
+                        clauses = [(source, excerpt) for source, excerpt in excerpts if AI_ACT_TEXT.search(source.get("url", ""))]
+                        own = [pair for pair in excerpts if pair not in clauses]
+                        if clauses and own:
+                            excerpts = own
+                            errors += check_clause_quotes(where, claim, own)
                     if len(excerpts) > 1:
                         errors.append(
                             f"{where}: {key} has {len(excerpts)} bound excerpts; a claim has exactly one quote"
+                            + (" of its own beside the AI Act's" if clauses else "")
                         )
     return errors

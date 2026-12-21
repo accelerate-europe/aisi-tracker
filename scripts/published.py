@@ -746,6 +746,15 @@ def materialise_facts(data: dict, *, strict: bool = False) -> dict:
         derived(jurisdiction, "status", status, where)
         derived(jurisdiction, "status_since", since, where, optional=True)
         # Unlisted pages are named nowhere in the downloads or the API; the field stays derived, so it is never authored.
+        check = jurisdiction.get("check", {})
+        if "last_checked" in check:
+            derived(check, "last_searched", max([check["last_checked"], *(p["date"] for p in check.get("passes", []))]), f"{where}/check")
+        # A coverage body that is one of the related bodies takes its homepage from there, so the address has one home.
+        websites = {body["id"]: body.get("website") for body in jurisdiction.get("related_bodies", []) if "id" in body}
+        for cell in jurisdiction.get("function_coverage", {}).get("cells", []):
+            for body in cell["bodies"]:
+                if body.get("body_id") in websites:
+                    derived(body, "website", websites[body["body_id"]], f"{where}/function_coverage/{cell['code']}/{body['name']}", optional=True)
         derived(jurisdiction, "page", PUBLIC_URL + state_page(jurisdiction["id"]) if state_pages_listed() else None, where, optional=True)
 
     for institute in result.get("institutes", []):
