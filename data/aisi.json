@@ -320,7 +320,10 @@
       "NICT": "National Institute of Information and Communications Technology (Japan)",
       "PTS": "Swedish Post and Telecom Authority",
       "TRAINS": "Testing Risks of AI for National Security, a US government taskforce",
-      "TTC": "EU-US Trade and Technology Council"
+      "TTC": "EU-US Trade and Technology Council",
+      "KI-MIG": "AI Market Surveillance and Innovation Promotion Act (Germany)",
+      "ZIUDHPUI": "Act implementing the AI Act (Slovenia)",
+      "DDADUE": "Bill adapting French law to EU law in several fields (France)"
     },
     "status_definitions": {
       "established": "A national government or an international organisation, such as the EU, has created or designated a body to test general-purpose or frontier AI models for their capabilities and risks, or has named a body as its AI safety institute or its AI security institute.",
@@ -30201,7 +30204,7 @@
           ]
         },
         {
-          "name": "Special Envoy for Technology (Amb. Philip Thigo)",
+          "name": "Special Envoy for Technology",
           "role": "The Special Envoy represented Kenya when it joined the inaugural International Network of AI Safety Institutes.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -30254,7 +30257,7 @@
         "fix-output-network-multilingual-arxiv",
         "r5-sg-multilingual-full-report-page"
       ],
-      "notes": "Kenya is a member of the International Network for Advanced AI Measurement, Evaluation and Science. Kenya News Agency reports that Special Envoy for Technology Philip Thigo represented Kenya at the November 2024 network launch. The draft policy, including sections 3.7.5 and 4.5, would establish the institute; it was issued for consultation. Neither Kenya's representation at the launch nor the credit to 'Kenya AISI' in a testing report shows that the institute formally exists.\n\nKenya's status is Planned because its adopted AI strategy lists the institute as flagship project 5.2.3, 'Develop a national AI risk and safety institute'. The project's wording names no model testing; the testing and evaluation remit appears only in the July 2026 draft policy, which has not been adopted.",
+      "notes": "Kenya is a member of the International Network for Advanced AI Measurement, Evaluation and Science. Kenya News Agency reports that Kenya's Special Envoy for Technology represented it at the November 2024 network launch. The draft policy, including sections 3.7.5 and 4.5, would establish the institute; it was issued for consultation. Neither Kenya's representation at the launch nor the credit to 'Kenya AISI' in a testing report shows that the institute formally exists.\n\nKenya's status is Planned because its adopted AI strategy lists the institute as flagship project 5.2.3, 'Develop a national AI risk and safety institute'. The project's wording names no model testing; the testing and evaluation remit appears only in the July 2026 draft policy, which has not been adopted.",
       "region": {
         "id": "002",
         "name": "Africa",
@@ -63883,7 +63886,7 @@
       "language": "en",
       "excerpts": [
         {
-          "text": "Kenya has taken a historic step by joining the inaugural International Network of AI Safety Institutes, represented by Special Envoy for Technology, Ambassador Philip Thigo.",
+          "text": "Kenya has taken a historic step by joining the inaugural International Network of AI Safety Institutes, represented by Special Envoy for Technology",
           "supports": [
             [
               "jurisdictions",

@@ -1822,24 +1822,32 @@ def derive_display(published_data):
 # "check" lists what a record's check keeps; functions carries the coding date the Functions note prints. "top" lists
 # the top-level keys left out, and "changelog" what each entry of dataset.display.changelog and latest_change loses.
 # "state_only" lists the record fields only the static state pages draw (the build's state render, renderStates, reads
-# them; the main page never does), by record kind, with "timeline" for a jurisdiction's timeline events: the main page's
-# data leaves them out, with the excerpt bindings that point into them, so its first load does not carry them.
+# them; the main page never does), by record kind, with "timeline" for a jurisdiction's timeline events and
+# "without_card" for a jurisdiction the main page has no card for (has_card), whose bodies and notes only its own page
+# draws: the main page's data leaves them out, with the excerpt bindings that point into them, so its first load does not
+# carry them. "bodies" lists what every body named in a record loses, wherever the record names it (BODY_FIELDS).
 PAGE_DATA_DROPPED = {"check": ("last_checked", "last_searched", "last_checked_basis", "method", "functions", "why_none", "governance_source_ids"), "sources": ("snapshot", "access_note"), "records": (),
                      "top": ("changelog",), "changelog": ("changes",),
                      "state_only": {"jurisdictions": ("function_coverage", "national_framework", "next_step"),
                                     "institutes": ("ai_act_role", "ai_office_links", "board", "eu_position", "publication_rule"),
-                                    "timeline": ("by",)}}
+                                    "timeline": ("by",), "without_card": ("related_bodies", "notes"), "bodies": ("website",)}}
+BODY_FIELDS = ("related_bodies", "national_partners", "reports_to")
 
 
-def state_only_selector(selector: list | str) -> bool:
+def state_only_selector(selector: list | str, without_card: frozenset = frozenset()) -> bool:
     """Whether an excerpt's supports selector points into a field only the state pages draw (PAGE_DATA_DROPPED["state_only"]).
-    The selector is authored (a list) or published (a JSON pointer, which is what page_data receives)."""
+    The selector is authored (a list) or published (a JSON pointer, which is what page_data receives); without_card holds the
+    positions, as the pointers write them, of the jurisdictions the main page has no card for."""
     if isinstance(selector, str):
         selector = [part.replace("~1", "/").replace("~0", "~") for part in selector.split("/")[1:]]
     fields = PAGE_DATA_DROPPED["state_only"]
     if len(selector) < 3 or selector[0] not in ("jurisdictions", "institutes"):
         return False
     if selector[2] in fields[selector[0]]:
+        return True
+    if selector[0] == "jurisdictions" and selector[1] in without_card and selector[2] in fields["without_card"]:
+        return True
+    if selector[2] in BODY_FIELDS and selector[-1] in fields["bodies"]:
         return True
     return selector[0] == "jurisdictions" and selector[2] == "timeline" and len(selector) > 4 and selector[4] in fields["timeline"]
 
@@ -1881,8 +1889,19 @@ def page_data(published: dict, build_mark: str | None = None, *, state_render: b
             kept["citations"] = {k: v for k, v in e["citations"].items() if k not in state_only["timeline"]}
         return kept
 
+    def body(value):
+        """A named body, or the list or group of bodies a field holds, without the fields only the state pages draw."""
+        if isinstance(value, dict):
+            return {k: body(v) for k, v in value.items() if k not in state_only["bodies"]}
+        return [body(v) for v in value] if isinstance(value, list) else value
+
     def shown(record: dict, kind: str) -> dict:
-        kept = {k: v for k, v in record.items() if k not in PAGE_DATA_DROPPED["records"] and k not in state_only.get(kind, ())}
+        dropped = set(state_only.get(kind, ()))
+        if state_only and kind == "jurisdictions" and not has_card(record):
+            dropped |= set(state_only["without_card"])
+        kept = {k: v for k, v in record.items() if k not in PAGE_DATA_DROPPED["records"] and k not in dropped}
+        if state_only:
+            kept |= {k: body(kept[k]) for k in BODY_FIELDS if k in kept}
         if state_only and "timeline" in record:
             kept["timeline"] = [event(e) for e in record["timeline"]]
         if kind == "jurisdictions" and "claims" in record:
@@ -1911,11 +1930,12 @@ def page_data(published: dict, build_mark: str | None = None, *, state_render: b
         return {"advised_by": by[0]} if by else {}
     page["jurisdictions"] = [shown(j, "jurisdictions") | {"card": has_card(j), "page_path": state_page(j["id"])} | status_step(j) | advised_by(j)
                              for j in published["jurisdictions"]]
+    without_card = frozenset(str(n) for n, j in enumerate(published["jurisdictions"]) if not has_card(j))
     page["state_pages_listed"] = state_pages_listed()  # whether the page links to the state pages; their own palette needs page_path either way
     def source(s: dict) -> dict:
         kept = {k: v for k, v in s.items() if k not in PAGE_DATA_DROPPED["sources"]}
         if state_only and "excerpts" in s:
-            excerpts = [e | {"supports": [x for x in e["supports"] if not state_only_selector(x)]} for e in s["excerpts"]]
+            excerpts = [e | {"supports": [x for x in e["supports"] if not state_only_selector(x, without_card)]} for e in s["excerpts"]]
             kept["excerpts"] = [e for e in excerpts if e["supports"]]
         return kept
 

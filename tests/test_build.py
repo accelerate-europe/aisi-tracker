@@ -920,6 +920,35 @@ def test_the_page_data_leaves_out_the_fields_only_the_state_pages_draw():
     assert published == before
 
 
+def test_the_page_data_leaves_out_what_only_a_state_without_a_card_draws():
+    """The main page draws bodies and notes on cards only (recordCard), and a named body's website on no page of its own."""
+    def record(jid, scope):
+        return {"id": jid, "kind": "state", "europe_scope": scope, "status": "none_identified", "name": jid, "notes": "A note.",
+                "related_bodies": [{"id": "b", "name": "Body", "role": "It acts.", "website": "https://body.example/"}]}
+    def quotes(n):
+        return [{"text": f"{n} {field}", "supports": [f"/jurisdictions/{n}/{field}"]} for field in ("related_bodies/0/role", "notes", "summary")]
+    institute = {"id": "i", "jurisdiction_id": "EE", "website": "https://institute.example/", "reports_to": {"name": "Ministry", "website": "https://ministry.example/"},
+                 "national_partners": {"entries": [{"id": "p", "name": "Partner", "website": "https://partner.example/"}]}}
+    sites = [{"text": "a body's website", "supports": ["/institutes/0/reports_to/website", "/institutes/0/national_partners/entries/0/website"]},
+             {"text": "mixed", "supports": ["/jurisdictions/0/related_bodies/0/website", "/institutes/0/website"]}]
+    published = {"dataset": {"version": "1.2.3"}, "jurisdictions": [record("EE", True), record("XX", False)], "institutes": [institute],
+                 "sources": [{"id": "s", "excerpts": quotes(0) + quotes(1) + sites}]}
+    before = copy.deepcopy(published)
+    page = json.loads(build.page_data(published))
+    carded, bare = page["jurisdictions"]
+    assert carded["card"] and carded["notes"] and carded["related_bodies"] == [{"id": "b", "name": "Body", "role": "It acts."}]
+    assert not bare["card"] and "notes" not in bare and "related_bodies" not in bare
+    assert [e["text"] for e in page["sources"][0]["excerpts"]] == ["0 related_bodies/0/role", "0 notes", "0 summary", "1 summary", "mixed"]
+    assert page["sources"][0]["excerpts"][-1]["supports"] == ["/institutes/0/website"]
+    shown = page["institutes"][0]
+    assert shown["website"] == institute["website"]
+    assert shown["reports_to"] == {"name": "Ministry"} and shown["national_partners"] == {"entries": [{"id": "p", "name": "Partner"}]}
+    full = json.loads(build.page_data(published, state_render=True))
+    assert full["sources"] == published["sources"] and full["institutes"] == published["institutes"]
+    assert all(r["notes"] and r["related_bodies"][0]["website"] for r in full["jurisdictions"])
+    assert published == before
+
+
 def test_the_page_data_carries_its_build_mark_last():
     """A mixed release: the page compares its data-build with the build_mark in the data it loads."""
     published = {"dataset": {"version": "1.2.3"}, "jurisdictions": [], "sources": []}
