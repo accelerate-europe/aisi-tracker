@@ -2728,7 +2728,8 @@
           "designation_state": "proposed",
           "designation_basis": "none_yet",
           "kind": "ai_act_authority",
-          "id": "related_bodies-4220d49ce76f5ffdbf4df1e4d9cc52d9"
+          "id": "related_bodies-4220d49ce76f5ffdbf4df1e4d9cc52d9",
+          "designation_note": "The DGE would be the notifying authority for the toy sector. An amendment that the Senate adopted on 17 February 2026 provides for this."
         }
       ],
       "claims": [],
@@ -38093,6 +38094,16 @@
           ]
         },
         {
+          "id": "claims-14c2446f4d685eda8a58780d31c9a5cc",
+          "kind": "function",
+          "code": "policy_advice",
+          "basis": "mandate",
+          "text": "It says it advises French authorities on responses to the national security risks posed by advanced AI, at the national, European and international levels.",
+          "source_ids": [
+            "fr-sgdsn-inesia-press-release-en-2026-12"
+          ]
+        },
+        {
           "id": "claims-dfc050ba4d914cea9513bf82f7938dbc",
           "kind": "function",
           "code": "convening",
@@ -40387,7 +40398,7 @@
           "id": "agreements-8ca5744acde3539a888e75c7d1c28dcb"
         }
       ],
-      "notes": "The first draft of the General-Purpose AI Code of Practice is not listed among the Office's publications, because independent experts drafted it and the Office published it as facilitator. The time from announcement to establishment is counted from the Commission decision of 24 January 2024, not from earlier announcements of the AI Act's political agreement. POLITICO reported on 31 July 2026 that the Commission was hiring contract agents for two units of the Office, one for AI regulation and compliance and one for the risks of cutting-edge models, which had a combined staff of 71, and that it expected 40 jobs to open in the two units during 2027. The Office's call for tenders EC-CNECT/2025/OP/0032 of 10 July 2025 for technical support on general-purpose AI safety has a total budget of EUR 9m from the Digital Europe Programme, in six lots with maximum values of EUR 1.08m to EUR 2m and durations of 24 or 36 months. This is a ceiling for one purchase, not the Office's budget. POLITICO reported on 6 March 2024 that the MEP Dragoș Tudorache, citing conversations with Commission officials, said the Office's starting budget would be EUR 46.5m; a Commission spokesperson said its funding would be reallocated from the Digital Europe Programme but declined to give specifics. The same report said that a Commission spokesperson had put the Office's planned total staff at 98, two of them working at the European Data Protection Supervisor, with 18 coming from other Commission units and 80 hired externally as contract staff or seconded national experts.",
+      "notes": "The first draft of the General-Purpose AI Code of Practice is not listed among the Office's publications, because independent experts drafted it and the Office published it as facilitator. The time from announcement to establishment is counted from the Commission decision of 24 January 2024, not from earlier announcements of the AI Act's political agreement. POLITICO reported on 31 July 2026 that the Commission was hiring contract agents for two units of the Office, one for AI regulation and compliance and one for the risks of cutting-edge models, which had a combined staff of 71, and that it expected 40 jobs to open in the two units during 2027. The Office's call for tenders EC-CNECT/2025/OP/0032 of 10 July 2025 for technical support on general-purpose AI safety has a total budget of EUR 9m from the Digital Europe Programme, in six lots with maximum values of EUR 1.08m to EUR 2m and durations of 24 or 36 months. This is a ceiling for one purchase, not the Office's budget. POLITICO reported on 6 March 2024 that the MEP Dragoș Tudorache, citing conversations with Commission officials, said the Office's starting budget would be EUR 46.5m; a Commission spokesperson said its funding would be reallocated from the Digital Europe Programme but declined to give specifics. The same report said that a Commission spokesperson had put the Office's planned total staff at 98, two of them working at the European Data Protection Supervisor, with 18 coming from other Commission units and 80 hired externally as contract staff or seconded national experts. The AI Act leaves the member states' competences concerning national security untouched (Article 2(3)).",
       "head": {
         "state": "stated",
         "person_id": "people-ff3044c04c6d5bc490489df29a84f83a",
@@ -66971,6 +66982,23 @@
             ]
           ],
           "accessed": "2026-12-12"
+        },
+        {
+          "text": "evaluates advanced AI systems and characterizes the risks they pose to national security. It unites AI and national security expertise within the State and advises French authorities on responses at the national, European, and international levels.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "fr-inesia"
+              },
+              "claims",
+              {
+                "id": "claims-14c2446f4d685eda8a58780d31c9a5cc"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-21"
         }
       ],
       "snapshot": {
@@ -100278,7 +100306,73 @@
       "accessed": "2026-10-17",
       "published": "2026-02-17",
       "language": "fr",
-      "excerpts": [],
+      "excerpts": [
+        {
+          "text": "permettent à la direction générale des entreprises d’exercer ses missions d’autorité notifiante pour le secteur du jouet",
+          "gloss": "allow the Directorate-General for Enterprise to carry out its tasks as notifying authority for the toy sector",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-4220d49ce76f5ffdbf4df1e4d9cc52d9"
+              },
+              "designation_state"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-4220d49ce76f5ffdbf4df1e4d9cc52d9"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "Je mets aux voix l’amendement n° 444. (L’amendement est adopté.)",
+          "gloss": "I put amendment no. 444 to the vote. (The amendment is adopted.)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-4220d49ce76f5ffdbf4df1e4d9cc52d9"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "Séance du 17 février 2026",
+          "gloss": "Session of 17 February 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "FR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-4220d49ce76f5ffdbf4df1e4d9cc52d9"
+              },
+              "designation_note"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        }
+      ],
       "origin": "FR",
       "title_en": "Session of 17 February 2026: coordination of AI Regulation authorities",
       "snapshot": {
@@ -107018,10 +107112,10 @@
       "publisher": "SGDSN / INESIA",
       "type": "primary",
       "accessed": "2026-10-17",
-      "language": "fr",
+      "language": "en",
       "published": "2026-07-08",
       "archive_url": "https://web.archive.org/web/20260922162018/https://www.sgdsn.gouv.fr/publications/what-should-evaluators-prioritise-when-resources-are-limited",
-      "access_note": "The page content, named INESIA publication credit and date were retrieved through the search index. Direct opening subsequently returned the SGDSN cookie or JavaScript challenge, and the single attempt to retrieve a text copy failed. The article title and institutional-credit sentence are in English, while the decisive publication-date metadata is in French. The source is tagged fr for that metadata; the English excerpts name their own language. The linked Wayback capture of 22 September 2026 carries all three quoted passages and is held privately as the cited copy. On 21 October 2026 automated requests to the live page returned HTTP 404 or a cookie or JavaScript challenge, while one browser-like request returned the article.",
+      "access_note": "The page content, named INESIA publication credit and date were retrieved through the search index. Direct opening subsequently returned the SGDSN cookie or JavaScript challenge, and the single attempt to retrieve a text copy failed. The article is in English; the page's publication date is in French, and the excerpt that quotes it names that language. The linked Wayback capture of 22 September 2026 carries all three quoted passages and is held privately as the cited copy. On 21 October 2026 automated requests to the live page returned HTTP 404 or a cookie or JavaScript challenge, while one browser-like request returned the article.",
       "excerpts": [
         {
           "text": "What should evaluators prioritise when resources are limited?",
@@ -107038,8 +107132,7 @@
               "title"
             ]
           ],
-          "accessed": "2026-10-17",
-          "language": "en"
+          "accessed": "2026-10-17"
         },
         {
           "text": "INESIA - the French AISI - has published a blog post on evaluators' priorities.",
@@ -107068,7 +107161,6 @@
             ]
           ],
           "accessed": "2026-10-17",
-          "language": "en",
           "anchors": [
             {
               "text": "What should evaluators prioritise when resources are limited?",
@@ -107093,7 +107185,8 @@
             ]
           ],
           "accessed": "2026-10-17",
-          "gloss": "8 July 2026."
+          "gloss": "8 July 2026.",
+          "language": "fr"
         },
         {
           "text": "In the context of the evaluation work carried out by the International Network for Advanced AI Measurement, Evaluation and Science (NAAIMES), INESIA - the French AISI - has published a blog post on evaluators' priorities.",
@@ -107110,8 +107203,7 @@
               "text"
             ]
           ],
-          "accessed": "2026-10-21",
-          "language": "en"
+          "accessed": "2026-10-21"
         }
       ],
       "origin": "FR",
@@ -115018,6 +115110,19 @@
                 "id": "claims-04406aa8f6465c7987c02867cc1c8f81"
               },
               "text"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "shall not, in any event, affect the competences of the Member States concerning national security",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "notes"
             ]
           ],
           "accessed": "2026-12-21"
@@ -142067,7 +142172,7 @@
       "url": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticolo?art.codiceRedazionale=25G00143&art.dataPubblicazioneGazzetta=2025-09-25&art.flagTipoArticolo=0&art.idArticolo=20&art.idGruppo=3&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.progressivo=0&art.versione=1",
       "title": "Legge 23 settembre 2025, n. 132, articolo 20 (Gazzetta Ufficiale, Serie Generale n. 223, 25 settembre 2025)",
       "title_en": "Law No. 132 of 23 September 2025, Article 20 (Official Gazette)",
-      "publisher": "Gazzetta Ufficiale della Repubblica Italiana",
+      "publisher": "Istituto Poligrafico e Zecca dello Stato (Gazzetta Ufficiale)",
       "type": "primary",
       "published": "2025-09-25",
       "accessed": "2026-11-10",
@@ -163764,7 +163869,7 @@
       "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2021-05-25;73~art62bis",
       "title": "Decreto-legge 25 maggio 2021, n. 73, articolo 62-bis",
       "title_en": "Decree-Law No. 73 of 25 May 2021, Article 62-bis",
-      "publisher": "Normattiva",
+      "publisher": "Istituto Poligrafico e Zecca dello Stato (Normattiva)",
       "published": "2021-05-25",
       "language": "it",
       "origin": "IT",
