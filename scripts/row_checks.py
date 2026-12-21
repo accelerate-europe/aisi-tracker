@@ -118,14 +118,14 @@ def check_lines(d: dict) -> list[str]:
         lines = [("next_step", record["next_step"])] if "next_step" in record else []
         lines += [("national_framework", line) for line in record.get("national_framework", [])]
         errors += [f"{record['id']}: {field} {line['id']} must have the id {field}-<32 hex>" for field, line in lines if not line["id"].startswith(field + "-")]
-        errors += [f"{record['id']}: {field}: {line['text']!r} must be one sentence ending in a full stop" for field, line in lines if not one_sentence(line["text"])]
+        errors += [f"{record['id']}: {field}: {line['text']!r} {LINE_RULE}" for field, line in lines if not line_text(line["text"])]
     for institute in d["institutes"]:
         iid, state = institute["id"], states.get(institute["jurisdiction_id"], {})
         if not state.get("eu_member") and (have := [f for f in EU_ONLY if f in institute]):
             errors.append(f"{iid}: {', '.join(have)} only for an institute in an EU member state")
         lines = [(f, institute[f]) for f in INSTITUTE_LINES if f in institute] + [("ai_office_links", line) for line in institute.get("ai_office_links", [])]
         errors += [f"{iid}: ai_office_links {line['id']} must have the id ai_office_links-<32 hex>" for f, line in lines if f == "ai_office_links" and not line["id"].startswith("ai_office_links-")]
-        errors += [f"{iid}: {f}: {line['text']!r} must be one sentence ending in a full stop" for f, line in lines if not one_sentence(line["text"])]
+        errors += [f"{iid}: {f}: {line['text']!r} {LINE_RULE}" for f, line in lines if not line_text(line["text"])]
     return errors
 
 
@@ -156,9 +156,13 @@ def check_websites(d: dict) -> list[str]:
     return errors
 
 
-def one_sentence(text: str) -> bool:
-    """The sentence rule claims use (SENTENCE_BREAK), so a line and a claim pass and fail alike."""
-    return text.rstrip("\"'’”)]").endswith((".", "!", "?")) and not SENTENCE_BREAK.search(text)
+LINE_RULE = "must be one or two sentences, the last ending in a full stop"
+
+
+def line_text(text: str) -> bool:
+    """A line states the relation in its first sentence and may give details in a second (owner, 21 Dec 2026). The breaks are
+    those claims use (SENTENCE_BREAK), so an abbreviation counts the same in both."""
+    return text.rstrip("\"'’”)]").endswith((".", "!", "?")) and len(SENTENCE_BREAK.findall(text)) <= 1
 
 
 def required_row_pointers(d: dict) -> set[str]:
