@@ -2577,6 +2577,7 @@
         {
           "name": "Direction générale de la concurrence, de la consommation et de la répression des fraudes (DGCCRF)",
           "name_en": "Directorate-General for Competition, Consumer Affairs and Fraud Control (DGCCRF)",
+          "website": "https://www.economie.gouv.fr/dgccrf",
           "counts_as_aisi": false,
           "source_ids": [
             "fr-dgccrf-ai-governance-2025",
@@ -2595,6 +2596,7 @@
         {
           "name": "Autorité de régulation de la communication audiovisuelle et numérique (Arcom)",
           "name_en": "Regulatory Authority for Audiovisual and Digital Communication (Arcom)",
+          "website": "https://www.arcom.fr/",
           "counts_as_aisi": false,
           "source_ids": [
             "fr-dge-ai-governance-plan-2025",
@@ -2611,6 +2613,7 @@
         {
           "name": "Commission nationale de l'informatique et des libertés (CNIL)",
           "name_en": "National Commission for Information Technology and Civil Liberties (CNIL)",
+          "website": "https://www.cnil.fr/",
           "counts_as_aisi": false,
           "source_ids": [
             "fr-dge-ai-governance-plan-2025",
@@ -2627,6 +2630,7 @@
         {
           "name": "Autorité de contrôle prudentiel et de résolution (ACPR)",
           "name_en": "Prudential Supervision and Resolution Authority (ACPR)",
+          "website": "https://acpr.banque-france.fr/",
           "counts_as_aisi": false,
           "source_ids": [
             "fr-dge-ai-governance-plan-2025",
@@ -2643,6 +2647,7 @@
         {
           "name": "Conseil d'État",
           "name_en": "Council of State",
+          "website": "https://www.conseil-etat.fr/",
           "counts_as_aisi": false,
           "source_ids": [
             "fr-dge-ai-governance-plan-2025",
@@ -2675,6 +2680,7 @@
         {
           "name": "Cour des comptes",
           "name_en": "Court of Audit",
+          "website": "https://www.ccomptes.fr/",
           "counts_as_aisi": false,
           "source_ids": [
             "fr-dge-ai-governance-plan-2025",
@@ -2707,6 +2713,7 @@
         {
           "name": "Direction générale des entreprises (DGE)",
           "name_en": "Directorate-General for Enterprise (DGE)",
+          "website": "https://www.entreprises.gouv.fr/la-dge",
           "counts_as_aisi": false,
           "source_ids": [
             "fr-senate-ai-notifier-proposal-2026",
@@ -2733,6 +2740,7 @@
                 "name": "Laboratoire national de métrologie et d'essais",
                 "name_en": "National Metrology and Testing Laboratory",
                 "short": "LNE",
+                "website": "https://www.lne.fr/",
                 "basis": "activity"
               }
             ],
@@ -2758,6 +2766,7 @@
                 "name": "Pôle d'expertise de la régulation numérique",
                 "name_en": "Digital Regulation Expertise Centre",
                 "short": "PEReN",
+                "website": "https://www.peren.gouv.fr/",
                 "basis": "mandate"
               }
             ],
@@ -2781,6 +2790,7 @@
                 "name": "Agence nationale de la sécurité des systèmes d'information",
                 "name_en": "National Cybersecurity Agency of France",
                 "short": "ANSSI",
+                "website": "https://cyber.gouv.fr/en/",
                 "basis": "activity"
               }
             ],
@@ -2814,6 +2824,7 @@
                 "name": "Pôle d'expertise de la régulation numérique",
                 "name_en": "Digital Regulation Expertise Centre",
                 "short": "PEReN",
+                "website": "https://www.peren.gouv.fr/",
                 "basis": "mandate"
               }
             ],
@@ -2843,6 +2854,7 @@
                 "name": "Conseil de l'intelligence artificielle et du numérique",
                 "name_en": "Council for Artificial Intelligence and Digital Affairs",
                 "short": "CIAN",
+                "website": "https://www.conseil-ia-numerique.fr/",
                 "basis": "mandate"
               }
             ],
@@ -3038,6 +3050,7 @@
         {
           "name": "Bundesnetzagentur",
           "name_en": "Federal Network Agency",
+          "website": "https://www.bundesnetzagentur.de/",
           "counts_as_aisi": false,
           "source_ids": [
             "de-ki-mig-2026",
@@ -3057,6 +3070,7 @@
         {
           "name": "Bundesanstalt für Finanzdienstleistungsaufsicht (BaFin)",
           "name_en": "Federal Financial Supervisory Authority (BaFin)",
+          "website": "https://www.bafin.de/",
           "counts_as_aisi": false,
           "source_ids": [
             "de-ki-mig-2026",
@@ -3073,6 +3087,7 @@
         {
           "name": "Bundesamt für Sicherheit in der Informationstechnik (BSI)",
           "name_en": "Federal Office for Information Security (BSI)",
+          "website": "https://www.bsi.bund.de/",
           "counts_as_aisi": false,
           "source_ids": [
             "de-bnetza-notifying-authorities",
@@ -3090,6 +3105,7 @@
         {
           "name": "Zentralstelle der Länder für Gesundheitsschutz bei Arzneimitteln und Medizinprodukten (ZLG)",
           "name_en": "Central Authority of the Länder for Health Protection regarding Medicinal Products and Medical Devices (ZLG)",
+          "website": "https://www.zlg.de/",
           "counts_as_aisi": false,
           "source_ids": [
             "de-bnetza-notifying-authorities",
@@ -3107,6 +3123,7 @@
         {
           "name": "Bayerisches Staatsministerium für Wohnen, Bau und Verkehr",
           "name_en": "Bavarian State Ministry for Housing, Construction and Transport",
+          "website": "https://www.stmb.bayern.de/",
           "counts_as_aisi": false,
           "source_ids": [
             "de-bnetza-notifying-authorities",
@@ -3125,6 +3142,7 @@
         {
           "name": "Zentralstelle der Länder für Sicherheitstechnik (ZLS)",
           "name_en": "Central Authority of the Länder for Safety Technology (ZLS)",
+          "website": "https://www.zls-muenchen.bayern.de/",
           "counts_as_aisi": false,
           "source_ids": [
             "de-bnetza-notifying-authorities",
@@ -3229,6 +3247,7 @@
                 "name": "Physikalisch-Technische Bundesanstalt",
                 "name_en": "National Metrology Institute",
                 "short": "PTB",
+                "website": "https://www.ptb.de/",
                 "basis": "activity"
               }
             ],
@@ -3286,6 +3305,7 @@
                 "name": "Die Bundesbeauftragte für den Datenschutz und die Informationsfreiheit",
                 "name_en": "Federal Commissioner for Data Protection and Freedom of Information",
                 "short": "BfDI",
+                "website": "https://www.bfdi.bund.de/",
                 "basis": "activity"
               }
             ],
@@ -3370,6 +3390,7 @@
                 "name": "Deutsche Akkreditierungsstelle",
                 "name_en": "German Accreditation Body",
                 "short": "DAkkS",
+                "website": "https://www.dakks.de/",
                 "basis": "mandate"
               },
               {
@@ -3471,6 +3492,7 @@
         {
           "name": "Agencia Española de Supervisión de Inteligencia Artificial (AESIA)",
           "name_en": "Spanish Agency for the Supervision of Artificial Intelligence (AESIA)",
+          "website": "https://www.aesia.gob.es/",
           "counts_as_aisi": false,
           "source_ids": [
             "es-cabinet-ai-governance-bill-2026",
@@ -3671,6 +3693,7 @@
                 "name": "Consejo General del Poder Judicial",
                 "name_en": "General Council of the Judiciary",
                 "short": "CGPJ",
+                "website": "https://www.poderjudicial.es/cgpj/",
                 "basis": "activity"
               }
             ],
@@ -3791,6 +3814,7 @@
         {
           "name": "Nasjonal kommunikasjonsmyndighet (Nkom)",
           "name_en": "Norwegian Communications Authority (Nkom)",
+          "website": "https://nkom.no/",
           "counts_as_aisi": false,
           "source_ids": [
             "no-ai-law-consultation-2025-authorities",
@@ -3810,6 +3834,7 @@
         {
           "name": "Norsk akkreditering",
           "name_en": "Norwegian Accreditation",
+          "website": "https://www.akkreditert.no/",
           "counts_as_aisi": false,
           "source_ids": [
             "no-ai-law-consultation-2025-authorities",
@@ -3940,6 +3965,7 @@
         {
           "name": "Rijksinspectie Digitale Infrastructuur (RDI)",
           "name_en": "Dutch Authority for Digital Infrastructure (RDI)",
+          "website": "https://www.rdi.nl/",
           "counts_as_aisi": false,
           "source_ids": [
             "nl-ai-act-consultation-bill-2026",
@@ -3974,6 +4000,7 @@
         {
           "name": "Autoriteit Persoonsgegevens (AP)",
           "name_en": "Dutch Data Protection Authority (AP)",
+          "website": "https://www.autoriteitpersoonsgegevens.nl/",
           "counts_as_aisi": false,
           "source_ids": [
             "nl-ai-act-consultation-bill-2026",
@@ -3990,6 +4017,7 @@
         {
           "name": "Autoriteit Financiële Markten (AFM)",
           "name_en": "Netherlands Authority for the Financial Markets (AFM)",
+          "website": "https://www.afm.nl/",
           "counts_as_aisi": false,
           "source_ids": [
             "nl-ai-act-consultation-bill-2026",
@@ -4005,6 +4033,7 @@
         },
         {
           "name": "De Nederlandsche Bank (DNB)",
+          "website": "https://www.dnb.nl/en/",
           "counts_as_aisi": false,
           "source_ids": [
             "nl-ai-act-consultation-bill-2026",
@@ -4579,6 +4608,7 @@
       "related_bodies": [
         {
           "name": "National Cyber Security Centre (NCSC) at FRA",
+          "website": "https://www.ncsc.se/",
           "counts_as_aisi": false,
           "source_ids": [
             "se-gov"
@@ -4589,6 +4619,7 @@
         {
           "name": "Post- och telestyrelsen (PTS)",
           "name_en": "Swedish Post and Telecom Authority (PTS)",
+          "website": "https://pts.se/",
           "counts_as_aisi": false,
           "source_ids": [
             "se-government-ai-authorities-decision-2026",
@@ -4607,6 +4638,7 @@
         {
           "name": "Integritetsskyddsmyndigheten",
           "name_en": "Swedish Authority for Privacy Protection",
+          "website": "https://www.imy.se/",
           "counts_as_aisi": false,
           "source_ids": [
             "se-government-ai-authorities-decision-2026",
@@ -4623,6 +4655,7 @@
         {
           "name": "Finansinspektionen",
           "name_en": "Financial Supervisory Authority",
+          "website": "https://www.fi.se/",
           "counts_as_aisi": false,
           "source_ids": [
             "se-government-ai-authorities-decision-2026",
@@ -4639,6 +4672,7 @@
         {
           "name": "Läkemedelsverket",
           "name_en": "Medical Products Agency",
+          "website": "https://www.lakemedelsverket.se/",
           "counts_as_aisi": false,
           "source_ids": [
             "se-government-ai-authorities-decision-2026",
@@ -4656,6 +4690,7 @@
         {
           "name": "Styrelsen för ackreditering och teknisk kontroll (Swedac)",
           "name_en": "Board for Accreditation and Technical Control (Swedac)",
+          "website": "https://www.swedac.se/",
           "counts_as_aisi": false,
           "source_ids": [
             "se-government-ai-authorities-decision-2026",
@@ -4965,6 +5000,7 @@
                 "name": "Myndigheten för digital förvaltning (Digg)",
                 "name_en": "Agency for Digital Government (Digg)",
                 "short": "Digg",
+                "website": "https://www.digg.se/",
                 "basis": "mandate"
               },
               {
@@ -5133,6 +5169,7 @@
         {
           "name": "Agenzia per la cybersicurezza nazionale (ACN)",
           "name_en": "National Cybersecurity Agency (ACN)",
+          "website": "https://www.acn.gov.it/",
           "counts_as_aisi": false,
           "source_ids": [
             "it-dlgs179-2026",
@@ -5155,6 +5192,7 @@
         {
           "name": "Agenzia per l'Italia digitale (AgID)",
           "name_en": "Agency for Digital Italy (AgID)",
+          "website": "https://www.agid.gov.it/",
           "counts_as_aisi": false,
           "source_ids": [
             "it-dlgs179-2026",
@@ -5175,6 +5213,7 @@
         {
           "name": "Banca d'Italia",
           "name_en": "Bank of Italy",
+          "website": "https://www.bancaditalia.it/",
           "counts_as_aisi": false,
           "source_ids": [
             "it-dlgs179-2026",
@@ -5194,6 +5233,7 @@
         },
         {
           "name": "CONSOB",
+          "website": "https://www.consob.it/",
           "counts_as_aisi": false,
           "source_ids": [
             "it-dlgs179-2026",
@@ -5213,6 +5253,7 @@
         },
         {
           "name": "IVASS",
+          "website": "https://www.ivass.it/",
           "counts_as_aisi": false,
           "source_ids": [
             "it-dlgs179-2026",
@@ -5233,6 +5274,7 @@
         {
           "name": "Garante per la protezione dei dati personali",
           "name_en": "Italian Data Protection Authority",
+          "website": "https://www.garanteprivacy.it/",
           "counts_as_aisi": false,
           "source_ids": [
             "it-dlgs179-2026",
@@ -5534,6 +5576,7 @@
                 "id": "bodies-e022be9edcba4d4d8ad6f913aee3e41a",
                 "name": "Osservatorio sull'adozione di sistemi di intelligenza artificiale nel mondo del lavoro",
                 "name_en": "Observatory on the Adoption of AI Systems in the World of Work",
+                "website": "https://lavoro.gov.it/pagine/osservatorio-sulladozione-di-sistemi-di-intelligenza-artificiale-nel-mondo-del-lavoro",
                 "basis": "mandate"
               }
             ],
@@ -5548,6 +5591,7 @@
                 "id": "bodies-d28a12d09c374c408948e27bccecbf5b",
                 "name": "Osservatorio sull'adozione di sistemi di intelligenza artificiale nel mondo del lavoro",
                 "name_en": "Observatory on the Adoption of AI Systems in the World of Work",
+                "website": "https://lavoro.gov.it/pagine/osservatorio-sulladozione-di-sistemi-di-intelligenza-artificiale-nel-mondo-del-lavoro",
                 "basis": "mandate"
               }
             ],
@@ -5563,6 +5607,7 @@
                 "id": "bodies-7fdad23d61b044e59a8652ce3f7b9134",
                 "name": "Osservatorio sull'adozione di sistemi di intelligenza artificiale nel mondo del lavoro",
                 "name_en": "Observatory on the Adoption of AI Systems in the World of Work",
+                "website": "https://lavoro.gov.it/pagine/osservatorio-sulladozione-di-sistemi-di-intelligenza-artificiale-nel-mondo-del-lavoro",
                 "note": "The observatory is tasked with defining a strategy on the use of AI in the world of work.",
                 "basis": "mandate"
               }
@@ -6079,6 +6124,7 @@
                 "id": "bodies-77c865c42f6c4b049d874dde7656bfc8",
                 "name": "Polskie Centrum Akredytacji",
                 "name_en": "Polish Centre for Accreditation",
+                "website": "https://www.pca.gov.pl/",
                 "basis": "mandate"
               },
               {
@@ -6244,6 +6290,7 @@
         },
         {
           "name": "Health Products Regulatory Authority",
+          "website": "https://www.hpra.ie/",
           "counts_as_aisi": false,
           "source_ids": [
             "ie-ai-designation-si366-2025",
@@ -6276,6 +6323,7 @@
         },
         {
           "name": "Health and Safety Authority",
+          "website": "https://www.hsa.ie/",
           "counts_as_aisi": false,
           "source_ids": [
             "ie-ai-designation-si366-2025",
@@ -6291,6 +6339,7 @@
         },
         {
           "name": "Competition and Consumer Protection Commission",
+          "website": "https://www.ccpc.ie/",
           "counts_as_aisi": false,
           "source_ids": [
             "ie-ai-designation-si366-2025",
@@ -6306,6 +6355,7 @@
         },
         {
           "name": "Marine Survey Office",
+          "website": "https://www.gov.ie/en/department-of-transport/organisation-information/marine-survey-office-mso",
           "counts_as_aisi": false,
           "source_ids": [
             "ie-ai-designation-si366-2025",
@@ -6321,6 +6371,7 @@
         },
         {
           "name": "Commission for Railway Regulation",
+          "website": "https://www.crr.ie/",
           "counts_as_aisi": false,
           "source_ids": [
             "ie-ai-designation-si366-2025",
@@ -6336,6 +6387,7 @@
         },
         {
           "name": "Central Bank of Ireland",
+          "website": "https://www.centralbank.ie/",
           "counts_as_aisi": false,
           "source_ids": [
             "ie-ai-designation-si366-2025",
@@ -6351,6 +6403,7 @@
         },
         {
           "name": "Data Protection Commission",
+          "website": "https://www.dataprotection.ie/",
           "counts_as_aisi": false,
           "source_ids": [
             "ie-ai-designation-si366-2025",
@@ -6366,6 +6419,7 @@
         },
         {
           "name": "Coimisiún na Meán",
+          "website": "https://www.cnam.ie/",
           "source_ids": [
             "ie-si405-2026",
             "eu-ai-act-authorities-2026"
@@ -6381,6 +6435,7 @@
         },
         {
           "name": "Commission for Regulation of Utilities",
+          "website": "https://www.cru.ie/",
           "source_ids": [
             "ie-si405-2026",
             "eu-ai-act-authorities-2026"
@@ -6396,6 +6451,7 @@
         },
         {
           "name": "Health Service Executive",
+          "website": "https://www.hse.ie/",
           "source_ids": [
             "ie-si405-2026",
             "eu-ai-act-authorities-2026"
@@ -6411,6 +6467,7 @@
         },
         {
           "name": "National Transport Authority",
+          "website": "https://www.nationaltransport.ie/",
           "source_ids": [
             "ie-si405-2026",
             "eu-ai-act-authorities-2026"
@@ -6426,6 +6483,7 @@
         },
         {
           "name": "Workplace Relations Commission",
+          "website": "https://www.workplacerelations.ie/",
           "source_ids": [
             "ie-si405-2026",
             "eu-ai-act-authorities-2026"
@@ -6590,18 +6648,21 @@
               {
                 "id": "bodies-7ac83917067f4604aeb2b57c60f2d6e5",
                 "name": "Department of Public Expenditure, Infrastructure, Public Service Reform and Digitalisation",
+                "website": "https://www.gov.ie/en/department-of-public-expenditure-infrastructure-public-service-reform-and-digitalisation/",
                 "basis": "activity"
               },
               {
                 "id": "bodies-ee70630acc404d8b8ed7db1f644acdd1",
                 "name": "National Cyber Security Centre",
                 "short": "NCSC",
+                "website": "https://www.ncsc.gov.ie/",
                 "basis": "activity"
               },
               {
                 "id": "bodies-42782d06de6a43338703f4816673bcac",
                 "name": "Health Information and Quality Authority",
                 "short": "HIQA",
+                "website": "https://www.hiqa.ie/",
                 "basis": "activity"
               },
               {
@@ -6728,6 +6789,7 @@
                 "id": "bodies-d5104b6ba35546eb8ff522d7aea2ac8b",
                 "name": "Irish National Accreditation Board",
                 "short": "INAB",
+                "website": "https://www.inab.ie/",
                 "basis": "mandate"
               },
               {
@@ -6921,6 +6983,7 @@
         {
           "name": "RTR KI-Servicestelle",
           "name_en": "RTR AI Service Desk",
+          "website": "https://www.rtr.at/ki-servicestelle",
           "counts_as_aisi": false,
           "kind": "other",
           "id": "related_bodies-18d1df10e92a59df8106f78e76a7b25e",
@@ -6931,6 +6994,7 @@
         {
           "name": "Datenschutzbehörde",
           "name_en": "Data Protection Authority",
+          "website": "https://dsb.gv.at/",
           "counts_as_aisi": false,
           "source_ids": [
             "at-dsb-ai-faq",
@@ -7230,6 +7294,7 @@
       "related_bodies": [
         {
           "name": "Traficom",
+          "website": "https://www.traficom.fi/en",
           "counts_as_aisi": false,
           "source_ids": [
             "fi-ai-supervision-act1377-2025",
@@ -7265,6 +7330,7 @@
         {
           "name": "Sosiaali- ja terveysministeriö",
           "name_en": "Ministry of Social Affairs and Health",
+          "website": "https://stm.fi/",
           "counts_as_aisi": false,
           "source_ids": [
             "fi-ai-supervision-act1377-2025",
@@ -7281,6 +7347,7 @@
         {
           "name": "Lääkealan turvallisuus- ja kehittämiskeskus (Fimea)",
           "name_en": "Finnish Medicines Agency (Fimea)",
+          "website": "https://fimea.fi/",
           "counts_as_aisi": false,
           "source_ids": [
             "fi-ai-supervision-act1377-2025",
@@ -7298,6 +7365,7 @@
         {
           "name": "Turvallisuus- ja kemikaalivirasto (Tukes)",
           "name_en": "Safety and Chemicals Agency (Tukes)",
+          "website": "https://tukes.fi/",
           "counts_as_aisi": false,
           "source_ids": [
             "fi-ai-supervision-act1377-2025",
@@ -7330,6 +7398,7 @@
         {
           "name": "Lupa- ja valvontavirasto",
           "name_en": "Finnish Supervisory Agency",
+          "website": "https://lvv.fi/",
           "counts_as_aisi": false,
           "source_ids": [
             "fi-ai-supervision-act1377-2025",
@@ -7346,6 +7415,7 @@
         {
           "name": "Energiavirasto",
           "name_en": "Energy Authority",
+          "website": "https://energiavirasto.fi/",
           "counts_as_aisi": false,
           "source_ids": [
             "fi-ai-supervision-act1377-2025",
@@ -7362,6 +7432,7 @@
         {
           "name": "Tietosuojavaltuutettu",
           "name_en": "Data Protection Ombudsman",
+          "website": "https://www.tietosuoja.fi/en/front-page/",
           "counts_as_aisi": false,
           "source_ids": [
             "fi-ai-supervision-act1377-2025",
@@ -7378,6 +7449,7 @@
         {
           "name": "Finanssivalvonta",
           "name_en": "Financial Supervisory Authority",
+          "website": "https://www.finanssivalvonta.fi/en/",
           "counts_as_aisi": false,
           "source_ids": [
             "fi-ai-supervision-act1377-2025",
@@ -7527,6 +7599,7 @@
                 "id": "bodies-70bf3795a87b4c0c8dc4ae8da22b00ff",
                 "name": "Huoltovarmuuskeskus",
                 "name_en": "National Emergency Supply Agency",
+                "website": "https://www.huoltovarmuuskeskus.fi/en",
                 "basis": "activity"
               }
             ],
@@ -7768,6 +7841,7 @@
         {
           "name": "Digitaliseringsstyrelsen",
           "name_en": "Danish Agency for Digital Government",
+          "website": "https://digst.dk/",
           "counts_as_aisi": false,
           "source_ids": [
             "dk-ai-law467-2025",
@@ -7787,6 +7861,7 @@
         {
           "name": "Datatilsynet",
           "name_en": "Danish Data Protection Agency",
+          "website": "https://www.datatilsynet.dk/",
           "counts_as_aisi": false,
           "source_ids": [
             "dk-ai-law467-2025",
@@ -8036,6 +8111,7 @@
                 "id": "bodies-776e4bbbc5694074bd813a365e16d7d1",
                 "name": "Den Digitale Taskforce for kunstig intelligens",
                 "name_en": "Digital Taskforce for Artificial Intelligence",
+                "website": "https://www.digmin.gopublic.dk/digitalisering/mere-om-digitalisering/digital-taskforce-for-kunstig-intelligens",
                 "basis": "mandate"
               }
             ],
@@ -8208,6 +8284,7 @@
         {
           "name": "Institut belge des services postaux et des télécommunications (IBPT/BIPT)",
           "name_en": "Belgian Institute for Postal Services and Telecommunications (IBPT/BIPT)",
+          "website": "https://www.bipt.be/",
           "counts_as_aisi": false,
           "source_ids": [
             "be-parliament-ai-designation-oct2026",
@@ -8225,6 +8302,7 @@
         {
           "name": "Vlaamse Regulator voor de Media",
           "name_en": "Flemish Regulator for the Media",
+          "website": "https://www.vlaamseregulatormedia.be/",
           "source_ids": [
             "be-vl-media-decree-2026",
             "eu-ai-act-authorities-2026"
@@ -8268,6 +8346,7 @@
                 "name": "Autorité de protection des données",
                 "name_en": "Data Protection Authority",
                 "short": "APD",
+                "website": "https://www.autoriteprotectiondonnees.be/",
                 "basis": "activity"
               },
               {
@@ -8506,6 +8585,7 @@
         {
           "name": "Český telekomunikační úřad (ČTÚ)",
           "name_en": "Czech Telecommunication Office (ČTÚ)",
+          "website": "https://ctu.gov.cz/",
           "counts_as_aisi": false,
           "source_ids": [
             "cz-ctu-ai-department-2026",
@@ -8523,6 +8603,7 @@
         {
           "name": "Úřad pro technickou normalizaci, metrologii a státní zkušebnictví (ÚNMZ)",
           "name_en": "Office for Technical Standardisation, Metrology and State Testing (ÚNMZ)",
+          "website": "https://unmz.gov.cz/",
           "counts_as_aisi": false,
           "source_ids": [
             "cz-cas-ai-implementation-plan-2025",
@@ -8572,6 +8653,7 @@
                 "id": "bodies-047d2053c2ae41b8b3dccd70dde24abc",
                 "name": "Úřad vlády České republiky",
                 "name_en": "Office of the Government of the Czech Republic",
+                "website": "https://vlada.gov.cz/",
                 "basis": "activity"
               }
             ],
@@ -8597,6 +8679,7 @@
                 "name": "Ministerstvo průmyslu a obchodu",
                 "name_en": "Ministry of Industry and Trade",
                 "short": "MPO",
+                "website": "https://mpo.gov.cz/",
                 "basis": "mandate"
               }
             ],
@@ -8620,6 +8703,7 @@
                 "name": "Národní úřad pro kybernetickou a informační bezpečnost",
                 "name_en": "National Cyber and Information Security Agency",
                 "short": "NÚKIB",
+                "website": "https://nukib.gov.cz/cs/",
                 "basis": "activity"
               }
             ],
@@ -8795,6 +8879,7 @@
         {
           "name": "Tarbijakaitse ja Tehnilise Järelevalve Amet (TTJA)",
           "name_en": "Consumer Protection and Technical Regulatory Authority (TTJA)",
+          "website": "https://ttja.ee/",
           "counts_as_aisi": false,
           "source_ids": [
             "ee-ttja-ai-supervision",
@@ -8812,6 +8897,7 @@
         {
           "name": "Turvalise tehisaru teadmuskeskuse (T3) initsiatiiv, Sisekaitseakadeemia",
           "name_en": "Secure AI Knowledge Centre initiative (T3), Estonian Academy of Security Sciences",
+          "website": "https://www.sisekaitse.ee/en/faith",
           "counts_as_aisi": false,
           "source_ids": [
             "ee-sisekaitse-t3-en",
@@ -8936,6 +9022,7 @@
       "related_bodies": [
         {
           "name": "ANACOM",
+          "website": "https://www.anacom.pt/",
           "counts_as_aisi": false,
           "source_ids": [
             "pt-anacom-planned-ai-authority-2025",
@@ -9070,6 +9157,7 @@
         {
           "name": "Stabsstelle für Digitale Innovation",
           "name_en": "Office for Digital Innovation",
+          "website": "https://www.llv.li/de/landesverwaltung/stabsstelle-fuer-digitale-innovation",
           "counts_as_aisi": false,
           "kind": "other",
           "id": "related_bodies-db50035a13d65f138c591fc054483a95",
@@ -9208,6 +9296,7 @@
         {
           "name": "Commission nationale pour la protection des données (CNPD)",
           "name_en": "National Commission for Data Protection (CNPD)",
+          "website": "https://cnpd.public.lu/fr.html",
           "counts_as_aisi": false,
           "source_ids": [
             "lu-bill8476-authority-allocations",
@@ -9224,6 +9313,7 @@
         },
         {
           "name": "Luxembourg AI Factory",
+          "website": "https://aifactory.lu/",
           "counts_as_aisi": false,
           "kind": "other",
           "id": "related_bodies-1de660304d885ce49aaeeebfa2833690",
@@ -9301,6 +9391,7 @@
         {
           "name": "Commission de surveillance du secteur financier",
           "name_en": "Financial Sector Supervisory Commission",
+          "website": "https://www.cssf.lu/en/",
           "counts_as_aisi": false,
           "source_ids": [
             "lu-bill8476-authority-allocations",
@@ -9317,6 +9408,7 @@
         {
           "name": "Commissariat aux assurances",
           "name_en": "Insurance Commissioner's Office",
+          "website": "https://www.caa.lu/",
           "counts_as_aisi": false,
           "source_ids": [
             "lu-bill8476-authority-allocations",
@@ -9333,6 +9425,7 @@
         {
           "name": "Institut Luxembourgeois de Régulation",
           "name_en": "Luxembourg Regulatory Institute",
+          "website": "https://www.ilr.lu/",
           "counts_as_aisi": false,
           "source_ids": [
             "lu-bill8476-authority-allocations",
@@ -9349,6 +9442,7 @@
         {
           "name": "Autorité luxembourgeoise indépendante de l'audiovisuel",
           "name_en": "Luxembourg Independent Audiovisual Authority",
+          "website": "https://alia.public.lu/",
           "counts_as_aisi": false,
           "source_ids": [
             "lu-bill8476-authority-allocations",
@@ -9522,6 +9616,7 @@
         {
           "name": "Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα (HDPA)",
           "name_en": "Hellenic Data Protection Authority (HDPA)",
+          "website": "https://www.dpa.gr/",
           "counts_as_aisi": false,
           "source_ids": [
             "gr-law5321-2026-authorities",
@@ -9549,6 +9644,7 @@
         {
           "name": "Εθνική Επιτροπή Τηλεπικοινωνιών και Ταχυδρομείων (EETT)",
           "name_en": "Hellenic Telecommunications and Post Commission",
+          "website": "https://www.eett.gr/",
           "counts_as_aisi": false,
           "source_ids": [
             "gr-law5321-2026-authorities",
@@ -9839,6 +9935,7 @@
       "related_bodies": [
         {
           "name": "AKOS",
+          "website": "https://www.akos-rs.si/",
           "counts_as_aisi": false,
           "source_ids": [
             "si-ai-authorities-government",
@@ -9856,6 +9953,7 @@
         },
         {
           "name": "AI Competence Centre (KCUI)",
+          "website": "https://kcui.si/",
           "counts_as_aisi": false,
           "source_ids": [
             "si-ai-authorities-government"
@@ -9866,6 +9964,7 @@
         {
           "name": "Informacijski pooblaščenec (IP)",
           "name_en": "Information Commissioner (IP)",
+          "website": "https://www.ip-rs.si/",
           "counts_as_aisi": false,
           "source_ids": [
             "si-ai-authorities-government",
@@ -9883,6 +9982,7 @@
         {
           "name": "Agencija za zavarovalni nadzor (AZN)",
           "name_en": "Insurance Supervision Agency (AZN)",
+          "website": "https://www.a-zn.si/",
           "counts_as_aisi": false,
           "source_ids": [
             "si-ai-authorities-government",
@@ -9900,6 +10000,7 @@
         {
           "name": "Banka Slovenije",
           "name_en": "Bank of Slovenia",
+          "website": "https://www.bsi.si/sl",
           "counts_as_aisi": false,
           "source_ids": [
             "si-ai-authorities-government",
@@ -9917,6 +10018,7 @@
         {
           "name": "Tržni inšpektorat (TIRS)",
           "name_en": "Market Inspectorate of the Republic of Slovenia",
+          "website": "https://www.gov.si/drzavna-uprava/organi-v-sestavi/trzni-inspektorat/",
           "counts_as_aisi": false,
           "source_ids": [
             "si-ai-authorities-government",
@@ -9982,6 +10084,7 @@
         {
           "name": "Javna agencija Republike Slovenije za zdravila in medicinske pripomočke (JAZMP)",
           "name_en": "Agency for Medicinal Products and Medical Devices of the Republic of Slovenia",
+          "website": "https://www.jazmp.si/",
           "counts_as_aisi": false,
           "source_ids": [
             "si-ai-authorities-government",
@@ -10289,6 +10392,7 @@
         {
           "name": "Ministerstvo investícií, regionálneho rozvoja a informatizácie Slovenskej republiky (MIRRI SR)",
           "name_en": "Ministry of Investment, Regional Development and Informatics of the Slovak Republic",
+          "website": "https://mirri.gov.sk/",
           "counts_as_aisi": false,
           "source_ids": [
             "sk-ai-governance-government-bill-2026",
@@ -10306,6 +10410,7 @@
         {
           "name": "Úrad pre normalizáciu, metrológiu a skúšobníctvo Slovenskej republiky",
           "name_en": "Office for Standardisation, Metrology and Testing of the Slovak Republic",
+          "website": "https://www.normoff.gov.sk/",
           "counts_as_aisi": false,
           "source_ids": [
             "sk-ai-governance-government-bill-2026",
@@ -10698,6 +10803,7 @@
       "related_bodies": [
         {
           "name": "ANCOM",
+          "website": "https://www.ancom.ro/",
           "counts_as_aisi": false,
           "source_ids": [
             "ro-ancom-ai-implementation-2026",
@@ -10716,6 +10822,7 @@
         {
           "name": "Autoritatea pentru Digitalizarea României (ADR)",
           "name_en": "Authority for the Digitalisation of Romania",
+          "website": "https://www.adr.gov.ro/",
           "counts_as_aisi": false,
           "source_ids": [
             "ro-ancom-ai-governance-memorandum",
@@ -10732,6 +10839,7 @@
         {
           "name": "Autoritatea de Supraveghere Financiară",
           "name_en": "Financial Supervisory Authority",
+          "website": "https://www.asfromania.ro/en/",
           "counts_as_aisi": false,
           "source_ids": [
             "ro-ancom-ai-implementation-2026",
@@ -10749,6 +10857,7 @@
         {
           "name": "Banca Națională a României",
           "name_en": "National Bank of Romania",
+          "website": "https://www.bnr.ro/",
           "counts_as_aisi": false,
           "source_ids": [
             "ro-ancom-ai-implementation-2026",
@@ -10766,6 +10875,7 @@
         {
           "name": "Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal",
           "name_en": "National Supervisory Authority for Personal Data Processing",
+          "website": "https://www.dataprotection.ro/",
           "counts_as_aisi": false,
           "source_ids": [
             "ro-ancom-ai-implementation-2026",
@@ -10887,6 +10997,7 @@
       "related_bodies": [
         {
           "name": "INSAIT",
+          "website": "https://insait.ai/",
           "counts_as_aisi": false,
           "kind": "other",
           "id": "related_bodies-c1353e6dfb135bde8b5daeef997324c8",
@@ -10912,6 +11023,7 @@
         {
           "name": "Комисия за регулиране на съобщенията",
           "name_en": "Communications Regulation Commission",
+          "website": "https://www.crc.bg/",
           "counts_as_aisi": false,
           "source_ids": [
             "bg-ai-bill151-2026-authorities",
@@ -10927,6 +11039,7 @@
         {
           "name": "Комисия за финансов надзор",
           "name_en": "Financial Supervision Commission",
+          "website": "https://www.fsc.bg/",
           "counts_as_aisi": false,
           "source_ids": [
             "bg-ai-bill151-2026-authorities",
@@ -10942,6 +11055,7 @@
         {
           "name": "Българска народна банка",
           "name_en": "Bulgarian National Bank",
+          "website": "https://bnb.bg/",
           "counts_as_aisi": false,
           "source_ids": [
             "bg-ai-bill151-2026-authorities",
@@ -10957,6 +11071,7 @@
         {
           "name": "Изпълнителна агенция Медицински надзор",
           "name_en": "Executive Agency Medical Supervision",
+          "website": "https://iamn.bg/",
           "counts_as_aisi": false,
           "source_ids": [
             "bg-ai-bill151-2026-authorities",
@@ -10972,6 +11087,7 @@
         {
           "name": "Изпълнителна агенция по лекарствата",
           "name_en": "Bulgarian Drug Agency",
+          "website": "https://www.bda.bg/bg/",
           "counts_as_aisi": false,
           "source_ids": [
             "bg-ai-bill151-2026-authorities",
@@ -10987,6 +11103,7 @@
         {
           "name": "Съвет за електронни медии",
           "name_en": "Council for Electronic Media",
+          "website": "https://www.cem.bg/",
           "counts_as_aisi": false,
           "source_ids": [
             "bg-ai-bill151-2026-authorities",
@@ -11002,6 +11119,7 @@
         {
           "name": "Изпълнителна агенция Автомобилна администрация",
           "name_en": "Executive Agency Automobile Administration",
+          "website": "https://www.rta.government.bg/",
           "counts_as_aisi": false,
           "source_ids": [
             "bg-ai-bill151-2026-authorities",
@@ -11017,6 +11135,7 @@
         {
           "name": "Комисия за защита на личните данни",
           "name_en": "Commission for Personal Data Protection",
+          "website": "https://cpdp.bg/",
           "counts_as_aisi": false,
           "source_ids": [
             "bg-ai-bill151-2026-authorities",
@@ -11062,6 +11181,7 @@
         {
           "name": "Държавна агенция за метрологичен и технически надзор",
           "name_en": "State Agency for Metrological and Technical Surveillance",
+          "website": "https://www.damtn.government.bg/",
           "counts_as_aisi": false,
           "source_ids": [
             "bg-ai-bill151-2026-authorities",
@@ -11195,6 +11315,7 @@
       "related_bodies": [
         {
           "name": "Communications Regulatory Authority (RRT)",
+          "website": "https://rrt.lt/",
           "counts_as_aisi": false,
           "source_ids": [
             "lt-ai-authorities-ministry",
@@ -11211,6 +11332,7 @@
         },
         {
           "name": "Innovation Agency",
+          "website": "https://www.inovacijuagentura.lt/",
           "counts_as_aisi": false,
           "source_ids": [
             "lt-ai-authorities-ministry",
@@ -11330,6 +11452,7 @@
       "related_bodies": [
         {
           "name": "Artificial Intelligence Centre (MIC)",
+          "website": "https://ailatvia.lv/",
           "counts_as_aisi": false,
           "source_ids": [
             "lv-lvportals-sandbox-primary-proposal",
@@ -11343,6 +11466,7 @@
         {
           "name": "Patērētāju tiesību aizsardzības centrs (PTAC)",
           "name_en": "Consumer Rights Protection Centre (PTAC)",
+          "website": "https://www.ptac.gov.lv/lv",
           "counts_as_aisi": false,
           "source_ids": [
             "lv-cabinet-ai-authorities-2025",
@@ -11360,6 +11484,7 @@
         {
           "name": "Datu valsts inspekcija",
           "name_en": "Data State Inspectorate",
+          "website": "https://www.dvi.gov.lv/lv",
           "counts_as_aisi": false,
           "source_ids": [
             "lv-dvi-ai-market-surveillance-2026",
@@ -11377,6 +11502,7 @@
         {
           "name": "Ekonomikas ministrija",
           "name_en": "Ministry of Economics",
+          "website": "https://www.em.gov.lv/lv",
           "counts_as_aisi": false,
           "source_ids": [
             "lv-cabinet-ai-authorities-2025",
@@ -11578,6 +11704,7 @@
       "related_bodies": [
         {
           "name": "Commissioner of Electronic Communications",
+          "website": "https://ocecpr.ee.cy/",
           "counts_as_aisi": false,
           "source_ids": [
             "cy-commissioner-ai-authorities",
@@ -11598,6 +11725,7 @@
         },
         {
           "name": "Commissioner for Personal Data Protection",
+          "website": "https://www.gov.cy/dataprotection/",
           "counts_as_aisi": false,
           "source_ids": [
             "cy-dmrid-authority-designation-2025",
@@ -11872,6 +12000,7 @@
       "related_bodies": [
         {
           "name": "Malta Digital Innovation Authority",
+          "website": "https://mdia.gov.mt/",
           "counts_as_aisi": false,
           "source_ids": [
             "mt-ai-regulations-ln226-2025",
@@ -11891,6 +12020,7 @@
         },
         {
           "name": "Information and Data Protection Commissioner (IDPC)",
+          "website": "https://idpc.org.mt/",
           "counts_as_aisi": false,
           "source_ids": [
             "mt-mdia-ai-authorities",
@@ -12115,6 +12245,7 @@
       "related_bodies": [
         {
           "name": "European Union Agency for Cybersecurity (ENISA)",
+          "website": "https://www.enisa.europa.eu/",
           "role": "The EU cybersecurity agency; the EU's institute record is the AI Office. A Commission spokesperson said on 11 September 2026 that, after safeguards and terms were agreed with Anthropic, the Commission had official access to its model Mythos 5 and the cybersecurity agency was testing it. The Next Web reported on 10 September that access came more than three months after Anthropic agreed in principle in June; Techzine reported the same day that the access was limited to defensive use and that the agency did not have access to Mythos 5.1.",
           "counts_as_aisi": false,
           "source_ids": [
@@ -12859,6 +12990,7 @@
       "related_bodies": [
         {
           "name": "China AI Safety and Development Association (CnAISDA)",
+          "website": "https://cnaisi.cn/",
           "kind": "other",
           "counts_as_aisi": false,
           "role": "Tsinghua describes the association's frontier AI safety evaluation research and representation of China in international dialogue. It is a research network jointly created by Chinese universities, institutes and think tanks, with reported government support. No national government designation act was identified.",
@@ -12872,6 +13004,7 @@
         },
         {
           "name": "China Academy of Information and Communications Technology (CAICT)",
+          "website": "http://www.caict.ac.cn/",
           "role": "It runs evaluations of AI models that Chinese companies are invited to register for, with certificates issued afterwards. It works with the industry alliance AIIA to get industry players to take part.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -12882,6 +13015,7 @@
         },
         {
           "name": "TC260",
+          "website": "https://www.tc260.org.cn/",
           "role": "It publishes the AI Safety Governance Framework. It is a national cybersecurity standards committee.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -12892,6 +13026,7 @@
         },
         {
           "name": "Cyberspace Administration of China (CAC)",
+          "website": "https://www.cac.gov.cn/",
           "role": "It is one of several government bodies that have shaped China's system of AI regulation.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -13417,6 +13552,7 @@
         },
         {
           "name": "National Institute of Cyber Security (NICS)",
+          "website": "https://www.nics.nat.gov.tw/",
           "role": "It has tested DeepSeek model safeguards and jailbreak resistance, and OpenClaw and NemoClaw agent security. It is an institute under the Ministry of Digital Affairs. These tests do not by themselves establish designation as the national advanced-AI safety institute.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -13521,6 +13657,7 @@
       "related_bodies": [
         {
           "name": "AI Malaysia Berhad",
+          "website": "https://ai.gov.my/",
           "role": "Serving as the national AI Safety Institute is one of its pillars. It is a national AI entity under the Ministry of Digital.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -13617,6 +13754,7 @@
       "related_bodies": [
         {
           "name": "AI Safety Institute Indonesia (AISII)",
+          "website": "https://aisii.id/",
           "role": "It is an initiative of KORIKA, an independent membership association (perkumpulan); no government mandate was found.",
           "counts_as_aisi": false,
           "source_ids": [
@@ -13628,6 +13766,7 @@
         },
         {
           "name": "Ministry of Communication and Digital Affairs (Komdigi)",
+          "website": "https://www.komdigi.go.id/",
           "role": "It leads AI policy. In May 2026 it completed inter-ministerial discussion of the draft presidential regulations on an AI roadmap and AI ethics, before their submission to the President.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -13929,6 +14068,7 @@
       "related_bodies": [
         {
           "name": "Ministry of Science and Technology (MOST)",
+          "website": "https://mst.gov.vn/",
           "role": "It manages AI for the state under the 2025 AI Law. It runs the national AI portal for risk notifications and incident reports.",
           "counts_as_aisi": false,
           "source_ids": [
@@ -14409,6 +14549,7 @@
       "related_bodies": [
         {
           "name": "Authority for Info-communications Technology Industry of Brunei Darussalam (AITI)",
+          "website": "https://www.aiti.gov.bn/",
           "role": "It issued the AI governance and ethics guide with an AI Governance and Ethics Working Group. It is an ICT sector authority.",
           "counts_as_aisi": false,
           "source_ids": [
@@ -14512,6 +14653,7 @@
       "related_bodies": [
         {
           "name": "Ministry of Post and Telecommunications (MPTC)",
+          "website": "https://mptc.gov.kh/",
           "role": "It leads the drafting of the National AI Strategy with UN-ESCAP support.",
           "counts_as_aisi": false,
           "source_ids": [
@@ -14616,6 +14758,7 @@
       "related_bodies": [
         {
           "name": "Ministry of Technology and Communications",
+          "website": "https://mtc.gov.la/",
           "role": "It leads the draft National AI Strategy and the UNESCO AI readiness assessment.",
           "counts_as_aisi": false,
           "source_ids": [
@@ -14855,6 +14998,7 @@
         },
         {
           "name": "TIC Timor",
+          "website": "https://tic.gov.tl/",
           "role": "It is a partner in the readiness assessment. It is a public institute for information and communication technology, which the government's organic law places under the Minister of Transport and Communications.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -15071,6 +15215,7 @@
       "related_bodies": [
         {
           "name": "Pacific Islands Forum (regional AI principles and planned governance framework)",
+          "website": "https://forumsec.org/",
           "role": "Leaders endorsed regional AI principles in September 2026 and a regional AI Governance Framework is to be considered in 2027; this is a regional process, not a national body.",
           "counts_as_aisi": false,
           "source_ids": [
@@ -15184,6 +15329,7 @@
         },
         {
           "name": "Pacific Islands Forum (regional AI principles and planned governance framework)",
+          "website": "https://forumsec.org/",
           "role": "It is a regional forum whose leaders have endorsed the Pacific's first collective position on AI. Countries are moving to develop a regional AI governance framework.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -15327,6 +15473,7 @@
         },
         {
           "name": "Pacific Islands Forum (regional AI principles and planned governance framework)",
+          "website": "https://forumsec.org/",
           "role": "It is a regional forum whose leaders have endorsed the Pacific's first collective position on AI. Countries are moving to develop a regional AI governance framework.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -15463,6 +15610,7 @@
         },
         {
           "name": "Pacific Islands Forum (regional AI principles and planned governance framework)",
+          "website": "https://forumsec.org/",
           "role": "It is a regional forum whose leaders have endorsed the Pacific's first collective position on AI. Countries are moving to develop a regional AI governance framework.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -15598,6 +15746,7 @@
         },
         {
           "name": "Pacific Islands Forum (regional AI principles and planned governance framework)",
+          "website": "https://forumsec.org/",
           "role": "It is a regional forum whose leaders have endorsed the Pacific's first collective position on AI. Countries are moving to develop a regional AI governance framework.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -15734,6 +15883,7 @@
         },
         {
           "name": "Pacific Islands Forum (regional AI principles and planned governance framework)",
+          "website": "https://forumsec.org/",
           "role": "It is a regional forum whose leaders have endorsed the Pacific's first collective position on AI. Countries are moving to develop a regional AI governance framework.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -15860,6 +16010,7 @@
       "related_bodies": [
         {
           "name": "Pacific Islands Forum (regional AI principles and planned governance framework)",
+          "website": "https://forumsec.org/",
           "role": "Leaders endorsed regional AI principles in September 2026 and a regional AI Governance Framework is to be considered in 2027; this is a regional process, not a national body. This was reported by Pacific Islands News Association (PINA).",
           "counts_as_aisi": false,
           "source_ids": [
@@ -15994,6 +16145,7 @@
       "related_bodies": [
         {
           "name": "Pacific Islands Forum (regional AI principles and planned governance framework)",
+          "website": "https://forumsec.org/",
           "role": "Leaders endorsed regional AI principles in September 2026 and a regional AI Governance Framework is to be considered in 2027; this is a regional process, not a national body. This was reported by Pacific Islands News Association (PINA).",
           "counts_as_aisi": false,
           "source_ids": [
@@ -16138,6 +16290,7 @@
         },
         {
           "name": "Pacific Islands Forum (regional AI principles and planned governance framework)",
+          "website": "https://forumsec.org/",
           "role": "It is a regional forum whose leaders have endorsed the Pacific's first collective position on AI. Countries are moving to develop a regional AI governance framework.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -16263,6 +16416,7 @@
       "related_bodies": [
         {
           "name": "Department of Communications and Digital Transformation",
+          "website": "https://digital.gov.vu/",
           "role": "In 2021 the Council of Ministers approved turning the Office of the Government Chief Information Officer into the department; it oversees the implementation of the Digital Transformation Masterplan under the Digital Transformation Act 2025; no AI evaluation role was found.",
           "counts_as_aisi": false,
           "source_ids": [
@@ -16275,6 +16429,7 @@
         },
         {
           "name": "Pacific Islands Forum (regional AI principles and planned governance framework)",
+          "website": "https://forumsec.org/",
           "role": "It is a regional forum whose leaders have endorsed the Pacific's first collective position on AI. Countries are moving to develop a regional AI governance framework.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -16382,6 +16537,7 @@
       "related_bodies": [
         {
           "name": "Pacific Islands Forum (regional AI principles and planned governance framework)",
+          "website": "https://forumsec.org/",
           "role": "Leaders endorsed regional AI principles in September 2026 and a regional AI Governance Framework is to be considered in 2027; this is a regional process, not a national body. This was reported by Pacific Islands News Association (PINA).",
           "counts_as_aisi": false,
           "source_ids": [
@@ -16725,6 +16881,7 @@
       "related_bodies": [
         {
           "name": "Virtual Institute of AI",
+          "website": "https://hightech.gov.am/en/artificial-intelligence-virtual-institute",
           "role": "It links researchers and start-ups to mentoring, high-performance computing and shared data storage as a platform of the Ministry of High-Tech Industry and Artificial Intelligence. No model-evaluation mandate was described.",
           "counts_as_aisi": false,
           "source_ids": [
@@ -18467,6 +18624,7 @@
       "related_bodies": [
         {
           "name": "San Marino Innovation (Istituto per l'Innovazione della Repubblica di San Marino)",
+          "website": "https://www.sanmarinoinnovation.com/",
           "role": "It supports start-up development, training and digital policy as a national innovation institute. Its published cooperation with Olitec discusses cybersecurity and emerging-technology risks without a designated mandate to evaluate advanced models.",
           "counts_as_aisi": false,
           "source_ids": [
@@ -18604,6 +18762,7 @@
         },
         {
           "name": "Agency of Innovation and Digital Technologies under the President of Tajikistan",
+          "website": "https://www.egov.tj/site/innovation",
           "role": "It is designated in Tajikistan's AI strategy as the authorised state body for the digital economy.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -18785,6 +18944,7 @@
         },
         {
           "name": "Cybersecurity Presidency (Siber Güvenlik Başkanlığı)",
+          "website": "https://siberguvenlik.gov.tr/",
           "role": "It is to coordinate the strengthening of technical safety-assessment capacity, in cooperation with the TÜBİTAK Artificial Intelligence Institute.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -20194,6 +20354,7 @@
       "related_bodies": [
         {
           "name": "Ministry of Economic Transformation",
+          "website": "https://met.gov.bz/",
           "role": "It is to continue engaging the Central American Bank for Economic Integration (CABEI) and other development partners. Belize has expressed its intention to develop a national AI policy.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -20426,6 +20587,7 @@
       "related_bodies": [
         {
           "name": "Ministerio de Ciencia, Tecnología e Innovación",
+          "website": "https://www.minciencias.gov.co",
           "role": "It would be designated under the bill as the entity in charge of supervising and regulating the development and use of AI in Colombia.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -20531,6 +20693,7 @@
       "related_bodies": [
         {
           "name": "MICITT",
+          "website": "https://www.micitt.go.cr",
           "role": "It launched the National AI Strategy (ENIA) 2024-2027. The strategy and draft laws provide for regulatory sandboxes in which developers test high-risk AI systems under its supervision before commercial deployment.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -21229,6 +21392,7 @@
       "related_bodies": [
         {
           "name": "Comision Presidencial de Gobierno Abierto y Electronico (GAE)",
+          "website": "https://gae.gob.gt",
           "role": "GAE's own account describes a multisector AI-policy dialogue with UNDP support and UNDP's presentation of the AI Landscape Assessment; no mandate to evaluate advanced models was identified in the material.",
           "counts_as_aisi": false,
           "source_ids": [
@@ -21240,6 +21404,7 @@
         },
         {
           "name": "SENACYT",
+          "website": "https://www.senacyt.gob.gt/",
           "role": "It is the National Secretariat of Science and Technology, named as a national institution involved in work on ethical standards and AI readiness.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -22222,6 +22387,7 @@
       "related_bodies": [
         {
           "name": "Agencia de Transformación Digital y Telecomunicaciones (ATDT)",
+          "website": "https://www.gob.mx/atdt",
           "role": "The agency's substantive AI page describes training, public-service AI applications and national supercomputing plans. The page does not establish a national institute to evaluate advanced models.",
           "counts_as_aisi": false,
           "source_ids": [
@@ -22503,6 +22669,7 @@
         },
         {
           "name": "SENACYT",
+          "website": "https://www.senacyt.gob.pa",
           "role": "It is the national secretariat for science, technology and innovation, which commissioned Panama's national AI strategy and is to give it technical support.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -22770,6 +22937,7 @@
       "related_bodies": [
         {
           "name": "MITIC",
+          "website": "https://www.mitic.gov.py",
           "role": "It leads national AI policy and the UNESCO readiness assessment; no model evaluation mandate was found.",
           "counts_as_aisi": false,
           "source_ids": [
@@ -22878,6 +23046,7 @@
       "related_bodies": [
         {
           "name": "Ministry of Economic Affairs, Entrepreneurship and Technological Innovation (EZOTI)",
+          "website": "https://gov.sr/ministeries/ministerie-van-economische-zaken-ondernemerschap-technologische-innovatie/",
           "role": "EZOTI's official report announced the forthcoming UNESCO AI readiness assessment; no mandate to evaluate advanced models was identified.",
           "counts_as_aisi": false,
           "source_ids": [
@@ -22998,6 +23167,7 @@
       "related_bodies": [
         {
           "name": "Agencia Nacional de Inteligencia Artificial (ANIA)",
+          "website": "https://ania.gob.sv/",
           "role": "It promotes AI and provides light-touch supervision through a registry, standards, a sandbox, and voluntary and mandatory registration; no mandate for it to evaluate advanced models was identified, so it is not counted.",
           "counts_as_aisi": false,
           "source_ids": [
@@ -23096,6 +23266,7 @@
       "related_bodies": [
         {
           "name": "Ministry of Public Administration and Artificial Intelligence (MPAAI)",
+          "website": "https://www.mpaai.gov.tt",
           "role": "It leads national AI policy work and the UNESCO readiness assessment; no model evaluation mandate was found.",
           "counts_as_aisi": false,
           "source_ids": [
@@ -23223,6 +23394,7 @@
       "related_bodies": [
         {
           "name": "AGESIC",
+          "website": "https://www.gub.uy/agencia-gobierno-electronico-sociedad-informacion-conocimiento",
           "role": "It is Uruguay's agency for electronic government and the information society. It has added AI as a line of cybersecurity work that considers adapting the national cybersecurity framework. As of 29 June 2026 it had not yet revised its guidance.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -23573,6 +23745,7 @@
       "related_bodies": [
         {
           "name": "Ministry of Science and Technology (MINCYT)",
+          "website": "https://mincyt.gob.ve",
           "role": "It leads the national AI programme as the science ministry. Its May 2026 account describes a prospective national AI institute addressing bias and local data infrastructure. The account does not establish a qualifying remit to evaluate advanced models. Its national AI plan envisages a specialised regulator, the National Institute of Artificial Intelligence and Information and Communication Technologies (Instituto Nacional de Inteligencia Artificial y Tecnologías de Información y Comunicación), to ensure good practice, prevent risks and mitigate bias, without a stated remit to evaluate advanced models. The plan's announcement does not say whether this is the institute of the May account.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -24066,6 +24239,7 @@
       "related_bodies": [
         {
           "name": "SDAIA",
+          "website": "https://sdaia.gov.sa",
           "role": "It is the national reference body for regulating the data and AI sector. It published the National Artificial Intelligence Risk Management Framework in April 2026.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -25475,6 +25649,7 @@
       "related_bodies": [
         {
           "name": "Information & eGovernment Authority",
+          "website": "https://www.iga.gov.bh",
           "role": "Under the General Policy for the Use of Artificial Intelligence, government entities must adopt AI technologies in cooperation with it. Government and private entities worked with it to provide the data for UNESCO's report on Bahrain's AI readiness.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -26092,6 +26267,7 @@
         },
         {
           "name": "Ministry of Higher Education and Scientific Research",
+          "website": "https://www.mesrs.dz",
           "role": "Its minister chaired the first coordination meeting with ministry representatives on implementing the national AI strategy.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -26470,6 +26646,7 @@
       "related_bodies": [
         {
           "name": "Ministry of State for Technology and Artificial Intelligence (MITAI/OMSITAI)",
+          "website": "https://www.mitai.gov.lb",
           "role": "It is the ministry responsible for orchestrating and overseeing the national AI and digital agenda. It unveiled a five-year digital transformation strategy called LEAP.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -26621,6 +26798,7 @@
       "related_bodies": [
         {
           "name": "General Information Authority",
+          "website": "https://www.gia.gov.ly",
           "role": "It is credited with drafting the national AI Ethics Charter. It collaborated with ESCWA on a hybrid workshop to support development of the national AI strategy.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -27036,6 +27214,7 @@
       "related_bodies": [
         {
           "name": "Ministry of Transport, Communications and Information Technology",
+          "website": "https://www.mtcit.gov.om",
           "role": "It issued the AI policy (Circular 11/2025, 9 April 2025); it monitors compliance by government units and reports to the Council of Ministers.",
           "counts_as_aisi": false,
           "source_ids": [
@@ -27185,6 +27364,7 @@
       "related_bodies": [
         {
           "name": "Ministry of Communications and Technology",
+          "website": "https://moct.gov.sy/",
           "role": "It cooperated with the Syrian Association for Artificial Intelligence and Entrepreneurship on the first Syrian Conference on Artificial Intelligence in Damascus. It also sponsored the second Syrian AI Olympiad for secondary-school pupils, in 2026.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -27461,6 +27641,7 @@
       "related_bodies": [
         {
           "name": "Ministry of Telecommunications, Information Technologies and Social Communication (MINTTICS)",
+          "website": "https://minttics.gov.ao/ao/",
           "role": "It leads AI policy and the UNESCO readiness assessment through its National Directorate for Cybersecurity Policies and Digital Services. Its September 2025 draft AI law is published for consultation.",
           "counts_as_aisi": false,
           "source_ids": [
@@ -27473,6 +27654,7 @@
         },
         {
           "name": "Agência de Proteção de Dados",
+          "website": "https://apd.ao/ao/",
           "role": "It is Angola's data protection agency, created in October 2019. It has fined a telecom provider, a bank and two other organisations.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -27622,6 +27804,7 @@
         },
         {
           "name": "Commission de l'Informatique et des Libertés",
+          "website": "https://cil.bf/",
           "role": "It is the data protection authority, established in 2007, under the personal data protection law of 2021.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -27787,6 +27970,7 @@
       "related_bodies": [
         {
           "name": "Ministry of Finance, Budget and Digital Economy",
+          "website": "https://finances.gov.bi/",
           "role": "It took part, with UNDP Burundi, in a two-day meeting in April 2026 reported to have validated Burundi's national AI strategy.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -27905,6 +28089,7 @@
       "related_bodies": [
         {
           "name": "Agence des Systèmes d'Information et du Numérique (ASIN)",
+          "website": "https://asin.bj/",
           "role": "It contributes to implementing projects, according to the national AI and big-data strategy.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -27915,6 +28100,7 @@
         },
         {
           "name": "Autorité de Protection des Données Personnelles (APDP)",
+          "website": "https://www.apdp.bj/",
           "role": "It protects personal data and privacy as an independent authority. No national mandate to evaluate advanced models was identified in its mission statement.",
           "counts_as_aisi": false,
           "source_ids": [
@@ -28184,6 +28370,7 @@
       "related_bodies": [
         {
           "name": "Ministry of the Digital Economy",
+          "website": "https://economienumerique.gouv.cd/",
           "role": "It presented the digital economy sector policy and the national AI strategy at their governmental validation ceremony on 4 August 2026.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -28514,6 +28701,7 @@
       "related_bodies": [
         {
           "name": "Ministry of Posts, Telecommunications and the Digital Economy",
+          "website": "https://numerique.gouv.cg/",
           "role": "Its minister said, at the first meeting of the technical committee drawing up the national AI strategy, that AI is both an opportunity and a threat.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -28524,6 +28712,7 @@
         },
         {
           "name": "ARPCE",
+          "website": "https://www.arpce.cg/",
           "role": "It convened a January 2026 seminar on digital regulation, including AI. It is a telecommunications regulator. No mandate to evaluate advanced models was identified.",
           "counts_as_aisi": false,
           "source_ids": [
@@ -28786,6 +28975,7 @@
       "related_bodies": [
         {
           "name": "Ministry of Posts and Telecommunications (MINPOSTEL)",
+          "website": "https://www.minpostel.gov.cm/index.php/fr/",
           "role": "It is responsible for CONIA consultations and development of a national AI strategy, whose first draft a consultancy firm prepared after a call for tenders before the ministry took it over. Its 2024 account records a recommendation for a strategy roadmap, not a model-evaluation institute.",
           "counts_as_aisi": false,
           "source_ids": [
@@ -29047,6 +29237,7 @@
       "related_bodies": [
         {
           "name": "Ethiopian Artificial Intelligence Institute (EAII)",
+          "website": "https://aii.et/",
           "role": "Its remit covers research, development and policy implementation. The national policy also assigns developer licensing and certification of domestic and imported AI products and services. It is an autonomous federal AI institute accountable to the Prime Minister under regulation 510/2022. No qualifying role in evaluating the safety of advanced models was identified.",
           "counts_as_aisi": false,
           "source_ids": [
@@ -29273,6 +29464,7 @@
       "related_bodies": [
         {
           "name": "Ministry of the Digital Economy, Digitalisation and Innovation",
+          "website": "https://economie-numerique.gouv.ga/",
           "role": "It runs the strategy consultations with UNDP; it owns the policy. This was reported by Osiris.",
           "counts_as_aisi": false,
           "source_ids": [
@@ -29512,6 +29704,7 @@
       "related_bodies": [
         {
           "name": "Information Commission",
+          "website": "https://informationcommission.gm/en",
           "role": "It is the oversight body under the Personal Data Protection and Privacy Act.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -29998,6 +30191,7 @@
       "related_bodies": [
         {
           "name": "Ministry of Information, Communications and the Digital Economy (MICDE)",
+          "website": "https://www.ict.go.ke/",
           "role": "It is named in the draft AI policy as the anchor institution for the policy's implementation.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -30336,6 +30530,7 @@
       "related_bodies": [
         {
           "name": "Ministry of Posts and Telecommunications",
+          "website": "https://mopt.gov.lr/",
           "role": "It has a five-year strategic plan, 'Digital Liberia: Equity, Sovereignty, and Innovation for a Connected Future'. It organises the Liberia Technology Summit with the Liberia Telecommunications Authority.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -30346,6 +30541,7 @@
         },
         {
           "name": "Office of Technology, Digitization and Innovation (OTDI)",
+          "website": "https://otdi.gov.lr/",
           "role": "It was created by Executive Order 163 of April 2026 to coordinate digital transformation; it has no AI evaluation mandate.",
           "counts_as_aisi": false,
           "source_ids": [
@@ -30779,6 +30975,7 @@
       "related_bodies": [
         {
           "name": "Ministry of Digital Transformation, Innovation and Modernization of Administration",
+          "website": "https://mtnima.gov.mr/",
           "role": "It is the ministry that drafted the National Artificial Intelligence Strategy of Mauritania 2024-2029.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -31373,6 +31570,7 @@
         },
         {
           "name": "National Commission on Research, Science and Technology (NCRST)",
+          "website": "https://www.ncrst.na/",
           "role": "It was assigned responsibility for leading the development of Namibia's National AI Strategy and establishing the National AI Institute. It hosts the Institute, which will operate through four interconnected centres.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -31534,6 +31732,7 @@
       "related_bodies": [
         {
           "name": "National Centre for AI and Robotics (NCAIR), NITDA",
+          "website": "https://nitda.gov.ng/about/subsidiaries/ncair",
           "role": "It is a digital innovation and research facility within NITDA that focuses on AI, robotics, drones, the Internet of Things and other emerging technologies.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -31839,6 +32038,7 @@
         },
         {
           "name": "Department of Information Communications Technology (DICT)",
+          "website": "https://www.ict.gov.sc/",
           "role": "It implements, manages and maintains the government ICT infrastructure; no AI evaluation mandate was found.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -32155,6 +32355,7 @@
       "related_bodies": [
         {
           "name": "Ministry of Communication, Technology and Innovation (MoCTI)",
+          "website": "https://mocti.gov.sl/",
           "role": "It is developing Sierra Leone's first-ever National AI Strategy in collaboration with the World Bank Group.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -32348,6 +32549,7 @@
       "related_bodies": [
         {
           "name": "Somalia National AI Center (SNAIC)",
+          "website": "https://snu.edu.so/centers/somali-national-artificial-intelligence-centre/",
           "role": "It is Somali National University's centre for AI research, education, innovation and policy. No designation to evaluate advanced models was identified in its published mission.",
           "counts_as_aisi": false,
           "source_ids": [
@@ -32559,6 +32761,7 @@
       "related_bodies": [
         {
           "name": "Institute for Innovation and Knowledge (INIC)",
+          "website": "https://inic.gov.st/pt",
           "role": "It can issue strategies and guidelines. UNESCO highlights two constraints: its institutional capacity, and that such guidelines do not carry the force of law.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -32796,6 +32999,7 @@
         },
         {
           "name": "Ministry of Telecommunications, Digital Economy and Digitalisation",
+          "website": "https://mten.gouv.td/",
           "role": "It worked with the UN Economic Commission for Africa on the draft national AI strategy for 2027 to 2035. Its organisation includes a Directorate-General for Artificial Intelligence.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -32921,6 +33125,7 @@
       "related_bodies": [
         {
           "name": "Ministry of Public Service Efficiency and Digital Transformation",
+          "website": "https://numerique.gouv.tg/",
           "role": "Its minister leads the Togo AI Lab.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -32931,6 +33136,7 @@
         },
         {
           "name": "Togo AI Lab",
+          "website": "https://datalab.gouv.tg/",
           "role": "It applies data science to public policies, including health, agriculture and education, through a government and UC Berkeley CEGA partnership. No national designation to evaluate the safety of advanced models was identified.",
           "counts_as_aisi": false,
           "source_ids": [
@@ -33380,6 +33586,7 @@
         },
         {
           "name": "Ministry of Technology and Science",
+          "website": "https://www.mots.gov.zm/",
           "role": "It led the development of the National Artificial Intelligence Strategy.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -33484,6 +33691,7 @@
       "related_bodies": [
         {
           "name": "Ministry of ICT, Postal and Courier Services",
+          "website": "https://www.ictministry.gov.zw/",
           "role": "It is to house the Artificial Intelligence Strategy Implementation Office, one of the structures to be set up to oversee the rollout of the national AI strategy.",
           "counts_as_aisi": false,
           "kind": "other",
@@ -35974,6 +36182,7 @@
       "reports_to": {
         "state": "stated",
         "name": "Cabinet Office",
+        "website": "https://www.gov.uk/government/organisations/cabinet-office",
         "source_ids": [
           "gb-govuk-organisation",
           "gb-pq-43123-2026"
@@ -35986,6 +36195,7 @@
           {
             "id": "np-gb-ncsc",
             "name": "National Cyber Security Centre",
+            "website": "https://www.ncsc.gov.uk/",
             "acronym": "NCSC",
             "what": "national technical authority for cyber security",
             "relation": "works_with",
@@ -36000,6 +36210,7 @@
           {
             "id": "np-gb-home-office",
             "name": "Home Office",
+            "website": "https://www.gov.uk/government/organisations/home-office",
             "acronym": "Home Office",
             "what": "ministry for policing, crime and security",
             "relation": "works_with",
@@ -36012,6 +36223,7 @@
           {
             "id": "np-gb-lasr",
             "name": "Laboratory for AI Security Research",
+            "website": "https://www.lasr.ac.uk/",
             "acronym": "LASR",
             "what": "AI security research collaboration",
             "relation": "works_with",
@@ -36024,6 +36236,7 @@
           {
             "id": "np-gb-dstl",
             "name": "Defence Science and Technology Laboratory",
+            "website": "https://www.gov.uk/government/organisations/defence-science-and-technology-laboratory",
             "acronym": "Dstl",
             "what": "defence science and technology organisation",
             "relation": "works_with",
@@ -37445,6 +37658,7 @@
             "id": "np-fr-anssi",
             "name": "Agence nationale de la sécurité des systèmes d'information",
             "name_en": "National Cybersecurity Agency of France",
+            "website": "https://cyber.gouv.fr/en/",
             "acronym": "ANSSI",
             "what": "national information systems security agency",
             "relation": "member",
@@ -37459,6 +37673,7 @@
             "id": "np-fr-lne",
             "name": "Laboratoire National de Métrologie et d’Essais",
             "name_en": "National Metrology and Testing Laboratory",
+            "website": "https://www.lne.fr/",
             "acronym": "LNE",
             "what": "national metrology and testing laboratory",
             "relation": "member",
@@ -37471,6 +37686,7 @@
             "id": "np-fr-inria",
             "name": "Institut national de recherche en sciences et technologies du numérique",
             "name_en": "National Institute for Research in Digital Science and Technology",
+            "website": "https://www.inria.fr/",
             "acronym": "Inria",
             "what": "public digital science research institute",
             "relation": "member",
@@ -37484,6 +37700,7 @@
             "id": "np-fr-peren",
             "name": "Pôle d’expertise de la régulation numérique",
             "name_en": "Digital Regulation Expertise Centre",
+            "website": "https://www.peren.gouv.fr/",
             "acronym": "PEReN",
             "what": "digital regulation expertise centre",
             "relation": "member",
@@ -38227,6 +38444,7 @@
             "id": "np-de-bsi",
             "name": "Bundesamt für Sicherheit in der Informationstechnik",
             "name_en": "Federal Office for Information Security",
+            "website": "https://www.bsi.bund.de/",
             "acronym": "BSI",
             "what": "federal information security agency",
             "relation": "member",
@@ -38243,6 +38461,7 @@
             "id": "np-de-bnetza",
             "name": "Bundesnetzagentur",
             "name_en": "Federal Network Agency",
+            "website": "https://www.bundesnetzagentur.de/",
             "acronym": "BNetzA",
             "what": "federal network agency",
             "relation": "member",
@@ -38257,6 +38476,7 @@
             "id": "np-de-bmftr",
             "name": "Bundesministerium für Forschung, Technologie und Raumfahrt",
             "name_en": "Federal Ministry of Research, Technology and Space",
+            "website": "https://www.bmftr.bund.de/",
             "acronym": "BMFTR",
             "what": "federal research ministry",
             "relation": "works_with",
@@ -38684,6 +38904,7 @@
         "state": "stated",
         "name": "Ministerio para la Transformación Digital y de la Función Pública",
         "name_en": "Ministry for Digital Transformation and the Civil Service",
+        "website": "https://digital.gob.es/",
         "source_ids": [
           "es-plan",
           "es-aesia-institutional"
@@ -38696,6 +38917,7 @@
             "id": "np-es-incibe",
             "name": "Instituto Nacional de Ciberseguridad",
             "name_en": "Spanish National Cybersecurity Institute",
+            "website": "https://www.incibe.es/",
             "acronym": "INCIBE",
             "what": "national cybersecurity institute",
             "relation": "planned",
@@ -38712,6 +38934,7 @@
             "id": "np-es-ccn",
             "name": "Centro Criptológico Nacional",
             "name_en": "National Cryptologic Centre",
+            "website": "https://www.ccn.cni.es/es/",
             "acronym": "CCN",
             "what": "national cryptologic centre",
             "relation": "planned",
@@ -38724,6 +38947,7 @@
             "id": "np-es-dsn",
             "name": "Departamento de Seguridad Nacional",
             "name_en": "Department of National Security",
+            "website": "https://www.dsn.gob.es/",
             "acronym": "DSN",
             "what": "national security department",
             "relation": "planned",
@@ -38747,6 +38971,7 @@
             "id": "np-es-aepd",
             "name": "Agencia Española de Protección de Datos",
             "name_en": "Spanish Data Protection Agency",
+            "website": "https://www.aepd.es/",
             "acronym": "AEPD",
             "what": "national data protection agency",
             "relation": "planned",
@@ -39329,6 +39554,7 @@
         "state": "stated",
         "name": "Digitaliserings- og forvaltningsdepartementet",
         "name_en": "Ministry of Digitalisation and Public Governance",
+        "website": "https://www.regjeringen.no/no/dep/dfd/id810/",
         "source_ids": [
           "no-ki-about",
           "no-digdir-report-2024"
@@ -39340,6 +39566,7 @@
           {
             "id": "np-no-nkom",
             "name": "Nasjonal kommunikasjonsmyndighet",
+            "website": "https://nkom.no/",
             "acronym": "Nkom",
             "what": "national communications authority",
             "relation": "planned",
@@ -39353,6 +39580,7 @@
             "id": "np-no-datatilsynet",
             "name": "Datatilsynet",
             "name_en": "Norwegian Data Protection Authority",
+            "website": "https://www.datatilsynet.no/",
             "what": "data protection authority",
             "relation": "planned",
             "how": "Is jointly tasked with KI Norge and the communications authority to establish and run Norway's regulatory AI sandbox.",
@@ -39993,6 +40221,7 @@
       "reports_to": {
         "state": "stated",
         "name": "European Commission, Directorate-General for Communications Networks, Content and Technology",
+        "website": "https://commission.europa.eu/about/departments-and-executive-agencies/communications-networks-content-and-technology_en",
         "source_ids": [
           "eu-decision-oj"
         ]
@@ -40003,6 +40232,7 @@
           {
             "id": "np-eu-enisa",
             "name": "European Union Agency for Cybersecurity",
+            "website": "https://www.enisa.europa.eu/",
             "acronym": "ENISA",
             "what": "EU cybersecurity agency",
             "relation": "works_with",
@@ -40016,6 +40246,7 @@
           {
             "id": "np-eu-ai-board",
             "name": "European Artificial Intelligence Board",
+            "website": "https://digital-strategy.ec.europa.eu/en/policies/ai-board",
             "acronym": "AI Board",
             "what": "EU advisory body",
             "relation": "works_with",
@@ -40027,6 +40258,7 @@
           {
             "id": "np-eu-ecat",
             "name": "European Centre for Algorithmic Transparency",
+            "website": "https://knowledge-for-policy.ec.europa.eu/european-centre-algorithmic-transparency_en",
             "acronym": "ECAT",
             "what": "Commission algorithmic transparency centre",
             "relation": "works_with",
@@ -41486,6 +41718,7 @@
           {
             "id": "np-us-cisa",
             "name": "Cybersecurity and Infrastructure Security Agency",
+            "website": "https://www.cisa.gov/",
             "acronym": "CISA",
             "what": "national cyber defence agency",
             "relation": "works_with",
@@ -41510,6 +41743,7 @@
           {
             "id": "np-us-nsa",
             "name": "National Security Agency",
+            "website": "https://www.nsa.gov/",
             "acronym": "NSA",
             "what": "signals intelligence and cryptologic agency",
             "relation": "works_with",
@@ -41533,6 +41767,7 @@
           {
             "id": "np-us-nih",
             "name": "National Institutes of Health",
+            "website": "https://www.nih.gov/",
             "acronym": "NIH",
             "what": "health agency",
             "relation": "works_with",
@@ -41544,6 +41779,7 @@
           {
             "id": "np-us-metr",
             "name": "Model Evaluation and Threat Research",
+            "website": "https://metr.org/",
             "what": "non-profit AI risk research organisation",
             "relation": "works_with",
             "how": "Is named among the third parties whose partnerships with the institute enable evaluations of the latest AI capabilities.",
@@ -41556,6 +41792,7 @@
           {
             "id": "np-us-rand",
             "name": "RAND",
+            "website": "https://www.rand.org/",
             "what": "non-profit policy research organisation",
             "relation": "works_with",
             "how": "Is named among the third parties whose partnerships with the institute enable evaluations of the latest AI capabilities.",
@@ -41568,6 +41805,7 @@
           {
             "id": "np-us-securebio",
             "name": "SecureBio",
+            "website": "https://securebio.org/",
             "what": "biosecurity research organisation",
             "relation": "works_with",
             "how": "Is named among the third parties whose partnerships with the institute enable evaluations of the latest AI capabilities.",
@@ -41580,6 +41818,7 @@
           {
             "id": "np-us-cmu",
             "name": "Carnegie Mellon University",
+            "website": "https://www.cmu.edu/",
             "what": "university conducting research",
             "relation": "works_with",
             "how": "Is named among the third parties whose partnerships with the institute enable evaluations of the latest AI capabilities.",
@@ -41592,6 +41831,7 @@
           {
             "id": "np-us-illinois",
             "name": "University of Illinois",
+            "website": "https://illinois.edu/",
             "what": "public research university",
             "relation": "works_with",
             "how": "Is named among the third parties whose partnerships with the institute enable evaluations of the latest AI capabilities.",
@@ -41603,6 +41843,7 @@
           {
             "id": "np-us-csis",
             "name": "Center for Strategic and International Studies",
+            "website": "https://www.csis.org/",
             "what": "non-profit policy research organisation",
             "relation": "works_with",
             "how": "Is named among the third parties whose partnerships with the institute enable evaluations of the latest AI capabilities.",
@@ -41615,6 +41856,7 @@
           {
             "id": "np-us-gsa",
             "name": "General Services Administration",
+            "website": "https://www.gsa.gov/",
             "what": "federal procurement and shared services agency",
             "relation": "works_with",
             "how": "Has signed an MOU with the institute to support AI evaluations for federal procurement through USAi.",
@@ -41626,6 +41868,7 @@
           {
             "id": "np-us-openmined",
             "name": "OpenMined",
+            "website": "https://openmined.org/",
             "what": "non-profit developing software for secure computation",
             "relation": "works_with",
             "how": "Works with the institute on research into privacy-preserving methods for AI evaluations.",
@@ -42787,6 +43030,7 @@
       "reports_to": {
         "state": "stated",
         "name": "Innovation, Science and Economic Development Canada",
+        "website": "https://ised-isde.canada.ca/site/ised/en",
         "source_ids": [
           "ca-ised",
           "ca-launch"
@@ -42811,6 +43055,7 @@
           {
             "id": "np-ca-cifar",
             "name": "Canadian Institute for Advanced Research",
+            "website": "https://cifar.ca/",
             "acronym": "CIFAR",
             "what": "research institute",
             "relation": "works_with",
@@ -42823,6 +43068,7 @@
           {
             "id": "np-ca-mila",
             "name": "Mila - Quebec Artificial Intelligence Institute",
+            "website": "https://mila.quebec/en",
             "acronym": "Mila",
             "what": "national AI institute",
             "relation": "works_with",
@@ -42836,6 +43082,7 @@
           {
             "id": "np-ca-vector",
             "name": "Vector Institute",
+            "website": "https://vectorinstitute.ai/",
             "acronym": "Vector",
             "what": "national AI institute",
             "relation": "works_with",
@@ -42849,6 +43096,7 @@
           {
             "id": "np-ca-amii",
             "name": "Alberta Machine Intelligence Institute",
+            "website": "https://www.amii.ca/",
             "acronym": "Amii",
             "what": "national AI institute",
             "relation": "works_with",
@@ -42862,6 +43110,7 @@
           {
             "id": "np-ca-cse",
             "name": "Communications Security Establishment Canada",
+            "website": "https://www.cse-cst.gc.ca/en",
             "what": "national cryptologic and cyber security agency",
             "relation": "works_with",
             "how": "Provided strategic direction on the institute's plans, priorities and research projects in 2024–25.",
@@ -44275,6 +44524,7 @@
             "id": "np-jp-nict",
             "name": "国立研究開発法人情報通信研究機構",
             "name_en": "National Institute of Information and Communications Technology",
+            "website": "https://www.nict.go.jp/",
             "acronym": "NICT",
             "what": "national information and communications research agency",
             "relation": "works_with",
@@ -44287,6 +44537,7 @@
             "id": "np-jp-riken",
             "name": "国立研究開発法人理化学研究所",
             "name_en": "RIKEN",
+            "website": "https://www.riken.jp/",
             "acronym": "RIKEN",
             "what": "national science research institute",
             "relation": "works_with",
@@ -44300,6 +44551,7 @@
             "id": "np-jp-nii",
             "name": "国立情報学研究所",
             "name_en": "National Institute of Informatics",
+            "website": "https://www.nii.ac.jp/",
             "acronym": "NII",
             "what": "inter-university informatics research institute",
             "relation": "works_with",
@@ -44312,6 +44564,7 @@
             "id": "np-jp-aist",
             "name": "国立研究開発法人産業技術総合研究所",
             "name_en": "National Institute of Advanced Industrial Science and Technology",
+            "website": "https://www.aist.go.jp/",
             "acronym": "AIST",
             "what": "national industrial science and technology agency",
             "relation": "works_with",
@@ -45269,6 +45522,7 @@
         "state": "stated",
         "name": "과학기술정보통신부",
         "name_en": "Ministry of Science and ICT (MSIT)",
+        "website": "https://www.msit.go.kr/eng/",
         "source_ids": [
           "kr-aibasic-art12",
           "kr-msit-eng-release"
@@ -46035,6 +46289,7 @@
       "reports_to": {
         "state": "stated",
         "name": "Infocomm Media Development Authority",
+        "website": "https://www.imda.gov.sg/",
         "source_ids": [
           "sg-site"
         ]
@@ -46735,6 +46990,7 @@
       "reports_to": {
         "state": "stated",
         "name": "Department of Industry, Science and Resources",
+        "website": "https://www.industry.gov.au/",
         "source_ids": [
           "au-industry"
         ]
@@ -46745,6 +47001,7 @@
           {
             "id": "np-au-asd",
             "name": "Australian Signals Directorate",
+            "website": "https://www.asd.gov.au/",
             "acronym": "ASD",
             "what": "signals intelligence and cyber security agency",
             "relation": "works_with",
@@ -46760,6 +47017,7 @@
           {
             "id": "np-au-csiro",
             "name": "Commonwealth Scientific and Industrial Research Organisation",
+            "website": "https://www.csiro.au/",
             "acronym": "CSIRO",
             "what": "national science agency",
             "relation": "works_with",
@@ -46772,6 +47030,7 @@
           {
             "id": "np-au-naic",
             "name": "National AI Centre",
+            "website": "https://www.ai.gov.au/",
             "acronym": "NAIC",
             "what": "government centre for AI adoption guidance",
             "relation": "works_with",
@@ -46784,6 +47043,7 @@
           {
             "id": "np-au-pmc",
             "name": "Department of the Prime Minister and Cabinet",
+            "website": "https://www.pmc.gov.au/",
             "what": "department supporting the Prime Minister",
             "relation": "works_with",
             "how": "Undertook the government's Rapid Review of an AI-driven cyber incident in collaboration with the institute and other agencies.",
@@ -46796,6 +47056,7 @@
           {
             "id": "np-au-ncsc",
             "name": "National Cyber Security Coordinator",
+            "website": "https://www.homeaffairs.gov.au/about-us/our-portfolios/cyber-security/cyber-coordinator",
             "what": "coordinator of significant cyber incident response",
             "relation": "works_with",
             "how": "Collaborated with the institute and other agencies on the Rapid Review of an AI-driven cyber incident.",
@@ -46808,6 +47069,7 @@
           {
             "id": "np-au-oai",
             "name": "Office of AI",
+            "website": "https://www.pmc.gov.au/domestic-policy/office-ai",
             "what": "office to coordinate the AI standard",
             "relation": "works_with",
             "how": "Collaborated with the institute and other agencies on the Rapid Review of an AI-driven cyber incident.",
@@ -46820,6 +47082,7 @@
           {
             "id": "np-au-sa",
             "name": "Services Australia",
+            "website": "https://www.servicesaustralia.gov.au/",
             "what": "agency delivering government services and payments",
             "relation": "works_with",
             "how": "Collaborated with the institute and other agencies on the Rapid Review of an AI-driven cyber incident.",
@@ -47310,6 +47573,7 @@
         "state": "stated",
         "name": "Kementerian Digital",
         "name_en": "Ministry of Digital",
+        "website": "https://www.digital.gov.my/",
         "source_ids": [
           "my-aisafe-overview",
           "depth-my-site"
