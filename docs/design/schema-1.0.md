@@ -92,7 +92,7 @@ Generated outputs: per-record `citations`; `institutes.csv` columns `staffing_mo
 
 ## Set-up and framework lines
 
-Provisional fields (`dataset.provisional`) for the state pages of 1.7.0 (owner, 15 Dec 2026), filled where a source gives them and left out otherwise; a page without them shows no empty row or section. Each is a sentence in our words that a quoted excerpt supports, with its own `source_ids`:
+Provisional fields (`dataset.provisional`) for the state pages of 1.7.0 (owner, 15 Dec 2026), filled where a source gives them and left out otherwise; a page without them shows no empty row or section. Each is a line in our words that a quoted excerpt supports, with its own `source_ids`. Its first sentence states the relation plainly and an optional second gives details; neither nests one clause in another, and every body is named, not pointed at (owner, 21 Dec 2026):
 
 - `jurisdictions[].timeline[].by`: the body or office that took the step, never a person, left out where the source names none. Shown as By: under the step.
 - `jurisdictions[].next_step` (`{id, date, text, source_ids}`): the next step a government source dates, for a state where no institute is set up yet. Shown last under Steps so far.
@@ -101,7 +101,7 @@ Provisional fields (`dataset.provisional`) for the state pages of 1.7.0 (owner, 
 - `institutes[].publication_rule` (`{text, source_ids}`): what decides what the institute publishes of its work. One line above Outputs.
 - `institutes[].ai_act_role`, `institutes[].eu_position` (`{text, source_ids}`) and `institutes[].ai_office_links[]` (`{id, date, text, source_ids}`, direct links only, newest first): an EU institute's own role under the AI Act, where it sits relative to the state's authorities, and its dated links with the European AI Office. Shown under Place in the EU framework, after the state's EU status and its AI Act authorities.
 
-Evidence: every `text`, every dated line's `date`, the board's `name` and every `by` need a bound excerpt. Checks in `scripts/row_checks.py` (`check_lines`): `next_step` only while no institute is set up, `national_framework` only outside the EU, the three EU lines only for an institute in an EU member state, one sentence each, and ids `<field>-<32 hex>`. No CSV columns while the fields are provisional. Tests: `tests/test_setup_lines.py`.
+Evidence: every `text`, every dated line's `date`, the board's `name` and every `by` need a bound excerpt. Checks in `scripts/row_checks.py` (`check_lines`): `next_step` only while no institute is set up, `national_framework` only outside the EU, the three EU lines only for an institute in an EU member state, one or two sentences each (`line_text`), and ids `<field>-<32 hex>`. No CSV columns while the fields are provisional. Tests: `tests/test_setup_lines.py`.
 
 ## Claims and functions
 

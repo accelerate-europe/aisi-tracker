@@ -85,10 +85,10 @@ def unbind(d, pointer):
     "a next step once set up": (lambda d: d["jurisdictions"][0].update(next_step=line("next_step", 6, "2027", "A step is due.")), "next_step is for a state where no institute is set up yet"),
     "national lines in the EU": (lambda d: d["jurisdictions"][1].update(national_framework=[line("national_framework", 7, "2026", "A line.")]), "national_framework is for a state outside the EU"),
     "EU lines outside the EU": (lambda d: d["institutes"][0].update(ai_act_role={"text": "None.", "source_ids": ["gb-source"]}), "only for an institute in an EU member state"),
-    "two sentences": (lambda d: d["institutes"][0]["publication_rule"].update(text="Results are shared. Some are not."), "must be one sentence"),
-    "no full stop": (lambda d: d["jurisdictions"][1]["next_step"].update(text="The cabinet reports in 2027"), "must be one sentence"),
+    "three sentences": (lambda d: d["institutes"][0]["publication_rule"].update(text="Results are shared. Some are not. The rest are late."), "must be one or two sentences"),
+    "no full stop": (lambda d: d["jurisdictions"][1]["next_step"].update(text="The cabinet reports in 2027"), "must be one or two sentences"),
     "an id of another field": (lambda d: d["jurisdictions"][0]["national_framework"][0].update(id="next_step-" + HEX), "must have the id national_framework-"),
-}.values(), ids=["a next step once set up", "national lines in the EU", "EU lines outside the EU", "two sentences", "no full stop", "an id of another field"])
+}.values(), ids=["a next step once set up", "national lines in the EU", "EU lines outside the EU", "three sentences", "no full stop", "an id of another field"])
 def test_check_fails(lined, mutate, message):
     mutate(lined)
     assert any(message in e for e in build.check_consistency(lined, require_roster=False, complete=True))
@@ -127,8 +127,9 @@ def test_the_state_page_receives_steps_with_who_took_them_the_next_step_and_date
     assert [x["date"] for x in links] == ["2026-10-19", "2026-08-31"]  # newest first
 
 
-def test_a_line_with_an_abbreviation_is_one_sentence(lined):
-    lined["institutes"][0]["publication_rule"]["text"] = "Results are shared with public bodies, e.g. EU authorities, as each agreement sets out."
+@pytest.mark.parametrize("text", ["Results are shared with public bodies, e.g. EU authorities. Each U.S. agreement sets out how.", "Results are shared. Some are not."])
+def test_a_line_may_have_a_second_sentence_and_an_abbreviation_starts_none(lined, text):
+    lined["institutes"][0]["publication_rule"]["text"] = text
     assert build.check_consistency(lined, require_roster=False, complete=True) == []
 
 

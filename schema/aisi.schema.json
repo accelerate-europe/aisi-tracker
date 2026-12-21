@@ -1382,7 +1382,7 @@
           "national_framework": {
             "type": "array",
             "minItems": 1,
-            "description": "Outside the EU: how the state governs AI and where the institute sits in that, one sentence each in our words, each quoted. Shown as Place in the national AI framework. Provisional (dataset.provisional).",
+            "description": "Outside the EU: how the state governs AI and where the institute sits in that, one line each in our words, each quoted. Shown as Place in the national AI framework. Provisional (dataset.provisional).",
             "items": {"$ref": "#/$defs/dated_line"}
           },
           "timeline": {
@@ -2764,7 +2764,7 @@
           },
           "eu_position": {
             "$ref": "#/$defs/sourced_line",
-            "description": "Where an EU institute sits relative to the state's AI Act authorities, one sentence. Shown under Place in the EU framework."
+            "description": "Where an EU institute sits relative to the state's AI Act authorities. Shown under Place in the EU framework."
           },
           "ai_office_links": {
             "type": "array",
@@ -4810,7 +4810,7 @@
       "type": "object",
       "required": ["text", "source_ids"],
       "additionalProperties": false,
-      "description": "One sentence in our words that a quoted excerpt supports (its pointer ends in /text). Provisional (dataset.provisional).",
+      "description": "A line in our words that a quoted excerpt supports (its pointer ends in /text): the first sentence states the relation plainly, an optional second gives details. Provisional (dataset.provisional).",
       "properties": {
         "text": {"type": "string", "pattern": "^\\S(.*\\S)?$"},
         "source_ids": {"$ref": "#/$defs/source_ids_required"},
@@ -4821,7 +4821,7 @@
       "type": "object",
       "required": ["id", "date", "text", "source_ids"],
       "additionalProperties": false,
-      "description": "A dated sentence in our words; excerpts support its date and its text. Provisional (dataset.provisional).",
+      "description": "A dated line in our words, one or two sentences as in sourced_line; excerpts support its date and its text. Provisional (dataset.provisional).",
       "properties": {
         "id": {"type": "string", "pattern": "^[a-z_]+-[0-9a-f]{32}$"},
         "date": {"$ref": "#/$defs/date_or_partial"},
