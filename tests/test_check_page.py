@@ -943,7 +943,7 @@ def _fold_data():
         "jurisdictions": [{
             "id": "BG",
             "related_bodies": [
-                {"name": "Комисия за финансов надзор", "name_en": "Financial Supervision Commission", "kind": "ai_act_authority",
+                {"id": "fsc", "name": "Комисия за финансов надзор", "name_en": "Financial Supervision Commission", "kind": "ai_act_authority",
                  "authority_roles": ["market_surveillance"], "designation_state": "proposed", "source_ids": ["s1"], "role": "Proposed market authority."},
                 {"name": "INSAIT (Sofia University)", "kind": "other", "source_ids": ["s1"]},
             ],
@@ -952,42 +952,57 @@ def _fold_data():
     }
 
 
-def _authority(name, roles="market-surveillance authority, proposed", original="", det=""):
+CITED = '<span class="cites"><a class="cn" data-source-id="s1">1</a></span>'
+
+
+def _role_line(role="market_surveillance", label="Market-surveillance authority", status="proposed", bodies=(("fsc", "Financial Supervision Commission"),)):
+    """One role's line with its status after the role; bodies: id, text and, unless the line's last mark serves, the mark."""
+    named = " ".join(f'<span class="authority" data-authority="{bid}">{text}{CITED if n == len(bodies) - 1 else ""}</span>' for n, (bid, text) in enumerate(bodies))
+    return f'<li data-role="{role}"><span class="authority-role">{label}</span>{f" ({status})" if status else ""}: {named}</li>'
+
+
+def _entry(name, original="", det=""):
     tip = f' class="original-text" aria-description="{original}" tabindex="0"' if original else ""
-    return (f'<li><span class="body-name"><span{tip}>{name}</span><span class="body-roles">: {roles}<span class="cites"><a class="cn">1</a></span></span></span>'
-            f'{det}</li>')
+    return f'<li><span class="body-name"><span{tip}>{name}</span>{CITED}</span>{det}</li>'
 
 
-def _fold_html(roles="market-surveillance authority, proposed", det='<span class="det">Proposed market authority.</span>', original=False, label="AI Act authorities", extra=""):
+def _fold_html(status="proposed", det='<span class="det">Proposed market authority.</span>', original=False, label="AI Act authorities", lines=None):
     orig = 'Комисия за финансов надзор' if original else ""
     return (
         '<details class="card mini" id="c-bg" data-j="BG"><summary><span class="name">Bulgaria</span></summary>'
-        f'<div class="body-group"><p class="gl">{label}</p><ul>{_authority("Financial Supervision Commission", roles, orig, det)}</ul>{extra}</div>'
+        f'<div class="body-group"><p class="gl">{label}</p><ul class="authority-roles">{lines or _role_line(status=status)}</ul><ul>{_entry("Financial Supervision Commission", orig, det)}</ul></div>'
         '<div class="body-group"><p class="gl">Other bodies</p><ul><li><span class="body-name">INSAIT (Sofia University)<span class="cites"><a class="cn">1</a></span></span></li></ul></div>'
         "</details>"
     )
 
 
-def test_a_card_leaves_out_the_authority_its_finding_names():
+def test_a_card_whose_finding_names_its_only_authority_has_no_role_line():
     data = _fold_data()
     record = data["jurisdictions"][0]
-    record["related_bodies"][0]["id"], record["related_bodies"][1]["id"] = "b1", "b2"
+    record["related_bodies"][1]["id"] = "b2"
+    record["related_bodies"][0]["role"] = ""
     record["summary"] = "No qualifying institute identified. Financial Supervision Commission is proposed as Bulgaria's AI Act market-surveillance authority."
     finding = '<p>Financial Supervision Commission is proposed as Bulgaria\'s AI Act market-surveillance authority.<span class="cites"><a class="cn" data-source-id="s1">1</a></span></p>'
     other = '<div class="body-group"><p class="gl">Other bodies</p><ul><li><span class="body-name">INSAIT (Sofia University)<span class="cites"><a class="cn">1</a></span></span></li></ul></div>'
     card = '<details class="card mini" id="c-bg" data-j="BG"><summary><span class="name">Bulgaria</span></summary>{}</details>'
     assert check_page.check_nonidentified_folds(card.format(finding + other), data) == []
-    assert any("matches no expected group" in e for e in check_page.check_nonidentified_folds(_fold_html().replace("</summary>", "</summary>" + finding), data))
+    assert any("repeats the roles the finding gives" in e for e in check_page.check_nonidentified_folds(_fold_html().replace("</summary>", "</summary>" + finding), data))
     assert any("lead AI Act authority lacks citation marks" in e for e in check_page.check_nonidentified_folds(card.format(finding.replace(' data-source-id="s1"', "") + other), data))
-    # A lead with role claims of its own keeps an entry for those sentences, without its name and roles line.
-    record["claims"] = [{"kind": "function", "body_id": "b1", "text": "It supervises."}]
-    sentences = '<div class="body-group"><p class="gl">AI Act authorities</p><ul><li><div class="claim det">It supervises.<span class="cites"><a class="cn">1</a></span></div></li></ul></div>'
+    # A lead with role claims of its own keeps an entry for those sentences, under its name.
+    record["claims"] = [{"kind": "function", "body_id": "fsc", "text": "It supervises."}]
+    sentences = '<div class="body-group"><p class="gl">AI Act authorities</p><ul><li><span class="body-name">Financial Supervision Commission</span><div class="claim det">It supervises.<span class="cites"><a class="cn">1</a></span></div></li></ul></div>'
     assert check_page.check_nonidentified_folds(card.format(finding + sentences + other), data) == []
-    assert any("matches no expected group" in e for e in check_page.check_nonidentified_folds(_fold_html().replace("</summary>", "</summary>" + finding), data))
     assert any("role sentences" in e for e in check_page.check_nonidentified_folds(card.format(finding + sentences.replace("It supervises.", "") + other), data))
-    # A development is the finding (pattern 3): a sentence that happens to name the authority removes no entry.
+    # Beside a second authority the role lines name every one, the finding's too.
+    record["related_bodies"].insert(1, {"id": "b3", "name": "Regulator", "kind": "ai_act_authority", "authority_roles": ["market_surveillance"], "designation_state": "proposed", "source_ids": ["s1"]})
+    lines = _role_line(label="Market-surveillance authorities", bodies=(("fsc", "Financial Supervision Commission,"), ("b3", "Regulator")))
+    both = sentences.replace("<ul>", f'<ul class="authority-roles">{lines}</ul><ul>')
+    assert check_page.check_nonidentified_folds(card.format(finding + both + other), data) == []
+    assert any("names 1 bodies, not the 2 on record" in e for e in check_page.check_nonidentified_folds(card.format(finding + both.replace(lines, _role_line(label="Market-surveillance authorities")) + other), data))
+    record["related_bodies"].pop(1)
+    # A development is the finding (pattern 3): a sentence that happens to name the authority removes no role line.
     record["claims"] = [{"kind": "development", "act": "the government adopted a plan", "date": "2026-03-05", "text": "says the Financial Supervision Commission is to supervise"}]
-    assert not any("matches no expected group" in e for e in check_page.check_nonidentified_folds(_fold_html().replace("</summary>", "</summary>" + finding), data))
+    assert not any("repeats the roles" in e for e in check_page.check_nonidentified_folds(_fold_html().replace("</summary>", "</summary>" + finding), data))
 
 
 def test_nonidentified_folds_pass_and_fail_on_each_rule():
@@ -999,64 +1014,61 @@ def test_nonidentified_folds_pass_and_fail_on_each_rule():
     for broken in (_fold_html(original=True), _fold_html().replace("<span>Financial", '<span aria-description="Комисия за финансов надзор">Financial'),
                    _fold_html().replace("<span>Financial", '<span tabindex="0">Financial')):
         assert any("summary text shows the English name alone" in e for e in check_page.check_nonidentified_folds(broken, data))
-    assert any("does not name its roles" in e for e in check_page.check_nonidentified_folds(_fold_html(roles="market surveillance, proposed"), data))
-    assert any("no inline citation" in e for e in check_page.check_nonidentified_folds(_fold_html().replace('<a class="cn">1</a>', "", 1), data))
+    assert any("heads 1 bodies" in e for e in check_page.check_nonidentified_folds(_fold_html(lines=_role_line(label="Market surveillance")), data))
+    assert any("lines for ['notifying']" in e for e in check_page.check_nonidentified_folds(_fold_html(lines=_role_line("notifying", "Notifying authority")), data))
+    assert any("shows 'Another body'" in e for e in check_page.check_nonidentified_folds(_fold_html(lines=_role_line(bodies=(("fsc", "Another body"),))), data))
+    assert any("lacks citation marks for ['s1']" in e for e in check_page.check_nonidentified_folds(_fold_html(lines=_role_line().replace(CITED, "")), data))
+    assert any("no inline citation" in e for e in check_page.check_nonidentified_folds(_fold_html().replace(f"</span>{CITED}</span>", "</span></span>"), data))
     assert any("role text is nowhere" in e for e in check_page.check_nonidentified_folds(_fold_html(det=""), data))
     assert any("removed" in e for e in check_page.check_nonidentified_folds(_fold_html().replace("</summary>", '</summary><p class="related">Listed.</p>'), data))
     gone = {"jurisdictions": [{"id": "BG", "status": "none_identified", "europe_scope": True}], "dataset": {}}
     assert any("entry is missing" in e for e in check_page.check_nonidentified_folds("<ul id='rules'></ul>", gone))
-    alone = _fold_html().replace("Financial Supervision Commission<", "Комисия за финансов надзор<")
+    alone = _fold_html().replace("Financial Supervision Commission<", "Комисия за финансов надзор<")  # in the role line and in the entry
     assert check_page.check_nonidentified_folds(alone, data)  # wrong rendered name still blocks
     data["jurisdictions"][0]["related_bodies"][0].pop("name_en")
     assert check_page.check_nonidentified_folds(alone, data) == []  # untranslated names stand as they are
 
 
-@pytest.mark.parametrize("space", [" ", "\u00a0"])
-def test_authority_line_read_across_its_glued_last_word(space):
-    """The citation glue stays inside one roles span; the check reads the whole line with either kind of space."""
-    data = _fold_data()
-    body = data["jurisdictions"][0]["related_bodies"][0]
-    body.update(designation_state="designated", designation_basis="law")
-    glued = (f'<li><span class="body-name"><span>Financial Supervision Commission</span><span class="body-roles">: market-surveillance authority, designated{space}by{space}'
-             '<span class="cite-glue">law<span class="cites"><a class="cn">1</a></span></span></span></span>'
-             '<span class="det">Proposed market authority.</span></li>')
-    page = _fold_html().replace(_authority("Financial Supervision Commission", "market-surveillance authority, proposed",
-                                            "", '<span class="det">Proposed market authority.</span>'), glued)
-    assert glued in page
-    assert check_page.check_nonidentified_folds(page, data) == []
-    assert any("designated by" in e for e in check_page.check_nonidentified_folds(page.replace(">law<", "><"), data))
-    split = page.replace('<span class="cite-glue">law', '</span><span class="cite-glue"><span class="body-roles">law</span>').replace(
-        '</a></span></span></span></span>', '</a></span></span></span>')
-    assert check_page.check_nonidentified_folds(split, data) == [
-        "BG body 'Financial Supervision Commission': expected exactly one .body-roles span, found 2"
-    ]
-    missing = BeautifulSoup(page, "html.parser")
-    missing.select_one(".body-roles").decompose()
-    assert any("expected exactly one .body-roles span, found 0" in e for e in check_page.check_nonidentified_folds(str(missing), data))
+def test_a_role_with_two_designations_gives_each_after_its_bodies():
+    """A status after a body holds for the bodies back to the last one with a status of its own; names may read as their abbreviation."""
+    bodies = [{"id": n, "name": name, "authority_roles": ["market_surveillance"], "designation_state": "designated", "designation_basis": basis, "source_ids": ["s1"]}
+              for n, name, basis in (("a", "Cyber Agency (ACN)", "law"), ("b", "Bank", "decree"), ("c", "Insurer", "decree"))]
+    def faults(*texts, status=""):
+        line = _role_line(label="Market-surveillance authorities", status=status, bodies=tuple(zip("abc", texts)))
+        return check_page.authority_role_faults(BeautifulSoup(f'<div><ul class="authority-roles">{line}</ul></div>', "html.parser"), bodies)
+    assert faults("ACN (designated by\xa0law);", "Bank,", "Insurer (designated by decree)") == []
+    assert any("'Bank' does not say it is designated by decree" in e for e in faults("ACN (designated by law);", "Bank (designated by law),", "Insurer (designated by decree)"))
+    assert any("does not say it is designated by decree" in e for e in faults("ACN,", "Bank,", "Insurer", status="designated by law"))
+    assert any("does not say" in e for e in faults("ACN,", "Bank,", "Insurer"))
+    assert any("again after 'Bank (designated by decree),'" in e for e in faults("ACN,", "Bank (designated by decree),", "Insurer", status="designated by law"))
+    bodies[0]["source_ids"] = []  # the bodies' sources differ, so the line's last mark no longer serves them all
+    assert any("'Bank' lacks citation marks" in e for e in faults("ACN (designated by law);", "Bank,", "Insurer (designated by decree)"))
+    assert any("shows 'ACNX,'" in e for e in faults("ACNX,", "Bank,", "Insurer (designated by decree)"))
 
 
-def test_ai_act_authorities_in_pattern_4_order_and_folded_after_three():
+def test_authorities_with_sentences_of_their_own_fold_after_three():
     data = _fold_data()
-    bodies = [{"name": n, "kind": "ai_act_authority", "authority_roles": r, "designation_state": "designated", "designation_basis": "law",
-               "source_ids": ["s1"], "role": ""} for n, r in [("Bravo", ["market_surveillance"]), ("Alpha", ["market_surveillance"]),
-                                                             ("Delta", ["single_point_of_contact"]), ("Echo", ["market_surveillance", "notifying"]),
-                                                             ("Charlie", ["notifying"])]]
+    bodies = [{"id": n, "name": n, "kind": "ai_act_authority", "authority_roles": r, "designation_state": "designated", "designation_basis": "law",
+               "source_ids": ["s1"], "role": "It acts."} for n, r in [("Bravo", ["market_surveillance"]), ("Alpha", ["market_surveillance"]),
+                                                                     ("Delta", ["single_point_of_contact"]), ("Echo", ["market_surveillance", "notifying"]),
+                                                                     ("Charlie", ["notifying"])]]
     data["jurisdictions"][0]["related_bodies"] = bodies
-    order = ["Delta", "Echo", "Alpha", "Bravo", "Charlie"]  # the single point of contact, then the most roles, ties by name
-    line = {"Delta": "single point of contact", "Echo": "market-surveillance authority and notifying authority", "Alpha": "market-surveillance authority",
-            "Bravo": "market-surveillance authority", "Charlie": "notifying authority"}
-    lis = [_authority(n, line[n] + ", designated by law") for n in order]
+    lines = (_role_line("single_point_of_contact", "Single point of contact", "designated by law", (("Delta", "Delta"),))
+             + _role_line("market_surveillance", "Market-surveillance authorities", "designated by law", (("Echo", "Echo,"), ("Alpha", "Alpha,"), ("Bravo", "Bravo")))
+             + _role_line("notifying", "Notifying authorities", "designated by law", (("Echo", "Echo,"), ("Charlie", "Charlie"))))
+    lis = [_entry(n, det='<span class="det">It acts.</span>') for n in ("Delta", "Echo", "Alpha", "Bravo", "Charlie")]  # the single point of contact, then the most roles, ties by name
     page = ('<details class="card mini" id="c-bg" data-j="BG"><summary>Bulgaria</summary><div class="body-group"><p class="gl">AI Act authorities</p>'
-            f'<ul>{"".join(lis[:3])}</ul><details class="more"><summary>Other AI Act bodies (2)</summary><ul>{"".join(lis[3:])}</ul></details></div></details>')
+            f'<ul class="authority-roles">{lines}</ul><ul>{"".join(lis[:3])}</ul><details class="more"><summary>Other AI Act bodies (2)</summary><ul>{"".join(lis[3:])}</ul></details></div></details>')
     assert check_page.check_nonidentified_folds(page, data) == []
-    unfolded = page.replace('</ul><details class="more"><summary>Other AI Act bodies (2)</summary><ul>', "")
-    assert any("folded" in e for e in check_page.check_nonidentified_folds(unfolded, data))
+    fold = '</ul><details class="more"><summary>Other AI Act bodies (2)</summary><ul>'
+    assert any("folded" in e for e in check_page.check_nonidentified_folds(page.replace(fold, "").replace("</ul></details></div>", "</ul></div>"), data))
+    assert any("folded" in e for e in check_page.check_nonidentified_folds(page.replace("bodies (2)", "bodies (12)"), data))
     swapped = page.replace(lis[0], "@").replace(lis[1], lis[0]).replace("@", lis[1])
     assert any("fold-out groups" in e for e in check_page.check_nonidentified_folds(swapped, data))
+    bodies[-1]["role"] = ""  # four with sentences: one hidden body is not worth a fold; Charlie stays in its role line
     four = page.replace(lis[4], "")
-    data["jurisdictions"][0]["related_bodies"] = [b for b in bodies if b["name"] != "Charlie"]
-    assert any("folded" in e for e in check_page.check_nonidentified_folds(four, data))  # one hidden body is not worth a fold
-    assert check_page.check_nonidentified_folds(four.replace('</ul><details class="more"><summary>Other AI Act bodies (2)</summary><ul>', "").replace("</ul></details></div>", "</ul></div>"), data) == []
+    assert any("folded" in e for e in check_page.check_nonidentified_folds(four, data))
+    assert check_page.check_nonidentified_folds(four.replace(fold, "").replace("</ul></details></div>", "</ul></div>"), data) == []
 
 
 @pytest.mark.parametrize("stage, note, dets, ok", [
@@ -2835,19 +2847,19 @@ def test_the_staff_fixture_names_its_source_and_quote_for_every_entry():
 @pytest.mark.parametrize("space", [" ", "\u00a0"])
 def test_authority_line_states_the_recorded_designation(space):
     data = _fold_data()
-    assert any("does not say it is proposed" in e for e in check_page.check_nonidentified_folds(_fold_html(roles="market-surveillance authority, designated by law"), data))
+    assert any("does not say it is proposed" in e for e in check_page.check_nonidentified_folds(_fold_html(status="designated by law"), data))
     body = data["jurisdictions"][0]["related_bodies"][0]
     body["designation_step"] = {"text": "bill tabled", "date": "2026-09-24"}
     assert any("latest step" in e for e in check_page.check_nonidentified_folds(_fold_html(), data))
-    assert check_page.check_nonidentified_folds(_fold_html(roles=f"market-surveillance authority, proposed (bill tabled on 24{space}Sep{space}2026)"), data) == []
+    assert check_page.check_nonidentified_folds(_fold_html(status=f"proposed, bill tabled on 24{space}Sep{space}2026"), data) == []
     body.pop("designation_step")
     body.update(designation_state="designated", designation_basis="law")
-    assert check_page.check_nonidentified_folds(_fold_html(roles=f"market-surveillance authority, designated{space}by{space}law"), data) == []
-    assert any("designated by law" in e for e in check_page.check_nonidentified_folds(_fold_html(roles="market-surveillance authority, designated by decree"), data))
-    assert any("designated by law" in e for e in check_page.check_nonidentified_folds(_fold_html(roles="market-surveillance authority, not designated by law"), data))
+    assert check_page.check_nonidentified_folds(_fold_html(status=f"designated{space}by{space}law"), data) == []
+    assert any("designated by law" in e for e in check_page.check_nonidentified_folds(_fold_html(status="designated by decree"), data))
+    assert any("designated by law" in e for e in check_page.check_nonidentified_folds(_fold_html(status="not designated by law"), data))
     body.update(designation_state=None, designation_basis=None)
-    assert check_page.check_nonidentified_folds(_fold_html(roles="market-surveillance authority, designation not yet identified"), data) == []
-    assert any("does not record" in e for e in check_page.check_nonidentified_folds(_fold_html(roles="market-surveillance authority, designated"), data))
+    assert check_page.check_nonidentified_folds(_fold_html(status="designation not yet identified"), data) == []
+    assert any("does not record" in e for e in check_page.check_nonidentified_folds(_fold_html(status="designated"), data))
 
 
 def test_closest_body_stage_line_says_its_stage():
@@ -2871,22 +2883,6 @@ def test_an_extra_or_repeated_group_fails():
     data = _fold_data()
     extra = _fold_html().replace("</details>", '<div class="body-group"><p class="gl">Again</p><ul><li><span class="body-name">INSAIT (Sofia University)</span></li></ul></div></details>')
     assert any("matches no expected group or repeats one" in e for e in check_page.check_nonidentified_folds(extra, data))
-
-
-def test_fold_count_and_members_are_exact():
-    data = _fold_data()
-    bodies = [{"name": n, "kind": "ai_act_authority", "authority_roles": ["market_surveillance"], "designation_state": "designated",
-               "designation_basis": "law", "source_ids": ["s1"], "role": ""} for n in ("A1", "A2", "A3", "A4", "A5")]
-    data["jurisdictions"][0]["related_bodies"] = bodies
-    lis = [_authority(n, "market-surveillance authority, designated by law") for n in ("A1", "A2", "A3", "A4", "A5")]
-    def page(shown, hidden, summary):
-        return ('<details class="card mini" id="c-bg" data-j="BG"><summary>Bulgaria</summary><div class="body-group"><p class="gl">AI Act authorities</p>'
-                f'{shown}<details class="more"><summary>{summary}</summary><ul>{hidden}</ul></details></div></details>')
-    assert check_page.check_nonidentified_folds(page("<ul>" + "".join(lis[:3]) + "</ul>", "".join(lis[3:]), "Other AI Act bodies (2)"), data) == []
-    assert any("folded" in e for e in check_page.check_nonidentified_folds(page("<ul>" + "".join(lis[:3]) + "</ul>", "".join(lis[3:]), "Other AI Act bodies (12)"), data))
-    wrong = ('<details class="card mini" id="c-bg" data-j="BG"><summary>Bulgaria</summary><div class="body-group"><p class="gl">AI Act authorities</p>'
-             f'<details class="more"><summary>Other AI Act bodies (2)</summary><ul>{"".join(lis[:2])}</ul></details><ul>{"".join(lis[2:])}</ul></div></details>')
-    assert any("folded" in e for e in check_page.check_nonidentified_folds(wrong, data))
 
 
 @pytest.mark.parametrize("host, form, reports_to, expected", [

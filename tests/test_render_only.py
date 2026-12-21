@@ -1270,7 +1270,7 @@ function linkedHost(src) { return new URL(sourceHref(src)).hostname; }
     script = stub + helpers + '\nconst bodies=' + json.dumps(bodies) + ';\nconst sources=' + json.dumps(sources) + r""";
 const S = Object.fromEntries(sources.map(s => [s.id, s])), order = sources.map(s => s.id);
 const cite = citations(S, order);
-const names = bodies.map(b => bodyItem(b.name_en || b.name, null, [], [], cite, 'authority role; EUR 5m for "GBP 2m"'));
+const names = bodies.map(b => bodyItem(b.name_en || b.name, null, ['The role; EUR 5m for "GBP 2m"'], [], cite));
 const list = sourceList(order, S, true);
 const DISPLAY_NAME = {translated: 'Institute', same: 'Same name', absent: 'No local name'};
 const institutes = [
@@ -1299,11 +1299,11 @@ console.log(JSON.stringify({names, list, institutes, rows, marks: cite(order),
     assert rendered['nameTips'] == ['', '', '']  # summary text: English only, no hover (Naming, originals by layer)
     for body, item in zip(bodies, rendered['names'], strict=True):
         line = item['children'][0]
-        name, roles = line['children']
+        name, roles = line['children'][0], item['children'][1]
         assert text(name) == body.get('name_en', body['name'])
-        assert name['tag'] == 'span' and ': authority role; €5m for "GBP 2m"' in text(roles)
+        assert name['tag'] == 'span' and text(roles) == 'The role; €5m for "GBP 2m"'
         assert 'aria-description' not in line['attrs'] and 'aria-description' not in roles['attrs']
-        assert len(item['children']) == 1  # no original on a second line
+        assert len(item['children']) == 2 and body['name'] not in text(roles)  # no original on a second line
         assert name['attrs'] == {} and 'tabIndex' not in name and (not body.get('name_en') or body['name'] not in text(item))
     assert rendered['titleTips'] == ['', '', '', '']
     group, fallback = rendered['marks']['children']

@@ -307,11 +307,11 @@ def test_one_credit_for_a_whole_list_reads_once(names, credits, shared, fault):
     assert faults == [] if fault is None else len(faults) == 1 and fault in faults[0]
 
 
-def framework_page(labels, shown=0, folded=0):
-    def bodies(start, n):
-        return "".join(f"<li>Authority {k} · Notified</li>" for k in range(start, start + n))
-    fold = f"<details><summary>Other AI Act bodies ({folded})</summary><ul>{bodies(shown, folded)}</ul></details>" if folded else ""
-    rows = "".join(f'<div class="row" data-row="{label}">{f"<ul>{bodies(0, shown)}</ul>{fold}" if label == "AI Act authorities" else "x"}</div>' for label in labels)
+def framework_page(labels, shown=0):
+    named = " ".join(f'<span class="authority" data-authority="b{k}">Authority {k}</span>' for k in range(shown))
+    label = "Notifying authorities" if shown > 1 else "Notifying authority"
+    acts = f'<ul class="authority-roles"><li data-role="notifying"><span class="authority-role">{label}</span> (proposed): {named}</li></ul>'
+    rows = "".join(f'<div class="row" data-row="{label}">{acts if label == "AI Act authorities" else "x"}</div>' for label in labels)
     return BeautifulSoup(f'<main><section id="framework">{rows}</section></main>', "html.parser")
 
 
@@ -319,18 +319,16 @@ OFFICE, ROLE, LINK, ACTS = "Work with the EU AI Office", "Role under the AI Act"
 
 
 @pytest.mark.parametrize(("page", "bodies", "institute", "fault"), [
-    (([OFFICE, ROLE, LINK, ACTS], 3, 3), 6, {"ai_act_role": {"text": "x"}, "eu_position": {"text": "x"}}, None),
-    (([ACTS], 4), 4, None, None),  # one left over does not fold
+    (([OFFICE, ROLE, LINK, ACTS], 6), 6, {"ai_act_role": {"text": "x"}, "eu_position": {"text": "x"}}, None),
     ((["EU status"],), 0, None, None),
     (([ACTS, ROLE], 1), 1, {"ai_act_role": {"text": "x"}}, "EU framework's rows read"),
     ((["EU status", ACTS], 1), 1, None, "EU framework's rows read"),
-    (([ACTS], 3, 1), 4, None, "folds 1 of 4"),
-    (([ACTS], 6), 6, None, "folds 0 of 6"),
-    (([ACTS], 2), 3, None, "lists 2 bodies, the record 3"),
+    (([ACTS], 2), 3, None, "names 2 bodies, not the 3 on record"),
+    ((["EU status"],), 1, None, "have 0 role lists"),
     (([ACTS], 1), 1, {"ai_act_role": {"text": "x"}}, "does not follow the record's ai_act_role"),
 ])
 def test_the_eu_framework_opens_with_the_institute(page, bodies, institute, fault):
-    record = {"related_bodies": [{"kind": "ai_act_authority", "name": f"Authority {k}"} for k in range(bodies)]}
+    record = {"related_bodies": [{"id": f"b{k}", "kind": "ai_act_authority", "name": f"Authority {k}", "authority_roles": ["notifying"], "designation_state": "proposed"} for k in range(bodies)]}
     faults = framework_order_faults(framework_page(*page), record, institute)
     assert faults == [] if fault is None else len(faults) == 1 and fault in faults[0]
 

@@ -134,7 +134,7 @@ def test_state_page_check_date_wording(built_state, before, after):
 
 @pytest.mark.parametrize("answer, passes", [
     ("", False),
-    ('<p class="running-text why-fallback">We found no body in the United Kingdom tasked with testing advanced AI models.</p>', True),
+    ('<p class="running-text why-fallback">We found no law or government decision in the United Kingdom that gives a body the task of testing advanced AI models.</p>', True),
     ('<p class="running-text why-none">A written reason.<sup class="cites">1</sup></p>', False),  # the record has no written reason
     ('<p class="running-text why-fallback">We found no body.</p><div class="body-group closest">Closest body</div>', False),
 ])
@@ -394,16 +394,16 @@ def test_functions_vocabulary_one_access_line_and_no_evaluation_work_row():
     """Item 4 (owner, 16 Dec 2026): model access is one line under Model testing; Evaluation work has no row (owner, 21 Dec 2026)."""
     data = {"institutes": [{"id": "i", "model_access": {"value": "none_found"}}]}
     record = {"id": "XX", "institute_id": "i"}
-    good = ('<main><section id="does"><ul><li data-code="model_testing"><p class="fn-access">Privileged model access: none found</p></li></ul></section>'
+    good = ('<main><section id="does"><ul><li data-code="model_testing"><p class="fn-access">We found no privileged model access.</p></li></ul></section>'
             '</main>')
     assert check_page.functions_vocabulary_faults(BeautifulSoup(good, "html.parser"), record, data) == []
     for broken, message in (
         (good.replace('data-code="model_testing"', 'data-code="research"'), "under Model testing"),
-        (good.replace("none found", "OpenAI"), "expected"),
+        (good.replace("no privileged", "OpenAI"), "expected"),
         (good.replace('<section id="does">', '<section id="does"><div class="state-rows"></div>'), "head rows"),
         (good.replace("</main>", '<div class="row" data-row="Evaluation work"></div></main>'), "no Evaluation work row"),
-        (good.replace('<p class="fn-access">Privileged model access: none found</p>', ""), "under Model testing"),
-        (good.replace('<section id="does">', '<section id="does" hidden>').replace('<ul><li data-code="model_testing"><p class="fn-access">Privileged model access: none found</p></li></ul>', ""), "under Model testing"),
+        (good.replace('<p class="fn-access">We found no privileged model access.</p>', ""), "under Model testing"),
+        (good.replace('<section id="does">', '<section id="does" hidden>').replace('<ul><li data-code="model_testing"><p class="fn-access">We found no privileged model access.</p></li></ul>', ""), "under Model testing"),
     ):
         assert any(message in fault for fault in check_page.functions_vocabulary_faults(BeautifulSoup(broken, "html.parser"), record, data)), message
 
