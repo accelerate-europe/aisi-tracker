@@ -629,6 +629,19 @@ def test_zenodo_json_from_the_cff_fields(dataset):
         {"relation": "isDocumentedBy", "identifier": agent_files.PUBLIC_URL, "resource_type": "other"},
         {"relation": "isSupplementTo", "identifier": "https://github.com/example/tracker/tree/v2.3.4", "resource_type": "software"},
     ]
+    assert "contributors" not in zenodo  # none authored, none written
+    dataset["dataset"]["contributors"] = [{"name": "Grace Hopper", "affiliation": "Example Lab", "credit": "co_designer"}]
+    assert json.loads(agent_files.zenodo_json(dataset))["contributors"] == [{"name": "Hopper, Grace", "type": "ProjectMember", "affiliation": "Example Lab"}]
+    assert yaml.safe_load(agent_files.citation_cff(dataset))["authors"] == cff["authors"]  # a contributor is no author
+    rdm = agent_files.zenodo_rdm_metadata(dataset["dataset"], "2.3.4")
+    assert rdm["contributors"] == [{"person_or_org": {"type": "personal", "family_name": "Hopper", "given_name": "Grace"}, "role": {"id": "projectmember"},
+                                    "affiliations": [{"name": "Example Lab"}]}]
+    assert rdm["creators"][1:] == [{"person_or_org": {"type": "personal", "family_name": "Lovelace", "given_name": "Ada", "identifiers": [{"scheme": "orcid", "identifier": "0000-0002-1825-0097"}]},
+                                    "affiliations": [{"name": "Example Lab"}]}]
+    assert agent_files.credits(dataset["dataset"]) == ["Compiled by Ada Lovelace (Example Lab)", "Co-designed with Grace Hopper"]
+    two = dataset["dataset"] | {"maintainers": [{"name": "Zoe Example", "affiliation": "B"}, {"name": "Ada Lovelace", "affiliation": "A"}]}
+    assert agent_files.credits(two)[0] == "Compiled by Ada Lovelace (A) and Zoe Example (B)"  # display.maintainers' order, not the authored one
+    del dataset["dataset"]["contributors"]
     del dataset["dataset"]["maintainers"][0]["orcid"]
     assert "orcid" not in json.loads(agent_files.zenodo_json(dataset))["creators"][0]
     assert "orcid" not in yaml.safe_load(agent_files.citation_cff(dataset))["authors"][1]

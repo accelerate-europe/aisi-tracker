@@ -395,6 +395,7 @@ def json_ld(published: dict, resources: list[dict]) -> dict:
         "license": LICENSES[dataset["license"]]["path"],
         "isAccessibleForFree": True,
         "creator": [publisher] + [{"@type": "Person", "name": p["name"]} for p in dataset["maintainers"]],
+        **({"contributor": [{"@type": "Person", "name": p["name"]} for p in dataset["contributors"]]} if dataset.get("contributors") else {}),
         "publisher": publisher,
         "spatialCoverage": {"@type": "Place", "name": "World", "description": dataset["scope"]},
         "distribution": [{"@type": "DataDownload", "name": r["title"], "description": r["description"],
@@ -540,6 +541,19 @@ def citation_message(dataset: dict) -> str:
     return f"Data, page text and documentation: {dataset['license']} (LICENSE-DATA). Code: MIT (LICENSE). {dataset['license_note']} If you use this dataset, please cite it as: {dataset['citation']}"
 
 
+# A contributor's credit (dataset.contributors): the footers' words, and its type in Zenodo's legacy and record metadata.
+CONTRIBUTOR_ROLES = {"co_designer": {"words": "Co-designed with", "zenodo": "ProjectMember", "rdm": "projectmember"}}
+
+
+def credits(dataset: dict) -> list[str]:
+    """The footer's credit items, shared by every page: the compilers with their affiliation, then each credit's contributors."""
+    people = lambda group: " and ".join(p["name"] + (f" ({p['affiliation']})" if p.get("affiliation") else "") for p in group)  # noqa: E731
+    roles = [role for role in CONTRIBUTOR_ROLES if any(p["credit"] == role for p in dataset.get("contributors", []))]
+    compilers = sorted(dataset.get("maintainers", []), key=lambda p: (p["name"], p.get("affiliation", "")))  # display.maintainers' order
+    return (["Compiled by " + people(compilers)] if compilers else []) + [
+        CONTRIBUTOR_ROLES[role]["words"] + " " + " and ".join(p["name"] for p in dataset["contributors"] if p["credit"] == role) for role in roles]
+
+
 def split_name(name: str) -> tuple[str, str]:
     """Given names and family name: the family name is the last word."""
     given, _, family = name.rpartition(" ")
@@ -613,6 +627,8 @@ def zenodo_json(published: dict) -> str:
         "description": dataset["description"],
         "notes": citation_message(dataset),
         "creators": creators,
+        **({"contributors": [{"name": ", ".join(part for part in reversed(split_name(p["name"])) if part), "type": CONTRIBUTOR_ROLES[p["credit"]]["zenodo"],
+                              "affiliation": p["affiliation"]} for p in dataset["contributors"]]} if dataset.get("contributors") else {}),
         "imprint_publisher": dataset["publisher"],
         # One SPDX id: a list makes Zenodo fail the release.
         "license": LICENSES[dataset["license"]]["name"],
@@ -640,9 +656,15 @@ def zenodo_rdm_metadata(dataset: dict, version: str) -> dict:
         if maintainer.get("orcid"):
             person["identifiers"] = [{"scheme": "orcid", "identifier": maintainer["orcid"]}]
         creators.append({"person_or_org": person} | ({"affiliations": [{"name": maintainer["affiliation"]}]} if maintainer.get("affiliation") else {}))
+    contributors = []
+    for person in dataset.get("contributors", []):
+        given, family = split_name(person["name"])
+        contributors.append({"person_or_org": {"type": "personal", "family_name": family} | ({"given_name": given} if given else {}),
+                             "role": {"id": CONTRIBUTOR_ROLES[person["credit"]]["rdm"]}, "affiliations": [{"name": person["affiliation"]}]})
     return {
         "resource_type": {"id": "dataset"},
         "creators": creators,
+        "contributors": contributors,
         "publisher": dataset["publisher"],
         "version": version,
         "rights": [{"id": LICENSES[dataset["license"]]["name"].lower()}, {"id": CODE_LICENSE_ID}],

@@ -24,12 +24,12 @@ else:
     from summaries import BASIS_WORDS, ROLE_WORDS, card_date
 
 if __package__:
-    from .agent_files import state_page, state_pages_listed
+    from .agent_files import credits, state_page, state_pages_listed
     from .published import INTERVAL_KEYS, RATIO_FIELDS, announcement, annual_eur_amount, annual_estimate, bound_rounding, budget_ratios, comparable_funding, component_indices, date_bounds, first_designation, milestones, naming_act, significant, status_basis
     from .row_checks import row_display
     from . import summaries
 else:
-    from agent_files import state_page, state_pages_listed
+    from agent_files import credits, state_page, state_pages_listed
     from published import INTERVAL_KEYS, RATIO_FIELDS, announcement, annual_eur_amount, annual_estimate, bound_rounding, budget_ratios, comparable_funding, component_indices, date_bounds, first_designation, milestones, naming_act, significant, status_basis
     from row_checks import row_display
     import summaries  # type: ignore[no-redef]
@@ -1797,6 +1797,7 @@ def derive_display(published_data):
             metadata.get("maintainers", []),
             key=lambda person: (person["name"], person.get("affiliation", "")),
         ),
+        "credits": credits(metadata),
         "changelog": changes,
         "latest_change": next(iter(changes), None),
         "counts": summary_figures(data),

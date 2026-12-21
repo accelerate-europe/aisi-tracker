@@ -9,8 +9,10 @@ import unicodedata
 from pathlib import Path
 
 if __package__:
+    from .agent_files import credits
     from .wordmark import WORDMARK_HTML
 else:
+    from agent_files import credits
     from wordmark import WORDMARK_HTML
 
 
@@ -153,7 +155,8 @@ def full_method_page(dataset: dict, site: str, share: str = "") -> str:
         + "".join(sections)
         + '</div></main><footer class="gutter"><div class="measure"><div class="foot-id">'
         f'{WORDMARK_HTML}<div id="foot">'
-        f'<p class="running-text">Code: MIT; data, page text and documentation: {html.escape(dataset["license"])}</p>'
+        # The tracker's credits and the licences on one line, as the main page's footer gives them (agent_files.credits).
+        + f'<p class="running-text">{" · ".join(html.escape(item) for item in [*credits(dataset), "Code: MIT; data, page text and documentation: " + dataset["license"]])}</p>'
         # The licence note, one sentence per line, split as the main page's footer splits it.
         + "".join(f'<p class="running-text">{html.escape(sentence)}</p>' for sentence in re.split(r"(?<=\.) +(?=[A-Z])", dataset["license_note"]))
         + '<a href="index.html#method-sec">Back to the tracker</a></div></div>'

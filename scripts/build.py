@@ -1361,7 +1361,7 @@ def main() -> None:
             "name": m["name"], "title": m["title"], "description": m["description"], "version": m["version"],
             "licenses": [LICENSES[m["license"]]],
             "license_note": m["license_note"],
-            "contributors": [{"title": p["name"], "role": "maintainer"} for p in m["maintainers"]] + [{"title": m["publisher"], "role": "publisher"}],
+            "contributors": [{"title": p["name"], "role": "maintainer"} for p in m["maintainers"]] + [{"title": p["name"], "role": "contributor"} for p in m.get("contributors", [])] + [{"title": m["publisher"], "role": "publisher"}],
             "keywords": ["AI safety", "AI security", "AI Safety Institutes", "public institutions"],
             "vocabularies": m["vocabularies"],
             "resources": resources,

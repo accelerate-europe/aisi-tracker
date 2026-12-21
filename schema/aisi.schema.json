@@ -106,6 +106,20 @@
           },
           "minItems": 1
         },
+        "contributors": {
+          "type": "array",
+          "description": "People credited for work on the whole tracker, besides its compilers (the maintainers): each with the credit given. The pages' footers name them after the compilers; .zenodo.json and the Zenodo record list them as contributors, not creators.",
+          "items": {
+            "type": "object",
+            "required": ["name", "affiliation", "credit"],
+            "additionalProperties": false,
+            "properties": {
+              "name": {"type": "string"},
+              "affiliation": {"type": "string"},
+              "credit": {"enum": ["co_designer"], "description": "The credit given; co_designer: the footers read \"Co-designed with\"; Zenodo's contributor type ProjectMember."}
+            }
+          }
+        },
         "contact": {
           "type": "string"
         },
@@ -615,6 +629,7 @@
             "publications",
             "institute_names",
             "maintainers",
+            "credits",
             "changelog",
             "latest_change",
             "generic_sources",
@@ -766,6 +781,11 @@
             },
             "maintainers": {
               "$ref": "#/properties/dataset/properties/maintainers"
+            },
+            "credits": {
+              "type": "array",
+              "items": {"type": "string"},
+              "description": "The footer's credit items, in order: \"Compiled by\" with the maintainers, then one per credit (\"Co-designed with ...\")."
             },
             "changelog": {
               "$ref": "#/properties/changelog"

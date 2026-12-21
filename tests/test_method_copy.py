@@ -124,7 +124,7 @@ def test_full_method_preserves_every_rule_and_escapes_text():
 
 
 def test_full_method_footer_has_linked_wordmark_licence_notice_and_back_link():
-    data = fixture()
+    data = fixture() | {"maintainers": [{"name": "Ada Lovelace", "affiliation": "Example Lab"}], "contributors": [{"name": "Grace Hopper", "affiliation": "Example Lab", "credit": "co_designer"}]}
     soup = BeautifulSoup(full_method_page(data, ""), "html.parser")
     main = BeautifulSoup((ROOT / "site/index.html").read_text(), "html.parser")
     head_wordmark = main.select_one(".topbar a.wordmark")
@@ -135,6 +135,7 @@ def test_full_method_footer_has_linked_wordmark_licence_notice_and_back_link():
         assert wordmark.decode_contents() == head_wordmark.decode_contents()
     footer = soup.select_one("footer #foot")
     assert "Code: MIT; data, page text and documentation: CC BY 4.0" in footer.get_text()
+    assert footer.p.get_text() == "Compiled by Ada Lovelace (Example Lab) · Co-designed with Grace Hopper · Code: MIT; data, page text and documentation: CC BY 4.0"
     assert [p.get_text() for p in footer.select("p")][1:3] == ["The licence covers our own compilation, text and data.", "Quotations from sources remain with their rights holders."]
     assert footer.a["href"] == "index.html#method-sec"
     assert footer.a.get_text() == "Back to the tracker"

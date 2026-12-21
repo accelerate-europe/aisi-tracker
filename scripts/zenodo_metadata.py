@@ -82,7 +82,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "aisi.json"
 API = "https://zenodo.org/api"
 UA = "aisi-tracker/1.0 zenodo_metadata (contact@accelerate-europe.org)"
-MANAGED = ("resource_type", "creators", "publisher", "version", "rights", "subjects", "related_identifiers")
+MANAGED = ("resource_type", "creators", "contributors", "publisher", "version", "rights", "subjects", "related_identifiers")
 DRAFT_KEYS = ("access", "files", "metadata", "custom_fields", "pids")
 MAX_ARCHIVE_BYTES = 200_000_000
 MAX_ARCHIVE_MEMBERS = 20_000
@@ -406,6 +406,9 @@ def managed(metadata: dict) -> dict:
         "creators": [{"person_or_org": _person(c["person_or_org"])}
                      | ({"affiliations": [{k: a[k] for k in ("id", "name") if k in a} for a in c["affiliations"]]} if c.get("affiliations") else {})
                      for c in metadata.get("creators", [])],
+        "contributors": [{"person_or_org": _person(c["person_or_org"])} | ({"role": _vocab(c["role"])} if c.get("role") else {})
+                         | ({"affiliations": [{k: a[k] for k in ("id", "name") if k in a} for a in c["affiliations"]]} if c.get("affiliations") else {})
+                         for c in metadata.get("contributors", [])],
         "publisher": metadata.get("publisher"),
         "version": metadata.get("version"),
         "rights": [_vocab(r) for r in metadata.get("rights", [])],

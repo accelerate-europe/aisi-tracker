@@ -17,6 +17,13 @@
         "orcid": "0000-0003-4773-9059"
       }
     ],
+    "contributors": [
+      {
+        "name": "Salvatore d'Ambrosio",
+        "affiliation": "Accelerate Europe",
+        "credit": "co_designer"
+      }
+    ],
     "contact": "contact@accelerate-europe.org",
     "repository": "https://github.com/accelerate-europe/aisi-tracker",
     "citation": "Accelerate Europe (2026). AI Security Institutes tracker, version 1.6.1, data as of 16 December 2026. Compiled by Jason Hoelscher-Obermaier. https://doi.org/10.5281/zenodo.23600431",

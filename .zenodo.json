@@ -11,6 +11,13 @@
       "orcid": "0000-0003-4773-9059"
     }
   ],
+  "contributors": [
+    {
+      "name": "d'Ambrosio, Salvatore",
+      "type": "ProjectMember",
+      "affiliation": "Accelerate Europe"
+    }
+  ],
   "imprint_publisher": "Accelerate Europe",
   "license": "CC-BY-4.0",
   "keywords": [
