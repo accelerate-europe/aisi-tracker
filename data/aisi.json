@@ -36991,7 +36991,7 @@
           "kind": "function",
           "code": "standards_guidance",
           "basis": "activity",
-          "text": "It proposed a template for developers to argue that an AI model cannot cause unacceptable cyber risks.",
+          "text": "It proposed a template for developers to argue that an AI model does not have capabilities posing unacceptable cyber risks.",
           "source_ids": [
             "catalogue-gb-77",
             "fix-output-gb-inability-template"
@@ -37202,7 +37202,7 @@
           "kind": "function",
           "code": "policy_advice",
           "basis": "activity",
-          "text": "It wrote to the Prime Minister to update him on the pace of AI progress and the prospect and risks of AI being used to create AI.",
+          "text": "Its directors, whose role is to advise the Prime Minister on the dangerous capabilities and security risks of frontier AI, wrote with an update on AI progress and the risks of AI being used to create AI.",
           "source_ids": [
             "gb-pm-letter-2026"
           ]
@@ -39319,16 +39319,6 @@
           "source_ids": [
             "es-plan"
           ]
-        },
-        {
-          "id": "claims-21cfb6551d944991a2eb59149bb2a453",
-          "kind": "function",
-          "code": "incident_response",
-          "basis": "mandate",
-          "text": "It is to define response protocols for incidents arising from the behaviour of advanced models or agents, in coordination with INCIBE and the National Cryptologic Centre.",
-          "source_ids": [
-            "es-plan"
-          ]
         }
       ],
       "ai_act_role": {
@@ -40607,9 +40597,20 @@
           "kind": "function",
           "code": "evaluation_methods",
           "basis": "activity",
-          "text": "It commissioned a report, published on 9 December 2026, that developed new evaluations of how AI models behave in situations on mental health, unfair commercial practices, misaligned deployer intentions and politics.",
+          "text": "It commissioned a report that developed new evaluations of how AI models behave in situations on mental health, unfair commercial practices, misaligned deployer intentions and politics.",
           "source_ids": [
-            "eu-manipulation-report-2026"
+            "eu-manipulation-report-2026",
+            "eu-manipulation-report-page-2026"
+          ]
+        },
+        {
+          "id": "claims-4f1f3aaa0d975f4199147b86cdbbbfb6",
+          "kind": "function",
+          "code": "regulatory_enforcement",
+          "basis": "activity",
+          "text": "It has sent requests for information on security practices, and requested and received serious incident reports.",
+          "source_ids": [
+            "eu-sci-panel-special-2026"
           ]
         },
         {
@@ -40753,16 +40754,6 @@
           ]
         },
         {
-          "id": "claims-73ee56ac3a9f48dba6b8f261ec59e75d",
-          "kind": "function",
-          "code": "regulatory_enforcement",
-          "basis": "activity",
-          "text": "The Commission's answer says the AI Office has held numerous technical meetings with Anthropic to support implementation of the Code.",
-          "source_ids": [
-            "eu-pq-p001672-2026"
-          ]
-        },
-        {
           "id": "claims-7b80080e17d6465cbaeaa5e9b0663ba1",
           "kind": "function",
           "code": "standards_guidance",
@@ -40847,7 +40838,7 @@
           "kind": "function",
           "code": "model_testing",
           "basis": "activity",
-          "text": "It commissioned a report, published on 9 December 2026, on 19 evaluations of three AI models for harmful manipulation, run by contractors between 3 October and 5 November 2026.",
+          "text": "It commissioned a report on 19 evaluations of three AI models for harmful manipulation, run by contractors between 3 October and 5 November 2026.",
           "source_ids": [
             "eu-manipulation-report-2026",
             "eu-manipulation-report-page-2026"
@@ -42505,7 +42496,7 @@
           "kind": "function",
           "code": "standards_guidance",
           "basis": "activity",
-          "text": "Its guidelines on managing misuse risk for dual-use foundation models focus particularly on the models' initial developers.",
+          "text": "Its draft guidelines on managing misuse risk for dual-use foundation models focus particularly on the models' initial developers.",
           "source_ids": [
             "catalogue-us-artifact-misuse1"
           ]
@@ -42515,7 +42506,7 @@
           "kind": "function",
           "code": "standards_guidance",
           "basis": "activity",
-          "text": "With the NSA and CISA, it published ten key practices for incident readiness and response in super intelligence training and evaluation.",
+          "text": "With the NSA and CISA, it published ten key practices that support the frontier industry in preparing for and responding to incidents during training and evaluation.",
           "source_ids": [
             "depth-us-incident-release"
           ]
@@ -43521,7 +43512,7 @@
           "kind": "function",
           "code": "standards_guidance",
           "basis": "activity",
-          "text": "It has published technical guidelines for AI agent containment systems.",
+          "text": "It has published technical guidelines for AI agent containment systems, whose target audience includes model developers and others who develop, deploy or test AI agents.",
           "source_ids": [
             "ca-ised-agent-containment-2026"
           ]
@@ -45070,7 +45061,7 @@
           "kind": "function",
           "code": "convening",
           "basis": "activity",
-          "text": "It concluded a partnership agreement with five related organisations.",
+          "text": "It set up the Japan AI Safety Institute Partnership: an agreement of August 2024 with five organisations, NICT, RIKEN, NII, AIST and IPA, to establish domestic cooperation on AI safety.",
           "source_ids": [
             "catalogue-jp-20-2"
           ]
@@ -45100,7 +45091,7 @@
           "kind": "function",
           "code": "talent",
           "basis": "activity",
-          "text": "It has given lectures and conducted training.",
+          "text": "It has given lectures in Japan as part of its work to raise awareness of AI safety.",
           "source_ids": [
             "catalogue-jp-20-2"
           ]
@@ -45110,9 +45101,10 @@
           "kind": "function",
           "code": "risk_monitoring",
           "basis": "activity",
-          "text": "It published an overview of known attacks on AI systems and their impacts.",
+          "text": "It published the first edition of its overview of known attacks on AI systems and their impacts; a second followed in April 2026.",
           "source_ids": [
-            "catalogue-jp-5-6"
+            "catalogue-jp-5-6",
+            "catalogue-jp-5-2"
           ]
         }
       ]
@@ -45893,7 +45885,7 @@
           "kind": "function",
           "code": "evaluation_methods",
           "basis": "activity",
-          "text": "Scale AI says it developed ROK-FORTRESS jointly with the institute.",
+          "text": "It says it developed ROK-FORTRESS jointly with Scale AI.",
           "source_ids": [
             "kr-rok-fortress-2026"
           ]
@@ -45963,9 +45955,10 @@
           "kind": "function",
           "code": "convening",
           "basis": "mandate",
-          "text": "It is to be the centre of a planned AI safety partnership of industry, academia and research to promote research cooperation.",
+          "text": "The government's plan of October 2024 puts it at the centre of an AI safety partnership of industry, academia and research institutes; 24 organisations have signed a memorandum for the Korea AI Safety Consortium.",
           "source_ids": [
-            "kr-policy-briefing-2024-10-18"
+            "kr-policy-briefing-2024-10-18",
+            "kr-nst-launch-2024"
           ]
         },
         {
@@ -46673,16 +46666,6 @@
           "text": "The DTC would deepen local capabilities by nurturing R&D talent in digital trust.",
           "source_ids": [
             "sg-imda"
-          ]
-        },
-        {
-          "id": "claims-e40d6635638f4ee48b65957c4d8f9cc3",
-          "kind": "function",
-          "code": "evaluation_methods",
-          "basis": "mandate",
-          "text": "The Digital Trust Centre is to help focus on outcomes including testing the trustworthiness of AI and developing algorithms to test and evaluate its fairness.",
-          "source_ids": [
-            "sg-imda-dtc-factsheet-2022"
           ]
         },
         {
@@ -48289,7 +48272,7 @@
           "kind": "function",
           "code": "standards_guidance",
           "basis": "mandate",
-          "text": "It provides the technical expertise needed to develop draft standards.",
+          "text": "The AI governance guidelines recommend resourcing it to develop draft standards and to give technical guidance to regulators and industry.",
           "source_ids": [
             "in-guidelines-2025"
           ]
@@ -51566,36 +51549,6 @@
           ],
           "gloss": "make the Institute the main point of contact for the artificial intelligence safety institutes of third countries. Milestones: setting up the initial technical core before the end of 2026",
           "anchors": [
-            {
-              "text": "España se dotará de un Instituto de Seguridad de la Inteligencia Artificial",
-              "kind": "definition",
-              "gloss": "Spain will establish an Artificial Intelligence Security Institute"
-            }
-          ],
-          "accessed": "2026-10-17"
-        },
-        {
-          "text": "la definición de protocolos de respuesta ante incidentes derivados del comportamiento de modelos o agentes avanzados, en coordinación con el INCIBE y el Centro Criptológico Nacional",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "es-isia"
-              },
-              "claims",
-              {
-                "id": "claims-21cfb6551d944991a2eb59149bb2a453"
-              },
-              "text"
-            ]
-          ],
-          "gloss": "the definition of response protocols for incidents arising from the behaviour of advanced models or agents, in coordination with INCIBE and the National Cryptologic Centre",
-          "anchors": [
-            {
-              "text": "Serán funciones del Instituto",
-              "kind": "heading",
-              "gloss": "The Institute's functions will be"
-            },
             {
               "text": "España se dotará de un Instituto de Seguridad de la Inteligencia Artificial",
               "kind": "definition",
@@ -62319,17 +62272,6 @@
               "text"
             ],
             [
-              "institutes",
-              {
-                "id": "in-aisi"
-              },
-              "claims",
-              {
-                "id": "claims-48510410ae62492887c2d7f97e44c9df"
-              },
-              "text"
-            ],
-            [
               "jurisdictions",
               {
                 "id": "IN"
@@ -62495,6 +62437,23 @@
             ]
           ],
           "accessed": "2026-12-09"
+        },
+        {
+          "text": "Provide adequate resources to the IndiaAI Safety Institute to conduct research, develop draft standards and their evaluation metrics and testing methods and benchmarks, collaborate with international bodies, national standard making bodies and provide technical guidance to regulators and industry.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "in-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-48510410ae62492887c2d7f97e44c9df"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "origin": "IN",
@@ -85643,7 +85602,18 @@
                 "id": "us-2026-10-03-named"
               },
               "description"
-            ],
+            ]
+          ],
+          "anchors": [
+            {
+              "text": "Key Practices for Incident Readiness and Response in Super Intelligence Training and Evaluation",
+              "kind": "heading"
+            }
+          ]
+        },
+        {
+          "text": "This voluntary document supports the frontier SI industry in preventing, preparing for, and responding to incidents during training and evaluation",
+          "supports": [
             [
               "institutes",
               {
@@ -85656,10 +85626,11 @@
               "text"
             ]
           ],
+          "accessed": "2026-12-22",
           "anchors": [
             {
-              "text": "Key Practices for Incident Readiness and Response in Super Intelligence Training and Evaluation",
-              "kind": "heading"
+              "text": "Today, NIST's Center for Advancing Innovation and Standards for Super Intelligence (NIST CAISSI), the National Security Agency's Super Intelligence Security Center (NSA SISC), and the Cybersecurity and Infrastructure Security Agency (CISA) published ten key practices",
+              "kind": "definition"
             }
           ]
         }
@@ -89282,7 +89253,14 @@
               },
               "credit",
               "institute_id"
-            ],
+            ]
+          ]
+        },
+        {
+          "text": "Known Attacks and Their Impacts on AI Systems March 2025 AISI Japan AI Safety Institute",
+          "accessed": "2026-10-18",
+          "url": "https://aisi.go.jp/assets/pdf/Known_Attacks_and_Their_Impacts_on_AI_Systems_V1_EN.pdf",
+          "supports": [
             [
               "institutes",
               {
@@ -89294,6 +89272,13 @@
               },
               "text"
             ]
+          ],
+          "anchors": [
+            {
+              "text": "Known Attacks and Their Impacts on AI Systems 2nd Edition April 2026 1st Edition March 2025 AISI Japan AI Safety Institute",
+              "kind": "definition",
+              "source_id": "catalogue-jp-5-2"
+            }
           ]
         }
       ],
@@ -90326,23 +90311,6 @@
           "accessed": "2026-10-17"
         },
         {
-          "text": "AISI has exchanged views with AI stakeholders in various countries in person and \nonline, and has also given lectures and conducted training lecturers (total 14 times).",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "jp-aisi"
-              },
-              "claims",
-              {
-                "id": "claims-35422bd54bcd480c90e3ebd511da7378"
-              },
-              "text"
-            ]
-          ],
-          "accessed": "2026-10-17"
-        },
-        {
           "text": "In the session considering evaluation methods in multiple languages, Japan co-chaired with Singapore.",
           "supports": [
             [
@@ -90357,10 +90325,16 @@
               "text"
             ]
           ],
-          "accessed": "2026-12-18"
+          "accessed": "2026-12-18",
+          "anchors": [
+            {
+              "text": "Launch of the International Network of AI Safety Institute (AISI)",
+              "kind": "heading"
+            }
+          ]
         },
         {
-          "text": "In August 2024, J-AISI concluded a partnership agreement with five related organizations",
+          "text": "In August 2024, J-AISI concluded a partnership agreement with five related organizations (National Institute of Information and Communications Technology, RIKEN , National Institute of Informatics, National Institute of Advanced Industrial",
           "supports": [
             [
               "institutes",
@@ -90374,7 +90348,34 @@
               "text"
             ]
           ],
-          "accessed": "2026-12-18"
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "Japan AI Safety Institute Partnership",
+              "kind": "heading"
+            },
+            {
+              "text": "Science and Technology, and Information -technology Promotion Agency, Japan ) to establish domestic cooperation on AI safety",
+              "kind": "definition"
+            }
+          ]
+        },
+        {
+          "text": "As part of domestic AI safety awareness activities, we have given lectures",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "jp-aisi"
+              },
+              "claims",
+              {
+                "id": "claims-35422bd54bcd480c90e3ebd511da7378"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22"
         }
       ],
       "origin": "JP",
@@ -91411,7 +91412,7 @@
           "accessed": "2026-11-25",
           "anchors": [
             {
-              "text": "Managing Misuse Risk for Dual-Use",
+              "text": "Initial Public Draft",
               "kind": "heading"
             }
           ]
@@ -129456,23 +129457,6 @@
             ]
           ],
           "accessed": "2026-10-21"
-        },
-        {
-          "text": "As a regulator, the AI Office has held numerous technical meetings with Anthropic to support implementation of the Code.",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "eu-ai-office"
-              },
-              "claims",
-              {
-                "id": "claims-73ee56ac3a9f48dba6b8f261ec59e75d"
-              },
-              "text"
-            ]
-          ],
-          "accessed": "2026-10-21"
         }
       ],
       "snapshot": {
@@ -129525,7 +129509,14 @@
             ]
           ],
           "accessed": "2026-10-21",
-          "gloss": "The plan is to build an AI safety partnership of industry, academia and research institutes centred on the AI Safety Institute to promote research cooperation in AI safety policy and technology."
+          "gloss": "The plan is to build an AI safety partnership of industry, academia and research institutes centred on the AI Safety Institute to promote research cooperation in AI safety policy and technology.",
+          "anchors": [
+            {
+              "text": "At the signing ceremony for the \"Korea AI Safety Consortium\" (hereinafter referred to as the \"Consortium\"), 24leading Korean organizations from industry, academia, and research sectors signed a Memorandum of Understanding (MOU)",
+              "kind": "definition",
+              "source_id": "kr-nst-launch-2024"
+            }
+          ]
         },
         {
           "text": "국가 차원에서 관리해야 할 주요 AI 위험을 정의하고 AI 안전 평가방법론 개발과 위험 완화 방안을 마련하겠습니다.",
@@ -135805,7 +135796,14 @@
                 "lineage": "bsi-ki-sicherheitsthemen-2026-08"
               },
               "title"
-            ],
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "Aktuelle KI-Sicherheitsthemen 08/2026",
+          "gloss": "Current AI security topics 08/2026",
+          "supports": [
             [
               "institutes",
               {
@@ -135818,7 +135816,14 @@
               "text"
             ]
           ],
-          "accessed": "2026-12-13"
+          "accessed": "2026-12-13",
+          "anchors": [
+            {
+              "text": "Ein Produkt des BSI im Rahmen des Aufbaus des AISI Deutschland.",
+              "kind": "definition",
+              "gloss": "A product of the BSI as part of setting up AISI Deutschland."
+            }
+          ]
         },
         {
           "text": "KI-Sicherheitsmeldungen",
@@ -146587,34 +146592,6 @@
             ]
           ],
           "accessed": "2026-11-14"
-        },
-        {
-          "text": "Develop technologies in testing and\nauditing to evaluate the\ntrustworthiness of digital products\nand services.\nTesting the trustworthiness of AI,\nthe development algorithms to test\nand evaluate the fairness of AI.",
-          "supports": [
-            [
-              "institutes",
-              {
-                "id": "sg-aisi"
-              },
-              "claims",
-              {
-                "id": "claims-e40d6635638f4ee48b65957c4d8f9cc3"
-              },
-              "text"
-            ]
-          ],
-          "anchors": [
-            {
-              "text": "DTC will help to focus on four key outcomes.",
-              "kind": "heading"
-            },
-            {
-              "text": "The Digital Trust Centre has been designated as \nSingapore’s AI Safety Institute (AISI).",
-              "kind": "definition",
-              "source_id": "sg-imda"
-            }
-          ],
-          "accessed": "2026-11-14"
         }
       ],
       "snapshot": {
@@ -150024,7 +150001,13 @@
                 "lineage": "letter-to-the-prime-minister-2026-11-29"
               },
               "attribution_note"
-            ],
+            ]
+          ],
+          "accessed": "2026-11-30"
+        },
+        {
+          "text": "We write to update you on the current pace of AI progress and the prospect and risks of AI being used to create AI.",
+          "supports": [
             [
               "institutes",
               {
@@ -150037,7 +150020,17 @@
               "text"
             ]
           ],
-          "accessed": "2026-11-30"
+          "accessed": "2026-11-30",
+          "anchors": [
+            {
+              "text": "Dear Prime Minister",
+              "kind": "heading"
+            },
+            {
+              "text": "the directors of the AI Security Institute, our role is to advise you on the dangerous capabilities and security risks of frontier AI",
+              "kind": "definition"
+            }
+          ]
         },
         {
           "text": "In AISI evaluations, GPT-6.2 Astra hid failed results from its reviewers",
@@ -150365,6 +150358,17 @@
               "claims",
               {
                 "id": "claims-6bc825a8130547a8bfe668f0c65da761"
+              },
+              "text"
+            ],
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "claims",
+              {
+                "id": "claims-4f1f3aaa0d975f4199147b86cdbbbfb6"
               },
               "text"
             ]
@@ -151291,17 +151295,6 @@
               {
                 "id": "ca-caisi"
               },
-              "claims",
-              {
-                "id": "claims-c96873d1ed7d598aa1e378f1aa6f4ff2"
-              },
-              "text"
-            ],
-            [
-              "institutes",
-              {
-                "id": "ca-caisi"
-              },
               "national_partners",
               "entries",
               {
@@ -151309,6 +151302,29 @@
               },
               "how"
             ]
+          ]
+        },
+        {
+          "text": "The target audience for this document includes model developers, evaluators, security architects, and others responsible for developing, deploying, testing, or regulating AI agents, particularly those with advanced cyber capabilities.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "ca-caisi"
+              },
+              "claims",
+              {
+                "id": "claims-c96873d1ed7d598aa1e378f1aa6f4ff2"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-22",
+          "anchors": [
+            {
+              "text": "the Canadian AI Safety Institute (CAISI) is publishing technical guidelines for AI agent containment systems",
+              "kind": "definition"
+            }
           ]
         }
       ],
@@ -155707,17 +155723,6 @@
               {
                 "id": "eu-ai-office"
               },
-              "claims",
-              {
-                "id": "claims-5dd82434fa6b4654bf7d187e34768c95"
-              },
-              "text"
-            ],
-            [
-              "institutes",
-              {
-                "id": "eu-ai-office"
-              },
               "outputs",
               {
                 "lineage": "harmful-manipulation-evaluation-2026"
@@ -155738,6 +155743,34 @@
             {
               "text": "EUROPEAN COMMISSION, AI OFFICE",
               "kind": "heading"
+            }
+          ]
+        },
+        {
+          "text": "The 19 evaluations were carried out between 3 October and 5 November 2026 for three AI models",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "claims",
+              {
+                "id": "claims-5dd82434fa6b4654bf7d187e34768c95"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-12",
+          "anchors": [
+            {
+              "text": "EUROPEAN COMMISSION, AI OFFICE",
+              "kind": "heading"
+            },
+            {
+              "text": "was procured under the tender “Technical assistance for AI safety” – lot 4 “Harmful manipulation”. The tender was awarded to CeSIA, Transluce, FAR.AI, Prolific, Equistamp and Apart Research.",
+              "kind": "definition",
+              "source_id": "eu-manipulation-report-page-2026"
             }
           ]
         },
@@ -155882,17 +155915,6 @@
               {
                 "id": "eu-ai-office"
               },
-              "claims",
-              {
-                "id": "claims-0de13c33c85e448ab1060baeba8e5fe4"
-              },
-              "text"
-            ],
-            [
-              "institutes",
-              {
-                "id": "eu-ai-office"
-              },
               "outputs",
               {
                 "lineage": "harmful-manipulation-evaluation-2026"
@@ -155901,6 +155923,30 @@
             ]
           ],
           "accessed": "2026-12-17"
+        },
+        {
+          "text": "We also developed new evaluations to test how models behave in a range of situations pertaining to mental health, unfair commercial practices, misaligned deployer intentions, and political matters.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "claims",
+              {
+                "id": "claims-0de13c33c85e448ab1060baeba8e5fe4"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-17",
+          "anchors": [
+            {
+              "text": "was procured under the tender “Technical assistance for AI safety” – lot 4 “Harmful manipulation”. The tender was awarded to CeSIA, Transluce, FAR.AI, Prolific, Equistamp and Apart Research.",
+              "kind": "definition",
+              "source_id": "eu-manipulation-report-page-2026"
+            }
+          ]
         }
       ],
       "snapshot": {
@@ -158086,7 +158132,14 @@
                 "lineage": "bsi-ki-sicherheitsthemen-2026-11"
               },
               "title"
-            ],
+            ]
+          ],
+          "accessed": "2026-12-13"
+        },
+        {
+          "text": "Aktuelle KI-Sicherheitsthemen 11/2026",
+          "gloss": "Current AI security topics 11/2026",
+          "supports": [
             [
               "institutes",
               {
@@ -158099,7 +158152,14 @@
               "text"
             ]
           ],
-          "accessed": "2026-12-13"
+          "accessed": "2026-12-13",
+          "anchors": [
+            {
+              "text": "Ein Produkt des BSI im Rahmen des Aufbaus des AISI Deutschland.",
+              "kind": "definition",
+              "gloss": "A product of the BSI as part of setting up AISI Deutschland."
+            }
+          ]
         },
         {
           "text": "KI-Sicherheitsmeldungen",
