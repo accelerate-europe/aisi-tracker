@@ -186,7 +186,7 @@ def test_the_status_line_is_worked_from_the_claims():
     assert expected_evidence_status({"value": "mandate", "claim_ids": ["text"]}, quotes) == "Assigned 2 Nov 2023"  # one entry: its date
     assert expected_evidence_status({"value": "activity", "claim_ids": ["work"], "since": None}, quotes) == "Active since 9 Feb 2024"
     assert expected_evidence_status({"value": "activity", "claim_ids": ["work", "text"], "since": None}, quotes) == "Active assigned 2 Nov 2023"
-    assert expected_evidence_status({"value": "not_found", "claim_ids": []}, quotes) == "No role found"
+    assert expected_evidence_status({"value": "not_found", "claim_ids": []}, quotes) == "Not found"
 
 
 def evidence_page(status, word="Active", cell="Active"):

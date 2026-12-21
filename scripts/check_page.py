@@ -16290,7 +16290,7 @@ def expected_evidence_status(row: dict, quotes: dict) -> str:
     word, then "since" the earliest dated live work and "assigned" the earliest dated assigning text, each as its source dates
     it; with one entry, that entry's date (item 36)."""
     if row["value"] not in EV_WORDS:
-        return {"not_found": "No role found", "not_coded": "\u2013 Not yet coded"}[row["value"]]  # a dash where the mark would be
+        return {"not_found": "Not found", "not_coded": "\u2013 Not yet coded"}[row["value"]]  # a dash where the mark would be
     word = EV_WORDS[row["value"]]
     claims = {cid: quotes[cid]["claim"] for cid in row["claim_ids"]}
     day = {cid: quotes[cid]["source"].get("published") for cid in row["claim_ids"]}
@@ -16459,14 +16459,17 @@ def evidence_fold_faults(soup) -> list[str]:
 
 def framework_order_faults(soup, record: dict, institute: dict | None) -> list[str]:
     """State pages (owner, 18 Dec 2026): EU framework gives the institute's relations first, then every recorded AI Act authority, three
-    in view and the rest folded where at least two remain; EU status is a row only where it is the only one."""
+    in view and the rest folded where at least two remain; EU status is a row only where nothing else is there. Who covers the functions the institute has no entry for
+    stands between the two (owner, 21 Dec 2026)."""
     section = soup.select_one("main #framework")
     if section is None:
         return []
     rows = {row["data-row"]: row for row in section.select(".row[data-row]")}
+    table, authorities = section.select_one(".state-functions"), rows.get("AI Act authorities")
     if list(rows) == ["EU status"]:
-        return []
-    faults = [] if list(rows) == [label for label in FRAMEWORK_ORDER if label in rows] else [f"EU framework's rows read {list(rows)}, not in the order {FRAMEWORK_ORDER}"]
+        return ["EU framework has an EU status row beside its coverage table"] if table else []
+    placed = not table or all((row in table.find_all_next()) == (row is authorities) for row in rows.values())
+    faults = ([] if placed else ["EU framework's coverage table is not between the institute's relations and the authorities"]) + [] if list(rows) == [label for label in FRAMEWORK_ORDER if label in rows] else [f"EU framework's rows read {list(rows)}, not in the order {FRAMEWORK_ORDER}"]
     for label, field in (("Role under the AI Act", "ai_act_role"), ("Link to AI Act authorities", "eu_position")):
         if (label in rows) != bool((institute or {}).get(field)):
             faults.append(f"EU framework's row {label!r} does not follow the record's {field}")
@@ -16512,6 +16515,8 @@ def coverage_scope_faults(soup, record: dict) -> list[str]:
     faults = []
     for row in soup.select("main .fn-fold-table > .fn-fold[data-code]"):
         word = row.select_one(':scope > .fn-fold-line > .fn-fold-cell[data-col="other"] > .fn-fold-word')
+        if row.select_one(':scope > .fn-fold-line > [data-col="institute"]'):
+            continue  # an institute's own table has no such column (function_place_faults)
         said = " ".join(word.get_text().split()) if word else None
         code = row["data-code"]
         if (said == UNSEARCHED_WORD) == (code in searched) or (said or "").casefold() == "not yet coded":
@@ -16558,58 +16563,48 @@ def coverage_lead_faults(soup, record: dict, vocab: dict) -> list[str]:
     return faults
 
 
-def gap_partition_faults(soup, record: dict, vocab: dict) -> list[str]:
-    """State pages (owner, 18 Dec 2026): the lead lines put every function without a role of the institute (of a national body, on a page
-    without one) in exactly one line, by the words the table's own cells show: another national body's role, else the EU AI Office's,
-    else none found, else not searched or not yet coded. Each line's count and labels are its functions'. The table's word for a body with
-    both a text and reported work is Active, so whether a text assigns the function is read from the record's cell."""
-    given = {cell["code"] for cell in (record.get("function_coverage") or {}).get("cells", []) if any(body["basis"] != "activity" for body in cell["bodies"])}
-    table, lines, want = soup.select("main .fn-fold-table > .fn-fold[data-code]"), soup.select("main .fn-gaps"), defaultdict(list)
-    if not table:
+def function_place_faults(soup, record: dict, institute: dict | None) -> list[str]:
+    """State pages (owner, 21 Dec 2026): an institute's Functions has a row for each function assigned to it or reported, and no other;
+    an EU member's EU framework has one for each function it has no entry for, and no other page has that table."""
+    if not institute or not institute.get("functions"):
         return []
-    drawn = {cell["data-col"] for row in table for cell in row.select(":scope > .fn-fold-line > .fn-fold-cell[data-col]")}
-    office_codes = set()
+    values = {row["code"]: row["value"] in EV_WORDS for row in institute["functions"]}
+    want = {"does": sorted(code for code, held in values.items() if held), "framework": sorted(code for code, held in values.items() if not held) if record.get("eu_member") else []}
+    got = {name: sorted(row["data-code"] for row in soup.select(f"main #{name} .fn-fold-table > .fn-fold[data-code]")) for name in want}
+    return [f"#{name} has the functions {got[name]}, the record gives it {want[name]}" for name in want if got[name] != want[name]]
+
+
+def gap_partition_faults(soup, vocab: dict) -> list[str]:
+    """State pages (owner, 18 Dec 2026): on a page without an institute the lead lines put every function no national body is named for in
+    exactly one line, by the words the table's own cells show: the EU AI Office's role, else none found, else not yet coded. Each line's
+    count and labels are its functions'. An institute's page has no such lines (owner, 21 Dec 2026)."""
+    table, lines, want = soup.select("main #coverage .fn-fold-table > .fn-fold[data-code]"), soup.select("main .fn-gaps"), defaultdict(list)
+    if not table:
+        return ["function lead lines on a page without a coverage section"] if lines else []
+    office_codes, office_drawn, covered = set(), False, []
     for row in table:
         words = {cell["data-col"]: " ".join(cell.select_one(".fn-fold-word").get_text().split()).casefold() for cell in row.select(":scope > .fn-fold-line > .fn-fold-cell[data-col]")}
-        own, other, office = words.get("institute"), words.get("other"), words.get("office")
+        other, office = words.get("other"), words.get("office")
+        office_drawn = office_drawn or office is not None
         if office in ("active", "assigned"):
             office_codes.add(row["data-code"])
-        if own == "not yet coded":
-            want["own-uncoded"].append(row["data-code"])
-        if own not in (None, "no role found") or own is None and (other != "no body named" or office is None):
-            continue
-        kind = ("assigned" if other in ("assigned", "active") and row["data-code"] in given else "active" if other in ("assigned", "active") else "office" if office in ("active", "assigned")
-                else "uncoded" if office == "not yet coded" else "unsearched" if other == "not searched" else "none")
-        want[kind].append(row["data-code"])
+        if other != "no body named":
+            covered.append(row["data-code"])
+        elif office is not None:
+            want["office" if office in ("active", "assigned") else "uncoded" if office == "not yet coded" else "none"].append(row["data-code"])
     faults = []
     got = [(line.get("data-lead"), (line.get("data-codes") or "").split()) for line in lines]
-    order = ["assigned", "active", "office", "none", "unsearched", "uncoded", "own-uncoded"]
-    if got != [(kind, want[kind]) for kind in order if want[kind]]:
+    if got != [(kind, want[kind]) for kind in ("office", "none", "uncoded") if want[kind]]:
         faults.append(f"the function lead lines give {got}, the table's cells {dict(want)}")
     for line, (kind, codes) in zip(lines, got):
-        text = " ".join(line.get_text(" ").split())
-        lead, labels = text.split(": ", 1)
-        counted = re.search(r"(?:In(?: all| the other)? |in )(\d+|both|one)(?: of them| more| functions?)?(?:,|$)", lead)
-        number = {"both": 2, "one": 1}.get(counted[1]) or int(counted[1]) if counted and not lead.endswith("functions") else len(codes) if "There," in lead else None
-        if lead.endswith("functions"):  # one line for all: its opening count is its own
-            number = int(re.search(r" in (\d+) of these ", lead)[1])
+        lead, labels = " ".join(line.get_text(" ").split()).split(": ", 1)
+        counted = re.search(r"In(?: all| the other)? (\d+|both|one)(?: of them| more)?,", lead)
+        number = {"both": 2, "one": 1}.get(counted[1]) or int(counted[1]) if counted else len(codes) if "There," in lead else None
         if number != len(codes):
             faults.append(f"the {kind} line counts {number}, it holds {len(codes)}: {lead!r}")
-        missing = [code for code in codes if vocab.get(code, {}).get("label", code) not in labels]
-        if missing:
+        if missing := [code for code in codes if vocab.get(code, {}).get("label", code) not in labels]:
             faults.append(f"the {kind} line does not name {missing}")
-        if kind in ("assigned", "active") and "office" in drawn:
-            too = sum(code in office_codes for code in codes)
-            said = re.search(r"\(the EU AI Office has a role (?:in (\d+|both|all \d+) of these|there) too\)", lead)
-            held = 0 if not said else len(codes) if not (said[1] or "").isdigit() else int(said[1])
-            if held != too:
-                faults.append(f"the {kind} line says the EU AI Office covers {held} of its functions too, the table {too}")
-    if opener := next((m for line in lines if (m := re.search(r"No role found for .+? in (\d+) of these (\d+) functions", line.get_text()))), None):
-        total = sum(len(codes) for kind, codes in want.items() if kind != "own-uncoded")
-        if (int(opener[1]), int(opener[2])) != (total, len(table)):
-            faults.append(f"the opening count reads {opener[1]} of {opener[2]}, the table gives {total} of {len(table)}")
-    if (count := soup.select_one("main .coverage-count")) and "office" in drawn:
-        covered = [row["data-code"] for row in table if row["data-code"] not in {code for codes in want.values() for code in codes}]
+    if (count := soup.select_one("main .coverage-count")) and office_drawn:
         too = sum(code in office_codes for code in covered)
         said = re.search(r"The EU AI Office also has a role in (it|all \d+|\d+)", count.get_text())
         held = 0 if not said else int(said[1]) if said[1].isdigit() else len(covered)
@@ -16626,7 +16621,9 @@ def table_mark_faults(soup, cells: list[dict]) -> list[str]:
     drawn = {}
     for row in soup.select("main .fn-fold-table > .fn-fold[data-code]"):
         mark = row.select_one(':scope > .fn-fold-line > .fn-fold-cell[data-col="other"] > .fn-mark')
-        if row["data-code"] in want_mark:
+        if row.select_one(':scope > .fn-fold-line > [data-col="institute"]'):
+            want_mark.pop(row["data-code"], None)  # the institute's own function: its page draws no cell for it (function_place_faults)
+        elif row["data-code"] in want_mark:
             drawn[row["data-code"]] = next((c[3:] for c in (mark.get("class", []) if mark else []) if c.startswith("fn-") and c not in ("fn-mark", "fn-pip")), None)
     if drawn != want_mark:
         faults.append(f"coverage table marks {drawn} differ from the cells {want_mark}")
@@ -16732,8 +16729,7 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
 
         for fault in link_style_faults(soup):
             problem(fault)
-        # The Functions table (owner, 16 and 17 Dec 2026, item 37): the institute's column head names it with its derived status, the
-        # gap sentences use the plain name; every row has one cell per head, each naming its column for screen readers, and a
+        # The Functions table (owner, 16 and 17 Dec 2026, item 37): the institute's column head names it with its derived status; every row has one cell per head, each naming its column for screen readers, and a
         # row's line holds nothing interactive.
         institute = next((i for i in data.get("institutes", []) if i["id"] == record.get("institute_id")), None)
         if institute:
@@ -16744,9 +16740,6 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
             for head in heads:
                 if " ".join(head.get_text().split()) != short + head_status(institute):
                     problem(f"Functions head {' '.join(head.get_text().split())!r} is not {short + head_status(institute)!r}")
-            for gap in soup.select(".fn-gaps"):
-                if (said := " ".join(gap.get_text().split())) and head_status(institute) and short + head_status(institute) in said:
-                    problem(f"gap sentence names the institute with its status: {said[:80]!r}")
         for table in soup.select(".fn-fold-table"):
             names = [" ".join(h.get_text().split()) for h in table.select(":scope > .fn-fold-head > .fn-fold-colhead")]
             names = [re.sub(r" \((?:planned|proposed|exploring)\)$", "", n) for n in names]
@@ -16760,7 +16753,7 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         for fault in parliament_step_faults(soup, data):
             problem(fault)
         for fault in (functions_vocabulary_faults(soup, record, data) + coverage_scope_faults(soup, record) + outputs_label_faults(soup)
-                      + evidence_fold_faults(soup) + gap_partition_faults(soup, record, data.get("dataset", {}).get("vocabularies", {}).get("function", {}))
+                      + evidence_fold_faults(soup) + function_place_faults(soup, record, institute) + gap_partition_faults(soup, data.get("dataset", {}).get("vocabularies", {}).get("function", {}))
                       + coverage_lead_faults(soup, record, data.get("dataset", {}).get("vocabularies", {}).get("function", {}))
                       + finding_section_repeats(soup)
                       + evidence_status_faults(soup, institute, function_quotes(data) if institute else {})):

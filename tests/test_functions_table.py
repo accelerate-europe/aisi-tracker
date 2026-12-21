@@ -410,7 +410,7 @@ def test_evidence_renderer_status_lines_and_entries():
     import subprocess
 
     source = (Path(__file__).resolve().parents[1] / 'site/index.html').read_text()
-    renderer = source[source.index('  // One evidence renderer (owner, 17 Dec 2026'):source.index("  // A state's Functions (owner, 16 and 17 Dec")]
+    renderer = source[source.index('  // One evidence renderer (owner, 17 Dec 2026'):source.index("  // The functions fold table (owner, 16, 17")]
     renderer += source[source.index('  // A date once (owner, 16 Dec 2026, item 36'):source.index('  function fnEntry(')]
     renderer += source[source.index('  // A short view (a hover card'):source.index("  // A state page's card reads the row's own opened evidence")]
     renderer += source[source.index('  var FN_KIND'):source.index('  // Testing and access, one home')]
@@ -430,7 +430,7 @@ function el(tag,cls='',text='') {
 }
 function walk(node){return node.children.flatMap(n=>[n,...walk(n)]);}
 const document={createTextNode:t=>el('#text','',t),createDocumentFragment:()=>el('#fragment')};
-const sepGap=()=>el('span','sep-gap',' '), STATE_WORDS={read:'Checked: '}, EU_ROLE={both:'Active',activity:'Active',mandate:'Assigned',not_found:'No role found',not_coded:'Not yet coded'};
+const sepGap=()=>el('span','sep-gap',' '), STATE_WORDS={read:'Checked: '}, EU_ROLE={both:'Active',activity:'Active',mandate:'Assigned',not_found:'Not found',not_coded:'Not yet coded'};
 const fnCoded=value=>['mandate','activity','both'].includes(value), fnMark=value=>el('span','fn-mark fn-pip fn-'+value);
 const fnEntry=(id,cite,preview,undated)=>el('div','entry','['+id+']'), FOLD_MIN=2, foldOpen=(total,open)=>total-open>=FOLD_MIN?open:total;
 const CLAIM_INDEX={a:{claim:{basis:'activity'},excerpts:[{source:{published:'2024-11-20'}}]},m:{claim:{basis:'mandate'},excerpts:[{source:{}}]},
@@ -447,7 +447,7 @@ for(const [row,status] of [
   [{value:'both',claim_ids:['m2','m3','a'],since:'2024-11-20',assigned:'2022-06-15'},'Active since 20 Nov 2024 assigned 15 Jun 2022'],
   [{value:'both',claim_ids:['m2','a'],since:null,assigned:'2022-06-15'},'Active assigned 15 Jun 2022'],
   [{value:'both',claim_ids:['m2','expired'],assigned:'2022-06-15'},'Active 15 Jun 2022'],
-  [{value:'not_found',claim_ids:[]},'No role found']
+  [{value:'not_found',claim_ids:[]},'Not found']
 ]) {
   assert.equal(said(evStatus(row)),status);
   const lines=evEntries(row,null).filter(l=>l.node.className.includes('ev-entry')).map(l=>l.node);
@@ -492,7 +492,7 @@ def test_only_the_renderer_makes_evidence_markup():
     import re
 
     source = (Path(__file__).resolve().parents[1] / "site/index.html").read_text()
-    renderer = (source.index("  // One evidence renderer (owner, 17 Dec 2026"), source.index("  // A state's Functions (owner, 16 and 17 Dec"))
+    renderer = (source.index("  // One evidence renderer (owner, 17 Dec 2026"), source.index("  // The functions fold table (owner, 16, 17"))
     card = (source.index("  function stateCellCard("), source.index("  function bindArrow("))
     evidence = {"ev-status", "ev-word", "ev-actor", "ev-head", "ev-line", "ev-entry", "fn-claim", "fn-kind", "fn-earlier"}  # not the layout boxes (ev-tray, ev-lines)
     made = [(m.start(), set(" ".join(re.findall(r'"([^"]*)"', m.group(2))).split() if m.group(2) else m.group(1).split()) & evidence)
