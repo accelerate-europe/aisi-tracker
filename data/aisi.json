@@ -12306,7 +12306,8 @@
         "fix-output-us-aisi-vision-release-2024",
         "jp-joint-2025",
         "us-commerce-2023",
-        "us-commerce-2024-02"
+        "us-commerce-2024-02",
+        "us-eo-14409"
       ],
       "region": {
         "id": "019",
@@ -12405,7 +12406,25 @@
         "un-m49",
         "wikidata-jurisdiction-identifiers"
       ],
-      "notes": "The status date is that of the first official confirmation found that the institute had been established, published on 7 February 2024; no exact founding date was found. The Commerce Department announced on 1 November 2023 that it would establish the institute; that announcement counts as a commitment, not as the founding."
+      "notes": "The status date is that of the first official confirmation found that the institute had been established, published on 7 February 2024; no exact founding date was found. The Commerce Department announced on 1 November 2023 that it would establish the institute; that announcement counts as a commitment, not as the founding.",
+      "national_framework": [
+        {
+          "id": "national_framework-3ae7e493a9555a4ea74ef097fa1da73f",
+          "date": "2025-06-03",
+          "text": "The Center for AI Standards and Innovation (CAISI), as the institute was then named, is to set up voluntary agreements with private-sector AI developers and evaluators. It is also to lead unclassified evaluations of AI capabilities that may pose risks to national security.",
+          "source_ids": [
+            "us-commerce-2025"
+          ]
+        },
+        {
+          "id": "national_framework-e88d284b42ee5d7898da239c218f8af4",
+          "date": "2026-06-02",
+          "text": "Section 3 of Executive Order 14409 orders the design of a voluntary framework with AI developers. That section does not authorise mandatory government licensing of new AI models.",
+          "source_ids": [
+            "us-eo-14409"
+          ]
+        }
+      ]
     },
     {
       "id": "CA",
@@ -40293,7 +40312,7 @@
             "named_as": "AI Office"
           }
         ],
-        "notes": "Testing reported, 2025-07-17: the AI Office ran the agentic evaluations for the cybersecurity strand of the network's joint testing. External evaluation support was procured under EC-CNECT/2025/OP/0032: lots 1 to 5 (CBRN, cyber offence, loss of control, harmful manipulation and sociotechnical risks) include ad hoc evaluations of general-purpose AI models chosen by the AI Office, and lot 6 builds an agentic evaluation interface for it. The award notice (OJ S 249/2025, 26 December 2025) lists the contractors by lot: lot 1 FAR AI, SecureBio and SaferAI; lot 2 Capgemini Consulting, Wavestone and the Laboratoire national de métrologie et d'essais; lot 3 EquiStamp, Model Evaluation and Threat Research and Epoch Artificial Intelligence; lot 4 EquiStamp, Clarity AI Research and the Centre pour la Sécurité de l'IA; lot 5 Technopolis Consulting Group Belgium, WIK-Consult and TNO; lot 6 the French ministry responsible for the budget and the Laboratoire national de métrologie et d'essais. Testing reported, 2026-12-09: a report procured under lot 4 of that tender (harmful manipulation) and published by the Commission gives the results of 19 evaluations of three AI models, carried out between 3 October and 5 November 2026; the Commission's page on it says the tender was awarded to CeSIA, Transluce, FAR.AI, Prolific, EquiStamp and Apart Research, a different list from the award notice's for lot 4. The report says the models were tested via their public first-party API endpoints.",
+        "notes": "Testing reported, 2025-07-17: the AI Office ran the agentic evaluations for the cybersecurity strand of the network's joint testing. External evaluation support was procured under EC-CNECT/2025/OP/0032: lots 1 to 5 (CBRN, cyber offence, loss of control, harmful manipulation and sociotechnical risks) include ad hoc evaluations of general-purpose AI models chosen by the AI Office, and lot 6 builds an agentic evaluation interface for it. The award notice (OJ S 249/2025, 26 December 2025) lists the contractors by lot: lot 1 FAR AI, SecureBio and SaferAI; lot 2 Capgemini Consulting, Wavestone and the Laboratoire national de métrologie et d'essais; lot 3 EquiStamp, Model Evaluation and Threat Research and Epoch Artificial Intelligence; lot 4 EquiStamp, Clarity AI Research and the Centre pour la Sécurité de l'IA; lot 5 Technopolis Consulting Group Belgium, WIK-Consult and TNO; lot 6 the French ministry responsible for the budget and the Laboratoire national de métrologie et d'essais. The award notice estimates the tender's value at EUR 9.33 million excluding VAT and gives EUR 7.37 million as the value of all contracts awarded. Testing reported, 2026-12-09: a report procured under lot 4 of that tender (harmful manipulation) and published by the Commission gives the results of 19 evaluations of three AI models, carried out between 3 October and 5 November 2026; the Commission's page on it says the tender was awarded to CeSIA, Transluce, FAR.AI, Prolific, EquiStamp and Apart Research, a different list from the award notice's for lot 4. The report says the models were tested via their public first-party API endpoints.",
         "source_ids": [
           "eu-joint-testing-2025",
           "eu-ted-864574-2025",
@@ -40313,11 +40332,12 @@
             "eu-ir-2026-1755"
           ]
         },
-        "notes": "Commission Implementing Regulation (EU) 2026/1755 sets the arrangements: the access 'shall be appropriate to the objectives of the evaluation' and may include access through APIs, internal access, source code and model weights. The network joint testing used open-weight models. Signing the general-purpose AI Code of Practice is not counted as an access agreement. The tender specifications make the contractor responsible for 'the API costs associated with the GPAI model' and say 'Where not feasible, the AI Office shall aim to provide the required access.'",
+        "notes": "Article 92 has applied since 2 August 2026, the AI Act's general date of application (Article 113). Commission Implementing Regulation (EU) 2026/1755 sets the arrangements: the access 'shall be appropriate to the objectives of the evaluation' and may include access through APIs, internal access, source code and model weights. The network joint testing used open-weight models. Signing the general-purpose AI Code of Practice is not counted as an access agreement. The tender specifications make the contractor responsible for 'the API costs associated with the GPAI model' and say 'Where not feasible, the AI Office shall aim to provide the required access.'",
         "source_ids": [
           "eu-ir-2026-1755",
           "eu-tender-op-0032-specifications",
-          "catalogue-agentic-report"
+          "catalogue-agentic-report",
+          "r5-eu-ai-act-article74"
         ],
         "searches": [
           {
@@ -40439,6 +40459,16 @@
           "text": "It is tasked with supporting the implementation of the rules on prohibited AI practices and high-risk AI systems, in coordination with sectoral bodies.",
           "source_ids": [
             "eu-decision-oj"
+          ]
+        },
+        {
+          "id": "claims-04406aa8f6465c7987c02867cc1c8f81",
+          "kind": "function",
+          "code": "regulatory_support",
+          "basis": "mandate",
+          "text": "The AI Office must give an authority that has applied to it, without delay and within 30 days, any information the AI Office considers relevant to establishing whether a high-risk AI system is non-compliant.",
+          "source_ids": [
+            "r5-eu-ai-act-article74"
           ]
         },
         {
@@ -53398,6 +53428,17 @@
                 "id": "us-2026-10-03-named"
               },
               "description"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-3ae7e493a9555a4ea74ef097fa1da73f"
+              },
+              "text"
             ]
           ],
           "url": "https://content.govdelivery.com/accounts/USDOC/bulletins/3e381fb",
@@ -53414,6 +53455,17 @@
               "claims",
               {
                 "id": "claims-67d4293b84eb4d20b41b2778a150ac38"
+              },
+              "text"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-3ae7e493a9555a4ea74ef097fa1da73f"
               },
               "text"
             ]
@@ -53467,6 +53519,24 @@
             ]
           ],
           "accessed": "2026-10-17",
+          "url": "https://content.govdelivery.com/accounts/USDOC/bulletins/3e381fb"
+        },
+        {
+          "text": "Tuesday, June 3, 2025",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-3ae7e493a9555a4ea74ef097fa1da73f"
+              },
+              "date"
+            ]
+          ],
+          "accessed": "2026-12-21",
           "url": "https://content.govdelivery.com/accounts/USDOC/bulletins/3e381fb"
         }
       ],
@@ -114737,6 +114807,65 @@
               "kind": "heading"
             }
           ]
+        },
+        {
+          "text": "It shall apply from 2 August 2026.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "model_access",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "Chapter III Section 4, Chapter V, Chapter VII and Chapter XII and Article 78 shall apply from 2 August 2025, with the exception of Article 101",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "model_access",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "The AI Office, after consulting the Board, may conduct evaluations of the general-purpose AI model",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "model_access",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "the AI Office shall supply to the applicant authority without delay, and in any event within 30 days, any information that the AI Office considers to be relevant in order to establish whether a high-risk AI system is non-compliant.",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "claims",
+              {
+                "id": "claims-04406aa8f6465c7987c02867cc1c8f81"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-21"
         }
       ],
       "legal_text": true,
@@ -128155,6 +128284,34 @@
             ]
           ],
           "accessed": "2026-10-21"
+        },
+        {
+          "text": "Estimated value excluding VAT: 9 330 000,00 EUR",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "testing_capacity",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "Value of all contracts awarded in this notice: 7 373 017,50 EUR",
+          "supports": [
+            [
+              "institutes",
+              {
+                "id": "eu-ai-office"
+              },
+              "testing_capacity",
+              "notes"
+            ]
+          ],
+          "accessed": "2026-12-21"
         }
       ],
       "snapshot": {
@@ -163183,6 +163340,105 @@
         "text_sha256": "1a1daa9addfa38a88d30977aa977b166a73055b5b6d6f664d75fa2be9b083b91",
         "text_scheme": 1
       }
+    },
+    {
+      "id": "us-eo-14409",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-06-05/html/2026-11415.htm",
+      "title": "Executive Order 14409: Promoting Advanced Artificial Intelligence Innovation and Security",
+      "publisher": "Federal Register",
+      "type": "primary",
+      "published": "2026-06-05",
+      "accessed": "2026-12-21",
+      "legal_text": true,
+      "language": "en",
+      "origin": "US",
+      "snapshot": {
+        "retrieved": "2026-12-21T18:19:42Z",
+        "sha256": "6ad66b8e9936e8a3fc1b8c2044f86264f0f590aa015f6bb74708e43cfbadc2e6",
+        "text_sha256": "ff7afbc288271f1294dea5afae713b99ae9f3cc8ffae2f0186c251551fd457ee",
+        "text_scheme": 1
+      },
+      "excerpts": [
+        {
+          "text": "Executive Order 14409 of June 2, 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-e88d284b42ee5d7898da239c218f8af4"
+              },
+              "date"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-e88d284b42ee5d7898da239c218f8af4"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "Sec. 3. Secure Frontier Model Deployment.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-e88d284b42ee5d7898da239c218f8af4"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "design a voluntary framework with AI developers through which developers would be able to:",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-e88d284b42ee5d7898da239c218f8af4"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "Nothing in this section shall be construed to authorize the creation of a mandatory governmental licensing, preclearance, or permitting requirement for the development, publication, release, or distribution of new AI models, including frontier models.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "US"
+              },
+              "national_framework",
+              {
+                "id": "national_framework-e88d284b42ee5d7898da239c218f8af4"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        }
+      ]
     }
   ],
   "changelog": [
