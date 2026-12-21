@@ -52,17 +52,16 @@ def test_compression_and_spoken_name(numbers, compressed, name):
     assert run(f"[compressCitations({json.dumps(numbers)}), citationName({json.dumps(numbers)})]") == [compressed, name]
 
 
-def test_group_keeps_card_order_roles_direct_links_and_single_source_tip_text():
+def test_group_keeps_card_order_direct_links_and_single_source_tip_text():
     result = run(r"""(() => {
       const S={a:{title:'Original <title>',title_en:'English title',publisher:'Publisher (P)',url:'https://example.org/a'},
         b:{title:'Second',publisher:'Publisher',url:'https://example.org/b',archive_url:'https://example.org/archive'},
         c:{title:'Third',publisher:'Third publisher',url:'https://example.org/c'}};
-      const order=['b','c'], roles={}, cite=citations(S,order,roles);
-      const group=cite(['a','b','a','absent'],'Budget'), single=cite(['b','b'],'Staff');
-      return {order,roles,group,single,empty:cite(['absent'])};
+      const order=['b','c'], cite=citations(S,order,true);
+      const group=cite(['a','b','a','absent']), single=cite(['b','b']);
+      return {order,group,single,empty:cite(['absent'])};
     })()""")
     assert result["order"] == ["b", "c", "a"]
-    assert result["roles"] == {"a": ["Budget"], "b": ["Budget", "Staff"]}
     group, fallback = result["group"]["children"]
     assert group == {"tag": "button", "className": "cite-group", "type": "button", "dataset": {"sourceIds": "b a"},
                      "attrs": {"aria-label": "Sources 1 and 3", "aria-expanded": "false", "aria-haspopup": "dialog"}, "children": [{"text": "1,3"}]}

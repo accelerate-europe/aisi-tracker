@@ -88,7 +88,7 @@
  * Missing: absence found by research is written out ("Not published" for unknown values, never zero; "None found yet"); absence by category (no institute yet) is structural: cards omit the row, the table shows a muted dash and hides a column that is inapplicable to every visible row. Not published carries no tooltip: Method defines it (Tooltip cues, owner, 4 Dec 2026). The world table explains its dash and Evaluation work in one legend line directly under it, not in column-header tips. None found yet, Not a member and a card's dash carry no tooltip either: Method's missing-values rule defines them (owner, 4 Dec 2026). None identified is a status: as a value it is a defined term like the other status words (Tooltip cues; owner, 14 Dec 2026). A complete list is no research gap, so the Network column says "Not a member" and sorts it after members (check_page check_absence_wording).
  * Scope: Testing and access and Set-up cover every institute whatever its status, without introductory sentences repeating that scope (owner, 19 Nov 2026). Funding and staff compares established institutes, with that scope stated once below the charts. Budget and Staff show on every institute's card, record and table row, Not published where nothing is found, and the table's dash means the state has no institute; Evaluation work stays with established institutes (check_page check_supporting_text, check_operating_output).
  * Figures: page currencies use PAGE_CURRENCY_SYMBOLS, attached without a space and prefixed where ambiguous; other currencies keep their ISO code and a space. Convert only at rendering, including authored prose and accessible text; quotations, excerpts and their glosses, and source titles keep their notation. Data, downloads and the full Method keep ISO codes (check_page check_page_currencies). a figure the record states shows at most three significant figures without a mark, figures we calculated (conversions, yearly averages, sums, ratios, typical ranges) two, and ~ marks only figures we calculated, except the typical ranges (rule currency-rounding), + lower bound, "up to" upper bound; a technical count is part of its total ("243 people, 109 of them in technical roles") or stands alone ("7 in technical roles"), and "of them" joins only figures of one record, whose date then shows once.
- * Values and qualifiers: no data code reaches the reader as it is; a code is shown only through a table of words (tests/test_render_only.py), and a status that rests on advice says so in a clause, naming who gave the advice where the record does ("Recommended by the government's AI Commission"; otherwise "On an advisory recommendation"; owner, 18 Dec 2026). A Budget value in a card, the map record or the table, labelled "Annual budget" (owner, 9 Dec 2026), carries at most two qualifiers, never the unit that label names or what ~ already says, first the no-rate note, a non-primary source type and proposed (a proposal is not a budget), chosen by one rule (display.py cell_qualifiers; owner, 9 Dec 2026); the opened funding record keeps them all. A one-off sum is never converted to a yearly figure, so it is never shown as that label's value: where it is a state's only Budget figure, the cell reads "No yearly figure", the label's yearly question answered, with the source's own term and fiscal year among the sum's qualifiers beneath where the source names them (display.py budget_lead; dataset.method one-off-amounts; owner, 13 Dec 2026), with the sum and at most two qualifiers on the muted line beneath, the fiscal year among them; the same rule names it in the Funding chart's Not compared line (display.py budget_not_compared; check_page check_budget_output). In cards, the table and opened funding records, a field's value leads on its own line and its qualifiers (date, scope, basis, confidence) sit in meta beneath it, in ink: in cards and the table the date is in brackets, '(Apr 2026)'; in opened funding records the qualifiers form one line without brackets, 'FY2024 supplementary · Apr 2026' (owner, 9 Dec 2026); the unit named by the label is not repeated, except the "people" a technical count refers back to. Funding chart figures instead carry their qualifications in an accessible tooltip, leaving each bar on one line (Funding charts; check_page check_funding_key).
+ * Values and qualifiers: no data code reaches the reader as it is; a code is shown only through a table of words (tests/test_render_only.py), and a status that rests on advice says so in a clause, naming who gave the advice where the record does ("Recommended by the government's AI Commission"; otherwise "On an advisory recommendation"; owner, 18 Dec 2026). A Budget value in a card, the map record or the table, labelled "Annual budget" (owner, 9 Dec 2026), carries at most two qualifiers, never the unit that label names or what ~ already says, first the no-rate note, a non-primary source type and proposed (a proposal is not a budget), chosen by one rule (display.py cell_qualifiers; owner, 9 Dec 2026); the opened funding record keeps them all. A one-off sum is never converted to a yearly figure, so it is never shown as that label's value: where it is a state's only Budget figure, the cell reads "No yearly figure", the label's yearly question answered, with the source's own term and fiscal year among the sum's qualifiers beneath where the source names them (display.py budget_lead; dataset.method one-off-amounts; owner, 13 Dec 2026), with the sum and at most two qualifiers on the muted line beneath, the fiscal year among them; the same rule names it in the Funding chart's Not compared line (display.py budget_not_compared; check_page check_budget_output). In cards, the table and opened funding records, a field's value leads and its qualifiers (date, scope, basis, confidence) follow in meta, in ink: short ones end the value's last line, longer ones sit beneath it (shareLine; owner, 16 and 21 Dec 2026); in cards and the table the date is in brackets, '(Apr 2026)'; in opened funding records the qualifiers form one line without brackets, 'FY2024 supplementary · Apr 2026' (owner, 9 Dec 2026); the unit named by the label is not repeated, except the "people" a technical count refers back to. Funding chart figures instead carry their qualifications in an accessible tooltip, leaving each bar on one line (Funding charts; check_page check_funding_key).
  * Intervals: cards only, and only an exact interval (equal bounds; a range from a month-only or year-only date stays in the downloads): an ink qualifier under Status ("Established 21 Feb 2024") giving the announcement or proposal date and the interval to it, the word naming the act's instrument ("Decided 24 Jan 2024, 28 days earlier" for a decision, "Announced 26 Oct 2023, 7 days earlier" for a speech, press release or strategy; display.STATUS_SINCE_WORD); the date alone when the interval is a range, nothing when the date is not exact), and one ink line after the Evaluation work kinds, counted from establishment to the earliest evaluation work of either kind ("First published evaluation work about 17 months after it was established."; owner, 14 Dec 2026); producer wording (display.intervals), the lead-in "First published evaluation work" added by the page, each with a tooltip saying it is not a measure of speed or quality.
  * Funding: Budget and Staff each have a head naming their units and their own zero-based scale, following Sticky reading heads. The adopted solid / announced hatched key belongs only to Budget; proposals never make a bar and period means are named in the figure's explanation and the records. Announced bars and key swatches use the same dominant full-ink stripes with narrow page-colour gaps, so they read as strongly as adopted solid ink in both themes and differ by pattern. The gaps stay visible at 1x and 2x pixel ratios, with an even repeat along long bars; forced colours keep system ink and page colours. Staff bars require a published total with a date; a range, technical-only count or target never becomes a total bar. Each bar is value divided by scale, with only a 2px floor for non-zero values and its caveat in How this is chosen, not in a tooltip (Tooltip cues; check_page check_funding_key); a genuine zero has zero width. A charted state budget keeps its per-resident figure, population year and caveat in the opened records. An opened detail follows Disclosure: its row is its head, and the institute's full name stands first in it, wrapping when needed. A chart's opened detail holds only the records behind that chart's figure (owner, 9 Dec 2026, "Focused per chart"): Budget's holds Own funding with components named, Proposals and separately labelled Related funding; Staff's holds every staff record and the staffing note; each canonical record appears once across the two, and a chart with no records for the state says Not published. Each ends with its own sources, the correction link and one line: the other chart's records ("Staff records" or "Budget records"), which open in their own chart, beneath the state's row or, for a state without a bar there, beneath the names line that names it, then "<State> card" (owner, 9 Dec 2026, "Sibling + card"; check_page check_funding_focus). The figure each chart compares is marked inside its own record, "In the chart:" behind a strong rule at its left, rather than repeated above the records; the mark adds only the compared figure (for Staff a published total, with the technical count when that record gives it) and leaves dates, grades and other records' counts to the records' own lines, and a state without a charted figure has no mark; the per-resident figure sits on its own line under the compared budget, since it describes only that figure. Each record's value has one qualifier line (period, commitment, coverage, date, confidence) ending in its citations; notes follow it. Full funding descriptions stay in Source statement disclosures, except a component's visible name and generated undisclosed-funding lines (display.generated_description); notes and confidence stay visible. Citations, row-local Sources, archives, re-read lines and correction link remain in the detail. The explanation and reference year follow all rows, then How this is chosen and the funding CSV foot row, including its staff.csv hint (check_page check_funding_bars, check_staff_figures, check_per_person, check_funding_key).
  * Funding names lines: start at the inset of the row names and keep a gap under the last row (owner, 9 Dec 2026); use the shared inline-links style so links keep their text hit boxes; wrapped and consecutive names lines keep the same normal meta leading (Rhythm; Funding charts; check_page check_funding_large_text).
@@ -309,9 +309,9 @@ a.ico::before { position: static; transform: none; min-height: 0; }
 .loading { color: var(--muted); }
 .small { font: var(--type-meta); color: var(--muted); }
 .budget-amount, .value-line, .qualifiers, .related-funding-item, .record-notes { display: block; }
-.qualified.one-line > .value-line { display: inline; } /* a short value and its short qualifiers share a line (qualified()) */
+.one-line > :is(.value-line, .budget-amount) { display: inline; } /* a value and its short qualifiers share a line (shareLine()) */
 .qualified.after-stop > .qualifiers > :first-child::first-letter { text-transform: uppercase; } /* after a value that ends on its full stop the qualifiers start a sentence; the text keeps the label's own case for copies and checks */
-.qualified.one-line > .qualifiers { display: inline-block; } /* one unit: on a narrow line it wraps whole under the value; each item in it is already unbreakable (separated()) */
+.one-line > .qualifiers { display: inline-block; } /* one unit: on a narrow line it wraps whole under the value; each item in it is already unbreakable (separated()) */
 .budget-sum .budget-amount { display: inline; } /* a one-off Budget (display.budget_lead): the sum leads the muted lines beneath (owner, 10 Dec 2026) */
 .budget-sum > .meta-item:has(+ .sep-gap) { display: block; } /* the sum and each qualifier take their own line, so no line of this narrow cell ends with a dot; the last keeps its citation beside it */
 .budget-sum > .sep-gap, .budget-sum > .meta-item:has(+ .sep-gap)::after { display: none; }
@@ -722,7 +722,6 @@ main section.first { display: flex; flex-direction: column; gap: var(--sp-5); bo
 .srcs { font: var(--type-meta); }
 .srcs ol { margin: var(--sp-2) 0 0; display: flex; flex-direction: column; gap: var(--sp-2); color: var(--muted); }
 .srcs li { overflow-wrap: anywhere; max-width: var(--text-width); } /* running text by place, not a class on every entry */
-.srcs .role { color: var(--muted); } /* plain muted: italic is for originals only (owner, 16 Dec 2026, items 25 and 28) */
 .srcs .reread { display: block; } /* principle: Re-read line */
 .claim + .claim { margin-top: var(--sp-2); }
 .claim > .claim-text { display: block; } /* the item form only; a mini card's summary keeps its own inline text */
@@ -2210,7 +2209,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     return fragment;
   }
   // One footer for full records and mini cards: the collapsed card shows only the source control; the record's check date and the correction link follow the list, where readers scrutinise evidence.
-  function sourceFooter(j, m, order, S, roles, how) {
+  function sourceFooter(j, m, order, S, how) {
     var foot = el("div", "foot"), count = el("span", "source-count", order.length + (order.length === 1 ? " source" : " sources") + " on this card"), after = [];
     if (!("claims" in j && how) && j.check.last_checked !== m.as_of) after.push(checkLine(el("span"), j));
     if (m.repository) after.push(correctionLink(j, m)); // last: its hit area (.correction) would stretch the pitch of a line wrapped after it
@@ -2218,7 +2217,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (tail) tail.appendChild(separated(after));
     if (order.length) {
       var det = el("details", "srcs"), summary = el("summary", "source-footer-line");
-      summary.appendChild(count); det.appendChild(summary); det.appendChild(sourceList(order, S, roles, true));
+      summary.appendChild(count); det.appendChild(summary); det.appendChild(sourceList(order, S, true));
       if (tail) det.appendChild(tail);
       foot.appendChild(det);
     } else {
@@ -2609,22 +2608,22 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     });
     return lines;
   }
-  function partnerLine(line, cite, label) {
+  function partnerLine(line, cite) {
     var li = el("li", "running-text");
     line.items.forEach(function (item, n) {
       if (n) li.appendChild(document.createTextNode(n === line.items.length - 1 ? " and " : " "));
       var pname = el("span", "pname", item.name);
       if (n < line.items.length - 2) pname.appendChild(document.createTextNode(",")); // the citation follows the comma, as it follows a full stop
-      pname.appendChild(cite(item.cited, label)); li.appendChild(pname);
+      pname.appendChild(cite(item.cited)); li.appendChild(pname);
     });
     if (line.how) { li.appendChild(document.createTextNode(" ")); li.appendChild(el("span", "phow", line.how.charAt(0).toLowerCase() + line.how.slice(1))); }
     return li;
   }
-  function partnersFold(p, cite, label, unfolded) {
+  function partnersFold(p, cite, unfolded) {
     if (p.state !== "stated" || !(p.fold_items || []).length) return null;
     var det = el(unfolded ? "div" : "details", unfolded ? "partner-how value-aside" : "more quiet partner-how value-aside"), ul = el("ul");
     if (!unfolded) det.appendChild(el("summary", null, foldLabel(p.fold_items, "partners")));
-    partnerLines(p).forEach(function (line) { ul.appendChild(partnerLine(line, cite, label)); }); // inside the Members fold the lines follow the member list
+    partnerLines(p).forEach(function (line) { ul.appendChild(partnerLine(line, cite)); }); // inside the Members fold the lines follow the member list
     det.appendChild(ul); return det;
   }
   // One label for the Members and Partners folds: what is inside (owner, 14 Dec 2026: a label that promises how they work together
@@ -2648,23 +2647,23 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         var said = !!entry.role || !grouped[item.id] && !item.how_generic;
         var role = entry.role || item.how;
         if (said) li.appendChild(el("span", "member-how", ": " + role.charAt(0).toLowerCase() + role.slice(1)));
-        li.appendChild(cite(fieldCitations(entry, said ? ["name", "what", entry.role ? "role" : "how"] : ["name", "what"]), "Members")); // one group ends the line
+        li.appendChild(cite(fieldCitations(entry, said ? ["name", "what", entry.role ? "role" : "how"] : ["name", "what"]), )); // one group ends the line
         lines.appendChild(li);
       });
-      partnerLines(p).filter(function (line) { return line.group; }).forEach(function (line) { var li = partnerLine(line, cite, "Members"); li.classList.add("member-how"); lines.appendChild(li); });
+      partnerLines(p).filter(function (line) { return line.group; }).forEach(function (line) { var li = partnerLine(line, cite); li.classList.add("member-how"); lines.appendChild(li); });
       return lines;
     }
     var box = el("div", "members value-aside"), names = el("span", "member-names");
     names.appendChild(memberLine(p, institute));
-    citeTarget(names).appendChild(cite(p.cited, "Members")); box.appendChild(names);
+    citeTarget(names).appendChild(cite(p.cited)); box.appendChild(names);
     var detail = el("details", "more quiet member-details value-aside"), list = el("ul", "member-list");
     detail.appendChild(el("summary", null, foldLabel(p.fold_items || p.items, "members")));
     (p.fold_items || p.items).forEach(function (item) {
       var entry = partnerEntry(institute, item);
-      var li = el("li", "running-text"); li.appendChild(namedText(item.text, item, entry)); li.appendChild(cite(fieldCitations(entry, ["name", "what"]), "Members")); list.appendChild(li);
+      var li = el("li", "running-text"); li.appendChild(namedText(item.text, item, entry)); li.appendChild(cite(fieldCitations(entry, ["name", "what"]))); list.appendChild(li);
     });
     detail.appendChild(list);
-    var how = partnersFold(p, cite, "Members", true); if (how) detail.appendChild(how);
+    var how = partnersFold(p, cite, true); if (how) detail.appendChild(how);
     box.appendChild(detail); return box;
   }
   function recordSources(record) { return record ? record.display.source_links : []; }
@@ -2680,13 +2679,13 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // Folds, part 1: a source list of more than three sits behind a counted fold, "N sources"; three or fewer stay open under "Sources".
   var SOURCES_OPEN = 3, FUND_DETAIL = { budget: "Budget records", staff: "Staff records" }, COMPARED_LABEL = STATE_PAGES ? "In the tracker's Funding chart:" : "In the chart:"; // a state's page has no chart of its own
   function sourcesBlock(order, S) {
-    if (order.length > SOURCES_OPEN) { var det = el("details", "srcs"), sum = el("summary", "source-footer-line"); sum.appendChild(el("span", "source-count", order.length + " sources")); det.appendChild(sum); det.appendChild(sourceList(order, S, null, true)); return det; }
-    var box = el("div", "srcs"); box.appendChild(el("h4", null, order.length === 1 ? "Source" : "Sources")); box.appendChild(sourceList(order, S, null, true)); return box;
+    if (order.length > SOURCES_OPEN) { var det = el("details", "srcs"), sum = el("summary", "source-footer-line"); sum.appendChild(el("span", "source-count", order.length + " sources")); det.appendChild(sum); det.appendChild(sourceList(order, S, true)); return det; }
+    var box = el("div", "srcs"); box.appendChild(el("h4", null, order.length === 1 ? "Source" : "Sources")); box.appendChild(sourceList(order, S, true)); return box;
   }
   // A grouped section's sources (Testing and access, Set-up): one counted, closed list under the groups.
   function groupSources(order, S) {
     var foot = el("div", "foot"), det = el("details", "srcs"), sum = el("summary", "source-footer-line");
-    sum.appendChild(el("span", "source-count", order.length + (order.length === 1 ? " source" : " sources"))); det.appendChild(sum); det.appendChild(sourceList(order, S, null, true)); foot.appendChild(det);
+    sum.appendChild(el("span", "source-count", order.length + (order.length === 1 ? " source" : " sources"))); det.appendChild(sum); det.appendChild(sourceList(order, S, true)); foot.appendChild(det);
     return foot;
   }
   // A source's re-read line, from its quotations' own states (principle: Re-read line). Confirmed and not yet re-attempted
@@ -2915,8 +2914,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (development) card.appendChild(claimBlock(development, cite, developmentSentence(development)));
   }
   function developmentSentence(c) { return "On " + fmtDate(c.date) + " " + c.act + ", which " + c.text.replace(/\.$/, "") + "."; } // summary pattern 3
-  // A source line: title, publisher, date, roles, archived copy; under it, when the source was last read.
-  function sourceList(order, S, roles, record) {
+  // A source line: title, publisher, date, archived copy; under it, when the source was last read.
+  function sourceList(order, S, record) {
     var ol = el("ol", "prose-panel quiet-links"), groups = {};
     var lines = order.map(function (id) {
       var src = S[id];
@@ -2941,7 +2940,6 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       else if (src.language && src.language !== "en") a.lang = src.language; // the page is lang="en"
       if (publisher) li.appendChild(document.createTextNode(", " + publisher));
       if (src.published) { li.appendChild(document.createTextNode(", ")); li.appendChild(dated(src.published)); }
-      if (roles && roles[id] && roles[id].length) li.appendChild(el("span", "role", ", supports " + roles[id].join(", ").toLowerCase()));
       if (line.mark) { li.appendChild(sepGap()); li.appendChild(trailingQualifier(line.mark, "source-mark")); }
       archiveCopy(li, src); var reread = rereadLine(src); if (reread) li.appendChild(reread); // principle: Re-read line
       if (li.childNodes.length === 1) li.classList.add("title-only");
@@ -2989,17 +2987,19 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   }
   // Staff counts arrive as text from the producer (three significant figures, qualifier included).
   function staffText(st) { return st.display.total != null ? st.display.total + (st.display.technical != null ? (Number(st.total) === 1 ? " person, " : " people, ") + st.display.technical + " of them in technical roles" : "") : st.display.technical != null ? st.display.technical + " in technical roles" : st.description || ""; } // the technical count as part of the total it belongs to, in the record's words; "people" names what "of them" counts
-  // Value first, then its qualifiers on one ink line; citations follow the qualifiers. A short value with a short qualifier
-  // shares one line, the qualifiers wrapping under it as one unit (owner, 16 Dec 2026, item 27); a status keeps its
-  // announcement beneath (stacked), as that is a second dated step, not a qualifier of the first.
-  var SHORT_VALUE = 40, SHORT_QUALIFIER = 30;
+  // Value first, then its qualifiers in ink; citations follow the qualifiers. Short qualifiers end the value's last line, whatever
+  // the value's length, and wrap under it as one unit where they do not fit (owner, 16 Dec 2026, item 27, and 21 Dec 2026); a status
+  // keeps its announcement beneath (stacked), as that is a second dated step, not a qualifier of the first. Every value with
+  // qualifiers of its own goes through shareLine, before its citations are added.
+  var SHORT_QUALIFIER = 30;
+  function shareLine(box, qualifiers) { if (qualifiers.textContent && qualifiers.textContent.length <= SHORT_QUALIFIER) box.classList.add("one-line"); }
   function qualified(value, qualifiers, stacked) {
     var box = el("span", "qualified"), line = el("span", "value-line");
     line.appendChild(typeof value === "string" ? document.createTextNode(prose(value)) : value); box.appendChild(line);
     qualifiers = qualifiers.filter(Boolean).map(pageCurrency);
     if (qualifiers.length) { box.appendChild(document.createTextNode(" ")); var q = el("span", "small qualifiers"); q.appendChild(separated(qualifiers)); box.appendChild(q); }
     if (qualifiers.length && /[.!?]$/.test(String((typeof value === "string" ? value : value.textContent) || "").trim())) box.classList.add("after-stop"); /* a value that is a whole sentence ends on its stop, so its qualifiers start a new one */
-    if (!stacked && qualifiers.length && line.textContent.length <= SHORT_VALUE && q.textContent.length <= SHORT_QUALIFIER) box.classList.add("one-line");
+    if (!stacked && qualifiers.length) shareLine(box, q);
     return box;
   }
   function activityRows(j, inst) {
@@ -3118,7 +3118,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var record = el("div", "funding-record"); record.dataset.record = "funding"; record.dataset.recordId = item.id;
     var native = el("p", "funding-native running-text"); native.appendChild(el("span", "budget-amount", pageCurrency(shownAmount(item, item.display.native_value)))); native.appendChild(document.createTextNode(" "));
     // Opened records (owner, 9 Dec 2026): the value, then one line of period, date and qualifiers with the citations at its end.
-    var parts = recordMetadata(item), qualifiers = el("span", "small budget-qualifiers qualifiers"); qualifiers.appendChild(separated(noRateNote(item.currency).concat(item.display.native_qualifiers.map(pageCurrency)).concat(parts.qualifiers))); qualifiers.appendChild(cite(withRateCitations(nativeFundingCitations(item), item, item.display.native_value).concat(fieldCitations(item, ["as_of", "confidence"])))); native.appendChild(qualifiers); record.appendChild(native);
+    var parts = recordMetadata(item), qualifiers = el("span", "small budget-qualifiers qualifiers"); qualifiers.appendChild(separated(noRateNote(item.currency).concat(item.display.native_qualifiers.map(pageCurrency)).concat(parts.qualifiers))); shareLine(native, qualifiers); qualifiers.appendChild(cite(withRateCitations(nativeFundingCitations(item), item, item.display.native_value).concat(fieldCitations(item, ["as_of", "confidence"])))); native.appendChild(qualifiers); record.appendChild(native);
     var description = publishedFunding(item);
     // On a state's page a related amount's or a component's sentence is its caption, shown beneath the figure without the amount it
     // opens with, so the amount reads once and the sentence's steps (such as a vote) sit beside the commitment label (owner, 15 Dec 2026).
@@ -3154,7 +3154,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       return box;
     }
     box.appendChild(amount);
-    if (qualifiers.length) { box.appendChild(document.createTextNode(" ")); var detail = el("span", "small budget-qualifiers qualifiers"); detail.appendChild(separated(qualifiers.map(pageCurrency))); box.appendChild(detail); }
+    if (qualifiers.length) { box.appendChild(document.createTextNode(" ")); var detail = el("span", "small budget-qualifiers qualifiers"); detail.appendChild(separated(qualifiers.map(pageCurrency))); shareLine(box, detail); box.appendChild(detail); }
     return box;
   }
   function relatedFunding(inst, cite) {
@@ -3169,7 +3169,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         if (word && new RegExp("^" + word + record.currency + " \\d", "i").test(stated)) stated = stated.slice(word.length);
         line.appendChild(el("span", "related-funding-eur", pageCurrency(statesNative ? eur.replace(/ \([^()]*\)$/, "") : eur))); if (stated) line.appendChild(document.createTextNode(": " + prose(stated))); } // the euro figure drops its bracket only when the source wording itself states the native amount (Korea's does not)
       else line.appendChild(document.createTextNode(prose(stated || record.display.value)));
-      line.appendChild(cite(withRateCitations(publishedCitations(record), record, record.display.value), "Related funding")); box.appendChild(line);
+      line.appendChild(cite(withRateCitations(publishedCitations(record), record, record.display.value))); box.appendChild(line);
     });
     return box;
   }
@@ -3221,13 +3221,12 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       if (focus && grid.contains(focus)) focus.focus({ preventScroll: true });
     });
   }
-  function citations(S, order, roles) {
-    return function (ids, role) {
+  function citations(S, order, growing) { // growing: a record numbers its sources as it cites them; a finished order takes no new one
+    return function (ids) {
       var span = el("span", "cites");
       // Numerals in a group read in ascending order, whatever order the field lists its sources in.
       var pairs = (ids || []).filter(function (id, n, all) { return all.indexOf(id) === n && S[id]; }).map(function (id) {
-        var n = order.indexOf(id); if (n < 0) { if (!roles) throw new Error("Source missing from card order: " + id); order.push(id); n = order.length - 1; }
-        if (roles) { var labels = roles[id] = roles[id] || []; if (role && labels.indexOf(role) < 0) labels.push(role); }
+        var n = order.indexOf(id); if (n < 0) { if (!growing) throw new Error("Source missing from card order: " + id); order.push(id); n = order.length - 1; }
         return [id, n];
       }).sort(function (a, b) { return a[1] - b[1]; });
       var links = span;
@@ -3473,8 +3472,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // grouped: the card sits under a status group heading (or is the EU entry, whose Status row says it), so the title row keeps the status only in the accessible name.
   // Card-local Sources order (principle: Citations): the sources in order of first citation, as citations() adds them,
   // then the record's remaining sources in catalogue order. Full and mini cards alike (sweep finding 3).
-  function appendUncited(order, roles, ids, S) {
-    ids.forEach(function (id) { if (S[id] && order.indexOf(id) < 0) { order.push(id); roles[id] = []; } });
+  function appendUncited(order, ids, S) {
+    ids.forEach(function (id) { if (S[id] && order.indexOf(id) < 0) order.push(id); });
   }
   function instituteCard(j, inst, S, m, grouped, parts) {
     var card = el("article", "card"); card.id = "c-" + j.id.toLowerCase(); card.dataset.j = j.id;
@@ -3484,14 +3483,14 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (grouped) { var said = el("span", "vh", ", " + LABEL[j.status]); said.id = card.id + "-status"; top.appendChild(said); card.setAttribute("aria-labelledby", name.id + " " + said.id); }
     else top.appendChild(statusMark(j.status));
     card.appendChild(top); /* the name is the state page's link; the record's JSON ends the foot row, as every download (Downloads; owner, 17 Dec 2026) */
-    var order = SOURCE_ORDERS[j.id] = [], roles = {};
-    var cite = citations(S, order, roles);
+    var order = SOURCE_ORDERS[j.id] = [];
+    var cite = citations(S, order, true);
     function row(label, value, ids) {
       if (value == null || !(typeof value === "string" ? value : value.textContent).trim()) return null;
       var r = el("div", "row"), k = el("div", "k"); if (STATE_PAGES) r.dataset.row = label; else r.dataset.track = TRACK[label]; r.appendChild(k);
       if (label === "Evaluation work") k.appendChild(term(label, value.matches && (value.matches("[data-interval]") || value.querySelector("[data-interval]")) ? OPHELP_INTERVAL : OPHELP)); else k.textContent = SHOWN_LABEL[label] || label; // the value carries no tip; its label defines it (Tooltip cues)
       var v = el("div", "v"); if (typeof value === "string") v.appendChild(document.createTextNode(prose(value))); else v.appendChild(value);
-      if (ids && ids.length) citeTarget(v).appendChild(cite(ids, label));
+      if (ids && ids.length) citeTarget(v).appendChild(cite(ids));
       r.appendChild(v); card.appendChild(r);
       return v;
     }
@@ -3499,7 +3498,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     function noted(v) { var note = v && statusNote(j, cite); if (note) v.parentNode.appendChild(note); }
     function bodiesRow(label, bodies) {
       if (!bodies) return;
-      var value = row(label, partnersValue(bodies, m.vocabularies.partner_relation.works_with.label, inst), bodies.state === "stated" ? bodies.cited : []), fold = partnersFold(bodies, cite, label);
+      var value = row(label, partnersValue(bodies, m.vocabularies.partner_relation.works_with.label, inst), bodies.state === "stated" ? bodies.cited : []), fold = partnersFold(bodies, cite);
       if (fold) value.appendChild(fold);
     }
     // One step per row, run in the order of the place that shows the record: a card's rows keep their tracks, and a state page
@@ -3524,7 +3523,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         if (!rr || !rr.head) return;
         var headValue = row("Head", rowValue(rr.head), rr.head.state === "stated" ? rr.head.cited : []), hn = inst.head;
         // A named head's note (the UK's two directors) is a quiet line under the name, with its own source; a not published head's note is the search log, never shown (owner, 1 Dec 2026).
-        if (headValue && hn && hn.state === "stated" && hn.notes) { var headNote = el("span", "small qualifiers head-note value-aside", hn.notes), noteIds = fieldCitations(hn, ["notes"]); if (noteIds.length) headNote.appendChild(cite(noteIds, "Head")); headValue.appendChild(headNote); }
+        if (headValue && hn && hn.state === "stated" && hn.notes) { var headNote = el("span", "small qualifiers head-note value-aside", hn.notes), noteIds = fieldCitations(hn, ["notes"]); if (noteIds.length) headNote.appendChild(cite(noteIds)); headValue.appendChild(headNote); }
       };
       steps.Board = function () { if (STATE_PAGES && inst.board) row("Board", el("span", null, prose(inst.board.name + ": " + inst.board.text)), fieldCitations(inst.board, ["name", "text"])); };
       steps["Reports to"] = function () { if (rr && rr.reports_to) row("Reports to", STATE_PAGES && inst.reports_to.website ? bodyLink(rr.reports_to.text, inst.reports_to.website) : rowValue(rr.reports_to), rr.reports_to.state === "stated" ? rr.reports_to.cited : []); };
@@ -3554,8 +3553,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       else if (parts && parts[label]) { var part = parts[label](cite); if (part) card.appendChild(part); }
     });
     if (STATE_PAGES) { var how = howWeChecked(j, cite); if (how) card.appendChild(how); } // a state page says how every state was checked (statePage)
-    appendUncited(order, roles, recordSources(j).concat(recordSources(inst)), S);
-    var foot = sourceFooter(j, m, order, S, roles); if (!STATE_PAGES) foot.appendChild(stateDownload(j, m)); card.appendChild(foot); /* a state page has its own downloads */
+    appendUncited(order, recordSources(j).concat(recordSources(inst)), S);
+    var foot = sourceFooter(j, m, order, S); if (!STATE_PAGES) foot.appendChild(stateDownload(j, m)); card.appendChild(foot); /* a state page has its own downloads */
     return card;
   }
   // An institute's Form, Evaluation work, Budget and Staff, derived once for its card and its map record (principle: Record).
@@ -3907,7 +3906,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var first = firstSentence(summary);
     top.appendChild(el("span", "find running-text", prose(first))); card.appendChild(top);
     var rest = summary; // the open summary keeps only the name; the complete finding appears once beneath it
-    var order = SOURCE_ORDERS[j.id] = [], roles = {}, cite = citations(S, order, roles);
+    var order = SOURCE_ORDERS[j.id] = [], cite = citations(S, order, true);
     // A state's page answers "why none" with the record's written reason where it has one, cited to the sources it rests on (owner, 14 Dec 2026).
     var note = statusNote(j, cite); if (note) card.appendChild(note); // a mini card has no Status row: the note opens the open card
     if (STATE_PAGES && j.check.why_none) { card.appendChild(el("p", "running-text why-none", prose(j.check.why_none))); citeTarget(card.lastElementChild).appendChild(cite(j.check.governance_source_ids)); }
@@ -3919,8 +3918,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     // A state's page follows its related bodies with who covers each function, then its news: drawn, and numbered, in that order.
     ["@coverage", "@developments"].forEach(function (name) { var drawn = parts && parts[name] && parts[name](cite); if (drawn) card.appendChild(drawn); });
     var how = howWeChecked(j, cite); if (how) card.appendChild(how);
-    appendUncited(order, roles, recordSources(j), S);
-    var foot = sourceFooter(j, m, order, S, roles, how); foot.appendChild(stateDownload(j, m)); card.appendChild(foot); // a mini card's download sits in its fold, never in the summary row
+    appendUncited(order, recordSources(j), S);
+    var foot = sourceFooter(j, m, order, S, how); foot.appendChild(stateDownload(j, m)); card.appendChild(foot); // a mini card's download sits in its fold, never in the summary row
     return card;
   }
   // One home for a state's record: the long page's cards and the state pages (scripts/state_pages.py) both draw it here.
@@ -4625,7 +4624,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     op.items.forEach(function (evidence) {
       var item = el("span", "qualified activity-kind one-line"), kind = el("span", "value-line activity-clause", kindLabel(evidence, 0)); kind.dataset.kind = evidence.kind; // index 0: every kind line is capitalised
       item.appendChild(kind); item.appendChild(document.createTextNode(" "));
-      var since = el("span", "small qualifiers activity-since", "since "); since.appendChild(dated(evidence.date)); since.appendChild(cite(fieldCitations(evidence, ["date"]), "Evaluation work")); item.appendChild(since);
+      var since = el("span", "small qualifiers activity-since", "since "); since.appendChild(dated(evidence.date)); since.appendChild(cite(fieldCitations(evidence, ["date"]))); item.appendChild(since);
       kinds.appendChild(item);
     });
     // One neutral line after the kinds (owner, 14 Dec 2026): from establishment to the earliest evaluation work of either kind, in the producer's words.

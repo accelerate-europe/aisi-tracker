@@ -124,11 +124,12 @@ STATE_STYLE = """
 .state-page :is(.coverage-count, .fn-gaps) { margin: 0 0 var(--sp-4); } /* the sentences above the functions, one spacing on every page type */
 .state-page .steps-earlier { margin-bottom: var(--gap-row); } /* the earlier steps fold above the latest ones */
 .state-page .steps-earlier > .setup-steps { margin-top: var(--sp-3); }
-.state-page .setup-steps .step-mark { display: flex; align-items: center; height: calc(var(--size-meta) * var(--leading-meta)); } /* on the date line: the legend's status mark, or a neutral dot */
+.state-page .setup-steps .step-mark { display: flex; align-items: center; height: calc(var(--size-body) * var(--leading-body)); } /* on the step's first line: the legend's status mark, or a neutral dot */
 .state-page .setup-steps .step-dot { width: var(--sp-2); height: var(--sp-2); margin-left: calc((13px - var(--sp-2)) / 2); border-radius: 50%; background: var(--muted); } /* centred under a 13px legend mark */
 .state-page .setup-steps .step-body { min-width: 0; }
-.state-page .setup-steps > li:not(:last-child)::after { content: ""; position: absolute; left: calc(6.5px - var(--rule) / 2); top: calc(var(--size-meta) * var(--leading-meta) / 2 + var(--sp-2)); bottom: calc(var(--sp-2) - var(--size-meta) * var(--leading-meta) / 2); width: var(--rule); background: var(--link-line); }
-.state-page .setup-steps .development-label { white-space: normal; }
+.state-page .setup-steps > li:not(:last-child)::after { content: ""; position: absolute; left: calc(6.5px - var(--rule) / 2); top: calc(var(--size-body) * var(--leading-body) / 2 + var(--sp-2)); bottom: calc(var(--sp-2) - var(--size-body) * var(--leading-body) / 2); width: var(--rule); background: var(--link-line); }
+.state-page .setup-steps .development-label { display: inline-block; margin-inline-end: var(--sp-2); } /* the date and status open the step's own line (owner, 21 Dec 2026) */
+.state-page .step-body > p { display: inline; }
 .state-page .setup-steps p, .state-page .partner-line p { margin: 0; }
 .state-page .framework-lines { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-3); }
 .state-page .framework-lines p, .state-page .publication-rule { margin: 0; }

@@ -302,7 +302,7 @@ const fieldCitations=(j,fields)=>j.citations[fields[0]], cite=ids=>({tag:'sup',c
 const correctionLink=()=>el('a','correction','Suggest a correction');
 """
     script = stub + helpers + "\nconst j=" + json.dumps(record) + ";\n"
-    script += "const how=howWeChecked(j,cite);\nconsole.log(JSON.stringify({how,foot:sourceFooter(j,{as_of:'2026-11-15',repository:'repo'},[],{},{},"
+    script += "const how=howWeChecked(j,cite);\nconsole.log(JSON.stringify({how,foot:sourceFooter(j,{as_of:'2026-11-15',repository:'repo'},[],{},"
     script += ("how" if show_how else "null") + ")}));"
     return json.loads(subprocess.run(["node"], input=script, text=True, capture_output=True, check=True).stdout)
 

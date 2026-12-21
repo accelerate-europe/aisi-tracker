@@ -153,24 +153,19 @@ function el(tag, className, text) {
   return {tag, className, text, children: [], appendChild(child) { this.children.push(child); }};
 }
 const document = {createTextNode: text => el("text", "", text)};
-const cite = (ids, label) => ({className: "cites", ids, label});
+const cite = ids => ({className: "cites", ids});
 """
-    script = stub + helper + "\nconst label = " + json.dumps(label) + ";\nconst unfolded = " + json.dumps(unfolded) + ";\nconst p = " + json.dumps(data) + """;
-const fold = partnersFold(p, cite, label, unfolded);
+    script = stub + helper + "\nconst unfolded = " + json.dumps(unfolded) + ";\nconst p = " + json.dumps(data) + """;
+const fold = partnersFold(p, cite, unfolded);
 const assert = require("node:assert/strict");
 assert.equal(fold.tag, unfolded ? "div" : "details");
 assert.equal(fold.children[0].tag, unfolded ? "ul" : "summary"); // inside the Members fold the list follows the fold's own label
-assert.equal(partnersFold({state: "stated"}, cite, label), null);
-assert.equal(partnersFold({state: "stated", fold_items: []}, cite, label), null);
+assert.equal(partnersFold({state: "stated"}, cite), null);
+assert.equal(partnersFold({state: "stated", fold_items: []}, cite), null);
 for (const state of ["not_published", "not_applicable"]) {
-  assert.equal(partnersFold({state, fold_items: p.fold_items}, cite, label), null);
+  assert.equal(partnersFold({state, fold_items: p.fold_items}, cite), null);
 }
 const items = fold.children.find(child => child.tag === "ul").children;
-for (const item of items) {
-  for (const name of item.children.filter(child => child.className === "pname")) {
-    assert.equal(name.children.find(child => child.className === "cites").label, label);
-  }
-}
 console.log(JSON.stringify(items.map(item => ({
   names: item.children.filter(child => child.className === "pname").map(name => ({
     name: name.text, cited: name.children.find(child => child.className === "cites").ids
@@ -729,7 +724,7 @@ def card_table_citation_gaps(data):
     fields = source[source.index("  var RECORD_ORDER =") : source.index("  function statusConfidence(")]
     card_rows = source[
         source.index("    function bodiesRow(", card_start) : source.index(
-            "    appendUncited(order, roles,", card_start
+            "    appendUncited(order, recordSources", card_start
         )
     ]
     # The card's row order, as the page declares it; this harness draws cards, never a state page.
@@ -1276,7 +1271,7 @@ function linkedHost(src) { return new URL(sourceHref(src)).hostname; }
 const S = Object.fromEntries(sources.map(s => [s.id, s])), order = sources.map(s => s.id);
 const cite = citations(S, order);
 const names = bodies.map(b => bodyItem(b.name_en || b.name, null, [], [], cite, 'authority role; EUR 5m for "GBP 2m"'));
-const list = sourceList(order, S, {translated: ['Finding']}, true);
+const list = sourceList(order, S, true);
 const DISPLAY_NAME = {translated: 'Institute', same: 'Same name', absent: 'No local name'};
 const institutes = [
   {id: 'translated', name_local: 'Institut <local>'},
@@ -1327,7 +1322,7 @@ console.log(JSON.stringify({names, list, institutes, rows, marks: cite(order),
         assert text(item).endswith('Last re-read 15 Nov 2026.')
     translated = rendered['list']['children'][0]
     assert [c.get('className', '').split(' ')[0] for c in translated['children']][-2:] == ['archive-copy', 'reread']  # a record's list ends the line with its archived copy
-    assert ', supports finding' in text(translated)
+    assert 'supports' not in text(translated)  # what a source supports stays in the JSON and the API (owner, 21 Dec 2026)
     original = translated['children'][2]  # the link, a space, then the original muted in its language (detail layer)
     assert translated['children'][1] == {'text': ' '} and original['className'] == 'original small' and original['lang'] == 'fr'
     assert text(original) == sources[0]['title']

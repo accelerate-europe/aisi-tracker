@@ -310,7 +310,7 @@ def test_actual_page_renderer_attaches_each_clause_citation(shared_source):
     }
     var document = {createTextNode: text => el("#text", null, text), createDocumentFragment: () => el("#fragment")};
     var LABEL = {}, MISSING = "Not published", calls = [];
-    function cite(ids, role) { calls.push({ids, role}); var node = el("span", "cites", ""); node.sourceIds = ids; return node; }
+    function cite(ids) { calls.push({ids}); var node = el("span", "cites", ""); node.sourceIds = ids; return node; }
     """
         + dates
         + source[source.index("  function fieldCitations("):source.index("  function selectedRecord(")]
@@ -344,8 +344,8 @@ def test_actual_page_renderer_attaches_each_clause_citation(shared_source):
     assert "activity" in actual["markClass"].split()
     # Each kind line cites its own item, once, after its since date (owner, 16 Dec 2026, item 27).
     assert actual["calls"] == [
-        {"ids": ["joint"], "role": "Evaluation work"},
-        {"ids": [report_source], "role": "Evaluation work"},
+        {"ids": ["joint"]},
+        {"ids": [report_source]},
     ]
     assert actual["kinds"] == [
         {"kind": "joint_testing", "clauseClass": "value-line activity-clause", "text": "Joint testing", "sources": [["joint"]], "clauseCites": 0, "since": "since 2024", "sinceClass": "small qualifiers activity-since"},
