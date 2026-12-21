@@ -14309,10 +14309,13 @@
       "related_bodies": [
         {
           "name": "National Digital Economy Authority (proposed)",
-          "role": "Its proposed tasks include AI safety standards, risk classification and certification. The draft strategy proposes it as a regulator.",
+          "role": "It is planned to serve as the independent regulatory authority for the digital economy. Its tasks would include national AI safety, assurance and compliance standards and risk classification of AI systems.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-1458eaef386b52a78baae45405d8383d"
+          "id": "related_bodies-1458eaef386b52a78baae45405d8383d",
+          "source_ids": [
+            "pg-dict-strategy-2026"
+          ]
         }
       ],
       "next_check": {
@@ -14685,7 +14688,7 @@
         "la-star-2026-09",
         "eap-iseas-2026"
       ],
-      "notes": "The September 2026 decision rests on press coverage; the underlying official report is the state news agency report of January 2026 on the UNESCO readiness assessment.",
+      "notes": "The September 2026 decision rests on press coverage.",
       "region": {
         "id": "142",
         "name": "Asia",
@@ -14775,23 +14778,29 @@
         "mm-recheck2-ai-metrology-2025",
         "eap-iseas-2026"
       ],
-      "notes": "The sources are the Burmese Ministry of Information announcement dated 19 February 2025 (https://www.moi.gov.mm/news/67356), which describes strategy/policy drafting; the Ministry of Foreign Affairs account dated 29 August 2025 of AI policy work and AI-powered metrology cooperation (https://www.mofa.gov.mm/en/dr-aung-zeya-deputy-minister-of-science-and-technology-of-myanmar-and-consul-general-of-myanmar-attended-2025-asean-oriented-standardization-cooperation-forum-27-8-2025/); and Myanmar Digital News dated 22 July 2026 (https://mdn.gov.mm/en/pyidaungsu-hluttaw-weighs-ordinance-continuation-waico-signing), saying the ministry \"has established the National Artificial Intelligence Development Department\". The latter is evidence of an existing AI development body, not a precise founding date or evaluation mandate. Its international-cooperation discussion on AI misuse does not assign model evaluation to the department. No qualifying commitment, formal institute proposal or government study of an AISI was identified. Official state sources are used for what they announce, without treating general AI development or metrology as evaluation of the safety of advanced models.",
+      "notes": "The sources are the Myanmar Ministry of Information announcement dated 19 February 2025 (https://www.moi.gov.mm/news/67356), the Ministry of Foreign Affairs account dated 29 August 2025 (https://www.mofa.gov.mm/en/dr-aung-zeya-deputy-minister-of-science-and-technology-of-myanmar-and-consul-general-of-myanmar-attended-2025-asean-oriented-standardization-cooperation-forum-27-8-2025/) and Myanmar Digital News dated 22 July 2026 (https://mdn.gov.mm/en/pyidaungsu-hluttaw-weighs-ordinance-continuation-waico-signing). No qualifying commitment, formal institute proposal or government study of an AISI was identified. Official state sources are used for what they announce, without treating general AI development or metrology as evaluation of the safety of advanced models.",
       "kind": "state",
       "status_confidence": "medium",
       "related_bodies": [
         {
           "name": "National Institute of Metrology of Myanmar",
-          "role": "It signed an agreement on AI-powered metrology cooperation in August 2025; this does not establish a mandate to evaluate advanced AI models.",
+          "role": "It concluded an agreement on cooperation in AI-powered metrology with the Guangxi Zhuang Autonomous Region Institute of Metrology and Test.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-5b5eba6c11f55705996c4d56da5f85e6"
+          "id": "related_bodies-5b5eba6c11f55705996c4d56da5f85e6",
+          "source_ids": [
+            "mm-recheck2-ai-metrology-2025"
+          ]
         },
         {
           "name": "Ministry of Science and Technology",
-          "role": "It led National AI Strategy and National AI Policy drafting reported in 2025; the announcements do not propose a named AI safety institute.",
+          "role": "It has been formulating AI strategies and policies in collaboration with relevant ministries and organisations.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-4283884913a65142964a6d25c9be7d00"
+          "id": "related_bodies-4283884913a65142964a6d25c9be7d00",
+          "source_ids": [
+            "mm-recheck2-ai-metrology-2025"
+          ]
         },
         {
           "name": "National Artificial Intelligence Development Department",
@@ -14913,7 +14922,7 @@
         "eap-iseas-2026",
         "tl-dl-46-2023"
       ],
-      "notes": "Cited foreign sources for the governance context: UNESCO; Catalpa International; ISEAS-Yusof Ishak Institute. The UNESCO AI readiness assessment report is catalogued in UNESDOC (2025, 96 pages); only its catalogue entry is cited, not the report. The delivery partner's project page is a firsthand account of its participation; the ISEAS paper is secondary analysis.",
+      "notes": "Cited foreign sources for the governance context: UNESCO; Catalpa International; ISEAS-Yusof Ishak Institute. The UNESCO AI readiness assessment report is catalogued in UNESDOC; only its catalogue entry is cited, not the report. The Catalpa International project page is a firsthand account of its own participation. The ISEAS paper is secondary analysis.",
       "region": {
         "id": "142",
         "name": "Asia",
@@ -15454,10 +15463,13 @@
         },
         {
           "name": "Pacific Islands Forum (regional AI principles and planned governance framework)",
-          "role": "Leaders endorsed regional AI principles in September 2026 and a regional AI Governance Framework is to be considered in 2027; this is a regional process, not a national body.",
+          "role": "It is a regional forum whose leaders have endorsed the Pacific's first collective position on AI. Countries are moving to develop a regional AI governance framework.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-c523719cba8a5c0392dce5b56bb407c2"
+          "id": "related_bodies-c523719cba8a5c0392dce5b56bb407c2",
+          "source_ids": [
+            "recheck-eap-pina-leaders-2026"
+          ]
         }
       ],
       "next_check": {
@@ -15541,7 +15553,7 @@
         "eap-pina-2026",
         "recheck-eap-devpolicy-2025"
       ],
-      "notes": "The Finance Ministry Digital RMI page (https://mof.gov.mh/dida-digital-rmi/) and its linked 14 June 2021 Environmental and Social Management Plan (https://mof.gov.mh/wp-content/uploads/2024/12/DIGITAL-RMI-ESMP-June-2021_FINAL.pdf) set out the programme, especially components 2 and 3: \"Digital Government Platforms, Cybersecurity and Digital Skills\". This establishes the programme scope, not absence of a later institute. No AI Security Institute, commitment, formal proposal or government study of that option was found.",
+      "notes": "The Finance Ministry Digital RMI page (https://mof.gov.mh/dida-digital-rmi/) and its linked 14 June 2021 Environmental and Social Management Plan (https://mof.gov.mh/wp-content/uploads/2024/12/DIGITAL-RMI-ESMP-June-2021_FINAL.pdf) were read for the programme's scope, not as evidence that no later institute exists. No AI Security Institute, commitment, formal proposal or government study of that option was found.",
       "kind": "state",
       "status_confidence": "low",
       "region": {
@@ -15586,10 +15598,13 @@
         },
         {
           "name": "Pacific Islands Forum (regional AI principles and planned governance framework)",
-          "role": "Leaders endorsed regional AI principles in September 2026 and a regional AI Governance Framework is to be considered in 2027; this is a regional process, not a national body.",
+          "role": "It is a regional forum whose leaders have endorsed the Pacific's first collective position on AI. Countries are moving to develop a regional AI governance framework.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-2fc9b4d29ab7529a85cb77358d0897a0"
+          "id": "related_bodies-2fc9b4d29ab7529a85cb77358d0897a0",
+          "source_ids": [
+            "recheck-eap-pina-leaders-2026"
+          ]
         }
       ],
       "next_check": {
@@ -15674,7 +15689,7 @@
         "eap-pina-2026",
         "recheck-eap-devpolicy-2025"
       ],
-      "notes": "The government 2025-2030 National Digital Transformation Strategy (https://www.nauru.gov.nr/media/204028/nndts_final_version_2025.pdf) includes the initiative to \"Develop a National Cybersecurity Framework\", a digital-services task force and implementation responsibilities. These concern digital services and cybersecurity, not frontier-model evaluation. The gazette notices found that mention artificial intelligence concern trademark classes, not institute designations. No qualifying institute, named commitment, formal proposal or government study of an AISI was found.",
+      "notes": "The government 2025-2030 National Digital Transformation Strategy (https://www.nauru.gov.nr/media/204028/nndts_final_version_2025.pdf) is the main official source read. No qualifying institute, named commitment, formal proposal or government study of an AISI was found.",
       "kind": "state",
       "status_confidence": "low",
       "region": {
@@ -15719,10 +15734,13 @@
         },
         {
           "name": "Pacific Islands Forum (regional AI principles and planned governance framework)",
-          "role": "Leaders endorsed regional AI principles in September 2026 and a regional AI Governance Framework is to be considered in 2027; this is a regional process, not a national body.",
+          "role": "It is a regional forum whose leaders have endorsed the Pacific's first collective position on AI. Countries are moving to develop a regional AI governance framework.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-d6bf6445df1656289a62e943a7a52d43"
+          "id": "related_bodies-d6bf6445df1656289a62e943a7a52d43",
+          "source_ids": [
+            "recheck-eap-pina-leaders-2026"
+          ]
         }
       ],
       "next_check": {
@@ -15807,7 +15825,7 @@
         "eap-pina-2026",
         "recheck-eap-devpolicy-2025"
       ],
-      "notes": "The government Palau Development Plan 2023-2026 (https://www.palaugov.pw/wp-content/uploads/Palau-Development-Plan-PDP-2023-2026.pdf), including its ICT section and results framework, and the OEK legislative record (https://palauoek.org/bills/creation-comprehensive-cybersecurity-system-palau/) do not designate a body to evaluate advanced models. The OEK record reports passage on 21 July 2026 of a bill to \"create a comprehensive cybersecurity system\". No qualifying institute, commitment, proposal or official study of establishing one was found.",
+      "notes": "The government Palau Development Plan 2023-2026 (https://www.palaugov.pw/wp-content/uploads/Palau-Development-Plan-PDP-2023-2026.pdf), including its ICT section and results framework, and the OEK legislative record (https://palauoek.org/bills/creation-comprehensive-cybersecurity-system-palau/) were read. We found no designation in them of a body to evaluate advanced models. No qualifying institute, commitment, proposal or official study of establishing one was found.",
       "kind": "state",
       "status_confidence": "low",
       "region": {
@@ -16120,10 +16138,13 @@
         },
         {
           "name": "Pacific Islands Forum (regional AI principles and planned governance framework)",
-          "role": "Leaders endorsed regional AI principles in September 2026 and a regional AI Governance Framework is to be considered in 2027; this is a regional process, not a national body.",
+          "role": "It is a regional forum whose leaders have endorsed the Pacific's first collective position on AI. Countries are moving to develop a regional AI governance framework.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-bf93d326854758808672ba36a426be5c"
+          "id": "related_bodies-bf93d326854758808672ba36a426be5c",
+          "source_ids": [
+            "recheck-eap-pina-leaders-2026"
+          ]
         }
       ],
       "next_check": {
@@ -16207,7 +16228,7 @@
         "recheck-eap-pina-leaders-2026",
         "eap-pina-2026"
       ],
-      "notes": "The Finance Ministry-hosted National ICT Policy 2021 (https://finance.gov.tv/wp-content/uploads/2022/08/National-ICT-Policy-2021.pdf), sections 6.4.4 and 6.5, includes \"ESTABLISH A TUVALU COMPUTER EMERGENCY RESPONSE TEAM (CERT)\". This is a cyber-response proposal, not a qualifying AI institute. The newer ICT Department PDF (https://ict.gov.tv/wp-content/uploads/2025/01/Tuvalu-National-ICT-Policy_final-y.pdf) is not cited. The older document may not be the latest policy. No qualifying institute, commitment, formal proposal or government study of that option identified.",
+      "notes": "The Finance Ministry-hosted National ICT Policy 2021 (https://finance.gov.tv/wp-content/uploads/2022/08/National-ICT-Policy-2021.pdf), sections 6.4.4 and 6.5, is the main source. The newer ICT Department PDF (https://ict.gov.tv/wp-content/uploads/2025/01/Tuvalu-National-ICT-Policy_final-y.pdf) is not cited. The older document may not be the latest policy. No qualifying institute, commitment, formal proposal or government study of that option identified.",
       "kind": "state",
       "status_confidence": "low",
       "region": {
@@ -16254,10 +16275,13 @@
         },
         {
           "name": "Pacific Islands Forum (regional AI principles and planned governance framework)",
-          "role": "Leaders endorsed regional AI principles in September 2026 and a regional AI Governance Framework is to be considered in 2027; this is a regional process, not a national body.",
+          "role": "It is a regional forum whose leaders have endorsed the Pacific's first collective position on AI. Countries are moving to develop a regional AI governance framework.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-b2e1556e4a3b518fb29cf72cbfbda067"
+          "id": "related_bodies-b2e1556e4a3b518fb29cf72cbfbda067",
+          "source_ids": [
+            "recheck-eap-pina-leaders-2026"
+          ]
         }
       ],
       "next_check": {
@@ -16323,7 +16347,7 @@
         "vu-dt-act-2025",
         "vu-pmo-newsletter-2024-11"
       ],
-      "notes": "The strategy statement rests on the Prime Minister's Office release on the delegation's speech, with a newspaper report of the same speech. Vanuatu is one of six governments in the Standards Australia responsible-AI project. English and French-term searches.",
+      "notes": "The strategy statement rests on the Prime Minister's Office release on the delegation's speech, with a newspaper report of the same speech. English and French-term searches.",
       "region": {
         "id": "009",
         "name": "Oceania",
@@ -17815,10 +17839,13 @@
       "related_bodies": [
         {
           "name": "Sub-Council for Artificial Intelligence and Applied Research (SCIA)",
-          "role": "It helps prepare strategy and AI Act transposition as a consultative body of two ministries. It has no evaluation mandate.",
+          "role": "It is a sub-council that serves as a platform to align national efforts on AI and emerging technologies. Its members will collaborate on the main strategic documents and the transposition of the AI Act into national legislation.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-1d596937d56158c08af7c384243663b8"
+          "id": "related_bodies-1d596937d56158c08af7c384243663b8",
+          "source_ids": [
+            "md-eu4digital"
+          ]
         }
       ],
       "next_check": {
@@ -18434,7 +18461,7 @@
         "sm-recheck2-olitec-cooperation",
         "sm-cgg-ai-arengo-2024"
       ],
-      "notes": "Read San Marino Innovation announcements on Speedmaster Lite training, the January 2026 Human and Machine event and the June 2026 Olitec cooperation. The latter discusses a possible programme of technology-risk assessment and AI governance; it neither names an AISI nor specifies general-purpose/frontier-model capability or behaviour-risk testing. This does not qualify as exploration of an AISI. San Marino Innovation republishes a partner account of the meeting, so the possible future programme is not treated as an enacted mandate. Search hits for the social-security institute concerned clinical AI, not AI safety. Previous broad-search source retained.",
+      "notes": "Read San Marino Innovation announcements on Speedmaster Lite training, the January 2026 Human and Machine event and the June 2026 Olitec cooperation. The latter neither names an AISI nor specifies general-purpose/frontier-model capability or behaviour-risk testing, so it does not qualify as exploration of an AISI. San Marino Innovation republishes a partner account of the meeting. Previous broad-search source retained.",
       "kind": "state",
       "status_confidence": "medium",
       "related_bodies": [
@@ -18551,7 +18578,7 @@
         "tj-recheck2-teaching-institute",
         "tj-recheck2-regional-ai-centre"
       ],
-      "notes": "The sources are the Russian AI strategy's institutional provisions (paragraphs 33 and 45-51), the university explanation of the 10 March 2026 creation decree, and the Tajik official publication on the 9 June 2026 IT Hub groundbreaking. The latter describes model training and regional research infrastructure, not evaluation of frontier-model risks. The University of Innovation and Digital Technologies English article on the proposed international day for safe AI describes diplomacy and educational priorities, not an AISI. No institute-specific safety study was found. The strategy text includes its January 2025 amendment; it is not evidence that all listed institutional actions have been completed.",
+      "notes": "The sources are the institutional provisions of Tajikistan's AI strategy in its Russian version (paragraphs 33 and 45-51), the university explanation of the 10 March 2026 creation decree, and the Tajik official publication on the 9 June 2026 IT Hub groundbreaking. The University of Innovation and Digital Technologies English article on the proposed international day for safe AI was also read. No institute-specific safety study was found. The strategy text includes its January 2025 amendment; it is not evidence that all listed institutional actions have been completed.",
       "kind": "state",
       "status_confidence": "medium",
       "related_bodies": [
@@ -18567,17 +18594,23 @@
         },
         {
           "name": "Regional Artificial Intelligence Centre, IT Hub Dushanbe (planned)",
-          "role": "The June 2026 official announcement describes research laboratories, specialist training, model training and data infrastructure; no mandate to evaluate advanced models for their capabilities or behaviour risks was identified.",
+          "role": "It is planned within the IT Hub Dushanbe project. It would have modern laboratories, research centres and a high-capacity data-processing centre.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-4dcc643b7dc157aeb8415e2842419cbb"
+          "id": "related_bodies-4dcc643b7dc157aeb8415e2842419cbb",
+          "source_ids": [
+            "tj-recheck2-regional-ai-centre"
+          ]
         },
         {
           "name": "Agency of Innovation and Digital Technologies under the President of Tajikistan",
-          "role": "The amended AI strategy identifies the agency as the public authority for digital technologies and the digital economy; general coordination and regulatory functions do not establish an AISI.",
+          "role": "It is designated in Tajikistan's AI strategy as the authorised state body for the digital economy.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-9c5fa69247965495b00e812f5907ffef"
+          "id": "related_bodies-9c5fa69247965495b00e812f5907ffef",
+          "source_ids": [
+            "tj-recheck2-strategy-2040"
+          ]
         }
       ],
       "region": {
@@ -18689,10 +18722,13 @@
       "related_bodies": [
         {
           "name": "AI Development/Competence Centre at TurkmenTelecom (planned)",
-          "role": "Ministerial announcements describe an AI centre for national digital priorities, applied research and specialist training, including sectoral pilot projects. No remit to evaluate advanced models for their capabilities or behaviour risks was identified.",
+          "role": "It is a planned AI competence centre based at the state telecom company TurkmenTelecom. It would support national digital priorities, carry out research and train highly qualified staff.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-62875bfb12bf520d928cf13b8cf5e366"
+          "id": "related_bodies-62875bfb12bf520d928cf13b8cf5e366",
+          "source_ids": [
+            "tm-recheck2-ai-centre-purpose"
+          ]
         },
         {
           "name": "Ministry of Communications",
@@ -18749,10 +18785,13 @@
         },
         {
           "name": "Cybersecurity Presidency (Siber Güvenlik Başkanlığı)",
-          "role": "It coordinates technical safety assessment alongside existing public bodies; participation in the action plan is not designation of an AISI.",
+          "role": "It is to coordinate the strengthening of technical safety-assessment capacity, in cooperation with the TÜBİTAK Artificial Intelligence Institute.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-b0f21216b34e5cb28c980913659d9ea2"
+          "id": "related_bodies-b0f21216b34e5cb28c980913659d9ea2",
+          "source_ids": [
+            "tr-cms"
+          ]
         },
         {
           "name": "National AI Ethics Board (planned in action 4)",
@@ -21960,7 +21999,7 @@
           "id": "related_bodies-327a5cf140895226a83111028746a358"
         }
       ],
-      "notes": "Thin evidence. St Lucia Times (28 Jan 2026) reports the education and digital transformation minister saying that AI policy discussions are ongoing and will eventually go to Cabinet, with a second report on 8 Oct 2026 on AI dependence in schools. The CTU report (July 2026) lists 'None reported' for a national AI strategy.",
+      "notes": "The evidence is limited. St Lucia Times (28 Jan 2026) reports that discussions on AI policy are still ongoing and the matter will eventually go to Cabinet. A second St Lucia Times report (8 Oct 2026) concerns AI dependence in schools.",
       "next_check": {
         "date": "2027-04-16",
         "reason": "Look for a government source on AI policy."
@@ -22464,10 +22503,14 @@
         },
         {
           "name": "SENACYT",
-          "role": "It gives technical support to the AI strategy as a science secretariat. No evaluation mandate was found.",
+          "role": "It is the national secretariat for science, technology and innovation, which commissioned Panama's national AI strategy and is to give it technical support.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-880eae881eec5a229f62ec965325ba49"
+          "id": "related_bodies-880eae881eec5a229f62ec965325ba49",
+          "source_ids": [
+            "pa-senacyt-estrategia-ia",
+            "pa-panamaamerica-agenda"
+          ]
         },
         {
           "name": "Instituto Nacional de Ciberseguridad (INC, planned)",
@@ -22483,17 +22526,23 @@
         },
         {
           "name": "Observatorio de Riesgos de IA (SENACYT, planned)",
-          "role": "It would monitor global AI safety trends and track local algorithmic harm incidents, with annual reports for lawmakers and regulators; the plan concerns incident and trend monitoring rather than model evaluation.",
+          "role": "It would monitor global trends in AI security and track local incidents of algorithmic harm, with annual reports to inform lawmakers and regulators.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-c09ae0893f8d5cc399e9cd2f06dfb543"
+          "id": "related_bodies-c09ae0893f8d5cc399e9cd2f06dfb543",
+          "source_ids": [
+            "r4-pa-data-safety"
+          ]
         },
         {
           "name": "Instituto Nacional de IA Aplicada (INIAA, planned)",
-          "role": "It is planned as 'not a regulator but an execution engine' for adoption and delivery; it has no evaluation mandate.",
+          "role": "It is planned to speed up implementation, not to act as a regulator.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-c9dee68dede556059426a8de990c10ca"
+          "id": "related_bodies-c9dee68dede556059426a8de990c10ca",
+          "source_ids": [
+            "pa-senacyt-estrategia-ia"
+          ]
         }
       ],
       "notes": "Press reports say Executive Decree 36 of 7 May 2026 (Gaceta Oficial 30520 A) created the Comision Nacional para Tecnologias Criticas y Emergentes with an AI subcommittee tasked with a national AI strategy; the strategy was launched on 30 July 2026 as part of the Agenda Nacional de Tecnologias Avanzadas. No AI regulator or evaluation body is named in these reports and the bill number and text are not given.\n\nThe adopted Gazette text takes precedence over the earlier July strategy PDF. Gazette page 24 assigns the national red team to the government; the July text assigned it to INC. The adopted text describes testing critical infrastructure against AI-driven attacks, not evaluating advanced models for capabilities or behaviour risks.\n\nThe timeline date is Cabinet adoption on 11 August 2026. The Gazette was published on 18 August; Article 2 provides for commencement on promulgation. No institute founding date is inferred.",
@@ -22629,7 +22678,7 @@
           "id": "related_bodies-054a18f1eb3d54f9a65dea3602b75d6d"
         }
       ],
-      "notes": "The regulation (Supreme Decree 115-2025-PCM) and strategy (Ministerial Resolution 152-2026-PCM) are cited from the official catalogue page only. The regulation was published on 9 Sep 2025 and took effect on 22 Jan 2026.",
+      "notes": "The regulation (Supreme Decree 115-2025-PCM) and strategy (Ministerial Resolution 152-2026-PCM) are cited from the official catalogue page only.",
       "region": {
         "id": "019",
         "name": "Americas",
@@ -22730,7 +22779,7 @@
           "id": "related_bodies-cda07765806f535089e662d39d2bd110"
         }
       ],
-      "notes": "The government news agency report of 26 June 2026 says MITIC leads AI work and that the roadmap starts with governance and the regulatory framework; it names no evaluation body. The Senate bill, as reported in May 2025, requires a preliminary assessment by the provider to classify each system's risk and sets out a procedure for algorithmic impact assessment; the report names no enforcement authority or institute.",
+      "notes": "The sources read are the Agencia IP report of 26 June 2026 on MITIC at a regional summit and the Ultima Hora report of 13 May 2025 on the Senate bill. Neither report names an evaluation body, enforcement authority or institute.",
       "next_check": {
         "date": "2027-01-16",
         "reason": "Check whether the bill passed and whether it creates an authority."
@@ -23057,13 +23106,16 @@
         },
         {
           "name": "AI Innovation Centre (UWI St Augustine)",
-          "role": "It is a university research and governance centre; it is not a government-designated evaluation body.",
+          "role": "It is the AI Innovation Centre of The University of the West Indies, launched in 2025 for AI research, capacity-building, commercialisation, policy and governance.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-c53c994b95995e5795fded5bace6d7be"
+          "id": "related_bodies-c53c994b95995e5795fded5bace6d7be",
+          "source_ids": [
+            "tt-uwi-validation"
+          ]
         }
       ],
-      "notes": "Both sources are secondary. The ministry coordinates the UNESCO RAM and UNDP landscape assessment (launched 26 November 2025). The AI Innovation Centre at the University of the West Indies (launched 2025) is a university centre for research, capacity-building and policy, not a government evaluation body.",
+      "notes": "The sources read are a UWI report on the RAM validation workshop and a Trinidad and Tobago Guardian report on the next phase of the national AI assessment.",
       "next_check": {
         "date": "2027-01-16",
         "reason": "Check for the readiness report launch and the national AI framework."
@@ -23171,10 +23223,13 @@
       "related_bodies": [
         {
           "name": "AGESIC",
-          "role": "As of June 2026, it was studying an AI profile for the cybersecurity framework and had not updated its guidance. It is a digital government agency. It is not an evaluation institute.",
+          "role": "It is Uruguay's agency for electronic government and the information society. It has added AI as a line of cybersecurity work that considers adapting the national cybersecurity framework. As of 29 June 2026 it had not yet revised its guidance.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-5484fbbdceb95e68b966eecd24350a3f"
+          "id": "related_bodies-5484fbbdceb95e68b966eecd24350a3f",
+          "source_ids": [
+            "uy-busqueda-agesic"
+          ]
         },
         {
           "name": "Instituto Vidart (Centro Nacional de Inteligencia Artificial)",
@@ -23187,7 +23242,7 @@
           "id": "related_bodies-74b2e173bdb954088550429cc5abd9f4"
         }
       ],
-      "notes": "AGESIC details rest on one secondary article; the Vidart launch is from the government's own announcement.",
+      "notes": "AGESIC's details rest on one secondary article.",
       "region": {
         "id": "019",
         "name": "Americas",
@@ -24011,10 +24066,14 @@
       "related_bodies": [
         {
           "name": "SDAIA",
-          "role": "It published a National AI Risk Management Framework in April 2026 that sets no model-testing rules. It is a national data and AI authority.",
+          "role": "It is the national reference body for regulating the data and AI sector. It published the National Artificial Intelligence Risk Management Framework in April 2026.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-d98ac9de98a05d15b2c4055b353a72d7"
+          "id": "related_bodies-d98ac9de98a05d15b2c4055b353a72d7",
+          "source_ids": [
+            "sa-sdaia-ai-page",
+            "sa-gowling-2026"
+          ]
         }
       ],
       "notes": "SDAIA put a draft Responsible AI Policy out for consultation until 3 May 2026. The draft lists human or automated red-team tests among the safety assessment methods SDAIA approves. It would require all entities to run comprehensive safety tests before releasing a high-risk system, with a safety report that covers regular checks for security vulnerabilities, and would put high-risk systems under annual audits by a third party accredited by SDAIA. The law firm AS&H Clifford Chance described the policy as still a draft on 4 November 2026.\n\nGowling's July 2026 account describes SDAIA's framework as governance guidance without performance benchmarks or model-testing rules. SDAIA's own AI page describes the authority as the national reference body for data and AI and describes no model-evaluation institute.",
@@ -24376,10 +24435,13 @@
       "related_bodies": [
         {
           "name": "Ministry of Communications and Information Technology",
-          "role": "It leads the national AI strategy, including its ethics and governance area.",
+          "role": "It has a National Centre for Artificial Intelligence among its administrative units. The decision setting out that structure gives the Centre the task of preparing and following up the implementation of the national AI strategy.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-f1c25c68cae1522e8e1d6648f18adcaf"
+          "id": "related_bodies-f1c25c68cae1522e8e1d6648f18adcaf",
+          "source_ids": [
+            "qa-almeezan-decision-34-2026-en"
+          ]
         },
         {
           "name": "المركز الوطني للذكاء الاصطناعي",
@@ -25019,10 +25081,13 @@
       "related_bodies": [
         {
           "name": "AI Council",
-          "role": "It oversees the National AI Policy 2025 as a ministerial council.",
+          "role": "It is set up by the National AI Policy 2025 to oversee the policy's implementation. It is ministerial-level and chaired by the federal IT minister.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-cc8d14baefb95ac4a21a35c4c6699635"
+          "id": "related_bodies-cc8d14baefb95ac4a21a35c4c6699635",
+          "source_ids": [
+            "pk-regulations-ai"
+          ]
         }
       ],
       "region": {
@@ -26405,17 +26470,24 @@
       "related_bodies": [
         {
           "name": "Ministry of State for Technology and Artificial Intelligence (MITAI/OMSITAI)",
-          "role": "It leads the national digital transformation and AI strategy; its earlier five-year LEAP plan covers 2025-2030.",
+          "role": "It is the ministry responsible for orchestrating and overseeing the national AI and digital agenda. It unveiled a five-year digital transformation strategy called LEAP.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-93bc175f998d5760acbd675a2508eb2d"
+          "id": "related_bodies-93bc175f998d5760acbd675a2508eb2d",
+          "source_ids": [
+            "lb-regulations-ai-2026",
+            "lb-lbc-leap-2025"
+          ]
         },
         {
           "name": "Lebanese Digital and AI Agency (LEDAIA, proposed)",
-          "role": "It is proposed in the 2032 strategy as its 'executive engine', carrying delivery and technical oversight.",
+          "role": "Under the 2032 strategy it would deliver the work and carry technical oversight.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-94912f866eab5370b84a1393f215336d"
+          "id": "related_bodies-94912f866eab5370b84a1393f215336d",
+          "source_ids": [
+            "lb-mitai-strategy-2032"
+          ]
         },
         {
           "name": "Lebanon AI Evaluation Office (proposed)",
@@ -26439,10 +26511,13 @@
         },
         {
           "name": "AI National Council (proposed)",
-          "role": "It would sign off a quarterly scoreboard as an oversight body comprising private sector, diaspora, university and civil society members.",
+          "role": "It would provide oversight of the 2032 strategy and sign off a public scoreboard of its progress, published every quarter.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-3499438e9a3f54c4908b6deeba9c53df"
+          "id": "related_bodies-3499438e9a3f54c4908b6deeba9c53df",
+          "source_ids": [
+            "lb-mitai-strategy-2032"
+          ]
         }
       ],
       "notes": "The ministry's strategy draft describes the Evaluation Office as assessing whether AI systems are fit for sensitive-domain deployment. Its cybersecurity programme also names an AI Security and Red-Team Lab, but does not set out that lab's technical remit. The draft labels its initiatives and entities as proposals for discussion, subject to ministries' agreement, rather than agreed commitments. A qualifying remit and evidence of formal consultation or submission would be needed for proposed status; this working draft alone would support at most exploring. No later official adoption or clarified model-evaluation mandate was found. The ministry's strategy page put the draft out for consultation, with comments open until 31 October 2026, so formal consultation is now shown; a qualifying remit is still missing.",
@@ -26546,10 +26621,14 @@
       "related_bodies": [
         {
           "name": "General Information Authority",
-          "role": "It led the drafting of the AI Ethics Charter and, with ESCWA, the strategy.",
+          "role": "It is credited with drafting the national AI Ethics Charter. It collaborated with ESCWA on a hybrid workshop to support development of the national AI strategy.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-4fc18c311eef593a91f1ae8e49cb2f29"
+          "id": "related_bodies-4fc18c311eef593a91f1ae8e49cb2f29",
+          "source_ids": [
+            "ly-escwa-2025",
+            "ly-smex-2026"
+          ]
         },
         {
           "name": "National oversight body for AI ethics (proposed)",
@@ -26676,7 +26755,7 @@
           "id": "related_bodies-90908af4f8a05a00bfa0483fb6d78633"
         }
       ],
-      "notes": "The President's Office announcement (17 October 2024) says the masterplan covers 'risk management in utilising AI' and a legal framework. An aggregator reports the masterplan as still a draft, with a planned independent AI governance body; this is not confirmed by an official text. No adopted plan was found.",
+      "notes": "The sources read include the President's Office announcement of 17 October 2024 and an aggregator page (Regulations.AI). The aggregator's account of the masterplan's status is not confirmed by an official text. No adopted plan was found.",
       "next_check": {
         "date": "2027-04-15",
         "reason": "Cabinet approval of the masterplan and whether it creates an AI governance or testing body."
@@ -26845,10 +26924,13 @@
         },
         {
           "name": "AI Excellence Centres",
-          "role": "They are planned in universities and research institutions for AI research and training.",
+          "role": "They are planned under the National AI Policy 2025 at federal, provincial and local levels and in universities, research and educational institutions, to promote AI study, research, development and application. Their functions include research and development and training for students and researchers.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-d18a70b7f8e553a1afb77df87ba7c42d"
+          "id": "related_bodies-d18a70b7f8e553a1afb77df87ba7c42d",
+          "source_ids": [
+            "np-mocit-ai-policy-2025"
+          ]
         }
       ],
       "notes": "The Nepali and English ministry policies distinguish the Council's compliance role in section 10.1.1(d) from the Centre's standards, programme evaluation and risk-management functions in section 10.2.1. The Nepali clause says to ensure compliance with approved policies, laws and standards; the English version adds testing. Neither wording establishes general-purpose or frontier-model capability or behaviour-risk evaluation. Policy actions 9.5 and 9.10 concern benchmarking, standardisation, certification and a regulatory sandbox. Section 14 addresses risks to policy implementation, rather than a model-testing mandate. The Rising Nepal reports the Centre's inauguration on 10 November 2025 and the minister's statement that the Council had formed; no constituting decision is cited. No later official extension to a qualifying remit to evaluate advanced models was found.",
@@ -26974,10 +27056,13 @@
         },
         {
           "name": "AI Experts Committee",
-          "role": "It advises decision-makers on AI opportunities and challenges. It is an advisory committee formed by the transport and communications ministry under Ministerial Decision 124/2025, with a three-year term. No testing role was described.",
+          "role": "It is an advisory committee formed by the transport and communications ministry under Ministerial Decision 124/2025, to advise decision-makers on the opportunities and challenges of developing and adopting AI. Its term is three years.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-d37c350a6dc35c38b542395d4d853d07"
+          "id": "related_bodies-d37c350a6dc35c38b542395d4d853d07",
+          "source_ids": [
+            "om-mtcit-ai-experts-committee"
+          ]
         }
       ],
       "notes": "The policy requires developers to run pre-deployment ethical, social and environmental impact assessments and periodic accuracy checks including independent technical reviews, but it creates no testing body, safety institute or committee and takes the form of a circular. The UNESCO readiness assessment results were launched on 15 February 2026 as the national reference for AI governance; the report itself is not cited. The AI Experts Committee (Ministerial Decision 124/2025) is advisory with a three-year term and has no testing mandate. The Cabinet approved the National Programme for AI and Advanced Digital Technologies on 19 September 2024. The programme's second phase, for 2026 to 2030, plans an international centre for AI ethics and governance based in Oman. Initiative 6 gives the centre no task of testing or evaluating models and does not state its operator or completion date.",
@@ -27100,10 +27185,13 @@
       "related_bodies": [
         {
           "name": "Ministry of Communications and Technology",
-          "role": "It co-sponsors AI training initiatives and the first national AI conference (June 2026); no safety or evaluation mandate was described.",
+          "role": "It cooperated with the Syrian Association for Artificial Intelligence and Entrepreneurship on the first Syrian Conference on Artificial Intelligence in Damascus. It also sponsored the second Syrian AI Olympiad for secondary-school pupils, in 2026.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-718d6acd839f5a40a0af9cafd181f355"
+          "id": "related_bodies-718d6acd839f5a40a0af9cafd181f355",
+          "source_ids": [
+            "sy-sana-2026"
+          ]
         }
       ],
       "notes": "The earlier state news agency report covers a June 2026 AI conference and a one-million-users training initiative.\n\nThe Ministry of Information held a government AI-use workshop on 30 December 2025. The workshop took place in Damascus.",
@@ -30248,10 +30336,13 @@
       "related_bodies": [
         {
           "name": "Ministry of Posts and Telecommunications",
-          "role": "It runs the 'Digital Liberia' strategic plan; it owns the policy.",
+          "role": "It has a five-year strategic plan, 'Digital Liberia: Equity, Sovereignty, and Innovation for a Connected Future'. It organises the Liberia Technology Summit with the Liberia Telecommunications Authority.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-11311abbe2035be4948db8a235d413d7"
+          "id": "related_bodies-11311abbe2035be4948db8a235d413d7",
+          "source_ids": [
+            "lr-allafrica-summit-2026"
+          ]
         },
         {
           "name": "Office of Technology, Digitization and Innovation (OTDI)",
@@ -30264,7 +30355,7 @@
           "id": "related_bodies-4e3258f3b6a75d0ab176058e6de3bc79"
         }
       ],
-      "notes": "Evidence is a press report on the July 2026 technology summit plus a secondary profile; the ministry plan itself is not cited.",
+      "notes": "Evidence is a press report on the July 2026 technology summit and a secondary profile. The ministry plan itself is not cited.",
       "next_check": {
         "date": "2027-03-31",
         "reason": "Check for an AI strategy or OTDI AI mandate."
@@ -30364,7 +30455,7 @@
           "id": "related_bodies-f3a0c3409bb552a28e5cfc1af26c2ee7"
         }
       ],
-      "notes": "The sources are the national news agency report of the minister's March 2025 statement and the government's September 2026 account of the national compute roadmap. Osiris reports a UN-supported workshop in Maseru from 17 to 21 August 2026.",
+      "notes": "The sources are the national news agency report of the minister's March 2025 statement and the government's account of the national compute roadmap. Osiris is cited as a secondary report.",
       "next_check": {
         "date": "2027-03-31",
         "reason": "Check whether the national AI strategy is adopted and whether it proposes an evaluation body."
@@ -30464,10 +30555,13 @@
       "related_bodies": [
         {
           "name": "Ministry of Digital Development, Posts and Telecommunications",
-          "role": "It owns digital policy and signed the 2024 feasibility agreement for an applied-AI institute.",
+          "role": "Its minister signed a partnership agreement in Marrakech to launch the feasibility study for a planned international applied-AI institute for the Indian Ocean.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-452f84594f2558f983e9c9d85bb8d1f0"
+          "id": "related_bodies-452f84594f2558f983e9c9d85bb8d1f0",
+          "source_ids": [
+            "mg-osiris-institut-2024"
+          ]
         }
       ],
       "notes": "The institute proposed in the earlier June 2024 account concerns training and applied AI.\n\nThe government reform programme describes preparation of judicial AI rules and involvement of the data-protection commission.",
@@ -30591,7 +30685,7 @@
           "id": "related_bodies-699d8f5b6ff55399aabbc95b220f8a51"
         }
       ],
-      "notes": "The government account of the AI and robotics centre inauguration describes training, research and applications. The founding ordinance itself is not cited; no remit to evaluate advanced models was established.",
+      "notes": "The government account of the AI and robotics centre inauguration is cited. The founding ordinance itself is not cited. We found no remit to evaluate advanced models.",
       "region": {
         "id": "002",
         "name": "Africa",
@@ -30685,10 +30779,13 @@
       "related_bodies": [
         {
           "name": "Ministry of Digital Transformation, Innovation and Modernization of Administration",
-          "role": "It authored the draft strategy and owns the policy; it is not an evaluation body.",
+          "role": "It is the ministry that drafted the National Artificial Intelligence Strategy of Mauritania 2024-2029.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-867b171b52d3535b851e3eb6739dd1c0"
+          "id": "related_bodies-867b171b52d3535b851e3eb6739dd1c0",
+          "source_ids": [
+            "mr-ai-strategy-draft-2024"
+          ]
         }
       ],
       "notes": "The strategy proposes an Artificial Intelligence Institute for research and development projects and updates to the regulatory framework.\n\nThe minister's official statement of 2 November 2024 explicitly refers to adoption of the national AI strategy.",
@@ -31276,10 +31373,13 @@
         },
         {
           "name": "National Commission on Research, Science and Technology (NCRST)",
-          "role": "It is reported to be developing the national AI strategy.",
+          "role": "It was assigned responsibility for leading the development of Namibia's National AI Strategy and establishing the National AI Institute. It hosts the Institute, which will operate through four interconnected centres.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-59db4df73823597a9919f563ec6ba027"
+          "id": "related_bodies-59db4df73823597a9919f563ec6ba027",
+          "source_ids": [
+            "na-ncrst-institute-launch-2026"
+          ]
         }
       ],
       "notes": "NCRST says the institute was established in line with Cabinet Decision No. 14th/23.08.22/001 and is anchored at NCRST. The decision itself is not cited. The ministry describes developing and testing AI solutions for Namibia. These announcements establish a national general AI institute, but do not identify testing of general-purpose or frontier models for capabilities or behaviour risks. This does not establish that no such mandate exists.",
@@ -31389,13 +31489,16 @@
         },
         {
           "name": "Ministry of Communication and New Information Technologies",
-          "role": "It announced the intention to develop an AI and data strategy in July 2025; the announcement names no safety or model-evaluation institute.",
+          "role": "Its minister said on 29 July 2025 that the government intends to draw up a national AI and data management strategy.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-bf598ff728a75a9fb1c32817030bbf32"
+          "id": "related_bodies-bf598ff728a75a9fb1c32817030bbf32",
+          "source_ids": [
+            "ne-government-ai-strategy-2025"
+          ]
         }
       ],
-      "notes": "The government reported the 29 July 2025 ministerial AI-strategy statement on 30 July, and the Council of Ministers communiqué of 11 October 2025 approves the creation and statutes of CNAC; the government also lists the bodies under the Prime Minister's supervision (https://www.gouv.ne/index.php/primature/etablissements-sous-tutelle). The strategy announcement and CNAC mandate do not identify a qualifying institute or a study of that option.",
+      "notes": "The government reported the 29 July 2025 ministerial AI-strategy statement on 30 July. The Council of Ministers communiqué of 11 October 2025 concerns the creation and statutes of CNAC. The government also lists the bodies under the Prime Minister's supervision (https://www.gouv.ne/index.php/primature/etablissements-sous-tutelle). We found no qualifying institute, or study of that option, in the strategy announcement or the CNAC mandate.",
       "kind": "state",
       "status_confidence": "medium",
       "region": {
@@ -31431,10 +31534,13 @@
       "related_bodies": [
         {
           "name": "National Centre for AI and Robotics (NCAIR), NITDA",
-          "role": "It is a NITDA research and innovation centre for AI and other emerging technologies; no advanced-AI-model evaluation mandate was identified.",
+          "role": "It is a digital innovation and research facility within NITDA that focuses on AI, robotics, drones, the Internet of Things and other emerging technologies.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-b8fd48df28b75e5589903c3d98733d7b"
+          "id": "related_bodies-b8fd48df28b75e5589903c3d98733d7b",
+          "source_ids": [
+            "ng-nais-2025"
+          ]
         }
       ],
       "next_check": {
@@ -31568,10 +31674,13 @@
         },
         {
           "name": "Responsible AI Office, MINICT",
-          "role": "It is called for in the 2023 National AI Policy to coordinate implementation; it is not an evaluation body.",
+          "role": "It is an office the 2023 National AI Policy recommends setting up within MINICT. It is to be given the mandate to implement the policy by coordinating stakeholders across institutions.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-50857d7dc2f350648992a21a0fd76d9a"
+          "id": "related_bodies-50857d7dc2f350648992a21a0fd76d9a",
+          "source_ids": [
+            "rw-ai-policy-2023"
+          ]
         }
       ],
       "next_check": {
@@ -32046,10 +32155,13 @@
       "related_bodies": [
         {
           "name": "Ministry of Communication, Technology and Innovation (MoCTI)",
-          "role": "It leads the readiness assessment and the planned AI strategy; it is not an evaluation body.",
+          "role": "It is developing Sierra Leone's first-ever National AI Strategy in collaboration with the World Bank Group.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-a054d63fe45b5c6ea34130a1e0822ca8"
+          "id": "related_bodies-a054d63fe45b5c6ea34130a1e0822ca8",
+          "source_ids": [
+            "r3-sl-mocti-ai-strategy-2026"
+          ]
         }
       ],
       "notes": "MoCTI's May 2026 article confirms strategy development with the World Bank and a readiness diagnostic. No qualifying body to evaluate advanced models was identified.",
@@ -32345,10 +32457,13 @@
       "related_bodies": [
         {
           "name": "Ministry of Information, Communication Technology and Postal Services",
-          "role": "Officials have spoken about AI; no policy or evaluation body was found.",
+          "role": "Its undersecretary said that AI will be a powerful ally rather than a replacement for human endeavour.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-a9b25ca8aef55e14a8ee914a04304767"
+          "id": "related_bodies-a9b25ca8aef55e14a8ee914a04304767",
+          "source_ids": [
+            "ss-eyeradio-ai-2025"
+          ]
         }
       ],
       "notes": "The June 2025 Eye Radio account reports officials' calls for an AI legislative framework. No second substantive official national AI-governance source is cited.",
@@ -32444,20 +32559,26 @@
       "related_bodies": [
         {
           "name": "Institute for Innovation and Knowledge (INIC)",
-          "role": "It can issue digital strategies and guidelines; it has limited capacity and no AI evaluation mandate.",
+          "role": "It can issue strategies and guidelines. UNESCO highlights two constraints: its institutional capacity, and that such guidelines do not carry the force of law.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-4ffbfd71b9b95dfe9f354b32b6b1bbf3"
+          "id": "related_bodies-4ffbfd71b9b95dfe9f354b32b6b1bbf3",
+          "source_ids": [
+            "st-unesco-hub"
+          ]
         },
         {
           "name": "National Agency for Personal Data Protection (ANPDP)",
-          "role": "It is a data protection authority; it is named by UNESCO as a base for future AI governance.",
+          "role": "It is the national agency for personal data protection. UNESCO counts it among the critical assets for AI governance.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-e6b8362ebbe7505c9e3daf5ffbfbb8c1"
+          "id": "related_bodies-e6b8362ebbe7505c9e3daf5ffbfbb8c1",
+          "source_ids": [
+            "st-unesco-hub"
+          ]
         }
       ],
-      "notes": "Cited foreign sources for the governance context: UNESCO. UNESCO's assessment names the Institute for Innovation and Knowledge (INIC) and the data-protection agency as existing institutional anchors.\n\nUNESCO's completed readiness profile and the INIC government catalogue refer to the same assessment. The catalogue does not provide independent corroboration, and no second independent substantive source is cited.",
+      "notes": "Cited foreign sources for the governance context: UNESCO.\n\nUNESCO's completed readiness profile and the INIC government catalogue refer to the same assessment. The catalogue does not provide independent corroboration, and no second independent substantive source is cited.",
       "next_check": {
         "date": "2027-06-30",
         "reason": "Check whether the AI strategy law in UNESCO's roadmap is approved."
@@ -32556,7 +32677,7 @@
           "id": "related_bodies-bf97612bd1525de68543e315c942f8dc"
         }
       ],
-      "notes": "The press report is secondary; the UN page is a firsthand account of its work with the ICT ministry. A newly established AI research group at the Royal Science and Technology Park is a research body, not an evaluation one.",
+      "notes": "The press report is secondary. The UN page is a firsthand account of its work with the ICT ministry. We found no evaluation role for the AI research group at the Royal Science and Technology Park that the press report names.",
       "next_check": {
         "date": "2027-01-31",
         "reason": "Check whether the national AI strategy is published."
@@ -32675,10 +32796,14 @@
         },
         {
           "name": "Ministry of Telecommunications, Digital Economy and Digitalisation",
-          "role": "It leads the AI strategy with UN Economic Commission for Africa support.",
+          "role": "It worked with the UN Economic Commission for Africa on the draft national AI strategy for 2027 to 2035. Its organisation includes a Directorate-General for Artificial Intelligence.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-755b11e987e954d3a1467852b427f01e"
+          "id": "related_bodies-755b11e987e954d3a1467852b427f01e",
+          "source_ids": [
+            "r4-td-uneca-ai-prevalidation-2026",
+            "td-mten-organigramme"
+          ]
         }
       ],
       "notes": "UNECA's firsthand workshop account gives the draft strategy period as 2027-2035, correcting the earlier 2026-2030 summary. The directorate's specific duties remain unresolved in the secondary report previously read.",
@@ -32796,10 +32921,13 @@
       "related_bodies": [
         {
           "name": "Ministry of Public Service Efficiency and Digital Transformation",
-          "role": "It leads digital transformation and AI-strategy work; no qualifying model-evaluation institute was identified.",
+          "role": "Its minister leads the Togo AI Lab.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-c37700f4c43258bcaee973a77802d5c9"
+          "id": "related_bodies-c37700f4c43258bcaee973a77802d5c9",
+          "source_ids": [
+            "tg-cega-ai-lab-2026"
+          ]
         },
         {
           "name": "Togo AI Lab",
@@ -32813,7 +32941,7 @@
           "id": "related_bodies-4b7bd078c9945487a7d271eda7d5c987"
         }
       ],
-      "notes": "The official 4 October 2024 call to develop the national AI strategy, the 24 July 2025 ministerial interview at CEGA and the CEGA Togo AI Lab institutional page confirm the lab and strategy work. The lab uses applied models for policy and service delivery; the minister distinguishes impact evaluation of programmes, and no mandate to evaluate advanced models for capabilities or behaviour risks is found. CEGA, a founding partner, supplies the institutional evidence. No national strategy adoption date is asserted.",
+      "notes": "The sources are the official 4 October 2024 call to develop the national AI strategy, the 24 July 2025 ministerial interview at CEGA and the CEGA Togo AI Lab institutional page. We found no mandate to evaluate advanced models for capabilities or behaviour risks. CEGA supplies the institutional evidence. No national strategy adoption date is asserted.",
       "kind": "state",
       "status_confidence": "medium",
       "region": {
@@ -33242,17 +33370,23 @@
       "related_bodies": [
         {
           "name": "National AI Council (proposed)",
-          "role": "It would advise the Ministry of Technology and Science as an expert group. It is not an evaluation body.",
+          "role": "It is proposed as an expert advisory group that would provide strategic advice for implementing AI initiatives. It would offer high-level advice to the Ministry of Technology and Science.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-dac19de78ffa5b7791e0a45fd5a4bf69"
+          "id": "related_bodies-dac19de78ffa5b7791e0a45fd5a4bf69",
+          "source_ids": [
+            "zm-ai-strategy-2025"
+          ]
         },
         {
           "name": "Ministry of Technology and Science",
-          "role": "It owns the national AI strategy.",
+          "role": "It led the development of the National Artificial Intelligence Strategy.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-d1de6c30d22159bab717fdf181ab104f"
+          "id": "related_bodies-d1de6c30d22159bab717fdf181ab104f",
+          "source_ids": [
+            "zm-ai-strategy-2025"
+          ]
         }
       ],
       "notes": "The strategy text describes an advisory council giving high-level implementation advice, and national standards and certification processes. Establishment of the council is not confirmed.\n\nThe ministry reports a UNESCO AI readiness workshop on 22–23 June 2026. The ministry also describes a review of progress under the National AI Strategy.",
@@ -33350,10 +33484,13 @@
       "related_bodies": [
         {
           "name": "Ministry of ICT, Postal and Courier Services",
-          "role": "It owns the national AI strategy and policy; it is not an evaluation body.",
+          "role": "It is to house the Artificial Intelligence Strategy Implementation Office, one of the structures to be set up to oversee the rollout of the national AI strategy.",
           "counts_as_aisi": false,
           "kind": "other",
-          "id": "related_bodies-63b209a8cfd7509eafaeb4e3952e82d1"
+          "id": "related_bodies-63b209a8cfd7509eafaeb4e3952e82d1",
+          "source_ids": [
+            "zw-businesstimes-2025"
+          ]
         },
         {
           "name": "National Digital Regulatory Committee (under POTRAZ)",
@@ -33376,7 +33513,7 @@
           "id": "related_bodies-920e476ea45b5dc88b7165140d8efc30"
         }
       ],
-      "notes": "The UN account covers the strategy launch. The Business Times report of 16 October 2025 describes planned implementation and regulatory structures; their establishment is not confirmed by an official source.",
+      "notes": "The UN account covers the strategy launch. The Business Times report of 16 October 2025 describes planned implementation and regulatory structures. We found no official confirmation that they were established.",
       "next_check": {
         "date": "2027-03-31",
         "reason": "Check the national AI strategy's implementation structure for any evaluation function."
@@ -59922,7 +60059,43 @@
         "text_sha256": "27a33235bd27a2dd1dc2ed7803950d4f6ba7ce3f61c18d385ce3247bd7a4c773",
         "text_scheme": 1
       },
-      "archive_url": "https://web.archive.org/web/20260519012049if_/https://www.ict.gov.pg/wp-content/uploads/2026/03/National-Sovereign-AI-Strategy-v15.pdf"
+      "archive_url": "https://web.archive.org/web/20260519012049if_/https://www.ict.gov.pg/wp-content/uploads/2026/03/National-Sovereign-AI-Strategy-v15.pdf",
+      "excerpts": [
+        {
+          "text": "The National Digital Economy Authority will serve as the independent regulatory authority for the digital economy",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PG"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-1458eaef386b52a78baae45405d8383d"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "develop and issue national AI safety, assurance, and compliance standards • classify AI systems according to risk level",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PG"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-1458eaef386b52a78baae45405d8383d"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        }
+      ]
     },
     {
       "id": "fj-un-statement-2026",
@@ -60144,6 +60317,23 @@
             ]
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "Technical safety-assessment capacity will be strengthened under the coordination of the Cybersecurity Presidency and in cooperation with the TÜBİTAK Artificial Intelligence Institute.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-b0f21216b34e5cb28c980913659d9ea2"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
         }
       ],
       "origin": "TR",
@@ -60693,7 +60883,43 @@
         "sha256": "f474d80abfac36d585eac9833d6f03f8cafb1fc59a29a15273564cfb52a4b940",
         "text_sha256": "1170aee2cac9d34794a3e0516e5d32a54f409e0efff5314fe16d32ab28c7fb11",
         "text_scheme": 1
-      }
+      },
+      "excerpts": [
+        {
+          "text": "The SCIA represents a platform to align national efforts in the field of artificial intelligence (AI) and emerging technologies.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MD"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-1d596937d56158c08af7c384243663b8"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "SCIA members will collaborate in the development and approval of the main strategic documents, the transposition of the AI Act into national legislation",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MD"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-1d596937d56158c08af7c384243663b8"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        }
+      ]
     },
     {
       "id": "ge-pmcg",
@@ -61136,7 +61362,63 @@
         "sha256": "a0ca761f2d7559b0967fa510662c0ab4feefcafadd5f0413e73b3b98bd36b188",
         "text_sha256": "ce4918aab414dcd15ff0078ff888287d35d249ef3217c3ad711f77e6c49630a2",
         "text_scheme": 1
-      }
+      },
+      "excerpts": [
+        {
+          "text": "La Agencia para el Desarrollo del Gobierno Electrónico y la Sociedad de la Información (Agesic) incorporó la inteligencia artificial (IA) como una línea de trabajo en materia de ciberseguridad que analiza adaptar el Marco de Ciberseguridad de Uruguay",
+          "gloss": "The Agency for the Development of Electronic Government and the Information Society (Agesic) added artificial intelligence (AI) as a line of work in cybersecurity that is analysing adapting Uruguay's Cybersecurity Framework",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "UY"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-5484fbbdceb95e68b966eecd24350a3f"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "El trabajo de identificación y análisis está en proceso, por lo que aún no se han revisado o actualizado lineamientos o recomendaciones específicas",
+          "gloss": "The identification and analysis work is in progress, so specific guidelines or recommendations have not yet been revised or updated",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "UY"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-5484fbbdceb95e68b966eecd24350a3f"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "29 de junio de 2026",
+          "gloss": "29 June 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "UY"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-5484fbbdceb95e68b966eecd24350a3f"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        }
+      ]
     },
     {
       "id": "ar-cronica-proyecto",
@@ -61832,6 +62114,23 @@
               "notes"
             ]
           ]
+        },
+        {
+          "text": "In April 2026, the Saudi Data and AI Authority (SDAIA) published the National Artificial Intelligence Risk Management Framework",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SA"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-d98ac9de98a05d15b2c4055b353a72d7"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
         }
       ],
       "origin": "SA",
@@ -62047,7 +62346,43 @@
         "sha256": "1359eae2e2589ce35f84df91158385a3d91051d12817e2631f452d6aa750bd1f",
         "text_sha256": "b94dc83558447431da6d7dfcc148ef8969a6ddab7bfa061f428b8f14d6d98431",
         "text_scheme": 1
-      }
+      },
+      "excerpts": [
+        {
+          "text": "it establishes a National AI Fund and an AI Council to oversee implementation led by the MoITT.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PK"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-cc8d14baefb95ac4a21a35c4c6699635"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "Implementation is centred on an AI Council (ministerial‑level, chaired by the Federal IT Minister)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PK"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-cc8d14baefb95ac4a21a35c4c6699635"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        }
+      ]
     },
     {
       "id": "bd-dailystar-2026",
@@ -63348,6 +63683,40 @@
             ]
           ],
           "accessed": "2026-10-24"
+        },
+        {
+          "text": "Within the National Information Technology Development Agency, the ministry has established the National Centre for Artiﬁcial Intelligence and Robotics (NCAIR).",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NG"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-b8fd48df28b75e5589903c3d98733d7b"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "This digital innovation and research facility focuses on AI, robotics, drones, the Internet of Things (IoT), and other emerging technologies",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NG"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-b8fd48df28b75e5589903c3d98733d7b"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
         }
       ]
     },
@@ -64317,7 +64686,43 @@
         "text_sha256": "95448f07a4ee709fcdae6b1c8bf3f0e655c85dd18717b9fdf9fe38c69c08e26f",
         "text_scheme": 1
       },
-      "archive_url": "https://web.archive.org/web/20250906020540if_/https://extranet.who.int/countryplanningcycles/sites/default/files/public_file_rep/RWA_Rwanda_Artificial_Intelligence_Policy_2023.pdf"
+      "archive_url": "https://web.archive.org/web/20250906020540if_/https://extranet.who.int/countryplanningcycles/sites/default/files/public_file_rep/RWA_Rwanda_Artificial_Intelligence_Policy_2023.pdf",
+      "excerpts": [
+        {
+          "text": "The National AI Policy includes the recommendation to establish a Responsible AI Office (RAI Office) during the ﬁrst year of this policy, housed within MINICT.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "RW"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-50857d7dc2f350648992a21a0fd76d9a"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "The RAI Office is to be given the mandate to implement the National AI Policy by coordinating stakeholders across institutions",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "RW"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-50857d7dc2f350648992a21a0fd76d9a"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        }
+      ]
     },
     {
       "id": "tz-ai-strategy-draft-2025",
@@ -64373,7 +64778,43 @@
         "text_scheme": 1
       },
       "archive_url": "https://web.archive.org/web/20261003022448if_/https://www.mots.gov.zm/wp-content/uploads/2025/02/Zambia-Ai-Strategy-Book-option-2.pdf",
-      "access_note": "The ministry domain www.mots.gov.zm does not resolve as of 23 October 2026, so the linked Wayback capture of 3 October 2026 is retained."
+      "access_note": "The ministry domain www.mots.gov.zm does not resolve as of 23 October 2026, so the linked Wayback capture of 3 October 2026 is retained.",
+      "excerpts": [
+        {
+          "text": "the National AI Council was proposed as an expert advisory group that would provide strategic advice for the implementation of AI initiatives across the country. Its role would be to offer high-level advice to the Ministry of Technology and Science",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ZM"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-dac19de78ffa5b7791e0a45fd5a4bf69"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "The National Artificial Intelligence Strategy development has been led by the Ministry of Technology and Science.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ZM"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-d1de6c30d22159bab717fdf181ab104f"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        }
+      ]
     },
     {
       "id": "ke-launch-2025",
@@ -67050,6 +67491,61 @@
                 "id": "related_bodies-072696e8fd915118825f6a5f7ce3b4ca"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "MH"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c523719cba8a5c0392dce5b56bb407c2"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-2fc9b4d29ab7529a85cb77358d0897a0"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "PW"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-d6bf6445df1656289a62e943a7a52d43"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TV"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-bf93d326854758808672ba36a426be5c"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "VU"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-b2e1556e4a3b518fb29cf72cbfbda067"
+              },
+              "role"
             ]
           ],
           "accessed": "2026-12-21"
@@ -69616,7 +70112,45 @@
         "sha256": "9fcc8dbf11e7f42077d02bedfe8eac20bb6646bc925c5c60a3e6c27244973080",
         "text_sha256": "49d60c3074c41bdde5bed453f3608e4578b1c46f5e96628e6c8f56cb39aa3d88",
         "text_scheme": 1
-      }
+      },
+      "excerpts": [
+        {
+          "text": "Ambas iniciativas operarán con el soporte técnico de la Senacyt",
+          "gloss": "Both initiatives will operate with the technical support of Senacyt",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PA"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-880eae881eec5a229f62ec965325ba49"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "Esta agenda junta dos piezas clave: la Estrategia Nacional de Inteligencia Artificial y la de Microelectrónica y Semiconductores.",
+          "gloss": "This agenda joins two key pieces: the National Artificial Intelligence Strategy and that for Microelectronics and Semiconductors.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PA"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-880eae881eec5a229f62ec965325ba49"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        }
+      ]
     },
     {
       "id": "pa-mobiletime-ley",
@@ -69822,6 +70356,40 @@
             ]
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "the launch of the AI Innovation Centre (AIIC) in 2025, further institutionalised The UWI’s commitment to support policy, dialogue, innovation and capacity building in AI.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c53c994b95995e5795fded5bace6d7be"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "The AIIC is the Caribbean’s largest AI centre dedicated to advancing AI research, capacity-building, commercialisation, policy and governance.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TT"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c53c994b95995e5795fded5bace6d7be"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
         }
       ],
       "origin": "TT",
@@ -70291,7 +70859,45 @@
         "text_sha256": "d34a24d9e547281d4272c65b86503877d0cc3e2a75acb7c86504ac78ed7c819e",
         "text_scheme": 1
       },
-      "archive_url": "https://web.archive.org/web/20261017022408if_/https://www.observatorioia.com.pa/wp-content/uploads/2026/07/iapanama_2026-2036_download.pdf"
+      "archive_url": "https://web.archive.org/web/20261017022408if_/https://www.observatorioia.com.pa/wp-content/uploads/2026/07/iapanama_2026-2036_download.pdf",
+      "excerpts": [
+        {
+          "text": "Comisionada por la Secretaría Nacional de Ciencia, Tecnología e Innovación (SENACYT) y desarrollada en alianza con Georgia Tech",
+          "gloss": "Commissioned by the National Secretariat for Science, Technology and Innovation (SENACYT) and developed in partnership with Georgia Tech",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PA"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-880eae881eec5a229f62ec965325ba49"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "Actúa como catalizador ágil de ejecución (no regulador)",
+          "gloss": "Acts as an agile catalyst for execution (not a regulator)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PA"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c9dee68dede556059426a8de990c10ca"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        }
+      ]
     },
     {
       "id": "ve-lega-anteproyecto-ia",
@@ -70582,6 +71188,13 @@
                 "id": "LC"
               },
               "summary"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LC"
+              },
+              "notes"
             ]
           ],
           "accessed": "2026-10-17"
@@ -71346,7 +71959,26 @@
         "sha256": "cafcbc75844214d059d4ee28d4585df1b8b459862387392348d7a9ea2172041c",
         "text_sha256": "a47861f43a18f2ccd0900f2f34d66d7b06d860d45ccab54fdf3e1b6a98a9ddba",
         "text_scheme": 1
-      }
+      },
+      "excerpts": [
+        {
+          "text": "The Artificial Intelligence Ministry has unveiled a five-year strategy under the title \"LEAP,\" a digital transformation roadmap",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LB"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-93bc175f998d5760acbd675a2508eb2d"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        }
+      ]
     },
     {
       "id": "lb-regulations-ai-2026",
@@ -71365,7 +71997,26 @@
         "sha256": "f6df2d6e7ee63c1a1ab43c8b263ff0dccb2f9ae4bce1443a29cb53a2315b57ca",
         "text_sha256": "5378bc64e6a57e78c5ce5fd64afca4a6615fd33f9d83744a269cc1544ab348d1",
         "text_scheme": 1
-      }
+      },
+      "excerpts": [
+        {
+          "text": "The Ministry of State for Technology and Artificial Intelligence (MITAI) is the designated governmental entity responsible for orchestrating and overseeing the national AI and digital agenda, including policy formulation, strategic implementation",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LB"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-93bc175f998d5760acbd675a2508eb2d"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        }
+      ]
     },
     {
       "id": "ly-escwa-2025",
@@ -71390,6 +72041,17 @@
               },
               "check",
               "independent_source_ids"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "LY"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-4fc18c311eef593a91f1ae8e49cb2f29"
+              },
+              "role"
             ]
           ]
         }
@@ -71430,6 +72092,23 @@
             ]
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "The Ethics Charter follows suit. Drafting is attributed to the General Information Authority working “in coordination with sectoral entities and relevant national bodies.”",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LY"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-4fc18c311eef593a91f1ae8e49cb2f29"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
         }
       ],
       "origin": "LB",
@@ -71579,6 +72258,40 @@
             ]
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "AI Excellence Centres shall be established at federal, provincial, and local levels, as well as in universities, AI related research institutions, and educational institutions to promote AI study, research, development, and application.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NP"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-d18a70b7f8e553a1afb77df87ba7c42d"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "Organize training and workshops to develop AI skills for students and researchers.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NP"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-d18a70b7f8e553a1afb77df87ba7c42d"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
         }
       ],
       "origin": "NP",
@@ -71736,6 +72449,42 @@
           ],
           "gloss": "in cooperation with the Ministry of Communications and Technology, organised this Thursday the first Syrian Conference on Artificial Intelligence",
           "accessed": "2026-10-16"
+        },
+        {
+          "text": "L’Association syrienne pour l’intelligence artificielle et l’entrepreneuriat, en coopération avec le ministère des Communications et de la Technologie, a organisé ce jeudi la première Conférence syrienne sur l’intelligence artificielle, à la Bibliothèque nationale de Damas.",
+          "gloss": "The Syrian Association for Artificial Intelligence and Entrepreneurship, in cooperation with the Ministry of Communications and Technology, organised on Thursday the first Syrian Conference on Artificial Intelligence, at the National Library in Damascus.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SY"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-718d6acd839f5a40a0af9cafd181f355"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "la deuxième édition de l’Olympiade syrienne de l’IA (SOAI 2026), destinée aux lycéens et organisée sous le patronage du ministère des Communications et de la Technologie",
+          "gloss": "the second edition of the Syrian AI Olympiad (SOAI 2026), intended for secondary-school pupils and organised under the patronage of the Ministry of Communications and Technology",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SY"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-718d6acd839f5a40a0af9cafd181f355"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
         }
       ]
     },
@@ -71835,6 +72584,91 @@
               "role"
             ]
           ]
+        },
+        {
+          "text": "LEDAIA Executive engine: OneGov,",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LB"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-94912f866eab5370b84a1393f215336d"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "and carrying delivery and technical oversight.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LB"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-94912f866eab5370b84a1393f215336d"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "An AI National Council drawn from the private",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LB"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-3499438e9a3f54c4908b6deeba9c53df"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "society provides oversight and signs off a",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LB"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-3499438e9a3f54c4908b6deeba9c53df"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "scoreboard published every quarter.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LB"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-3499438e9a3f54c4908b6deeba9c53df"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
         }
       ],
       "origin": "LB",
@@ -71930,7 +72764,45 @@
         "sha256": "d5b4ec79bed0763c4636579380ff373d1403c590d5ce6e1051a0f806845a6f36",
         "text_sha256": "89a420bc668caa45a12c29fa51a777c6bed04f82d53af11505b0dab44743faa4",
         "text_scheme": 1
-      }
+      },
+      "excerpts": [
+        {
+          "text": "شكّلت وزارة النقل والاتصالات وتقنية المعلومات لجنة خبراء الذكاء الاصطناعي بموجب القرار الوزاري رقم 124/2025، بهدف تقديم المشورة والمقترحات لصنّاع القرار بشأن الفرص والتحديات المرتبطة بتطوير تقنيات الذكاء الاصطناعي واعتمادها في سلطنة عُمان.",
+          "gloss": "The Ministry of Transport, Communications and Information Technology formed the AI Experts Committee under Ministerial Decision 124/2025, to provide advice and proposals to decision-makers on the opportunities and challenges linked to developing and adopting AI technologies in the Sultanate of Oman.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "OM"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-d37c350a6dc35c38b542395d4d853d07"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "وتبلغ مدة عملها ثلاث سنوات من تاريخ صدور القرار",
+          "gloss": "Its term of work is three years from the date the decision was issued",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "OM"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-d37c350a6dc35c38b542395d4d853d07"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        }
+      ]
     },
     {
       "id": "ao-aipolicy-2026",
@@ -73194,6 +74066,40 @@
             ]
           ],
           "accessed": "2026-10-17"
+        },
+        {
+          "text": "highlighted progress made since the launch of the Ministry's five-year strategic plan, \"Digital Liberia: Equity, Sovereignty, and Innovation for a Connected Future.\"",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-11311abbe2035be4948db8a235d413d7"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "The summit is being organized by the Ministry of Posts and Telecommunications in collaboration with the Liberia Telecommunications Authority (LTA)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "LR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-11311abbe2035be4948db8a235d413d7"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
         }
       ],
       "origin": "LR",
@@ -73465,7 +74371,45 @@
         "sha256": "28995077f900ab6c15a35828aedb376d6ea3ef6ed5cec37dcb3615e9b99c766b",
         "text_sha256": "a2c3c4e350072d180848bec17bf44d96efa4ac2c2fbf8db2c3fb3e6bdff05b8d",
         "text_scheme": 1
-      }
+      },
+      "excerpts": [
+        {
+          "text": "Madagascar ambitionne de créer un institut international d’intelligence artificielle appliquée pour l’océan Indien.",
+          "gloss": "Madagascar aims to create an international institute of applied artificial intelligence for the Indian Ocean.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MG"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-452f84594f2558f983e9c9d85bb8d1f0"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "Une convention de partenariat, visant à lancer l’étude de faisabilité de ce projet, a été signée le vendredi 31 mai à Marrakech entre Tahina Razafindramalo (photo, à droite), ministre malgache du Développement numérique, des Postes et des Télécommunications",
+          "gloss": "A partnership agreement, aimed at launching the feasibility study of this project, was signed on Friday 31 May in Marrakech by Tahina Razafindramalo (pictured, right), Madagascar's Minister of Digital Development, Posts and Telecommunications",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MG"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-452f84594f2558f983e9c9d85bb8d1f0"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        }
+      ]
     },
     {
       "id": "ml-osiris-ciar-2026",
@@ -73503,7 +74447,43 @@
         "sha256": "697024ce85c922b87f6066ea01de6feff1ae548a20d0e6e9e065691ec053e864",
         "text_sha256": "b910751968602b9579494d58fb89f3db2625ac4e9e465b9345524e10b0477cc7",
         "text_scheme": 1
-      }
+      },
+      "excerpts": [
+        {
+          "text": "Draft by The Ministry of Digital Transformation, Innovation and Modernization of Administration",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-867b171b52d3535b851e3eb6739dd1c0"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "The National Artificial Intelligence Strategy of Mauritania 2024-2029",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MR"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-867b171b52d3535b851e3eb6739dd1c0"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        }
+      ]
     },
     {
       "id": "mw-dmap-ai-2026",
@@ -73767,6 +74747,23 @@
               "notes"
             ]
           ]
+        },
+        {
+          "text": "Undersecretary of the Ministry of Information, emphasized that AI will be a powerful ally rather than a replacement for human endeavor.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SS"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a9b25ca8aef55e14a8ee914a04304767"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
         }
       ],
       "origin": "SS",
@@ -73799,6 +74796,40 @@
               "summary"
             ]
           ]
+        },
+        {
+          "text": "The Institute for Innovation and Knowledge (INIC) can issue strategies and guidelines, but two constraints are highlighted: institutional capacity and the fact that such guidelines do not carry the force of law.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ST"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-4ffbfd71b9b95dfe9f354b32b6b1bbf3"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "The existing personal data protection framework (LPDP) and the National Agency for Personal Data Protection (ANPDP) are critical assets for AI governance.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ST"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-e6b8362ebbe7505c9e3daf5ffbfbb8c1"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
         }
       ],
       "origin": "UNESCO",
@@ -74133,8 +75164,36 @@
                 "id": "related_bodies-920e476ea45b5dc88b7165140d8efc30"
               },
               "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "ZW"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-63b209a8cfd7509eafaeb4e3952e82d1"
+              },
+              "role"
             ]
           ]
+        },
+        {
+          "text": "the Artificial Intelligence Strategy Implementation Office within the Ministry of ICT, Postal and Courier Services",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "ZW"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-63b209a8cfd7509eafaeb4e3952e82d1"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
         }
       ],
       "origin": "ZW",
@@ -79496,7 +80555,45 @@
         "text_sha256": "5ca3551b03680f451d4c51bd0d4594dd4f285b2172f8caf3fe85b292c236a8c6",
         "text_scheme": 1
       },
-      "access_note": "On 16 November 2026 the live page returned HTTP 404; the archived copy is cited."
+      "access_note": "On 16 November 2026 the live page returned HTTP 404; the archived copy is cited.",
+      "excerpts": [
+        {
+          "text": "Le Ministre de la Communication et des Nouvelles Technologies de l'Information, Ali Adji Salatou a présidé, ce mardi 29 juillet 2025 à Niamey, l'ouverture de la 2ème édition de la Semaine de l'Intelligence Artificielle et des Technologies Géospatiales",
+          "gloss": "The Minister of Communication and New Information Technologies, Ali Adji Salatou, chaired, on Tuesday 29 July 2025 in Niamey, the opening of the 2nd edition of the Artificial Intelligence and Geospatial Technologies Week",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-bf598ff728a75a9fb1c32817030bbf32"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "entend élaborer la stratégie nationale de l'intelligence artificielle et la gestion des données dans une démarche inclusive",
+          "gloss": "intends to draw up the national artificial intelligence strategy and data management in an inclusive approach",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NE"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-bf598ff728a75a9fb1c32817030bbf32"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        }
+      ]
     },
     {
       "id": "ne-government-cnac-2025",
@@ -79578,6 +80675,17 @@
                 "id": "related_bodies-4b7bd078c9945487a7d271eda7d5c987"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TG"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c37700f4c43258bcaee973a77802d5c9"
+              },
+              "role"
             ]
           ],
           "accessed": "2026-10-17"
@@ -79905,7 +81013,27 @@
         "text_scheme": 1
       },
       "archive_url": "https://web.archive.org/web/20260509071434if_/https://egov.tj/uploads/2025/9/25/db29ff250e97ee01de3339e6bf2423e6_original.144805.pdf",
-      "instrument_status_checked": "2026-11-09"
+      "instrument_status_checked": "2026-11-09",
+      "excerpts": [
+        {
+          "text": "расширения цифровой экономики, Агентство инноваций и цифровых технологий при Президенте Республики Таджикистан определено уполномоченным государственным органом в данной сфере",
+          "gloss": "of expanding the digital economy, the Agency of Innovation and Digital Technologies under the President of the Republic of Tajikistan is designated the authorised state body in this field",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TJ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-9c5fa69247965495b00e812f5907ffef"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        }
+      ]
     },
     {
       "id": "tj-recheck2-teaching-institute",
@@ -79960,7 +81088,45 @@
         "sha256": "4e637b0005893b6fa5fdb876ed91d2a9ff11e4b17a33b137f916c3b652fe017b",
         "text_sha256": "a8a3168f26a106b266b504b2dba8c5752420999f7d138c44d9640b7bfbccc3d1",
         "text_scheme": 1
-      }
+      },
+      "excerpts": [
+        {
+          "text": "дар доираи лоиҳаи «IT Hub Dushanbe» таъсиси Маркази минтақавии зеҳни сунъӣ пешбинӣ гардидааст",
+          "gloss": "within the 'IT Hub Dushanbe' project, the establishment of a Regional Artificial Intelligence Centre is envisaged",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TJ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-4dcc643b7dc157aeb8415e2842419cbb"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "Марказ дорои озмоишгоҳҳои муосир, марказҳои тадқиқотӣ, майдонҳои инноватсионӣ, толорҳои баргузории чорабиниҳои байналмилалӣ ва маркази пуриқтидори коркарди додаҳо хоҳад буд.",
+          "gloss": "The Centre will have modern laboratories, research centres, innovation spaces, halls for international events and a high-capacity data-processing centre.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TJ"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-4dcc643b7dc157aeb8415e2842419cbb"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        }
+      ]
     },
     {
       "id": "tm-recheck2-ai-centre-plan",
@@ -79996,7 +81162,45 @@
         "sha256": "cea08f2712406921c42d3936a908c1da5b707fb4a75306d21138d00bdebaa798",
         "text_sha256": "18592254050b9d273eaa9ebd88e52c91a6693dc8f5ed7df4025d548e2ac0b410",
         "text_scheme": 1
-      }
+      },
+      "excerpts": [
+        {
+          "text": "«Türkmentelekom» döwlet elektroaragatnaşyk kompaniýasynyň binýadynda emeli aň ulgamynda Başarnyklar merkezini döretmek göz öňünde tutulýar.",
+          "gloss": "It is planned to create a Competence Centre in the field of AI on the basis of the state telecommunications company TurkmenTelecom.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TM"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-62875bfb12bf520d928cf13b8cf5e366"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "Täze merkez milli sanly ileri tutulýan ugurlary goldamak, ylmy-barlag işlerini geçirmek hem-de ýokary hünärli işgärleri taýýarlamak bilen meşgullanar.",
+          "gloss": "The new centre will support national digital priorities, carry out research and train highly qualified staff.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TM"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-62875bfb12bf520d928cf13b8cf5e366"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        }
+      ]
     },
     {
       "id": "tm-recheck2-ai-strategy-workshop",
@@ -80673,7 +81877,43 @@
         "sha256": "d7f2ad1f08465440a8baeb252920d5392ff8b6e6eef851004285f82322e45015",
         "text_sha256": "45aa494d60b97b97593316a2f6c44bc3f2b55f750028eefa89c0bad79d3fa058",
         "text_scheme": 1
-      }
+      },
+      "excerpts": [
+        {
+          "text": "an Agreement on Cooperation in AI-Powered Metrology was concluded between the Guangxi Zhuang Autonomous Region Institute of Metrology and Test and the National Institute of Metrology of Myanmar",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MM"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-5b5eba6c11f55705996c4d56da5f85e6"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "the Ministry, in collaboration with relevant ministries and organizations, has been formulating AI strategies and policies",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "MM"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-4283884913a65142964a6d25c9be7d00"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        }
+      ]
     },
     {
       "id": "au-myefo-2025-26",
@@ -109654,6 +110894,17 @@
               },
               "check",
               "governance_note"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SL"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-a054d63fe45b5c6ea34130a1e0822ca8"
+              },
+              "role"
             ]
           ],
           "accessed": "2026-10-17"
@@ -110224,7 +111475,26 @@
         "sha256": "b11ad5d7e3ff377f1b695fa30f5f0db3f5e6677c6108a7af1d5e10ea4ce20e83",
         "text_sha256": "111ce53652e5a51f6227368f8c494379366b18f51228f44d38b7397fbcb46e0f",
         "text_scheme": 1
-      }
+      },
+      "excerpts": [
+        {
+          "text": "An AI Risk Observatory will be established under SENACYT to monitor global trends in AI security and track local incidents of algorithmic harm. This observatory will produce annual reports to inform lawmakers and regulators",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "PA"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-c09ae0893f8d5cc399e9cd2f06dfb543"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        }
+      ]
     },
     {
       "id": "r4-ae-mbrsg-aisi-brief",
@@ -110698,6 +111968,23 @@
               "governance_note"
             ]
           ]
+        },
+        {
+          "text": "led by the United Nations Economic Commission for Africa (ECA), in collaboration with the Ministry of Telecommunications, the Digital Economy and Digitalisation and the National Committee, the draft strategy outlines Chad’s artificial intelligence priorities for 2027–2035.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "TD"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-755b11e987e954d3a1467852b427f01e"
+              },
+              "role"
+            ]
+          ],
+          "accessed": "2026-12-21"
         }
       ],
       "access_note": "UNECA press release of 8 October 2026. The earlier event page, read on 17 October 2026, is no longer online; it is archived at https://web.archive.org/web/20261012102905/https://www.uneca.org/eca-events/chad-moves-towards-adopting-its-national-artificial-intelligence-strategy-eca-support.",
@@ -113423,6 +114710,17 @@
                 "id": "NA"
               },
               "notes"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NA"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-59db4df73823597a9919f563ec6ba027"
+              },
+              "role"
             ]
           ]
         },
@@ -113437,6 +114735,17 @@
               "related_bodies",
               {
                 "id": "related_bodies-eb2a470e8113508fbe97e9b64ee5092e"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NA"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-59db4df73823597a9919f563ec6ba027"
               },
               "role"
             ]
@@ -128493,6 +129802,17 @@
                 "id": "SA"
               },
               "notes"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "SA"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-d98ac9de98a05d15b2c4055b353a72d7"
+              },
+              "role"
             ]
           ],
           "accessed": "2026-10-24"
@@ -134101,6 +135421,17 @@
                 "id": "related_bodies-4866f5bb18595aeb9fcb288725601fa3"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "QA"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f1c25c68cae1522e8e1d6648f18adcaf"
+              },
+              "role"
             ]
           ],
           "accessed": "2026-10-25"
@@ -134163,6 +135494,17 @@
               "related_bodies",
               {
                 "id": "related_bodies-4866f5bb18595aeb9fcb288725601fa3"
+              },
+              "role"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "QA"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-f1c25c68cae1522e8e1d6648f18adcaf"
               },
               "role"
             ]
@@ -140543,6 +141885,17 @@
                 "id": "TD"
               },
               "summary"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "TD"
+              },
+              "related_bodies",
+              {
+                "id": "related_bodies-755b11e987e954d3a1467852b427f01e"
+              },
+              "role"
             ]
           ]
         },
