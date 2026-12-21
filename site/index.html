@@ -2755,10 +2755,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var ids = new Set((e.supports || []).map(function (p) { return leaves[p]; }).filter(Boolean));
       ids.forEach(function (id) { index[id].excerpts.push({ source: s, excerpt: e, index: ei }); });
     }); });
-    // A claim's own quote comes first: its source leads source_ids, and the AI Act's words on a clause it cites follow (docs/design/claims-1.1.md, Checks).
+    // A claim's own quote comes first, then the AI Act's words on a clause it cites: own_source is page data's, only on a claim with several sources (docs/design/claims-1.1.md, Checks).
     Object.keys(index).forEach(function (id) {
-      var order = index[id].claim.source_ids || [], at = function (b) { return order.indexOf(b.source.id); };
-      index[id].excerpts.sort(function (a, b) { return at(a) - at(b); });
+      var own = index[id].claim.own_source;
+      if (own) index[id].excerpts.sort(function (a, b) { return (b.source.id === own) - (a.source.id === own); });
     });
     return index;
   }

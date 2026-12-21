@@ -4,6 +4,7 @@ generated institutes[].functions rows, each gate with its mutation."""
 import copy
 import json
 import re
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -307,6 +308,22 @@ def quote_ai_act(d, collection="jurisdictions", own="High-risk AI systems under 
     d[collection][0]["claims"][0]["source_ids"] = ["gb-source", "ai-act"]
     next(e for e in d["sources"][0]["excerpts"] if f"/{collection}/0/claims/0/text" in e["supports"])["text"] = own
     return d
+
+
+def test_page_data_names_the_source_of_the_claims_own_quote(claimed):
+    """The page draws that quote first and dates the entry by it; the download has it as the first of source_ids."""
+    published = build.export_dataset(quote_ai_act(claimed))
+    page = json.loads(build.page_data(published))
+    assert page["jurisdictions"][0]["claims"][0]["own_source"] == "gb-source"
+    assert "own_source" not in published["jurisdictions"][0]["claims"][0]
+    source = (Path(__file__).parents[1] / "site/index.html").read_text(encoding="utf-8")
+    start = source.index("  function claimIndex(")
+    fields = next(line for line in source.splitlines() if line.startswith("  function claimFields("))
+    script = fields + "\n" + source[start:source.index("  var CLAIM_INDEX = {}", start)]
+    page["sources"].reverse()  # the AI Act before the claim's source
+    call = f"{script}\nconst d = {json.dumps(page)}; const c = d.jurisdictions[0].claims[0];\nconsole.log(JSON.stringify(claimIndex(d)[c.id].excerpts.map(b => b.source.id)));"
+    result = subprocess.run(["node", "-e", call], capture_output=True, text=True, check=True)
+    assert json.loads(result.stdout) == ["gb-source", "ai-act"]
 
 
 def claim_errors(d):

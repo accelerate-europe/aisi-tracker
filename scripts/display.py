@@ -1859,7 +1859,7 @@ def page_data(published: dict, build_mark: str | None = None, *, state_render: b
     entry's changes there and in latest_change, as Version history shows the version, date and summary only),
     minified. Functions, closest-body activity, claims and excerpt anchors stay for
     the cards and their quotes on open. Each jurisdiction gains two page-only keys: card (whether the long page
-    has its card) and page_path (its relative page address), and the file gains state_pages_listed. The build mark
+    has its card) and page_path (its relative page address); its claims with several sources gain own_source; and the file gains state_pages_listed. The build mark
     (content_mark of the file without it) is its last key. aisi.json stays the public download; the page fetches
     this file by a URL carrying the same mark."""
     page = {k: v for k, v in published.items() if k not in PAGE_DATA_DROPPED["top"]}
@@ -1885,6 +1885,9 @@ def page_data(published: dict, build_mark: str | None = None, *, state_render: b
         kept = {k: v for k, v in record.items() if k not in PAGE_DATA_DROPPED["records"] and k not in state_only.get(kind, ())}
         if state_only and "timeline" in record:
             kept["timeline"] = [event(e) for e in record["timeline"]]
+        if kind == "jurisdictions" and "claims" in record:
+            # the source of a claim's own quote, which the page puts before the AI Act's (claim_checks.check_clause_quotes)
+            kept["claims"] = [c | {"own_source": c["source_ids"][0]} if len(c["source_ids"]) > 1 else c for c in record["claims"]]
         if "check" in record:
             # governance_source_ids only beside why_none, the reason the page cites to them
             kept["check"] = {k: record["check"][k] for k in keep if k in record["check"] and (k != "governance_source_ids" or "why_none" in record["check"])}
