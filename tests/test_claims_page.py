@@ -170,7 +170,9 @@ def test_closest_body_in_summary_needs_a_migrated_summary_that_names_it(named, m
               "closest_body": {"name": "Fixture lab", "body_id": "lab", "display": {"source_links": ["s1"]}}}
     if migrated:
         record["claims"] = [{"id": "role", "kind": "function", "body_id": "lab"}]
-    assert page_call(f"closestBodyInSummary({json.dumps(record)})") is given
+    assert page_call(f"(globalThis.STATE_PAGES = false, closestBodyInSummary({json.dumps(record)}))") is given
+    record["check"] = {"why_none": "We found no law."}  # a state's page gives this in the summary's place, so its block names the body
+    assert page_call(f"(globalThis.STATE_PAGES = true, closestBodyInSummary({json.dumps(record)}))") is False
 
 
 def saved_claim_page():

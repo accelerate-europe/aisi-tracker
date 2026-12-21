@@ -2859,7 +2859,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   }
   function bodyClaims(j, id) { return (j.claims || []).filter(function (c) { return c.kind === "function" && c.body_id === id && c !== shownLead(j); }); }
   // summaries.pattern_2 includes the stage whenever a migrated summary names the closest body.
-  function closestBodyInSummary(j) { return !!(j.closest_body && "claims" in j && (j.summary || "").indexOf(j.closest_body.name) >= 0); }
+  // A state's page gives the written reason in the summary's place, so there the summary has named nothing.
+  function closestBodyInSummary(j) { return !(STATE_PAGES && j.check && j.check.why_none) && !!(j.closest_body && "claims" in j && (j.summary || "").indexOf(j.closest_body.name) >= 0); }
   // Without a closest body or a development, the finding leads with the state's first AI Act authority and gives its roles and
   // designation state (summaries.pattern_4), and takes its citations. A card then has no role line where that body is the only authority
   // (nonIdentifiedBodies). A state's page always has the role lines.
