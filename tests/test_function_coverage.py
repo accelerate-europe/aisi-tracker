@@ -9,6 +9,7 @@ from jsonschema import Draft202012Validator
 from scripts import build
 from scripts.claim_checks import check_claims, coverage_codes
 from scripts.references import authored_schema, stable_selector, support_pointer
+from scripts.row_checks import check_websites
 
 SCHEMA = json.loads(build.SCHEMA.read_text())
 GROUPS = {"model_testing": "Testing and science", "convening": "Ecosystem", "policy_advice": "Informing government", "certification": "Rules"}
@@ -26,6 +27,7 @@ def covered(dataset):
     state = {k: copy.deepcopy(with_institute[k]) for k in ("kind", "population", "gdp", "region", "check", "source_ids", "related_bodies")}
     state.update(europe_scope=False, id="FR", name="Second synthetic state", eu_member=True, status="exploring", status_since="2024", status_confidence="high", summary="A synthetic plan is explored.",
                  timeline=[{**copy.deepcopy(with_institute["timeline"][0]), "id": "explored", "event": "exploration_started", "date": "2024"}])
+    state["check"]["passes"] = [{"date": "2026-10-17", "languages": ["en"], "places": ["web search"], "fields": ["functions"]}]
     d["jurisdictions"].append(state)
     related = state["related_bodies"][0]
     named = {"id": "bodies-" + "1" * 32, "body_id": "test-regulator", "basis": "mandate", **{k: related[k] for k in ("name", "name_en") if k in related}}
@@ -207,3 +209,33 @@ def test_link_fails(linked, name):
     mutate, message = LINKS[name]
     mutate(linked)
     assert any(message in e for e in check_claims(linked)), check_claims(linked)
+
+
+def test_a_state_gives_one_search_date(covered):
+    published = build.export_dataset(covered)["jurisdictions"][1]
+    assert published["check"]["last_searched"] == published["function_coverage"]["date"] == "2026-10-17"
+    covered["jurisdictions"][1]["check"]["passes"].append({"date": "2026-10-19", "languages": ["en"], "places": ["web search"], "fields": ["status"]})
+    assert build.export_dataset(covered)["jurisdictions"][1]["check"]["last_searched"] == "2026-10-19"
+    covered["jurisdictions"][1]["function_coverage"]["date"] = "2026-10-18"
+    assert any("differs from the latest check.passes entry for functions (2026-10-17)" in e for e in check_claims(covered))
+
+
+def test_a_search_note_states_nothing(covered):
+    cells(covered)[0]["searched"] = "The body's founding act, which sets it up for research."
+    assert any("'which' starts a statement" in e for e in check_claims(covered))
+
+
+def test_a_body_has_one_homepage(covered):
+    """A coverage body takes its related body's homepage; two addresses for one body in a state's record fail."""
+    state = covered["jurisdictions"][1]
+    state["related_bodies"][0]["website"] = "https://regulator.example/"
+    cells(covered)[1]["bodies"][1]["website"] = "https://council.example/"
+    assert shape_errors(covered) == []
+    bodies = build.export_dataset(covered)["jurisdictions"][1]["function_coverage"]["cells"][1]["bodies"]
+    assert [b["website"] for b in bodies] == ["https://regulator.example/", "https://council.example/"]
+    twin = copy.deepcopy(cells(covered)[1]["bodies"][1])
+    twin.update(id="bodies-" + "3" * 32, name="Synthetic Council (SC)", website="https://other.example/")
+    cells(covered)[2]["bodies"].append(twin)
+    assert any("elsewhere in the same state's record" in e for e in check_websites(covered))
+    twin.update(name="Synthetic Council; Synthetic Office")
+    assert any("names several bodies" in e for e in check_websites(covered))

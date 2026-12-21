@@ -4,6 +4,7 @@ generated institutes[].functions rows, each gate with its mutation."""
 import copy
 import json
 import re
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -202,7 +203,7 @@ def test_page_data_keeps_claims_and_functions(claimed):
         for record, original in zip(page[collection], published[collection]):
             assert record.get("claims") == original.get("claims")
             assert record.get("functions") == original.get("functions")
-    assert page["jurisdictions"][0]["check"] == {"last_checked": "2026-10-17", "method": "individual"}
+    assert page["jurisdictions"][0]["check"] == {"last_checked": "2026-10-17", "last_searched": "2026-10-17", "method": "individual"}
 
 
 def test_no_vocabulary_no_rows(dataset):
@@ -297,6 +298,59 @@ def unbind(d, pointer):
     for e in d["sources"][0]["excerpts"]:
         e["supports"] = [p for p in e["supports"] if p != pointer]
     d["sources"][0]["excerpts"] = [e for e in d["sources"][0]["excerpts"] if e["supports"]]
+
+
+def quote_ai_act(d, collection="jurisdictions", own="High-risk AI systems under Annex III point 1.", url="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689"):
+    """The state's claim cites an annex point by number, and the AI Act's own words on that point stand beside its quote."""
+    act = copy.deepcopy(d["sources"][0])
+    act.update(id="ai-act", url=url, excerpts=[excerpt("1. Biometrics", f"/{collection}/0/claims/0/text")])
+    d["sources"].append(act)
+    d[collection][0]["claims"][0]["source_ids"] = ["gb-source", "ai-act"]
+    next(e for e in d["sources"][0]["excerpts"] if f"/{collection}/0/claims/0/text" in e["supports"])["text"] = own
+    return d
+
+
+def test_page_data_names_the_source_of_the_claims_own_quote(claimed):
+    """The page draws that quote first and dates the entry by it; the download has it as the first of source_ids."""
+    published = build.export_dataset(quote_ai_act(claimed))
+    page = json.loads(build.page_data(published))
+    assert page["jurisdictions"][0]["claims"][0]["own_source"] == "gb-source"
+    assert "own_source" not in published["jurisdictions"][0]["claims"][0]
+    source = (Path(__file__).parents[1] / "site/index.html").read_text(encoding="utf-8")
+    start = source.index("  function claimIndex(")
+    fields = next(line for line in source.splitlines() if line.startswith("  function claimFields("))
+    script = fields + "\n" + source[start:source.index("  var CLAIM_INDEX = {}", start)]
+    page["sources"].reverse()  # the AI Act before the claim's source
+    call = f"{script}\nconst d = {json.dumps(page)}; const c = d.jurisdictions[0].claims[0];\nconsole.log(JSON.stringify(claimIndex(d)[c.id].excerpts.map(b => b.source.id)));"
+    result = subprocess.run(["node", "-e", call], capture_output=True, text=True, check=True)
+    assert json.loads(result.stdout) == ["gb-source", "ai-act"]
+
+
+def claim_errors(d):
+    return [e for e in claim_checks.check_claims(d) if "quote" in e or "source_ids" in e]
+
+
+@pytest.mark.parametrize("url", ["https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689", "https://eur-lex.europa.eu/legal-content/EN/AUTO/?uri=CELEX:02024R1689-20260727"])
+def test_the_ai_act_may_say_what_a_cited_clause_covers(claimed, url):
+    assert claim_errors(quote_ai_act(claimed, url=url)) == []
+
+
+def test_the_ai_act_quote_needs_a_cited_clause_and_stands_second(claimed):
+    uncited = quote_ai_act(copy.deepcopy(claimed), own="Research on the security of foundation models.")
+    assert any("cites no article or annex" in e for e in claim_errors(uncited))
+    first = quote_ai_act(copy.deepcopy(claimed))
+    first["jurisdictions"][0]["claims"][0]["source_ids"].reverse()
+    assert any("own source first" in e for e in claim_errors(first))
+    third = quote_ai_act(copy.deepcopy(claimed))
+    third["jurisdictions"][0]["claims"][0]["source_ids"] = ["another-source", "ai-act", "gb-source"]
+    assert any("own source first" in e for e in claim_errors(third))
+    other = quote_ai_act(copy.deepcopy(claimed), url="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1755")
+    assert any("exactly one quote" in e for e in claim_errors(other))
+    institute = quote_ai_act(copy.deepcopy(claimed), collection="institutes")
+    assert any("exactly one quote" in e for e in claim_errors(institute))
+    twice = quote_ai_act(copy.deepcopy(claimed))
+    twice["sources"][0]["excerpts"].append(excerpt("A second quote on Annex III.", "/jurisdictions/0/claims/0/text"))
+    assert any("exactly one quote of its own beside the AI Act's" in e for e in claim_errors(twice))
 
 
 MUTATIONS = {

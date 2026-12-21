@@ -16140,7 +16140,7 @@ def check_page_data(dist: Path, data: dict) -> list[str]:
     dataset version and the file's hash; and the page script reads none of the fields the build leaves out
     (display.PAGE_DATA_DROPPED, the one list of them)."""
     import hashlib
-    from display import PAGE_DATA_DROPPED, page_data
+    from display import BODY_FIELDS, PAGE_DATA_DROPPED, page_data
 
     errors = []
     path = dist / "data/page.json"
@@ -16178,10 +16178,14 @@ def check_page_data(dist: Path, data: dict) -> list[str]:
     for kind in ("jurisdictions", "institutes"):
         shown = {r["id"]: r for r in page.get(kind, [])}
         for record in data.get(kind, []):
-            fields = [f for f in only[kind] if f in record] + [f"timeline {e['id']} {f}" for e in record.get("timeline", []) for f in only["timeline"] if f in e]
+            linked = [f"{f} {b}" for f in BODY_FIELDS for b in only["bodies"] if f'"{b}":' in json.dumps(shown.get(record["id"], {}).get(f))]
+            if linked:
+                errors.append(f"data/page.json: {kind} {record['id']} carries {', '.join(linked)}, which only the state pages draw")
+            names = (*only[kind], *(only["without_card"] if kind == "jurisdictions" and not has_card(record) else ()))
+            fields = [f for f in names if f in record] + [f"timeline {e['id']} {f}" for e in record.get("timeline", []) for f in only["timeline"] if f in e]
             if not fields:
                 continue
-            leaked = [f for f in only[kind] if f in shown.get(record["id"], {})] + [f"timeline {e['id']} {f}" for e in shown.get(record["id"], {}).get("timeline", []) for f in only["timeline"] if f in e]
+            leaked = [f for f in names if f in shown.get(record["id"], {})] + [f"timeline {e['id']} {f}" for e in shown.get(record["id"], {}).get("timeline", []) for f in only["timeline"] if f in e]
             if leaked:
                 errors.append(f"data/page.json: {kind} {record['id']} carries {', '.join(leaked)}, which only the state pages draw")
             path = dist / api_root(data) / kind / f"{record['id']}.json"

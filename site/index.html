@@ -470,6 +470,7 @@ details[open] > summary::after, .list-more[aria-expanded="true"]::after { backgr
 .conf { font: var(--type-meta); color: var(--ink); }
 .qualifiers { color: var(--ink); }
 .cite-glue, .cites { white-space: nowrap; }
+.cite-glue a:not(.cn) { white-space: normal; } /* a linked name wraps between its words; its last word and the citation stay together */
 .cites { margin-inline-start: .12em; display: inline; font-family: var(--body); font-weight: var(--weight-meta); font-size: min(.75em, var(--size-meta)); line-height: 0; position: relative; top: -.4em; } /* relative to the text it annotates, never above meta size (beside a big figure) */
 .cite-group, .cn { font: inherit; line-height: 0; display: inline-block; position: relative; color: var(--link); text-decoration-line: none; margin-inline: 0; }
 .cite-group { padding: 0; border: 0; background: none; cursor: pointer; text-decoration-thickness: var(--underline-width); text-underline-offset: var(--underline-offset); }
@@ -2769,6 +2770,11 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var ids = new Set((e.supports || []).map(function (p) { return leaves[p]; }).filter(Boolean));
       ids.forEach(function (id) { index[id].excerpts.push({ source: s, excerpt: e, index: ei }); });
     }); });
+    // A claim's own quote comes first, then the AI Act's words on a clause it cites: own_source is page data's, only on a claim with several sources (docs/design/claims-1.1.md, Checks).
+    Object.keys(index).forEach(function (id) {
+      var own = index[id].claim.own_source;
+      if (own) index[id].excerpts.sort(function (a, b) { return (b.source.id === own) - (a.source.id === own); });
+    });
     return index;
   }
   var CLAIM_INDEX = {}, SOURCE_INDEX = {}, LEAD_INS = {};
@@ -2804,7 +2810,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         }
         block.appendChild(line);
       });
-      if (sourced) block.appendChild(quoteSourceLine(s, !own || own.source.id !== s.id));
+      if (sourced || s.id !== entry.excerpts[0].source.id) block.appendChild(quoteSourceLine(s, !own || own.source.id !== s.id)); // a second source's quote always names it
       // Only a failed state shows under a quote, the quotation's own, never its source's; a confirmed re-read is said in the record's source list (principle: Re-read line).
       var reread = rereadLine({ excerpts: [e] });
       if (reread && /\bfailed\b/.test(reread.className)) { archiveCopy(reread, s); block.appendChild(reread); }
@@ -3989,7 +3995,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var vocab = m.vocabularies.function || {}, cols = fnColumns(vocab), rows = fnRows(i, cols.codes), open = cols.columns.filter(function (code) { return !fnCoded(rows[code].value); }), cells = coverageCells(j);
     if (!open.length) return [];
     var box = fnTable((cells ? [coverageColumn(cells, cite, FN_TABLE.other)] : []).concat(officeColumn(fnRows(eu.office, cols.codes), eu.record)), vocab, [{ codes: open }], [], j.name);
-    if (cells) box.appendChild(searchedLine(j.function_coverage));
+    if (cells) box.appendChild(searchedLine(j));
     return [el("h3", null, STATE_WORDS.otherFunctions), box];
   }
   // One evidence renderer (owner, 17 Dec 2026, answers 70 to 73): every view of a function's evidence draws its status line and
@@ -4124,7 +4130,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     return { key: "office", name: EU_ROLE.head, head: EU_ROLE.head, link: eu.page_path + "#does", value: function (code) { return roles[code].value; }, status: function (code) { return evWordLine(roles[code].value); },
       fold: function (code) { if (!fnCoded(roles[code].value)) return []; var p = el("p", "running-text fn-office-line"), a = el("a", null, FN_TABLE.office); a.href = eu.page_path + "#fn-" + code; p.appendChild(a); return [{ node: p, cls: "ev-lead" }]; } };
   }
-  function searchedLine(coverage) { var day = el("p", "small running-text", STATE_WORDS.searched); day.appendChild(dated(coverage.date)); day.appendChild(document.createTextNode(".")); return day; }
+  function searchedLine(j) { var day = el("p", "small running-text", STATE_WORDS.searched); day.appendChild(dated(j.check.last_searched)); day.appendChild(document.createTextNode(".")); return day; }
   // Who covers each function in a state without an institute (function_coverage): the functions by group, each with the bodies a
   // text gives the task and what the text says of it, or that none is named and what was read. Facts only: no line says what a state misses.
   // The count line above the functions block, from the national column only (owner and hub, 16 Dec 2026): one home for its wording.
@@ -4176,7 +4182,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     // One legend line under the block (owner, 16 Dec 2026, item 50), its words the owner's, with the full definitions in the Method.
     var legend = el("p", "small running-text coverage-legend", "The " + drawn.length + " functions a national body could hold for an AI security institute (AISI). " + ACTIVITY_WORDS.active + ": a public text reports the work. " + ACTIVITY_WORDS.assigned + ": a government text gives the job. Full definitions in the "), method = el("a", null, "Method");
     method.href = "method.html#function-coverage"; legend.appendChild(method); legend.appendChild(document.createTextNode(".")); box.appendChild(legend);
-    box.appendChild(searchedLine(j.function_coverage));
+    box.appendChild(searchedLine(j));
     return [box];
   }
   // The set-up steps (display.setup_steps: oldest first, each with its line and sources), each under its date and what it was (owner, 15 Dec 2026).
