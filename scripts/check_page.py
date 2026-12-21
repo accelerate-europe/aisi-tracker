@@ -14703,7 +14703,7 @@ const entryDate = day => day.length > 4 ? (day.length > 7 ? +day.slice(8, 10) + 
 const checkHeading = (detail, cell, country, institute, code, key) => {
   // An opened function adds its entries under the name and status line it already shows: no title or status repeats.
   const button = detail.closest('li[data-code]')?.querySelector('button.fn-function-label');
-  const first = detail.firstElementChild?.matches('.fn-kind') ? detail.firstElementChild.nextElementSibling : detail.firstElementChild;
+  const first = detail.firstElementChild;
   need(!detail.querySelector('.fn-function-head, .ev-status') && first?.matches('.ev-entry') && !!first.querySelector(':scope > .fn-claim'), key + ': inline claims repeat their title or status before the evidence');
   need(detail.getAttribute('role') === 'region' && !!button?.id && detail.getAttribute('aria-labelledby') === button.id, key + ': inline claims lost their accessible name');
 };
@@ -14749,9 +14749,11 @@ const onlyEntry = cell => cell.claim_ids.length === 1 && ['mandate', 'activity',
 const statusText = node => { const copy = node?.cloneNode(true); copy?.querySelector('.fn-uncoded')?.remove(); return copy ? copy.textContent.replace(/\s+/g, ' ').trim() : null; };
 const checkClaims = async (detail, cell, key) => {
   const items = [...detail.querySelectorAll('.fn-claim')];
-  const order = cell.claim_ids;
-  need(JSON.stringify(items.map(n => n.dataset.claim)) === JSON.stringify(order), key + ': claim order differs from generated claim_ids');
-  const activities = order.filter(id => quotes[id]?.claim.basis === 'activity'), earlierIds = activities.length - 3 >= 2 ? activities.slice(3) : []; // a fold hides two or more (item 60)
+  // One list, newest first (owner, 21 Dec 2026): a less precise date after the fuller ones, undated last, ties in the row's own order.
+  const newest = id => Number((quotes[id]?.source.published || '').replaceAll('-', '').padEnd(8, '0'));
+  const order = [...cell.claim_ids].sort((a, b) => newest(b) - newest(a));
+  need(JSON.stringify(items.map(n => n.dataset.claim)) === JSON.stringify(order), key + ': claims are not in one list, newest first');
+  const earlierIds = order.length - 3 >= 2 ? order.slice(3) : []; // a fold hides two or more (item 60)
   const earlier = detail.querySelector(':scope > details.fn-earlier'), summary = earlier?.querySelector(':scope > summary');
   need(detail.querySelectorAll('details.fn-earlier').length === (earlierIds.length ? 1 : 0), key + ': earlier disclosure count differs');
   if (earlierIds.length) {
@@ -14763,7 +14765,7 @@ const checkClaims = async (detail, cell, key) => {
   }
   for (const item of items) {
     const folded = earlierIds.includes(item.dataset.claim), line = item.parentElement;
-    need(line?.matches('.ev-line.ev-entry') && (folded ? line.parentElement === earlier : line.parentElement === detail && !!item.getClientRects().length), key + ': assignments and first three activities must be visible, earlier activities folded');
+    need(line?.matches('.ev-line.ev-entry') && (folded ? line.parentElement === earlier : line.parentElement === detail && !!item.getClientRects().length), key + ': the three newest entries must be visible, the earlier ones folded');
   }
   if (earlier && summary) {
     await new Promise(resolve => { earlier.addEventListener('toggle', resolve, {once:true}); summary.click(); });
@@ -16250,26 +16252,26 @@ def state_page_listing_errors(dist: Path, data: dict, public: bool) -> list[str]
 
 # The fold labels a state's page may use, each in one form; a new one is added here, never by a variant spelling.
 STATE_FOLD_LABELS = re.compile(r"Quote|Source statement|Note on this record|\d+ more sources? on record|Other (?:AI Act )?bodies \(\d+\)"
-                               r"|\d+ earlier search(?:es)?|Show earlier (?:entries|outputs) \(\d+\)|Earlier and other (?:funding|staff) records \(\d+\)|Show earlier steps \(\d+\)")
+                               r"|\d+ earlier search(?:es)?|Show earlier (?:entries|publications) \(\d+\)|Earlier and other (?:funding|staff) records \(\d+\)|Show earlier steps \(\d+\)")
 # An amount as the pages write it: a currency sign or code, a number and its unit.
 STATE_AMOUNT = re.compile(r"(?:US\$|S\$|A\$|C\$|CA\$|€|£|¥|₩|(?:EUR|USD|GBP|NOK|SEK|DKK|CHF|JPY|KRW|SGD|CAD|AUD|INR|MYR|KES|PLN|CZK|HUF) ?)\d[\d.,]*(?: ?(?:m|bn|k|million|billion))?")
 # A date in the form of its precision: day "7 Jul 2026", month "Jul 2026", year "2026".
 DATE_FORMS = {10: re.compile(r"[1-9]\d? [A-Z][a-z]{2} \d{4}"), 7: re.compile(r"[A-Z][a-z]{2} \d{4}"), 4: re.compile(r"\d{4}")}
 
 
+NO_INSTITUTE = re.compile(r"[A-Z].* does not currently have an AI security institute")  # the heading of a page without an institute
 ACCESS_NONE_LINE = "Privileged model access: none found"  # site/index.html STATE_WORDS.access_none (owner, 16 Dec 2026)
 
 
 def functions_vocabulary_faults(soup, record: dict, data: dict) -> list[str]:
     """One vocabulary in Functions (owner, 16 Dec 2026, item 4): no Testing or Model access head rows; model access is one line
-    under Model testing; whether evaluation work is published reads once, in Outputs."""
+    under Model testing; whether evaluation work is published has no row (owner, 21 Dec 2026): Publications lists the works."""
     institute = next((i for i in data.get("institutes", []) if i["id"] == record.get("institute_id")), None)  # the page fixtures carry no institutes
     faults = []
     if soup.select("main #does .state-rows"):
         faults.append("Functions must not open with head rows (Testing, Model access, Evaluation work)")
-    rows = soup.select('main .row[data-row="Evaluation work"]')
-    if len(rows) > 1 or (rows and rows[0].find_parent("section", id="outputs") is None):
-        faults.append("Evaluation work must read once, in Outputs")
+    if soup.select('main .row[data-row="Evaluation work"]'):
+        faults.append("a state's page has no Evaluation work row")
     lines = soup.select("main .fn-access")
     if institute is None:
         return faults + (["a model access line on a page without an institute"] if lines else [])
@@ -16364,7 +16366,7 @@ def quote_source_text(source: dict) -> str:
 
 def finding_section_repeats(soup) -> list[str]:
     """A state page's Finding never repeats an entry of a section below it (owner, 17 Dec 2026, answer 75): a Timeline step, a
-    News line or an Outputs title reads in that section only. An entry repeats when one of its sentences is one of the Finding's.
+    News line or a Publications title reads in that section only. An entry repeats when one of its sentences is one of the Finding's.
     The full stops of an abbreviation ("U.K.") end no sentence. Where an abbreviation ends one sentence and a capital starts the
     next ("... the U.K. Ministers ..."), the text cannot say which it is; the check reads it as one sentence and so may miss that
     repeat rather than report a false one, as no record's Finding today ends a sentence on an abbreviation."""
@@ -16411,7 +16413,7 @@ def key_gap_faults(soup, card) -> list[str]:
 
 def shared_credit_faults(soup, listed: list[dict], own: str) -> list[str]:
     """State pages (owner, 18 Dec 2026): where every recorded output of the whole list, folded ones too, has the same publisher's credit,
-    Outputs states it once, as the first thing above the list, and no entry repeats it; otherwise each entry not the institute's own
+    Publications states it once, as the first thing above the list, and no entry repeats it; otherwise each entry not the institute's own
     has its credit and there is no shared line. listed: expected_publications' rows; own: the institute's name."""
     def said(node):
         return " ".join(node.get_text().replace("\xa0", " ").split())
@@ -16421,7 +16423,7 @@ def shared_credit_faults(soup, listed: list[dict], own: str) -> list[str]:
     credits = set(want.values())
     once = len(want) > 1 and len(credits) == 1 and credits != {own}
     if len(shared) != once:
-        return [f"Outputs has {len(shared)} shared credit lines, the records call for {int(once)}"]
+        return [f"Publications has {len(shared)} shared credit lines, the records call for {int(once)}"]
     faults = []
     if once:
         publisher, _, institute = credits.pop().rpartition(", with ")
@@ -16469,7 +16471,7 @@ def framework_order_faults(soup, record: dict, institute: dict | None) -> list[s
     if list(rows) == ["EU status"]:
         return ["EU framework has an EU status row beside its coverage table"] if table else []
     placed = not table or all((row in table.find_all_next()) == (row is authorities) for row in rows.values())
-    faults = ([] if placed else ["EU framework's coverage table is not between the institute's relations and the authorities"]) + [] if list(rows) == [label for label in FRAMEWORK_ORDER if label in rows] else [f"EU framework's rows read {list(rows)}, not in the order {FRAMEWORK_ORDER}"]
+    faults = ([] if placed else ["EU framework's coverage table is not between the institute's relations and the authorities"]) if list(rows) == [label for label in FRAMEWORK_ORDER if label in rows] else [f"EU framework's rows read {list(rows)}, not in the order {FRAMEWORK_ORDER}"]
     for label, field in (("Role under the AI Act", "ai_act_role"), ("Link to AI Act authorities", "eu_position")):
         if (label in rows) != bool((institute or {}).get(field)):
             faults.append(f"EU framework's row {label!r} does not follow the record's {field}")
@@ -16484,18 +16486,12 @@ def framework_order_faults(soup, record: dict, institute: dict | None) -> list[s
 
 
 UNSEARCHED_WORD = "Not searched"
-PUBLICATIONS_LABEL = "Publications"
 SOURCES_LABELS = ("Sources cited", "Sources on record")  # the second where the page cites nothing
 
 
-def outputs_label_faults(soup) -> list[str]:
-    """A list under a summary line is named (owner, 17 Dec 2026, answers 69 and 72): Outputs' publications after the Evaluation work
-    row, and the source list after the Sources check line."""
+def source_label_faults(soup) -> list[str]:
+    """A list under a summary line is named (owner, 17 Dec 2026, answer 72): the source list after the Sources check line."""
     faults = []
-    for rows in soup.select('main #outputs .state-rows:has(> .row[data-row="Evaluation work"])'):
-        after = rows.find_next_sibling()
-        if after is not None and not (after.name == "h3" and " ".join(after.get_text().split()) == PUBLICATIONS_LABEL):
-            faults.append(f"Outputs: {after.name}.{'.'.join(after.get('class', []))} follows the Evaluation work row without the {PUBLICATIONS_LABEL} label")
     # Sources (answer 72): the check line is a summary, so the numbered list under it is named; "on record" when the page cites none.
     for box in soup.select("main .state-sources"):
         listed = box.select_one(":scope > ol")
@@ -16659,7 +16655,7 @@ def link_style_faults(soup) -> list[str]:
         if outside != (link.select_one(".ext-tail") is not None):
             faults.append(f"link {label}: {'leaves the site without' if outside else 'stays on the site with'} the arrow")
         parents = list(link.parents)
-        # Words before the link in its own parent make it part of a sentence, whatever the container ("See <a>Outputs</a>.");
+        # Words before the link in its own parent make it part of a sentence, whatever the container ("See <a>Publications</a>.");
         # an item's title leads its item, and the details after it (publisher, date, role) are no sentence.
         beside = "".join(node.get_text() if hasattr(node, "get_text") else str(node) for node in link.previous_siblings)
         sentence = any(id(parent) in sentences for parent in parents) or re.search(r"[^\W\d_]", beside) is not None
@@ -16752,17 +16748,17 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
 
         for fault in parliament_step_faults(soup, data):
             problem(fault)
-        for fault in (functions_vocabulary_faults(soup, record, data) + coverage_scope_faults(soup, record) + outputs_label_faults(soup)
+        for fault in (functions_vocabulary_faults(soup, record, data) + coverage_scope_faults(soup, record) + source_label_faults(soup)
                       + evidence_fold_faults(soup) + function_place_faults(soup, record, institute) + gap_partition_faults(soup, data.get("dataset", {}).get("vocabularies", {}).get("function", {}))
                       + coverage_lead_faults(soup, record, data.get("dataset", {}).get("vocabularies", {}).get("function", {}))
                       + finding_section_repeats(soup)
                       + evidence_status_faults(soup, institute, function_quotes(data) if institute else {})):
             problem(fault)
-        # A News line that refers back to Outputs leads to that entry (owner, 16 Dec 2026, item 28: "Keep, refer back").
+        # A News line that refers back to Publications leads to that entry (owner, 16 Dec 2026, item 28: "Keep, refer back").
         for link in soup.select("main #news a[href^='#output-']"):
             target = soup.find(id=link["href"][1:])
             if target is None or not target.find_parent(id="outputs"):
-                problem(f"News refers to {link['href']}, which is no Outputs entry on the page")
+                problem(f"News refers to {link['href']}, which is no Publications entry on the page")
         # A chip group has at least two chips; a single partner shows its line directly (owner, 16 Dec 2026, item 26).
         for chips in soup.select("main .partner-chips"):
             if len(chips.select(".partner-chip")) < 2:
@@ -16811,13 +16807,13 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
                 mark.decompose()
             reason = record["check"].get("why_none")
             if why is None:
-                problem("a None identified page needs its Why none is recorded section")
+                problem("a None identified page needs its No institute section")
             elif reason and (given is None or " ".join(given.get_text().split()) != " ".join(page_currency(reason).split()) or why.select_one(".why-fallback, .state-done, .closest")):
-                problem("Why none is recorded must give the record's written reason (check.why_none), alone")
+                problem("No institute must give the record's written reason (check.why_none), alone")
             elif not reason and (given is not None or bool(why.select_one(".closest")) == bool(why.select_one("p.why-fallback"))):
-                problem("Why none is recorded must answer with the closest body or the generated sentence, not both and not neither")
+                problem("No institute must answer with the closest body or the generated sentence, not both and not neither")
             elif not reason and bool(record.get("closest_body")) != bool(why.select_one(".closest")):
-                problem("Why none is recorded must show the record's closest body, and only where it has one")
+                problem("No institute must show the record's closest body, and only where it has one")
 
         def target(href):
             parts = urlsplit(href or "")
@@ -16889,12 +16885,12 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
             for section in head.select("section.state-section"):
                 section.decompose()
             if both := sorted(set(amounts(head)) & set(amounts(funding_section))):
-                problem(f"the head repeats {', '.join(both)} from Funding and staff")
-        # A link in the section row reads as the heading it jumps to (owner, 15 Dec 2026).
+                problem(f"the head repeats {', '.join(both)} from Resources")
+        # A link in the section row reads as the heading it jumps to (owner, 15 Dec 2026), or as its short form (NO_INSTITUTE; owner, 21 Dec 2026).
         for link in soup.select("nav.state-nav .group-links a[href^='#']"):
             heading = soup.select_one(f"#{link['href'][1:]} > h2")
             said, named = " ".join(link.get_text().split()), " ".join(heading.get_text().split()) if heading else None
-            if said != named:
+            if said != ("No institute" if NO_INSTITUTE.fullmatch(named or "") else named):
                 problem(f"section link {said!r} must read as its section's heading {named!r}")
         # Heading order: the h1 comes first and no level is skipped going down (screen readers navigate by it).
         levels = [int(h.name[1]) for h in soup.find_all(re.compile(r"^h[1-6]$"))]

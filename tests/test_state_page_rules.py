@@ -1,5 +1,5 @@
 """State page rules from the owner's answers of 17 Dec 2026: the other-bodies column says "Not searched" exactly where the coverage
-search has no cell, the coverage lead's counts match the cells and the table, and Outputs labels its publications."""
+search has no cell, the coverage lead's counts match the cells and the table, and the source list is named."""
 
 import copy
 
@@ -62,25 +62,11 @@ def test_the_lead_check_refuses_a_count_that_does_not_match(lead, marks):
     assert coverage_lead_faults(lead_page(lead, marks), CELLS, VOCAB)
 
 
-@pytest.mark.parametrize("between,faults", [("<h3>Publications</h3>", 0), ("", 1), ("<h3>Outputs</h3>", 1)])
-def test_a_list_under_the_evaluation_work_row_follows_its_label(between, faults):
-    from scripts.check_page import outputs_label_faults
-    html = (f'<main><section id="outputs"><div class="state-part"><div class="card state-rows"><div class="row" data-row="Evaluation work"></div></div>'
-            f'{between}<ol class="development-list"></ol></div></section></main>')
-    assert len(outputs_label_faults(BeautifulSoup(html, "html.parser"))) == faults
-
-
-def test_a_row_with_nothing_after_it_needs_no_label():
-    from scripts.check_page import outputs_label_faults
-    html = '<main><section id="outputs"><div class="state-part"><div class="card state-rows"><div class="row" data-row="Evaluation work"></div></div></div></section></main>'
-    assert outputs_label_faults(BeautifulSoup(html, "html.parser")) == []
-
-
 @pytest.mark.parametrize("label,faults", [("<h3>Sources on record</h3>", 0), ("", 1), ("<h3>Sources</h3>", 1)])
 def test_the_source_list_under_the_check_line_is_named(label, faults):
-    from scripts.check_page import outputs_label_faults
+    from scripts.check_page import source_label_faults
     html = f'<main><div class="srcs state-sources"><div class="how"><p>Last full check</p></div>{label}<ol><li>A</li></ol></div></main>'
-    assert len(outputs_label_faults(BeautifulSoup(html, "html.parser"))) == faults
+    assert len(source_label_faults(BeautifulSoup(html, "html.parser"))) == faults
 
 
 def test_every_commitment_and_proposal_instrument_has_a_status_word():
@@ -109,10 +95,10 @@ def test_a_lead_with_no_assigned_function_starts_with_the_active_work():
 
 @pytest.mark.parametrize("cites,label,faults", [(True, "Sources cited", 0), (False, "Sources on record", 0), (True, "Sources on record", 1), (False, "Sources cited", 1)])
 def test_the_source_label_follows_whether_the_page_cites(cites, label, faults):
-    from scripts.check_page import outputs_label_faults
+    from scripts.check_page import source_label_faults
     cn = '<p>Fact<a class="cn" href="#s1">1</a></p>' if cites else ""
     html = f'<main>{cn}<div class="srcs state-sources"><div class="how"></div><h3>{label}</h3><ol><li>A</li></ol></div></main>'
-    assert len(outputs_label_faults(BeautifulSoup(html, "html.parser"))) == faults
+    assert len(source_label_faults(BeautifulSoup(html, "html.parser"))) == faults
 
 
 def test_a_missing_lead_fails_and_the_table_is_still_checked():

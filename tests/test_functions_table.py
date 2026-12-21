@@ -413,7 +413,7 @@ def test_evidence_renderer_status_lines_and_entries():
     renderer = source[source.index('  // One evidence renderer (owner, 17 Dec 2026'):source.index("  // The functions fold table (owner, 16, 17")]
     renderer += source[source.index('  // A date once (owner, 16 Dec 2026, item 36'):source.index('  function fnEntry(')]
     renderer += source[source.index('  // A short view (a hover card'):source.index("  // A state page's card reads the row's own opened evidence")]
-    renderer += source[source.index('  var FN_KIND'):source.index('  // Testing and access, one home')]
+    renderer += source[source.index('  var FN_EARLIER'):source.index('  // Testing and access, one home')]
     renderer += source[source.index('  function separated('):source.index('\n  }\n', source.index('  function separated(')) + 4]
     dates = source[source.index('  var MON ='):source.index('  // A date inside running text')]
     script = """
@@ -452,7 +452,7 @@ for(const [row,status] of [
   assert.equal(said(evStatus(row)),status);
   const lines=evEntries(row,null).filter(l=>l.node.className.includes('ev-entry')).map(l=>l.node);
   const only=!!evOnlyDate(row);
-  lines.forEach((line,n)=>{const day=CLAIM_INDEX[row.claim_ids[n]].excerpts[0].source.published; assert.equal(line.children[0].textContent,only||!day?'':fmtDate(day));});
+  lines.forEach(line=>{const day=CLAIM_INDEX[line.children[1].dataset.claim].excerpts[0].source.published; assert.equal(line.children[0].textContent,only||!day?'':fmtDate(day));});
 }
 // A short view leaves out the date its status line gives, and only that date.
 for(const [lead,assigned,shown] of [['m2','2022-06-15',''],['m3','2022-06-15','Mar 2024'],['a','2022-06-15',''],['expired','2022-06-15','2020']]) {
@@ -461,23 +461,20 @@ for(const [lead,assigned,shown] of [['m2','2022-06-15',''],['m3','2022-06-15','M
   assert.equal(evEntryLine(row,lead,null,false).children[0].textContent,fmtDate(CLAIM_INDEX[lead].excerpts[0].source.published));
 }
 assert.equal(evStatusText({value:'both',claim_ids:['m2','a'],since:'2024-11-20',assigned:'2022-06-15'}),'Active since 20 Nov 2024, assigned 15 Jun 2022');
-for(const count of [1,3,4,6]) for(const value of ['activity','both']) {
-  const activityIds=['z','b','q','c','expired-z','expired-b'].slice(0,count);
-  activityIds.forEach(id=>CLAIM_INDEX[id]={claim:{basis:'activity',expired:id.startsWith('expired')},excerpts:[{source:{published:'2025'}}]});
-  const assignments=value==='both'?['m','m2']:[], ids=[...assignments,...activityIds], lead=ids[0];
-  const out=evEntries({value,claim_ids:ids,since:'2025',lead},null).map(l=>l.node);
-  const folding=count-3>=2; // a fold hides two entries or more, never one
-  const kinds=out.filter(n=>n.className==='fn-kind').map(n=>n.textContent);
-  assert.deepEqual(kinds,value==='both'?['Given the task','Work reported']:[]);
-  const shown=out.filter(n=>n.className.includes('ev-entry'));
-  assert.deepEqual(shown.map(n=>n.children[1].dataset.claim),[...assignments,...activityIds.slice(0,folding?3:count)]);
-  assert.deepEqual(walk({children:out}).filter(n=>n.className.includes('ev-lead')).map(n=>n.children[1].dataset.claim),[lead]);
-  const folds=out.filter(n=>n.className.includes('fn-earlier'));
+// One list, newest first, whatever an entry's kind: a month after the days it holds, undated last, ties in the row's own order.
+const published={m:'2024-05-01',a1:'2025-03-09',a2:'2025-03',m2:'2023',a3:'2025-03-09',a4:'2024-06',a5:undefined};
+Object.keys(published).forEach(id=>CLAIM_INDEX[id]={claim:{basis:id[0]==='m'?'mandate':'activity',expired:id==='a4'},excerpts:[{source:{published:published[id]}}]});
+for(const [ids,want] of [[['m','a1'],['a1','m']],[['m','m2','a2','a1'],['a1','a2','m','m2']],[['m','m2','a5','a2','a4','a3','a1'],['a3','a1','a2','a4','m','m2','a5']]]) {
+  const out=evEntries({value:'both',claim_ids:ids,since:'2025',lead:'m'},null).map(l=>l.node), folding=ids.length-3>=2; // a fold hides two entries or more, never one
+  const entries=nodes=>nodes.filter(n=>n.className.includes('ev-entry')).map(n=>n.children[1].dataset.claim), folds=out.filter(n=>n.className.includes('fn-earlier'));
+  assert.deepEqual(entries(out),folding?want.slice(0,3):want);
+  assert.equal(out.length,entries(out).length+folds.length); // no label between the entries
+  assert.deepEqual(walk({children:out}).filter(n=>n.className.includes('ev-lead')).map(n=>n.children[1].dataset.claim),['m']);
   assert.equal(folds.length,folding?1:0);
   if(folding) {
     const fold=folds[0]; assert.equal(fold.tag,'details'); assert.equal(fold.open,false); assert.equal(out.at(-1),fold);
-    assert.equal(fold.children[0].textContent,'Show earlier entries ('+(count-3)+')');
-    assert.deepEqual(fold.children.slice(1).map(n=>n.children[1].dataset.claim),activityIds.slice(3));
+    assert.equal(fold.children[0].textContent,'Show earlier entries ('+(ids.length-3)+')');
+    assert.deepEqual(entries(fold.children.slice(1)),want.slice(3));
   }
 }
 """.replace('DATES', dates).replace('RENDERER', renderer)
@@ -487,14 +484,14 @@ for(const count of [1,3,4,6]) for(const value of ['activity','both']) {
 
 def test_only_the_renderer_makes_evidence_markup():
     """One renderer for every view (owner, 17 Dec 2026, answers 70 to 73): the elements that carry a function's evidence (status
-    lines, blocks, lines, entries, kind labels, the earlier fold) are made only inside it. A state page's hover card for a cell with
+    lines, blocks, lines, entries, the earlier fold) are made only inside it. A state page's hover card for a cell with
     no block writes that cell's own word as its status line; everything else it shows is cloned from the saved rows."""
     import re
 
     source = (Path(__file__).resolve().parents[1] / "site/index.html").read_text()
     renderer = (source.index("  // One evidence renderer (owner, 17 Dec 2026"), source.index("  // The functions fold table (owner, 16, 17"))
     card = (source.index("  function stateCellCard("), source.index("  function bindArrow("))
-    evidence = {"ev-status", "ev-word", "ev-actor", "ev-head", "ev-line", "ev-entry", "fn-claim", "fn-kind", "fn-earlier"}  # not the layout boxes (ev-tray, ev-lines)
+    evidence = {"ev-status", "ev-word", "ev-actor", "ev-head", "ev-line", "ev-entry", "fn-claim", "fn-earlier"}  # not the layout boxes (ev-tray, ev-lines)
     made = [(m.start(), set(" ".join(re.findall(r'"([^"]*)"', m.group(2))).split() if m.group(2) else m.group(1).split()) & evidence)
             for m in re.finditer(r'el\("[a-z0-9]+", "([^"]*)"|classList\.add\(("[^)]*)\)', source)]
     outside = [(source.count("\n", 0, at) + 1, sorted(classes)) for at, classes in made

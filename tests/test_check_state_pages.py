@@ -141,12 +141,12 @@ def test_state_page_check_date_wording(built_state, before, after):
 def test_a_none_identified_page_answers_why(built_state, answer, passes):
     dist, data, path = built_state
     data["jurisdictions"][0].update(status="none_identified")
-    section = f'<section class="state-section" id="why"><h2>Why none is recorded</h2>{answer}</section>' if answer else ""
+    section = f'<section class="state-section" id="why"><h2>Testland does not currently have an AI security institute</h2>{answer}</section>' if answer else ""
     path.write_text(path.read_text(encoding="utf-8").replace('<section class="state-section" id="sources">', section + '<section class="state-section" id="sources">'), encoding="utf-8")
-    assert any("Why none" in e for e in check_page.check_state_pages(dist, data)) is not passes
+    assert any("No institute must" in e or "No institute section" in e for e in check_page.check_state_pages(dist, data)) is not passes
     if answer and "why-none" in answer:
         data["jurisdictions"][0]["check"]["why_none"] = "A written reason."
-        assert not any("Why none" in e for e in check_page.check_state_pages(dist, data))
+        assert not any("No institute must" in e or "No institute section" in e for e in check_page.check_state_pages(dist, data))
 
 
 def test_the_status_line_defines_its_word_and_says_since_where_the_status_is_under_way(built_state):
@@ -390,18 +390,18 @@ def test_each_figure_reads_once(built_state, head, text, fault):
     assert (found == []) if fault is None else any(fault in e for e in found)
 
 
-def test_functions_vocabulary_one_access_line_and_evaluation_work_in_outputs():
-    """Item 4 (owner, 16 Dec 2026): model access is one line under Model testing; Evaluation work reads once, in Outputs."""
+def test_functions_vocabulary_one_access_line_and_no_evaluation_work_row():
+    """Item 4 (owner, 16 Dec 2026): model access is one line under Model testing; Evaluation work has no row (owner, 21 Dec 2026)."""
     data = {"institutes": [{"id": "i", "model_access": {"value": "none_found"}}]}
     record = {"id": "XX", "institute_id": "i"}
     good = ('<main><section id="does"><ul><li data-code="model_testing"><p class="fn-access">Privileged model access: none found</p></li></ul></section>'
-            '<section id="outputs"><div class="card state-rows"><div class="row" data-row="Evaluation work"></div></div></section></main>')
+            '</main>')
     assert check_page.functions_vocabulary_faults(BeautifulSoup(good, "html.parser"), record, data) == []
     for broken, message in (
         (good.replace('data-code="model_testing"', 'data-code="research"'), "under Model testing"),
         (good.replace("none found", "OpenAI"), "expected"),
         (good.replace('<section id="does">', '<section id="does"><div class="state-rows"></div>'), "head rows"),
-        (good.replace('<section id="outputs">', '<section id="funding">'), "in Outputs"),
+        (good.replace("</main>", '<div class="row" data-row="Evaluation work"></div></main>'), "no Evaluation work row"),
         (good.replace('<p class="fn-access">Privileged model access: none found</p>', ""), "under Model testing"),
         (good.replace('<section id="does">', '<section id="does" hidden>').replace('<ul><li data-code="model_testing"><p class="fn-access">Privileged model access: none found</p></li></ul>', ""), "under Model testing"),
     ):

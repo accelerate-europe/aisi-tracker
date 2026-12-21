@@ -98,6 +98,9 @@ STATE_STYLE = """
 .state-page .state-name > .sw { width: .32em; height: .32em; margin-left: .06em; vertical-align: baseline; } /* the status mark closes the name like a full stop: its bottom on the baseline, a period's gap after the last letter */
 .state-page .state-name > .sw :is(.status-fill, .status-ring, .status-none, .status-level) { stroke-width: .05em; } /* the stroke scales with the heading; radius 42 of 50 keeps the outer edge inside the box at every width */
 .state-page .state-name > .sw .status-none-ground { stroke-width: .12em; }
+.state-page .funding-native, .state-page .funding-caption { margin-bottom: 0; }
+.state-page .funding-native .budget-amount { font-weight: 600; } /* the figure heads its record; its terms and the source's sentence are muted lines on it */
+.state-page .funding-caption { font: var(--type-meta); color: var(--muted); margin-top: var(--sp-1); }
 .state-page .state-status { font: var(--type-label); margin: 0; }
 .state-page .state-status .qualifiers { display: block; font: var(--type-meta); font-weight: var(--weight-body, 400); }
 .state-page .state-answer { max-width: var(--content-width); margin: var(--sp-4) 0 0; border-bottom: 0; }
