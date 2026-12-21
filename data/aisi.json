@@ -5583,9 +5583,7 @@
                 "basis": "both"
               }
             ],
-            "note": "ACN exercises the supervisory and inspection powers that the AI Act provides.",
             "source_ids": [
-              "it-dlgs179-2026-art15",
               "it-ai4i-ais-lab-2026",
               "it-ai4i-jailbreak-report-2026",
               "it-dl73-2021-art62bis"
@@ -5619,7 +5617,7 @@
                 "name_en": "Italian Institute of Artificial Intelligence for Industry (AI4I)",
                 "short": "AI4I",
                 "basis": "mandate",
-                "note": "Decree-Law 73/2021 set up the foundation AI4I for applied AI research in industry and authorises EUR 20 million a year for it."
+                "note": "AI4I's AI Security Lab studies how adversarial attacks reveal vulnerabilities in AI models and agents."
               }
             ],
             "source_ids": [
@@ -158559,18 +158557,6 @@
                 "id": "bodies-71f71d13d7014b8cb9f9f9bb646b7de2"
               },
               "name"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "IT"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "model_testing"
-              },
-              "note"
             ]
           ],
           "accessed": "2026-12-15"
@@ -163772,6 +163758,22 @@
                 "id": "bodies-a6a0fbad27eb5152b1757fce5cd1fe42"
               },
               "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-a6a0fbad27eb5152b1757fce5cd1fe42"
+              },
+              "note"
             ]
           ],
           "accessed": "2026-12-21"
@@ -163896,22 +163898,6 @@
               },
               "closest_body",
               "stage"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "IT"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "research"
-              },
-              "bodies",
-              {
-                "id": "bodies-a6a0fbad27eb5152b1757fce5cd1fe42"
-              },
-              "note"
             ]
           ],
           "accessed": "2026-12-21"
@@ -163927,45 +163913,6 @@
               },
               "closest_body",
               "gap"
-            ],
-            [
-              "jurisdictions",
-              {
-                "id": "IT"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "research"
-              },
-              "bodies",
-              {
-                "id": "bodies-a6a0fbad27eb5152b1757fce5cd1fe42"
-              },
-              "note"
-            ]
-          ],
-          "accessed": "2026-12-21"
-        },
-        {
-          "text": "è autorizzata la spesa di 20 milioni di euro annui a decorrere dall'anno 2021",
-          "gloss": "spending of 20 million euros a year from 2021 is authorised",
-          "supports": [
-            [
-              "jurisdictions",
-              {
-                "id": "IT"
-              },
-              "function_coverage",
-              "cells",
-              {
-                "code": "research"
-              },
-              "bodies",
-              {
-                "id": "bodies-a6a0fbad27eb5152b1757fce5cd1fe42"
-              },
-              "note"
             ]
           ],
           "accessed": "2026-12-21"
