@@ -161,7 +161,7 @@
       },
       {
         "id": "function-coverage",
-        "text": "AISI functions held by other national bodies: for each function outside the Ecosystem group, the national bodies other than the state's own institute that an official text names for the task, each with the quotation that names it; the institute's own functions are its function claims, and EU bodies are not national bodies. Where the state's record already quotes a related body's function in a function claim, a cell that rests on the same quotation names the body from that claim. A body is named on a mandate when a law, decree, designation or government decision gives it the task, or a public body's own text describes the task as its remit, focus or standing work (a team page saying what it researches, a standing pillar in its annual report); it is named on its activity when only a report of a named piece of work it did shows it (a guide it published, a programme it set up, a single forecast or report), as for institutes' function claims. Where texts of both kinds are bound, the body is named on both. A strategy's or plan's \"will\", a bill, a draft and a power the text says a body \"may\" use name no body, and the assignment of a one-off task such as a single study, test, report or set of guidelines is no mandate, even from a government; they can be the function's note. A one-off piece of work the body reports as done can show its activity. The count line counts the functions with at least one body named on a mandate, alone or with its activity. A function with no body named says what was read."
+        "text": "AISI functions held by other national bodies: for each function outside the Ecosystem group, the national bodies other than the state's own institute that an official text names for the task, each with the quotation that names it; the institute's own functions are its function claims, and EU bodies are not national bodies. Where the state's record already quotes a related body's function in a function claim, a cell that rests on the same quotation names the body from that claim. A body is named on a mandate when a law, decree, designation or government decision gives it the task, or a public body's own text describes the task as its remit, focus or standing work (a team page saying what it researches, a standing pillar in its annual report); it is named on its activity when only a report of a named piece of work it did shows it (a guide it published, a programme it set up, a single forecast or report), as for institutes' function claims. A body set up by law and supervised by ministries, such as a foundation, counts as a public body even when it is not part of the government. Where texts of both kinds are bound, the body is named on both. A strategy's or plan's \"will\", a bill, a draft and a power the text says a body \"may\" use name no body, and the assignment of a one-off task such as a single study, test, report or set of guidelines is no mandate, even from a government; they can be the function's note. A one-off piece of work the body reports as done can show its activity. The count line counts the functions with at least one body named on a mandate, alone or with its activity. A function with no body named says what was read."
       },
       {
         "id": "currency-rounding",
@@ -4316,7 +4316,8 @@
         "nl-ap-toezicht-coordinatie-ai-2026",
         "nl-inrichtingsnota-algoritmetoezicht-2022",
         "nl-rdi-dars-2026",
-        "nl-rdi-jaarbericht-2025"
+        "nl-rdi-jaarbericht-2025",
+        "nl-ap-rdi-ai-safety-advice-2026"
       ],
       "region": {
         "id": "150",
@@ -4452,21 +4453,51 @@
         "cells": [
           {
             "code": "model_testing",
-            "bodies": [],
-            "searched": "The draft AI Act Implementation Act; the 2022 note setting up the algorithm supervisor; the data protection authority's and the digital infrastructure inspectorate's pages and reports; searches for national AI model testing.",
-            "source_ids": []
+            "bodies": [
+              {
+                "id": "bodies-63ffcfea114b5b79b47c076901c9ef59",
+                "body_id": "related_bodies-37f51ebd899d5c18b8e5f5ae70373124",
+                "name": "Autoriteit Persoonsgegevens (AP)",
+                "name_en": "Dutch Data Protection Authority (AP)",
+                "short": "AP",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "nl-ap-rdi-ai-safety-advice-2026"
+            ]
           },
           {
             "code": "evaluation_methods",
-            "bodies": [],
-            "searched": "The draft AI Act Implementation Act; the digital infrastructure inspectorate's pages and reports; searches for national AI test methods and benchmarks.",
-            "source_ids": []
+            "bodies": [
+              {
+                "id": "bodies-37abba03a12d51db86e8622a662b5d0a",
+                "body_id": "related_bodies-37f51ebd899d5c18b8e5f5ae70373124",
+                "name": "Autoriteit Persoonsgegevens (AP)",
+                "name_en": "Dutch Data Protection Authority (AP)",
+                "short": "AP",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "nl-ap-rdi-ai-safety-advice-2026"
+            ]
           },
           {
             "code": "research",
-            "bodies": [],
-            "searched": "The cabinet's AI vision of 2026; the digital infrastructure inspectorate's and TNO's pages; searches for national AI risk research.",
-            "source_ids": []
+            "bodies": [
+              {
+                "id": "bodies-ffac8f2f76cc5809ae9cf29cec62cba7",
+                "body_id": "related_bodies-37f51ebd899d5c18b8e5f5ae70373124",
+                "name": "Autoriteit Persoonsgegevens (AP)",
+                "name_en": "Dutch Data Protection Authority (AP)",
+                "short": "AP",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "nl-ap-rdi-ai-safety-advice-2026"
+            ]
           },
           {
             "code": "standards_guidance",
@@ -4503,13 +4534,22 @@
                 "name_en": "Dutch Data Protection Authority (AP)",
                 "short": "AP",
                 "basis": "mandate"
+              },
+              {
+                "id": "bodies-d8e9ff8d94de5726885bce23ab587fe1",
+                "body_id": "related_bodies-88c94229d9d359b39401c860242deda6",
+                "name": "Rijksinspectie Digitale Infrastructuur (RDI)",
+                "name_en": "Dutch Authority for Digital Infrastructure (RDI)",
+                "short": "RDI",
+                "basis": "mandate"
               }
             ],
             "note": "Under a draft implementing act, the Minister of Economic Affairs and Climate Policy would be the notifying authority for high-risk AI systems used for biometrics (AI Act, Annex III, point 1), except systems meant for use by law enforcement, immigration or asylum authorities.",
             "source_ids": [
               "nl-ai-act-consultation-bill-2026",
               "nl-inrichtingsnota-algoritmetoezicht-2022",
-              "r5-eu-ai-act-article74"
+              "r5-eu-ai-act-article74",
+              "nl-ap-rdi-ai-safety-advice-2026"
             ]
           },
           {
@@ -4545,9 +4585,19 @@
           },
           {
             "code": "policy_advice",
-            "bodies": [],
-            "searched": "The cabinet's letters on AI Act supervision and on an AI safety institute; the 2027 budget amendment on an AI adviser to the cabinet; searches for bodies tasked with AI policy advice.",
-            "source_ids": []
+            "bodies": [
+              {
+                "id": "bodies-6906f9e03ea2538cbd7f0e43fd74a81d",
+                "body_id": "related_bodies-37f51ebd899d5c18b8e5f5ae70373124",
+                "name": "Autoriteit Persoonsgegevens (AP)",
+                "name_en": "Dutch Data Protection Authority (AP)",
+                "short": "AP",
+                "basis": "mandate"
+              }
+            ],
+            "source_ids": [
+              "nl-ap-rdi-ai-safety-advice-2026"
+            ]
           },
           {
             "code": "incident_response",
@@ -4815,7 +4865,9 @@
         "se-sou-2025-12",
         "se-gov-genai-guidelines-assignment-2024",
         "se-gov-ai-strategy-assignment-2026",
-        "se-gov-fra-ai-cyber-assignment-2026"
+        "se-gov-fra-ai-cyber-assignment-2026",
+        "se-imy-gdpr-ai-2026",
+        "se-vinnova-ai-resilience-call-2026"
       ],
       "region": {
         "id": "150",
@@ -4903,18 +4955,37 @@
           },
           {
             "code": "research",
-            "bodies": [],
-            "searched": "The government's AI strategy and action plan; the defence radio establishment's AI assignment; searches for national AI risk research.",
-            "source_ids": []
+            "bodies": [
+              {
+                "id": "bodies-8345e8daffd45baeb52f3275d7b4fb7c",
+                "name": "Vinnova",
+                "name_en": "Sweden's Innovation Agency",
+                "website": "https://www.vinnova.se/",
+                "basis": "activity",
+                "note": "Vinnova's 2026 call for industry closed on 9 April 2026 and had two themes: AI for cyber security, and trustworthy and secure AI."
+              }
+            ],
+            "source_ids": [
+              "se-vinnova-ai-resilience-call-2026"
+            ]
           },
           {
             "code": "standards_guidance",
-            "bodies": [],
-            "source_ids": [
-              "se-gov-genai-guidelines-assignment-2024"
+            "bodies": [
+              {
+                "id": "bodies-30291541f5b955869764e5a1eb0d8f4b",
+                "body_id": "related_bodies-0c4e1d192eed5889ac6754fb687f2f13",
+                "name": "Integritetsskyddsmyndigheten",
+                "name_en": "Swedish Authority for Privacy Protection",
+                "short": "IMY",
+                "basis": "activity"
+              }
             ],
-            "note": "A government assignment tasked Digg and IMY with drawing up guidelines for the use of generative AI in public administration.",
-            "searched": "The government's assignments to agencies on AI; the agencies' own AI guidance pages; searches for national AI guidance addressed to AI developers, providers or deployers."
+            "source_ids": [
+              "se-gov-genai-guidelines-assignment-2024",
+              "se-imy-gdpr-ai-2026"
+            ],
+            "note": "A government assignment tasked Digg and IMY with drawing up guidelines for the use of generative AI in public administration."
           },
           {
             "code": "regulatory_enforcement",
@@ -5291,8 +5362,32 @@
           "designation_basis": "decree",
           "kind": "ai_act_authority",
           "id": "related_bodies-9542f4c8ca8d43fba362f5198c45c7e6"
+        },
+        {
+          "name": "Istituto italiano di ricerca sull'intelligenza artificiale per l'industria (AI4I)",
+          "name_en": "Italian Institute of Artificial Intelligence for Industry (AI4I)",
+          "website": "https://ai4i.it/",
+          "counts_as_aisi": false,
+          "source_ids": [
+            "it-dl73-2021-art62bis",
+            "it-ai4i-ais-lab-2026",
+            "it-ai4i-jailbreak-report-2026"
+          ],
+          "kind": "other",
+          "id": "related_bodies-38dc6d141cd2545c9d348c4d88c99f90"
         }
       ],
+      "closest_body": {
+        "name": "Istituto italiano di ricerca sull'intelligenza artificiale per l'industria (AI4I)",
+        "stage": "exists",
+        "gap": "remit",
+        "source_ids": [
+          "it-dl73-2021-art62bis",
+          "it-ai4i-ais-lab-2026",
+          "it-ai4i-jailbreak-report-2026"
+        ],
+        "body_id": "related_bodies-38dc6d141cd2545c9d348c4d88c99f90"
+      },
       "next_check": {
         "date": "2027-10-16",
         "reason": "Routine yearly re-check of a state where an institute is plausible (in Europe, the G20 or the OECD, or a signatory of the Bletchley Declaration)."
@@ -5392,7 +5487,10 @@
         "it-agid-lg-adozione-ia-pa-2026",
         "it-dlgs179-2026-art1",
         "it-dlgs179-2026-art30",
-        "it-dl34-2019-art36"
+        "it-dl34-2019-art36",
+        "it-ai4i-ais-lab-2026",
+        "it-ai4i-jailbreak-report-2026",
+        "it-dl73-2021-art62bis"
       ],
       "region": {
         "id": "150",
@@ -5455,6 +5553,18 @@
           "source_ids": [
             "it-dlgs179-2026-art5"
           ]
+        },
+        {
+          "id": "claims-d6499e3db288512ca8174e04c426032c",
+          "kind": "function",
+          "code": "model_testing",
+          "basis": "activity",
+          "body_id": "related_bodies-38dc6d141cd2545c9d348c4d88c99f90",
+          "lead": true,
+          "text": "AI4I's AI Security Lab reports: \"We evaluate the adversarial robustness of three frontier large language models (LLMs) developed by Anthropic\".",
+          "source_ids": [
+            "it-ai4i-jailbreak-report-2026"
+          ]
         }
       ],
       "function_coverage": {
@@ -5462,24 +5572,59 @@
         "cells": [
           {
             "code": "model_testing",
-            "bodies": [],
+            "bodies": [
+              {
+                "id": "bodies-f2ad652abc9557caa6398e610719f03b",
+                "body_id": "related_bodies-38dc6d141cd2545c9d348c4d88c99f90",
+                "name": "Istituto italiano di ricerca sull'intelligenza artificiale per l'industria (AI4I)",
+                "name_en": "Italian Institute of Artificial Intelligence for Industry (AI4I)",
+                "short": "AI4I",
+                "basis": "both"
+              }
+            ],
             "note": "ACN exercises the supervisory and inspection powers that the AI Act provides.",
-            "searched": "Legislative Decree 179/2026 and Law 132/2025, in full; the founding law of the AI institute AI4I (Decree-Law 73/2021, article 62-bis); searches for national AI model testing.",
             "source_ids": [
-              "it-dlgs179-2026-art15"
+              "it-dlgs179-2026-art15",
+              "it-ai4i-ais-lab-2026",
+              "it-ai4i-jailbreak-report-2026",
+              "it-dl73-2021-art62bis"
             ]
           },
           {
             "code": "evaluation_methods",
-            "bodies": [],
-            "searched": "Legislative Decree 179/2026 and Law 132/2025, in full; the founding law of AI4I; searches for national AI test methods and tools.",
-            "source_ids": []
+            "bodies": [
+              {
+                "id": "bodies-acd7930149e3500bb2e5119bc3428323",
+                "body_id": "related_bodies-38dc6d141cd2545c9d348c4d88c99f90",
+                "name": "Istituto italiano di ricerca sull'intelligenza artificiale per l'industria (AI4I)",
+                "name_en": "Italian Institute of Artificial Intelligence for Industry (AI4I)",
+                "short": "AI4I",
+                "basis": "both"
+              }
+            ],
+            "source_ids": [
+              "it-ai4i-ais-lab-2026",
+              "it-ai4i-jailbreak-report-2026",
+              "it-dl73-2021-art62bis"
+            ]
           },
           {
             "code": "research",
-            "bodies": [],
-            "searched": "Legislative Decree 179/2026 and Law 132/2025, in full; the founding law of AI4I; searches for national AI risk research.",
-            "source_ids": []
+            "bodies": [
+              {
+                "id": "bodies-a6a0fbad27eb5152b1757fce5cd1fe42",
+                "body_id": "related_bodies-38dc6d141cd2545c9d348c4d88c99f90",
+                "name": "Istituto italiano di ricerca sull'intelligenza artificiale per l'industria (AI4I)",
+                "name_en": "Italian Institute of Artificial Intelligence for Industry (AI4I)",
+                "short": "AI4I",
+                "basis": "mandate",
+                "note": "Decree-Law 73/2021 set up the foundation AI4I for applied AI research in industry and authorises EUR 20 million a year for it."
+              }
+            ],
+            "source_ids": [
+              "it-ai4i-ais-lab-2026",
+              "it-dl73-2021-art62bis"
+            ]
           },
           {
             "code": "standards_guidance",
@@ -6602,7 +6747,8 @@
         "ie-dper-ai-guidelines-2025",
         "ie-ncsc-secure-ai-2026",
         "ie-hiqa-ai-guidance-2026",
-        "ie-dpc-ai-llm-2024"
+        "ie-dpc-ai-llm-2024",
+        "ie-cbi-phd-call-2026"
       ],
       "region": {
         "id": "150",
@@ -6641,9 +6787,18 @@
           },
           {
             "code": "research",
-            "bodies": [],
-            "searched": "The national AI strategies and the Intelligence: Applied programme; searches for national AI risk research.",
-            "source_ids": []
+            "bodies": [
+              {
+                "id": "bodies-0c5dac4b7a24580a81e1b2048f5c1025",
+                "body_id": "related_bodies-d4735b5177315fc088857ac981629879",
+                "name": "Central Bank of Ireland",
+                "basis": "activity",
+                "note": "Central Bank of Ireland's 2026 call for PhD projects names evaluation science for complex AI systems in financial services as one of two topics."
+              }
+            ],
+            "source_ids": [
+              "ie-cbi-phd-call-2026"
+            ]
           },
           {
             "code": "standards_guidance",
@@ -159337,7 +159492,7 @@
     },
     {
       "id": "nl-rdi-jaarbericht-2025",
-      "url": "https://www.rdi.nl/site/binaries/site-content/collections/documenten/2026/05/04/jaarbericht-2025/rdi-jaarbericht-2025-def.pdf",
+      "url": "https://www.rdi.nl/site/binaries/site-content/collections/documents/2026/05/04/jaarbericht-2025/rdi-jaarbericht-2025-def.pdf",
       "title": "RDI Jaarbericht 2025",
       "title_en": "RDI annual report 2025",
       "publisher": "Rijksinspectie Digitale Infrastructuur",
@@ -163439,6 +163594,890 @@
           "accessed": "2026-12-21"
         }
       ]
+    },
+    {
+      "id": "it-ai4i-ais-lab-2026",
+      "url": "https://ais.rd-labs.ai4i.it/",
+      "title": "AI Security (AIS Lab)",
+      "publisher": "AI4I, AI Security Lab",
+      "language": "en",
+      "origin": "IT",
+      "type": "primary",
+      "accessed": "2026-12-21",
+      "excerpts": [
+        {
+          "text": "We rigorously evaluate models, agents, and AI systems under real-world attack scenarios",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-f2ad652abc9557caa6398e610719f03b"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "Our research develops automated methods for probing jailbreaks, prompt injection and tool misuse",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-acd7930149e3500bb2e5119bc3428323"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "We study how adversarial attacks reveal vulnerabilities in AI models and agents.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-a6a0fbad27eb5152b1757fce5cd1fe42"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-21T18:31:16Z",
+        "sha256": "a67adb8d1606326859cf1fc7e0f347fd4d3dc4f0651c776356270c1d7d7fc3f3",
+        "text_sha256": "e6094c5dacd0af72c0e665e87fcc60ac7fe4060807ed176dfa5522ec298fb2bb",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "it-ai4i-jailbreak-report-2026",
+      "url": "https://arxiv.org/pdf/2606.18193v2",
+      "title": "Measuring the Residual Jailbreak Surface of Frontier Large Language Models",
+      "publisher": "AI4I, AI Security Lab",
+      "published": "2026-09-20",
+      "language": "en",
+      "origin": "IT",
+      "type": "primary",
+      "accessed": "2026-12-21",
+      "excerpts": [
+        {
+          "text": "We evaluate the adversarial robustness of three frontier large language models (LLMs) developed by Anthropic",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "claims",
+              {
+                "id": "claims-d6499e3db288512ca8174e04c426032c"
+              },
+              "text"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "hundreds of thousands of adversarial attempts were generated and every apparent success was independently re-adjudicated",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-f2ad652abc9557caa6398e610719f03b"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "HackAgent is an open-source AI-agent red-teaming toolkit developed by the AI Security Lab at AI4I",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-acd7930149e3500bb2e5119bc3428323"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-21T18:17:49Z",
+        "sha256": "a628adeaa00839a4c3cf13e39a3bda23dd26b5adc80838f9527a17254ea2900c",
+        "text_sha256": "e454d32df0680c5dc59c260aeb7b6e72316d1cbccd9e0566c3ba11f46ca3a19b",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "it-dl73-2021-art62bis",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2021-05-25;73~art62bis",
+      "title": "Decreto-legge 25 maggio 2021, n. 73, articolo 62-bis",
+      "title_en": "Decree-Law No. 73 of 25 May 2021, Article 62-bis",
+      "publisher": "Normattiva",
+      "published": "2021-05-25",
+      "language": "it",
+      "origin": "IT",
+      "legal_text": true,
+      "type": "primary",
+      "accessed": "2026-12-21",
+      "excerpts": [
+        {
+          "text": "è istituita la fondazione Istituto italiano di ricerca sull'intelligenza artificiale per l'industria",
+          "gloss": "the foundation Italian Institute for Research on Artificial Intelligence for Industry is set up",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "closest_body",
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "closest_body",
+              "stage"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-a6a0fbad27eb5152b1757fce5cd1fe42"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "Al fine di incrementare la ricerca scientifica applicata, il trasferimento tecnologico e più in generale l'innovazione del Paese nel campo dell'intelligenza artificiale",
+          "gloss": "In order to increase applied scientific research, technology transfer and, more generally, the country's innovation in the field of artificial intelligence",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "closest_body",
+              "gap"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-a6a0fbad27eb5152b1757fce5cd1fe42"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "è autorizzata la spesa di 20 milioni di euro annui a decorrere dall'anno 2021",
+          "gloss": "spending of 20 million euros a year from 2021 is authorised",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-a6a0fbad27eb5152b1757fce5cd1fe42"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "Sono membri fondatori della fondazione il Ministero dell'economia e delle finanze, il Ministero dell'università e della ricerca, il Ministero delle imprese e del made in Italy",
+          "gloss": "The founding members of the foundation are the Ministry of Economy and Finance, the Ministry of Universities and Research, the Ministry of Enterprises and Made in Italy",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-f2ad652abc9557caa6398e610719f03b"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-acd7930149e3500bb2e5119bc3428323"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-a6a0fbad27eb5152b1757fce5cd1fe42"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "ai quali è attribuita la vigilanza sulla fondazione medesima",
+          "gloss": "who are given supervision of the foundation",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-f2ad652abc9557caa6398e610719f03b"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-acd7930149e3500bb2e5119bc3428323"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "IT"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-a6a0fbad27eb5152b1757fce5cd1fe42"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-21T18:17:52Z",
+        "sha256": "c4b59d2e528ae811c297328f88fcb8125f66e876e7b5e0e4d463ef284501588a",
+        "text_sha256": "3937aa8ecddf4a0bc8f2e7f8dd20518d1d4b4116ed77fc7cbde0fe1bb4247e15",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "nl-ap-rdi-ai-safety-advice-2026",
+      "url": "https://www.rdi.nl/site/binaries/site-content/collections/documents/2026/12/10/ambtsbericht-inrichting-ai-veiligheidstaak-in-relatie-tot-het-landschap-van-ai-toezicht-en-ai-expertise/2026-12-10-ambtsbericht-ap-en-rdi-ai-veiligheid.pdf",
+      "title": "Ambtsbericht: Inrichting AI-veiligheidstaak in relatie tot het landschap van AI-toezicht en AI-expertise",
+      "title_en": "Official advice: organising the AI safety task in relation to the landscape of AI supervision and AI expertise",
+      "publisher": "Autoriteit Persoonsgegevens and Rijksinspectie Digitale Infrastructuur",
+      "published": "2026-12-10",
+      "language": "nl",
+      "origin": "NL",
+      "type": "primary",
+      "accessed": "2026-12-21",
+      "excerpts": [
+        {
+          "text": "Met de inrichting van de AI Safety & Security Unit (AISS) heeft de AP haar technische en wetenschappelijke expertise op het gebied van AI-veiligheid verder versterkt.",
+          "gloss": "By setting up the AI Safety & Security Unit (AISS), the AP has further strengthened its technical and scientific expertise in AI safety.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-63ffcfea114b5b79b47c076901c9ef59"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-37abba03a12d51db86e8622a662b5d0a"
+              },
+              "name"
+            ],
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-ffac8f2f76cc5809ae9cf29cec62cba7"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "het uitvoeren van technische en socio-technische evaluaties van AI-modellen en -systemen",
+          "gloss": "carrying out technical and socio-technical evaluations of AI models and systems",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "model_testing"
+              },
+              "bodies",
+              {
+                "id": "bodies-63ffcfea114b5b79b47c076901c9ef59"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "Ontwikkeling van methoden en beheersingsmaatregelen: het ontwikkelen van evaluatiemethoden, benchmarks, technische richtsnoeren en risicobeheersingsmaatregelen",
+          "gloss": "Development of methods and control measures: developing evaluation methods, benchmarks, technical guidelines and risk management measures",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "evaluation_methods"
+              },
+              "bodies",
+              {
+                "id": "bodies-37abba03a12d51db86e8622a662b5d0a"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "Binnen de AISS-unit wordt onder meer onderzoek gedaan naar de risico’s van autonome AI-systemen (agentic AI)",
+          "gloss": "Within the AISS unit, research is done on, among other things, the risks of autonomous AI systems (agentic AI)",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-ffac8f2f76cc5809ae9cf29cec62cba7"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "Over haar bevindingen rapporteert en adviseert de AP onder meer via de halfjaarlijkse Rapportage",
+          "gloss": "The AP reports and advises on its findings through, among other things, the half-yearly report",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-6906f9e03ea2538cbd7f0e43fd74a81d"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "beleidsadvisering en concrete handelingsperspectieven voor overheid, marktpartijen en toezichthouders",
+          "gloss": "policy advice and concrete courses of action for government, market parties and supervisors",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "policy_advice"
+              },
+              "bodies",
+              {
+                "id": "bodies-6906f9e03ea2538cbd7f0e43fd74a81d"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "Het AI Safety & Security Lab van de RDI ondersteunt toezicht op AI in brede zin. Het is de technische hub die alle beoogde toezichthouders onder de AIV ondersteunt",
+          "gloss": "The RDI's AI Safety & Security Lab supports AI supervision in a broad sense. It is the technical hub that supports all the intended supervisors under the AI Act",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "NL"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "regulatory_support"
+              },
+              "bodies",
+              {
+                "id": "bodies-d8e9ff8d94de5726885bce23ab587fe1"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-21T18:31:24Z",
+        "sha256": "b9aa64c8d2ff9fc81889fd28d01b597473c3cb0efeef68dd6a0de687a9ce3260",
+        "text_sha256": "3eb48a6b2937689701749e75475c722c34b64bcbbe8a428f3d0105df501c2056",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "se-imy-gdpr-ai-2026",
+      "url": "https://www.imy.se/verksamhet/ai/gdpr-och-ai/",
+      "title": "GDPR och AI",
+      "title_en": "GDPR and AI",
+      "publisher": "Integritetsskyddsmyndigheten",
+      "language": "sv",
+      "origin": "SE",
+      "type": "primary",
+      "accessed": "2026-12-21",
+      "excerpts": [
+        {
+          "text": "När ni behandlar personuppgifter i samband med utveckling eller användning av AI ska ni följa dataskyddsförordningen, GDPR.",
+          "gloss": "When you process personal data in connection with developing or using AI, you must follow the General Data Protection Regulation (GDPR).",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-30291541f5b955869764e5a1eb0d8f4b"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "Vägledningen syftar till att skapa förutsättningar för att förena utveckling och användning av AI med ett gott dataskydd.",
+          "gloss": "The guidance aims to make it possible to combine the development and use of AI with good data protection.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "standards_guidance"
+              },
+              "bodies",
+              {
+                "id": "bodies-30291541f5b955869764e5a1eb0d8f4b"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-21T18:31:27Z",
+        "sha256": "3245619c3b877c502b3511e8a8bb5e5c6eb5f7996c09c8ef0fca9f9d0cb0e1f2",
+        "text_sha256": "4bac4098283a23f0326ce592e3ed6776d36b061a022825cd9c922e49e6799695",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "se-vinnova-ai-resilience-call-2026",
+      "url": "https://www.vinnova.se/e/avancerad-digitalisering-industriell-2024-04161/digital-resiliens-ai-och-cybersakerhet-2025-04873",
+      "title": "Digital resiliens, AI och cybersäkerhet för konkurrenskraftig industri",
+      "title_en": "Digital resilience, AI and cyber security for a competitive industry",
+      "publisher": "Vinnova",
+      "language": "sv",
+      "origin": "SE",
+      "type": "primary",
+      "accessed": "2026-12-21",
+      "excerpts": [
+        {
+          "text": "I denna utlysning finansierar vi forsknings- och innovationsprojekt som använder AI för att förebygga, upptäcka och hantera cyberhot, eller som utvecklar lösningar som gör AI-system tillförlitliga, säkra och resilienta mot angrepp och störningar.",
+          "gloss": "In this call we fund research and innovation projects that use AI to prevent, detect and handle cyber threats, or that develop solutions that make AI systems reliable, secure and resilient against attacks and disruptions.",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-8345e8daffd45baeb52f3275d7b4fb7c"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "Stängde den 9 april 2026",
+          "gloss": "Closed on 9 April 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-8345e8daffd45baeb52f3275d7b4fb7c"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "Utlysningen har två tematiska inriktningar och ditt projekt ska adressera en av dessa: AI som möjliggörare för cybersäkerhet",
+          "gloss": "The call has two themes and your project must address one of them: AI as an enabler of cyber security",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-8345e8daffd45baeb52f3275d7b4fb7c"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "Tillförlitlig och säker AI",
+          "gloss": "Trustworthy and secure AI",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "SE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-8345e8daffd45baeb52f3275d7b4fb7c"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-21T18:31:29Z",
+        "sha256": "2a97988cd98efc587bffa7cd2254feccdb55241f82cb4cd1c6b2ef85b6e8fbdb",
+        "text_sha256": "d5731eb618ed4ae09fab6f5cdd84bda3b2e0e93c075cea26c2bab33f11c9be51",
+        "text_scheme": 1
+      }
+    },
+    {
+      "id": "ie-cbi-phd-call-2026",
+      "url": "https://www.insight-centre.org/wp-content/uploads/2026/03/FULL-CALL-Doc-Insight-Centre-CBI-AI_PhD_19_03.2026_CLEAN.pdf",
+      "title": "AI & Data Science PhD Funding Opportunities: Central Bank Frameworks, 2026 Call Document",
+      "publisher": "Central Bank of Ireland and Insight Research Ireland Centre for Data Analytics",
+      "published": "2026-03",
+      "language": "en",
+      "origin": "IE",
+      "type": "primary",
+      "accessed": "2026-12-21",
+      "excerpts": [
+        {
+          "text": "To be eligible for funding under the CBI PhD Programme",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-0c5dac4b7a24580a81e1b2048f5c1025"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "strengthening the Central Bank’s ability to identify and assess current and frontier AI risks",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-0c5dac4b7a24580a81e1b2048f5c1025"
+              },
+              "name"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "developing evaluation science for complex AI systems in financial services",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-0c5dac4b7a24580a81e1b2048f5c1025"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        },
+        {
+          "text": "There are two focus areas for 2026",
+          "supports": [
+            [
+              "jurisdictions",
+              {
+                "id": "IE"
+              },
+              "function_coverage",
+              "cells",
+              {
+                "code": "research"
+              },
+              "bodies",
+              {
+                "id": "bodies-0c5dac4b7a24580a81e1b2048f5c1025"
+              },
+              "note"
+            ]
+          ],
+          "accessed": "2026-12-21"
+        }
+      ],
+      "snapshot": {
+        "retrieved": "2026-12-21T18:31:31Z",
+        "sha256": "19409f4f6f96e52be51da51a2cf18ac5243e18fd6bac7bec5c72c953c99b78a2",
+        "text_sha256": "040c26bed1ece920bda17454e2a4285134d2687435afcb9e477b0b8af91ba9cb",
+        "text_scheme": 1
+      }
     }
   ],
   "changelog": [

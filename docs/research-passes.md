@@ -67,6 +67,8 @@ Personal data must never enter a pass folder. Passes run from their own harness 
 
 `findings.jsonl` holds one JSON object per screened result: `url`, `scope` (the state, institute or field it bears on), `verdict` (`candidate` for a result to use in the data step, `rejected` for one screened out), `reason`, and optionally `title`, `excerpt` (an exact quotation) and `found_by` (the query or page that led to it). A pass that screened nothing has an empty file. A result that is a person's own profile page (a LinkedIn `/in/` or `/pub/` address) is left out altogether, not recorded as rejected; `validate` refuses one.
 
+In a pass on which national bodies hold a function, a body set up by law and supervised by ministries, such as a foundation, counts as a public body even when it is not part of the government; the full rule is [function-coverage](https://aisi.accelerate-europe.org/method.html#function-coverage) in `dataset.method`.
+
 ## Running a pass
 
 The commands below use `$AISI_PASSES`; set it to the pass store (for example `export AISI_PASSES=<private-store>/passes`), or use the paths `homes` prints. Once per machine, write the two homes from the configuration in `scripts/` and log in to each:
