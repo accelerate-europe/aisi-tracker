@@ -39,7 +39,7 @@ def page_call(expression):
     source = page[page.index("  function originalNote("):page.index("  // Institute name, linked to its official website")]
     source += page[page.index('  var QUOTE_LABEL ='):page.index('  function sourceList(')]
     source += currency_helpers(page)
-    result = subprocess.run(["node", "-"], input=DOM + source + "\nconsole.log(JSON.stringify(" + expression + "));",
+    result = subprocess.run(["node", "-"], input="var STATE_PAGES = false;\n" + DOM + source + "\nconsole.log(JSON.stringify(" + expression + "));",
                             text=True, capture_output=True, check=True)
     return json.loads(result.stdout)
 
@@ -170,9 +170,16 @@ def test_closest_body_in_summary_needs_a_migrated_summary_that_names_it(named, m
               "closest_body": {"name": "Fixture lab", "body_id": "lab", "display": {"source_links": ["s1"]}}}
     if migrated:
         record["claims"] = [{"id": "role", "kind": "function", "body_id": "lab"}]
-    assert page_call(f"(globalThis.STATE_PAGES = false, closestBodyInSummary({json.dumps(record)}))") is given
+    assert page_call(f"(closestBodyInSummary({json.dumps(record)}))") is given
     record["check"] = {"why_none": "We found no law."}  # a state's page gives this in the summary's place, so its block names the body
-    assert page_call(f"(globalThis.STATE_PAGES = true, closestBodyInSummary({json.dumps(record)}))") is False
+    assert page_call(f"(STATE_PAGES = true, closestBodyInSummary({json.dumps(record)}))") is False
+
+
+def test_a_written_reason_leaves_the_lead_claim_to_the_closest_body():
+    record = {"check": {"why_none": "We found no law."}, "closest_body": {"body_id": "body"},
+              "claims": [{"id": "lead", "kind": "function", "body_id": "body", "lead": True}, {"id": "role", "kind": "function", "body_id": "body"}]}
+    for states, listed in (("true", ["lead", "role"]), ("false", ["role"])):  # a card's finding shows the lead
+        assert page_call(f"(STATE_PAGES = {states}, j = {json.dumps(record)}, bodyClaims(j, 'body').map(c => c.id))") == listed
 
 
 def saved_claim_page():
