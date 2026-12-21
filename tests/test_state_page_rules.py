@@ -350,3 +350,14 @@ ROW = '<div class="state-functions">{before}<details class="fn-fold" id="fn-x"><
 def test_evidence_rows_stay_findable(html, fault):
     faults = evidence_fold_faults(BeautifulSoup(html, "html.parser"))
     assert (faults == []) if fault is None else (len(faults) == 1 and fault in faults[0])
+
+
+def test_members_and_the_parent_body_link_to_their_sites():
+    from scripts.check_page import body_link_faults
+    institute = {"national_partners": {"entries": [{"name": "A", "relation": "member", "website": "https://a.example/"}, {"name": "B", "relation": "member"},
+                                                   {"name": "C", "relation": "works_with", "website": "https://c.example/"}]},
+                 "reports_to": {"name": "D", "website": "https://d.example/"}}
+    page = '<main><div class="state-key"><a href="https://a.example/">A</a> B {}</div></main>'
+    assert body_link_faults(BeautifulSoup(page.format('<a href="https://d.example/">D</a>'), "html.parser"), institute) == []
+    assert body_link_faults(BeautifulSoup(page.format("D"), "html.parser"), institute) == ["D is not linked to its site https://d.example/"]
+    assert body_link_faults(BeautifulSoup("<main></main>", "html.parser"), None) == []

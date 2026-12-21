@@ -73,7 +73,7 @@
  * Archived copies (owner, 18 Nov 2026, "only when needed"): a source list ends the line of every source that has an archive URL with " · archived copy"; elsewhere only a source that could not be read ends with it, after its caveat; a claim's own source line and Method's inline links give no other archived copy. Quiet link in muted ink with a muted underline, no arrow, never broken across lines; superscript citations never carry one (check_page check_archive_links). A source that is offline links to its archived copy wherever it is linked (hub, 24 Nov 2026), and the page then names the archive's site, the one the link opens ("on web.archive.org" in a source list, the host in a citation's tooltip; linkedHost); downloads keep its address.
  * Re-read line: a source list item whose source has a quotation with a re-read state shows that state once, from its quotations' states (docs/design/claims-1.1.md section 4), in one term, "last read", and one place: a line of its own under the source, in the list's muted ink (owner, 1 and 19 Dec 2026). It reads "Last read {date}."; for a source that could not be read (worst state offline, unreadable or quote not found; the earliest start, then offline before not found, then the earliest last found) "Source offline since {date}; last read {date}.", "Source could not be read since {date}; last read {date}." or "Not found in the source on {date}; last found {date}; under review." (with ": N of M quotes" after the first date when some quotations are still found). Outside a source list only a failed state shows (owner, 18 Nov 2026): a source named in a line ends with " · last read {date}" (" · quote last found {date}" for a quote not found, as the source was read), then " · archived copy" where a copy exists, and a screen reader reads the full sentence; no tip, as the line says it (Tooltip cues). A quotation or claim shown on its own shows its own state, never its source's, as the full sentence with its archived copy; in a function's evidence the claim's source line carries it instead; the page never says "verified" (check_page check_reread_lines).
  * Sorting: every table column sorts values by meaning, then values without a comparable figure (a Budget the Funding chart does not compare, such as a proposal: shown, not ranked; owner, 6 Dec 2026), research gaps (Not published, and a one-off Budget under its budget_lead, whose sum is not a yearly figure; owner, 9 Dec 2026), structural absence; gaps stay last in both directions; ties by state name. The arrow describes the values as shown: ↑ when they grow down the column (A to Z, earliest first, smallest first), ↓ for the reverse; status counts by its level on the ladder, established highest. A column's first click gives what a reader wants first: State, Region and Institute A to Z, Status established first (↓), Status since and Evaluation work earliest first, Budget and Staff largest first (↓), Network members first (owner, 4 Dec 2026, "why is that an "arrow up" sort? (rethink other sort as well to be sure)"; check_page check_world_sort).
- * Links (owner, 16 Dec 2026, item 28, "quiet in lists, underlined in sentences"): one rule in two forms. A link inside a sentence (running text, News lines, notes, quotes, values, "see Publications") has a thin neutral underline (--link-line) at rest, .06em wide and .15em below the text, including institute websites, correction links, Back to map and Feed / Follow news; hover and keyboard focus use currentColor. A link that is itself an item of a list or table (Publications titles, source lists, the worldwide table's rows, state lists by region, the access and set-up lists, the funding names lines) is quiet: no line at rest, the line on hover and keyboard focus (class quiet-links; owner, 9 Dec 2026). Every link that leaves the site carries the arrow (↗) in both forms, archived copies included; an internal link never does (check_page link_style_faults). On tinted grounds and on the head and footer bands the underline uses currentColor to keep at least 3:1. Citation numbers, navigation, the wordmark, download buttons and menu entries (download menus and lists, palette rows and search suggestions) stay plain at rest: their position or symbol marks them, with hover and keyboard focus feedback. Hover restyling applies only where the device hovers. The wordmark never changes colour or gains an underline; keyboard focus gives it an ink outline. None identified names take the card title's type. Developments names share the quiet date label.
+ * Links (owner, 16 Dec 2026, item 28, "quiet in lists, underlined in sentences"): one rule in two forms. A link inside a sentence (running text, News lines, notes, quotes, values, "see Publications") has a thin neutral underline (--link-line) at rest, .06em wide and .15em below the text, including institute and body websites (a state's page links each body it lists to its own site; owner, 21 Dec 2026), correction links, Back to map and Feed / Follow news; hover and keyboard focus use currentColor. A link that is itself an item of a list or table (Publications titles, source lists, the worldwide table's rows, state lists by region, the access and set-up lists, the funding names lines) is quiet: no line at rest, the line on hover and keyboard focus (class quiet-links; owner, 9 Dec 2026). Every link that leaves the site carries the arrow (↗) in both forms, archived copies included; an internal link never does (check_page link_style_faults). On tinted grounds and on the head and footer bands the underline uses currentColor to keep at least 3:1. Citation numbers, navigation, the wordmark, download buttons and menu entries (download menus and lists, palette rows and search suggestions) stay plain at rest: their position or symbol marks them, with hover and keyboard focus feedback. Hover restyling applies only where the device hovers. The wordmark never changes colour or gains an underline; keyboard focus gives it an ink outline. None identified names take the card title's type. Developments names share the quiet date label.
  * Symbols (owner, 18 Nov 2026, "no key, one rule"): a symbol stands alone only if it is a close (× or the in-place −), a fold mark (+, −) or the external-link arrow, and then names itself on hover and for screen readers; a download is a text button that shows its format (Downloads; owner, 14 Dec 2026), and the download symbol remains only beside the file names in the Data list; any other symbol carries its word (the feed symbol with "Feed" or "Follow news", Columns with its label at every width). Quote folds show their word with the fold mark. Data marks (function cells, map dots) keep their legend. There is no symbols key. Two named exceptions stay icon-only, each named on hover and for screen readers: the theme switch and the (i) notes (owner, 18 Nov 2026).
  * Downloads (owner, 18 Nov 2026): every section or subsection that shows a table or list (Functions, Testing and access, Set-up, Funding and staff, Developments, Publications, The world) ends with one foot row: its explanation or sources fold, if any, at the left and its download alone at the right end, a small text button that shows its format ("CSV", "JSON"; owner, 14 Dec 2026), named for screen readers with what it holds and saying so on hover and focus. One format per button; where several exist (The world) the button reads "Download" and opens its menu, which opens upward over the table. Developments and Publications add the feed symbol with "Feed" beside it; the footer keeps the feed symbol and "Follow news". The main and Method footers share a full-width --surface band without a top rule, their content in the page measure: AE's wordmark links to AE's site as in the head, above the existing muted meta lines in one left-aligned identity block, capped at --text-width and filling the available width on phones. The main page's credit begins "Compiled by" and names the maintainers, followed by the licences, Full method and Follow news; the quotation-rights note stays on its own line. Data lists the files, then "For programs and agents" (API index, llms.txt, feed), each a row with a one-line description. A state's record's "JSON" button ends its card's foot row, full and mini cards alike, like every other download; the card's name is its link to the state page, with no second page link beside it (owner, 17 Dec 2026; check_page check_controls, check_state_download_buttons, check_agent_files).
  * External markers: marked links end in a compact SVG arrow with body-weight stroke and retain accessible new-tab text in every theme.
@@ -2541,6 +2541,16 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (!inst.website) return document.createTextNode(label);
     var a = el("a", "standalone", label); a.href = inst.website; a.rel = "noopener"; return a;
   }
+  // A body's name where a state's page lists it (Members, Reports to, Partners, Related bodies, EU framework, who covers a function):
+  // linked to the body's own site where the record has one, else plain; the site is the link's own evidence, as an institute's is
+  // (owner, 21 Dec 2026). The long page's cards name the bodies without links.
+  function bodyLink(label, site) {
+    if (!STATE_PAGES || !site) return document.createTextNode(label);
+    var a = el("a", "standalone", label); a.href = site; a.rel = "noopener"; return a;
+  }
+  function partnerEntry(institute, item) { return institute.national_partners.entries.find(function (body) { return body.id === item.id; }); } // always there: a row's items are made from these entries (row_checks.py row_display)
+  // An entry's text, which opens on its name (row_checks.py partner_text), with that name linked.
+  function namedText(text, item, entry) { var said = document.createDocumentFragment(); said.appendChild(bodyLink(item.name, entry.website)); said.appendChild(document.createTextNode(text.slice(item.name.length))); return said; }
   // On a state's own page the country is the page's, so the name stands alone, followed by the short form the page then uses.
   function ownInstName(inst) { var node = instName(inst); node.textContent = inst.name + (inst.short_name !== inst.name ? " (" + inst.short_name + ")" : ""); return node; }
   // A head's status word (owner, 17 Dec 2026, "suffix from status, heads only"): names carry no status, so a table or column
@@ -2572,11 +2582,14 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // The network's member list is complete (dataset.vocabularies.membership_body): no entry is a known value, not a research gap.
   function notMember() { return el("span", "nonmember", "Not a member"); }
   function rowValue(r) { return r.state === "stated" && r.text ? r.text : missing(r.state === "not_applicable"); }
-  function partnersValue(p, worksWith) {
+  function partnersValue(p, worksWith, institute) {
     if (p.state !== "stated" || (!p.items.length && !p.tail)) return missing(p.state === "not_applicable");
     var suffix = ", " + worksWith;
     // Omit the generic relation on the page; keep the published text intact. A name that ends in brackets takes its descriptor after a comma, so its text has no closing bracket to keep.
-    var parts = p.items.map(function (item) { return item.text.endsWith(suffix + ")") ? item.text.slice(0, -suffix.length - 1) + ")" : item.text.endsWith(suffix) ? item.text.slice(0, -suffix.length) : item.text; });
+    var parts = p.items.map(function (item) { return item.text.endsWith(suffix + ")") ? item.text.slice(0, -suffix.length - 1) + ")" : item.text.endsWith(suffix) ? item.text.slice(0, -suffix.length) : item.text; }).map(function (text, n) {
+      var entry = partnerEntry(institute, p.items[n]); if (!STATE_PAGES || !entry.website) return text;
+      var named = el("span"); named.appendChild(namedText(text, p.items[n], entry)); return named;
+    });
     if ((p.fold_items || p.items).length > p.items.length) parts.push(moreCount(p)); // nothing cut without a count (principle: Folds)
     if (p.tail) parts.push(el("span", "partners-none", p.tail)); // the producer words it, from the vocabulary
     var line = el("span", "partners"); line.appendChild(separated(parts)); return line;
@@ -2620,7 +2633,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   var CARD_MEMBERS = 3; // up to three members stand one per line; from four, a names line and a fold
   function moreCount(p) { return el("span", "more-count", "and " + ((p.fold_items || p.items).length - p.items.length) + " more"); }
   // A network's members line: the card's Form and its Set-up note show the same names (principle: Groups).
-  function memberLine(p) { return separated(p.items.map(function (item) { return item.name; }).concat((p.fold_items || p.items).length > p.items.length ? [moreCount(p)] : [])); }
+  function memberLine(p, institute) { return separated(p.items.map(function (item) { return bodyLink(item.name, partnerEntry(institute, item).website); }).concat((p.fold_items || p.items).length > p.items.length ? [moreCount(p)] : [])); }
   // Members once (owner, 16 Dec 2026, item 3): up to three, each on its own line with what it does in the network; from four, the
   // names line and one fold. A sentence that says only that the institute federates them, or a generic one, is not repeated per member.
   function membersValue(p, cite, institute) {
@@ -2629,7 +2642,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (all.length <= CARD_MEMBERS) {
       var lines = el("ul", "members member-list value-aside"); lines.setAttribute("role", "list");
       all.forEach(function (item) {
-        var entry = institute.national_partners.entries.find(function (body) { return body.id === item.id; }), li = el("li", "running-text", item.text);
+        var entry = partnerEntry(institute, item), li = el("li", "running-text"); li.appendChild(namedText(item.text, item, entry));
         // A member's short role where recorded ("the safety side", owner, 16 Dec 2026, item 33), always; else its how sentence,
         // unless its group says it once below or it is generic.
         var said = !!entry.role || !grouped[item.id] && !item.how_generic;
@@ -2642,13 +2655,13 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       return lines;
     }
     var box = el("div", "members value-aside"), names = el("span", "member-names");
-    names.appendChild(memberLine(p));
+    names.appendChild(memberLine(p, institute));
     citeTarget(names).appendChild(cite(p.cited, "Members")); box.appendChild(names);
     var detail = el("details", "more quiet member-details value-aside"), list = el("ul", "member-list");
     detail.appendChild(el("summary", null, foldLabel(p.fold_items || p.items, "members")));
     (p.fold_items || p.items).forEach(function (item) {
-      var entry = institute.national_partners.entries.find(function (body) { return body.id === item.id; });
-      var li = el("li", "running-text", item.text); li.appendChild(cite(fieldCitations(entry, ["name", "what"]), "Members")); list.appendChild(li);
+      var entry = partnerEntry(institute, item);
+      var li = el("li", "running-text"); li.appendChild(namedText(item.text, item, entry)); li.appendChild(cite(fieldCitations(entry, ["name", "what"]), "Members")); list.appendChild(li);
     });
     detail.appendChild(list);
     var how = partnersFold(p, cite, "Members", true); if (how) detail.appendChild(how);
@@ -3331,8 +3344,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   function foldOpen(total, open) { return total - open >= FOLD_MIN ? open : total; }
   function shownAndHidden(items) { var shown = foldOpen(items.length, LIST_SHOWN); return [items.slice(0, shown), items.slice(shown)]; }
   // A body: its name with the original as its tooltip (principle: Naming), followed by roles outside the tooltip.
-  function bodyItem(name, original, details, ids, cite, after) {
-    var li = el("li"), line = el("span", "body-name running-text"), text = el("span", null, name); line.appendChild(text); li.appendChild(line);
+  function bodyItem(name, original, details, ids, cite, after, site) {
+    var li = el("li"), line = el("span", "body-name running-text"), text = el("span"); text.appendChild(bodyLink(name, site)); line.appendChild(text); li.appendChild(line);
     var roles = after ? el("span", "body-roles", ": " + prose(after)) : null;
     if (roles) line.appendChild(roles);
     details.filter(Boolean).forEach(function (text, n, all) { var d = el("span", "det running-text", prose(text)); li.appendChild(d); if (n === all.length - 1) d.appendChild(cite(ids)); });
@@ -3365,7 +3378,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var migrated = "claims" in j, repeated = closestBodyInSummary(j);
     var named = authorityInSummary(j);
     function item(name, original, details, ids, bodyId, after) {
-      var omitName = repeated && bodyId === closest.body_id || !!named && bodyId === named.id, li = omitName ? el("li") : bodyItem(name, original, migrated ? [] : details, ids, cite, after);
+      var omitName = repeated && bodyId === closest.body_id || !!named && bodyId === named.id, li = omitName ? el("li") : bodyItem(name, original, migrated ? [] : details, ids, cite, after, (all.find(function (b) { return b.id === bodyId; }) || {}).website);
       if (migrated) {
         li.dataset.bodyId = bodyId || "";
         var activity = closest && bodyId === closest.body_id ? activityLineNode(j, null, m, cite) : null;
@@ -3486,7 +3499,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     function noted(v) { var note = v && statusNote(j, cite); if (note) v.parentNode.appendChild(note); }
     function bodiesRow(label, bodies) {
       if (!bodies) return;
-      var value = row(label, partnersValue(bodies, m.vocabularies.partner_relation.works_with.label), bodies.state === "stated" ? bodies.cited : []), fold = partnersFold(bodies, cite, label);
+      var value = row(label, partnersValue(bodies, m.vocabularies.partner_relation.works_with.label, inst), bodies.state === "stated" ? bodies.cited : []), fold = partnersFold(bodies, cite, label);
       if (fold) value.appendChild(fold);
     }
     // One step per row, run in the order of the place that shows the record: a card's rows keep their tracks, and a state page
@@ -3514,7 +3527,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         if (headValue && hn && hn.state === "stated" && hn.notes) { var headNote = el("span", "small qualifiers head-note value-aside", hn.notes), noteIds = fieldCitations(hn, ["notes"]); if (noteIds.length) headNote.appendChild(cite(noteIds, "Head")); headValue.appendChild(headNote); }
       };
       steps.Board = function () { if (STATE_PAGES && inst.board) row("Board", el("span", null, prose(inst.board.name + ": " + inst.board.text)), fieldCitations(inst.board, ["name", "text"])); };
-      steps["Reports to"] = function () { if (rr && rr.reports_to) row("Reports to", rowValue(rr.reports_to), rr.reports_to.state === "stated" ? rr.reports_to.cited : []); };
+      steps["Reports to"] = function () { if (rr && rr.reports_to) row("Reports to", STATE_PAGES && inst.reports_to.website ? bodyLink(rr.reports_to.text, inst.reports_to.website) : rowValue(rr.reports_to), rr.reports_to.state === "stated" ? rr.reports_to.cited : []); };
       steps.Partners = function () { if (rr && (!STATE_PAGES || j.status !== "established" || rr.partners.state !== "stated")) bodiesRow("Partners", rr.partners); };
       steps.Mandate = function () {
         var mandate = inst.mandate_short || inst.mandate;
@@ -4139,7 +4152,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var lines = [];
     cell.bodies.forEach(function (b) {
       var value = el("div");
-      var name = b.name_en || b.name, line = el("div", "body-name fn-body-line"), text = el("span", "fn-body-text"), tail = el("span", "fn-body-tail"), named = el("span", null, name + (b.short && b.short !== name && name.indexOf("(" + b.short + ")") < 0 ? " (" + b.short + ")" : "")); /* a name that already ends in its short form keeps it once */
+      var name = b.name_en || b.name, line = el("div", "body-name fn-body-line"), text = el("span", "fn-body-text"), tail = el("span", "fn-body-tail"), named = el("span"); named.appendChild(bodyLink(name + (b.short && b.short !== name && name.indexOf("(" + b.short + ")") < 0 ? " (" + b.short + ")" : ""), b.website)); /* a name that already ends in its short form keeps it once */
       // Each body's mark and word, as in an institute's functions: hollow Assigned, filled Active (a mark is never shape alone).
       line.appendChild(fnMark(b.basis, true)); text.appendChild(named); text.appendChild(cite(fieldCitations(b, ["name"])));
       tail.appendChild(sepGap()); tail.appendChild(trailingQualifier(BODY_BASIS[b.basis], "fn-function-status")); text.appendChild(tail); line.appendChild(text); value.appendChild(line);
@@ -4211,7 +4224,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     if (acts.length) {
       var parts = shownAndHidden(acts).map(function (bodies) {
         var list = el("ul", "framework-bodies"); list.setAttribute("role", "list");
-        bodies.forEach(function (b) { list.appendChild(bodyItem(b.name_en || b.name, null, [], b.display.source_links, cite, authorityLine(b, m.display.authority_roles, m.display.designation_bases))); });
+        bodies.forEach(function (b) { list.appendChild(bodyItem(b.name_en || b.name, null, [], b.display.source_links, cite, authorityLine(b, m.display.authority_roles, m.display.designation_bases), b.website)); });
         return list;
       }), held = document.createDocumentFragment(); held.appendChild(parts[0]); /* the list is the row's value itself, so a phone sets the label above it */
       if (parts[1].children.length) { var rest = el("details", "more quiet"); rest.appendChild(el("summary", null, "Other AI Act bodies (" + parts[1].children.length + ")")); rest.appendChild(parts[1]); held.appendChild(rest); }
@@ -4237,7 +4250,9 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   var SHORT_LINE = 40;
   // A body whose how is generic has no line of its own; its name carries its qualifier (planned) and its sources (item.mark, item.cited).
   function partnerName(item, cite, tag) {
-    var p = el(tag || "p", "partner-name"); p.appendChild(item.mark ? qualified(item.full || item.name, [item.mark]) : document.createTextNode(item.full || item.name));
+    var p = el(tag || "p", "partner-name"), full = item.full || item.name, name = item.website ? el("span") : full;
+    if (item.website) { name.appendChild(bodyLink(item.linked, item.website)); name.appendChild(document.createTextNode(full.slice(item.linked.length))); }
+    p.appendChild(item.mark ? qualified(name, [item.mark]) : item.website ? name : document.createTextNode(full));
     if (item.cited) citeTarget(p).appendChild(cite(item.cited)); return p;
   }
   function partnerGroup(key, items, cite) {
@@ -4278,7 +4293,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
       var lineOf = {}; partnerLines(own).forEach(function (line) { line.items.forEach(function (item) { lineOf[item.id] = line; }); });
       function entryOf(id) { return inst.national_partners.entries.filter(function (x) { return x.id === id; })[0]; }
       var entries = own.fold_items.map(function (item) {
-        var e = entryOf(item.id), full = e.name_en || e.name, line = lineOf[item.id], body = { name: item.name, full: full + (item.name !== full ? " (" + item.name + ")" : "") + ", " + e.what, lines: [] };
+        var e = entryOf(item.id), full = e.name_en || e.name, line = lineOf[item.id], body = { name: item.name, full: full + (item.name !== full ? " (" + item.name + ")" : "") + ", " + e.what, linked: full, website: e.website, lines: [] };
         var mark = e.relation === "planned" ? m.vocabularies.partner_relation.planned.label : null, own_ = fieldCitations(e, ["name", "what", "relation"]);
         if (line.group) body.lines.push({ named: true, text: andJoin(line.items.map(function (x) { return x.name; })) + " " + line.how.charAt(0).toLowerCase() + line.how.slice(1), mark: mark,
           cited: own_.concat.apply(own_, line.items.map(function (x) { return fieldCitations(entryOf(x.id), ["how"]); })).filter(function (id, k, all) { return all.indexOf(id) === k; }) });
@@ -6048,7 +6063,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
           var li = el("li"), a = el("a", "standalone", x[0].name); a.href = anchor(x[0].id); li.dataset.state = x[0].id;
           // A network's note lists its members, from the data its card's Form uses; any other institute's note is its host.
           var members = x[1].display.rows && x[1].display.rows.members, note = el("span", "group-note running-text");
-          note.appendChild(members ? memberLine(members) : x[1].host ? document.createTextNode(x[1].host) : missing());
+          note.appendChild(members ? memberLine(members, x[1]) : x[1].host ? document.createTextNode(x[1].host) : missing());
           // Citations: an absence takes none, so with no host the form's citation follows the state's name, not "Not published".
           li.appendChild(a); // cite only on the branch shown, so no source is numbered without a numeral
           if (members || x[1].host) note.appendChild(cite(fieldCitations(x[1], members ? ["legal_form"] : ["legal_form", "host"]).concat(members ? members.cited : [])));

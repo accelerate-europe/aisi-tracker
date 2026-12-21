@@ -751,7 +751,7 @@ def card_table_citation_gaps(data):
     stub = label + "\n" + words + "\n" + compared + "\n" + qualifiers + r"""
 function el(tag,cls,text){return {tag, tagName:tag.toUpperCase(), className:cls||'', classList:{add(){}}, dataset:{}, children:[],
  textContent:text||'', setAttribute(){}, appendChild(child){this.children.push(child);return child;}};}
-const document={createTextNode:text=>el('text','',text)};
+const document={createTextNode:text=>el('text','',text), createDocumentFragment:()=>el('fragment')};
 function words(node){return typeof node==='string'?node:node.textContent+node.children.map(words).join('');}
 function isMissing(node){return typeof node!=='string'&&(node.className.split(' ').includes('missing')||node.children.some(isMissing));}
 function term(text){return document.createTextNode(text);}
@@ -1243,6 +1243,7 @@ def test_bilingual_names_and_titles_render_by_layer():
     helpers += next(line for line in source.splitlines() if line.startswith('  function tipText('))
     helpers += currency_helpers(source)
     stub = r"""
+const STATE_PAGES = false;
 function el(tag, cls, text) {
   const n = {tag, tagName: tag.toUpperCase(), className: cls || '', attrs: {}, dataset: {}, children: text == null ? [] : [{text}],
     setAttribute(k, v) { this.attrs[k] = v; }, getAttribute(k) { return this.attrs[k]; },

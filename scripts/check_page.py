@@ -16668,6 +16668,14 @@ def link_style_faults(soup) -> list[str]:
     return faults
 
 
+def body_link_faults(soup, institute: dict | None) -> list[str]:
+    """State pages (owner, 21 Dec 2026): the head's members and the body an institute reports to link to their own sites where the record has one."""
+    members = [e for e in ((institute or {}).get("national_partners") or {}).get("entries", []) if e["relation"] == "member"]
+    parent = (institute or {}).get("reports_to") or {}
+    linked = {a["href"] for a in soup.select(".state-key a[href]")}
+    return [f"{body['name']} is not linked to its site {body['website']}" for body in (*members, parent) if body.get("website") and body["website"] not in linked]
+
+
 def check_state_pages(dist: Path, data: dict) -> list[str]:
     """Every published jurisdiction has a complete, linked static page, within its byte budget."""
     dist = dist.resolve()
@@ -16750,7 +16758,7 @@ def check_state_pages(dist: Path, data: dict) -> list[str]:
         for fault in parliament_step_faults(soup, data):
             problem(fault)
         for fault in (functions_vocabulary_faults(soup, record, data) + coverage_scope_faults(soup, record) + source_label_faults(soup)
-                      + evidence_fold_faults(soup) + function_place_faults(soup, record, institute) + gap_partition_faults(soup, data.get("dataset", {}).get("vocabularies", {}).get("function", {}))
+                      + evidence_fold_faults(soup) + function_place_faults(soup, record, institute) + body_link_faults(soup, institute) + gap_partition_faults(soup, data.get("dataset", {}).get("vocabularies", {}).get("function", {}))
                       + coverage_lead_faults(soup, record, data.get("dataset", {}).get("vocabularies", {}).get("function", {}))
                       + finding_section_repeats(soup)
                       + evidence_status_faults(soup, institute, function_quotes(data) if institute else {})):
