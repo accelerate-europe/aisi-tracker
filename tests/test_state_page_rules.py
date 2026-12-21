@@ -41,7 +41,7 @@ CELLS = {"function_coverage": {"date": "2026-12-01", "cells": [
     {"code": "c", "bodies": [], "source_ids": []}]}}
 VOCAB = {"a": {"label": "Alpha"}, "b": {"label": "Beta"}, "c": {"label": "Gamma"}}
 MARKS = {"a": "mandate", "b": "activity", "c": "not_found"}
-RIGHT = ("In Italy, 1 of these 3 functions is assigned to national bodies in official texts, and 1 more has active national work (Beta). "
+RIGHT = ("In Italy, 1 of these 3 functions is assigned to national bodies, and 1 more has active national work (Beta). "
          "For the other 1, no national body is named.")
 
 
@@ -54,7 +54,7 @@ def test_the_lead_matches_the_cells_and_the_table():
     (RIGHT.replace("(Beta)", "(Gamma)"), MARKS),  # the wrong function named
     (RIGHT.replace("1 more has", "2 more have"), MARKS),  # the count beside the right name
     (RIGHT, {**MARKS, "a": "activity"}),  # the table draws an assigned function as active work
-    ("In Italy, 1 of these 3 functions is assigned to national bodies in official texts. For the other 2, no national body is named.", MARKS),
+    ("In Italy, 1 of these 3 functions is assigned to national bodies. For the other 2, no national body is named.", MARKS),
     (RIGHT, {**MARKS, "c": "activity"}),  # the table draws no blank
 ])
 def test_the_lead_check_refuses_a_count_that_does_not_match(lead, marks):
@@ -127,7 +127,7 @@ def test_the_interval_oracle_reads_the_instrument_and_refuses_an_unknown_one():
 def test_an_all_lead_must_say_assigned():
     from scripts.check_page import coverage_lead_faults
     cells = {"function_coverage": {"date": "2026-12-01", "cells": [{"code": "a", "bodies": [{"basis": "mandate"}], "source_ids": []}]}}
-    ok = "All 1 of these functions are assigned to national bodies in official texts."
+    ok = "All 1 of these functions are assigned to national bodies."
     assert coverage_lead_faults(lead_page(ok, {"a": "mandate"}), cells, VOCAB) == []
     assert coverage_lead_faults(lead_page("All 1 of these functions have no national body named.", {"a": "mandate"}), cells, VOCAB)
 

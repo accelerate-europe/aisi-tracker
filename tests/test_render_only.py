@@ -1396,15 +1396,15 @@ def test_coverage_count_line_reads_every_case():
     script = "\n".join(helpers) + "\n" + count + "\nconsole.log(JSON.stringify(" + json.dumps(cases) + ".map(c => coverageCount(...c))));"
     lines = json.loads(subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True).stdout)
     assert lines == [
-        "In the Netherlands, 3 of these 12 functions are assigned to national bodies in official texts, and 1 more has active national work (Regulatory sandbox). For the other 8, no national body is named.",
-        "In Italy, 7 of these 12 functions are assigned to national bodies in official texts. For the other 5, no national body is named.",
-        "In Italy, 8 of these 12 functions are assigned to national bodies in official texts, and 2 more have active national work (Research; Foresight). For the other 2, no national body is named.",
-        "In Italy, 10 of these 12 functions are assigned to national bodies in official texts, and 2 more have active national work (Research; Foresight).",
-        "All 12 of these functions are assigned to national bodies in official texts.",
+        "In the Netherlands, 3 of these 12 functions are assigned to national bodies, and 1 more has active national work (Regulatory sandbox). For the other 8, no national body is named.",
+        "In Italy, 7 of these 12 functions are assigned to national bodies. For the other 5, no national body is named.",
+        "In Italy, 8 of these 12 functions are assigned to national bodies, and 2 more have active national work (Research; Foresight). For the other 2, no national body is named.",
+        "In Italy, 10 of these 12 functions are assigned to national bodies, and 2 more have active national work (Research; Foresight).",
+        "All 12 of these functions are assigned to national bodies.",
         "In Italy, 1 of these 12 functions has active national work (Research). For the other 11, no national body is named.",
         "In Italy, no national body is named for any of these 12 functions.",
-        "In Italy, 1 of these 12 functions is assigned to national bodies in official texts. For the other 11, no national body is named.",
-        "In Italy, 7 of these 12 functions are assigned to national bodies in official texts. The EU AI Office also has a role in 4 of these 7. For the other 5, no national body is named.",
-        "In Italy, 1 of these 12 functions is assigned to national bodies in official texts. The EU AI Office also has a role in it. For the other 11, no national body is named.",
-        "All 12 of these functions are assigned to national bodies in official texts. The EU AI Office also has a role in all 12.",
+        "In Italy, 1 of these 12 functions is assigned to national bodies. For the other 11, no national body is named.",
+        "In Italy, 7 of these 12 functions are assigned to national bodies. The EU AI Office also has a role in 4 of these 7. For the other 5, no national body is named.",
+        "In Italy, 1 of these 12 functions is assigned to national bodies. The EU AI Office also has a role in it. For the other 11, no national body is named.",
+        "All 12 of these functions are assigned to national bodies. The EU AI Office also has a role in all 12.",
     ]

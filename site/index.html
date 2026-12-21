@@ -1582,6 +1582,8 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   // A function's own words come from dataset.vocabularies.function (label, and short for a line or a narrow column head).
   var ACTIVITY_WORDS = {
     active: "Active", assigned: "Assigned", notFound: "Not found", // a function cell: a text shows work that exists, or assigns it
+    // What "assigned" rests on, for national bodies and institutes alike: a public body's own text on its standing work counts (Method, function-coverage).
+    assignedBy: "an official text, or the body's own account of its standing work, gives it the job",
     notDesignated: "Not designated.", // a closest body's activity line opens with the designation state
     activeIn: "Active in", more: function (n) { return "and " + n + " more"; }
   };
@@ -4177,10 +4179,10 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
   function coverageCount(state, assigned, active, total, officeToo) {
     var none = total - assigned - active.length, where = "In " + inState(state) + ", ";
     var held = total - none, too = officeToo ? " The EU AI Office also has a role in " + (held === 1 ? "it" : officeToo === held ? "all " + held : officeToo + " of these " + held) + "." : "";
-    if (assigned === total) return "All " + total + " of these functions are assigned to national bodies in official texts." + too;
+    if (assigned === total) return "All " + total + " of these functions are assigned to national bodies." + too;
     if (none === total) return where + "no national body is named for any of these " + total + " functions.";
     var work = (active.length === 1 ? "has" : "have") + " active national work (" + fnList(active) + ")", text = assigned
-      ? where + assigned + " of these " + total + " functions " + (assigned === 1 ? "is" : "are") + " assigned to national bodies in official texts" + (active.length ? ", and " + active.length + " more " + work : "")
+      ? where + assigned + " of these " + total + " functions " + (assigned === 1 ? "is" : "are") + " assigned to national bodies" + (active.length ? ", and " + active.length + " more " + work : "")
       : where + active.length + " of these " + total + " functions " + work;
     return text + "." + too + (none ? " For the other " + none + ", no national body is named." : "");
   }
@@ -4216,7 +4218,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
     var columns = [coverageColumn(cells, cite, "In " + inState(j.name))]; if (roles) columns.push(officeColumn(roles, eu));
     var box = fnTable(columns, vocab, fnGroups(drawn, vocab), lead, j.name);
     // One legend line under the block (owner, 16 Dec 2026, item 50), its words the owner's, with the full definitions in the Method.
-    var legend = el("p", "small running-text coverage-legend", "The " + drawn.length + " functions a national body could hold for an AI security institute (AISI). " + ACTIVITY_WORDS.active + ": a public text reports the work. " + ACTIVITY_WORDS.assigned + ": a government text gives the job. Full definitions in the "), method = el("a", null, "Method");
+    var legend = el("p", "small running-text coverage-legend", "The " + drawn.length + " functions a national body could hold for an AI security institute (AISI). " + ACTIVITY_WORDS.active + ": a public text reports the work. " + ACTIVITY_WORDS.assigned + ": " + ACTIVITY_WORDS.assignedBy + ". Full definitions in the "), method = el("a", null, "Method");
     method.href = "method.html#function-coverage"; legend.appendChild(method); legend.appendChild(document.createTextNode(".")); box.appendChild(legend);
     box.appendChild(searchedLine(j));
     return [box];
@@ -5701,7 +5703,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         rows: "Rows: by the year the institute's current status began, oldest first.",
         summary: "Most common: {functions}.", summary_first: "{function} ({count} of {total} institutes)", summary_next: "{function} ({count})", summary_tied: "{functions} ({count} of {total} institutes each)",
         how_title: "How this is coded",
-        how: "We read each institute's founding, legal and plan texts and its own published work, and recorded a function only where a quote meets that function's test. {active}: a public text reports the institute doing it. {assigned}: a government text gives it the function. Every function last searched for: {date}; entries found in later reading are added as they are read. Each institute's values are in functions.csv and claims.csv under {data}.",
+        how: "We read each institute's founding, legal and plan texts and its own published work, and recorded a function only where a quote meets that function's test. {active}: a public text reports the institute doing it. {assigned}: {assignedBy}. Every function last searched for: {date}; entries found in later reading are added as they are read. Each institute's values are in functions.csv and claims.csv under {data}.",
         since: "'Since' after active is the date of the oldest published text in which we found this work. We leave the date out when we know of older work that we have not added yet.",
         data: "Data", caption: "Functions by institute", institute: "Institute", scroll_hint: "Scroll sideways for more columns →",
         not_found: FN_NAMES.not_found, blank_legend: "Blank: not found in public texts, which may not cover all of an institute's work", not_coded: FN_NAMES.not_coded,
@@ -5781,7 +5783,7 @@ html :is(h2, h3, p)[tabindex="-1"]:focus { --underline-colour: currentColor; bac
         how.appendChild(el("p", "small fn-use fn-phone-only running-text", FN_COPY.use_phone));
         var dates = institutes.map(function (i) { return i.check && i.check.functions && i.check.functions.date; }).filter(Boolean).sort();
         var latest = dates.length ? dates[dates.length - 1] : ""; // ISO dates in ascending order; latest coding date
-        FN_COPY.how.replace("{assigned}", ACTIVITY_WORDS.assigned).replace("{active}", ACTIVITY_WORDS.active).split(/(\{date\}|\{data\})/).forEach(function (part) {
+        FN_COPY.how.replace("{assigned}", ACTIVITY_WORDS.assigned).replace("{assignedBy}", ACTIVITY_WORDS.assignedBy).replace("{active}", ACTIVITY_WORDS.active).split(/(\{date\}|\{data\})/).forEach(function (part) {
           if (part === "{date}") body.appendChild(dated(latest));
           else if (part === "{data}") { var a = el("a", null, FN_COPY.data); a.href = "#data"; body.appendChild(a); }
           else body.appendChild(document.createTextNode(part));

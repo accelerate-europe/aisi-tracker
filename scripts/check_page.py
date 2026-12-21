@@ -16574,7 +16574,7 @@ def coverage_lead_faults(soup, record: dict, vocab: dict) -> list[str]:
     text = " ".join(lead.get_text().split())
     total = int((re.search(r"(?:these|All) (\d+)", text) or [0, 0])[1])
     names_said = None
-    if re.fullmatch(r"All \d+ of these functions are assigned to national bodies in official texts\.", text):
+    if re.fullmatch(r"All \d+ of these functions are assigned to national bodies\.", text):
         counts = (total, 0, 0)
     elif "no national body is named for any" in text:
         counts = (0, 0, total)

@@ -5379,7 +5379,7 @@
         }
       ],
       "closest_body": {
-        "name": "Istituto italiano di ricerca sull'intelligenza artificiale per l'industria (AI4I)",
+        "name": "Italian Institute of Artificial Intelligence for Industry (AI4I)",
         "stage": "exists",
         "gap": "remit",
         "source_ids": [
@@ -39327,7 +39327,7 @@
         }
       ],
       "ai_act_role": {
-        "text": "Planned: AESIA is to carry out market surveillance under the AI Act with the institute's technical support.",
+        "text": "The institute is to give technical support to AESIA, Spain's AI supervision agency. AESIA is to carry out market surveillance under the AI Act.",
         "source_ids": [
           "es-plan"
         ]
